@@ -6,7 +6,7 @@
 
 1. **Every reported number is computed.** No statistic, coefficient, count, or figure may appear in any manuscript unless it was produced by code in `code/` running on data in `data/` whose provenance is documented. Sections awaiting execution carry the explicit marker **[PENDING — pipeline not yet run]**.
 2. **No simulated stand-ins for real data.** Synthetic data may be used only for method illustration, and must be labelled as synthetic in the figure caption and text.
-3. **References are real and checked.** Every citation must be verified against the actual source (DOI resolving, or stable URL for datasets/regulatory documents) and must support the specific claim it is attached to. A `references/verified.csv` per paper logs: citation → DOI/URL → claim supported → date checked.
+3. **References are real and checked.** Every citation must be verified against the actual source (DOI resolving, or stable URL for datasets/regulatory documents) and must support the specific claim it is attached to. A `references/verified.csv` per paper logs: citation → DOI/URL → claim supported → date checked. **A dedicated reference-verification agent pass is mandatory before any manuscript advances to G3/G4**, and citations must prefer the highest-impact peer-reviewed journal sources over websites wherever a peer-reviewed source for the claim exists (websites/reports reserved for datasets, regulation, and market facts with no academic equivalent).
 4. **Data licences respected.** Raw bulk data is never committed to git (see `.gitignore`); `data/raw/` holds download scripts and manifests (URL, date, checksum), not the payload, unless the file is small and its licence permits redistribution.
 
 ## Per-paper folder structure
@@ -40,7 +40,13 @@ UKxx-slug/
 | G0 scaffold | Folder + protocol in place |
 | G1 data-real | All lead datasets downloaded/verified; manifest written; blockers documented |
 | G2 results-real | Core analysis executed; RESULTS.md populated; figures generated |
-| G3 draft | Full manuscript with computed results; references verified |
+| G3 draft | Full manuscript with computed results; dedicated reference-verification agent pass complete |
 | G4 submission-ready | Journal-formatted .docx + visual abstract + repo cleaned |
+
+## Agent assignment policy (standing instruction, 15 Jul 2026)
+
+- **Fable 5** agents: all deep research, empirical pipelines, and coding.
+- **Sonnet 5** agents: documentation, file organisation, GitHub uploading.
+- **Reference verification:** dedicated per-paper agents (accuracy-critical → Fable 5); prefer highest-impact peer-reviewed sources over websites.
 
 **Registration blockers requiring the user (documented, not worked around):** UKDS/Understanding Society access (UK-3); EPC bulk register GOV.UK One Login (UK-1, UK-5, UK-12 property-level tier); ENTSO-E/Elexon API keys where endpoints require them.
