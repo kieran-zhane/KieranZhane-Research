@@ -1,0 +1,35 @@
+# Research Orchestration Structure
+
+**Supervisor:** the main session (Fable 5) — dispatches, reviews every agent's output against the [protocol](PAPER-PROTOCOL.md), gates promotion G0→G4, resolves conflicts, owns the final manuscripts.
+
+## Agent roles
+
+| Role | Model | Responsibility |
+|---|---|---|
+| **Pipeline agents** (per paper) | Fable 5 | Download real data, build numbered runnable pipelines, compute results, generate figures, write RESULTS.md/BLOCKERS.md. One per paper; never fabricate. |
+| **Shared-infrastructure agents** | Fable 5 | Cross-paper data assets: Companies House bulk parser + Gazette insolvency event stream (feeds UK-1, UK-6, UK-9, UK-10). |
+| **QA auditors** (per completed pipeline) | Fable 5 | Independently re-run the pipeline from the manifest, check every RESULTS.md number reproduces, verify figure–code correspondence, licence compliance. Written audit verdict required before G2 is confirmed. |
+| **Reference verifiers** (per manuscript) | Fable 5 | Verify every citation resolves (DOI-first), supports its exact claim, and upgrade citations to highest-impact peer-reviewed sources. Populate `references/verified.csv`. Mandatory before G3. |
+| **Documentation/repo agents** | Sonnet 5 | READMEs, status boards, file organisation, git commits/pushes (scoped `git add` only — never `add -A` while pipelines run). |
+| **Manuscript agents** (per paper at G2+) | Fable 5 | Draft full manuscript around computed results only; pending sections explicitly marked. Supervisor reviews before reference-verification pass. |
+
+## Dispatch state
+
+| Paper | Pipeline | QA | References | Manuscript |
+|---|---|---|---|---|
+| UK-2 supplier failure | 🟡 running | — | — | — |
+| UK-4 green redlining | 🟡 running | — | — | — |
+| UK-7 renewables CfD | 🟡 running | — | — | — |
+| UK-8 scenario backtest | 🟡 running | — | — | — |
+| UK-11 retrofit resilience | 🟡 running | — | — | — |
+| UK-12 EPC performance gap | 🟡 running | — | — | — |
+| CH+Gazette shared infra (→ UK-6/9/10) | 🟡 running | — | — | — |
+| UK-1, UK-5 | ⏸ blocked: EPC bulk registration (user) | | | |
+| UK-3 | ⏸ blocked: UKDS registration (user) | | | |
+| UK-10 | queued on shared infra | | | |
+
+*(Board maintained by the Sonnet documentation agent as states change.)*
+
+## Flow per paper
+
+Pipeline (Fable) → **Supervisor review** → QA audit (Fable) → G2 confirmed → Manuscript draft (Fable) → **Supervisor review** → Reference verification (Fable) → G3 → journal-format .docx + visual abstract → **Supervisor final check** → G4 → Sonnet agent commits/pushes.
