@@ -4,7 +4,7 @@
 
 **Pillar:** P3/P1 (distributional/policy; climate/transition → credit) · **Phase:** 2 · **Primary target:** Energy Economics
 
-**Stage gate:** G2 in progress — pipeline complete, QA running
+**Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied), manuscript agent running
 
 ## Gap
 

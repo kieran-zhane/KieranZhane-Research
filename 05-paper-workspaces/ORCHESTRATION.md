@@ -18,16 +18,16 @@
 
 | Paper | Pipeline | QA | References | Manuscript |
 |---|---|---|---|---|
-| UK-2 supplier failure | 🟡 running | — | — | — |
-| UK-4 green redlining | ✅ pipeline complete | 🟡 running | — | — |
-| UK-7 renewables CfD | ✅ pipeline complete | ✅ G2 confirmed (audit: CONFIRM WITH CORRECTIONS, applied) | — | 🟡 running |
-| UK-8 scenario backtest | ✅ pipeline complete | 🟡 running | — | — |
-| UK-11 retrofit resilience | ✅ pipeline complete | 🟡 running | — | — |
-| UK-12 EPC performance gap | ✅ pipeline complete | 🟡 running | — | — |
-| CH+Gazette shared infra (→ UK-6/9/10) | 🟡 running | — | — | — |
+| UK-2 supplier failure | ✅ Rev 2 complete | ✅ G2 confirmed (audit: CONFIRM WITH CORRECTIONS, Rev 2 applied) | — | 🟡 running |
+| UK-4 green redlining | ✅ Rev 2 complete | ✅ G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied) | 🟡 running | ✅ done |
+| UK-7 renewables CfD | ✅ pipeline complete | ✅ G2 confirmed (audit: CONFIRM WITH CORRECTIONS, applied) | 🟡 running | ✅ done |
+| UK-8 scenario backtest | ✅ Rev 2 complete | ✅ G2 confirmed (audit: CONFIRM WITH CORRECTIONS, Rev 2 applied) | 🟡 running | ✅ done |
+| UK-11 retrofit resilience | ✅ Rev 2 complete | ✅ G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied) | 🟡 running | ✅ done |
+| UK-12 EPC performance gap | ✅ Rev 2 complete | ✅ G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied) | — | 🟡 running |
+| CH+Gazette shared infra (→ UK-6/9/10) | ✅ complete — UK-10 pipeline running, UK-6/9 queued | — | — | — |
 | UK-1, UK-5 | ⏸ blocked: EPC bulk registration (user) | | | |
 | UK-3 | ⏸ blocked: UKDS registration (user) | | | |
-| UK-10 | queued on shared infra | | | |
+| UK-10 | 🟡 running (shared infra complete) | | | |
 
 *(Board maintained by the Sonnet documentation agent as states change.)*
 

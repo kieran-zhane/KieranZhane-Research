@@ -69,6 +69,20 @@ SOURCES = [
      "MoJ: Mortgage and landlord possession statistics, Jan-Mar 2026 release CSV bundle "
      "(local-authority-level claims/orders/warrants/repossessions, full back-series). Publication: "
      "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026"),
+    # (post-audit) Census 2021 TS054 tenure, bulk zip (contains ltla-level CSV) —
+    # tenure-exposure control / alternative possession denominators (audit correction #3)
+    ("census2021-ts054.zip",
+     "https://www.nomisweb.co.uk/output/census/2021/census2021-ts054.zip",
+     "ONS Census 2021 table TS054 (Tenure of household), Nomis bulk product, all geographies "
+     "incl. lower-tier local authority. Source: https://www.nomisweb.co.uk/sources/census_2021_bulk"),
+    # (post-audit) DESNZ ECUK 2025 end-use tables (Table U3: domestic consumption by end use) —
+    # computes the appliances+cooking share for the like-for-like SAP-scope sensitivity
+    # (audit correction #1)
+    ("ECUK_2025_End_Use_tables.xlsx",
+     "https://assets.publishing.service.gov.uk/media/69e6362644a079b27f997f8d/ECUK_2025_End_Use_tables_200426.xlsx",
+     "DESNZ: Energy Consumption in the UK (ECUK) 2025, end-use tables (Table U3: domestic energy "
+     "consumption by end use). Publication: "
+     "https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2025"),
 ]
 
 # (c) English IMD 2019 File 7 (all scores/ranks/deciles) — canonical attachment URL,
@@ -221,6 +235,19 @@ def unzip_moj():
     print("  unzipped MoJ CSVs ->", [p.name for p in sorted(dest.rglob('*.csv'))])
 
 
+def unzip_census():
+    z = RAW / "census2021-ts054.zip"
+    dest = RAW / "census2021_ts054"
+    if not z.exists():
+        return
+    dest.mkdir(exist_ok=True)
+    with zipfile.ZipFile(z) as zf:
+        # only the local-authority-level members are needed
+        members = [n for n in zf.namelist() if "ltla" in n.lower() or "utla" in n.lower()]
+        zf.extractall(dest, members=members or None)
+    print("  unzipped census TS054 ->", [p.name for p in sorted(dest.rglob('*.csv'))])
+
+
 def write_manifest(failures):
     lines = [
         "# UK-12 data/raw MANIFEST",
@@ -256,6 +283,7 @@ def main():
     if not download_lsoa_lookup():
         failures.append(LOOKUP_FILENAME)
     unzip_moj()
+    unzip_census()
     write_manifest(failures)
     if failures:
         print("FAILURES:", failures, file=sys.stderr)

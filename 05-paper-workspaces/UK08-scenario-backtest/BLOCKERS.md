@@ -1,16 +1,21 @@
 # BLOCKERS — UK-8 scenario backtest
 
 Documented per PAPER-PROTOCOL.md. None of these prevented G2; workarounds noted.
+**Rev 2 (post-audit, 2026-07-15):** items 1 and 5 updated per `audit/AUDIT.md`.
 
 1. **No machine-readable CBES sectoral data.** The Bank of England published the 2021
    CBES results (24 May 2022) as a web page + PDF only; there is no data annex, chart
    data download, or aggregate-results spreadsheet (checked the results page HTML for
    any `/-/media/` xlsx/zip assets — none exist). Workaround: Chart 4.4 (p. 43 of
    `data/raw/boe_cbes_2021_results_may2022.pdf`) digitised by colour segmentation of
-   the 4×-rendered page with gridline-calibrated axes (`code/02_clean.py`), accuracy
-   ~±0.5 pp, cross-checked visually against the chart. All downstream use is
-   rank-based. If exact values are ever needed, a data request to the Bank would be
-   required.
+   the 4×-rendered page with gridline-calibrated axes (`code/02_clean.py`). Rev 2
+   fixes a calibration defect flagged by the audit (a spurious top-edge line entered
+   the gridline fit as "55 pp"; candidates are now capped at the 50-pp axis maximum);
+   corrected values agree with the audit's independent re-digitisation to ≤0.2 pp
+   (stated precision ±0.5 pp). All downstream use is rank-based and rank orderings
+   are identical under pipeline and audit values. If exact values are ever needed, a
+   data request to the Bank would be required. The PDF is © Bank of England (not
+   OGL): kept locally in `data/raw/`, excluded from any repo via `.gitignore`.
 
 2. **CBES publishes only 7 sectors.** Chart 4.4 covers the climate-vulnerable subset
    (mining/extraction, three manufacturing splits, utilities, crop/animal, forestry/
@@ -33,9 +38,10 @@ Documented per PAPER-PROTOCOL.md. None of these prevented G2; workarounds noted.
    browser User-Agent header; `01_download.py` sets one. No action needed.
 
 5. **Insolvency record-level data has no Northern Ireland coverage** and industry is
-   missing ("industry not captured", section V) for ~2.2% of E&W records in the
-   analysis window. Analysis is England & Wales; Scotland (10,734 records) retained in
-   raw data but excluded from the panel to match the headline E&W statistics.
+   missing ("industry not captured", section V) for 2.0% of E&W records over the full
+   panel (1.2% within the 2021Q3–2024Q4 analysis window). Analysis is England &
+   Wales; Scotland (10,734 records) retained in raw data but excluded from the panel
+   to match the headline E&W statistics.
 
 6. **2026Q2 is partial** (record-level file runs to 31 May 2026); dropped from the
    panel. The published Insolvency Service statistics are provisional [p] for recent

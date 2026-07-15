@@ -2,7 +2,7 @@
 """
 UK-4 -- Stage 4: figures (300 dpi, colour-blind-safe).
 
-Figure_1  EPC band composition of the certified dwelling stock by LA IMD
+Figure_1  EPC band composition of lodged certificates by LA IMD
           decile (England, 2025Q4 cumulative).  Ordinal bands -> viridis
           (perceptually uniform, CVD-safe).
 Figure_2  MEES event-study coefficients (top-quartile F/G LAs vs rest):
@@ -52,19 +52,20 @@ def figure_1():
         db = shares.loc[d, ["D", "E", "F", "G"]].sum()
         ax.text(d, 101.5, f"{db:.0f}%", ha="center", va="bottom",
                 fontsize=7.5, color="#333333")
-    ax.text(0.14, 113, "% of stock rated D or below:", fontsize=7.5,
+    ax.text(0.14, 113, "% of certificates rated D or below:", fontsize=7.5,
             color="#333333")
     ax.set_xticks(list(x))
     ax.set_xlabel("IMD decile of local authority (1 = least deprived, "
                   "10 = most deprived)")
-    ax.set_ylabel("Share of certified dwelling stock (%)")
+    ax.set_ylabel("Share of lodged EPC certificates (%)")
     ax.set_ylim(0, 118)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.legend(ncol=7, loc="lower center", bbox_to_anchor=(0.5, -0.32),
               frameon=False, fontsize=7.5, handlelength=1.2)
-    ax.set_title("EPC band composition of the certified dwelling stock, "
+    ax.set_title("EPC band composition of lodged domestic certificates, "
                  "by local-authority deprivation decile\n(England, cumulative "
-                 "lodgements 2008Q4–2025Q4)", fontsize=9.5)
+                 "lodgements 2008Q4–2025Q4; revised D1 vintage of 19 May 2026)",
+                 fontsize=9.5)
     fig.tight_layout()
     fig.savefig(FIG / "Figure_1_epc_composition_by_imd_decile.png",
                 bbox_inches="tight")

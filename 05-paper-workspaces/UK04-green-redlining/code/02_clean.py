@@ -294,6 +294,36 @@ def build_lending():
 
 
 # --------------------------------------------------------------------------
+# 5b. LAD rurality from ONSPD RUC11 postcode indicators (England & Wales)
+#     rural = 2011 Rural-Urban Classification codes D1/D2 (rural town and
+#     fringe), E1/E2 (village), F1/F2 (hamlets & isolated dwellings)
+# --------------------------------------------------------------------------
+RURAL_RUC11 = {"D1", "D2", "E1", "E2", "F1", "F2"}
+
+
+def build_rural():
+    print("== LAD rural postcode share (ONSPD RUC11) ==")
+    z = zipfile.ZipFile(RAW / "ONSPD_FEB_2026.zip")
+    parts = []
+    with z.open("Data/ONSPD_FEB_2026_UK.csv") as f:
+        for chunk in pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"),
+                                 usecols=["lad25cd", "ruc11ind"],
+                                 dtype=str, chunksize=500_000):
+            c = chunk[chunk["lad25cd"].str.match(r"^[EW]0", na=False)].copy()
+            c["rural"] = c["ruc11ind"].isin(RURAL_RUC11)
+            parts.append(c.groupby("lad25cd")["rural"].agg(["sum", "size"]))
+    g = pd.concat(parts).groupby(level=0).sum()
+    g["rural_share"] = g["sum"] / g["size"]
+    out = (g.reset_index().rename(columns={"lad25cd": "la_code",
+                                           "size": "n_postcodes"})
+           [["la_code", "rural_share", "n_postcodes"]])
+    out.to_csv(PROC / "rural_lad.csv", index=False)
+    print(f"   {len(out)} LADs, mean rural postcode share "
+          f"{out.rural_share.mean():.3f}")
+    return out
+
+
+# --------------------------------------------------------------------------
 # 6. Merge master panels
 # --------------------------------------------------------------------------
 def build_panels(epc, ppd, imd, poss, lend):
@@ -331,6 +361,7 @@ def main():
     imd = build_imd()
     poss = build_possessions()
     lend = build_lending()
+    build_rural()
     build_panels(epc, ppd, imd, poss, lend)
     print("DONE")
 

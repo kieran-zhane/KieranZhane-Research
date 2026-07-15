@@ -65,6 +65,14 @@ SUCCESSOR = {
     # 2023 code relabels after minor boundary amendments (same LA):
     # Barnsley and Sheffield — harmonise to the codes used by Census TS041
     "E08000038": "E08000016", "E08000039": "E08000019",
+    # Pre-2013/14 GSS code relabels (same LA, 1:1) still used by the
+    # fuel-poverty 2019/2020 editions (data years 2017/2018) — audit R1:
+    "E06000048": "E06000057",  # Northumberland
+    "E08000020": "E08000037",  # Gateshead
+    "E07000097": "E07000242",  # East Hertfordshire
+    "E07000100": "E07000240",  # St Albans
+    "E07000101": "E07000243",  # Stevenage
+    "E07000104": "E07000241",  # Welwyn Hatfield
 }
 
 
@@ -151,7 +159,11 @@ flows = wide.diff(axis=1).iloc[:, 1:]  # 2019..2025 flows
 neg = int((flows < 0).sum().sum())
 print(f"negative annual flows from revisions: {neg} cells "
       f"({neg / flows.size:.2%}) — floored at 0")
+raw_totals = flows.sum().round(0).astype(int).to_dict()
 flows = flows.clip(lower=0)
+floored_totals = flows.sum().round(0).astype(int).to_dict()
+print(f"England annual flow totals, raw edition differences: {raw_totals}")
+print(f"England annual flow totals, after flooring:          {floored_totals}")
 flows_long = (flows.reset_index()
               .melt(id_vars="la_code", var_name="year", value_name="eco_flow")
               .dropna())

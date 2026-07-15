@@ -4,7 +4,7 @@
 
 **Pillar:** P1/P2 (climate/transition → credit; methods) · **Phase:** 1 · **Primary target:** Energy Economics
 
-**Stage gate:** G1 in progress — pipeline agent running
+**Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM WITH CORRECTIONS, Rev 2 applied), manuscript agent running
 
 ## Gap
 

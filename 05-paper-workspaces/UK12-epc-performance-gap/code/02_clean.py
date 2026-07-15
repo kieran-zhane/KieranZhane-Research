@@ -252,6 +252,40 @@ def load_epc():
     return epc
 
 
+# -------------------------------------------------------------- Census tenure
+def load_census_tenure():
+    """Census 2021 TS054 (tenure), LTLA level -> harmonised LA (audit corr. #3)."""
+    cs = pd.read_csv(RAW / "census2021_ts054" / "census2021-ts054-ltla.csv")
+    pick = {
+        "Tenure of household: Total: All households": "census_households",
+        "Tenure of household: Owned: Owns outright": "hh_owned_outright",
+        "Tenure of household: Owned: Owns with a mortgage or loan": "hh_mortgaged",
+        "Tenure of household: Shared ownership": "hh_shared_ownership",
+        "Tenure of household: Social rented": "hh_social_rented",
+        "Tenure of household: Private rented": "hh_private_rented",
+    }
+    cols = {}
+    for want, new in pick.items():
+        exact = [c for c in cs.columns if c.strip() == want]
+        match = exact or [c for c in cs.columns if c.strip().startswith(want)]
+        assert len(match) == 1, f"TS054 column not found uniquely: {want} -> {match}"
+        cols[match[0]] = new
+    cs = cs.rename(columns=cols)
+    cs["la_cd"] = cs["geography code"].map(harmonise_la)
+    cs = cs[cs.la_cd.astype(str).str.match(r"^[EW]0")]
+    g = cs.groupby("la_cd", as_index=False)[list(pick.values())].sum()
+    # mortgaged = owns with mortgage/loan + shared ownership (part-mortgage tenure)
+    g["hh_mortgaged_all"] = g.hh_mortgaged + g.hh_shared_ownership
+    g["hh_rented"] = g.hh_social_rented + g.hh_private_rented
+    g["share_mortgaged"] = g.hh_mortgaged_all / g.census_households
+    g["share_rented"] = g.hh_rented / g.census_households
+    g["share_private_rented"] = g.hh_private_rented / g.census_households
+    log(f"Census TS054 tenure: {len(g)} harmonised LAs; E&W households "
+        f"{g.census_households.sum():,}; mortgaged (incl. shared ownership) "
+        f"{g.hh_mortgaged_all.sum():,}; rented {g.hh_rented.sum():,}")
+    return g
+
+
 # ------------------------------------------------------------------ MoJ courts
 def load_possessions():
     mo = pd.read_csv(RAW / "moj_possession_csvs" / "CSVs" / "LA CSV.csv",
@@ -337,11 +371,13 @@ def main():
 
     epc = load_epc()
     poss = load_possessions()
+    tenure = load_census_tenure()
 
     la = (la_year.merge(epc, on="la_cd", how="left")
                  .merge(la_imd, on="la_cd", how="left")
                  .merge(la_fp, on="la_cd", how="left")
-                 .merge(poss, on="la_cd", how="left"))
+                 .merge(poss, on="la_cd", how="left")
+                 .merge(tenure, on="la_cd", how="left"))
     log(f"LA panel rows: {len(la):,} (LA x year); LAs: {la.la_cd.nunique()}; "
         f"EPC coverage: {la.epc_mean_kwh_m2_recent.notna().mean():.4f}; "
         f"possessions 2025 coverage: {la.landlord_claims_2025.notna().mean():.4f}")
@@ -351,11 +387,23 @@ def main():
     la["log_gap"] = np.log(la.gap_ratio)
     la["metered_kwh_per_m2"] = la.metered_kwh_per_hh / la.epc_mean_floor_m2_recent
 
-    hh = la[la.Year == 2024].set_index("la_cd")["elec_meters"]
-    for col in ["landlord_claims_2025", "mortgage_claims_2025", "repossessions_2025",
-                "landlord_claims_2024", "mortgage_claims_2024", "repossessions_2024",
-                "landlord_claims_2019", "mortgage_claims_2019", "repossessions_2019"]:
+    # possession rates per 1,000 households — denominator year-matched to the
+    # claims year (2019 claims / 2019 meters; 2024 and 2025 claims / 2024 meters,
+    # the latest metered year) (audit correction #7)
+    hh24 = la[la.Year == 2024].set_index("la_cd")["elec_meters"]
+    hh19 = la[la.Year == 2019].set_index("la_cd")["elec_meters"]
+    for col, hh in [("landlord_claims_2025", hh24), ("mortgage_claims_2025", hh24),
+                    ("repossessions_2025", hh24),
+                    ("landlord_claims_2024", hh24), ("mortgage_claims_2024", hh24),
+                    ("repossessions_2024", hh24),
+                    ("landlord_claims_2019", hh19), ("mortgage_claims_2019", hh19),
+                    ("repossessions_2019", hh19)]:
         la[f"{col}_per1000"] = 1000 * la[col] / la.la_cd.map(hh)
+
+    # tenure-exposure alternative denominators (audit correction #3)
+    la["mortgage_claims_2025_per1000mort"] = 1000 * la.mortgage_claims_2025 / la.hh_mortgaged_all
+    la["landlord_claims_2025_per1000rent"] = 1000 * la.landlord_claims_2025 / la.hh_rented
+    la["metered_kwh_per_census_hh"] = (la.elec_kwh + la.gas_kwh.fillna(0)) / la.census_households
 
     la.to_csv(PROC / "la_panel.csv", index=False)
     log(f"wrote la_panel.csv: {len(la):,} rows, {la.shape[1]} cols")

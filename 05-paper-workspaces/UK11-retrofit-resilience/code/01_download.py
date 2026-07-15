@@ -166,6 +166,17 @@ def main() -> int:
         f.write("\n## Notes\n\n")
         for name, url, page, size, digest, notes in rows:
             f.write(f"- **{name}**: {notes}\n")
+        f.write("\n## Licence and attribution\n\n")
+        f.write("- DESNZ Household Energy Efficiency statistics, DESNZ "
+                "sub-regional fuel poverty statistics, MoJ Mortgage and "
+                "Landlord Possession statistics, MHCLG English Indices of "
+                "Deprivation 2019, and DESNZ Green Homes Grant voucher "
+                "statistics: contains public sector information licensed "
+                "under the Open Government Licence v3.0.\n")
+        f.write("- Census 2021 TS041 (via Nomis): Source: Office for "
+                "National Statistics licensed under the Open Government "
+                "Licence v.3.0. Contains OS data (c) Crown copyright and "
+                "database right 2026.\n")
         if failures:
             f.write("\n## Failures\n\n")
             for name, url, err in failures:

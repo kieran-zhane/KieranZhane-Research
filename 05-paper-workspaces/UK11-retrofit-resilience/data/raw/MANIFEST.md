@@ -47,3 +47,10 @@ Downloaded by `code/01_download.py` on 2026-07-15 18:40 UTC (local date 2026-07-
 - **imd2019_file10_la_summaries.xlsx**: English IMD 2019 File 10: lower-tier local authority district summaries (average score, rank).
 - **ons_census2021_ts041_households_la.csv**: ONS Census 2021 TS041 number of households, local authorities district/unitary (April 2023), Nomis API.
 - **ghg_vouchers_release_oct2022.xlsx**: Green Homes Grant Voucher Scheme final statistics release (Oct 2022) incl. measures by local authority.
+
+## Licence and attribution
+
+- DESNZ Household Energy Efficiency statistics, DESNZ sub-regional fuel poverty statistics, MoJ Mortgage and Landlord Possession statistics, MHCLG English Indices of Deprivation 2019, and DESNZ Green Homes Grant voucher statistics: contains public sector information licensed under the Open Government Licence v3.0.
+- Census 2021 TS041 (via Nomis): Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data (c) Crown copyright and database right 2026.
+
+*(Section appended 2026-07-15 per audit R7; also emitted by `code/01_download.py` on any future re-run. Raw files themselves unchanged — sha256 checksums above still apply.)*

@@ -1,6 +1,6 @@
 # Data manifest — UK-8 scenario backtest
 
-Downloaded by `code/01_download.py` on 2026-07-15 18:46 UTC (local date 2026-07-15).
+Downloaded by `code/01_download.py` on 2026-07-15 21:22 UTC (local date 2026-07-15).
 
 | file | bytes | sha256 (first 16) | source URL | landing page |
 |---|---|---|---|---|
@@ -18,6 +18,6 @@ Downloaded by `code/01_download.py` on 2026-07-15 18:46 UTC (local date 2026-07-
 - **insolvency_data_tables_may2026.xlsx**: Published data tables incl. Table 1c: E&W company insolvencies by industry (SIC 2007 section), monthly.
 - **insolvency_longrun_series_may2026.csv**: Long-run monthly/quarterly aggregate insolvency series.
 - **insolvency_longrun_metadata_may2026.csv**: Metadata for long-run CSV.
-- **boe_cbes_2021_results_may2022.pdf**: BoE CBES results publication (24 May 2022). Sectoral loss/impairment projections are published only as charts in this PDF; no data annex exists. Key extraction: Chart 4.4, page 43 (percentage-point changes in cumulative 30-year bank impairment rates for 7 climate-vulnerable sectors, Early/Late/No Additional Action), digitised by colour-segmentation of the rendered page in code/02_clean.py (gridline-calibrated, ~±0.5pp). Scenario basis: p. 21 states CBES scenarios take the NGFS Net Zero 2050, Delayed Transition (= Late Action) and Current Policies scenarios as their starting point. Supporting aggregates: pp. 13, 41-42.
+- **boe_cbes_2021_results_may2022.pdf**: BoE CBES results publication (24 May 2022). Sectoral loss/impairment projections are published only as charts in this PDF; no data annex exists. Key extraction: Chart 4.4, page 43 (percentage-point changes in cumulative 30-year bank impairment rates for 7 climate-vulnerable sectors, Early/Late/No Additional Action), digitised by colour-segmentation of the rendered page in code/02_clean.py (gridline-calibrated; Rev 2 calibration fix removes a spurious top-edge line; agrees with an independent audit re-digitisation to <=0.2pp, stated precision ±0.5pp). NOTE LICENCE: this PDF is (c) Bank of England, NOT OGL — do not commit/redistribute the file; manifest entry only. Scenario basis: p. 21 states CBES scenarios take the NGFS Net Zero 2050, Delayed Transition (= Late Action) and Current Policies scenarios as their starting point. Supporting aggregates: pp. 13, 41-42.
 - **ons_energy_intensity_by_industry.xlsx**: ONS Environmental Accounts: energy use reallocated to final consumer and energy intensity by industry (SIC 2007 groups), 1990-2024.
 - **desnz_qep_341_nondomestic_fuel_prices.xlsx**: DESNZ QEP tables 3.4.1/3.4.2: quarterly gas & electricity prices paid by non-domestic (industrial) consumers, incl./excl. CCL.

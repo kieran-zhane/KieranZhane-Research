@@ -27,6 +27,7 @@ import statsmodels.api as sm
 
 ROOT = Path(__file__).resolve().parents[1]
 PROC = ROOT / "data" / "processed"
+RAW = ROOT / "data" / "raw"
 
 out_lines = []
 
@@ -117,6 +118,44 @@ def main():
          .apply(lambda d: np.average(d.gap, weights=d.elec_meters), include_groups=False))
     emit(f"     on-gas LSOAs only, 2024 decile gradient: D1={g[1]:.3f} D10={g[10]:.3f} "
          f"(D1/D10={g[1]/g[10]:.3f})")
+
+    # ---------------------------------------------- 1e. scope & denominator
+    # (post-audit corrections #1 and #2: the SAP scope wedge makes the headline
+    # CONSERVATIVE, and the meter denominator deflates it; both quantified here)
+    emit("\n[1e] Scope and denominator sensitivity (audit corrections #1, #2):")
+    emit("  EPC 'energy consumption current' covers SAP scope only (space heating +")
+    emit("  hot water + lighting, standard occupancy); metered gas+electricity also")
+    emit("  covers appliances + cooking. The wedge inflates METERED, so the headline")
+    emit("  ratio OVERSTATES how much of the label is realized: scope cannot explain")
+    emit("  the gap - it deepens it. Like-for-like (metered restricted to SAP scope")
+    emit("  using ECUK Table U3 end-use shares, UK, all fuels):")
+    u3 = pd.read_excel(RAW / "ECUK_2025_End_Use_tables.xlsx", sheet_name="Table U3",
+                       skiprows=4)
+    u3 = u3[pd.to_numeric(u3["Year"], errors="coerce").notna()]
+    u3cols = {c: c.split("\n")[0].strip() for c in u3.columns}
+    u3 = u3.rename(columns=u3cols)
+    for yr in [2019, 2022, 2023, 2024]:
+        r = u3[u3.Year == yr].iloc[0]
+        tot = float(r["Total - domestic"])
+        appcook = float(r["Total - appliances"]) + float(r["Total - cooking"])
+        sap_share = 1 - appcook / tot
+        d = la[(la.Year == yr) & la.gap_ratio.notna()]
+        met = (d.elec_kwh + d.gas_kwh.fillna(0)).sum() / d.elec_meters.sum()
+        mod = np.average(d.epc_modelled_kwh_per_dwelling_recent, weights=d.elec_meters)
+        emit(f"    {yr}: appliances+cooking = {appcook/tot:.1%} of domestic end-use (ECUK U3)"
+             f" -> SAP-scope metered {met*sap_share:,.0f} kWh/hh -> like-for-like ratio "
+             f"{met*sap_share/mod:.3f} (headline {met/mod:.3f})")
+    # denominator: electricity meters vs Census 2021 households
+    d = la[(la.Year == 2024) & la.gap_ratio.notna() & la.census_households.notna()]
+    meters = d.elec_meters.sum()
+    cens = d.census_households.sum()
+    met_c = (d.elec_kwh + d.gas_kwh.fillna(0)).sum() / cens
+    mod = np.average(d.epc_modelled_kwh_per_dwelling_recent, weights=d.elec_meters)
+    emit(f"  Denominator: 2024 electricity meters {meters:,.0f} vs Census 2021 households "
+         f"{cens:,.0f} (meters {meters/cens - 1:+.1%}); on a Census-household basis the "
+         f"2024 national ratio is {met_c/mod:.3f} (headline {met_c*cens/meters/mod:.3f}).")
+    emit("  Pattern claims (cross-LA r, 100% below the line, decile gradient) are")
+    emit("  invariant to these level rescalings.")
 
     # --------------------------------------------------- 2. gap x deprivation
     emit("\n[2] PERFORMANCE GAP x IMD 2019 (England)")
@@ -227,6 +266,40 @@ def main():
         m = sm.OLS(y[ok], X).fit(cov_type="HC1")
         emit(f"    {name}: z_label={m.params['z_label']:+.3f} (p={m.pvalues['z_label']:.1e}), "
              f"z_met={m.params['z_met']:+.3f} (p={m.pvalues['z_met']:.1e})")
+
+    # tenure-exposure robustness on the possession results (audit correction #3)
+    emit("\n[3e] Tenure-exposure robustness (Census 2021 TS054; audit correction #3)")
+    emit("  The possession denominators above are ALL-TENURE households (electricity")
+    emit("  meters); mortgage claims are not per mortgaged household. Two fixes:")
+    emit("  (i) control for the mortgaged-household share; (ii) rebase the rate to")
+    emit("  per 1,000 mortgaged (rented) households.")
+    reg2 = reg[reg.share_mortgaged.notna()].copy()
+    reg2["z_mort"] = zscore(reg2.share_mortgaged)
+    reg2["z_rent"] = zscore(reg2.share_rented)
+
+    def run(dep, xs, d, wcol="elec_meters", note=""):
+        ok = d[dep].notna() & d[xs].notna().all(axis=1)
+        dd = d[ok]
+        m = sm.WLS(dd[dep], sm.add_constant(dd[xs]), weights=dd[wcol]).fit(cov_type="HC1")
+        coefs = "  ".join(f"{x}={m.params[x]:+.3f} (se {m.bse[x]:.3f}, p={m.pvalues[x]:.1e})"
+                          for x in xs)
+        emit(f"    {note} n={int(m.nobs)}: {coefs}  R2={m.rsquared:.3f}")
+        return m
+
+    emit("  Mortgage claims 2025 per 1,000 all-tenure hh, + tenure control:")
+    run("mortgage_claims_2025_per1000", ["z_label", "z_met", "z_inc", "z_mort"], reg2,
+        note="[all-tenure + mort-share ctrl]")
+    emit("  Mortgage claims 2025 per 1,000 MORTGAGED households (TS054 denominator):")
+    run("mortgage_claims_2025_per1000mort", ["z_label", "z_met", "z_inc"], reg2,
+        note="[per-mortgaged-hh        ]")
+    run("mortgage_claims_2025_per1000mort", ["z_label", "z_met", "z_inc", "z_mort"], reg2,
+        note="[per-mortgaged-hh + ctrl ]")
+    emit("  Landlord claims 2025 per 1,000 all-tenure hh, + rented-share control:")
+    run("landlord_claims_2025_per1000", ["z_label", "z_met", "z_inc", "z_rent"], reg2,
+        note="[all-tenure + rent-share ctrl]")
+    emit("  Landlord claims 2025 per 1,000 RENTED households (TS054 denominator):")
+    run("landlord_claims_2025_per1000rent", ["z_label", "z_met", "z_inc"], reg2,
+        note="[per-rented-hh           ]")
 
     # LSOA-level supplementary: fuel poverty on metered consumption
     emit("\n[3d] LSOA-level supplementary (England, 2024): fp_rate ~ z(metered kWh/hh)")

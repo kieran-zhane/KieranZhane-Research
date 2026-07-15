@@ -14,9 +14,21 @@ D. Possession outcomes (landlord and mortgage claims per 1,000 households)
    TWFE 2019-2025.
 E. ECO3->ECO4 eligibility-rule change as instrument candidate:
    feasibility assessed, not forced.
+F. Heterogeneity-robust check (audit E2): TWFE with a continuous cumulative
+   treatment is a weighted average of many 2x2 comparisons with possibly
+   negative weights (Goodman-Bacon 2021; de Chaisemartin & D'Haultfoeuille
+   2020). As a robust alternative, treatment is binarised as the onset of a
+   high-delivery episode (first year annual flow >= pooled 75th percentile)
+   and group-time ATTs are estimated Callaway & Sant'Anna (2021)-style
+   against never-treated controls, aggregated by event time, with
+   LA-clustered bootstrap standard errors.
+G. Formal pre-trend tests (audit R5): joint Wald test of pre-2022 leads for
+   the Figure-3 top-vs-bottom-quartile contrast, and joint test of the
+   pre-period placebo ATTs from F.
 
 All coefficients computed by statsmodels OLS with LA-clustered standard
-errors. Results dumped to data/processed/analysis_summary.json.
+errors (bootstrap for F). Results dumped to
+data/processed/analysis_summary.json.
 """
 import json
 import os
@@ -169,13 +181,153 @@ mE = fit("d_wave ~ fp_rate_2019 + imd_avg_score", waves, "E")
 keep(mE, "fp_rate_2019", "E_wave_shift_on_baseline_fp2019")
 keep(mE, "imd_avg_score", "E_wave_shift_on_imd")
 fstat = float(mE.fvalue)
-res["E_first_stage_F"] = fstat
-print(f"joint F (baseline fp, IMD -> wave shift) = {fstat:.1f}")
+# NOTE (audit R4): this is the model F of regressing the ECO3->ECO4 delivery
+# shift on baseline fuel poverty + IMD — a shifter-relevance/confounding
+# diagnostic for a candidate instrument, NOT a literal IV first-stage F.
+res["E_shifter_relevance_F"] = fstat
+print(f"shifter-relevance diagnostic: joint model F (baseline fp, IMD -> "
+      f"wave shift) = {fstat:.1f}")
 print("Verdict: the rule change re-targeted delivery toward areas with "
       "higher baseline fuel poverty; any instrument built from that shift "
       "inherits the direct dependence of fuel-poverty dynamics on baseline "
       "fuel poverty (mean reversion, differential price exposure). "
       "Exclusion restriction NOT credible -> IV not pursued as causal.")
+
+# ==========================================================================
+# F. Heterogeneity-robust check: binarised high-delivery onset,
+#    Callaway & Sant'Anna (2021)-style group-time ATTs, never-treated
+#    controls, LA-clustered bootstrap SEs.
+# ==========================================================================
+print("\n=== F. Heterogeneity-robust check (Callaway-Sant'Anna style) ===")
+YEARS = list(range(2019, 2025))  # LILEE years
+Y = (panel[(panel.year >= 2019) & (panel.year <= 2024)]
+     .pivot_table(index="la_code", columns="year", values="fp_rate"))
+Fw = (panel[(panel.year >= 2019) & (panel.year <= 2024)]
+      .pivot_table(index="la_code", columns="year", values="eco_flow_per1000"))
+Y, Fw = Y.align(Fw, join="inner", axis=0)
+tau = float(np.nanquantile(Fw.values.ravel(), 0.75))
+first_hi = pd.Series(0, index=Fw.index)  # 0 = never treated
+for la in Fw.index:
+    hits = [y for y in YEARS if Fw.loc[la, y] >= tau]
+    if hits:
+        first_hi[la] = min(hits)
+# drop always-treated (onset in 2019: no pre-period)
+keep_mask = first_hi != 2019
+n_always = int((~keep_mask).sum())
+Yk, Gk = Y[keep_mask], first_hi[keep_mask]
+groups = sorted(g for g in Gk.unique() if g > 0)
+gsizes = {g: int((Gk == g).sum()) for g in groups}
+n_never = int((Gk == 0).sum())
+res["F_CS"] = {"flow_threshold_per1000_p75": tau,
+               "n_always_treated_2019_excluded": n_always,
+               "n_never_treated": n_never,
+               "group_sizes": {int(g): s for g, s in gsizes.items()}}
+print(f"threshold (pooled p75 of annual flow/1,000hh) = {tau:.2f}; "
+      f"groups {gsizes}; never-treated n={n_never}; "
+      f"always-treated (2019 onset, excluded) n={n_always}")
+
+
+def cs_aggregates(Yw: pd.DataFrame, G: pd.Series):
+    """Group-time ATTs vs never-treated; aggregate by event time e=t-g
+    (post: base year g-1; pre-placebo: short differences Y_t - Y_{t-1});
+    overall ATT = group-size-weighted mean over all post (g,t)."""
+    nev = Yw[G == 0]
+    ev_num, ev_den = {}, {}
+    post_vals, post_wts = [], []
+    for g in sorted(g for g in G.unique() if g > 0):
+        tr = Yw[G == g]
+        if len(tr) == 0 or len(nev) == 0:
+            continue
+        for t in YEARS:
+            if t >= g:                      # post: base period g-1
+                base = g - 1
+                if base not in Yw.columns:
+                    continue
+                att = ((tr[t] - tr[base]).mean()
+                       - (nev[t] - nev[base]).mean())
+            else:                           # pre placebo: short difference
+                if t - 1 not in Yw.columns:
+                    continue
+                att = ((tr[t] - tr[t - 1]).mean()
+                       - (nev[t] - nev[t - 1]).mean())
+            e = t - g
+            w = len(tr)
+            ev_num[e] = ev_num.get(e, 0.0) + w * att
+            ev_den[e] = ev_den.get(e, 0) + w
+            if t >= g:
+                post_vals.append(att)
+                post_wts.append(w)
+    ev = {e: ev_num[e] / ev_den[e] for e in ev_num}
+    overall = float(np.average(post_vals, weights=post_wts))
+    return ev, overall
+
+
+from scipy import stats  # noqa: E402 (scipy ships with statsmodels)
+
+ev_pt, att_pt = cs_aggregates(Yk, Gk)
+rng = np.random.default_rng(11)
+B = 999
+las = Yk.index.to_numpy()
+boot_reps = []   # list of (event-dict, overall) per successful replicate
+for _ in range(B):
+    samp = rng.choice(las, size=len(las), replace=True)
+    try:
+        evb, attb = cs_aggregates(Yk.loc[samp], Gk.loc[samp])
+    except Exception:  # noqa: BLE001 — degenerate resample
+        continue
+    boot_reps.append((evb, attb))
+boot_att = [a for _, a in boot_reps]
+att_se = float(np.std(boot_att, ddof=1))
+res["F_CS"]["overall_att_post"] = {
+    "coef": float(att_pt), "boot_se": att_se,
+    "p_normal": float(2 * (1 - stats.norm.cdf(abs(att_pt / att_se)))),
+    "n_boot": len(boot_att)}
+print(f"Overall post ATT (fp rate, pp): {att_pt:+.3f} "
+      f"(boot se {att_se:.3f}), B={len(boot_att)}")
+res["F_CS"]["event_time"] = {}
+for e in sorted(ev_pt):
+    dr = [ev[e] for ev, _ in boot_reps if e in ev]
+    se = float(np.std(dr, ddof=1))
+    res["F_CS"]["event_time"][str(e)] = {
+        "coef": float(ev_pt[e]), "boot_se": se}
+    print(f"  e={e:+d}: {ev_pt[e]:+.3f} (boot se {se:.3f})")
+# joint pre-trend test on pre-period placebo ATTs: Wald with the bootstrap
+# covariance, using only replicates that produced ALL pre event times
+pre_es = [e for e in sorted(ev_pt) if e < 0]
+pre_vec = np.array([ev_pt[e] for e in pre_es])
+aligned = [[ev[e] for e in pre_es] for ev, _ in boot_reps
+           if all(e in ev for e in pre_es)]
+Vpre = np.cov(np.array(aligned).T)
+wald = float(pre_vec @ np.linalg.solve(Vpre, pre_vec))
+p_pre_cs = float(1 - stats.chi2.cdf(wald, df=len(pre_es)))
+res["F_CS"]["pretrend_joint"] = {"wald": wald, "df": len(pre_es),
+                                 "p": p_pre_cs,
+                                 "n_boot_aligned": len(aligned)}
+print(f"CS pre-period placebo joint Wald = {wald:.2f} "
+      f"(df={len(pre_es)}), p = {p_pre_cs:.3f}")
+
+# ==========================================================================
+# G. Formal pre-trend test for the Figure-3 quartile contrast
+# ==========================================================================
+print("\n=== G. Quartile-contrast event study + pre-trend test ===")
+q_hi = ld.eco4_intensity.quantile(0.75)
+q_lo = ld.eco4_intensity.quantile(0.25)
+hi_las = set(ld[ld.eco4_intensity >= q_hi].la_code)
+lo_las = set(ld[ld.eco4_intensity <= q_lo].la_code)
+es = panel[(panel.year >= 2019) & (panel.year <= 2024)
+           & (panel.la_code.isin(hi_las | lo_las))].copy()
+es["top"] = es.la_code.isin(hi_las).astype(int)
+for y in [2019, 2020, 2022, 2023, 2024]:          # 2021 omitted (base)
+    es[f"top_x_{y}"] = es["top"] * (es["year"] == y).astype(int)
+mG = fit("fp_rate ~ C(la_code) + C(year) + top_x_2019 + top_x_2020 "
+         "+ top_x_2022 + top_x_2023 + top_x_2024", es, "G")
+for y in [2019, 2020, 2022, 2023, 2024]:
+    keep(mG, f"top_x_{y}", f"G_quartile_es_top_x_{y}")
+ft = mG.f_test("top_x_2019 = 0, top_x_2020 = 0")
+res["G_pretrend_quartile_joint"] = {"F": float(ft.fvalue),
+                                    "p": float(ft.pvalue)}
+print(f"joint pre-trend test (top x 2019, top x 2020 = 0): "
+      f"F = {float(ft.fvalue):.2f}, p = {float(ft.pvalue):.3f}")
 
 with open(os.path.join(PROC, "analysis_summary.json"), "w") as f:
     json.dump(res, f, indent=2)

@@ -15,11 +15,28 @@ geographical spread of lending".
 identical file (`UK Mortgage Lending Q4 2021.xlsx`, 7,277,507 bytes, publisher
 listed as Council of Mortgage Lenders/UK Finance):
 `https://data.london.gov.uk/download/24ygn/f40dd366-9018-400b-9a51-e6a577ea3c5f/UK%20Mortgage%20Lending%20Q4%202021.xlsx`
-Because the canonical file cannot be fetched programmatically, byte-identity
-with the ukfinance.org.uk copy could not be checksum-verified; file name,
-size (~7 MB as displayed on ukfinance.org.uk) and content match the official
-release. **Action for user before publication:** confirm redistribution/reuse
-terms with UK Finance (no explicit licence found on either page).
+Byte-identity with the canonical copy could not be checksum-verified
+(WAF), but the independent audit (audit/AUDIT.md §2b) **content-verified the
+mirror against the canonical publication page**: the workbook's sector-row
+sums reproduce the published headline statistics to the £0.1bn (GB £1,135.9bn;
+NI £22.4bn) and publishable-sector counts to 0.1%.
+
+**Reuse terms — UNRESOLVED (audit-confirmed).** No licence statement exists
+on the canonical page or the mirror page. **Before publication the authors
+must obtain from UK Finance written permission to reuse/republish derived
+aggregates, or written confirmation that the transparency-commitment
+publication permits academic reuse with attribution. Until then the
+manuscript may report derived LA-level aggregates and regression outputs
+only — no redistribution of the sector-level file** — and must credit
+"UK Finance / Council of Mortgage Lenders postcode-sector lending data".
+
+**Coverage caveat (audit D-5).** The series covers participating lenders
+only: the £1,158bn UK sector-level total is ~72–74% of total UK residential
+mortgage balances (~£1.6trn, FCA/BoE MLAR 2021Q4). Suppressed/unallocated
+residuals ('XX Other' rows plus redacted sectors) are <1% of lending per the
+official notes PDF. Levels are partial; interpretation of lending-per-
+certificate levels assumes participating-lender share does not vary
+systematically across areas — flagged in the Data section.
 
 **Series status — a substantive finding.** The postcode lending series was
 discontinued: the Q4 2021 workbook (published 1 July 2022) is the final

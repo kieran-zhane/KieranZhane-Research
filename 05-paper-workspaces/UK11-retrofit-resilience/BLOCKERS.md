@@ -17,9 +17,12 @@
    revisions land in publication years and scheme phases (ECO3 ends Mar 2022,
    ECO4 starts Apr 2022) do not align exactly with calendar-year flows.
 3. **ECO3->ECO4 rule change fails as an instrument** (assessed in
-   `03_analysis.py` section E): weak first stage (joint F = 5.9) and a
-   deprivation-linked shifter that violates exclusion. Reported as
-   infeasible; no IV estimates are presented as causal.
+   `03_analysis.py` section E): the shifter-relevance diagnostic (joint
+   model F of the delivery shift on baseline fuel poverty + IMD) is only
+   5.9, and the shifter is deprivation-linked, violating exclusion.
+   Reported as infeasible; no IV estimates are presented as causal.
+   A heterogeneity-robust Callaway–Sant'Anna-style check was added instead
+   (section F; post-audit).
 4. **Fuel-poverty metric break** LIHC->LILEE at data year 2019 (2021
    publication): panel regressions restricted to LILEE years 2019–2024.
 5. **MoJ possession statistics** identify claims by claimant type

@@ -105,7 +105,9 @@ per audit/AUDIT.md D2).
 
 ## (iv) Strike vs reference price by allocation round (Figure 4)
 
-Awarded strikes (2012 real £/MWh, capacity-weighted, Final auction outcomes;
+Awarded strikes (2012 real £/MWh for IC–AR6; **AR7 values are stored in DESNZ's
+2024 price base** — £89.49–£91.20 ≡ £64.23–£65.45 in 2012 prices per the official
+AR7 results page (manuscript-stage verification); capacity-weighted, Final auction outcomes;
 `auction_strikes_by_round.csv`): offshore wind AR1 117.77 → AR2 62.14 →
 AR3 40.67 → AR4 37.35 → AR6 57.39 → AR7 90.91; solar AR1 65.80 → AR4 45.99 →
 AR5 47.00 → AR6 50.07 → AR7 65.23; onshore AR1 82.04 → AR4 42.47 → AR5 52.29 →

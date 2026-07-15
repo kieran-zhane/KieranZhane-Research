@@ -6,10 +6,16 @@ Outputs
 data/processed/insolvency_section_quarter.csv
     England & Wales company insolvencies by SIC 2007 section x quarter,
     2016Q1-2026Q1, from Insolvency Service record-level data.
-    Columns: quarter, section, section_name, n_all, n_ex_bulk.
+    Columns: quarter, section, section_name, n_official, n_all.
+    n_official follows the Insolvency Service's recommended count
+    definition (record_level/README.txt): exclude bulk cases,
+    'Administration to CVL' (double-counted companies) and 'Moratorium'.
+    n_all is the broader all-records definition (kept as a robustness
+    variant; Rev 2, post-audit).
 data/processed/insolvency_cbes_sector_quarter.csv
     Same, but aggregated to the 7 CBES Chart 4.4 sectors (2-digit SIC
-    mapping) plus 'rest of economy'.
+    mapping) plus 'rest of economy'; also n_cvl / n_compulsory splits
+    (official definition) for composition robustness.
 data/processed/cbes_chart44_sectoral.csv
     CBES sectoral projections digitised from Chart 4.4 (p. 43 of the
     results PDF) by colour-segmentation of the rendered page, calibrated
@@ -70,25 +76,32 @@ def clean_insolvency() -> None:
     df["quarter"] = pd.PeriodIndex(df["month_registered"], freq="Q").astype(str)
     df["section"] = df["sic07_1_digit"].fillna("V")
     df["bulk"] = df["is_bulk"].eq("Y")
+    # Insolvency Service recommended count definition (record_level/README.txt):
+    # non-bulk, excluding 'Administration to CVL' (companies counted twice)
+    # and 'Moratorium' (not an insolvency entry event in published Table 1b/1c)
+    df["official"] = (~df["bulk"]
+                      & ~df["case_type"].isin(["Administration to CVL",
+                                               "Moratorium"]))
     # drop the incomplete 2026Q2 (data run only to May 2026)
     df = df[df["quarter"] <= "2026Q1"]
 
     g = (df.groupby(["quarter", "section"])
-           .agg(n_all=("company_number", "size"),
-                n_ex_bulk=("bulk", lambda s: int((~s).sum())))
+           .agg(n_official=("official", "sum"),
+                n_all=("company_number", "size"))
            .reset_index())
     # complete panel (fill zero quarters)
     quarters = sorted(df["quarter"].unique())
     sections = sorted(df["section"].unique())
     full = pd.MultiIndex.from_product([quarters, sections],
                                       names=["quarter", "section"]).to_frame(index=False)
-    g = full.merge(g, how="left").fillna({"n_all": 0, "n_ex_bulk": 0})
-    g[["n_all", "n_ex_bulk"]] = g[["n_all", "n_ex_bulk"]].astype(int)
+    g = full.merge(g, how="left").fillna({"n_all": 0, "n_official": 0})
+    g[["n_all", "n_official"]] = g[["n_all", "n_official"]].astype(int)
     g["section_name"] = g["section"].map(SECTION_NAMES)
     g.to_csv(os.path.join(PROC, "insolvency_section_quarter.csv"), index=False)
     print(f"insolvency_section_quarter.csv: {len(g)} rows "
           f"({len(quarters)} quarters x {len(sections)} sections), "
-          f"{g['n_all'].sum():,} E&W insolvencies")
+          f"{g['n_official'].sum():,} official / {g['n_all'].sum():,} all "
+          f"E&W insolvencies")
 
     # ---- CBES Chart 4.4 sector mapping via 2-digit SIC -------------------
     div = pd.to_numeric(df["sic07_2_digit"], errors="coerce")
@@ -114,15 +127,22 @@ def clean_insolvency() -> None:
         return "Rest of economy"
 
     df["cbes_sector"] = div.map(cbes_sector)
+    df["cvl_official"] = (df["official"]
+                          & df["case_type"].eq("Creditors Voluntary Liquidation"))
+    df["comp_official"] = (df["official"]
+                           & df["case_type"].eq("Compulsory Liquidation"))
     c = (df.groupby(["quarter", "cbes_sector"])
-           .agg(n_all=("company_number", "size"),
-                n_ex_bulk=("bulk", lambda s: int((~s).sum())))
+           .agg(n_official=("official", "sum"),
+                n_all=("company_number", "size"),
+                n_cvl=("cvl_official", "sum"),
+                n_compulsory=("comp_official", "sum"))
            .reset_index())
     sectors = sorted(df["cbes_sector"].unique())
     full = pd.MultiIndex.from_product([sorted(df["quarter"].unique()), sectors],
                                       names=["quarter", "cbes_sector"]).to_frame(index=False)
-    c = full.merge(c, how="left").fillna({"n_all": 0, "n_ex_bulk": 0})
-    c[["n_all", "n_ex_bulk"]] = c[["n_all", "n_ex_bulk"]].astype(int)
+    intcols = ["n_official", "n_all", "n_cvl", "n_compulsory"]
+    c = full.merge(c, how="left").fillna({k: 0 for k in intcols})
+    c[intcols] = c[intcols].astype(int)
     c.to_csv(os.path.join(PROC, "insolvency_cbes_sector_quarter.csv"), index=False)
     print(f"insolvency_cbes_sector_quarter.csv: {len(c)} rows, "
           f"sectors: {sectors}")
@@ -167,15 +187,21 @@ def digitise_cbes_chart44() -> None:
         else:
             groups.append([y])
     centers = np.array([np.mean(g) for g in groups])
-    # keep lines consistent with 5pp spacing from the solid baseline
+    # keep lines consistent with 5pp spacing from the solid baseline.
+    # Rev 2 (post-audit): the axis tops out at 50 pp, so candidates whose
+    # implied value exceeds 50 are scan-edge artefacts and must be dropped
+    # (a spurious top-edge line previously entered the fit as "55 pp" and
+    # tilted the scale by -2.1%); snap tolerance tightened 1.2 -> 0.8 px/pp.
     base = centers.max()                       # solid 0-pp axis (strongest, lowest)
     keep, vals = [], []
     for cy in centers:
         v = (base - cy) / 12.9  # approx px per pp, refined below
-        if abs(v - round(v / 5) * 5) < 1.2 and (base - cy) < 700:
+        snapped = round(v / 5) * 5
+        if abs(v - snapped) < 0.8 and 0 <= snapped <= 50:
             keep.append(cy)
-            vals.append(round(v / 5) * 5)
+            vals.append(snapped)
     keep, vals = np.array(keep), np.array(vals, dtype=float)
+    assert len(keep) >= 3, f"too few gridlines for calibration: {vals}"
     A = np.vstack([vals, np.ones_like(vals)]).T
     slope, intercept = np.linalg.lstsq(A, keep, rcond=None)[0]
     px_per_pp = -slope

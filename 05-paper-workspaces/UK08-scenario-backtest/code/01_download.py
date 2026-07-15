@@ -53,7 +53,9 @@ FILES = [
      "https://www.bankofengland.co.uk/stress-testing/2022/results-of-the-2021-climate-biennial-exploratory-scenario",
      "BoE CBES results publication (24 May 2022). Sectoral loss/impairment projections are published only as charts in this PDF; no data annex exists. "
      "Key extraction: Chart 4.4, page 43 (percentage-point changes in cumulative 30-year bank impairment rates for 7 climate-vulnerable sectors, "
-     "Early/Late/No Additional Action), digitised by colour-segmentation of the rendered page in code/02_clean.py (gridline-calibrated, ~±0.5pp). "
+     "Early/Late/No Additional Action), digitised by colour-segmentation of the rendered page in code/02_clean.py (gridline-calibrated; Rev 2 "
+     "calibration fix removes a spurious top-edge line; agrees with an independent audit re-digitisation to <=0.2pp, stated precision ±0.5pp). "
+     "NOTE LICENCE: this PDF is (c) Bank of England, NOT OGL — do not commit/redistribute the file; manifest entry only. "
      "Scenario basis: p. 21 states CBES scenarios take the NGFS Net Zero 2050, Delayed Transition (= Late Action) and Current Policies scenarios as their starting point. "
      "Supporting aggregates: pp. 13, 41-42."),
     ("ons_energy_intensity_by_industry.xlsx",

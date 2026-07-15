@@ -1,5 +1,7 @@
 """
 UK-8 — step 4: figures (300 dpi PNG, colour-blind-safe Okabe-Ito palette).
+Rev 2 (post-audit): all figures use the Insolvency Service's official
+count definition (non-bulk, excl. Administration-to-CVL and Moratorium).
 
 Figure_1: sectoral insolvency timeline (CBES climate-vulnerable sectors vs
           rest of economy) + non-domestic energy prices; crisis window shaded.
@@ -48,8 +50,9 @@ def figure_1():
     cb = pd.read_csv(os.path.join(PROC, "insolvency_cbes_sector_quarter.csv"))
     cb = cb[cb["quarter"] <= "2025Q4"]
     vuln = (cb[~cb["cbes_sector"].isin(["Rest of economy", "Unknown"])]
-            .groupby("quarter")["n_all"].sum())
-    rest = cb[cb["cbes_sector"] == "Rest of economy"].groupby("quarter")["n_all"].sum()
+            .groupby("quarter")["n_official"].sum())
+    rest = (cb[cb["cbes_sector"] == "Rest of economy"]
+            .groupby("quarter")["n_official"].sum())
     qlab = vuln.index.tolist()
 
     def index100(s):
@@ -69,7 +72,8 @@ def figure_1():
     ax1.plot(x, index100(rest), color=BLUE, lw=1.8, label="Rest of economy")
     ax1.axhline(100, color=GREY, lw=0.8, ls=":")
     shade(ax1, qlab)
-    ax1.set_ylabel("Company insolvencies\n(index, 2019 quarterly avg = 100)")
+    ax1.set_ylabel("Company insolvencies, official definition\n"
+                   "(index, 2019 quarterly avg = 100)")
     ax1.legend(frameon=False, loc="upper left", fontsize=8)
     ylo, yhi = ax1.get_ylim()
     ax1.annotate("energy-crisis window\n2021Q3–2024Q4",
@@ -119,16 +123,16 @@ def figure_2():
 
     fig, ax = plt.subplots(figsize=(6.4, 4.6))
     ax.axhline(rest, color=BLUE, lw=1.0, ls="--")
-    ax.annotate(f"rest of economy: +{rest:.0f}%", xy=(38, rest + 1.5),
+    ax.annotate(f"rest of economy: +{rest:.0f}%", xy=(20, rest - 4),
                 color=BLUE, fontsize=8)
     ax.scatter(m["late_action_pp"], m["pct_excess"], s=55, color=VERMIL,
                zorder=3, edgecolor="black", linewidth=0.4)
     offsets = {"Manuf. (coke & petrol)": (0, 8, "center"),
-               "Manuf. (food)": (0, 8, "center"),
+               "Manuf. (food)": (10, -2, "left"),
                "Crop & animal prod.": (0, 8, "center"),
                "Forestry & fishing": (8, 6, "left"),
-               "Gas, steam, electricity": (0, -13, "center"),
-               "Oil & gas extr., mining": (-8, 8, "right"),
+               "Gas, steam, electricity": (0, 8, "center"),
+               "Oil & gas extr., mining": (-8, 10, "right"),
                "Manuf. (other)": (-8, -4, "right")}
     for _, r in m.iterrows():
         lbl = SHORT[r["cbes_sector"]]
@@ -138,7 +142,7 @@ def figure_2():
                     ha=ha, fontsize=7.5)
     ax.set_xlabel("CBES Late Action scenario: projected change in cumulative\n"
                   "30-year bank impairment rate (percentage points, Chart 4.4)")
-    ax.set_ylabel("Realised excess company insolvencies,\n"
+    ax.set_ylabel("Realised excess company insolvencies (official definition),\n"
                   "2021Q3–2024Q4 vs 2019 baseline (%)")
     ax.annotate(f"Spearman ρ = {rho:.2f} (n = 7, p = {p:.2f})",
                 xy=(0.97, 0.96), xycoords="axes fraction", ha="right",
@@ -172,7 +176,7 @@ def figure_3():
     ax.set_xscale("log")
     ax.set_xlabel("Energy intensity, 2019\n"
                   "(TJ per £ million GVA, reallocated to final consumer; log scale)")
-    ax.set_ylabel("Realised excess company insolvencies,\n"
+    ax.set_ylabel("Realised excess company insolvencies (official definition),\n"
                   "2021Q3–2024Q4 vs 2019 baseline (%)")
     ax.annotate(f"Spearman ρ = {rho:.2f} (n = {len(ex)}, p = {p:.2f})",
                 xy=(0.97, 0.96), xycoords="axes fraction", ha="right",

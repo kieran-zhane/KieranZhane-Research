@@ -4,7 +4,7 @@
 
 **Pillar:** P3 (distributional/policy) · **Phase:** 2 · **Primary target:** Ecological Economics
 
-**Stage gate:** G2 in progress — pipeline complete, QA running
+**Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied), manuscript done, reference verification running
 
 ## Gap
 

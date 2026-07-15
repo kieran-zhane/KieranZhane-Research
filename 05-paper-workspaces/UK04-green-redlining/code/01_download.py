@@ -130,6 +130,28 @@ def main():
             f.write("\n## Failures\n\n")
             for name, url, err in failures:
                 f.write(f"- **{name}** ({url}): {err}\n")
+        f.write(
+            "\n## Attribution statements (required in any output using "
+            "these data)\n\n"
+            "- Contains HM Land Registry data © Crown copyright and database "
+            "right 2026. This data is licensed under the Open Government "
+            "Licence v3.0.\n"
+            "- Office for National Statistics licensed under the Open "
+            "Government Licence v3.0 (ONS Postcode Directory).\n"
+            "- Contains OS data © Crown copyright and database right 2026 "
+            "(ONS Postcode Directory).\n"
+            "- Contains Royal Mail data © Royal Mail copyright and database "
+            "right 2026 (ONS Postcode Directory).\n"
+            "- MHCLG EPC live tables (D1/EB1, revised vintage 19 May 2026), "
+            "English Indices of Deprivation 2019 and MoJ Mortgage & Landlord "
+            "Possession statistics: © Crown copyright, Open Government "
+            "Licence v3.0.\n"
+            "- UK Finance / Council of Mortgage Lenders postcode-sector "
+            "lending data: no explicit licence published; series "
+            "discontinued at Q4 2021 (final release 1 July 2022). Reuse "
+            "terms must be confirmed in writing with UK Finance before "
+            "publication; until then only derived aggregates are reported "
+            "(see BLOCKERS.md).\n")
     print(f"\nManifest written to {MANIFEST}")
     if failures:
         print(f"{len(failures)} download(s) FAILED — see MANIFEST.md / BLOCKERS.md",
