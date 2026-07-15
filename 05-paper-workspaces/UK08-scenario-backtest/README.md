@@ -4,7 +4,7 @@
 
 **Pillar:** P1 (climate/transition → credit) · **Phase:** 2 · **Primary target:** Journal of Financial Stability
 
-**Stage gate:** G1 in progress — pipeline agent running
+**Stage gate:** G2 in progress — pipeline complete, QA running
 
 ## Gap
 

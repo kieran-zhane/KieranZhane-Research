@@ -19,11 +19,11 @@
 | Paper | Pipeline | QA | References | Manuscript |
 |---|---|---|---|---|
 | UK-2 supplier failure | 🟡 running | — | — | — |
-| UK-4 green redlining | 🟡 running | — | — | — |
-| UK-7 renewables CfD | 🟡 running | — | — | — |
-| UK-8 scenario backtest | 🟡 running | — | — | — |
-| UK-11 retrofit resilience | 🟡 running | — | — | — |
-| UK-12 EPC performance gap | 🟡 running | — | — | — |
+| UK-4 green redlining | ✅ pipeline complete | 🟡 running | — | — |
+| UK-7 renewables CfD | ✅ pipeline complete | ✅ G2 confirmed (audit: CONFIRM WITH CORRECTIONS, applied) | — | 🟡 running |
+| UK-8 scenario backtest | ✅ pipeline complete | 🟡 running | — | — |
+| UK-11 retrofit resilience | ✅ pipeline complete | 🟡 running | — | — |
+| UK-12 EPC performance gap | ✅ pipeline complete | 🟡 running | — | — |
 | CH+Gazette shared infra (→ UK-6/9/10) | 🟡 running | — | — | — |
 | UK-1, UK-5 | ⏸ blocked: EPC bulk registration (user) | | | |
 | UK-3 | ⏸ blocked: UKDS registration (user) | | | |

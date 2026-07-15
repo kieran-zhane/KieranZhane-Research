@@ -1,0 +1,186 @@
+"""
+UK-11 — step 4: figures (300 dpi PNG, colour-blind-safe reference palette).
+
+Figure_1: ranked distribution of cumulative ECO delivery intensity across
+          England local authorities, coloured by IMD 2019 quintile.
+Figure_2: binned scatter — ECO4-era delivery intensity vs change in fuel
+          poverty rate 2021->2024; raw and residualised on baseline controls.
+Figure_3: event-style plot — fuel poverty rate relative to 2021 for top vs
+          bottom quartile of ECO4-era delivery intensity.
+"""
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROC = os.path.join(HERE, "..", "data", "processed")
+FIG = os.path.join(HERE, "..", "figures")
+os.makedirs(FIG, exist_ok=True)
+
+# reference palette (light mode) — pre-validated set, see dataviz skill
+SURFACE = "#fcfcfb"
+INK = "#0b0b0b"
+INK2 = "#52514e"
+MUTED = "#898781"
+GRID = "#e1e0d9"
+AXIS = "#c3c2b7"
+SERIES1 = "#2a78d6"   # blue
+SERIES2 = "#1baf7a"   # aqua (sub-3:1 on light -> direct labels used)
+ORDINAL5 = ["#86b6ef", "#5598e7", "#2a78d6", "#1c5cab", "#0d366b"]
+
+plt.rcParams.update({
+    "figure.dpi": 300, "savefig.dpi": 300,
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+    "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 9,
+    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5,
+    "axes.edgecolor": AXIS, "axes.linewidth": 0.8,
+    "xtick.color": MUTED, "ytick.color": MUTED,
+    "axes.labelcolor": INK2, "text.color": INK,
+    "axes.facecolor": SURFACE, "figure.facecolor": SURFACE,
+})
+
+panel = pd.read_csv(os.path.join(PROC, "analysis_panel.csv"))
+
+
+def style_ax(ax):
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="y", color=GRID, linewidth=0.6)
+    ax.set_axisbelow(True)
+
+
+# ==========================================================================
+# Figure 1 — ranked distribution of cumulative ECO intensity, Dec 2025
+# ==========================================================================
+cs = panel[panel.year == 2025][
+    ["la_code", "la_name", "cum_eco_per1000", "imd_avg_score"]].dropna().copy()
+cs["imd_q"] = pd.qcut(cs.imd_avg_score, 5, labels=False)
+cs = cs.sort_values("cum_eco_per1000").reset_index(drop=True)
+
+fig, ax = plt.subplots(figsize=(6.5, 3.2))
+ax.bar(cs.index, cs.cum_eco_per1000, width=1.0,
+       color=[ORDINAL5[q] for q in cs.imd_q], linewidth=0)
+style_ax(ax)
+ax.set_xlim(-2, len(cs) + 1)
+ax.set_xlabel("England local authorities (n = 296), ranked by ECO delivery intensity")
+ax.set_ylabel("Cumulative ECO measures per 1,000 households\n(Jan 2013 – Dec 2025)")
+handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in ORDINAL5]
+ax.legend(handles, ["Q1 (least deprived)", "Q2", "Q3", "Q4", "Q5 (most deprived)"],
+          title="IMD 2019 quintile", frameon=False, fontsize=7,
+          title_fontsize=7.5, loc="upper left")
+# selective direct labels: median and maximum LA
+med_i = len(cs) // 2
+max_i = len(cs) - 1
+ax.annotate(f"median {cs.cum_eco_per1000[med_i]:.0f}",
+            (med_i, cs.cum_eco_per1000[med_i]), xytext=(0, 14),
+            textcoords="offset points", ha="center", fontsize=7, color=INK2,
+            arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.6))
+ax.annotate(f"{cs.la_name.iloc[max_i]} {cs.cum_eco_per1000.iloc[max_i]:.0f}",
+            (max_i, cs.cum_eco_per1000.iloc[max_i]), xytext=(-8, 2),
+            textcoords="offset points", ha="right", fontsize=7, color=INK2)
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, "Figure_1.png"))
+plt.close(fig)
+print("Figure_1.png written")
+
+# ==========================================================================
+# Figure 2 — binned scatter: ECO4-era intensity vs change in fuel poverty
+# ==========================================================================
+w = panel.pivot_table(index="la_code", columns="year",
+                      values=["fp_rate", "eco_flow_per1000"])
+ld = pd.DataFrame({
+    "d_fp": w[("fp_rate", 2024)] - w[("fp_rate", 2021)],
+    "eco4": (w[("eco_flow_per1000", 2022)] + w[("eco_flow_per1000", 2023)]
+             + w[("eco_flow_per1000", 2024)]),
+    "fp21": w[("fp_rate", 2021)],
+}).dropna()
+imd = panel[panel.year == 2021].set_index("la_code")["imd_avg_score"]
+ld["imd"] = imd.reindex(ld.index)
+ld = ld.dropna()
+
+
+def binscatter(ax, x, y, slope_label):
+    d = pd.DataFrame({"x": x, "y": y}).sort_values("x").reset_index(drop=True)
+    d["bin"] = pd.qcut(d.x, 20, labels=False, duplicates="drop")
+    b = d.groupby("bin")[["x", "y"]].mean()
+    X = sm.add_constant(d.x)
+    m = sm.OLS(d.y, X).fit(cov_type="HC1")
+    ax.scatter(b.x, b.y, s=22, color=SERIES1, zorder=3,
+               edgecolor=SURFACE, linewidth=0.8)
+    xs = np.linspace(d.x.min(), d.x.max(), 50)
+    ax.plot(xs, m.params.iloc[0] + m.params.iloc[1] * xs, color=INK2,
+            linewidth=1.4)
+    ax.annotate(f"slope = {m.params.iloc[1]:+.3f} pp per measure/1,000 hh\n"
+                f"(robust se {m.bse.iloc[1]:.3f})",
+                xy=(0.97, 0.95), xycoords="axes fraction", ha="right",
+                va="top", fontsize=7, color=INK2)
+    style_ax(ax)
+    return m
+
+
+fig, axes = plt.subplots(1, 2, figsize=(6.5, 2.9), sharey=False)
+m_raw = binscatter(axes[0], ld.eco4, ld.d_fp, "raw")
+axes[0].set_title("(a) Raw", loc="left", color=INK)
+axes[0].set_xlabel("ECO measures per 1,000 households, 2022–2024")
+axes[0].set_ylabel("Δ fuel poverty rate 2021 to 2024\n(percentage points, LILEE)")
+
+ctrl = sm.add_constant(ld[["fp21", "imd"]])
+rx = sm.OLS(ld.eco4, ctrl).fit().resid
+ry = sm.OLS(ld.d_fp, ctrl).fit().resid
+m_res = binscatter(axes[1], rx, ry, "residualised")
+axes[1].set_title("(b) Residualised on baseline controls",
+                  loc="left", color=INK)
+axes[1].set_xlabel("ECO intensity 2022–2024 (residual)")
+axes[1].set_ylabel("Δ fuel poverty rate (residual, pp)")
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, "Figure_2.png"))
+plt.close(fig)
+print(f"Figure_2.png written (raw slope {m_raw.params.iloc[1]:+.4f}, "
+      f"residualised slope {m_res.params.iloc[1]:+.4f})")
+
+# ==========================================================================
+# Figure 3 — event-style: fuel poverty around the ECO4 rollout, by delivery
+# ==========================================================================
+q_hi = ld.eco4.quantile(0.75)
+q_lo = ld.eco4.quantile(0.25)
+hi_las = ld[ld.eco4 >= q_hi].index
+lo_las = ld[ld.eco4 <= q_lo].index
+
+lil = panel[(panel.year >= 2019) & (panel.year <= 2024)]
+paths = {}
+for name, las in [("Top quartile", hi_las), ("Bottom quartile", lo_las)]:
+    sub = lil[lil.la_code.isin(las)]
+    m = sub.groupby("year")["fp_rate"].mean()
+    paths[name] = m - m[2021]  # normalise to 2021 (last pre-ECO4 year)
+
+fig, ax = plt.subplots(figsize=(4.8, 3.1))
+years = sorted(paths["Top quartile"].index)
+ax.axvline(2021.5, color=MUTED, linewidth=0.9, linestyle=(0, (4, 3)))
+ax.annotate("ECO4 starts\n(Apr 2022)", xy=(2021.55, 0.32), fontsize=7,
+            color=MUTED, ha="left")
+ax.axhline(0, color=AXIS, linewidth=0.8)
+for (name, series), col in [(("Top quartile", paths["Top quartile"]), SERIES1),
+                            (("Bottom quartile", paths["Bottom quartile"]),
+                             SERIES2)]:
+    ax.plot(series.index, series.values, color=col, linewidth=2,
+            marker="o", markersize=4.5, markeredgecolor=SURFACE,
+            markeredgewidth=0.8, label=f"{name} of ECO4-era delivery")
+    ax.annotate(name, (series.index[-1], series.values[-1]),
+                xytext=(6, 0), textcoords="offset points", fontsize=7.5,
+                color=col, va="center", fontweight="bold")
+style_ax(ax)
+ax.set_xlim(2018.8, 2025.6)
+ax.set_xlabel("Fuel poverty data year")
+ax.set_ylabel("Fuel poverty rate relative to 2021\n(percentage points, LILEE)")
+ax.legend(frameon=False, fontsize=7, loc="lower left")
+fig.tight_layout()
+fig.savefig(os.path.join(FIG, "Figure_3.png"))
+plt.close(fig)
+print("Figure_3.png written")
+print({k: {int(y): round(float(v), 3) for y, v in s.items()}
+       for k, s in paths.items()})

@@ -4,7 +4,7 @@
 
 **Pillar:** P3 (distributional/policy) · **Phase:** 1 · **Primary target:** Energy Economics
 
-**Stage gate:** G1 in progress — pipeline agent running
+**Stage gate:** G2 in progress — pipeline complete, QA running
 
 ## Gap
 
