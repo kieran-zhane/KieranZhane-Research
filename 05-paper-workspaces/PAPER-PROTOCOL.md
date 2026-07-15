@@ -41,12 +41,14 @@ UKxx-slug/
 | G1 data-real | All lead datasets downloaded/verified; manifest written; blockers documented |
 | G2 results-real | Core analysis executed; RESULTS.md populated; figures generated |
 | G3 draft | Full manuscript with computed results; dedicated reference-verification agent pass complete |
-| G4 submission-ready | Journal-formatted .docx + visual abstract + repo cleaned |
+| G4 formatted | Journal-formatted .docx + visual abstract + repo cleaned |
+| **G5 red-teamed** | **Three independent red-team agents review the complete paper explicitly from the viewpoint of the primary target journal's reviewers** (full referee reports: contribution, identification, robustness, framing, presentation, desk-rejection risks). All suggested changes are implemented; where reviewers contradict each other, the supervisor adjudicates and records the resolution. A `manuscript/response-to-reviewers.md` documents every point → change made. Reference re-verification re-runs if citations changed. Only after G5 is a paper submission-ready. |
 
 ## Agent assignment policy (standing instruction, 15 Jul 2026)
 
 - **Fable 5** agents: all deep research, empirical pipelines, and coding.
 - **Sonnet 5** agents: documentation, file organisation, GitHub uploading.
 - **Reference verification:** dedicated per-paper agents (accuracy-critical → Fable 5); prefer highest-impact peer-reviewed sources over websites.
+- **Red team (G5):** three Fable 5 agents per completed paper, each briefed as a distinct referee persona for the primary target journal (e.g., for Energy Economics: an energy economist on identification, an econometrician on methods/robustness, an editor-adjacent generalist on contribution/framing/desk-rejection risk). Reports are independent (agents do not see each other's reviews). All suggestions implemented per the standing instruction; contradictions adjudicated by the supervisor and documented.
 
 **Registration blockers requiring the user (documented, not worked around):** UKDS/Understanding Society access (UK-3); EPC bulk register GOV.UK One Login (UK-1, UK-5, UK-12 property-level tier); ENTSO-E/Elexon API keys where endpoints require them.

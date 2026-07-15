@@ -12,6 +12,7 @@
 | **Reference verifiers** (per manuscript) | Fable 5 | Verify every citation resolves (DOI-first), supports its exact claim, and upgrade citations to highest-impact peer-reviewed sources. Populate `references/verified.csv`. Mandatory before G3. |
 | **Documentation/repo agents** | Sonnet 5 | READMEs, status boards, file organisation, git commits/pushes (scoped `git add` only — never `add -A` while pipelines run). |
 | **Manuscript agents** (per paper at G2+) | Fable 5 | Draft full manuscript around computed results only; pending sections explicitly marked. Supervisor reviews before reference-verification pass. |
+| **Red-team reviewers** (per completed paper, ×3) | Fable 5 | Independent referee reports written explicitly from the primary target journal's reviewer viewpoint (three distinct personas; no cross-visibility). All suggestions implemented; supervisor adjudicates contradictions; response-to-reviewers memo records every point. |
 
 ## Dispatch state
 
@@ -32,4 +33,4 @@
 
 ## Flow per paper
 
-Pipeline (Fable) → **Supervisor review** → QA audit (Fable) → G2 confirmed → Manuscript draft (Fable) → **Supervisor review** → Reference verification (Fable) → G3 → journal-format .docx + visual abstract → **Supervisor final check** → G4 → Sonnet agent commits/pushes.
+Pipeline (Fable) → **Supervisor review** → QA audit (Fable) → G2 confirmed → Manuscript draft (Fable) → **Supervisor review** → Reference verification (Fable) → G3 → journal-format .docx + visual abstract → G4 → **Red team ×3 (Fable, independent target-journal referee personas)** → all changes implemented, contradictions adjudicated, response memo written → reference re-verification if citations changed → **Supervisor final check** → G5 submission-ready → Sonnet agent commits/pushes.
