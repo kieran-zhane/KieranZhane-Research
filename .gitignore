@@ -1,0 +1,8 @@
+.DS_Store
+*.pyc
+__pycache__/
+.ipynb_checkpoints/
+data/raw/
+*.parquet
+*.csv.gz
+.env
