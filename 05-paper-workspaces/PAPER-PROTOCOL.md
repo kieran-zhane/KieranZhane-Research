@@ -1,0 +1,46 @@
+# Paper Production Protocol — applies to all 12 papers
+
+**Status:** governing document for `05-paper-workspaces/` · July 2026
+
+## Research integrity (non-negotiable)
+
+1. **Every reported number is computed.** No statistic, coefficient, count, or figure may appear in any manuscript unless it was produced by code in `code/` running on data in `data/` whose provenance is documented. Sections awaiting execution carry the explicit marker **[PENDING — pipeline not yet run]**.
+2. **No simulated stand-ins for real data.** Synthetic data may be used only for method illustration, and must be labelled as synthetic in the figure caption and text.
+3. **References are real and checked.** Every citation must be verified against the actual source (DOI resolving, or stable URL for datasets/regulatory documents) and must support the specific claim it is attached to. A `references/verified.csv` per paper logs: citation → DOI/URL → claim supported → date checked.
+4. **Data licences respected.** Raw bulk data is never committed to git (see `.gitignore`); `data/raw/` holds download scripts and manifests (URL, date, checksum), not the payload, unless the file is small and its licence permits redistribution.
+
+## Per-paper folder structure
+
+```
+UKxx-slug/
+├── manuscript/     # MANUSCRIPT.md (working draft) → .docx (journal-formatted, produced at submission-readiness)
+│                   # visual-abstract.(py|png)
+├── code/           # numbered pipeline: 01_download.py, 02_clean.py, 03_analysis.py, 04_figures.py
+│                   # every figure in the paper is reproducible by: python code/04_figures.py
+├── data/
+│   ├── raw/        # download manifests + small licence-permitting files only
+│   └── processed/  # intermediate parquet/csv (gitignored if large)
+├── figures/        # Figure_1.png … numbered, captioned in manuscript; 300 dpi; SI units
+├── references/     # verified.csv (the citation audit log)
+└── RESULTS.md      # every computed result with the command that produced it
+```
+
+## Manuscript standard
+
+- **Structure:** Title (catchy but truthful) · Abstract (≤250 words) · Visual abstract · 1 Introduction (gap, contribution, preview) · 2 Literature · 3 Data (provenance table) · 4 Methods (full specification) · 5 Results · 6 Robustness · 7 Discussion & policy implications · 8 Conclusion · References · Appendix (supplementary tables/figures).
+- **Referencing:** superscript numeric markers [1] in order of appearance; full list before appendix; every entry with DOI where one exists (user-specified style; re-check target journal's house style at submission and convert then).
+- **Figures:** numbered (`Figure 1: …`) with self-contained captions; axis labels with SI units where applicable; colour-blind-safe palette; readable at single-column width.
+- **Tables:** numbered (`Table 1: …`); main body holds only tables essential to the argument; the rest go to the appendix.
+- **Python** for all analysis (pinned `requirements.txt` at workspace root); Word (.docx) as the manuscript exchange format, generated from the working draft when the paper reaches submission-readiness.
+
+## Stage gates per paper
+
+| Gate | Meaning |
+|---|---|
+| G0 scaffold | Folder + protocol in place |
+| G1 data-real | All lead datasets downloaded/verified; manifest written; blockers documented |
+| G2 results-real | Core analysis executed; RESULTS.md populated; figures generated |
+| G3 draft | Full manuscript with computed results; references verified |
+| G4 submission-ready | Journal-formatted .docx + visual abstract + repo cleaned |
+
+**Registration blockers requiring the user (documented, not worked around):** UKDS/Understanding Society access (UK-3); EPC bulk register GOV.UK One Login (UK-1, UK-5, UK-12 property-level tier); ENTSO-E/Elexon API keys where endpoints require them.
