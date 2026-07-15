@@ -1,0 +1,12 @@
+# Common analysis stack shared across the 12 paper workspaces (see PAPER-PROTOCOL.md).
+# This is a baseline reference only — each paper's own venv (05-paper-workspaces/UKxx-slug/.venv)
+# pins its own exact, reproducible versions in its own requirements.txt; install per-paper deps
+# there, not from this file, when running any single paper's pipeline.
+
+pandas
+matplotlib
+requests
+pyarrow
+openpyxl
+statsmodels
+lifelines
