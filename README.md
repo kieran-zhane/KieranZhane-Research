@@ -20,12 +20,12 @@ Identify and execute the highest-impact, most tractable research at the intersec
 | [`01-literature-landscape/`](01-literature-landscape/) | Field reviews and gap analyses (climate-finance × credit risk; ML methods for credit risk) |
 | [`02-datasets/`](02-datasets/) | Verified inventory of public datasets and high-value dataset linkages |
 | [`03-journals/`](03-journals/) | Target journal analysis: rankings, scope fit, submission strategy |
-| [`04-research-proposals/`](04-research-proposals/) | **Main deliverable:** ranked research proposals — gap, research questions, titles, approach, target journals |
+| [`04-research-proposals/`](04-research-proposals/) | **Main deliverable:** ranked research proposals — gap, research questions, titles, approach, target journals — plus the [UK-first re-prioritisation](04-research-proposals/UK-FIRST-PORTFOLIO.md) governing execution order |
 | [`05-paper-workspaces/`](05-paper-workspaces/) | One workspace per paper as it moves into execution (data, code, drafts) |
 
 ## Where to start
 
-Read [`04-research-proposals/RESEARCH-PROPOSALS.md`](04-research-proposals/RESEARCH-PROPOSALS.md) — the ranked list of proposed papers — then the supporting analyses in folders `01`–`03`.
+Read [`04-research-proposals/RESEARCH-PROPOSALS.md`](04-research-proposals/RESEARCH-PROPOSALS.md) — the ranked list of proposed papers — then [`04-research-proposals/UK-FIRST-PORTFOLIO.md`](04-research-proposals/UK-FIRST-PORTFOLIO.md) for the execution order, then the supporting analyses in folders `01`–`03`.
 
 ## Constraints & principles
 

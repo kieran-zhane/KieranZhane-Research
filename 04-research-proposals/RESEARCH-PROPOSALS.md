@@ -4,6 +4,8 @@
 **Constraint set:** publicly available data only · Q1-journal rigour · PhD-by-publication coherence
 **Built from:** [climate-finance × credit-risk gap analysis](../01-literature-landscape/climate-finance-credit-risk.md) · [ML-methods gap analysis](../01-literature-landscape/ml-credit-risk-methods.md) · [verified public-dataset inventory](../02-datasets/public-datasets-inventory.md) · [journal landscape](../03-journals/target-journals.md)
 
+> **Sequencing note (15 Jul 2026):** the programme has been re-prioritised UK-first. Proposal specifications below are unchanged, but execution order, UK re-scopings (#4, #8), and one new proposal (Flood Re discontinuity) live in **[UK-FIRST-PORTFOLIO.md](UK-FIRST-PORTFOLIO.md)**, which supersedes the "Recommended starting sequence" at the end of this document.
+
 ---
 
 ## How this list was built
