@@ -16,6 +16,19 @@ Downloaded 2026-07-16. All sources open (OGL v3 / Elexon open data); no API keys
 > with new computations only — no new framing, no adopted numbers. Where a
 > referee supplied an expected value, it was recomputed independently and the
 > agreement (or disagreement) is recorded in §9.8.
+>
+> **Rev 3 presentation correction (2026-07-16).** Four partial-year 2026 cells in
+> §(i) and §(iii) still carried Rev 2 values, which the snapshot note above
+> predicted would move on re-download but which were not applied; and one figure
+> in §9.3 was rounded inconsistently with its table. All re-verified against the
+> Rev 3 CSVs and corrected: §(i) 2026 baseline IMRP 92.95 → **93.07**
+> (`capture_ratios.csv`); §(iii) 2026 portfolio market revenue 1,630 → **1,639**,
+> top-up 1,331 → **1,338**, total 2,961 → **2,977** (`payment_flows.csv`; top-up
+> share 44.9 % unchanged); §9.3 Seagreen 688.0 → **687.9** GWh (CSV 687.949; the
+> rest of that table is 1 dp). **No full-year figure moved** — every value the
+> audit and Referee 2 verified is unchanged, as the snapshot note states. The
+> §(ii) 2026 row (56 negative hours, 116.5 MID, −41.08 minimum) was checked and
+> is already correct.
 
 ## Data
 
@@ -55,7 +68,7 @@ time-averaged hourly IMRP. Full table: `data/processed/analysis/capture_ratios.c
 | 2023 | 0.95 | 0.96 | 0.96 | 94.13 |
 | 2024 | 0.92 | 0.88 | 0.89 | 72.52 |
 | 2025 | 0.91 | 0.89 | 0.85 | 80.66 |
-| 2026* | 0.90 | 0.89 | 0.91 | 92.95 |
+| 2026* | 0.90 | 0.89 | 0.91 | 93.07 |
 
 *2026 partial (to early Jul). Solar PV fleet <30 GWh/yr before 2025 (five AR1
 units), so early solar ratios are noisy; 2025–26 reflects the AR4+ build-out
@@ -109,7 +122,7 @@ generator pays back). Table: `payment_flows.csv`. Portfolio totals (£m nominal)
 | 2023 | 1,932 | 1,394 | 3,325 | 41.9 % |
 | 2024 | 2,261 | 2,360 | 4,621 | 51.1 % |
 | 2025 | 2,730 | 2,640 | 5,370 | 49.2 % |
-| 2026* | 1,630 | 1,331 | 2,961 | 44.9 % |
+| 2026* | 1,639 | 1,338 | 2,977 | 44.9 % |
 
 2022 is the only net-payback year (−£346 m; offshore −£173 m, onshore −£117 m,
 baseload −£52 m, solar −£3 m). 25,910 of 110,639 unit-days have negative
@@ -255,7 +268,7 @@ Computed from **real metered output**, not estimated:
 
 | Plant | Strike (2012) | Attribution | Attributed output | Realized capture | Indexed strike | Premium |
 |---|---|---|---|---|---|---|
-| Seagreen | £41.611 | 454/1,075 = 0.422 | 688.0 GWh | £86.72/MWh | £59.21/MWh | **£18.9 m** |
+| Seagreen | £41.611 | 454/1,075 = 0.422 | 687.9 GWh | £86.72/MWh | £59.21/MWh | **£18.9 m** |
 | Dogger Bank A | £39.650 | 1.000 | 1,041.6 GWh | £74.73/MWh | £56.89/MWh | **£18.6 m** |
 | Dogger Bank B | £41.611 | 1.000 | 100.0 GWh | £91.06/MWh | £61.35/MWh | **£3.0 m** |
 | Sofia | £39.650 | 1.000 | −0.1 GWh | — | — | **£0.0 m** |
