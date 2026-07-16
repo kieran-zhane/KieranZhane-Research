@@ -129,3 +129,64 @@ all of Tables 2/3/4 and A1–A5 and independent parquet recomputations matched e
 and §5 definitions match the code. The G1/G2 audit and reference-verification layers
 held under expert attack. Every red-team finding is framing, sampling or institutional
 interpretation — none is a computational error.
+
+---
+
+## A4 — UK-11 red team: what the paper is now entitled to claim
+
+**Date:** 16 July 2026 · **Affects:** UK-11 · **Raised by:** all three G5 referees
+
+**Unanimous consensus (binding).** Reached independently by three referees from three
+disciplinary angles:
+
+| Finding | Referees |
+|---|---|
+| **The corrected measurement mechanism invalidates the LA-level causal narrative.** The small-area model's predictors are static attributes retrofit cannot change, so an LA's own delivery has no direct pathway into that LA's published rate. §7.1 still tells a "dwellings cross Band C, households leave the count" story *at LA level*. The within-LA estimates may be regional improvement misallocated via static attributes. **Direct test: region × year FE.** | R1, R2, R3 |
+| The possessions null is underpowered and cannot carry "hardship unchanged" | R1, R3 (R2 concurring in minors) |
+| "Partly by definition" is asserted, never quantified | R1, R3 |
+
+**Referee-only findings, also binding (R2, uncontested by the others):** CS assumes
+unconditional parallel trends between groups the paper's own r = 0.70 targeting result
+shows are incomparable (never-treated IMD 15.9 vs treated 22.2); the pre-trend Wald
+draws **zero** placebos from cohort 2020, which supplies 43 of 87 treated LAs and all of
+e = +4; and the p75 binarisation is consequential — ATT is −0.62 / −0.76 / −1.26 at
+p70 / p75 / p80, i.e. the headline **doubles** across defensible thresholds.
+
+**The decision this forces.** R1's calibration puts pure reclassification at ~1–3 pp per
+100 measures/1,000 households, so the −1.76 pp headline sits *inside* the range that
+definitional removal alone would predict. Combined with an uninformative hardship null,
+the paper can no longer claim "the metric improves while hardship does not."
+
+**Supervisor resolution: weaken both claims, and the thesis gets stronger.** The
+defensible paper says:
+
+1. **The metric moves**, and the effect is threshold-sensitive (report the p70/p75/p80
+   range as a headline range, not a point estimate).
+2. **The movement cannot be distinguished from pure reclassification.** Compute the
+   definitional calibration; if −1.76 pp lies inside the reclassification band, say so
+   explicitly. This is the strongest available form of the paper's own Goodhart thesis:
+   not "partly definitional" but "indistinguishable from wholly definitional".
+3. **Hardship is not shown to be unchanged; it is unmeasured at this resolution.**
+   Replace "no response" with the MDE arithmetic: the design could not detect even
+   complete elimination of possession risk among treated households. An underpowered
+   null presented as evidence of absence is the error this programme exists to prevent.
+4. **The LA-level causal narrative in §7.1 goes** unless region × year FE survives it.
+
+The resulting claim — *Britain's principal retrofit subsidy moves the indicator it is
+scored against by an amount indistinguishable from definitional reclassification, and
+open data cannot tell you whether hardship changed* — is a sharper and more useful
+policy finding than the one the paper currently makes, and it is defensible.
+
+**Factual error to fix:** the title says "Britain"; the analysis is **England-only**
+(296 English local authorities). ECO is a GB scheme; the estimates are not.
+
+**Citation that looks wrong but is right:** R1 flagged reference [50] "21st Edition"
+against DOI suffix `-22`. The UK-11 fix agent verified against DataCite that suffix and
+edition are offset by one (`-22` = 21st Edition, 2026); `-23` does not exist. The
+citation stands, but must carry a short note — a correct citation a referee reads as
+wrong still costs credibility.
+
+**Reassurance on record.** R2 re-ran `03_analysis.py` in an isolated copy and regenerated
+`analysis_summary.json` **byte-identical** to the deposited one; every figure in Tables
+2–6 and A1–A3 verified. As with UK-7, no computational error was found — the failures are
+inferential and interpretive.
