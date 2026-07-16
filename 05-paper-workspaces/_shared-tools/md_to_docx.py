@@ -30,6 +30,7 @@ Requires: pandoc (>=3), python-docx.
 from __future__ import annotations
 
 import argparse
+import copy
 import re
 import shutil
 import subprocess
@@ -39,12 +40,26 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Cm
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
-# --- The formatting standard (PAPER-PROTOCOL.md G4) ---------------------------
+# --- The house style (PAPER-PROTOCOL.md G4) -----------------------------------
+FONT_NAME = "Times New Roman"
+FONT_COLOUR = RGBColor(0x00, 0x00, 0x00)  # black
+TITLE_PT = 16
+BODY_PT = 12
+
 TITLE_INDENT_CM = 2.0
 ABSTRACT_INDENT_CM = 1.0
 INDENT_TOLERANCE_CM = 0.02  # rounding slack when reading values back
+
+# Author block, inserted immediately below the title (centred, 12 pt).
+AUTHOR_BLOCK = ["Kieran Zhane", "Independent Author", "kieranzhane@gmail.com"]
+
+# Drafting metadata that must not appear in the submission deliverable.
+DRAFT_META_PREFIXES = (
+    "target journal", "manuscript type", "manuscript stage", "status:", "status ",
+)
 
 # $x$ / $$x$$  (ignoring escaped \$), or \(x\) / \[x\] single-backslash TeX
 MATH_PATTERN = re.compile(r"(?<!\\)\$\$?[^$\n]|\\\(|\\\[")
@@ -144,6 +159,98 @@ def apply_indent(par, cm: float, centre: bool = False) -> None:
         pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
+def style_run(run, size_pt: int, bold: "bool | None" = None) -> None:
+    """Force Times New Roman / black / size on a run (all script ranges)."""
+    run.font.name = FONT_NAME
+    run.font.size = Pt(size_pt)
+    run.font.color.rgb = FONT_COLOUR
+    rpr = run._element.get_or_add_rPr()
+    rfonts = rpr.find(qn("w:rFonts"))
+    if rfonts is None:
+        rfonts = rpr.makeelement(qn("w:rFonts"), {})
+        rpr.insert(0, rfonts)
+    for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+        rfonts.set(qn(attr), FONT_NAME)
+    if bold is not None:
+        run.font.bold = bold
+
+
+def style_paragraph(par, size_pt: int, bold: "bool | None" = None) -> None:
+    for run in par.runs:
+        style_run(run, size_pt, bold)
+
+
+def set_document_defaults(doc) -> None:
+    """Times New Roman / 12 pt / black as the document-wide default."""
+    for style_name in ("Normal", "Body Text"):
+        try:
+            st = doc.styles[style_name]
+        except KeyError:
+            continue
+        st.font.name = FONT_NAME
+        st.font.size = Pt(BODY_PT)
+        st.font.color.rgb = FONT_COLOUR
+        rpr = st.element.get_or_add_rPr()
+        rfonts = rpr.find(qn("w:rFonts"))
+        if rfonts is None:
+            rfonts = rpr.makeelement(qn("w:rFonts"), {})
+            rpr.insert(0, rfonts)
+        for attr in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
+            rfonts.set(qn(attr), FONT_NAME)
+
+
+def delete_paragraph(par) -> None:
+    par._element.getparent().remove(par._element)
+
+
+def drop_draft_metadata(doc, stop_at) -> int:
+    """Remove drafting-only front matter (Target journal / Status / ...)."""
+    removed = 0
+    for par in list(doc.paragraphs):
+        if par is stop_at:
+            break
+        low = par.text.strip().lower()
+        if low and any(low.startswith(p) for p in DRAFT_META_PREFIXES):
+            delete_paragraph(par)
+            removed += 1
+    return removed
+
+
+def insert_author_block(doc, title_par) -> list:
+    """
+    Insert the centred 12 pt author block directly beneath the title.
+
+    Note: doc.paragraphs builds new wrapper objects on every access, so identity
+    must be tracked through the underlying lxml elements (par._p), never through
+    the Python objects.
+    """
+    from docx.text.paragraph import Paragraph
+
+    created = []
+    anchor = title_par._p  # insert each new <w:p> after the title element
+    for line in AUTHOR_BLOCK:
+        new_p = copy.deepcopy(title_par._p)
+        # strip the title's runs/properties, keep a clean paragraph shell
+        for child in list(new_p):
+            new_p.remove(child)
+        anchor.addnext(new_p)
+        anchor = new_p
+        par = Paragraph(new_p, title_par._parent)
+        par.style = doc.styles["Normal"]
+        par.add_run(line)
+        par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        par.paragraph_format.left_indent = Cm(0)
+        par.paragraph_format.right_indent = Cm(0)
+        style_paragraph(par, BODY_PT, bold=False)
+        created.append(par)
+    return created
+
+
+def author_block_present(doc) -> bool:
+    texts = [p.text.strip() for p in doc.paragraphs[:8]]
+    return AUTHOR_BLOCK[0] in texts and AUTHOR_BLOCK[2] in texts
+
+
 def close_to(value, target_cm: float) -> bool:
     if value is None:
         return False
@@ -193,18 +300,97 @@ def run_pandoc(md_path: Path, out_path: Path) -> None:
 
 def postprocess(out_path: Path) -> dict:
     doc = Document(str(out_path))
+    set_document_defaults(doc)
 
     title = find_title(doc)
     if title is None:
         sys.exit("Could not locate a title paragraph (expected a level-1 heading).")
-    apply_indent(title, TITLE_INDENT_CM, centre=True)
 
+    # --- drafting metadata is not part of a submission ---
+    removed = 0
+    for par in list(doc.paragraphs):
+        low = par.text.strip().lower()
+        if low and any(low.startswith(p) for p in DRAFT_META_PREFIXES):
+            delete_paragraph(par)
+            removed += 1
+
+    # --- title: centred, 2 cm each side, 16 pt ---
+    apply_indent(title, TITLE_INDENT_CM, centre=True)
+    style_paragraph(title, TITLE_PT)
+
+    # --- author block: centred, 12 pt, directly beneath the title ---
+    if author_block_present(doc):
+        authors = [p for p in doc.paragraphs[:8] if p.text.strip() in AUTHOR_BLOCK]
+        for p in authors:
+            p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            style_paragraph(p, BODY_PT, bold=False)
+    else:
+        authors = insert_author_block(doc, title)
+
+    # --- abstract: heading centred 12 pt bold; body justified, 1 cm each side ---
     abstract = find_abstract_block(doc)
-    for par in abstract:
+    for i, par in enumerate(abstract):
         apply_indent(par, ABSTRACT_INDENT_CM)
+        if i == 0 and is_heading(par):
+            par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            style_paragraph(par, BODY_PT, bold=True)
+        else:
+            par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            style_paragraph(par, BODY_PT)
+
+    # Identity must be tracked via the lxml elements: doc.paragraphs returns new
+    # wrapper objects on every access, so `is` / id() comparisons are unreliable.
+    skip = {id(p._p) for p in abstract} | {id(p._p) for p in authors} | {id(title._p)}
+
+    # --- every other paragraph ---
+    for par in doc.paragraphs:
+        if id(par._p) in skip:
+            continue
+        if is_heading(par) and par.text.strip():
+            # all other headings: 12 pt bold, left aligned
+            par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            par.paragraph_format.left_indent = Cm(0)
+            par.paragraph_format.right_indent = Cm(0)
+            style_paragraph(par, BODY_PT, bold=True)
+        else:
+            # body: 12 pt, justified (lists keep their own indents)
+            if par.text.strip():
+                par.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+            style_paragraph(par, BODY_PT)
+
+    # --- tables inherit the body font ---
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for par in cell.paragraphs:
+                    style_paragraph(par, BODY_PT)
 
     doc.save(str(out_path))
-    return {"title_text": title.text.strip(), "abstract_paragraphs": len(abstract)}
+    return {
+        "title_text": title.text.strip(),
+        "abstract_paragraphs": len(abstract),
+        "authors_inserted": len(authors),
+        "draft_meta_removed": removed,
+    }
+
+
+def residual_emphasis(doc, abstract_ids, title) -> int:
+    """
+    Count bold/italic runs in body text.
+
+    House style permits bold only in headings, and italics only where convention
+    dictates (et al., in silico, ...). This does not strip them — judgement is
+    required — it reports them so a cleanup gap is visible rather than silent.
+    """
+    n = 0
+    title_id = id(title._p) if title is not None else None
+    for par in doc.paragraphs:
+        if id(par._p) == title_id or is_heading(par):
+            continue
+        for run in par.runs:
+            if run.text.strip() and (run.bold or run.italic):
+                n += 1
+    return n
 
 
 def selfcheck(out_path: Path, expect_math: bool) -> bool:
@@ -230,8 +416,29 @@ def selfcheck(out_path: Path, expect_math: bool) -> bool:
         else:
             _fail(f"title indents wrong: L={pf.left_indent} R={pf.right_indent} (want {TITLE_INDENT_CM} cm)")
             passed = False
+        sizes = {r.font.size.pt for r in title.runs if r.font.size}
+        if sizes == {float(TITLE_PT)}:
+            _ok(f"title is {TITLE_PT} pt")
+        else:
+            _fail(f"title size {sizes or 'unset'} (want {TITLE_PT} pt)")
+            passed = False
 
-    # 2. Abstract
+    # 2. Author block
+    authors = [p for p in doc.paragraphs[:8] if p.text.strip() in AUTHOR_BLOCK]
+    if len(authors) != len(AUTHOR_BLOCK):
+        _fail(f"author block incomplete: found {len(authors)}/{len(AUTHOR_BLOCK)} lines")
+        passed = False
+    else:
+        bad = [p for p in authors
+               if p.paragraph_format.alignment != WD_ALIGN_PARAGRAPH.CENTER
+               or {r.font.size.pt for r in p.runs if r.font.size} != {float(BODY_PT)}]
+        if bad:
+            _fail(f"{len(bad)} author line(s) not centred/{BODY_PT} pt")
+            passed = False
+        else:
+            _ok(f"author block: {' | '.join(p.text.strip() for p in authors)} (centred, {BODY_PT} pt)")
+
+    # 3. Abstract
     abstract = find_abstract_block(doc)
     if not abstract:
         _fail("no Abstract block found")
@@ -246,6 +453,70 @@ def selfcheck(out_path: Path, expect_math: bool) -> bool:
         else:
             tw = abstract[0].paragraph_format.left_indent.twips
             _ok(f"abstract: {len(abstract)} paragraph(s) at {ABSTRACT_INDENT_CM:.2f} cm L/R ({tw} twips each)")
+        head = abstract[0]
+        if is_heading(head):
+            centred = head.paragraph_format.alignment == WD_ALIGN_PARAGRAPH.CENTER
+            bold = all(r.bold for r in head.runs if r.text.strip())
+            if centred and bold:
+                _ok(f"abstract heading centred, {BODY_PT} pt bold")
+            else:
+                _fail(f"abstract heading: centred={centred}, bold={bold}")
+                passed = False
+        body = [p for p in abstract[1:] if p.text.strip()]
+        if body and all(p.paragraph_format.alignment == WD_ALIGN_PARAGRAPH.JUSTIFY for p in body):
+            _ok("abstract body justified")
+        elif body:
+            _fail("abstract body not justified")
+            passed = False
+
+    # 4. Other headings: 12 pt bold, left
+    # (identity via lxml elements — doc.paragraphs re-wraps on every access)
+    exclude = {id(title._p)} if title is not None else set()
+    if abstract:
+        exclude.add(id(abstract[0]._p))
+    other_heads = [p for p in doc.paragraphs
+                   if is_heading(p) and p.text.strip() and id(p._p) not in exclude]
+    bad = [p for p in other_heads
+           if p.paragraph_format.alignment not in (WD_ALIGN_PARAGRAPH.LEFT, None)
+           or not all(r.bold for r in p.runs if r.text.strip())
+           or {r.font.size.pt for r in p.runs if r.font.size} != {float(BODY_PT)}]
+    if bad:
+        _fail(f"{len(bad)}/{len(other_heads)} headings not left-aligned {BODY_PT} pt bold "
+              f"(e.g. '{bad[0].text.strip()[:40]}')")
+        passed = False
+    else:
+        _ok(f"{len(other_heads)} heading(s) left-aligned, {BODY_PT} pt bold")
+
+    # 5. Font / colour across the document
+    wrong_font, wrong_colour = set(), set()
+    for par in doc.paragraphs:
+        for r in par.runs:
+            if not r.text.strip():
+                continue
+            if r.font.name and r.font.name != FONT_NAME:
+                wrong_font.add(r.font.name)
+            col = r.font.color
+            if col and col.rgb is not None and col.rgb != FONT_COLOUR:
+                wrong_colour.add(str(col.rgb))
+    if wrong_font:
+        _fail(f"non-{FONT_NAME} runs present: {sorted(wrong_font)}")
+        passed = False
+    else:
+        _ok(f"font: {FONT_NAME} throughout")
+    if wrong_colour:
+        _fail(f"non-black text present: {sorted(wrong_colour)}")
+        passed = False
+    else:
+        _ok("font colour: black throughout")
+
+    # 6. Residual emphasis (reported, not stripped — judgement required)
+    abstract_ids = {id(p) for p in abstract}
+    n_emph = residual_emphasis(doc, abstract_ids, title)
+    if n_emph:
+        print(f"  note: {n_emph} bold/italic run(s) remain in body text — permitted only "
+              f"where convention dictates (et al., in silico). Review if unexpected.")
+    else:
+        _ok("no bold/italic emphasis in body text")
 
     # 3. Native equations
     n_math = count_omml(out_path)

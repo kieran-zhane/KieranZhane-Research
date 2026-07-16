@@ -32,12 +32,32 @@ UKxx-slug/
 - **Figures:** numbered (`Figure 1: …`) with self-contained captions; axis labels with SI units where applicable; colour-blind-safe palette; readable at single-column width.
 - **Tables:** numbered (`Table 1: …`); main body holds only tables essential to the argument; the rest go to the appendix.
 - **Python** for all analysis (pinned `requirements.txt` at workspace root).
-- **The manuscript deliverable is a Microsoft Word document (`.docx`), not the `.md` working draft.** The `.md` is only the drafting/version-control source; every paper must produce `manuscript/<UKxx>.docx` at G4. Mandatory Word-formatting standard (applies to current AND all future manuscripts):
-  - **Equations** are authored in LaTeX math (`$…$` inline, `$$…$$` display) in the `.md` source and converted to **native Microsoft Word equations (OMML)** via pandoc — never images, never plain-text/Unicode fallbacks. Manuscript agents must write all mathematics as LaTeX from the outset so the converter produces editable, readable Word equations.
-  - **Title:** centred, and indented 2 cm on the left and 2 cm on the right.
-  - **Abstract:** indented 1 cm on the left and 1 cm on the right.
-  - Figures embedded (300 dpi PNGs), tables as native Word tables, superscript `[n]` references preserved.
-  - Produced by the shared converter `05-paper-workspaces/_shared-tools/md_to_docx.py` (pandoc → OMML, then python-docx post-processing for the title/abstract indents) so formatting is identical across all papers.
+- **The manuscript deliverable is a Microsoft Word document (`.docx`), not the `.md` working draft.** The `.md` is only the drafting/version-control source; every paper must produce `manuscript/<UKxx>.docx` at G4.
+
+### House style (mandatory — current AND all future manuscripts)
+
+Enforced automatically by `05-paper-workspaces/_shared-tools/md_to_docx.py`, which
+self-checks its own output and exits non-zero on any violation.
+
+| Element | Requirement |
+|---|---|
+| **Font** | Times New Roman, black, throughout |
+| **Title** | centred, 2 cm indent each side, **16 pt** |
+| **Author info** | centred, 12 pt — `Kieran Zhane` / `Independent Author` / `kieranzhane@gmail.com` |
+| **Abstract heading** | centred, 12 pt **bold** |
+| **Abstract body** | justified, 1 cm indent left and right, 12 pt |
+| **All other headings** | 12 pt **bold**, left aligned |
+| **Body text** | 12 pt, justified |
+| **Equations** | authored as LaTeX (`$…$`, `$$…$$`) in the `.md`; converted to **native Word equations (OMML)** by pandoc — never images, never plain-text/Unicode |
+| **Figures / tables** | figures embedded (300 dpi PNG); tables as native Word tables; superscript `[n]` references preserved |
+| Drafting metadata | `Target journal:` / `Manuscript type:` / `Status:` lines are stripped from the `.docx` (they remain in the `.md` for internal tracking) |
+
+### Language standard (mandatory)
+
+- **Scientific register only.** No rhetorical flourishes, editorialising, or literary phrasing.
+- **No em dashes (—).** Restructure the sentence, or use a comma, semicolon, colon, or parentheses as the grammar requires. Do not simply substitute one punctuation mark for another where the sentence needs rewriting.
+- **No bold or italics for emphasis or for structuring text.** Bold is reserved for headings (per the table above); italics only where convention dictates (`et al.`, `in silico`, species names, and similar).
+- Manuscript agents must write to this standard from the outset; `md_to_docx.py` reports residual bold/italic runs in body text so cleanup gaps are visible rather than silent.
 
 ## Stage gates per paper
 
