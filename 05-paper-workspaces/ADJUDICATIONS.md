@@ -470,6 +470,102 @@ itself an artefact. See below.
 
 ---
 
+## A10 — UK-2: the result holds, the defence does not, and the paper is undervaluing its own assets
+
+**Date:** 16 July 2026 · **Affects:** UK-2 · **Source:** all three G5 referees (Energy Economics)
+· **Verdict:** unanimous **Major revision**, no desk-reject
+
+**The good news, established by simulation not assertion.** R2 simulated 2,000 datasets from a
+gas-only DGP using the fitted M1 and the actual covariates/offsets: the observed M2
+configuration (gas HR < 1 and squeeze HR > 1, both significant) occurred **0 times**; a
+squeeze-only DGP reproduces it 54% of the time. The post-2022 quarters (high gas, positive
+margin, 2 failures in 13 quarters) genuinely discriminate. **The joint model is identified; it
+is not a definitional-identity artefact.** All three referees reproduced every number; nothing
+failed.
+
+**But three defences are wrong and must go.**
+
+1. **The collinearity diagnostics are the wrong ones.** The paper quotes VIF 1.18–1.32 and
+   corr 0.28 — *unweighted*. Weighted by the fitted Poisson μ, **corr(gas, squeeze) = 0.97**.
+   That is effective near-collinearity, and it explains the instability: joint magnitudes range
+   11.80 (signed) / 23.97 (clipped) / 6.48 (NB α=1) / 7.29 (NB α̂=0.49), while the simulation
+   median under the squeeze DGP is **3.1** — so the quoted **11.8 is a noise-inflated tail
+   draw**. The sentence "not a collinearity artifact" is an overclaim on a wrong statistic.
+2. **"Mediation" is the wrong frame** (R1 and R2 concur). Squeeze ≡ allowance − (2.7·elec +
+   11.5·gas): a mediator constructed from the exposure. The conditional gas HR is significantly
+   *below* one — over-absorption, not absorption.
+3. **The data reject the pure-margin restriction.** Reparameterising into cost and allowance
+   rejects β_cost = −β_allowance at **p = 0.002–0.003** (allowance HR 0.06–0.07 vs cost HR
+   3.19–3.67 per £500). "The squeeze" as a single sufficient construct is **not supported by
+   the paper's own data**.
+
+**Supervisor resolution: the rejection is a better finding than the construct it kills.**
+
+The asymmetry is the result. |log(allowance HR)| ≈ 2.8 against |log(cost HR)| ≈ 1.16: the
+**regulatory allowance is the dominant lever, not the market cost**. That is a sharper and more
+policy-relevant claim than "a margin matters", and it is what the data actually say. Rebuild
+§6–§7 around it.
+
+**Required (binding):**
+1. **M2a is the headline gradient** (HR 2.73–3.03). Add the robustness the paper omits and R2
+   supplied: it survives **excluding the crisis window entirely** at 1.66–1.68, p < 0.001. That
+   is the paper's strongest result and it is currently unreported.
+2. **M2 joint: direction only.** Reframe as a margin-sufficiency test. **Never quote 9.42–11.80
+   as a gradient.** Report the reparameterised cost/allowance model and the rejected restriction
+   as the finding.
+3. **Fix the covariate misdescription** (R1 and R2 independently). §5.1 says "the negative part;
+   0 pre-cap"; `03_analysis.py:94` uses the **signed** margin (−4.21 to +1.95; 22/40 quarters
+   negative), with clipping applied only in the Cox panel. Either relabel or re-estimate clipped
+   — R2 reports clipped gives 3.31–3.76, i.e. the result **survives and strengthens**. Report
+   both.
+4. **Inference.** HC0 on 40 serially dependent quarters is not credible (residual lag-1
+   autocorrelation 0.18–0.37; bootstrap CI coverage 91%). Use HAC / block bootstrap.
+5. **Re-scope the early-warning claim.** L1b **dies excluding the crisis window** (1.16,
+   p = 0.42): the signal is **within-episode**. The §7.3 supervisory-indicator proposal is
+   hindsight on n = 1 and duplicates stress-testing Ofgem has run since 2022 — demote from
+   proposal to corroboration.
+6. **Report the scan-corrected concentration p ≈ 2.6e-20** (R2). The post-hoc window objection
+   is answerable; the test is not vacuous. Answer it rather than conceding it.
+7. **Lead with SOQ.** The paper designates SOQ "safer" then leads with EOQ in Tables 2–3, and
+   Figure 3's 2021Q4 point is ~70% inflated by the EOQ denominator.
+8. **The 2022 counterexample the paper never discusses** (R1, from its own `census_quarterly.csv`):
+   2021Q4 squeeze −£975 → **14 failures**; 2022Q1 −£976 → **2**; 2022Q3 −£925 → **1**. A 13×
+   hazard gap at the same covariate value breaks the §5.1 homogeneous-hazard premise. Treat it as
+   depletion of susceptibles / composition — and note §3.4's claim that the 2022 resets "raised
+   the allowance substantially" is **false for Q3 2022**.
+9. **Institutional gaps fatal at this journal** (R1): the **Energy Price Guarantee** (Oct 2022 –
+   Jun 2023) is entirely absent — households never paid the £3,371/£4,059 cap levels the paper
+   quotes, and §7.2's "transfers from households to incumbents" was substantially taxpayer-funded.
+   Also missing: the April 2022 Market Stabilisation Charge; the first cap period was 3 months,
+   not six; the 2017 PPM safeguard cap is ignored though its data is in the repo.
+10. **The momentum horse race** (R1 and R3, independently). The squeeze is mechanically ≈ price
+    momentum, and fixed-tariff books face the same dynamics with no cap. Run it against a
+    trailing-average momentum covariate over the full 2016–2025 sample, or the cap attribution is
+    not earned.
+
+**Novelty — reposition, do not retreat (R3, verified independently).** The cap-squeeze mechanism
+**is** the established consensus: NAO HC 68, Oxera-for-Ofgem, BEIS HC 236, PAC HC 41, Citizens
+Advice *Market Meltdown*, and **Littlechild (2021, *Economic Affairs*) — peer-reviewed, and
+uncited** (the paper cites only his 2019 JRE history). But R3 found **no peer-reviewed
+quantification** of the allowance-shortfall→failure-hazard relationship. The honest claim is
+**"the first peer-reviewed estimate of a consensus mechanism"**, with a subsection cataloguing what
+each prior review concluded and stating the delta. Engage the rival explanation (lax licensing /
+thin capital) as a hypothesis — the paper's own 2018–19 baseline of 15 failures under benign
+prices supports the buffer channel.
+
+**The census is the asset and is undersold** (R3, and my own earlier read). 56 events,
+NAO-reconciled, correcting two errors in widely-cited secondary lists (Solarplicity's SoLR was EDF
+not SSE; Toto failed 23 Oct not 18 Dec). **Deposit it with a DOI** and foreground it.
+
+**Journal advice (R3):** Energy Policy is the better expected-value first target; Utilities Policy
+the natural home. **Drop International Journal of Forecasting** from the ladder — two lagged
+Poisson coefficients on one episode is not forecasting content.
+
+**Also:** remove the spark-spread covariate's justification that it exists because of "the
+project's original working title" — internal process language must never reach a referee.
+
+---
+
 ## A9 — UK-12: the headline is a fuel-mix artefact. The paper does not survive.
 
 **Date:** 16 July 2026 · **Affects:** UK-12 · **Raised by:** red-team R1 (energy economist),
