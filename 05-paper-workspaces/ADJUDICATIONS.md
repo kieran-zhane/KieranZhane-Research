@@ -437,3 +437,91 @@ certificates, `uprn`, `total_floor_area`, `tenure`) removes the product-of-means
 this paper was built on, but it does **not** close the NEED gap: property-level *metering* is
 not public, so the paper still cannot do at property level what NEED does. The honest position
 is unchanged — open, full-census, cross-area rank information.
+
+**Superseded by A9.** The cross-area rank result named above as the surviving contribution is
+itself an artefact. See below.
+
+---
+
+## A9 — UK-12: the headline is a fuel-mix artefact. The paper does not survive.
+
+**Date:** 16 July 2026 · **Affects:** UK-12 · **Raised by:** red-team R1 (energy economist),
+**REJECT** · **Verified by the supervisor against the paper's own `la_panel.csv`**
+
+**The finding.** UK-12's headline — modelled and metered consumption are essentially
+uncorrelated across areas (r = 0.019), so EPC labels carry no rank information where portfolios
+and mandates aggregate — is **an artefact of off-gas heating**. Off-gas homes (oil, LPG, solid
+fuel) have no meter for their heating fuel, so the metered numerator measures the wrong
+quantity exactly where model and meter must diverge for reasons unrelated to the label.
+
+Reproduced independently from `data/processed/la_panel.csv` (2024, n = 318). Every figure R1
+reported matches to three decimals:
+
+| Statistic | R1 | Supervisor |
+|---|---|---|
+| r(modelled, metered), all LAs | 0.019 | **0.019** |
+| corr(gas share, metered/hh) | 0.710 | **0.710** |
+| r, gas share ≥ 0.70 | 0.388 | **0.388** (n = 284) |
+| r, gas share ≥ 0.85 | 0.569 | **0.569** (n = 199) |
+| r, gas share ≥ 0.90 | 0.616 | **0.616** (n = 125) |
+
+Conditioning on gas share, R1 reports the label's coefficient on metered use at **+0.298
+(SE 0.045, p = 2.4e-11)**. **The label does track metered consumption.** The paper's central
+claim is not merely unsupported; it is inverted.
+
+**The paper ran the check that would have caught this.** The on-gas restriction exists in
+Table A4 — and the manuscript reports the *median gap ratio* from it, never the *correlation*,
+which is the one statistic that restriction was needed for. Nobody hid anything; the wrong
+statistic was carried forward from the right robustness check. Separately, the authors' own
+`share_EFG_recent` correlates with metered use at **r = −0.436** — an alternative label measure,
+already in their panel, that refutes their abstract.
+
+**Two further MAJORs, both fatal to what remained:**
+- **Figure 2 contains no label information.** The LSOA gap ratio divides LSOA metered use by
+  its *LA's* modelled figure — a within-LA constant — so the decile gradient is arithmetically
+  the metered gradient rescaled (0.602→0.830 = ×1.379; metered 11,540→17,081 = ×1.480). It
+  cannot distinguish prebound from "deprived neighbourhoods have smaller dwellings." §4.4
+  concedes this; the abstract, Highlight 3, §5.3 and §8 then call it "the prebound pattern at
+  national scale." The only specification that *can* see label variation (between-LA, +0.0260,
+  p = 0.0017) points the other way.
+- **The distress contrast dies under region FE.** Label on mortgage claims −0.053 (p = 7e-04)
+  → **−0.007 (p = 0.63)**; repossessions −0.323 → **−0.084 (p = 0.22)**; landlord claims
+  −1.171 → −0.319. The meter survives but attenuates by more than half (+0.133 → +0.060).
+  The paper's only novel limb is its least robust — and a region dummy is not an exotic test.
+
+**Unresolved and prior to everything:** the paper never settles **primary vs delivered energy**,
+despite citing Few et al. five times, whose title is "…metered *primary* energy use intensity."
+If `energy_consumption_current` is primary, the modelled side is inflated *and*
+fuel-mix-correlated — contaminating the correlation, not just the level.
+
+**Supervisor resolution: the manuscript is withdrawn, not revised.**
+
+Taken with §A8 (NEED already did the linkage; "never been combined" is false), nothing the
+paper leads with survives: the linkage is not first, the orthogonality is an artefact, the
+gradient is arithmetic, and the distress contrast is a region effect. There is no honest
+revision of this manuscript — each repair points away from the design rather than within it.
+R1's own read: the manuscript is **superseded** by the property-level paper.
+
+**What replaces it (a new paper, not Rev 4).** The property-level register (23.5M certificates
+with `uprn`, `total_floor_area`, `tenure`, `mains_gas_flag`) supports a genuine advance over
+Few et al. Two design decisions must be settled **before** any computation, not bolted on:
+1. **Primary vs delivered.** Settle from the SAP documentation first; it determines what is
+   computed.
+2. **Off-gas treatment.** Decide up front. Property-level data does not give an off-gas home a
+   gas meter — this defect is on the metered side and is **not fixable with the new register**.
+   The honest design either restricts to on-gas properties or models the fuel-mix explicitly.
+
+**Fixable with the new data** (per R1, marked at my request): the LSOA-level modelled
+denominator (highest value — kills the Figure 2 problem); the Jensen term (E[I·A] becomes one
+line — delete §4.1's defence and Table A2 rows b/b′); the Census-share tenure proxy;
+meters-per-household denominators. **Not fixable:** the off-gas defect, the primary/delivered
+question, the transaction-selection of the certificate flow, and the region confound (which was
+only ever a dummy the authors should have run).
+
+**Lesson for the programme, and it is the sharpest one yet.** UK-12's construction work
+(§4.1 scope wedge, §4.2, §4.3 denominators, Table A2 bounding) is competent, and the audit and
+I both scrutinised it hard. R1's verdict: *"The authors armoured the part that was not under
+threat."* The construction was defended at length; the **headline statistic was never
+stress-tested against the obvious confound**, and the check that would have caught it was run
+and its output misread. Rigour applied to the wrong target is not rigour. Every paper must
+identify which single statistic carries its abstract, and attack *that* first.
