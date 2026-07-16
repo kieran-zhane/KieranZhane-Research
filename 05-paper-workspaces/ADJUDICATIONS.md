@@ -518,10 +518,54 @@ meters-per-household denominators. **Not fixable:** the off-gas defect, the prim
 question, the transaction-selection of the certificate flow, and the region confound (which was
 only ever a dummy the authors should have run).
 
+**Independently confirmed by R2 (econometrician), who found a second artefact beneath it.**
+R2 reached the off-gas finding separately (r 0.019 → 0.388 → 0.569 on the same restrictions)
+and added a **Simpson's paradox**. Supervisor-verified from `la_panel.csv` (2024):
+
+| Subsample | r | n |
+|---|---|---|
+| **Pooled — the paper's headline** | **+0.019** | 318 |
+| England | +0.157 | 296 |
+| **Wales** | **−0.826** | **22** |
+
+Twenty-two Welsh local authorities, with a strong *negative* correlation, drag the pooled
+statistic to zero. Wales is heavily off-gas: this is the same defect surfacing twice.
+
+**R2's decisive argument against the range-restriction defence**, verified: restricting to
+gas ≥ 0.85 *lowers* both standard deviations (modelled 2982.3 → 2046.5; metered 1893.9 →
+1410.2) yet *raises* r from 0.019 to 0.569. Range restriction attenuates a correlation; here
+it rises. Off-gas metering attenuation is doing the work, not label uninformativeness.
+
+**Five numbers failed to reproduce (R2), including a sign error:**
+
+| Claim | Manuscript | Recomputed |
+|---|---|---|
+| Between-cell Jensen bias, national | +0.02% | **−0.058%** — *sign wrong, and backwards vs the paper's own argument* |
+| Between-cell bias, LA range | −0.45% to +0.65% | −0.829% to +1.027% |
+| Like-for-like SAP ratio 2024 | 0.519 | **0.501** (ECUK share divided by `Total-domestic`, which carries oil/solid/heat/bio with zero appliances+cooking, while the numerator is gas+elec only; correct share 23.25%, not 20.43%) |
+| sd(I) ≈ 80, sd(A) ≈ 45 (drives Table A2) | asserted | never computed; cell-mean sds are 32.3 / 11.0 |
+| §3.4 gas coverage | 96.3% | 97.2% (96.3% is pre-drop, includes Scotland) |
+
+**The Data-availability statement is false.** It asserts "every number … reproduced by running
+the four scripts"; no script computes the Jensen quantities or Table A2 rows (b)/(b′)/stacked.
+This must never recur: a reproducibility claim is itself a claim, and is checked.
+
+**The novel mortgage result is stated against its own Table 4.** In the per-mortgaged-household
+specification — the denominator that matches the claim — metered is +0.150 (p = 0.051) while
+the **label** is −0.268 (p = 3.9e-04): larger and significant. The paper says "the meter
+dominates outright." The rescue specification adds a mortgaged-share control to a rate that
+already carries that count in its denominator; metered triples (+0.150 → +0.453) and the
+control flips sign. R2 credits the authors for reporting p = 0.051 honestly in both table and
+text: *"the numbers are clean, the prose isn't calibrated to them."*
+
 **Lesson for the programme, and it is the sharpest one yet.** UK-12's construction work
 (§4.1 scope wedge, §4.2, §4.3 denominators, Table A2 bounding) is competent, and the audit and
 I both scrutinised it hard. R1's verdict: *"The authors armoured the part that was not under
 threat."* The construction was defended at length; the **headline statistic was never
 stress-tested against the obvious confound**, and the check that would have caught it was run
-and its output misread. Rigour applied to the wrong target is not rigour. Every paper must
-identify which single statistic carries its abstract, and attack *that* first.
+and its output misread. Rigour applied to the wrong target is not rigour. **Every paper must
+identify the single statistic that carries its abstract, and attack that first** — before any
+construction defence, robustness appendix, or bounding exercise. Add to the protocol: the G2
+audit must name the abstract-carrying statistic and test it against the two most obvious
+confounds in its own data, and any subgroup/restriction check must report the statistic the
+restriction exists to inform, not a neighbouring one.
