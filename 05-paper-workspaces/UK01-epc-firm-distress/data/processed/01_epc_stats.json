@@ -1,0 +1,135 @@
+{
+  "files": {
+    "certificates-2012.csv": 102256,
+    "certificates-2013.csv": 78761,
+    "certificates-2014.csv": 70159,
+    "certificates-2015.csv": 67430,
+    "certificates-2016.csv": 67527,
+    "certificates-2017.csv": 75494,
+    "certificates-2018.csv": 91182,
+    "certificates-2019.csv": 93019,
+    "certificates-2020.csv": 72975,
+    "certificates-2021.csv": 89007,
+    "certificates-2022.csv": 113459,
+    "certificates-2023.csv": 140147,
+    "certificates-2024.csv": 102627,
+    "certificates-2025.csv": 93111,
+    "certificates-2026.csv": 45233
+  },
+  "raw_rows": 1302387,
+  "coverage_raw_counts": {
+    "uprn": 1176148,
+    "postcode_usable": 1302375,
+    "postcode_present_raw": 1302387,
+    "asset_rating_band": 1302387,
+    "floor_area": 1302387,
+    "floor_area_positive": 1302387,
+    "asset_rating": 1302387,
+    "inspection_date": 1302386,
+    "primary_energy_value": 907890,
+    "building_emissions": 1302387,
+    "premises_key": 1302362,
+    "street_number_parsed": 731798,
+    "unit_number_parsed": 307530,
+    "floor_named_in_epc_address": 69103
+  },
+  "coverage_raw_pct": {
+    "uprn": 90.3071,
+    "postcode_usable": 99.9991,
+    "postcode_present_raw": 100.0,
+    "asset_rating_band": 100.0,
+    "floor_area": 100.0,
+    "floor_area_positive": 100.0,
+    "asset_rating": 100.0,
+    "inspection_date": 99.9999,
+    "primary_energy_value": 69.7097,
+    "building_emissions": 100.0,
+    "premises_key": 99.9981,
+    "street_number_parsed": 56.189,
+    "unit_number_parsed": 23.6128,
+    "floor_named_in_epc_address": 5.3059
+  },
+  "implausible_inspection_dates_flagged": 1,
+  "key_source_raw": {
+    "uprn": 1176148,
+    "address": 126214,
+    "none": 25
+  },
+  "uprn_source_raw": {
+    "Address Matched": 880805,
+    "Energy Assessor": 297647,
+    "<NA>": 123935
+  },
+  "D1_duplicate_certificate_numbers_dropped": 0,
+  "D1_rows_after": 1302387,
+  "D2_premises_x_inspectiondate_duplicates_dropped": 67017,
+  "D2_rows_after": 1235370,
+  "rows_without_premises_key_or_date_retained": 26,
+  "epc_certificates_rows": 1235370,
+  "epc_premises_rows": 985276,
+  "premises_key_source": {
+    "uprn": 867996,
+    "address": 117280
+  },
+  "certificates_per_premises": {
+    "mean": 1.2538,
+    "median": 1.0,
+    "max": 83,
+    "share_premises_with_1_cert_pct": 79.3822,
+    "share_premises_with_2plus_certs_pct": 20.6178
+  },
+  "premises_coverage_pct": {
+    "postcode_usable": 100.0,
+    "asset_rating_band": 100.0,
+    "floor_area_positive": 100.0
+  },
+  "band_distribution_premises": {
+    "C": 326773,
+    "D": 254640,
+    "B": 190063,
+    "E": 127893,
+    "A": 39643,
+    "G": 24433,
+    "F": 19194,
+    "A+": 2637
+  },
+  "band_distribution_certificates": {
+    "C": 392635,
+    "D": 326200,
+    "B": 215868,
+    "E": 166820,
+    "G": 46760,
+    "A": 45746,
+    "F": 38378,
+    "A+": 2963
+  },
+  "inspection_year_certificates": {
+    "2008": 100,
+    "2009": 1502,
+    "2010": 356,
+    "2011": 2525,
+    "2012": 96822,
+    "2013": 74754,
+    "2014": 67259,
+    "2015": 65260,
+    "2016": 65004,
+    "2017": 73149,
+    "2018": 87165,
+    "2019": 87736,
+    "2020": 69636,
+    "2021": 84784,
+    "2022": 109486,
+    "2023": 130562,
+    "2024": 94347,
+    "2025": 86085,
+    "2026": 38837
+  },
+  "transaction_type_certificates": {
+    "Mandatory issue (Property to let).": 570405,
+    "Mandatory issue (Marketed sale).": 462203,
+    "Voluntary (No legal requirement for an EPC).": 74779,
+    "Mandatory issue (Property on construction).": 60402,
+    "Mandatory issue (Non-marketed sale).": 59067,
+    "Voluntary re-issue (A valid EPC is already lodged).": 8514
+  }
+}

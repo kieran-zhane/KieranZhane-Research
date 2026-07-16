@@ -1,0 +1,30 @@
+# UK-1 — Efficient Premises, Resilient Firms?
+# Pinned environment for the EPC x Companies House x Gazette pipeline.
+# numpy/pandas/pyarrow/tqdm pins match
+# 05-paper-workspaces/_shared-infrastructure/requirements.txt so the shared
+# parquet artefacts read identically here. Remaining pins are the versions
+# resolved on this machine (Python 3.13.11, macOS/Apple Silicon) on 2026-07-16.
+#
+# Install:  python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
+
+numpy==2.5.1
+pandas==3.0.3
+pyarrow==25.0.0
+python-dateutil==2.9.0.post0
+six==1.17.0
+tqdm==4.68.4
+
+# analysis
+scipy==1.18.0
+statsmodels==0.14.6
+patsy==1.0.2
+
+# figures
+matplotlib==3.11.0
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.63.0
+kiwisolver==1.5.0
+packaging==26.2
+pillow==12.3.0
+pyparsing==3.3.2

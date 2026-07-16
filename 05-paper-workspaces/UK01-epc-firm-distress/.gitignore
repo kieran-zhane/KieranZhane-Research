@@ -1,0 +1,25 @@
+# Raw data payloads are never committed (PAPER-PROTOCOL.md rule 4).
+# data/raw/ keeps the manifest only.
+#
+# The non-domestic EPC bulk register in particular is retrieved under the
+# get-energy-performance-data.communities.gov.uk terms (GOV.UK One Login).
+# The register content is OGL-compatible, but the payload is not redistributed
+# through this repository. It is read in place from 02-datasets/, never copied.
+.venv/
+data/raw/*
+!data/raw/MANIFEST.md
+
+# Derived artefacts (~580 MB, rebuilt by code/01-04 in ~7 minutes):
+#   ch_addresses.parquet 301M · regoffice_concentration.parquet 94M
+#   epc_certificates.parquet 77M · epc_premises.parquet 57M
+#   analysis_sample.parquet 33M · epc_company_matches.parquet 20M
+data/processed/*.parquet
+
+# The small JSON stats files and audit samples ARE committed: every number in
+# RESULTS.md is traceable to them without a rebuild.
+!data/processed/*.json
+!data/processed/audit_sample_*.csv
+
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,698 @@
+{
+  "ch_rows": 5734779,
+  "ch_rows_expected_shared": 5734779,
+  "ch_rows_match_shared_artefact": true,
+  "ch_coverage_pct": {
+    "postcode_usable": 98.2343,
+    "addr_norm_nonempty": 98.9161,
+    "reg_addr_key": 98.2342,
+    "sic_code_1": 95.9645,
+    "has_care_of_structured_field": 0.4498,
+    "care_of_written_into_address_text": 2.7811,
+    "floor_named_in_reg_address": 5.3465,
+    "has_po_box": 0.5772
+  },
+  "ch_status_counts": {
+    "Active": 5213454,
+    "Active - Proposal to Strike off": 404834,
+    "Liquidation": 109250,
+    "In Administration": 3744,
+    "Live but Receiver Manager on at least one charge": 2106,
+    "Voluntary Arrangement": 568,
+    "In Administration/Administrative Receiver": 344,
+    "RECEIVERSHIP": 182,
+    "ADMINISTRATION ORDER": 121,
+    "ADMINISTRATIVE RECEIVER": 105,
+    "In Administration/Receiver Manager": 58,
+    "RECEIVER MANAGER / ADMINISTRATIVE RECEIVER": 10
+  },
+  "regoffice": {
+    "companies_with_reg_addr_key": 5633517,
+    "distinct_reg_addresses": 2732427,
+    "mean_companies_per_address": 2.0617,
+    "median_companies_per_address": 1.0,
+    "max_companies_per_address": 75522,
+    "p90": 2.0,
+    "p99": 12.0,
+    "p999": 136.0,
+    "share_addresses_single_company_pct": 81.3634,
+    "companies_total_at_keyed_addresses": 5633517,
+    "threshold_table": [
+      {
+        "N": 1,
+        "addresses_hosting_gt_N": 509231,
+        "companies_at_those_addresses": 3410321,
+        "share_of_companies_pct": 60.5363,
+        "companies_retained_if_drop_gt_N": 2223196,
+        "share_retained_pct": 39.4637
+      },
+      {
+        "N": 2,
+        "addresses_hosting_gt_N": 198196,
+        "companies_at_those_addresses": 2788251,
+        "share_of_companies_pct": 49.494,
+        "companies_retained_if_drop_gt_N": 2845266,
+        "share_retained_pct": 50.506
+      },
+      {
+        "N": 3,
+        "addresses_hosting_gt_N": 111771,
+        "companies_at_those_addresses": 2528976,
+        "share_of_companies_pct": 44.8916,
+        "companies_retained_if_drop_gt_N": 3104541,
+        "share_retained_pct": 55.1084
+      },
+      {
+        "N": 5,
+        "addresses_hosting_gt_N": 60181,
+        "companies_at_those_addresses": 2305206,
+        "share_of_companies_pct": 40.9195,
+        "companies_retained_if_drop_gt_N": 3328311,
+        "share_retained_pct": 59.0805
+      },
+      {
+        "N": 10,
+        "addresses_hosting_gt_N": 31365,
+        "companies_at_those_addresses": 2092605,
+        "share_of_companies_pct": 37.1456,
+        "companies_retained_if_drop_gt_N": 3540912,
+        "share_retained_pct": 62.8544
+      },
+      {
+        "N": 25,
+        "addresses_hosting_gt_N": 14964,
+        "companies_at_those_addresses": 1831561,
+        "share_of_companies_pct": 32.5119,
+        "companies_retained_if_drop_gt_N": 3801956,
+        "share_retained_pct": 67.4881
+      },
+      {
+        "N": 50,
+        "addresses_hosting_gt_N": 8274,
+        "companies_at_those_addresses": 1594549,
+        "share_of_companies_pct": 28.3047,
+        "companies_retained_if_drop_gt_N": 4038968,
+        "share_retained_pct": 71.6953
+      },
+      {
+        "N": 100,
+        "addresses_hosting_gt_N": 4005,
+        "companies_at_those_addresses": 1294699,
+        "share_of_companies_pct": 22.9821,
+        "companies_retained_if_drop_gt_N": 4338818,
+        "share_retained_pct": 77.0179
+      },
+      {
+        "N": 250,
+        "addresses_hosting_gt_N": 1067,
+        "companies_at_those_addresses": 845996,
+        "share_of_companies_pct": 15.0172,
+        "companies_retained_if_drop_gt_N": 4787521,
+        "share_retained_pct": 84.9828
+      },
+      {
+        "N": 500,
+        "addresses_hosting_gt_N": 338,
+        "companies_at_those_addresses": 601440,
+        "share_of_companies_pct": 10.6761,
+        "companies_retained_if_drop_gt_N": 5032077,
+        "share_retained_pct": 89.3239
+      },
+      {
+        "N": 1000,
+        "addresses_hosting_gt_N": 110,
+        "companies_at_those_addresses": 448726,
+        "share_of_companies_pct": 7.9653,
+        "companies_retained_if_drop_gt_N": 5184791,
+        "share_retained_pct": 92.0347
+      }
+    ],
+    "top25_addresses": [
+      {
+        "n_companies": 75522,
+        "postcode": "WC2H 9JQ",
+        "addr_norm": "71 75 SHELTON ST COVENT GARDEN",
+        "n_care_of": 1
+      },
+      {
+        "n_companies": 42556,
+        "postcode": "EC1V 2NX",
+        "addr_norm": "128 CITY RD",
+        "n_care_of": 5
+      },
+      {
+        "n_companies": 20672,
+        "postcode": "N1 7GU",
+        "addr_norm": "20 WENLOCK RD",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 19504,
+        "postcode": "EC2A 4NE",
+        "addr_norm": "3RD FLOOR 86 90 PAUL ST",
+        "n_care_of": 4
+      },
+      {
+        "n_companies": 16952,
+        "postcode": "EC1V 2NX",
+        "addr_norm": "124 CITY RD",
+        "n_care_of": 3
+      },
+      {
+        "n_companies": 16186,
+        "postcode": "N1 7GU",
+        "addr_norm": "20 22 WENLOCK RD",
+        "n_care_of": 10
+      },
+      {
+        "n_companies": 14195,
+        "postcode": "WC1N 3AX",
+        "addr_norm": "27 OLD GLOUCESTER ST",
+        "n_care_of": 5
+      },
+      {
+        "n_companies": 13098,
+        "postcode": "W1W 5PF",
+        "addr_norm": "167 169 GREAT PORTLAND ST 5TH FLOOR",
+        "n_care_of": 1
+      },
+      {
+        "n_companies": 11849,
+        "postcode": "WC2H 9JQ",
+        "addr_norm": "71 75 SHELTON ST",
+        "n_care_of": 4
+      },
+      {
+        "n_companies": 9055,
+        "postcode": "EC2A 4NE",
+        "addr_norm": "86 90 PAUL ST",
+        "n_care_of": 10
+      },
+      {
+        "n_companies": 8432,
+        "postcode": "HR5 3DJ",
+        "addr_norm": "61 BRIDGE ST",
+        "n_care_of": 1
+      },
+      {
+        "n_companies": 7640,
+        "postcode": "W1W 5PF",
+        "addr_norm": "167 169 GREAT PORTLAND ST",
+        "n_care_of": 3
+      },
+      {
+        "n_companies": 6363,
+        "postcode": "EC2A 4NA",
+        "addr_norm": "66 PAUL ST",
+        "n_care_of": 13
+      },
+      {
+        "n_companies": 6309,
+        "postcode": "EH3 9WJ",
+        "addr_norm": "50 LOTHIAN RD FESTIVAL SQ",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 6089,
+        "postcode": "WC2A 2JR",
+        "addr_norm": "7 BELL YARD",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 5727,
+        "postcode": "W6 0NB",
+        "addr_norm": "1 LYRIC SQ",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 5722,
+        "postcode": "BR3 4AB",
+        "addr_norm": "37 CROYDON RD",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 5482,
+        "postcode": "W1W 7LT",
+        "addr_norm": "85 GREAT PORTLAND ST FIRST FLOOR",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 5180,
+        "postcode": "HA4 7AE",
+        "addr_norm": "2ND FLOOR COLLEGE HOUSE 17 KING EDWARDS RD",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 5077,
+        "postcode": "EC1V 2NX",
+        "addr_norm": "124 128 CITY RD",
+        "n_care_of": 1
+      },
+      {
+        "n_companies": 4658,
+        "postcode": "EH2 4AN",
+        "addr_norm": "5 S CHARLOTTE ST",
+        "n_care_of": 1
+      },
+      {
+        "n_companies": 4138,
+        "postcode": "WA1 1RG",
+        "addr_norm": "320 FIRECREST CT CENTRE PARK",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 4079,
+        "postcode": "E1 0SG",
+        "addr_norm": "5 BRAYFORD SQ",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 3859,
+        "postcode": "W1W 7LT",
+        "addr_norm": "85 GREAT PORTLAND ST",
+        "n_care_of": 0
+      },
+      {
+        "n_companies": 3444,
+        "postcode": "IP28 7DE",
+        "addr_norm": "82A JAMES CARTER RD MILDENHALL",
+        "n_care_of": 0
+      }
+    ],
+    "by_postcode": {
+      "distinct_postcodes": 978346,
+      "max_companies_per_postcode": 88424,
+      "median": 2.0,
+      "p99": 55.0
+    }
+  },
+  "epc_premises_rows": 985276,
+  "epc_premises_matchable": 985274,
+  "ch_matchable": 5633517,
+  "T2_candidates": 2218409,
+  "T2_candidates_with_shared_token": 2215015,
+  "match": {
+    "pairs_T1": 485517,
+    "pairs_T2": 1815202,
+    "pairs_total": 2300719,
+    "distinct_premises_matched": 224487,
+    "distinct_companies_matched": 1298385,
+    "premises_match_rate_of_matchable_pct": 22.7842,
+    "premises_match_rate_of_all_premises_pct": 22.7842,
+    "company_match_rate_of_register_pct": 22.6405,
+    "by_tier": {
+      "T1_exact": {
+        "pairs": 485517,
+        "distinct_premises": 109183,
+        "distinct_companies": 485112,
+        "premises_rate_of_matchable_pct": 11.0815,
+        "company_rate_of_register_pct": 8.4591
+      },
+      "T2_number_token": {
+        "pairs": 1815202,
+        "distinct_premises": 134412,
+        "distinct_companies": 868338,
+        "premises_rate_of_matchable_pct": 13.6421,
+        "company_rate_of_register_pct": 15.1416
+      }
+    },
+    "premises_whose_postcode_hosts_any_company": 846253,
+    "premises_postcode_hit_rate_pct": 85.8901,
+    "companies_per_matched_premises": {
+      "mean": 10.2488,
+      "median": 1.0,
+      "max": 30608,
+      "share_1_company_pct": 54.7738
+    },
+    "unit_ambiguity": {
+      "pairs_epc_is_subunit": 279341,
+      "pct_pairs_epc_is_subunit": 12.1415,
+      "pairs_epc_subunit_and_ch_no_unit": 127014,
+      "pct_pairs_epc_subunit_and_ch_no_unit": 5.5206,
+      "pairs_both_units_named_and_equal": 33312,
+      "pairs_both_units_named_and_differ": 119015
+    },
+    "floor_disagreement": {
+      "pairs_epc_names_floor": 836109,
+      "pct_pairs_epc_names_floor": 36.3412,
+      "pairs_ch_names_floor": 540582,
+      "pct_pairs_ch_names_floor": 23.4962,
+      "pairs_both_name_a_floor": 393536,
+      "pairs_both_name_same_floor": 76662,
+      "pairs_both_name_different_floor": 316874,
+      "pct_different_given_both_named": 80.5197,
+      "by_tier": {
+        "T1_exact": {
+          "pairs_both_name_a_floor": 6560,
+          "pairs_different_floor": 0,
+          "pct_different_given_both_named": 0.0
+        },
+        "T2_number_token": {
+          "pairs_both_name_a_floor": 386976,
+          "pairs_different_floor": 316874,
+          "pct_different_given_both_named": 81.8847
+        }
+      }
+    },
+    "premises_per_matched_company": {
+      "mean": 1.772,
+      "max": 100,
+      "share_1_premises_pct": 78.9015
+    }
+  },
+  "primary_sample": {
+    "T1_and_addr_le_1": {
+      "pairs": 71008,
+      "distinct_companies": 70952,
+      "distinct_premises": 71008,
+      "pct_of_register": 1.2372,
+      "pct_of_epc_premises": 7.2069
+    },
+    "T1_and_addr_le_2": {
+      "pairs": 109084,
+      "distinct_companies": 108996,
+      "distinct_premises": 90046,
+      "pct_of_register": 1.9006,
+      "pct_of_epc_premises": 9.1392
+    },
+    "T1_and_addr_le_3": {
+      "pairs": 129316,
+      "distinct_companies": 129198,
+      "distinct_premises": 96790,
+      "pct_of_register": 2.2529,
+      "pct_of_epc_premises": 9.8237
+    },
+    "T1_and_addr_le_5": {
+      "pairs": 150149,
+      "distinct_companies": 150018,
+      "distinct_premises": 101567,
+      "pct_of_register": 2.6159,
+      "pct_of_epc_premises": 10.3085
+    },
+    "T1_and_addr_le_10": {
+      "pairs": 174323,
+      "distinct_companies": 174162,
+      "distinct_premises": 104828,
+      "pct_of_register": 3.0369,
+      "pct_of_epc_premises": 10.6395
+    },
+    "T1_and_addr_le_25": {
+      "pairs": 206327,
+      "distinct_companies": 206109,
+      "distinct_premises": 106833,
+      "pct_of_register": 3.594,
+      "pct_of_epc_premises": 10.843
+    },
+    "T1_and_addr_le_50": {
+      "pairs": 240840,
+      "distinct_companies": 240622,
+      "distinct_premises": 107804,
+      "pct_of_register": 4.1958,
+      "pct_of_epc_premises": 10.9415
+    },
+    "T1_and_addr_le_100": {
+      "pairs": 289401,
+      "distinct_companies": 288996,
+      "distinct_premises": 108491,
+      "pct_of_register": 5.0394,
+      "pct_of_epc_premises": 11.0113
+    }
+  },
+  "T2_token_filter_bite_pct": 0.153,
+  "exclusion_sensitivity": [
+    {
+      "N": 1,
+      "rule": "drop matches at registered addresses hosting > 1 companies",
+      "pairs_retained": 313104,
+      "share_pairs_retained_pct": 13.609,
+      "distinct_companies_retained": 203333,
+      "distinct_premises_retained": 174826
+    },
+    {
+      "N": 2,
+      "rule": "drop matches at registered addresses hosting > 2 companies",
+      "pairs_retained": 441582,
+      "share_pairs_retained_pct": 19.1932,
+      "distinct_companies_retained": 287917,
+      "distinct_premises_retained": 204295
+    },
+    {
+      "N": 3,
+      "rule": "drop matches at registered addresses hosting > 3 companies",
+      "pairs_retained": 512901,
+      "share_pairs_retained_pct": 22.2931,
+      "distinct_companies_retained": 333112,
+      "distinct_premises_retained": 213298
+    },
+    {
+      "N": 5,
+      "rule": "drop matches at registered addresses hosting > 5 companies",
+      "pairs_retained": 598831,
+      "share_pairs_retained_pct": 26.028,
+      "distinct_companies_retained": 383853,
+      "distinct_premises_retained": 219087
+    },
+    {
+      "N": 10,
+      "rule": "drop matches at registered addresses hosting > 10 companies",
+      "pairs_retained": 711977,
+      "share_pairs_retained_pct": 30.9458,
+      "distinct_companies_retained": 447377,
+      "distinct_premises_retained": 222270
+    },
+    {
+      "N": 25,
+      "rule": "drop matches at registered addresses hosting > 25 companies",
+      "pairs_retained": 879523,
+      "share_pairs_retained_pct": 38.2282,
+      "distinct_companies_retained": 538622,
+      "distinct_premises_retained": 223625
+    },
+    {
+      "N": 50,
+      "rule": "drop matches at registered addresses hosting > 50 companies",
+      "pairs_retained": 1045494,
+      "share_pairs_retained_pct": 45.4421,
+      "distinct_companies_retained": 631463,
+      "distinct_premises_retained": 224055
+    },
+    {
+      "N": 100,
+      "rule": "drop matches at registered addresses hosting > 100 companies",
+      "pairs_retained": 1264868,
+      "share_pairs_retained_pct": 54.9771,
+      "distinct_companies_retained": 754997,
+      "distinct_premises_retained": 224301
+    },
+    {
+      "N": 250,
+      "rule": "drop matches at registered addresses hosting > 250 companies",
+      "pairs_retained": 1593586,
+      "share_pairs_retained_pct": 69.2647,
+      "distinct_companies_retained": 947349,
+      "distinct_premises_retained": 224446
+    },
+    {
+      "N": 500,
+      "rule": "drop matches at registered addresses hosting > 500 companies",
+      "pairs_retained": 1769203,
+      "share_pairs_retained_pct": 76.8978,
+      "distinct_companies_retained": 1056792,
+      "distinct_premises_retained": 224475
+    },
+    {
+      "N": 1000,
+      "rule": "drop matches at registered addresses hosting > 1000 companies",
+      "pairs_retained": 1922230,
+      "share_pairs_retained_pct": 83.5491,
+      "distinct_companies_retained": 1135982,
+      "distinct_premises_retained": 224483
+    }
+  ],
+  "selection_profiles": [
+    {
+      "group": "all_companies_on_register",
+      "n": 5734779,
+      "pct_active": 90.9094,
+      "pct_private_ltd": 92.5313,
+      "median_age_years": 5.859,
+      "mean_age_years": 9.3251,
+      "pct_accounts_micro": 32.4318,
+      "pct_accounts_dormant": 11.4181,
+      "pct_accounts_full": 1.5146,
+      "pct_accounts_small": 1.1945,
+      "pct_has_care_of": 0.4498,
+      "median_companies_at_reg_address": 2.0,
+      "mean_companies_at_reg_address": 1823.7803,
+      "pct_at_address_with_gt5_companies": 40.1969
+    },
+    {
+      "group": "matched_any_tier",
+      "n": 1298385,
+      "pct_active": 90.5701,
+      "pct_private_ltd": 94.1428,
+      "median_age_years": 6.3053,
+      "mean_age_years": 9.6067,
+      "pct_accounts_micro": 29.5858,
+      "pct_accounts_dormant": 11.4838,
+      "pct_accounts_full": 2.4845,
+      "pct_accounts_small": 2.0103,
+      "pct_has_care_of": 0.529,
+      "median_companies_at_reg_address": 56.0,
+      "mean_companies_at_reg_address": 1056.1645,
+      "pct_at_address_with_gt5_companies": 70.4361
+    },
+    {
+      "group": "matched_T1_exact",
+      "n": 485112,
+      "pct_active": 91.4426,
+      "pct_private_ltd": 94.6381,
+      "median_age_years": 6.0726,
+      "mean_age_years": 9.2819,
+      "pct_accounts_micro": 30.6014,
+      "pct_accounts_dormant": 11.1784,
+      "pct_accounts_full": 1.7755,
+      "pct_accounts_small": 1.6982,
+      "pct_has_care_of": 0.5188,
+      "median_companies_at_reg_address": 52.0,
+      "mean_companies_at_reg_address": 597.0493,
+      "pct_at_address_with_gt5_companies": 69.0756
+    },
+    {
+      "group": "PRIMARY_T1_exact_and_addr_hosts_le5",
+      "n": 150018,
+      "pct_active": 89.8466,
+      "pct_private_ltd": 95.7012,
+      "median_age_years": 4.9993,
+      "mean_age_years": 7.9931,
+      "pct_accounts_micro": 33.1234,
+      "pct_accounts_dormant": 7.1605,
+      "pct_accounts_full": 1.3132,
+      "pct_accounts_small": 1.1805,
+      "pct_has_care_of": 0.3366,
+      "median_companies_at_reg_address": 2.0,
+      "mean_companies_at_reg_address": 1.9967,
+      "pct_at_address_with_gt5_companies": 0.0
+    }
+  ],
+  "sic_section_mix_pct": {
+    "all_companies": {
+      "G": 13.697,
+      "M": 11.741,
+      "L": 11.43,
+      "F": 10.45,
+      "J": 8.591,
+      "N": 7.285,
+      "I": 5.48,
+      "C": 4.358,
+      "S": 4.351,
+      "Q": 4.232,
+      "K": 4.149,
+      "H": 2.867,
+      "R": 2.417,
+      "RES_PM": 2.293,
+      "P": 2.041,
+      "DORMANT": 1.999,
+      "A": 0.804,
+      "NONTRADE": 0.752,
+      "E": 0.34,
+      "D": 0.327,
+      "O": 0.19
+    },
+    "matched_any_tier": {
+      "G": 13.034,
+      "L": 12.076,
+      "M": 11.209,
+      "J": 8.355,
+      "F": 8.228,
+      "I": 7.708,
+      "N": 7.642,
+      "K": 6.112,
+      "S": 5.149,
+      "Q": 3.775,
+      "C": 3.666,
+      "RES_PM": 2.587,
+      "DORMANT": 2.53,
+      "R": 2.206,
+      "P": 1.716,
+      "H": 1.707,
+      "NONTRADE": 0.913,
+      "D": 0.422,
+      "A": 0.387,
+      "E": 0.269,
+      "B": 0.136
+    },
+    "matched_T1": {
+      "G": 13.745,
+      "L": 13.025,
+      "M": 10.045,
+      "I": 9.107,
+      "F": 8.852,
+      "N": 6.973,
+      "J": 6.601,
+      "S": 5.958,
+      "K": 5.426,
+      "C": 3.918,
+      "Q": 3.549,
+      "RES_PM": 2.836,
+      "DORMANT": 2.496,
+      "R": 2.101,
+      "H": 1.695,
+      "P": 1.607,
+      "NONTRADE": 0.795,
+      "A": 0.422,
+      "D": 0.288,
+      "E": 0.287,
+      "O": 0.137
+    },
+    "PRIMARY_T1_le5": {
+      "G": 22.502,
+      "I": 20.293,
+      "S": 10.804,
+      "L": 7.711,
+      "M": 5.359,
+      "C": 5.1,
+      "F": 4.987,
+      "N": 4.698,
+      "Q": 3.945,
+      "K": 3.443,
+      "J": 3.199,
+      "P": 1.91,
+      "R": 1.9,
+      "H": 1.426,
+      "DORMANT": 0.987,
+      "RES_PM": 0.66,
+      "NONTRADE": 0.379,
+      "E": 0.234,
+      "A": 0.182,
+      "O": 0.127,
+      "D": 0.095
+    },
+    "labels": {
+      "DORMANT": "Dormant company (CH code 99999)",
+      "RES_PM": "Residents property management (CH code 98000)",
+      "NONTRADE": "Non-trading company (CH code 74990)",
+      "A": "Agriculture, forestry & fishing",
+      "B": "Mining & quarrying",
+      "C": "Manufacturing",
+      "D": "Electricity & gas supply",
+      "E": "Water & waste",
+      "F": "Construction",
+      "G": "Wholesale & retail trade",
+      "H": "Transport & storage",
+      "I": "Accommodation & food service",
+      "J": "Information & communication",
+      "K": "Finance & insurance",
+      "L": "Real estate",
+      "M": "Professional, scientific & technical",
+      "N": "Administrative & support service",
+      "O": "Public administration & defence",
+      "P": "Education",
+      "Q": "Health & social work",
+      "R": "Arts, entertainment & recreation",
+      "S": "Other service activities",
+      "T": "Household employers",
+      "U": "Extraterritorial organisations"
+    }
+  }
+}
