@@ -6,6 +6,23 @@ __pycache__/
 *.parquet
 *.csv.gz
 .env
+
+# --- Paper workspaces: pipelines are committed, payloads are not ---
 05-paper-workspaces/*/data/raw/*
 !05-paper-workspaces/*/data/raw/MANIFEST.md
 05-paper-workspaces/*/data/processed/*
+
+# --- 02-datasets/data: the local data lake (~68 GB) ---
+# raw/ holds bulk downloads (the full ~23.5M-row EPC register, Land Registry PPD,
+# etc.). These are large, licence-bound, and re-downloadable from source: never
+# commit them. Derived panels in interim/ and processed/ are small and are the
+# analytical product, so they stay trackable.
+02-datasets/data/raw/*
+!02-datasets/data/raw/*/
+02-datasets/data/raw/**/*.csv
+02-datasets/data/raw/**/*.xlsx
+02-datasets/data/raw/**/*.xls
+02-datasets/data/raw/**/*.zip
+02-datasets/data/raw/**/*.txt
+!02-datasets/data/raw/**/MANIFEST.md
+!02-datasets/data/raw/**/README.md
