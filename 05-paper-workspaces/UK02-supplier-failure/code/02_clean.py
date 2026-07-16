@@ -13,8 +13,18 @@ Outputs (data/processed/):
 Unit conventions:
   gas day-ahead is published in p/therm; converted to GBP/MWh with 1 therm = 29.3071 kWh
   cap 'wholesale allowance' and 'total' are GBP/year for a typical dual-fuel DD customer
-  market wholesale cost proxy = 2.9 MWh elec + 12.0 MWh gas per year (Ofgem TDCVs used
-  for the cap's own annualisation over most of the period; kept fixed for comparability)
+  market wholesale cost proxy = ELEC_TDCV MWh elec + GAS_TDCV MWh gas per year, on the
+  CURRENT-TDCV basis (2.7 / 11.5 MWh) — this matches the Ofgem data-portal cap series,
+  which restates every cap period at current TDCVs (audit correction C2; see the constant
+  definition below for the verification against published cap levels).
+
+Rev 3 (post-red-team) additions:
+  - momentum_gap_gbp: market wholesale cost minus its strictly-backward trailing average
+    (6- and 12-month windows) — a CAP-FREE price-momentum analogue of the squeeze, defined
+    over the whole 2016-2025 sample, for the momentum horse race (referees 1 and 3).
+  - census_quarterly gains market_wholesale_cost_gbp / cap_wholesale_gbp (for the
+    cost-vs-allowance reparameterisation and the margin-restriction test) and
+    entrant_pool (depletion-of-susceptibles proxy).
 """
 import pathlib
 import re
@@ -127,6 +137,20 @@ panel["market_wholesale_cost_gbp"] = (panel["elec_gbp_mwh"] * ELEC_TDCV
 panel["cap_squeeze_gbp"] = panel["cap_wholesale_gbp"] - panel["market_wholesale_cost_gbp"]
 panel = panel.merge(fail_m, on="month", how="left")
 panel["n_failures"] = panel["n_failures"].fillna(0).astype(int)
+
+# --- Rev 3: cap-free price-momentum analogue of the squeeze (referees 1 & 3).
+# The cap allowance is itself ~a lagged moving average of past wholesale prices, so
+# the squeeze is approximately (current cost - trailing average cost). Replacing the
+# regulatory allowance with a MECHANICAL strictly-backward trailing average of the same
+# market cost gives a covariate on the identical GBP/yr basis that exists for the whole
+# 2016-2025 sample (including the pre-cap years, where the squeeze is 0 by construction).
+# Sign convention matches squeeze_500: positive = current cost ABOVE the backward average
+# = margin under pressure.
+panel = panel.sort_values("month").reset_index(drop=True)
+for win in (6, 12):
+    trail = panel["market_wholesale_cost_gbp"].shift(1).rolling(win, min_periods=win).mean()
+    panel[f"trail{win}_cost_gbp"] = trail
+    panel[f"momentum_gap{win}_gbp"] = panel["market_wholesale_cost_gbp"] - trail
 panel.to_csv(PROC / "monthly_panel.csv", index=False)
 
 # ---------------------------------------------------------------- census quarterly
@@ -150,8 +174,8 @@ ee["quarter"] = pd.PeriodIndex(ee["label"].str.replace(" ", ""), freq="Q")
 ev_dom["quarter"] = ev_dom["failure_date"].dt.to_period("Q")
 fail_q = ev_dom.groupby("quarter").size().rename("failures_domestic").reset_index()
 
-# spark spread (central efficiency), quarterly mean, GBP/MWh — used in the
-# spark-spread robustness specification (paper title covariate)
+# spark spread (central efficiency), quarterly mean, GBP/MWh — the generation
+# margin, used as a robustness covariate alongside the retail margin
 spk = pd.read_csv(RAW / "ofgem_spark_dark_spreads.csv")
 spk = spk.rename(columns={spk.columns[0]: "date",
                           "Spark (central efficiency)": "spark_central"})
@@ -172,8 +196,27 @@ agg = pq.groupby("quarter").agg(gas_gbp_mwh=("gas_gbp_mwh", "mean"),
                                 elec_gbp_mwh=("elec_gbp_mwh", "mean"),
                                 cap_squeeze_gbp=("cap_squeeze_gbp", "mean"),
                                 cap_in_force=("cap_in_force", "max"),
-                                spike_any=("spike_month", "max")).reset_index()
+                                spike_any=("spike_month", "max"),
+                                # Rev 3: components of the squeeze identity, kept separately
+                                # so the margin restriction (beta_cost = -beta_allowance) is testable
+                                market_wholesale_cost_gbp=("market_wholesale_cost_gbp", "mean"),
+                                cap_wholesale_gbp=("cap_wholesale_gbp", "mean"),
+                                # Rev 3: cap-free momentum analogues for the horse race
+                                momentum_gap6_gbp=("momentum_gap6_gbp", "mean"),
+                                momentum_gap12_gbp=("momentum_gap12_gbp", "mean")).reset_index()
 cq = cq.merge(agg, on="quarter", how="left")
+
+# --- Rev 3: depletion-of-susceptibles proxy (referee 1 MAJOR 2).
+# The portal's entries/exits series does not name the firms, so we cannot know which
+# exits were entrants. PROXY: cumulative net entries since 2016Q1 (entries are positive,
+# exits negative in the portal series), floored at 0 = the stock of post-2015 net
+# entrants still active. Charged against the *start-of-quarter* stock so it is
+# look-ahead-free. This is an approximation and is labelled as such in RESULTS.
+cq["net_entry"] = cq["entries"].fillna(0) + cq["exits"].fillna(0)
+mask = cq["quarter"] >= pd.Period("2016Q1", "Q")
+pool = cq.loc[mask, "net_entry"].cumsum().clip(lower=0)
+cq.loc[mask, "entrant_pool"] = pool
+cq["entrant_pool_soq"] = cq["entrant_pool"].shift(1)
 cq.to_csv(PROC / "census_quarterly.csv", index=False)
 
 # ---------------------------------------------------------------- named spells / Cox panel

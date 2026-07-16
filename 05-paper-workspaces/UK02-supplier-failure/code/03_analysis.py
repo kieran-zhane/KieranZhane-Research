@@ -159,11 +159,12 @@ show("L2a: gas price, lagged 2 quarters (SOQ exposure)", l2, dd)
 l2b, dd = fit_pois("failures_domestic ~ squeeze_500_l2 + cap_in_force", d, "active_suppliers_soq")
 show("L2b: cap-squeeze, lagged 2 quarters (SOQ exposure)", l2b, dd)
 
-# --- spark-spread specification (title covariate; generation margin)
+# --- spark-spread specification: the GENERATION margin, as a contrast to the retail margin
 m4, dd = fit_pois("failures_domestic ~ spark_10gbp", d, "active_suppliers")
 show("M4: spark spread (central efficiency), contemporaneous", m4, dd)
-print("  note: the spark spread is a generation margin; retail failure is driven by the "
-      "retail cap-squeeze, so M4 is a robustness/title check, not the mechanism model.")
+print("  note: the spark spread is a generation margin, not a retail one; it is reported as a")
+print("  contrast covariate showing that generation economics co-move with the crisis, and is")
+print("  not the retail failure mechanism.")
 
 print()
 print("=" * 78)

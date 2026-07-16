@@ -32,6 +32,14 @@ Documented per protocol (worked around only where a real alternative source exis
 - Wikipedia founded years are year-precision; entry set to 1 July of the founding year (documented in `02_clean.py`).
 - The 2016 Q1–2025 Q4 Poisson panel uses Ofgem's quarterly active-supplier counts (suppliers with any customers; white labels excluded by Ofgem's methodology). **Counting-basis footnote (audit C7):** Ofgem's State of the Market highlights (Jan 2026) cites "22 active suppliers" on a different basis; the portal series (17 at Dec-2025) is the paper's stated basis and the manuscript must footnote the difference.
 
+## 5b. Rev 3 — post-red-team (three referees, Energy Economics; adjudication A10)
+
+- **Cross-sectional cap exposure — NOT COMPUTABLE, and it is now the binding limitation.** Referee 1 asks the paper to apportion failures between capped default-tariff books and unhedged fixed-tariff books (several large 2021 casualties — Avro, People's Energy, Utility Point — were fixed-tariff acquisition books largely *not* bound by the cap; Bulb was overwhelmingly variable). Ofgem's portal aggregates small suppliers into a single "Small Suppliers" column, so per-supplier default-tariff shares are not derivable from any data in hand. Sources that would close it: administrators' reports per failed supplier, or an Ofgem RFI/FOI. **Consequence:** combined with the momentum result (RESULTS §8), the manuscript cannot attribute the mechanism to the cap specifically and must bound the claim to backward-priced revenue rigidity.
+- **PPM safeguard cap robustness — feasible but not run.** The April 2017 prepayment safeguard cap (~4 m accounts) means "no cap before 2019" is not strictly true. `data/raw/ofgem_cap_costs_prepayment.csv` is already downloaded, so a PPM-cap robustness check is cheap; deferred from this pass and flagged for Rev 4.
+- **Institutional corrections are manuscript work, not computation** (A10.9): the Energy Price Guarantee (Oct 2022 – Jun 2023, during which households did not pay the £3,371/£4,059 cap levels the paper quotes, and the 2023 positive margins were substantially taxpayer- not household-funded), the April 2022 Market Stabilisation Charge, and the first cap period being 3 months not 6.
+- **Census DOI deposit** (A10, referee 3): requires a Zenodo (or similar) account — a user action, not automatable here.
+- **Entrant-pool proxy is an approximation.** The depletion covariate (RESULTS §9) is cumulative net entries since 2016Q1 from the portal's unnamed entries/exits series; it cannot distinguish which exits were entrants. It is a proxy, labelled as such wherever used.
+
 ## 6. Repo hygiene (audit C7)
 
 - `data/raw/sources/` (archived third-party HTML) and `data/raw/wikipedia_api_raw.json` are excluded from version control via the paper-level `.gitignore` — local verification archives only, not for redistribution (protocol §4). Ofgem chart payloads are OGL v3 and may be committed.

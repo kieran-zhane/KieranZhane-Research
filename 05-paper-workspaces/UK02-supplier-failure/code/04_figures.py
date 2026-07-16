@@ -117,14 +117,17 @@ plt.close(fig)
 print("Figure_2.png written")
 
 # ============================================================== Figure 3
+# Rev 3: drawn on the START-of-quarter exposure (adjudication A10.7). The EOQ
+# denominator nets out a quarter's own failures and inflated the 2021Q4 point by ~70%
+# (17.9 vs 10.6 per 100 supplier-months).
 cq = pd.read_csv(PROC / "census_quarterly.csv")
 cq["quarter"] = pd.PeriodIndex(cq["quarter"], freq="Q")
 cq = cq[(cq["quarter"] >= "2016Q1") & (cq["quarter"] <= "2025Q4")].copy()
-d = cq.dropna(subset=["active_suppliers", "gas_gbp_mwh"]).copy()
-d["log_active"] = np.log(d["active_suppliers"])
+d = cq.dropna(subset=["active_suppliers_soq", "gas_gbp_mwh"]).copy()
+d["log_active"] = np.log(d["active_suppliers_soq"])
 d["squeeze_500"] = (-d["cap_squeeze_gbp"].fillna(0)) / 500.0
 d["cap_in_force"] = d["cap_in_force"].fillna(False).astype(int)
-d["hazard_100sm"] = d["failures_domestic"] / (d["active_suppliers"] * 3) * 100
+d["hazard_100sm"] = d["failures_domestic"] / (d["active_suppliers_soq"] * 3) * 100
 
 cap_era = d[d["cap_in_force"] == 1].copy()
 
@@ -136,18 +139,24 @@ pred = m2a.get_prediction(gd, offset=np.zeros(len(gd)))  # per-supplier-quarter 
 mean_h = pred.predicted_mean / 3 * 100                    # per 100 supplier-months
 ci = pred.conf_int() / 3 * 100
 
-fig, ax = plt.subplots(figsize=(5.2, 3.8))
+fig, ax = plt.subplots(figsize=(5.6, 4.0))
 ax.axvline(0, color="0.4", lw=0.7, ls=":")
 ax.fill_between(grid, ci[:, 0], ci[:, 1], color=PURP, alpha=0.2, lw=0)
-ax.plot(grid, mean_h, color=PURP, lw=1.8, label="Poisson fit (95% CI)")
-ax.scatter(cap_era["cap_squeeze_gbp"], cap_era["hazard_100sm"], s=22, color=BAR, zorder=3,
+ax.plot(grid, mean_h, color=PURP, lw=1.8, label="Poisson fit, M2a (95% CI)")
+ax.scatter(cap_era["cap_squeeze_gbp"], cap_era["hazard_100sm"], s=24, color=BAR, zorder=3,
            label="quarter (2019 Q1–2025 Q4)")
+# label the four quarters that carry the argument, incl. the equal-squeeze counterexamples
+LAB = {"2021Q3": (5, 4), "2021Q4": (6, 2), "2022Q1": (7, -2), "2022Q3": (7, -3)}
 for _, r in cap_era.iterrows():
-    if r["hazard_100sm"] > 4 or r["cap_squeeze_gbp"] < -900:
-        ax.annotate(str(r["quarter"]), (r["cap_squeeze_gbp"], r["hazard_100sm"]),
-                    textcoords="offset points", xytext=(5, 4), fontsize=7, color="0.25")
+    key = str(r["quarter"])
+    if key in LAB:
+        ax.annotate(key, (r["cap_squeeze_gbp"], r["hazard_100sm"]),
+                    textcoords="offset points", xytext=LAB[key], fontsize=7, color="0.25")
+ax.annotate("same squeeze depth,\n14 vs 2 vs 1 failures:\nthe susceptible pool differs",
+            xy=(-950, 1.9), xytext=(-420, 3.6), fontsize=6.8, color="0.25",
+            ha="left", arrowprops=dict(arrowstyle="-", lw=0.5, color="0.45"))
 ax.set_xlabel("cap wholesale allowance − market wholesale cost (£/year, typical customer)")
-ax.set_ylabel("failures per 100 supplier-months")
+ax.set_ylabel("failures per 100 supplier-months (start-of-quarter exposure)")
 ax.set_title("Cap-squeeze margin vs realised failure hazard, price-cap era")
 ax.legend(frameon=False, fontsize=7.5)
 ax.text(0.01, 0.02, "shortfall ←   → surplus", transform=ax.transAxes,

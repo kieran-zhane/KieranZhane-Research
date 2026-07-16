@@ -606,6 +606,53 @@ The asymmetry is the result. |log(allowance HR)| ≈ 2.8 against |log(cost HR)| 
 policy-relevant claim than "a margin matters", and it is what the data actually say. Rebuild
 §6–§7 around it.
 
+### A10 CORRECTION (16 Jul 2026) — the supervisor's ruling was wrong; the cap attribution fails
+
+Rev 3 ran the momentum horse race and **overturned the ruling above with its own evidence**.
+Verified, 23 referee values AGREE / 0 disagree; the identification simulation independently
+reproduced (gas-only DGP → observed configuration **0/2000**; squeeze-only → 53.2%).
+
+| Test | Result |
+|---|---|
+| Momentum-only vs squeeze-only, AIC | momentum **wins in every convention**, incl. **cap-era-only** (70.4 vs 76.1 SOQ; 73.9 vs 82.9 EOQ) — not a pre-cap-sample artefact |
+| μ-weighted corr(squeeze, momentum) | **0.944** — so the head-to-head coefficients are **not** quotable as a contrast (the pipeline applied R2's own standard to itself, unprompted) |
+| With composition control | statistically **indistinguishable** (ΔAIC 0.6–2.0), both significant — R3's outcome (ii) |
+| **Allowance's regulatory-specific residual** (49% of variance; R² = 0.513 on trailing cost) | **no hazard signal: HR 0.895 (0.512–1.565), p = 0.70** SOQ; 0.968, p = 0.93 EOQ |
+
+**I was wrong.** The allowance dominates the margin decomposition **only through its correlation
+with trailing cost** — i.e. as a *backward-looking price*, not as regulation. Its
+regulatory-specific variation carries nothing. "The allowance is the dominant lever" does not
+survive; neither does "the cap did it".
+
+**The supported claim is broader and better:** **backward-priced revenue rigidity** kills unhedged
+retailers. The cap is **one instance** of backward pricing, **not privileged** — fixed-tariff books
+face the same dynamics with no cap, which is precisely what R1 and R3 warned the design could not
+separate. It now transpires there is nothing to separate.
+
+**Consequences, binding:**
+1. **Retitle.** "How a Lagging Retail Price Cap Concentrated Supplier Insolvency" is not supported.
+   The paper is about backward-priced revenue rigidity; the cap is the setting, not the cause.
+2. **The margin mechanism stands** and is strong: M2a clipped **3.305** (2.222–4.916); **excluding
+   the crisis window entirely 1.665, p = 0.00089**; HAC(4) *tightens* it (2.099–3.551).
+3. **The composition/frailty finding is a headline result, not a robustness note.** Entrant-share
+   control: ΔAIC **−14.7**; margin rises **2.73 → 5.69**; squeeze × frailty **1.651 (p = 0.00012)**;
+   the entrant pool proxy is **exactly 0 by 2022Q1** — same squeeze, no susceptibles left. This
+   resolves R1's 2022 counterexample *and* strengthens the mechanism.
+4. **Early warning is dead outside the episode** (L1b 1.159, p = 0.421; L2b loses significance
+   under HAC, p = 0.089). Report as within-episode only; the supervisory-indicator proposal goes.
+5. **§3.4 corrected quarter-by-quarter**: both 2022 resets *did* raise the allowance (+£499,
+   +£1,316) but **2022Q3 still sat at −£925** on the April allowance — R1 is right that the
+   sentence is false *as an explanation*.
+6. **The binding limitation, stated not attempted**: apportioning failures between capped SVT and
+   unhedged fixed books needs per-supplier default-tariff shares, which Ofgem's portal aggregates
+   away. Given the momentum result, the manuscript must **bound** the cap claim, not chase it.
+
+**Process note.** This is the fourth supervisor ruling overturned by evidence (after the UK-8
+"−0.79" figure, the A6 tenure hypothesis, and A3's robustness claim). The pipeline volunteered
+the disconfirming test, applied a referee's methodological standard to its own preferred result,
+and reported the outcome against the ruling it was given. That is the behaviour the protocol
+exists to produce.
+
 **Required (binding):**
 1. **M2a is the headline gradient** (HR 2.73–3.03). Add the robustness the paper omits and R2
    supplied: it survives **excluding the crisis window entirely** at 1.66–1.68, p < 0.001. That

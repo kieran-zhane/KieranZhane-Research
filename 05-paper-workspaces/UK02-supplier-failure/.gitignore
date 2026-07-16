@@ -1,0 +1,4 @@
+data/raw/sources/
+data/raw/wikipedia_api_raw.json
+.venv/
+__pycache__/
