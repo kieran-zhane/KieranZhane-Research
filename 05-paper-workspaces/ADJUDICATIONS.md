@@ -263,3 +263,55 @@ fall rises to 245%); levy £57.23/household-year and £1.63bn/yr, not R1's £35�
 publishes matrices for LAD/HUG/SHDF only — no ECO matrix exists in any edition), so a
 clearly-labelled grant-scheme analogue plus a sensitivity grid is used; levy incidence by
 decile (needs LCFS/NEED), so regressivity is stated but unsigned.
+
+---
+
+## A6 — UK-11: a surviving result was buried. The symmetry rule cuts both ways.
+
+**Date:** 16 July 2026 · **Affects:** UK-11 · **Raised independently by:** round-2 referees
+R1 (ecological economist) and R3 (editor) · **Verified by the supervisor against
+`data/processed/redteam_summary.json`**
+
+**The finding.** §A5 ratified: *no result in this paper may be held to a lower evidential
+bar than the one that killed its headline.* The paper broke that rule in the opposite
+direction to the one anticipated — it held a result to a **higher** bar and buried it.
+
+Under the **full battery** that reversed the fuel-poverty headline to +0.175 (p = 0.314):
+
+| Possession margin | coef | p | Verdict |
+|---|---|---|---|
+| Landlord, arrears-only (`K6_landlord_arrears_only_full_battery`) | +0.076 | 0.566 | collapses |
+| **Landlord, pooled** (`K6_landlord_all_full_battery`) | **+0.419** | **0.018** | **survives** |
+| **Section 21 accelerated / no-fault** (`K6_landlord_accelerated_s21_full_battery`) | **+0.344** | **0.00074** | **survives strongly** |
+
+The pipeline reported only the arrears collapse and applied "fragile" to the whole table.
+Two margins clear the battery, both **positive**: more retrofit delivery is associated with
+**more** landlord possession claims and **more** no-fault evictions. R1 reports s.21 is
+significant in *every* specification.
+
+**Supervisor resolution: report and interpret it; do not dismiss it, and do not oversell it.**
+
+1. **"Fragile" applies to the arrears margin only.** The label must be corrected in Table A5
+   and §6.5. Applying it to margins that survived is the same asymmetry the paper exists to
+   criticise, and it is fatal to a paper whose entire authority is evidential hygiene.
+2. **The result must be discussed in the main text**, not left in an appendix. It is the
+   renoviction/displacement hypothesis — landlords upgrade, then evict — which is a live
+   policy concern in precisely the MEES/EPC-mandate setting this paper addresses.
+3. **It must receive the same scrutiny as the headline, not a free pass.** Specifically:
+   the battery includes IMD × year and baseline-FP × year, but **tenure composition × year
+   is not among the controls**. ECO targets areas with more private rental; private rental
+   is where s.21 exists at all. Test it. If a private-rented-share × year control absorbs
+   the coefficient, say so and the finding is a targeting artefact. If it survives, the
+   paper has a second, independent, positive result — and must report it as such.
+4. **R1's related correction stands:** the 245% dilution headline uses the all-household
+   baseline, while the paper's own targeting result implies treated households have 2–4×
+   the mean claim rate. At 3× the required fall is ~82%, so "more than eliminating every
+   claim" is not strictly earned. Recompute and restate.
+
+**Why this matters beyond UK-11.** The pipeline did exactly what it was told (§A5: apply the
+same battery), reported the margin it had been asked about, and the summary flag it wrote
+(`K_arrears_survives_full_battery = False`) was *true but partial*. The manuscript then
+generalised one margin's collapse to the whole table. No one lied; a true statement about a
+subset became a false statement about the set. **Lesson for the programme:** a boolean
+summary flag must name its scope, and a "fragile"/"null" label must be applied per-margin,
+never per-table.
