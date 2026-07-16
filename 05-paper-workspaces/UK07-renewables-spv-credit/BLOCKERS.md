@@ -1,4 +1,49 @@
-# UK-7 Blockers and caveats (2026-07-15)
+# UK-7 Blockers and caveats (Rev 3, 2026-07-16)
+
+## Rev 3 — what could NOT be computed, and why
+
+1. **Per-CfD-phase attribution of AR3 output is impossible.** LCCC's CfD-to-BM-Unit
+   mapping covers only Sofia's three AR3 contracts (of 22 AR3 contracts), and even
+   there it is **many-to-many**: `T_SOFOW-11` maps to both AR3-SOW-101 and
+   AR3-SOW-102, `T_SOFOW-21` to AR3-SOW-101 and AR3-SOW-103. A BMU's output
+   therefore cannot be attributed to an individual contract phase. All AR3 premium
+   figures are computed at **plant** level, where contracted capacity and nameplate
+   can be reconciled. Seagreen, Dogger Bank A and Dogger Bank B are absent from the
+   LCCC mapping entirely; their BMUs were identified from the **Elexon BM Unit
+   registry** (`leadPartyName`/`bmUnitName`) — a public, verifiable source, but a
+   name-based identification, not an LCCC-certified mapping.
+2. **Seagreen's premium rests on one stated assumption.** Its AR3 contract covers
+   454 MW of a 1,075 MW plant (REPD), so output is pro-rated 0.422. Nothing in the
+   public data says which MWh are contracted. Reported as a bound
+   (£40.5 m pro-rata → £66.4 m if all Seagreen output were AR3-contracted) rather
+   than a point estimate. Sofia/Dogger Bank A/Dogger Bank B need no assumption
+   (contracted MW = nameplate MW).
+3. **AR3 indexed strikes are constructed, not observed.** AR3 never activated, so no
+   indexed strike exists in the settlement record. The CPI path is identified from
+   contracts that did activate (median factor across 17–50 units/year, sd ≤ 0.028)
+   and validated against DESNZ's dual-basis AR7 figures (1.391 vs 1.3934, 0.17 %).
+   It is an identified path, not a contractual quotation for these units.
+4. **Generation inside six-hour episodes is measured at day resolution for the CfD
+   fleet.** Settlement generation is unit-day, so `six_hour_episodes.csv` reports CfD
+   generation on **days containing** a qualifying episode, not generation within the
+   episode hours. (For the four AR3 plants, B1610 gives true half-hourly output, so
+   their carve-out adjustment *is* hour-exact.) R1's M3 request for an hourly
+   fleet-level cross-check (Elexon national wind out-turn) was **not** in the
+   required scope and is not attempted here.
+5. **The concentration/covariance term does not identify the mechanical channel.**
+   `N·cov(w,r)` conflates a changing output profile with prices responding to that
+   output. The decomposition establishes that the wind trend runs through the
+   output–price covariance (98 %/81 %), *not* that the trend is arithmetic. No
+   causal separation is available from these data.
+6. **Dogger Bank C cannot be observed at all.** No BMU is registered with Elexon
+   (verified against the full 3,035-BMU registry) and REPD records it Under
+   Construction, so its 1,200 MW contributes exactly zero to every AR3 output and
+   premium figure — a measured absence, not an omission.
+7. **The stylised DSCR-by-vintage bridge (R1 M7(ii)) was NOT built.** Per
+   ADJUDICATIONS §A3 it is optional and requires assumed capital structures that are
+   not measured. Omitted rather than fabricated.
+
+## Original blockers and caveats (Rev 1–2, still current)
 
 No hard blockers: all lead datasets are open (LCCC Data Portal OGL v3, Elexon
 Insights open endpoints, DESNZ REPD OGL v3) and were downloaded without keys or

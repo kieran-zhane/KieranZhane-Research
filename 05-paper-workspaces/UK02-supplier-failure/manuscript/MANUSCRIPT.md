@@ -129,7 +129,7 @@ The at-risk population is Ofgem's quarterly census of active domestic suppliers 
 
 Wholesale prices are Ofgem's monthly day-ahead series [39]: GB electricity baseload (£/MWh) and NBP gas (p/therm, converted at 29.3071 kWh/therm to £/MWh). The cap series is the data portal's cost-components series for Direct Debit payment [33]. As we verified against published cap levels and document in the repository, that series restates all cap periods at the current Typical Domestic Consumption Values (TDCVs: 2,700 kWh electricity, 11,500 kWh gas per year). For consistency, the market wholesale cost of the typical customer is computed on the same basis:
 
-market wholesale cost (£/yr) = 2.7 MWh × elec price (£/MWh) + 11.5 MWh × gas price (£/MWh),
+$$\text{market wholesale cost (£/yr)} = 2.7\,\text{MWh} \times \text{elec price (£/MWh)} + 11.5\,\text{MWh} \times \text{gas price (£/MWh)},$$
 
 and the cap-squeeze is the cap's wholesale allowance minus this quantity, averaged monthly to quarters, defined as 0 before the cap existed. On this consistent basis the anchor values are −£975/yr (2021 Q4) and +£2,107/yr (2023 Q1). An earlier draft of the pipeline mixed consumption bases (2.9/12.0 MWh against the restated allowance), overstating squeeze magnitudes by about 8%; the audit identified and we corrected this. The squeeze is a market-wide measure of the unhedged margin on default-tariff supply at spot prices; individual suppliers' effective squeezes differed with their hedge cover, which is unobserved (Section 8).
 
@@ -149,7 +149,7 @@ Let \(y_q\) be the count of domestic-supplier failures in quarter \(q\) (2016 Q1
 
 \(y_q \sim \text{Poisson}(\mu_q), \qquad \log \mu_q = \log N_q + \beta_0 + \mathbf{x}_q'\boldsymbol\beta,\)
 
-with the census count entering as offset (exposure), so \(e^{\beta_j}\) is the incidence-rate ratio per unit of covariate \(j\), which for market-wide covariates is the population failure hazard ratio [25,43,44]. The equivalence is worth stating because it is what licenses the hazard language for an aggregate model: if every active supplier faces a piecewise-constant hazard \(\lambda_q = \lambda_0 \exp(\mathbf{x}_q'\boldsymbol\beta)\) that depends only on market-wide covariates, the quarterly failure count is Poisson with mean \(N_q \lambda_q\) (up to the discreteness of within-quarter exits), and the aggregate Poisson regression with offset \(\log N_q\) recovers the same \(\boldsymbol\beta\) as the individual-level exponential hazard model, without requiring supplier identities [43,44]. Heterogeneity across suppliers in baseline hazard or exposure loads into overdispersion, which is why we pair the Poisson estimates with robust (HC0) standard errors and a negative-binomial re-estimate. Every model is estimated under both exposure conventions of Section 4.2 (offset \(\log N_q\) with \(N_q\) EOQ or SOQ). Covariates are scaled for interpretability: gas day-ahead per +£50/MWh; cap-squeeze per £500/yr of shortfall (the negative part; 0 pre-cap), accompanied by a cap-in-force dummy so the squeeze coefficient is identified within the cap era; spark spread (central efficiency) per +£10/MWh. The specifications are: M1, gas only; M2a, squeeze plus cap dummy; M2, gas plus squeeze plus cap dummy (a conditional/mediation decomposition, with collinearity diagnostics, namely pairwise correlation and variance inflation factors, reported so the conditional gas coefficient is not misread); M3, which re-estimates M2 as negative binomial (α = 1) as an overdispersion robustness check; and M4, spark spread only (a generation-margin check motivated by the project's original title, not the retail mechanism). Lagged specifications L1a, L1b, L2a and L2b enter the gas price and the squeeze at one- and two-quarter lags on SOQ exposure, so that only information available before the failure quarter is used; these are the paper's only claims with predictive (as opposed to contemporaneous-association) content. Estimation uses statsmodels [45].
+with the census count entering as offset (exposure), so \(e^{\beta_j}\) is the incidence-rate ratio per unit of covariate \(j\), which for market-wide covariates is the population failure hazard ratio [25,43,44]. The equivalence is worth stating because it is what licenses the hazard language for an aggregate model: if every active supplier faces a piecewise-constant hazard \(\lambda_q = \lambda_0 \exp(\mathbf{x}_q'\boldsymbol\beta)\) that depends only on market-wide covariates, the quarterly failure count is Poisson with mean \(N_q \lambda_q\) (up to the discreteness of within-quarter exits), and the aggregate Poisson regression with offset \(\log N_q\) recovers the same \(\boldsymbol\beta\) as the individual-level exponential hazard model, without requiring supplier identities [43,44]. Heterogeneity across suppliers in baseline hazard or exposure loads into overdispersion, which is why we pair the Poisson estimates with robust (HC0) standard errors and a negative-binomial re-estimate. Every model is estimated under both exposure conventions of Section 4.2 (offset \(\log N_q\) with \(N_q\) EOQ or SOQ). Covariates are scaled for interpretability: gas day-ahead per +£50/MWh; cap-squeeze per £500/yr of shortfall (the negative part; 0 pre-cap), accompanied by a cap-in-force dummy so the squeeze coefficient is identified within the cap era; spark spread (central efficiency) per +£10/MWh. The specifications are: M1, gas only; M2a, squeeze plus cap dummy; M2, gas plus squeeze plus cap dummy (a conditional/mediation decomposition, with collinearity diagnostics, namely pairwise correlation and variance inflation factors, reported so the conditional gas coefficient is not misread); M3, which re-estimates M2 as negative binomial (\(\alpha = 1\)) as an overdispersion robustness check; and M4, spark spread only (a generation-margin check motivated by the project's original title, not the retail mechanism). Lagged specifications L1a, L1b, L2a and L2b enter the gas price and the squeeze at one- and two-quarter lags on SOQ exposure, so that only information available before the failure quarter is used; these are the paper's only claims with predictive (as opposed to contemporaneous-association) content. Estimation uses statsmodels [45].
 
 Two inference caveats govern interpretation throughout. First, the design is observational with a single dominating episode; we report hazard associations and reserve causal language for the discussion of mechanism design. Second, the crisis-window concentration statistic uses a window chosen after inspecting the data; its exact binomial p-value (the exact conditional test comparing Poisson intensities inside/outside the window, conditional on the total) is reported as descriptive.
 
@@ -159,7 +159,7 @@ On the 29-spell named subsample (9 failure events) we estimate Kaplan–Meier su
 
 ### 5.3 Figures and reporting
 
-All figures are 300 dpi with an Okabe–Ito colour-blind-safe palette; palette discriminability under protan/deutan simulation [47] is validated computationally in the pipeline (minimum pairwise ΔE across each figure's mark set 33.8–91.9, all passing the ≥ 12 threshold, with line styles and direct labels as secondary encoding). Units are SI-based throughout (£/MWh; £/yr; MWh/yr).
+All figures are 300 dpi with an Okabe–Ito colour-blind-safe palette; palette discriminability under protan/deutan simulation [47] is validated computationally in the pipeline (minimum pairwise \(\Delta E\) across each figure's mark set 33.8–91.9, all passing the \(\geq 12\) threshold, with line styles and direct labels as secondary encoding). Units are SI-based throughout (£/MWh; £/yr; MWh/yr).
 
 ## 6. Results
 
@@ -196,7 +196,7 @@ Table 3: Population Poisson hazard models, 2016 Q1–2025 Q4 (40 quarters, 51 ev
 | M2 joint (EOQ) | gas (conditional on squeeze) | 0.10 | 0.02–0.67 | 0.017 |
 | M2 joint (SOQ) | cap squeeze | 9.42 | 2.87–30.90 | 0.0002 |
 | M2 joint (SOQ) | gas (conditional on squeeze) | 0.12 | 0.02–0.77 | 0.025 |
-| M3 NB robustness (EOQ, α = 1) | cap squeeze | 6.48 | 2.00–21.04 | 0.002 |
+| M3 NB robustness (EOQ, $\alpha = 1$) | cap squeeze | 6.48 | 2.00–21.04 | 0.002 |
 | M3 NB robustness | gas | 0.25 | 0.03–1.86 | 0.18 (n.s.) |
 | M4 (EOQ) | spark spread (central eff.), per +£10/MWh | 1.42 | 1.12–1.81 | 0.003 |
 
@@ -208,7 +208,7 @@ The magnitudes are large in economic terms. The M2a gradient of 2.73–3.03 is e
 
 ### 6.3 Early-warning content runs through the squeeze
 
-Table 4: Lagged specifications (SOQ exposure; only pre-quarter information). Lag-model dispersion is elevated (Pearson χ²/df 2.8–5.3); confidence intervals should be read cautiously.
+Table 4: Lagged specifications (SOQ exposure; only pre-quarter information). Lag-model dispersion is elevated (Pearson \(\chi^2/\mathrm{df}\) 2.8–5.3); confidence intervals should be read cautiously.
 
 | Spec | Covariate | Hazard ratio | 95% CI | p |
 |---|---|---|---|---|
@@ -223,13 +223,13 @@ The gas price level has no significant lagged association with failure: the cont
 
 Table 5: Kaplan–Meier by entry cohort, named subsample (29 spells, 9 events; Wikipedia-sourced entry years; log-rank descriptive given notability selection).
 
-| Cohort | n | Events | S(10 y) | Median survival |
+| Cohort | n | Events | $S(10\,\mathrm{y})$ | Median survival |
 |---|---|---|---|---|
 | pre-2010 incumbent | 15 | 2 | 1.00 | not reached |
 | 2010–2014 entrant | 4 | 2 | 0.38 | 8.4 y |
 | 2015+ entrant | 10 | 5 | 0.34 | 6.3 y |
 
-Survival separates by cohort (Figure 2; log-rank χ² = 12.58, p = 0.002, descriptive): no pre-2010 incumbent in the subsample fails within ten years of entry, while the 2015+ entrant cohort's ten-year survival is 0.34 with median survival 6.3 years. Both selection caveats of Section 4.4 apply, and in particular survivors enter via Wikipedia notability, which favours incumbents, so we read the cohort contrast as directional corroboration of the entry-cohort stylised facts [29,30], not as an estimate.
+Survival separates by cohort (Figure 2; log-rank \(\chi^2 = 12.58\), p = 0.002, descriptive): no pre-2010 incumbent in the subsample fails within ten years of entry, while the 2015+ entrant cohort's ten-year survival is 0.34 with median survival 6.3 years. Both selection caveats of Section 4.4 apply, and in particular survivors enter via Wikipedia notability, which favours incumbents, so we read the cohort contrast as directional corroboration of the entry-cohort stylised facts [29,30], not as an estimate.
 
 The time-varying Cox model on the same panel (29 suppliers, 2,314 supplier-months, 9 events; ridge 0.01) is underpowered for market-wide covariates, as expected given that it excludes most crisis casualties: gas 0.970 per +£10/MWh (0.789–1.192, p = 0.77); squeeze shortfall 0.942 per £500/yr (0.403–2.202, p = 0.89); age 0.972 per year (0.933–1.012, p = 0.17). The unpenalised age-only specification recovers the established age gradient: hazard ratio 0.836 per additional year of age (0.725–0.964, p = 0.014), directionally consistent with the cohort contrast. The population model of Section 6.2 remains the paper's estimate for market-wide covariates.
 
@@ -241,7 +241,7 @@ Figure 1: The 2021 cap-squeeze failure cluster. (a) Monthly GB domestic supplier
 
 ![](figures/Figure_2.png)
 
-Figure 2: Kaplan–Meier survival of GB domestic suppliers by entry cohort, named subsample (29 suppliers, 9 failures; entry years from Wikipedia infoboxes, year precision; notability-selection caveat in Section 4.4). Shaded: 95% confidence intervals. Log-rank χ² = 12.6, p = 0.002 (descriptive). (File: `figures/Figure_2.png`.)
+Figure 2: Kaplan–Meier survival of GB domestic suppliers by entry cohort, named subsample (29 suppliers, 9 failures; entry years from Wikipedia infoboxes, year precision; notability-selection caveat in Section 4.4). Shaded: 95% confidence intervals. Log-rank \(\chi^2 = 12.6\), p = 0.002 (descriptive). (File: `figures/Figure_2.png`.)
 
 ![](figures/Figure_3.png)
 
@@ -271,7 +271,7 @@ Two boundaries apply. First, our estimates are hazard associations from one mark
 
 ## 8. Limitations
 
-Several limitations bound the design. The analysis is observational, with 40 quarters and one dominating episode supplying most of the identifying variation. All estimates are hazard associations; no counterfactual (a capless GB in 2021) is available, and we do not attempt structural identification of the cap's causal effect. The concentration-window statistics are post-hoc and labelled descriptive. Lagged models show elevated dispersion (Pearson χ²/df 2.8–5.3), so their confidence intervals are indicative.
+Several limitations bound the design. The analysis is observational, with 40 quarters and one dominating episode supplying most of the identifying variation. All estimates are hazard associations; no counterfactual (a capless GB in 2021) is available, and we do not attempt structural identification of the cap's causal effect. The concentration-window statistics are post-hoc and labelled descriptive. Lagged models show elevated dispersion (Pearson \(\chi^2/\mathrm{df}\) 2.8–5.3), so their confidence intervals are indicative.
 
 Exposure measurement is a second limitation. The at-risk series is a quarterly snapshot census; we dual-report end-of-quarter and look-ahead-free start-of-quarter conventions rather than suppressing the choice, and headline magnitudes move between them (23.2× vs 17.6×; M2 joint squeeze 11.80 vs 9.42). The census counting basis (active licensed suppliers with customers, white labels excluded) differs from at least one other Ofgem publication's basis (footnote 1).
 

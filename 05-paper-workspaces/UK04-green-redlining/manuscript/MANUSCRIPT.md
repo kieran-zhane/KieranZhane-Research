@@ -116,21 +116,21 @@ For the cross-sectional analyses (Sections 6.1–6.2) we use the England cross-s
 
 $$\mathrm{share}_{i} = \alpha + \beta \cdot z(\mathrm{IMD}_{i}) \; [\, + \, \gamma \cdot z(\mathrm{rural}_{i}) \,] + \varepsilon_{i}, \qquad (1)$$
 
-where share is the D-or-below or F/G share of cumulative lodged certificates at 2025Q4, z(IMD) is the standardised population-weighted IMD score, and z(rural) is the standardised RUC11 rural postcode share. The credit-allocation regression is
+where $\mathrm{share}_{i}$ is the D-or-below or F/G share of cumulative lodged certificates at 2025Q4, $z(\mathrm{IMD}_{i})$ is the standardised population-weighted IMD score, and $z(\mathrm{rural}_{i})$ is the standardised RUC11 rural postcode share. The credit-allocation regression is
 
 $$\log\!\left(\frac{\mathrm{lending}_{i}}{\mathrm{certificates}_{i}}\right) = \alpha + \beta_{D} \cdot z(\text{D-share}_{i}) + \beta_{\mathrm{IMD}} \cdot z(\mathrm{IMD}_{i}) + \varepsilon_{i}, \qquad (2)$$
 
-at the 2021Q4 lending cross-section, with five alternative denominator treatments (free denominator with log-certificates control; population denominator; certification-rate control; EB1 denominator; fully-EB1 treatment) reported alongside. The possessions regression relates 2019 mortgage possession claims per 1,000 lodged certificates to z(F/G) and z(IMD).
+at the 2021Q4 lending cross-section, with five alternative denominator treatments (free denominator with log-certificates control; population denominator; certification-rate control; EB1 denominator; fully-EB1 treatment) reported alongside. The possessions regression relates 2019 mortgage possession claims per 1,000 lodged certificates to $z(\mathrm{F/G})$ and $z(\mathrm{IMD})$.
 
 For the event studies (Sections 6.3–6.4), the MEES designs use the quarterly panel with two-way fixed effects:
 
 $$y_{it} = \alpha_{i} + \lambda_{t} + \beta \cdot \left( z(\mathrm{F/G}_{2017\mathrm{Q}4,\,i}) \times \mathrm{post}_{t} \right) + \varepsilon_{it}, \qquad (3)$$
 
-with y ∈ {log transactions, log median price, log outstanding lending}, treatment intensity the F/G share of certificates at 2017Q4 standardised over the 318-LA cross-section, post = 2018Q2+ (window 2015Q1–2019Q4; N = 6,360), and standard errors clustered by LA. Event-study versions interact a top-quartile F/G indicator with quarter dummies (base 2018Q1). The April 2020 phase is estimated identically (window 2019Q1–2021Q4) but is COVID-confounded and reported only for completeness. The 2026 design mirrors this on the monthly panel: treatment is the D-or-below share of certificates at 2025Q4, standardised over the 318-LA cross-section; window 2025-01–2026-05 (N = 5,401); base month 2025-12; post = 2026-02 onwards; LA and month fixed effects; clustering by LA. (An earlier run standardised the treatment over LA-months rather than LAs; because the monthly panel is 99.9% balanced the pooled coefficient moves only from 0.0236 to 0.0238, so we report the LA-standardised version throughout.)
+with $y \in \{\text{log transactions}, \text{log median price}, \text{log outstanding lending}\}$, treatment intensity the F/G share of certificates at 2017Q4 standardised over the 318-LA cross-section, $\mathrm{post}_{t}$ = 2018Q2+ (window 2015Q1–2019Q4; N = 6,360), and standard errors clustered by LA. Event-study versions interact a top-quartile F/G indicator with quarter dummies (base 2018Q1). The April 2020 phase is estimated identically (window 2019Q1–2021Q4) but is COVID-confounded and reported only for completeness. The 2026 design mirrors this on the monthly panel: treatment is the D-or-below share of certificates at 2025Q4, standardised over the 318-LA cross-section; window 2025-01–2026-05 (N = 5,401); base month 2025-12; $\mathrm{post}_{t}$ = 2026-02 onwards; LA and month fixed effects; clustering by LA. (An earlier run standardised the treatment over LA-months rather than LAs; because the monthly panel is 99.9% balanced the pooled coefficient moves only from 0.0236 to 0.0238, so we report the LA-standardised version throughout.)
 
 The unit of analysis is the local authority, the finest geography at which all five sources can be joined without restricted-access data (the property-level EPC register requires registration), and it matches the resolution of the deprivation and possession statistics. The cost is aggregation: within-LA sorting is invisible (Section 8). The benefit is a complete national map with no sampling, no suppression beyond the lending caveats of Section 4, and exact reproducibility from public files.
 
-Continuous-treatment two-way-fixed-effects coefficients require stronger-than-usual parallel-trends assumptions and average heterogeneous responses in ways that resist structural interpretation [34]; we therefore anchor interpretation in the event-study paths rather than the pooled coefficients. For each MEES outcome we report a joint Wald test that the eight pre-2018Q1 event-study interactions are zero (cluster-robust; reported in F-form with the χ²-equivalent noted). Where a pre-trend test fails, the estimate is labelled descriptive (we do not condition reporting on passing, which would itself distort inference [35]), and we note that for a pre-announced policy, anticipation is observationally equivalent to a pre-trend in this design [36]. All cross-sectional results are stated associationally; no causal language is attached to them.
+Continuous-treatment two-way-fixed-effects coefficients require stronger-than-usual parallel-trends assumptions and average heterogeneous responses in ways that resist structural interpretation [34]; we therefore anchor interpretation in the event-study paths rather than the pooled coefficients. For each MEES outcome we report a joint Wald test that the eight pre-2018Q1 event-study interactions are zero (cluster-robust; reported in F-form with the $\chi^2$-equivalent noted). Where a pre-trend test fails, the estimate is labelled descriptive (we do not condition reporting on passing, which would itself distort inference [35]), and we note that for a pre-announced policy, anticipation is observationally equivalent to a pre-trend in this design [36]. All cross-sectional results are stated associationally; no causal language is attached to them.
 
 ## 6. Results
 
@@ -144,13 +144,13 @@ Figure 1. EPC band composition of lodged domestic certificates by local-authorit
 
 The F/G tail (the stock already affected by MEES and facing the largest gap to the 2030 standard) behaves differently. Unconditionally, the F/G share falls with deprivation (−0.36 pp per SD of IMD; SE 0.15, p = 0.014): the worst-rated stock appears at first sight to be located in affluent areas. The explanation is rurality. Adding the standardised RUC11 rural postcode share (mean 0.243 across LADs) to the regression yields
 
-- β_rural = +2.15 pp per SD (SE 0.28, p = 3.9 × 10⁻¹⁴),
-- β_IMD = +0.53 pp per SD (SE 0.11, p = 1.2 × 10⁻⁶), the sign now positive,
-- R² = 0.493 (against 0.013–0.05 unconditionally),
+- $\beta_{\mathrm{rural}} = +2.15$ pp per SD (SE 0.28, p = 3.9 × 10⁻¹⁴),
+- $\beta_{\mathrm{IMD}} = +0.53$ pp per SD (SE 0.11, p = 1.2 × 10⁻⁶), the sign now positive,
+- $R^2 = 0.493$ (against 0.013–0.05 unconditionally),
 
-with corr(F/G share, rural share) = 0.681. The unconditional negative deprivation gradient reflects rural LAs being less deprived on average (corr(rural share, z(IMD)) = −0.42); within a rurality level, more deprived areas carry mildly more F/G stock. The F/G concentration is primarily a rural phenomenon (older, detached, off-gas-grid stock), consistent with the distinct character of rural fuel poverty documented elsewhere [22].
+with $\mathrm{corr}(\text{F/G share}, \text{rural share}) = 0.681$. The unconditional negative deprivation gradient reflects rural LAs being less deprived on average ($\mathrm{corr}(\text{rural share}, z(\mathrm{IMD})) = -0.42$); within a rurality level, more deprived areas carry mildly more F/G stock. The F/G concentration is primarily a rural phenomenon (older, detached, off-gas-grid stock), consistent with the distinct character of rural fuel poverty documented elsewhere [22].
 
-Wales, where the deprivation index is not comparable, shows no meaningful rank correlation between LA-mean WIMD rank and D-or-below share (Spearman ρ = 0.089 across 22 LAs).
+Wales, where the deprivation index is not comparable, shows no meaningful rank correlation between LA-mean WIMD rank and D-or-below share (Spearman $\rho = 0.089$ across 22 LAs).
 
 Two facts already complicate the redlining prior: the deprivation gradient in mandate-exposed stock is modest, and the extreme tail is rural rather than poor.
 
@@ -158,22 +158,22 @@ Two facts already complicate the redlining prior: the deprivation gradient in ma
 
 The robust distributional fact concerns credit quantities. Table 2 reports the 2021Q4 cross-section of outstanding mortgage lending across 296 English LAs against the D-or-below certificate share, conditional on deprivation, under six denominator treatments.
 
-Table 2. Credit-allocation cross-section with denominator-robustness suite. Dependent variable: log outstanding residential mortgage lending (UK Finance, participating lenders), 2021Q4; N = 296 English LAs; HC1 standard errors. z(D) = standardised share of cumulative lodged certificates rated D or below; z(IMD) = standardised population-weighted IMD 2019 score; "certificates" = cumulative lodged EPCs 2008Q4–2021Q4; EB1 = existing-dwellings-only lodgements.
+Table 2. Credit-allocation cross-section with denominator-robustness suite. Dependent variable: log outstanding residential mortgage lending (UK Finance, participating lenders), 2021Q4; N = 296 English LAs; HC1 standard errors. $z(D)$ = standardised share of cumulative lodged certificates rated D or below; $z(\mathrm{IMD})$ = standardised population-weighted IMD 2019 score; "certificates" = cumulative lodged EPCs 2008Q4–2021Q4; EB1 = existing-dwellings-only lodgements.
 
-| Specification | β_D | SE | p |
+| Specification | $\beta_{D}$ | SE | p |
 |---|---|---|---|
-| (1) Headline: log(lending per lodged certificate) ~ z(D) + z(IMD) | −0.1402 | 0.0238 | 4.0 × 10⁻⁹ |
-| (2) Free denominator: log(lending) ~ z(D) + z(IMD) + log(certificates) | −0.1237 | 0.0198 | 4.1 × 10⁻¹⁰ |
-| (3) Population denominator: log(lending/pop) ~ z(D) + z(IMD) | −0.1734 | 0.0213 | 3.6 × 10⁻¹⁶ |
-| (4) Headline + certification-rate control z(certs/pop) | −0.1678 | 0.0226 | 1.2 × 10⁻¹³ |
+| (1) Headline: $\log(\text{lending per lodged certificate}) \sim z(D) + z(\mathrm{IMD})$ | −0.1402 | 0.0238 | 4.0 × 10⁻⁹ |
+| (2) Free denominator: $\log(\text{lending}) \sim z(D) + z(\mathrm{IMD}) + \log(\text{certificates})$ | −0.1237 | 0.0198 | 4.1 × 10⁻¹⁰ |
+| (3) Population denominator: $\log(\text{lending/pop}) \sim z(D) + z(\mathrm{IMD})$ | −0.1734 | 0.0213 | 3.6 × 10⁻¹⁶ |
+| (4) Headline + certification-rate control $z(\text{certs/pop})$ | −0.1678 | 0.0226 | 1.2 × 10⁻¹³ |
 | (5) EB1 (existing-dwellings-only) denominator | −0.1712 | 0.0231 | 1.2 × 10⁻¹³ |
-| (6) Fully EB1 (denominator and z(D) both from EB1) | −0.1797 | 0.0218 | 1.6 × 10⁻¹⁶ |
+| (6) Fully EB1 (denominator and $z(D)$ both from EB1) | −0.1797 | 0.0218 | 1.6 × 10⁻¹⁶ |
 
-A one-standard-deviation higher D-or-below share is associated with 12–18% less outstanding mortgage credit per certificate or per resident, conditional on deprivation, in every denominator treatment. The stability across specifications matters because the denominator error is non-classical (Section 4): certification intensity correlates with both regressors, yet the coefficient moves only between −0.124 and −0.180 whether the denominator is certificates, population, existing-dwellings-only certificates, or freed entirely. In levels, the headline coefficient of −0.140 log points corresponds to roughly 13% less credit per certificate per standard deviation, with the specification band spanning roughly 12–18%. Deprivation itself carries the larger gradient (β_IMD = −0.3044, SE 0.0188, in the headline specification): deprived areas hold much less mortgage debt for well-understood reasons of tenure, prices, and incomes. The energy-performance gradient is the increment beyond that: the same direction, roughly half the size, and specifically tied to the low-rated stock.
+A one-standard-deviation higher D-or-below share is associated with 12–18% less outstanding mortgage credit per certificate or per resident, conditional on deprivation, in every denominator treatment. The stability across specifications matters because the denominator error is non-classical (Section 4): certification intensity correlates with both regressors, yet the coefficient moves only between −0.124 and −0.180 whether the denominator is certificates, population, existing-dwellings-only certificates, or freed entirely. In levels, the headline coefficient of −0.140 log points corresponds to roughly 13% less credit per certificate per standard deviation, with the specification band spanning roughly 12–18%. Deprivation itself carries the larger gradient ($\beta_{\mathrm{IMD}} = -0.3044$, SE 0.0188, in the headline specification): deprived areas hold much less mortgage debt for well-understood reasons of tenure, prices, and incomes. The energy-performance gradient is the increment beyond that: the same direction, roughly half the size, and specifically tied to the low-rated stock.
 
 We emphasise the interpretation boundaries. The association is cross-sectional; it cannot distinguish lender behaviour from demand composition, tenure mix, price levels, or transaction frequency. The lending numerator covers participating UK Finance lenders (~73% of balances) and all tenures, while the denominator is certificates, a level-interpretation mismatch that the per-certificate wording only partially resolves. What the fact establishes is the base state: as the 2030 mandate arrives, low-EPC areas are already credit-thin conditional on deprivation, so any underwriting response to the mandate operates on an existing gradient rather than creating one from neutrality.
 
-A complementary regression provides evidence against the distress interpretation of that gradient. Mortgage possession claims per 1,000 lodged certificates (2019) load on deprivation, not on low-EPC stock: conditional on each other, β_IMD = +0.198 (SE 0.022) and β_F/G = −0.103 (SE 0.018). Low-rated areas are not visibly distress-prone once deprivation is held fixed; if anything, the reverse. Whatever drives the credit-quantity gradient, it is not an excess of observable mortgage distress in low-EPC places.
+A complementary regression provides evidence against the distress interpretation of that gradient. Mortgage possession claims per 1,000 lodged certificates (2019) load on deprivation, not on low-EPC stock: conditional on each other, $\beta_{\mathrm{IMD}} = +0.198$ (SE 0.022) and $\beta_{\mathrm{F/G}} = -0.103$ (SE 0.018). Low-rated areas are not visibly distress-prone once deprivation is held fixed; if anything, the reverse. Whatever drives the credit-quantity gradient, it is not an excess of observable mortgage distress in low-EPC places.
 
 ### 6.3 The MEES compliance dates: descriptive event studies
 
@@ -181,13 +181,13 @@ Figure 2 shows event studies around the 1 April 2018 E-floor (new tenancies), co
 
 ![Figure 2](../figures/Figure_2_mees_event_study.png)
 
-Figure 2. MEES event studies: top-quartile F/G-share local authorities versus the rest. Coefficients on top-quartile × quarter interactions, base 2018Q1, 95% confidence intervals, standard errors clustered by LA; dashed line marks the 1 April 2018 E-floor for new tenancies. (a) Log residential transactions, 2016Q1–2019Q4. (b) Log outstanding mortgage lending, 2016Q1–2021Q4; COVID-19 period shaded. Joint pre-trend tests reject flat pre-paths for both panels (Table 3): estimates are descriptive, not causal.
+Figure 2. MEES event studies: top-quartile F/G-share local authorities versus the rest. Coefficients on $\text{top-quartile} \times \text{quarter}$ interactions, base 2018Q1, 95% confidence intervals, standard errors clustered by LA; dashed line marks the 1 April 2018 E-floor for new tenancies. (a) Log residential transactions, 2016Q1–2019Q4. (b) Log outstanding mortgage lending, 2016Q1–2021Q4; COVID-19 period shaded. Joint pre-trend tests reject flat pre-paths for both panels (Table 3): estimates are descriptive, not causal.
 
 Both main outcomes fail joint pre-trend tests (Table 3). Wald tests that the eight pre-2018Q1 event-study interactions are jointly zero reject decisively for transactions and lending.
 
-Table 3. MEES-2018 pooled difference-in-differences and joint pre-trend tests. Pooled DiD: coefficient on z(F/G share, 2017Q4) × post-2018Q2, window 2015Q1–2019Q4, N = 6,360, LA and quarter fixed effects, clustered by LA. Pre-trend test: cluster-robust Wald test that the eight pre-2018Q1 top-quartile × quarter interactions are jointly zero, reported in F-form (F = W/8); the equivalent χ²-form statistics are W = 8F, i.e. 67.0 (transactions) and 64.3 (lending). Treatment distribution: F/G share mean 0.068, p25 0.047, p75 0.080, max 0.356.
+Table 3. MEES-2018 pooled difference-in-differences and joint pre-trend tests. Pooled DiD: coefficient on $z(\text{F/G share, 2017Q4}) \times \text{post-2018Q2}$, window 2015Q1–2019Q4, N = 6,360, LA and quarter fixed effects, clustered by LA. Pre-trend test: cluster-robust Wald test that the eight pre-2018Q1 $\text{top-quartile} \times \text{quarter}$ interactions are jointly zero, reported in F-form ($F = W/8$); the equivalent $\chi^2$-form statistics are $W = 8F$, i.e. 67.0 (transactions) and 64.3 (lending). Treatment distribution: F/G share mean 0.068, p25 0.047, p75 0.080, max 0.356.
 
-| Outcome | DiD β (SE) | p | Pre-trend F(8, ·) | p | Verdict |
+| Outcome | DiD $\beta$ (SE) | p | Pre-trend $F(8,\,\cdot\,)$ | p | Verdict |
 |---|---|---|---|---|---|
 | Log transactions | +0.0269 (0.0041) | <0.0001 | 8.4 | 2.6 × 10⁻¹⁰ | descriptive |
 | Log median price | −0.0028 (0.0030) | 0.36 | 1.9 | 0.064 | null |
@@ -203,15 +203,15 @@ The April 2020 phase (all existing tenancies) coincides exactly with the first C
 
 ### 6.4 The 21 January 2026 announcement: the market's first response to the 2030 mandate
 
-The 2026 announcement provides the cleaner design: dated to the day, effectively unanticipated in its final form, and differentially binding in proportion to pre-existing D-or-below stock. Figure 3 shows monthly event-study coefficients on z(D-or-below share, 2025Q4) × month over 2025-01–2026-05 (base 2025-12); Table 4 reports the pooled post-announcement DiD with robustness rows.
+The 2026 announcement provides the cleaner design: dated to the day, effectively unanticipated in its final form, and differentially binding in proportion to pre-existing D-or-below stock. Figure 3 shows monthly event-study coefficients on $z(\text{D-or-below share, 2025Q4}) \times \text{month}$ over 2025-01–2026-05 (base 2025-12); Table 4 reports the pooled post-announcement DiD with robustness rows.
 
 ![Figure 3](../figures/Figure_3_2026_announcement_event_study.png)
 
-Figure 3. Event study around the 21 January 2026 Warm Homes Plan announcement (EPC C by 2030 for the private rented sector). Coefficients on z(share D-or-below, 2025Q4) × month, base 2025-12, 95% confidence intervals, standard errors clustered by LA; N = 5,401 LA-months. (a) Log transactions; (b) log median price. The final two months are shaded provisional (registration lag). The post window is four months; monthly effects below roughly 2–4% are undetectable at this design's power.
+Figure 3. Event study around the 21 January 2026 Warm Homes Plan announcement (EPC C by 2030 for the private rented sector). Coefficients on $z(\text{share D-or-below, 2025Q4}) \times \text{month}$, base 2025-12, 95% confidence intervals, standard errors clustered by LA; N = 5,401 LA-months. (a) Log transactions; (b) log median price. The final two months are shaded provisional (registration lag). The post window is four months; monthly effects below roughly 2–4% are undetectable at this design's power.
 
-Table 4. Pooled announcement difference-in-differences with robustness rows. Coefficient on z(share D-or-below, 2025Q4) × post (post = 2026-02 onwards), LA and month fixed effects, clustered by LA, window 2025-01–2026-05. "SDLT months" are 2025-03/04, contaminated by stamp-duty forestalling (national transaction counts 122,843 in 2025-03 against 33,683 in 2025-04); "provisional" are 2026-04/05, incomplete due to registration lag.
+Table 4. Pooled announcement difference-in-differences with robustness rows. Coefficient on $z(\text{share D-or-below, 2025Q4}) \times \mathrm{post}$ ($\mathrm{post}$ = 2026-02 onwards), LA and month fixed effects, clustered by LA, window 2025-01–2026-05. "SDLT months" are 2025-03/04, contaminated by stamp-duty forestalling (national transaction counts 122,843 in 2025-03 against 33,683 in 2025-04); "provisional" are 2026-04/05, incomplete due to registration lag.
 
-| Sample | N | Log transactions β (SE, p) | Log median price β (SE, p) |
+| Sample | N | Log transactions $\beta$ (SE, p) | Log median price $\beta$ (SE, p) |
 |---|---|---|---|
 | Full window | 5,401 | +0.0238 (0.0079, p = 0.003) | +0.0098 (0.0047, p = 0.037) |
 | Drop SDLT months 2025-03/04 | 4,765 | +0.0238 (0.0084, p = 0.005) | +0.0106 (0.0035, p = 0.003) |
@@ -236,17 +236,17 @@ Other findings support the underlying concern: the credit-quantity gradient is r
 
 ### 7.2 Implications for mandate design
 
-The rural margin is the binding one. Because the F/G tail loads on rurality (β_rural four times β_IMD, R² = 0.49), the 2030 mandate's exemption and support architecture will bind hardest in rural private rented stock (older, detached, off-gas-grid), not primarily in deprived urban areas. Fuel-poverty targeting keyed to deprivation indices will miss much of the exposed stock; the rural axis needs its own instruments, consistent with long-standing evidence that rural energy poverty is a distinct phenomenon [22].
+The rural margin is the binding one. Because the F/G tail loads on rurality ($\beta_{\mathrm{rural}}$ four times $\beta_{\mathrm{IMD}}$, $R^2 = 0.49$), the 2030 mandate's exemption and support architecture will bind hardest in rural private rented stock (older, detached, off-gas-grid), not primarily in deprived urban areas. Fuel-poverty targeting keyed to deprivation indices will miss much of the exposed stock; the rural axis needs its own instruments, consistent with long-standing evidence that rural energy poverty is a distinct phenomenon [22].
 
 The £10,000 cap (with the Property Value Adjustment below £100,000) determines who exits rather than upgrades. In low-value, high-D areas the cap is a large fraction of property value, and realised savings will predictably undershoot engineering projections [23]; where upgrade economics fail, the margin of adjustment is sale or withdrawal from the rental market. Our announcement result (differential turnover, not yet differential prices) is consistent with this margin beginning to move first, though buyer-type data would be needed to confirm it.
 
 More than ninety green mortgage products [3] overwhelmingly reward already-efficient properties with cheaper credit. Applied to a market where low-EPC areas are already credit-thin conditional on deprivation, efficiency-contingent pricing deepens the existing quantity gradient unless matched by retrofit-lending products that move properties across the threshold. The distributional case for shifting green-mortgage design from "discounts for A/B" toward "finance for D-to-C" follows directly from Table 2, and the arrears evidence [4] suggests such lending need not be actuarially generous: post-retrofit properties migrate toward the lower-arrears pool.
 
-For lenders and supervisors, the finding that possessions load on deprivation rather than on EPC (conditional on each other) cautions against reading low-EPC areas as high-credit-risk areas per se. The credit-thinness of low-rated places is not matched by observable distress; supervisory encouragement of EPC-based underwriting should distinguish transition-risk management from de facto geographic exclusion, and monitoring of the 2030 run-up should track quantities (originations by area × EPC), not only pricing.
+For lenders and supervisors, the finding that possessions load on deprivation rather than on EPC (conditional on each other) cautions against reading low-EPC areas as high-credit-risk areas per se. The credit-thinness of low-rated places is not matched by observable distress; supervisory encouragement of EPC-based underwriting should distinguish transition-risk management from de facto geographic exclusion, and monitoring of the 2030 run-up should track quantities (originations by $\text{area} \times \text{EPC}$), not only pricing.
 
 ### 7.3 The 2026 announcement as an ongoing natural experiment
 
-The 21 January 2026 announcement will be the reference event for UK residential transition-risk research for years: it is dated, national, differentially binding, and observable in open data at monthly frequency. This paper contributes the first four months. The design we specify (z(D-share) × month with LA and month fixed effects, with SDLT and provisional-month robustness) re-runs mechanically as Price Paid registrations complete, and its power improves with every month of data. The natural extensions as data accrue are heterogeneity by private-rented-sector share (the mandate is PRS-specific), by the £100,000 Property Value Adjustment threshold, and (should any lender-side geography become available again) the credit-quantity response that the discontinued UK Finance series makes currently unobservable.
+The 21 January 2026 announcement will be the reference event for UK residential transition-risk research for years: it is dated, national, differentially binding, and observable in open data at monthly frequency. This paper contributes the first four months. The design we specify ($z(\text{D-share}) \times \text{month}$ with LA and month fixed effects, with SDLT and provisional-month robustness) re-runs mechanically as Price Paid registrations complete, and its power improves with every month of data. The natural extensions as data accrue are heterogeneity by private-rented-sector share (the mandate is PRS-specific), by the £100,000 Property Value Adjustment threshold, and (should any lender-side geography become available again) the credit-quantity response that the discontinued UK Finance series makes currently unobservable.
 
 ## 8. Limitations
 
@@ -367,17 +367,17 @@ Table A1. EPC band shares of lodged certificates by LA deprivation decile. Engla
 | 9 | 0.0039 | 0.1142 | 0.3295 | 0.3829 | 0.1328 | 0.0282 | 0.0085 | 0.5524 |
 | 10 (most deprived) | 0.0027 | 0.0946 | 0.3355 | 0.3842 | 0.1428 | 0.0299 | 0.0103 | 0.5672 |
 
-Table A2. MEES April 2020 phase (COVID-confounded; not interpretable as a policy effect). Coefficient on z(F/G share, 2017Q4) × post-2020Q2, window 2019Q1–2021Q4, N = 3,816, LA and quarter fixed effects, clustered by LA. The compliance date coincides exactly with the first COVID-19 lockdown.
+Table A2. MEES April 2020 phase (COVID-confounded; not interpretable as a policy effect). Coefficient on $z(\text{F/G share, 2017Q4}) \times \text{post-2020Q2}$, window 2019Q1–2021Q4, N = 3,816, LA and quarter fixed effects, clustered by LA. The compliance date coincides exactly with the first COVID-19 lockdown.
 
-| Outcome | β | SE | p |
+| Outcome | $\beta$ | SE | p |
 |---|---|---|---|
 | Log transactions | +0.0125 | 0.0053 | 0.018 |
 | Log median price | +0.0048 | 0.0027 | 0.077 |
 | Log outstanding lending | −0.0084 | 0.0015 | <0.0001 |
 
-Table A3. Monthly event-study coefficients around the 21 January 2026 announcement. Coefficients on z(share D-or-below, 2025Q4) × month, base 2025-12, clustered by LA, N = 5,401. Asterisk marks |β| > 1.96 SE. 2026-04/05 provisional (registration lag). Source: `data/processed/es_2026_coefs.csv` and `analysis_results.txt`.
+Table A3. Monthly event-study coefficients around the 21 January 2026 announcement. Coefficients on $z(\text{share D-or-below, 2025Q4}) \times \text{month}$, base 2025-12, clustered by LA, N = 5,401. Asterisk marks $|\beta| > 1.96\,\text{SE}$. 2026-04/05 provisional (registration lag). Source: `data/processed/es_2026_coefs.csv` and `analysis_results.txt`.
 
-| Month | Log transactions β (SE) | Log median price β (SE) |
+| Month | Log transactions $\beta$ (SE) | Log median price $\beta$ (SE) |
 |---|---|---|
 | 2025-01 | −0.0291 (0.0184) | −0.0051 (0.0081) |
 | 2025-02 | −0.0262 (0.0112)* | −0.0120 (0.0060)* |
@@ -401,11 +401,11 @@ Table A4. Auxiliary cross-sections (England, N = 296, HC1).
 
 | Regression | Coefficient | SE | p |
 |---|---|---|---|
-| share D-or-below ~ z(IMD) | +0.0079 | 0.0045 | 0.077 |
-| share F/G ~ z(IMD) | −0.0036 | 0.0015 | 0.014 |
-| share F/G ~ z(IMD), controlling z(rural share): β_IMD | +0.0053 | 0.0011 | 1.2 × 10⁻⁶ |
-| share F/G ~ z(rural share), controlling z(IMD): β_rural | +0.0215 | 0.0028 | 3.9 × 10⁻¹⁴ |
-| Possession claims per 1,000 certificates (2019) ~ z(F/G), controlling z(IMD): β_F/G | −0.1032 | 0.0182 | 1.3 × 10⁻⁸ |
-| Possession claims per 1,000 certificates (2019) ~ z(IMD), controlling z(F/G): β_IMD | +0.1980 | 0.0219 | 1.7 × 10⁻¹⁹ |
+| $\text{share D-or-below} \sim z(\mathrm{IMD})$ | +0.0079 | 0.0045 | 0.077 |
+| $\text{share F/G} \sim z(\mathrm{IMD})$ | −0.0036 | 0.0015 | 0.014 |
+| $\text{share F/G} \sim z(\mathrm{IMD})$, controlling $z(\text{rural share})$: $\beta_{\mathrm{IMD}}$ | +0.0053 | 0.0011 | 1.2 × 10⁻⁶ |
+| $\text{share F/G} \sim z(\text{rural share})$, controlling $z(\mathrm{IMD})$: $\beta_{\mathrm{rural}}$ | +0.0215 | 0.0028 | 3.9 × 10⁻¹⁴ |
+| Possession claims per 1,000 certificates (2019) $\sim z(\mathrm{F/G})$, controlling $z(\mathrm{IMD})$: $\beta_{\mathrm{F/G}}$ | −0.1032 | 0.0182 | 1.3 × 10⁻⁸ |
+| Possession claims per 1,000 certificates (2019) $\sim z(\mathrm{IMD})$, controlling $z(\mathrm{F/G})$: $\beta_{\mathrm{IMD}}$ | +0.1980 | 0.0219 | 1.7 × 10⁻¹⁹ |
 
-Auxiliary descriptives: corr(share F/G, rural share) = 0.681; corr(rural share, z(IMD)) = −0.416; mean rural postcode share 0.243 (318 LADs). Wales (22 LAs): Spearman ρ(mean WIMD-2019 rank, share D-or-below) = 0.089. Certification-intensity diagnostics: corr(z(certs/pop), z(IMD)) = +0.29; corr(z(certs/pop), z(D-share)) = −0.22; 27 of 296 LAs exceed one certificate per 2.3 residents at 2021Q4; England cumulative lodgements 27,391,760 by 2025Q4.
+Auxiliary descriptives: $\mathrm{corr}(\text{share F/G}, \text{rural share}) = 0.681$; $\mathrm{corr}(\text{rural share}, z(\mathrm{IMD})) = -0.416$; mean rural postcode share 0.243 (318 LADs). Wales (22 LAs): Spearman $\rho(\text{mean WIMD-2019 rank}, \text{share D-or-below}) = 0.089$. Certification-intensity diagnostics: $\mathrm{corr}(z(\text{certs/pop}), z(\mathrm{IMD})) = +0.29$; $\mathrm{corr}(z(\text{certs/pop}), z(\text{D-share})) = -0.22$; 27 of 296 LAs exceed one certificate per 2.3 residents at 2021Q4; England cumulative lodgements 27,391,760 by 2025Q4.

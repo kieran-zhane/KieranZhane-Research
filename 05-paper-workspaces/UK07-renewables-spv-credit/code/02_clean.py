@@ -133,6 +133,44 @@ def clean_repd() -> pd.DataFrame:
     return df
 
 
+def clean_bmu_map() -> pd.DataFrame:
+    df = pd.read_csv(RAW / "lccc_cfd_to_bm_unit_mapping.csv").drop(columns=["_id"])
+    df["Effective_From"] = pd.to_datetime(df["Effective_From"].astype(str).str[:10], errors="coerce")
+    df.to_parquet(PROC / "cfd_bmu_map.parquet", index=False)
+    return df
+
+
+def clean_bmu_registry() -> pd.DataFrame:
+    import json
+
+    recs = json.loads((RAW / "elexon_bmunits_all.json").read_text())
+    df = pd.DataFrame(recs)
+    keep = ["elexonBmUnit", "nationalGridBmUnit", "bmUnitName", "leadPartyName",
+            "fuelType", "generationCapacity"]
+    df = df[[c for c in keep if c in df.columns]]
+    df.to_parquet(PROC / "bmu_registry.parquet", index=False)
+    return df
+
+
+def clean_b1610() -> pd.DataFrame:
+    """Half-hourly metered output per BMU -> hourly MWh per plant.
+
+    B1610 `quantity` is the metered output level in MW for the settlement
+    period; energy over a half-hour SP is quantity/2 MWh. Negative values
+    (station import while not generating) are retained as recorded.
+    """
+    df = pd.read_csv(RAW / "elexon_b1610_ar3.csv")
+    df["settlementDate"] = pd.to_datetime(df["settlementDate"])
+    df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
+    df = df.dropna(subset=["quantity"])
+    df = df.drop_duplicates(subset=["bmUnit", "settlementDate", "settlementPeriod"])
+    df["mwh"] = df["quantity"] / 2.0
+    # SP -> hour index (SP 1-2 = hour 1, ...), matching the hourly IMRP convention
+    df["hour_idx"] = ((df["settlementPeriod"] - 1) // 2) + 1
+    df.to_parquet(PROC / "b1610_ar3.parquet", index=False)
+    return df
+
+
 def main() -> None:
     gen = clean_generation()
     print(f"gen_daily: {len(gen):,} rows, {gen['Settlement_Date'].min().date()} .. "
@@ -152,6 +190,20 @@ def main() -> None:
         print(f"mid_sp: {len(mid):,} rows, {mid['date'].min().date()} .. {mid['date'].max().date()}")
     else:
         print("WARNING: elexon_mid_2016_2026.csv not present yet — run 01_download.py first")
+
+    # --- Rev 3 (red-team) additions ---
+    if (RAW / "lccc_cfd_to_bm_unit_mapping.csv").exists():
+        bm = clean_bmu_map()
+        print(f"cfd_bmu_map: {len(bm):,} rows, {bm['CFD_Id'].nunique()} CfDs")
+    if (RAW / "elexon_bmunits_all.json").exists():
+        reg = clean_bmu_registry()
+        print(f"bmu_registry: {len(reg):,} BMUs")
+    if (RAW / "elexon_b1610_ar3.csv").exists():
+        b = clean_b1610()
+        print(f"b1610_ar3: {len(b):,} half-hourly rows, {b['settlementDate'].min().date()} .. "
+              f"{b['settlementDate'].max().date()}, plants={sorted(b['plant'].unique())}")
+        print("  per-plant metered output (GWh, all data):")
+        print((b.groupby('plant')['mwh'].sum() / 1e3).round(1).to_string())
 
 
 if __name__ == "__main__":

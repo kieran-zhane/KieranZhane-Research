@@ -62,7 +62,30 @@ LCCC_FILES = {
         "https://dp.lowcarboncontracts.uk/datastore/dump/d0e58993-d8b2-4ab5-90e0-518b1e7b2f1e?format=csv",
         "lccc_imrp_actuals.csv",
     ),
+    "cfd_to_bm_unit_mapping": (
+        "https://dp.lowcarboncontracts.uk/datastore/dump/c16f141d-2db9-4160-ade1-d0d19d224dc9?format=csv",
+        "lccc_cfd_to_bm_unit_mapping.csv",
+    ),
 }
+
+# --- Rev 3 (red-team) additions: AR3 deferral-premium inputs ---------------
+# Per-BMU metered output (Elexon B1610) for the AR3 offshore plants. BMU
+# identity is established from two independent public sources: LCCC's own
+# CfD-to-BM-Unit mapping (Sofia only) and the Elexon BMU registry
+# (leadPartyName / bmUnitName), downloaded below and cross-checked in
+# 02_clean.py. Dogger Bank C has NO registered BMU (verified 2026-07-16) and
+# therefore contributes no output.
+ELEXON_BMUNITS_URL = "https://data.elexon.co.uk/bmrs/api/v1/reference/bmunits/all"
+ELEXON_B1610_STREAM = "https://data.elexon.co.uk/bmrs/api/v1/datasets/B1610/stream"
+
+AR3_BMUS = {
+    "Seagreen": ["T_SGRWO-1", "T_SGRWO-2", "T_SGRWO-3", "T_SGRWO-4", "T_SGRWO-5", "T_SGRWO-6"],
+    "Dogger Bank A": ["T_DBAWO-1", "T_DBAWO-2", "T_DBAWO-3", "T_DBAWO-4", "T_DBAWO-5"],
+    "Dogger Bank B": ["T_DBBWO-1", "T_DBBWO-2", "T_DBBWO-3", "T_DBBWO-4", "T_DBBWO-5"],
+    "Sofia": ["T_SOFOW-11", "T_SOFOW-12", "T_SOFOW-21", "T_SOFOW-22"],
+}
+B1610_START = dt.date(2022, 1, 1)
+B1610_CHUNK_DAYS = 90
 
 REPD_URL = (
     "https://assets.publishing.service.gov.uk/media/"
@@ -178,6 +201,76 @@ def download_elexon_mid(manifest: list[dict]) -> None:
     )
 
 
+def download_bmu_registry(manifest: list[dict]) -> None:
+    """Elexon BMU registry — authoritative public BMU identity (lead party, name)."""
+    out = RAW / "elexon_bmunits_all.json"
+    print("Elexon BMU registry")
+    fetch(ELEXON_BMUNITS_URL, out)
+    n = len(json.loads(out.read_text()))
+    manifest.append(
+        {
+            "dataset": "elexon_bmu_registry",
+            "source": "Elexon Insights API, BM Unit reference registry",
+            "url": ELEXON_BMUNITS_URL,
+            "file": out.name,
+            "licence": "Elexon BSC open data (free re-use with attribution)",
+            "rows": n,
+            "sha256": sha256(out),
+        }
+    )
+
+
+def download_b1610(manifest: list[dict]) -> None:
+    """Elexon B1610 half-hourly metered output for the AR3 offshore BMUs."""
+    out = RAW / "elexon_b1610_ar3.csv"
+    end = dt.date.today()
+    frames: list[pd.DataFrame] = []
+    for plant, bmus in AR3_BMUS.items():
+        for bmu in bmus:
+            d = B1610_START
+            got = 0
+            while d <= end:
+                d2 = min(d + dt.timedelta(days=B1610_CHUNK_DAYS - 1), end)
+                url = (
+                    f"{ELEXON_B1610_STREAM}?from={d.isoformat()}T00:00Z"
+                    f"&to={d2.isoformat()}T23:59Z&bmUnit={bmu}"
+                )
+                for attempt in range(1, 5):
+                    try:
+                        r = requests.get(url, headers=UA, timeout=180)
+                        r.raise_for_status()
+                        rows = r.json()
+                        break
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  B1610 {bmu} {d}..{d2} attempt {attempt}: {e}", file=sys.stderr)
+                        time.sleep(3 * attempt)
+                else:
+                    raise RuntimeError(f"B1610 chunk failed: {bmu} {d}..{d2}")
+                if rows:
+                    df = pd.DataFrame(rows)
+                    df["plant"] = plant
+                    frames.append(df)
+                    got += len(df)
+                d = d2 + dt.timedelta(days=1)
+                time.sleep(0.2)
+            print(f"  {plant:14s} {bmu:12s} {got:7,} rows")
+    b = pd.concat(frames, ignore_index=True)
+    b = b.drop_duplicates(subset=["bmUnit", "settlementDate", "settlementPeriod"])
+    b = b.sort_values(["bmUnit", "settlementDate", "settlementPeriod"])
+    b.to_csv(out, index=False)
+    manifest.append(
+        {
+            "dataset": "elexon_b1610_ar3",
+            "source": "Elexon Insights API, B1610 half-hourly metered generation (AR3 offshore BMUs)",
+            "url": f"{ELEXON_B1610_STREAM}?bmUnit=<20 AR3 BMUs>&from={B1610_START}&to={end}",
+            "file": out.name,
+            "licence": "Elexon BSC open data (free re-use with attribution)",
+            "rows": len(b),
+            "sha256": sha256(out),
+        }
+    )
+
+
 def write_manifest(manifest: list[dict]) -> None:
     lines = [
         "# Data manifest — UK-7 (Cannibalisation and Credit)",
@@ -206,6 +299,8 @@ def main() -> None:
     download_lccc(manifest)
     download_repd(manifest)
     download_elexon_mid(manifest)
+    download_bmu_registry(manifest)
+    download_b1610(manifest)
     write_manifest(manifest)
 
 

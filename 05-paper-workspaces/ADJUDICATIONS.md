@@ -190,3 +190,76 @@ wrong still costs credibility.
 `analysis_summary.json` **byte-identical** to the deposited one; every figure in Tables
 2–6 and A1–A3 verified. As with UK-7, no computational error was found — the failures are
 inferential and interpretive.
+
+---
+
+## A5 — UK-11: the headline finding did not survive. What the paper becomes.
+
+**Date:** 16 July 2026 · **Affects:** UK-11 · **Trigger:** Rev 3 computations ordered by A4
+
+**The test the referees demanded, run on the paper's own data:**
+
+| Specification | b (pp per +100 measures/1,000 hh) | se | p |
+|---|---|---|---|
+| LA + year FE (the published headline) | −1.759 | 0.315 | <0.001 |
+| + region × year FE | −0.920 | 0.223 | <0.001 |
+| + IMD 2019 × year | +0.106 | 0.325 | 0.744 |
+| + baseline fuel poverty × year | +0.585 | 0.269 | 0.031 |
+| **Full battery** | **+0.175** | 0.174 | **0.314** |
+
+The estimate halves under region × year and **dies under attribute × year**, retaining 10%
+of baseline. Baseline-FP × year flips it positive and significant: the signature of
+**convergence by baseline level, not local delivery**. The CS design agrees — residualising
+on region × year cuts the ATT from −0.757 to −0.275.
+
+**Three findings compound it:**
+1. **Definitional band 0.87–3.88 pp contains −1.76 pp** (implied 0.176 exits/measure). The
+   data cannot reject that the *entire* effect was reclassification.
+2. **Possessions MDE 0.415/1,000** requires treated households' claims to fall **245% of
+   baseline** — more than complete elimination. The null is uninformative, not evidence.
+3. **TWFE weights are 72.4% on the 51 always-treated LAs the CS design excludes.** The two
+   estimators never described the same population; the reported "corroboration" was not
+   apples-to-apples.
+
+**Supervisor resolution: the evaluation paper is dead; the measurement paper is real.**
+
+UK-11 may no longer claim that ECO reduces official fuel poverty. It must not be quietly
+softened into "suggestive evidence" — the full battery returns p = 0.314 with the sign
+reversed. The paper is rewritten around what the data *does* support, which is a stronger
+contribution for this journal than the evaluation ever was:
+
+1. **Targeting is real and measurable** (r = 0.70; 3.5× quintile gradient). Descriptive,
+   robust, unaffected.
+2. **Naive evaluation of a targeted programme recovers targeting, not effect** — now
+   demonstrated with a full battery, not asserted: −0.52 → −0.06 in the cross-section, and
+   −1.76 → +0.175 in the panel.
+3. **The official metric cannot distinguish reclassification from hardship relief** — with
+   arithmetic: the effect lies inside the definitional band.
+4. **Open data cannot detect hardship effects at this resolution** — with the MDE, not a
+   shrug.
+5. **Therefore the indicator is structurally incapable of validating the policy it scores.**
+   That is the Goodhart thesis, now *demonstrated* rather than argued, and it generalises to
+   every efficiency-conditioned energy-poverty metric.
+
+This is a measurement-critique paper, not a programme evaluation. It is more honest, more
+methodologically useful, and better suited to Ecological Economics than the original.
+
+**Discipline to preserve.** The pipeline found two significant offsetting coefficients in
+the decomposed landlord null (arrears −0.223, p = 0.017; s.21 accelerated +0.199,
+p = 0.028), then applied the *same* battery that killed the headline and watched it collapse
+to +0.076 (p = 0.566). It reported the result as fragile rather than as a finding, on the
+grounds that a laxer standard there would reproduce exactly the asymmetry R3 criticised.
+**Ratified.** No result in this paper may be held to a lower evidential bar than the one
+that killed its headline.
+
+**Pipeline corrections to referees (16 of 20 referee assertions verified; 4 corrected):**
+measures-per-home 1.722, not R1's 1.4 (their dilution arithmetic was ~20% optimistic);
+landlord baseline 2.92/1,000, not R1's 4–6 (this *strengthens* R1's own point — the required
+fall rises to 245%); levy £57.23/household-year and £1.63bn/yr, not R1's £35–40 and £1bn
+(~50% higher, direction right). R2's threshold figures reproduced exactly (−0.624/−0.757/
+−1.257), as did R3's 0.18 exits-per-measure (0.176).
+
+**Not computable, and stated as such:** the ECO-specific band-crossing share (Table 4.4
+publishes matrices for LAD/HUG/SHDF only — no ECO matrix exists in any edition), so a
+clearly-labelled grant-scheme analogue plus a sensitivity grid is used; levy incidence by
+decile (needs LCFS/NEED), so regressivity is stated but unsigned.

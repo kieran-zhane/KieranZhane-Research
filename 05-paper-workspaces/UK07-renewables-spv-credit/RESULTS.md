@@ -1,30 +1,44 @@
 # UK-7 Results — Cannibalisation and Credit: Revenue Risk in the UK Renewables Fleet
 
-**Status: G2 (results-real).** Every number below was computed by the pipeline on
-downloaded data. Reproduce with:
+**Revision: Rev 3 — post-red-team computations (2026-07-16).** Every number below
+was computed by the pipeline on downloaded data. Reproduce with:
 
 ```
-.venv/bin/python code/01_download.py   # downloads all raw data, writes data/raw/MANIFEST.md
+.venv/bin/python code/01_download.py   # all raw data incl. Elexon B1610; writes data/raw/MANIFEST.md
 .venv/bin/python code/02_clean.py      # typed parquet tables in data/processed/
 .venv/bin/python code/03_analysis.py   # all numbers below; CSVs in data/processed/analysis/
-.venv/bin/python code/04_figures.py    # figures/Figure_1..4 (300 dpi PNG)
+.venv/bin/python code/04_figures.py    # figures/Figure_1..8 (300 dpi PNG)
 ```
 
-Downloaded 2026-07-15. All sources open (OGL v3 / Elexon open data); no API keys.
+Downloaded 2026-07-16. All sources open (OGL v3 / Elexon open data); no API keys.
+
+> **Rev 3 scope.** Section 9 answers the G5 red team (R1/R2/R3 + ADJUDICATIONS §A3)
+> with new computations only — no new framing, no adopted numbers. Where a
+> referee supplied an expected value, it was recomputed independently and the
+> agreement (or disagreement) is recorded in §9.8.
 
 ## Data
 
 | Dataset | Source | Rows | Span |
 |---|---|---|---|
-| Actual CfD Generation and avoided GHG emissions | LCCC Data Portal (CKAN) | 110,639 | 2016-06-30 to 2026-07-05 (daily, per CfD unit) |
-| IMRP actuals (GB day-ahead hourly reference price) | LCCC Data Portal | 87,984 | 2016-06-30 to 2026-07-13 (hourly) |
+| Actual CfD Generation and avoided GHG emissions | LCCC Data Portal (CKAN) | 110,720 | 2016-06-30 to 2026-07-06 (daily, per CfD unit) |
+| IMRP actuals (GB day-ahead hourly reference price) | LCCC Data Portal | 88,008 | 2016-06-30 to 2026-07-14 (hourly) |
 | CfD Contract Portfolio Status (register) | LCCC Data Portal | 612 contracts | AR1–AR7 + Investment Contracts |
 | Auction Outcomes (strike prices by round) | LCCC Data Portal | 569 projects | AR1–AR7 |
 | Forecast CfD Payments | LCCC Data Portal | 1,380 | Q3–Q4 2026 determinations |
-| Elexon MID (market index, half-hourly, cross-check) | Elexon Insights API | 328,494 raw / 164,118 SP after VW-aggregation | 2016-09-12 to 2026-07-15 |
+| Elexon MID (market index, half-hourly, cross-check) | Elexon Insights API | 328,542 raw / 164,166 SP after VW-aggregation | 2016-09-12 to 2026-07-16 |
+| **CfD-to-BM-Unit mapping** *(Rev 3)* | LCCC Data Portal | 161 rows / 115 CfDs | current mapping |
+| **Elexon BM Unit registry** *(Rev 3)* | Elexon Insights API | 3,035 BMUs | current |
+| **Elexon B1610 metered output, AR3 offshore BMUs** *(Rev 3)* | Elexon Insights API | 891,880 half-hourly rows (20 BMUs) | 2022-07-13 to 2026-07-09 |
 | REPD Q1 2026 | DESNZ | 14,316 parsed records (manifest line count 15,919 incl. embedded newlines) | GB+NI planning database |
 
 Provenance, URLs and sha256 checksums: `data/raw/MANIFEST.md`.
+
+**Snapshot note (Rev 3).** LCCC updates daily, so Rev 3 re-downloaded on 2026-07-16
+(Rev 2: 2026-07-15). Every **full-year** figure R2 verified is *unchanged*
+(offshore 2024 capture ratio 0.9249; offshore 2025 0.9143; onshore 2025 0.8892;
+solar 2025 0.8484; 2025 negative hours 168; AR4 2025 gap −£2.95/MWh). Only the
+2026 partial year moved (IMRP hours 4,655 → 4,679; +81 generation rows).
 
 ## (i) Capture prices and cannibalisation (Figure 1)
 
@@ -159,6 +173,252 @@ strike-price hedge.
   recent market prices, while AR4 strikes sit at or below market. AR3 is absent:
   no AR3 contract has activated. Sources: LCCC Actual CfD Generation dataset;
   LCCC IMRP actuals.*
+
+---
+
+# 9. Rev 3 — post-red-team computations
+
+All produced by `code/03_analysis.py` (Rev 3 section) on the 2026-07-16 snapshot.
+
+## 9.1 Price-base correction (R1 M1, R2 #1) — `auction_strikes_by_round.csv`
+
+The old column `cw_strike_2012GBP_MWh` was **silently mislabelled**: AR7 rows carry
+DESNZ's 2024 base. Fixed by renaming to `cw_strike_award_base`, adding an explicit
+`price_base` column (2012 for AR1–AR6; 2024 for AR7), and adding
+`cw_strike_2012_common` on one base.
+
+**Deflator, verified not adopted.** DESNZ publishes AR7 in *both* bases, which
+identifies it exactly: 65.45/91.20 = 0.717654 and 64.23/89.49 = 0.717733 →
+**0.717694**. Independent corroboration: the CfD CPI indexation factor implied by
+the settlement record for 2024 (contracts that activated; median across 17 units)
+is **1.391**, against the DESNZ-implied 1/0.7177 = **1.3934** — agreement to 0.17 %.
+The referees' 0.7177 is therefore confirmed by an independent internal route.
+
+Capacity-weighted awarded strikes on a **common 2012 base**:
+
+| Technology | AR4 | AR5 | AR6 | AR7 (as published, 2024) | **AR7 (2012 base)** | AR7 vs AR6 |
+|---|---|---|---|---|---|---|
+| Offshore wind | 37.35 | — | 57.39 | 90.91 | **65.25** | **+13.7 %** (real re-rating) |
+| Onshore wind | 42.47 | 52.29 | 50.90 | 72.24 | **51.85** | **+1.9 %** (flat) |
+| Solar PV | 45.99 | 47.00 | 50.07 | 65.23 | **46.82** | **−6.5 %** (a *decline*) |
+| Floating offshore | 87.30 | — | 139.93 | 216.49 | **155.37** | **+11.0 %** (not +55 %) |
+
+**Only offshore wind's post-AR4 re-rating survives the correction.** Onshore is flat
+against AR5 (£52.29) and AR6 (£50.90); solar AR7 sits **below** AR6 and roughly at
+AR5; floating rises 11 %, not the ~55 % the unadjusted sequence implies. Figure 8.
+
+## 9.2 Six-hour consecutive negative episodes (R1 M2) — `six_hour_episodes.csv`
+
+The AR2/AR3 carve-out triggers only on **≥6 consecutive** negative day-ahead hours;
+Table 3's all-hours count is the AR4+ regime. Computed on the hourly IMRP series
+with runs spanning midnight (`negative_episodes_all.csv` holds every run):
+
+| Year | Episodes ≥6 h | Hours in them | All negative hours | Qualifying share | Longest episode | CfD gen on qualifying days |
+|---|---|---|---|---|---|---|
+| 2017 | **0** | **0** | 0 | — | 0 h | 0 GWh |
+| 2018 | **0** | **0** | 0 | — | 0 h | 0 GWh |
+| 2019 | **0** | **0** | 1 | 0 % | 1 h | 0 GWh |
+| 2020 | 3 | 37 | 91 | 40.7 % | 17 h | 165.9 GWh (1.1 %) |
+| 2021 | **0** | **0** | 8 | 0 % | 3 h | 0 GWh |
+| 2022 | 2 | 14 | 22 | 63.6 % | 8 h | 358.8 GWh (2.1 %) |
+| 2023 | 7 | 69 | 98 | 70.4 % | 17 h | 722.9 GWh (3.9 %) |
+| 2024 | 9 | 78 | 155 | 50.3 % | 16 h | 974.9 GWh (4.1 %) |
+| 2025 | **10** | **111** | 168 | 66.1 % | 17 h | 1,068.0 GWh (3.9 %) |
+| 2026* | 3 | 39 | 56 | 69.6 % | 18 h | 310.5 GWh (2.0 %) |
+
+**This replaces the §7.1 haircut anchor.** Two consequences:
+
+1. **The "two orders of magnitude" claim is not computable and must be dropped.**
+   The qualifying count in 2017–2019 — when the AR2/AR3 deals were financed — was
+   **exactly zero**, not "near zero". A ratio against zero is undefined. The
+   defensible statement: the AR2/AR3 carve-out **never once triggered** in
+   2017–2019 and now triggers ~10 times a year, costing 111 h in 2025.
+2. **The qualifying subset is substantial, not marginal.** R1 speculated it "could
+   be a small fraction" of the all-hours count; it is **50–70 % since 2022**
+   (66.1 % in 2025). The AR2/AR3 haircut is materially smaller than the AR4+ one
+   but the same order of magnitude — 111 h vs 168 h in 2025.
+
+## 9.3 AR3 deferral premium (R3 #2, ADJUDICATIONS §A3) — `ar3_premium_by_plant*.csv`
+
+Computed from **real metered output**, not estimated:
+`premium = Σ_h attributed_MWh_h × (IMRP_h − indexed_nominal_strike_h)`.
+
+- **Output:** Elexon B1610 half-hourly metered generation, 20 BMUs, 891,880 rows.
+- **Strike:** AR3 never activated, so **no indexed strike exists in the settlement
+  record**. The 2012-real awarded strike (£39.650 / £41.611) is indexed with the CPI
+  path identified from contracts that *did* activate (`indexation_path_by_year.csv`;
+  median across 17–50 units/year, sd ≤ 0.028; validated against DESNZ above). This
+  is the required correction to R1's M1(b): 2012-real strikes are **never** compared
+  against nominal prices.
+- **Window:** from 1 April of each contract's scheduled delivery year (auction
+  register), i.e. once CfD payments were due.
+
+| Plant | Strike (2012) | Attribution | Attributed output | Realized capture | Indexed strike | Premium |
+|---|---|---|---|---|---|---|
+| Seagreen | £41.611 | 454/1,075 = 0.422 | 688.0 GWh | £86.72/MWh | £59.21/MWh | **£18.9 m** |
+| Dogger Bank A | £39.650 | 1.000 | 1,041.6 GWh | £74.73/MWh | £56.89/MWh | **£18.6 m** |
+| Dogger Bank B | £41.611 | 1.000 | 100.0 GWh | £91.06/MWh | £61.35/MWh | **£3.0 m** |
+| Sofia | £39.650 | 1.000 | −0.1 GWh | — | — | **£0.0 m** |
+| Dogger Bank C | £41.611 | — | **no BMU registered** | — | — | **£0.0 m** |
+
+**AR3 vintage total: £40.5 m** (carve-out-adjusted **£41.1 m**; full observed
+merchant window incl. pre-delivery-year output **£62.4 m**). By year: £0.0 m (2023),
+£4.7 m (2024), £17.1 m (2025), £18.7 m (H1 2026). Figure 6.
+
+Notes that matter for the manuscript:
+
+- **This is two orders of magnitude below R3's speculated "≈£X bn".** The option is
+  real and the per-MWh premium is large (£17.8–29.7/MWh), but the realized total is
+  modest **because most of the 5,454 MW has barely generated**: Sofia is a net
+  importer (−0.1 GWh, commissioning), Dogger Bank C has no registered BMU at all,
+  and Dogger Bank B only began materially generating in 2026. The premium is
+  *accruing*, not banked — which is itself the finding.
+- **The carve-out adjustment raises the premium** (£40.5 m → £41.1 m). Correct: in a
+  qualifying ≥6 h negative episode an active CfD pays no difference payment, so the
+  counterfactual CfD generator also receives the negative market price and the
+  premium in those hours is **zero**, not negative. Zeroing those hours removes a
+  negative contribution.
+- **Attribution sensitivity (the single assumption).** Seagreen's AR3 contract covers
+  454 MW of a 1,075 MW plant; output is pro-rated. If all Seagreen output were
+  AR3-contracted the vintage total would be **£66.4 m** — so the AR3 premium is
+  bounded **£40.5 m–£66.4 m**. Sofia, Dogger Bank A and Dogger Bank B need no such
+  assumption: contracted capacity equals plant nameplate.
+
+**REPD status cross-tab (answers R1 M6(a) as a by-product):** Seagreen is the *only*
+AR3 plant REPD records **Operational** (1,075 MW, since 2023-10-16). Dogger Bank A&B
+(2,400 MW), Sofia (1,400 MW) and Dogger Bank C (1,200 MW) are all **Under
+Construction**. So "5,454 MW of operational or commissioning offshore wind is running
+merchant" overstates: 1,200 MW (Dogger Bank C) has no BMU and has never generated,
+and Sofia's 1,400 MW has produced net −0.1 GWh.
+
+## 9.4 Intensity-ratio sampling (R2 #2) — `negative_exposure.csv`
+
+Added `n_negative_days`, a delta-method 95 % CI, an `adequately_sampled` flag
+(≥10 negative days), and a **capacity-normalised (load-factor)** ratio that removes
+the within-year fleet-growth confound R2 raised.
+
+| Year | Negative days | Offshore ratio [95 % CI] | Onshore ratio [95 % CI] | Adequate? |
+|---|---|---|---|---|
+| 2019 | **1** | 1.877 [n/a] | 2.138 [n/a] | no |
+| 2020 | 17 | 1.630 [1.46, 1.80] | 1.612 [1.38, 1.84] | yes |
+| 2021 | **3** | **2.214** [1.98, 2.45] | 1.640 [1.21, 2.07] | no |
+| 2022 | 7 | 1.926 [1.77, 2.08] | 1.837 [1.49, 2.18] | no |
+| 2023 | 18 | 1.711 [1.54, 1.88] | 1.984 [1.68, 2.29] | yes |
+| 2024 | 28 | 1.629 [1.45, 1.81] | 1.934 [1.65, 2.22] | yes |
+| 2025 | 24 | 1.573 [1.38, 1.77] | 1.948 [1.72, 2.18] | yes |
+
+**The headline "1.6–2.2×" must become "1.6–2.0×".** The 2.21 maximum is offshore
+2021 — a **three-day** mean. Restricted to adequately-sampled years the wind range
+is **1.573–1.984**. Capacity-normalised (load factor) it is **1.46–1.99**, so the
+confound R2 flagged moves the lower bound but not the conclusion. Solar's "0.4–1.4"
+endpoints are likewise 2019 (one day) and 2020.
+
+## 9.5 Intraday ratio and MID coverage (R2 #3) — `intraday_ratio.csv`
+
+| Year | 2017–19 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026* |
+|---|---|---|---|---|---|---|---|---|
+| MID/IMRP | **undefined** (IMRP = 0) | 1.764 | **4.062** | **3.023** | **2.143** | 1.555 | 1.443 | 2.080 |
+| MID SP coverage | 94.8–95.2 % | 91.3 % | 92.7 % | 96.7 % | 96.7 % | 96.8 % | 97.0 % | 97.0 % |
+
+**"1.4–2.1×" describes only 2020 and 2024–26.** It excludes 2021–2023 (4.06, 3.02,
+2.14) and is undefined for 2017–2019, when the MID went negative while the day-ahead
+never did. Full-year MID coverage after the zero-volume exclusion is **91.3–97.0 %**,
+so **MID negative-hour counts are lower bounds** — to be stated wherever they appear.
+(2016 coverage is 56.6 %: the MID series starts 2016-09-12.)
+
+## 9.6 Mechanical-channel test (R1 M4) — `mechanical_decomposition.csv`, Figure 7
+
+Tested with an **exact identity**, not a proxy:
+`CR = mean_d(r_d) + N·cov_d(w_d, r_d)`, where `w_d` = daily generation weight and
+`r_d` = daily capture price ÷ time-averaged hourly price.
+
+Trend 2019→2025 (2022 excluded as the gas-crisis outlier, per the manuscript):
+
+| Technology | Capture ratio | Price term | Concentration term | Trend from concentration |
+|---|---|---|---|---|
+| Offshore wind | 0.956 → 0.914 (−0.0096/yr) | 0.989 → 0.986 (−0.0002/yr) | −0.034 → −0.071 (−0.0094/yr) | **98 %** |
+| Onshore wind | 0.940 → 0.889 (−0.0102/yr) | 0.986 → 0.974 (−0.0020/yr) | −0.046 → −0.085 (−0.0083/yr) | **81 %** |
+| Solar PV | 0.957 → 0.848 (−0.0069/yr) | 1.015 → 0.944 (−0.0114/yr) | −0.057 → −0.096 (+0.0045/yr) | **−66 %** |
+
+**R1's M4 is wrong for wind and right for solar — reported as computed, not adopted.**
+R1 inferred a constant concentration from the negative-day intensity ratio, but that
+is a two-bin statistic defined on 1–28 days a year; it is *not* the concentration
+effect. Across all ~365 days the covariance term is **not** flat: it carries 98 %
+(offshore) and 81 % (onshore) of the trend, while the price term is flat at ~0.985.
+For **solar** the concentration term moves the *wrong way* and the price term carries
+the decline — there R1's re-scoping is required.
+
+**The honest limit, which R1 reaches by a different route.** Splitting the
+concentration term (`N·cov = N·corr(w,r)·sd(w)·sd(r)`): for wind the driver is a
+tightening negative output–price correlation (offshore −0.362 → −0.439; onshore
+−0.368 → −0.453), with relative-price dispersion flat (~0.30 since 2020). But
+`corr(w,r)` cannot separate *"the fleet's profile became more concentrated on cheap
+days"* from *"the days the fleet generates on became cheaper because it generates"* —
+the equilibrium cannibalisation channel. **So the trend claim still cannot be called
+purely mechanical**, and the manuscript must scope it to "operates through the
+measured output–price covariance", not "is arithmetic". R1's conclusion stands; R1's
+stated evidence for it does not.
+
+## 9.7 AR4 "first vintage below market" (R1 M5, R3 M6) — `ar4_composition.csv`
+
+**The claim is false and must be corrected.** AR1 (−£49.60/MWh) and AR2
+(−£79.81/MWh) both realized below their capture prices in 2022. The qualifier is
+"the first vintage out of the money **at post-crisis price levels**".
+
+Composition of the −£2.95/MWh 2025 headline — **narrower than R1 supposed**:
+
+| Year | Technology | Units | Generation | Indexed strike | Capture | Gap |
+|---|---|---|---|---|---|---|
+| 2025 | **Solar PV only** | 17 | **257.9 GWh** | £65.68 | £68.63 | **−£2.95** |
+| 2026* | **Solar PV only** | 28 | 522.0 GWh | £66.84 | £85.00 | **−£18.16** |
+
+R1 expected "solar-dominated (plus some onshore)". It is **100 % solar PV** — no
+onshore, no offshore. The base is **257.9 GWh = 0.95 %** of the 27,177 GWh
+intermittent fleet, and AR4's defining 6,994 MW of offshore wind (£37.35, 2012) has
+**not entered settlement at all**. Every appearance of −£2.95 must carry the
+volume, the single-technology composition, and the absent-offshore caveat.
+
+## 9.8 Referee expected values vs what I computed
+
+| # | Referee | Expected | **Computed** | Verdict |
+|---|---|---|---|---|
+| 1 | R2 | onshore AR7 ≈ £51.8 (2012) | **£51.85** | ✅ confirmed |
+| 1 | R2 | solar AR7 ≈ £46.8, below AR6 £50.07 | **£46.82** (−6.5 % vs AR6) | ✅ confirmed |
+| 1 | R2 | floating ≈ £155, +11 % | **£155.37**, **+11.0 %** | ✅ confirmed |
+| 1 | R1 | offshore AR7 ≈ £64.2–65.5 (2012) | **£65.25** | ✅ confirmed |
+| 1 | R1/R2 | deflator 0.7177 | **0.717694**; corroborated by settlement-implied 1.391 vs 1.3934 | ✅ confirmed independently |
+| 2 | R1 | six-hour subset "could be a small fraction" of all negative hours | **50–70 % since 2022** (111 of 168 h in 2025) | ⚠️ **contradicted** — subset is substantial |
+| 2 | R1 | AR2/AR3 haircut "two orders of magnitude larger" | 2017–19 = **exactly 0** episodes → ratio **undefined** | ⚠️ **not computable**; claim must be dropped |
+| 3 | R3 | AR3 premium "≈£X bn" | **£40.5 m** (bounded £40.5–66.4 m) | ❌ **~2 orders of magnitude lower** |
+| 4 | R2 | 2019 = 1 negative day; 2021 = 3 | **1** and **3** | ✅ confirmed |
+| 4 | R2 | adequately-sampled wind range ≈ 1.57–1.98 | **1.573–1.984** | ✅ confirmed |
+| 5 | R2 | MID/IMRP 4.06 (2021), 3.02 (2022), 2.14 (2023) | **4.062, 3.023, 2.143** | ✅ confirmed |
+| 5 | R2 | MID SP coverage 91–97 % | **91.3–97.0 %** (full years) | ✅ confirmed |
+| 6 | R1 | intensity ratio flat ⇒ mechanical channel explains level not trend | Concentration term carries **98 % / 81 %** of the wind trend | ❌ **contradicted for wind**; ✅ holds for solar |
+| 7 | R1/R3 | AR4 not the first below market (AR1 −49.60, AR2 −79.81) | **−49.60 / −79.81** | ✅ confirmed — claim is false |
+| 7 | R1 | AR4 2025 ≈ 258 GWh, ~1 % of fleet, no offshore | **257.9 GWh = 0.95 %**, 100 % solar | ✅ confirmed (and narrower) |
+
+## 9.9 New figures (300 dpi, colour-blind-safe, `code/04_figures.py`)
+
+- **Figure_5_six_hour_episodes.png** — *Figure 5: Hours in ≥6-consecutive-hour
+  negative episodes (the AR2/AR3 carve-out regime) against all negative hours (the
+  AR4+ regime), GB 2017–2026. No qualifying episode occurred in 2017–2019, when the
+  AR2/AR3 deals were financed. Source: LCCC IMRP actuals.*
+- **Figure_6_ar3_premium.png** — *Figure 6: Realized AR3 deferral premium, £40.5 m,
+  from metered half-hourly output × (day-ahead price − CPI-indexed nominal strike),
+  by plant and year. Sofia and Dogger Bank C contribute nothing: neither has
+  generated. Sources: Elexon B1610; LCCC.*
+- **Figure_7_decomposition.png** — *Figure 7: Exact decomposition of the wind capture
+  ratio into a price term and an output-price covariance term. The price term is
+  flat; the covariance term carries 98 % (offshore) and 81 % (onshore) of the
+  2019–2025 trend. Source: LCCC settlement record.*
+- **Figure_8_price_base.png** — *Figure 8: Capacity-weighted awarded strikes as
+  published (mixed price bases) and on a common 2012 base. Only offshore wind
+  re-rates after AR4; onshore is flat and solar declines. Source: LCCC auction
+  register; DESNZ AR7 dual-basis results.*
+
+Figure 2's MID bar labels now print to one decimal (R2 minor 2: round-half-to-even
+made the figure disagree with Table 3).
 
 ## Note for next stage (not attempted here)
 
