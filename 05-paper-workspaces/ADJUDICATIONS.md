@@ -381,3 +381,59 @@ claim that "+0.585 is the signature of convergence" **must be withdrawn**.
 (editor) recommends moderate revision and no desk-reject. Across two rounds and six
 referees, ~120 numbers were independently checked and **two failed to reproduce under their
 stated definition** — both companion cells, neither changing a conclusion.
+
+---
+
+## A8 — UK-12: the novelty claim is false. NEED already does this.
+
+**Date:** 16 July 2026 · **Affects:** UK-12 · **Raised by:** red-team R3 (editor) ·
+**Verified independently by the supervisor against DESNZ documentation**
+
+**The finding.** UK-12's Conclusion claims it combines "two open national datasets that had
+never been combined." **This is false.** DESNZ's **National Energy Efficiency Data-Framework
+(NEED)** has linked EPC records to meter-level gas and electricity consumption at property
+level for the GB stock for years. DESNZ's own Annex A states NEED "matches meter level
+electricity and gas consumption data to domestic properties in Great Britain", address-matched
+and "linked on the UPRN", and NEED publishes consumption by EPC band. The manuscript never
+cites NEED. It is a flagship product of the department whose data the paper uses, in the
+paper's exact domain — a referee at Energy Economics finds this immediately.
+
+R3 also identified two further prior works the paper must engage:
+- **Few et al. (2023, *Energy and Buildings*)** — already did modelled-vs-metered for GB at
+  certificate level.
+- **Mathew/Wallace (LBL)** — actual energy use predicts *commercial* mortgage default, which
+  falsifies the paper's universal "None tests…" sentence as worded.
+- **Cocco, Mendes & Naaraayanan (2026 WP)** — green-mortgage benefits show no relation to
+  credit risk; directly adjacent to the paper's contribution.
+
+**Supervisor resolution: delete the claim, cite NEED, and restate what is actually first.**
+
+The contribution survives, but only if stated precisely. What NEED does **not** publish, and
+what this paper can legitimately claim:
+
+1. **The cross-area orthogonality result (r = 0.019) is the genuinely novel finding.** That
+   labels over-predict was known (prebound; Few et al.). That modelled and metered carry
+   **zero rank information across areas** — at exactly the level where lending portfolios
+   aggregate and where the EPC-C mandate binds — was not. Lead with it.
+2. **The first label-versus-meter horse race on credit-distress outcomes.** Mathew/Wallace did
+   commercial mortgages; the residential label-vs-meter comparison stands, once reworded.
+3. **Full-census, fully-open reproducibility.** NEED's property-level microdata is
+   access-controlled (ADR UK/ONS secure); its public outputs are aggregate or an anonymised
+   sample. A fully open, full-census construction is a real methodological contribution — but
+   it must be claimed as *openness and coverage*, never as *first linkage*.
+
+**Required:** kill the "never been combined" sentence; cite NEED and reconcile r = 0.019
+against NEED's published property-level band gradients (they are not in conflict: NEED reports
+within-band property-level gradients, this paper reports cross-area rank information — say so);
+engage Few et al., Mathew/Wallace and Cocco et al.; reword the "None tests…" sentence.
+
+**Also required (R3, MAJOR 4):** the **"100% of local authorities below parity"** headline
+likely fails under the paper's own Census-household denominator — R3 computes Brent at
+0.955 × ~1.071 ≈ **1.02**, i.e. above parity. Recompute the below-parity share per-LA on that
+basis. The current defence ("correspondingly rescaled line") is circular and must go.
+
+**Note on the new data.** The property-level EPC register supplied 16 Jul 2026 (23.5M
+certificates, `uprn`, `total_floor_area`, `tenure`) removes the product-of-means construction
+this paper was built on, but it does **not** close the NEED gap: property-level *metering* is
+not public, so the paper still cannot do at property level what NEED does. The honest position
+is unchanged — open, full-census, cross-area rank information.
