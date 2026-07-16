@@ -54,7 +54,8 @@
 
 | # | Short title | Pillar | Phase | Primary target |
 |---|---|---|---|---|
-| UK-1 | EPC × Companies House firm distress | P1 | 1 | Energy Economics |
+| **UK-1a** | **Address matching inverts effects in firm panels** | P1/P2 | **1** | **Energy Economics** |
+| **UK-1b** | **Premises efficiency → firm survival** | P1 | **3 (2027–28)** | **Energy Economics** |
 | UK-2 | Supplier-failure early warning | P1/P2 | 1 | Energy Economics |
 | UK-3 | Fuel poverty → household arrears | P3 | 1 | Ecological Economics |
 | UK-4 | Green redlining: MEES & the 2030 mandate | P3 | 1 | Energy Economics |
@@ -74,13 +75,69 @@
 
 ## 5. Phase 1 — start now (months 0–15)
 
-### UK-1. Premises Energy Efficiency and Firm Distress *(flagship; = Proposal #11 upgraded)*
+### UK-1a. Address Matching Inverts Effects in Firm-Level Administrative Panels *(flagship, publishable now)*
 
-**Working title:** *"Efficient Premises, Resilient Firms? Energy Performance and SME Distress in the Universe of UK Companies"*
-**Gap:** no one has publicly built the panel joining the non-domestic **EPC register** to **Companies House accounts and insolvency events** — both open, both UK-complete, covering private SMEs invisible to Compustat/Orbis. Guin–Korhonen (BoE) showed the household analogue; the firm side is untouched.
-**RQs:** (1) Do firms in low-rated premises show higher distress hazard (Gazette insolvency notices, strike-offs, going-concern flags), conditional on sector/size/age? (2) Did the 2022–23 energy shock widen the efficiency-distress gradient (diff-in-diff by energy intensity × EPC band)? (3) Is premises efficiency visible in trade-credit behaviour (payment-practices reporting)?
-**Approach:** address/postcode matching (VOA-assisted) of non-domestic EPCs to registered/trading addresses; iXBRL parsing; survival models with the 2022 shock and non-domestic MEES-2023 interactions; DESNZ postcode consumption separates rated efficiency from realized use.
-**Ladder:** Energy Economics → Business Strategy & the Environment → IRFA.
+> **Split from the original UK-1 on 16 July 2026, after the pipeline ran on the full register.**
+> The planned question ("do firms in low-rated premises fail more?") is **not identifiable from
+> data that exists today** — `dissolution_date` is populated for **0 of 5,734,779** Companies
+> House rows, because the register removes dissolved firms rather than flagging them, so any
+> address-matched panel is conditioned on survival. That question moves to **UK-1b**. The
+> artefact discovered while trying to answer it is a stronger, immediately publishable paper.
+
+**The finding.** Joining 1.3M non-domestic EPC certificates to 5.7M Companies House records on
+address and regressing insolvency on premises efficiency yields a clean, significant,
+**wrong-signed** result. With a registered-office concentration filter (≤5 firms/address) the
+gradient is monotone (band A **0.53** → F **2.04**); the **identical model without it inverts**
+(A **2.62** → F **0.63**), at **p < 1e-77**. Any study joining a firm register to premises data
+on address, without measuring concentration, recovers this artefact and reports it as a real
+effect. It generalises beyond energy to every administrative join of this shape.
+
+**Why.** Companies House records the *registered office* — usually an accountant's address, not
+the premises. 5,633,517 companies over 2,732,427 addresses; **max 75,522 at one address**. The
+mechanism is an asymmetry: **81.36% of addresses host one company, but only 39.46% of companies
+sit at such an address.** And matching selects *for* agents: the median matched firm sits at an
+address shared with **52** companies (register median: 2).
+
+**Supporting measurement findings:** `CareOf` is useless as an agent flag (0.45% populated; 1 of
+the 75,522 at Shelton Street); string concentration understates (postcode max 88,424);
+postcode+number matching rejected on evidence (81.88% of pairs name different floors).
+
+**Estimand, stated:** 150,018 firms (n = 148,594). Composition shifts hard against the register
+(Accommodation & food 5.48%→20.29%; Professional/scientific 11.74%→5.36%) — these are shops, pubs
+and restaurants: owner-occupied, premises-based small firms, **not UK companies**.
+
+**Ladder:** Energy Economics → Journal of Business & Economic Statistics → Data & Policy
+(short-form fallback: Economics Letters).
+
+### UK-1b. Premises Energy Efficiency and Firm Survival *(blocked by design; earliest 2027–28)*
+
+**The original question, unchanged and still worth answering:** conditional on sector, size, age
+and region, do firms operating from energy-inefficient premises fail at higher rates?
+
+**Why it is blocked, precisely.** Not access — *existence*. Companies House publishes the register
+as it stands today and removes dissolved companies, so both the risk set and the events in any
+address-matched panel are selected on the outcome (winding-up notices link at 79.51%, CVLs at
+31.52%, non-randomly). No reweighting fixes a risk set that excludes every firm that already
+failed, and no archive or FOI recovers a register state never published.
+
+**The unblock, already running.** A survival panel accrues **forward only**: a company present in
+month *t* and absent in *t+1* dissolved in between. Monthly snapshot capture **started 2026-07**
+(5,734,779 companies); first events available 2026-08; usable at ~12 months (2027-07), preferred at
+24 (2028). Tooling: `_shared-infrastructure/code/ch_snapshot.py`; see
+`docs/SNAPSHOT-CAPTURE.md`. **Every month without a snapshot is a month this paper can never have.**
+
+**Inherits from UK-1a** (do not rebuild): the concentration filter and the evidence for it, the
+matching pipeline, the characterised estimand, and the measurement findings. UK-1a is UK-1b's
+methods citation — the compounding the programme was designed for: one infrastructure, two papers,
+the second impossible without the first.
+
+**Permanently lost:** the 2021–22 energy-shock DiD (the Gazette window opens 2022-01; the shock
+began 2021 Q4 — no pre-period exists anywhere).
+
+**Highest-value acquisition for both:** the **VOA rating list**, which would let matches be *scored*
+rather than bounded.
+
+**Ladder:** Energy Economics → Journal of Financial Stability → Business Strategy & the Environment.
 
 ### UK-2. Energy-Supplier Failure Early Warning *(= Proposal #9, GB-native)*
 
