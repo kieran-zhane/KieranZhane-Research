@@ -2,14 +2,14 @@
 
 ## Abstract
 
-When a poverty indicator conditions on the attribute a subsidy upgrades, the subsidy improves the indicator partly by construction, and whether it relieves the deprivation the indicator represents becomes a question the indicator cannot answer. We call this metric-embedded treatment and quantify it for England's Low Income Low Energy Efficiency (LILEE) indicator, under which a household is fuel-poor only if its income is low and its dwelling sits below efficiency Band C, and the Energy Company Obligation (ECO), the subsidy that raises that band. We assemble an open panel of 296 English local authorities (2017–2025) linking 3.64 million ECO measures to official fuel poverty, deprivation, and court possession claims. Delivery is strongly targeted (r = 0.70 with deprivation; a 3.5-fold quintile gradient). Naive evaluation recovers that targeting rather than any effect: a cross-sectional gradient of −0.52 pp per 10 measures per 1,000 households falls to −0.06 under two baseline controls, and a within-authority panel estimate of −1.76 pp per 100 measures per 1,000 households halves under region-by-year fixed effects and reverses to +0.18 (p = 0.314) under baseline-attribute-by-year controls. Where a metric effect is estimable at all, it is statistically indistinguishable from pure definitional reclassification: a computed accounting band of 0.87 to 3.88 pp contains it. Hardship cannot adjudicate, because detection would require treated households' possession claims to fall by 245% of baseline. The indicator is structurally incapable of validating the policy it scores, a property shared by the efficiency-conditioned energy-poverty metrics now proliferating in European buildings policy.
+When a poverty indicator conditions on the attribute a subsidy upgrades, the subsidy improves the indicator partly by construction, and whether it relieves the deprivation the indicator represents becomes a question the indicator cannot answer. We call this metric-embedded treatment and quantify it for England's Low Income Low Energy Efficiency (LILEE) indicator, under which a household is fuel-poor only if its income is low and its dwelling sits below efficiency Band C, and the Energy Company Obligation (ECO), the subsidy that raises that band. We assemble an open panel of 296 English local authorities (2017–2025) linking 3.64 million ECO measures to official fuel poverty, deprivation, and court possession claims. Delivery is strongly targeted ($r = 0.70$ with deprivation; a 3.5-fold quintile gradient). Naive evaluation recovers that targeting rather than any effect: a cross-sectional gradient of −0.52 pp per 10 measures per 1,000 households falls to −0.06 under two baseline controls, and a within-authority panel estimate of −1.76 pp per 100 measures per 1,000 households halves under region-by-year fixed effects and reverses to +0.18 (p = 0.314) under baseline-attribute-by-year controls. Where a metric effect is estimable at all, it is statistically indistinguishable from pure definitional reclassification: a computed accounting band of 0.87 to 3.88 pp contains it. Hardship cannot adjudicate, because detection would require treated households' possession claims to fall by 245% of baseline. The indicator is structurally incapable of validating the policy it scores, a property shared by the efficiency-conditioned energy-poverty metrics now proliferating in European buildings policy.
 
 Visual abstract: `manuscript/visual_abstract.png`
 
 ## Highlights
 
 - Efficiency-conditioned poverty metrics improve by construction when retrofits land
-- ECO delivery is strongly targeted: r = 0.70 with deprivation, 3.5x quintile gradient
+- ECO delivery is strongly targeted: $r = 0.70$ with deprivation, $3.5\times$ quintile gradient
 - A −1.76 pp panel estimate reverses to +0.18 (p = 0.31) under attribute-year controls
 - The estimate lies inside the 0.87–3.88 pp pure-reclassification accounting band
 - Detecting a hardship effect would need treated claims to fall 245% of baseline
@@ -92,7 +92,7 @@ Table 1. Data sources, provenance, and coverage after cleaning.
 
 Treatment: edition-differenced ECO delivery. DESNZ publishes ECO delivery by local authority only as cumulative counts of measures installed since January 2013, one snapshot per annual detailed-report edition. We recover annual delivery flows as first differences of successive editions' cumulative counts, giving year-end-to-year-end flows for 2019–2025. The method has a known cost: publication revisions land in the year they are published rather than the year the measure was installed, and scheme-phase boundaries (ECO3 ends March 2022; ECO4 starts April 2022) misalign with calendar-year flows by one quarter, which attenuates rather than manufactures any phase contrast. Revisions are almost nonexistent: exactly one of 2,072 authority-year cells is negative (Oxford 2019, −2 measures; 0.05% of cells), which we floor at zero. Two external anchors validate the construction exactly: our 296-authority sum of cumulative measures to December 2025 equals the published England row of the March-2026 edition (3,641,293), and the England annual flows recovered by differencing are 179,127 (2019; 179,129 after flooring the single negative cell), 278,988 (2020), 345,522 (2021), 124,053 (2022), 216,819 (2023), 277,149 (2024), and 206,946 (2025) (Appendix Table A1). Only the flows are recovered by differencing; the cumulative total is read directly from the published edition. Intensities are expressed per 1,000 Census-2021 households, held fixed across years so that intensity variation reflects measure counts rather than denominator drift.
 
-Outcome 1: the official fuel-poverty rate. The sub-regional statistics provide authority-level counts of households and fuel-poor households per data year. Data years 2017–2018 use the LIHC metric and 2019–2024 use LILEE; the two are tagged and never spliced, and all regressions use LILEE years only (2019–2024, a balanced 296 × 6 panel). Rates are recomputed from summed counts after boundary harmonisation. Our aggregated England rate for 2024 reproduces the published national figure exactly (2,472,012 / 24,845,794 = 9.95%).
+Outcome 1: the official fuel-poverty rate. The sub-regional statistics provide authority-level counts of households and fuel-poor households per data year. Data years 2017–2018 use the LIHC metric and 2019–2024 use LILEE; the two are tagged and never spliced, and all regressions use LILEE years only (2019–2024, a balanced $296 \times 6$ panel). Rates are recomputed from summed counts after boundary harmonisation. Our aggregated England rate for 2024 reproduces the published national figure exactly (2,472,012 / 24,845,794 = 9.95%).
 
 Outcome 2: possession claims. From the MoJ quarterly authority-level file (528,532 raw rows, 2003–2026Q1) we sum court claims by claimant type to authority-year: mortgage claims, and landlord claims. We decompose landlord claims into arrears-driven (private plus social) and accelerated (Section 21, predominantly no-fault) proceedings, because pooling them mixes a financial-distress margin with one that is not arrears-driven. Coverage is 2,657 of 2,664 authority-years.
 
@@ -142,7 +142,7 @@ No null is reported without the effect size the design could have detected. For 
 
 ### 5.5 A rejected instrument, reported as a design lesson
 
-The ECO3-to-ECO4 rule change shifted delivery (median annual intensity fell from 6.41 to 4.93 measures per 1,000 households), and we assessed the wave-to-wave shift as an instrument. It fails on both counts. Relevance is weak: regressing each authority's delivery shift on baseline (2019) fuel poverty and IMD gives a joint model F of 5.9, which is a shifter-relevance diagnostic and not a literal IV first-stage F. Exclusion fails decisively: the shift loads on deprivation (b = −0.287, p < 0.001, conditional on baseline fuel poverty; baseline fuel poverty b = +0.186, p = 0.134), and deprivation directly predicts fuel-poverty dynamics through mean reversion and differential energy-price exposure. No IV estimates are reported as causal (Appendix Table A2). The lesson generalises: eligibility-rule changes in targeted programmes re-target by construction, and re-targeting is exactly what an exclusion restriction cannot absorb.
+The ECO3-to-ECO4 rule change shifted delivery (median annual intensity fell from 6.41 to 4.93 measures per 1,000 households), and we assessed the wave-to-wave shift as an instrument. It fails on both counts. Relevance is weak: regressing each authority's delivery shift on baseline (2019) fuel poverty and IMD gives a joint model $F$ of 5.9, which is a shifter-relevance diagnostic and not a literal IV first-stage $F$. Exclusion fails decisively: the shift loads on deprivation ($b = -0.287$, p < 0.001, conditional on baseline fuel poverty; baseline fuel poverty $b = +0.186$, p = 0.134), and deprivation directly predicts fuel-poverty dynamics through mean reversion and differential energy-price exposure. No IV estimates are reported as causal (Appendix Table A2). The lesson generalises: eligibility-rule changes in targeted programmes re-target by construction, and re-targeting is exactly what an exclusion restriction cannot absorb.
 
 ## 6. Results
 
@@ -154,14 +154,14 @@ Figure 1 shows the distribution of cumulative ECO delivery intensity across the 
 
 Figure 1. Cumulative ECO delivery intensity across England local authorities. Ranked distribution of cumulative ECO measures per 1,000 households (January 2013 to December 2025) for 296 local authority districts (April-2023 boundaries), coloured by English IMD 2019 quintile. Median 103; maximum Bradford, 602; minimum Isles of Scilly, 0. The most-deprived quintile dominates the upper tail, which is ECO targeting by design.
 
-Table 2 quantifies the targeting on the cross-section of cumulative delivery to December 2021. Intensity correlates r = 0.697 with the IMD 2019 average score and r = 0.508 with the baseline (2019, LILEE) rate; mean intensity rises monotonically across deprivation quintiles from 57.0 to 198.9 measures per 1,000 households, a 3.5-fold gradient. This is a genuine achievement of the obligation mechanism and it is the finding in this paper that survives every subsequent test, because it is descriptive and requires no counterfactual. Two caveats bound it. It licenses claims about areas, not households [61]; the household-level evidence for progressivity is the eligibility rule itself, which runs through means-tested benefits [8,50]. And it is one side of a distributional ledger whose other side, the levy that funds the programme, we take up in Section 6.6.
+Table 2 quantifies the targeting on the cross-section of cumulative delivery to December 2021. Intensity correlates $r = 0.697$ with the IMD 2019 average score and $r = 0.508$ with the baseline (2019, LILEE) rate; mean intensity rises monotonically across deprivation quintiles from 57.0 to 198.9 measures per 1,000 households, a 3.5-fold gradient. This is a genuine achievement of the obligation mechanism and it is the finding in this paper that survives every subsequent test, because it is descriptive and requires no counterfactual. Two caveats bound it. It licenses claims about areas, not households [61]; the household-level evidence for progressivity is the eligibility rule itself, which runs through means-tested benefits [8,50]. And it is one side of a distributional ledger whose other side, the levy that funds the programme, we take up in Section 6.6.
 
 Table 2. ECO delivery is targeted at deprived areas. Cross-section of 296 authorities, cumulative ECO measures per 1,000 households to December 2021.
 
 | Quantity | Value |
 |---|---|
-| Pearson r, IMD 2019 average score | 0.697 |
-| Pearson r, baseline fuel-poverty rate (2019, LILEE) | 0.508 |
+| Pearson $r$, IMD 2019 average score | 0.697 |
+| Pearson $r$, baseline fuel-poverty rate (2019, LILEE) | 0.508 |
 | Mean intensity, IMD quintile Q1 (least deprived) | 57.0 |
 | Q2 | 76.5 |
 | Q3 | 88.4 |
@@ -173,7 +173,7 @@ Table 2. ECO delivery is targeted at deprived areas. Cross-section of 296 author
 
 This is the paper's central empirical demonstration, and we make it twice: once in the cross-section, where it is familiar, and once in the panel, where it is not.
 
-In the cross-section, regressing the 2021-to-2024 change in the official rate on ECO4-era delivery intensity gives −0.523 pp per 10 measures per 1,000 households (robust se 0.082, p < 0.001, R² = 0.378, N = 296). Adding only the 2021 baseline rate and the IMD score collapses the coefficient by nearly an order of magnitude to −0.060 (se 0.033, p = 0.067, R² = 0.867). Figure 2 shows the same collapse graphically.
+In the cross-section, regressing the 2021-to-2024 change in the official rate on ECO4-era delivery intensity gives −0.523 pp per 10 measures per 1,000 households (robust se 0.082, p < 0.001, $R^2 = 0.378$, N = 296). Adding only the 2021 baseline rate and the IMD score collapses the coefficient by nearly an order of magnitude to −0.060 (se 0.033, p = 0.067, $R^2 = 0.867$). Figure 2 shows the same collapse graphically.
 
 ![](figures/Figure_2.png)
 
@@ -187,7 +187,7 @@ Table 3. Long difference over the ECO4 era: change in official fuel-poverty rate
 | Baseline fuel-poverty rate 2021 | | yes |
 | IMD 2019 average score | | yes |
 | p | < 0.001 | 0.067 |
-| R² | 0.378 | 0.867 |
+| $R^2$ | 0.378 | 0.867 |
 
 The panel result is the new one, and it is decisive. Table 4 and Figure 4 report specification (1) and the battery of (2). The conventional within-authority estimate is −1.759 pp per 100 measures per 1,000 households (se 0.315, p < 0.001, N = 1,776). Adding region-by-year fixed effects halves it to −0.920 (se 0.223, p < 0.001), retaining 52.3% of the baseline: absorbing the regional-total channel alone removes half the estimate. Adding baseline-attribute-by-year interactions removes the rest. IMD-by-year alone is sufficient to kill it (+0.106, se 0.325, p = 0.744). Baseline-fuel-poverty-by-year alone flips it positive and significant (+0.585, se 0.269, p = 0.031). The full battery returns +0.175 (se 0.174, p = 0.314), retaining −10.0% of the baseline: the estimate is gone and its sign is reversed.
 
@@ -196,16 +196,16 @@ Table 4. The estimated metric effect under the control battery. Outcome: officia
 | Specification | b (pp per +100 measures/1,000 hh) | se | p |
 |---|---|---|---|
 | LA + year FE (the conventional estimate) | −1.759 | 0.315 | < 0.001 |
-| Plus region × year FE | −0.920 | 0.223 | < 0.001 |
-| Plus IMD 2019 × year | +0.106 | 0.325 | 0.744 |
-| Plus baseline (2019) fuel poverty × year | +0.585 | 0.269 | 0.031 |
+| Plus $\text{region} \times \text{year}$ FE | −0.920 | 0.223 | < 0.001 |
+| Plus $\text{IMD 2019} \times \text{year}$ | +0.106 | 0.325 | 0.744 |
+| Plus $\text{baseline (2019) fuel poverty} \times \text{year}$ | +0.585 | 0.269 | 0.031 |
 | Full battery (all of the above) | +0.175 | 0.174 | 0.314 |
 
-Notes: Each row after the first adds the stated terms to the LA and year FE baseline; the final row includes region × year, IMD × year, and baseline fuel poverty × year jointly. Estimated by high-dimensional fixed effects (alternating projections, manual cluster-robust covariance), which reproduces the statsmodels baseline exactly in row 1.
+Notes: Each row after the first adds the stated terms to the LA and year FE baseline; the final row includes $\text{region} \times \text{year}$, $\text{IMD} \times \text{year}$, and $\text{baseline fuel poverty} \times \text{year}$ jointly. Estimated by high-dimensional fixed effects (alternating projections, manual cluster-robust covariance), which reproduces the statsmodels baseline exactly in row 1.
 
 ![](figures/Figure_4.png)
 
-Figure 4. The estimated metric effect does not survive controls for regional and attribute-profile trends. Estimated effect of +100 cumulative ECO measures per 1,000 households on the official (LILEE) fuel-poverty rate, England LADs, LILEE data years 2019–2024, under five specifications: LA + year FE (the conventional estimate, −1.76 pp); plus region × year FE (−0.92 pp); plus IMD 2019 × year (+0.11 pp, not significant); plus baseline fuel poverty × year (+0.59 pp); and the full battery (+0.18 pp, not significant). Bars are 95% confidence intervals from authority-clustered standard errors; filled markers are significant at 5%.
+Figure 4. The estimated metric effect does not survive controls for regional and attribute-profile trends. Estimated effect of +100 cumulative ECO measures per 1,000 households on the official (LILEE) fuel-poverty rate, England LADs, LILEE data years 2019–2024, under five specifications: LA + year FE (the conventional estimate, −1.76 pp); plus $\text{region} \times \text{year}$ FE (−0.92 pp); plus $\text{IMD 2019} \times \text{year}$ (+0.11 pp, not significant); plus $\text{baseline fuel poverty} \times \text{year}$ (+0.59 pp); and the full battery (+0.18 pp, not significant). Bars are 95% confidence intervals from authority-clustered standard errors; filled markers are significant at 5%.
 
 The pattern is not attenuation toward zero from noise. Conditioning on baseline fuel poverty reverses the sign and retains significance, which is the signature of convergence by baseline level: authorities that started with more fuel poverty improved more over 2021–2024, they are also the authorities that received the most delivery, and once each baseline stratum is allowed its own national trajectory the residual association between delivery and improvement is if anything positive. Local delivery is not doing the work. This is what Section 5.1 predicts should happen if the published authority rate is a regional total allocated by static attribute profiles.
 
@@ -221,13 +221,13 @@ The estimate is threshold-sensitive. Across defensible binarisation thresholds t
 
 Table 5. Threshold sensitivity of the group-time design. Overall post-onset ATT on the official fuel-poverty rate (pp), authority-clustered bootstrap (B = 999).
 
-| Threshold | τ (measures/1,000 hh) | ATT | boot se | p | Cohorts (2020/21/23/24) | Always-treated excluded | Never-treated |
+| Threshold | $\tau$ (measures/1,000 hh) | ATT | boot se | p | Cohorts (2020/21/23/24) | Always-treated excluded | Never-treated |
 |---|---|---|---|---|---|---|---|
 | p70 | 9.02 | −0.624 | 0.258 | 0.016 | 46/26/7/11 | 65 | 141 |
 | p75 | 10.26 | −0.757 | 0.267 | 0.005 | 43/27/7/10 | 51 | 158 |
 | p80 | 12.44 | −1.257 | 0.270 | < 0.001 | 33/24/11/7 | 40 | 181 |
 
-The two estimators never described the same population. Table 6 reports the balance. Never-treated controls, which supply the counterfactual, have mean IMD 15.89 and mean 2021 rate 10.70%; treated cohorts have 22.21 and 13.72%; the excluded always-treated authorities, which are the programme's most-treated core, have 27.98 and 16.03%, with mean cumulative stock 223.5 per 1,000 households against 121.6 for the cohorts. The paper's own targeting result (r = 0.70) is what disqualifies these groups from unconditional comparability. The estimators also weight them differently: computing each class's share of within-authority regressor variance, TWFE places 72.4% of its weight on the 51 always-treated authorities that the group-time design excludes entirely, 23.2% on the treated cohorts, and 4.4% on the never-treated. The TWFE coefficient is dominated by precisely the authorities the group-time ATT drops. Agreement between them was never an apples-to-apples comparison.
+The two estimators never described the same population. Table 6 reports the balance. Never-treated controls, which supply the counterfactual, have mean IMD 15.89 and mean 2021 rate 10.70%; treated cohorts have 22.21 and 13.72%; the excluded always-treated authorities, which are the programme's most-treated core, have 27.98 and 16.03%, with mean cumulative stock 223.5 per 1,000 households against 121.6 for the cohorts. The paper's own targeting result ($r = 0.70$) is what disqualifies these groups from unconditional comparability. The estimators also weight them differently: computing each class's share of within-authority regressor variance, TWFE places 72.4% of its weight on the 51 always-treated authorities that the group-time design excludes entirely, 23.2% on the treated cohorts, and 4.4% on the never-treated. The TWFE coefficient is dominated by precisely the authorities the group-time ATT drops. Agreement between them was never an apples-to-apples comparison.
 
 Table 6. The two estimators do not cover the same authorities. Balance and TWFE variance weights by group-time class.
 
@@ -237,7 +237,7 @@ Table 6. The two estimators do not cover the same authorities. Balance and TWFE 
 | Treated cohorts (the ATT sample) | 87 | 22.21 | 13.72 | 121.6 | 23.2% |
 | Always-treated (excluded from ATT) | 51 | 27.98 | 16.03 | 223.5 | 72.4% |
 
-The pre-trend test is close to vacuous. Table 7 reports its composition. Cohort 2020 supplies 43 of 87 treated authorities and is the sole source of the event-time +4 estimate, and it contributes zero pre-onset placebos, because its only pre-year is 2019 and the short-difference placebo would require 2018, a LIHC year outside the estimation panel. The joint Wald statistic (2.95, df 4, p = 0.566) therefore never touches the cohort that drives the result. Its power is the point: per-event minimum detectable effects are 0.58 to 1.17 pp, larger than the overall ATT of −0.757 pp that the test is meant to protect. A test that cannot detect a pre-trend the size of the effect licenses nothing. The e = −1 placebo (−0.367 pp) is roughly half the overall ATT and shares its sign, consistent with anticipation or with differential trends. Any description of these pre-trends as clean is withdrawn.
+The pre-trend test is close to vacuous. Table 7 reports its composition. Cohort 2020 supplies 43 of 87 treated authorities and is the sole source of the event-time $+4$ estimate, and it contributes zero pre-onset placebos, because its only pre-year is 2019 and the short-difference placebo would require 2018, a LIHC year outside the estimation panel. The joint Wald statistic (2.95, df 4, p = 0.566) therefore never touches the cohort that drives the result. Its power is the point: per-event minimum detectable effects are 0.58 to 1.17 pp, larger than the overall ATT of −0.757 pp that the test is meant to protect. A test that cannot detect a pre-trend the size of the effect licenses nothing. The $e = -1$ placebo (−0.367 pp) is roughly half the overall ATT and shares its sign, consistent with anticipation or with differential trends. Any description of these pre-trends as clean is withdrawn.
 
 Table 7. Pre-trend composition and power. Event-time cells of the group-time design at the p75 threshold.
 
@@ -255,9 +255,9 @@ Table 7. Pre-trend composition and power. Event-time cells of the group-time des
 
 Notes: Joint pre-onset Wald = 2.95 (df 4), p = 0.566. Cohort 2020 contributes no pre-onset placebo.
 
-Finally, the two designs agree only where the data can discipline them. Multiplying the extra cumulative stock accumulated by treated cohorts relative to never-treated by the TWFE coefficient gives the dose the TWFE estimate implies at each event time. Against the group-time profile: −0.19 versus −0.22 at e = 0 (ratio 1.16), −0.38 versus −0.48 at e = +1 (1.25), −0.48 versus −0.51 at e = +2 (1.06), then −0.63 versus −1.25 at e = +3 (2.00) and −0.89 versus −1.93 at e = +4 (2.17). The designs agree within 0.10 pp at e = 0 to +2 and diverge two-fold at e = +3 and +4, which are exactly the cells identified from calendar years 2023–24 by the cohort that is never pre-tested, and exactly where differential-shock confounding would appear. Any claim that sign, significance, and dynamics all match is withdrawn.
+Finally, the two designs agree only where the data can discipline them. Multiplying the extra cumulative stock accumulated by treated cohorts relative to never-treated by the TWFE coefficient gives the dose the TWFE estimate implies at each event time. Against the group-time profile: −0.19 versus −0.22 at $e = 0$ (ratio 1.16), −0.38 versus −0.48 at $e = +1$ (1.25), −0.48 versus −0.51 at $e = +2$ (1.06), then −0.63 versus −1.25 at $e = +3$ (2.00) and −0.89 versus −1.93 at $e = +4$ (2.17). The designs agree within 0.10 pp at $e = 0$ to $+2$ and diverge two-fold at $e = +3$ and $+4$, which are exactly the cells identified from calendar years 2023–24 by the cohort that is never pre-tested, and exactly where differential-shock confounding would appear. Any claim that sign, significance, and dynamics all match is withdrawn.
 
-For completeness, the raw quartile contrast that motivates the conventional reading is in Appendix Table A3 and Figure 3: pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence, and the formal leads are individually and jointly insignificant (joint F = 1.11, p = 0.332). Given Table 7's power arithmetic and Section 6.2's battery, we read this contrast as calendar-time coincidence between delivery intensification and the 2023–24 national movement, not as support for a delivery effect.
+For completeness, the raw quartile contrast that motivates the conventional reading is in Appendix Table A3 and Figure 3: pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence, and the formal leads are individually and jointly insignificant (joint $F = 1.11$, p = 0.332). Given Table 7's power arithmetic and Section 6.2's battery, we read this contrast as calendar-time coincidence between delivery intensification and the 2023–24 national movement, not as support for a delivery effect.
 
 ![](figures/Figure_3.png)
 
@@ -267,18 +267,18 @@ Figure 3. Official fuel poverty around the ECO4 rollout. Mean LILEE fuel-poverty
 
 Even taking the conventional estimate at face value, it cannot be read as evidence about deprivation, because pure reclassification would produce an effect of the same size. Applying equation (3) with the computed $m = 1.722$ measures per treated household and $h = 58.1$ treated homes per 1,000 households, Table 8 reports the mechanical exits implied by the sensitivity grid.
 
-Table 8. Pure-reclassification accounting band. Mechanical LILEE exits (pp) per 100 measures per 1,000 households, by band-crossing share s and pre-treatment LILEE share f.
+Table 8. Pure-reclassification accounting band. Mechanical LILEE exits (pp) per 100 measures per 1,000 households, by band-crossing share $s$ and pre-treatment LILEE share $f$.
 
-| s (band-crossing) | f = 0.5 | f = 0.7 | f = 0.9 |
+| $s$ (band-crossing) | $f = 0.5$ | $f = 0.7$ | $f = 0.9$ |
 |---|---|---|---|
 | 0.742 (grant-scheme analogue) | 2.15 | 3.02 | 3.88 |
 | 0.5 | 1.45 | 2.03 | 2.61 |
 | 0.4 | 1.16 | 1.63 | 2.09 |
 | 0.3 | 0.87 | 1.22 | 1.57 |
 
-The band runs from 0.87 to 3.88 pp. The conventional estimate of −1.759 pp lies inside it. Equivalently, that estimate implies 0.176 LILEE exits per measure delivered, which definitional removal alone would comfortably produce at any plausible combination of s and f. The data cannot reject the hypothesis that the entire measured effect was reclassification.
+The band runs from 0.87 to 3.88 pp. The conventional estimate of −1.759 pp lies inside it. Equivalently, that estimate implies 0.176 LILEE exits per measure delivered, which definitional removal alone would comfortably produce at any plausible combination of $s$ and $f$. The data cannot reject the hypothesis that the entire measured effect was reclassification.
 
-We state the limits of this calibration. The ECO band-crossing share is not published: DESNZ publishes pre- and post-install EPC matrices for the Exchequer-funded schemes only, and no ECO matrix exists in any edition we examined. Our s is a labelled analogue pooled over 109,382 sub-Band-C dwellings in those schemes, and its components range widely (Social Housing Decarbonisation Fund waves reach 0.95 to 1.00 and inflate the pooled figure; Local Authority Delivery and Home Upgrade Grant schemes run 0.38 to 0.60). The pre-treatment LILEE share f is not published at all and is entered as a grid. This is why we report a band rather than a decomposition: the point is not that reclassification explains exactly 1.76 pp, but that the published statistics cannot distinguish reclassification from anything else at this magnitude. Combined with Section 6.2 the two results compound: the estimate does not survive controls, and had it survived it would still have been inside the band that requires no welfare improvement at all.
+We state the limits of this calibration. The ECO band-crossing share is not published: DESNZ publishes pre- and post-install EPC matrices for the Exchequer-funded schemes only, and no ECO matrix exists in any edition we examined. Our $s$ is a labelled analogue pooled over 109,382 sub-Band-C dwellings in those schemes, and its components range widely (Social Housing Decarbonisation Fund waves reach 0.95 to 1.00 and inflate the pooled figure; Local Authority Delivery and Home Upgrade Grant schemes run 0.38 to 0.60). The pre-treatment LILEE share $f$ is not published at all and is entered as a grid. This is why we report a band rather than a decomposition: the point is not that reclassification explains exactly 1.76 pp, but that the published statistics cannot distinguish reclassification from anything else at this magnitude. Combined with Section 6.2 the two results compound: the estimate does not survive controls, and had it survived it would still have been inside the band that requires no welfare improvement at all.
 
 ### 6.5 Hardship is unmeasured, not unchanged
 
@@ -325,7 +325,7 @@ Put together: the official indicator moves in ways indistinguishable from its ow
 
 ### 7.2 Targeting, and what a delivery map cannot tell you
 
-The one robust positive result is distributional and descriptive. A 3.5-fold delivery gradient and an r = 0.70 correlation with deprivation mean the obligation mechanism steered private delivery capital firmly toward deprived areas, a real achievement given the documented targeting and delivery difficulties of earlier British schemes [37,38].
+The one robust positive result is distributional and descriptive. A 3.5-fold delivery gradient and an $r = 0.70$ correlation with deprivation mean the obligation mechanism steered private delivery capital firmly toward deprived areas, a real achievement given the documented targeting and delivery difficulties of earlier British schemes [37,38].
 
 But the same success is what destroys naive evaluation, and this paper is in effect a quantified warning about reading a delivery map against an outcome map. The warning has two magnitudes. In the cross-section it is a factor of nine (−0.523 to −0.060). In the within-authority panel, where practitioners generally believe fixed effects have solved the problem, it is total: −1.759 to +0.175, with the sign reversed. The panel demonstration is the one worth carrying away, because authority-and-year fixed effects are exactly what a competent analyst would reach for, and they are not enough when treatment is allocated on levels of the outcome and the outcome is converging on those levels. We do not think this is special to ECO. It is a property of any programme targeted on the thing it is meant to fix and evaluated on an indicator constructed by allocating aggregates across areas by static profiles.
 
@@ -521,25 +521,25 @@ Contains public sector information licensed under the Open Government Licence v3
 |---|---|
 | Median annual delivery, ECO3 era 2019–2021 (measures/1,000 hh) | 6.41 |
 | Median annual delivery, ECO4 era 2022–2025 (measures/1,000 hh) | 4.93 |
-| Cross-LA persistence of intensity across waves (Pearson r) | 0.778 |
-| Wave shift on IMD 2019 score (conditional on baseline fuel poverty) | b = −0.287 (se 0.085, p < 0.001) |
-| Wave shift on baseline fuel-poverty rate 2019 | b = +0.186 (se 0.124, p = 0.134) |
-| Joint model F (shifter-relevance diagnostic; N = 296) | 5.9 |
+| Cross-LA persistence of intensity across waves (Pearson $r$) | 0.778 |
+| Wave shift on IMD 2019 score (conditional on baseline fuel poverty) | $b = -0.287$ (se 0.085, p < 0.001) |
+| Wave shift on baseline fuel-poverty rate 2019 | $b = +0.186$ (se 0.124, p = 0.134) |
+| Joint model $F$ (shifter-relevance diagnostic; N = 296) | 5.9 |
 
-Notes: The joint F is the model F of regressing each authority's ECO4-minus-ECO3 mean annual delivery shift on baseline fuel poverty and IMD, which is a relevance and confounding diagnostic for a candidate shifter, not a literal IV first-stage F. The shifter is weak and deprivation-linked; the exclusion restriction is not credible; no IV estimates are reported as causal (Section 5.5).
+Notes: The joint $F$ is the model $F$ of regressing each authority's ECO4-minus-ECO3 mean annual delivery shift on baseline fuel poverty and IMD, which is a relevance and confounding diagnostic for a candidate shifter, not a literal IV first-stage $F$. The shifter is weak and deprivation-linked; the exclusion restriction is not credible; no IV estimates are reported as causal (Section 5.5).
 
 ### Table A3. Event-study on the quartile contrast (Figure 3), retained as descriptive
 
 | Term | Coefficient (pp) | se | p |
 |---|---|---|---|
-| top × 2019 | −0.351 | 0.341 | 0.304 |
-| top × 2020 | +0.063 | 0.248 | 0.799 |
-| top × 2021 | (base) | | |
-| top × 2022 | +0.018 | 0.285 | 0.949 |
-| top × 2023 | −1.949 | 0.258 | < 0.001 |
-| top × 2024 | −3.692 | 0.276 | < 0.001 |
+| $\text{top} \times \text{2019}$ | −0.351 | 0.341 | 0.304 |
+| $\text{top} \times \text{2020}$ | +0.063 | 0.248 | 0.799 |
+| $\text{top} \times \text{2021}$ | (base) | | |
+| $\text{top} \times \text{2022}$ | +0.018 | 0.285 | 0.949 |
+| $\text{top} \times \text{2023}$ | −1.949 | 0.258 | < 0.001 |
+| $\text{top} \times \text{2024}$ | −3.692 | 0.276 | < 0.001 |
 
-Notes: N = 888 (148 authorities × 6 LILEE years); LA and year fixed effects; SEs clustered by authority; R² = 0.897. Joint pre-trend F (2019, 2020 leads) = 1.11, p = 0.332. Mean rates relative to 2021 by quartile (pp): top quartile −0.05 (2019), −0.05 (2020), 0.00 (2021), −0.08 (2022), −2.53 (2023), −4.76 (2024); bottom quartile +0.31, −0.12, 0.00, −0.10, −0.58, −1.07. Section 6.3 explains why this contrast is not read as support for a delivery effect.
+Notes: N = 888 (148 authorities × 6 LILEE years); LA and year fixed effects; SEs clustered by authority; $R^2 = 0.897$. Joint pre-trend $F$ (2019, 2020 leads) = 1.11, p = 0.332. Mean rates relative to 2021 by quartile (pp): top quartile −0.05 (2019), −0.05 (2020), 0.00 (2021), −0.08 (2022), −2.53 (2023), −4.76 (2024); bottom quartile +0.31, −0.12, 0.00, −0.10, −0.58, −1.07. Section 6.3 explains why this contrast is not read as support for a delivery effect.
 
 ### Table A4. Boundary harmonisation and coverage notes
 
@@ -557,14 +557,14 @@ Notes: N = 888 (148 authorities × 6 LILEE years); LA and year fixed effects; SE
 
 ### Table A5. The landlord decomposition under the same battery, reported as fragile
 
-| Outcome | Baseline TWFE | Excluding 2020–21 moratorium | Plus region × year FE | Full battery |
+| Outcome | Baseline TWFE | Excluding 2020–21 moratorium | Plus $\text{region} \times \text{year}$ FE | Full battery |
 |---|---|---|---|---|
 | Landlord (pooled) | −0.026 (p = 0.864) | −0.331 (p = 0.015) | +0.661 (p < 0.001) | +0.419 (p = 0.018) |
 | Arrears-driven only | −0.223 (p = 0.017) | −0.485 (p < 0.001) | +0.113 (p = 0.347) | +0.076 (p = 0.566) |
 | Accelerated (s.21) | +0.199 (p = 0.028) | +0.156 (p = 0.011) | +0.548 (p < 0.001) | +0.344 (p < 0.001) |
 | Mortgage | −0.042 (p = 0.145) | −0.186 (p < 0.001) | +0.052 (p = 0.048) | +0.064 (p = 0.027) |
 
-Notes: The battery is the same as Table 4 (region × year FE, IMD × year, baseline fuel poverty × year). The arrears-driven coefficient that is significant at baseline does not survive it, so the decomposition is reported as fragile and not as a finding (Section 6.5). Reporting it as a result while the metric estimate was held to this standard would apply asymmetric evidential bars.
+Notes: The battery is the same as Table 4 ($\text{region} \times \text{year}$ FE, $\text{IMD} \times \text{year}$, $\text{baseline fuel poverty} \times \text{year}$). The arrears-driven coefficient that is significant at baseline does not survive it, so the decomposition is reported as fragile and not as a finding (Section 6.5). Reporting it as a result while the metric estimate was held to this standard would apply asymmetric evidential bars.
 
 ### Table A6. ECO scheme cost and levy per household
 
