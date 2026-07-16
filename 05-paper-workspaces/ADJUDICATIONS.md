@@ -470,6 +470,106 @@ itself an artefact. See below.
 
 ---
 
+## A11 — UK-8: the inversion is not robust. A3 was wrong. The paper is a protocol, not a result.
+
+**Date:** 16 July 2026 · **Affects:** UK-8 · **Source:** all three G5 referees (JFS) ·
+**Verdict:** unanimous **Major revision**, no desk-reject
+
+**What survived, and it is a lot.** R2's verification is the most thorough in the programme:
+- **Digitisation provably safe.** Minimum adjacent Late Action gap **2.01 pp**, so ranks are
+  mathematically invariant to ±1.0 pp error, let alone the stated ±0.5. Monte Carlo (20k draws
+  per width) returns ρ = −0.321 in **every** draw to U(±1.0); at ±2.0 pp the only alternative is
+  −0.393, a *stronger* inversion. R2's own independent third digitisation (separate code, 6×
+  render, 11 gridlines, calibration 12.8915 px/pp vs the audit's 12.894) matches the corrected
+  pipeline to ≤0.20 pp and the audit to ≤0.01 pp. **The digitisation risk is closed.**
+- **Sector mapping survives all 36 defensible alternatives** (Food C10/C10–11/C10–12; Crop
+  ±A01.6/01.7; extraction B05–09/B05–08/B06+B09; other-manuf ±C33): official ρ ∈ [−0.43, −0.04],
+  **positive in 0/36**; post-CIGA 0/36; broad 2/36 corners reach +0.036 at the least defensible
+  mapping. Disclose that narrowing extraction to oil & gas moves ρ from −0.32 to −0.14.
+- **0 of ~60 numbers failed to reproduce**, recomputed from the raw record-level CSV with
+  independent code, including the exact reconciliation to published Tables 1b/1c.
+- R1 independently ruled the digitisation acceptable for rank-only use.
+
+**What does not survive: the headline.**
+
+> **Under sector-specific linear or Poisson log-linear 2016–19 trends — the sector analogue of
+> the paper's OWN fourth baseline — ρ flips to +0.14.**
+
+Extraction was on a steep pre-2019 downtrend (54 → 26/yr), so its realised 124 is a **+243%**
+excess; utilities were trending up (47 → 70). §5.1's claim that rankings are "insulated from
+baseline choice" is **false at sector level**. R1 saw the same threat in the paper's own Figure 1:
+rest-of-economy insolvencies climbed ~25% over 2016–19 while the CBES aggregate was flat, so the
+flat-2019 baseline inflates measured excess exactly where the paper finds it — and the aggregate
+excess already halves under a common trend (+33.4% → +12.7%).
+
+**§A3 WAS WRONG, and I am the source.** I ratified "the inversion is robust in direction across
+definitions; magnitude definition-dependent" and instructed the manuscript to lead with it. It is
+robust only **within the baseline class the paper computes**. R1 made the deeper point I missed:
+**the variants are near-duplicates, not replications** — running one test six ways is not
+robustness. Both corrections stand against me.
+
+**The n = 7 evidence, finally quantified** (R2 — the paper never did this):
+- Exact null: **P(ρ ≤ −0.321) = 0.249**.
+- Exact joint permutation test of "all six Late Action variants negative": **p = 0.157**.
+- Power: the design **can** reject a strongly informative ranking (P(sample ρ > 0 | true ρs = 0.7)
+  = 0.965) but **cannot distinguish uninformative from anti-informative**.
+
+**Claim-accuracy errors, one against the paper's own table:**
+- "never positive across all computed variants" is **contradicted by Table A3** (No Additional
+  Action: +0.214 / +0.179 / +0.357).
+- "−0.64 under a broader count definition" conflates definition with window (broad full-window is
+  −0.536).
+- "78,588 E&W insolvencies" is the 18-section filtered total; the all-section official total is
+  **79,650**.
+- **Chronology error in the central premise, three places** (R3): the crisis began Aug–Sep 2021,
+  **~8 months before** the May 2022 publication — not after, as the abstract's "months later"
+  says; §3.2 self-contradicts within one paragraph. Fixing it **strengthens** the paper:
+  participants could see the shock and the ranking still failed to inform.
+
+**Supervisor resolution: the paper is a validation protocol with a negative result, and must say so.**
+
+1. **Delete the inversion claim.** The defensible statement is: *CBES's Late Action sectoral
+   ranking was **not positively informative** about near-term small-company insolvency; all point
+   estimates are negative, none significant (P(ρ ≤ −0.321) = 0.249; joint p = 0.157), and the sign
+   is **not robust to sector-specific pre-trend counterfactuals** (+0.14).* Report the flip
+   prominently — it is a limit on the claim, not a footnote.
+2. **Lead with the protocol** (R1 and R3, independently). The durable contribution is the
+   validation method plus the endogenous-policy blind spot (§7.2), not ρ. Retitle accordingly.
+3. **Run the powered test that already exists** (R1). Count-based flagged-vs-rest: flagged ≈ +21%
+   vs rest +34.8%, on **thousands** of insolvencies. It has actual power; it is the one
+   statistically disciplined result available and it is currently left on the table.
+4. **Report both leave-one-out results** (R1): ρ ≈ −0.60 excluding oil & gas (favourable) and
+   ρ ≈ −0.26 excluding the 4-insolvency coke & petroleum cell (unfavourable). Neither is reported.
+   Reporting only one direction would be the UK-12 error repeating.
+5. **Qualify the priority claim** (R3, six independent sweeps + verification's four). "First
+   backtest" **survives** but only as *"the first backtest of a supervisory climate stress test's
+   **credit-loss projections** against realised outcomes"*. The abstract's "none of their
+   projections has ever been confronted with realised outcomes" is refuted by the paper's **own
+   ref [33]** (NGFS "Not too late" compared scenario price paths to realised prices).
+6. **Cite Ramadiah–Fricke–Caccioli (2022, JEDC)** — flagged by reference verification, still
+   uncited, now mandatory. And the **ONS release** "Rising business insolvencies amid high energy
+   prices" (7 Oct 2022), which undercuts §2.4's "sectoral anatomy not systematically documented".
+7. **Document the watchlist premise or reframe as hypothetical-use** (R1). The paper's licence
+   rests on CBES-style rankings being consumed as near-term watchlists — asserted three times with
+   **zero citations**. Pin 2–3 (BoE follow-up communications/SS3/19, bank Pillar 3/TCFD sector
+   watchlists, rating-agency heat maps) or say plainly that the test is of a use not yet
+   demonstrated.
+8. **Two hardenings referees will otherwise extract painfully** (R3): insolvency **rates per active
+   company** (excess counts conflate firm-population growth with distress — Education +83.9% is
+   suspect), and an **exposure-weighted** rank variant (the inversion is driven by sectors that are
+   1.1–1.3% of bank books).
+9. **The honest floor belongs in the abstract** (R3): the compulsory-liquidation margin — closest
+   to what CBES actually projects — is **ρ = −0.04 ≈ 0**. The text says so; the abstract must too.
+10. **Ask the Bank for the Chart 4.4 data, or document that you did** (R1 and R3). The largest
+    avoidable institutional-risk exposure.
+11. Fix the Table 3 vs Table A1 reconciliation gap (74 expected / 125 actual insolvencies, R1).
+
+**Standing:** no desk-reject from any referee; R3 would send it out on the strength of the data
+integrity and the genuine novelty. The revision burden is entirely framing, scoping and two
+unrun tests — no new data required.
+
+---
+
 ## A10 — UK-2: the result holds, the defence does not, and the paper is undervaluing its own assets
 
 **Date:** 16 July 2026 · **Affects:** UK-2 · **Source:** all three G5 referees (Energy Economics)
