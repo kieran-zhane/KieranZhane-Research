@@ -248,3 +248,83 @@ if os.path.exists(rt_path):
     plt.close(fig)
     print("Figure_4.png written (control-battery collapse: "
           f"{co[0]:+.2f} -> {co[-1]:+.2f})")
+
+# ==========================================================================
+# Figure 5 — Rev 4: the clean-controls null against the reclassification
+# band. Reads round2_summary.json (produced by 06_round2.py).
+#
+# This figure carries the Rev 4 headline. It shows (a) the null on
+# PRE-DETERMINED controls only — no treatment-exposed regressor — and (b)
+# the band-EXCLUSION result: the estimate's CI lies entirely above the
+# reclassification band, i.e. the published local rate registers LESS than
+# the minimum mechanical reclassification local delivery would produce.
+# ==========================================================================
+r2_path = os.path.join(PROC, "round2_summary.json")
+if os.path.exists(r2_path) and os.path.exists(rt_path):
+    r2s = json.load(open(r2_path))
+    rt = json.load(open(rt_path))
+    band_lo = rt["J_band_summary"]["min_pp"]
+    band_hi = rt["J_band_summary"]["max_pp"]
+
+    specs5 = [
+        ("LA + year FE\n(conventional estimate)",
+         rt["H1_twfe_baseline"]["coef"], rt["H1_twfe_baseline"]["se"],
+         rt["H1_twfe_baseline"]["p"], False),
+        ("+ region x year FE",
+         rt["H2_twfe_region_x_year"]["coef"], rt["H2_twfe_region_x_year"]["se"],
+         rt["H2_twfe_region_x_year"]["p"], False),
+        ("Clean controls\n(region x year + IMD x year)",
+         r2s["O_clean_controls_headline"]["coef"],
+         r2s["O_clean_controls_headline"]["se"],
+         r2s["O_clean_controls_headline"]["p"], True),
+        ("Full battery\n(adds baseline FP x year)",
+         rt["H5_twfe_full"]["coef"], rt["H5_twfe_full"]["se"],
+         rt["H5_twfe_full"]["p"], False),
+    ]
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    # the reclassification band, drawn as a negative-signed region
+    ax.axhspan(-band_hi, -band_lo, color=SERIES2, alpha=0.13, zorder=0)
+    # place the band label in the band's empty right-hand region — the
+    # left-hand side carries the conventional estimate's error bar.
+    ax.annotate(f"pure-reclassification band\n({band_lo:.2f} to {band_hi:.2f} pp"
+                f", sign-flipped)",
+                xy=(0.985, -band_lo), xytext=(0, -8),
+                xycoords=("axes fraction", "data"),
+                textcoords="offset points", fontsize=6.8, color=INK2,
+                va="top", ha="right")
+    ax.axhline(0, color=AXIS, linewidth=1.0)
+
+    for i, (lab, c, s, p, is_head) in enumerate(specs5):
+        sig = p < 0.05
+        col = SERIES1 if sig else MUTED
+        ax.errorbar(i, c, yerr=1.96 * s, fmt="o",
+                    markersize=10 if is_head else 8,
+                    color=col, markerfacecolor=col if sig else SURFACE,
+                    markeredgecolor=col,
+                    markeredgewidth=2.2 if is_head else 1.6,
+                    capsize=4, elinewidth=1.4, zorder=3)
+        top, bot = c + 1.96 * s, c - 1.96 * s
+        ypos, off, va = (bot, -6, "top") if c < 0 else (top, 6, "bottom")
+        ax.annotate(f"{c:+.2f}\n{'p<0.05' if sig else f'p={p:.2f}'}",
+                    (i, ypos), xytext=(0, off), textcoords="offset points",
+                    ha="center", va=va, fontsize=7, color=INK2)
+    ax.set_xticks(np.arange(len(specs5)))
+    ax.set_xticklabels([s[0] for s in specs5], fontsize=7)
+    # mark the headline spec
+    ax.get_xticklabels()[2].set_color(SERIES1)
+    ax.get_xticklabels()[2].set_fontweight("bold")
+    style_ax(ax)
+    ax.set_ylabel("Effect on official (LILEE) fuel-poverty rate\n"
+                  "(pp per +100 ECO measures per 1,000 households)")
+    ax.set_xlim(-0.6, len(specs5) - 0.4)
+    ax.margins(y=0.20)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG, "Figure_5.png"))
+    plt.close(fig)
+    n_below = r2s["S_band_exclusion"]["full_battery"][
+        "n_draws_at_or_below_band_floor"]
+    B = r2s["S_band_exclusion"]["full_battery"]["bootstrap_B"]
+    print(f"Figure_5.png written (clean-controls null "
+          f"{r2s['O_clean_controls_headline']['coef']:+.3f}; band exclusion: "
+          f"{n_below}/{B} bootstrap draws reach the band floor)")

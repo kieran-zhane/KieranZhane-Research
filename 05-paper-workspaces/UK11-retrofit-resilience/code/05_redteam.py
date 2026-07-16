@@ -46,6 +46,49 @@ def fit(formula, df):
         cov_type="cluster", cov_kwds={"groups": df["la_code"]})
 
 
+def n_fe_components(codes):
+    """Number of connected components of the FE incidence graph.
+
+    Rev 4 fix (round-2 R2 Minor 1). The absorbed-parameter count for a set
+    of fixed-effect groupings is  sum(levels) - C , where C is the number of
+    connected components of the graph whose vertices are FE levels (across
+    all groupings) and whose edges join the levels an observation belongs
+    to. The Rev 3 code used C = 1 unconditionally. That is right for
+    LA + year (every LA appears in every year, so the graph is connected)
+    but WRONG for LA + region x year: a region x year cell only ever
+    connects authorities within its own region, so the graph splits into one
+    component per region — nine, for England's nine government office
+    regions. The result was an overcount of the absorbed parameters
+    (349 instead of 341), an inflated dof correction, and SEs ~0.3% too
+    large. Direction was conservative but the formula was wrong.
+
+    Union-find over all FE levels, offsetting each grouping's codes into a
+    disjoint block of vertex ids (Abowd-Creecy-Kramarz style).
+    """
+    offsets, total = [], 0
+    for inv in codes:
+        offsets.append(total)
+        total += int(inv.max() + 1)
+    parent = np.arange(total)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for i in range(len(codes[0])):
+        first = codes[0][i] + offsets[0]
+        for j in range(1, len(codes)):
+            union(first, codes[j][i] + offsets[j])
+    return len({find(v) for v in range(total)})
+
+
 def hdfe(df, y, xs, fes, cluster="la_code", tol=1e-10, maxit=2000):
     """OLS with high-dimensional fixed effects absorbed by alternating
     projections, cluster-robust SEs computed manually.
@@ -54,7 +97,8 @@ def hdfe(df, y, xs, fes, cluster="la_code", tol=1e-10, maxit=2000):
     of clusters (296): statsmodels' cluster vcov is then singular and
     returns NaN SEs. Absorbing the FE leaves k = len(xs) parameters, so the
     cluster-robust vcov is well-defined; the dof correction below counts
-    the absorbed parameters explicitly.
+    the absorbed parameters explicitly, netting off the connected
+    components of the FE incidence graph (see n_fe_components).
 
     Returns dict with coef/se/p/n/r2_within for each x in xs.
     """
@@ -82,8 +126,11 @@ def hdfe(df, y, xs, fes, cluster="la_code", tol=1e-10, maxit=2000):
     XtX_inv = np.linalg.pinv(X.T @ X)
     beta = XtX_inv @ (X.T @ yv)
     u = yv - X @ beta
-    # absorbed parameter count (connected components: subtract overlaps)
-    n_absorbed = sum(int(inv.max() + 1) for inv in codes) - (len(codes) - 1)
+    # absorbed parameter count = sum(levels) - (number of connected
+    # components of the FE incidence graph). Rev 4: components are counted,
+    # not assumed to be 1 (round-2 R2 Minor 1).
+    n_comp = n_fe_components(codes)
+    n_absorbed = sum(int(inv.max() + 1) for inv in codes) - n_comp
     N, k = X.shape
     K_total = k + n_absorbed
     cl = d[cluster].astype(str).to_numpy()
@@ -106,7 +153,8 @@ def hdfe(df, y, xs, fes, cluster="la_code", tol=1e-10, maxit=2000):
         out[xn] = {"coef": float(beta[i]), "se": float(se[i]),
                    "p": float(pval[i]), "n": int(N),
                    "r2_within": float(1 - (u ** 2).sum() / tss),
-                   "n_clusters": int(G), "n_absorbed_params": int(n_absorbed)}
+                   "n_clusters": int(G), "n_absorbed_params": int(n_absorbed),
+                   "n_fe_components": int(n_comp)}
     return out
 
 
@@ -333,17 +381,62 @@ flag("R2_M3_treated_cohort_mean_stock",
      float(bal.loc["treated_cohort", "mean_cum_stock_dec2021"]), 121.7, 3.0)
 
 # TWFE weight check: which LAs actually drive the TWFE coefficient?
-# within-LA variance of the regressor is the TWFE weight (FWL).
+# The TWFE estimator's FWL weights come from residualising the regressor on
+# the FULL FE set — LA *and* year. Rev 3 demeaned within LA only, which
+# leaves the common national growth of the cumulative stock in the
+# regressor and mis-splits the weights across classes (round-2 R2 MAJOR 5).
+# Rev 4 partials out both FE by alternating projections, and reports the
+# Rev 3 (within-LA-only) split alongside it as the superseded quantity.
 dv = d.copy()
-dv["x_dm"] = dv["cum_eco_per1000_lag_c"] - dv.groupby("la_code")[
+dv["x_dm_la_only"] = dv["cum_eco_per1000_lag_c"] - dv.groupby("la_code")[
     "cum_eco_per1000_lag_c"].transform("mean")
-wt = dv.groupby("la_code")["x_dm"].apply(lambda s: float((s ** 2).sum()))
-wt = wt / wt.sum()
-cls = grp["class"].reindex(wt.index)
-twfe_w = wt.groupby(cls).sum()
-res["I_twfe_weight_by_class"] = {k: float(v) for k, v in twfe_w.items()}
-print("\n  TWFE weight (share of within-LA regressor variance) by CS class:")
-print((100 * twfe_w).round(1).to_string())
+
+
+def twoway_resid(frame, col, fes=("la_code", "year"), tol=1e-12, maxit=5000):
+    """Residual of `col` on the two-way FE set, by alternating projections."""
+    v = frame[col].astype(float).to_numpy().copy()
+    invs = [np.unique(frame[f].astype(str).to_numpy(), return_inverse=True)[1]
+            for f in fes]
+    for _ in range(maxit):
+        v0 = v.copy()
+        for inv in invs:
+            n_lv = inv.max() + 1
+            sums = np.bincount(inv, weights=v, minlength=n_lv)
+            cnts = np.bincount(inv, minlength=n_lv)
+            v -= (sums / cnts)[inv]
+        if np.max(np.abs(v - v0)) < tol:
+            break
+    return v
+
+
+dv["x_dm_twoway"] = twoway_resid(dv, "cum_eco_per1000_lag_c")
+cls = grp["class"]
+twfe_weights = {}
+for tag, col in [("twoway_FWL", "x_dm_twoway"),
+                 ("within_LA_only_SUPERSEDED", "x_dm_la_only")]:
+    wt = dv.groupby("la_code")[col].apply(lambda s: float((s ** 2).sum()))
+    wt = wt / wt.sum()
+    w_by_class = wt.groupby(cls.reindex(wt.index)).sum()
+    twfe_weights[tag] = {k: float(v) for k, v in w_by_class.items()}
+    print(f"\n  TWFE weight by CS class — {tag} "
+          f"(share of residual regressor variance):")
+    print((100 * w_by_class).round(1).to_string())
+res["I_twfe_weight_by_class"] = twfe_weights["twoway_FWL"]
+res["I_twfe_weight_by_class_within_LA_only_superseded"] = twfe_weights[
+    "within_LA_only_SUPERSEDED"]
+res["I_twfe_weight_definition"] = (
+    "Share of the TWFE regressor's residual variance after two-way "
+    "(LA and year) FWL partialling. Rev 3 used within-LA demeaning only; "
+    "that column is retained under "
+    "I_twfe_weight_by_class_within_LA_only_superseded and is superseded.")
+# independent verification of R2 MAJOR 5's asserted two-way split
+_tw = twfe_weights["twoway_FWL"]
+flag("R2_r2M5_twoway_weight_always_treated",
+     100 * _tw["always_treated_excluded"], 72.0, 1.0, "%")
+flag("R2_r2M5_twoway_weight_cohorts",
+     100 * _tw["treated_cohort"], 9.0, 1.0, "%")
+flag("R2_r2M5_twoway_weight_never_treated",
+     100 * _tw["never_treated"], 19.0, 1.0, "%")
 
 # --- CS conditional on region (R2 M1a): residualise outcome on region x year
 print("\n  CS with region x year removed from the outcome (R2 M1a):")
@@ -719,11 +812,40 @@ for var, lab in outcomes:
     base = K[f"K1_{lab}"]["coef"]
     print(f"  K6_{lab}_full: b={o['coef']:+.4f} (se {o['se']:.4f}, "
           f"p={o['p']:.4f}) [K1 was {base:+.4f}]")
-res["K_arrears_survives_full_battery"] = bool(
+# Rev 4 (ADJUDICATIONS A6): the Rev 3 flag was named
+# `K_arrears_survives_full_battery`. It was TRUE-but-PARTIAL: it described
+# the arrears margin only, and the manuscript then generalised one margin's
+# collapse to the whole table — while two OTHER margins survived the same
+# battery with positive signs. A boolean summary flag must name its scope,
+# and a "fragile"/"null" label must be applied per-margin, never per-table.
+# The flag is therefore renamed to name its scope, and every margin gets its
+# own explicit verdict.
+res["K_arrears_ONLY_margin_survives_full_battery_negative"] = bool(
     K["K6_landlord_arrears_only_full_battery"]["p"] < 0.05
     and K["K6_landlord_arrears_only_full_battery"]["coef"] < 0)
-print(f"  -> does the arrears-only result survive the full battery? "
-      f"{res['K_arrears_survives_full_battery']}")
+res["K_full_battery_verdict_by_margin"] = {}
+for _var, _lab in outcomes:
+    _o = K[f"K6_{_lab}_full_battery"]
+    _sig = _o["p"] < 0.05
+    res["K_full_battery_verdict_by_margin"][_lab] = {
+        "coef": _o["coef"], "p": _o["p"],
+        "significant_at_5pct": bool(_sig),
+        "sign": "positive" if _o["coef"] > 0 else "negative",
+        "verdict": ("survives_positive" if _sig and _o["coef"] > 0 else
+                    "survives_negative" if _sig else "collapses")}
+res["K_scope_note"] = (
+    "Rev 3 exported `K_arrears_survives_full_battery=False`. True of the "
+    "arrears margin; FALSE of the table — landlord_all and "
+    "landlord_accelerated_s21 both survive the battery with positive "
+    "coefficients. The flag is renamed to name its scope and per-margin "
+    "verdicts are exported. See K_full_battery_verdict_by_margin and "
+    "section P (feasibility ceiling + tenure channel) in 06_round2.py.")
+print("\n  Per-margin full-battery verdicts (Rev 4 — flag scope named):")
+for _lab, _v in res["K_full_battery_verdict_by_margin"].items():
+    print(f"    {_lab}: b={_v['coef']:+.4f} (p={_v['p']:.4f}) "
+          f"-> {_v['verdict']}")
+print(f"  -> arrears margin ONLY, survives full battery negative? "
+      f"{res['K_arrears_ONLY_margin_survives_full_battery_negative']}")
 
 # K5. CS-style design on possessions (R3 M4.3)
 print("\n  CS-style onset design on possessions (R3 M4.3):")

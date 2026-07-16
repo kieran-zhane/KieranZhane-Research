@@ -52,14 +52,27 @@
    and requires sub-Band-C dwellings) but unobservable in open data. The
    width of the reclassification band (0.87–3.88 pp) is driven mostly by
    uncertainty in `s` and `f`; narrowing it requires scheme microdata.
-9. **Levy incidence by income decile cannot be computed.** ECO costs are
-   published only as GB scheme totals (HEE T5.1), so Section N reports the
-   **mean** levy per GB household-year (£57.23 for 2023–25), not an
-   incidence estimate. Establishing the regressivity R1 asserts (MAJOR 5)
-   requires energy-consumption-by-income-decile data (ONS Living Costs and
-   Food Survey / DESNZ NEED), which is a separate acquisition. The paper
-   can therefore state the levy's *existence and magnitude* but cannot sign
-   the net distributional effect.
+9. ~~**Levy incidence by income decile cannot be computed.**~~
+   **RESOLVED IN REV 4 — this blocker was wrong (Section V).** Rev 3 claimed
+   that signing the levy's incidence required Living Costs and Food Survey
+   or NEED microdata. Round-2 R1 (MAJOR 6) pointed out that the **ONS Family
+   Spending decile tables** are published workbooks under **OGL v3.0** — the
+   same licence class as every other source in this pipeline — and permit a
+   first-order incidence calculation with no microdata access. That is
+   correct, and the computation is now in `06_round2.py` Section V: the levy
+   is **regressive under both bracketing pass-through assumptions**
+   (decile 1 pays 0.54% of income vs decile 10's 0.04% under flat
+   pass-through; 0.39% vs 0.06% under consumption-proportional
+   pass-through). **Lesson: "the open data does not support this" was
+   asserted without checking the open data.** A blocker must name the
+   specific table that was looked for and not found.
+
+   **What remains genuinely uncomputable:** the **NET** distributional
+   effect (delivery benefits minus levy incidence, by decile). Benefit
+   incidence at household level is not available in open data — HEE
+   publishes recipients by LA and by tenure, never by income decile. The
+   paper signs the levy arm and states the net effect as uncomputed. R1
+   explicitly permits this.
 10. **Second hardship margin not added** (R3 MAJOR 4.2 asks for excess
     winter mortality by LA, council-tax arrears, or StatXplore caseloads,
     or an explicit dismissal). Not attempted in this pass — it was outside
@@ -68,16 +81,83 @@
     dilution arithmetic implies *any* rare-event area-level margin will
     face a similar power ceiling, so a second margin is likely to be
     uninformative for the same structural reason rather than a fix.
-11. **The small-area methodology description could not be verified against
-    [41] in this pass** (R2 M4 asks which inputs vary at LA level and over
-    time). Section H tests the *consequence* of the stated mechanism
-    empirically, which is the decisive test either way, but the
-    documentary reconciliation remains open.
+11. ~~**The small-area methodology description could not be verified against
+    [41] in this pass**~~ **RESOLVED — Rev 3 reference audit (2026 edition)
+    and REV 4 Section U (all six panel editions).** The methodology
+    documents for every edition spanning the panel (2021–2026 editions, data
+    years 2019–2024) were machine-read in full. Every predictor in every
+    edition is a static dwelling/household/area attribute; zero occurrences
+    of EPC/SAP/FPEER/"energy efficiency"/"efficiency rating"/"energy
+    performance"/insulation/retrofit/boiler/heating as model inputs in any
+    edition (the only "energy efficiency" hits are inside the metric's own
+    name, "Low Income Low Energy Efficiency"). Every edition states the
+    regional-constraint step. The documentary reconciliation is closed.
+
+    *Acquisition note for reproducibility:* editions 2021–2025 are **not
+    retrievable from gov.uk** — the methodology publication page carries only
+    the current edition and replaces the PDF in place at each annual update.
+    They were retrieved from the **UK Government Web Archive**; snapshot URLs
+    and hashes are in `data/raw/MANIFEST.md`. Anyone re-running
+    `01_download.py` depends on UKGWA availability for those five files.
+
+## Rev 4 — could NOT be computed (round-2 referee requests)
+
+12. **The surviving positive possession coefficients remain unexplained.**
+    §A6 hypothesised tenure composition; Section P2 **tested and refuted**
+    it (private-rented-share × year moves the s.21 coefficient from +0.344
+    to +0.345). The feasibility ceiling (Section P1) establishes that they
+    **cannot** be treatment effects — 7.3× the ceiling for s.21 — so they are
+    residual confounding, but *which* confounder is not identified. The
+    leading candidate the data cannot separate is differential post-2022
+    cost-of-living / eviction dynamics in high-delivery areas. Testing it
+    needs either household-level linkage (UKHLS, blocker 1) or an
+    LA × year eviction-pressure series that does not exist in open data.
+    **This is reported as unexplained, not resolved.**
+
+13. **The treated-group baseline claim rate is not observable.** Section T
+    presents the required fall as a *function* of it (1×–5× the population
+    mean) rather than asserting a value, and Section T2 bounds the treated
+    *tenure* mix from HEE T4.3. But MoJ possession statistics carry no
+    information on the energy-efficiency or benefit status of the household,
+    so the treated group's own claim rate cannot be computed from open data
+    at any geography. The 1×–5× range is a stated sensitivity, not an
+    estimate.
+
+14. **R1's Dutch TNO "LILEK" lead (MAJOR 1) was not verified in this pass.**
+    R1 flags it explicitly as "a lead, not a fact" and asks that it be
+    verified before citing. It is a literature/verification task rather than
+    a computation, and belongs to the reference-verification agent, not to
+    this pipeline. Until verified, §7.3's generalisation must stay in the
+    conditional/prospective form R1 requires.
+
+15. **National-level accounting reconciliation (round-2 R1 MAJOR 7) not
+    attempted.** R1 asks for observed national LILEE decline vs the
+    mechanical-exit prediction from national delivery, on the same grid.
+    The inputs are in hand (Table A1 flows; published England LILEE series),
+    so this is feasible and is the main outstanding *computable* referee
+    request. It was outside the nine computations commissioned for Rev 4.
 
 ## No failures to report
 
 All 20 files in `data/raw/MANIFEST.md` downloaded successfully on
-2026-07-15; no simulated or placeholder data anywhere in the pipeline.
-All Rev 3 computations in `code/05_redteam.py` run end-to-end and are
-deterministic (seeded bootstraps; `redteam_summary.json` verified
-byte-identical across re-runs).
+2026-07-15, and the 8 Rev 4 additions on 2026-07-16 (2 ONS, 1 gov.uk,
+5 via the UK Government Web Archive). No placeholder data anywhere in the
+pipeline.
+
+**One deliberate exception to "nothing is simulated", disclosed:** Section R
+(`06_round2.py`) runs a semi-synthetic Monte Carlo. Its *outcomes* are
+simulated by construction — that is the point of the exercise — but its
+**treatment paths are the real observed ones**, and every nuisance parameter
+is calibrated by least squares on the real panel rather than assumed. It is
+labelled as simulated wherever it is reported and is never used as evidence
+about the world, only as evidence about what the estimator would do to a
+known truth.
+
+All Rev 3 computations (`code/05_redteam.py`) and Rev 4 computations
+(`code/06_round2.py`) run end-to-end and are deterministic — seeded
+bootstraps and a seeded Monte Carlo; `redteam_summary.json` and
+`round2_summary.json` both verified byte-identical across re-runs. The full
+pipeline was re-run end to end at Rev 4: `analysis_summary.json` and
+Figures 1–3 regenerate byte-identical to Rev 3; `redteam_summary.json` and
+Figure 4 change only via the two intended Rev 4 corrections (the `hdfe()`
+dof fix and the Table 6 two-way FWL fix).

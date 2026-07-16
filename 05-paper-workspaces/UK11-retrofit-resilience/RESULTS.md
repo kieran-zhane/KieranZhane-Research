@@ -1,56 +1,134 @@
 # UK-11 Results — "Do Retrofits Pay Their Way?"
 
-**Rev 3 — post-red-team computations** (G5 red team: three referees,
-all recommending major revision; see `manuscript/red-team/` and
-`05-paper-workspaces/ADJUDICATIONS.md` §A4. R2 re-ran `03_analysis.py` and
-regenerated `analysis_summary.json` byte-identical; no computational error
-was found — the failures were inferential. Sections H–N below are new
-computations in `code/05_redteam.py`; every referee-asserted number was
-recomputed independently rather than adopted, and AGREE/DISAGREE verdicts
-are recorded in `data/processed/redteam_summary.json`
-→ `referee_crosschecks`.)
+**Rev 4 — post-round-2 computations** (second G5 red team: three fresh
+*Ecological Economics* referees; see `manuscript/red-team/round2-*` and
+`05-paper-workspaces/ADJUDICATIONS.md` **§A6 and §A7**, both binding.
+Round-2 R2 (econometrician) re-estimated Table 4 by independent full-dummy
+least squares — all five coefficients reproduced exactly — regenerated both
+JSONs and all four figures byte-identically, and attacked the null with an
+adversarial Monte Carlo, a pairs-cluster bootstrap and a clean-controls
+specification. **The null survived every attack.** Sections O–V below are
+new computations in `code/06_round2.py`; every referee-asserted number was
+recomputed independently rather than adopted, with AGREE/DISAGREE verdicts
+in `data/processed/round2_summary.json` → `round2_referee_crosschecks`
+(18 checked, 17 AGREE, 1 DISAGREE — a Monte Carlo calibration difference
+that does not touch the inference; see Section R).
 
-> ## Rev 3 headline change — read before citing anything below
+> ## Rev 4 headline change — read before citing anything below
 >
-> **The −1.76 pp headline does not survive the full control battery.** It
-> halves but survives region × year FE (−0.920, p < 0.001); it goes to zero
-> once baseline-attribute × year controls are added (+0.175, p = 0.314).
-> Section H is now the paper's governing result: within-LA estimates of the
-> metric effect are **not separable from regional and attribute-profile
-> trends**, exactly as all three referees predicted.
+> **The headline null now rests on CLEAN CONTROLS, not the full battery.**
+> The Rev 3 battery conditioned on baseline (2019) fuel poverty × year. That
+> control is **treatment-exposed**: **55.3%** of the Dec-2025 ECO stock
+> (2,012,689 of 3,641,293 measures) **predates the 2019 "baseline"**, and
+> corr(stock₂₀₁₈, fp₂₀₁₉) = **0.501**. If the metric effect this paper tests
+> for exists, fp₂₀₁₉ embeds it. Conditioning on it is conditioning on a
+> treatment-affected variable — a bad control, by the paper's own method.
 >
-> **The metric effect, where it is estimable at all, is statistically
-> indistinguishable from pure definitional reclassification** (Section J:
-> accounting band 0.87–3.88 pp per 100 measures/1,000 hh contains the
-> −1.76 pp headline).
+> The specification the Rev 3 battery skipped uses **pre-determined controls
+> only** (region × year FE + IMD 2019 × year; a boiler cannot move IMD 2019,
+> which is built from 2015–2018 data):
 >
-> **The possessions null is uninformative, not evidence of absence**
-> (Section K: the design could not detect complete elimination of
-> possession risk among treated households — it would require a 245% fall
-> against baseline).
+> **b = +0.075, se = 0.191, p = 0.694, 95% CI [−0.300, +0.451]**
+> (Section O; N = 1,776, 296 clusters). **This is the Rev 4 headline null.**
 >
-> Sections B, C, F and G below are retained **as computed** (they reproduce
-> exactly) but are superseded in interpretation by H–N. The defensible
-> claim is now the one in ADJUDICATIONS §A4: *the subsidy moves the
-> indicator it is scored against by an amount indistinguishable from
-> definitional reclassification, and open data cannot say whether hardship
-> changed.*
+> **The +0.585 "signature of convergence" claim is WITHDRAWN** (§A7.2). It is
+> what a noise-laden, treatment-exposed baseline control produces under
+> several DGPs, only one of which is convergence. Baseline-FP × year is
+> retained in the table as a **flagged diagnostic**, not as a control.
+>
+> **The null is a result, and is now shown to be one rather than asserted:**
+> - The battery **absorbs 43.3% of the within-(LA,year) treatment variance
+>   and leaves 56.7%**, and the treatment SE **falls** 0.315 → 0.173 — the
+>   opposite of a no-variation artefact's signature (Section Q).
+> - Adversarial Monte Carlo on the **real treatment paths**: a true
+>   homogeneous −1.0 survives the battery at **−0.98**; a true effect
+>   proportional to baseline FP (the worst case for collinearity) survives at
+>   **−1.31**. **Only the zero-effect DGP reproduces the observed collapse**
+>   (Section R).
+>
+> **The band is now used in its FALSIFIABLE direction** (§A7.3). The
+> full-battery CI **EXCLUDES the entire 0.87–3.88 pp band**: **0 of 999**
+> pairs-cluster bootstrap draws reach the band's floor (same for the clean
+> spec). The published local rate registers **less than the minimum
+> mechanical reclassification** local delivery would produce — an
+> out-of-sample confirmation of the §5.1 transmission model (Section S).
+> Band *containment*, as used in Rev 3 §6.4, is near-unfalsifiable and is
+> demoted: the floor is a grid choice, not a computed bound.
+>
+> **The buried positives are resolved** (§A6). Under the full battery,
+> `landlord_all` (+0.419, p = 0.018) and `landlord_accelerated_s21`
+> (+0.344, p = 0.0007) **survive and are positive**; only the arrears margin
+> collapses. The Rev 3 flag `K_arrears_survives_full_battery=False` was
+> **true but partial**, and the manuscript generalised it to the whole table.
+> Both survivors exceed the **dilution feasibility ceiling** (0.170
+> claims/1,000) by 2.5× and 7.3×, so they are **infeasible as treatment
+> effects** and are evidence of residual confounding (Section P). **But the
+> tenure channel does NOT explain them** — see the correction to §A6 below.
+>
+> **The levy side is now SIGNED** (§A6 / round-2 R1 MAJOR 6): the ECO levy is
+> **regressive under both bracketing pass-through assumptions** (Section V).
+> Rev 3's "cannot sign it" is withdrawn for the levy arm; the *net* effect
+> remains uncomputable.
+>
+> Sections B, C, F and G are retained **as computed** (they reproduce
+> exactly) but are superseded in interpretation by H–V.
 
-All numbers below were computed on 15 July 2026 by the pipeline in `code/`
-running on the raw files listed in `data/raw/MANIFEST.md`. Nothing is
-simulated. Reproduce with:
+> ### Correction to ADJUDICATIONS §A6 — the tenure hypothesis is REFUTED
+>
+> §A6 adopted round-2 R2's resolution that the surviving positive possession
+> coefficients are residual confounding "most plausibly tenure composition
+> (ECO targets private-rented stock; s.21 exists only there), which the
+> battery does not control", and directed: *"If a private-rented-share × year
+> control absorbs the coefficient, say so and the finding is a targeting
+> artefact. If it survives, the paper has a second, independent, positive
+> result — and must report it as such."*
+>
+> **It was tested and it survives, essentially untouched.** Adding
+> private-rented-share × year (Census 2021 TS054) to the battery moves the
+> s.21 coefficient from **+0.344 (p = 0.0007) to +0.345 (p = 0.00018)** —
+> i.e. not at all. Controlling for private *and* social rented share × year
+> gives +0.319 (p = 0.00038). The pooled landlord margin behaves the same way
+> (+0.419 → +0.417).
+>
+> **Neither branch of §A6's disjunction is what the data show.** The
+> coefficient is not a tenure artefact (the control does nothing), but it is
+> also not a creditable second finding: it is **7.3× the dilution feasibility
+> ceiling**, so no causal channel reaching ~5.8% of an area's stock could
+> produce it. The honest statement is narrower and less satisfying than
+> either option §A6 anticipated: **the surviving positives are infeasible as
+> treatment effects, and the specific confounder proposed to explain them is
+> not the explanation.** They remain unexplained residual confounding. This
+> is reported, not resolved — Section P.
+
+All numbers below were computed by the pipeline in `code/` running on the raw
+files listed in `data/raw/MANIFEST.md` (Sections A–N on 15–16 July 2026;
+Sections O–V on 16 July 2026). Nothing is simulated **except** the Monte
+Carlo outcomes in Section R, which are explicitly labelled as simulated and
+are generated on the **real, observed treatment paths** — the treatment is
+never simulated. Reproduce with:
 
 ```
 .venv/bin/python code/01_download.py   # downloads all raw data, writes manifest
 .venv/bin/python code/02_clean.py      # builds LA(2023) x year panel
 .venv/bin/python code/03_analysis.py   # Rev 2 results (analysis_summary.json)
 .venv/bin/python code/05_redteam.py    # Rev 3 results (redteam_summary.json)
-.venv/bin/python code/04_figures.py    # Figure_1..4 at 300 dpi
+.venv/bin/python code/06_round2.py     # Rev 4 results (round2_summary.json)
+.venv/bin/python code/04_figures.py    # Figure_1..5 at 300 dpi
 ```
 
-*(`04_figures.py` reads `redteam_summary.json` for Figure 4, so run
-`05_redteam.py` before it. Both JSON outputs are deterministic — seeded
-bootstraps, verified byte-identical across re-runs.)*
+*(`04_figures.py` reads `redteam_summary.json` for Figure 4 and both JSONs
+for Figure 5, and `06_round2.py` reads `redteam_summary.json`, so the order
+above matters. All three JSON outputs are deterministic — seeded bootstraps
+and a seeded Monte Carlo, verified byte-identical across re-runs.)*
+
+**Rev 4 re-run status.** The whole pipeline was re-run end to end.
+`analysis_summary.json` and Figures 1–3 regenerate **byte-identical** to Rev
+3. `redteam_summary.json` and Figure 4 **change**, in two places only, both
+intended: the `hdfe()` degrees-of-freedom fix (Section H note) and the Table 6
+two-way FWL correction (Section I). `round2_summary.json` and Figure 5 are new.
+
+**Rev 4 dependency addition:** `pypdf` (methodology-document verification,
+Section U). `requirements.txt` updated.
 
 ## Outcome framing (audit E1; sharpened in Rev 3 — read first)
 
@@ -275,15 +353,31 @@ placebos. "Clean pre-trends" is withdrawn.
   fuel-poverty rate relative to 2021 for top vs bottom quartile of ECO4-era
   delivery intensity, 2019–2024, with the ECO4 start (April 2022) marked.
   See Section G for the formal pre-trend test.
-- **Figure_4.png** (new in Rev 3) — *The estimated metric effect does not
-  survive controls for regional and attribute-profile trends.* Estimated
-  effect of +100 cumulative ECO measures per 1,000 households on the
-  official (LILEE) fuel-poverty rate, England LADs, LILEE data years
-  2019–2024, under five specifications: LA + year FE (the published
-  headline, −1.76 pp); + region × year FE (−0.92 pp); + IMD 2019 × year
-  (+0.11 pp, n.s.); + baseline fuel poverty × year (+0.59 pp); and the full
-  battery (+0.18 pp, n.s.). Bars are 95% confidence intervals from
+- **Figure_4.png** (new in Rev 3; SEs updated in Rev 4) — *The estimated
+  metric effect does not survive controls for regional and attribute-profile
+  trends.* Estimated effect of +100 cumulative ECO measures per 1,000
+  households on the official (LILEE) fuel-poverty rate, England LADs, LILEE
+  data years 2019–2024, under five specifications: LA + year FE (the
+  conventional estimate, −1.76 pp); + region × year FE (−0.92 pp); + IMD 2019
+  × year (+0.11 pp, n.s.); + baseline fuel poverty × year (+0.59 pp); and the
+  full battery (+0.18 pp, n.s.). Bars are 95% confidence intervals from
   LA-clustered standard errors; filled markers are significant at 5%.
+  *Rev 4:* regenerated with the corrected `hdfe()` dof (two CIs are ~0.3%
+  narrower; nothing else moves). The x-axis label "(published headline)" is
+  replaced by "(conventional estimate)" — nothing has been published, and the
+  Rev 3 label read as a prior-publication claim (round-2 R2 Minor 3, R3).
+- **Figure_5.png** (new in Rev 4) — *The clean-controls null, and the
+  exclusion of the reclassification band.* Same estimand and units as Figure
+  4, under four specifications: the conventional estimate (−1.76 pp); +
+  region × year FE (−0.92 pp); the **clean-controls headline** (region × year
+  FE + IMD × year, pre-determined controls only: **+0.08 pp, p = 0.69**,
+  emphasised); and the full battery (+0.18 pp, n.s.). The shaded region is
+  the pure-reclassification accounting band (0.87–3.88 pp, sign-flipped to
+  the coefficient's scale). The figure carries the Rev 4 headline and the
+  Section S result at a glance: the conventional estimate sits **inside** the
+  band, while both null specifications' confidence intervals lie **entirely
+  above** it — the published local rate registers *less* than the minimum
+  mechanical reclassification. Bars are 95% CIs from LA-clustered SEs.
 
 ## Methodological notes (honesty items)
 
@@ -346,11 +440,39 @@ Estimated with a purpose-written high-dimensional FE routine (`hdfe()` in `05_re
 
 | Specification | b (pp per +100 measures/1,000 hh) | se | p | verdict |
 |---|---|---|---|---|
-| LA + year FE (published headline) | -1.7587 | 0.3146 | 0.0000 | **significant** |
-| + region × year FE | -0.9198 | 0.2225 | 0.0000 | **significant** |
+| LA + year FE (conventional estimate) | -1.7587 | 0.3146 | 0.0000 | **significant** |
+| + region × year FE | -0.9198 | **0.2219** | 0.0000 | **significant** |
 | + IMD 2019 × year | +0.1062 | 0.3253 | 0.7443 | not significant |
-| + baseline (2019) fuel poverty × year | +0.5851 | 0.2691 | 0.0305 | **significant** |
-| **Full battery** (region × year + IMD × year + baseline FP × year) | +0.1753 | 0.1737 | 0.3137 | not significant |
+| + baseline (2019) fuel poverty × year | +0.5851 | 0.2691 | 0.0305 | **DIAGNOSTIC ONLY — treatment-exposed control (Rev 4, §A7.2)** |
+| **Clean controls** (region × year + IMD × year) — **Rev 4 headline** | **+0.0755** | **0.1913** | **0.6935** | **not significant** |
+| Full battery (region × year + IMD × year + baseline FP × year) | +0.1753 | **0.1732** | 0.3123 | not significant |
+
+**Rev 4 correction — `hdfe()` degrees-of-freedom bug (§A7.5, round-2 R2
+Minor 1).** The absorbed-parameter count was
+`Σ levels − (n_groups − 1)`, which assumes the FE incidence graph has **one
+connected component**. That is right for LA + year (every LA appears in
+every year) but **wrong for LA + region × year**: a region × year cell only
+connects authorities *within its own region*, so the graph has **nine**
+components — one per government office region. The true absorbed count is
+296 + 54 − 9 = **341**, not 349. `K_total` was overcounted by 8, inflating
+the dof correction and the SEs by ≈ 0.3%. **Fixed** (`n_fe_components()`,
+union-find over the FE levels). Nothing moves materially and nothing
+changes sign or significance: the two affected SEs go 0.2225 → **0.2219**
+(row 2) and 0.1737 → **0.1732** (row 5), and the component count is now
+exported as `n_fe_components` on every estimate. Direction was conservative,
+but a hand-rolled estimator carrying the paper's central claim must be
+right. **My corrected SEs now match round-2 R2's independent exact-rank
+values (0.2219, 0.1732) exactly.** The Rev 3 baseline row is unaffected
+(LA + year genuinely has one component, absorbed = 301).
+
+**Rev 4 — the Rev 3 reading of row 4 is WITHDRAWN.** Rev 3 read the
++0.585 sign flip as "what convergence/mean-reversion by baseline level,
+rather than local delivery, produces". That is one DGP among several that
+produce it, and the control generating it is itself treatment-exposed
+(Section O): 55.3% of the Dec-2025 stock predates the 2019 baseline, and
+corr(stock₂₀₁₈, fp₂₀₁₉) = 0.501. Row 4 is retained as a **flagged
+diagnostic** and is not interpretable as evidence of convergence. The
+headline moves to the clean-controls row (Section O).
 
 - Region × year FE alone retains 52.3% of the headline (-1.759 → -0.920), still p < 0.001. **Headline survives region × year FE: True** (at half magnitude).
 - The **full battery drives it to zero and slightly positive** (+0.175, p = 0.314); it retains -10.0% of baseline. **Headline survives full controls: False.**
@@ -382,7 +504,36 @@ Independently recomputed — **not adopted from R2**:
 | Always-treated (EXCLUDED) | 51 | 27.98 | 16.03 | 223.5 |
 
 - The excluded always-treated LAs are the programme's **most-treated core** (mean stock 223.5 vs 121.6/1,000 hh for the cohorts) and its most deprived (IMD 28.0 vs 15.9 for never-treated). All four of R2's balance figures AGREE with my computation.
-- **The two estimators do not weight the same LAs.** Computed TWFE weights (share of within-LA regressor variance, FWL): always-treated **72.4%**, treated cohorts 23.2%, never-treated 4.4%. So TWFE is dominated by precisely the LAs the CS design drops, while the CS ATT describes mid-intensity, late-onset adopters. 'Corroboration' between them was never an apples-to-apples comparison.
+- **The two estimators do not weight the same LAs.** Computed TWFE weights (share of the regressor's residual variance after **two-way (LA and year) FWL partialling**): always-treated **72.0%**, treated cohorts **9.0%**, never-treated **19.0%**. So TWFE is dominated by precisely the LAs the CS design drops, while the CS ATT describes mid-intensity, late-onset adopters. 'Corroboration' between them was never an apples-to-apples comparison.
+
+> **Rev 4 correction — Table 6's weight column (§A7.4, round-2 R2 MAJOR 5).
+> Two of three published cells failed to reproduce under their own label.**
+> Rev 3 reported "share of TWFE regressor variance" as **72.4 / 23.2 / 4.4**
+> (always-treated / cohorts / never-treated), computed from **within-LA
+> demeaning only**. But the TWFE estimator's FWL weights come from **two-way**
+> residualisation — LA *and* year. The year FE absorb the common national
+> growth of the cumulative ECO stock, which is large and which the Rev 3
+> figure left in the regressor. Correct two-way partialling gives
+> **72.0 / 9.0 / 19.0**.
+>
+> | CS class | Rev 3 (within-LA only) — **superseded** | **Rev 4 (two-way FWL)** |
+> |---|---|---|
+> | Always-treated (EXCLUDED by CS) | 72.4% | **72.0%** |
+> | Treated cohorts (the CS ATT sample) | 23.2% | **9.0%** |
+> | Never-treated (CS controls) | 4.4% | **19.0%** |
+>
+> **The 72.4% headline and the qualitative claim survive** — 72.0% vs 72.4%,
+> and TWFE remains dominated by exactly the authorities the group-time design
+> excludes, which is the point the paper makes with this table. **The
+> companion cells do not survive**: the cohorts' weight falls by a factor of
+> ~2.6 and the never-treated's rises by a factor of ~4.3. Both Rev 3 cells
+> were artefacts of incomplete partialling. My recomputation reproduces
+> round-2 R2's independent two-way figures (72.0 / 9.0 / 19.0) to within
+> 0.04 pp on every cell. The superseded column is retained in
+> `redteam_summary.json` under
+> `I_twfe_weight_by_class_within_LA_only_superseded` so the error is
+> auditable rather than erased. Propagate to the manuscript's Table 6, §6.3
+> and §8.
 
 ## L. Pre-trend composition (R2 M2) — the test is near-vacuous
 
@@ -484,7 +635,37 @@ R1's band (~1–3 pp) **AGREES** with my computed 0.87–3.88 pp on substance, t
 
 **New finding (R1 M2a was right that pooling matters — but not in the direction they expected).** The pooled landlord null (−0.026, p = 0.86) conceals two offsetting significant coefficients: arrears-driven claims **-0.223** (p = 0.017) and accelerated s.21 claims **+0.199** (p = 0.028), which nearly cancel (−0.223 + 0.199 ≈ −0.025). Excluding the COVID moratorium sharpens both (arrears -0.485, p < 0.001).
 
-**But it does not survive the symmetric test.** Subjecting the arrears result to the *same* battery that killed the metric headline (Section H) drives it to **+0.0758** (p = 0.566): `K_arrears_survives_full_battery = False`. Under region × year FE alone it is already insignificant (+0.113, p = 0.347). Reporting the decomposition as a hardship finding while the metric result was held to a stricter standard would be exactly the asymmetry R3 criticised, so it is reported here as **fragile and not a finding**.
+**But it does not survive the symmetric test.** Subjecting the arrears result to the *same* battery that killed the metric headline (Section H) drives it to **+0.0758** (p = 0.566). Under region × year FE alone it is already insignificant (+0.113, p = 0.347). Reporting the decomposition as a hardship finding while the metric result was held to a stricter standard would be exactly the asymmetry R3 criticised, so the arrears margin is reported as **fragile and not a finding**.
+
+> ### Rev 4 — the "fragile" label was applied to the wrong scope (§A6). READ THIS BEFORE USING THE TABLE ABOVE.
+>
+> Rev 3 exported a single boolean, `K_arrears_survives_full_battery = False`,
+> and the manuscript generalised it to the whole table. **The flag was true
+> but partial.** It described the *arrears* margin. It was not true of the
+> table: under the same battery, **two other margins survive, both
+> positive**.
+>
+> | Margin (`K6_*_full_battery`) | coef | p | Rev 4 verdict |
+> |---|---|---|---|
+> | Landlord, arrears-only | +0.076 | 0.565 | **collapses** |
+> | **Landlord, pooled** | **+0.419** | **0.018** | **survives — positive** |
+> | **Accelerated / s.21 (no-fault)** | **+0.344** | **0.0007** | **survives — positive** |
+> | Mortgage | +0.064 | 0.027 | **survives — positive** |
+>
+> Applying "fragile" to margins that *survived* is the same asymmetry the
+> paper exists to criticise, and it is fatal to a paper whose authority is
+> evidential hygiene. **A "fragile"/"null" label must be applied per-margin,
+> never per-table, and a boolean summary flag must name its scope.**
+>
+> **Fixed in Rev 4.** The flag is renamed
+> `K_arrears_ONLY_margin_survives_full_battery_negative`, and every margin
+> now gets an explicit exported verdict under
+> `K_full_battery_verdict_by_margin`. The surviving positives are
+> interpreted — not buried and not celebrated — in **Section P**: all three
+> exceed the dilution feasibility ceiling and are **infeasible as treatment
+> effects**. Note that no one lied and the pipeline did exactly what it was
+> told: a true statement about a subset became a false statement about the
+> set. That is the programme-level lesson.
 
 ### K5. CS-style onset design on possessions (R3 MAJOR 4.3)
 
@@ -516,4 +697,263 @@ ECO is a supplier obligation recovered through energy bills. Computed from publi
 - Mean **2023–25 levy: £57.23 per GB household-year**; cumulative programme cost 2013–2025: **£11.32bn**.
 - **DISAGREE with R1 (materially).** R1 estimated 'roughly £1bn/yr … ~£35–40 per dual-fuel bill'. The published figures show ECO4-era costs running at **£1.63bn/yr** (2024 alone: £1.90bn), i.e. **£57 per household-year** — roughly 50% higher than R1's figure. R1's direction is right and their point is strengthened, not weakened.
 - The levy falls on **all** bill-payers, including sub-Band-C low-income households who never receive a measure. Because LILEE's income arm is net of modelled fuel costs, the levy pushes the indicator **up** on the income arm while retrofits push it **down** on the efficiency arm: the indicator nets two opposing arms of the same policy.
-- **'The distributional side is unambiguous' is withdrawn.** The net distributional effect is the delivery gradient minus the levy incidence, and this design cannot sign it (per-decile incidence needs consumption-by-income-decile data — see BLOCKERS).
+- **'The distributional side is unambiguous' is withdrawn.** The net distributional effect is the delivery gradient minus the levy incidence, and this design cannot sign the **net** effect (benefit incidence at household level is unavailable in open data — see BLOCKERS).
+- **[SUPERSEDED IN REV 4 — Section V]** The Rev 3 statement that the *levy arm* could not be signed without Living Costs and Food Survey / NEED data was **wrong, and conceded**: round-2 R1 (MAJOR 6) was right that the ONS **Family Spending decile tables** are published under OGL — the same licence class as every other source in this pipeline — and permit a first-order incidence calculation with no microdata access. Section V computes it. **The levy is regressive under both bracketing pass-through assumptions.** Only the *net* claim remains uncomputable.
+
+---
+
+# Rev 4 — post-round-2 computations (Sections O–V)
+
+Produced by `.venv/bin/python code/06_round2.py` → `data/processed/round2_summary.json` (deterministic: re-runs are byte-identical). Figure_5.png is produced by `code/04_figures.py`. Implements ADJUDICATIONS §A6 and §A7.
+
+**Posture.** The round-2 econometrician attacked this paper's null with independent estimation, independent inference and adversarial simulation, and the null won. A null defended this way is a *result*. Rev 4's job is to make the defence as rigorous as the paper's own standards demand — and to fix the four things round-2 found wrong. Every referee-asserted number below was recomputed, never adopted: **18 cross-checks, 17 AGREE, 1 DISAGREE** (Section R).
+
+## O. The clean-controls headline — baseline fuel poverty is a BAD CONTROL (§A7.1)
+
+### O1. The contamination, verified
+
+The Rev 3 battery conditioned on the 2019 fuel-poverty rate × year, calling 2019 the "baseline". But ECO has run since 2013, so the "baseline" is measured *after most of the treatment*:
+
+| Quantity | Computed | R2 stated | Verdict |
+|---|---|---|---|
+| England cumulative ECO stock to **Dec 2018** | **2,012,689** | 2,012,689 | — |
+| England cumulative ECO stock to **Dec 2025** | **3,641,293** | 3,641,293 | — |
+| **Share of the Dec-2025 stock predating the 2019 "baseline"** | **55.27%** | 55.3% | **AGREE** |
+| **corr(stock₂₀₁₈ per 1,000 hh, fp₂₀₁₉)**, n = 296 | **0.5008** | 0.501 | **AGREE** |
+
+Both figures verify. **If the metric effect this paper tests for exists, fp₂₀₁₉ embeds it.** Conditioning on baseline-FP × year is therefore conditioning on a treatment-affected variable — a bad control by the paper's own method. Quarantining treatment-contaminated evidence is this paper's whole thesis; it cannot exempt its own tightest specification.
+
+### O2. The specification the Rev 3 battery skipped
+
+**Region × year FE + IMD 2019 × year.** Both controls are **pre-determined** with respect to ECO delivery: IMD 2019 is built from 2015–2018 income/employment/education data (a boiler cannot move it), and region is fixed by geography. No treatment-exposed regressor enters.
+
+| | Computed | R2 stated | Verdict |
+|---|---|---|---|
+| **b** (pp per +100 measures/1,000 hh) | **+0.0755** | +0.0755 | **AGREE** |
+| **se** | **0.1913** | 0.1913 | **AGREE** |
+| **p** | **0.6935** | 0.694 | **AGREE** |
+| **95% CI** | **[−0.300, +0.451]** | [−0.30, +0.45] | **AGREE** |
+
+N = 1,776; 296 clusters; 341 absorbed parameters across **9 FE components**.
+
+**The null stands on clean controls alone, with 91% of the full battery's precision** (se 0.1913 vs 0.1732). **This is the Rev 4 headline.** The full battery is retained with its baseline-FP arm explicitly flagged as treatment-exposed.
+
+**What the CI admits, stated plainly.** The clean-controls interval still admits effects to ≈ **−0.30 pp** per 100 measures/1,000 hh — about **a sixth of the conventional estimate**. The paper's abstract claim that naive evaluation "recovers targeting rather than any effect" overstates this: what the design establishes is *non-separability* plus a null **quoted with its interval**. A rigorously defended null is quoted with its CI wherever it is claimed (§A7.7).
+
+## Q. The null is not a no-variation artefact (§A7.1)
+
+If the battery had absorbed the treatment variation itself, "no effect" would mean "no identifying variation left". Residualise the **treatment** on each specification's full control set and measure what survives:
+
+| Specification | sd(residualised treatment) | share of baseline **variance** retained | treatment se |
+|---|---|---|---|
+| Baseline (LA + year FE) | 0.1646 | 100.0% | 0.3146 |
+| + region × year FE | 0.1388 | 71.1% | 0.2219 |
+| **Clean controls** (region × year + IMD × year) | 0.1245 | **57.2%** | 0.1913 |
+| **Full battery** | **0.1240** | **56.7%** | **0.1732** |
+
+| Quantity | Computed | R2 stated | Verdict |
+|---|---|---|---|
+| Variance **absorbed** by the full battery | **43.26%** | 43.3% | **AGREE** |
+| Variance **retained** | **56.74%** | 56.7% | **AGREE** |
+| sd(treatment), baseline | **0.1646** | 0.1646 | **AGREE** |
+| sd(treatment), full battery | **0.1240** | 0.1240 | **AGREE** |
+| Treatment SE, baseline → full battery | **0.315 → 0.173** | 0.315 → 0.174 | **AGREE** |
+
+**The battery leaves 56.7% of the identifying variance, and the treatment SE FALLS by 45%.** The controls remove far more *outcome* noise than *treatment* variation. A specification that had destroyed the identifying variation would show the SE **rising**; this one nearly halves it. The null is not a no-variation artefact. **This diagnostic is four lines of code and must be reportable** — it is the difference between "no evidence of effect" and "evidence of no effect".
+
+## R. Adversarial Monte Carlo on the real treatment paths (§A7.1)
+
+Would the battery kill a *true* effect of the conventional estimate's magnitude? Simulate outcomes on the **observed treatment paths** (x is never simulated) under known DGPs:
+
+**y_it = α_i + δ_t + β_i·x_it + γ_t·bfp_i + ε_it**
+
+α_i, δ_t, γ_t and σ(ε) are **calibrated by least squares on the real outcome** (LA FE + year FE + year × baseline-FP); β is then imposed. σ(ε) = **1.0344 pp**; the calibrated convergence loadings γ_t on baseline FP run 0 (2019) → −0.145 → −0.176 → −0.321 → −0.505 → **−0.638** (2024) — i.e. the convergence-on-baseline channel is real, strong and concentrated in 2023–24, exactly as the confounding story requires. 200 replications per DGP, seed 20260716.
+
+| DGP | true β̄ | TWFE | clean controls | **full battery** |
+|---|---|---|---|---|
+| **Zero effect**, convergence only | 0.00 | **−2.214** | −0.188 | **−0.008** |
+| **Homogeneous β = −1.0** | −1.00 | −3.200 | −1.160 | **−0.978** |
+| **Heterogeneous β ∝ baseline FP** (mean −1.0) | −1.00 | −3.593 | −1.507 | **−1.313** |
+
+| Quantity | Computed | R2 stated | Verdict |
+|---|---|---|---|
+| Homogeneous −1.0 survives the battery at | **−0.978** | −0.989 | **AGREE** |
+| Heterogeneous (∝ baseline FP) survives at | **−1.313** | −1.318 | **AGREE** |
+| Zero-effect DGP, full battery | **−0.008** | +0.011 | **AGREE** |
+| Zero-effect DGP, **TWFE** | **−2.214** | −0.838 | **DISAGREE** |
+
+**Which DGP reproduces the OBSERVED collapse?** Observed full battery = +0.175; observed TWFE = −1.759.
+
+| DGP | z of observed full-battery vs DGP | verdict |
+|---|---|---|
+| **Zero effect** | **+0.93** | **consistent** |
+| Homogeneous −1.0 | +5.84 | **REJECTED** |
+| Heterogeneous ∝ baseline FP | +8.04 | **REJECTED** |
+
+**A true homogeneous effect of −1 survives the battery essentially undamaged (−0.98). A true effect concentrated in high-baseline authorities — the configuration most collinear with the controls, i.e. the worst case — survives at −1.31, with its magnitude intact. Only the zero-effect DGP reproduces the observed pattern.** The observed collapse is therefore **evidence of absence** of an LA-level association, not absence of evidence.
+
+### The one DISAGREE, stated honestly
+
+**R2's zero-effect DGP produces a TWFE of −0.838; mine produces −2.214.** Neither hits the observed TWFE (−1.759): R2's undershoots it by about half, mine overshoots by about a quarter. This is a **calibration difference in an unobserved object** — the strength of the convergence-on-baseline channel — not a substantive disagreement. Mine is calibrated by least squares on the real outcome rather than by assumption, which is why it loads that channel more heavily.
+
+**It does not touch the inference.** What discriminates the DGPs is the *full-battery* coefficient, and there both implementations agree closely (R2 +0.011, mine −0.008, observed +0.175). If anything my calibration is **the more adversarial of the two**: a stronger convergence channel gives the battery more to absorb and gives a true effect more opportunity to be destroyed — and a true −1.0 still survives it at −0.98. Recorded as `R_disagreement_with_r2`.
+
+## S. The band-EXCLUSION result — the paper's strongest missing sentence (§A7.3)
+
+If the LA-published rate mechanically registered local band-crossings, **the LA-level coefficient could not be smaller in magnitude than the band's floor**. Test it by pairs-cluster bootstrap (B = 999, authorities resampled with replacement and **re-labelled as distinct clusters**, seed 11):
+
+| | **Full battery** | **Clean controls** |
+|---|---|---|
+| Analytic b (se) | +0.1753 (0.1732) | +0.0755 (0.1913) |
+| Bootstrap se | **0.1750** | 0.1832 |
+| Bootstrap percentile CI | **[−0.143, +0.557]** | [−0.253, +0.465] |
+| Draws below zero | 135 / 999 (13.5%) | 331 / 999 (33.1%) |
+| **Draws at or below the band floor (−0.87)** | **0 / 999** | **0 / 999** |
+| **CI excludes the ENTIRE 0.87–3.88 band?** | **YES** | **YES** |
+
+| Quantity | Computed | R2 stated | Verdict |
+|---|---|---|---|
+| Bootstrap draws ≤ −0.87 (full battery) | **0 of 999** | 0 of 999 | **AGREE** |
+| Bootstrap se (full battery) | **0.1750** | 0.1757 | **AGREE** |
+| Share of draws below zero | **13.5%** | 13.8% | **AGREE** |
+
+**The data REJECT the hypothesis that the published local rate registers even the minimum mechanical reclassification from local delivery.** The local rate registers **less than** minimum mechanical reclassification. This is an **out-of-sample confirmation of the §5.1 transmission model** — the small-area model predicts LA rates from static attributes constrained to regional totals, so an authority's own delivery has no direct pathway into its own published rate — and it is conditional on the battery not over-absorbing, which **Section Q establishes**. The analytic and bootstrap inferences bracket each other (0.173 vs 0.175), so the result does not depend on the hand-rolled vcov.
+
+### Containment is near-unfalsifiable; exclusion is the falsifiable result (stated against our own interest)
+
+Rev 3 deployed the band in its **containment** direction (§6.4: "the −1.76 headline lies inside the band"). **That use is weak and close to irrefutable.** The band spans a factor of **4.5**, and **its floor is a grid choice** (s = 0.3, f = 0.5 — the lowest cell of a sensitivity grid we chose), not a computed bound. With s = 0.2 or f = 0.3 the floor drops toward ~0.3, and then essentially any conventional estimate in this literature would be "inside" it. Containment is demoted to an illustrative magnitude comparison.
+
+**Exclusion is falsifiable and is the result to lead with.** Note the asymmetry runs *against* us, honestly: a **lower** floor would make exclusion **harder** to establish. The exclusion result is therefore not an artefact of a conveniently high grid floor — it is established at the floor the grid actually produces, and three of the paper's own estimates fall below that floor (the controlled long difference, −0.60 per 100; the clean spec, +0.08; the full battery, +0.18).
+
+Wording (round-2 R2 Minor 3, R3): **"statistically indistinguishable from pure definitional reclassification" must go** from the abstract, Highlights and §6.4. The band has no sampling distribution; containment of a point estimate is arithmetic, not a test. "Quantitatively indistinguishable" is defensible; the CI-overlap statement ([−2.38, −1.14] lies inside the band) does hold.
+
+## P. The buried positives — feasibility ceiling and the tenure channel (§A6)
+
+### P1. The dilution feasibility ceiling
+
+Under the paper's own dilution model, the **largest area-level effect any treated-household change can generate** is bounded by (treated share of stock) × (treated households' claim rate) — attained when every treated household's claim risk goes to zero. 100 measures/1,000 hh treats **58.07 homes per 1,000 households = 5.81% of the stock** (Section J).
+
+| Margin | population baseline (/1,000) | **feasibility ceiling** (/1,000) | full-battery \|b\| | **× ceiling** | infeasible as a treatment effect? |
+|---|---|---|---|---|---|
+| **Landlord (pooled)** | 2.92 | **0.1696** | 0.4188 | **2.5×** | **YES** |
+| Landlord, arrears-only | 2.12 | 0.1229 | 0.0758 | 0.6× | no (and it collapses anyway) |
+| **Accelerated (s.21)** | 0.81 | 0.0468 | 0.3436 | **7.3×** | **YES** |
+| **Mortgage** | 0.64 | 0.0372 | 0.0644 | **1.7×** | **YES** |
+
+**Ceiling at the population baseline: 0.1696 claims/1,000** — R2 stated ~0.17. **AGREE.**
+
+**The three significant positives exceed the feasible magnitude by multiples.** A retrofit programme reaching ~5.8% of an area's stock **cannot** move an area-level claim rate by that much through *any* causal channel. They are therefore **infeasible as treatment effects** and are evidence of **residual confounding**. This is stronger than Rev 3's "fragile", and it applies the paper's evidential-symmetry principle in the one place Rev 3 did not. The same logic disposes of the CS mortgage ATT (−0.131, p < 0.001), which is 3.5× its own ceiling.
+
+### P2. The tenure channel — TESTED, and it does NOT explain them
+
+§A6.3 directed: ECO targets private-rented stock; s.21 exists only there; the battery has no tenure control; **test it**. Added private-rented-share × year (Census 2021 TS054, Nomis NM_2072_1; 296/296 LAs matched, England mean PRS 19.4%, range 10.0–48.3%):
+
+| Margin | full battery | **+ private-rented × year** | + private *and* social rented × year | clean controls + tenure × year |
+|---|---|---|---|---|
+| **Accelerated (s.21)** | +0.3436 (p = 0.0007) | **+0.3449 (p = 0.00018)** | +0.3194 (p = 0.00038) | +0.3612 (p = 0.00016) |
+| Landlord (pooled) | +0.4188 (p = 0.018) | **+0.4172 (p = 0.019)** | +0.3661 (p = 0.027) | +0.4605 (p = 0.010) |
+| Landlord, arrears-only | +0.0758 (p = 0.565) | +0.0745 (p = 0.583) | — | — |
+| Mortgage | +0.0644 (p = 0.027) | +0.0640 (p = 0.015) | — | — |
+
+> ### **The s.21 coefficient SURVIVES the tenure control, essentially untouched: +0.344 → +0.345.** The tenure hypothesis is REFUTED.
+
+**Neither branch of §A6.3's disjunction is what the data show.** §A6 (adopting round-2 R2's resolution) proposed that the surviving positives are "most plausibly tenure composition". **They are not.** The control that was supposed to absorb them does nothing — the coefficient moves by 0.001 and becomes *more* significant. Controlling social rented share × year as well moves it only to +0.319.
+
+**But it is not a creditable second finding either**, because P1 stands independently: at **7.3× the feasibility ceiling**, no causal channel can produce it.
+
+**The honest statement is narrower and less satisfying than either option §A6 anticipated:** the surviving positives are **infeasible as treatment effects**, and **the specific confounder proposed to explain them is not the explanation**. They remain **unexplained residual confounding** — plausibly differential post-2022 cost-of-living and eviction dynamics in high-delivery areas, which this design cannot separate. Reported, not resolved. The renoviction/displacement margin belongs in the future-work agenda as a live question, **not** as a finding this paper has evidence for in either direction.
+
+## T. Re-basing the 245% arithmetic (§A7.6; round-2 R1 and R2 concur)
+
+The 245% figure divides the required fall by the **all-tenure, all-household panel mean** (2.92/1,000). That equates treated households' baseline claim rate with the population average — which **the paper's own targeting result refutes** (r = 0.70 on IMD; eligibility via means-tested benefits; sub-Band-C dwellings). The required fall is presented as a **function of the treated-group baseline** instead:
+
+**Landlord (pooled)** — area MDE 0.415/1,000 requires treated-household claims to fall by **7.14/1,000**:
+
+| Treated-group baseline | = claims/1,000 | **required fall** | detectable by complete elimination? |
+|---|---|---|---|
+| 1× population mean (**the Rev 3 assumption**) | 2.92 | **244.6%** | no |
+| 2× | 5.84 | 122.3% | no |
+| **3× (R1's case)** | 8.76 | **81.5%** | **yes** |
+| 4× | 11.68 | 61.2% | **yes** |
+| 5× | 14.60 | 48.9% | **yes** |
+
+**At 3× the population mean the required fall is 81.5%** — R1 stated ~82%. **AGREE.**
+
+| Margin | required fall (/1,000) | at 1× | at 3× | at 5× |
+|---|---|---|---|---|
+| Landlord (pooled) | 7.14 | 244.6% | 81.5% | 48.9% |
+| Arrears-only | 4.49 | 212.1% | 70.7% | 42.4% |
+| Accelerated (s.21) | 4.36 | 541.4% | 180.5% | 108.3% |
+| Mortgage | 1.39 | 216.9% | 72.3% | 43.4% |
+
+**What survives and what does not.** The **qualitative conclusion survives every entry**: the design is grossly underpowered for any plausible effect, and the null is uninformative. **The specific "245%" headline does not survive**, and **"the design could not have detected the complete elimination of possession risk among treated households" is FALSE for the landlord margin at treated baselines ≥ 3× the mean** — not implausible for benefit-receiving social renters. Both appear in the abstract and Highlights and must be restated as: *"would require falls of roughly 49–245% of plausible treated baselines — implausible at any point in the range."*
+
+### T2. The per-margin dilution factors are NOT all 5.81% (round-2 R1 MAJOR 5)
+
+Landlord claims can only fall among the **renter** subset of treated households; mortgage claims only among the **owner-occupier** subset. From HEE 2025 ed **T4.3** (ECO block, 2013–2025, GB, 2,536,586 households of known tenure):
+
+| Tenure of ECO recipients | share |
+|---|---|
+| **Owner-occupied** | **69.9%** |
+| Rented (private) | 14.2% |
+| Rented (social) | 15.9% |
+| → **renter share** | **30.1%** |
+
+- Effective treated share for the **landlord** margin: **1.75%** of stock (not 5.81%).
+- Effective treated share for the **mortgage** margin: **4.06%** of stock (and only the *mortgaged* part of that).
+
+**Correcting for the tenure mix makes both margins LESS detectable, not more: it strengthens the underpowered-design conclusion.** It also confirms R2's observation that a large share of ECO homes are owner-occupied and face **zero** landlord-claim risk by construction — the dilution is worse than the headline arithmetic assumed.
+
+## U. The static-predictor claim across ALL SIX panel editions (round-2 R1 MAJOR 8)
+
+§5.1's "no direct pathway" argument rests on the sub-regional model's predictors being static attributes retrofit cannot change. Rev 3 verified this against the **2026 edition only**, whose wording is "the LILEE fuel poverty model **currently** uses…". The panel spans data years 2019–2024, published across the **2021–2026** editions. R1 is right that this needed checking. All six were machine-read (`pypdf`, full text).
+
+The five superseded editions are **not on gov.uk** — the methodology page carries only the current edition and replaces the PDF in place at each annual update — so editions 2021–2025 were retrieved from the **UK Government Web Archive** (snapshots recorded in `MANIFEST.md`).
+
+| Edition (data year) | variables stated | predictor set | efficiency terms as model inputs | regional constraint stated |
+|---|---|---|---|---|
+| **2021** (2019) | **seven** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Government office region**, **No qualifications** | **0** | yes |
+| **2022** (2020) | **seven** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Government office region**, **Employment status** | **0** | yes |
+| **2023** (2021) | **six** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Employment status** | **0** | yes |
+| **2024** (2022) | **six** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Employment status** | **0** | yes |
+| **2025** (2023) | **six** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Employment status** | **0** | yes |
+| **2026** (2024) | **six** | Tenure, Dwelling age, Household composition, Mosaic, Dwelling type, **Government office region** | **0** | yes |
+
+Term counts are taken **after stripping the metric's own name** ("Low Income Low Energy Efficiency (LILEE)") — the only occurrences of "energy efficiency" in any of these documents are inside the *indicator's title*, not its inputs. Searched, in every edition, across the whole document: **EPC 0, SAP 0, FPEER 0, "energy efficiency" 0, "efficiency rating" 0, "energy performance" 0, insulation 0, retrofit 0, boiler 0, heating 0**.
+
+**Verdict: the static-predictor claim HOLDS across the entire panel window, uniformly.** §5.1's claim is **not** bounded to the verified year, and the 2026 edition's "currently uses" **understates its own stability**. Every predictor in every edition is a static dwelling/household/area attribute (five of the six are Experian commercial attributes; the sixth is a 2011 Census aggregate) that a retrofit does not change. Every edition states the regional-constraint step — the 2021/2022 editions via the consolidation step ("small incremental changes are made randomly at a COA level, until the totals … match the published regional totals"), the 2023–2026 editions via "constrained to the regional fuel poverty totals". The transmission mechanism is therefore **the regional constraint plus annual re-estimation**, exactly as Rev 3's reference audit found for 2026 — in all six years.
+
+**The predictor SET does change across editions, and this is worth reporting** (it does not weaken the claim; it sharpens the paper's broader point):
+- **2021 → 2022:** "no qualifications" replaced by "employment status". **DESNZ states this itself:** the change "means it is not reliable to monitor year on year trends."
+- **2023:** dropped from seven variables to six (government office region removed).
+- **2026:** "employment status" replaced by "government office region"; the predictor set was "newly determined for this year's statistics".
+
+**None of these introduces an efficiency-linked input**, so the transmission argument is untouched. But an official small-area series whose own producer warns its year-on-year movements are not reliably interpretable, and whose predictor set is re-determined between editions, is **further evidence for this paper's central claim about the indicator's fitness as an evaluation outcome** — reported here, and available to §5.1.
+
+**Reconciliation (R1's second half of MAJOR 8):** the claim that re-estimation is "annual" needs qualifying. The 2022 edition states factors "will not be reviewed annually" precisely to establish a more robust time series; the 2026 edition states the predictor set "were newly determined for this year's statistics". So re-estimation is **periodic and discretionary, not mechanically annual**. §3/§5.1 should say so.
+
+## V. Levy incidence by income decile — the levy side is now SIGNED (round-2 R1 MAJOR 6)
+
+Rev 3 declined to sign the levy's distributional effect, citing the need for consumption-by-income-decile data. **R1 is right and Rev 3 was wrong**: the ONS **Family Spending** decile tables are published workbooks under **OGL v3.0** — the same licence class as every other source in Table 1 — and permit a first-order incidence calculation with no microdata access. Computed from **Family Spending workbook 1, FYE 2025, Table 3.1** (detailed household expenditure by **disposable income** decile, UK), against the Section N levy of **£57.23 per household-year = £1.101/week**:
+
+| Decile | mean disp. income £/wk | energy exp. £/wk | **energy as % of income** | levy % of income (**flat**) | levy % of income (**∝ consumption**) |
+|---|---|---|---|---|---|
+| **1 (lowest)** | 205 | 26.10 | **12.73%** | **0.5369%** | **0.3901%** |
+| 2 | 374 | 29.90 | 7.99% | 0.2943% | 0.2450% |
+| 3 | 500 | 30.40 | 6.08% | 0.2201% | 0.1863% |
+| 4 | 629 | 34.20 | 5.44% | 0.1750% | 0.1666% |
+| 5 | 760 | 33.70 | 4.43% | 0.1448% | 0.1359% |
+| 6 | 894 | 37.00 | 4.14% | 0.1231% | 0.1268% |
+| 7 | 1,057 | 37.90 | 3.59% | 0.1041% | 0.1099% |
+| 8 | 1,258 | 38.60 | 3.07% | 0.0875% | 0.0940% |
+| 9 | 1,591 | 41.00 | 2.58% | 0.0692% | 0.0790% |
+| **10 (highest)** | 2,732 | 50.40 | **1.84%** | **0.0403%** | **0.0565%** |
+
+**SIGN: REGRESSIVE under both bracketing pass-through assumptions.**
+
+- **Flat per-household pass-through:** decile 1 pays **0.537%** of income vs decile 10's **0.040%** — a **13.3×** ratio. Regressive by construction.
+- **Pass-through proportional to energy consumption:** decile 1 pays **0.390%** vs decile 10's **0.057%** — a **6.9×** ratio. **Still regressive**, and for the reason R1 gave: energy expenditure shares fall steeply with income (12.73% → 1.84%), so even a levy that scales perfectly with consumption takes a larger income share from poorer households.
+
+**The sign is robust to the pass-through assumption; only the magnitude moves.** This is the levy counterpart of Table 2's delivery gradient, and it converts §6.6's two-arms paragraph from rhetoric to arithmetic: the indicator nets a **regressive** levy arm against a **progressively-targeted** delivery arm and reports the difference as progress.
+
+**Caveats, stated:** (1) Family Spending is **UK**; the ECO levy is **GB**-wide and the fuel-poverty outcome is **England**-only. (2) These are **band calculations under two bracketing assumptions**, not an estimated incidence model — actual supplier pass-through by tariff type and payment method is not published. (3) This signs the **levy arm only**. (4) Decile means are gross-of-levy, so the shares are first-order approximations. **The NET distributional effect (delivery benefits minus levy incidence by decile) remains uncomputable** and is not claimed — benefit incidence at household level is unavailable in open data. R1 explicitly permits the net effect to remain uncomputed; it is the levy side alone that was computable and should have been computed.

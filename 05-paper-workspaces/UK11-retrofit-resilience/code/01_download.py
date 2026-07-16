@@ -124,6 +124,53 @@ FILES = [
      "https://assets.publishing.service.gov.uk/media/6346bd9f8fa8f534695f39ae/GHG_Vouchers_Release_-_October_2022.xlsx",
      "https://www.gov.uk/government/statistics/green-homes-grant-voucher-release-october-2022",
      "Green Homes Grant Voucher Scheme final statistics release (Oct 2022) incl. measures by local authority."),
+    # ---- g. Census 2021 TS054 tenure by LA (Rev 4: tenure-channel test) ----
+    # ADJUDICATIONS A6.3 / round-2 R1 MAJOR 4: the battery controls IMD x year
+    # and baseline-FP x year but NOT tenure composition. ECO targets
+    # private-rented stock and s.21 exists only there, so the private-rented
+    # share is the obvious residual confounder for the surviving positive
+    # possession coefficients. This is the control that tests it.
+    ("ons_census2021_ts054_tenure_la.csv",
+     "https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.data.csv?date=latest&geography=TYPE424&c2021_tenure_9=0,1001,1002,1003,1004,8&measures=20100",
+     "https://www.nomisweb.co.uk/datasets/c2021ts054",
+     "ONS Census 2021 TS054 tenure of household, local authorities district/unitary (April 2023), Nomis API. Rev 4: private-rented share for the tenure-channel test."),
+    # ---- h. ONS Family Spending (Rev 4: levy incidence by income decile) ----
+    # Round-2 R1 MAJOR 6: the published decile tables are OGL and permit a
+    # first-order incidence calculation without microdata access.
+    ("ons_family_spending_wb1_fye2025.xlsx",
+     "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends/fye2025/workbook1detailedexpenditureandtrends.xlsx",
+     "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends",
+     "ONS Family Spending workbook 1 (FYE 2025), Table 3.1: detailed household expenditure by disposable income decile group. Rev 4: levy incidence."),
+    # ---- i. Sub-regional fuel poverty METHODOLOGY, all six panel editions ----
+    # Round-2 R1 MAJOR 8: the static-predictor claim underpinning §5.1 was
+    # verified only against the 2026 edition, but the panel spans 2021-2026
+    # editions (data years 2019-2024). Editions 2021-2025 are superseded on
+    # gov.uk (the publication page holds only the current edition), so the
+    # earlier PDFs are retrieved from the UK Government Web Archive.
+    ("fp_subregional_methodology_2026ed.pdf",
+     "https://assets.publishing.service.gov.uk/media/6a0300e04fb0713aa63ea793/fuel-poverty-sub-regional-2026-methodology.pdf",
+     "https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2026 edition (2024 data) — current edition on gov.uk."),
+    ("fp_subregional_methodology_2025ed.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20250701095318mp_/https://assets.publishing.service.gov.uk/media/681097dbb32979621447bf23/sub-regional-fuel-poverty-methodology-handbook-2025.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20250701120000mp_/https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2025 edition (2023 data), via UKGWA snapshot 2025-07-01."),
+    ("fp_subregional_methodology_2024ed.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20240803035505mp_/https://assets.publishing.service.gov.uk/media/662a0c3655e1582b6ca7e517/fuel-poverty-sub-regional-methodology-2024.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20240801120000mp_/https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2024 edition (2022 data), via UKGWA snapshot 2024-08-03."),
+    ("fp_subregional_methodology_2023ed.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20230802144445mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1153192/fuel-poverty-sub-regional-2023-methodology.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20230801120000mp_/https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2023 edition (2021 data), via UKGWA snapshot 2023-08-02."),
+    ("fp_subregional_methodology_2022ed.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20220701233218mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1071474/fuel-poverty-sub-regional-2022-methodology.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20220701120000mp_/https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2022 edition (2020 data), via UKGWA snapshot 2022-07-01."),
+    ("fp_subregional_methodology_2021ed.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20210701155405mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/981817/sub-regional-fuel-poverty-subregional-2021-methodology.pdf",
+     "https://webarchive.nationalarchives.gov.uk/ukgwa/20210701120000mp_/https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation",
+     "Sub-regional fuel poverty methodology, 2021 edition (2019 data, first LILEE edition), via UKGWA snapshot 2021-07-01."),
 ]
 
 

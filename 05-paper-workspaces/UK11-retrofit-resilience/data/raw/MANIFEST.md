@@ -2,6 +2,12 @@
 
 Downloaded by `code/01_download.py` on 2026-07-15 18:40 UTC (local date 2026-07-15).
 
+**Rev 4 addition (2026-07-16):** eight further files were added for the
+post-round-2 computations (`code/06_round2.py`) and are listed in the Rev 4
+block at the foot of this table. They are downloaded by the same
+`01_download.py` run; the eight are re-listed separately only to record that
+they entered at Rev 4 rather than at first assembly.
+
 | file | bytes | sha256 (first 16) | source URL | landing page |
 |---|---|---|---|---|
 | hee_detailed_tables_2025ed_mar2026.xlsx | 3,883,612 | `e2ea42ec30a770ff` | https://assets.publishing.service.gov.uk/media/69ba6d03a564b64fbe35abba/Detailed_HEE_tables_March_2026.xlsx | https://www.gov.uk/government/statistics/household-energy-efficiency-statistics-detailed-report-2025 |
@@ -24,6 +30,27 @@ Downloaded by `code/01_download.py` on 2026-07-15 18:40 UTC (local date 2026-07-
 | imd2019_file10_la_summaries.xlsx | 255,264 | `e4ade0ca7fa5e00e` | https://assets.publishing.service.gov.uk/media/5d8b3cfbe5274a08be69aa91/File_10_-_IoD2019_Local_Authority_District_Summaries__lower-tier__.xlsx | https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019 |
 | ons_census2021_ts041_households_la.csv | 103,328 | `b8ee7cdbe42e9612` | https://www.nomisweb.co.uk/api/v01/dataset/NM_2059_1.data.csv?date=latest&geography=TYPE424&measures=20100 | https://www.nomisweb.co.uk/datasets/c2021ts041 |
 | ghg_vouchers_release_oct2022.xlsx | 1,698,409 | `2ba8a0e11d722586` | https://assets.publishing.service.gov.uk/media/6346bd9f8fa8f534695f39ae/GHG_Vouchers_Release_-_October_2022.xlsx | https://www.gov.uk/government/statistics/green-homes-grant-voucher-release-october-2022 |
+
+### Rev 4 additions (downloaded 2026-07-16, for `code/06_round2.py`)
+
+| file | bytes | sha256 (first 16) | source URL | landing page |
+|---|---|---|---|---|
+| ons_census2021_ts054_tenure_la.csv | 615,568 | `4807c50d570f9bc9` | https://www.nomisweb.co.uk/api/v01/dataset/NM_2072_1.data.csv?date=latest&geography=TYPE424&c2021_tenure_9=0,1001,1002,1003,1004,8&measures=20100 | https://www.nomisweb.co.uk/datasets/c2021ts054 |
+| ons_family_spending_wb1_fye2025.xlsx | 558,943 | `af8d4a4464c0cc0a` | https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends/fye2025/workbook1detailedexpenditureandtrends.xlsx | https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook1detailedexpenditureandtrends |
+| fp_subregional_methodology_2026ed.pdf | 153,330 | `eeda4405cfbdaf21` | https://assets.publishing.service.gov.uk/media/6a0300e04fb0713aa63ea793/fuel-poverty-sub-regional-2026-methodology.pdf | https://www.gov.uk/government/publications/fuel-poverty-sub-regional-methodology-and-documentation |
+| fp_subregional_methodology_2025ed.pdf | 161,957 | `76f73ddafaf66124` | https://webarchive.nationalarchives.gov.uk/ukgwa/20250701095318mp_/https://assets.publishing.service.gov.uk/media/681097dbb32979621447bf23/sub-regional-fuel-poverty-methodology-handbook-2025.pdf | UKGWA snapshot 2025-07-01 of the methodology page |
+| fp_subregional_methodology_2024ed.pdf | 131,944 | `8916480f368877ae` | https://webarchive.nationalarchives.gov.uk/ukgwa/20240803035505mp_/https://assets.publishing.service.gov.uk/media/662a0c3655e1582b6ca7e517/fuel-poverty-sub-regional-methodology-2024.pdf | UKGWA snapshot 2024-08-03 of the methodology page |
+| fp_subregional_methodology_2023ed.pdf | 175,773 | `3de365a96af5d846` | https://webarchive.nationalarchives.gov.uk/ukgwa/20230802144445mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1153192/fuel-poverty-sub-regional-2023-methodology.pdf | UKGWA snapshot 2023-08-02 of the methodology page |
+| fp_subregional_methodology_2022ed.pdf | 239,005 | `caff63c73b0b69a4` | https://webarchive.nationalarchives.gov.uk/ukgwa/20220701233218mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/1071474/fuel-poverty-sub-regional-2022-methodology.pdf | UKGWA snapshot 2022-07-01 of the methodology page |
+| fp_subregional_methodology_2021ed.pdf | 252,742 | `ab8a329716570b4b` | https://webarchive.nationalarchives.gov.uk/ukgwa/20210701155405mp_/https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/981817/sub-regional-fuel-poverty-subregional-2021-methodology.pdf | UKGWA snapshot 2021-07-01 of the methodology page |
+
+**Why the archive.** gov.uk's methodology publication page carries only the
+*current* edition; each annual update replaces the PDF in place (the page's
+change history records updates on 2021-04-29, 2022-04-28, 2023-04-27,
+2024-04-25, 2025-04-30 and 2026-05-14). The five superseded editions the
+panel actually spans are therefore retrievable only from the UK Government
+Web Archive. All are Crown copyright under the Open Government Licence v3.0,
+as on gov.uk.
 
 ## Notes
 

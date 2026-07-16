@@ -326,6 +326,33 @@ which the battery does not control. This is the principled interpretation A6 dem
 paper must give: report the coefficients, state the feasibility ceiling that rules them out as
 effects, and test the tenure channel. Do not celebrate them; do not bury them.
 
+### A6 CORRECTION (16 Jul 2026) — the supervisor's hypothesis was wrong
+
+The tenure test was run. **s.21 survives it untouched: +0.3436 (p = 0.0007) → +0.3449
+(p = 0.00018)** — the coefficient moves by 0.001 and becomes *more* significant. Adding social
+rented share as well: +0.319. The feasibility ceiling verifies at **0.1696** (R2: ~0.17), so
+landlord_all is 2.5×, s.21 **7.3×** and mortgage 1.7× above it.
+
+**I posed a false binary.** A6 offered: absorbed by the tenure control = artefact; survives =
+a second finding. The data give neither. The positives are **infeasible as treatment effects**
+(7.3× the ceiling) **and the confounder I proposed is not the explanation** (the control does
+nothing). The honest statement is narrower than either branch I allowed:
+
+> Under the full battery, two possession margins carry positive coefficients that are
+> infeasible as treatment effects at any plausible dilution, and the leading candidate
+> confounder — tenure composition — is refuted by direct test. The residual is unexplained.
+> It is reported, not resolved.
+
+The pipeline is right and I was wrong; adopted as the paper's wording. The remaining candidate
+(differential post-2022 eviction dynamics) cannot be tested in open data without household
+linkage. **Do not** let "unexplained" drift into "no effect" or into a renoviction claim: the
+paper states what it found and where the explanation ran out.
+
+**Process note.** This is the second time a pipeline has corrected a supervisor ruling on
+evidence (cf. the UK-8 Rev 2 figure I relayed and the pipeline refused). The rule stands: an
+adjudication is a hypothesis until the data answers it, and agents must contradict it when it
+does.
+
 ---
 
 ## A7 — UK-11 round 2: the null survives adversarial testing, on a repaired control set
