@@ -26,3 +26,8 @@ __pycache__/
 02-datasets/data/raw/**/*.txt
 !02-datasets/data/raw/**/MANIFEST.md
 !02-datasets/data/raw/**/README.md
+
+# CH register snapshots: the only irreplaceable asset here (cannot be backfilled).
+# Parquet already ignored above; this is explicit for clarity. BACK THESE UP.
+05-paper-workspaces/_shared-infrastructure/data/snapshots/*.parquet
+05-paper-workspaces/_shared-infrastructure/data/snapshots/*.log
