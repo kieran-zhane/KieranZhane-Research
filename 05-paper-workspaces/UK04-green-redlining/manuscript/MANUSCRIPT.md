@@ -114,17 +114,17 @@ Table 1 summarises provenance. All sources are open or public; the pipeline (dow
 
 **Cross-sections (Section 6.1–6.2).** For the England cross-section (N = 296) we estimate OLS with heteroskedasticity-robust (HC1) standard errors. The stock-composition regressions take the form
 
-share*ᵢ* = α + β·z(IMDᵢ) [+ γ·z(ruralᵢ)] + εᵢ,
+$$\mathrm{share}_{i} = \alpha + \beta \cdot z(\mathrm{IMD}_{i}) \; [\, + \, \gamma \cdot z(\mathrm{rural}_{i}) \,] + \varepsilon_{i}, \qquad (1)$$
 
 where share is the D-or-below or F/G share of cumulative lodged certificates at 2025Q4, z(IMD) is the standardised population-weighted IMD score, and z(rural) is the standardised RUC11 rural postcode share. The credit-allocation regression is
 
-log(lendingᵢ / certificatesᵢ) = α + β_D·z(D-shareᵢ) + β_IMD·z(IMDᵢ) + εᵢ,
+$$\log\!\left(\frac{\mathrm{lending}_{i}}{\mathrm{certificates}_{i}}\right) = \alpha + \beta_{D} \cdot z(\text{D-share}_{i}) + \beta_{\mathrm{IMD}} \cdot z(\mathrm{IMD}_{i}) + \varepsilon_{i}, \qquad (2)$$
 
 at the 2021Q4 lending cross-section, with five alternative denominator treatments (free denominator with log-certificates control; population denominator; certification-rate control; EB1 denominator; fully-EB1 treatment) reported alongside. The possessions regression relates 2019 mortgage possession claims per 1,000 lodged certificates to z(F/G) and z(IMD).
 
 **Event studies (Sections 6.3–6.4).** The MEES designs use the quarterly panel with two-way fixed effects:
 
-yᵢₜ = αᵢ + λₜ + β·(z(F/G₂₀₁₇Q₄,ᵢ) × postₜ) + εᵢₜ,
+$$y_{it} = \alpha_{i} + \lambda_{t} + \beta \cdot \left( z(\mathrm{F/G}_{2017\mathrm{Q}4,\,i}) \times \mathrm{post}_{t} \right) + \varepsilon_{it}, \qquad (3)$$
 
 with y ∈ {log transactions, log median price, log outstanding lending}, treatment intensity the F/G share of certificates at 2017Q4 standardised over the 318-LA cross-section, post = 2018Q2+ (window 2015Q1–2019Q4; N = 6,360), and standard errors clustered by LA. Event-study versions interact a top-quartile F/G indicator with quarter dummies (base 2018Q1). The April 2020 phase is estimated identically (window 2019Q1–2021Q4) but is COVID-confounded and reported only for completeness. The 2026 design mirrors this on the monthly panel: treatment is the D-or-below share of certificates at 2025Q4, standardised over the 318-LA cross-section; window 2025-01–2026-05 (N = 5,401); base month 2025-12; post = 2026-02 onwards; LA and month fixed effects; clustering by LA. (An earlier run standardised the treatment over LA-months rather than LAs; because the monthly panel is 99.9% balanced the pooled coefficient moves only from 0.0236 to 0.0238 — we report the LA-standardised version throughout.)
 

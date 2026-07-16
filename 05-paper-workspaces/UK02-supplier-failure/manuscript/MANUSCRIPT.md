@@ -235,9 +235,15 @@ The time-varying Cox model on the same panel (29 suppliers, 2,314 supplier-month
 
 ### Figures
 
+![](figures/Figure_1.png)
+
 **Figure 1: The 2021 cap-squeeze failure cluster.** (a) Monthly GB domestic supplier failures (SoLR appointments plus the Bulb special administration), 2015–2025; (b) GB day-ahead wholesale prices, monthly averages, £/MWh (gas converted from p/therm at 29.3071 kWh/therm); (c) price-cap wholesale allowance minus contemporaneous market wholesale cost, typical dual-fuel Direct-Debit customer on the current-TDCV basis, £/yr — negative (vermillion) = squeeze; 2021 Q4 quarterly mean −£975/yr. Shaded band: August 2021–February 2022. Sources: Ofgem data portal [31,33,39]; failure census (Appendix A). *(File: `figures/Figure_1.png`.)*
 
+![](figures/Figure_2.png)
+
 **Figure 2: Kaplan–Meier survival of GB domestic suppliers by entry cohort**, named subsample (29 suppliers, 9 failures; entry years from Wikipedia infoboxes, year precision; notability-selection caveat in Section 4.4). Shaded: 95% confidence intervals. Log-rank χ² = 12.6, p = 0.002 (descriptive). *(File: `figures/Figure_2.png`.)*
+
+![](figures/Figure_3.png)
 
 **Figure 3: Cap-squeeze margin versus realised failure hazard, price-cap era (2019 Q1–2025 Q4).** Points: quarters (x = cap wholesale allowance − market wholesale cost, £/yr, current-TDCV basis; y = domestic failures per 100 supplier-months, end-of-quarter exposure). Curve: Poisson fit (M2a) with 95% CI. *(File: `figures/Figure_3.png`.)*
 

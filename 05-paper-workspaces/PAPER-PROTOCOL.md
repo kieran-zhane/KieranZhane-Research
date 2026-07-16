@@ -31,7 +31,13 @@ UKxx-slug/
 - **Referencing:** superscript numeric markers [1] in order of appearance; full list before appendix; every entry with DOI where one exists (user-specified style; re-check target journal's house style at submission and convert then).
 - **Figures:** numbered (`Figure 1: …`) with self-contained captions; axis labels with SI units where applicable; colour-blind-safe palette; readable at single-column width.
 - **Tables:** numbered (`Table 1: …`); main body holds only tables essential to the argument; the rest go to the appendix.
-- **Python** for all analysis (pinned `requirements.txt` at workspace root); Word (.docx) as the manuscript exchange format, generated from the working draft when the paper reaches submission-readiness.
+- **Python** for all analysis (pinned `requirements.txt` at workspace root).
+- **The manuscript deliverable is a Microsoft Word document (`.docx`), not the `.md` working draft.** The `.md` is only the drafting/version-control source; every paper must produce `manuscript/<UKxx>.docx` at G4. Mandatory Word-formatting standard (applies to current AND all future manuscripts):
+  - **Equations** are authored in LaTeX math (`$…$` inline, `$$…$$` display) in the `.md` source and converted to **native Microsoft Word equations (OMML)** via pandoc — never images, never plain-text/Unicode fallbacks. Manuscript agents must write all mathematics as LaTeX from the outset so the converter produces editable, readable Word equations.
+  - **Title:** centred, and indented 2 cm on the left and 2 cm on the right.
+  - **Abstract:** indented 1 cm on the left and 1 cm on the right.
+  - Figures embedded (300 dpi PNGs), tables as native Word tables, superscript `[n]` references preserved.
+  - Produced by the shared converter `05-paper-workspaces/_shared-tools/md_to_docx.py` (pandoc → OMML, then python-docx post-processing for the title/abstract indents) so formatting is identical across all papers.
 
 ## Stage gates per paper
 
@@ -41,7 +47,7 @@ UKxx-slug/
 | G1 data-real | All lead datasets downloaded/verified; manifest written; blockers documented |
 | G2 results-real | Core analysis executed; RESULTS.md populated; figures generated |
 | G3 draft | Full manuscript with computed results; dedicated reference-verification agent pass complete |
-| G4 formatted | Journal-formatted .docx + visual abstract + repo cleaned |
+| G4 formatted | Journal-formatted **`.docx`** (native OMML equations; title centred + 2 cm L/R indent; abstract 1 cm L/R indent; embedded figures/tables) via the shared converter + visual abstract + repo cleaned |
 | **G5 red-teamed** | **Three independent red-team agents review the complete paper explicitly from the viewpoint of the primary target journal's reviewers** (full referee reports: contribution, identification, robustness, framing, presentation, desk-rejection risks). All suggested changes are implemented; where reviewers contradict each other, the supervisor adjudicates and records the resolution. A `manuscript/response-to-reviewers.md` documents every point → change made. Reference re-verification re-runs if citations changed. Only after G5 is a paper submission-ready. |
 
 ## Agent assignment policy (standing instruction, 15 Jul 2026)

@@ -105,7 +105,7 @@ Table 1 summarises sources, licences, and coverage. All data are open; the full 
 
 **Two-way fixed effects (TWFE).** For LA *i* in LILEE data year *t* (2019–2024):
 
-  fp_it = β · ECOstock_i,t−1 + α_i + γ_t + ε_it  (1)
+$$fp_{it} = \beta \cdot \mathrm{ECOstock}_{i,t-1} + \alpha_{i} + \gamma_{t} + \varepsilon_{it} \qquad (1)$$
 
 where fp is the official fuel-poverty rate (%), ECOstock is cumulative ECO measures per 1,000 households at the December preceding data year *t* (scaled per 100 measures/1,000 households), α_i and γ_t are LA and year fixed effects, and standard errors are cluster-robust by LA (296 clusters). Year effects absorb national shocks — including the large national fuel-poverty movements of 2023–24 driven by energy prices and stock-wide efficiency trends — so identification is cross-LA within year. Variants replace the stock with the lagged one-year flow, and add a *lead* (next year's flow) as a placebo; because delivery is highly persistent across waves (r = 0.778), the flow-based lead test has limited power against slow-moving targeting-on-trends, so we do not lean on it.
 
@@ -122,6 +122,8 @@ where fp is the official fuel-poverty rate (%), ECOstock is cumulative ECO measu
 ### 6.1 Selection first: ECO goes where deprivation is
 
 Figure 1 shows the distribution of cumulative ECO delivery intensity (January 2013 – December 2025) across the 296 local authorities, coloured by IMD quintile. The median authority received 103 measures per 1,000 households; the maximum is Bradford at 602; the minimum, the Isles of Scilly at 0. The most-deprived quintile dominates the upper tail.
+
+![](figures/Figure_1.png)
 
 **Figure 1.** *Cumulative ECO delivery intensity across England local authorities.* Ranked distribution of cumulative ECO measures per 1,000 households (January 2013 – December 2025) for 296 local authority districts (April-2023 boundaries), coloured by English IMD 2019 quintile. Median 103; maximum Bradford, 602; minimum Isles of Scilly, 0. The most-deprived quintile dominates the upper tail: ECO targeting by design. (`figures/Figure_1.png`)
 
@@ -152,6 +154,8 @@ The long difference makes the point sharply. Regressing the 2021→2024 change i
 | R² | 0.378 | 0.867 |
 
 *Notes:* Outcome in percentage points (LILEE). *** p < 0.001, † p < 0.10. Column (2) is the paper's preferred cross-sectional estimate.
+
+![](figures/Figure_2.png)
 
 **Figure 2.** *Retrofit intensity and subsequent change in the official fuel-poverty metric.* Binned scatter (20 equal-count bins) of ECO measures per 1,000 households delivered 2022–2024 against the change in LILEE fuel-poverty rate 2021→2024, across 296 local authorities. Panel (a), raw: slope −0.052 pp per measure/1,000 households (robust se 0.008). Panel (b), residualised on the 2021 fuel-poverty rate and IMD 2019 score: slope −0.006 (robust se 0.003). The gradient collapses by roughly a factor of nine under two baseline controls: cross-sectional comparisons of targeted programmes mostly recover targeting. (`figures/Figure_2.png`)
 
@@ -194,6 +198,8 @@ The heterogeneity-robust design corroborates. Binarising treatment as the onset 
 *Notes:* Treatment onset = first LILEE-era year with annual flow ≥ pooled 75th percentile (10.26 measures/1,000 hh). Cohorts: 2020 (43 LAs), 2021 (27), 2023 (7), 2024 (10); never-treated 158; 51 always-treated (2019) excluded.
 
 Figure 3 shows the corresponding raw contrast: official fuel poverty, normalised to 2021, for the top versus bottom quartile of ECO4-era delivery. Pre-2022 paths are approximately flat and parallel *relative to the post-2022 divergence* (the bottom-quartile path swings 0.43 pp over 2019–21, about a tenth of the later top-quartile divergence); after ECO4 begins, the top quartile falls 4.76 pp by 2024 against 1.07 pp for the bottom quartile. The formal event study on the quartile subsample (Appendix Table A3) confirms: leads are individually and jointly insignificant (top × 2019 = −0.351, p = 0.304; top × 2020 = +0.063, p = 0.799; joint pre-trend F = 1.11, p = 0.332), while lags are large and precise (top × 2023 = −1.949, p < 0.001; top × 2024 = −3.692, p < 0.001). We repeat the standing caveat: high-delivery areas are more deprived, and the national 2023–24 fall in the official rate may be steeper in inefficient-stock areas for reasons unrelated to ECO, so this contrast is descriptive support for the panel estimates, not standalone causal proof.
+
+![](figures/Figure_3.png)
 
 **Figure 3.** *Official fuel poverty around the ECO4 rollout.* Mean LILEE fuel-poverty rate relative to 2021 for the top versus bottom quartile of ECO4-era delivery intensity, data years 2019–2024, with the ECO4 start (April 2022) marked. Pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence; joint pre-trend F = 1.11 (p = 0.332). By 2024 the top quartile is 4.76 pp below its 2021 level against 1.07 pp for the bottom quartile. Descriptive support for the panel estimates (see Section 6.2 caveats). (`figures/Figure_3.png`)
 

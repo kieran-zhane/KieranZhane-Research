@@ -106,6 +106,8 @@ where $g_{i,d}$ is unit $i$'s CfD generation (MWh) on day $d$ and $\bar{p}_{i,d}
 
 ### 6.1 Capture prices: the cannibalisation record (Figure 1)
 
+![](figures/Figure_1_capture_ratio.png)
+
 **Figure 1** (`figures/Figure_1_capture_ratio.png`): *Capture ratios (generation-weighted capture price ÷ time-averaged hourly day-ahead price) for the CfD offshore wind, onshore wind and solar PV fleets, GB 2017–2026. Values below 1 indicate price cannibalisation; open markers mark partial years (2026 to mid-July). The solar PV fleet is small (<30 GWh/yr) before 2025. Sources: LCCC Actual CfD Generation dataset; LCCC IMRP actuals.*
 
 Table 2 reports the full series. In 2017–18, the young offshore fleet captured the market average or slightly better (1.02 in 2017, 1.00 in 2018); onshore wind's first, tiny year (43.5 GWh in 2018) came in at 1.06. By 2024–26 the wind fleets capture 0.88–0.92: offshore 0.9249 in 2024, 0.914 in 2025, 0.903 in the first half of 2026; onshore 0.884, 0.889 and 0.887. That is an 8–12 % generation-weighted revenue discount to the time-averaged day-ahead price. Over the same period, intermittent CfD generation grew eighteen-fold, from 1.5 TWh (2017) to 27.2 TWh in 2025 (offshore 25,363 GWh; onshore 1,522 GWh; solar 291 GWh) as successive vintages commissioned.
@@ -130,6 +132,8 @@ The capture *ratio* is the appropriate metric here precisely because the price *
 Three features deserve care. First, the decline is not monotone: the 2022 trough (0.86–0.87 for wind) coincides with the gas-crisis price level of £204.70/MWh average and reflects extreme within-year price volatility rather than renewable penetration — treating 2022 as a cannibalisation observation would overstate the trend, so we read the series as 2017–18 versus 2023–26 and treat the association with fleet growth as correlational; the literature's cross-market evidence [2,3,7] supplies the causal interpretation we do not attempt here. Second, one channel *is* mechanical and internal to our data: Section 6.2 shows wind fleets generate 1.6–2.2 times more on negative-price days, which arithmetically drags generation-weighted capture below the time average. Third, solar ratios before 2025 rest on five AR1 units generating under 30 GWh/yr and are noisy (the 2022 value of 1.00 is a small-fleet artefact); the 2025–26 readings (0.85, 0.91) reflect the AR4+ build-out (291.2 GWh in 2025; 566.9 GWh in the first half of 2026 alone) and are the first informative solar observations.
 
 ### 6.2 Negative-price hours and exposure (Figure 2)
+
+![](figures/Figure_2_negative_hours.png)
 
 **Figure 2** (`figures/Figure_2_negative_hours.png`): *Negative-price hours per year in the GB power market, 2017–2026: hourly day-ahead reference price (LCCC IMRP) and half-hourly intraday market index (Elexon MID, volume-weighted across providers). 2026 partial to mid-July. Sources: LCCC IMRP actuals; Elexon Insights MID.*
 
@@ -156,6 +160,8 @@ The gap between the two counting conventions is itself informative. The six-hour
 
 ### 6.3 Payment flows: the two-sided floor in operation (Figure 3)
 
+![](figures/Figure_3_payment_flows.png)
+
 **Figure 3** (`figures/Figure_3_payment_flows.png`): *CfD portfolio revenue split between market revenue at reference prices and CfD top-up payments, £ million nominal, 2017–2026 (2026 partial to mid-July). Red segment: net generator payback in 2022. Bar labels give the net total. Source: LCCC Actual CfD Generation dataset.*
 
 **Table 4: CfD portfolio market revenue vs top-up (£ million, nominal).** *Market revenue = generation × reference price (unit-day weighted IMRP for intermittent; BMRP for baseload). Negative top-up = generators pay back. Source: `payment_flows.csv` (2018 and 2020 rows are sums of the same table's technology rows).*
@@ -178,6 +184,8 @@ Until 2020 the scheme was predominantly subsidy: top-ups were 60–73 % of portf
 The composition of the rebound is worth unpacking, because it is a vintage effect rather than a price effect. The 2024–25 baseline prices (£72.52 and £80.66/MWh) are unremarkable by post-crisis standards, yet nominal support set records in both years. The reason is visible in the technology rows of `payment_flows.csv`: offshore generation grew from 17.2 TWh (2023) to 22.0 TWh (2024) and 25.4 TWh (2025) as high-strike capacity commissioned, and the top-up per unit of output is dominated by the Investment Contract and AR1 vintages whose indexed strikes (Section 6.4) had climbed above £150–£204/MWh. In other words, record support coexists with an AR4 vintage paying money back: the portfolio aggregate conceals exactly the cross-vintage dispersion that Section 6.4 measures and Section 7 prices. For the levy payer, the same table reads as a hedge: in the crisis year the scheme returned £346 m and market revenue carried the portfolio; in normal years the top-up is the price of having fixed twenty-five terawatt-hours of low-carbon output at pre-crisis strikes.
 
 ### 6.4 Strike versus reference by allocation round, and the AR3 anomaly (Figure 4)
+
+![](figures/Figure_4_strike_vs_reference.png)
 
 **Figure 4** (`figures/Figure_4_strike_vs_reference.png`): *Generation-weighted CPI-indexed nominal strike prices by allocation round vs the annual mean GB day-ahead price, 2017–2026 (2026 partial to mid-July). Investment Contracts and AR1 lock in strikes ≈2–2.5× recent market prices, while AR4 strikes sit at or below market. AR3 is absent: no AR3 contract has activated. Sources: LCCC Actual CfD Generation dataset; LCCC IMRP actuals.*
 

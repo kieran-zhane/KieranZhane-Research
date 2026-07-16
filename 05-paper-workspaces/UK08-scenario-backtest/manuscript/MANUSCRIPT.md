@@ -27,7 +27,7 @@ Supervisory climate stress tests now inform capital planning and supervisory exp
 
 ## 1. Introduction
 
-Climate scenario analysis has become a core instrument of prudential supervision. The Bank of England's 2021 Climate Biennial Exploratory Scenario (CBES) asked the largest UK banks and insurers to project thirty years of credit losses under three climate policy paths [1,2], built on scenarios developed by the Network for Greening the Financial System (NGFS) [3]; parallel exercises have been run by more than a dozen authorities [4], including the European Central Bank's 2022 climate risk stress test [5]. These exercises shape supervisory expectations, disclosure requirements, and — increasingly — the internal credit models of the participating institutions.
+Climate scenario analysis has become a core instrument of prudential supervision. The Bank of England's 2021 Climate Biennial Exploratory Scenario (CBES) asked the largest UK banks and insurers to project thirty years of credit losses under three climate policy paths [1,2], built on scenarios developed by the Network for Greening the Financial System (NGFS) [3]; parallel exercises have been run by a growing number of authorities [4], including the European Central Bank's 2022 climate risk stress test [5]. These exercises shape supervisory expectations, disclosure requirements, and — increasingly — the internal credit models of the participating institutions.
 
 Yet no supervisory climate stress test has ever been validated against realised outcomes. This is a striking asymmetry with conventional stress testing, where a small but pointed literature confronts projections with realisations: macro stress tests failed to flag most historical banking crises [6,7]; European solvency stress tests, once macro outcomes materialised, proved informative on average [8]; the one US supervisory stress test that ran long enough to meet its own stress — OFHEO's exercise for Fannie Mae and Freddie Mac — failed spectacularly [9]; and successive Federal Reserve stress-test rounds became so mutually predictable as to raise questions about their marginal information content [10]. For climate exercises, the validation literature is empty. The standard explanation is structural: a 30-year scenario horizon outlives any evaluation cycle, and the counterfactual — what would have happened under the scenario's policy path — never materialises. Recent reviews of climate stress testing accordingly discuss scenario design, data, and modelling at length, and validation not at all [11].
 
@@ -51,7 +51,7 @@ The remainder of the paper proceeds as follows. Section 2 positions the paper in
 
 ### 2.1 Climate stress testing
 
-Academic climate stress testing begins with Battiston et al. [17], who propose a network-based climate stress test of euro-area banks and establish the field's central claim: transition risk is material, unevenly distributed across sectors, and amplified by financial interconnection. Monasterolo [18] surveys the ensuing literature; Campiglio et al. [19] frame the policy question for central banks and financial regulators. On the supervisory side, De Nederlandsche Bank's energy-transition stress test [20] pioneered the translation of disruptive transition scenarios into industry-level financial stress; the ECB's economy-wide climate stress test [21] built a top-down counterpart covering millions of firms; and the ECB's 2022 supervisory exercise [5] tested banks' own capabilities. Reinders et al. [22] develop a contingent-claims approach that maps carbon-price shocks into debt and equity revaluations at the industry level. Acharya et al. [11] provide the canonical review of how supervisory climate scenarios are designed and mapped into financial outcomes. Two features of this literature motivate our exercise: sectoral rankings — which sectors are most exposed — are its most operational output, routinely translated into supervisory watchlists and bank-internal sector limits; and its validation section is, to date, empty.
+Academic climate stress testing begins with Battiston et al. [17], who propose a network-based climate stress test of European banks and establish the field's central claim: transition risk is material, unevenly distributed across sectors, and amplified by financial interconnection. Monasterolo [18] surveys the ensuing literature; Campiglio et al. [19] frame the policy question for central banks and financial regulators. On the supervisory side, De Nederlandsche Bank's energy-transition stress test [20] pioneered the translation of disruptive transition scenarios into industry-level financial stress; the ECB's economy-wide climate stress test [21] built a top-down counterpart covering millions of firms; and the ECB's 2022 supervisory exercise [5] tested banks' own capabilities. Reinders et al. [22] develop a contingent-claims approach that maps carbon-price shocks into debt and equity revaluations at the industry level. Acharya et al. [11] provide the canonical review of how supervisory climate scenarios are designed and mapped into financial outcomes. Two features of this literature motivate our exercise: sectoral rankings — which sectors are most exposed — are its most operational output, routinely translated into supervisory watchlists and bank-internal sector limits; and its validation section is, to date, empty.
 
 ### 2.2 Scenario critique
 
@@ -77,7 +77,7 @@ Two design features matter for everything that follows. First, the CBES scenario
 
 Within months of the CBES results, the scenario's core mechanism — a sudden, large, persistent repricing of fossil energy — materialised, though from war rather than carbon policy. Wholesale gas and electricity prices spiked from August–September 2021; in the DESNZ Quarterly Energy Prices data [12], average non-domestic gas prices first reached twice their 2019 average in 2022Q2 and peaked at 2.97 times that average in 2023Q1 (6.925 p/kWh against a 2019 mean of 2.333 p/kWh); electricity peaked at 2.28 times its 2019 average in 2023Q4 (27.898 p/kWh against 12.239 p/kWh). Retail non-domestic prices remained far above their pre-crisis baseline through 2024. We accordingly define the crisis window as **2021Q3–2024Q4** (14 quarters) and probe sensitivity to the window throughout.
 
-The analogy to a disorderly transition is precise for energy *users*: an unanticipated, roughly threefold input-price shock concentrated exactly where energy intensity is highest, arriving faster than capital stocks can adjust — the defining stress of the Late Action narrative. It is inverted for energy *producers*: extraction revenues rise with prices, where a transition scenario would compress them via demand destruction and carbon pricing. Section 7 shows the results are not driven by this asymmetry alone, but any reading of the backtest must carry it.
+The analogy to a disorderly transition is precise for energy *users*: an unanticipated, roughly threefold input-price shock concentrated exactly where energy intensity is highest, arriving faster than capital stocks can adjust — the defining stress of the Late Action narrative, and a resemblance the NGFS itself acknowledged in September 2022, noting that the crisis illustrated a disorderly-transition scenario but was "more adverse and more immediate than any of the NGFS scenarios" [33]. It is inverted for energy *producers*: extraction revenues rise with prices, where a transition scenario would compress them via demand destruction and carbon pricing. Section 7 shows the results are not driven by this asymmetry alone, but any reading of the backtest must carry it.
 
 ### 3.3 The policy environment: CIGA, EBRS, EBDS
 
@@ -95,7 +95,7 @@ Table 1 summarises the four datasets. All except the Bank of England publication
 |---|---|---|---|
 | Record-level company insolvencies | Insolvency Service, May 2026 release [13]; OGL v3 | 214,420 records (203,686 England & Wales; 10,734 Scotland), Jan 2016–May 2026, SIC 2007 to 5 digits | Outcome variable |
 | CBES sectoral projections, Chart 4.4 | Bank of England CBES results, 24 May 2022 [1]; © Bank of England | 7 sectors × 3 scenarios (authors' digitisation; §4.3) | Prediction under test |
-| Energy intensity by industry | ONS UK Environmental Accounts [33]; OGL v3 | 20 SIC sections, 2019 values (TJ per £ million GVA, reallocated to final consumer) | Exposure gradient |
+| Energy intensity by industry | ONS UK Environmental Accounts [34]; OGL v3 | 20 SIC sections, 2019 values (TJ per £ million GVA, reallocated to final consumer) | Exposure gradient |
 | Non-domestic energy prices | DESNZ Quarterly Energy Prices, table 3.4.1 [12]; OGL v3 | 89 quarters, 2004Q1–2026Q1, gas and electricity p/kWh excl. CCL | Shock dating |
 
 The analysis panel is England and Wales only (Scotland's 10,734 records are retained in the raw data but excluded to match the official E&W statistics; Northern Ireland is not covered by the record-level release). Records from the partial quarter 2026Q2 are dropped. The panel comprises 902 section–quarter cells: 41 quarters (2016Q1–2026Q1) × 22 SIC sections, containing 189,806 insolvencies under the official count definition (199,656 under the broad definition defined below). Industry is missing ("industry not captured", section V) for 2.0% of E&W records over the full panel and 1.2% within the analysis window; section V is excluded from all sectoral tables, as are sections O, T and U (public administration, households as employers, extraterritorial bodies), which are not meaningfully subject to corporate insolvency.
@@ -124,7 +124,7 @@ No machine-readable annex of the CBES sectoral results exists — the Bank publi
 
 ### 4.4 Energy intensity and prices
 
-Sectoral energy intensity is the ONS Environmental Accounts measure — terajoules of energy use, reallocated to final consumer, per £ million of gross value added — at SIC section level for 2019, the last pre-shock year [33]. Shock dating uses DESNZ Quarterly Energy Prices table 3.4.1, average prices of gas and electricity purchased by non-domestic consumers excluding the Climate Change Levy [12].
+Sectoral energy intensity is the ONS Environmental Accounts measure — terajoules of energy use, reallocated to final consumer, per £ million of gross value added — at SIC section level for 2019, the last pre-shock year [34]. Shock dating uses DESNZ Quarterly Energy Prices table 3.4.1, average prices of gas and electricity purchased by non-domestic consumers excluding the Climate Change Levy [12].
 
 ## 5. Methods
 
@@ -132,7 +132,7 @@ Sectoral energy intensity is the ONS Environmental Accounts measure — terajoul
 
 For sector *s*, the realised excess over the crisis window is
 
-  excess_s = A_s − E_s,  E_s = 14 × b_s,
+$$\mathrm{excess}_{s} = A_{s} - E_{s}, \qquad E_{s} = 14 \times b_{s}, \qquad (1)$$
 
 where A_s is the actual insolvency count over 2021Q3–2024Q4 (14 quarters) and b_s is the sector's mean quarterly count in 2019, the last full pre-pandemic year. Percentage excess is excess_s / E_s. The headline baseline is deliberately simple and conservative in one specific sense: 2019 is the *highest* pre-pandemic year, so a flat-2019 baseline yields a smaller excess than any backward average. It is not conservative against a trend counterfactual — official counts were rising steeply pre-COVID — so we report four baseline variants throughout: flat 2019 (headline), quarter-of-year-matched 2019 (seasonal), the 2017–19 average, and a linear trend fitted to 2016Q1–2019Q4 and extrapolated over the window. Aggregate results under all four appear in Section 6.1 and Table A1; the sectoral *rankings* that carry the backtest are less exposed to baseline choice, since a common baseline shift moves all sectors together (sector-specific pre-trends are not modelled, a limitation noted in Section 8).
 
@@ -146,7 +146,7 @@ The backtest asks whether the CBES sectoral ordering was ordinally informative: 
 
 ### 5.4 The energy-intensity gradient and difference-in-differences
 
-Because the CBES publishes only seven sectors, we complement the backtest with an economy-wide exposure gradient: the Spearman correlation between 2019 energy intensity and percentage excess insolvencies across the 18 SIC sections with meaningful insolvency counts, and an OLS regression of percentage excess on log₁₀(intensity). As a panel counterpart we estimate a difference-in-differences specification on log(1 + quarterly insolvencies) over 2019Q1–2024Q4: the six highest-intensity sections (A, B, C, D, E, H) against the six lowest (J, K, L, M, N, P), with section and quarter fixed effects and a high×post interaction (post = 2021Q3 onwards), standard errors clustered by section. With only 12 clusters, cluster-robust inference is fragile [34]; the estimates are reported as indicative and are in any case statistically insignificant.
+Because the CBES publishes only seven sectors, we complement the backtest with an economy-wide exposure gradient: the Spearman correlation between 2019 energy intensity and percentage excess insolvencies across the 18 SIC sections with meaningful insolvency counts, and an OLS regression of percentage excess on log₁₀(intensity). As a panel counterpart we estimate a difference-in-differences specification on log(1 + quarterly insolvencies) over 2019Q1–2024Q4: the six highest-intensity sections (A, B, C, D, E, H) against the six lowest (J, K, L, M, N, P), with section and quarter fixed effects and a high×post interaction (post = 2021Q3 onwards), standard errors clustered by section. With only 12 clusters, cluster-robust inference is fragile [35]; the estimates are reported as indicative and are in any case statistically insignificant.
 
 ### 5.5 Confounder handling
 
@@ -157,6 +157,8 @@ The design is explicitly descriptive: the window is saturated with policy interv
 ### 6.1 The aggregate toll and its timing
 
 Figure 1 shows the quarterly insolvency index (2019 average = 100) for the seven CBES climate-vulnerable sectors in aggregate and for the rest of the economy, above the non-domestic energy price series. Three features organise everything that follows. First, the CIGA trough: insolvencies fell by roughly half during 2020–21 while winding-up restrictions were in force. Second, the crisis-era surge: from late 2021, insolvencies climbed steeply and remained elevated through 2024. Third — the paper's finding in a single glance — throughout the crisis window the *rest of the economy* rises above the climate-vulnerable aggregate: the opposite ordering to the CBES sectoral stress ranking.
+
+![](figures/Figure_1_timeline.png)
 
 **Figure 1:** *Company insolvencies in England & Wales (official Insolvency Service count definition), quarterly index (2019 average = 100), 2016Q1–2025Q4: the seven CBES climate-vulnerable sectors (Chart 4.4 aggregate) versus the rest of the economy (top panel); DESNZ average non-domestic gas and electricity prices in pence per kWh excluding CCL (bottom panel). Grey shading marks the energy-crisis analysis window 2021Q3–2024Q4. Throughout the crisis the rest of the economy rises above the climate-vulnerable aggregate — the opposite ordering to the CBES sectoral stress ranking. CIGA insolvency restrictions (June 2020–March 2022) explain the 2020–21 trough.* (`figures/Figure_1_timeline.png`)
 
@@ -181,6 +183,8 @@ Table 3 reports realised excess insolvencies for the seven CBES sectors against 
 | Forestry & fishing | 8.2 | 52.5 | 70 | +33.3% | +33.3% |
 | Rest of economy | — | 53,256 | 71,803 | +34.8% | +32.7% |
 
+![](figures/Figure_2_backtest_scatter.png)
+
 **Figure 2:** *Realised excess company insolvencies (E&W, official definition, 2021Q3–2024Q4 vs 2019 baseline, %) against the CBES Late Action projected change in the cumulative 30-year bank impairment rate (pp; authors' digitisation of Chart 4.4, p. 43, © Bank of England), seven sectors. Spearman ρ = −0.32 (n = 7, p = 0.48; −0.54 under the broader count definition): the sectoral ranking is inverted. Two of the three lowest-projected-stress sectors — food manufacturing and crop & animal production — suffered the largest realised excess, while the highest-projected sectors landed near (oil & gas extraction/mining, +36%) or far below (other manufacturing, +14%) the rest-of-economy benchmark of +35% (dashed line).* (`figures/Figure_2_backtest_scatter.png`)
 
 Table 4 assembles the correlation evidence. The headline Spearman correlation between the Late Action ranking and realised excess (official definition, full window) is **ρ = −0.321** (p = 0.482; Pearson r = −0.438, p = 0.326). Restricting to 2022Q2–2024Q4 — the window free of CIGA winding-up restrictions — *strengthens* the inversion to **ρ = −0.500** (p = 0.253). Under the broad count definition the figures are −0.536 (p = 0.215) and −0.643 (p = 0.119). Because Early Action and Late Action rank the seven sectors identically, the Early Action backtest is numerically identical. The No Additional Action scenario — the one CBES path in which transition policy never arrives, arguably the closest narrative to the realised policy environment — is the only variant whose correlation changes sign across definitions (+0.214 official, −0.143 broad), i.e. it is uninformative in either direction. **Across all Late Action variants computed, ρ ranges from −0.04 to −0.64 and is never positive.**
@@ -199,6 +203,8 @@ Table 4 assembles the correlation evidence. The headline Spearman correlation be
 ### 6.3 The energy-intensity gradient — flat to inverted
 
 If the energy crisis had stressed firms along the exposure gradient the scenarios encode, excess insolvencies should rise with energy intensity. They do not. Across 18 SIC sections, the Spearman correlation between 2019 energy intensity and percentage excess (official definition) is **−0.189** (p = 0.453; −0.166 post-CIGA; −0.255 under the broad definition), and the OLS slope is **−6.4 percentage points of excess per tenfold increase in energy intensity** (Figure 3). The difference-in-differences panel estimate points the same way: the high-intensity tercile's insolvencies rose by **0.093 log points less** than the low-intensity tercile's after 2021Q3 (SE 0.077, p = 0.231; broad definition −0.115, SE 0.075, p = 0.123; n = 288; Table A4). High-energy-intensity sectors saw, if anything, *smaller* insolvency increases through the largest energy price shock in the data's history.
+
+![](figures/Figure_3_intensity_gradient.png)
 
 **Figure 3:** *Realised excess company insolvencies by SIC section (letters, E&W, official definition, 2021Q3–2024Q4 vs 2019, %) against ONS 2019 energy intensity (TJ per £ million GVA, reallocated to final consumer, log scale), 18 sections. Spearman ρ = −0.19 (p = 0.45); OLS slope −6.4 pp per tenfold intensity increase. The energy-crisis insolvency toll did not follow the energy-intensity gradient — if anything it ran the other way, consistent with targeted non-domestic energy-bill support and a services-led post-moratorium rebound.* (`figures/Figure_3_intensity_gradient.png`)
 
@@ -250,7 +256,7 @@ It bears emphasis that the *aggregate* stress was real and large: 19,694 excess 
 
 **Scope mismatch.** The tested object is the published sectoral *ranking*, confronted with firm-population insolvencies; the CBES's own quantitative object — 30-year impairments on participating banks' books — remains unobservable and untested. Our claims are strictly about the ordinal informativeness of the published ranking for near-term credit stress.
 
-**Descriptive design.** The window is saturated with interventions (CIGA, EBRS/EBDS, the wider post-pandemic recovery); no causal effect of energy prices on insolvencies is identified. The DiD estimate is indicative only, with 12 clusters [34] and statistically insignificant coefficients.
+**Descriptive design.** The window is saturated with interventions (CIGA, EBRS/EBDS, the wider post-pandemic recovery); no causal effect of energy prices on insolvencies is identified. The DiD estimate is indicative only, with 12 clusters [35] and statistically insignificant coefficients.
 
 **Measurement.** The CBES values are the authors' digitisation, precise to ±0.5 pp — immaterial for ranks (minimum adjacent gap 2.0 pp) but not exact. The headline aggregate excess is baseline-dependent (+12.7% to +44.8%); sector-specific pre-trends are not modelled, so sectors on steep pre-2019 insolvency trends (services broadly) may carry upward-biased excess relative to trend. Under the official definition the aggregate reconciles exactly with published statistics, but industry is unrecorded for 1.2% of in-window records, and coverage is England and Wales only (no Northern Ireland; Scotland excluded to match the official E&W statistics).
 
@@ -264,7 +270,7 @@ The first supervisory climate stress test met its first realised stress within m
 
 ## Data and code availability
 
-All analysis inputs are open data: Insolvency Service record-level company insolvency statistics (May 2026 release), ONS UK Environmental Accounts energy-intensity tables, and DESNZ Quarterly Energy Prices table 3.4.1, all used under the Open Government Licence v3 [12,13,33]. The Bank of England CBES results publication is © Bank of England and is **not redistributed** with this paper; readers can obtain it from the Bank's website via the landing page cited in [1], and the authors' digitised values of Chart 4.4 are provided in machine-readable form (`data/processed/cbes_chart44_sectoral.csv`) with the attribution stated in §4.3. The complete pipeline — download manifests with checksums, cleaning, analysis, and figure code (`code/01_download.py` … `04_figures.py`), the processed datasets, and the visual-abstract script — reproduces every number, table, and figure in this paper from public sources. NGFS scenario data underlying the CBES are accessible via the NGFS Scenario Explorer [35] (registration required); this paper uses the NGFS Delayed Transition scenario only as operationalised by the Bank in [1].
+All analysis inputs are open data: Insolvency Service record-level company insolvency statistics (May 2026 release), ONS UK Environmental Accounts energy-intensity tables, and DESNZ Quarterly Energy Prices table 3.4.1, all used under the Open Government Licence v3 [12,13,34]. The Bank of England CBES results publication is © Bank of England and is **not redistributed** with this paper; readers can obtain it from the Bank's website via the landing page cited in [1], and the authors' digitised values of Chart 4.4 are provided in machine-readable form (`data/processed/cbes_chart44_sectoral.csv`) with the attribution stated in §4.3. The complete pipeline — download manifests with checksums, cleaning, analysis, and figure code (`code/01_download.py` … `04_figures.py`), the processed datasets, and the visual-abstract script — reproduces every number, table, and figure in this paper from public sources. NGFS scenario data underlying the CBES are accessible via the NGFS Scenario Explorer [36] (registration required); this paper uses the NGFS Delayed Transition scenario only as operationalised by the Bank in [1].
 
 ## Acknowledgements and attribution
 
@@ -282,7 +288,7 @@ Contains public sector information licensed under the Open Government Licence v3
 
 [4] Baudino, P., and Svoronos, J.-P. (2021). *Stress-testing banks for climate change — a comparison of practices*. FSI Insights on policy implementation No 34, Bank for International Settlements. https://www.bis.org/fsi/publ/insights34.htm
 
-[5] European Central Bank (2022). *2022 Climate Risk Stress Test*. ECB Banking Supervision, July 2022. https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.climate_stress_test_report.20220708~2e3cc0999f.en.pdf
+[5] European Central Bank (2022). *2022 Climate Risk Stress Test*. ECB Banking Supervision, July 2022. https://doi.org/10.2866/97350 (report: https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.climate_stress_test_report.20220708~2e3cc0999f.en.pdf)
 
 [6] Borio, C., Drehmann, M., and Tsatsaronis, K. (2014). Stress-testing macro stress testing: Does it live up to expectations? *Journal of Financial Stability*, 12, 3–15. https://doi.org/10.1016/j.jfs.2013.06.001
 
@@ -290,9 +296,9 @@ Contains public sector information licensed under the Open Government Licence v3
 
 [8] Philippon, T., Pessarossi, P., and Camara, B. (2017). Backtesting European stress tests. NBER Working Paper 23083. https://doi.org/10.3386/w23083
 
-[9] Frame, W. S., Gerardi, K., and Willen, P. S. (2015). *The failure of supervisory stress testing: Fannie Mae, Freddie Mac, and OFHEO*. Federal Reserve Bank of Boston Working Paper 15-4. https://www.bostonfed.org/publications/research-department-working-paper/2015/the-failure-of-supervisory-stress-testing-fannie-mae-freddie-mac-and-ofheo.aspx
+[9] Frame, W. S., Gerardi, K., and Willen, P. S. (2015). *The failure of supervisory stress testing: Fannie Mae, Freddie Mac, and OFHEO*. Federal Reserve Bank of Boston Working Paper 15-4. https://www.bostonfed.org/publications/research-department-working-paper/2015/the-failure-of-supervisory-stress-testing-fannie-mae-freddie-mac-and-ofheo.aspx (SSRN: https://doi.org/10.2139/ssrn.2593492)
 
-[10] Glasserman, P., and Tangirala, G. (2016). Are the Federal Reserve's stress test results predictable? *Journal of Alternative Investments*, 18(4), 82–97. https://www.pm-research.com/content/iijaltinv/18/4/82
+[10] Glasserman, P., and Tangirala, G. (2016). Are the Federal Reserve's stress test results predictable? *Journal of Alternative Investments*, 18(4), 82–97. https://doi.org/10.3905/jai.2016.18.4.082
 
 [11] Acharya, V. V., Berner, R., Engle, R. F., Jung, H., Stroebel, J., Zeng, X., and Zhao, Y. (2023). Climate stress testing. *Annual Review of Financial Economics*, 15, 291–326. https://doi.org/10.1146/annurev-financial-110921-101555
 
@@ -314,7 +320,7 @@ Contains public sector information licensed under the Open Government Licence v3
 
 [20] Vermeulen, R., Schets, E., Lohuis, M., Kölbl, B., Jansen, D.-J., and Heeringa, W. (2021). The heat is on: A framework for measuring financial stress under disruptive energy transition scenarios. *Ecological Economics*, 190, 107205. https://doi.org/10.1016/j.ecolecon.2021.107205
 
-[21] Alogoskoufis, S., Dunz, N., Emambakhsh, T., Hennig, T., Kaijser, M., Kouratzoglou, C., Muñoz, M. A., Parisi, L., and Salleo, C. (2021). *ECB economy-wide climate stress test: Methodology and results*. ECB Occasional Paper 281. https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op281~05a7735b1c.en.pdf
+[21] Alogoskoufis, S., Dunz, N., Emambakhsh, T., Hennig, T., Kaijser, M., Kouratzoglou, C., Muñoz, M. A., Parisi, L., and Salleo, C. (2021). *ECB economy-wide climate stress test: Methodology and results*. ECB Occasional Paper 281. https://doi.org/10.2866/460490
 
 [22] Reinders, H. J., Schoenmaker, D., and van Dijk, M. A. (2023). A finance approach to climate stress testing. *Journal of International Money and Finance*, 131, 102797. https://doi.org/10.1016/j.jimonfin.2022.102797
 
@@ -334,15 +340,17 @@ Contains public sector information licensed under the Open Government Licence v3
 
 [30] Guan, Y., Yan, J., Shan, Y., Zhou, Y., Hang, Y., Li, R., Liu, Y., Liu, B., Nie, Q., Bruckner, B., Feng, K., and Hubacek, K. (2023). Burden of the global energy price crisis on households. *Nature Energy*, 8, 304–316. https://doi.org/10.1038/s41560-023-01209-8
 
-[31] Moll, B., Schularick, M., and Zachmann, G. (2023). The power of substitution: The great German gas debate in retrospect. *Brookings Papers on Economic Activity*, Fall 2023, 395–455. https://doi.org/10.1353/eca.2023.a935431
+[31] Moll, B., Schularick, M., and Zachmann, G. (2023). The power of substitution: The great German gas debate in retrospect. *Brookings Papers on Economic Activity*, Fall 2023, 395–481. https://doi.org/10.1353/eca.2023.a935431
 
 [32] Gourinchas, P.-O., Kalemli-Özcan, Ş., Penciakova, V., and Sander, N. (2025). SME failures under large liquidity shocks: an application to the COVID-19 crisis. *Journal of the European Economic Association*, 23(2), 431–480. https://doi.org/10.1093/jeea/jvae041
 
-[33] Office for National Statistics (2026). *Energy use: by industry reallocated to final consumer and energy intensity* (UK Environmental Accounts), release 5 June 2026. https://www.ons.gov.uk/economy/environmentalaccounts/datasets/ukenvironmentalaccountsenergyreallocatedenergyconsumptionandenergyintensityunitedkingdom
+[33] NGFS (2022). *Not too late — Confronting the growing odds of a late and disorderly transition*. Network for Greening the Financial System, September 2022. https://www.ngfs.net/sites/default/files/media/2022/09/07/not_too_late_-_confronting_the_growing_odds_of_a_late_and_disorderly_transition.pdf
 
-[34] Cameron, A. C., Gelbach, J. B., and Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. *Review of Economics and Statistics*, 90(3), 414–427. https://doi.org/10.1162/rest.90.3.414
+[34] Office for National Statistics (2026). *Energy use: by industry reallocated to final consumer and energy intensity* (UK Environmental Accounts), release 5 June 2026. https://www.ons.gov.uk/economy/environmentalaccounts/datasets/ukenvironmentalaccountsenergyreallocatedenergyconsumptionandenergyintensityunitedkingdom
 
-[35] NGFS. *NGFS Scenarios Portal*. https://www.ngfs.net/ngfs-scenarios-portal/
+[35] Cameron, A. C., Gelbach, J. B., and Miller, D. L. (2008). Bootstrap-based improvements for inference with clustered errors. *Review of Economics and Statistics*, 90(3), 414–427. https://doi.org/10.1162/rest.90.3.414
+
+[36] NGFS. *NGFS Scenarios Portal*. https://www.ngfs.net/ngfs-scenarios-portal/
 
 ---
 
