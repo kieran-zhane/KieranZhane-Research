@@ -34,6 +34,7 @@ non-compliant `.docx` cannot pass G4 silently.
 | **Abstract** indented 1 cm L/R | python-docx post-processing | `left/right_indent = 567 twips` |
 | Figures embedded | `embed_figures.py` + pandoc `--resource-path` | count of `word/media/*` entries |
 | Native Word tables | pandoc pipe-table conversion | `len(doc.tables)` |
+| **URL integrity** | underscores escaped in bare URLs before conversion | every source URL located in the output; build **fails** if any is corrupted |
 
 The abstract block deliberately stops at the first heading **or** front-matter
 label (`Highlights`, `JEL`, `Keywords`, `Visual abstract`), because the
@@ -51,3 +52,17 @@ manuscripts are inconsistent — some use `## Highlights`, others a bold
 
 - pandoc ≥ 3 (`brew install pandoc`)
 - `python-docx` (`pip install python-docx`)
+
+
+## The URL guard
+
+Pandoc can parse underscores in an *unlinked* URL as emphasis markup, silently
+corrupting the link in the `.docx`. This was found in the wild: a gov.uk filename
+`Handbook__2026_Fuel_Poverty_Statistics_Publication_.pdf` rendered as
+`Handbook_2026...Publication.pdf` — a dead link in the deliverable, invisible unless
+someone clicked it.
+
+`md_to_docx.py` therefore escapes underscores in bare URLs before calling pandoc
+(converting from a temporary copy; the author's source is never mutated), and the
+self-check then extracts every URL from the source and asserts it is present in the
+output. A corrupted URL fails the build rather than shipping.

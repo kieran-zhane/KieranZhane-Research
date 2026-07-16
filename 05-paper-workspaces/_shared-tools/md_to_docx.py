@@ -271,6 +271,41 @@ def count_media(docx_path: Path) -> int:
 
 
 # --- conversion ---------------------------------------------------------------
+URL_RE = re.compile(r"https?://[^\s<>()\[\]`\"']+")
+
+
+def extract_source_urls(md_path: Path) -> set:
+    text = md_path.read_text(encoding="utf-8")
+    return {u.rstrip(".,;:") for u in URL_RE.findall(text)}
+
+
+def protect_urls(text: str) -> "tuple[str, int]":
+    """
+    Escape underscores inside bare URLs.
+
+    Pandoc can parse underscores in an unlinked URL as emphasis markup, which
+    silently corrupts the URL in the .docx (observed in a gov.uk filename:
+    'Handbook__2026_Fuel_Poverty_Statistics_Publication_.pdf' rendered as
+    'Handbook_2026...Publication.pdf' — a dead link in the deliverable).
+    URLs already inside markdown link syntax — ](...) or <...> — are left alone.
+    """
+    fixed = 0
+
+    def repl(m: "re.Match") -> str:
+        nonlocal fixed
+        url = m.group(0)
+        start = m.start()
+        prev = text[max(0, start - 2):start]
+        if prev.endswith("](") or prev.endswith("<"):
+            return url  # already a proper link/autolink
+        if "_" not in url or "\\_" in url:
+            return url
+        fixed += 1
+        return url.replace("_", r"\_")
+
+    return URL_RE.sub(repl, text), fixed
+
+
 def run_pandoc(md_path: Path, out_path: Path) -> None:
     if shutil.which("pandoc") is None:
         sys.exit("pandoc not found on PATH — install it (brew install pandoc).")
@@ -279,9 +314,17 @@ def run_pandoc(md_path: Path, out_path: Path) -> None:
     paper_dir = manuscript_dir.parent
     resource_path = ":".join(str(p) for p in (manuscript_dir, paper_dir))
 
+    # Convert from a URL-protected copy; never mutate the author's source.
+    src_text = md_path.read_text(encoding="utf-8")
+    safe_text, n_fixed = protect_urls(src_text)
+    if n_fixed:
+        print(f"  url-guard: escaped underscores in {n_fixed} bare URL(s) for conversion")
+    tmp = manuscript_dir / ".md_to_docx_tmp.md"
+    tmp.write_text(safe_text, encoding="utf-8")
+
     cmd = [
         "pandoc",
-        str(md_path),
+        str(tmp),
         "-o", str(out_path),
         # tex_math_dollars: $x$ / $$x$$ ; tex_math_single_backslash: \(x\) / \[x\]
         # Both are converted by pandoc into native OMML equation objects.
@@ -291,6 +334,7 @@ def run_pandoc(md_path: Path, out_path: Path) -> None:
         "--standalone",
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True)
+    tmp.unlink(missing_ok=True)
     if proc.returncode != 0:
         sys.exit(f"pandoc failed:\n{proc.stderr}")
     if proc.stderr.strip():
@@ -393,10 +437,11 @@ def residual_emphasis(doc, abstract_ids, title) -> int:
     return n
 
 
-def selfcheck(out_path: Path, expect_math: bool) -> bool:
+def selfcheck(out_path: Path, expect_math: bool, src_urls: set | None = None) -> bool:
     print("\nSelf-check:")
     doc = Document(str(out_path))
     passed = True
+    src_urls = src_urls or set()
 
     # 1. Title
     title = find_title(doc)
@@ -509,7 +554,30 @@ def selfcheck(out_path: Path, expect_math: bool) -> bool:
     else:
         _ok("font colour: black throughout")
 
-    # 6. Residual emphasis (reported, not stripped — judgement required)
+    # 6. URL integrity: every source URL must survive into the .docx intact.
+    #    (pandoc can silently eat underscores in unlinked URLs -> dead links.)
+    if src_urls:
+        with zipfile.ZipFile(out_path) as z:
+            doc_xml = z.read("word/document.xml").decode("utf-8", "ignore")
+        rels = ""
+        try:
+            with zipfile.ZipFile(out_path) as z:
+                rels = z.read("word/_rels/document.xml.rels").decode("utf-8", "ignore")
+        except KeyError:
+            pass
+        haystack = doc_xml + rels
+        # strip XML tags so URLs split across runs still match
+        flat = re.sub(r"<[^>]+>", "", doc_xml) + rels
+        missing = [u for u in src_urls
+                   if u not in haystack and u not in flat and u.replace("&", "&amp;") not in haystack]
+        if missing:
+            _fail(f"{len(missing)}/{len(src_urls)} source URL(s) corrupted or absent in the .docx, "
+                  f"e.g. {missing[0][:80]}")
+            passed = False
+        else:
+            _ok(f"{len(src_urls)} source URL(s) intact in the .docx")
+
+    # 7. Residual emphasis (reported, not stripped — judgement required)
     abstract_ids = {id(p) for p in abstract}
     n_emph = residual_emphasis(doc, abstract_ids, title)
     if n_emph:
@@ -569,7 +637,7 @@ def main() -> None:
     info = postprocess(out_path)
     print(f"\nTitle: {info['title_text'][:70]}...")
 
-    if not selfcheck(out_path, expect_math=has_math):
+    if not selfcheck(out_path, expect_math=has_math, src_urls=extract_source_urls(md_path)):
         sys.exit("\nSELF-CHECK FAILED — .docx does not meet the G4 formatting standard.")
     print(f"\nPASS — {out_path.name} meets the G4 Word-formatting standard.")
 
