@@ -315,3 +315,69 @@ generalised one margin's collapse to the whole table. No one lied; a true statem
 subset became a false statement about the set. **Lesson for the programme:** a boolean
 summary flag must name its scope, and a "fragile"/"null" label must be applied per-margin,
 never per-table.
+
+**Resolution supplied by round-2 R2 (econometrician), adopted.** The surviving positives are
+**infeasible as treatment effects**: the dilution feasibility ceiling is ~0.17 claims/1,000,
+an order of magnitude below the +0.344 and +0.419 coefficients. A retrofit programme reaching
+~7% of an area's stock cannot move an area-level claim rate by that much through any causal
+channel. They are therefore evidence of **residual confounding**, not a suppressed finding —
+most plausibly tenure composition (ECO targets private-rented stock; s.21 exists only there),
+which the battery does not control. This is the principled interpretation A6 demanded and the
+paper must give: report the coefficients, state the feasibility ceiling that rules them out as
+effects, and test the tenure channel. Do not celebrate them; do not bury them.
+
+---
+
+## A7 — UK-11 round 2: the null survives adversarial testing, on a repaired control set
+
+**Date:** 16 July 2026 · **Affects:** UK-11 · **Source:** round-2 R2 (econometrician), verified
+
+**The null is real.** R2 attacked the negative result with three independent tests and it held:
+
+1. **Identifying variation survives.** The battery absorbs only **43.3%** of within-(LA, year)
+   treatment variance; 56.7% remains, and the treatment SE **falls** (0.315 → 0.174) — the
+   opposite of the signature a no-variation artefact would leave.
+2. **Adversarial Monte Carlo on the real treatment paths.** A true homogeneous effect of −1.0
+   survives the full battery at −0.99; a true effect *proportional to baseline fuel poverty*
+   (the worst case for collinearity) survives at −1.32. **Only the zero-effect DGP reproduces
+   the observed collapse.**
+3. Independent re-estimation by different algorithms reproduced Table 4 exactly (5/5), the CS
+   ATT to 4 dp, and regenerated both JSONs and all four figures byte-identically.
+
+**But the tightest specification uses a contaminated control.** **55.3%** of the December-2025
+ECO stock (2,012,689 of 3,641,293 measures) **predates the 2019 "baseline"**, and
+corr(stock₂₀₁₈, fp₂₀₁₉) = 0.50. Baseline fuel poverty is therefore treatment-exposed, and the
+claim that "+0.585 is the signature of convergence" **must be withdrawn**.
+
+**Supervisor resolution:**
+
+1. **The headline moves to the clean-controls specification** — region × year FE + IMD × year
+   (pre-determined controls only): **b = +0.076, se = 0.191, p = 0.69, CI [−0.30, +0.45]**.
+   The null stands without leaning on a treatment-exposed regressor. Report the
+   57%-variance-retained diagnostic and the Monte Carlo alongside it: a null that survives
+   adversarial testing is a *result*, and must be shown to be one rather than asserted.
+2. **Withdraw the convergence claim.** Keep baseline-FP × year in the table as a *diagnostic*,
+   explicitly flagged as treatment-exposed and therefore not interpretable as a control.
+3. **Add the paper's strongest missing sentence (R2's M3).** The full-battery CI **excludes the
+   entire 0.87–3.88 definitional band** (0 of 999 pairs-cluster bootstrap draws ≤ −0.87): the
+   local rate registers **less than the minimum mechanical reclassification**, independently
+   confirming the §5.1 transmission model. Note honestly that band *containment* is
+   near-unfalsifiable as used (the floor is a grid choice) — the *exclusion* result is the
+   falsifiable one, and it is the one the paper should lead with.
+4. **Fix Table 6 (2 cells failed to reproduce).** The TWFE variance-share column used within-LA
+   demeaning; correct two-way FWL partialling gives **72.0 / 9.0 / 19.0**, not 72.4 / 23.2 /
+   4.4. The 72.4% headline and the qualitative claim survive; the companion cells do not.
+5. **Fix the `hdfe()` degrees-of-freedom bug**: it assumes one connected FE component, but
+   LA + region×year has 9. SEs are ~0.3% conservative — direction safe, but a hand-rolled
+   estimator carrying the paper's central claim must be right.
+6. **Re-base the 245% arithmetic** (R1 and R2 concur): it assumes treated households have the
+   all-tenure population-average claim rate, contradicting the paper's own targeting result.
+   At 3× the required fall is ~82%, so "more than eliminating every claim" is not earned.
+   Add the dilution feasibility ceiling (~0.17 claims/1,000), which also disposes of A6's
+   surviving positives.
+7. **Soften "recovers targeting, not effect"** — quote the null with its CI in the abstract.
+
+**Standing.** Two round-2 referees expect to accept a competent revision; the third
+(editor) recommends moderate revision and no desk-reject. Across two rounds and six
+referees, ~120 numbers were independently checked and **two failed to reproduce under their
+stated definition** — both companion cells, neither changing a conclusion.
