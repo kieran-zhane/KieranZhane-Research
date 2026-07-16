@@ -275,8 +275,20 @@ URL_RE = re.compile(r"https?://[^\s<>()\[\]`\"']+")
 
 
 def extract_source_urls(md_path: Path) -> set:
+    """
+    URLs as they should appear in the rendered document.
+
+    Markdown escapes (\\_ , \\* ...) are authoring artefacts, not part of the URL:
+    a source may already carry `Handbook\\_\\_2026` to defend against pandoc's
+    emphasis parsing, while the .docx correctly renders `Handbook__2026`. Strip
+    the escapes before comparing, or the guard reports a false corruption.
+    """
     text = md_path.read_text(encoding="utf-8")
-    return {u.rstrip(".,;:") for u in URL_RE.findall(text)}
+    urls = set()
+    for u in URL_RE.findall(text):
+        u = re.sub(r"\\([_*~])", r"\1", u)  # unescape
+        urls.add(u.rstrip(".,;:"))
+    return urls
 
 
 def protect_urls(text: str) -> "tuple[str, int]":
