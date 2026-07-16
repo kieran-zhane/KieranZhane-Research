@@ -14,7 +14,7 @@ Two-way contracts for difference (CfDs) became the European Union's default inst
 - No AR3 CfD has activated: £40.5m merchant premium earned while contracts lay dormant
 - One CfD template, opposite instruments: 2025 gaps span +£130.55 to -£2.95/MWh
 - The six-hour carve-out never triggered in 2017-19; it cost 111 h in 2025
-- GB CfD wind capture ratios fell from ~1.00-1.02 (2017-18) to 0.88-0.92 (2024-26)
+- GB CfD wind capture ratios fell from $\sim 1.00$-1.02 (2017-18) to 0.88-0.92 (2024-26)
 - On a common 2012 base only offshore wind re-rates at AR7; solar clears below AR6
 
 JEL codes: Q42; Q48; L94; G32; D44
@@ -115,7 +115,7 @@ a price term plus a concentration term. We report both and split the concentrati
 
 Negative-price hours, episodes and exposure. Negative hours per year are counted directly on the hourly IMRP series ($p<0$). The AR2 and AR3 carve-out is governed instead by runs of at least six consecutive negative hours, which we count on the same series with runs allowed to span midnight; we report episodes, hours contained in them, the longest episode, and the CfD generation on qualifying days. The Elexon MID cross-check counts negative half-hourly settlement periods and divides by two. Exposure is measured on IMRP unit-days with positive generation as (i) the share of a technology-year's generation on days with at least one negative hour and (ii) the generation-intensity ratio, mean daily fleet generation on negative-price days divided by mean daily generation on other days. For the intensity ratio we report the number of negative days, a delta-method 95 % confidence interval, an adequate-sampling flag (at least 10 negative days), and a capacity-normalised (load-factor) variant that removes within-year fleet growth. The ratio is a day-level statistic and bounds nothing at hourly resolution.
 
-Payment decomposition. For each technology group and year, market revenue is generation times reference price (unit-day `Weighted_IMRP` for intermittent; BMRP for baseload), and the top-up is the sum of actual CfD difference payments (negative = generator pays back). Totals are £ million nominal; no deflation is applied.
+Payment decomposition. For each technology group and year, market revenue is generation times reference price, $\sum_{i,d \in T,y} g_{i,d} \, \bar{p}_{i,d}$ (unit-day `Weighted_IMRP` for intermittent; BMRP for baseload), and the top-up is the sum of actual CfD difference payments (negative = generator pays back). Totals are £ million nominal; no deflation is applied.
 
 Strike-price comparisons and the price base. Awarded strikes are capacity-weighted means of final auction outcomes by round and technology. Because AR7 is published in a 2024 base and AR1-AR6 in a 2012 base, we report both the award base and a common 2012 base. The deflator is identified, not assumed: DESNZ publishes AR7 offshore in both bases, giving $65.45/91.20 = 0.717654$ and $64.23/89.49 = 0.717733$, hence $0.717694$ [42]. As an independent check, the CPI indexation factor implied by the settlement record for 2024 (median across the 17 units then settling) is 1.391, against the DESNZ-implied $1/0.7177 = 1.3934$, agreeing to 0.17 %. Capacity weighting suits awarded strikes because awarded projects have no generation history; realized comparisons switch to generation weighting and use the CPI-indexed nominal strike carried in the settlement data against the same round-year's generation-weighted capture price. Real strikes are never compared against nominal prices.
 
@@ -135,7 +135,7 @@ Integrity checks. Negative-hour counts respect clock changes: the hourly IMRP is
 
 ![](figures/Figure_6_ar3_premium.png)
 
-Figure 6 (`figures/Figure_6_ar3_premium.png`): Realized AR3 deferral premium by plant and year, computed as metered half-hourly output (Elexon B1610) times the day-ahead reference price minus the CPI-indexed nominal AR3 strike, from each contract's scheduled delivery year. Seagreen output is pro-rated 454/1,075 MW. Sofia and Dogger Bank C contribute nothing: neither has generated. 2026 is partial, to 9 July. Sources: Elexon B1610; LCCC.
+Figure 6 (`figures/Figure_6_ar3_premium.png`): Realized AR3 deferral premium by plant and year, computed as metered half-hourly output (Elexon B1610) times the day-ahead reference price minus the CPI-indexed nominal AR3 strike, from each contract's scheduled delivery year. Seagreen output is pro-rated $454/1{,}075$ MW. Sofia and Dogger Bank C contribute nothing: neither has generated. 2026 is partial, to 9 July. Sources: Elexon B1610; LCCC.
 
 No AR3 contract has activated. Zero of the 22 AR3 contracts in the portfolio register are Live: fifteen (5,454.0 MW of contracted capacity, all offshore wind) are "Pre-Start Date" with register expected start dates from July 2026 to March 2028; four are terminated (234.6 MW, including the 12 MW Forthwind demonstrator and 189 MW Muaitheabhal); and three Remote Island Wind contracts (86.2 MW) are pre-milestone with expected starts in 2028-2030. No AR3 generation appears anywhere in the settlement record. AR3 was awarded in September 2019, clearing offshore wind at £39.65/MWh for delivery year 2023/24 and £41.61 for 2024/25 in 2012 prices across 5,466 MW [50], so the absence spans the vintage's delivery window rather than the dataset's full decade.
 
@@ -147,7 +147,7 @@ Table 2: The AR3 deferral premium by plant, from scheduled delivery year to 9 Ju
 
 | Plant | Strike (2012, £/MWh) | Attribution | Attributed output (GWh) | Realized capture (£/MWh) | Indexed strike (£/MWh) | Premium (£/MWh) | Premium (£m) |
 |---|---|---|---|---|---|---|---|
-| Seagreen | 41.611 | 454/1,075 = 0.422 | 687.9 | 86.72 | 59.21 | 27.51 | 18.9 |
+| Seagreen | 41.611 | $454/1{,}075 = 0.422$ | 687.9 | 86.72 | 59.21 | 27.51 | 18.9 |
 | Dogger Bank A | 39.650 | 1.000 | 1,041.6 | 74.73 | 56.89 | 17.85 | 18.6 |
 | Dogger Bank B | 41.611 | 1.000 | 100.0 | 91.06 | 61.35 | 29.71 | 3.0 |
 | Sofia | 39.650 | 1.000 | -0.1 | - | - | - | 0.0 |
@@ -289,7 +289,7 @@ The day-ahead reference price never went negative before 2019. The lockdown year
 
 Table 8: Negative-price hours and qualifying six-hour episodes per year. IMRP = hourly day-ahead CfD reference price; MID = Elexon half-hourly market index, negative settlement periods divided by two (lower bound; see Section 4). Qualifying episodes are runs of at least six consecutive negative IMRP hours, the AR2/AR3 carve-out condition. Sources: `negative_hours.csv`, `six_hour_episodes.csv`.
 
-| Year | Neg. hours (IMRP) | Neg. hours (MID) | Min IMRP (£/MWh) | Min MID (£/MWh) | Episodes ≥6 h | Hours in them | Qualifying share | Longest episode (h) |
+| Year | Neg. hours (IMRP) | Neg. hours (MID) | Min IMRP (£/MWh) | Min MID (£/MWh) | Episodes $\geq 6$ h | Hours in them | Qualifying share | Longest episode (h) |
 |---|---|---|---|---|---|---|---|---|
 | 2017 | 0 | 20.5 | 1.57 | -24.06 | 0 | 0 | - | 0 |
 | 2018 | 0 | 5.5 | 9.09 | -14.42 | 0 | 0 | - | 0 |
@@ -352,7 +352,7 @@ The vintage cross-section, not the scheme average, is the unit of analysis. Inve
 
 ## 8. Limitations and further work
 
-Limitations. (1) Capture ratios are computed on the CfD fleet; extending them to merchant, RO and FiT capacity (Section 7.2) assumes similar generation profiles, plausible for co-located technologies but untested here, and we have not benchmarked our series against a published GB-wide capture index. (2) The capture-ratio trend is located, not identified: the covariance decomposition shows the wind decline runs through the output-price covariance, but $\mathrm{corr}(w,r)$ cannot separate profile change from price response, and 2022 is excluded as a volatility artefact. (3) The intensity ratio is a day-level statistic; the carve-outs operate hourly, and the daily ratio bounds nothing at hourly resolution. (4) The AR3 premium rests on one attribution assumption (Seagreen's 454/1,075 pro-rata), which we bound at £40.5-66.4 m; per-CfD-phase attribution is impossible because phased projects may share a BMU. It is also a realized, not a total, premium: most of the contracted capacity has barely generated, so the figure will grow. (5) We do not price the activation option jointly with contract erosion, which would require a forward price model and the contractual term-end date. (6) MID coverage is 91.3-97.0 % in full years, so intraday negative counts are lower bounds. (7) Baseload market revenue is valued at the BMRP settlement convention, not achieved bilateral prices. (8) The capture-ratio baseline is the simple time-average of the hourly IMRP; the value-factor literature also uses demand-weighted baselines, and we have not tested the sensitivity. (9) Solar capture ratios before 2025 rest on five AR1 units and are noise. (10) 2016 and 2026 are partial years throughout, and all 2026 statements are to mid-July. (11) Awarded-strike comparisons must respect the AR7 base change; our realized analysis is immune because it uses indexed nominal strikes.
+Limitations. (1) Capture ratios are computed on the CfD fleet; extending them to merchant, RO and FiT capacity (Section 7.2) assumes similar generation profiles, plausible for co-located technologies but untested here, and we have not benchmarked our series against a published GB-wide capture index. (2) The capture-ratio trend is located, not identified: the covariance decomposition shows the wind decline runs through the output-price covariance, but $\mathrm{corr}(w,r)$ cannot separate profile change from price response, and 2022 is excluded as a volatility artefact. (3) The intensity ratio is a day-level statistic; the carve-outs operate hourly, and the daily ratio bounds nothing at hourly resolution. (4) The AR3 premium rests on one attribution assumption (Seagreen's $454/1{,}075$ pro-rata), which we bound at £40.5-66.4 m; per-CfD-phase attribution is impossible because phased projects may share a BMU. It is also a realized, not a total, premium: most of the contracted capacity has barely generated, so the figure will grow. (5) We do not price the activation option jointly with contract erosion, which would require a forward price model and the contractual term-end date. (6) MID coverage is 91.3-97.0 % in full years, so intraday negative counts are lower bounds. (7) Baseload market revenue is valued at the BMRP settlement convention, not achieved bilateral prices. (8) The capture-ratio baseline is the simple time-average of the hourly IMRP; the value-factor literature also uses demand-weighted baselines, and we have not tested the sensitivity. (9) Solar capture ratios before 2025 rest on five AR1 units and are noise. (10) 2016 and 2026 are partial years throughout, and all 2026 statements are to mid-July. (11) Awarded-strike comparisons must respect the AR7 base change; our realized analysis is immune because it uses indexed nominal strikes.
 
 Further work: from fleet to SPV. The natural next stage, and the reason no mechanism in Section 7 is presented as a computed credit metric, is to match the 612 CfD register counterparties and the REPD operators to Companies House numbers (join keys: the register's `Name_of_CFD_Unit` and REPD's `Operator (or Applicant)`, fuzzy-matched on name and address), attaching filed accounts, charges and insolvency events to each project SPV. That panel would test the mechanisms above as credit outcomes: do AR4+ SPVs carry lower leverage or higher pricing than observationally similar AR1 SPVs, as the collar-versus-annuity distinction predicts? Did AR3 SPVs' accounts record the merchant premium we measure, and do their charge documents anticipate activation? Do RO-era SPVs' impairments track the capture decline? The revenue-risk series constructed here would be the right-hand side of that analysis. A second extension is the hourly out-turn cross-check that would convert our day-level exposure into an hourly revenue-at-risk, which requires fleet-level half-hourly generation rather than the unit-day settlement panel. UK project SPVs file public accounts, making Britain the one jurisdiction where the full chain, from hourly prices through contract cash flows to audited SPV balance sheets and insolvency events, is open data end to end.
 
@@ -495,11 +495,11 @@ AR4's 2025 generation of 257.9 GWh is 0.95 % of the 27,177 GWh intermittent flee
 
 ### Table A6: Intraday-to-day-ahead negative-hour ratio and MID coverage
 
-MID/IMRP is the ratio of negative-hour counts. Coverage is the share of settlement periods present in the aggregated MID series after excluding zero-volume publications. Source: `intraday_ratio.csv`.
+$\mathrm{MID}/\mathrm{IMRP}$ is the ratio of negative-hour counts. Coverage is the share of settlement periods present in the aggregated MID series after excluding zero-volume publications. Source: `intraday_ratio.csv`.
 
 | Year | 2017-2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026* |
 |---|---|---|---|---|---|---|---|---|
-| MID/IMRP | undefined | 1.764 | 4.062 | 3.023 | 2.143 | 1.555 | 1.443 | 2.080 |
+| $\mathrm{MID}/\mathrm{IMRP}$ | undefined | 1.764 | 4.062 | 3.023 | 2.143 | 1.555 | 1.443 | 2.080 |
 | MID SP coverage | 94.8-95.2 % | 91.3 % | 92.7 % | 96.7 % | 96.7 % | 96.8 % | 97.0 % | 97.0 % |
 
 The ratio is undefined for 2017-2019 because the day-ahead reference price never went negative in those years while the MID did. Coverage in the part-year 2016 is 56.6 %, as the MID series begins on 12 September 2016.
