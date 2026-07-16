@@ -184,3 +184,67 @@ plt.close(fig)
 print("Figure_3.png written")
 print({k: {int(y): round(float(v), 3) for y, v in s.items()}
        for k, s in paths.items()})
+
+# ==========================================================================
+# Figure 4 — post-red-team: the control-battery collapse (Rev 3)
+# Reads redteam_summary.json (produced by 05_redteam.py).
+# ==========================================================================
+import json  # noqa: E402
+
+rt_path = os.path.join(PROC, "redteam_summary.json")
+if os.path.exists(rt_path):
+    rt = json.load(open(rt_path))
+    specs = [
+        ("LA + year FE\n(published headline)", "H1_twfe_baseline"),
+        ("+ region x year FE", "H2_twfe_region_x_year"),
+        ("+ IMD x year", "H3_twfe_imd_x_year"),
+        ("+ baseline FP x year", "H4_twfe_basefp_x_year"),
+        ("Full battery\n(all of the above)", "H5_twfe_full"),
+    ]
+    labs = [s[0] for s in specs]
+    co = [rt[s[1]]["coef"] for s in specs]
+    se = [rt[s[1]]["se"] for s in specs]
+    pv = [rt[s[1]]["p"] for s in specs]
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.4))
+    xs = np.arange(len(specs))
+    # significant = filled blue; not significant = hollow
+    for i, (c, s, p) in enumerate(zip(co, se, pv)):
+        sig = p < 0.05
+        ax.errorbar(i, c, yerr=1.96 * s, fmt="o", markersize=8,
+                    color=SERIES1 if sig else MUTED,
+                    markerfacecolor=SERIES1 if sig else SURFACE,
+                    markeredgecolor=SERIES1 if sig else MUTED,
+                    markeredgewidth=1.6, capsize=4, elinewidth=1.4,
+                    zorder=3)
+        # place the label beyond the far end of the CI whisker
+        top = c + 1.96 * s
+        bot = c - 1.96 * s
+        if c < 0:
+            ypos, off, va = bot, -6, "top"
+        else:
+            ypos, off, va = top, 6, "bottom"
+        ax.annotate(f"{c:+.2f}\n{'p<0.05' if sig else f'p={p:.2f}'}",
+                    (i, ypos), xytext=(0, off), textcoords="offset points",
+                    ha="center", va=va, fontsize=7, color=INK2)
+    ax.axhline(0, color=AXIS, linewidth=1.0)
+    style_ax(ax)
+    ax.set_xticks(xs)
+    ax.set_xticklabels(labs, fontsize=7)
+    ax.set_ylabel("Effect on official (LILEE) fuel-poverty rate\n"
+                  "(pp per +100 ECO measures per 1,000 households)")
+    ax.set_xlim(-0.6, len(specs) - 0.4)
+    ax.margins(y=0.22)
+    handles = [
+        plt.Line2D([], [], marker="o", linestyle="", color=SERIES1,
+                   markersize=8, label="significant at 5%"),
+        plt.Line2D([], [], marker="o", linestyle="", color=MUTED,
+                   markerfacecolor=SURFACE, markeredgecolor=MUTED,
+                   markersize=8, label="not significant"),
+    ]
+    ax.legend(handles=handles, frameon=False, fontsize=7, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG, "Figure_4.png"))
+    plt.close(fig)
+    print("Figure_4.png written (control-battery collapse: "
+          f"{co[0]:+.2f} -> {co[-1]:+.2f})")

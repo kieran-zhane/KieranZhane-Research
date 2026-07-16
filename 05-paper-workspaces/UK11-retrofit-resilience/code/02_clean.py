@@ -240,9 +240,26 @@ poss = (moj.groupby(["la_code", "year", "kind"])["value"].sum()
         .rename(columns={"mortgage": "mortgage_claims",
                          "landlord": "landlord_claims"}))
 poss = poss[(poss["year"] >= 2017) & (poss["year"] <= 2025)]
+
+# Landlord claims decomposed by claimant type (referee R1 MAJOR 2a): the
+# pooled series mixes arrears-driven social/private claims with accelerated
+# (predominantly s.21 no-fault) proceedings, which are not arrears-driven.
+bytype = (moj[moj["kind"] == "landlord"]
+          .groupby(["la_code", "year", "possession_type"])["value"].sum()
+          .unstack("possession_type").reset_index()
+          .rename(columns={"Accelerated_Landlord": "accel_claims",
+                           "Private_Landlord": "private_claims",
+                           "Social_Landlord": "social_claims"}))
+poss = poss.merge(bytype, on=["la_code", "year"], how="left")
+poss["arrears_landlord_claims"] = (poss[["private_claims", "social_claims"]]
+                                   .sum(axis=1, min_count=1))
 poss.to_csv(os.path.join(OUT, "possessions_la_year.csv"), index=False)
 print(f"Possessions: {poss.la_code.nunique()} LAs, years "
       f"{poss.year.min()}-{poss.year.max()}")
+
+# LA -> region lookup (1:1; source: MoJ LA CSV region field)
+region = (moj[["la_code", "region"]].drop_duplicates()
+          .groupby("la_code", as_index=False)["region"].first())
 
 # --------------------------------------------------------------------------
 # 4. Static: IMD 2019, Census 2021 households, GHG vouchers
@@ -283,11 +300,14 @@ ghg = ghg.dropna(subset=["ghg_measures"])
 ghg["la_code"] = ghg["la_code"].map(to2023)
 ghg = ghg.groupby("la_code", as_index=False)["ghg_measures"].sum()
 
-static = hh.merge(imd, on="la_code", how="left").merge(ghg, on="la_code", how="left")
+static = (hh.merge(imd, on="la_code", how="left")
+          .merge(ghg, on="la_code", how="left")
+          .merge(region, on="la_code", how="left"))
 static.to_csv(os.path.join(OUT, "la_static.csv"), index=False)
 print(f"Static: {len(static)} England LAs (2023); "
       f"IMD missing {static.imd_avg_score.isna().sum()}, "
-      f"GHG missing {static.ghg_measures.isna().sum()}")
+      f"GHG missing {static.ghg_measures.isna().sum()}, "
+      f"region missing {static.region.isna().sum()}")
 
 # --------------------------------------------------------------------------
 # 5. Merge analysis panel: LA(2023) x year (2017-2025)
@@ -309,9 +329,20 @@ panel["mortgage_claims_per1000"] = (1000 * panel["mortgage_claims"]
                                     / panel["hh_census2021"])
 panel["landlord_claims_per1000"] = (1000 * panel["landlord_claims"]
                                     / panel["hh_census2021"])
+panel["arrears_landlord_per1000"] = (1000 * panel["arrears_landlord_claims"]
+                                     / panel["hh_census2021"])
+panel["accel_claims_per1000"] = (1000 * panel["accel_claims"]
+                                 / panel["hh_census2021"])
 # lagged cumulative intensity (Dec of year t-1)
 panel = panel.sort_values(["la_code", "year"])
 panel["cum_eco_per1000_lag"] = panel.groupby("la_code")["cum_eco_per1000"].shift(1)
+# baseline attributes, held fixed, for attribute x year interactions
+# (referee R3 MAJOR 2b): the small-area model's LA estimates are predicted
+# from static attributes, so attribute x year absorbs national
+# re-estimation loading on LA attribute profiles.
+fp19 = (panel[panel.year == 2019][["la_code", "fp_rate"]]
+        .rename(columns={"fp_rate": "fp_rate_2019"}))
+panel = panel.merge(fp19, on="la_code", how="left")
 panel.to_csv(os.path.join(OUT, "analysis_panel.csv"), index=False)
 print(f"Panel: {panel.shape[0]} rows ({panel.la_code.nunique()} LAs x "
       f"{len(list(years))} years)")

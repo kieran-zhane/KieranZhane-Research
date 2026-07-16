@@ -1,135 +1,162 @@
-# Retrofitting the Metric: What Britain's Energy-Efficiency Subsidies Do and Do Not Change
-
-Target journal: Ecological Economics (fallback: Energy Economics)
-Manuscript type: Full-length article
-Status: G3 working draft, 15 July 2026. All results from `RESULTS.md` Rev 2 (independently audited; byte-identical reproduction) and `data/processed/analysis_summary.json`.
-
----
+# Retrofitting the Metric: Energy-Efficiency Subsidies and the Reflexivity of England's Fuel-Poverty Indicator
 
 ## Abstract
 
-England measures fuel poverty with the Low Income Low Energy Efficiency (LILEE) indicator, under which a household is fuel-poor only if it both has a low income and lives in a dwelling below energy-efficiency Band C. The same government subsidises efficiency retrofits through the Energy Company Obligation (ECO), which upgrades exactly the dwelling attribute the indicator conditions on. We assemble a new panel of 296 English local authorities (2017–2025) linking 3.64 million ECO measures (recovered by differencing eight annual editions of delivery statistics) to official fuel-poverty rates, deprivation, and court possession claims. Three findings emerge. First, ECO is sharply targeted: delivery intensity correlates 0.70 with deprivation, and the most-deprived quintile received 3.5 times the least-deprived quintile's intensity; consistent with this, a raw cross-sectional gradient of −0.52 percentage points (pp) per 10 measures/1,000 households collapses to −0.06 under two baseline controls. Second, within local authorities, accumulated retrofit stock predicts lower official fuel poverty (−1.76 pp per additional 100 measures/1,000 households); a heterogeneity-robust group-time estimator corroborates this (post-onset ATT −0.76 pp, reaching −1.93 pp after four years, with insignificant pre-trends). Because LILEE is partly defined on efficiency, these are effects on the policy metric, not evidence of reduced hardship. Third, the hardship outcomes are null: possession claims show no detectable response. Retrofit subsidies move the indicator they are scored against; whether they relieve material hardship remains an open question for metric-based sustainability policy.
+When a poverty indicator conditions on the attribute a subsidy upgrades, the subsidy improves the indicator partly by construction, and whether it relieves the deprivation the indicator represents becomes a question the indicator cannot answer. We call this metric-embedded treatment and quantify it for England's Low Income Low Energy Efficiency (LILEE) indicator, under which a household is fuel-poor only if its income is low and its dwelling sits below efficiency Band C, and the Energy Company Obligation (ECO), the subsidy that raises that band. We assemble an open panel of 296 English local authorities (2017–2025) linking 3.64 million ECO measures to official fuel poverty, deprivation, and court possession claims. Delivery is strongly targeted (r = 0.70 with deprivation; a 3.5-fold quintile gradient). Naive evaluation recovers that targeting rather than any effect: a cross-sectional gradient of −0.52 pp per 10 measures per 1,000 households falls to −0.06 under two baseline controls, and a within-authority panel estimate of −1.76 pp per 100 measures per 1,000 households halves under region-by-year fixed effects and reverses to +0.18 (p = 0.314) under baseline-attribute-by-year controls. Where a metric effect is estimable at all, it is statistically indistinguishable from pure definitional reclassification: a computed accounting band of 0.87 to 3.88 pp contains it. Hardship cannot adjudicate, because detection would require treated households' possession claims to fall by 245% of baseline. The indicator is structurally incapable of validating the policy it scores, a property shared by the efficiency-conditioned energy-poverty metrics now proliferating in European buildings policy.
 
 Visual abstract: `manuscript/visual_abstract.png`
 
 ## Highlights
 
-- ECO delivery is strongly targeted: 3.5x gradient across deprivation quintiles
-- +100 ECO measures per 1,000 households lowers official fuel poverty by 1.8 pp
-- Heterogeneity-robust ATT confirms: −0.76 pp, growing to −1.9 pp after 4 years
-- Cross-sectional gradient collapses from −0.52 to −0.06 pp under baseline controls
-- Possession claims unchanged: the metric improves, hardship evidence does not
+- Efficiency-conditioned poverty metrics improve by construction when retrofits land
+- ECO delivery is strongly targeted: r = 0.70 with deprivation, 3.5x quintile gradient
+- A −1.76 pp panel estimate reverses to +0.18 (p = 0.31) under attribute-year controls
+- The estimate lies inside the 0.87–3.88 pp pure-reclassification accounting band
+- Detecting a hardship effect would need treated claims to fall 245% of baseline
 
 JEL codes: C23, D63, I32, I38, Q48
 
-Keywords: fuel poverty; energy poverty; energy-efficiency retrofit; Energy Company Obligation; policy metrics; difference-in-differences
-
----
+Keywords: fuel poverty; energy poverty; metric-embedded treatment; indicator reflexivity; Goodhart's law; measurement reactivity; Energy Company Obligation
 
 ## 1. Introduction
 
-Fuel poverty sits at the intersection of the two problems ecological economics cares most about: distribution and the material basis of well-being. Since Boardman's founding diagnosis that cold homes are produced by the conjunction of low incomes and inefficient dwellings [1], British policy has treated dwelling efficiency as the durable remedy, and the measurement of the problem has been repeatedly re-engineered around that view, most consequentially by the Hills Review [2] and most recently by the adoption of the Low Income Low Energy Efficiency (LILEE) indicator, under which a household in England is fuel-poor only if it both has a low residual income and lives in a dwelling whose fuel-poverty energy-efficiency rating (FPEER) is below Band C [3]. England's statutory fuel-poverty target is itself an efficiency target: as many fuel-poor homes as reasonably practicable are to reach Band C by 31 December 2030 [4], a commitment restated in the 2021 fuel-poverty strategy [5].
+Consider a poverty indicator that classifies a household as deprived only if some physical attribute of its dwelling falls below a threshold, and a subsidy programme whose explicit purpose is to move dwellings across that threshold. The programme will improve the indicator. It will do so whether or not any household is better off, because the improvement is an arithmetic consequence of the definition rather than an empirical finding about welfare. We call this configuration metric-embedded treatment: the policy instrument acts directly on a constitutive term of the measure used to score it. Where it holds, the indicator cannot serve as evidence for the policy, because the two are not independent. This is the reflexivity Goodhart and Campbell describe [1,2,3], arriving through honest arithmetic rather than through gaming: nobody need manipulate anything for the measure to stop measuring.
 
-The main delivery vehicle for subsidised residential retrofit in Great Britain over the past decade has been the Energy Company Obligation (ECO), the latest in a line of supplier obligations that have carried British energy-efficiency policy since the 1990s [6]. Between January 2013 and December 2025, ECO delivered 3,641,293 measures (insulation, heating, and related upgrades) across the 296 English local authorities we study, with delivery increasingly concentrated, by design, on low-income and deprived areas. An obvious and important question is whether this large, sustained, targeted programme reduced fuel poverty and the material hardship it stands for.
+England instantiates this configuration exactly. Since the 2021 fuel-poverty strategy the official indicator has been Low Income Low Energy Efficiency (LILEE): a household is fuel-poor if and only if its dwelling's fuel-poverty energy-efficiency rating is below Band C and its residual income, net of housing and modelled energy costs, falls below the poverty line [4,5]. The statutory target is denominated in the same terms, requiring as many fuel-poor homes as reasonably practicable to reach Band C by 2030 [6]. The principal delivery instrument, the Energy Company Obligation (ECO), is a supplier obligation that has installed 3,641,293 measures across England since 2013 and whose current phase requires precisely that dwellings in bands D to G be upgraded [7,8]. Instrument and indicator meet on the same threshold.
 
-This paper's starting point is that, under LILEE, the question splits in two; this split is the paper's central contribution. Because a household exits LILEE fuel poverty when its dwelling reaches Band C, an efficiency retrofit can remove a household from the official count partly by definition, whatever happens to its bills, budget, or hardship. The official indicator is, in the language of Goodhart's and Campbell's laws, a measure that has become a target [7,8,9]: the policy instrument (retrofit) acts directly on the measurement apparatus (the efficiency component of the indicator), so observing the indicator improve where retrofits land cannot, by itself, distinguish relieved hardship from reclassification. The distinction matters for policy evaluation anywhere administrative indicators embed the intervention's intermediate output, a feature that we argue is structural to efficiency-defined energy-poverty metrics generally. We therefore estimate two deliberately separated sets of effects: effects on the official fuel-poverty metric, which we interpret as movement in the policy target, and effects on an independent hardship outcome: county-court possession claims, the severe end of household financial distress and the outcome margin suggested by the emerging literature connecting dwelling efficiency to household finance [10].
+This paper asks what can be learned about such a programme from the indicator that embeds it, and answers: less than the indicator's use in policy presupposes. We assemble a new open-data panel of 296 English lower-tier local authorities over 2017–2025. Treatment is cumulative ECO delivery by authority, recovered by differencing eight annual editions of the delivery statistics, which to our knowledge is the first construction of local annual ECO flows from published cumulative snapshots. Outcomes are the official LILEE rate (data years 2019–2024) and mortgage and landlord possession claims. Deprivation and baseline fuel poverty measure targeting.
 
-We assemble a new open-data panel of 296 English lower-tier local authorities (April-2023 boundaries) over 2017–2025. Treatment is cumulative ECO delivery by local authority, recovered by differencing eight annual editions of the Household Energy Efficiency detailed tables, to our knowledge the first use of edition-differencing to construct annual local ECO flows. Outcomes are the official sub-regional fuel-poverty rate (LILEE for data years 2019–2024, the regression window) and mortgage and landlord possession claims per 1,000 households. Deprivation (IMD 2019) and baseline fuel poverty measure targeting.
+The contribution is three-fold.
 
-Four results organise the paper. First, targeting is strong: cumulative ECO intensity correlates 0.70 with deprivation, and mean intensity rises monotonically from 57.0 measures per 1,000 households in the least-deprived quintile to 198.9 in the most-deprived, a 3.5× gradient. Any cross-sectional comparison of outcomes across retrofit intensity is therefore dominated by programme selection, and we show exactly that: a raw long-difference gradient of −0.52 percentage points (pp) per 10 measures/1,000 households collapses to −0.06 pp (p = 0.067) once baseline fuel poverty and deprivation are controlled. This collapse demonstrates directly that naive evaluations of targeted retrofit programmes mostly recover targeting. Second, within local authorities, the accumulated retrofit stock predicts the official metric: two-way fixed-effects (TWFE) estimates give −1.76 pp per additional 100 measures/1,000 households (p < 0.001). Third, we corroborate the TWFE estimate with a Callaway–Sant'Anna-style group-time design [11] around the onset of high-delivery episodes, because TWFE with a continuous, cumulative, staggered treatment is a weighted average of many two-by-two comparisons [12] with possibly negative weights [13]: the post-onset average treatment effect on the treated (ATT) is −0.757 pp (p = 0.005), growing to −1.93 pp four years after onset, with small and jointly insignificant pre-onset placebos. Fourth, the hardship outcomes are null: neither landlord nor mortgage possession claims respond detectably to retrofit intensity. We also assessed the ECO3→ECO4 rule change as an instrument and rejected it; the diagnostics are reported as a design lesson.
+Conceptually, we name and formalise metric-embedded treatment and show it is a structural property of efficiency-conditioned energy-poverty indicators rather than a quirk of one English statistic. Section 7.3 traces the same configuration through the instruments now obliging European member states to define, measure, and act on energy poverty while scoring progress against efficiency bands [9,10,11].
 
-Our causal language is calibrated accordingly. The within-authority designs pass the pre-trend diagnostics available to them, and the heterogeneity-robust estimator agrees with TWFE in sign, significance, and dynamics; the results are therefore consistent with a causal effect of retrofit delivery on the official fuel-poverty metric. They are not evidence of reduced material hardship: on the only hardship margin observable in open data at this resolution, we find nothing. We present the possessions nulls as a finding rather than a failure: Britain's energy-efficiency subsidies change the number the policy is scored against, while the evidence that they change the financial position of poor households is, so far, absent at this level of observation.
+Empirically, we demonstrate rather than assert two claims the evaluation literature usually treats as caveats. First, naive evaluation of a targeted programme recovers targeting, not effect. Delivery correlates 0.70 with deprivation and runs 3.5 times higher in the most-deprived than the least-deprived quintile, and this selection dominates every cross-authority comparison: a raw long-difference gradient of −0.523 pp per 10 measures per 1,000 households collapses to −0.060 under two baseline controls, and a within-authority panel estimate of −1.759 pp per 100 measures per 1,000 households halves under region-by-year fixed effects (−0.920) and reverses to +0.175 (p = 0.314) under baseline-attribute-by-year controls. The estimate does not merely attenuate; adding baseline-fuel-poverty-by-year alone flips it positive and significant (+0.585, p = 0.031), the signature of convergence by baseline level rather than of local delivery. Second, the effect a conventional design would have reported is statistically indistinguishable from pure definitional reclassification. We calibrate the definitional channel from published inputs and obtain an accounting band of 0.87 to 3.88 pp per 100 measures per 1,000 households for reclassification alone; the −1.759 pp estimate lies inside it.
 
-The remainder of the paper proceeds as follows. Section 2 positions the contribution in three literatures. Section 3 describes the policy setting. Section 4 documents the data and harmonisation. Section 5 sets out the designs. Section 6 reports results, Section 7 discusses implications for metric-based sustainability policy in the Warm Homes Plan era, Section 8 states limitations, and Section 9 concludes.
+Methodologically, we show that the hardship question cannot be settled with open data at this resolution, and we show it with arithmetic rather than a shrug. Detecting an area-level effect on landlord possession claims would require treated households' claim rates to fall by 245% of baseline, which is more than eliminating every claim. The null is uninformative, and we report it as such.
+
+What survives is a sharper finding than the evaluation we set out to conduct. England's principal retrofit subsidy is progressively targeted; the indicator by which its success is judged moves in ways indistinguishable from its own definition; and the material question, whether households are less deprived, is not answerable from the statistics the state publishes. The indicator is structurally incapable of validating the policy it scores. As the Warm Homes Plan commits £15 billion to upgrade up to five million homes and to lift up to a million families out of fuel poverty by 2030 [12], denominated in LILEE, that conclusion is not a technicality.
+
+We are explicit about what this paper does not show. It does not show that ECO fails to reduce fuel poverty, and no result here licenses that reading. It shows that the official statistics cannot distinguish success from reclassification, which is a claim about the measurement system rather than about the programme. Section 2 positions the argument, Section 3 describes the policy setting, Section 4 the data, Section 5 the designs, Section 6 the results, Section 7 the discussion and generalisation, Section 8 the limitations, and Section 9 concludes.
 
 ## 2. Literature
 
-### 2.1 Measuring energy poverty, and what indicators do
+### 2.1 Energy-poverty measurement and the reflexivity of indicators
 
-A long measurement literature documents that who counts as fuel-poor depends heavily on the definition chosen. The Hills Review's replacement of the "10% of income" indicator with the Low Income High Costs (LIHC) dual indicator re-drew the population of the fuel-poor [2]; Moore showed that reasonable definitional variants produce materially different headcounts and profiles [14]; Thomson et al. and Bouzarovski and Petrova argue that no single indicator captures the underlying deprivation, which is multidimensional and dynamic [15,16]. Middlemiss's critique of the LIHC re-definition (that the change in measurement reframed the problem itself, shrinking its apparent scale and redirecting attention) is the closest antecedent of our argument [17]. Robinson et al. demonstrate that different indicators generate different geographies of English fuel poverty, which matters directly for spatially targeted delivery [18]. Deller et al. show that official indicators overlap only weakly with each other and with households' own reports of being unable to afford energy [19], evidence that administrative classification and experienced hardship are distinct phenomena. The hardship itself is well documented: cold homes damage physical and mental health [20], energy insecurity is a material and social condition rather than an accounting category [21], and poor households trade heating against food when cold shocks hit [22,23].
+Since Boardman's diagnosis that cold homes arise from the conjunction of low incomes and inefficient dwellings [13], British policy has treated dwelling efficiency as the durable remedy, and the measurement of the problem has been repeatedly re-engineered around that view, most consequentially by the Hills Review [14]. A substantial literature establishes that who counts as fuel-poor depends heavily on the definition chosen. Moore shows that reasonable definitional variants produce materially different headcounts and profiles [15]; Thomson et al. and Bouzarovski and Petrova argue that no single indicator captures a deprivation that is multidimensional and dynamic [16,17]; Robinson et al. demonstrate that different indicators generate different geographies of English fuel poverty, which matters directly for spatially targeted delivery [18]; and Deller et al. show that official indicators overlap weakly with each other and with households' own reports of being unable to afford energy [19]. Middlemiss's critique of the Low Income High Costs redefinition, that the change in measurement reframed the problem and prioritised efficiency measures as the appropriate solution, is the closest academic antecedent of our argument [20].
 
-The 2019 move from LIHC to LILEE sharpened the measurement issue in a specific way that has not, to our knowledge, been examined empirically: LILEE conditions membership on the dwelling's efficiency band, so the indicator is mechanically sensitive to the government's own retrofit instrument. Under LIHC, retrofits affected the indicator through modelled costs; under LILEE, a dwelling crossing Band C removes its household from the count outright [3]. This inserts the intervention's intermediate output into the outcome's definition, an instance of the reflexivity that Goodhart, Campbell, and Strathern describe for targets and social indicators [7,8,9]. Our contribution to this literature is to quantify, with a national delivery programme, how strongly the official metric responds to the instrument it embeds, while independently testing a hardship margin the metric does not embed.
+The hardship itself is well documented and is not primarily financial-legal. Cold homes damage physical and mental health [21]; energy insecurity is a material and social condition rather than an accounting category [22]; poor households trade heating against food under cold shocks [23,24]. The capabilities strand supplies the reason an efficiency-defined administrative indicator and experienced deprivation can decouple: energy matters as an input to capabilities and to the achievement of necessary functionings, not as an EPC band [25], and the lived experience of energy vulnerability is structured by tenure, health, and the flexibility of household budgets, none of which a band threshold registers [26]. The energy-justice framing makes the same point normatively [27]. This literature is why we treat the metric and the deprivation as distinct objects throughout, and why we regard the state's inability to distinguish them as a substantive failure rather than a technical one.
+
+What changed after 2019 is that the indicator became reflexive to the instrument. Under Low Income High Costs, retrofits affected the indicator through modelled costs; under LILEE a dwelling crossing Band C removes its household from the count outright [4]. The intervention's intermediate output entered the outcome's definition. That the resulting circularity is uncomfortable has been noticed in UK policy commentary and grey literature since the metric change, including in the Committee on Fuel Poverty's annual reporting on progress against the Band C target [28]; we do not claim the observation as ours. What has not been done, and what we do, is quantify it against a national delivery panel and show what it does to the estimates a conventional evaluation would report. The sociology of quantification supplies the general frame: measures reshape what they measure and the conduct organised around them, and indicators acquire authority precisely by appearing to stand outside the activity they assess [29,30].
 
 ### 2.2 Evaluating retrofit programmes
 
-The programme-evaluation literature on subsidised residential retrofit is dominated by energy-use outcomes. The benchmark experimental study, the Michigan Weatherization Assistance Program evaluation, found realised energy savings well below engineering projections [24], one instance of the broader "energy-efficiency gap" debate about ex-ante versus ex-post returns [25]. Part of the shortfall may be behavioural, though Fowlie et al. find no temperature rebound in their own sample [24]. Where it does occur, part of the efficiency improvement is taken as warmer homes rather than lower bills: the direct rebound effect, which Sorrell et al. put at generally below 30% for OECD household energy services [26]. Something of the kind is documented in English retrofit programmes directly, where insulation cut space-heating fuel consumption by 10–17% but a new, theoretically more efficient gas central-heating system produced no significant consumption reduction once higher internal temperatures were accounted for [27]. UK-specific ex-post evaluations at area level find positive but heterogeneous energy savings from large retrofit schemes, and not uniformly smaller than predicted: Webber et al. find the Kirklees Warm Zone scheme outperformed its predictions, with smaller performance gaps and rebound than commonly assumed, and savings that tracked predictions in lower-income areas while exceeding them in middle- and higher-income ones [28]; Adan and Fuerst find cavity-wall insulation cut annual gas consumption by 10.5% and measure bundles by up to 13.3% [29]. Assessments of English fuel-poverty programmes are correspondingly mixed: Sovacool's evaluation of Warm Front credits it with reducing fuel poverty and delivering large per-household gains while drawing lessons on eligibility and targeting [30], whereas Rosenow and Eyre's post mortem of the Green Deal documents outright policy failure and the instability of British retrofit design [31]. For fuel-poor households, comfort-taking is arguably the intended welfare gain, a point we return to when interpreting our null hardship results.
+The programme-evaluation literature on subsidised residential retrofit is dominated by energy-use outcomes. The benchmark experimental study, of the Michigan Weatherization Assistance Program, found realised energy savings well below engineering projections [31], one instance of the broader energy-efficiency gap debate about ex-ante versus ex-post returns [32]. Part of the shortfall may be behavioural, though Fowlie et al. find no temperature rebound in their own sample [31]. Where it does occur, part of the efficiency improvement is taken as warmer homes rather than lower bills, the direct rebound effect, which Sorrell et al. put at generally below 30% for OECD household energy services [33]. Something of the kind is documented in English retrofit programmes directly, where insulation cut space-heating fuel consumption by 10 to 17% but a new, theoretically more efficient gas central-heating system produced no significant consumption reduction once higher internal temperatures were accounted for [34]. UK-specific ex-post evaluations at area level find positive but heterogeneous energy savings, and not uniformly smaller than predicted: Webber et al. find the Kirklees Warm Zone scheme outperformed its predictions, with smaller performance gaps and rebound than commonly assumed, and savings that tracked predictions in lower-income areas while exceeding them in middle- and higher-income ones [35]; Adan and Fuerst find cavity-wall insulation cut annual gas consumption by 10.5% and measure bundles by up to 13.3% [36]. Assessments of English fuel-poverty programmes are correspondingly mixed: Sovacool's evaluation of Warm Front credits it with reducing fuel poverty and delivering large per-household gains while drawing lessons on eligibility and targeting [37], whereas Rosenow and Eyre's post mortem of the Green Deal documents outright policy failure and the instability of British retrofit design [38].
 
-What this literature rarely evaluates is the official poverty classification itself as the outcome. Yet in England the classification is the statutory objective [4], budget allocations and political claims are scored against it, and, since 2019, it is definitionally coupled to the retrofit instrument. Our panel provides, to our knowledge, the first delivery-linked estimates of how ECO moves the official LILEE rate, explicitly framed as an effect on the metric.
+For fuel-poor households comfort-taking is arguably the intended welfare gain rather than a leakage, which is one reason the financial margins we can observe are a poor test of whether the policy worked. What this literature rarely evaluates is the official poverty classification as the outcome. Yet in England the classification is the statutory objective [6], budget allocations and political claims are scored against it, and since 2019 it is definitionally coupled to the instrument. Government-commissioned ECO evaluations and the Committee on Fuel Poverty's annual reports track delivery and progress against LILEE [28], but to our knowledge none estimates a local-authority dose-response, and none confronts the reflexivity that makes such an estimate hard to interpret.
 
 ### 2.3 Dwelling efficiency and household finance
 
-A newer strand connects dwelling energy efficiency to household financial outcomes. Guin et al. show, in UK mortgage micro-data, that loans against energy-efficient properties are less frequently in arrears, robust to income and loan-to-value controls [10]; Kaza et al. find substantially lower default odds for efficient homes in the United States [32], and Billio et al. replicate the association for the Netherlands [33]. All three are careful to note the evidence is correlational: efficient-dwelling occupants may differ unobservably. The natural next question is whether subsidised retrofit, which changes efficiency for a policy-selected population, causally improves household financial resilience; the literature offers no answer. Our area-level possessions design is a first, admittedly coarse, test of this question: possession claims are the severe end of the arrears distribution, observable in full administrative census at local-authority level. The null we find bounds what area-level open data can currently show, and motivates the household-level companion study we outline in Section 8.
+A newer strand connects dwelling energy efficiency to household financial outcomes. Guin et al. show, in UK mortgage micro-data, that loans against energy-efficient properties are less frequently in arrears, robust to income and loan-to-value controls [39]; Kaza et al. find substantially lower default odds for efficient homes in the United States [40]; Billio et al. replicate the association for the Netherlands [41]; and An and Pivo find similar patterns for certified commercial buildings [42]. All are careful to note the evidence is correlational: efficient-dwelling occupants may differ unobservably. The natural next question, whether subsidised retrofit causally improves household financial resilience, has to our knowledge no answer in this literature, which measures either energy use or correlational finance but not retrofit-caused financial outcomes. Our possessions design is a first attempt at the question and, as Section 6.5 shows, it fails on power rather than answering it. The nearer margins where retrofit savings would first appear, energy arrears and prepayment self-disconnection, are published by Ofgem at supplier and national level but not by local authority [43], so they cannot enter this design; we note them as the obvious target for future work rather than pretend possession claims exhaust the space.
 
 ### 2.4 Econometrics of staggered, cumulative treatments
 
-Our setting (continuous treatment intensity, accumulating stock, staggered timing) is exactly where TWFE estimates are hardest to interpret: under heterogeneous or dynamic effects the TWFE coefficient aggregates many two-by-two comparisons, some with negative weights [12,13], and continuous-dose designs require stronger assumptions still [34]. We follow the modern prescription: report TWFE for comparability, then corroborate with a group-time ATT design in the spirit of Callaway and Sant'Anna, using never-treated controls and a transparent binarisation of treatment onset [11]. We also heed Roth's warning that passing pre-trend tests is weak evidence in itself [35]: we report the tests, note their power limits against slow-moving confounders, and calibrate claims accordingly.
+Our setting, with continuous treatment intensity, an accumulating stock, and staggered timing, is where two-way fixed-effects estimates are hardest to interpret: under heterogeneous or dynamic effects the estimator aggregates many two-by-two comparisons [44], some with negative weights [45], and continuous-dose designs require stronger assumptions still [46]. The standard remedy is a group-time design with never-treated controls [47]. We implement both, and Section 6.3 reports what is usually left unexamined: the two estimators, in this application, do not weight the same authorities, so their agreement was never evidence of anything. On pre-trends we follow Roth's warning that passing a pre-test is weak evidence when the test is underpowered [48], and we report the power of ours rather than its p-value alone; Rambachan and Roth's sensitivity framework is the natural next step for designs that survive that scrutiny [49], which ours does not.
 
 ## 3. Policy setting
 
-The Energy Company Obligation obliges large GB energy suppliers to fund efficiency measures in homes, with costs recovered through energy bills; it has run in phases since January 2013 (ECO1–ECO2/2t: 2013–2018), each phase re-weighting sub-obligations and eligibility [6]. Two phases dominate our window. ECO3 (December 2018 – March 2022) was, for the first time, dedicated entirely to the Affordable Warmth / Home Heating Cost Reduction Obligation: measures had to benefit low-income, fuel-poor, or vulnerable households, identified mainly through receipt of means-tested benefits [36]. ECO4 (April 2022 – March 2026, roughly £1 billion per year) tightened targeting again: eligible homes must be in EPC bands D–G, eligibility runs through means-tested benefits with up to 50% of the obligation deliverable through local-authority "flexible eligibility" referrals, and a whole-house minimum-improvement requirement obliges deep rather than single-measure retrofits [37,38]. The Great British Insulation Scheme (April 2023 – 31 March 2026) runs alongside ECO4 as a mainly single-measure insulation scheme [39]; it is not part of our treatment variable, which counts ECO measures only. The short-lived Green Homes Grant voucher scheme (September 2020 – March 2021) delivered 49,355 measures across English local authorities before closing, far below plan [40]; it enters our data only as a static cross-sectional control total.
+The Energy Company Obligation requires large GB energy suppliers to fund efficiency measures in homes, with costs recovered through energy bills. It is the latest in a line of supplier obligations that have carried British energy-efficiency policy since the 1990s [7] and has run in phases since January 2013. Two phases dominate our window. ECO3 (December 2018 to March 2022) was dedicated entirely to the Affordable Warmth obligation: measures had to benefit low-income, fuel-poor, or vulnerable households, identified mainly through receipt of means-tested benefits [50]. ECO4 (April 2022 to March 2026, roughly £1 billion per year) tightened targeting: eligible homes must be in EPC bands D to G, eligibility runs through means-tested benefits with up to 50% of the obligation deliverable through local-authority flexible-eligibility referrals, and a whole-house minimum-improvement requirement obliges deep rather than single-measure retrofits [8,51]. The Great British Insulation Scheme (April 2023 to 31 March 2026) runs alongside ECO4 as a mainly single-measure insulation scheme [52]; it is not part of our treatment variable, which counts ECO measures only. The Green Homes Grant voucher scheme (September 2020 to March 2021) delivered 49,355 measures across English local authorities before closing far below plan [53]; it enters only as a static cross-sectional total.
 
-Since the 2021 strategy, England's official fuel-poverty indicator is LILEE: a household is fuel-poor if (i) its dwelling's fuel-poverty energy-efficiency rating is below Band C and (ii) its residual income, after housing costs and modelled energy needs, falls below the poverty line [3,5]. Both the indicator and the statutory 2030 target [4] are therefore defined on the same dwelling attribute that ECO4 requires suppliers to upgrade. The sub-regional statistics we use as the outcome are model-based small-area estimates: household-level fuel-poverty status is predicted from a small set of static dwelling and household attributes and constrained to published regional totals [41]. The outcome is thus coupled to treatment definitionally, through the Band C threshold. A second, looser channel runs through the estimation itself: the small-area model's own predictors are static attributes (tenure, dwelling age, dwelling type, household composition, Mosaic classification, region) that retrofit does not change, so LA-level movement enters through the regional totals to which the estimates are constrained (totals that do embed measured efficiency improvement) and through the model's annual re-estimation [41]. We keep the definitional coupling in view throughout and label all fuel-poverty estimates as effects on the official metric.
+The indicator is LILEE: a household is fuel-poor if its dwelling's fuel-poverty energy-efficiency rating is below Band C and its residual income, after housing costs and modelled energy needs, falls below the poverty line [4,5]. Both the indicator and the statutory 2030 target [6] are therefore defined on the same dwelling attribute that ECO4 requires suppliers to upgrade. This is the coupling the paper is about, and it operates at the level of the household definition and hence of the national and regional totals.
 
-ECO4 and GBIS end in March 2026. Their successor, the Warm Homes Plan (published 21 January 2026), commits £15 billion to upgrade up to five million homes by 2030 and to lift up to a million families out of fuel poverty, with capital grants for low-income households and loans for others [42]. Evaluation architecture for that programme is being designed now; our results speak directly to which indicators it should and should not be scored against.
+The sub-regional statistics we use as the outcome are model-based small-area estimates, and their construction determines what our estimates can mean. The small-area model predicts household fuel-poverty status from six static attributes (tenure, dwelling age, household composition, Mosaic classification by postcode, dwelling type, and region), and the resulting authority-level totals are constrained to published regional totals and re-estimated annually [54]. None of those predictors is altered by a retrofit: a dwelling pushed across Band C does not change its age, its type, or its tenure. Local delivery therefore has no direct pathway into its own authority's published rate. It can reach that number only diffusely: by contributing, along with everything else, to the region's total, which the model then allocates across authorities in proportion to their static attribute profiles; and through annual re-estimation shifting the coefficients on attributes that high-delivery authorities happen to have in abundance. Section 5.1 develops the consequence and Section 6.2 tests it.
+
+ECO4 and the Great British Insulation Scheme end in March 2026. Their successor, the Warm Homes Plan (published 21 January 2026), commits £15 billion to upgrade up to five million homes by 2030 and to lift up to a million families out of fuel poverty [12]. That second target is denominated in LILEE.
 
 ## 4. Data
 
-Table 1 summarises sources, licences, and coverage. All data are open; the full download manifest (URLs, dates, SHA-256 checksums) is in `data/raw/MANIFEST.md`, and the panel is rebuilt end-to-end by four scripts (`code/01_download.py` … `04_figures.py`). An independent audit reproduced every processed file and figure byte-identically and re-verified the external anchors against freshly downloaded gov.uk files (`audit/AUDIT.md`).
+Table 1 summarises sources, licences, and coverage. All data are open; the full download manifest (URLs, dates, SHA-256 checksums) is in `data/raw/MANIFEST.md`, and the panel is rebuilt end-to-end by the scripts in `code/`. An independent audit reproduced every processed file and figure byte-identically and re-verified the external anchors against freshly downloaded gov.uk files (`audit/AUDIT.md`); an independent referee subsequently re-ran the analysis and regenerated its outputs byte-identically.
 
 Table 1. Data sources, provenance, and coverage after cleaning.
 
 | Dataset | Source (licence) | Coverage after cleaning |
 |---|---|---|
-| ECO measures by LA (cumulative, per edition) | DESNZ Household Energy Efficiency detailed reports, 8 annual editions 2018–2025 [43] (OGL v3.0) | 296 England LADs (April-2023 boundaries) × 8 year-ends (Dec 2018–Dec 2025); 2,368 rows |
+| ECO measures by LA (cumulative, per edition) | DESNZ Household Energy Efficiency detailed reports, 8 annual editions 2018–2025 [55] (OGL v3.0) | 296 England LADs (April-2023 boundaries) × 8 year-ends (Dec 2018–Dec 2025); 2,368 rows |
 | ECO annual delivery flows | First differences of the above | 296 LADs × 7 years (2019–2025); 2,072 rows; 1 negative cell (0.05%) floored at 0 |
-| Sub-regional fuel poverty | DESNZ editions 2019–2026 (data years 2017–2024) [41,44] (OGL v3.0) | 296 LADs × 8 data years; 2,368 rows; LIHC metric 2017–18, LILEE 2019–24, tagged and never spliced |
-| Possession claims by LA | MoJ Mortgage and Landlord Possession statistics, Q1 2026 CSV bundle [45] (OGL v3.0) | 2,657 of 2,664 LA-years 2017–2025 (Isles of Scilly mostly absent; Melton 2020 and City of London 2023 missing on the mortgage side) |
-| Deprivation | MHCLG English IMD 2019, File 10 LA summaries [46] (OGL v3.0) | 296 LADs (average score) |
-| Households denominator | ONS Census 2021 table TS041 via Nomis [47] (OGL v3.0) | 296 England LADs |
-| Green Homes Grant vouchers | DESNZ final voucher release, Oct 2022, Table 2.3 [48] (OGL v3.0) | 49,355 measures across England LADs (static) |
+| Sub-regional fuel poverty | DESNZ editions 2019–2026 (data years 2017–2024) [54,56] (OGL v3.0) | 296 LADs × 8 data years; 2,368 rows; LIHC metric 2017–18, LILEE 2019–24, tagged and never spliced |
+| Possession claims by LA | MoJ Mortgage and Landlord Possession statistics, Q1 2026 CSV bundle [57] (OGL v3.0) | 2,657 of 2,664 LA-years 2017–2025 (Isles of Scilly mostly absent; Melton 2020 and City of London 2023 missing on the mortgage side) |
+| Deprivation | MHCLG English IMD 2019, File 10 LA summaries [58] (OGL v3.0) | 296 LADs (average score) |
+| Households denominator | ONS Census 2021 table TS041 via Nomis [59] (OGL v3.0) | 296 England LADs |
+| ECO scheme costs | DESNZ HEE detailed reports, Table 5.1 (supplier-reported delivery and administrative costs) [55] (OGL v3.0) | GB totals by installation year 2013–2025 |
+| Green Homes Grant vouchers | DESNZ final voucher release, Oct 2022, Table 2.3 [60] (OGL v3.0) | 49,355 measures across England LADs (static) |
 | Merged analysis panel | `data/processed/analysis_panel.csv` | 2,664 rows = 296 LADs × 9 years (2017–2025) |
 
-The treatment variable is edition-differenced ECO delivery. DESNZ publishes ECO delivery by local authority only as cumulative counts of measures installed since January 2013, one snapshot per annual detailed-report edition ("Total ECO measures installed", table T3.4/T1.4 depending on edition). We recover annual delivery flows as first differences of successive editions' cumulative counts, giving year-end-to-year-end flows for 2019–2025. The method has a known cost: publication revisions land in the year they are published rather than the year the measure was installed, and scheme-phase boundaries (ECO3 ends March 2022; ECO4 starts April 2022) misalign with calendar-year flows by one quarter; this misalignment attenuates, rather than manufactures, any ECO3/ECO4 contrast. Revisions are almost nonexistent: exactly one of 2,072 LA-year cells is negative (Oxford 2019, −2 measures; 0.05% of cells), which we floor at zero. Two external anchors validate the construction exactly: our 296-LA sum of cumulative measures to December 2025 equals the published England row of the March-2026 edition (3,641,293), and the England annual flows recovered by differencing are 179,127 (2019; 179,129 after flooring the single negative cell), 278,988 (2020), 345,522 (2021), 124,053 (2022), 216,819 (2023), 277,149 (2024), and 206,946 (2025) (Appendix Table A1). Intensities are expressed per 1,000 Census-2021 households; the denominator is held fixed across years so that intensity variation reflects measure counts rather than denominator drift (a disclosed limitation: differential household growth 2013–2025 slightly distorts intensity levels across LAs; within-LA identification limits but does not remove this).
+Treatment: edition-differenced ECO delivery. DESNZ publishes ECO delivery by local authority only as cumulative counts of measures installed since January 2013, one snapshot per annual detailed-report edition. We recover annual delivery flows as first differences of successive editions' cumulative counts, giving year-end-to-year-end flows for 2019–2025. The method has a known cost: publication revisions land in the year they are published rather than the year the measure was installed, and scheme-phase boundaries (ECO3 ends March 2022; ECO4 starts April 2022) misalign with calendar-year flows by one quarter, which attenuates rather than manufactures any phase contrast. Revisions are almost nonexistent: exactly one of 2,072 authority-year cells is negative (Oxford 2019, −2 measures; 0.05% of cells), which we floor at zero. Two external anchors validate the construction exactly: our 296-authority sum of cumulative measures to December 2025 equals the published England row of the March-2026 edition (3,641,293), and the England annual flows recovered by differencing are 179,127 (2019; 179,129 after flooring the single negative cell), 278,988 (2020), 345,522 (2021), 124,053 (2022), 216,819 (2023), 277,149 (2024), and 206,946 (2025) (Appendix Table A1). Only the flows are recovered by differencing; the cumulative total is read directly from the published edition. Intensities are expressed per 1,000 Census-2021 households, held fixed across years so that intensity variation reflects measure counts rather than denominator drift.
 
-The first outcome is the official fuel-poverty rate. The sub-regional fuel-poverty statistics provide LA-level counts of households and fuel-poor households per data year. Data years 2017–2018 use the LIHC metric and 2019–2024 use LILEE; the two are tagged and never spliced, and all regressions use LILEE years only (2019–2024, a balanced 296 × 6 panel). Rates are recomputed from summed counts after boundary harmonisation. Our aggregated England rate for 2024 reproduces the published national figure exactly (2,472,012 / 24,845,794 = 9.95%). These LA figures are model-based small-area estimates [41]; we defer the interpretive consequences to Sections 5 and 8.
+Outcome 1: the official fuel-poverty rate. The sub-regional statistics provide authority-level counts of households and fuel-poor households per data year. Data years 2017–2018 use the LIHC metric and 2019–2024 use LILEE; the two are tagged and never spliced, and all regressions use LILEE years only (2019–2024, a balanced 296 × 6 panel). Rates are recomputed from summed counts after boundary harmonisation. Our aggregated England rate for 2024 reproduces the published national figure exactly (2,472,012 / 24,845,794 = 9.95%).
 
-The second outcome is possession claims. From the MoJ quarterly LA-level file (528,532 raw rows, 2003–2026Q1) we sum court claims by claimant type to LA × calendar year: mortgage claims, and landlord claims (private + social + accelerated). Claims, the entry point of the possession process, are the widest-coverage severe-distress measure. Coverage is 2,657 of 2,664 LA-years (the Isles of Scilly are mostly absent; Melton 2020 and City of London 2023 are missing on the mortgage side).
+Outcome 2: possession claims. From the MoJ quarterly authority-level file (528,532 raw rows, 2003–2026Q1) we sum court claims by claimant type to authority-year: mortgage claims, and landlord claims. We decompose landlord claims into arrears-driven (private plus social) and accelerated (Section 21, predominantly no-fault) proceedings, because pooling them mixes a financial-distress margin with one that is not arrears-driven. Coverage is 2,657 of 2,664 authority-years.
 
-Boundary harmonisation is required because English local government was reorganised repeatedly across our window (2019: Bournemouth-Christchurch-Poole, Dorset, East/West Suffolk, Somerset West and Taunton; 2020: Buckinghamshire; 2021: North and West Northamptonshire; 2023: Cumberland, Westmorland and Furness, North Yorkshire, Somerset). Every source is mapped to April-2023 lower-tier boundaries (n = 296) with an explicit predecessor→successor code map (Appendix Table A4): counts are summed and rates recomputed; IMD average scores for merged authorities are unweighted means of predecessors. Two further code families are handled: the 2023 GSS relabels of Barnsley and Sheffield (the panel carries the pre-relabel codes E08000016/E08000019, following the Census TS041 extract; newer sources' E08000038/E08000039 are mapped onto them, a cosmetic 1:1 relabel), and six pre-2013/14 relabels used only by the two LIHC-year fuel-poverty editions (Northumberland, Gateshead, East Hertfordshire, St Albans, Stevenage, Welwyn Hatfield), added after the audit so that the fuel-poverty join is complete at 296 LADs in all eight data years. The audit hand-checked the harmonisation cell-by-cell for Birmingham, Rutland, and the seven-district North Yorkshire aggregation against the raw workbooks, and verified that predecessor and successor codes never co-occur within any annual snapshot (no double counting).
+Boundary harmonisation. English local government was reorganised repeatedly across our window. Every source is mapped to April-2023 lower-tier boundaries (n = 296) with an explicit predecessor-to-successor code map (Appendix Table A4): counts are summed and rates recomputed; IMD average scores for merged authorities are unweighted means of predecessors. The audit hand-checked the harmonisation cell-by-cell for Birmingham, Rutland, and the seven-district North Yorkshire aggregation against the raw workbooks, and verified that predecessor and successor codes never co-occur within any annual snapshot.
 
-This work contains public sector information licensed under the Open Government Licence v3.0 (DESNZ Household Energy Efficiency statistics; DESNZ sub-regional fuel poverty statistics; MoJ Mortgage and Landlord Possession statistics; MHCLG English Indices of Deprivation 2019; DESNZ Green Homes Grant voucher statistics). Census TS041: Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
+Attribution. This work contains public sector information licensed under the Open Government Licence v3.0 (DESNZ Household Energy Efficiency statistics; DESNZ sub-regional fuel poverty statistics; MoJ Mortgage and Landlord Possession statistics; MHCLG English Indices of Deprivation 2019; DESNZ Green Homes Grant voucher statistics). Census TS041: Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
 
 ## 5. Methods
 
-The design is ecological: all quantities are local-authority aggregates, and area-level associations need not hold at household level [49]. Throughout, we distinguish two estimands. Effects on the official fuel-poverty metric capture movement in the LILEE indicator, the statutory policy target, which responds to retrofits by definition through the Band C threshold [3], and which is measured by a small-area model whose LA-level estimates are constrained to regional totals that themselves embed efficiency improvement [41]. Effects on hardship are estimated only from the possessions outcomes, which have no definitional coupling to efficiency. No fuel-poverty coefficient in this paper is interpreted as hardship relief.
+### 5.1 What the indicator can register
 
-The first design is two-way fixed effects (TWFE). For LA *i* in LILEE data year *t* (2019–2024):
+The design is ecological: all quantities are local-authority aggregates, and area-level associations need not hold at household level [61]. Two features of the data-generating process govern what any estimate here can mean, and we state them before any specification.
+
+First, the definitional coupling. A household leaves the LILEE count when its dwelling crosses Band C, whatever happens to its budget [4]. This operates at the level of the household definition and therefore aggregates into the national and regional totals. Every fuel-poverty coefficient in this paper is an effect on the official metric, not on hardship, and we do not interpret one as the other.
+
+Second, the transmission channel. As Section 3 set out, the published authority-level rate is a prediction from static attributes constrained to regional totals [54]. Local delivery cannot reach its own authority's published rate directly. It can do so only through (a) the regional total, which does embed measured efficiency improvement and which the model allocates across authorities by their static attribute profiles, and (b) annual re-estimation, which shifts the coefficients on attributes that high-delivery authorities possess in abundance. Both channels are shared across authorities with similar profiles regardless of whether they received measures. A within-authority estimate of delivery on the published rate therefore does not identify measures arriving in this authority's dwellings; it identifies the covariance between an authority's delivery and its region-and-attribute profile, which the official model uses to allocate a partly definitional national decline. This is testable. Region-by-year fixed effects absorb channel (a) entirely. Baseline-attribute-by-year interactions absorb channel (b) to the extent that deprivation and baseline fuel poverty proxy the model's attribute profile. Section 6.2 runs both. We report this as a decomposition of the measurement channel rather than as a robustness check, because the answer determines what the coefficients are.
+
+### 5.2 Designs and the control battery
+
+The baseline is two-way fixed effects. For authority $i$ in LILEE data year $t$ (2019–2024):
 
 $$fp_{it} = \beta \cdot \mathrm{ECOstock}_{i,t-1} + \alpha_{i} + \gamma_{t} + \varepsilon_{it} \qquad (1)$$
 
-where fp is the official fuel-poverty rate (%), ECOstock is cumulative ECO measures per 1,000 households at the December preceding data year *t* (scaled per 100 measures/1,000 households), α_i and γ_t are LA and year fixed effects, and standard errors are cluster-robust by LA (296 clusters). Year effects absorb national shocks, including the large national fuel-poverty movements of 2023–24 driven by energy prices and stock-wide efficiency trends, so identification is cross-LA within year. Variants replace the stock with the lagged one-year flow, and add a lead (next year's flow) as a placebo; because delivery is highly persistent across waves (r = 0.778), the flow-based lead test has limited power against slow-moving targeting-on-trends, so we do not rely on it.
+where $fp_{it}$ is the official fuel-poverty rate in percentage points, $\mathrm{ECOstock}_{i,t-1}$ is cumulative ECO measures per 1,000 households at the December preceding data year $t$ (scaled per 100 measures per 1,000 households), $\alpha_i$ and $\gamma_t$ are authority and year fixed effects, and standard errors are cluster-robust by authority (296 clusters). Year effects are national and absorb no regional differential.
 
-The second design is a long difference. Across the ECO4 era we regress the change in the official rate 2021→2024 on ECO delivery intensity summed over 2022–2024 (per 10 measures/1,000 households), first raw, then adding the 2021 baseline rate and IMD score (N = 296, robust SEs). The comparison of the two coefficients is itself a result: it quantifies how much of the cross-sectional association is targeting and mean reversion.
+The control battery adds, cumulatively and separately, the terms Section 5.1 identifies:
 
-The third design is a heterogeneity-robust group-time design. TWFE with a continuous, cumulative, staggered-intensity treatment is a weighted average of many 2×2 comparisons with possibly negative weights, and mixes short- and long-run responses [12,13,34]. As a robust check we binarise treatment as the onset of a high-delivery episode: an LA is treated from the first LILEE-era year (2019–2024) in which its annual ECO flow reaches the pooled 75th percentile (10.26 measures per 1,000 households). Group-time ATTs are estimated Callaway–Sant'Anna-style [11] against never-treated controls: for onset cohort *g* at year *t* ≥ *g*, ATT(g,t) compares outcome changes from the base year *g*−1 between cohort *g* and never-treated LAs; pre-onset placebos use short differences. Cohorts are 2020 (43 LAs), 2021 (27), 2023 (7), and 2024 (10); 158 LAs are never-treated; 51 LAs already high-delivery in 2019 are excluded as always-treated (no pre-period). Group-size-weighted aggregation gives an overall post-onset ATT and an event-time profile e = t − g from −4 to +4. Inference uses an LA-clustered bootstrap (B = 999, seed 11), including a joint Wald test that all pre-onset placebo ATTs are zero.
+$$fp_{it} = \beta \cdot \mathrm{ECOstock}_{i,t-1} + \alpha_{i} + \gamma_{t} + \delta_{r(i)t} + \theta_{t} \mathrm{IMD}_{i} + \lambda_{t} fp_{i,2019} + \varepsilon_{it} \qquad (2)$$
 
-For transparency we also present an event-style quartile contrast: we plot the official rate, normalised to 2021, for the top versus bottom quartile of ECO4-era delivery intensity (Figure 3), and estimate the corresponding event-study regression on the quartile subsample (N = 888; LA and year fixed effects; interactions of top-quartile status with years 2019, 2020, 2022, 2023, 2024; 2021 base; cluster-robust SEs), with a joint F-test of the two pre-2022 leads. Following Roth [35], we treat passed pre-trend tests as necessary, not sufficient: high-delivery LAs are more deprived, and the national 2023–24 fall in the official rate may itself be steeper in inefficient-stock areas, so the contrast is descriptive support for the panel estimates rather than standalone causal proof.
+where $\delta_{r(i)t}$ are region-by-year fixed effects (9 regions by 6 years) and $\theta_{t}$, $\lambda_{t}$ are year-specific coefficients on the 2019 IMD score and the 2019 baseline fuel-poverty rate. Because authority fixed effects (296) plus region-by-year effects (54) exceed the number of clusters, the conventional cluster covariance is singular; we estimate (2) with a purpose-written high-dimensional fixed-effects routine (alternating projections with a manual cluster-robust covariance). The routine reproduces the statsmodels baseline exactly ($b = -1.7587$, $\mathrm{se} = 0.3146$), which we report as a validation.
 
-Finally, we assessed and rejected an instrument, which we report as a design lesson. The ECO3→ECO4 rule change (benefits-list changes, EPC D–G restriction, whole-house requirement) shifted delivery (median annual intensity fell from 6.41 to 4.93 measures per 1,000 households), and we assessed the wave-to-wave shift as an instrument for retrofit intensity. It fails on both relevance and exclusion. Relevance is weak: regressing each LA's delivery shift on baseline (2019) fuel poverty and IMD gives a joint model F of 5.9, a shifter-relevance diagnostic (not a literal IV first-stage F, which would regress treatment on an excluded instrument). Exclusion fails decisively: the shift loads on deprivation (b = −0.287, p < 0.001, conditional on baseline fuel poverty; baseline fuel poverty b = +0.186, p = 0.134), and deprivation directly predicts fuel-poverty dynamics through mean reversion and differential energy-price exposure. A deprivation-linked shifter cannot be excluded from the outcome equation, so no IV estimates are reported as causal (full diagnostics in Appendix Table A2). The lesson for the retrofit-evaluation literature is that eligibility-rule changes in targeted programmes re-target by construction, and re-targeting is exactly what exclusion restrictions cannot absorb. Identification in this paper therefore rests on the within-LA designs, with the selection analysis stated first.
+The long difference regresses the change in the official rate from 2021 to 2024 on ECO delivery intensity summed over 2022–2024 (per 10 measures per 1,000 households), first raw, then adding the 2021 baseline rate and IMD score (N = 296, robust SEs). The comparison of the two coefficients is itself the result.
+
+The group-time design binarises treatment as the onset of a high-delivery episode: an authority is treated from the first LILEE-era year in which its annual ECO flow reaches the pooled 75th percentile (10.26 measures per 1,000 households). Group-time average treatment effects on the treated are estimated against never-treated controls [47]: for onset cohort $g$ at year $t \geq g$, $\mathrm{ATT}(g,t)$ compares outcome changes from base year $g-1$ between cohort $g$ and never-treated authorities; pre-onset placebos use short differences. Inference uses an authority-clustered bootstrap (B = 999, seed 11). Because the binarisation threshold is a tuning choice rather than a feature of the policy, we estimate at the 70th, 75th, and 80th percentiles and report the range. Because the design excludes authorities already high-delivery in 2019, we report balance across never-treated, treated cohorts, and excluded always-treated groups, and we compute each class's share of the TWFE regressor variance, so that the two estimators' populations can be compared rather than assumed equal.
+
+### 5.3 Calibrating the definitional channel
+
+To quantify how much of any estimated metric effect pure reclassification could produce, we calibrate an accounting bound from published inputs. Per 100 measures per 1,000 households, mechanical LILEE exits in percentage points are
+
+$$\Delta_{\mathrm{mech}} = \frac{h \cdot s \cdot f}{10}, \qquad h = \frac{100}{m} \qquad (3)$$
+
+where $m$ is measures per treated household, $h$ the treated homes per 1,000 households, $s$ the share of treated dwellings crossing to Band C or better, and $f$ the share of treated households LILEE-counted before treatment. We compute $m = 1.722$ directly from published England totals (3,641,293 measures over 2,114,533 households receiving ECO), giving $h = 58.1$ treated homes per 1,000 households, or 5.81% of stock. The ECO band-crossing matrix is not published in any edition, a gap we state rather than paper over: DESNZ publishes pre- and post-install EPC matrices for the Exchequer-funded schemes only. We therefore use the pooled grant-scheme analogue over 109,382 sub-Band-C dwellings ($s = 0.742$) as a clearly labelled analogue, never as an ECO figure, and report a sensitivity grid over $s \in \{0.3, 0.4, 0.5, 0.742\}$ and $f \in \{0.5, 0.7, 0.9\}$, since $f$ is not published at all.
+
+### 5.4 Power
+
+No null is reported without the effect size the design could have detected. For each outcome we compute the minimum detectable effect at 80% power as $\mathrm{MDE} = 2.8 \times \mathrm{se}$ and translate it through the dilution arithmetic of Section 5.3: since 100 measures per 1,000 households treats 5.81% of stock, an area-level MDE of $M$ requires treated households' rates to fall by $M / 0.0581$. We report that implied fall against the outcome's baseline mean. The same calculation is applied to the pre-trend tests, so that a passed test is reported with its power rather than as evidence.
+
+### 5.5 A rejected instrument, reported as a design lesson
+
+The ECO3-to-ECO4 rule change shifted delivery (median annual intensity fell from 6.41 to 4.93 measures per 1,000 households), and we assessed the wave-to-wave shift as an instrument. It fails on both counts. Relevance is weak: regressing each authority's delivery shift on baseline (2019) fuel poverty and IMD gives a joint model F of 5.9, which is a shifter-relevance diagnostic and not a literal IV first-stage F. Exclusion fails decisively: the shift loads on deprivation (b = −0.287, p < 0.001, conditional on baseline fuel poverty; baseline fuel poverty b = +0.186, p = 0.134), and deprivation directly predicts fuel-poverty dynamics through mean reversion and differential energy-price exposure. No IV estimates are reported as causal (Appendix Table A2). The lesson generalises: eligibility-rule changes in targeted programmes re-target by construction, and re-targeting is exactly what an exclusion restriction cannot absorb.
 
 ## 6. Results
 
-### 6.1 Selection first: ECO delivery tracks deprivation
+### 6.1 Targeting is real, and it is the paper's one robust positive finding
 
-Figure 1 shows the distribution of cumulative ECO delivery intensity (January 2013 – December 2025) across the 296 local authorities, coloured by IMD quintile. The median authority received 103 measures per 1,000 households; the maximum is Bradford at 602 and the minimum is the Isles of Scilly at 0. The most-deprived quintile dominates the upper tail.
+Figure 1 shows the distribution of cumulative ECO delivery intensity across the 296 authorities, coloured by IMD quintile. The median authority received 103 measures per 1,000 households; the maximum is Bradford at 602 and the minimum the Isles of Scilly at 0.
 
 ![](figures/Figure_1.png)
 
-Figure 1. Cumulative ECO delivery intensity across England local authorities. Ranked distribution of cumulative ECO measures per 1,000 households (January 2013 – December 2025) for 296 local authority districts (April-2023 boundaries), coloured by English IMD 2019 quintile. Median 103; maximum Bradford, 602; minimum Isles of Scilly, 0. The most-deprived quintile dominates the upper tail: ECO targeting by design. (`figures/Figure_1.png`)
+Figure 1. Cumulative ECO delivery intensity across England local authorities. Ranked distribution of cumulative ECO measures per 1,000 households (January 2013 to December 2025) for 296 local authority districts (April-2023 boundaries), coloured by English IMD 2019 quintile. Median 103; maximum Bradford, 602; minimum Isles of Scilly, 0. The most-deprived quintile dominates the upper tail, which is ECO targeting by design.
 
-Table 2 quantifies the targeting on the cross-section of cumulative delivery to December 2021 (pre-ECO4). Intensity correlates r = 0.70 with the IMD 2019 average score and r = 0.51 with the baseline (2019, LILEE) fuel-poverty rate; mean intensity rises monotonically across deprivation quintiles from 57.0 to 198.9 measures per 1,000 households, a 3.5× gradient. As descriptive equity evidence, this indicates that the subsidy reached deprived areas at several times the rate of affluent ones. For evaluation, the implication is that outcomes cannot be compared across delivery intensity without accounting for selection.
+Table 2 quantifies the targeting on the cross-section of cumulative delivery to December 2021. Intensity correlates r = 0.697 with the IMD 2019 average score and r = 0.508 with the baseline (2019, LILEE) rate; mean intensity rises monotonically across deprivation quintiles from 57.0 to 198.9 measures per 1,000 households, a 3.5-fold gradient. This is a genuine achievement of the obligation mechanism and it is the finding in this paper that survives every subsequent test, because it is descriptive and requires no counterfactual. Two caveats bound it. It licenses claims about areas, not households [61]; the household-level evidence for progressivity is the eligibility rule itself, which runs through means-tested benefits [8,50]. And it is one side of a distributional ledger whose other side, the levy that funds the programme, we take up in Section 6.6.
 
-Table 2. ECO delivery is targeted at deprived areas (cross-section of 296 LADs, cumulative ECO measures per 1,000 households to December 2021).
+Table 2. ECO delivery is targeted at deprived areas. Cross-section of 296 authorities, cumulative ECO measures per 1,000 households to December 2021.
 
 | Quantity | Value |
 |---|---|
@@ -142,223 +169,337 @@ Table 2. ECO delivery is targeted at deprived areas (cross-section of 296 LADs, 
 | Q5 (most deprived) | 198.9 |
 | Q5/Q1 ratio | 3.5 |
 
-The long difference quantifies this selection problem. Regressing the 2021→2024 change in the official rate on ECO4-era delivery intensity gives −0.523 pp per 10 measures/1,000 households raw (robust se 0.082, p < 0.001, R² = 0.378, N = 296); adding just the 2021 baseline rate and the IMD score collapses the coefficient by nearly an order of magnitude to −0.060 (se 0.033, p = 0.067, R² = 0.867) (Table 3; Figure 2). Most of the raw cross-LA association is programme targeting plus mean reversion. The residual association stays negative but is only marginally significant; this is the conservative estimate we use when describing cross-sectional evidence.
+### 6.2 Naive evaluation recovers targeting, not effect
 
-Table 3. Long difference over the ECO4 era: Δ official fuel-poverty rate 2021→2024 on delivery intensity (N = 296; robust SEs in parentheses).
+This is the paper's central empirical demonstration, and we make it twice: once in the cross-section, where it is familiar, and once in the panel, where it is not.
 
-| | (1) Raw | (2) + baseline controls |
-|---|---|---|
-| ECO4-era intensity (per 10 measures/1,000 hh) | −0.523*** (0.082) | −0.060† (0.033) |
-| Baseline fuel-poverty rate 2021 | | yes |
-| IMD 2019 average score | | yes |
-| R² | 0.378 | 0.867 |
-
-Notes: Outcome in percentage points (LILEE). *** p < 0.001, † p < 0.10. Column (2) is the paper's preferred cross-sectional estimate.
+In the cross-section, regressing the 2021-to-2024 change in the official rate on ECO4-era delivery intensity gives −0.523 pp per 10 measures per 1,000 households (robust se 0.082, p < 0.001, R² = 0.378, N = 296). Adding only the 2021 baseline rate and the IMD score collapses the coefficient by nearly an order of magnitude to −0.060 (se 0.033, p = 0.067, R² = 0.867). Figure 2 shows the same collapse graphically.
 
 ![](figures/Figure_2.png)
 
-Figure 2. Retrofit intensity and subsequent change in the official fuel-poverty metric. Binned scatter (20 equal-count bins) of ECO measures per 1,000 households delivered 2022–2024 against the change in LILEE fuel-poverty rate 2021→2024, across 296 local authorities. Panel (a), raw: slope −0.052 pp per measure/1,000 households (robust se 0.008). Panel (b), residualised on the 2021 fuel-poverty rate and IMD 2019 score: slope −0.006 (robust se 0.003). The gradient collapses by roughly a factor of nine under two baseline controls: cross-sectional comparisons of targeted programmes mostly recover targeting. (`figures/Figure_2.png`)
+Figure 2. Retrofit intensity and subsequent change in the official fuel-poverty metric. Binned scatter (20 equal-count bins) of ECO measures per 1,000 households delivered 2022–2024 against the change in LILEE fuel-poverty rate 2021 to 2024, across 296 local authorities. Panel (a), raw: slope −0.052 pp per measure per 1,000 households (robust se 0.008), equivalently −0.523 per 10 measures as in Table 3. Panel (b), residualised on the 2021 fuel-poverty rate and IMD 2019 score: slope −0.006 (robust se 0.003). Fitted lines are estimated on unbinned authority-level data.
 
-### 6.2 Within-authority estimates: the official metric moves
+Table 3. Long difference over the ECO4 era: change in official fuel-poverty rate 2021 to 2024 on delivery intensity (N = 296; robust SEs in parentheses).
 
-Table 4 reports the TWFE estimates on the balanced LILEE panel (296 LADs × 2019–2024). The headline specification (column 1) associates a 100-measures-per-1,000-households increase in the lagged cumulative retrofit stock with a 1.76 pp lower official fuel-poverty rate (se 0.315, p < 0.001). We state the interpretation alongside the estimate: because LILEE is defined on sub-Band-C efficiency, part of this coefficient is the metric responding to efficiency upgrades by construction. It is evidence that ECO moves the policy metric; it is not, by itself, evidence of reduced hardship.
-
-Single-year flows are too noisy to detect (column 2: +0.012, p = 0.135): the association operates through the accumulated stock, as expected if measure-by-measure upgrades shift dwellings across the Band C threshold cumulatively. The lead placebo (column 3) is small and insignificant (−0.008, p = 0.355), with the caveat already noted that a flow-based lead test has limited power against persistent targeting.
-
-Table 4. Two-way fixed effects: official fuel-poverty rate (LILEE, pp) on lagged ECO delivery, 2019–2024. LA and year fixed effects; SEs clustered by LA (296 clusters).
-
-| | (1) Stock | (2) Flow | (3) Lead placebo |
-|---|---|---|---|
-| Cumulative ECO, Dec of t−1 (per 100 measures/1,000 hh) | −1.759*** (0.315) | | |
-| Annual flow, t−1 (per measure/1,000 hh) | | +0.012 (0.008) | +0.014 (0.009) |
-| Annual flow, t+1 (per measure/1,000 hh) | | | −0.008 (0.009) |
-| N | 1,776 | 1,480 | 1,184 |
-| R² | 0.858 | 0.877 | 0.909 |
-
-Notes: *** p < 0.001. Column (3) includes both the lead (placebo) and lagged flow. All coefficients are effects on the official metric (see Section 5).
-
-The heterogeneity-robust design corroborates. Binarising treatment as the onset of a high-delivery episode and estimating group-time ATTs against never-treated controls (Section 5) yields an overall post-onset ATT of −0.757 pp (bootstrap se 0.267, p = 0.005). The event-time profile (Table 5) shows the effect on the metric growing as measures accumulate: −0.22 pp at onset, −1.26 pp at e = +3, −1.93 pp at e = +4. Pre-onset placebos are small (the largest is −0.37 pp at e = −1) and jointly insignificant (Wald = 2.95, df = 4, p = 0.566). Sign, significance, and dynamics all match the TWFE stock estimate; the agreement between a continuous-stock TWFE and a binarised-onset group-time design is the paper's main internal-validity result for the metric outcome.
-
-Table 5. Group-time ATT estimates (Callaway–Sant'Anna-style, never-treated controls): official fuel-poverty rate, pp. LA-clustered bootstrap SEs (B = 999).
-
-| Event time e | ATT (pp) | Bootstrap se |
+| | (1) Raw | (2) Plus baseline controls |
 |---|---|---|
-| −4 | −0.04 | 0.21 |
-| −3 | +0.04 | 0.24 |
-| −2 | −0.09 | 0.42 |
-| −1 | −0.37 | 0.25 |
-| 0 | −0.22 | 0.16 |
-| +1 | −0.48 | 0.26 |
-| +2 | −0.51 | 0.38 |
-| +3 | −1.26 | 0.36 |
-| +4 | −1.93 | 0.48 |
-| Overall post-onset ATT | −0.757 | 0.267 (p = 0.005) |
-| Joint pre-onset Wald (df 4) | 2.95 | p = 0.566 |
+| ECO4-era intensity (per 10 measures/1,000 hh) | −0.523 (0.082) | −0.060 (0.033) |
+| Baseline fuel-poverty rate 2021 | | yes |
+| IMD 2019 average score | | yes |
+| p | < 0.001 | 0.067 |
+| R² | 0.378 | 0.867 |
 
-Notes: Treatment onset = first LILEE-era year with annual flow ≥ pooled 75th percentile (10.26 measures/1,000 hh). Cohorts: 2020 (43 LAs), 2021 (27), 2023 (7), 2024 (10); never-treated 158; 51 always-treated (2019) excluded.
+The panel result is the new one, and it is decisive. Table 4 and Figure 4 report specification (1) and the battery of (2). The conventional within-authority estimate is −1.759 pp per 100 measures per 1,000 households (se 0.315, p < 0.001, N = 1,776). Adding region-by-year fixed effects halves it to −0.920 (se 0.223, p < 0.001), retaining 52.3% of the baseline: absorbing the regional-total channel alone removes half the estimate. Adding baseline-attribute-by-year interactions removes the rest. IMD-by-year alone is sufficient to kill it (+0.106, se 0.325, p = 0.744). Baseline-fuel-poverty-by-year alone flips it positive and significant (+0.585, se 0.269, p = 0.031). The full battery returns +0.175 (se 0.174, p = 0.314), retaining −10.0% of the baseline: the estimate is gone and its sign is reversed.
 
-Figure 3 shows the corresponding raw contrast: official fuel poverty, normalised to 2021, for the top versus bottom quartile of ECO4-era delivery. Pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence (the bottom-quartile path swings 0.43 pp over 2019–21, about a tenth of the later top-quartile divergence); after ECO4 begins, the top quartile falls 4.76 pp by 2024 against 1.07 pp for the bottom quartile. The formal event study on the quartile subsample (Appendix Table A3) confirms: leads are individually and jointly insignificant (top × 2019 = −0.351, p = 0.304; top × 2020 = +0.063, p = 0.799; joint pre-trend F = 1.11, p = 0.332), while lags are large and precise (top × 2023 = −1.949, p < 0.001; top × 2024 = −3.692, p < 0.001). We repeat the standing caveat: high-delivery areas are more deprived, and the national 2023–24 fall in the official rate may be steeper in inefficient-stock areas for reasons unrelated to ECO, so this contrast is descriptive support for the panel estimates, not standalone causal proof.
+Table 4. The estimated metric effect under the control battery. Outcome: official (LILEE) fuel-poverty rate, pp. England LADs, LILEE data years 2019–2024. N = 1,776; 296 clusters; cluster-robust SEs by authority.
+
+| Specification | b (pp per +100 measures/1,000 hh) | se | p |
+|---|---|---|---|
+| LA + year FE (the conventional estimate) | −1.759 | 0.315 | < 0.001 |
+| Plus region × year FE | −0.920 | 0.223 | < 0.001 |
+| Plus IMD 2019 × year | +0.106 | 0.325 | 0.744 |
+| Plus baseline (2019) fuel poverty × year | +0.585 | 0.269 | 0.031 |
+| Full battery (all of the above) | +0.175 | 0.174 | 0.314 |
+
+Notes: Each row after the first adds the stated terms to the LA and year FE baseline; the final row includes region × year, IMD × year, and baseline fuel poverty × year jointly. Estimated by high-dimensional fixed effects (alternating projections, manual cluster-robust covariance), which reproduces the statsmodels baseline exactly in row 1.
+
+![](figures/Figure_4.png)
+
+Figure 4. The estimated metric effect does not survive controls for regional and attribute-profile trends. Estimated effect of +100 cumulative ECO measures per 1,000 households on the official (LILEE) fuel-poverty rate, England LADs, LILEE data years 2019–2024, under five specifications: LA + year FE (the conventional estimate, −1.76 pp); plus region × year FE (−0.92 pp); plus IMD 2019 × year (+0.11 pp, not significant); plus baseline fuel poverty × year (+0.59 pp); and the full battery (+0.18 pp, not significant). Bars are 95% confidence intervals from authority-clustered standard errors; filled markers are significant at 5%.
+
+The pattern is not attenuation toward zero from noise. Conditioning on baseline fuel poverty reverses the sign and retains significance, which is the signature of convergence by baseline level: authorities that started with more fuel poverty improved more over 2021–2024, they are also the authorities that received the most delivery, and once each baseline stratum is allowed its own national trajectory the residual association between delivery and improvement is if anything positive. Local delivery is not doing the work. This is what Section 5.1 predicts should happen if the published authority rate is a regional total allocated by static attribute profiles.
+
+The group-time design agrees. Residualising the outcome on region-by-year before estimating the ATT cuts the post-onset estimate from −0.757 to −0.275 pp (bootstrap se 0.130, p = 0.034), a 64% attenuation, retaining nominal significance at roughly a third of the original magnitude.
+
+We draw the conclusion plainly. The within-authority estimate of the metric effect is not separable from regional and attribute-profile trends. A conventional evaluation of this programme, run competently on the official statistics, would have reported −1.76 pp and been wrong. That is the paper's central finding, and it is a finding about the evaluation of targeted programmes on reflexive indicators rather than about ECO.
+
+### 6.3 The corroborating design does not corroborate
+
+A group-time design of the kind now standard in this literature appears at first to corroborate the conventional estimate. It does not, and the reasons are instructive enough to report in full.
+
+The estimate is threshold-sensitive. Across defensible binarisation thresholds the post-onset ATT spans −0.62 to −1.26 pp, a factor of 2.02 (Table 5). No point estimate should be quoted from this design; the range is the result.
+
+Table 5. Threshold sensitivity of the group-time design. Overall post-onset ATT on the official fuel-poverty rate (pp), authority-clustered bootstrap (B = 999).
+
+| Threshold | τ (measures/1,000 hh) | ATT | boot se | p | Cohorts (2020/21/23/24) | Always-treated excluded | Never-treated |
+|---|---|---|---|---|---|---|---|
+| p70 | 9.02 | −0.624 | 0.258 | 0.016 | 46/26/7/11 | 65 | 141 |
+| p75 | 10.26 | −0.757 | 0.267 | 0.005 | 43/27/7/10 | 51 | 158 |
+| p80 | 12.44 | −1.257 | 0.270 | < 0.001 | 33/24/11/7 | 40 | 181 |
+
+The two estimators never described the same population. Table 6 reports the balance. Never-treated controls, which supply the counterfactual, have mean IMD 15.89 and mean 2021 rate 10.70%; treated cohorts have 22.21 and 13.72%; the excluded always-treated authorities, which are the programme's most-treated core, have 27.98 and 16.03%, with mean cumulative stock 223.5 per 1,000 households against 121.6 for the cohorts. The paper's own targeting result (r = 0.70) is what disqualifies these groups from unconditional comparability. The estimators also weight them differently: computing each class's share of within-authority regressor variance, TWFE places 72.4% of its weight on the 51 always-treated authorities that the group-time design excludes entirely, 23.2% on the treated cohorts, and 4.4% on the never-treated. The TWFE coefficient is dominated by precisely the authorities the group-time ATT drops. Agreement between them was never an apples-to-apples comparison.
+
+Table 6. The two estimators do not cover the same authorities. Balance and TWFE variance weights by group-time class.
+
+| Class | n | Mean IMD 2019 | Mean 2021 LILEE rate (%) | Mean cumulative stock Dec-2021 (/1,000 hh) | Share of TWFE regressor variance |
+|---|---|---|---|---|---|
+| Never-treated (controls) | 158 | 15.89 | 10.70 | 62.8 | 4.4% |
+| Treated cohorts (the ATT sample) | 87 | 22.21 | 13.72 | 121.6 | 23.2% |
+| Always-treated (excluded from ATT) | 51 | 27.98 | 16.03 | 223.5 | 72.4% |
+
+The pre-trend test is close to vacuous. Table 7 reports its composition. Cohort 2020 supplies 43 of 87 treated authorities and is the sole source of the event-time +4 estimate, and it contributes zero pre-onset placebos, because its only pre-year is 2019 and the short-difference placebo would require 2018, a LIHC year outside the estimation panel. The joint Wald statistic (2.95, df 4, p = 0.566) therefore never touches the cohort that drives the result. Its power is the point: per-event minimum detectable effects are 0.58 to 1.17 pp, larger than the overall ATT of −0.757 pp that the test is meant to protect. A test that cannot detect a pre-trend the size of the effect licenses nothing. The e = −1 placebo (−0.367 pp) is roughly half the overall ATT and shares its sign, consistent with anticipation or with differential trends. Any description of these pre-trends as clean is withdrawn.
+
+Table 7. Pre-trend composition and power. Event-time cells of the group-time design at the p75 threshold.
+
+| Event time | Cohorts contributing | Calendar years | Treated LAs | ATT (pp) | Pre-trend MDE at 80% power |
+|---|---|---|---|---|---|
+| −4 | 2024 | 2020 | 10 | −0.037 | 0.58 |
+| −3 | 2023, 2024 | 2020, 2021 | 17 | +0.044 | 0.68 |
+| −2 | 2023, 2024 | 2021, 2022 | 17 | −0.088 | 1.17 |
+| −1 | 2021, 2023, 2024 | 2020, 2022, 2023 | 44 | −0.367 | 0.69 |
+| 0 | 2020, 2021, 2023, 2024 | 2020, 2021, 2023, 2024 | 87 | −0.221 | |
+| +1 | 2020, 2021, 2023 | 2021, 2022, 2024 | 77 | −0.475 | |
+| +2 | 2020, 2021 | 2022, 2023 | 70 | −0.512 | |
+| +3 | 2020, 2021 | 2023, 2024 | 70 | −1.255 | |
+| +4 | 2020 | 2024 | 43 | −1.933 | |
+
+Notes: Joint pre-onset Wald = 2.95 (df 4), p = 0.566. Cohort 2020 contributes no pre-onset placebo.
+
+Finally, the two designs agree only where the data can discipline them. Multiplying the extra cumulative stock accumulated by treated cohorts relative to never-treated by the TWFE coefficient gives the dose the TWFE estimate implies at each event time. Against the group-time profile: −0.19 versus −0.22 at e = 0 (ratio 1.16), −0.38 versus −0.48 at e = +1 (1.25), −0.48 versus −0.51 at e = +2 (1.06), then −0.63 versus −1.25 at e = +3 (2.00) and −0.89 versus −1.93 at e = +4 (2.17). The designs agree within 0.10 pp at e = 0 to +2 and diverge two-fold at e = +3 and +4, which are exactly the cells identified from calendar years 2023–24 by the cohort that is never pre-tested, and exactly where differential-shock confounding would appear. Any claim that sign, significance, and dynamics all match is withdrawn.
+
+For completeness, the raw quartile contrast that motivates the conventional reading is in Appendix Table A3 and Figure 3: pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence, and the formal leads are individually and jointly insignificant (joint F = 1.11, p = 0.332). Given Table 7's power arithmetic and Section 6.2's battery, we read this contrast as calendar-time coincidence between delivery intensification and the 2023–24 national movement, not as support for a delivery effect.
 
 ![](figures/Figure_3.png)
 
-Figure 3. Official fuel poverty around the ECO4 rollout. Mean LILEE fuel-poverty rate relative to 2021 for the top versus bottom quartile of ECO4-era delivery intensity, data years 2019–2024, with the ECO4 start (April 2022) marked. Pre-2022 paths are approximately flat and parallel relative to the post-2022 divergence; joint pre-trend F = 1.11 (p = 0.332). By 2024 the top quartile is 4.76 pp below its 2021 level against 1.07 pp for the bottom quartile. Descriptive support for the panel estimates (see Section 6.2 caveats). (`figures/Figure_3.png`)
+Figure 3. Official fuel poverty around the ECO4 rollout. Mean LILEE fuel-poverty rate relative to 2021 for the top versus bottom quartile of ECO4-era delivery intensity, data years 2019–2024, with the ECO4 start (April 2022) marked. By 2024 the top quartile is 4.76 pp below its 2021 level against 1.07 pp for the bottom quartile. The contrast is descriptive; Sections 6.2 and 6.3 show it does not survive controls for regional and attribute-profile trends.
 
-### 6.3 The hardship test: possession claims do not move
+### 6.4 The metric effect is indistinguishable from definitional reclassification
 
-Table 6 reports the same TWFE design on the hardship outcomes over 2019–2025. Neither margin responds. Landlord possession claims per 1,000 households are flat in retrofit stock (−0.025, se 0.148, p = 0.864); mortgage claims are negative but far from significance (−0.042, se 0.029, p = 0.145). Since Section 6.2's metric outcome is partly mechanical, these nulls are the paper's only direct evidence on household financial distress, and they do not show a resilience benefit.
+Even taking the conventional estimate at face value, it cannot be read as evidence about deprivation, because pure reclassification would produce an effect of the same size. Applying equation (3) with the computed $m = 1.722$ measures per treated household and $h = 58.1$ treated homes per 1,000 households, Table 8 reports the mechanical exits implied by the sensitivity grid.
 
-Table 6. Two-way fixed effects: possession claims per 1,000 households on lagged cumulative ECO intensity, 2019–2025. LA and year fixed effects; SEs clustered by LA.
+Table 8. Pure-reclassification accounting band. Mechanical LILEE exits (pp) per 100 measures per 1,000 households, by band-crossing share s and pre-treatment LILEE share f.
 
-| | (1) Landlord claims | (2) Mortgage claims |
-|---|---|---|
-| Cumulative ECO, Dec of t−1 (per 100 measures/1,000 hh) | −0.025 (0.148) | −0.042 (0.029) |
-| p | 0.864 | 0.145 |
-| N | 2,066 | 2,064 |
-| R² | 0.843 | 0.863 |
+| s (band-crossing) | f = 0.5 | f = 0.7 | f = 0.9 |
+|---|---|---|---|
+| 0.742 (grant-scheme analogue) | 2.15 | 3.02 | 3.88 |
+| 0.5 | 1.45 | 2.03 | 2.61 |
+| 0.4 | 1.16 | 1.63 | 2.09 |
+| 0.3 | 0.87 | 1.22 | 1.57 |
 
-Notes: Landlord = private + social + accelerated claims. Sample: 2,072 LA-years less Isles of Scilly (6 landlord / 6 mortgage LA-years), Melton 2020 and City of London 2023 (mortgage side).
+The band runs from 0.87 to 3.88 pp. The conventional estimate of −1.759 pp lies inside it. Equivalently, that estimate implies 0.176 LILEE exits per measure delivered, which definitional removal alone would comfortably produce at any plausible combination of s and f. The data cannot reject the hypothesis that the entire measured effect was reclassification.
 
-Three readings are consistent with these nulls, and we are explicit that the design cannot separate them. First, retrofits may genuinely not reduce severe financial distress on this horizon, plausibly because efficiency gains are taken partly as warmth rather than cash [26,27]: a real welfare gain for cold households, but one that does not pass through household budgets to arrears and courts. Second, effects may exist but be too small or too concentrated (possession claims are rare events, and treated households are a minority of any LA's stock) for an area-level reduced form to detect; the mortgage-claims confidence interval does not exclude modest beneficial effects. Third, possession claims are the extreme tail of distress; earlier margins (energy arrears, payment plans, disconnection) are unobservable in open LA-level data. What the nulls do establish is an asymmetry that is the paper's core empirical fact: the official metric responds strongly and robustly to retrofit delivery, and the best available independent hardship measure does not respond at all.
+We state the limits of this calibration. The ECO band-crossing share is not published: DESNZ publishes pre- and post-install EPC matrices for the Exchequer-funded schemes only, and no ECO matrix exists in any edition we examined. Our s is a labelled analogue pooled over 109,382 sub-Band-C dwellings in those schemes, and its components range widely (Social Housing Decarbonisation Fund waves reach 0.95 to 1.00 and inflate the pooled figure; Local Authority Delivery and Home Upgrade Grant schemes run 0.38 to 0.60). The pre-treatment LILEE share f is not published at all and is entered as a grid. This is why we report a band rather than a decomposition: the point is not that reclassification explains exactly 1.76 pp, but that the published statistics cannot distinguish reclassification from anything else at this magnitude. Combined with Section 6.2 the two results compound: the estimate does not survive controls, and had it survived it would still have been inside the band that requires no welfare improvement at all.
+
+### 6.5 Hardship is unmeasured, not unchanged
+
+The obvious response is to ask what happened to hardship. This design cannot say, and we quantify the failure rather than report a null.
+
+Table 9 reports the possession outcomes with their minimum detectable effects and the dilution arithmetic of Section 5.4. The pooled landlord-claims coefficient is −0.026 (se 0.148, p = 0.864) against a mean of 2.92 claims per 1,000 households. Its MDE is 0.415 claims per 1,000, which is 14.2% of the mean. Because 100 measures per 1,000 households treats only 5.81% of stock, an area-level effect that size requires treated households' claims to fall by 7.14 per 1,000, which is 245% of baseline. The design could not have detected the complete elimination of possession risk among treated households. The same holds for every margin: 212% for arrears-driven claims, 541% for accelerated claims, 217% for mortgage claims. These nulls are not evidence of absence; they are close to guaranteed by dilution. Any reading of them as direct evidence that retrofit delivers no resilience payoff is withdrawn.
+
+Table 9. Possession outcomes, with minimum detectable effects and dilution arithmetic. TWFE 2019–2025, LA and year FE, cluster-robust SEs.
+
+| Outcome | b | se | p | Mean (/1,000 hh) | MDE at 80% power | MDE as % of mean | Implied required fall among treated (/1,000) | As % of baseline |
+|---|---|---|---|---|---|---|---|---|
+| Landlord claims (pooled) | −0.026 | 0.148 | 0.864 | 2.92 | 0.415 | 14.2% | 7.14 | 245% |
+| Arrears-driven only (private + social) | −0.223 | 0.093 | 0.017 | 2.12 | 0.261 | 12.3% | 4.49 | 212% |
+| Accelerated (s.21 no-fault) | +0.199 | 0.090 | 0.028 | 0.81 | 0.253 | 31.4% | 4.36 | 541% |
+| Mortgage claims | −0.042 | 0.029 | 0.145 | 0.64 | 0.081 | 12.6% | 1.39 | 217% |
+
+Decomposing the pooled landlord null, as the composition of the outcome demands, reveals two offsetting significant coefficients: arrears-driven claims at −0.223 (p = 0.017) and accelerated Section 21 claims at +0.199 (p = 0.028), which nearly cancel. Excluding the 2020–21 possession moratorium sharpens both (arrears −0.485, p < 0.001). This looks like a finding, and we decline to report it as one. Subjecting it to the same battery that removed the metric headline drives the arrears coefficient to +0.076 (p = 0.566); under region-by-year fixed effects alone it is already insignificant (+0.113, p = 0.347). Reporting a hardship result that fails the test we applied to our own headline would reproduce exactly the asymmetry of evidential standards this paper exists to criticise. The decomposition is reported in Appendix Table A5 as fragile, not as a result.
+
+Running the group-time design on possessions, so that the null gets the paper's best design rather than its weakest, returns larger negative point estimates (landlord pooled −0.223, boot se 0.147, p = 0.129; arrears −0.248, boot se 0.122, p = 0.041; mortgage −0.131, boot se 0.026, p < 0.001) on the same uninformative power footing (MDEs 0.41, 0.34, 0.073) and without the region and attribute conditioning that Section 6.2 shows is decisive. No hardship conclusion is drawn either way.
+
+Two further limits deserve statement rather than concealment. Possession claims are the extreme tail of financial distress, and the nearer margins where retrofit savings would first appear, energy arrears and self-disconnection, are not published at authority level [43]. And the hardship constitutive of fuel poverty is thermal, health-related, and capability-based [21,22,25]: a retrofit that lets a household keep warm without rationing is hardship relief that every financial-distress measure used here scores as a null. What we can say is bounded accordingly: this design bounds the severe financial-legal margin, with power that bounds almost nothing.
+
+### 6.6 The cost side
+
+ECO is a supplier obligation recovered through energy bills, so its distributional evaluation cannot stop at where the measures landed. From published supplier-reported costs over GB households, the mean levy is £57.23 per household-year across 2023–25, and the cumulative programme cost 2013–2025 is £11.32 billion (Appendix Table A6). ECO4-era costs run at £1.63 billion per year, reaching £1.90 billion in 2024 alone.
+
+The levy falls on all bill-payers, including the sub-Band-C low-income households who never receive a measure. This interacts with the indicator in a way that sharpens the paper's argument: because LILEE's income arm is net of modelled fuel costs, the levy pushes households toward the indicator on the income arm while retrofits push them out of it on the efficiency arm. The indicator nets two opposing arms of the same policy and reports the difference as progress.
+
+We state what we cannot compute. The net distributional effect is the delivery gradient minus the levy incidence, and signing it requires consumption-by-income-decile data (Living Costs and Food Survey, or the National Energy Efficiency Data-Framework) that this open-data design does not include. Bill-financed policy costs are widely held to be regressive because energy expenditure shares fall with income, but we have not computed that incidence here and do not assert it. Any claim that the distributional side of this programme is unambiguous is withdrawn: it is unambiguous only on the side we measured.
 
 ## 7. Discussion
 
-### 7.1 Metric versus hardship: a Goodhart problem built into the indicator
+### 7.1 What the indicator can and cannot register
 
-Our headline estimates indicate that Britain's principal retrofit subsidy moves the indicator by which Britain defines the problem. Under LILEE, that statement is closer to tautology than to evaluation: dwellings pushed to Band C carry their households out of the official count by definition [3], and the sub-regional outcome series is a modelled estimate constrained to regional fuel-poverty totals that themselves move with the national efficiency of the stock [41]. The measurement literature has long argued that indicator choice changes the apparent size and geography of fuel poverty [2,14,17,18]; our results extend that argument dynamically: indicator choice also changes what interventions appear to achieve. An efficiency-defined poverty metric scores an efficiency subsidy on its intermediate output, not on its welfare outcome: Goodhart's and Campbell's laws operate here not through gaming but through the arithmetic of the indicator's definition [7,8].
+The paper set out to evaluate a retrofit subsidy using the state's own poverty statistics and discovered that those statistics cannot perform the task. Three findings compound into that conclusion.
 
-We stress what this argument does and does not claim. It does not claim the LILEE improvements are illusory: raising cold homes to Band C is precisely what the statutory strategy intends, the 2030 target is written in those terms [4], and the CS-style event profile (effects deepening from −0.22 to −1.93 pp as measures accumulate, with clean pre-trends) is what a genuinely effective delivery programme should produce on such a metric. It claims that the metric's improvement is uninformative about hardship, and that the two have empirically decoupled in our panel: on the only independent hardship margin observable at this resolution, seven years of targeted delivery left no detectable response. A falling fuel-poverty headcount alongside unchanged payment distress is the pattern an efficiency-defined indicator permits, and the pattern that indicators anchored in experienced deprivation [19,21] are designed to detect.
+The estimate a conventional evaluation would report does not survive the controls that the outcome's own construction demands. Because the published authority rate is a prediction from static attributes constrained to regional totals [54], an authority's delivery has no direct channel into its own number; when we absorb the regional channel the estimate halves, and when we absorb the attribute channel it reverses. What a within-authority regression recovers here is the official model's spatial allocation of a national decline across authority types that happen to correlate with delivery. It is not local treatment moving a local outcome, and no amount of clustering or event-study machinery converts it into one.
 
-### 7.2 Successful targeting and its consequences for evaluation
+Had the estimate survived, it would still have been uninterpretable, because it sits inside the band that pure definitional reclassification would produce (Section 6.4). A household that crosses Band C leaves the count whatever happened to its budget. This is metric-embedded treatment in its pure form: the indicator's response to the instrument is not evidence about the indicator's subject matter.
 
-The distributional side of the evaluation is unambiguous: a 3.5× delivery gradient across deprivation quintiles and a 0.70 correlation with IMD mean that the obligation mechanism steered private delivery capital toward deprived areas, a nontrivial achievement given the documented targeting and delivery difficulties of earlier British schemes [30,31]. The same targeting, however, invalidates naive evaluation: the collapse of the raw −0.52 pp cross-sectional gradient to −0.06 under two baseline controls quantifies the selection bias in direct comparisons of delivery intensity with outcomes. Published assessments of area-based programmes routinely make such comparisons. The collapse also disciplines our own within-LA estimates: designs that pass their pre-trend diagnostics can still harbour slow-moving targeting-on-trends [35], which is why we characterise even the corroborated metric effect as "consistent with a causal effect on the official metric" and claim no more.
+And the hardship question that would adjudicate cannot be answered from the available statistics, because detection requires effects larger than eliminating the outcome entirely (Section 6.5). This is not a gap in our data collection that a future author will fill with more effort. Possession claims are the severe tail; the nearer financial margins are not published at authority level; and the deprivation that fuel poverty denotes is substantially thermal and capability-based [25,26], which no financial-distress series registers at all.
 
-### 7.3 Implications for the Warm Homes Plan era
+Put together: the official indicator moves in ways indistinguishable from its own definition, the movement cannot be attributed to local delivery, and the material question is unmeasured. The indicator is structurally incapable of validating the policy it scores. That is not a claim that ECO does not work. It is a claim that the statistics the state uses to say ECO works cannot support the sentence, which is a different and, for a system that has committed £15 billion on the strength of such sentences, a more troubling proposition.
 
-The policy relevance is immediate. ECO4 and GBIS expire in March 2026; the Warm Homes Plan commits £15 billion to upgrade up to five million homes by 2030 [42], and its success will, by default, be scored against LILEE and the Band C statutory target [4]. The plan sets the goal of lifting up to a million families out of fuel poverty by 2030 [42], a target denominated in the metric this paper shows to be partly definitional in the retrofit instrument. Our results imply three design recommendations for that evaluation architecture. First, dual-track reporting: progress on the official metric should be published alongside independent hardship indicators (energy arrears, prepayment self-disconnection, court possession actions, and self-reported inability to keep warm) so that mechanical progress and material progress can be distinguished in real time; the weak overlap between administrative and experienced measures [19] makes this essential. Second, delivery-linked measurement: the LILEE small-area model should publish treated-stock counts as a by-product, so that the definitional component of measured fuel-poverty falls (dwellings crossing Band C) can be decomposed from income-side movements, a decomposition our open-data design cannot perform but the department's microdata can. Third, bill-and-budget evaluation: the household-finance margin on which retrofit subsidies are increasingly justified [10,32,33] should be tested against realised financial outcomes for treated households, not inferred from efficiency correlations; our area-level nulls set the current bound of what open data show, and Section 8 outlines the registered-data companion study that can extend beyond it.
+### 7.2 Targeting, and what a delivery map cannot tell you
+
+The one robust positive result is distributional and descriptive. A 3.5-fold delivery gradient and an r = 0.70 correlation with deprivation mean the obligation mechanism steered private delivery capital firmly toward deprived areas, a real achievement given the documented targeting and delivery difficulties of earlier British schemes [37,38].
+
+But the same success is what destroys naive evaluation, and this paper is in effect a quantified warning about reading a delivery map against an outcome map. The warning has two magnitudes. In the cross-section it is a factor of nine (−0.523 to −0.060). In the within-authority panel, where practitioners generally believe fixed effects have solved the problem, it is total: −1.759 to +0.175, with the sign reversed. The panel demonstration is the one worth carrying away, because authority-and-year fixed effects are exactly what a competent analyst would reach for, and they are not enough when treatment is allocated on levels of the outcome and the outcome is converging on those levels. We do not think this is special to ECO. It is a property of any programme targeted on the thing it is meant to fix and evaluated on an indicator constructed by allocating aggregates across areas by static profiles.
+
+### 7.3 The generalisation: efficiency-conditioned energy-poverty indicators
+
+If LILEE were an English eccentricity this paper would be a national curiosity. It is not. The configuration we describe requires only that an indicator condition deprivation status on a physical attribute and that policy target that attribute, and European buildings and energy policy is converging on precisely that pairing.
+
+The 2023 Commission Recommendation on energy poverty asks member states to define, measure, and monitor energy poverty and to direct efficiency support to affected households [9]. The recast Energy Efficiency Directive obliges member states to deliver a share of required energy savings among energy-poor and vulnerable households [10]. The recast Energy Performance of Buildings Directive builds an entire apparatus on efficiency bands, including minimum energy performance standards, worst-performing-building trajectories, and renovation passports, while requiring attention to energy poverty in their implementation [11]. Where a member state defines its energy-poor population by reference to those same bands, or scores progress on energy poverty by counting dwellings lifted above a band threshold, it will reproduce the reflexivity we quantify here: the metric will improve because the policy did what it was told to do to the metric's own input, and the improvement will carry no information about deprivation.
+
+The contrast identifies the design margin. Expenditure-based indicators (the 2M and hidden-energy-poverty families) and self-reported indicators (the EU-SILC inability-to-keep-warm item) are not reflexive to retrofit in this way: retrofit affects them only through realised outcomes, bills, or reported experience, which is what one wants an indicator to register. They have their own problems, including measurement error and the weak overlap with administrative measures that Deller et al. document [19]. But they are not definitionally coupled to the instrument, and that property is worth protecting deliberately rather than losing by accident. The design lesson is not that efficiency indicators are bad: efficiency is exactly the right target for a retrofit programme, and Band C is a defensible engineering objective. It is that an efficiency indicator cannot simultaneously be the delivery target and the welfare score. England currently asks LILEE to be both.
+
+### 7.4 Implications for evaluation architecture
+
+ECO4 and the Great British Insulation Scheme expire in March 2026, and the Warm Homes Plan commits £15 billion to upgrade up to five million homes by 2030 and to lift up to a million families out of fuel poverty [12]. That second target is denominated in LILEE, which is to say the largest retrofit programme in British history will be scored on an indicator this paper shows cannot distinguish its success from its own arithmetic. Three design recommendations follow, addressed to any government operating an efficiency-conditioned deprivation metric, with England as the worked example.
+
+Report on two tracks. Progress against the official metric should be published alongside indicators anchored in experience rather than in dwelling attributes: energy arrears, prepayment self-disconnection, court possession actions, and self-reported inability to keep warm. The weak overlap between administrative and experienced measures [19] is what makes this necessary, and the reflexivity we quantify is what makes it urgent: without an unembedded indicator there is no series that can fail.
+
+Publish the decomposition, because only the department can. Our calibration is a band rather than a number precisely because the ECO band-crossing matrix is unpublished (Section 6.4) and the pre-treatment LILEE share of treated households is not published at all. DESNZ holds both. Publishing an ECO pre- and post-install band matrix, and the LILEE status of treated households, would convert our band into an estimate and let anyone separate mechanical exits from the rest. That this is currently impossible from open data, while the same department reports progress against the same metric, is itself a finding about the evaluation architecture.
+
+Evaluate the household-finance claim on household data. The financial case for retrofit subsidy rests on correlational efficiency-arrears evidence [39,40,41,42]. Our area-level design cannot test it: the MDE arithmetic in Section 6.5 sets the bound on what open aggregates can show. The test requires household-level linkage of retrofit receipt to subsequent arrears, which Section 8 sets out.
 
 ## 8. Limitations
 
-First, the design is ecological: all estimates are local-authority aggregates, and no household-level effect follows from them [49]. The possessions nulls, in particular, bound area-level reduced forms, not household experiences: treated households are a minority within any LA, and dilution alone could mask household-scale effects. A household-level companion study is planned using Understanding Society (UK Household Longitudinal Study) [50], linking retrofit receipt to subsequent arrears and financial-distress transitions; it awaits UK Data Service End User Licence registration, and we flag it as the decisive test the present design cannot deliver.
+Ecological inference. All estimates are authority aggregates; no household-level effect follows [61]. The possessions nulls in particular bound area-level reduced forms with almost no power, not household experiences.
 
-Second, the outcome is modelled: the sub-regional fuel-poverty series is a model-based small-area estimate constrained to regional totals [41]. The model's own predictors are static dwelling and household attributes that retrofit does not alter, so the small-area machinery is not itself a mechanical transmission channel from treatment to outcome; movement reaches the LA estimates through the regional constraint and annual re-estimation. Beyond the definitional coupling we have made central, modelling error correlated with dwelling-stock change could still contribute to the measured association; this reinforces, rather than qualifies, our insistence on the "official metric" framing.
+A modelled outcome. The sub-regional series is a model-based small-area estimate constrained to regional totals [54]. Its predictors are static attributes that retrofit does not alter, which is not a peripheral caveat but the reason Section 6.2's battery is the paper's governing result.
 
-Third, the treatment is edition-differenced, so annual flows inherit publication-year timing: revisions land when published, and scheme-phase boundaries misalign with calendar years by one quarter (attenuating the ECO3/ECO4 contrast). Revisions are demonstrably negligible (one negative cell in 2,072), and cumulative totals anchor exactly to published England figures, but sub-annual timing is beyond the data.
+The estimand of the group-time design. It excludes the always-treated authorities that are the programme's most-treated core (Table 6), so it describes mid-intensity, late-onset adopters, while TWFE places 72.4% of its weight on the excluded group. Neither estimator describes the effect of ECO.
 
-Fourth, the denominator is fixed: intensities use Census-2021 households throughout, so differential household growth over 2013–2025 distorts intensity levels across LAs; within-LA identification limits but does not remove this.
+Treatment measurement. Annual flows inherit publication-year timing, revisions land when published, and phase boundaries misalign with calendar years by one quarter. Treatment counts measures, not expenditure or engineering depth, so a loft insulation and a whole-house retrofit each count once. Intensities use a fixed Census-2021 denominator, so differential household growth distorts intensity levels across authorities. Onset is defined on calendar-year flows while fuel-poverty data years are modelled statistics with their own reference timing, so ATT(g,g) mixes partial exposure.
 
-Fifth, outcome coverage is limited: possession claims capture the severe tail of distress only; energy arrears, the margin where retrofit savings would first appear, are unobservable at LA level in open data. The analysis is England-only (sub-regional fuel-poverty statistics exist only for England), while ECO is GB-wide. LIHC years (2017–18) are descriptive only; no regression splices metrics. Finally, treatment counts measures, not expenditure or engineering depth: a loft insulation and a whole-house retrofit each count once, which biases against finding dose-response, making the strong stock gradient on the metric the more notable.
+Scope. The analysis is England-only, because sub-regional fuel poverty exists only for England, while ECO is delivered GB-wide; no estimate here describes Scotland or Wales. LIHC years (2017–18) are descriptive only.
+
+What would settle the question. A household-level companion study is planned using Understanding Society [62], linking retrofit receipt to subsequent arrears and financial-distress transitions, which is the design that can carry the hardship claim this paper cannot. It awaits UK Data Service End User Licence registration, documented in this workspace as a blocker. Two further extensions are necessary rather than optional: the definitional decomposition, which requires the unpublished departmental inputs of Section 7.4; and levy incidence by income decile, which requires consumption-by-decile data (Section 6.6). Each is a question the open statistics cannot answer, which is, in the end, this paper's subject.
 
 ## 9. Conclusion
 
-We built an audited, fully open panel linking every ECO measure delivered across 296 English local authorities to the official fuel-poverty metric and to court possession claims, and asked what Britain's largest energy-efficiency subsidy changed. The answer is that it changed the metric. Delivery was strongly progressive across deprivation; within authorities, accumulated retrofit stock predicts substantial falls in official LILEE fuel poverty, corroborated by a heterogeneity-robust group-time design with clean pre-trends and deepening dynamics; and the naive cross-sectional gradient nine times that size is shown to be mostly targeting. On the one independent hardship margin observable in open data, we detect no movement. Because the metric is partly defined on the dwelling attribute the subsidy upgrades, the improvement in the official count, although real, statutory, and policy-relevant, cannot be read as hardship relief. As Britain scales retrofit spending under the Warm Homes Plan, the evaluation infrastructure should be built so that the next decade of progress can be shown to be more than definitional movement in the indicator.
+We built an audited open panel linking every ECO measure delivered across 296 English local authorities to the official fuel-poverty metric and to court possession claims, and asked what the state's own statistics can establish about the state's principal retrofit subsidy. The answer is: less than they are used to establish.
+
+Delivery is strongly and progressively targeted, which is real and robust. Everything after that dissolves under scrutiny. A conventional within-authority estimate of −1.76 pp per 100 measures per 1,000 households halves under region-by-year fixed effects and reverses to +0.18 (p = 0.314) once baseline attributes are allowed their own trends, which is the signature of convergence by baseline level rather than of local delivery. Had it survived, it would have been indistinguishable from pure definitional reclassification, which our calibration bounds at 0.87 to 3.88 pp, comfortably containing it. And the hardship margins that would adjudicate are measured with so little power that detecting an effect would require treated households' possession claims to fall by more than their entirety.
+
+The finding is therefore about measurement, not about ECO. When a poverty indicator conditions on the attribute a subsidy upgrades, the indicator cannot validate the subsidy, and no econometric sophistication applied to the indicator repairs that: the problem is in the definition, upstream of the estimator. England has committed £15 billion to a programme whose fuel-poverty target is denominated in exactly such an indicator, and the same configuration is being written into European buildings policy as member states pair energy-poverty obligations with band-based standards. The remedy is not better estimation. It is an indicator that can fail: one anchored in what households experience rather than in the attribute the policy was funded to change.
 
 ## Data and code availability
 
-All data are open government statistics; a manifest with source URLs, download dates, and SHA-256 checksums is provided (`data/raw/MANIFEST.md`). The full pipeline (download, cleaning, harmonisation, analysis, figures) is four documented Python scripts (`code/01_download.py`–`04_figures.py`); every number and figure in this paper reproduces from them, and an independent audit reproduced all processed outputs byte-identically (`audit/AUDIT.md`). Processed panel: `data/processed/analysis_panel.csv`; all estimates: `data/processed/analysis_summary.json`.
+All data are open government statistics; a manifest with source URLs, download dates, and SHA-256 checksums is provided (`data/raw/MANIFEST.md`). The full pipeline (download, cleaning, harmonisation, analysis, red-team computations, figures) is documented Python in `code/`; every number and figure in this paper reproduces from it. An independent audit reproduced all processed outputs byte-identically (`audit/AUDIT.md`), and an independent referee subsequently re-ran the analysis and regenerated its outputs byte-identically. Processed panel: `data/processed/analysis_panel.csv`; estimates: `data/processed/analysis_summary.json` and `data/processed/redteam_summary.json`. An archival DOI will be minted at submission.
 
 Contains public sector information licensed under the Open Government Licence v3.0. Census 2021 TS041 via Nomis: Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
 
 ## References
 
-[1] Boardman, B. (1991). *Fuel Poverty: From Cold Homes to Affordable Warmth.* Belhaven Press, London.
+[1] Goodhart, C.A.E. (1984). Problems of monetary management: the UK experience. In *Monetary Theory and Practice*, pp. 91–121. Macmillan, London. https://doi.org/10.1007/978-1-349-17295-5_4
 
-[2] Hills, J. (2012). *Getting the Measure of Fuel Poverty: Final Report of the Fuel Poverty Review.* CASE Report 72, Centre for Analysis of Social Exclusion, London School of Economics. https://sticerd.lse.ac.uk/dps/case/cr/CASEreport72.pdf
+[2] Campbell, D.T. (1979). Assessing the impact of planned social change. *Evaluation and Program Planning* 2(1), 67–90. https://doi.org/10.1016/0149-7189(79)90048-X
 
-[3] DESNZ (2026). *Fuel Poverty Methodology Handbook (Low Income Low Energy Efficiency).* Department for Energy Security and Net Zero, London. https://assets.publishing.service.gov.uk/media/69c3b33b380a2a73a7cf9e43/Methodology\_Handbook\_\_2026\_Fuel\_Poverty\_Statistics\_Publication\_.pdf
+[3] Strathern, M. (1997). 'Improving ratings': audit in the British University system. *European Review* 5(3), 305–321. https://doi.org/10.1017/S1062798700002660
 
-[4] The Fuel Poverty (England) Regulations 2014, SI 2014/3220. https://www.legislation.gov.uk/uksi/2014/3220/contents/made
+[4] DESNZ (2026). *Fuel Poverty Methodology Handbook (Low Income Low Energy Efficiency).* Department for Energy Security and Net Zero, London. https://assets.publishing.service.gov.uk/media/69c3b33b380a2a73a7cf9e43/Methodology_Handbook__2026_Fuel_Poverty_Statistics_Publication_.pdf
 
 [5] BEIS (2021). *Sustainable Warmth: Protecting Vulnerable Households in England.* HM Government, February 2021 (gov.uk page marked withdrawn; cited as the historical strategy). https://www.gov.uk/government/publications/sustainable-warmth-protecting-vulnerable-households-in-england
 
-[6] Rosenow, J. (2012). Energy savings obligations in the UK: A history of change. *Energy Policy* 49, 373–382. https://doi.org/10.1016/j.enpol.2012.06.052
+[6] The Fuel Poverty (England) Regulations 2014, SI 2014/3220. https://www.legislation.gov.uk/uksi/2014/3220/contents/made
 
-[7] Goodhart, C.A.E. (1984). Problems of monetary management: the UK experience. In *Monetary Theory and Practice*, pp. 91–121. Macmillan, London. https://doi.org/10.1007/978-1-349-17295-5_4
+[7] Rosenow, J. (2012). Energy savings obligations in the UK: a history of change. *Energy Policy* 49, 373–382. https://doi.org/10.1016/j.enpol.2012.06.052
 
-[8] Campbell, D.T. (1979). Assessing the impact of planned social change. *Evaluation and Program Planning* 2(1), 67–90. https://doi.org/10.1016/0149-7189(79)90048-X
+[8] The Electricity and Gas (Energy Company Obligation) Order 2022, SI 2022/875. https://www.legislation.gov.uk/uksi/2022/875/contents/made
 
-[9] Strathern, M. (1997). 'Improving ratings': audit in the British University system. *European Review* 5(3), 305–321. https://doi.org/10.1017/S1062798700002660
+[9] Commission Recommendation (EU) 2023/2407 of 20 October 2023 on energy poverty. OJ L, 2023/2407, 23.10.2023. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202302407
 
-[10] Guin, B., Korhonen, P., Moktan, S. (2022). Risk differentials between green and brown assets? *Economics Letters* 213, 110320. https://doi.org/10.1016/j.econlet.2022.110320 (working-paper version: Bank of England Staff Working Paper No. 852, 2020)
+[10] Directive (EU) 2023/1791 of the European Parliament and of the Council of 13 September 2023 on energy efficiency (recast). https://eur-lex.europa.eu/eli/dir/2023/1791/oj
 
-[11] Callaway, B., Sant'Anna, P.H.C. (2021). Difference-in-Differences with multiple time periods. *Journal of Econometrics* 225(2), 200–230. https://doi.org/10.1016/j.jeconom.2020.12.001
+[11] Directive (EU) 2024/1275 of the European Parliament and of the Council of 24 April 2024 on the energy performance of buildings (recast). https://eur-lex.europa.eu/eli/dir/2024/1275/oj
 
-[12] Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics* 225(2), 254–277. https://doi.org/10.1016/j.jeconom.2021.03.014
+[12] DESNZ (2026). *Warm Homes Plan.* HM Government, 21 January 2026. https://www.gov.uk/government/publications/warm-homes-plan
 
-[13] de Chaisemartin, C., D'Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review* 110(9), 2964–2996. https://doi.org/10.1257/aer.20181169
+[13] Boardman, B. (1991). *Fuel Poverty: From Cold Homes to Affordable Warmth.* Belhaven Press, London.
 
-[14] Moore, R. (2012). Definitions of fuel poverty: Implications for policy. *Energy Policy* 49, 19–26. https://doi.org/10.1016/j.enpol.2012.01.057
+[14] Hills, J. (2012). *Getting the Measure of Fuel Poverty: Final Report of the Fuel Poverty Review.* CASE Report 72, Centre for Analysis of Social Exclusion, London School of Economics. https://sticerd.lse.ac.uk/dps/case/cr/CASEreport72.pdf
 
-[15] Thomson, H., Bouzarovski, S., Snell, C. (2017). Rethinking the measurement of energy poverty in Europe: A critical analysis of indicators and data. *Indoor and Built Environment* 26(7), 879–901. https://doi.org/10.1177/1420326X17699260
+[15] Moore, R. (2012). Definitions of fuel poverty: implications for policy. *Energy Policy* 49, 19–26. https://doi.org/10.1016/j.enpol.2012.01.057
 
-[16] Bouzarovski, S., Petrova, S. (2015). A global perspective on domestic energy deprivation: Overcoming the energy poverty–fuel poverty binary. *Energy Research & Social Science* 10, 31–40. https://doi.org/10.1016/j.erss.2015.06.007
+[16] Thomson, H., Bouzarovski, S., Snell, C. (2017). Rethinking the measurement of energy poverty in Europe: a critical analysis of indicators and data. *Indoor and Built Environment* 26(7), 879–901. https://doi.org/10.1177/1420326X17699260
 
-[17] Middlemiss, L. (2017). A critical analysis of the new politics of fuel poverty in England. *Critical Social Policy* 37(3), 425–443. https://doi.org/10.1177/0261018316674851
+[17] Bouzarovski, S., Petrova, S. (2015). A global perspective on domestic energy deprivation: overcoming the energy poverty-fuel poverty binary. *Energy Research & Social Science* 10, 31–40. https://doi.org/10.1016/j.erss.2015.06.007
 
-[18] Robinson, C., Bouzarovski, S., Lindley, S. (2018). 'Getting the measure of fuel poverty': The geography of fuel poverty indicators in England. *Energy Research & Social Science* 36, 79–93. https://doi.org/10.1016/j.erss.2017.09.035
+[18] Robinson, C., Bouzarovski, S., Lindley, S. (2018). 'Getting the measure of fuel poverty': the geography of fuel poverty indicators in England. *Energy Research & Social Science* 36, 79–93. https://doi.org/10.1016/j.erss.2017.09.035
 
-[19] Deller, D., Turner, G., Waddams Price, C. (2021). Energy poverty indicators: Inconsistencies, implications and where next? *Energy Economics* 103, 105551. https://doi.org/10.1016/j.eneco.2021.105551
+[19] Deller, D., Turner, G., Waddams Price, C. (2021). Energy poverty indicators: inconsistencies, implications and where next? *Energy Economics* 103, 105551. https://doi.org/10.1016/j.eneco.2021.105551
 
-[20] Liddell, C., Morris, C. (2010). Fuel poverty and human health: A review of recent evidence. *Energy Policy* 38(6), 2987–2997. https://doi.org/10.1016/j.enpol.2010.01.037
+[20] Middlemiss, L. (2017). A critical analysis of the new politics of fuel poverty in England. *Critical Social Policy* 37(3), 425–443. https://doi.org/10.1177/0261018316674851
 
-[21] Hernández, D. (2016). Understanding 'energy insecurity' and why it matters to health. *Social Science & Medicine* 167, 1–10. https://doi.org/10.1016/j.socscimed.2016.08.029
+[21] Liddell, C., Morris, C. (2010). Fuel poverty and human health: a review of recent evidence. *Energy Policy* 38(6), 2987–2997. https://doi.org/10.1016/j.enpol.2010.01.037
 
-[22] Bhattacharya, J., DeLeire, T., Haider, S., Currie, J. (2003). Heat or eat? Cold-weather shocks and nutrition in poor American families. *American Journal of Public Health* 93(7), 1149–1154. https://doi.org/10.2105/AJPH.93.7.1149
+[22] Hernández, D. (2016). Understanding 'energy insecurity' and why it matters to health. *Social Science & Medicine* 167, 1–10. https://doi.org/10.1016/j.socscimed.2016.08.029
 
-[23] Beatty, T.K.M., Blow, L., Crossley, T.F. (2014). Is there a 'heat-or-eat' trade-off in the UK? *Journal of the Royal Statistical Society: Series A* 177(1), 281–294. https://doi.org/10.1111/rssa.12013
+[23] Bhattacharya, J., DeLeire, T., Haider, S., Currie, J. (2003). Heat or eat? Cold-weather shocks and nutrition in poor American families. *American Journal of Public Health* 93(7), 1149–1154. https://doi.org/10.2105/AJPH.93.7.1149
 
-[24] Fowlie, M., Greenstone, M., Wolfram, C. (2018). Do energy efficiency investments deliver? Evidence from the Weatherization Assistance Program. *Quarterly Journal of Economics* 133(3), 1597–1644. https://doi.org/10.1093/qje/qjy005
+[24] Beatty, T.K.M., Blow, L., Crossley, T.F. (2014). Is there a 'heat-or-eat' trade-off in the UK? *Journal of the Royal Statistical Society: Series A* 177(1), 281–294. https://doi.org/10.1111/rssa.12013
 
-[25] Allcott, H., Greenstone, M. (2012). Is there an energy efficiency gap? *Journal of Economic Perspectives* 26(1), 3–28. https://doi.org/10.1257/jep.26.1.3
+[25] Day, R., Walker, G., Simcock, N. (2016). Conceptualising energy use and energy poverty using a capabilities framework. *Energy Policy* 93, 255–264. https://doi.org/10.1016/j.enpol.2016.03.019
 
-[26] Sorrell, S., Dimitropoulos, J., Sommerville, M. (2009). Empirical estimates of the direct rebound effect: A review. *Energy Policy* 37(4), 1356–1371. https://doi.org/10.1016/j.enpol.2008.11.026
+[26] Middlemiss, L., Gillard, R. (2015). Fuel poverty from the bottom-up: characterising household energy vulnerability through the lived experience of the fuel poor. *Energy Research & Social Science* 6, 146–154. https://doi.org/10.1016/j.erss.2015.02.001
 
-[27] Hong, S.H., Oreszczyn, T., Ridley, I. (2006). The impact of energy efficient refurbishment on the space heating fuel consumption in English dwellings. *Energy and Buildings* 38(10), 1171–1181. https://doi.org/10.1016/j.enbuild.2006.01.007
+[27] Sovacool, B.K., Dworkin, M.H. (2015). Energy justice: conceptual insights and practical applications. *Applied Energy* 142, 435–444. https://doi.org/10.1016/j.apenergy.2015.01.002
 
-[28] Webber, P., Gouldson, A., Kerr, N. (2015). The impacts of household retrofit and domestic energy efficiency schemes: A large scale, ex post evaluation. *Energy Policy* 84, 35–43. https://doi.org/10.1016/j.enpol.2015.04.020
+[28] Committee on Fuel Poverty (2024). *Committee on Fuel Poverty Annual Report: 2024.* 28 August 2024. https://www.gov.uk/government/publications/committee-on-fuel-poverty-annual-report-2024
 
-[29] Adan, H., Fuerst, F. (2016). Do energy efficiency measures really reduce household energy consumption? A difference-in-difference analysis. *Energy Efficiency* 9, 1207–1219. https://doi.org/10.1007/s12053-015-9418-3
+[29] Porter, T.M. (1995). *Trust in Numbers: The Pursuit of Objectivity in Science and Public Life.* Princeton University Press, Princeton.
 
-[30] Sovacool, B.K. (2015). Fuel poverty, affordability, and energy justice in England: Policy insights from the Warm Front Program. *Energy* 93, 361–371. https://doi.org/10.1016/j.energy.2015.09.016
+[30] Merry, S.E. (2016). *The Seductions of Quantification: Measuring Human Rights, Gender Violence, and Sex Trafficking.* University of Chicago Press, Chicago.
 
-[31] Rosenow, J., Eyre, N. (2016). A post mortem of the Green Deal: Austerity, energy efficiency, and failure in British energy policy. *Energy Research & Social Science* 21, 141–144. https://doi.org/10.1016/j.erss.2016.07.005
+[31] Fowlie, M., Greenstone, M., Wolfram, C. (2018). Do energy efficiency investments deliver? Evidence from the Weatherization Assistance Program. *Quarterly Journal of Economics* 133(3), 1597–1644. https://doi.org/10.1093/qje/qjy005
 
-[32] Kaza, N., Quercia, R.G., Tian, C.Y. (2014). Home energy efficiency and mortgage risks. *Cityscape* 16(1), 279–298. https://www.huduser.gov/portal/periodicals/cityscpe/vol16num1/ch13.pdf
+[32] Allcott, H., Greenstone, M. (2012). Is there an energy efficiency gap? *Journal of Economic Perspectives* 26(1), 3–28. https://doi.org/10.1257/jep.26.1.3
 
-[33] Billio, M., Costola, M., Pelizzon, L., Riedel, M. (2022). Buildings' energy efficiency and the probability of mortgage default: The Dutch case. *Journal of Real Estate Finance and Economics* 65, 419–450. https://doi.org/10.1007/s11146-021-09838-0
+[33] Sorrell, S., Dimitropoulos, J., Sommerville, M. (2009). Empirical estimates of the direct rebound effect: a review. *Energy Policy* 37(4), 1356–1371. https://doi.org/10.1016/j.enpol.2008.11.026
 
-[34] Callaway, B., Goodman-Bacon, A., Sant'Anna, P.H.C. (2024). Difference-in-differences with a continuous treatment. NBER Working Paper 32117. https://doi.org/10.3386/w32117
+[34] Hong, S.H., Oreszczyn, T., Ridley, I. (2006). The impact of energy efficient refurbishment on the space heating fuel consumption in English dwellings. *Energy and Buildings* 38(10), 1171–1181. https://doi.org/10.1016/j.enbuild.2006.01.007
 
-[35] Roth, J. (2022). Pretest with caution: Event-study estimates after testing for parallel trends. *American Economic Review: Insights* 4(3), 305–322. https://doi.org/10.1257/aeri.20210236
+[35] Webber, P., Gouldson, A., Kerr, N. (2015). The impacts of household retrofit and domestic energy efficiency schemes: a large scale, ex post evaluation. *Energy Policy* 84, 35–43. https://doi.org/10.1016/j.enpol.2015.04.020
 
-[36] The Electricity and Gas (Energy Company Obligation) Order 2018, SI 2018/1183. https://www.legislation.gov.uk/uksi/2018/1183/contents/made
+[36] Adan, H., Fuerst, F. (2016). Do energy efficiency measures really reduce household energy consumption? A difference-in-difference analysis. *Energy Efficiency* 9, 1207–1219. https://doi.org/10.1007/s12053-015-9418-3
 
-[37] The Electricity and Gas (Energy Company Obligation) Order 2022, SI 2022/875. https://www.legislation.gov.uk/uksi/2022/875/contents/made
+[37] Sovacool, B.K. (2015). Fuel poverty, affordability, and energy justice in England: policy insights from the Warm Front Program. *Energy* 93, 361–371. https://doi.org/10.1016/j.energy.2015.09.016
 
-[38] BEIS (2022). *Energy Company Obligation ECO4: 2022–2026. Government Response.* April 2022. https://assets.publishing.service.gov.uk/media/6246c8c4d3bf7f32b65d72ca/eco4-government-response.pdf
+[38] Rosenow, J., Eyre, N. (2016). A post mortem of the Green Deal: austerity, energy efficiency, and failure in British energy policy. *Energy Research & Social Science* 21, 141–144. https://doi.org/10.1016/j.erss.2016.07.005
 
-[39] The Electricity and Gas (Energy Company Obligation) Order 2023, SI 2023/873 (establishing the ECO4A scheme, the legal basis of the Great British Insulation Scheme, for the period to 31 March 2026). https://www.legislation.gov.uk/uksi/2023/873/contents/made; and Ofgem, *Great British Insulation Scheme* (scheme page). https://www.ofgem.gov.uk/environmental-and-social-schemes/great-british-insulation-scheme
+[39] Guin, B., Korhonen, P., Moktan, S. (2022). Risk differentials between green and brown assets? *Economics Letters* 213, 110320. https://doi.org/10.1016/j.econlet.2022.110320 (working-paper version: Bank of England Staff Working Paper No. 852, 2020)
 
-[40] National Audit Office (2021). *Green Homes Grant Voucher Scheme.* HC 302, Session 2021–22, 8 September 2021. https://www.nao.org.uk/reports/green-homes-grant/
+[40] Kaza, N., Quercia, R.G., Tian, C.Y. (2014). Home energy efficiency and mortgage risks. *Cityscape* 16(1), 279–298. https://www.huduser.gov/portal/periodicals/cityscpe/vol16num1/ch13.pdf
 
-[41] DESNZ (2026). *Sub-Regional Fuel Poverty in England, 2026 (2024 data): Methodology Document.* 14 May 2026. https://assets.publishing.service.gov.uk/media/6a0300e04fb0713aa63ea793/fuel-poverty-sub-regional-2026-methodology.pdf
+[41] Billio, M., Costola, M., Pelizzon, L., Riedel, M. (2022). Buildings' energy efficiency and the probability of mortgage default: the Dutch case. *Journal of Real Estate Finance and Economics* 65, 419–450. https://doi.org/10.1007/s11146-021-09838-0
 
-[42] DESNZ (2026). *Warm Homes Plan.* HM Government, 21 January 2026. https://www.gov.uk/government/publications/warm-homes-plan
+[42] An, X., Pivo, G. (2020). Green buildings in commercial mortgage-backed securities: the effects of LEED and Energy Star certification on default risk and loan terms. *Real Estate Economics* 48(1), 7–42. https://doi.org/10.1111/1540-6229.12228
 
-[43] DESNZ. *Household Energy Efficiency Statistics: detailed reports* (annual editions 2018–2025). https://www.gov.uk/government/collections/household-energy-efficiency-national-statistics
+[43] Ofgem. *Debt and arrears indicators* (data publication). https://www.ofgem.gov.uk/publications/debt-and-arrears-indicators
 
-[44] DESNZ (2026). *Sub-regional fuel poverty data 2026 (2024 data)* and prior editions 2019–2025. https://www.gov.uk/government/statistics/sub-regional-fuel-poverty-data-2026-2024-data
+[44] Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. *Journal of Econometrics* 225(2), 254–277. https://doi.org/10.1016/j.jeconom.2021.03.014
 
-[45] Ministry of Justice (2026). *Mortgage and Landlord Possession Statistics: January to March 2026* (CSV bundle). https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026
+[45] de Chaisemartin, C., D'Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. *American Economic Review* 110(9), 2964–2996. https://doi.org/10.1257/aer.20181169
 
-[46] MHCLG (2019). *English Indices of Deprivation 2019, File 10: Local Authority District Summaries.* https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019
+[46] Callaway, B., Goodman-Bacon, A., Sant'Anna, P.H.C. (2024). Difference-in-differences with a continuous treatment. NBER Working Paper 32117. https://doi.org/10.3386/w32117
 
-[47] ONS (2022). *Census 2021, table TS041: Number of households* (lower-tier local authorities, via Nomis). https://www.nomisweb.co.uk/datasets/c2021ts041
+[47] Callaway, B., Sant'Anna, P.H.C. (2021). Difference-in-differences with multiple time periods. *Journal of Econometrics* 225(2), 200–230. https://doi.org/10.1016/j.jeconom.2020.12.001
 
-[48] BEIS (2022). *Green Homes Grant voucher release, October 2022* (final release). https://www.gov.uk/government/statistics/green-homes-grant-voucher-release-october-2022
+[48] Roth, J. (2022). Pretest with caution: event-study estimates after testing for parallel trends. *American Economic Review: Insights* 4(3), 305–322. https://doi.org/10.1257/aeri.20210236
 
-[49] Robinson, W.S. (1950). Ecological correlations and the behavior of individuals. *American Sociological Review* 15(3), 351–357. https://doi.org/10.2307/2087176
+[49] Rambachan, A., Roth, J. (2023). A more credible approach to parallel trends. *Review of Economic Studies* 90(5), 2555–2591. https://doi.org/10.1093/restud/rdad018
 
-[50] University of Essex, Institute for Social and Economic Research (2026). *Understanding Society: Waves 1–15, 2009–2024 and Harmonised BHPS: Waves 1–18, 1991–2009.* [data collection]. 21st Edition. UK Data Service. SN: 6614. https://doi.org/10.5255/UKDA-SN-6614-22
+[50] The Electricity and Gas (Energy Company Obligation) Order 2018, SI 2018/1183. https://www.legislation.gov.uk/uksi/2018/1183/contents/made
+
+[51] BEIS (2022). *Energy Company Obligation ECO4: 2022–2026. Government Response.* April 2022. https://assets.publishing.service.gov.uk/media/6246c8c4d3bf7f32b65d72ca/eco4-government-response.pdf
+
+[52] The Electricity and Gas (Energy Company Obligation) Order 2023, SI 2023/873 (establishing the ECO4A scheme, the legal basis of the Great British Insulation Scheme, for the period to 31 March 2026). https://www.legislation.gov.uk/uksi/2023/873/contents/made and Ofgem, *Great British Insulation Scheme* (scheme page). https://www.ofgem.gov.uk/environmental-and-social-schemes/great-british-insulation-scheme
+
+[53] National Audit Office (2021). *Green Homes Grant Voucher Scheme.* HC 302, Session 2021–22, 8 September 2021. https://www.nao.org.uk/reports/green-homes-grant/
+
+[54] DESNZ (2026). *Sub-Regional Fuel Poverty in England, 2026 (2024 data): Methodology Document.* 14 May 2026. https://assets.publishing.service.gov.uk/media/6a0300e04fb0713aa63ea793/fuel-poverty-sub-regional-2026-methodology.pdf
+
+[55] DESNZ. *Household Energy Efficiency Statistics: detailed reports* (annual editions 2018–2025). https://www.gov.uk/government/collections/household-energy-efficiency-national-statistics
+
+[56] DESNZ (2026). *Sub-regional fuel poverty data 2026 (2024 data)* and prior editions 2019–2025. https://www.gov.uk/government/statistics/sub-regional-fuel-poverty-data-2026-2024-data
+
+[57] Ministry of Justice (2026). *Mortgage and Landlord Possession Statistics: January to March 2026* (CSV bundle). https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026
+
+[58] MHCLG (2019). *English Indices of Deprivation 2019, File 10: Local Authority District Summaries.* https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019
+
+[59] ONS (2022). *Census 2021, table TS041: Number of households* (lower-tier local authorities, via Nomis). https://www.nomisweb.co.uk/datasets/c2021ts041
+
+[60] BEIS (2022). *Green Homes Grant voucher release, October 2022* (final release). https://www.gov.uk/government/statistics/green-homes-grant-voucher-release-october-2022
+
+[61] Robinson, W.S. (1950). Ecological correlations and the behavior of individuals. *American Sociological Review* 15(3), 351–357. https://doi.org/10.2307/2087176
+
+[62] University of Essex, Institute for Social and Economic Research (2026). *Understanding Society: Waves 1–15, 2009–2024 and Harmonised BHPS: Waves 1–18, 1991–2009.* [data collection]. 21st Edition. UK Data Service. SN: 6614. https://doi.org/10.5255/UKDA-SN-6614-22 (UK Data Service DOI suffixes and edition labels are offset by one: the `-22` suffix denotes the 21st Edition, verified against the DataCite record; `-23` does not exist.)
 
 ## Appendix
 
@@ -372,8 +513,9 @@ Contains public sector information licensed under the Open Government Licence v3
 | England annual ECO flows 2020–2025 | 278,988; 345,522; 124,053; 216,819; 277,149; 206,946 | Raw edition differences (no other negative cells) |
 | Negative flow cells | 1 of 2,072 (0.05%) | Oxford 2019 only |
 | Green Homes Grant voucher measures, England | 49,355 | Cross-corroborated against the England GHG column of the HEE 2025-edition Table 1.4 |
+| Measures per treated household (England, to Dec 2025) | 1.722 | 3,641,293 measures / 2,114,533 households receiving ECO (HEE 2025 ed, T1.4 / T1.6, England rows) |
 
-### Table A2. ECO3→ECO4 shifter diagnostics (instrument assessed and rejected)
+### Table A2. ECO3 to ECO4 shifter diagnostics (instrument assessed and rejected)
 
 | Quantity | Value |
 |---|---|
@@ -384,9 +526,9 @@ Contains public sector information licensed under the Open Government Licence v3
 | Wave shift on baseline fuel-poverty rate 2019 | b = +0.186 (se 0.124, p = 0.134) |
 | Joint model F (shifter-relevance diagnostic; N = 296) | 5.9 |
 
-Notes: The joint F is the model F of regressing each LA's ECO4-minus-ECO3 mean annual delivery shift on baseline fuel poverty and IMD, a relevance/confounding diagnostic for a candidate shifter, not a literal IV first-stage F. The shifter is weak and deprivation-linked; the exclusion restriction is not credible; no IV estimates are reported as causal (Section 5).
+Notes: The joint F is the model F of regressing each authority's ECO4-minus-ECO3 mean annual delivery shift on baseline fuel poverty and IMD, which is a relevance and confounding diagnostic for a candidate shifter, not a literal IV first-stage F. The shifter is weak and deprivation-linked; the exclusion restriction is not credible; no IV estimates are reported as causal (Section 5.5).
 
-### Table A3. Event-study on the quartile contrast (Figure 3): official fuel-poverty rate, top vs bottom quartile of ECO4-era delivery
+### Table A3. Event-study on the quartile contrast (Figure 3), retained as descriptive
 
 | Term | Coefficient (pp) | se | p |
 |---|---|---|---|
@@ -396,9 +538,8 @@ Notes: The joint F is the model F of regressing each LA's ECO4-minus-ECO3 mean a
 | top × 2022 | +0.018 | 0.285 | 0.949 |
 | top × 2023 | −1.949 | 0.258 | < 0.001 |
 | top × 2024 | −3.692 | 0.276 | < 0.001 |
-| Joint pre-trend F (2019, 2020 leads) | 1.11 | | 0.332 |
 
-Notes: N = 888 (148 LAs × 6 LILEE years); LA and year fixed effects; SEs clustered by LA; R² = 0.897. Mean rates relative to 2021 by quartile (pp): top quartile −0.05 (2019), −0.05 (2020), 0.00 (2021), −0.08 (2022), −2.53 (2023), −4.76 (2024); bottom quartile +0.31, −0.12, 0.00, −0.10, −0.58, −1.07.
+Notes: N = 888 (148 authorities × 6 LILEE years); LA and year fixed effects; SEs clustered by authority; R² = 0.897. Joint pre-trend F (2019, 2020 leads) = 1.11, p = 0.332. Mean rates relative to 2021 by quartile (pp): top quartile −0.05 (2019), −0.05 (2020), 0.00 (2021), −0.08 (2022), −2.53 (2023), −4.76 (2024); bottom quartile +0.31, −0.12, 0.00, −0.10, −0.58, −1.07. Section 6.3 explains why this contrast is not read as support for a delivery effect.
 
 ### Table A4. Boundary harmonisation and coverage notes
 
@@ -408,8 +549,33 @@ Notes: N = 888 (148 LAs × 6 LILEE years); LA and year fixed effects; SEs cluste
 | 2020 reorganisation | Four Buckinghamshire districts → E06000060 |
 | 2021 reorganisations | Corby+East Northants+Kettering+Wellingborough → E06000061; Daventry+Northampton+South Northants → E06000062 |
 | 2023 reorganisations | Allerdale+Carlisle+Copeland → E06000063; Barrow+Eden+South Lakeland → E06000064; seven North Yorkshire districts → E06000065; Mendip+Sedgemoor+South Somerset+Somerset West and Taunton → E06000066 |
-| 2023 relabels | E08000038/E08000039 (Barnsley/Sheffield) mapped to E08000016/E08000019; panel carries the pre-relabel codes, following the Census TS041 extract (cosmetic) |
+| 2023 relabels | E08000038/E08000039 (Barnsley/Sheffield) mapped to E08000016/E08000019, following the Census TS041 extract (cosmetic) |
 | Pre-2013/14 relabels (LIHC-year fuel-poverty editions only) | E06000048→E06000057 (Northumberland); E08000020→E08000037 (Gateshead); E07000097→E07000242 (East Hertfordshire); E07000100→E07000240 (St Albans); E07000101→E07000243 (Stevenage); E07000104→E07000241 (Welwyn Hatfield) |
-| Aggregation rules | Counts summed, rates recomputed; IMD average scores of merged LAs are unweighted predecessor means; audit hand-checks (Birmingham, Rutland, North Yorkshire) matched raw workbooks exactly |
-| Possessions coverage | 2,657 of 2,664 LA-years (Isles of Scilly mostly absent; Melton 2020 and City of London 2023 missing on the mortgage side); MoJ predecessor/successor codes partition by quarter (verified), so post-mapping sums involve no double counting |
-| MoJ raw file | 528,532 rows, 2003–2026Q1; claims by claimant type summed to LA × calendar year |
+| Aggregation rules | Counts summed, rates recomputed; IMD average scores of merged authorities are unweighted predecessor means (approximately 10 authorities affected); audit hand-checks (Birmingham, Rutland, North Yorkshire) matched raw workbooks exactly |
+| Possessions coverage | 2,657 of 2,664 authority-years (Isles of Scilly mostly absent; Melton 2020 and City of London 2023 missing on the mortgage side); MoJ predecessor and successor codes partition by quarter (verified), so post-mapping sums involve no double counting |
+| MoJ raw file | 528,532 rows, 2003–2026Q1; claims by claimant type summed to authority-year |
+
+### Table A5. The landlord decomposition under the same battery, reported as fragile
+
+| Outcome | Baseline TWFE | Excluding 2020–21 moratorium | Plus region × year FE | Full battery |
+|---|---|---|---|---|
+| Landlord (pooled) | −0.026 (p = 0.864) | −0.331 (p = 0.015) | +0.661 (p < 0.001) | +0.419 (p = 0.018) |
+| Arrears-driven only | −0.223 (p = 0.017) | −0.485 (p < 0.001) | +0.113 (p = 0.347) | +0.076 (p = 0.566) |
+| Accelerated (s.21) | +0.199 (p = 0.028) | +0.156 (p = 0.011) | +0.548 (p < 0.001) | +0.344 (p < 0.001) |
+| Mortgage | −0.042 (p = 0.145) | −0.186 (p < 0.001) | +0.052 (p = 0.048) | +0.064 (p = 0.027) |
+
+Notes: The battery is the same as Table 4 (region × year FE, IMD × year, baseline fuel poverty × year). The arrears-driven coefficient that is significant at baseline does not survive it, so the decomposition is reported as fragile and not as a finding (Section 6.5). Reporting it as a result while the metric estimate was held to this standard would apply asymmetric evidential bars.
+
+### Table A6. ECO scheme cost and levy per household
+
+| Installation year | ECO cost (GB) | Per GB household-year |
+|---|---|---|
+| 2019 | £0.410bn | £14.41 |
+| 2020 | £0.548bn | £19.28 |
+| 2021 | £0.756bn | £26.61 |
+| 2022 | £0.505bn | £17.76 |
+| 2023 | £1.516bn | £53.34 |
+| 2024 | £1.901bn | £66.90 |
+| 2025 | £1.462bn | £51.46 |
+
+Notes: Supplier-reported delivery plus administrative costs (HEE 2025 edition, Table 5.1) over 28,415,721 GB households (HEE Table 1.4, row K03000001). Mean 2023–25 levy £57.23 per household-year; cumulative programme cost 2013–2025 £11.32bn. These are mean levy burdens across GB households, not an incidence estimate by income decile, which requires consumption-by-decile data (Section 6.6).
