@@ -2,15 +2,24 @@
 """
 UK-4 -- Stage 2: clean and build the LA x quarter (and LA x month) panel.
 
+Rev 3 (post-red-team): UK Finance lending is DROPPED entirely (user
+decision -- unconfirmable reuse terms, discontinued 2021Q4, ~73% coverage).
+Composition is rebuilt from the PROPERTY-LEVEL EPC register (one row per
+UPRN, latest certificate), which retires the certificates-vs-dwellings
+denominator problem; Census 2021 TS054 supplies the PRS margin on which the
+2026 mandate binds.
+
 Inputs  (data/raw/, see MANIFEST.md)      Outputs (data/processed/)
   D1_domestic_EPCs_by_band_LA.ods    ->     epc_la_quarter.parquet
+  02-datasets/.../epc/certificates-*  ->    epc_property_reduced.parquet
+                                            epc_property_2025q4.csv
   pp-YYYY.csv (2015-2026)            ->     ppd_la_month.parquet
   IoD2019_File7_*.csv                ->     imd_lad_current.csv
   moj_csvs/CSVs/LA CSV.csv           ->     possessions_la_quarter.parquet
-  UKF_mortgage_lending_*.xlsx        ->     lending_lad_quarter.parquet
-  ONSPD_FEB_2026.zip                 ->     (sector -> LAD lookup, intermediate)
+  TS054_2021_tenure_LA.csv           ->     tenure_lad.csv
+  ONSPD_FEB_2026.zip                 ->     rural_lad.csv
                                             panel_la_quarter.parquet
-                                            panel_la_month.parquet (PPD only)
+                                            panel_la_month.parquet
 """
 import io
 import sys
@@ -240,57 +249,36 @@ def build_possessions():
 
 
 # --------------------------------------------------------------------------
-# 5. UK Finance postcode-sector lending  ->  LAD x quarter (2013Q2-2021Q4)
+# NOTE (Rev 3): the property-level EPC register (68 GB, 23.5M certs) is
+# aggregated by code/00_epc_aggregate.py to
+# data/processed/epc_la_year_band_tenure.csv (LA x year x band x tenure).
+# 03_analysis.py reads that small aggregate directly. 02_clean.py no
+# longer streams the register (that path stalled repeatedly and is
+# unnecessary once the aggregate exists).
 # --------------------------------------------------------------------------
-def sector_to_lad():
-    """Modal LAD per postcode sector from ONSPD (all postcodes, live+term)."""
-    z = zipfile.ZipFile(RAW / "ONSPD_FEB_2026.zip")
-    counts = {}
-    with z.open("Data/ONSPD_FEB_2026_UK.csv") as f:
-        for chunk in pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"),
-                                 usecols=["pcds", "lad25cd"],
-                                 chunksize=500_000):
-            parts = chunk["pcds"].str.split()
-            sector = parts.str[0] + " " + parts.str[1].str[0]
-            c = (pd.DataFrame({"sector": sector, "lad": chunk["lad25cd"]})
-                 .groupby(["sector", "lad"]).size())
-            for k, v in c.items():
-                counts[k] = counts.get(k, 0) + v
-    s = pd.Series(counts).rename("n").reset_index()
-    s.columns = ["sector", "lad", "n"]
-    modal = (s.sort_values("n", ascending=False)
-             .drop_duplicates("sector")[["sector", "lad"]])
-    return modal
-
-
-def build_lending():
-    print("== UK Finance postcode-sector lending ==")
-    raw = pd.read_excel(RAW / "UKF_mortgage_lending_postcode_Q4_2021.xlsx",
-                        sheet_name="UKF time series", skiprows=1)
-    raw = raw.rename(columns={raw.columns[0]: "sector"})
-    qcols = [c for c in raw.columns if isinstance(c, str) and
-             c.strip()[:4].isdigit() and " Q" in c]
-    raw = raw[raw["sector"].astype(str).str.match(r"^[A-Z]{1,2}\d")]
-    long = raw.melt(id_vars=["sector"], value_vars=qcols,
-                    var_name="quarter_raw", value_name="lending")
-    long["lending"] = pd.to_numeric(long["lending"], errors="coerce")
-    long = long.dropna(subset=["lending"])
-    long["quarter"] = pd.PeriodIndex(
-        long["quarter_raw"].str.replace(" ", ""), freq="Q")
-    print(f"   {raw.shape[0]:,} sectors x {len(qcols)} quarters; "
-          f"{len(long):,} non-missing sector-quarter obs")
-    modal = sector_to_lad()
-    long = long.merge(modal, on="sector", how="left")
-    mr = long["lad"].notna().mean()
-    print(f"   sector->LAD match rate: {mr:.4%}")
-    agg = (long.dropna(subset=["lad"])
-           .groupby(["lad", "quarter"])["lending"].sum()
-           .rename("lending_gbp").reset_index()
-           .rename(columns={"lad": "la_code"}))
-    agg.to_parquet(PROC / "lending_lad_quarter.parquet")
-    print(f"   {len(agg):,} LAD-quarter rows, {agg.la_code.nunique()} LADs, "
-          f"{agg.quarter.min()}..{agg.quarter.max()}")
-    return agg
+# 5c. Census 2021 TS054 tenure -> private-rented share per LA
+# --------------------------------------------------------------------------
+def build_tenure():
+    print("== Census 2021 TS054 tenure ==")
+    d = pd.read_csv(RAW / "TS054_2021_tenure_LA.csv")
+    d.columns = ["la_code", "la_name", "ten_code", "ten_label", "n"]
+    d["la_code"] = d["la_code"].replace(HARMONISE)
+    tot = d[d["ten_code"] != -8].groupby("la_code")["n"].sum().rename("hh")
+    prs = (d[d["ten_label"].str.startswith("Private rented")]
+           .groupby("la_code")["n"].sum().rename("prs_hh"))
+    outr = (d[d["ten_label"] == "Owned: Owns outright"]
+            .groupby("la_code")["n"].sum().rename("outright_hh"))
+    mort = (d[d["ten_label"] == "Owned: Owns with a mortgage or loan"]
+            .groupby("la_code")["n"].sum().rename("mortgaged_hh"))
+    g = pd.concat([tot, prs, outr, mort], axis=1).reset_index()
+    g["prs_share"] = g["prs_hh"] / g["hh"]
+    g["outright_share"] = g["outright_hh"] / g["hh"]
+    g["mortgaged_share"] = g["mortgaged_hh"] / g["hh"]
+    g.to_csv(PROC / "tenure_lad.csv", index=False)
+    print(f"   {len(g)} LAs; mean PRS share {g.prs_share.mean():.4f} "
+          f"(p10 {g.prs_share.quantile(.1):.3f}, "
+          f"p90 {g.prs_share.quantile(.9):.3f})")
+    return g
 
 
 # --------------------------------------------------------------------------
@@ -326,8 +314,43 @@ def build_rural():
 # --------------------------------------------------------------------------
 # 6. Merge master panels
 # --------------------------------------------------------------------------
-def build_panels(epc, ppd, imd, poss, lend):
-    print("== Master panels ==")
+def build_centroids():
+    """Population-weighted LAD centroids from ONSPD (for the Moran's I
+    spatial diagnostic in 03_analysis.py)."""
+    print("== LAD centroids (ONSPD lat/long) ==")
+    z = zipfile.ZipFile(RAW / "ONSPD_FEB_2026.zip")
+    sums = {}
+    with z.open("Data/ONSPD_FEB_2026_UK.csv") as f:
+        for ch in pd.read_csv(io.TextIOWrapper(f, encoding="latin-1"),
+                              usecols=["lad25cd", "lat", "long"], dtype=str,
+                              chunksize=500_000):
+            ch = ch[ch.lad25cd.str.match(r"^[EW]0", na=False) & ch.lat.notna()]
+            ch["lat"] = pd.to_numeric(ch.lat, errors="coerce")
+            ch["long"] = pd.to_numeric(ch["long"], errors="coerce")
+            ch = ch[ch.lat.between(-90, 90) & (ch.lat != 99.999999)]
+            g = ch.groupby("lad25cd").agg(lat=("lat", "sum"),
+                                          lon=("long", "sum"),
+                                          n=("lat", "size"))
+            for k, row in g.iterrows():
+                if k in sums:
+                    sums[k] = (sums[k][0]+row.lat, sums[k][1]+row.lon,
+                               sums[k][2]+row.n)
+                else:
+                    sums[k] = (row.lat, row.lon, row.n)
+    c = pd.DataFrame([(k, v[0]/v[2], v[1]/v[2]) for k, v in sums.items()],
+                     columns=["la_code", "lat", "lon"])
+    c.to_csv(PROC / "lad_centroids.csv", index=False)
+    print(f"   {len(c)} LAD centroids")
+    return c
+
+
+# --------------------------------------------------------------------------
+# 6. Merge quarterly panel (descriptive / appendix uses only; the Rev 3
+#    identification runs off ppd_la_month + the EPC aggregate in 03).
+#    UK Finance lending is DROPPED entirely (user decision, Rev 3).
+# --------------------------------------------------------------------------
+def build_panels(epc, ppd, imd, poss):
+    print("== Master quarterly panel (descriptive/appendix) ==")
     ppd_q = ppd.copy()
     ppd_q["quarter"] = ppd_q["month"].dt.asfreq("Q")
     ppd_q = (ppd_q.groupby(["la_code", "quarter"])
@@ -336,33 +359,22 @@ def build_panels(epc, ppd, imd, poss, lend):
              .reset_index())
     panel = (epc.merge(ppd_q, on=["la_code", "quarter"], how="left")
              .merge(poss, on=["la_code", "quarter"], how="left")
-             .merge(lend, on=["la_code", "quarter"], how="left")
              .merge(imd[["la_code", "imd_score", "imd_decile_la"]],
                     on="la_code", how="left"))
     panel.to_parquet(PROC / "panel_la_quarter.parquet")
     print(f"   panel_la_quarter: {len(panel):,} rows, "
           f"{panel.la_code.nunique()} LAs")
 
-    # monthly panel for the 2026 announcement event study
-    epc_2025q4 = (epc[epc["quarter"] == pd.Period("2025Q4", freq="Q")]
-                  [["la_code", "la_name", "share_D_below", "share_FG"]]
-                  .rename(columns={"share_D_below": "share_D_below_2025q4",
-                                   "share_FG": "share_FG_2025q4"}))
-    pm = (ppd.merge(epc_2025q4, on="la_code", how="inner")
-          .merge(imd[["la_code", "imd_score", "imd_decile_la"]],
-                 on="la_code", how="left"))
-    pm.to_parquet(PROC / "panel_la_month.parquet")
-    print(f"   panel_la_month: {len(pm):,} rows, {pm.la_code.nunique()} LAs")
-
 
 def main():
     epc, name_map = build_epc()
-    ppd = build_ppd(name_map)
+    ppd = build_ppd(name_map)          # -> ppd_la_month.parquet (2026 design)
     imd = build_imd()
     poss = build_possessions()
-    lend = build_lending()
-    build_rural()
-    build_panels(epc, ppd, imd, poss, lend)
+    build_rural()                       # -> rural_lad.csv
+    build_tenure()                      # -> tenure_lad.csv (Census PRS share)
+    build_centroids()                   # -> lad_centroids.csv (Moran's I)
+    build_panels(epc, ppd, imd, poss)
     print("DONE")
 
 

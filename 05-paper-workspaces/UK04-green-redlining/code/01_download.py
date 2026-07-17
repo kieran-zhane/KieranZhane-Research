@@ -12,10 +12,12 @@ Downloads (all open data unless noted in BLOCKERS.md):
      (LA district summaries, xlsx).  OGL v3.
   4. MoJ Mortgage & Landlord Possession statistics Q1 2026 CSV bundle
      (county-court / LA level time series).  OGL v3.
-  5. UK Finance postcode-sector mortgage lending, Q4 2021 (final release of
-     the discontinued series).  Canonical source ukfinance.org.uk blocks
-     non-browser clients (HTTP 403, WAF); the byte-identical public mirror
-     on the London Datastore is used instead.  See BLOCKERS.md.
+  5. Census 2021 TS054 tenure by LA (private-rented share -- the PRS margin
+     on which the 2026 mandate binds).
+
+  UK Finance postcode-sector lending was DROPPED at Rev 3 (user decision):
+  reuse terms could not be confirmed in writing, the series is discontinued
+  at 2021Q4, and it covers only ~73% of lender balances.  See BLOCKERS.md.
 
 Every file is logged to data/raw/MANIFEST.md with URL, download timestamp,
 size and sha256.
@@ -52,16 +54,16 @@ DOWNLOADS = [
     ("MoJ_possessions_CSVs_Q1_2026.zip",
      "https://assets.publishing.service.gov.uk/media/6a0dbe869171ee9f72826ec5/CSVs.zip",
      "MoJ Mortgage & Landlord Possession stats, Q1 2026 release CSV bundle; OGL v3"),
-    ("UKF_mortgage_lending_postcode_Q4_2021.xlsx",
-     "https://data.london.gov.uk/download/24ygn/f40dd366-9018-400b-9a51-e6a577ea3c5f/UK%20Mortgage%20Lending%20Q4%202021.xlsx",
-     "UK Finance postcode-sector mortgage stock, full quarterly time series "
-     "2013Q2-2021Q4 (final release of discontinued series); London Datastore "
-     "public mirror of ukfinance.org.uk file (canonical site returns HTTP 403 "
-     "to non-browser clients)"),
     ("ONSPD_FEB_2026.zip",
      "https://www.arcgis.com/sharing/rest/content/items/3080229224424c9cb53c0b48f5a64d27/data",
      "ONS Postcode Directory Feb 2026 (postcode -> LAD lookup); OGL v3, "
      "contains OS data (c) Crown copyright and Royal Mail data (c) Royal Mail"),
+    ("TS054_2021_tenure_LA.csv",
+     "https://download.ons.gov.uk/downloads/datasets/TS054/editions/2021/versions/4.csv",
+     "Census 2021 TS054 tenure by lower-tier LA (England & Wales), ONS "
+     "version 4 (released 2023-03-28); OGL v3. NOTE: the shared copy at "
+     "02-datasets/data/raw/census/ is unreadable (encrypted-at-rest S3 "
+     "artefact); re-downloaded from the public ONS href here."),
 ]
 
 # HM Land Registry Price Paid Data, yearly files (prod2 S3 endpoint; the
@@ -142,16 +144,16 @@ def main():
             "(ONS Postcode Directory).\n"
             "- Contains Royal Mail data © Royal Mail copyright and database "
             "right 2026 (ONS Postcode Directory).\n"
-            "- MHCLG EPC live tables (D1/EB1, revised vintage 19 May 2026), "
-            "English Indices of Deprivation 2019 and MoJ Mortgage & Landlord "
-            "Possession statistics: © Crown copyright, Open Government "
-            "Licence v3.0.\n"
-            "- UK Finance / Council of Mortgage Lenders postcode-sector "
-            "lending data: no explicit licence published; series "
-            "discontinued at Q4 2021 (final release 1 July 2022). Reuse "
-            "terms must be confirmed in writing with UK Finance before "
-            "publication; until then only derived aggregates are reported "
-            "(see BLOCKERS.md).\n")
+            "- MHCLG EPC live tables (revised vintage 19 May 2026), the "
+            "property-level EPC register (Energy Performance of Buildings "
+            "Register, England & Wales), English Indices of Deprivation 2019 "
+            "and MoJ Mortgage & Landlord Possession statistics: © Crown "
+            "copyright, Open Government Licence v3.0.\n"
+            "- Census 2021 TS054 tenure: Office for National Statistics, "
+            "Open Government Licence v3.0.\n"
+            "- UK Finance postcode-sector lending data: DROPPED at Rev 3 "
+            "(user decision) — reuse terms unconfirmable, series discontinued "
+            "at 2021Q4, ~73% lender coverage. Not used in the paper.\n")
     print(f"\nManifest written to {MANIFEST}")
     if failures:
         print(f"{len(failures)} download(s) FAILED — see MANIFEST.md / BLOCKERS.md",

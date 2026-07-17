@@ -1,6 +1,30 @@
-# BLOCKERS and access-terms findings — UK-4 (as of 2026-07-15)
+# BLOCKERS and access-terms findings — UK-4 (updated 2026-07-17, Rev 3)
+
+## 0. Rev 3 status — UK Finance DROPPED; register aggregate; census re-download
+
+- **UK Finance data is dropped from the pipeline and the paper** (user
+  decision, confirmed by three referees). Reuse terms could not be confirmed
+  in writing, the series is discontinued at 2021Q4, and it covers ~73% of
+  lender balances. `01_download.py` no longer fetches it; the credit-
+  allocation claim is deleted (see RESULTS.md — it did not survive a house-
+  price control anyway). §1 below is retained as the record of why.
+- **Property-level EPC register** (68 GB, 23.5M certs, gitignored, read in
+  place): streaming it inside `02_clean.py` stalled the run repeatedly. It is
+  now aggregated ONCE by `code/00_epc_aggregate.py` (bounded-memory chunks,
+  ~71 s) to the small committed table `data/processed/epc_la_year_band_tenure.csv`.
+  Do not stream the register again; read the aggregate. Limitation: the
+  aggregate carries no UPRN, so composition is a **certificate-flow** share
+  (pooled lodgement years), not a latest-per-property dwelling share — a
+  documented, load-bearing caveat (RESULTS.md).
+- **Census 2021 TS054 tenure**: the shared copy at
+  `02-datasets/data/raw/census/TS054-2021-1-tenure.csv` (and its `.xlsx`) is
+  **unreadable — encrypted-at-rest S3 artefact** (0.39 printable-byte
+  fraction, not a zip, byte-size matches ONS version 1's private S3 href).
+  Re-downloaded the public ONS version 4 CSV in `01_download.py` to
+  `data/raw/TS054_2021_tenure_LA.csv` (331 LAs × 9 tenure categories).
 
 ## 1. UK Finance postcode-sector lending: series DISCONTINUED + WAF-gated site
+### (retained for the record; the data is no longer used)
 
 **What is gated.** `ukfinance.org.uk` (both the postcode-lending page and the
 `/system/files/...xlsx` asset itself) returns **HTTP 403 to any non-browser

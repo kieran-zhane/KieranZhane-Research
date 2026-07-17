@@ -1,229 +1,230 @@
-# RESULTS — UK-4 "Priced Out by the Meter" (stage G2: results-real)
+# RESULTS — UK-4 — **Rev 3, post-red-team rebuild**
 
-**Rev 2 — post-audit corrections applied** (independent audit
-`audit/AUDIT.md`, 2026-07-15, verdict *CONFIRM G2 WITH CORRECTIONS*;
-bit-identical reproduction of Rev 1; all discrepancies D-2…D-8 addressed
-below). Original run and Rev 2 re-run: 2026-07-15. All numbers below were
-computed by the pipeline on downloaded data (provenance:
-`data/raw/MANIFEST.md`). Reproduce with:
+Run date: 2026-07-17. Every number below was computed by the Rev 3 pipeline
+on data documented in `data/raw/MANIFEST.md` and the pre-built register
+aggregate `data/processed/epc_la_year_band_tenure.csv`. Full printout:
+`data/processed/analysis_results.txt`. Reproduce:
 
 ```
-.venv/bin/python code/01_download.py   # downloads + manifest
-.venv/bin/python code/02_clean.py      # builds LA panels (incl. RUC11 rurality)
-.venv/bin/python code/03_analysis.py   # writes data/processed/analysis_results.txt
-.venv/bin/python code/04_figures.py    # writes figures/Figure_1..3
+python code/00_epc_aggregate.py    # 68 GB register -> LA x year x band x tenure (committed, ~71s)
+python code/01_download.py         # downloads + manifest (UK Finance removed; Census TS054 added)
+python code/02_clean.py            # ppd_la_month, tenure, rural, centroids, possessions, imd
+python code/03_analysis.py         # triple-difference + pre-trend + spatial + power
+python code/04_figures.py          # Figure_1 incidence, Figure_2 triple-diff event study
 ```
 
-Full regression printout: `data/processed/analysis_results.txt` (verbatim
-source of every coefficient quoted here).
+## What changed at Rev 3 (three referees, unanimous Major revision)
 
-## Framing note (audit §5)
+1. **UK Finance data DROPPED entirely** (user decision): unconfirmable reuse
+   terms, series discontinued 2021Q4, ~73% lender coverage. The
+   credit-allocation claim is **deleted, not rescued** — referee 2 showed
+   β_D = −0.1402 collapses to −0.0346 (p=0.16) under one house-price control
+   from our own PPD panel and −0.0173 (p=0.25) under full controls.
+2. **The paper is rebuilt** around the one design with a real identifying
+   restriction: the 21 January 2026 EPC-C-by-2030 announcement, which binds
+   the **private-rented sector only**. Identification = triple-difference
+   (D-or-below share × PRS share × post) on Land Registry transactions.
+3. **Composition rebuilt from the property-level register** (23,568,263
+   domestic certificates, 2012–2026), aggregated by `00_epc_aggregate.py` to
+   LA × year × band × tenure. This retires the certificates-vs-dwellings
+   denominator problem and adds the tenure resolution the design needs.
+4. MEES and the IMD/rural composition facts are **demoted to appendix /
+   descriptive** (see §5).
 
-The research question is **"does energy-efficiency-based allocation of
-mortgage credit disadvantage deprived areas?"** — the computed answer is
-**more nuanced than a green-redlining narrative**, and nothing in this file
-should be read as an affirmative redlining finding: the deprivation gradient
-in low-rated stock is modest (+3.75 pp across the LA IMD decile range), F/G
-stock is concentrated in rural rather than deprived LAs, and mortgage
-possession claims load on deprivation, not on low-EPC stock. The robust
-distributional fact is a *credit-quantity* gradient: areas with more
-D-or-below certificates carry substantially less outstanding mortgage credit,
-conditional on deprivation (cross-sectional, associational).
+## Independent verification of the register aggregate (adopt nothing on trust)
 
-## 0. Data actually obtained (row counts)
+Computed directly from `epc_la_year_band_tenure.csv` (matches the figures the
+coordinator supplied — I recomputed, did not adopt): **23,568,263**
+certificates, **320** LAs, D-or-below share **53.24%**, private-rented share
+**18.77%**.
 
-| dataset | rows / coverage |
-|---|---|
-| MHCLG live table D1 (**revised vintage of 19 May 2026** — LA-allocation revision; e.g. our E&W 2026Q1 lodgement total is 437,200 vs "416,000" in the 23-Apr-2026 first-release statistical bulletin) | 22,260 LA-quarter rows after harmonising to 318 current LADs (296 England + 22 Wales), 2008Q4–2026Q1 |
-| MHCLG live table EB1 (existing dwellings only; robustness denominator) | same structure, used at 2021Q4 cross-section |
-| HMLR Price Paid Data 2015–2026 (category A) | 9,614,295 transactions; district→LA match 100.0000%; 43,529 LA-month rows (2015-01–2026-05) |
-| English IMD 2019 (File 7, LSOA) | 32,844 LSOAs → population-weighted scores for 296 current English LADs |
-| MoJ possessions LA CSV | 528,532 raw rows → 29,492 LA-quarter rows, 2003Q1–2026Q1 |
-| UK Finance postcode-sector mortgage stock | 11,087 sectors × 35 quarters (2013Q2–2021Q4), 322,474 non-missing obs; sector→LAD match 99.99%; 12,580 LAD-quarter rows. **Coverage caveat (audit D-5):** participating lenders only (~72–74% of UK residential balances per audit §2b tie-out vs FCA/BoE MLAR); suppressed residuals <1%. Series discontinued at Q4 2021. |
-| ONSPD Feb 2026 | postcode→LAD lookup; RUC11 rural-share per LAD; WIMD 2019 ranks (1,909 Welsh LSOAs) |
+## THE CENTRAL RESULT: the triple-difference does NOT identify
 
-Panels: `panel_la_quarter.parquet` 22,260 rows × 318 LAs;
-`panel_la_month.parquet` 43,529 rows × 318 LAs.
+### Face-value estimate (log transactions), monthly LA panel 2024-01–2026-05, N=9,214, 318 LAs, LA + month FE, cluster-LA:
 
-**Denominator caveat (audit D-2, applies throughout).** All "stock
-composition" quantities are computed over **cumulative lodged EPC
-certificates** (2008Q4→t), **not dwellings**: a re-certified dwelling is
-counted at each lodgement, new-build certificates are included in D1 (D-7),
-and certification intensity varies systematically across areas (computed
-diagnostics: corr(z(certs/pop), z(IMD)) = +0.29; corr with z(D-share) =
-−0.22; 27 of 296 LAs exceed 1 certificate per 2.3 residents at 2021Q4 —
-England-wide, cumulative certificates reach 27,391,760 by 2025Q4, of the
-order of the national dwelling stock). Everything below is therefore worded
-**"per lodged EPC certificate"**, and the credit-allocation result carries a
-full denominator-robustness suite (§iii).
-
-## (i) MEES diff-in-diff (treatment intensity = z(F/G share of certificates, 2017Q4))
-
-Treatment distribution across 318 LAs: mean F/G share 0.0682, p25 0.0466,
-p75 0.0797, max 0.3562.
-
-Two-way fixed effects (LA + quarter), SEs clustered by LA.
-**April 2018 phase** (window 2015Q1–2019Q4, post = 2018Q2+), N = 6,360:
-
-| outcome | β (z(F/G)×post) | SE | p |
+| term | β | SE | p |
 |---|---|---|---|
-| log transactions | +0.0269 | 0.0041 | <0.0001 |
-| log median price | −0.0028 | 0.0030 | 0.36 |
-| log outstanding mortgage stock (UKF) | −0.0185 | 0.0028 | <0.0001 |
+| zD × post (low-EPC, any tenure) | +0.0169 | 0.0073 | 0.021 |
+| zPRS × post (high-PRS, any EPC) | −0.0140 | 0.0081 | 0.087 |
+| **zD × zPRS × post (triple-diff γ)** | **+0.0235** | **0.0068** | **0.0005** |
 
-**Joint pre-trend tests (audit D-3) — BOTH main outcomes fail.** Wald tests
-that the eight pre-2018Q1 event-study interactions are jointly zero
-(cluster-robust; statsmodels F-form, F = W/8):
+Prices: **γ = +0.0009 (SE 0.0065, p=0.88) — null.** So no price response on
+the PRS margin at all.
 
-| outcome | F(8, ·) | p |
+### The joint pre-trend test the prior draft never ran — and it FAILS
+
+Cluster-robust joint Wald test that the 24 pre-announcement monthly triple
+interactions (zD×zPRS×month) are zero:
+
+| outcome | triple-diff pre-trend F(24, ·) | p |
 |---|---|---|
-| log transactions | 8.4 | 2.6e-10 |
-| log median price | 1.9 | 0.064 |
-| log lending | 8.0 | 7.1e-10 |
+| **log transactions** | **7.62** | **4.7e-20** |
+| log median price | 8.51 | 1.3e-22 |
 
-(The audit's W-statistics 67.0 / 64.3 are the same tests in χ²-form = 8F.)
+For comparison, the naive zD×post design (the prior headline) fails too:
+F(24)=5.84 (p=9.6e-15) transactions; excl. SDLT months F(22)=5.05 (p=1.3e-11);
+prices F(24)=3.43 (p=2.9e-07). (Red-team referee 2 reported F(11)=7.66 on a
+shorter 2025-only window; my longer 25-month window reproduces the same
+verdict independently — the design fails pre-trends whichever window is used.)
 
-**Consequently the MEES-2018 DiD estimates are reported as DESCRIPTIVE, not
-causal — for transactions as well as lending:**
+**These failures are the same order as, or worse than, the MEES event studies
+(F=8.4/8.0) that this project already demoted to "descriptive."** By the
+paper's own claim-discipline standard, the +2.35% triple-difference **cannot
+be attributed to the announcement.** The pre-period path is visibly not flat
+(Figure 2): individually significant swings of −0.033 (2024-03), −0.024
+(2025-07), etc.
 
-- *Transactions* (+2.7% per SD): pre-path oscillates (−0.058 in 2016Q1,
-  +0.045 in 2017Q4); the large 2017Q4 coefficient sits one quarter before
-  commencement and is plausibly **anticipation** (the 2015 Regulations
-  pre-announced the April-2018 deadline), which is observationally
-  equivalent to a pre-trend in this design.
-- *Lending* (−1.9% per SD): smooth **monotone declining pre-path** from
-  +0.029 (2016Q1) through the 2018Q1 base to −0.031 (2021Q4) (Figure 2b) —
-  the relative credit decline in high-F/G areas pre-dates the mandate; the
-  honest statement is that credit was already draining from low-EPC areas
-  before MEES and the drain continued through both phases.
+### The face-value estimate is also fragile
 
-**April 2020 phase** (2019Q1–2021Q4, post = 2020Q2+; N = 3,816) —
-**COVID-confounded, not interpretable**: transactions +0.0125 (SE 0.0053);
-price +0.0048 (SE 0.0027); lending −0.0084 (SE 0.0015).
-
-## (ii) 21 January 2026 Warm Homes Plan announcement (EPC C by 1 Oct 2030, PRS)
-
-Monthly LA panel; treatment = share of certificates rated D-or-below at
-2025Q4, **z-standardised over the 318-LA cross-section** (audit D-8 fix;
-Rev 1 standardised over LA-months, β 0.0236 vs 0.0238 — immaterial); LA +
-month FE; cluster LA; base 2025-12; window 2025-01–2026-05; N = 5,401.
-
-Pooled post DiD (post = 2026-02+), **with audit-D-10 robustness rows**:
-
-| sample | log transactions β (SE, p) | log median price β (SE, p) |
-|---|---|---|
-| full window | **+0.0238 (0.0079, p=0.003)** | +0.0098 (0.0047, p=0.037) |
-| drop SDLT months 2025-03/04 | +0.0238 (0.0084, p=0.005) | +0.0106 (0.0035, p=0.003) |
-| drop provisional 2026-04/05 | +0.0195 (0.0070, p=0.005) | +0.0142 (0.0046, p=0.002) |
-| drop both | +0.0199 (0.0069, p=0.004) | +0.0148 (0.0039, p=0.0001) |
-
-High-D-share LAs saw ~2–2.4% more transactions per SD in the four months
-after the announcement, robust to the SDLT-forestalling months and to the
-provisional final months. Monthly event-study coefficients (Figure 3) are
-individually insignificant post-announcement (2026-02 +0.0122 (SE 0.0093),
-2026-03 +0.0077 (0.0124), 2026-04 +0.0172 (0.0154), 2026-05 +0.0214
-(0.0212)).
-
-**Power/validity limits (explicit):** PPD complete only to ~2026-03
-(national counts 42,002 in 2026-03 → 14,746 in 2026-05: registration lag);
-month FE absorb aggregate but not differential lag; 2025-03/04 SDLT
-forestalling contaminates the pre-period (122,843 → 33,683 national counts);
-with 4 post months the design detects only effects ≳2% on transactions.
-
-## (iii) Distributional facts (England, certificates lodged to 2025Q4)
-
-EPC band shares of lodged certificates by LA IMD decile (Figure 1; decile 10
-= most deprived): share D-or-below rises from 0.5296 (decile 1) to 0.5672
-(decile 10); gap +3.75 pp. Full table:
-`data/processed/fig1_epc_by_imd_decile.csv`.
-
-Cross-LA OLS (N=296, HC1):
-- share_D_below ~ z(IMD): β = +0.0079 (SE 0.0045, p = 0.077)
-- share_FG ~ z(IMD): β = −0.0036 (SE 0.0015, p = 0.014)
-
-**Rurality test (audit D-4 — now tested, not asserted).** Using the RUC11
-rural postcode share per LAD (computed from ONSPD; mean 0.243 across 318
-LADs): share_FG ~ z(IMD) + z(rural share), N=296, R²=0.493:
-**β_rural = +0.0215 (SE 0.0028, p = 3.9e-14)**; β_IMD **flips positive**
-conditional on rurality: +0.0053 (SE 0.0011, p = 1.2e-06);
-corr(share_FG, rural share) = 0.681. The F/G concentration is primarily a
-**rural** phenomenon (the unconditional negative IMD gradient reflected
-rural LAs being less deprived on average, corr(rural share, z(IMD)) =
-−0.42); *within* a rurality level, more deprived LAs do carry more F/G
-stock.
-
-- Mortgage possession claims per 1,000 lodged certificates (2019) ~ z(F/G)
-  + z(IMD): β_FG = −0.1032 (SE 0.0182), β_IMD = +0.1980 (SE 0.0219) —
-  possessions load on deprivation, not low-EPC stock.
-
-**Credit-allocation cross-section (2021Q4) with denominator-robustness suite
-(audit D-2), N=296, HC1:**
-
-| specification | β_D | SE | p |
+| robustness (log transactions γ) | γ | SE | p |
 |---|---|---|---|
-| headline: log(lending **per lodged certificate**) ~ z(D)+z(IMD) | −0.1402 | 0.0238 | 4.0e-09 |
-| free denominator: log(lending) ~ z(D)+z(IMD)+log(certificates) | −0.1237 | 0.0198 | 4.1e-10 |
-| population denominator: log(lending/pop) ~ z(D)+z(IMD) | −0.1734 | 0.0213 | 3.6e-16 |
-| headline + certification-rate control z(certs/pop) | −0.1678 | 0.0226 | 1.2e-13 |
-| EB1 (existing-dwellings-only) denominator | −0.1712 | 0.0231 | 1.2e-13 |
-| fully EB1 (denominator + z(D-share) both from EB1) | −0.1797 | 0.0218 | 1.6e-16 |
+| baseline (cluster-LA) | +0.0235 | 0.0068 | 0.0005 |
+| cluster-REGION (10 clusters; few-cluster caveat) | +0.0235 | 0.0054 | <0.001 |
+| region × month FE (HC1) | **+0.0145** | 0.0072 | 0.046 |
+| England only | +0.0252 | 0.0068 | 0.0002 |
+| drop SDLT months 2025-03/04 | +0.0241 | 0.0069 | 0.0005 |
+| **drop provisional 2026-04/05** | **+0.0117** | 0.0063 | **0.065** |
+| within-PRS D-share treatment | +0.0301 | 0.0074 | 0.0001 |
+| + outright-share × post control | +0.0251 | 0.0073 | 0.0006 |
 
-A 1-SD higher D-or-below share **is associated with** 12–18% less
-outstanding mortgage credit per certificate/resident, conditional on
-deprivation, in every denominator treatment (β_IMD in the headline spec:
-−0.3044, SE 0.0188). Cross-sectional and associational — no causal wording.
-Lending numerator covers participating UK Finance lenders (~73% of
-balances), all tenures; denominator is certificates — a level-interpretation
-mismatch partially resolved by the per-certificate wording.
+Two findings that kill the causal reading: (i) region×month FE cut γ by 38%
+(to +0.0145) — most of the signal is between-region monthly variation, not
+within-region response; (ii) **dropping the two provisional
+registration-lag months (2026-04/05) removes significance (+0.0117,
+p=0.065)** — the entire post response loads on the two months whose data are
+materially incomplete (Figure 2: the two orange points). National PPD counts
+fall 42,002 (2026-03) → 33,193 (2026-04) → 14,746 (2026-05): those months
+will roughly double as registrations arrive.
 
-Wales (22 LAs): Spearman ρ(mean WIMD-2019 rank, share D-or-below) = 0.089 —
-no meaningful gradient; WIMD not comparable to English IMD (BLOCKERS §5).
+### Power (honest MDE)
 
-## Figures (300 dpi, colour-blind-safe: viridis ordinal bands, Okabe–Ito series)
+MDE at 80% power, 5% two-sided = 2.80 × SE:
 
-- **Figure_1_epc_composition_by_imd_decile.png** — *EPC band composition of
-  lodged domestic certificates by LA IMD decile (England, cumulative
-  lodgements 2008Q4–2025Q4, revised D1 vintage of 19 May 2026). Share rated
-  D-or-below printed above each bar. Certificates, not dwellings;
-  re-certified dwellings counted per lodgement.*
-- **Figure_2_mees_event_study.png** — *MEES event studies, top-quartile
-  F/G-share LAs vs rest, base 2018Q1, 95% CI, cluster-LA. (a) log
-  transactions 2016Q1–2019Q4; (b) log outstanding mortgage stock
-  2016Q1–2021Q4 (COVID shaded). Joint pre-trend tests reject flat pre-paths
-  for BOTH panels (F=8.4 and F=8.0, p<1e-9): estimates are descriptive.*
-- **Figure_3_2026_announcement_event_study.png** — *Event study around the
-  21 Jan 2026 Warm Homes Plan announcement: coefficients on z(share
-  D-or-below, 2025Q4) × month, base 2025-12, 95% CI, cluster-LA. (a) log
-  transactions; (b) log median price. Final two months shaded provisional.
-  Post window 4 months — monthly effects below ~2–4% undetectable.*
+| design | estimate | SE | MDE(80%) | \|est\|/MDE |
+|---|---|---|---|---|
+| naive DiD zD×post (transactions) | +3.39% | 0.0085 | 2.4% | 1.42 |
+| triple-diff γ (transactions) | +2.35% | 0.0068 | 1.9% | 1.24 |
+| triple-diff γ (prices) | +0.09% | 0.0065 | 1.8% | 0.05 |
 
-## Honest bottom line (Rev 2)
+The transactions estimates sit ~1.2–1.4× their MDE — a first significant
+estimate at the detection boundary of a four-month window. If the true effect
+were ~1%, power is low and the expected published magnitude conditional on
+significance is ≈2× the truth (Type-M / exaggeration). Even setting the
+failed pre-trend aside, this design cannot credibly distinguish a real ~1%
+effect from noise on four months of partly-provisional data.
 
-1. The **credit-quantity gradient is the robust fact**: −12% to −18% less
-   outstanding mortgage credit per certificate/resident per SD of
-   D-or-below share, conditional on IMD, across six denominator treatments.
-   Cross-sectional, associational.
-2. **Both MEES event studies fail joint pre-trend tests** (transactions
-   F=8.4, lending F=8.0; p<1e-9): the +2.7% transactions and −1.9% lending
-   DiDs are descriptive; the 2017Q4 transactions uptick is plausibly
-   anticipation, which this design cannot separate from a pre-trend.
-3. The **2026 announcement transactions effect (+2.0–2.4% per SD) is
-   robust** to SDLT and provisional-month exclusions, with disclosed
-   short-window power limits.
-4. The distributional pattern **does not support an affirmative
-   green-redlining narrative**: the deprivation gradient in D-or-below
-   certificates is modest (+3.75 pp deciles 1→10); F/G stock is
-   predominantly **rural** (tested, RUC11), and within rurality mildly
-   deprivation-tilted; possessions load on deprivation, not EPC.
+### Spatial dependence (referee 2's Moran's I concern, on the new design)
 
-## Attribution
+Moran's I (k=10 NN, row-standardised, 999-perm), N=318:
 
-Contains HM Land Registry data © Crown copyright and database right 2026,
-licensed under the Open Government Licence v3.0. ONS Postcode Directory:
-Office for National Statistics licensed under OGL v3.0; contains OS data ©
-Crown copyright and database right 2026; contains Royal Mail data © Royal
-Mail copyright and database right 2026. MHCLG EPC live tables (revised
-vintage 19 May 2026), English IoD 2019, MoJ possession statistics: © Crown
-copyright, OGL v3.0. UK Finance / Council of Mortgage Lenders
-postcode-sector lending data: reuse terms pending written confirmation
-(BLOCKERS.md §1); derived aggregates only.
+| quantity | I | perm p |
+|---|---|---|
+| z(EPC D-below share) | 0.343 | 0.001 |
+| z(Census PRS share) | 0.472 | 0.001 |
+| LA post−pre change in log transactions | 0.298 | 0.001 |
+
+Treatment intensities and the outcome change are all strongly spatially
+clustered; LA-clustered SEs alone overstate precision. Region-clustered SEs
+and region×month FE are reported above. (The prior deleted credit
+cross-section's residual Moran's I was 0.644; that regression no longer
+exists.)
+
+## What survives without UK Finance: one clean DESCRIPTIVE fact
+
+**The incidence asymmetry (Figure 1).** From the property register
+(tenure-resolved, all lodgement years):
+
+| tenure | D-or-below share | certificates |
+|---|---|---|
+| owner-occupied | **65.3%** | 11,468,751 |
+| private rented | **58.3%** | 4,423,537 |
+| social rented | 40.0% | 4,253,570 |
+| all | 53.2% | 23,568,263 |
+
+**The 2030 EPC-C mandate binds private-rented stock, which is BETTER-rated
+than the owner-occupied stock it leaves untouched.** The policy targets the
+*better* half of the low-efficiency stock; the worst-rated stock is
+owner-occupied and outside the mandate. This is a clean, novel, policy-
+relevant descriptive fact that requires no identification — and it directly
+contradicts a "worst-first" reading of the mandate. It also explains why the
+triple-difference is weak: cross-LA corr(EPC D-below share, Census PRS share)
+= **−0.179** (and within-PRS D-share vs PRS share = −0.285) — the areas with
+the most low-EPC stock are *not* the high-PRS areas, so the interaction the
+design needs is thin to begin with.
+
+Caveats on this fact (documented, load-bearing): it is a **certificate-flow**
+composition pooled over 2012–2026 (the committed aggregate carries no UPRN,
+so latest-per-property dedup is not possible from it; a re-certified property
+counts once per lodgement). As a *share* (D-or-below / all, within tenure)
+it is robust to that, but it is a certificate share, not a dwelling share.
+It partly replicates ONS annual EPC statistics and Buyuklieva et al. (2024,
+Frontiers in Sustainability), who use ~14M property-level EPCs with
+multilevel models by deprivation and rural/urban — so it must be **cited, not
+led with** as novel, except for the specific tenure-incidence-vs-mandate framing.
+
+## Demoted to appendix / descriptive (§5)
+
+- **MEES event studies** (Apr 2018 / Apr 2020): both fail joint pre-trends
+  (F=8.4 transactions, F=8.0 lending) — kept only as an appendix note.
+  Fuerst, Huang & Sheppard (2025, Energy Policy) already own the MEES quantity
+  margin with 520k property-level listings, a boundary RDD, and a finding of
+  increased PRS sales post-MEES; an LA-level continuous-treatment DiD that
+  fails its pre-trends cannot compete and is not presented as a result.
+- **IMD × EPC gradient and the rural-vs-deprivation reversal**: confirmatory
+  replications of Buyuklieva et al. (2024) and ONS annual statistics — cite,
+  do not lead.
+
+## Corrections carried from Rev 2
+
+- Log-point→percent: log coefficients are reported as `exp(β)−1` percentages
+  (γ=+0.0235 → +2.38%; the deleted credit band "12–18%" was overstated —
+  −0.1237…−0.1797 → −11.6% to −16.4%). The credit claim is deleted regardless.
+
+## Figures (300 dpi, colour-blind-safe: Okabe–Ito)
+
+- **Figure_1_incidence_by_tenure.png** — D-or-below share of the certified
+  stock by tenure (owner 65.3% > PRS 58.3% > social 40.0%; register,
+  2012–2026). The mandate (PRS-only) binds the better-rated stock.
+- **Figure_2_triple_diff_event_study.png** — triple-difference event study
+  on log transactions: monthly zD×zPRS coefficients, 95% CI, base 2026-01
+  (announcement). Pre-path not flat (joint F=7.62, p<1e-19); the post
+  response loads on the two provisional registration-lag months. The design
+  does not identify.
+
+## HONEST ASSESSMENT: does a paper remain?
+
+**The causal paper does not survive.** Every event-study design in this
+project — MEES 2018, MEES 2020, the naive 2026 DiD, and now the
+theoretically-motivated 2026 triple-difference — **fails a joint pre-trend
+test.** The triple-difference, which was the identification the referees
+demanded be brought into the paper, fails as decisively as the designs it was
+meant to replace (F=7.62, p≈5e-20), is null on prices, halves under
+region×month FE, and loses significance when the two incomplete months are
+removed. Per the brief: this is the finding, stated plainly rather than
+salvaged. There is no credible causal estimate of the 2026 announcement
+effect in these data at this time.
+
+**What remains is not a Q1-journal causal paper but could be one of:**
+1. A short **descriptive / measurement note**: the tenure-resolved incidence
+   fact (the mandate misses the worst, owner-occupied stock), plus the honest
+   null — "why LA-level quasi-experimental designs cannot yet identify the
+   2026 announcement effect" (four months of provisional data; pre-trends
+   dominated by SDLT forestalling and spatial regional shocks; the D×PRS
+   interaction is thin because low-EPC and high-PRS geographies diverge,
+   corr = −0.18). This is publishable in *Energy Policy* or as a data
+   descriptor, not *Energy Economics*, and much of the incidence fact
+   replicates existing work (Buyuklieva 2024; ONS).
+2. A **deferred re-estimation**: the announcement is real and recent; with
+   completed PPD registrations (the 2026-04/05 months roughly doubling) and a
+   longer post-window, the triple-difference should be re-run. But on
+   *today's* data it does not identify, and the paper should not claim
+   otherwise.
+
+My recommendation to the user: **do not submit a causal claim.** Either (a)
+reframe as the descriptive incidence note + documented null and target
+*Energy Policy*, foregrounding the property-level tenure-resolved measurement
+apparatus (the genuine, citable contribution) and citing Buyuklieva et al.
+(2024), ONS, and Fuerst et al. (2025); or (b) shelve the announcement study
+for re-estimation once 2026 registrations complete. The measurement
+infrastructure and the audit/red-team trail are the real assets; the causal
+result is not there.

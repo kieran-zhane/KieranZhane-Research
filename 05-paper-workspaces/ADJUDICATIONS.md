@@ -470,6 +470,74 @@ itself an artefact. See below.
 
 ---
 
+## A12 — UK-4: every event-study design fails its pre-trends. The causal paper is dead.
+
+**Date:** 17 July 2026 · **Affects:** UK-4 · **Source:** red team (3 referees) + Rev 3 rebuild ·
+**Verified by the supervisor against `es_triple_log_trans.csv`**
+
+**The sequence.** UK-4 has now had three identification strategies, and all three fail the same
+test:
+- MEES 2018/2020 event studies: joint pre-trend F = 8.4 / 8.0 (established at G2, demoted to
+  "descriptive").
+- The naive 2026 announcement DiD: F = 5.84, p = 9.6e-15.
+- The theoretically-motivated **triple-difference** (D-share × PRS-share × post) that R1 and R3
+  demanded as the correct identification off the mandate's actual margin: **F(24) = 7.62,
+  p = 4.7e-20**.
+
+**Supervisor verification.** I read the triple-difference event-study coefficients directly.
+The pre-period (2024–2025) carries individually significant, sign-switching interactions
+(−0.033 in 2024-03, −0.025 in 2024-09, −0.024 in 2025-07, +0.023 in 2025-10) — no flat
+counterfactual exists. The entire post-response is two months, **2026-04 (+0.032) and 2026-05
+(+0.021)**, which are ~half-complete registration-lag data; every earlier post-month is null.
+Drop the two provisional months and significance is gone (+0.0117, p = 0.065). Region×month FE
+cuts the face-value estimate 38%. The +2.35% "effect" sits ~1.2–1.4× its own MDE — first-significant
+at the detection boundary, high exaggeration risk.
+
+**Earlier, the headline had already died** (verified by me and by R2): β_D −0.140 → −0.035
+(p = 0.16) under a house-price control from the paper's own panel; −0.017 (p = 0.25) under full
+controls. The "−12–18% less mortgage credit" was cheaper houses in the North.
+
+**Two of the four original facts are someone else's** (R3): Buyuklieva et al. (2024, *Frontiers in
+Sustainability*) and ONS's annual EPC statistics already publish the rural/deprivation geography.
+
+**User decisions applied:** UK Finance data dropped entirely (reuse terms unconfirmable, series
+discontinued 2021Q4, three referees said an unconfirmed-permission data statement is not
+submittable); rebuild narrow and honest.
+
+**Supervisor resolution: do not submit a causal claim. UK-4 is not a causal paper.**
+
+What actually survives, and it is thin:
+1. **A descriptive tenure-incidence fact** (computed independently by me and the pipeline from the
+   23.6M-certificate register): owner-occupied stock is **more** D-or-below (65.3%) than
+   private-rented (58.3%) than social (40.0%). The 2030 mandate binds PRS — the *better-rated*
+   half of the low-efficiency stock — so it does not target the worst stock. Policy-relevant,
+   needs no identification, but **partly replicates Buyuklieva et al. and ONS** — cite, do not
+   lead. It also explains the dead triple-difference: cross-LA corr(D-share, PRS-share) = −0.18,
+   so low-EPC and high-PRS geographies diverge and the interaction is thin by construction.
+2. **A documented null** on why LA-level designs cannot yet identify the 2026 announcement effect,
+   with the tenure-resolved property-level apparatus as the methodological contribution.
+
+**Why not "defer and re-estimate like UK-1b":** the post-window recency (two incomplete months)
+is real, but it is NOT the binding problem. The **pre-trend failure is structural** — the
+high-D×high-PRS transactions series is not flat pre-announcement regardless of post-window
+completeness. A complete 2026 PPD vintage fixes the power problem, not the parallel-trends problem.
+So deferral does not rescue the causal claim; it would need a fundamentally different design
+(a cleaner shock, an RDD on a threshold, or property-level panel data that is not public).
+
+**Standing:** at most a short **Energy Policy** descriptive/measurement note (the tenure-incidence
+fact + the honest null + the apparatus), or non-submission. This is the second paper to lose its
+causal claim entirely (with UK-12), and unlike UK-2/UK-7/UK-8/UK-11 there is no strong residual
+finding to rebuild around — the survivor is descriptive and partly pre-published. **Recommend the
+note only if it is framed as a null-plus-apparatus contribution; otherwise stand it down.**
+
+**Process credit.** The pipeline ran the triple-difference that its referees demanded — the design
+most likely to *save* the paper — reported that it failed its own pre-trend test, and wrote "do
+not submit a causal claim" into RESULTS.md. It also caught and corrected a wrong guessed DOI via
+Crossref, and found the shared Census TS054 copy was an unreadable encrypted-at-rest artefact and
+re-downloaded the public version. No number was adopted on trust; no result was salvaged.
+
+---
+
 ## A11 — UK-8: the inversion is not robust. A3 was wrong. The paper is a protocol, not a result.
 
 **Date:** 16 July 2026 · **Affects:** UK-8 · **Source:** all three G5 referees (JFS) ·

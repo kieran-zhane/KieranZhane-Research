@@ -1,0 +1,5 @@
+data/raw/*
+!data/raw/MANIFEST.md
+data/processed/*.parquet
+data/processed/_rev2_archive/
+.venv/
