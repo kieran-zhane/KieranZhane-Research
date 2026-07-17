@@ -4,7 +4,7 @@
 
 **Pillar:** P1 (climate/transition → credit) · **Phase:** 1 · **Primary target:** Journal of Financial Stability
 
-**Stage gate:** G0 — blocked on user registration (see [`PAPER-PROTOCOL.md`](../PAPER-PROTOCOL.md))
+**Stage gate:** Stage 0 identification check FAILED (17 Jul 2026) — the 1 Jan 2009 Flood Re cutoff is not resolvable in public data; the RDD is not identified and work stopped per protocol. See `BLOCKERS.md` (verdict and reasons) and `RESULTS.md` (all computed evidence). The earlier G0 registration blocker was resolved; the register was read in full (23,568,263 certificates).
 
 ## Gap
 

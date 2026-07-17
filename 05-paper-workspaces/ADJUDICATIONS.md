@@ -470,6 +470,109 @@ itself an artefact. See below.
 
 ---
 
+## A14 — UK-5: the Flood Re 2009 cutoff is not resolvable in public data. Blocked by design.
+
+**Date:** 17 July 2026 · **Affects:** UK-5 · **Source:** Stage-0 identification check ·
+**Verdict:** NOT IDENTIFIED — documented infeasibility, stopped before analysis
+
+Flood Re eligibility turns on build date before 1 January 2009. The pipeline enumerated the
+full 23,568,263-certificate register (not a sample) and established that the cutoff cannot be
+resolved in the public data:
+
+1. **2009 is not a band edge.** `construction_age_band` puts the cutoff strictly *inside*
+   "2007-2011" and "2007 onwards"; nearest edges are 2007 and 2012. 588,136 certificates
+   (2.5%) sit in bands whose interval contains the cutoff, eligibility unobservable within.
+2. **The exact-year subset is a publication-window artefact.** The register publishes
+   lodgements from 2012 onward, so construction-time certificates for 2007-2011 cohorts are
+   absent; distinct-UPRN counts step 5,558 (2008) → 6,601 (2009) → 63,702 (2011) → 162,045
+   (2013) — an 11–29× rise impossible as a cohort density during the housebuilding bust,
+   i.e. the lodgement window, not construction.
+3. **Fuzzy/cohort designs at the nearest edges fail.** 2012 has both sides ineligible (no
+   first stage); 2007 coincides with the Part L 2006 building-regulation uplift, conflating
+   insurability with construction-standard vintage — the exact confound the 2009 design
+   existed to avoid.
+4. **No other public source:** PPD dates first sale not completion; VOA is LSOA-aggregate;
+   address-level build dates exist only in non-public data.
+
+**Supervisor resolution: blocked by design, like UK-1b — not withdrawn.** This is a *documented
+data-infeasibility of a widely-proposed design*, which is itself a modest, honest, citable
+finding. **Named unblock** (BLOCKERS.md): the 2008-2011 lodgement archive from the superseded
+epc.opendatacommunities.org platform, via a user-level request to MHCLG; even then, EPCs became
+mandatory for new dwellings only 6 April 2008, so at best a ~±8-month lodgement-date design in
+Apr 2008–Sep 2009. **Process credit:** the pipeline ran Stage 0, returned NO, and stopped —
+it did not force RDD estimates, flood-zone joins or EA downloads on an unidentified design.
+
+---
+
+## A13 — UK-1a: the finding is real, the mechanism is backwards. Major revision, likely retarget.
+
+**Date:** 17 July 2026 · **Affects:** UK-1a · **Source:** all three G5 referees ·
+**Verified by the supervisor against `analysis_sample.parquet`**
+
+**The result survives, verified three ways.** All three referees reproduced the sign reversal
+exactly; the measurement econometrician refit M1/M4 from microdata (match to 3 dp), confirmed
+the inversion in raw unadjusted rates, and verified the concentration filter is the only M1/M4
+difference. No manuscript table failed to reproduce.
+
+**But the paper's mechanism is wrong, and I confirmed the correct one.** Event rate by
+registered-office concentration is **non-monotone (inverted-U)**, computed from the estimation
+sample:
+
+| firms/address | 1 | 2–5 | 6–20 | 21–100 | **101–1000** | **1001+** |
+|---|---|---|---|---|---|---|
+| insolvency rate | 0.86% | 0.92% | 1.33% | 1.79% | **4.95%** | **0.25%** |
+
+The inversion is driven by the **101–1000 band: insolvency practitioners**, whose offices
+accumulate failed companies' registered addresses *upon liquidation*. This is **reverse
+causality** — insolvency produces the concentration, not the reverse. The **1001+ mega-agents**
+(the paper's own title, "75,522 companies at one address") have the **lowest** event rate and
+barely enter the result; the title leads with the least relevant population. The paper's
+"agent offices are well-rated A/B buildings full of shells" story is a **3.5pp** band tilt
+(≤5-firm 20.0% A/B vs >5-firm 23.5%) — far too weak to reverse a sign, and R2's proposed
+"energy-directionality" reframe rests on the same weak tilt. The removal of 3 IP addresses
+flipping M4 band A from 2.62 to 0.54 (R1) is consistent with this.
+
+**Unanimous secondary findings:**
+- **No clustered SEs (all three).** The band is assigned at premises level; firms share
+  addresses. Premises-clustered, M4 band A goes from p ≈ 1e-77 to **p = 0.08**. M1 (the
+  filtered, recommended model) survives clustering. The headline p-value is an iid artefact.
+- **Outcome-informative sample selection (R1, R3).** Listwise deletion on missing SIC drops
+  201 of 1,332 primary events, 199 of them in liquidation — selection on the outcome, inside a
+  paper about selection. Retain via an explicit missing category.
+- **A concealment to fix (R1).** §5.1 presents band G's erratic path (0.81 → 3.35) as a cured
+  non-convergence artefact, but the shipped *converged* run still shows band G 0.83 → 3.32
+  (p = 6e-27), and Table 9 omits band G. Do not hide it; report it.
+- Stale RESULTS.md §2.2 multiplicity figures (mean 8.31 vs shipped 10.25; max 30,610 vs 30,608).
+
+**Supervisor resolution: major revision, and the mechanism correction makes the paper better.**
+
+1. **Rewrite the mechanism around the inverted-U and IP-office reverse causality.** This is a
+   *sharper* cautionary tale than the original: address concentration is partly an *outcome*
+   (failed firms migrate to practitioners' offices), so an address join induces reverse
+   causality, not merely selection. Show the event-rate-by-concentration curve as a headline
+   exhibit. Drop the "well-rated A/B buildings" claim.
+2. **Cluster everything at address level.** Report that M4's significance is an iid artefact and
+   that M1 survives — this strengthens the paper's actual recommendation (use the filter).
+3. **Fix the sample selection** (missing-SIC category) and **stop concealing band G**.
+4. **Reconsider the title** — it leads with the mega-agent count, which the mechanism shows is
+   the least relevant population.
+
+**Venue (R2 and R3 concur; my mechanism finding tips it further):** Energy Economics is a likely
+desk-reject as framed (~55–65%, R3) — the paper announces "this is not an energy result", the
+energy outcomes are survivor-conditioned or not-identified, and the energy-directionality reframe
+that would save EE-fit is weak. **Best expected value: Data & Policy** (methods/measurement), or
+**Energy Policy** (where the EPC data-quality literature lives) if an energy venue is wanted.
+Drop JBES (no econometric innovation in its sense). Novelty independently re-confirmed FIRST for
+the sharpened claim (concentration-as-hazard + inversion + validated screen); the *fact* is not
+novel (a Dec 2025 fincrime blog used nearly the same headline), which reinforces reconsidering
+the title.
+
+**Standing:** still the best-executed paper in the programme and its finding is real. The
+revision is substantial (mechanism rewrite + clustering + selection fix) but every fix is
+computable from data in hand, and none threatens the central result.
+
+---
+
 ## A12 — UK-4: every event-study design fails its pre-trends. The causal paper is dead.
 
 **Date:** 17 July 2026 · **Affects:** UK-4 · **Source:** red team (3 referees) + Rev 3 rebuild ·

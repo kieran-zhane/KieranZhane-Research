@@ -59,7 +59,7 @@
 | UK-2 | Supplier-failure early warning | P1/P2 | 1 | Energy Economics |
 | UK-3 | Fuel poverty → household arrears | P3 | 1 | Ecological Economics |
 | ~~UK-4~~ | ~~Green redlining: MEES & the 2030 mandate~~ **WITHDRAWN** — all three designs fail pre-trends (A12) | P3 | — | — |
-| UK-5 | Flood Re discontinuity → mortgage credit | P1 | 1 | J. Financial Stability |
+| UK-5 | Flood Re discontinuity → mortgage credit | P1 | **blocked-by-design (A14)** | J. Financial Stability |
 | UK-6 | Mandatory TCFD → credit outcomes | P1 | 2 | IRFA |
 | UK-7 | Renewables SPV credit: CfD & cannibalisation | P1 | 2 | Energy Economics |
 | UK-8 | Backtesting scenarios with the UK energy crisis | P1 | 2 | J. Financial Stability |
