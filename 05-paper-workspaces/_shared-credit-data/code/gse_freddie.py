@@ -360,38 +360,46 @@ _HEADER_HINTS = ("credit score", "loan sequence", "monthly reporting",
                  "credit_score", "loan_sequence")
 
 
-def _read_pipe(ref: FileRef, columns: list[str], *, expect: str) -> pd.DataFrame:
+def _read_pipe(ref: FileRef, columns: list[str], *, expect: str,
+               usecols: Optional[Sequence[str]] = None) -> pd.DataFrame:
     """Read a headerless pipe-delimited SFLLD file into a string DataFrame.
 
     Reads everything as ``str`` (blank -> "") so sentinel handling and numeric
     coercion are explicit downstream. Sniffs for (and skips) a stray header row,
-    and validates the column count against the pinned layout.
+    and validates the column count against the pinned layout. ``usecols`` (a
+    subset of ``columns``) limits parsing to the needed fields — essential at
+    GSE scale, where a single quarter's performance file is ~10M rows.
+
+    Uses the fast C parser (single-character literal separator) and peeks the
+    first line via a fresh open rather than ``seek(0)`` — zip member streams are
+    not reliably seekable.
     """
     with _open_text(ref) as fh:
         first = fh.readline()
-        if first == "":
-            return pd.DataFrame(columns=columns)
-        n_fields = first.count(DELIMITER) + 1
-        if n_fields != len(columns):
-            raise ValueError(
-                f"{expect} file has {n_fields} pipe-delimited fields; the pinned "
-                f"layout expects {len(columns)}. This usually means a legacy "
-                f"layout or a changed release — re-pin the columns before use "
-                f"(ref: {ref}). First line:\n{first[:200]}"
-            )
-        has_header = any(h in first.lower() for h in _HEADER_HINTS)
-        fh.seek(0)
+    if first == "":
+        return pd.DataFrame(columns=list(usecols) if usecols is not None else columns)
+    n_fields = first.count(DELIMITER) + 1
+    if n_fields != len(columns):
+        raise ValueError(
+            f"{expect} file has {n_fields} pipe-delimited fields; the pinned "
+            f"layout expects {len(columns)}. This usually means a legacy "
+            f"layout or a changed release — re-pin the columns before use "
+            f"(ref: {ref}). First line:\n{first[:200]}"
+        )
+    has_header = any(h in first.lower() for h in _HEADER_HINTS)
+    with _open_text(ref) as fh:
         df = pd.read_csv(
             fh,
-            sep=re.escape(DELIMITER),
-            engine="python",
+            sep=DELIMITER,          # single literal char -> fast C engine
             header=None,
             names=columns,
+            usecols=list(usecols) if usecols is not None else None,
             dtype=str,
             keep_default_na=False,
+            na_filter=False,
             skiprows=1 if has_header else 0,
         )
-    # normalise: strip whitespace, blanks -> NA
+    # normalise: strip whitespace, blanks -> NA (only the retained columns)
     for c in df.columns:
         df[c] = df[c].str.strip()
     df = df.replace("", pd.NA)
@@ -419,22 +427,41 @@ def read_origination(ref: FileRef) -> pd.DataFrame:
     return df
 
 
-def read_performance(ref: FileRef) -> pd.DataFrame:
-    """Parse one monthly-performance file -> typed DataFrame (32 columns).
+# The only performance columns the default-label builder needs. Reading just
+# these (of 32) is the difference between a ~10M-row quarter fitting in memory
+# quickly and not. Callers wanting the full record can pass usecols=None.
+PERF_LABEL_COLUMNS: list[str] = [
+    "loan_sequence_number",
+    "monthly_reporting_period",
+    "current_loan_delinquency_status",
+    "zero_balance_code",
+]
+
+
+def read_performance(ref: FileRef, *,
+                     usecols: Optional[Sequence[str]] = PERF_LABEL_COLUMNS
+                     ) -> pd.DataFrame:
+    """Parse one monthly-performance file -> typed DataFrame.
 
     Delinquency status is kept RAW (string) because it carries non-numeric codes
     ('RA' = REO Acquisition, and legacy 'XX'/space for unknown); numeric parsing
-    is done in the label builder. Reporting/effective dates -> nullable Int.
+    is done in the label builder. Reporting/effective dates -> nullable Int. By
+    default only the label-relevant columns (``PERF_LABEL_COLUMNS``) are read;
+    pass ``usecols=None`` for the full 32-column record. Coercions are guarded on
+    column presence so any usecols subset works.
     """
-    df = _read_pipe(ref, PERFORMANCE_COLUMNS, expect="performance")
+    df = _read_pipe(ref, PERFORMANCE_COLUMNS, expect="performance", usecols=usecols)
     for c in ("monthly_reporting_period", "zero_balance_effective_date",
               "loan_age", "ddlpi", "defect_settlement_date"):
-        df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
-    df["current_actual_upb"] = pd.to_numeric(df["current_actual_upb"],
-                                             errors="coerce")
+        if c in df.columns:
+            df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
+    if "current_actual_upb" in df.columns:
+        df["current_actual_upb"] = pd.to_numeric(df["current_actual_upb"],
+                                                 errors="coerce")
     # keep zero_balance_code as a zero-padded 2-char string ('9' -> '09'); NA stays
-    zb = df["zero_balance_code"]
-    df["zero_balance_code"] = zb.where(zb.isna(), zb.astype("string").str.zfill(2))
+    if "zero_balance_code" in df.columns:
+        zb = df["zero_balance_code"]
+        df["zero_balance_code"] = zb.where(zb.isna(), zb.astype("string").str.zfill(2))
     return df
 
 
@@ -772,15 +799,38 @@ def load_freddie_frame(
     (the data-adapter contract). ``person_period=True`` returns the survival
     dict from ``build_person_period_frame``. Extra kwargs pass through to the
     builder (e.g. ``regime_bins=``, ``zb_codes=``, ``period_months=``).
+
+    Reduces ONE quarter at a time (a quarter's ~10M-row performance file is read,
+    collapsed to loan-level, then freed) so peak memory stays bounded to a single
+    quarter rather than the whole multi-billion-row dataset.
     """
     quarters = discover_files(raw_dir)
-    orig = pd.concat([read_origination(q.origination) for q in quarters],
-                     ignore_index=True)
-    perf = pd.concat([read_performance(q.performance) for q in quarters],
-                     ignore_index=True)
+    if not quarters:
+        raise FileNotFoundError(f"No SFLLD quarters discovered under {raw_dir}.")
+
     if person_period:
-        return build_person_period_frame(orig, perf, **kwargs)
-    return build_modelling_frame(orig, perf, **kwargs)
+        dicts = []
+        for q in quarters:
+            o = read_origination(q.origination)
+            p = read_performance(q.performance)
+            dicts.append(build_person_period_frame(o, p, **kwargs))
+            del o, p
+        horizon = max(d["horizon"] for d in dicts)
+        return {
+            "person_period": pd.concat([d["person_period"] for d in dicts],
+                                       ignore_index=True),
+            "loans": pd.concat([d["loans"] for d in dicts], ignore_index=True),
+            "feature_names": dicts[0]["feature_names"],
+            "horizon": horizon,
+        }
+
+    parts = []
+    for q in quarters:
+        o = read_origination(q.origination)
+        p = read_performance(q.performance)
+        parts.append(build_modelling_frame(o, p, **kwargs))
+        del o, p
+    return pd.concat(parts, ignore_index=True)
 
 
 __all__ = [

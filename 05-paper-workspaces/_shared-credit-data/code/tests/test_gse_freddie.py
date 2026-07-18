@@ -47,10 +47,14 @@ def test_discovery_pairs_all_quarters():
 def test_parsers_have_pinned_widths():
     q = gf.discover_files(FIX)[0]
     o = gf.read_origination(q.origination)
+    # default: performance reads only the label-relevant columns (scale); the
+    # full 32-column record is still available via usecols=None.
     p = gf.read_performance(q.performance)
+    p_full = gf.read_performance(q.performance, usecols=None)
     assert list(o.columns) == gf.ORIGINATION_COLUMNS
-    assert list(p.columns) == gf.PERFORMANCE_COLUMNS
-    assert o.shape[1] == 32 and p.shape[1] == 32
+    assert list(p.columns) == gf.PERF_LABEL_COLUMNS
+    assert list(p_full.columns) == gf.PERFORMANCE_COLUMNS
+    assert o.shape[1] == 32 and p_full.shape[1] == 32 and p.shape[1] == 4
     # numeric sentinel/typing sanity
     assert pd.api.types.is_float_dtype(o["credit_score"])
 

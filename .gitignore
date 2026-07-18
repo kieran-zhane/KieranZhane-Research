@@ -27,6 +27,12 @@ __pycache__/
 !02-datasets/data/raw/**/MANIFEST.md
 !02-datasets/data/raw/**/README.md
 
+# --- 02-datasets/Freddie Data: licensed Freddie SFLLD (~40 GB when complete) ---
+# Freddie Mac Terms of Use PROHIBIT repackaging/redistributing these rows or any
+# reconstructable split of them. NEVER commit. (User pasted it here, outside
+# data/raw/, so it needs its own rule.)
+02-datasets/Freddie Data/
+
 # CH register snapshots: the only irreplaceable asset here (cannot be backfilled).
 # Parquet already ignored above; this is explicit for clarity. BACK THESE UP.
 05-paper-workspaces/_shared-infrastructure/data/snapshots/*.parquet
