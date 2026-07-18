@@ -11,7 +11,10 @@ durable record the G3 nearest-neighbour gate points to.
   protocol. (M3's "text exists, no battery operationalises it" framing holds.)
   URL: https://www.eba.europa.eu/sites/default/files/document_library/Publications/Reports/2023/1061483/Follow-up%20report%20on%20machine%20learning%20for%20IRB%20models.pdf
 - **ECB Guide to Internal Models**: latest revision **July 2025** (supersedes Feb 2024).
-  Expects models "adequately explainable" within a model-life-cycle/validation framing;
+  Expects ML risk estimates "plausible and intuitive" (para 62) and explanations
+  "robust, accurate and actionable" (para 64) within a model-life-cycle/validation framing
+  (the phrase "adequately explainable" is NOT in the July 2025 Guide — verified absent
+  against the source PDF 2026-07-18; earlier drafts wrongly attributed it to the ECB);
   principle-level, not a test battery.
   URL: https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide202507.en.pdf
 - **TableShift** (Gardner et al., NeurIPS 2023 D&B, arXiv:2312.07577) contains ONE credit

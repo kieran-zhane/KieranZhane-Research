@@ -20,7 +20,7 @@ text is placed in quotation marks anywhere in this repo.
 | Ref | Document | Date | What is CONFIRMED (novelty gate) | URL |
 |---|---|---|---|---|
 | **EBA/REP/2023/28** | EBA *Follow-up report on machine learning for IRB models* | 4 Aug 2023 | Names **explainability as a *main* challenge**; gives **principle-based recommendations**; contains **NO quantitative explanation-evaluation protocol**. | https://www.eba.europa.eu/sites/default/files/document_library/Publications/Reports/2023/1061483/Follow-up%20report%20on%20machine%20learning%20for%20IRB%20models.pdf |
-| **ECB IMG (July 2025)** | ECB *Guide to internal models* | July 2025 revision (supersedes Feb 2024) | Expects models to be **"adequately explainable"** within a **model-life-cycle / validation** framing; **principle-level, not a test battery**. | https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide202507.en.pdf |
+| **ECB IMG (July 2025)** | ECB *Guide to internal models* | July 2025 revision (supersedes Feb 2024) | ML section (Ch. "Overarching principles", §9) requires ML risk estimates to be **"plausible and intuitive"** (para 62), supported by explainability whose output must be **"robust, accurate and actionable"** (para 64), inside a **model-life-cycle / validation** framing (footnote 12; §9.3); **principle-level, not a test battery**. | https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide202507.en.pdf |
 
 The mapping below is written against these **confirmed characterisations**. The
 gap M3 exploits is real *precisely because* both texts are principle-level: they
@@ -28,13 +28,25 @@ state the expectation (explainability, stability, consistency with the
 model-life-cycle) but publish **no operational test**. M3 supplies the missing
 tests.
 
-> **G3 reference-verification TODO (blocking for manuscript, not for this build).**
-> The verbatim, page-anchored sentence under each test — the exact clause a
-> reviewer will want in quotation marks — must be pinned from the two source PDFs
-> above by a dedicated reference-verification pass before any drafting. Slots are
-> marked `[verbatim clause — PENDING PDF PIN]`. They are deliberately left
-> unquoted here rather than paraphrased-in-quotes, to avoid inventing regulatory
-> text. This is a documentation gate, not a code gate.
+> **G3 reference-verification pass — DONE 2026-07-18.** The verbatim,
+> page-anchored clause under each test has been pinned from the two source PDFs by
+> a dedicated reference-verification pass (PDFs fetched from the URLs above and
+> parsed with PyMuPDF; page numbers are the PDF-viewer pages). The former
+> `[verbatim clause — PENDING PDF PIN]` slots are now filled with short (<= one
+> sentence) verbatim quotes in quotation marks, each with a paragraph/section/page
+> anchor.
+>
+> **Correction logged during the pin (important):** the phrase **"adequately
+> explainable"** — previously attributed to the ECB Guide in the header table
+> above and in `_shared-credit-data/docs/NOVELTY-GATE.md` — **does not appear
+> verbatim anywhere in the July 2025 ECB Guide** (the only near hit, "adequately
+> explaining the most material P&L contributions," is an unrelated market-risk P&L
+> sentence). It has therefore been removed from every place it stood in quotation
+> marks in this file and replaced with the Guide's actual, verbatim language:
+> estimates must be **"plausible and intuitive"** (para 62) and the explanation
+> must be **"robust, accurate and actionable"** (para 64). NOVELTY-GATE.md line 14
+> still carries the un-sourced phrase and should be corrected there too (flagged,
+> outside this file's scope).
 
 ---
 
@@ -46,14 +58,24 @@ operationalisation**.
 
 ### T1 — Cross-method disagreement on adverse-action reasons
 - **Operationalises (EBA/REP/2023/28):** explainability is named a *main
-  challenge* for ML-IRB models; a lender must be able to state *the* reasons a
-  decision was reached. If two accepted attribution methods name **different**
-  principal reasons for the same rejected applicant, "the explanation" is not
-  well-defined and the supervisory expectation is not met.
-  `[verbatim clause — PENDING PDF PIN]`
-- **Operationalises (ECB IMG):** "adequately explainable" presupposes the
-  explanation is *determinate*. Method-dependence of the top-k reasons is a
-  direct, measurable threat to determinacy. `[verbatim clause — PENDING PDF PIN]`
+  challenge* for ML-IRB models, and the institution is expected to be able to
+  identify the model's principal drivers. If two accepted attribution methods name
+  **different** principal reasons for the same rejected applicant, "the
+  explanation" is not well-defined and this expectation is not met.
+  **Pinned:** *"Another challenge for financial institutions relates to the
+  explainability and interpretability of the results of ML models."* (§4.3,
+  para 30, p.10); and the recommendation to *"detect which risk drivers influence
+  model prediction the most"* (Annex I, p.21) — a determinable set of key drivers
+  is presupposed.
+- **Operationalises (ECB IMG):** the ECB requires the *explanation itself* to be
+  dependable, not method-contingent. Method-dependence of the top-k reasons is a
+  direct, measurable threat to that dependability. **Pinned:** the explanation
+  *"should be robust, accurate and actionable"* (§9.7.2, para 64, p.24); and the
+  explainability tools must enable *"the contribution of the individual key risk
+  drivers to each given prediction"* (§9.7.2, para 62(b), p.23). Two methods
+  handing an applicant different principal drivers violates "robust". *(The Guide
+  does not use the word "determinate"; "robust" is its actual term — see the
+  correction note above.)*
 - **Metrics (`test_disagreement`):** `rank_overlap_at_k` (feature agreement@k,
   Krishna et al. 2022 definition), `sign_agreement` (do shared salient features
   get the same direction), `mean_kendall_tau` (full-ranking correlation).
@@ -64,14 +86,23 @@ operationalisation**.
   implementations hand the applicant a *different* set of principal reasons".
 
 ### T2 — Stability of reasons under resampling / retraining
-- **Operationalises (ECB IMG):** the *model-life-cycle / validation* framing
-  requires that model behaviour — including its explanations — be stable enough
-  to validate and re-validate over time. Reasons that flip when the model is
-  merely refit on a resample cannot survive a validation cycle.
-  `[verbatim clause — PENDING PDF PIN]`
-- **Operationalises (EBA/REP/2023/28):** principle-based recommendations for
-  ML-IRB include ongoing monitoring; unstable explanations undermine it.
-  `[verbatim clause — PENDING PDF PIN]`
+- **Operationalises (ECB IMG):** internal validation is explicitly told to test
+  the *stability of the outcomes under the randomness of training* — which is
+  exactly what a bootstrap-retrain measures. **Pinned:** internal validation
+  should be *"evaluating the stability and robustness of the outcomes with respect
+  to other possible approaches taken, hyperparameters selected and the randomness
+  of the training process"* (§9.3, para 43(a), p.19). Reasons that flip on a mere
+  refit fail this stability-under-randomness check.
+- **Operationalises (EBA/REP/2023/28):** the EBA's principle-based
+  recommendations require that ML models' parameters be stable and be monitored,
+  not that they be subject to "ongoing monitoring" as a named term (that exact
+  phrase is *not* in the report — softened accordingly). **Pinned:** *"the
+  parameters of the model should generally be stable"* (Annex I, p.22); the
+  recommendations open by conditioning ML use on *"acceptable monitoring,
+  validation and explainability of the methodology and of the model outcomes"*
+  (Annex I, p.20); and para 34 (§4.4, p.12) states *"ML models should be stable and
+  need to remain compliant with the requirements on model changes."* Unstable
+  explanations undermine all three.
 - **Metrics (`test_stability`):** `rank_stability@k` (top-k overlap, base vs each
   of `B` bootstrap retrains), `kendall_stability` (full-ranking), and
   `global_rank_stability` (Kendall-tau of the global importance ranking). Each
@@ -84,10 +115,24 @@ operationalisation**.
   is GSE-gated — see T4's shift stub and BUILD-STATUS.md.
 
 ### T3 — Monotonicity consistency with economic priors
-- **Operationalises (EBA/REP/2023/28 + ECB IMG):** both expect ML models to
-  remain **consistent with expert/economic judgement**, not to be free-form
-  function approximators. Declared priors here: `PAY_* ↑ ⇒ PD ↑`,
-  `PAY_AMT* ↑ ⇒ PD ↓`, `LIMIT_BAL ↑ ⇒ PD ↓`. `[verbatim clause — PENDING PDF PIN]`
+- **Operationalises (EBA/REP/2023/28 + ECB IMG):** both expect an ML model's risk
+  drivers to carry their **economic meaning / rationale** and the estimates to be
+  **"plausible and intuitive"** — not to be free-form function approximators. (The
+  earlier phrase "consistent with expert/economic judgement" is softened to the
+  texts' own words below; neither document uses that exact formula, but both
+  ground the substance.) Declared priors here: `PAY_* ↑ ⇒ PD ↑`,
+  `PAY_AMT* ↑ ⇒ PD ↓`, `LIMIT_BAL ↑ ⇒ PD ↓`.
+  **Pinned (EBA):** staff must assess *"whether the selected risk drivers
+  contribute to the risk assessment in line with their economic meaning"* (§4,
+  para 19(b), p.8, citing Art. 174(e) CRR); and Annex I recommends institutions
+  *"Assess the economic relationship of each risk driver with the output variable
+  to ensure that the model estimates are plausible and intuitive"* (Annex I, p.21).
+  **Pinned (ECB):** *"the ECB expects institutions to ensure the economic rationale
+  of ML-based internal models and their risk drivers"*, consulting *"relevant
+  experts from business areas with respect to the business rationale and risk
+  contribution"* of the risk drivers (§9.7.2, para 61, p.23); and, per Art.
+  179(1)(a) CRR, *"the risk parameter estimates must be plausible and intuitive"*
+  (§9.7.2, para 62, p.23).
 - **Metrics (`test_monotonicity`):**
   1. `attribution_monotone_consistency` — fraction of priored features whose
      (feature-value, attribution) rank-correlation carries the prior sign (the
@@ -111,7 +156,25 @@ operationalisation**.
   silently invalidates is a supervisory and consumer-protection failure. This
   **recourse-robustness-under-retraining** axis is the one the nearest competitors
   (Ye & Chen 2025; Shivogo John 2025) least cover — M3's designated wedge.
-  `[verbatim clause — PENDING PDF PIN]`
+  **Pinned (ECB, actionability):** the explanation *"should be robust, accurate and
+  actionable"* (§9.7.2, para 64, p.24). *Honest caveat:* the Guide's footnote 51
+  defines "actionable" as the stakeholder being able to *"take an action in the
+  context required from him/her (e.g. perform an override)"* — i.e. the **bank's
+  human overseer**, not the **rejected consumer**. M3's recourse metric extends
+  "actionable" from overseer-action to applicant-action; that extension is ours,
+  and is flagged as an analogy rather than a literal supervisory requirement.
+  **Pinned (ECB, robustness-under-update):** institutions must *"monitor the
+  performance of the component or of the internal model, analyse how the updates
+  affect the outputs of the internal model, and assess whether the updates could
+  lead to unexpected or undesired changes in the logic of the internal model"*
+  (§9.2.2, para 41, p.18) — the direct anchor for checking that a retrain does not
+  silently break the promised recourse. **Pinned (EBA, durability):** the report
+  recommends analysing the stability *"[of] the relationship between the output
+  variable and the drivers in subsequent releases of the model"* (Annex I, p.23).
+  *Honest caveat:* neither text contains a consumer-recourse / counterfactual
+  clause; the recourse construct is M3's, mapped onto the actionability +
+  update-stability expectations above rather than quoted from a "recourse"
+  sentence that does not exist in either document.
 - **Metrics (`test_recourse`):**
   - `recourse_validity` — fraction of rejected applicants for whom a **bounded,
     actionable** counterfactual (become current on repayments; raise repayment
@@ -136,12 +199,22 @@ operationalisation**.
 
 | Test | EBA/REP/2023/28 | ECB IMG Jul-2025 | Computable on Taiwan NOW | GSE-gated part |
 |---|:---:|:---:|:---:|---|
-| T1 disagreement | ✓ (explainability = main challenge) | ✓ (adequately explainable ⇒ determinate) | **yes** | — |
-| T2 stability | ✓ (ongoing monitoring) | ✓ (model-life-cycle / validation) | **yes** (estimation variance) | cross-regime stability |
-| T3 monotonicity | ✓ (expert-judgement consistency) | ✓ (expert-judgement consistency) | **yes** | — |
-| T4 recourse validity | ✓ (meaningful explanation) | ✓ (life-cycle) | **yes** | — |
-| T4 recourse robustness / retrain | ✓ | ✓ (life-cycle) | **partial** (bootstrap only) | temporal-regime robustness (the wedge's headline) |
+| T1 disagreement | ✓ para 30, p.10 (explainability = main challenge) + Annex I, p.21 (identify key drivers) | ✓ para 64, p.24 (explanation "robust, accurate and actionable") + para 62(b), p.23 | **yes** | — |
+| T2 stability | ✓ Annex I, p.22 ("parameters … should generally be stable") + para 34, p.12 | ✓ para 43(a), p.19 (stability under "randomness of the training process") | **yes** (estimation variance) | cross-regime stability |
+| T3 monotonicity | ✓ para 19(b), p.8 ("economic meaning") + Annex I, p.21 ("plausible and intuitive") | ✓ para 61, p.23 ("economic rationale") + para 62, p.23 | **yes** | — |
+| T4 recourse validity | ✓ Annex I, p.23 (durability of output–driver relation) | ✓ para 64, p.24 ("actionable" — overseer, extended by us) | **yes** | — |
+| T4 recourse robustness / retrain | ✓ Annex I, p.23 | ✓ para 41, p.18 (monitor how updates change the model's logic/outputs) | **partial** (bootstrap only) | temporal-regime robustness (the wedge's headline) |
 
-Legend: ✓ = maps to a confirmed characterisation of that document (verbatim
-sentence pending the G3 PDF-pin). "GSE-gated" = needs Freddie/Fannie loan-level
-data (registration-walled; see `_shared-credit-data/docs/DATA-ACCESS.md`).
+Legend: ✓ = maps to a verbatim, page-anchored sentence in that document (pinned
+2026-07-18; page numbers are PDF-viewer pages). "GSE-gated" = needs Freddie/Fannie
+loan-level data (registration-walled; see
+`_shared-credit-data/docs/DATA-ACCESS.md`).
+
+**Honest disclaimer (unchanged, load-bearing).** Both supervisors published
+**principles, not a quantitative battery**: neither EBA/REP/2023/28 nor the ECB
+Guide contains a numeric explanation-evaluation protocol, a disagreement@k
+threshold, a stability tolerance, or a recourse test. M3 supplies those tests; the
+regulatory text supplies only the *expectation* each test operationalises. Every
+map above is "our metric for their principle," never "their metric." No regulatory
+number, threshold, or battery is claimed to exist, and no sentence is placed in
+quotation marks that is not verbatim in the cited PDF at the cited anchor.
