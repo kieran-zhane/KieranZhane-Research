@@ -77,6 +77,57 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+# ---------------------------------------------------------------------------
+# Rev 4 (post-red-team): active-company denominator for insolvency RATES.
+# ONS UK Business Counts via the Nomis API (dataset NM_142_1): count of
+# enterprises with LEGAL_STATUS = 1 "Company (including building society)",
+# geography = England and Wales (2092957703), by SIC 2007 division, 2016-2024.
+# This is the denominator referee 3 (MAJOR 4) requires: excess insolvency
+# counts otherwise conflate growth in the company population with distress.
+# ---------------------------------------------------------------------------
+NOMIS_DEF = "https://www.nomisweb.co.uk/api/v01/dataset/NM_142_1/industry.def.sdmx.json"
+NOMIS_GEO = "2092957703"          # England and Wales
+NOMIS_DATA = (
+    "https://www.nomisweb.co.uk/api/v01/dataset/NM_142_1.data.csv"
+    "?geography={geo}&industry={ind}&employment_sizeband=0&legal_status=1"
+    "&measures=20100&time=2016,2024"
+    "&select=date_name,industry_name,obs_value"
+)
+
+
+def download_nomis_denominator(rows: list, failures: list) -> None:
+    """Fetch division-level active-company counts (E&W) from Nomis."""
+    import re as _re
+    name = "nomis_active_companies_by_division_ew.csv"
+    dest = os.path.join(RAW, name)
+    try:
+        r = requests.get(NOMIS_DEF, headers={"User-Agent": UA}, timeout=120)
+        r.raise_for_status()
+        codes = r.json()["structure"]["codelists"]["codelist"][0]["code"]
+        divs = [str(c["value"]) for c in codes
+                if _re.match(r"^\d{2}\s*:", str(c["description"]["value"]))]
+        if len(divs) < 80:
+            raise RuntimeError(f"only {len(divs)} division codes found")
+        url = NOMIS_DATA.format(geo=NOMIS_GEO, ind=",".join(divs))
+        r = requests.get(url, headers={"User-Agent": UA}, timeout=180)
+        r.raise_for_status()
+        if not r.text.lstrip().startswith('"DATE_NAME"'):
+            raise RuntimeError("unexpected Nomis payload header")
+        with open(dest, "wb") as f:
+            f.write(r.content)
+        size = os.path.getsize(dest)
+        rows.append((name, url, "https://www.nomisweb.co.uk/datasets/idbrent",
+                     size, sha256(dest),
+                     "ONS UK Business Counts (NM_142_1) via Nomis API: active enterprises with legal status "
+                     "'Company (including building society)', England and Wales, by SIC 2007 division, 2016-2024. "
+                     "Denominator for insolvency rates per active company (Rev 4). Crown copyright, Open Government Licence v3. "
+                     f"{len(divs)} divisions requested."))
+        print(f"OK   {name}  {size:,} bytes  ({len(divs)} divisions)")
+    except Exception as e:  # noqa: BLE001
+        failures.append((name, NOMIS_DATA.format(geo=NOMIS_GEO, ind="<88 division codes>"), str(e)))
+        print(f"FAIL {name}: {e}", file=sys.stderr)
+
+
 def main() -> int:
     rows = []
     failures = []
@@ -96,6 +147,8 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             failures.append((name, url, str(e)))
             print(f"FAIL {name}: {e}", file=sys.stderr)
+
+    download_nomis_denominator(rows, failures)
 
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open(os.path.join(RAW, "MANIFEST.md"), "w") as f:

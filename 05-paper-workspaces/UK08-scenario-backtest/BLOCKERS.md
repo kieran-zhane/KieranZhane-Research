@@ -2,6 +2,35 @@
 
 Documented per PAPER-PROTOCOL.md. None of these prevented G2; workarounds noted.
 **Rev 2 (post-audit, 2026-07-15):** items 1 and 5 updated per `audit/AUDIT.md`.
+**Rev 4 (post-red-team, 2026-07-16):** items 8–10 added.
+
+## Rev 4 additions
+
+8. **Requesting the Chart 4.4 data from the Bank of England — needs the user.**
+   Referee 1 (minor 1a) and referee 3 (MAJOR 3) both require the manuscript to state
+   whether the underlying values were requested from the Bank before digitising.
+   Referee 3 calls it "the single largest avoidable institutional-risk exposure".
+   **No request has been made**, and sending correspondence on the authors' behalf is
+   outside this pipeline's remit. Action for the user: either make the request and
+   report the outcome in §4.3 of the manuscript, or state plainly that none was made.
+   Either answer improves the paper; a refusal would itself strengthen the §7.3
+   argument for publishing backtestable outputs.
+
+9. **The watchlist premise is undocumented (referee 1 M1) — a literature task, not a
+   computation.** The paper's licence to run the test rests on CBES-style sectoral
+   rankings being consumed as near-term watchlists; the claim appears three times with
+   zero citations. Pinning 2–3 sources (BoE follow-up communications/SS3/19; bank
+   Pillar 3/TCFD sector watchlists; rating-agency transition heat maps) or reframing
+   as hypothetical-use is required before G3, and is not something the pipeline can
+   settle from the data.
+
+10. **Sector pre-trend counterfactuals are not identified, in either direction.** The
+    trend-based baselines that reverse the sign (§3.2 of RESULTS.md) extrapolate four
+    years of fitted trend five years forward on annual counts of 6–70 per sector. They
+    are not more credible than the flat-2019 baseline — they are simply not less
+    credible, which is exactly why the backtest's sign cannot be claimed. No open data
+    resolves this: it would need a sector-level counterfactual insolvency model whose
+    own validity is precisely what is at issue. Stated as a bound, not worked around.
 
 1. **No machine-readable CBES sectoral data.** The Bank of England published the 2021
    CBES results (24 May 2022) as a web page + PDF only; there is no data annex, chart

@@ -75,6 +75,26 @@
     "primary_sic_coverage_pct": 99.0508,
     "primary_intensity_coverage_pct": 97.033,
     "primary_age_coverage_pct": 100.0,
+    "primary_missing_sic": {
+      "firms": 1424,
+      "events": 201,
+      "event_rate_pct": 14.12,
+      "events_by_status": {
+        "Liquidation": 199,
+        "Live but Receiver Manager on at least one charge": 2
+      },
+      "events_by_band": {
+        "A+": 0,
+        "A": 1,
+        "B": 28,
+        "C": 60,
+        "D": 63,
+        "E": 32,
+        "F": 6,
+        "G": 11
+      },
+      "note": "Rev 1 dropped these firms by listwise deletion. Their event rate is ~18x the retained sample's: companies in liquidation disproportionately carry no SIC in the snapshot. Rev 2 retains them via an explicit SIC_MISSING category in every model."
+    },
     "primary_excl_dormant_nontrading": 147988,
     "primary_dormant_or_nontrading": 2030
   },
@@ -1132,499 +1152,1564 @@
       }
     }
   },
+  "mechanism": {
+    "event_rate_by_concentration_T1": {
+      "1": {
+        "n": 70952,
+        "events": 608,
+        "rate_pct": 0.857,
+        "share_of_T1_events_pct": 5.5,
+        "band_AB_share_pct": 19.3,
+        "events_at_ip_addresses": 0
+      },
+      "2-5": {
+        "n": 79066,
+        "events": 724,
+        "rate_pct": 0.916,
+        "share_of_T1_events_pct": 6.6,
+        "band_AB_share_pct": 20.8,
+        "events_at_ip_addresses": 191
+      },
+      "6-20": {
+        "n": 47870,
+        "events": 638,
+        "rate_pct": 1.333,
+        "share_of_T1_events_pct": 5.8,
+        "band_AB_share_pct": 26.5,
+        "events_at_ip_addresses": 338
+      },
+      "21-100": {
+        "n": 91108,
+        "events": 1635,
+        "rate_pct": 1.795,
+        "share_of_T1_events_pct": 14.9,
+        "band_AB_share_pct": 23.9,
+        "events_at_ip_addresses": 1211
+      },
+      "101-1000": {
+        "n": 146103,
+        "events": 7225,
+        "rate_pct": 4.945,
+        "share_of_T1_events_pct": 66.0,
+        "band_AB_share_pct": 21.9,
+        "events_at_ip_addresses": 6383
+      },
+      "1001+": {
+        "n": 50013,
+        "events": 125,
+        "rate_pct": 0.25,
+        "share_of_T1_events_pct": 1.1,
+        "band_AB_share_pct": 24.4,
+        "events_at_ip_addresses": 0
+      }
+    },
+    "band_AB_tilt": {
+      "primary_le5_AB_pct": 20.1,
+      "gt5_AB_pct": 23.5,
+      "note": "The Rev 1 story required agent buildings to be strongly A/B-tilted; the measured tilt is ~3.5pp, far too weak to reverse a sign."
+    },
+    "ip_screen": {
+      "definition": "register address hosting >= 3 companies of which >= 50% are in an open insolvency status; computed on the FULL register. The screen conditions on an outcome-derived address property, so leave-out fits remove events mechanically: diagnostic decomposition, not an estimation filter.",
+      "register_addresses_flagged": 2767,
+      "register_companies_at_flagged_addresses": 76339,
+      "t1_events_total": 10955,
+      "t1_events_at_ip_addresses": 8123,
+      "t1_events_at_ip_pct": 74.1,
+      "primary_firms_at_ip_addresses": 244,
+      "primary_events_at_ip_addresses": 191,
+      "primary_events_at_ip_pct": 14.3
+    },
+    "largest_ip_addresses_T1": [
+      {
+        "address": "WD6 1QQ|DEVONSHIRE HOUSE MANOR WAY",
+        "band": "D",
+        "matched_firms": 980,
+        "events": 552
+      },
+      {
+        "address": "SS9 3NA|1066 LONDON RD",
+        "band": "B",
+        "matched_firms": 648,
+        "events": 647
+      },
+      {
+        "address": "MK5 8PJ|1 RADIAN CT KNOWLHILL",
+        "band": "B",
+        "matched_firms": 565,
+        "events": 553
+      },
+      {
+        "address": "CM13 3BE|JUPITER HOUSE WARLEY HILL BUSINESS PARK DR",
+        "band": "B",
+        "matched_firms": 407,
+        "events": 394
+      },
+      {
+        "address": "NN5 5LF|100 ST JAMES RD",
+        "band": "D",
+        "matched_firms": 305,
+        "events": 293
+      },
+      {
+        "address": "M3 3HF|1 HARDMAN ST",
+        "band": "B",
+        "matched_firms": 302,
+        "events": 200
+      },
+      {
+        "address": "LE1 7JA|126 NEW WALK",
+        "band": "E",
+        "matched_firms": 267,
+        "events": 266
+      },
+      {
+        "address": "BN1 4BH|26 STROUDLEY RD",
+        "band": "A",
+        "matched_firms": 265,
+        "events": 263
+      },
+      {
+        "address": "SA1 4PT|63 WALTER RD",
+        "band": "D",
+        "matched_firms": 246,
+        "events": 244
+      },
+      {
+        "address": "EC2A 4BX|14 BONHILL ST",
+        "band": "C",
+        "matched_firms": 243,
+        "events": 240
+      }
+    ],
+    "three_largest_band_A_ip_addresses": [
+      "BN1 4BH|26 STROUDLEY RD",
+      "M3 5EN|RIVERSIDE HOUSE IRWELL ST",
+      "M3 4LY|340 DEANSGATE"
+    ]
+  },
   "models": [
     {
       "model": "M1 open insolvency (2026 register status), PRIMARY",
       "status": "converged",
-      "n": 148594,
-      "events": 1131,
-      "event_rate_pct": 0.7611,
-      "pseudo_r2": 0.10747,
-      "llf": -5929.822,
-      "n_params": 131,
+      "n": 150018,
+      "events": 1332,
+      "event_rate_pct": 0.8879,
+      "pseudo_r2": 0.16556,
+      "llf": -6357.189,
+      "n_params": 132,
       "terms": {
         "band_A": {
-          "coef": -0.63986,
-          "odds_ratio": 0.52737,
-          "se": 0.24403,
-          "z": -2.622,
-          "p": 0.00874,
-          "or_ci_low": 0.32688,
-          "or_ci_high": 0.85081
+          "coef": -0.76448,
+          "odds_ratio": 0.46558,
+          "se": 0.23994,
+          "z": -3.1861,
+          "p": 0.001442,
+          "or_ci_low": 0.29091,
+          "or_ci_high": 0.74513
         },
         "band_B": {
-          "coef": -0.07432,
-          "odds_ratio": 0.92838,
-          "se": 0.09275,
-          "z": -0.8013,
-          "p": 0.423,
-          "or_ci_low": 0.77406,
-          "or_ci_high": 1.11345
+          "coef": -0.09862,
+          "odds_ratio": 0.90609,
+          "se": 0.08803,
+          "z": -1.1203,
+          "p": 0.2626,
+          "or_ci_low": 0.7625,
+          "or_ci_high": 1.07671
         },
         "band_D": {
-          "coef": 0.20787,
-          "odds_ratio": 1.23106,
-          "se": 0.07776,
-          "z": 2.6733,
-          "p": 0.007511,
-          "or_ci_low": 1.05704,
-          "or_ci_high": 1.43373
+          "coef": 0.19339,
+          "odds_ratio": 1.21336,
+          "se": 0.07316,
+          "z": 2.6433,
+          "p": 0.008211,
+          "or_ci_low": 1.05126,
+          "or_ci_high": 1.40045
         },
         "band_E": {
-          "coef": 0.3395,
-          "odds_ratio": 1.40425,
-          "se": 0.09321,
-          "z": 3.6425,
-          "p": 0.00027,
-          "or_ci_low": 1.16979,
-          "or_ci_high": 1.6857
+          "coef": 0.32772,
+          "odds_ratio": 1.38781,
+          "se": 0.08779,
+          "z": 3.7331,
+          "p": 0.0001892,
+          "or_ci_low": 1.16843,
+          "or_ci_high": 1.64837
         },
         "band_F": {
-          "coef": 0.71373,
-          "odds_ratio": 2.04159,
-          "se": 0.19798,
-          "z": 3.6051,
-          "p": 0.0003121,
-          "or_ci_low": 1.38499,
-          "or_ci_high": 3.00947
+          "coef": 0.70993,
+          "odds_ratio": 2.03384,
+          "se": 0.18672,
+          "z": 3.802,
+          "p": 0.0001435,
+          "or_ci_low": 1.41051,
+          "or_ci_high": 2.93262
         },
         "band_G": {
-          "coef": 0.29025,
-          "odds_ratio": 1.33676,
-          "se": 0.2355,
-          "z": 1.2325,
-          "p": 0.2178,
-          "or_ci_low": 0.84255,
-          "or_ci_high": 2.12084
+          "coef": 0.4405,
+          "odds_ratio": 1.55349,
+          "se": 0.20216,
+          "z": 2.1789,
+          "p": 0.02934,
+          "or_ci_low": 1.04526,
+          "or_ci_high": 2.30881
         },
         "log_floor_area": {
-          "coef": 0.24061,
-          "odds_ratio": 1.27202,
-          "se": 0.02478,
-          "z": 9.709,
-          "p": 2.761e-22,
-          "or_ci_low": 1.21171,
-          "or_ci_high": 1.33533
+          "coef": 0.16253,
+          "odds_ratio": 1.17648,
+          "se": 0.02342,
+          "z": 6.939,
+          "p": 3.949e-12,
+          "or_ci_low": 1.12369,
+          "or_ci_high": 1.23175
         },
         "age_years": {
-          "coef": 0.03798,
-          "odds_ratio": 1.03871,
-          "se": 0.00149,
-          "z": 25.4412,
-          "p": 8.837e-143,
-          "or_ci_low": 1.03568,
-          "or_ci_high": 1.04175
+          "coef": 0.04442,
+          "odds_ratio": 1.04542,
+          "se": 0.00137,
+          "z": 32.3105,
+          "p": 4.987e-229,
+          "or_ci_low": 1.04261,
+          "or_ci_high": 1.04824
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.76448,
+              "odds_ratio": 0.46558,
+              "se": 0.27544,
+              "z": -2.7755,
+              "p": 0.005512,
+              "or_ci_low": 0.27135,
+              "or_ci_high": 0.79882
+            },
+            "band_B": {
+              "coef": -0.09862,
+              "odds_ratio": 0.90609,
+              "se": 0.09903,
+              "z": -0.9959,
+              "p": 0.3193,
+              "or_ci_low": 0.74623,
+              "or_ci_high": 1.10019
+            },
+            "band_D": {
+              "coef": 0.19339,
+              "odds_ratio": 1.21336,
+              "se": 0.08336,
+              "z": 2.32,
+              "p": 0.02034,
+              "or_ci_low": 1.03046,
+              "or_ci_high": 1.42871
+            },
+            "band_E": {
+              "coef": 0.32772,
+              "odds_ratio": 1.38781,
+              "se": 0.10019,
+              "z": 3.2711,
+              "p": 0.001071,
+              "or_ci_low": 1.14038,
+              "or_ci_high": 1.68892
+            },
+            "band_F": {
+              "coef": 0.70993,
+              "odds_ratio": 2.03384,
+              "se": 0.19806,
+              "z": 3.5844,
+              "p": 0.0003378,
+              "or_ci_low": 1.37952,
+              "or_ci_high": 2.99851
+            },
+            "band_G": {
+              "coef": 0.4405,
+              "odds_ratio": 1.55349,
+              "se": 0.23334,
+              "z": 1.8878,
+              "p": 0.05905,
+              "or_ci_low": 0.9833,
+              "or_ci_high": 2.45429
+            },
+            "log_floor_area": {
+              "coef": 0.16253,
+              "odds_ratio": 1.17648,
+              "se": 0.02826,
+              "z": 5.7522,
+              "p": 8.81e-09,
+              "or_ci_low": 1.1131,
+              "or_ci_high": 1.24347
+            },
+            "age_years": {
+              "coef": 0.04442,
+              "odds_ratio": 1.04542,
+              "se": 0.00142,
+              "z": 31.1824,
+              "p": 1.844e-213,
+              "or_ci_low": 1.04251,
+              "or_ci_high": 1.04834
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.76448,
+              "odds_ratio": 0.46558,
+              "se": 0.27544,
+              "z": -2.7755,
+              "p": 0.005512,
+              "or_ci_low": 0.27135,
+              "or_ci_high": 0.79882
+            },
+            "band_B": {
+              "coef": -0.09862,
+              "odds_ratio": 0.90609,
+              "se": 0.09903,
+              "z": -0.9959,
+              "p": 0.3193,
+              "or_ci_low": 0.74623,
+              "or_ci_high": 1.10019
+            },
+            "band_D": {
+              "coef": 0.19339,
+              "odds_ratio": 1.21336,
+              "se": 0.08336,
+              "z": 2.32,
+              "p": 0.02034,
+              "or_ci_low": 1.03046,
+              "or_ci_high": 1.42871
+            },
+            "band_E": {
+              "coef": 0.32772,
+              "odds_ratio": 1.38781,
+              "se": 0.10019,
+              "z": 3.2711,
+              "p": 0.001071,
+              "or_ci_low": 1.14038,
+              "or_ci_high": 1.68892
+            },
+            "band_F": {
+              "coef": 0.70993,
+              "odds_ratio": 2.03384,
+              "se": 0.19806,
+              "z": 3.5844,
+              "p": 0.0003378,
+              "or_ci_low": 1.37952,
+              "or_ci_high": 2.99851
+            },
+            "band_G": {
+              "coef": 0.4405,
+              "odds_ratio": 1.55349,
+              "se": 0.23334,
+              "z": 1.8878,
+              "p": 0.05905,
+              "or_ci_low": 0.9833,
+              "or_ci_high": 2.45429
+            },
+            "log_floor_area": {
+              "coef": 0.16253,
+              "odds_ratio": 1.17648,
+              "se": 0.02826,
+              "z": 5.7522,
+              "p": 8.81e-09,
+              "or_ci_low": 1.1131,
+              "or_ci_high": 1.24347
+            },
+            "age_years": {
+              "coef": 0.04442,
+              "odds_ratio": 1.04542,
+              "se": 0.00142,
+              "z": 31.1824,
+              "p": 1.844e-213,
+              "or_ci_low": 1.04251,
+              "or_ci_high": 1.04834
+            }
+          }
         }
       }
     },
     {
       "model": "M1s open insolvency strict, PRIMARY",
       "status": "converged",
-      "n": 148594,
-      "events": 1048,
-      "event_rate_pct": 0.7053,
-      "pseudo_r2": 0.1098,
-      "llf": -5551.683,
-      "n_params": 130,
+      "n": 150018,
+      "events": 1247,
+      "event_rate_pct": 0.8312,
+      "pseudo_r2": 0.17221,
+      "llf": -5972.453,
+      "n_params": 132,
       "terms": {
         "band_A": {
-          "coef": -0.90332,
-          "odds_ratio": 0.40522,
-          "se": 0.28139,
-          "z": -3.2102,
-          "p": 0.001326,
-          "or_ci_low": 0.23344,
-          "or_ci_high": 0.70342
+          "coef": -1.02605,
+          "odds_ratio": 0.35842,
+          "se": 0.27434,
+          "z": -3.74,
+          "p": 0.000184,
+          "or_ci_low": 0.20935,
+          "or_ci_high": 0.61364
         },
         "band_B": {
-          "coef": -0.12383,
-          "odds_ratio": 0.88353,
-          "se": 0.0968,
-          "z": -1.2792,
-          "p": 0.2008,
-          "or_ci_low": 0.73084,
-          "or_ci_high": 1.06811
+          "coef": -0.15157,
+          "odds_ratio": 0.85936,
+          "se": 0.09162,
+          "z": -1.6543,
+          "p": 0.09807,
+          "or_ci_low": 0.7181,
+          "or_ci_high": 1.0284
         },
         "band_D": {
-          "coef": 0.18861,
-          "odds_ratio": 1.20756,
-          "se": 0.08034,
-          "z": 2.3475,
-          "p": 0.0189,
-          "or_ci_low": 1.03163,
-          "or_ci_high": 1.41351
+          "coef": 0.17216,
+          "odds_ratio": 1.18787,
+          "se": 0.07535,
+          "z": 2.2848,
+          "p": 0.02232,
+          "or_ci_low": 1.02478,
+          "or_ci_high": 1.37692
         },
         "band_E": {
-          "coef": 0.32532,
-          "odds_ratio": 1.38447,
-          "se": 0.09623,
-          "z": 3.3808,
-          "p": 0.0007229,
-          "or_ci_low": 1.14651,
-          "or_ci_high": 1.67183
+          "coef": 0.31238,
+          "odds_ratio": 1.36667,
+          "se": 0.09033,
+          "z": 3.458,
+          "p": 0.0005441,
+          "or_ci_low": 1.14491,
+          "or_ci_high": 1.63138
         },
         "band_F": {
-          "coef": 0.69756,
-          "odds_ratio": 2.00884,
-          "se": 0.20497,
-          "z": 3.4032,
-          "p": 0.0006661,
-          "or_ci_low": 1.34423,
-          "or_ci_high": 3.00206
+          "coef": 0.69492,
+          "odds_ratio": 2.00356,
+          "se": 0.1926,
+          "z": 3.608,
+          "p": 0.0003085,
+          "or_ci_low": 1.37359,
+          "or_ci_high": 2.92244
         },
         "band_G": {
-          "coef": 0.23356,
-          "odds_ratio": 1.26308,
-          "se": 0.24789,
-          "z": 0.9422,
-          "p": 0.3461,
-          "or_ci_low": 0.77701,
-          "or_ci_high": 2.05322
+          "coef": 0.40399,
+          "odds_ratio": 1.49779,
+          "se": 0.20985,
+          "z": 1.9252,
+          "p": 0.05421,
+          "or_ci_low": 0.99272,
+          "or_ci_high": 2.25982
         },
         "log_floor_area": {
-          "coef": 0.24043,
-          "odds_ratio": 1.27179,
-          "se": 0.02575,
-          "z": 9.3362,
-          "p": 9.988e-21,
-          "or_ci_low": 1.20919,
-          "or_ci_high": 1.33763
+          "coef": 0.15851,
+          "odds_ratio": 1.17176,
+          "se": 0.02425,
+          "z": 6.5359,
+          "p": 6.322e-11,
+          "or_ci_low": 1.11737,
+          "or_ci_high": 1.22881
         },
         "age_years": {
-          "coef": 0.03819,
-          "odds_ratio": 1.03893,
-          "se": 0.00154,
-          "z": 24.814,
-          "p": 6.329e-136,
-          "or_ci_low": 1.0358,
-          "or_ci_high": 1.04207
+          "coef": 0.04496,
+          "odds_ratio": 1.04598,
+          "se": 0.00141,
+          "z": 31.8979,
+          "p": 2.851e-223,
+          "or_ci_low": 1.0431,
+          "or_ci_high": 1.04888
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -1.02605,
+              "odds_ratio": 0.35842,
+              "se": 0.31568,
+              "z": -3.2502,
+              "p": 0.001153,
+              "or_ci_low": 0.19306,
+              "or_ci_high": 0.66543
+            },
+            "band_B": {
+              "coef": -0.15157,
+              "odds_ratio": 0.85936,
+              "se": 0.10331,
+              "z": -1.4672,
+              "p": 0.1423,
+              "or_ci_low": 0.70185,
+              "or_ci_high": 1.05223
+            },
+            "band_D": {
+              "coef": 0.17216,
+              "odds_ratio": 1.18787,
+              "se": 0.0861,
+              "z": 1.9995,
+              "p": 0.04556,
+              "or_ci_low": 1.00341,
+              "or_ci_high": 1.40625
+            },
+            "band_E": {
+              "coef": 0.31238,
+              "odds_ratio": 1.36667,
+              "se": 0.10319,
+              "z": 3.0272,
+              "p": 0.002468,
+              "or_ci_low": 1.11642,
+              "or_ci_high": 1.67301
+            },
+            "band_F": {
+              "coef": 0.69492,
+              "odds_ratio": 2.00356,
+              "se": 0.20463,
+              "z": 3.396,
+              "p": 0.0006837,
+              "or_ci_low": 1.3416,
+              "or_ci_high": 2.99213
+            },
+            "band_G": {
+              "coef": 0.40399,
+              "odds_ratio": 1.49779,
+              "se": 0.24491,
+              "z": 1.6496,
+              "p": 0.09903,
+              "or_ci_low": 0.9268,
+              "or_ci_high": 2.42057
+            },
+            "log_floor_area": {
+              "coef": 0.15851,
+              "odds_ratio": 1.17176,
+              "se": 0.02924,
+              "z": 5.4216,
+              "p": 5.908e-08,
+              "or_ci_low": 1.10651,
+              "or_ci_high": 1.24087
+            },
+            "age_years": {
+              "coef": 0.04496,
+              "odds_ratio": 1.04598,
+              "se": 0.00146,
+              "z": 30.8117,
+              "p": 1.829e-208,
+              "or_ci_low": 1.043,
+              "or_ci_high": 1.04898
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -1.02605,
+              "odds_ratio": 0.35842,
+              "se": 0.31568,
+              "z": -3.2502,
+              "p": 0.001153,
+              "or_ci_low": 0.19306,
+              "or_ci_high": 0.66543
+            },
+            "band_B": {
+              "coef": -0.15157,
+              "odds_ratio": 0.85936,
+              "se": 0.10331,
+              "z": -1.4672,
+              "p": 0.1423,
+              "or_ci_low": 0.70185,
+              "or_ci_high": 1.05223
+            },
+            "band_D": {
+              "coef": 0.17216,
+              "odds_ratio": 1.18787,
+              "se": 0.0861,
+              "z": 1.9995,
+              "p": 0.04556,
+              "or_ci_low": 1.00341,
+              "or_ci_high": 1.40625
+            },
+            "band_E": {
+              "coef": 0.31238,
+              "odds_ratio": 1.36667,
+              "se": 0.10319,
+              "z": 3.0272,
+              "p": 0.002468,
+              "or_ci_low": 1.11642,
+              "or_ci_high": 1.67301
+            },
+            "band_F": {
+              "coef": 0.69492,
+              "odds_ratio": 2.00356,
+              "se": 0.20463,
+              "z": 3.396,
+              "p": 0.0006837,
+              "or_ci_low": 1.3416,
+              "or_ci_high": 2.99213
+            },
+            "band_G": {
+              "coef": 0.40399,
+              "odds_ratio": 1.49779,
+              "se": 0.24491,
+              "z": 1.6496,
+              "p": 0.09903,
+              "or_ci_low": 0.9268,
+              "or_ci_high": 2.42057
+            },
+            "log_floor_area": {
+              "coef": 0.15851,
+              "odds_ratio": 1.17176,
+              "se": 0.02924,
+              "z": 5.4216,
+              "p": 5.908e-08,
+              "or_ci_low": 1.10651,
+              "or_ci_high": 1.24087
+            },
+            "age_years": {
+              "coef": 0.04496,
+              "odds_ratio": 1.04598,
+              "se": 0.00146,
+              "z": 30.8117,
+              "p": 1.829e-208,
+              "or_ci_low": 1.043,
+              "or_ci_high": 1.04898
+            }
+          }
         }
       }
     },
     {
       "model": "M2 Gazette insolvency notice 2023 (all types), PRIMARY",
       "status": "converged",
-      "n": 148594,
-      "events": 112,
-      "event_rate_pct": 0.0754,
-      "pseudo_r2": 0.12123,
-      "llf": -806.085,
-      "n_params": 86,
+      "n": 150018,
+      "events": 113,
+      "event_rate_pct": 0.0753,
+      "pseudo_r2": 0.12058,
+      "llf": -813.948,
+      "n_params": 87,
       "terms": {
         "band_A": {
-          "coef": -0.54381,
-          "odds_ratio": 0.58053,
-          "se": 0.73504,
-          "z": -0.7398,
-          "p": 0.4594,
-          "or_ci_low": 0.13746,
-          "or_ci_high": 2.45181
+          "coef": -0.571,
+          "odds_ratio": 0.56496,
+          "se": 0.73443,
+          "z": -0.7775,
+          "p": 0.4369,
+          "or_ci_low": 0.13393,
+          "or_ci_high": 2.38322
         },
         "band_B": {
-          "coef": -0.03861,
-          "odds_ratio": 0.96213,
-          "se": 0.2709,
-          "z": -0.1425,
-          "p": 0.8867,
-          "or_ci_low": 0.56577,
-          "or_ci_high": 1.63615
+          "coef": -0.06089,
+          "odds_ratio": 0.94093,
+          "se": 0.26983,
+          "z": -0.2257,
+          "p": 0.8215,
+          "or_ci_low": 0.55446,
+          "or_ci_high": 1.59676
         },
         "band_D": {
-          "coef": 0.00233,
-          "odds_ratio": 1.00234,
-          "se": 0.24397,
-          "z": 0.0096,
-          "p": 0.9924,
-          "or_ci_low": 0.62136,
-          "or_ci_high": 1.6169
+          "coef": -0.02372,
+          "odds_ratio": 0.97656,
+          "se": 0.24274,
+          "z": -0.0977,
+          "p": 0.9222,
+          "or_ci_low": 0.60684,
+          "or_ci_high": 1.57153
         },
         "band_E": {
-          "coef": 0.20163,
-          "odds_ratio": 1.22339,
-          "se": 0.28574,
-          "z": 0.7056,
-          "p": 0.4804,
-          "or_ci_low": 0.69879,
-          "or_ci_high": 2.14184
+          "coef": 0.17667,
+          "odds_ratio": 1.19323,
+          "se": 0.28462,
+          "z": 0.6207,
+          "p": 0.5348,
+          "or_ci_low": 0.68306,
+          "or_ci_high": 2.08446
         },
         "band_F": {
-          "coef": -0.43336,
-          "odds_ratio": 0.64833,
-          "se": 1.01478,
-          "z": -0.427,
-          "p": 0.6693,
-          "or_ci_low": 0.08872,
-          "or_ci_high": 4.73781
+          "coef": -0.45988,
+          "odds_ratio": 0.63136,
+          "se": 1.01443,
+          "z": -0.4533,
+          "p": 0.6503,
+          "or_ci_low": 0.08645,
+          "or_ci_high": 4.61068
         },
         "log_floor_area": {
-          "coef": 0.27521,
-          "odds_ratio": 1.31681,
-          "se": 0.07607,
-          "z": 3.618,
-          "p": 0.0002969,
-          "or_ci_low": 1.13442,
-          "or_ci_high": 1.52852
+          "coef": 0.27363,
+          "odds_ratio": 1.31473,
+          "se": 0.07569,
+          "z": 3.6153,
+          "p": 0.0003,
+          "or_ci_low": 1.13348,
+          "or_ci_high": 1.52497
         },
         "age_years": {
-          "coef": 0.01767,
-          "odds_ratio": 1.01783,
-          "se": 0.00642,
-          "z": 2.7542,
-          "p": 0.005883,
-          "or_ci_low": 1.00511,
-          "or_ci_high": 1.03071
+          "coef": 0.01744,
+          "odds_ratio": 1.0176,
+          "se": 0.00641,
+          "z": 2.7207,
+          "p": 0.006515,
+          "or_ci_low": 1.00489,
+          "or_ci_high": 1.03047
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.571,
+              "odds_ratio": 0.56496,
+              "se": 0.72373,
+              "z": -0.789,
+              "p": 0.4301,
+              "or_ci_low": 0.13677,
+              "or_ci_high": 2.33375
+            },
+            "band_B": {
+              "coef": -0.06089,
+              "odds_ratio": 0.94093,
+              "se": 0.29489,
+              "z": -0.2065,
+              "p": 0.8364,
+              "or_ci_low": 0.52789,
+              "or_ci_high": 1.67713
+            },
+            "band_D": {
+              "coef": -0.02372,
+              "odds_ratio": 0.97656,
+              "se": 0.2778,
+              "z": -0.0854,
+              "p": 0.932,
+              "or_ci_low": 0.56654,
+              "or_ci_high": 1.68331
+            },
+            "band_E": {
+              "coef": 0.17667,
+              "odds_ratio": 1.19323,
+              "se": 0.29401,
+              "z": 0.6009,
+              "p": 0.5479,
+              "or_ci_low": 0.6706,
+              "or_ci_high": 2.12319
+            },
+            "band_F": {
+              "coef": -0.45988,
+              "odds_ratio": 0.63136,
+              "se": 1.01925,
+              "z": -0.4512,
+              "p": 0.6518,
+              "or_ci_low": 0.08564,
+              "or_ci_high": 4.65438
+            },
+            "log_floor_area": {
+              "coef": 0.27363,
+              "odds_ratio": 1.31473,
+              "se": 0.08098,
+              "z": 3.379,
+              "p": 0.0007274,
+              "or_ci_low": 1.12178,
+              "or_ci_high": 1.54087
+            },
+            "age_years": {
+              "coef": 0.01744,
+              "odds_ratio": 1.0176,
+              "se": 0.00416,
+              "z": 4.1974,
+              "p": 2.7e-05,
+              "or_ci_low": 1.00934,
+              "or_ci_high": 1.02592
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.571,
+              "odds_ratio": 0.56496,
+              "se": 0.72373,
+              "z": -0.789,
+              "p": 0.4301,
+              "or_ci_low": 0.13677,
+              "or_ci_high": 2.33375
+            },
+            "band_B": {
+              "coef": -0.06089,
+              "odds_ratio": 0.94093,
+              "se": 0.29489,
+              "z": -0.2065,
+              "p": 0.8364,
+              "or_ci_low": 0.52789,
+              "or_ci_high": 1.67713
+            },
+            "band_D": {
+              "coef": -0.02372,
+              "odds_ratio": 0.97656,
+              "se": 0.2778,
+              "z": -0.0854,
+              "p": 0.932,
+              "or_ci_low": 0.56654,
+              "or_ci_high": 1.68331
+            },
+            "band_E": {
+              "coef": 0.17667,
+              "odds_ratio": 1.19323,
+              "se": 0.29401,
+              "z": 0.6009,
+              "p": 0.5479,
+              "or_ci_low": 0.6706,
+              "or_ci_high": 2.12319
+            },
+            "band_F": {
+              "coef": -0.45988,
+              "odds_ratio": 0.63136,
+              "se": 1.01925,
+              "z": -0.4512,
+              "p": 0.6518,
+              "or_ci_low": 0.08564,
+              "or_ci_high": 4.65438
+            },
+            "log_floor_area": {
+              "coef": 0.27363,
+              "odds_ratio": 1.31473,
+              "se": 0.08098,
+              "z": 3.379,
+              "p": 0.0007274,
+              "or_ci_low": 1.12178,
+              "or_ci_high": 1.54087
+            },
+            "age_years": {
+              "coef": 0.01744,
+              "odds_ratio": 1.0176,
+              "se": 0.00416,
+              "z": 4.1974,
+              "p": 2.7e-05,
+              "or_ci_low": 1.00934,
+              "or_ci_high": 1.02592
+            }
+          }
         }
       }
     },
     {
       "model": "M3 Gazette winding-up/admin 2022-2024, PRIMARY",
       "status": "converged",
-      "n": 148594,
-      "events": 261,
-      "event_rate_pct": 0.1756,
-      "pseudo_r2": 0.08009,
-      "llf": -1763.173,
-      "n_params": 109,
+      "n": 150018,
+      "events": 263,
+      "event_rate_pct": 0.1753,
+      "pseudo_r2": 0.07909,
+      "llf": -1779.068,
+      "n_params": 110,
       "terms": {
         "band_A": {
-          "coef": -0.69358,
-          "odds_ratio": 0.49978,
-          "se": 0.51639,
-          "z": -1.3431,
-          "p": 0.1792,
-          "or_ci_low": 0.18165,
-          "or_ci_high": 1.37511
+          "coef": -0.71362,
+          "odds_ratio": 0.48987,
+          "se": 0.51609,
+          "z": -1.3828,
+          "p": 0.1667,
+          "or_ci_low": 0.17815,
+          "or_ci_high": 1.34701
         },
         "band_B": {
-          "coef": -0.04654,
-          "odds_ratio": 0.95453,
-          "se": 0.17577,
-          "z": -0.2648,
-          "p": 0.7912,
-          "or_ci_low": 0.67634,
-          "or_ci_high": 1.34712
+          "coef": -0.06579,
+          "odds_ratio": 0.93632,
+          "se": 0.17516,
+          "z": -0.3756,
+          "p": 0.7072,
+          "or_ci_low": 0.66424,
+          "or_ci_high": 1.31985
         },
         "band_D": {
-          "coef": -0.06699,
-          "odds_ratio": 0.93521,
-          "se": 0.15917,
-          "z": -0.4208,
-          "p": 0.6739,
-          "or_ci_low": 0.68457,
-          "or_ci_high": 1.2776
+          "coef": -0.08878,
+          "odds_ratio": 0.91504,
+          "se": 0.15849,
+          "z": -0.5602,
+          "p": 0.5754,
+          "or_ci_low": 0.6707,
+          "or_ci_high": 1.24839
         },
         "band_E": {
-          "coef": 0.03779,
-          "odds_ratio": 1.03851,
-          "se": 0.19518,
-          "z": 0.1936,
-          "p": 0.8465,
-          "or_ci_low": 0.7084,
-          "or_ci_high": 1.52246
+          "coef": 0.01682,
+          "odds_ratio": 1.01697,
+          "se": 0.1946,
+          "z": 0.0865,
+          "p": 0.9311,
+          "or_ci_low": 0.69448,
+          "or_ci_high": 1.4892
         },
         "band_F": {
-          "coef": -0.65061,
-          "odds_ratio": 0.52173,
-          "se": 0.71608,
-          "z": -0.9086,
-          "p": 0.3636,
-          "or_ci_low": 0.12821,
-          "or_ci_high": 2.12312
+          "coef": -0.67522,
+          "odds_ratio": 0.50904,
+          "se": 0.71591,
+          "z": -0.9432,
+          "p": 0.3456,
+          "or_ci_low": 0.12513,
+          "or_ci_high": 2.07078
         },
         "band_G": {
-          "coef": -0.31568,
-          "odds_ratio": 0.72929,
-          "se": 0.58862,
-          "z": -0.5363,
-          "p": 0.5917,
-          "or_ci_low": 0.23007,
-          "or_ci_high": 2.31174
+          "coef": -0.34135,
+          "odds_ratio": 0.71081,
+          "se": 0.5884,
+          "z": -0.5801,
+          "p": 0.5618,
+          "or_ci_low": 0.22434,
+          "or_ci_high": 2.25216
         },
         "log_floor_area": {
-          "coef": 0.25617,
-          "odds_ratio": 1.29197,
-          "se": 0.05074,
-          "z": 5.0486,
-          "p": 4.452e-07,
-          "or_ci_low": 1.16967,
-          "or_ci_high": 1.42706
+          "coef": 0.25069,
+          "odds_ratio": 1.28491,
+          "se": 0.05059,
+          "z": 4.9552,
+          "p": 7.225e-07,
+          "or_ci_low": 1.16362,
+          "or_ci_high": 1.41885
         },
         "age_years": {
           "coef": 0.0153,
-          "odds_ratio": 1.01542,
-          "se": 0.0044,
-          "z": 3.4741,
-          "p": 0.0005125,
-          "or_ci_low": 1.00669,
-          "or_ci_high": 1.02422
+          "odds_ratio": 1.01541,
+          "se": 0.00438,
+          "z": 3.4882,
+          "p": 0.0004862,
+          "or_ci_low": 1.00672,
+          "or_ci_high": 1.02418
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.71362,
+              "odds_ratio": 0.48987,
+              "se": 0.62634,
+              "z": -1.1394,
+              "p": 0.2546,
+              "or_ci_low": 0.14353,
+              "or_ci_high": 1.67192
+            },
+            "band_B": {
+              "coef": -0.06579,
+              "odds_ratio": 0.93632,
+              "se": 0.18713,
+              "z": -0.3516,
+              "p": 0.7251,
+              "or_ci_low": 0.64884,
+              "or_ci_high": 1.35119
+            },
+            "band_D": {
+              "coef": -0.08878,
+              "odds_ratio": 0.91504,
+              "se": 0.17328,
+              "z": -0.5124,
+              "p": 0.6084,
+              "or_ci_low": 0.65154,
+              "or_ci_high": 1.28511
+            },
+            "band_E": {
+              "coef": 0.01682,
+              "odds_ratio": 1.01697,
+              "se": 0.21689,
+              "z": 0.0776,
+              "p": 0.9382,
+              "or_ci_low": 0.66479,
+              "or_ci_high": 1.55571
+            },
+            "band_F": {
+              "coef": -0.67522,
+              "odds_ratio": 0.50904,
+              "se": 0.72045,
+              "z": -0.9372,
+              "p": 0.3486,
+              "or_ci_low": 0.12402,
+              "or_ci_high": 2.08932
+            },
+            "band_G": {
+              "coef": -0.34135,
+              "odds_ratio": 0.71081,
+              "se": 0.59176,
+              "z": -0.5768,
+              "p": 0.564,
+              "or_ci_low": 0.22287,
+              "or_ci_high": 2.26703
+            },
+            "log_floor_area": {
+              "coef": 0.25069,
+              "odds_ratio": 1.28491,
+              "se": 0.05749,
+              "z": 4.3607,
+              "p": 1.297e-05,
+              "or_ci_low": 1.14799,
+              "or_ci_high": 1.43817
+            },
+            "age_years": {
+              "coef": 0.0153,
+              "odds_ratio": 1.01541,
+              "se": 0.00316,
+              "z": 4.833,
+              "p": 1.345e-06,
+              "or_ci_low": 1.00913,
+              "or_ci_high": 1.02173
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101482,
+          "terms": {
+            "band_A": {
+              "coef": -0.71362,
+              "odds_ratio": 0.48987,
+              "se": 0.62634,
+              "z": -1.1394,
+              "p": 0.2546,
+              "or_ci_low": 0.14353,
+              "or_ci_high": 1.67192
+            },
+            "band_B": {
+              "coef": -0.06579,
+              "odds_ratio": 0.93632,
+              "se": 0.18713,
+              "z": -0.3516,
+              "p": 0.7251,
+              "or_ci_low": 0.64884,
+              "or_ci_high": 1.35119
+            },
+            "band_D": {
+              "coef": -0.08878,
+              "odds_ratio": 0.91504,
+              "se": 0.17328,
+              "z": -0.5124,
+              "p": 0.6084,
+              "or_ci_low": 0.65154,
+              "or_ci_high": 1.28511
+            },
+            "band_E": {
+              "coef": 0.01682,
+              "odds_ratio": 1.01697,
+              "se": 0.21689,
+              "z": 0.0776,
+              "p": 0.9382,
+              "or_ci_low": 0.66479,
+              "or_ci_high": 1.55571
+            },
+            "band_F": {
+              "coef": -0.67522,
+              "odds_ratio": 0.50904,
+              "se": 0.72045,
+              "z": -0.9372,
+              "p": 0.3486,
+              "or_ci_low": 0.12402,
+              "or_ci_high": 2.08932
+            },
+            "band_G": {
+              "coef": -0.34135,
+              "odds_ratio": 0.71081,
+              "se": 0.59176,
+              "z": -0.5768,
+              "p": 0.564,
+              "or_ci_low": 0.22287,
+              "or_ci_high": 2.26703
+            },
+            "log_floor_area": {
+              "coef": 0.25069,
+              "odds_ratio": 1.28491,
+              "se": 0.05749,
+              "z": 4.3607,
+              "p": 1.297e-05,
+              "or_ci_low": 1.14799,
+              "or_ci_high": 1.43817
+            },
+            "age_years": {
+              "coef": 0.0153,
+              "odds_ratio": 1.01541,
+              "se": 0.00316,
+              "z": 4.833,
+              "p": 1.345e-06,
+              "or_ci_low": 1.00913,
+              "or_ci_high": 1.02173
+            }
+          }
         }
       }
     },
     {
       "model": "M4 open insolvency, ALL T1 (no concentration filter)",
       "status": "converged",
-      "n": 476437,
-      "events": 10625,
-      "event_rate_pct": 2.2301,
-      "pseudo_r2": 0.21713,
-      "llf": -39858.689,
-      "n_params": 136,
+      "n": 485112,
+      "events": 10955,
+      "event_rate_pct": 2.2582,
+      "pseudo_r2": 0.21435,
+      "llf": -41133.755,
+      "n_params": 137,
       "terms": {
         "band_A": {
-          "coef": 0.96339,
-          "odds_ratio": 2.62056,
-          "se": 0.05151,
-          "z": 18.7047,
-          "p": 4.53e-78,
-          "or_ci_low": 2.36893,
-          "or_ci_high": 2.89891
+          "coef": 0.92331,
+          "odds_ratio": 2.5176,
+          "se": 0.05089,
+          "z": 18.1416,
+          "p": 1.497e-73,
+          "or_ci_low": 2.27858,
+          "or_ci_high": 2.78169
         },
         "band_B": {
-          "coef": 0.62353,
-          "odds_ratio": 1.86551,
-          "se": 0.02978,
-          "z": 20.9398,
-          "p": 2.323e-97,
-          "or_ci_low": 1.75975,
-          "or_ci_high": 1.97762
+          "coef": 0.59715,
+          "odds_ratio": 1.81693,
+          "se": 0.02938,
+          "z": 20.3243,
+          "p": 7.845e-92,
+          "or_ci_low": 1.71525,
+          "or_ci_high": 1.92463
         },
         "band_D": {
-          "coef": 0.39222,
-          "odds_ratio": 1.48026,
-          "se": 0.0288,
-          "z": 13.6163,
-          "p": 3.202e-42,
-          "or_ci_low": 1.399,
-          "or_ci_high": 1.56623
+          "coef": 0.38448,
+          "odds_ratio": 1.46885,
+          "se": 0.02832,
+          "z": 13.5752,
+          "p": 5.62e-42,
+          "or_ci_low": 1.38953,
+          "or_ci_high": 1.55269
         },
         "band_E": {
-          "coef": 0.14312,
-          "odds_ratio": 1.15387,
-          "se": 0.03941,
-          "z": 3.6319,
-          "p": 0.0002813,
-          "or_ci_low": 1.0681,
-          "or_ci_high": 1.24652
+          "coef": 0.16058,
+          "odds_ratio": 1.17419,
+          "se": 0.0385,
+          "z": 4.1708,
+          "p": 3.035e-05,
+          "or_ci_low": 1.08885,
+          "or_ci_high": 1.26622
         },
         "band_F": {
-          "coef": -0.46928,
-          "odds_ratio": 0.62545,
-          "se": 0.12667,
-          "z": -3.7046,
-          "p": 0.0002117,
-          "or_ci_low": 0.48794,
-          "or_ci_high": 0.80171
+          "coef": -0.44221,
+          "odds_ratio": 0.64262,
+          "se": 0.12208,
+          "z": -3.6223,
+          "p": 0.000292,
+          "or_ci_low": 0.50587,
+          "or_ci_high": 0.81633
         },
         "band_G": {
-          "coef": 0.44753,
-          "odds_ratio": 1.56444,
-          "se": 0.10337,
-          "z": 4.3295,
-          "p": 1.494e-05,
-          "or_ci_low": 1.27754,
-          "or_ci_high": 1.91578
+          "coef": 0.53145,
+          "odds_ratio": 1.7014,
+          "se": 0.09753,
+          "z": 5.449,
+          "p": 5.064e-08,
+          "or_ci_low": 1.40536,
+          "or_ci_high": 2.0598
         },
         "log_floor_area": {
-          "coef": 0.31991,
-          "odds_ratio": 1.37701,
-          "se": 0.00792,
-          "z": 40.3873,
+          "coef": 0.29583,
+          "odds_ratio": 1.34424,
+          "se": 0.00779,
+          "z": 37.9552,
           "p": 0.0,
-          "or_ci_low": 1.3558,
-          "or_ci_high": 1.39855
+          "or_ci_low": 1.32387,
+          "or_ci_high": 1.36494
         },
         "age_years": {
-          "coef": 0.031,
-          "odds_ratio": 1.03148,
-          "se": 0.00065,
-          "z": 47.7983,
+          "coef": 0.03335,
+          "odds_ratio": 1.03391,
+          "se": 0.00063,
+          "z": 52.8911,
           "p": 0.0,
-          "or_ci_low": 1.03017,
-          "or_ci_high": 1.03279
+          "or_ci_low": 1.03263,
+          "or_ci_high": 1.03519
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 109088,
+          "terms": {
+            "band_A": {
+              "coef": 0.92331,
+              "odds_ratio": 2.5176,
+              "se": 0.54727,
+              "z": 1.6871,
+              "p": 0.09158,
+              "or_ci_low": 0.86128,
+              "or_ci_high": 7.35915
+            },
+            "band_B": {
+              "coef": 0.59715,
+              "odds_ratio": 1.81693,
+              "se": 0.39437,
+              "z": 1.5142,
+              "p": 0.13,
+              "or_ci_low": 0.83879,
+              "or_ci_high": 3.93571
+            },
+            "band_D": {
+              "coef": 0.38448,
+              "odds_ratio": 1.46885,
+              "se": 0.28152,
+              "z": 1.3657,
+              "p": 0.172,
+              "or_ci_low": 0.84596,
+              "or_ci_high": 2.55038
+            },
+            "band_E": {
+              "coef": 0.16058,
+              "odds_ratio": 1.17419,
+              "se": 0.35662,
+              "z": 0.4503,
+              "p": 0.6525,
+              "or_ci_low": 0.58369,
+              "or_ci_high": 2.36209
+            },
+            "band_F": {
+              "coef": -0.44221,
+              "odds_ratio": 0.64262,
+              "se": 0.31028,
+              "z": -1.4252,
+              "p": 0.1541,
+              "or_ci_low": 0.34982,
+              "or_ci_high": 1.18048
+            },
+            "band_G": {
+              "coef": 0.53145,
+              "odds_ratio": 1.7014,
+              "se": 0.65419,
+              "z": 0.8124,
+              "p": 0.4166,
+              "or_ci_low": 0.47202,
+              "or_ci_high": 6.13275
+            },
+            "log_floor_area": {
+              "coef": 0.29583,
+              "odds_ratio": 1.34424,
+              "se": 0.08191,
+              "z": 3.6119,
+              "p": 0.000304,
+              "or_ci_low": 1.14488,
+              "or_ci_high": 1.57832
+            },
+            "age_years": {
+              "coef": 0.03335,
+              "odds_ratio": 1.03391,
+              "se": 0.00186,
+              "z": 17.8835,
+              "p": 1.586e-71,
+              "or_ci_low": 1.03014,
+              "or_ci_high": 1.03769
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 109088,
+          "terms": {
+            "band_A": {
+              "coef": 0.92331,
+              "odds_ratio": 2.5176,
+              "se": 0.54727,
+              "z": 1.6871,
+              "p": 0.09158,
+              "or_ci_low": 0.86128,
+              "or_ci_high": 7.35915
+            },
+            "band_B": {
+              "coef": 0.59715,
+              "odds_ratio": 1.81693,
+              "se": 0.39437,
+              "z": 1.5142,
+              "p": 0.13,
+              "or_ci_low": 0.83879,
+              "or_ci_high": 3.93571
+            },
+            "band_D": {
+              "coef": 0.38448,
+              "odds_ratio": 1.46885,
+              "se": 0.28152,
+              "z": 1.3657,
+              "p": 0.172,
+              "or_ci_low": 0.84596,
+              "or_ci_high": 2.55038
+            },
+            "band_E": {
+              "coef": 0.16058,
+              "odds_ratio": 1.17419,
+              "se": 0.35662,
+              "z": 0.4503,
+              "p": 0.6525,
+              "or_ci_low": 0.58369,
+              "or_ci_high": 2.36209
+            },
+            "band_F": {
+              "coef": -0.44221,
+              "odds_ratio": 0.64262,
+              "se": 0.31028,
+              "z": -1.4252,
+              "p": 0.1541,
+              "or_ci_low": 0.34982,
+              "or_ci_high": 1.18048
+            },
+            "band_G": {
+              "coef": 0.53145,
+              "odds_ratio": 1.7014,
+              "se": 0.65419,
+              "z": 0.8124,
+              "p": 0.4166,
+              "or_ci_low": 0.47202,
+              "or_ci_high": 6.13275
+            },
+            "log_floor_area": {
+              "coef": 0.29583,
+              "odds_ratio": 1.34424,
+              "se": 0.08191,
+              "z": 3.6119,
+              "p": 0.000304,
+              "or_ci_low": 1.14488,
+              "or_ci_high": 1.57832
+            },
+            "age_years": {
+              "coef": 0.03335,
+              "odds_ratio": 1.03391,
+              "se": 0.00186,
+              "z": 17.8835,
+              "p": 1.586e-71,
+              "or_ci_low": 1.03014,
+              "or_ci_high": 1.03769
+            }
+          }
         }
       }
     },
     {
       "model": "M4b open insolvency, PRIMARY excluding dormant/non-trading shells",
       "status": "converged",
-      "n": 146564,
-      "events": 1113,
-      "event_rate_pct": 0.7594,
-      "pseudo_r2": 0.10604,
-      "llf": -5847.108,
-      "n_params": 129,
+      "n": 147988,
+      "events": 1314,
+      "event_rate_pct": 0.8879,
+      "pseudo_r2": 0.16531,
+      "llf": -6273.159,
+      "n_params": 130,
       "terms": {
         "band_A": {
-          "coef": -0.67977,
-          "odds_ratio": 0.50674,
-          "se": 0.25033,
-          "z": -2.7155,
-          "p": 0.006618,
-          "or_ci_low": 0.31024,
-          "or_ci_high": 0.82768
+          "coef": -0.80338,
+          "odds_ratio": 0.44781,
+          "se": 0.24589,
+          "z": -3.2673,
+          "p": 0.001086,
+          "or_ci_low": 0.27656,
+          "or_ci_high": 0.7251
         },
         "band_B": {
-          "coef": -0.05267,
-          "odds_ratio": 0.94869,
-          "se": 0.09287,
-          "z": -0.5672,
-          "p": 0.5706,
-          "or_ci_low": 0.79081,
-          "or_ci_high": 1.13809
+          "coef": -0.07916,
+          "odds_ratio": 0.92389,
+          "se": 0.08818,
+          "z": -0.8977,
+          "p": 0.3693,
+          "or_ci_low": 0.77726,
+          "or_ci_high": 1.09819
         },
         "band_D": {
-          "coef": 0.19022,
-          "odds_ratio": 1.20952,
-          "se": 0.0785,
-          "z": 2.4231,
-          "p": 0.01539,
-          "or_ci_low": 1.03703,
-          "or_ci_high": 1.4107
+          "coef": 0.17737,
+          "odds_ratio": 1.19408,
+          "se": 0.07379,
+          "z": 2.4039,
+          "p": 0.01622,
+          "or_ci_low": 1.0333,
+          "or_ci_high": 1.37987
         },
         "band_E": {
-          "coef": 0.32924,
-          "odds_ratio": 1.38992,
-          "se": 0.09403,
-          "z": 3.5015,
-          "p": 0.0004627,
-          "or_ci_low": 1.15598,
-          "or_ci_high": 1.67119
+          "coef": 0.31867,
+          "odds_ratio": 1.37529,
+          "se": 0.08848,
+          "z": 3.6015,
+          "p": 0.0003163,
+          "or_ci_low": 1.15632,
+          "or_ci_high": 1.63572
         },
         "band_F": {
-          "coef": 0.71322,
-          "odds_ratio": 2.04054,
-          "se": 0.19811,
-          "z": 3.6001,
-          "p": 0.0003181,
-          "or_ci_low": 1.38393,
-          "or_ci_high": 3.00869
+          "coef": 0.70839,
+          "odds_ratio": 2.03072,
+          "se": 0.18692,
+          "z": 3.7898,
+          "p": 0.0001508,
+          "or_ci_low": 1.40781,
+          "or_ci_high": 2.92925
         },
         "band_G": {
-          "coef": 0.29322,
-          "odds_ratio": 1.34074,
-          "se": 0.23554,
-          "z": 1.2449,
-          "p": 0.2132,
-          "or_ci_low": 0.84499,
-          "or_ci_high": 2.12736
+          "coef": 0.44193,
+          "odds_ratio": 1.55571,
+          "se": 0.20241,
+          "z": 2.1833,
+          "p": 0.02901,
+          "or_ci_low": 1.04624,
+          "or_ci_high": 2.31325
         },
         "log_floor_area": {
-          "coef": 0.23695,
-          "odds_ratio": 1.26737,
-          "se": 0.02505,
-          "z": 9.4577,
-          "p": 3.148e-21,
-          "or_ci_low": 1.20664,
-          "or_ci_high": 1.33116
+          "coef": 0.15817,
+          "odds_ratio": 1.17137,
+          "se": 0.02366,
+          "z": 6.685,
+          "p": 2.31e-11,
+          "or_ci_low": 1.11829,
+          "or_ci_high": 1.22697
         },
         "age_years": {
-          "coef": 0.03814,
-          "odds_ratio": 1.03888,
-          "se": 0.00152,
-          "z": 25.1544,
-          "p": 1.266e-139,
-          "or_ci_low": 1.0358,
-          "or_ci_high": 1.04197
+          "coef": 0.04474,
+          "odds_ratio": 1.04575,
+          "se": 0.00139,
+          "z": 32.0856,
+          "p": 6.996e-226,
+          "or_ci_low": 1.0429,
+          "or_ci_high": 1.04861
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101026,
+          "terms": {
+            "band_A": {
+              "coef": -0.80338,
+              "odds_ratio": 0.44781,
+              "se": 0.28401,
+              "z": -2.8287,
+              "p": 0.004673,
+              "or_ci_low": 0.25665,
+              "or_ci_high": 0.78135
+            },
+            "band_B": {
+              "coef": -0.07916,
+              "odds_ratio": 0.92389,
+              "se": 0.09855,
+              "z": -0.8033,
+              "p": 0.4218,
+              "or_ci_low": 0.76162,
+              "or_ci_high": 1.12074
+            },
+            "band_D": {
+              "coef": 0.17737,
+              "odds_ratio": 1.19408,
+              "se": 0.08327,
+              "z": 2.1302,
+              "p": 0.03315,
+              "or_ci_low": 1.01428,
+              "or_ci_high": 1.40575
+            },
+            "band_E": {
+              "coef": 0.31867,
+              "odds_ratio": 1.37529,
+              "se": 0.09824,
+              "z": 3.2437,
+              "p": 0.00118,
+              "or_ci_low": 1.13441,
+              "or_ci_high": 1.66732
+            },
+            "band_F": {
+              "coef": 0.70839,
+              "odds_ratio": 2.03072,
+              "se": 0.19801,
+              "z": 3.5775,
+              "p": 0.0003469,
+              "or_ci_low": 1.37753,
+              "or_ci_high": 2.99364
+            },
+            "band_G": {
+              "coef": 0.44193,
+              "odds_ratio": 1.55571,
+              "se": 0.23336,
+              "z": 1.8938,
+              "p": 0.05825,
+              "or_ci_low": 0.98468,
+              "or_ci_high": 2.45787
+            },
+            "log_floor_area": {
+              "coef": 0.15817,
+              "odds_ratio": 1.17137,
+              "se": 0.02786,
+              "z": 5.6769,
+              "p": 1.371e-08,
+              "or_ci_low": 1.10912,
+              "or_ci_high": 1.23711
+            },
+            "age_years": {
+              "coef": 0.04474,
+              "odds_ratio": 1.04575,
+              "se": 0.00143,
+              "z": 31.2028,
+              "p": 9.762e-214,
+              "or_ci_low": 1.04282,
+              "or_ci_high": 1.0487
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101026,
+          "terms": {
+            "band_A": {
+              "coef": -0.80338,
+              "odds_ratio": 0.44781,
+              "se": 0.28401,
+              "z": -2.8287,
+              "p": 0.004673,
+              "or_ci_low": 0.25665,
+              "or_ci_high": 0.78135
+            },
+            "band_B": {
+              "coef": -0.07916,
+              "odds_ratio": 0.92389,
+              "se": 0.09855,
+              "z": -0.8033,
+              "p": 0.4218,
+              "or_ci_low": 0.76162,
+              "or_ci_high": 1.12074
+            },
+            "band_D": {
+              "coef": 0.17737,
+              "odds_ratio": 1.19408,
+              "se": 0.08327,
+              "z": 2.1302,
+              "p": 0.03315,
+              "or_ci_low": 1.01428,
+              "or_ci_high": 1.40575
+            },
+            "band_E": {
+              "coef": 0.31867,
+              "odds_ratio": 1.37529,
+              "se": 0.09824,
+              "z": 3.2437,
+              "p": 0.00118,
+              "or_ci_low": 1.13441,
+              "or_ci_high": 1.66732
+            },
+            "band_F": {
+              "coef": 0.70839,
+              "odds_ratio": 2.03072,
+              "se": 0.19801,
+              "z": 3.5775,
+              "p": 0.0003469,
+              "or_ci_low": 1.37753,
+              "or_ci_high": 2.99364
+            },
+            "band_G": {
+              "coef": 0.44193,
+              "odds_ratio": 1.55571,
+              "se": 0.23336,
+              "z": 1.8938,
+              "p": 0.05825,
+              "or_ci_low": 0.98468,
+              "or_ci_high": 2.45787
+            },
+            "log_floor_area": {
+              "coef": 0.15817,
+              "odds_ratio": 1.17137,
+              "se": 0.02786,
+              "z": 5.6769,
+              "p": 1.371e-08,
+              "or_ci_low": 1.10912,
+              "or_ci_high": 1.23711
+            },
+            "age_years": {
+              "coef": 0.04474,
+              "odds_ratio": 1.04575,
+              "se": 0.00143,
+              "z": 31.2028,
+              "p": 9.762e-214,
+              "or_ci_low": 1.04282,
+              "or_ci_high": 1.0487
+            }
+          }
         }
       }
     },
@@ -1718,6 +2803,182 @@
           "p": 0.001252,
           "or_ci_low": 1.0334,
           "or_ci_high": 1.14397
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 100042,
+          "terms": {
+            "band_A": {
+              "coef": -0.55515,
+              "odds_ratio": 0.57399,
+              "se": 0.2833,
+              "z": -1.9596,
+              "p": 0.05005,
+              "or_ci_low": 0.32942,
+              "or_ci_high": 1.00011
+            },
+            "band_B": {
+              "coef": -0.04645,
+              "odds_ratio": 0.95461,
+              "se": 0.10207,
+              "z": -0.4551,
+              "p": 0.649,
+              "or_ci_low": 0.78153,
+              "or_ci_high": 1.16602
+            },
+            "band_D": {
+              "coef": 0.202,
+              "odds_ratio": 1.22385,
+              "se": 0.08843,
+              "z": 2.2842,
+              "p": 0.02236,
+              "or_ci_low": 1.02909,
+              "or_ci_high": 1.45546
+            },
+            "band_E": {
+              "coef": 0.36667,
+              "odds_ratio": 1.44293,
+              "se": 0.10418,
+              "z": 3.5196,
+              "p": 0.0004322,
+              "or_ci_low": 1.17643,
+              "or_ci_high": 1.7698
+            },
+            "band_F": {
+              "coef": 0.75772,
+              "odds_ratio": 2.13341,
+              "se": 0.20784,
+              "z": 3.6457,
+              "p": 0.0002667,
+              "or_ci_low": 1.41958,
+              "or_ci_high": 3.2062
+            },
+            "band_G": {
+              "coef": 0.37966,
+              "odds_ratio": 1.46178,
+              "se": 0.2942,
+              "z": 1.2905,
+              "p": 0.1969,
+              "or_ci_low": 0.82122,
+              "or_ci_high": 2.602
+            },
+            "log_floor_area": {
+              "coef": 0.26989,
+              "odds_ratio": 1.30982,
+              "se": 0.02698,
+              "z": 10.0038,
+              "p": 1.467e-23,
+              "or_ci_low": 1.24236,
+              "or_ci_high": 1.38095
+            },
+            "age_years": {
+              "coef": 0.03687,
+              "odds_ratio": 1.03756,
+              "se": 0.0014,
+              "z": 26.3699,
+              "p": 3.033e-153,
+              "or_ci_low": 1.03472,
+              "or_ci_high": 1.04041
+            },
+            "log_intensity": {
+              "coef": 0.08368,
+              "odds_ratio": 1.08728,
+              "se": 0.02592,
+              "z": 3.2281,
+              "p": 0.001246,
+              "or_ci_low": 1.03342,
+              "or_ci_high": 1.14395
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 100042,
+          "terms": {
+            "band_A": {
+              "coef": -0.55515,
+              "odds_ratio": 0.57399,
+              "se": 0.2833,
+              "z": -1.9596,
+              "p": 0.05005,
+              "or_ci_low": 0.32942,
+              "or_ci_high": 1.00011
+            },
+            "band_B": {
+              "coef": -0.04645,
+              "odds_ratio": 0.95461,
+              "se": 0.10207,
+              "z": -0.4551,
+              "p": 0.649,
+              "or_ci_low": 0.78153,
+              "or_ci_high": 1.16602
+            },
+            "band_D": {
+              "coef": 0.202,
+              "odds_ratio": 1.22385,
+              "se": 0.08843,
+              "z": 2.2842,
+              "p": 0.02236,
+              "or_ci_low": 1.02909,
+              "or_ci_high": 1.45546
+            },
+            "band_E": {
+              "coef": 0.36667,
+              "odds_ratio": 1.44293,
+              "se": 0.10418,
+              "z": 3.5196,
+              "p": 0.0004322,
+              "or_ci_low": 1.17643,
+              "or_ci_high": 1.7698
+            },
+            "band_F": {
+              "coef": 0.75772,
+              "odds_ratio": 2.13341,
+              "se": 0.20784,
+              "z": 3.6457,
+              "p": 0.0002667,
+              "or_ci_low": 1.41958,
+              "or_ci_high": 3.2062
+            },
+            "band_G": {
+              "coef": 0.37966,
+              "odds_ratio": 1.46178,
+              "se": 0.2942,
+              "z": 1.2905,
+              "p": 0.1969,
+              "or_ci_low": 0.82122,
+              "or_ci_high": 2.602
+            },
+            "log_floor_area": {
+              "coef": 0.26989,
+              "odds_ratio": 1.30982,
+              "se": 0.02698,
+              "z": 10.0038,
+              "p": 1.467e-23,
+              "or_ci_low": 1.24236,
+              "or_ci_high": 1.38095
+            },
+            "age_years": {
+              "coef": 0.03687,
+              "odds_ratio": 1.03756,
+              "se": 0.0014,
+              "z": 26.3699,
+              "p": 3.033e-153,
+              "or_ci_low": 1.03472,
+              "or_ci_high": 1.04041
+            },
+            "log_intensity": {
+              "coef": 0.08368,
+              "odds_ratio": 1.08728,
+              "se": 0.02592,
+              "z": 3.2281,
+              "p": 0.001246,
+              "or_ci_low": 1.03342,
+              "or_ci_high": 1.14395
+            }
+          }
         }
       }
     },
@@ -1857,99 +3118,1620 @@
           "or_ci_low": 0.67623,
           "or_ci_high": 1.48734
         }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 100042,
+          "terms": {
+            "band_A": {
+              "coef": -0.68288,
+              "odds_ratio": 0.50516,
+              "se": 0.28921,
+              "z": -2.3612,
+              "p": 0.01822,
+              "or_ci_low": 0.28659,
+              "or_ci_high": 0.89044
+            },
+            "band_B": {
+              "coef": -0.04556,
+              "odds_ratio": 0.95546,
+              "se": 0.10223,
+              "z": -0.4456,
+              "p": 0.6559,
+              "or_ci_low": 0.78197,
+              "or_ci_high": 1.16745
+            },
+            "band_D": {
+              "coef": 0.19322,
+              "odds_ratio": 1.21315,
+              "se": 0.08847,
+              "z": 2.1841,
+              "p": 0.02895,
+              "or_ci_low": 1.02003,
+              "or_ci_high": 1.44284
+            },
+            "band_E": {
+              "coef": 0.33502,
+              "odds_ratio": 1.39797,
+              "se": 0.10393,
+              "z": 3.2234,
+              "p": 0.001267,
+              "or_ci_low": 1.14033,
+              "or_ci_high": 1.71382
+            },
+            "band_F": {
+              "coef": 0.72572,
+              "odds_ratio": 2.06621,
+              "se": 0.20748,
+              "z": 3.4978,
+              "p": 0.0004691,
+              "or_ci_low": 1.37585,
+              "or_ci_high": 3.10298
+            },
+            "band_G": {
+              "coef": 0.30618,
+              "odds_ratio": 1.35823,
+              "se": 0.29114,
+              "z": 1.0517,
+              "p": 0.293,
+              "or_ci_low": 0.76764,
+              "or_ci_high": 2.40322
+            },
+            "log_floor_area": {
+              "coef": 0.23657,
+              "odds_ratio": 1.2669,
+              "se": 0.02883,
+              "z": 8.2062,
+              "p": 2.283e-16,
+              "or_ci_low": 1.1973,
+              "or_ci_high": 1.34054
+            },
+            "age_years": {
+              "coef": 0.03826,
+              "odds_ratio": 1.039,
+              "se": 0.00145,
+              "z": 26.2988,
+              "p": 1.977e-152,
+              "or_ci_low": 1.03604,
+              "or_ci_high": 1.04197
+            },
+            "band_A_x_intensity": {
+              "coef": 0.10667,
+              "odds_ratio": 1.11257,
+              "se": 0.17918,
+              "z": 0.5953,
+              "p": 0.5516,
+              "or_ci_low": 0.78307,
+              "or_ci_high": 1.5807
+            },
+            "band_B_x_intensity": {
+              "coef": 0.02865,
+              "odds_ratio": 1.02906,
+              "se": 0.07954,
+              "z": 0.3602,
+              "p": 0.7187,
+              "or_ci_low": 0.88052,
+              "or_ci_high": 1.20266
+            },
+            "band_D_x_intensity": {
+              "coef": 0.07797,
+              "odds_ratio": 1.08109,
+              "se": 0.0707,
+              "z": 1.1028,
+              "p": 0.2701,
+              "or_ci_low": 0.9412,
+              "or_ci_high": 1.24179
+            },
+            "band_E_x_intensity": {
+              "coef": 0.08099,
+              "odds_ratio": 1.08436,
+              "se": 0.07866,
+              "z": 1.0296,
+              "p": 0.3032,
+              "or_ci_low": 0.92943,
+              "or_ci_high": 1.26511
+            },
+            "band_F_x_intensity": {
+              "coef": -0.08278,
+              "odds_ratio": 0.92056,
+              "se": 0.17496,
+              "z": -0.4731,
+              "p": 0.6361,
+              "or_ci_low": 0.65332,
+              "or_ci_high": 1.29711
+            },
+            "band_G_x_intensity": {
+              "coef": 0.00288,
+              "odds_ratio": 1.00289,
+              "se": 0.27081,
+              "z": 0.0106,
+              "p": 0.9915,
+              "or_ci_low": 0.58984,
+              "or_ci_high": 1.70517
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 100042,
+          "terms": {
+            "band_A": {
+              "coef": -0.68288,
+              "odds_ratio": 0.50516,
+              "se": 0.28921,
+              "z": -2.3612,
+              "p": 0.01822,
+              "or_ci_low": 0.28659,
+              "or_ci_high": 0.89044
+            },
+            "band_B": {
+              "coef": -0.04556,
+              "odds_ratio": 0.95546,
+              "se": 0.10223,
+              "z": -0.4456,
+              "p": 0.6559,
+              "or_ci_low": 0.78197,
+              "or_ci_high": 1.16745
+            },
+            "band_D": {
+              "coef": 0.19322,
+              "odds_ratio": 1.21315,
+              "se": 0.08847,
+              "z": 2.1841,
+              "p": 0.02895,
+              "or_ci_low": 1.02003,
+              "or_ci_high": 1.44284
+            },
+            "band_E": {
+              "coef": 0.33502,
+              "odds_ratio": 1.39797,
+              "se": 0.10393,
+              "z": 3.2234,
+              "p": 0.001267,
+              "or_ci_low": 1.14033,
+              "or_ci_high": 1.71382
+            },
+            "band_F": {
+              "coef": 0.72572,
+              "odds_ratio": 2.06621,
+              "se": 0.20748,
+              "z": 3.4978,
+              "p": 0.0004691,
+              "or_ci_low": 1.37585,
+              "or_ci_high": 3.10298
+            },
+            "band_G": {
+              "coef": 0.30618,
+              "odds_ratio": 1.35823,
+              "se": 0.29114,
+              "z": 1.0517,
+              "p": 0.293,
+              "or_ci_low": 0.76764,
+              "or_ci_high": 2.40322
+            },
+            "log_floor_area": {
+              "coef": 0.23657,
+              "odds_ratio": 1.2669,
+              "se": 0.02883,
+              "z": 8.2062,
+              "p": 2.283e-16,
+              "or_ci_low": 1.1973,
+              "or_ci_high": 1.34054
+            },
+            "age_years": {
+              "coef": 0.03826,
+              "odds_ratio": 1.039,
+              "se": 0.00145,
+              "z": 26.2988,
+              "p": 1.977e-152,
+              "or_ci_low": 1.03604,
+              "or_ci_high": 1.04197
+            },
+            "band_A_x_intensity": {
+              "coef": 0.10667,
+              "odds_ratio": 1.11257,
+              "se": 0.17918,
+              "z": 0.5953,
+              "p": 0.5516,
+              "or_ci_low": 0.78307,
+              "or_ci_high": 1.5807
+            },
+            "band_B_x_intensity": {
+              "coef": 0.02865,
+              "odds_ratio": 1.02906,
+              "se": 0.07954,
+              "z": 0.3602,
+              "p": 0.7187,
+              "or_ci_low": 0.88052,
+              "or_ci_high": 1.20266
+            },
+            "band_D_x_intensity": {
+              "coef": 0.07797,
+              "odds_ratio": 1.08109,
+              "se": 0.0707,
+              "z": 1.1028,
+              "p": 0.2701,
+              "or_ci_low": 0.9412,
+              "or_ci_high": 1.24179
+            },
+            "band_E_x_intensity": {
+              "coef": 0.08099,
+              "odds_ratio": 1.08436,
+              "se": 0.07866,
+              "z": 1.0296,
+              "p": 0.3032,
+              "or_ci_low": 0.92943,
+              "or_ci_high": 1.26511
+            },
+            "band_F_x_intensity": {
+              "coef": -0.08278,
+              "odds_ratio": 0.92056,
+              "se": 0.17496,
+              "z": -0.4731,
+              "p": 0.6361,
+              "or_ci_low": 0.65332,
+              "or_ci_high": 1.29711
+            },
+            "band_G_x_intensity": {
+              "coef": 0.00288,
+              "odds_ratio": 1.00289,
+              "se": 0.27081,
+              "z": 0.0106,
+              "p": 0.9915,
+              "or_ci_low": 0.58984,
+              "or_ci_high": 1.70517
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "M4x1 open insolvency, ALL T1 minus the 3 largest band-A IP addresses",
+      "status": "converged",
+      "n": 484567,
+      "events": 10461,
+      "event_rate_pct": 2.1588,
+      "pseudo_r2": 0.2104,
+      "llf": -39852.124,
+      "n_params": 137,
+      "terms": {
+        "band_A": {
+          "coef": -0.65038,
+          "odds_ratio": 0.52185,
+          "se": 0.09341,
+          "z": -6.9624,
+          "p": 3.344e-12,
+          "or_ci_low": 0.43454,
+          "or_ci_high": 0.62669
+        },
+        "band_B": {
+          "coef": 0.5609,
+          "odds_ratio": 1.75225,
+          "se": 0.02938,
+          "z": 19.0902,
+          "p": 3.045e-81,
+          "or_ci_low": 1.6542,
+          "or_ci_high": 1.85612
+        },
+        "band_D": {
+          "coef": 0.35553,
+          "odds_ratio": 1.42694,
+          "se": 0.02835,
+          "z": 12.5413,
+          "p": 4.437e-36,
+          "or_ci_low": 1.34982,
+          "or_ci_high": 1.50847
+        },
+        "band_E": {
+          "coef": 0.1268,
+          "odds_ratio": 1.13519,
+          "se": 0.03849,
+          "z": 3.2942,
+          "p": 0.000987,
+          "or_ci_low": 1.0527,
+          "or_ci_high": 1.22415
+        },
+        "band_F": {
+          "coef": -0.4456,
+          "odds_ratio": 0.64044,
+          "se": 0.12254,
+          "z": -3.6362,
+          "p": 0.0002767,
+          "or_ci_low": 0.5037,
+          "or_ci_high": 0.81431
+        },
+        "band_G": {
+          "coef": 0.58677,
+          "odds_ratio": 1.79818,
+          "se": 0.09811,
+          "z": 5.9809,
+          "p": 2.219e-09,
+          "or_ci_low": 1.48362,
+          "or_ci_high": 2.17943
+        },
+        "log_floor_area": {
+          "coef": 0.29055,
+          "odds_ratio": 1.33716,
+          "se": 0.00796,
+          "z": 36.5077,
+          "p": 8.382e-292,
+          "or_ci_low": 1.31647,
+          "or_ci_high": 1.35818
+        },
+        "age_years": {
+          "coef": 0.03395,
+          "odds_ratio": 1.03453,
+          "se": 0.00064,
+          "z": 53.1022,
+          "p": 0.0,
+          "or_ci_low": 1.03324,
+          "or_ci_high": 1.03583
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 109085,
+          "terms": {
+            "band_A": {
+              "coef": -0.65038,
+              "odds_ratio": 0.52185,
+              "se": 0.4102,
+              "z": -1.5855,
+              "p": 0.1128,
+              "or_ci_low": 0.23355,
+              "or_ci_high": 1.16603
+            },
+            "band_B": {
+              "coef": 0.5609,
+              "odds_ratio": 1.75225,
+              "se": 0.39606,
+              "z": 1.4162,
+              "p": 0.1567,
+              "or_ci_low": 0.80625,
+              "or_ci_high": 3.80823
+            },
+            "band_D": {
+              "coef": 0.35553,
+              "odds_ratio": 1.42694,
+              "se": 0.28143,
+              "z": 1.2633,
+              "p": 0.2065,
+              "or_ci_low": 0.82196,
+              "or_ci_high": 2.47719
+            },
+            "band_E": {
+              "coef": 0.1268,
+              "odds_ratio": 1.13519,
+              "se": 0.35462,
+              "z": 0.3576,
+              "p": 0.7207,
+              "or_ci_low": 0.56652,
+              "or_ci_high": 2.2747
+            },
+            "band_F": {
+              "coef": -0.4456,
+              "odds_ratio": 0.64044,
+              "se": 0.29853,
+              "z": -1.4926,
+              "p": 0.1355,
+              "or_ci_low": 0.35676,
+              "or_ci_high": 1.14971
+            },
+            "band_G": {
+              "coef": 0.58677,
+              "odds_ratio": 1.79818,
+              "se": 0.65801,
+              "z": 0.8917,
+              "p": 0.3725,
+              "or_ci_low": 0.49515,
+              "or_ci_high": 6.53025
+            },
+            "log_floor_area": {
+              "coef": 0.29055,
+              "odds_ratio": 1.33716,
+              "se": 0.0857,
+              "z": 3.3902,
+              "p": 0.0006985,
+              "or_ci_low": 1.1304,
+              "or_ci_high": 1.58174
+            },
+            "age_years": {
+              "coef": 0.03395,
+              "odds_ratio": 1.03453,
+              "se": 0.0019,
+              "z": 17.8648,
+              "p": 2.216e-71,
+              "or_ci_low": 1.03069,
+              "or_ci_high": 1.03839
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 109085,
+          "terms": {
+            "band_A": {
+              "coef": -0.65038,
+              "odds_ratio": 0.52185,
+              "se": 0.4102,
+              "z": -1.5855,
+              "p": 0.1128,
+              "or_ci_low": 0.23355,
+              "or_ci_high": 1.16603
+            },
+            "band_B": {
+              "coef": 0.5609,
+              "odds_ratio": 1.75225,
+              "se": 0.39606,
+              "z": 1.4162,
+              "p": 0.1567,
+              "or_ci_low": 0.80625,
+              "or_ci_high": 3.80823
+            },
+            "band_D": {
+              "coef": 0.35553,
+              "odds_ratio": 1.42694,
+              "se": 0.28143,
+              "z": 1.2633,
+              "p": 0.2065,
+              "or_ci_low": 0.82196,
+              "or_ci_high": 2.47719
+            },
+            "band_E": {
+              "coef": 0.1268,
+              "odds_ratio": 1.13519,
+              "se": 0.35462,
+              "z": 0.3576,
+              "p": 0.7207,
+              "or_ci_low": 0.56652,
+              "or_ci_high": 2.2747
+            },
+            "band_F": {
+              "coef": -0.4456,
+              "odds_ratio": 0.64044,
+              "se": 0.29853,
+              "z": -1.4926,
+              "p": 0.1355,
+              "or_ci_low": 0.35676,
+              "or_ci_high": 1.14971
+            },
+            "band_G": {
+              "coef": 0.58677,
+              "odds_ratio": 1.79818,
+              "se": 0.65801,
+              "z": 0.8917,
+              "p": 0.3725,
+              "or_ci_low": 0.49515,
+              "or_ci_high": 6.53025
+            },
+            "log_floor_area": {
+              "coef": 0.29055,
+              "odds_ratio": 1.33716,
+              "se": 0.0857,
+              "z": 3.3902,
+              "p": 0.0006985,
+              "or_ci_low": 1.1304,
+              "or_ci_high": 1.58174
+            },
+            "age_years": {
+              "coef": 0.03395,
+              "odds_ratio": 1.03453,
+              "se": 0.0019,
+              "z": 17.8648,
+              "p": 2.216e-71,
+              "or_ci_low": 1.03069,
+              "or_ci_high": 1.03839
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "M4x2 open insolvency, ALL T1 minus all IP-signature addresses",
+      "status": "converged",
+      "n": 475789,
+      "events": 2832,
+      "event_rate_pct": 0.5952,
+      "pseudo_r2": 0.0902,
+      "llf": -15771.117,
+      "n_params": 136,
+      "terms": {
+        "band_A": {
+          "coef": -0.27329,
+          "odds_ratio": 0.76087,
+          "se": 0.11708,
+          "z": -2.3342,
+          "p": 0.01959,
+          "or_ci_low": 0.60485,
+          "or_ci_high": 0.95713
+        },
+        "band_B": {
+          "coef": -0.2341,
+          "odds_ratio": 0.79129,
+          "se": 0.05824,
+          "z": -4.0198,
+          "p": 5.824e-05,
+          "or_ci_low": 0.70593,
+          "or_ci_high": 0.88696
+        },
+        "band_D": {
+          "coef": 0.02893,
+          "odds_ratio": 1.02935,
+          "se": 0.0508,
+          "z": 0.5694,
+          "p": 0.5691,
+          "or_ci_low": 0.9318,
+          "or_ci_high": 1.13712
+        },
+        "band_E": {
+          "coef": 0.20373,
+          "odds_ratio": 1.22596,
+          "se": 0.06147,
+          "z": 3.3141,
+          "p": 0.0009195,
+          "or_ci_low": 1.0868,
+          "or_ci_high": 1.38294
+        },
+        "band_F": {
+          "coef": 0.15166,
+          "odds_ratio": 1.16376,
+          "se": 0.1343,
+          "z": 1.1292,
+          "p": 0.2588,
+          "or_ci_low": 0.89443,
+          "or_ci_high": 1.51418
+        },
+        "band_G": {
+          "coef": 0.38248,
+          "odds_ratio": 1.46592,
+          "se": 0.17266,
+          "z": 2.2153,
+          "p": 0.02674,
+          "or_ci_low": 1.04507,
+          "or_ci_high": 2.05624
+        },
+        "log_floor_area": {
+          "coef": 0.20191,
+          "odds_ratio": 1.22374,
+          "se": 0.01408,
+          "z": 14.3373,
+          "p": 1.278e-46,
+          "or_ci_low": 1.19042,
+          "or_ci_high": 1.25798
+        },
+        "age_years": {
+          "coef": 0.03563,
+          "odds_ratio": 1.03627,
+          "se": 0.00092,
+          "z": 38.5863,
+          "p": 0.0,
+          "or_ci_low": 1.0344,
+          "or_ci_high": 1.03815
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 108922,
+          "terms": {
+            "band_A": {
+              "coef": -0.27329,
+              "odds_ratio": 0.76087,
+              "se": 0.3925,
+              "z": -0.6963,
+              "p": 0.4862,
+              "or_ci_low": 0.35255,
+              "or_ci_high": 1.64211
+            },
+            "band_B": {
+              "coef": -0.2341,
+              "odds_ratio": 0.79129,
+              "se": 0.19407,
+              "z": -1.2062,
+              "p": 0.2277,
+              "or_ci_low": 0.54092,
+              "or_ci_high": 1.15753
+            },
+            "band_D": {
+              "coef": 0.02893,
+              "odds_ratio": 1.02935,
+              "se": 0.13545,
+              "z": 0.2136,
+              "p": 0.8309,
+              "or_ci_low": 0.78934,
+              "or_ci_high": 1.34233
+            },
+            "band_E": {
+              "coef": 0.20373,
+              "odds_ratio": 1.22596,
+              "se": 0.16782,
+              "z": 1.2139,
+              "p": 0.2248,
+              "or_ci_low": 0.88232,
+              "or_ci_high": 1.70344
+            },
+            "band_F": {
+              "coef": 0.15166,
+              "odds_ratio": 1.16376,
+              "se": 0.25096,
+              "z": 0.6043,
+              "p": 0.5456,
+              "or_ci_low": 0.71162,
+              "or_ci_high": 1.90317
+            },
+            "band_G": {
+              "coef": 0.38248,
+              "odds_ratio": 1.46592,
+              "se": 0.19509,
+              "z": 1.9605,
+              "p": 0.04994,
+              "or_ci_low": 1.00011,
+              "or_ci_high": 2.14868
+            },
+            "log_floor_area": {
+              "coef": 0.20191,
+              "odds_ratio": 1.22374,
+              "se": 0.04909,
+              "z": 4.1129,
+              "p": 3.908e-05,
+              "or_ci_low": 1.11148,
+              "or_ci_high": 1.34733
+            },
+            "age_years": {
+              "coef": 0.03563,
+              "odds_ratio": 1.03627,
+              "se": 0.0013,
+              "z": 27.4027,
+              "p": 2.549e-165,
+              "or_ci_low": 1.03363,
+              "or_ci_high": 1.03892
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 108922,
+          "terms": {
+            "band_A": {
+              "coef": -0.27329,
+              "odds_ratio": 0.76087,
+              "se": 0.3925,
+              "z": -0.6963,
+              "p": 0.4862,
+              "or_ci_low": 0.35255,
+              "or_ci_high": 1.64211
+            },
+            "band_B": {
+              "coef": -0.2341,
+              "odds_ratio": 0.79129,
+              "se": 0.19407,
+              "z": -1.2062,
+              "p": 0.2277,
+              "or_ci_low": 0.54092,
+              "or_ci_high": 1.15753
+            },
+            "band_D": {
+              "coef": 0.02893,
+              "odds_ratio": 1.02935,
+              "se": 0.13545,
+              "z": 0.2136,
+              "p": 0.8309,
+              "or_ci_low": 0.78934,
+              "or_ci_high": 1.34233
+            },
+            "band_E": {
+              "coef": 0.20373,
+              "odds_ratio": 1.22596,
+              "se": 0.16782,
+              "z": 1.2139,
+              "p": 0.2248,
+              "or_ci_low": 0.88232,
+              "or_ci_high": 1.70344
+            },
+            "band_F": {
+              "coef": 0.15166,
+              "odds_ratio": 1.16376,
+              "se": 0.25096,
+              "z": 0.6043,
+              "p": 0.5456,
+              "or_ci_low": 0.71162,
+              "or_ci_high": 1.90317
+            },
+            "band_G": {
+              "coef": 0.38248,
+              "odds_ratio": 1.46592,
+              "se": 0.19509,
+              "z": 1.9605,
+              "p": 0.04994,
+              "or_ci_low": 1.00011,
+              "or_ci_high": 2.14868
+            },
+            "log_floor_area": {
+              "coef": 0.20191,
+              "odds_ratio": 1.22374,
+              "se": 0.04909,
+              "z": 4.1129,
+              "p": 3.908e-05,
+              "or_ci_low": 1.11148,
+              "or_ci_high": 1.34733
+            },
+            "age_years": {
+              "coef": 0.03563,
+              "odds_ratio": 1.03627,
+              "se": 0.0013,
+              "z": 27.4027,
+              "p": 2.549e-165,
+              "or_ci_low": 1.03363,
+              "or_ci_high": 1.03892
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "M1x open insolvency, PRIMARY minus IP-signature addresses",
+      "status": "converged",
+      "n": 149774,
+      "events": 1141,
+      "event_rate_pct": 0.7618,
+      "pseudo_r2": 0.13719,
+      "llf": -5782.149,
+      "n_params": 131,
+      "terms": {
+        "band_A": {
+          "coef": -0.77125,
+          "odds_ratio": 0.46243,
+          "se": 0.26268,
+          "z": -2.9361,
+          "p": 0.003324,
+          "or_ci_low": 0.27635,
+          "or_ci_high": 0.77383
+        },
+        "band_B": {
+          "coef": -0.09602,
+          "odds_ratio": 0.90844,
+          "se": 0.09228,
+          "z": -1.0405,
+          "p": 0.2981,
+          "or_ci_low": 0.75813,
+          "or_ci_high": 1.08855
+        },
+        "band_D": {
+          "coef": 0.09333,
+          "odds_ratio": 1.09782,
+          "se": 0.07811,
+          "z": 1.1948,
+          "p": 0.2322,
+          "or_ci_low": 0.94198,
+          "or_ci_high": 1.27945
+        },
+        "band_E": {
+          "coef": 0.24361,
+          "odds_ratio": 1.27585,
+          "se": 0.09418,
+          "z": 2.5866,
+          "p": 0.009694,
+          "or_ci_low": 1.06079,
+          "or_ci_high": 1.5345
+        },
+        "band_F": {
+          "coef": 0.75642,
+          "odds_ratio": 2.13063,
+          "se": 0.19084,
+          "z": 3.9635,
+          "p": 7.385e-05,
+          "or_ci_low": 1.46575,
+          "or_ci_high": 3.09709
+        },
+        "band_G": {
+          "coef": 0.16334,
+          "odds_ratio": 1.17743,
+          "se": 0.23611,
+          "z": 0.6918,
+          "p": 0.4891,
+          "or_ci_low": 0.74124,
+          "or_ci_high": 1.8703
+        },
+        "log_floor_area": {
+          "coef": 0.12873,
+          "odds_ratio": 1.13739,
+          "se": 0.02546,
+          "z": 5.0561,
+          "p": 4.28e-07,
+          "or_ci_low": 1.08202,
+          "or_ci_high": 1.19559
+        },
+        "age_years": {
+          "coef": 0.04263,
+          "odds_ratio": 1.04355,
+          "se": 0.00149,
+          "z": 28.6715,
+          "p": 8.641e-181,
+          "or_ci_low": 1.04051,
+          "or_ci_high": 1.04659
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 101415,
+          "terms": {
+            "band_A": {
+              "coef": -0.77125,
+              "odds_ratio": 0.46243,
+              "se": 0.28359,
+              "z": -2.7196,
+              "p": 0.006536,
+              "or_ci_low": 0.26525,
+              "or_ci_high": 0.8062
+            },
+            "band_B": {
+              "coef": -0.09602,
+              "odds_ratio": 0.90844,
+              "se": 0.09815,
+              "z": -0.9783,
+              "p": 0.3279,
+              "or_ci_low": 0.74946,
+              "or_ci_high": 1.10114
+            },
+            "band_D": {
+              "coef": 0.09333,
+              "odds_ratio": 1.09782,
+              "se": 0.08111,
+              "z": 1.1507,
+              "p": 0.2499,
+              "or_ci_low": 0.93646,
+              "or_ci_high": 1.28699
+            },
+            "band_E": {
+              "coef": 0.24361,
+              "odds_ratio": 1.27585,
+              "se": 0.09697,
+              "z": 2.5122,
+              "p": 0.012,
+              "or_ci_low": 1.05501,
+              "or_ci_high": 1.5429
+            },
+            "band_F": {
+              "coef": 0.75642,
+              "odds_ratio": 2.13063,
+              "se": 0.20125,
+              "z": 3.7586,
+              "p": 0.0001709,
+              "or_ci_low": 1.43616,
+              "or_ci_high": 3.1609
+            },
+            "band_G": {
+              "coef": 0.16334,
+              "odds_ratio": 1.17743,
+              "se": 0.23166,
+              "z": 0.7051,
+              "p": 0.4808,
+              "or_ci_low": 0.74773,
+              "or_ci_high": 1.85408
+            },
+            "log_floor_area": {
+              "coef": 0.12873,
+              "odds_ratio": 1.13739,
+              "se": 0.02787,
+              "z": 4.6192,
+              "p": 3.851e-06,
+              "or_ci_low": 1.07693,
+              "or_ci_high": 1.20124
+            },
+            "age_years": {
+              "coef": 0.04263,
+              "odds_ratio": 1.04355,
+              "se": 0.00142,
+              "z": 30.1047,
+              "p": 4.204e-199,
+              "or_ci_low": 1.04066,
+              "or_ci_high": 1.04645
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 101415,
+          "terms": {
+            "band_A": {
+              "coef": -0.77125,
+              "odds_ratio": 0.46243,
+              "se": 0.28359,
+              "z": -2.7196,
+              "p": 0.006536,
+              "or_ci_low": 0.26525,
+              "or_ci_high": 0.8062
+            },
+            "band_B": {
+              "coef": -0.09602,
+              "odds_ratio": 0.90844,
+              "se": 0.09815,
+              "z": -0.9783,
+              "p": 0.3279,
+              "or_ci_low": 0.74946,
+              "or_ci_high": 1.10114
+            },
+            "band_D": {
+              "coef": 0.09333,
+              "odds_ratio": 1.09782,
+              "se": 0.08111,
+              "z": 1.1507,
+              "p": 0.2499,
+              "or_ci_low": 0.93646,
+              "or_ci_high": 1.28699
+            },
+            "band_E": {
+              "coef": 0.24361,
+              "odds_ratio": 1.27585,
+              "se": 0.09697,
+              "z": 2.5122,
+              "p": 0.012,
+              "or_ci_low": 1.05501,
+              "or_ci_high": 1.5429
+            },
+            "band_F": {
+              "coef": 0.75642,
+              "odds_ratio": 2.13063,
+              "se": 0.20125,
+              "z": 3.7586,
+              "p": 0.0001709,
+              "or_ci_low": 1.43616,
+              "or_ci_high": 3.1609
+            },
+            "band_G": {
+              "coef": 0.16334,
+              "odds_ratio": 1.17743,
+              "se": 0.23166,
+              "z": 0.7051,
+              "p": 0.4808,
+              "or_ci_low": 0.74773,
+              "or_ci_high": 1.85408
+            },
+            "log_floor_area": {
+              "coef": 0.12873,
+              "odds_ratio": 1.13739,
+              "se": 0.02787,
+              "z": 4.6192,
+              "p": 3.851e-06,
+              "or_ci_low": 1.07693,
+              "or_ci_high": 1.20124
+            },
+            "age_years": {
+              "coef": 0.04263,
+              "odds_ratio": 1.04355,
+              "se": 0.00142,
+              "z": 30.1047,
+              "p": 4.204e-199,
+              "or_ci_low": 1.04066,
+              "or_ci_high": 1.04645
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "M1r1 open insolvency, PRIMARY (Rev 1 spec: listwise SIC deletion; superseded)",
+      "status": "converged",
+      "n": 148594,
+      "events": 1131,
+      "event_rate_pct": 0.7611,
+      "pseudo_r2": 0.10747,
+      "llf": -5929.822,
+      "n_params": 131,
+      "terms": {
+        "band_A": {
+          "coef": -0.63986,
+          "odds_ratio": 0.52737,
+          "se": 0.24403,
+          "z": -2.622,
+          "p": 0.00874,
+          "or_ci_low": 0.32688,
+          "or_ci_high": 0.85081
+        },
+        "band_B": {
+          "coef": -0.07432,
+          "odds_ratio": 0.92838,
+          "se": 0.09275,
+          "z": -0.8013,
+          "p": 0.423,
+          "or_ci_low": 0.77406,
+          "or_ci_high": 1.11345
+        },
+        "band_D": {
+          "coef": 0.20787,
+          "odds_ratio": 1.23106,
+          "se": 0.07776,
+          "z": 2.6733,
+          "p": 0.007511,
+          "or_ci_low": 1.05704,
+          "or_ci_high": 1.43373
+        },
+        "band_E": {
+          "coef": 0.3395,
+          "odds_ratio": 1.40425,
+          "se": 0.09321,
+          "z": 3.6425,
+          "p": 0.00027,
+          "or_ci_low": 1.16979,
+          "or_ci_high": 1.6857
+        },
+        "band_F": {
+          "coef": 0.71373,
+          "odds_ratio": 2.04159,
+          "se": 0.19798,
+          "z": 3.6051,
+          "p": 0.0003121,
+          "or_ci_low": 1.38499,
+          "or_ci_high": 3.00947
+        },
+        "band_G": {
+          "coef": 0.29025,
+          "odds_ratio": 1.33676,
+          "se": 0.2355,
+          "z": 1.2325,
+          "p": 0.2178,
+          "or_ci_low": 0.84255,
+          "or_ci_high": 2.12084
+        },
+        "log_floor_area": {
+          "coef": 0.24061,
+          "odds_ratio": 1.27202,
+          "se": 0.02478,
+          "z": 9.709,
+          "p": 2.761e-22,
+          "or_ci_low": 1.21171,
+          "or_ci_high": 1.33533
+        },
+        "age_years": {
+          "coef": 0.03798,
+          "odds_ratio": 1.03871,
+          "se": 0.00149,
+          "z": 25.4412,
+          "p": 8.837e-143,
+          "or_ci_low": 1.03568,
+          "or_ci_high": 1.04175
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 100874,
+          "terms": {
+            "band_A": {
+              "coef": -0.63986,
+              "odds_ratio": 0.52737,
+              "se": 0.27596,
+              "z": -2.3187,
+              "p": 0.02041,
+              "or_ci_low": 0.30706,
+              "or_ci_high": 0.90575
+            },
+            "band_B": {
+              "coef": -0.07432,
+              "odds_ratio": 0.92838,
+              "se": 0.10243,
+              "z": -0.7256,
+              "p": 0.4681,
+              "or_ci_low": 0.75951,
+              "or_ci_high": 1.13478
+            },
+            "band_D": {
+              "coef": 0.20787,
+              "odds_ratio": 1.23106,
+              "se": 0.08817,
+              "z": 2.3577,
+              "p": 0.01839,
+              "or_ci_low": 1.03569,
+              "or_ci_high": 1.46328
+            },
+            "band_E": {
+              "coef": 0.3395,
+              "odds_ratio": 1.40425,
+              "se": 0.10582,
+              "z": 3.2083,
+              "p": 0.001335,
+              "or_ci_low": 1.14122,
+              "or_ci_high": 1.7279
+            },
+            "band_F": {
+              "coef": 0.71373,
+              "odds_ratio": 2.04159,
+              "se": 0.2071,
+              "z": 3.4464,
+              "p": 0.0005682,
+              "or_ci_low": 1.36047,
+              "or_ci_high": 3.06372
+            },
+            "band_G": {
+              "coef": 0.29025,
+              "odds_ratio": 1.33676,
+              "se": 0.29115,
+              "z": 0.9969,
+              "p": 0.3188,
+              "or_ci_low": 0.75548,
+              "or_ci_high": 2.36527
+            },
+            "log_floor_area": {
+              "coef": 0.24061,
+              "odds_ratio": 1.27202,
+              "se": 0.02916,
+              "z": 8.2515,
+              "p": 1.565e-16,
+              "or_ci_low": 1.20136,
+              "or_ci_high": 1.34683
+            },
+            "age_years": {
+              "coef": 0.03798,
+              "odds_ratio": 1.03871,
+              "se": 0.00144,
+              "z": 26.4565,
+              "p": 3.069e-154,
+              "or_ci_low": 1.03579,
+              "or_ci_high": 1.04164
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 100874,
+          "terms": {
+            "band_A": {
+              "coef": -0.63986,
+              "odds_ratio": 0.52737,
+              "se": 0.27596,
+              "z": -2.3187,
+              "p": 0.02041,
+              "or_ci_low": 0.30706,
+              "or_ci_high": 0.90575
+            },
+            "band_B": {
+              "coef": -0.07432,
+              "odds_ratio": 0.92838,
+              "se": 0.10243,
+              "z": -0.7256,
+              "p": 0.4681,
+              "or_ci_low": 0.75951,
+              "or_ci_high": 1.13478
+            },
+            "band_D": {
+              "coef": 0.20787,
+              "odds_ratio": 1.23106,
+              "se": 0.08817,
+              "z": 2.3577,
+              "p": 0.01839,
+              "or_ci_low": 1.03569,
+              "or_ci_high": 1.46328
+            },
+            "band_E": {
+              "coef": 0.3395,
+              "odds_ratio": 1.40425,
+              "se": 0.10582,
+              "z": 3.2083,
+              "p": 0.001335,
+              "or_ci_low": 1.14122,
+              "or_ci_high": 1.7279
+            },
+            "band_F": {
+              "coef": 0.71373,
+              "odds_ratio": 2.04159,
+              "se": 0.2071,
+              "z": 3.4464,
+              "p": 0.0005682,
+              "or_ci_low": 1.36047,
+              "or_ci_high": 3.06372
+            },
+            "band_G": {
+              "coef": 0.29025,
+              "odds_ratio": 1.33676,
+              "se": 0.29115,
+              "z": 0.9969,
+              "p": 0.3188,
+              "or_ci_low": 0.75548,
+              "or_ci_high": 2.36527
+            },
+            "log_floor_area": {
+              "coef": 0.24061,
+              "odds_ratio": 1.27202,
+              "se": 0.02916,
+              "z": 8.2515,
+              "p": 1.565e-16,
+              "or_ci_low": 1.20136,
+              "or_ci_high": 1.34683
+            },
+            "age_years": {
+              "coef": 0.03798,
+              "odds_ratio": 1.03871,
+              "se": 0.00144,
+              "z": 26.4565,
+              "p": 3.069e-154,
+              "or_ci_low": 1.03579,
+              "or_ci_high": 1.04164
+            }
+          }
+        }
+      }
+    },
+    {
+      "model": "M4r1 open insolvency, ALL T1 (Rev 1 spec: listwise SIC deletion; superseded)",
+      "status": "converged",
+      "n": 476437,
+      "events": 10625,
+      "event_rate_pct": 2.2301,
+      "pseudo_r2": 0.21713,
+      "llf": -39858.689,
+      "n_params": 136,
+      "terms": {
+        "band_A": {
+          "coef": 0.96339,
+          "odds_ratio": 2.62056,
+          "se": 0.05151,
+          "z": 18.7047,
+          "p": 4.53e-78,
+          "or_ci_low": 2.36893,
+          "or_ci_high": 2.89891
+        },
+        "band_B": {
+          "coef": 0.62353,
+          "odds_ratio": 1.86551,
+          "se": 0.02978,
+          "z": 20.9398,
+          "p": 2.323e-97,
+          "or_ci_low": 1.75975,
+          "or_ci_high": 1.97762
+        },
+        "band_D": {
+          "coef": 0.39222,
+          "odds_ratio": 1.48026,
+          "se": 0.0288,
+          "z": 13.6163,
+          "p": 3.202e-42,
+          "or_ci_low": 1.399,
+          "or_ci_high": 1.56623
+        },
+        "band_E": {
+          "coef": 0.14312,
+          "odds_ratio": 1.15387,
+          "se": 0.03941,
+          "z": 3.6319,
+          "p": 0.0002813,
+          "or_ci_low": 1.0681,
+          "or_ci_high": 1.24652
+        },
+        "band_F": {
+          "coef": -0.46928,
+          "odds_ratio": 0.62545,
+          "se": 0.12667,
+          "z": -3.7046,
+          "p": 0.0002117,
+          "or_ci_low": 0.48794,
+          "or_ci_high": 0.80171
+        },
+        "band_G": {
+          "coef": 0.44753,
+          "odds_ratio": 1.56444,
+          "se": 0.10337,
+          "z": 4.3295,
+          "p": 1.494e-05,
+          "or_ci_low": 1.27754,
+          "or_ci_high": 1.91578
+        },
+        "log_floor_area": {
+          "coef": 0.31991,
+          "odds_ratio": 1.37701,
+          "se": 0.00792,
+          "z": 40.3873,
+          "p": 0.0,
+          "or_ci_low": 1.3558,
+          "or_ci_high": 1.39855
+        },
+        "age_years": {
+          "coef": 0.031,
+          "odds_ratio": 1.03148,
+          "se": 0.00065,
+          "z": 47.7983,
+          "p": 0.0,
+          "or_ci_low": 1.03017,
+          "or_ci_high": 1.03279
+        }
+      },
+      "clustered": {
+        "premises_key": {
+          "status": "ok",
+          "n_clusters": 108472,
+          "terms": {
+            "band_A": {
+              "coef": 0.96339,
+              "odds_ratio": 2.62056,
+              "se": 0.55014,
+              "z": 1.7512,
+              "p": 0.07992,
+              "or_ci_low": 0.89148,
+              "or_ci_high": 7.70326
+            },
+            "band_B": {
+              "coef": 0.62353,
+              "odds_ratio": 1.86551,
+              "se": 0.39945,
+              "z": 1.561,
+              "p": 0.1185,
+              "or_ci_low": 0.85268,
+              "or_ci_high": 4.08137
+            },
+            "band_D": {
+              "coef": 0.39222,
+              "odds_ratio": 1.48026,
+              "se": 0.28921,
+              "z": 1.3562,
+              "p": 0.175,
+              "or_ci_low": 0.83978,
+              "or_ci_high": 2.60922
+            },
+            "band_E": {
+              "coef": 0.14312,
+              "odds_ratio": 1.15387,
+              "se": 0.37031,
+              "z": 0.3865,
+              "p": 0.6991,
+              "or_ci_low": 0.5584,
+              "or_ci_high": 2.38432
+            },
+            "band_F": {
+              "coef": -0.46928,
+              "odds_ratio": 0.62545,
+              "se": 0.32635,
+              "z": -1.438,
+              "p": 0.1504,
+              "or_ci_low": 0.32992,
+              "or_ci_high": 1.18573
+            },
+            "band_G": {
+              "coef": 0.44753,
+              "odds_ratio": 1.56444,
+              "se": 0.72322,
+              "z": 0.6188,
+              "p": 0.536,
+              "or_ci_low": 0.3791,
+              "or_ci_high": 6.45606
+            },
+            "log_floor_area": {
+              "coef": 0.31991,
+              "odds_ratio": 1.37701,
+              "se": 0.0835,
+              "z": 3.8315,
+              "p": 0.0001274,
+              "or_ci_low": 1.16913,
+              "or_ci_high": 1.62184
+            },
+            "age_years": {
+              "coef": 0.031,
+              "odds_ratio": 1.03148,
+              "se": 0.00196,
+              "z": 15.8362,
+              "p": 1.751e-56,
+              "or_ci_low": 1.02753,
+              "or_ci_high": 1.03544
+            }
+          }
+        },
+        "reg_addr_key": {
+          "status": "ok",
+          "n_clusters": 108472,
+          "terms": {
+            "band_A": {
+              "coef": 0.96339,
+              "odds_ratio": 2.62056,
+              "se": 0.55014,
+              "z": 1.7512,
+              "p": 0.07992,
+              "or_ci_low": 0.89148,
+              "or_ci_high": 7.70326
+            },
+            "band_B": {
+              "coef": 0.62353,
+              "odds_ratio": 1.86551,
+              "se": 0.39945,
+              "z": 1.561,
+              "p": 0.1185,
+              "or_ci_low": 0.85268,
+              "or_ci_high": 4.08137
+            },
+            "band_D": {
+              "coef": 0.39222,
+              "odds_ratio": 1.48026,
+              "se": 0.28921,
+              "z": 1.3562,
+              "p": 0.175,
+              "or_ci_low": 0.83978,
+              "or_ci_high": 2.60922
+            },
+            "band_E": {
+              "coef": 0.14312,
+              "odds_ratio": 1.15387,
+              "se": 0.37031,
+              "z": 0.3865,
+              "p": 0.6991,
+              "or_ci_low": 0.5584,
+              "or_ci_high": 2.38432
+            },
+            "band_F": {
+              "coef": -0.46928,
+              "odds_ratio": 0.62545,
+              "se": 0.32635,
+              "z": -1.438,
+              "p": 0.1504,
+              "or_ci_low": 0.32992,
+              "or_ci_high": 1.18573
+            },
+            "band_G": {
+              "coef": 0.44753,
+              "odds_ratio": 1.56444,
+              "se": 0.72322,
+              "z": 0.6188,
+              "p": 0.536,
+              "or_ci_low": 0.3791,
+              "or_ci_high": 6.45606
+            },
+            "log_floor_area": {
+              "coef": 0.31991,
+              "odds_ratio": 1.37701,
+              "se": 0.0835,
+              "z": 3.8315,
+              "p": 0.0001274,
+              "or_ci_low": 1.16913,
+              "or_ci_high": 1.62184
+            },
+            "age_years": {
+              "coef": 0.031,
+              "odds_ratio": 1.03148,
+              "se": 0.00196,
+              "z": 15.8362,
+              "p": 1.751e-56,
+              "or_ci_low": 1.02753,
+              "or_ci_high": 1.03544
+            }
+          }
+        }
       }
     }
   ],
   "threshold_sensitivity_band_gradient": [
     {
       "N": 1,
-      "n": 70392,
-      "events": 500,
-      "event_rate_pct": 0.7103,
-      "band_G_or": 0.83182,
-      "band_G_p": 0.6663,
-      "band_F_or": 1.87941,
-      "band_A_or": 0.48529
+      "n": 70952,
+      "events": 608,
+      "event_rate_pct": 0.8569,
+      "band_A_or": 0.46651,
+      "band_A_p": 0.0442,
+      "band_A_p_clustered": 0.04312,
+      "band_F_or": 1.64519,
+      "band_F_p": 0.08969,
+      "band_F_p_clustered": 0.08858,
+      "band_G_or": 1.24075,
+      "band_G_p": 0.5,
+      "band_G_p_clustered": 0.466
     },
     {
       "N": 2,
-      "n": 108117,
-      "events": 775,
-      "event_rate_pct": 0.7168,
-      "band_G_or": 1.07652,
-      "band_G_p": 0.8065,
-      "band_F_or": 1.69503,
-      "band_A_or": 0.41535
+      "n": 108996,
+      "events": 913,
+      "event_rate_pct": 0.8376,
+      "band_A_or": 0.39409,
+      "band_A_p": 0.003488,
+      "band_A_p_clustered": 0.008372,
+      "band_F_or": 1.56638,
+      "band_F_p": 0.06208,
+      "band_F_p_clustered": 0.0787,
+      "band_G_or": 1.34917,
+      "band_G_p": 0.2303,
+      "band_G_p_clustered": 0.2082
     },
     {
       "N": 3,
-      "n": 128102,
-      "events": 927,
-      "event_rate_pct": 0.7236,
-      "band_G_or": 1.57157,
-      "band_G_p": 0.05575,
-      "band_F_or": 1.61926,
-      "band_A_or": 0.50575
+      "n": 129198,
+      "events": 1094,
+      "event_rate_pct": 0.8468,
+      "band_A_or": 0.47509,
+      "band_A_p": 0.005458,
+      "band_A_p_clustered": 0.01484,
+      "band_F_or": 1.58709,
+      "band_F_p": 0.03587,
+      "band_F_p_clustered": 0.04461,
+      "band_G_or": 1.78397,
+      "band_G_p": 0.004791,
+      "band_G_p_clustered": 0.01246
     },
     {
       "N": 5,
-      "n": 148594,
-      "events": 1131,
-      "event_rate_pct": 0.7611,
-      "band_G_or": 1.33676,
-      "band_G_p": 0.2178,
-      "band_F_or": 2.04159,
-      "band_A_or": 0.52737
+      "n": 150018,
+      "events": 1332,
+      "event_rate_pct": 0.8879,
+      "band_A_or": 0.46558,
+      "band_A_p": 0.001442,
+      "band_A_p_clustered": 0.005512,
+      "band_F_or": 2.03384,
+      "band_F_p": 0.0001435,
+      "band_F_p_clustered": 0.0003378,
+      "band_G_or": 1.55349,
+      "band_G_p": 0.02934,
+      "band_G_p_clustered": 0.05905
     },
     {
       "N": 10,
-      "n": 172233,
-      "events": 1405,
-      "event_rate_pct": 0.8158,
-      "band_G_or": 1.72478,
-      "band_G_p": 0.005061,
-      "band_F_or": 1.72884,
-      "band_A_or": 0.84353
+      "n": 174162,
+      "events": 1628,
+      "event_rate_pct": 0.9348,
+      "band_A_or": 0.74569,
+      "band_A_p": 0.07407,
+      "band_A_p_clustered": 0.3826,
+      "band_F_or": 1.6804,
+      "band_F_p": 0.004668,
+      "band_F_p_clustered": 0.0111,
+      "band_G_or": 2.01265,
+      "band_G_p": 3.14e-05,
+      "band_G_p_clustered": 0.002406
     },
     {
       "N": 25,
-      "n": 203268,
-      "events": 1827,
-      "event_rate_pct": 0.8988,
-      "band_G_or": 1.57596,
-      "band_G_p": 0.016,
-      "band_F_or": 1.32779,
-      "band_A_or": 0.90602
+      "n": 206109,
+      "events": 2061,
+      "event_rate_pct": 1.0,
+      "band_A_or": 0.83218,
+      "band_A_p": 0.1553,
+      "band_A_p_clustered": 0.5992,
+      "band_F_or": 1.33984,
+      "band_F_p": 0.1052,
+      "band_F_p_clustered": 0.1733,
+      "band_G_or": 1.90911,
+      "band_G_p": 6.321e-05,
+      "band_G_p_clustered": 0.004776
     },
     {
       "N": 50,
-      "n": 236820,
-      "events": 2399,
-      "event_rate_pct": 1.013,
-      "band_G_or": 1.30038,
-      "band_G_p": 0.1439,
-      "band_F_or": 1.14842,
-      "band_A_or": 0.75071
+      "n": 240622,
+      "events": 2635,
+      "event_rate_pct": 1.0951,
+      "band_A_or": 0.69924,
+      "band_A_p": 0.003324,
+      "band_A_p_clustered": 0.2943,
+      "band_F_or": 1.1838,
+      "band_F_p": 0.3117,
+      "band_F_p_clustered": 0.4614,
+      "band_G_or": 1.63647,
+      "band_G_p": 0.001386,
+      "band_G_p_clustered": 0.03986
     },
     {
       "N": 100,
-      "n": 283972,
-      "events": 3358,
-      "event_rate_pct": 1.1825,
-      "band_G_or": 3.31536,
-      "band_G_p": 6.16e-27,
-      "band_F_or": 1.05165,
-      "band_A_or": 0.79004
+      "n": 288996,
+      "events": 3605,
+      "event_rate_pct": 1.2474,
+      "band_A_or": 0.73243,
+      "band_A_p": 0.006007,
+      "band_A_p_clustered": 0.3195,
+      "band_F_or": 1.10341,
+      "band_F_p": 0.5411,
+      "band_F_p_clustered": 0.6748,
+      "band_G_or": 3.44909,
+      "band_G_p": 1.244e-31,
+      "band_G_p_clustered": 0.03337
     },
     {
       "N": "no filter",
-      "n": 476437,
-      "events": 10625,
-      "event_rate_pct": 2.2301,
-      "band_G_or": 1.56444,
-      "band_G_p": 1.494e-05,
-      "band_F_or": 0.62545,
-      "band_A_or": 2.62056
+      "n": 485112,
+      "events": 10955,
+      "event_rate_pct": 2.2582,
+      "band_A_or": 2.5176,
+      "band_A_p": 1.497e-73,
+      "band_A_p_clustered": 0.09158,
+      "band_F_or": 0.64262,
+      "band_F_p": 0.000292,
+      "band_F_p_clustered": 0.1541,
+      "band_G_or": 1.7014,
+      "band_G_p": 5.064e-08,
+      "band_G_p_clustered": 0.4166
     }
   ],
   "mees": {

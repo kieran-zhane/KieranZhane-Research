@@ -1,24 +1,34 @@
 """
-UK-11 visual abstract (Rev 3): targeting is real -> the estimate does not
-survive -> the estimate was inside the definitional band anyway.
+UK-11 visual abstract (Rev 4): targeting is real -> the estimate is a null on
+pre-determined ("clean") controls -> that null lies BELOW the reclassification
+floor, i.e. the published local rate registers less than the minimum mechanical
+reclassification local delivery would produce.
 
-Rewritten after the G5 red team. The Rev 2 visual abstract asserted "the
-official metric improves" and "hardship evidence unchanged"; both claims are
-withdrawn (ADJUDICATIONS §A5). This version tells the measurement-critique
-story the data supports.
+Rewritten for Rev 4 after the round-2 red team (ADJUDICATIONS §A6, §A7). The
+Rev 3 visual abstract carried the full-battery estimate as the endpoint and
+used the reclassification band in its CONTAINMENT direction ("the estimate lies
+inside the band"). Both are superseded:
 
-Three panels, every number read from the processed pipeline outputs
-(data/processed/analysis_panel.csv, analysis_summary.json,
-redteam_summary.json). Nothing is hard-coded or simulated.
+  * The headline null now rests on CLEAN, pre-determined controls (region x
+    year FE + IMD x year), not on the full battery, because baseline fuel
+    poverty x year is treatment-exposed (55.3% of stock predates the 2019
+    "baseline"). The "+0.585 = convergence signature" reading is withdrawn.
+  * The band is used in its FALSIFIABLE direction: the null's confidence
+    interval EXCLUDES the entire 0.87-3.88 pp band (0 of 999 pairs-cluster
+    bootstrap draws reach its floor), so the local rate registers LESS than the
+    minimum mechanical reclassification.
 
-  Panel 1  ECO delivery intensity by IMD 2019 quintile (targeting: the one
-           robust positive finding; Section 6.1).
-  Panel 2  The control battery: the conventional -1.76 pp estimate halves
-           under region x year FE and reverses to +0.18 (n.s.) under
-           baseline-attribute x year controls (Section 6.2, redteam H).
-  Panel 3  The conventional estimate against the computed pure-
-           reclassification accounting band 0.87-3.88 pp (Section 6.4,
-           redteam J).
+Three panels, every number read at runtime from the processed pipeline outputs
+(analysis_summary.json, redteam_summary.json, round2_summary.json). Nothing is
+hard-coded or simulated.
+
+  Panel 1  ECO delivery intensity by IMD 2019 quintile (targeting; Section 6.1).
+  Panel 2  The battery: the conventional -1.76 pp estimate halves under
+           region x year FE and is a precise null on clean controls
+           (+0.08, p = 0.69); the full battery agrees (Section 6.2).
+  Panel 3  The clean-controls null against the pure-reclassification band: the
+           conventional estimate sits inside the band, the null lies entirely
+           above it (Section 6.4, round2 S).
 
 Output: manuscript/visual_abstract.png at 300 dpi.
 Run:    .venv/bin/python manuscript/visual-abstract.py
@@ -38,6 +48,8 @@ with open(os.path.join(PROC, "analysis_summary.json")) as f:
     res = json.load(f)
 with open(os.path.join(PROC, "redteam_summary.json")) as f:
     rt = json.load(f)
+with open(os.path.join(PROC, "round2_summary.json")) as f:
+    r2 = json.load(f)
 
 # ---- Panel 1 data: replicate 03_analysis.py Section A exactly ------------
 cs21 = panel[panel.year == 2021][
@@ -51,32 +63,43 @@ stored = list(res["selection"]["cum_eco_per1000_by_imd_quintile"].values())
 assert np.allclose(qmeans.to_numpy(), stored), "quintile means diverge from analysis_summary.json"
 ratio = qmeans.iloc[-1] / qmeans.iloc[0]
 
-# ---- Panel 2 data: the control battery (redteam H) ------------------------
+# ---- Panel 2 data: the battery, ending on the clean-controls headline ------
+# Four specifications, mirroring manuscript Figure 5. The clean-controls row is
+# read from round2 O_clean_controls_headline; the others from redteam H.
+clean = r2["O_clean_controls_headline"]
 SPECS = [
-    ("LA + year FE\n(conventional)", "H1_twfe_baseline"),
-    ("+ region\nx year FE", "H2_twfe_region_x_year"),
-    ("+ IMD\nx year", "H3_twfe_imd_x_year"),
-    ("+ baseline FP\nx year", "H4_twfe_basefp_x_year"),
-    ("Full\nbattery", "H5_twfe_full"),
+    ("LA + year FE\n(conventional)", rt["H1_twfe_baseline"], False),
+    ("+ region\nx year FE",          rt["H2_twfe_region_x_year"], False),
+    ("Clean controls\n(region x year\n+ IMD x year)", clean, True),   # headline
+    ("Full\nbattery", rt["H5_twfe_full"], False),
 ]
 labels = [s[0] for s in SPECS]
-coefs = np.array([rt[s[1]]["coef"] for s in SPECS])
-ses = np.array([rt[s[1]]["se"] for s in SPECS])
-ps = np.array([rt[s[1]]["p"] for s in SPECS])
+coefs = np.array([s[1]["coef"] for s in SPECS])
+ses = np.array([s[1]["se"] for s in SPECS])
+ps = np.array([s[1]["p"] for s in SPECS])
+is_headline = np.array([s[2] for s in SPECS])
 
-# ---- Panel 3 data: definitional band (redteam J) --------------------------
+# ---- Panel 3 data: reclassification band + the clean-controls null ---------
 band_lo = rt["J_band_summary"]["min_pp"]
 band_hi = rt["J_band_summary"]["max_pp"]
-headline = abs(rt["J_band_summary"]["headline_twfe_pp"])
-inside = rt["J_band_summary"]["headline_inside_band"]
-assert inside, "band summary no longer contains the headline"
-exits = rt["J_exits_per_measure_implied"]
+conventional = rt["J_band_summary"]["headline_twfe_pp"]        # -1.7587 (pp)
+clean_coef = clean["coef"]
+clean_ci = clean["ci95"]                                        # [-0.300, +0.451]
+excl = r2["S_band_exclusion"]["clean_controls"]
+n_draws_floor = excl["n_draws_at_or_below_band_floor"]
+boot_B = excl["bootstrap_B"]
+band_floor_tested = excl["band_floor_tested_pp"]               # -0.871...
+assert excl["ci_excludes_entire_band"], "clean-controls CI no longer excludes the band"
+assert n_draws_floor == 0, "some bootstrap draws now reach the band floor"
+# the entire clean-controls interval must sit above the (sign-flipped) band floor
+assert clean_ci[0] > -band_lo, "clean-controls CI lower bound no longer clears the band floor"
 
 # ---- Style ----------------------------------------------------------------
 BLUES = ["#c6dbef", "#9ecae1", "#6baed6", "#3182bd", "#08519c"]
 BLUE = "#1965b0"
+GREEN = "#1b7837"
 GREY = "#9a9a9a"
-RED = "#b2182b"
+BAND = "#a6dba0"
 INK = "#333333"
 MUT = "#666666"
 plt.rcParams.update({
@@ -110,57 +133,69 @@ ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7, zorder=0)
 ax.set_axisbelow(True)
 
-# ---- Panel 2: the estimate does not survive -------------------------------
+# ---- Panel 2: the estimate is a null on clean controls ---------------------
 ax = axes[1]
 xs = np.arange(len(SPECS))
 ax.axhline(0, color="#999999", lw=0.9)
 sig = ps < 0.05
-ax.errorbar(xs[sig], coefs[sig], yerr=1.96 * ses[sig], fmt="o", color=BLUE,
-            ecolor=BLUE, elinewidth=1.5, capsize=3, ms=6.5, zorder=3)
-ax.errorbar(xs[~sig], coefs[~sig], yerr=1.96 * ses[~sig], fmt="o",
-            mfc="white", mec=GREY, ecolor=GREY, elinewidth=1.5, capsize=3,
-            ms=6.5, zorder=3)
-for xi, c, s, p in zip(xs, coefs, ses, ps):
+for xi, c, s, p, hl in zip(xs, coefs, ses, ps, is_headline):
+    col = GREEN if hl else (BLUE if p < 0.05 else GREY)
+    mfc = col if (p < 0.05 or hl) else "white"
+    ax.errorbar(xi, c, yerr=1.96 * s, fmt="o", color=col, ecolor=col,
+                mfc=mfc, mec=col, elinewidth=1.6, capsize=3,
+                ms=8.0 if hl else 6.5, zorder=4 if hl else 3)
     lab = f"{c:+.2f}\n" + ("p < 0.05" if p < 0.05 else f"p = {p:.2f}")
     if c < 0:
-        # beside the marker, clear of the axis and the error bar
         ax.text(xi + 0.17, c, lab, ha="left", va="center", fontsize=8.2, color=INK)
     else:
         ax.text(xi, c + 1.96 * s + 0.12, lab, ha="center", va="bottom",
-                fontsize=8.2, color=INK)
+                fontsize=8.2, color=(GREEN if hl else INK),
+                fontweight="bold" if hl else "normal")
 ax.set_xticks(xs)
-ax.set_xticklabels(labels, fontsize=7.6)
+ax.set_xticklabels(labels, fontsize=7.4)
 ax.set_ylabel("Effect on official (LILEE) fuel-poverty rate\n"
               "(pp per +100 ECO measures/1,000 hh)", fontsize=8.5)
-ax.set_title("2 | The estimate does not survive", loc="left", pad=8)
+ax.set_title("2 | The estimate is a null on clean controls", loc="left", pad=8)
 ax.set_ylim(-2.95, 1.75)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7)
 ax.set_axisbelow(True)
+ax.text(2, -2.75, "controls fixed\nbefore delivery", ha="center", va="bottom",
+        fontsize=7.8, color=GREEN)
 
-# ---- Panel 3: inside the definitional band --------------------------------
+# ---- Panel 3: the null lies below the reclassification floor ---------------
+# Coefficient scale (negative = reduction). Band sign-flipped to [-hi, -lo].
 ax = axes[2]
-ax.axhspan(band_lo, band_hi, color="#f4a582", alpha=0.40, zorder=1)
-ax.text(0.5, band_hi + 0.16,
-        f"pure reclassification would produce {band_lo:.2f} to {band_hi:.2f} pp",
-        ha="center", va="bottom", fontsize=8.6, color="#7f2704", zorder=4)
-ax.annotate("", xy=(0.9, band_lo), xytext=(0.9, band_hi),
-            arrowprops=dict(arrowstyle="<->", color="#7f2704", lw=1.2), zorder=4)
-ax.axhline(headline, color=RED, lw=2.0, zorder=5)
-ax.text(0.04, headline - 0.30,
-        f"conventional estimate {headline:.2f} pp\n"
-        f"({exits:.3f} LILEE exits per measure)",
-        fontsize=8.6, color=RED, va="top", zorder=5)
-ax.set_xlim(0, 1.04)
-ax.set_ylim(0, 4.9)
+ax.axhspan(-band_hi, -band_lo, color=BAND, alpha=0.45, zorder=1)
+ax.text(0.5, -band_lo + 0.12,
+        f"pure reclassification would produce\n{band_lo:.2f} to {band_hi:.2f} pp (as a reduction)",
+        ha="center", va="bottom", fontsize=8.2, color="#254a1f", zorder=4)
+ax.axhline(0, color="#999999", lw=0.9)
+# conventional estimate, inside the band
+ax.plot(0.30, conventional, "o", color=BLUE, ms=8, zorder=5)
+ax.text(0.30, conventional - 0.28,
+        f"conventional\n{conventional:+.2f}", ha="center", va="top",
+        fontsize=8.2, color=BLUE, zorder=5)
+# clean-controls null, above the band, with CI
+ax.errorbar(0.75, clean_coef,
+            yerr=[[clean_coef - clean_ci[0]], [clean_ci[1] - clean_coef]],
+            fmt="o", color=GREEN, ecolor=GREEN, mfc="white", mec=GREEN,
+            elinewidth=1.8, capsize=4, ms=8.5, zorder=5)
+ax.text(0.75, clean_ci[1] + 0.12,
+        f"clean-controls null\n{clean_coef:+.2f} (p = {clean['p']:.2f})",
+        ha="center", va="bottom", fontsize=8.2, color=GREEN,
+        fontweight="bold", zorder=5)
+ax.set_xlim(0, 1.05)
+ax.set_ylim(-4.6, 1.4)
 ax.set_xticks([])
-ax.set_ylabel("Reduction in official fuel-poverty rate\n"
+ax.set_ylabel("Effect on official fuel-poverty rate\n"
               "(pp per +100 ECO measures/1,000 hh)", fontsize=8.5)
-ax.set_title("3 | Indistinguishable from arithmetic", loc="left", pad=8)
-ax.text(0.5, 0.055,
-        "The estimate lies inside the band that requires\n"
-        "no household to be better off.",
-        transform=ax.transAxes, ha="center", fontsize=8.6, color=INK)
+ax.set_title("3 | Below the reclassification floor", loc="left", pad=8)
+ax.text(0.5, 0.045,
+        f"The null excludes the entire band: {n_draws_floor} of {boot_B} bootstrap\n"
+        "draws reach it. The published local rate registers\n"
+        "LESS than minimum mechanical reclassification.",
+        transform=ax.transAxes, ha="center", fontsize=8.1, color=INK)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7)
 ax.set_axisbelow(True)
@@ -176,12 +211,14 @@ fig.text(0.055, 0.885,
 fig.text(0.055, 0.022,
          "Sources: DESNZ Household Energy Efficiency and sub-regional fuel poverty "
          "statistics; MHCLG IMD 2019; ONS Census 2021 (OGL v3.0). All values computed "
-         "by code/03_analysis.py and code/05_redteam.py.",
+         "by code/03_analysis.py, 05_redteam.py and 06_round2.py.",
          fontsize=7.5, color=MUT)
 
 out = os.path.join(HERE, "visual_abstract.png")
 fig.savefig(out, dpi=300)
 print(f"saved {out}")
 print(f"  panel 1: quintiles {qmeans.round(1).tolist()}, ratio {ratio:.2f}")
-print(f"  panel 2: {[round(c,3) for c in coefs]}")
-print(f"  panel 3: band {band_lo:.3f}-{band_hi:.3f}, headline {headline:.3f}, inside={inside}")
+print(f"  panel 2: {[round(c,3) for c in coefs]} (clean-controls headline = {clean_coef:+.4f}, p={clean['p']:.3f})")
+print(f"  panel 3: band {band_lo:.3f}-{band_hi:.3f}, conventional {conventional:+.3f}, "
+      f"clean null {clean_coef:+.4f} CI [{clean_ci[0]:.3f},{clean_ci[1]:.3f}], "
+      f"draws at floor {n_draws_floor}/{boot_B}")

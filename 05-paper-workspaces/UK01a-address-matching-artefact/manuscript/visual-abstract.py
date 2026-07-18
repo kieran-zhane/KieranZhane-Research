@@ -63,8 +63,21 @@ def load_model(models: list[dict], prefix: str) -> dict:
     return m
 
 
+def clustered_terms(model: dict) -> dict:
+    """Premises-clustered term block; the correct inference for a premises-level
+    regressor. Refuse to plot if it is absent, so the figure can never silently
+    fall back to the iid intervals the paper retracts."""
+    cl = model.get("clustered", {}).get("premises_key")
+    if not cl or cl.get("status") != "ok":
+        raise SystemExit(f"{model['model']}: premises-clustered terms unavailable; refusing to plot")
+    return cl["terms"]
+
+
 def band_series(model: dict):
-    """Odds ratios and CI bounds per band; band C is the reference (OR = 1)."""
+    """Point odds ratios with PREMISES-CLUSTERED CI bounds per band; band C is
+    the reference (OR = 1). The point estimate is identical under iid and
+    clustering; only the interval changes, which is the figure's whole message."""
+    ct = clustered_terms(model)
     ors, lo, hi = [], [], []
     for b in BANDS:
         if b == "C":
@@ -72,11 +85,16 @@ def band_series(model: dict):
             lo.append(1.0)
             hi.append(1.0)
         else:
-            t = model["terms"][f"band_{b}"]
-            ors.append(t["odds_ratio"])
-            lo.append(t["or_ci_low"])
-            hi.append(t["or_ci_high"])
+            ors.append(model["terms"][f"band_{b}"]["odds_ratio"])
+            cb = ct[f"band_{b}"]
+            lo.append(cb["or_ci_low"])
+            hi.append(cb["or_ci_high"])
     return ors, lo, hi
+
+
+def clustered_p(model: dict, band: str) -> float:
+    """Premises-clustered p-value for a band term."""
+    return clustered_terms(model)[f"band_{band}"]["p"]
 
 
 def panel(ax, model: dict, colour: str, title: str, subtitle: str) -> None:
@@ -145,30 +163,35 @@ def main() -> None:
     f4 = m4["terms"]["band_F"]["odds_ratio"]
     a1 = m1["terms"]["band_A"]["odds_ratio"]
     f1 = m1["terms"]["band_F"]["odds_ratio"]
-    axes[0].text(0.03, 0.05, "gradient inverted",
-                 transform=axes[0].transAxes, fontsize=8.6, color=COL_NAIVE,
-                 ha="left", va="bottom", fontstyle="italic")
-    axes[1].text(0.03, 0.92, "monotone A → F",
-                 transform=axes[1].transAxes, fontsize=8.6, color=COL_FILTER,
-                 ha="left", va="top", fontstyle="italic")
+    pA4 = clustered_p(m4, "A")   # naive band A, premises-clustered: not significant
+    pF1 = clustered_p(m1, "F")   # filtered band F, premises-clustered: survives
+    axes[0].text(0.03, 0.05,
+                 f"point estimate inverts\nnot significant once\nclustered (p = {pA4:.2f})",
+                 transform=axes[0].transAxes, fontsize=8.0, color=COL_NAIVE,
+                 ha="left", va="bottom")
+    axes[1].text(0.03, 0.93,
+                 "monotone A to F\nsurvives clustering",
+                 transform=axes[1].transAxes, fontsize=8.0, color=COL_FILTER,
+                 ha="left", va="top")
 
     axes[0].set_ylabel("Odds ratio, open insolvency (vs band C, log scale)")
     for ax in axes:
-        ax.yaxis.set_major_locator(FixedLocator([0.5, 1.0, 2.0, 3.0]))
+        ax.yaxis.set_major_locator(FixedLocator([0.3, 0.5, 1.0, 2.0, 3.0, 5.0]))
         ax.yaxis.set_major_formatter(ScalarFormatter())
         ax.yaxis.set_minor_formatter(NullFormatter())
 
     fig.suptitle(
-        "Joining a firm register to premises data on address: "
-        "the efficiency–insolvency gradient inverts without a registered-office filter",
-        fontsize=10.5, y=1.06, color=INK,
+        "Joining a firm register to premises data on address: the efficiency-insolvency "
+        "gradient inverts in point estimate, but not once inference clusters by address",
+        fontsize=10.0, y=1.07, color=INK,
     )
     fig.text(
-        0.5, -0.06,
-        "Logit odds ratios with 95% CIs; controls: SIC section, log floor area, firm age, postcode area. "
-        f"Band A: {a4:.2f} → {a1:.2f};  band F: {f4:.2f} → {f1:.2f}. "
-        "EPC × Companies House, England & Wales, register snapshot 2026-07-01.",
-        ha="center", va="top", fontsize=7.8, color=MUTED,
+        0.5, -0.08,
+        "Logit odds ratios with premises-clustered 95% CIs; controls: SIC section, log floor area, firm age, postcode area. "
+        f"Naive band A {a4:.2f} (clustered p = {pA4:.2f}), band F {f4:.2f};  filtered band A {a1:.2f}, band F {f1:.2f} (clustered p = {pF1:.1g}). "
+        "The naive inversion is not distinguishable from noise once within-address clustering is respected; the filtered gradient survives. "
+        "EPC and Companies House, England & Wales, register snapshot 2026-07-01.",
+        ha="center", va="top", fontsize=7.4, color=MUTED,
     )
 
     fig.savefig(OUT)

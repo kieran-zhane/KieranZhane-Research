@@ -14,8 +14,20 @@ data/processed/insolvency_section_quarter.csv
     variant; Rev 2, post-audit).
 data/processed/insolvency_cbes_sector_quarter.csv
     Same, but aggregated to the 7 CBES Chart 4.4 sectors (2-digit SIC
-    mapping) plus 'rest of economy'; also n_cvl / n_compulsory splits
-    (official definition) for composition robustness.
+    mapping) plus 'rest of economy'; also n_cvl / n_compulsory / n_admin
+    splits (official definition) for composition robustness.
+    Rev 4: sections O, T, U are excluded from 'rest of economy' so that
+    this table reconciles exactly with insolvency_section_quarter.csv
+    (referee 1 minor 3: a 74-expected / 125-actual gap between the
+    manuscript's Table 3 and Table A1 was exactly sections O, T, U).
+data/processed/insolvency_group_quarter.csv
+    Rev 4: quarter x SIC section x division x group (3-digit) panel with
+    all count definitions. Supports the sector-mapping perturbation grid
+    (referee 2 section 3), which needs 3-digit detail (A01.6/A01.7).
+data/processed/active_companies_division_year.csv
+    Rev 4: ONS UK Business Counts active companies (E&W) by SIC division
+    and year, 2016-2024, with section labels — denominator for insolvency
+    rates per active company (referee 3 MAJOR 4).
 data/processed/cbes_chart44_sectoral.csv
     CBES sectoral projections digitised from Chart 4.4 (p. 43 of the
     results PDF) by colour-segmentation of the rendered page, calibrated
@@ -39,6 +51,27 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 RAW = os.path.join(ROOT, "data", "raw")
 PROC = os.path.join(ROOT, "data", "processed")
 os.makedirs(PROC, exist_ok=True)
+
+# SIC 2007 division -> section (used for the Nomis denominator, which is
+# published by division only, and to verify the record-level letter coding).
+DIVISION_SECTION = [
+    (1, 3, "A"), (5, 9, "B"), (10, 33, "C"), (35, 35, "D"), (36, 39, "E"),
+    (41, 43, "F"), (45, 47, "G"), (49, 53, "H"), (55, 56, "I"), (58, 63, "J"),
+    (64, 66, "K"), (68, 68, "L"), (69, 75, "M"), (77, 82, "N"), (84, 84, "O"),
+    (85, 85, "P"), (86, 88, "Q"), (90, 93, "R"), (94, 96, "S"), (97, 98, "T"),
+    (99, 99, "U"),
+]
+
+
+def division_to_section(d):
+    if d is None or pd.isna(d):
+        return "V"
+    d = int(d)
+    for lo, hi, sec in DIVISION_SECTION:
+        if lo <= d <= hi:
+            return sec
+    return "V"
+
 
 SECTION_NAMES = {
     "A": "Agriculture, forestry and fishing",
@@ -131,21 +164,49 @@ def clean_insolvency() -> None:
                           & df["case_type"].eq("Creditors Voluntary Liquidation"))
     df["comp_official"] = (df["official"]
                            & df["case_type"].eq("Compulsory Liquidation"))
-    c = (df.groupby(["quarter", "cbes_sector"])
-           .agg(n_official=("official", "sum"),
-                n_all=("company_number", "size"),
-                n_cvl=("cvl_official", "sum"),
-                n_compulsory=("comp_official", "sum"))
-           .reset_index())
+    # Administration margin (referee 1 M3): the procedure in which secured
+    # bank creditors actually appear. 'Administration to CVL' is excluded by
+    # the official definition (double-counted company), so this is the
+    # 'In Administration' entry event plus the residual receiverships.
+    df["admin_official"] = (df["official"]
+                            & df["case_type"].isin(["In Administration",
+                                                    "Administrative Receiver"]))
+    # Rev 4: sections O/T/U are excluded from the section panel, so exclude
+    # them here too or 'Rest of economy' will not reconcile with it.
+    df.loc[df["section"].isin(["O", "T", "U"]), "cbes_sector"] = "Excluded section"
+
+    AGG = dict(n_official=("official", "sum"),
+               n_all=("company_number", "size"),
+               n_cvl=("cvl_official", "sum"),
+               n_compulsory=("comp_official", "sum"),
+               n_admin=("admin_official", "sum"))
+    intcols = list(AGG)
+    c = df.groupby(["quarter", "cbes_sector"]).agg(**AGG).reset_index()
     sectors = sorted(df["cbes_sector"].unique())
     full = pd.MultiIndex.from_product([sorted(df["quarter"].unique()), sectors],
                                       names=["quarter", "cbes_sector"]).to_frame(index=False)
-    intcols = ["n_official", "n_all", "n_cvl", "n_compulsory"]
     c = full.merge(c, how="left").fillna({k: 0 for k in intcols})
     c[intcols] = c[intcols].astype(int)
     c.to_csv(os.path.join(PROC, "insolvency_cbes_sector_quarter.csv"), index=False)
     print(f"insolvency_cbes_sector_quarter.csv: {len(c)} rows, "
           f"sectors: {sectors}")
+
+    # ---- Rev 4: group-level (3-digit) panel for mapping perturbation -----
+    g3 = df.copy()
+    g3["division"] = div
+    g3["group3"] = pd.to_numeric(g3["sic07_3_digit"], errors="coerce")
+    gp = (g3.groupby(["quarter", "section", "division", "group3"], dropna=False)
+            .agg(**AGG).reset_index())
+    gp[intcols] = gp[intcols].astype(int)
+    gp.to_csv(os.path.join(PROC, "insolvency_group_quarter.csv"), index=False)
+    print(f"insolvency_group_quarter.csv: {len(gp)} rows "
+          f"({gp['n_official'].sum():,} official)")
+
+    # sanity: the record-level letter coding agrees with division->section
+    both = g3.dropna(subset=["division"])
+    derived = both["division"].map(division_to_section)
+    bad = int((derived != both["section"]).sum())
+    print(f"section-vs-division consistency: {bad} inconsistent of {len(both):,}")
 
 
 # ------------------------------------------------------------- CBES chart 4.4
@@ -289,8 +350,37 @@ def clean_qep() -> None:
           f"({out['quarter'].iloc[0]}-{out['quarter'].iloc[-1]})")
 
 
+# --------------------------------------------- active-company denominator
+def clean_active_companies() -> None:
+    """ONS UK Business Counts: active companies (E&W) by division and year.
+
+    Rev 4, referee 3 MAJOR 4: excess insolvency *counts* rise mechanically
+    with a sector's company population, so the backtest needs a rate
+    denominator. NM_142_1 legal_status=1 counts enterprises whose legal
+    form is a company, which is the population at risk of the company
+    insolvency procedures counted in the numerator.
+    """
+    src = os.path.join(RAW, "nomis_active_companies_by_division_ew.csv")
+    d = pd.read_csv(src)
+    d = d.rename(columns={"DATE_NAME": "year", "INDUSTRY_NAME": "industry",
+                          "OBS_VALUE": "active_companies"})
+    d["division"] = d["industry"].str.extract(r"^(\d{2})")[0].astype(int)
+    d["section"] = d["division"].map(division_to_section)
+    d = d[["year", "division", "section", "active_companies"]].sort_values(
+        ["year", "division"])
+    d.to_csv(os.path.join(PROC, "active_companies_division_year.csv"), index=False)
+    yrs = sorted(d["year"].unique())
+    tot19 = int(d.loc[d.year == 2019, "active_companies"].sum())
+    tot24 = int(d.loc[d.year == 2024, "active_companies"].sum())
+    print(f"active_companies_division_year.csv: {len(d)} rows, "
+          f"{d['division'].nunique()} divisions, years {yrs[0]}-{yrs[-1]}; "
+          f"E&W companies 2019 {tot19:,} -> 2024 {tot24:,} "
+          f"({100*(tot24/tot19-1):+.1f}%)")
+
+
 if __name__ == "__main__":
     clean_insolvency()
     digitise_cbes_chart44()
     clean_energy_intensity()
     clean_qep()
+    clean_active_companies()

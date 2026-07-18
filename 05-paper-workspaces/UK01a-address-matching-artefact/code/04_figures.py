@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
-"""UK-1 stage 04: the four figures. Every N is read from the stage 01-03 JSON.
+"""UK-1 stage 04: the five figures. Every N is read from the stage 01-03 JSON.
 
   Figure_1  matching funnel, real N at each stage
   Figure_2  EPC band distribution by SIC section
   Figure_3  registered-office concentration (the identification problem)
   Figure_4  insolvency rate and adjusted odds by EPC band
+  Figure_5  event rate by registered-office concentration: the inverted U
+            (Rev 2 headline: the corrected mechanism)
+
+Rev 2 (post-red-team): Figure 4b carries premises-clustered 95% CIs (iid CIs
+are wrong by construction here -- the band is a premises-level regressor);
+Figure 4c reports band G alongside A and F and no longer clips the no-filter
+inversion point.
 
 300 dpi, Okabe-Ito colour-blind-safe palette, SI units on axes.
 Captions live in RESULTS.md and are self-contained.
@@ -72,7 +79,7 @@ def fig1(s1: dict, s2: dict, s3: dict) -> None:
          s2["match"]["by_tier"]["T1_exact"]["distinct_companies"]),
         ("PRIMARY SAMPLE: also at an address\nhosting <=5 companies",
          s2["primary_sample"]["T1_and_addr_le_5"]["distinct_companies"]),
-        ("estimation sample\n(band, SIC, area, age complete)",
+        ("estimation sample (missing SIC\nretained as explicit category)",
          s3["models"][0]["n"]),
     ]
 
@@ -242,9 +249,11 @@ def fig4(s3: dict) -> None:
     ax.set_title("a. Unadjusted rate\n(primary matched sample)", loc="left",
                  fontsize=9, fontweight="bold")
 
-    # (b) adjusted odds ratios
+    # (b) adjusted odds ratios. CIs are PREMISES-CLUSTERED (Rev 2): the band is
+    # a premises-level regressor, so iid intervals are wrong by construction.
     ax = axes[1]
     terms = m1["terms"]
+    clu_terms = m1.get("clustered", {}).get("premises_key", {}).get("terms", terms)
     show = [b for b in BAND_ORDER if f"band_{b}" in terms or b == "C"]
     ors, los, his = [], [], []
     for b in show:
@@ -252,7 +261,8 @@ def fig4(s3: dict) -> None:
             ors.append(1.0); los.append(1.0); his.append(1.0)
         else:
             t = terms[f"band_{b}"]
-            ors.append(t["odds_ratio"]); los.append(t["or_ci_low"]); his.append(t["or_ci_high"])
+            tc = clu_terms.get(f"band_{b}", t)
+            ors.append(t["odds_ratio"]); los.append(tc["or_ci_low"]); his.append(tc["or_ci_high"])
     xx = np.arange(len(show))
     ax.axhline(1.0, color="grey", lw=0.9, ls="--")
     ax.errorbar(xx, ors, yerr=[np.array(ors) - np.array(los), np.array(his) - np.array(ors)],
@@ -269,26 +279,32 @@ def fig4(s3: dict) -> None:
     ax.minorticks_off()
     ax.set_ylabel("odds ratio vs band C (log scale)")
     ax.set_xlabel("EPC asset-rating band")
-    ax.set_title(f"b. Adjusted odds ratio\n(logit; n={m1['n']:,}, "
+    ax.set_title(f"b. Adjusted odds ratio, premises-\nclustered 95% CI (n={m1['n']:,}, "
                  f"{m1['events']:,} events)", loc="left", fontsize=9, fontweight="bold")
 
-    # (c) sensitivity to the exclusion threshold
+    # (c) sensitivity to the exclusion threshold. Band G is shown alongside A
+    # and F (its converged path is erratic and is reported, not omitted), and
+    # the y-limits are computed from the data so the no-filter inversion point
+    # is never clipped.
     ax = axes[2]
     xs = list(range(len(sens)))
     labs = [str(s["N"]) for s in sens]
-    for key, b, col in [("band_F_or", "F", BAND_COLOUR["F"]),
-                        ("band_A_or", "A", BAND_COLOUR["A"])]:
+    all_ys = []
+    for key, b, col, ls in [("band_F_or", "F", BAND_COLOUR["F"], "-"),
+                            ("band_A_or", "A", BAND_COLOUR["A"], "-"),
+                            ("band_G_or", "G", BAND_COLOUR["G"], ":")]:
         ys = [s[key] for s in sens]
-        ax.plot(xs, ys, "o-", color=col, lw=1.5, ms=4, label=f"band {b} vs C")
+        all_ys += [v for v in ys if v is not None]
+        ax.plot(xs, ys, "o" + ls, color=col, lw=1.5, ms=4, label=f"band {b} vs C")
     ax.axhline(1.0, color="grey", lw=0.9, ls="--")
     ax.set_xticks(xs)
     ax.set_xticklabels(labs, fontsize=7.5, rotation=45)
     ax.set_xlabel("exclusion rule: drop addresses hosting > N companies")
     ax.set_ylabel("odds ratio vs band C")
-    ax.set_title("c. The gradient depends on excluding agent\naddresses, and inverts "
+    ax.set_title("c. The gradient depends on excluding hub\naddresses, and inverts "
                  "without it", loc="left", fontsize=9, fontweight="bold")
     ax.legend(fontsize=7.5, frameon=False)
-    ax.set_ylim(0.3, 3.05)
+    ax.set_ylim(min(all_ys) * 0.85, max(all_ys) * 1.08)
     ax.annotate("no filter:\ngradient inverts", (len(sens) - 1, sens[-1]["band_A_or"]),
                 textcoords="offset points", xytext=(-52, -22), fontsize=7,
                 color=OKABE_ITO["vermillion"])
@@ -302,6 +318,66 @@ def fig4(s3: dict) -> None:
     print("  Figure_4_insolvency_by_band.png")
 
 
+def fig5(s3: dict) -> None:
+    """Rev 2 headline: event rate by registered-office concentration.
+
+    The inverted U is the corrected mechanism. The 101-1000 stratum
+    (insolvency practitioners' offices: failed firms' registered addresses
+    migrate there on liquidation -- reverse causality) carries the inversion;
+    the 1001+ mega-agents, the population the paper's title leads with, have
+    the LOWEST event rate in the table.
+    """
+    curve = s3["mechanism"]["event_rate_by_concentration_T1"]
+    ip = s3["mechanism"]["ip_screen"]
+    labs = list(curve.keys())
+    rates = [curve[k]["rate_pct"] for k in labs]
+    ns = [curve[k]["n"] for k in labs]
+    evs = [curve[k]["events"] for k in labs]
+    ip_evs = [curve[k]["events_at_ip_addresses"] for k in labs]
+
+    colours = [OKABE_ITO["blue"]] * len(labs)
+    colours[labs.index("101-1000")] = OKABE_ITO["vermillion"]
+    colours[labs.index("1001+")] = OKABE_ITO["grey"]
+
+    fig, ax = plt.subplots(figsize=(8.0, 5.2))
+    xx = np.arange(len(labs))
+    ax.bar(xx, rates, color=colours, width=0.62)
+    for i, r_ in enumerate(rates):
+        ax.text(i, r_ + 0.09, f"{r_:.2f}%", ha="center", fontsize=9,
+                fontweight="bold")
+    ax.annotate(
+        "insolvency practitioners' offices:\nfailed firms' registered addresses\n"
+        "migrate here ON liquidation\n(reverse causality; "
+        f"{curve['101-1000']['events_at_ip_addresses']:,} of "
+        f"{curve['101-1000']['events']:,} events\nat IP-signature addresses)",
+        (labs.index("101-1000"), rates[labs.index("101-1000")]),
+        textcoords="offset points", xytext=(-160, -12), fontsize=7.5,
+        color=OKABE_ITO["vermillion"],
+        arrowprops=dict(arrowstyle="->", color=OKABE_ITO["vermillion"], lw=1.0))
+    ax.annotate(
+        "mega-agents (the '75,522\ncompanies' address class):\nLOWEST event rate",
+        (labs.index("1001+"), rates[labs.index("1001+")]),
+        textcoords="offset points", xytext=(-30, 24), fontsize=7.5, color="dimgrey",
+        arrowprops=dict(arrowstyle="->", color="dimgrey", lw=1.0))
+    ax.set_xticks(xx)
+    ax.set_xticklabels([f"{lab}\nn={n_:,}\n{e_:,} ev." for lab, n_, e_ in
+                        zip(labs, ns, evs)], fontsize=7.6)
+    ax.set_xlabel("companies registered at the firm's registered address",
+                  labelpad=10)
+    ax.set_ylabel("share of firms in an open insolvency process (%)")
+    ax.set_ylim(0, max(rates) * 1.22)
+    ax.set_title(
+        "Figure 5. The corrected mechanism: event rate by registered-office "
+        "concentration\nis an inverted U "
+        f"({ip['t1_events_at_ip_pct']}% of unfiltered T1 events sit at "
+        "IP-signature addresses)",
+        loc="left", fontsize=10, fontweight="bold")
+    fig.tight_layout()
+    fig.savefig(FIGS / "Figure_5_event_rate_by_concentration.png")
+    plt.close(fig)
+    print("  Figure_5_event_rate_by_concentration.png")
+
+
 def main() -> None:
     FIGS.mkdir(parents=True, exist_ok=True)
     s1 = json.load(open(PROC / "01_epc_stats.json"))
@@ -312,6 +388,7 @@ def main() -> None:
     fig2(s3)
     fig3(s2)
     fig4(s3)
+    fig5(s3)
 
 
 if __name__ == "__main__":

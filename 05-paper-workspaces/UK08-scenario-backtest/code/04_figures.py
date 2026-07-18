@@ -8,6 +8,9 @@ Figure_1: sectoral insolvency timeline (CBES climate-vulnerable sectors vs
 Figure_2: realised sectoral excess insolvency vs CBES Late Action
           scenario-implied sectoral stress (backtest scatter).
 Figure_3: energy-intensity gradient across SIC sections.
+Figure_4: Rev 4 — the bound on the claim. Spearman rho by baseline family:
+          negative under every level-type baseline, positive under the
+          sector-specific pre-trend counterfactuals (referee 2 MAJOR 1).
 """
 import os
 
@@ -188,7 +191,59 @@ def figure_3():
     print("Figure_3_intensity_gradient.png written")
 
 
+# ------------------------------------------------------------------ Figure 4
+SHORT_BASELINE = {
+    "flat 2019 (headline)": "Flat 2019\n(headline)",
+    "sector 2019 seasonal-matched": "2019\nseasonal-matched",
+    "sector 2018-19 average": "2018–19\naverage",
+    "sector 2017-19 average": "2017–19\naverage",
+    "sector linear trend 2016-19 (degenerate dropped)":
+        "Linear trend\n(degenerate dropped, n=6)",
+    "sector linear trend 2016-19 (degenerate = max excess)":
+        "Linear trend\n(degenerate = max excess)",
+    "sector Poisson log-linear trend 2016-19":
+        "Poisson log-linear\ntrend",
+}
+
+
+def figure_4():
+    """The bound on the claim: rho by baseline family."""
+    f = pd.read_csv(os.path.join(PROC, "redteam_baseline_family_rho.csv"))
+    f["label"] = f["baseline"].map(SHORT_BASELINE)
+    f = f.sort_values(["family", "spearman_rho"], ascending=[True, True])
+
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
+    y = np.arange(len(f))
+    colors = [BLUE if fam == "level" else VERMIL for fam in f["family"]]
+    ax.barh(y, f["spearman_rho"], color=colors, edgecolor="black", linewidth=0.4)
+    ax.axvline(0, color="black", lw=1.0)
+    ax.set_yticks(y)
+    ax.set_yticklabels(f["label"], fontsize=7.5)
+    ax.set_xlabel("Spearman ρ: CBES Late Action ranking vs realised sectoral "
+                  "excess insolvency")
+    ax.set_xlim(-0.85, 0.42)
+    for yi, v in zip(y, f["spearman_rho"]):
+        ax.annotate(f"{v:+.2f}", (v, yi), xytext=(6 if v > 0 else -6, 0),
+                    textcoords="offset points", va="center",
+                    ha="left" if v > 0 else "right", fontsize=8)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=BLUE, ec="black", lw=0.4),
+               plt.Rectangle((0, 0), 1, 1, color=VERMIL, ec="black", lw=0.4)]
+    ax.legend(handles, ["Level-type baseline (vs pre-pandemic levels)",
+                        "Sector-specific pre-trend counterfactual"],
+              frameon=False, fontsize=8, loc="upper left",
+              bbox_to_anchor=(0.0, 1.02))
+    ax.annotate("no variant is significant at n = 7\n"
+                "(exact null P(ρ ≤ −0.32) = 0.25)",
+                xy=(0.02, 0.70), xycoords="axes fraction", fontsize=7.5,
+                color=GREY)
+    fig.savefig(os.path.join(FIG, "Figure_4_baseline_family_rho.png"), dpi=300,
+                bbox_inches="tight")
+    plt.close(fig)
+    print("Figure_4_baseline_family_rho.png written")
+
+
 if __name__ == "__main__":
     figure_1()
     figure_2()
     figure_3()
+    figure_4()

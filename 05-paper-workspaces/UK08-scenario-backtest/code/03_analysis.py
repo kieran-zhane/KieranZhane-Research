@@ -87,13 +87,26 @@ def main():
     for defn, col in [("official", "n_official"), ("broad", "n_all")]:
         t = excess_table(sec_a, "section", col, CRISIS_Q)[
             ["expected", "actual", "excess"]].sum()
-        print(f"TOTAL ({defn}): expected {t['expected']:.0f}, actual "
-              f"{t['actual']:.0f}, excess {t['excess']:+.0f} "
+        print(f"TOTAL 18 analysed sections ({defn}): expected {t['expected']:.0f}, "
+              f"actual {t['actual']:.0f}, excess {t['excess']:+.0f} "
               f"({100*t['excess']/t['expected']:+.1f}%)")
+    # Rev 4 (referee 2 MAJOR 3): the filtered total is not the E&W total.
+    for defn, col in [("official", "n_official"), ("broad", "n_all")]:
+        t = excess_table(sec, "section", col, CRISIS_Q)[
+            ["expected", "actual", "excess"]].sum()
+        print(f"MEMO  all 22 sections  ({defn}): expected {t['expected']:.0f}, "
+              f"actual {t['actual']:.0f} <- this, not the 18-section figure, "
+              f"is the E&W total")
+    otu = excess_table(sec[sec["section"].isin(["O", "T", "U"])], "section",
+                       "n_official", CRISIS_Q)[["expected", "actual"]].sum()
+    print(f"MEMO  sections O/T/U (official): expected {otu['expected']:.0f}, "
+          f"actual {otu['actual']:.0f} <- the Table 3 vs Table A1 gap")
     print()
 
     # ----------------------------------------- 2a. CBES-sector level excess
-    cb = cbes_q[cbes_q["cbes_sector"] != "Unknown"]
+    # Rev 4: 'Excluded section' (O/T/U) and 'Unknown' (V) are dropped so this
+    # table reconciles exactly with the 18-section aggregate above.
+    cb = cbes_q[~cbes_q["cbes_sector"].isin(["Unknown", "Excluded section"])]
     ex_cbes = excess_table(cb, "cbes_sector", "n_official", CRISIS_Q)
     ex_cbes["pct_excess_2022Q2on"] = excess_table(
         cb, "cbes_sector", "n_official", ROBUST_Q)["pct_excess"]
@@ -108,6 +121,10 @@ def main():
     comp_win = [q for q in CRISIS_Q if q >= "2023Q1"]
     ex_cbes["pct_excess_comp_2023on"] = excess_table(
         cb, "cbes_sector", "n_compulsory", comp_win)["pct_excess"]
+    # Rev 4 (referee 1 M3): the administration margin — where secured bank
+    # creditors actually appear, and the margin closest to CBES's object.
+    ex_cbes["pct_excess_admin"] = excess_table(
+        cb, "cbes_sector", "n_admin", CRISIS_Q)["pct_excess"]
     ex_cbes = ex_cbes.round(2)
     ex_cbes.to_csv(os.path.join(PROC, "excess_by_cbes_sector.csv"))
     print("=== Excess insolvencies by CBES Chart 4.4 sector (official headline) ===")
@@ -123,6 +140,7 @@ def main():
         ("broad def, 2022Q2-2024Q4", "pct_excess_broad_2022Q2on"),
         ("official CVL-only, 2021Q3-2024Q4", "pct_excess_cvl_only"),
         ("official compulsory-only, 2023Q1-2024Q4", "pct_excess_comp_2023on"),
+        ("official administration-only, 2021Q3-2024Q4", "pct_excess_admin"),
     ]
     rows = []
     for pred in ["late_action_pp", "early_action_pp", "no_additional_action_pp"]:

@@ -1,0 +1,8 @@
+# Raw data payloads are never committed (PAPER-PROTOCOL.md rule 4).
+# data/raw/ keeps download scripts + MANIFEST.md only. In particular the
+# BoE CBES results PDF is (c) Bank of England (not OGL) and must not be
+# redistributed via the repo.
+.venv/
+data/raw/*
+!data/raw/MANIFEST.md
+data/processed/*.parquet

@@ -79,6 +79,23 @@ INSOLVENT_STRICT = {
 
 MIN_LEVEL_N = 100  # pre-specified, outcome-independent
 
+# Insolvency-practitioner (IP) address signature (Rev 2, post-red-team).
+# When a liquidator/administrator is appointed, the failed company's registered
+# office is routinely migrated to the practitioner's own office. Those offices
+# therefore accumulate register addresses whose resident population is insolvent
+# BY CONSTRUCTION of the address field: the outcome moved the regressor
+# (reverse causality), not the reverse. Screen: an address hosting at least
+# IP_MIN_COREGISTRANTS companies of which at least IP_MIN_INSOLVENT_SHARE are
+# in an open insolvency status. NOTE the screen conditions on an outcome-based
+# address property, so leave-out fits that use it remove events mechanically;
+# it is a diagnostic decomposition, not a recommended estimation filter.
+IP_MIN_COREGISTRANTS = 3
+IP_MIN_INSOLVENT_SHARE = 0.5
+
+# Concentration strata for the event-rate-by-concentration curve (Rev 2).
+CONC_BINS = [0, 1, 5, 20, 100, 1000, np.inf]
+CONC_LABELS = ["1", "2-5", "6-20", "21-100", "101-1000", "1001+"]
+
 
 def _pool_levels(s: pd.Series, y: pd.Series) -> pd.Series:
     """Pool categorical levels that cannot be identified in a logit.
@@ -102,7 +119,8 @@ def _pool_levels(s: pd.Series, y: pd.Series) -> pd.Series:
 
 
 def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
-              interact: bool = False) -> dict:
+              interact: bool = False, sic_missing_category: bool = True,
+              cluster_cols: tuple[str, ...] = ("premises_key", "reg_addr_key")) -> dict:
     """Logit of `y` on EPC band + controls, band C as reference.
 
     Controls: SIC section, log floor area (m^2), firm age (years), postcode
@@ -114,11 +132,29 @@ def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
     sample, which separates perfectly. The pooling is applied to every model so
     the band scale is identical throughout.
 
+    Rev 2 (post-red-team) changes:
+      * sic_missing_category=True (the default) retains firms with no SIC code
+        via an explicit 'SIC_MISSING' level instead of listwise deletion.
+        Rev 1's deletion was selection ON THE OUTCOME: the dropped firms'
+        insolvency rate is ~14% (companies in liquidation disproportionately
+        carry no SIC in the snapshot), and it removed 201 of the 1,332 primary
+        events. Pass False only to reproduce the superseded Rev 1 numbers.
+      * Cluster-robust standard errors are reported at the premises level and
+        at the registered-address level (cluster_cols). The band regressor is
+        constant within premises and thousands of firms share one premises, so
+        iid standard errors are wrong by construction here -- that error is the
+        subject of the paper, and Rev 1 committed it in its own inference.
+        Point estimates are unaffected; every headline p-value must be read
+        from the clustered columns.
+
     A model that does not converge is reported as NOT CONVERGED and its
     coefficients are withheld; a diverged optimiser's numbers are not results.
     """
-    d = df.dropna(subset=[y, "band", "sic_section", "floor_area", "age_years",
-                          "postcode_area"]).copy()
+    d = df.copy()
+    if sic_missing_category:
+        d["sic_section"] = d["sic_section"].astype("object").fillna("SIC_MISSING")
+    d = d.dropna(subset=[y, "band", "sic_section", "floor_area", "age_years",
+                         "postcode_area"])
     d = d[d["floor_area"] > 0]
     if use_intensity:
         d = d.dropna(subset=["log_intensity"])
@@ -191,21 +227,46 @@ def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
     }
     # res.params is indexed by design-matrix column NAME (X is a DataFrame),
     # so index by label, never by position.
-    ci = res.conf_int()
-    for name in X.columns:
-        if (name.startswith("band_") or name in ("log_floor_area", "age_years",
-                                                 "log_intensity")):
-            lo, hi = (ci.loc[name, 0], ci.loc[name, 1]) if hasattr(ci, "loc") \
-                else (np.nan, np.nan)
-            out["terms"][name] = {
-                "coef": round(float(res.params[name]), 5),
-                "odds_ratio": round(float(np.exp(res.params[name])), 5),
-                "se": round(float(res.bse[name]), 5),
-                "z": round(float(res.tvalues[name]), 4),
-                "p": float(f"{res.pvalues[name]:.3e}"),
-                "or_ci_low": round(float(np.exp(lo)), 5),
-                "or_ci_high": round(float(np.exp(hi)), 5),
-            }
+    def _terms(r) -> dict:
+        ci = r.conf_int()
+        t = {}
+        for name in X.columns:
+            if (name.startswith("band_") or name in ("log_floor_area", "age_years",
+                                                     "log_intensity")):
+                lo, hi = (ci.loc[name, 0], ci.loc[name, 1]) if hasattr(ci, "loc") \
+                    else (np.nan, np.nan)
+                t[name] = {
+                    "coef": round(float(r.params[name]), 5),
+                    "odds_ratio": round(float(np.exp(r.params[name])), 5),
+                    "se": round(float(r.bse[name]), 5),
+                    "z": round(float(r.tvalues[name]), 4),
+                    "p": float(f"{r.pvalues[name]:.3e}"),
+                    "or_ci_low": round(float(np.exp(lo)), 5),
+                    "or_ci_high": round(float(np.exp(hi)), 5),
+                }
+        return t
+
+    out["terms"] = _terms(res)
+
+    # Cluster-robust inference (Rev 2). Same likelihood, same point estimates
+    # (the refit starts at the converged optimum); only the covariance changes.
+    out["clustered"] = {}
+    for col in cluster_cols:
+        if col not in d.columns:
+            continue
+        groups = d[col].astype("category").cat.codes.to_numpy()
+        try:
+            rc = sm.GLM(yv, X, family=sm.families.Binomial()).fit(
+                maxiter=200, start_params=res.params,
+                cov_type="cluster", cov_kwds={"groups": groups})
+        except Exception as e:  # noqa: BLE001
+            out["clustered"][col] = {"status": f"failed: {e}"}
+            continue
+        out["clustered"][col] = {
+            "status": "ok",
+            "n_clusters": int(len(np.unique(groups))),
+            "terms": _terms(rc),
+        }
     return out
 
 
@@ -324,6 +385,17 @@ def main() -> None:
                   left_on="sic_section", right_on="section", how="left")
     df["log_intensity"] = np.log(df["intensity_2019_tj_per_gbp_m"])
 
+    # Insolvency-practitioner address flag (Rev 2, post-red-team): computed on
+    # the FULL register so the screen sees the address's whole population, not
+    # only the matched firms.
+    ch["is_insolvent"] = ch["company_status"].isin(INSOLVENT_STATUS)
+    addr_pop = ch.groupby("reg_addr_key", observed=True)["is_insolvent"] \
+                 .agg(n="size", k="sum")
+    ip_addrs = addr_pop[(addr_pop["n"] >= IP_MIN_COREGISTRANTS)
+                        & (addr_pop["k"] / addr_pop["n"] >= IP_MIN_INSOLVENT_SHARE)]
+    ip_set = set(ip_addrs.index)
+    df["at_ip_address"] = df["reg_addr_key"].isin(ip_set)
+
     prim = df[df["n_companies_at_address"] <= 5].copy()
     df.to_parquet(PROC / "analysis_sample.parquet", index=False)
 
@@ -337,6 +409,28 @@ def main() -> None:
         "primary_age_coverage_pct": round(float(prim["age_years"].notna().mean() * 100), 4),
     }
     print(f"  T1 companies: {len(df):,}; primary (addr<=5): {len(prim):,}")
+
+    # Missing-SIC accounting (Rev 2). Rev 1's listwise deletion on SIC was
+    # selection on the outcome; measure exactly what it removed.
+    miss = prim[prim["sic_section"].isna()]
+    miss_ev = miss[miss["open_insolvency"]]
+    stats["sample"]["primary_missing_sic"] = {
+        "firms": int(len(miss)),
+        "events": int(len(miss_ev)),
+        "event_rate_pct": round(float(miss["open_insolvency"].mean() * 100), 2)
+        if len(miss) else None,
+        "events_by_status": {str(k): int(v) for k, v in
+                             miss_ev["company_status"].value_counts().items()},
+        "events_by_band": {str(k): int(v) for k, v in
+                           miss_ev["band"].value_counts().sort_index().items()},
+        "note": ("Rev 1 dropped these firms by listwise deletion. Their event "
+                 "rate is ~18x the retained sample's: companies in liquidation "
+                 "disproportionately carry no SIC in the snapshot. Rev 2 retains "
+                 "them via an explicit SIC_MISSING category in every model."),
+    }
+    print(f"  primary firms with missing SIC: {len(miss):,} "
+          f"({int(miss['open_insolvency'].sum())} events, "
+          f"{miss['open_insolvency'].mean() * 100:.1f}% event rate)")
 
     # ================================================== 5. class imbalance
     stats["class_imbalance"] = {}
@@ -397,6 +491,90 @@ def main() -> None:
     print("  open_insolvency by band:",
           json.dumps(stats["descriptive"]["open_insolvency_rate_by_band"]))
 
+    # ============================== Rev 2: the corrected mechanism, decomposed
+    # The red team falsified the Rev 1 mechanism story ("agent offices are
+    # well-rated A/B buildings full of high-insolvency shells"). The corrected
+    # mechanism, measured here:
+    #   (a) the event rate by registered-office concentration is an INVERTED U,
+    #       peaking at 101-1000 firms/address and COLLAPSING at 1001+;
+    #   (b) the peak stratum is insolvency practitioners' offices (reverse
+    #       causality: failed firms' registered addresses migrate to the
+    #       practitioner on appointment), not formation agents;
+    #   (c) the mega-agents (1001+, the '75,522 companies' of the title) have
+    #       the LOWEST event rate and dilute, not drive, the inversion;
+    #   (d) the A/B band tilt of >5-firm addresses is ~3.5pp -- far too weak
+    #       to reverse a sign on its own.
+    print("\nMechanism decomposition (Rev 2, post-red-team) ...")
+    mech: dict = {}
+    cbin = pd.cut(df["n_companies_at_address"], bins=CONC_BINS, labels=CONC_LABELS)
+    t1_events_total = int(df["open_insolvency"].sum())
+    curve = {}
+    for lab, sub in df.groupby(cbin, observed=True):
+        n_, ev_ = len(sub), int(sub["open_insolvency"].sum())
+        curve[str(lab)] = {
+            "n": n_,
+            "events": ev_,
+            "rate_pct": round(ev_ / n_ * 100, 3) if n_ else None,
+            "share_of_T1_events_pct": round(ev_ / t1_events_total * 100, 1),
+            "band_AB_share_pct": round(
+                float(sub["band"].isin(["A+", "A", "B"]).mean() * 100), 1),
+            "events_at_ip_addresses": int(sub.loc[sub["open_insolvency"],
+                                                  "at_ip_address"].sum()),
+        }
+    mech["event_rate_by_concentration_T1"] = curve
+    for k, v in curve.items():
+        print(f"  {k:>9}: n={v['n']:>7,} ev={v['events']:>6,} rate={v['rate_pct']}% "
+              f"(ev at IP addr: {v['events_at_ip_addresses']:,})")
+
+    mech["band_AB_tilt"] = {
+        "primary_le5_AB_pct": round(
+            float(prim["band"].isin(["A+", "A", "B"]).mean() * 100), 1),
+        "gt5_AB_pct": round(float(
+            df.loc[df["n_companies_at_address"] > 5, "band"]
+              .isin(["A+", "A", "B"]).mean() * 100), 1),
+        "note": ("The Rev 1 story required agent buildings to be strongly A/B-"
+                 "tilted; the measured tilt is ~3.5pp, far too weak to reverse "
+                 "a sign."),
+    }
+
+    ev_t1 = df[df["open_insolvency"]]
+    prim_ev = prim[prim["open_insolvency"]]
+    mech["ip_screen"] = {
+        "definition": (f"register address hosting >= {IP_MIN_COREGISTRANTS} "
+                       f"companies of which >= {IP_MIN_INSOLVENT_SHARE:.0%} are "
+                       "in an open insolvency status; computed on the FULL "
+                       "register. The screen conditions on an outcome-derived "
+                       "address property, so leave-out fits remove events "
+                       "mechanically: diagnostic decomposition, not an "
+                       "estimation filter."),
+        "register_addresses_flagged": int(len(ip_addrs)),
+        "register_companies_at_flagged_addresses": int(ip_addrs["n"].sum()),
+        "t1_events_total": t1_events_total,
+        "t1_events_at_ip_addresses": int(ev_t1["at_ip_address"].sum()),
+        "t1_events_at_ip_pct": round(
+            float(ev_t1["at_ip_address"].mean() * 100), 1),
+        "primary_firms_at_ip_addresses": int(prim["at_ip_address"].sum()),
+        "primary_events_at_ip_addresses": int(prim_ev["at_ip_address"].sum()),
+        "primary_events_at_ip_pct": round(
+            float(prim_ev["at_ip_address"].mean() * 100), 1),
+    }
+    print(f"  IP-signature addresses on register: {len(ip_addrs):,}; "
+          f"T1 events at them: {int(ev_t1['at_ip_address'].sum()):,} of "
+          f"{t1_events_total:,} ({ev_t1['at_ip_address'].mean() * 100:.1f}%)")
+
+    ip_matched = df[df["at_ip_address"]]
+    grp = ip_matched.groupby("reg_addr_key", observed=True).agg(
+        matched=("company_number", "size"),
+        events=("open_insolvency", "sum"),
+        band=("asset_rating_band", "first"))
+    mech["largest_ip_addresses_T1"] = [
+        {"address": str(k), "band": str(r["band"]), "matched_firms": int(r["matched"]),
+         "events": int(r["events"])}
+        for k, r in grp.nlargest(10, "matched").iterrows()]
+    top3_band_a = list(grp[grp["band"] == "A"].nlargest(3, "matched").index)
+    mech["three_largest_band_A_ip_addresses"] = [str(a) for a in top3_band_a]
+    stats["mechanism"] = mech
+
     # ================================================== 5. models
     print("\nModels ...")
     stats["models"] = []
@@ -427,29 +605,61 @@ def main() -> None:
         prim, "open_insolvency",
         "M6 band x sector energy intensity (section FE; main effect absorbed), PRIMARY",
         use_intensity=True, interact=True))
+
+    # --- Rev 2 decomposition fits: the IP-office channel, isolated.
+    stats["models"].append(fit_logit(
+        df[~df["reg_addr_key"].isin(top3_band_a)], "open_insolvency",
+        "M4x1 open insolvency, ALL T1 minus the 3 largest band-A IP addresses"))
+    stats["models"].append(fit_logit(
+        df[~df["at_ip_address"]], "open_insolvency",
+        "M4x2 open insolvency, ALL T1 minus all IP-signature addresses"))
+    stats["models"].append(fit_logit(
+        prim[~prim["at_ip_address"]], "open_insolvency",
+        "M1x open insolvency, PRIMARY minus IP-signature addresses"))
+
+    # --- Rev 1 specification (listwise SIC deletion), retained ONLY so the
+    #     superseded published numbers remain reproducible and the clustering
+    #     collapse is documented on the exact specification the red team refit.
+    stats["models"].append(fit_logit(
+        prim, "open_insolvency",
+        "M1r1 open insolvency, PRIMARY (Rev 1 spec: listwise SIC deletion; superseded)",
+        sic_missing_category=False))
+    stats["models"].append(fit_logit(
+        df, "open_insolvency",
+        "M4r1 open insolvency, ALL T1 (Rev 1 spec: listwise SIC deletion; superseded)",
+        sic_missing_category=False))
+
     for m in stats["models"]:
         print(f"  {m['model']}: {m.get('status')} n={m.get('n')} "
               f"events={m.get('events')}")
 
-    # exclusion-threshold sensitivity of the band gradient
+    # exclusion-threshold sensitivity of the band gradient. Band G is reported
+    # alongside A and F: its converged path is genuinely erratic (Rev 1 §5.1
+    # wrongly presented that as a cured non-convergence artefact and Rev 1's
+    # Table 9 omitted the band; see RESULTS.md Rev 2 notes). Clustered p-values
+    # (premises level) are carried so no threshold row invites iid inference.
     print("\nThreshold sensitivity of the band gradient ...")
     sens = []
     for n in [1, 2, 3, 5, 10, 25, 50, 100, 10**9]:
         sub = df[df["n_companies_at_address"] <= n]
-        r = fit_logit(sub, "open_insolvency", f"open_insolvency | addr<= {n}")
-        sens.append({
+        r = fit_logit(sub, "open_insolvency", f"open_insolvency | addr<= {n}",
+                      cluster_cols=("premises_key",))
+        clu = r.get("clustered", {}).get("premises_key", {}).get("terms", {})
+        row = {
             "N": n if n < 10**9 else "no filter",
             "n": r.get("n"), "events": r.get("events"),
             "event_rate_pct": r.get("event_rate_pct"),
-            "band_G_or": r.get("terms", {}).get("band_G", {}).get("odds_ratio"),
-            "band_G_p": r.get("terms", {}).get("band_G", {}).get("p"),
-            "band_F_or": r.get("terms", {}).get("band_F", {}).get("odds_ratio"),
-            "band_A_or": r.get("terms", {}).get("band_A", {}).get("odds_ratio"),
-        })
+        }
+        for b in ["A", "F", "G"]:
+            t = r.get("terms", {}).get(f"band_{b}", {})
+            row[f"band_{b}_or"] = t.get("odds_ratio")
+            row[f"band_{b}_p"] = t.get("p")
+            row[f"band_{b}_p_clustered"] = clu.get(f"band_{b}", {}).get("p")
+        sens.append(row)
     stats["threshold_sensitivity_band_gradient"] = sens
     for s in sens:
         print(f"  N={str(s['N']):>9} n={s['n']:>7,} ev={s['events']:>6} "
-              f"G_OR={s['band_G_or']}")
+              f"A_OR={s['band_A_or']} F_OR={s['band_F_or']} G_OR={s['band_G_or']}")
 
     # ================================================== 5. MEES feasibility
     print("\nMEES feasibility ...")

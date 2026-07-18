@@ -1,8 +1,15 @@
 """Visual abstract for UK-8: predicted vs realised sector ranking slopegraph.
 
-Reads ONLY the processed pipeline outputs:
-  data/processed/cbes_chart44_sectoral.csv   (authors' digitisation of BoE CBES Chart 4.4)
-  data/processed/excess_by_cbes_sector.csv   (realised excess insolvencies, official definition)
+Reads ONLY the processed pipeline outputs (no hard-coded statistics):
+  data/processed/cbes_chart44_sectoral.csv     (authors' digitisation of BoE CBES Chart 4.4)
+  data/processed/excess_by_cbes_sector.csv      (realised excess insolvencies, official definition)
+  data/processed/redteam_baseline_family_rho.csv (baseline-family bound; the pre-trend flip)
+  data/processed/redteam_rates_cbes.csv          (insolvency rates per active company)
+
+The headline correlation, the sector-pre-trend flip and the rate-based correlation are all
+computed/loaded from the processed outputs at run time, so the figure cannot drift from the
+pipeline. The Rev 4 framing is the honest negative result (no positive information; sign not
+robust), not the withdrawn "inversion" claim.
 
 Output: manuscript/visual_abstract.png (300 dpi).
 
@@ -36,6 +43,19 @@ df["rank_real"] = df["pct_excess"].rank(ascending=False).astype(int)
 
 rho, p = spearmanr(df["late_action_pp"], df["pct_excess"])
 
+# The bound on the sign, read from the pipeline (never hard-coded).
+family = pd.read_csv(PROCESSED / "redteam_baseline_family_rho.csv")
+flip_rho = float(
+    family.loc[family["baseline"].str.contains("Poisson", case=False), "spearman_rho"].iloc[0]
+)
+
+# Rate-based correlation, computed from the processed rate table.
+rates = pd.read_csv(PROCESSED / "redteam_rates_cbes.csv")
+rates = rates[rates["cbes_sector"] != "Rest of economy"]
+rate_df = cbes.merge(rates[["cbes_sector", "pct_excess_rate"]], on="cbes_sector", how="inner")
+assert len(rate_df) == 7, f"expected 7 CBES sectors for rates, got {len(rate_df)}"
+rate_rho, _ = spearmanr(rate_df["late_action_pp"], rate_df["pct_excess_rate"])
+
 DISPLAY = {
     "Petrol and gas extraction, mining and quarrying": "Oil & gas extraction, mining",
     "Manufacturing (other)": "Manufacturing (other)",
@@ -46,7 +66,7 @@ DISPLAY = {
     "Forestry and fishing": "Forestry & fishing",
 }
 
-# Okabe-Ito accents on the four sectors that carry the story; grey otherwise.
+# Okabe-Ito accents on the four sectors that carry the anatomy; grey otherwise.
 ACCENT = {
     "Manufacturing (food)": "#D55E00",
     "Crop and animal production": "#E69F00",
@@ -58,7 +78,7 @@ INK = "#1a1a1a"
 MUTED = "#555555"
 
 # ---------------------------------------------------------------- figure
-fig, ax = plt.subplots(figsize=(10.0, 6.2))
+fig, ax = plt.subplots(figsize=(10.0, 6.4))
 
 for _, r in df.iterrows():
     sector = r["cbes_sector"]
@@ -106,7 +126,7 @@ for _, r in df.iterrows():
         fontweight=weight,
     )
 
-# column headers — anchored over the label columns to avoid collision at the centre
+# column headers, anchored over the label columns to avoid collision at the centre
 ax.text(
     -0.04, -0.05, "Predicted stress rank",
     ha="right", va="bottom", fontsize=12, fontweight="bold", color=INK,
@@ -129,12 +149,14 @@ ax.set_ylim(7.6, -0.9)  # rank 1 at top
 ax.axis("off")
 
 fig.suptitle(
-    "The first backtest: the climate stress-test sector ranking inverted",
-    x=0.5, y=0.98, fontsize=15, fontweight="bold", color=INK,
+    "Backtesting a supervisory climate stress test: the sector ranking\ncarried no positive information about the energy crisis",
+    x=0.5, y=0.985, fontsize=14.5, fontweight="bold", color=INK,
 )
 ax.set_title(
-    f"Spearman ρ = {rho:.2f} (n = 7, p = {p:.2f}) — negative in every computed variant, never significant",
-    fontsize=11, color=MUTED, pad=26,
+    f"Spearman ρ = {rho:.2f} (n = 7, p = {p:.2f}), not significant. The negative sign is not robust: "
+    f"it reverses to\n{flip_rho:+.2f} under sector-specific pre-trend counterfactuals and to "
+    f"{rate_rho:+.2f} on insolvency rates per active company.",
+    fontsize=10.5, color=MUTED, pad=24,
 )
 
 fig.text(
@@ -150,8 +172,10 @@ fig.text(
     color=MUTED,
 )
 
-fig.subplots_adjust(left=0.24, right=0.76, top=0.86, bottom=0.12)
+fig.subplots_adjust(left=0.24, right=0.76, top=0.82, bottom=0.12)
 fig.savefig(OUT, dpi=300, facecolor="white")
 print(f"wrote {OUT}")
-print(f"Spearman rho = {rho:.3f}, p = {p:.4f}")
+print(f"headline Spearman rho = {rho:.3f}, p = {p:.4f}")
+print(f"sector pre-trend (Poisson) rho = {flip_rho:+.3f}")
+print(f"rate-based rho = {rate_rho:+.3f}")
 print(df[["cbes_sector", "late_action_pp", "rank_pred", "pct_excess", "rank_real"]].to_string(index=False))

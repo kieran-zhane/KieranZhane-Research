@@ -195,10 +195,12 @@ Option (ii), carve-out revenue-at-risk by vintage, is **declined on identificati
 | AR4 composition | `ar4_composition.csv` | R1 M5, R3 M6 |
 | CPI indexation path from activated contracts | `indexation_path_by_year.csv` | R1 M1(b) |
 
-## 6. Notes for the supervisor: two RESULTS.md presentation slips
+## 6. Notes for the supervisor: three RESULTS.md presentation slips
 
-Neither affects a conclusion; both are recorded so the source document can be tidied.
+None affects a conclusion; all are recorded so the source document can be tidied.
 
 **(a) Stale 2026 cells in §(i)-(iv).** RESULTS.md Rev 3 carries its own snapshot note stating that the 2026 re-download moved only the partial year, but its §(i)-(iv) tables were not updated for it and still show Rev 2's 2026 cells (e.g. baseline £92.95, AR4 2026 gap -£18.39). The Rev 3 sections and the regenerated CSVs agree with each other against those cells (**£93.07**; AR4 2026 **-£18.16** with 522.0 GWh, per §9.7 and `ar4_composition.csv`). The manuscript uses the **Rev 3 §9 and CSV values** throughout, since §9.7 itself supersedes the stale cells. Recommend refreshing the §(i)-(iv) 2026 rows; no full-year figure is affected.
 
 **(b) Seagreen attributed output rounding.** RESULTS.md §9.3 displays Seagreen's attributed output as "688.0 GWh"; `ar3_premium_by_plant.csv` gives 687.949, which is **687.9** at the one decimal place used for every other row of that table (Dogger Bank A 1,041.6; Dogger Bank B 100.0; Sofia -0.1). The manuscript uses 687.9 so that the column is internally consistent and reproduces from the CSV. The premium figures are unaffected.
+
+**(c) 2021 offshore intensity-ratio CI lower bound.** RESULTS.md §9.4 displays the 2021 offshore ratio as "2.214 [1.98, 2.45]"; `negative_exposure.csv` gives `ratio_ci95_lo = 1.974689` (delta-method: 2.21395 − 1.96·0.12207 = 1.9747), which rounds to **1.97**, not 1.98. Table A2 of the manuscript uses the CSV-correct **1.97**. This is an inadequately-sampled year (three negative days, flagged "no") and feeds no headline; the point estimate 2.214 and upper bound 2.45 are unaffected. Recommend refreshing the §9.4 cell.
