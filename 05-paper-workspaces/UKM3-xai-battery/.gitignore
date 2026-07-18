@@ -1,0 +1,8 @@
+# UK-M3 XAI battery
+.venv/
+**/__pycache__/
+*.pyc
+
+# Licensed GSE downloads: NEVER commit.
+data/raw/*
+!data/raw/MANIFEST.md

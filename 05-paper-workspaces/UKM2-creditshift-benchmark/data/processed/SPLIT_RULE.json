@@ -1,0 +1,44 @@
+{
+  "rule_version": "creditshift-splits-v1.0.0",
+  "rule_hash": "205aa33ee087ffdd30b5b2afe4d7fbc5c46ee9831f3db83b64d0f352ac1bada7",
+  "rule": {
+    "version": "creditshift-splits-v1.0.0",
+    "regimes": {
+      "GFC": [
+        200501,
+        200812
+      ],
+      "COVID": [
+        201801,
+        202012
+      ],
+      "RATE_SHOCK": [
+        202101,
+        202306
+      ]
+    },
+    "label_horizon_months": 36,
+    "default_zero_balance_codes": [
+      "03",
+      "06",
+      "09"
+    ],
+    "default_dlq_threshold_months": 6,
+    "id_salt": "creditshift/v1",
+    "fold_fractions": {
+      "train": 0.5,
+      "cal": 0.25,
+      "test": 0.25
+    },
+    "schema": {
+      "orig_loan_id_idx": 19,
+      "orig_first_payment_idx": 1,
+      "orig_months_to_origination": 2,
+      "perf_loan_id_idx": 0,
+      "perf_reporting_period_idx": 1,
+      "perf_dlq_status_idx": 3,
+      "perf_zero_balance_code_idx": 8,
+      "sep": "|"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# CreditShift (UK-M2) build-script skeleton — runtime deps.
+# Use the SHARED programme venv, do NOT create a per-workspace one:
+#   ../_shared-credit-data/.venv/bin/python code/build_splits.py --synthetic
+#   ../_shared-credit-data/.venv/bin/python code/baselines.py
+# These are already installed in that venv; pinned here for reproducibility
+# (versions verified on macOS/arm64, Python 3.13, 2026-07-18).
+
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+matplotlib==3.11.0
+
+# Optional boosted-tree baselines (auto-detected by baselines.zoo_kinds();
+# the core zoo — logistic / gbm / mlp — runs without them).
+xgboost==3.3.0
+lightgbm==4.6.0
+
+# Standard-library only, no install needed: hashlib, json, argparse, dataclasses.
+# NOTE: no dependency on any GSE data — UK-M2 is data-hard-blocked (BUILD-STATUS.md).

@@ -1,0 +1,74 @@
+Shared conformal-credit machinery — validation report
+learners available: {'gbm': True, 'logistic': True, 'xgboost': True, 'lightgbm': True}
+
+==============================================================================
+(A) EXCHANGEABLE SANITY  — random split, coverage must be ~ (1 - alpha)
+==============================================================================
+
+  Dataset: Taiwan  (n=30000, default rate=0.221)
+    LAC  alpha=0.1: coverage 0.8976±0.0030 (nominal 0.90)  set_size 1.217  AUC 0.774  ECE 0.011   [PASS]
+    LAC  alpha=0.2: coverage 0.7972±0.0045 (nominal 0.80)  set_size 0.958  AUC 0.774  ECE 0.011   [PASS]
+    APS  alpha=0.1: coverage 0.8971±0.0056 (nominal 0.90)  set_size 1.310  AUC 0.774  ECE 0.011   [PASS]
+    APS  alpha=0.2: coverage 0.8020±0.0067 (nominal 0.80)  set_size 1.044  AUC 0.774  ECE 0.011   [PASS]
+
+  Dataset: German  (n=1000, default rate=0.300)
+    LAC  alpha=0.1: coverage 0.8975±0.0224 (nominal 0.90)  set_size 1.382  AUC 0.763  ECE 0.095   [PASS]
+    LAC  alpha=0.2: coverage 0.7900±0.0258 (nominal 0.80)  set_size 1.086  AUC 0.763  ECE 0.095   [PASS]
+    APS  alpha=0.1: coverage 0.8930±0.0174 (nominal 0.90)  set_size 1.442  AUC 0.763  ECE 0.095   [PASS]
+    APS  alpha=0.2: coverage 0.7800±0.0196 (nominal 0.80)  set_size 1.153  AUC 0.763  ECE 0.095   [PASS]
+
+  (A) exchangeable sanity: PASS (Taiwan coverage lands at nominal for both scores and both alphas)
+
+==============================================================================
+(B1) REGIME-SHIFT COVERAGE LOSS + REPAIR  — synthetic macro-shock panel
+==============================================================================
+  Config: source={R0,R1} (pre-crisis)  target={R2,R3} (post-crisis)
+          covariate shift_strength=0.35, macro concept bump=1.5
+          nominal coverage = 0.90; scores=LAC; 8 seeds
+
+  CONTROL  split-CP within source era (exchangeable): coverage 0.9021±0.0082  -> holds nominal, so the machinery itself is sound
+
+  split-CP  (baseline)   coverage 0.8113±0.0073   set_size 1.249   <- LOSES coverage across the boundary
+      per-regime:  R2_stress 0.8165±0.0092   R3_crisis 0.8061±0.0079
+  weighted-CP (covar.)   coverage 0.8324±0.0083   set_size 1.303   <- PARTIAL repair (covariate part only)
+  ACI       (online)     coverage 0.8999±0.0001   set_size 1.529   <- FULL repair, at a set-size cost
+
+  CHECK split-CP loses coverage (<= 0.87):           0.811  [PASS]
+  CHECK ACI restores toward nominal (>= 0.87 & +>=.03): 0.900  [PASS]
+  NOTE  weighted-CP partial improvement over split:            +0.021  [helps]
+
+  (B1) regime-shift loss + repair: PASS
+
+==============================================================================
+(B2) WEIGHTED-CP IN ITS IDEAL SETTING — pure covariate shift, feature hidden
+==============================================================================
+  Pure covariate shift (no macro bump). The shifting predictive feature
+  feat_1 is WITHHELD from the PD model, so the shift genuinely degrades it;
+  the domain classifier still sees the full covariates and can reweight.
+
+  split-CP    coverage 0.8857±0.0036  set_size 1.416  <- under-covers
+  weighted-CP coverage 0.8965±0.0068  set_size 1.452  <- restored to nominal
+  weighted-CP moves coverage 0.886 -> 0.896 (nominal 0.90)  [validates weighting]
+
+==============================================================================
+(C) MONDRIAN EQUAL-RELIABILITY — heteroscedastic borrower groups (RQ3)
+==============================================================================
+  Two borrower groups differ in Bayes noise & base rate; group is HIDDEN
+  from the model. Pooled split-CP -> unequal per-group coverage; Mondrian
+  (per-group quantile) -> equalised coverage.
+
+  pooled split-CP  group0 0.9373±0.0091  group1 0.8591±0.0148  |gap| 0.078
+  Mondrian         group0 0.8983±0.0102  group1 0.9028±0.0116  |gap| 0.009
+  Mondrian shrinks the per-group coverage gap 0.078 -> 0.009  [equal-reliability restored]
+
+  figure saved: validation_figure.png
+
+==============================================================================
+SUMMARY
+==============================================================================
+  (A)  exchangeable sanity (Taiwan/German)          : PASS
+  (B1) regime-shift loss + ACI repair (mandated)    : PASS
+  (B2) weighted-CP restores under pure covar. shift : PASS
+  (C)  Mondrian equal-reliability across groups     : PASS
+
+  MANDATED CHECKS (A)+(B1): PASS

@@ -1,0 +1,22 @@
+# Shared credit-data infrastructure for the methods trio (UK-M1/M2/M3).
+# Licence discipline: GSE loan-level data may NEVER be redistributed.
+
+# Python virtualenv (~574 MB, machine-specific) — never commit
+.venv/
+**/__pycache__/
+*.pyc
+
+# Bulk raw datasets — regenerate via code/01_download.py; data/raw/MANIFEST.md
+# carries the sha256 provenance. UCI sets are CC BY 4.0 but kept out of git.
+data/raw/*.xls
+data/raw/*.zip
+data/raw/*.data
+data/raw/*.data-numeric
+data/raw/*.doc
+!data/raw/MANIFEST.md
+
+# Licensed GSE downloads (Freddie SFLLD / Fannie Data Dynamics): LICENCE-PROHIBITED
+# from redistribution — NEVER commit any rows, nor any reconstructable split of them.
+data/raw/gse-freddie/
+data/raw/gse-fannie/
+data/processed/gse*/

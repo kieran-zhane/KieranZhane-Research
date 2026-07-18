@@ -1,0 +1,563 @@
+{
+  "dataset": "UCI Taiwan (Default of Credit Card Clients), 30k, single Apr-Sep 2005 cross-section \u2014 MACHINERY DEMO, not the Q1 empirical headline (temporal arm GSE-gated).",
+  "n_train": 21000,
+  "n_test": 9000,
+  "features_used": [
+    "LIMIT_BAL",
+    "EDUCATION",
+    "PAY_1",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "protected_excluded": [
+    "SEX",
+    "MARRIAGE",
+    "AGE"
+  ],
+  "topk": 3,
+  "models": {
+    "scorecard": {
+      "test_auc": 0.7304830585875958,
+      "decision_threshold": 0.2474752953024424,
+      "T1_disagreement_k3": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 3,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.9433333333333334,
+            "sign_agree": 1.0,
+            "kendall_tau": 0.9122105263157895
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.74,
+            "sign_agree": 0.935626102292769,
+            "kendall_tau": 0.6753081748117004
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.7455555555555556,
+            "sign_agree": 0.9574844995571302,
+            "kendall_tau": 0.6666778785547769
+          }
+        },
+        "mean_overlap@k": 0.8096296296296296,
+        "mean_sign_agree": 0.9643702006166331,
+        "mean_kendall_tau": 0.7513988598940889
+      },
+      "T1_disagreement_k5": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 5,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.9053333333333334,
+            "sign_agree": 0.9981729598051157,
+            "kendall_tau": 0.9122105263157895
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.7893333333333332,
+            "sign_agree": 0.9096916299559471,
+            "kendall_tau": 0.6753081748117004
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.7846666666666666,
+            "sign_agree": 0.9325287986834887,
+            "kendall_tau": 0.6666778785547769
+          }
+        },
+        "mean_overlap@k": 0.8264444444444443,
+        "mean_sign_agree": 0.9467977961481838,
+        "mean_kendall_tau": 0.7513988598940889
+      },
+      "T2_stability": {
+        "method": "shap",
+        "k": 3,
+        "B": 10,
+        "n_instances": 150,
+        "rank_stability@k": 0.7835555555555556,
+        "rank_stability@k_std": 0.05831544699326838,
+        "kendall_stability": 0.6857333333333333,
+        "global_rank_stability": 0.596842105263158
+      },
+      "T3_monotonicity": {
+        "method": "shap",
+        "n_instances": 2000,
+        "priored_features": [
+          "LIMIT_BAL",
+          "PAY_1",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "attribution_monotone_consistency": 0.9230769230769231,
+        "attr_mean_aligned_corr": 0.8461538461538461,
+        "attr_value_corr_by_feature": {
+          "LIMIT_BAL": -1.0,
+          "PAY_1": 1.0,
+          "PAY_2": 0.9999999999999998,
+          "PAY_3": 1.0,
+          "PAY_4": 1.0,
+          "PAY_5": 0.9999999999999998,
+          "PAY_6": -1.0,
+          "PAY_AMT1": -0.9999999999999998,
+          "PAY_AMT2": -0.9999999999999998,
+          "PAY_AMT3": -1.0,
+          "PAY_AMT4": -1.0,
+          "PAY_AMT5": -1.0,
+          "PAY_AMT6": -1.0
+        },
+        "model_response_monotonicity": 0.9230769230769231,
+        "response_by_feature": {
+          "LIMIT_BAL": 1.0,
+          "PAY_1": 1.0,
+          "PAY_2": 1.0,
+          "PAY_3": 1.0,
+          "PAY_4": 1.0,
+          "PAY_5": 1.0,
+          "PAY_6": 0.0,
+          "PAY_AMT1": 1.0,
+          "PAY_AMT2": 1.0,
+          "PAY_AMT3": 1.0,
+          "PAY_AMT4": 1.0,
+          "PAY_AMT5": 1.0,
+          "PAY_AMT6": 1.0
+        }
+      },
+      "T4_recourse": {
+        "n_rejected": 400,
+        "recourse_validity": 1.0,
+        "mean_action_level": 1.0,
+        "recourse_robustness_retrain": 1.0,
+        "recourse_robustness_retrain_std": 0.0,
+        "recourse_robustness_shift_STUB": 1.0
+      }
+    },
+    "gbm": {
+      "test_auc": 0.7817646432521838,
+      "decision_threshold": 0.26955364644527435,
+      "T1_disagreement_k3": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 3,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.5144444444444444,
+            "sign_agree": 0.7464472700074795,
+            "kendall_tau": 0.32143676362370693
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.691111111111111,
+            "sign_agree": 0.9252971137521222,
+            "kendall_tau": 0.5706161243702357
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.5566666666666666,
+            "sign_agree": 0.7213240954580447,
+            "kendall_tau": 0.3213864039572413
+          }
+        },
+        "mean_overlap@k": 0.5874074074074073,
+        "mean_sign_agree": 0.7976894930725488,
+        "mean_kendall_tau": 0.4044797639837279
+      },
+      "T1_disagreement_k5": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 5,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.5886666666666667,
+            "sign_agree": 0.6764289088332546,
+            "kendall_tau": 0.32143676362370693
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.7113333333333333,
+            "sign_agree": 0.875840662183135,
+            "kendall_tau": 0.5706161243702357
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.5833333333333334,
+            "sign_agree": 0.6428235294117647,
+            "kendall_tau": 0.3213864039572413
+          }
+        },
+        "mean_overlap@k": 0.6277777777777778,
+        "mean_sign_agree": 0.7316977001427181,
+        "mean_kendall_tau": 0.4044797639837279
+      },
+      "T2_stability": {
+        "method": "shap",
+        "k": 3,
+        "B": 10,
+        "n_instances": 150,
+        "rank_stability@k": 0.6835555555555556,
+        "rank_stability@k_std": 0.030747076544760856,
+        "kendall_stability": 0.6688701754385965,
+        "global_rank_stability": 0.708421052631579
+      },
+      "T3_monotonicity": {
+        "method": "shap",
+        "n_instances": 2000,
+        "priored_features": [
+          "LIMIT_BAL",
+          "PAY_1",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "attribution_monotone_consistency": 0.9230769230769231,
+        "attr_mean_aligned_corr": 0.6094177970336513,
+        "attr_value_corr_by_feature": {
+          "LIMIT_BAL": -0.91169250169983,
+          "PAY_1": 0.3446073699037809,
+          "PAY_2": 0.8907899369422576,
+          "PAY_3": 0.8326311261917492,
+          "PAY_4": -0.1555146056504392,
+          "PAY_5": 0.40197286769514434,
+          "PAY_6": 0.4020092429930753,
+          "PAY_AMT1": -0.863095791506227,
+          "PAY_AMT2": -0.8384453187933171,
+          "PAY_AMT3": -0.699298374133744,
+          "PAY_AMT4": -0.6391399502266423,
+          "PAY_AMT5": -0.5878908540485123,
+          "PAY_AMT6": -0.6663726329536247
+        },
+        "model_response_monotonicity": 0.8397692307692308,
+        "response_by_feature": {
+          "LIMIT_BAL": 0.76,
+          "PAY_1": 0.7475,
+          "PAY_2": 0.714,
+          "PAY_3": 0.7755,
+          "PAY_4": 0.887,
+          "PAY_5": 0.8885,
+          "PAY_6": 0.8055,
+          "PAY_AMT1": 0.9415,
+          "PAY_AMT2": 0.793,
+          "PAY_AMT3": 0.9745,
+          "PAY_AMT4": 0.9065,
+          "PAY_AMT5": 0.897,
+          "PAY_AMT6": 0.8265
+        }
+      },
+      "T4_recourse": {
+        "n_rejected": 400,
+        "recourse_validity": 0.99,
+        "mean_action_level": 1.292929292929293,
+        "recourse_robustness_retrain": 0.9260101010101011,
+        "recourse_robustness_retrain_std": 0.020794653410141584,
+        "recourse_robustness_shift_STUB": 0.9267676767676768
+      }
+    },
+    "mlp": {
+      "test_auc": 0.7681578772556951,
+      "decision_threshold": 0.287675225869246,
+      "T1_disagreement_k3": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 3,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.4744444444444445,
+            "sign_agree": 0.7822286962855062,
+            "kendall_tau": 0.3677543859649123
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.5622222222222222,
+            "sign_agree": 0.8686244204018547,
+            "kendall_tau": 0.46869484080900786
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.508888888888889,
+            "sign_agree": 0.8636363636363636,
+            "kendall_tau": 0.48770822431800165
+          }
+        },
+        "mean_overlap@k": 0.5151851851851852,
+        "mean_sign_agree": 0.8381631601079081,
+        "mean_kendall_tau": 0.44138581703064056
+      },
+      "T1_disagreement_k5": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 5,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.5506666666666666,
+            "sign_agree": 0.7612695492180312,
+            "kendall_tau": 0.3677543859649123
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.6266666666666667,
+            "sign_agree": 0.8184466019417476,
+            "kendall_tau": 0.46869484080900786
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.6086666666666667,
+            "sign_agree": 0.8442740776233828,
+            "kendall_tau": 0.48770822431800165
+          }
+        },
+        "mean_overlap@k": 0.5953333333333334,
+        "mean_sign_agree": 0.8079967429277205,
+        "mean_kendall_tau": 0.44138581703064056
+      },
+      "T2_stability": {
+        "method": "shap",
+        "k": 3,
+        "B": 10,
+        "n_instances": 150,
+        "rank_stability@k": 0.5364444444444445,
+        "rank_stability@k_std": 0.029383794979672202,
+        "kendall_stability": 0.3766736842105263,
+        "global_rank_stability": 0.6273684210526316
+      },
+      "T3_monotonicity": {
+        "method": "shap",
+        "n_instances": 2000,
+        "priored_features": [
+          "LIMIT_BAL",
+          "PAY_1",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "attribution_monotone_consistency": 0.8461538461538461,
+        "attr_mean_aligned_corr": 0.5023590873881776,
+        "attr_value_corr_by_feature": {
+          "LIMIT_BAL": -0.8649458860363273,
+          "PAY_1": 0.3307273368088832,
+          "PAY_2": 0.4514054822840012,
+          "PAY_3": 0.4600298483597414,
+          "PAY_4": 0.6086009517533526,
+          "PAY_5": 0.004531193448532185,
+          "PAY_6": -0.15942667691301243,
+          "PAY_AMT1": -0.9105108401151266,
+          "PAY_AMT2": -0.9354048581101461,
+          "PAY_AMT3": -0.9094470603249935,
+          "PAY_AMT4": 0.03368737871552644,
+          "PAY_AMT5": -0.7361206123631152,
+          "PAY_AMT6": -0.5120581220706281
+        },
+        "model_response_monotonicity": 0.6994615384615385,
+        "response_by_feature": {
+          "LIMIT_BAL": 0.705,
+          "PAY_1": 0.7915,
+          "PAY_2": 0.494,
+          "PAY_3": 0.5635,
+          "PAY_4": 0.6935,
+          "PAY_5": 0.5515,
+          "PAY_6": 0.6165,
+          "PAY_AMT1": 0.812,
+          "PAY_AMT2": 0.8785,
+          "PAY_AMT3": 0.9675,
+          "PAY_AMT4": 0.493,
+          "PAY_AMT5": 0.8265,
+          "PAY_AMT6": 0.7
+        }
+      },
+      "T4_recourse": {
+        "n_rejected": 400,
+        "recourse_validity": 0.9425,
+        "mean_action_level": 1.1220159151193634,
+        "recourse_robustness_retrain": 0.7315649867374006,
+        "recourse_robustness_retrain_std": 0.14654206192568314,
+        "recourse_robustness_shift_STUB": 0.8859416445623343
+      }
+    },
+    "gbm_monotone": {
+      "test_auc": 0.7796525217642257,
+      "decision_threshold": 0.2718362957239151,
+      "T1_disagreement_k3": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 3,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.46,
+            "sign_agree": 0.6608946608946609,
+            "kendall_tau": 0.327943700578881
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.61,
+            "sign_agree": 0.8800959232613909,
+            "kendall_tau": 0.6369892500463876
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.52,
+            "sign_agree": 0.7327327327327328,
+            "kendall_tau": 0.3913976730524769
+          }
+        },
+        "mean_overlap@k": 0.53,
+        "mean_sign_agree": 0.7579077722962615,
+        "mean_kendall_tau": 0.45211020789258183
+      },
+      "T1_disagreement_k5": {
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "k": 5,
+        "n_instances": 300,
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.5466666666666666,
+            "sign_agree": 0.6229357798165137,
+            "kendall_tau": 0.327943700578881
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.7046666666666666,
+            "sign_agree": 0.889861039629439,
+            "kendall_tau": 0.6369892500463876
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.5826666666666667,
+            "sign_agree": 0.6674506114769521,
+            "kendall_tau": 0.3913976730524769
+          }
+        },
+        "mean_overlap@k": 0.6113333333333333,
+        "mean_sign_agree": 0.7267491436409683,
+        "mean_kendall_tau": 0.45211020789258183
+      },
+      "T2_stability": {
+        "method": "shap",
+        "k": 3,
+        "B": 10,
+        "n_instances": 150,
+        "rank_stability@k": 0.6993333333333333,
+        "rank_stability@k_std": 0.026500407637209514,
+        "kendall_stability": 0.7167438596491229,
+        "global_rank_stability": 0.7568421052631579
+      },
+      "T3_monotonicity": {
+        "method": "shap",
+        "n_instances": 2000,
+        "priored_features": [
+          "LIMIT_BAL",
+          "PAY_1",
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "PAY_6",
+          "PAY_AMT1",
+          "PAY_AMT2",
+          "PAY_AMT3",
+          "PAY_AMT4",
+          "PAY_AMT5",
+          "PAY_AMT6"
+        ],
+        "attribution_monotone_consistency": 1.0,
+        "attr_mean_aligned_corr": 0.824172416803649,
+        "attr_value_corr_by_feature": {
+          "LIMIT_BAL": -0.967037867845563,
+          "PAY_1": 0.5159200144447008,
+          "PAY_2": 0.8994315779207122,
+          "PAY_3": 0.9177583871270413,
+          "PAY_4": 0.7881223962892339,
+          "PAY_5": 0.5424006642276689,
+          "PAY_6": 0.5167008313386618,
+          "PAY_AMT1": -0.9714411386563185,
+          "PAY_AMT2": -0.9096463430746187,
+          "PAY_AMT3": -0.907965464418738,
+          "PAY_AMT4": -0.9380088608123996,
+          "PAY_AMT5": -0.8924029384857799,
+          "PAY_AMT6": -0.947404933806
+        },
+        "model_response_monotonicity": 1.0,
+        "response_by_feature": {
+          "LIMIT_BAL": 1.0,
+          "PAY_1": 1.0,
+          "PAY_2": 1.0,
+          "PAY_3": 1.0,
+          "PAY_4": 1.0,
+          "PAY_5": 1.0,
+          "PAY_6": 1.0,
+          "PAY_AMT1": 1.0,
+          "PAY_AMT2": 1.0,
+          "PAY_AMT3": 1.0,
+          "PAY_AMT4": 1.0,
+          "PAY_AMT5": 1.0,
+          "PAY_AMT6": 1.0
+        }
+      },
+      "T4_recourse": {
+        "n_rejected": 400,
+        "recourse_validity": 0.99,
+        "mean_action_level": 1.2626262626262625,
+        "recourse_robustness_retrain": 0.9535353535353537,
+        "recourse_robustness_retrain_std": 0.013886593015017696,
+        "recourse_robustness_shift_STUB": 0.9621212121212122
+      }
+    }
+  }
+}

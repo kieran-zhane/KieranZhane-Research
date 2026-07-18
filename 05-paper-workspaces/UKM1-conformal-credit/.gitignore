@@ -1,0 +1,8 @@
+# UK-M1 conformal
+.venv/
+**/__pycache__/
+*.pyc
+
+# Licensed GSE downloads: NEVER commit.
+data/raw/*
+!data/raw/MANIFEST.md
