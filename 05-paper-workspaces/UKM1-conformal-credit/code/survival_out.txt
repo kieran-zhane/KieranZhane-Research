@@ -1,0 +1,70 @@
+Conformalised discrete-time survival (lifetime-PD) — validation report
+SYNTHETIC ground-truth validation only; empirical headline is GSE-gated.
+
+==============================================================================
+(0) REFERENCE (shared cross-sectional panel) + longitudinal cross-check
+==============================================================================
+  Shared data.generate_regime_panel per-regime realised default rate
+  (the macro-shock reference the survival panel mirrors):
+      R0_calm       0.213
+      R1_calm       0.347
+      R2_stress     0.646
+      R3_crisis     0.872
+
+  Longitudinal survival panel: horizon H=6, 8000 source + 8000 target loans, 77127 person-period rows.
+  Empirical per-period hazard  h_t = mean(event | at risk in period t):
+      period   source(calm)   target(crisis-crossing)
+        0       0.073          0.137
+        1       0.056          0.096
+        2       0.044          0.075
+        3       0.040          0.206  <- crisis periods
+        4       0.032          0.155  <- crisis periods
+        5       0.033          0.130  <- crisis periods
+
+  Realised LIFETIME default rate:  source 0.248   target 0.579   (macro shock raises lifetime default, matching the reference).
+  NOTE: the survival arm is validated on SYNTHETIC data only — a realised
+        multi-period default indicator needs a loan tracked over periods,
+        which the cross-sectional shared panel (and UCI, no time axis) lack.
+
+==============================================================================
+(A) WITHIN-REGIME lifetime-PD band coverage — must land at ~ (1 - alpha)
+==============================================================================
+  Calibrate on pre-crisis loans, test on HELD-OUT pre-crisis loans
+  (exchangeable): the conformal lifetime band should hold nominal.
+
+  alpha=0.1 (nominal 0.90):  coverage 0.9017±0.0086   mean band width 0.743   [PASS]
+  alpha=0.2 (nominal 0.80):  coverage 0.8036±0.0105   mean band width 0.502   [PASS]
+
+  (A) within-regime coverage at nominal: PASS
+
+==============================================================================
+(B) ACROSS-BOUNDARY coverage loss + repair — crisis-crossing vintage
+==============================================================================
+  Deployed model + band calibrated on the pre-crisis book; evaluated on
+  the crisis-crossing vintage. nominal = 0.90; 8 seeds.
+
+  CONTROL  band within source era (exchangeable): coverage 0.9017±0.0086  -> holds nominal, machinery sound
+  model under-prediction on crisis vintage (realised D - LPD): +0.198
+
+  split band   (baseline)     coverage 0.7967±0.0109   width 0.772   <- LOSES coverage across the boundary
+  weighted band (covariate)   coverage 0.8148±0.0087   width 0.800   <- PARTIAL repair (covariate part only)
+  ACI band     (online)       coverage 0.8998±0.0001   width 0.903   <- FULL repair (alpha_t 0.10->0.033), width cost
+  regime-cond. (Mondrian)     coverage 0.9019±0.0026   width 0.915   <- restored given in-crisis calibration
+
+  CHECK split band loses coverage (<= 0.85):            0.797  [PASS]
+  CHECK ACI restores toward nominal (>= 0.87 & +>=.05):  0.900  [PASS]
+  NOTE  weighted-CP partial improvement over split:             +0.018  [helps]
+  NOTE  regime-conditional recalibration restores:              0.902  [restored]
+
+  (B) across-boundary loss + repair: PASS
+
+==============================================================================
+SUMMARY
+==============================================================================
+  (A) within-regime lifetime-PD band at nominal          : PASS
+  (B) across-boundary loss + ACI repair (mandated)       : PASS
+      split 0.797 -> ACI 0.900 (weighted 0.815, regime-cond 0.902); nominal 0.90
+
+  MANDATED CHECKS (A)+(B): PASS
+  Reminder: synthetic machinery validation with known ground truth — NOT
+  the paper's empirical result (Freddie/Fannie GSE-gated).

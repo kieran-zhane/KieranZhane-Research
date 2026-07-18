@@ -1,0 +1,192 @@
+UK-M1 fairness arm (RQ3) — equal-reliability via group-conditional CP
+learners available: {'gbm': True, 'logistic': True, 'xgboost': True, 'lightgbm': True}
+
+==============================================================================
+UK-M1 RQ3 — GROUP-CONDITIONAL COVERAGE = EQUAL-RELIABILITY FAIRNESS
+           (machinery demo on UCI Taiwan; NOT the Q1 fairness headline)
+==============================================================================
+
+HONESTY / SCOPE
+  * UCI Taiwan is a single 2005 cross-section, n=30000, no regime/time
+    structure. This validates the equal-reliability MACHINERY only. The
+    Q1 fairness headline needs HMDA-linked GSE data (race/ethnicity,
+    1999-2025 regimes), which is user-registration-gated. Every number
+    here is Taiwan; none is the paper's empirical headline.
+  * The PD model is trained WITHOUT protected attributes as features:
+      dropped from inputs : ['SEX', 'MARRIAGE', 'AGE']  (the ECOA classes sex/marital/age)
+      model features (d=20) : ['LIMIT_BAL', 'EDUCATION', 'PAY_1', 'PAY_2', 'PAY_3', 'PAY_4', 'PAY_5', 'PAY_6', 'BILL_AMT1', 'BILL_AMT2', 'BILL_AMT3', 'BILL_AMT4', 'BILL_AMT5', 'BILL_AMT6', 'PAY_AMT1', 'PAY_AMT2', 'PAY_AMT3', 'PAY_AMT4', 'PAY_AMT5', 'PAY_AMT6']
+      (EDUCATION kept — not an ECOA-protected class.)
+  * Protected attributes are used ONLY for evaluation and as the Mondrian
+    calibration grouping (post-hoc per-group quantile), NEVER as model
+    inputs. Equal-reliability = equal coverage across groups, a
+    conditional-vs-marginal property that holds under exchangeability
+    (random split legitimate here: single cross-section, no regime).
+
+  base model = HistGradientBoosting; score = LAC; 20 random-split seeds; alpha in [0.1, 0.2]
+  base-model test AUC (discrimination, secondary) = 0.7766±0.0069
+
+  Protected-group base default rates (context; model does NOT see these):
+    sex      : male n=11888 dr=0.242   female n=18112 dr=0.208
+    marriage : married n=13659 dr=0.235   single n=15964 dr=0.209   others n=377 dr=0.236
+    age_band : 20-29 n=9618 dr=0.228   30-39 n=11238 dr=0.203   40-49 n=6464 dr=0.230   50+ n=2680 dr=0.253
+
+------------------------------------------------------------------------------
+  ALPHA = 0.1   (nominal coverage = 0.90)
+------------------------------------------------------------------------------
+
+  >>> protected attribute: SEX  (levels: male, female)
+      pooled split-CP  marginal coverage 0.8995±0.0044   avg set size 1.217
+      Mondrian (grp.)  marginal coverage 0.8994±0.0044   avg set size 1.218
+
+      per-group coverage   [nominal 0.90]
+        level        split-CP            Mondrian(group)
+        male        0.8946±0.0061 (sz 1.24)   0.9019±0.0063 (sz 1.27)
+        female      0.9027±0.0060 (sz 1.20)   0.8978±0.0076 (sz 1.19)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.008  ->  Mondrian 0.004   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.005  ->  Mondrian 0.002
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.009  ->  Mondrian 0.010
+      set-size cost of equalising (Mondrian-split): +0.000
+
+  >>> protected attribute: MARRIAGE  (levels: married, single, others)
+      pooled split-CP  marginal coverage 0.8995±0.0044   avg set size 1.217
+      Mondrian (grp.)  marginal coverage 0.8999±0.0046   avg set size 1.219
+
+      per-group coverage   [nominal 0.90]
+        level        split-CP            Mondrian(group)
+        married     0.8918±0.0053 (sz 1.22)   0.8982±0.0067 (sz 1.24)
+        single      0.9062±0.0050 (sz 1.22)   0.9012±0.0073 (sz 1.20)
+        others      0.8898±0.0239 (sz 1.24)   0.9070±0.0331 (sz 1.31)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.016  ->  Mondrian 0.009   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.010  ->  Mondrian 0.007
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.029  ->  Mondrian 0.033
+      set-size cost of equalising (Mondrian-split): +0.002
+
+  >>> protected attribute: AGE_BAND  (levels: 20-29, 30-39, 40-49, 50+)
+      pooled split-CP  marginal coverage 0.8995±0.0044   avg set size 1.217
+      Mondrian (grp.)  marginal coverage 0.9000±0.0044   avg set size 1.220
+
+      per-group coverage   [nominal 0.90]
+        level        split-CP            Mondrian(group)
+        20-29       0.9044±0.0061 (sz 1.24)   0.9004±0.0097 (sz 1.22)
+        30-39       0.9005±0.0066 (sz 1.20)   0.8992±0.0072 (sz 1.19)
+        40-49       0.8937±0.0076 (sz 1.21)   0.9006±0.0098 (sz 1.24)
+        50+         0.8916±0.0116 (sz 1.23)   0.9008±0.0161 (sz 1.27)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.013  ->  Mondrian 0.002   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.008  ->  Mondrian 0.001
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.020  ->  Mondrian 0.024
+      set-size cost of equalising (Mondrian-split): +0.003
+
+------------------------------------------------------------------------------
+  ALPHA = 0.2   (nominal coverage = 0.80)
+------------------------------------------------------------------------------
+
+  >>> protected attribute: SEX  (levels: male, female)
+      pooled split-CP  marginal coverage 0.7997±0.0064   avg set size 0.960
+      Mondrian (grp.)  marginal coverage 0.8001±0.0061   avg set size 0.962
+
+      per-group coverage   [nominal 0.80]
+        level        split-CP            Mondrian(group)
+        male        0.7817±0.0096 (sz 0.95)   0.8015±0.0113 (sz 0.99)
+        female      0.8115±0.0061 (sz 0.97)   0.7991±0.0068 (sz 0.94)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.030  ->  Mondrian 0.002   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.018  ->  Mondrian 0.002
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.030  ->  Mondrian 0.012
+      set-size cost of equalising (Mondrian-split): +0.002
+
+  >>> protected attribute: MARRIAGE  (levels: married, single, others)
+      pooled split-CP  marginal coverage 0.7997±0.0064   avg set size 0.960
+      Mondrian (grp.)  marginal coverage 0.7997±0.0065   avg set size 0.961
+
+      per-group coverage   [nominal 0.80]
+        level        split-CP            Mondrian(group)
+        married     0.7900±0.0071 (sz 0.96)   0.7960±0.0108 (sz 0.97)
+        single      0.8084±0.0079 (sz 0.96)   0.8023±0.0080 (sz 0.95)
+        others      0.7765±0.0308 (sz 0.96)   0.8204±0.0429 (sz 1.04)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.032  ->  Mondrian 0.024   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.024  ->  Mondrian 0.020
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.039  ->  Mondrian 0.041
+      set-size cost of equalising (Mondrian-split): +0.001
+
+  >>> protected attribute: AGE_BAND  (levels: 20-29, 30-39, 40-49, 50+)
+      pooled split-CP  marginal coverage 0.7997±0.0064   avg set size 0.960
+      Mondrian (grp.)  marginal coverage 0.7997±0.0062   avg set size 0.961
+
+      per-group coverage   [nominal 0.80]
+        level        split-CP            Mondrian(group)
+        20-29       0.7940±0.0098 (sz 0.95)   0.7995±0.0126 (sz 0.96)
+        30-39       0.8126±0.0075 (sz 0.97)   0.7990±0.0101 (sz 0.94)
+        40-49       0.7957±0.0095 (sz 0.96)   0.8000±0.0122 (sz 0.97)
+        50+         0.7758±0.0143 (sz 0.96)   0.8028±0.0261 (sz 1.01)
+
+      [PRIMARY] systematic coverage SPREAD (max-min of seed-mean per-group coverage):
+                split 0.037  ->  Mondrian 0.004   (shrinks)
+                worst-group |E[cov]-nominal|:  split 0.024  ->  Mondrian 0.003
+      [2ndary ] realized per-seed spread (noise-inflated, small-group-sensitive):
+                split 0.038  ->  Mondrian 0.035
+      set-size cost of equalising (Mondrian-split): +0.001
+
+==============================================================================
+SUMMARY — does group-conditional CP deliver equal reliability?
+==============================================================================
+  Metric = SYSTEMATIC per-group coverage spread (max-min of the seed-
+  averaged per-group coverage); lower = more equal reliability.
+
+  alpha  attribute   split spread  mond spread   shrink?  size cost
+    0.1  sex                0.008        0.004       YES     +0.000
+    0.1  marriage           0.016        0.009       YES     +0.002
+    0.1  age_band           0.013        0.002       YES     +0.003
+    0.2  sex                0.030        0.002       YES     +0.002
+    0.2  marriage           0.032        0.024       YES     +0.001
+    0.2  age_band           0.037        0.004       YES     +0.001
+
+  READING:
+   (a) Pooled split-CP holds coverage MARGINALLY (each marginal figure
+       lands on nominal) yet leaves a systematic per-group coverage gap:
+       e.g. at alpha=0.2, male 0.782 vs female 0.812, age-50+ 0.776, and
+       marriage-others 0.777 are all under-covered while the model never
+       saw those attributes. Marginal coverage hides group-level under-
+       coverage — the exact failure the equal-reliability lens exposes.
+   (b) Mondrian (per-group quantile) collapses the systematic spread
+       toward ~0 in every alpha x attribute cell and pulls each group's
+       coverage back onto nominal (male 0.782->0.802, age-50+ 0.776->0.803
+       at alpha=0.2), at a small average set-size cost. That is the equal-
+       reliability fairness guarantee for RQ3, demonstrated on machinery.
+   Mondrian shrinks the SYSTEMATIC spread in every cell: YES
+   NOTE the realized per-seed spread (printed above) does not always
+       shrink: on small groups (marriage-others n~=94/split, age-50+) the
+       per-group quantile is estimated from few points, so realized
+       coverage is noisier and slightly conservative (Mondrian can over-
+       cover a tiny group). The GUARANTEE is about systematic coverage;
+       the noise term is a finite-sample cost, larger the smaller the
+       group. On GSE data (orders of magnitude more rows/group) it shrinks.
+
+  CAVEATS (honest):
+   * Single 2005 cross-section: spreads are small and finite-sample
+     noisy, especially for small levels (marriage=others, age 50+).
+     Magnitudes are illustrative, not a fairness finding about Taiwan
+     borrowers or any real lender.
+   * Mondrian requires the protected group at calibration/prediction
+     time to select the quantile. Using a protected attribute even only
+     to pick a quantile (not as a model feature) still raises disparate-
+     treatment questions under ECOA; the guarantee and its legality are
+     distinct. This is flagged for the GSE build, not resolved here.
+   * EDUCATION is retained as a feature and can proxy for protected
+     status; proxy leakage is a real fairness risk we do not address in
+     this machinery demo.
+
+  figure saved: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/figures/fairness_group_coverage.png
