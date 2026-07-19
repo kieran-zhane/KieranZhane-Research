@@ -72,10 +72,32 @@ confounds the label — see FOUNDATION-RESULTS.md). The 60-month horizon reprodu
 ordering (GFC 0.778, post-GFC 0.647, COVID 0.571). Marginal conformal coverage is not just
 insufficient under regime shift on imbalanced credit data — it is actively misleading.
 
+## Finding 5 (RQ2) — the repair: a little in-regime data restores default coverage
+The collapsed GFC default-class coverage is restored to nominal by re-estimating the
+per-class threshold on a SLICE of GFC-era labels (`code/run_m1_repair_fairness.py`,
+`results/repair_fairness.json`):
+
+| GFC calibration labels used | default-cov @alpha=0.1 | @alpha=0.2 |
+|---|---:|---:|
+| none (calm calibration only) | 0.786 | 0.581 |
+| 2,000 | 0.901 | 0.821 |
+| 10,000 | 0.904 | 0.806 |
+| 40,000 | 0.913 | 0.815 |
+
+Just ~2,000 crisis-era labels suffice (realistic: banks get outcomes with a lag). Blending
+calm + 10k GFC only partially repairs (0.863 / 0.724) — the calm calibration dominates.
+Answers RQ2: adaptive / in-regime recalibration restores coverage; a global covariate-shift
+reweight (weighted-CP, Finding 3) does not, because the shift is in P(y|x).
+
+## Finding 6 (RQ3) — equal reliability across borrower groups
+Default-class coverage should not depend on the borrower group. A pooled per-class
+threshold lets it drift wildly across credit-score bands (spread 0.617 / 0.777 at alpha
+0.1 / 0.2); group-conditional (Mondrian) calibration equalises it (spread 0.064 / 0.095, a
+~10x reduction), each band landing near nominal. Same machinery as the regime repair.
+Groups are OBSERVABLE SFLLD fields (credit-score bands); protected attributes are absent
+here (HMDA linkage is the future extension).
+
 ## Status / next
-Verified core + multi-crisis coverage result (GFC, post-GFC, COVID, rate-shock boundaries).
-Still to run: a class-conditional REPAIR (per-class ACI / in-regime recalibration of the
-default threshold); the equal-reliability fairness arm on observable groups (credit-score /
-LTV bands, first-time-homebuyer, region); the conformalised lifetime-PD (survival) arm on
-real data. Then integrate into the manuscript (Section 5 plan -> Section 6 results),
-figures, .docx.
+RQ1 (break, multi-crisis), RQ2 (repair), RQ3 (equal reliability) all answered on real
+data. Remaining for M1: the conformalised lifetime-PD (survival) arm on real GSE data.
+Then integrate into the manuscript (Section 5 plan -> Section 6 results), figures, .docx.
