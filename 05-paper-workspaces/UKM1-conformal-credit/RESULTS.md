@@ -110,9 +110,39 @@ distribution-free lifetime-PD interval for the rare default event itself is left
 same lesson as the cross-sectional core, not a separate contribution. Reported as a
 limitation, not overclaimed.
 
+## Finding 8 (referee response) — the mechanism, corrected: it is a P(x|Y=1) covariate shift
+`code/run_referee_response.py`, `results/referee_response.json`. Three computations the
+red-team referees demanded (R1-major-2/3/5), which the earlier draft could not run:
+
+1. MECHANISM (this OVERTURNS the draft's "concept shift" claim). The earlier draft argued
+   the collapse was concept shift because weighted-CP did not repair MARGINAL coverage. But
+   marginal was barely broken; the real object is default-class coverage. Testing weighted
+   conformal ON THE DEFAULTER CLASS (likelihood-ratio weights from a pre-GFC-defaulter vs
+   GFC-defaulter domain classifier) RECOVERS default-class coverage at the GFC boundary:
+
+   | GFC default-class coverage | split (unweighted) | weighted-CP (defaulter class) | in-regime |
+   |---|---:|---:|---:|
+   | alpha=0.1 | 0.769 | 0.921 | 0.904 |
+   | alpha=0.2 | 0.514 | 0.828 | 0.802 |
+
+   So the collapse is a COVARIATE shift in the defaulter feature distribution P(x|Y=1) --
+   GFC defaulters are prime-looking loans whose feature profile differs from pre-crisis
+   defaulters -- and it is repairable by reweighting the defaulter calibration OR by
+   in-regime recalibration (Finding 5). This is a sharper, more useful mechanism than the
+   retracted "concept shift" framing, and it gives a second, label-free repair.
+
+2. MULTI-SEED CIs (8 seeds, default-class coverage, alpha=0.1): control 0.911 (SD 0.022),
+   GFC 0.745 (0.038), post-GFC 0.533 (0.065), COVID 0.440 (0.099), rate-shock 0.600 (0.060).
+   The headline collapse is robust (every crisis CI sits below control), but the FINE
+   orderings are NOT: post-GFC and COVID CIs overlap heavily, so claims like "post-GFC
+   worse than COVID" are dropped. Report the collapse, not the fine ranking.
+
+3. HORIZON-SPILL: at the 36-month horizon, 0.0% of pre-GFC-vintage defaults land in the GFC
+   calendar window (>=200712); a spill-free control (1999-2001 vintages, window closed by
+   2004) still holds 0.852. The 36m design largely removes the origination-cohort-vs-
+   calendar spill the referee flagged, so the "calibrate on calm" narrative is safe.
+
 ## Status / next
-RQ1 (break, multi-crisis), RQ2 (repair), RQ3 (equal reliability) answered on real data;
-survival arm run and honestly bounded. M1 analysis is COMPLETE. Next: integrate the real
-results into the manuscript (Section 5 pre-registered plan -> Section 6 results, reframed
-around class-conditional reliability), figures, .docx; then M2 (CreditShift) and M3
-(temporal XAI) on the same regime splits.
+RQ1-RQ3 answered; mechanism corrected (Finding 8); survival arm bounded. Manuscript
+mechanism sections (was "concept shift") must be rewritten to the corrected P(x|Y=1)
+covariate-shift-of-defaulters account with the reweighting repair.
