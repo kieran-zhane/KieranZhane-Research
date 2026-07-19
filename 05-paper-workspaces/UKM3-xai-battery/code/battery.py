@@ -505,7 +505,7 @@ def _make_figure(report: dict, path: Path):
                  "temporal arm GSE-gated)", fontsize=11)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=300)
     plt.close(fig)
 
 

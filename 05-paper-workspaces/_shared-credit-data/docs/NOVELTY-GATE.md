@@ -31,8 +31,8 @@ Nearest neighbours:
 - Tibshirani, Foygel Barber, Candès, Ramdas 2019 (NeurIPS) — weighted-CP under covariate
   shift. *Method, not application (far).*
 - Gibbs & Candès 2021 (NeurIPS) — Adaptive Conformal Inference. *Method M1 benchmarks (far).*
-- VaR conformal recalibration under regime shift, arXiv:2603.22569 (2026) — finance but
-  market/VaR losses, not credit PD. *Moderate-far.*
+- Schmitt 2026, arXiv:2602.03903 — "Taming tail risk: regime-weighted conformal calibration
+  for nonstationary value-at-risk"; finance but market/VaR losses, not credit PD. *Moderate-far.*
 - Cox-PH + conformal default-probability intervals (~2024-25, Brier 0.158) — closest
   credit-specific conformal work; survival-time UQ, not coverage across macro regimes.
   *Moderate — PIN THIS EXACT CITATION before drafting.*

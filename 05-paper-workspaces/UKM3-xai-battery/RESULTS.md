@@ -101,7 +101,7 @@ the same ordering holds (scorecard regime 0.80–0.86 vs bootstrap 0.89–0.94).
 
 **Honest nuance (as the brief demands):** for the **gbm** and **mlp** the *per-
 instance* top-3 reasons are already noisy under a mere bootstrap (overlap
-~0.60–0.68), so the *additional* regime drop is smaller (and, for mlp-gradient,
+~0.60–0.76), so the *additional* regime drop is smaller (and, for mlp-gradient,
 essentially zero: 0.602 vs 0.603). For these models the regime signal lives not in
 the jittery per-applicant top-3 but in the **global importance ranking** (Finding
 3) and in **recourse robustness** (Finding 1), both of which move decisively. So
