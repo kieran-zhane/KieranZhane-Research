@@ -25,8 +25,21 @@ fuel type or a lodgement year, and they are saturated by the very policy
 responses whose effects one wants to isolate. A programme that insists on public
 data alone is therefore forced to confront, rather than assume away, the gap
 between what a register says and what a researcher wants to know. The five
-surviving papers are the results that survived that confrontation. The papers
-that did not survive it, and the reasons they did not, are part of the argument.
+surviving UK papers are the results that survived that confrontation. Alongside
+them the programme carries a methods trio built on a second public source, the
+full Freddie Mac Single-Family Loan-Level Dataset, 48.6 million loans originated
+across 107 quarters from 1999 to 2025 and sorted into six vintage regimes whose
+full-population default rates move roughly fourfold across the macroeconomic
+cycle: 10.55 per cent in the global-financial-crisis vintages against about 2.6
+per cent in the calm eras, with the 0.98 per cent COVID reading a forbearance
+measurement confound rather than genuinely low risk. The trio extends the
+programme's question, how a macroeconomic regime reshapes credit risk and what
+data-science methods are needed to measure that reshaping honestly on public
+data, from the United Kingdom's administrative registers to the canonical public
+GSE mortgage panel across three real macro regimes, and it is the strongest-
+grounded work in the programme because it rests on twenty-five years of real
+administrative data at national scale. The papers that did not survive that
+confrontation, and the reasons they did not, are part of the argument.
 
 ## 2. Three pillars, one question
 
@@ -38,7 +51,9 @@ The five papers do not sit one to a pillar. They braid the three, because the
 honest version of each result turned out to be a measurement claim with a policy
 consequence, reached through a method that had to be hardened against a specific
 data pathology. The mapping below names each paper's primary pillar and its
-cross-pillar reach, and Sections 3 to 5 develop them.
+cross-pillar reach; Sections 3 to 5 develop the five UK survivors, and Section
+4.3 develops the methods trio that gives Pillar 2 an empirical spine on real
+large-scale GSE data.
 
 Two papers are primarily P1. "When the Wind Pays Back" (UK-7) measures how the
 transition reshapes the revenue, and therefore the project-finance credit
@@ -53,7 +68,11 @@ others rest: it is about what happens to an estimate when a firm register is
 joined to premises data through the address. One paper is primarily P3.
 "Retrofitting the Metric" (UK-11) measures whether England's principal retrofit
 subsidy moves the fuel-poverty indicator it is scored against, and whether that
-movement can be distinguished from the indicator's own construction.
+movement can be distinguished from the indicator's own construction. Pillar 2
+additionally carries a dedicated methods trio, three submission-ready papers on
+the Freddie Mac loan-level panel. Before the trio, the methodological pillar
+rested on UK-8 and UK-1a alone; the trio populates it with real large-scale
+evidence independent of the UK registers, and Section 4.3 develops it.
 
 ## 3. Pillar 1: the transition as a driver of credit risk
 
@@ -196,6 +215,103 @@ cannot be identified, and why, is part of the contribution, and it is the same
 structural humility that governs the sibling paper UK-1b, which was blocked by
 design for the same missing-dissolutions reason.
 
+### 4.3 The methods trio: reliability of default prediction under regime change
+
+The two papers above populate Pillar 2 from inside the UK register work; a trio
+of methods papers gives the pillar an independent empirical spine on the
+canonical public GSE panel. All three are built on the full Freddie Mac Single-
+Family Loan-Level Dataset, 48.6 million loans across 107 origination quarters
+from 1999 to 2025, partitioned into six vintage regimes (pre-GFC, GFC, post-GFC
+calm, COVID forbearance, rate-shock, and post-rate-shock). The regime signal is
+large and real: full-population default rates run at 10.55 per cent in the
+global-financial-crisis vintages against about 2.6 per cent in the calm eras, a
+roughly fourfold macro shift, while the 0.98 per cent COVID reading is a CARES-
+Act forbearance measurement confound rather than genuinely low risk. The trio is
+the strongest-grounded work in the programme because it rests on twenty-five
+years of real administrative data at national scale, and it carries the
+programme's discipline unchanged: each paper was reviewed by three referees and
+revised, and in one instance the paper's own central mechanism claim was
+overturned by a referee-demanded experiment.
+
+UK-M1 ("Marginal Coverage Is Not Reliability: Class-Conditional Conformal
+Default Prediction Across Macroeconomic Regimes", target EJOR) is the trio's
+sharpest measurement result and its clearest instance of the same evidence-
+overturns-the-ruling discipline the UK survivors show. Split-conformal
+probability-of-default sets calibrated on a calm pre-crisis era keep their
+marginal coverage, and even over-cover, across the 2008, post-crisis, COVID and
+2022 regimes, rising from 0.90 to as high as 0.99; but this is an artefact of a 1
+to 7 per cent base rate, because a set attains coverage by predicting non-default
+while its coverage of the default class, the decision-relevant object, is
+essentially zero. Under a per-class threshold, default-class coverage holds at
+nominal in the calibration era and collapses across every regime boundary in both
+macro directions, by 14 to 45 points (multi-seed default-class coverage at the
+0.90 target: pre-crisis 0.911, GFC 0.745, post-GFC 0.533, COVID 0.440, rate-shock
+0.600; the finer orderings between crises fall within overlapping confidence
+intervals and are not claimed). The paper's earlier draft attributed the collapse
+to concept shift, on the ground that weighted conformal did not repair marginal
+coverage; a red-team referee showed that this tested the wrong object, and the
+demanded experiment overturned the mechanism claim, running weighted conformal on
+the defaulter class recovers default-class coverage (GFC 0.769 to 0.921),
+matching in-regime recalibration (0.904), so the failure is a covariate shift in
+the defaulters' own feature distribution, crisis defaulters being prime-looking
+loans unlike their pre-crisis counterparts. The correction is on the record, and
+the paper is honest that this diagnostic fits its domain classifier on a crisis-
+era defaulter slice and so uses the same in-regime information as recalibration:
+it identifies the mechanism rather than supplying a label-free repair. The
+transferable methods finding, that on imbalanced credit data a marginal
+reliability metric is satisfied by the easy majority class and conceals near-
+total failure on the minority default class, so reliability must be measured
+class-conditionally, generalises well beyond this dataset; in-regime
+recalibration on about 2,000 loans (roughly 140 realised defaults) restores
+coverage, and group-conditional (Mondrian) calibration equalises default-class
+coverage across credit-score bands (spread 0.617 to 0.064). A conformalised
+lifetime-PD survival band inherits the same imbalance pathology and is reported as
+a limitation rather than a contribution.
+
+UK-M2 ("CreditShift: A Released Multi-Crisis Benchmark for Default-Prediction
+Robustness Under Regime Change", target International Journal of Forecasting)
+turns the UK-M1 finding into shared infrastructure. It is the first released,
+versioned, multi-crisis regime out-of-distribution benchmark for credit default,
+a gap the field has left open because credit has no WILDS or TableShift analogue
+and TableShift's single credit task is a non-temporal split. Because the SFLLD
+licence forbids redistributing rows, the benchmark ships as a licence-compliant
+build recipe, a deterministic split rule with a baseline zoo and a decay suite,
+that reproduces byte-identically from a licensed download. Across all five
+baselines (logistic regression, gradient boosting, MLP, XGBoost and LightGBM)
+class-conditional default-class coverage decays across every regime boundary
+while marginal coverage rises, often where AUC barely moves; and calibration
+decay and coverage decay are distinct failures needing distinct repairs, because
+recalibration fixes the expected calibration error but, under a stale conformal
+threshold, wrecks the prediction sets, a conformal re-fit fixes coverage but not
+calibration, and only doing both fixes both. A robustness-aware leaderboard
+places the three boosted trees in one cluster ahead of logistic regression and
+the MLP, though no model is robust in absolute terms. The paper is honest that
+its novelty is narrowing rather than wide, a 2026 temporal-evaluation framework
+and TableShift being near neighbours; the daylight it claims is the released
+multi-crisis artefact itself.
+
+UK-M3 ("Explanations a Supervisor Can Test: A Regulator-Aligned Evaluation
+Battery for ML Credit Models", target EJOR) carries the trio into the
+supervisory-explainability question. It specifies a pre-registered XAI evaluation
+battery, cross-method disagreement, stability, monotonicity, recourse validity
+and robustness, mapped to verbatim, page-anchored clauses of the EBA report
+EBA/REP/2023/28 and the ECB Guide to Internal Models of July 2025. The wedge is
+computed on a real pre-GFC to GFC regime retrain rather than a within-dataset
+stub: adverse-action recourse computed under the pre-GFC model survives a within-
+regime bootstrap retrain 83 to 94 per cent of the time but a real GFC regime
+retrain only 51 to 66 per cent (scorecard 0.943 to 0.514), the effect persists
+under a threshold-neutralised variant matched on reject rate, explanation
+stability drops, and the top adverse-action driver flips from credit score to
+interest rate. The paper is honest about where the signal is clean and where it
+is not: the per-instance recourse-invalidation signal sits about 18 sigma above
+the bootstrap baseline for the linear scorecard but is noise-dominated at roughly
+2 to 6 sigma for the gradient-boosting and MLP models, and it reports this rather
+than smoothing it; and because the SFLLD carries no protected attributes, its
+adverse-action reasons are observable features only. Positioning is again
+narrowing (Ye and Chen 2025, Shivogo John 2025); the contribution is the specific
+combination mapped to EU supervisory text, with recourse robustness under
+retraining as its least-covered axis.
+
 ## 5. Pillar 3: distribution, policy, and the reflexivity of indicators
 
 UK-11 carries the distributional pillar and is the programme's sharpest example
@@ -246,9 +362,9 @@ assembling.
 
 ## 6. The recurring methodological lesson: what public administrative data will bear
 
-Read across the five survivors and the withdrawals, one lesson recurs with enough
-regularity to count as a genuine finding rather than a series of local
-accidents. Public administrative data supports measurement results and honest
+Read across the five UK survivors, the methods trio, and the withdrawals, one
+lesson recurs with enough regularity to count as a genuine finding rather than a
+series of local accidents. Public administrative data supports measurement results and honest
 negatives far more defensibly than it supports causal claims, and a programme
 that respects the distinction ends up with fewer, stronger papers.
 
@@ -286,6 +402,18 @@ support, whereas a clean counterfactual for a national policy shock, at local-
 authority resolution, in the presence of a saturating fiscal response, is
 typically a statement it cannot.
 
+The methods trio confirms the same pattern from a second, larger, and better-
+behaved public source, and adds a corollary. On the Freddie Mac panel the real
+data did not merely constrain a claim; it reframed one for the better, exactly as
+it had for the UK survivors, when UK-M1 pivoted from its pre-registered marginal-
+coverage story to the sharper finding that marginal coverage conceals a class-
+conditional collapse. The trio's central transferable lesson is itself a
+measurement point of this kind: on imbalanced credit data a marginal reliability
+metric is met by the easy majority class and hides near-total failure on the
+minority default class, so reliability has to be measured class-conditionally to
+be believed. That is a statement the data can bear, and it is again a disciplined
+measurement finding rather than a causal effect.
+
 Two designs blocked rather than withdrawn reinforce the same conclusion from the
 other side. UK-5's Flood Re birthday discontinuity (A14) was stopped at a Stage 0
 identification check when the pipeline enumerated the full 23.6 million-certificate
@@ -319,7 +447,15 @@ inversion-robustness ratification reversed in A11 ("I am the source"); the cap-
 attribution ruling for UK-2 reversed by the momentum horse race in the A10
 correction; the tenure hypothesis for UK-11 refuted by direct test in the A6
 correction; and an earlier UK-8 figure the supervisor relayed and the pipeline
-refused. The protocol treats an adjudication as a hypothesis until the data
+refused. The methods trio extends the same record onto the GSE data: a red-team
+referee's demanded experiment overturned UK-M1's own mechanism claim, moving it
+from concept shift to a covariate shift in the defaulters' feature distribution,
+and the reversal is documented rather than quietly absorbed. That correction is a
+by-product of the trio's revision discipline more broadly, in which the revising
+agents declined, with documentation rather than fabrication, every referee ask
+that needed a pipeline run they could not execute, and then ran the highest-value
+of those declined asks, which is precisely where the UK-M1 mechanism correction
+originated. The protocol treats an adjudication as a hypothesis until the data
 answers it, and requires agents to contradict it when it does. The most portable
 rule the programme produced came from UK-12's failure (A9): every paper must
 identify the single statistic that carries its abstract and attack that first,
@@ -333,11 +469,15 @@ and normalising, rather than silently altering, dashes inside published titles
 assertion. It is the residue of a process designed to break them, and the claims
 that ship are the ones the process could not break.
 
-## 8. Five papers, not twelve, and why that is correct
+## 8. Five UK survivors, not twelve, plus a methods trio, and why that is correct
 
 The governing portfolio document specified twelve to fifteen UK-anchored papers,
 and the author's stated preference was for the larger number. The thesis
-integrates five. This is not a shortfall to be apologised for; it is the correct
+integrates five UK survivors, together with a three-paper methods trio built on
+United States GSE data, for eight papers in all. The five is the count of UK-
+anchored survivors, which is what the governing document's target concerns, and
+the trio is a distinct methods contribution outside that count rather than a way
+of padding it. This is not a shortfall to be apologised for; it is the correct
 output of the filter described above, and the attrition is itself evidence that
 the filter works.
 
@@ -361,8 +501,11 @@ bearing statistic tested against its most obvious confound. The programme's
 willingness to withdraw UK-4 and UK-12, to reframe UK-1, and to convert UK-8 and
 UK-11 from the papers they wanted to be into the papers their data would support,
 is the same behaviour, applied at the level of the portfolio, that makes each
-individual survivor credible. The correct number of papers is the number whose
-claims survive adversarial verification, and that number is five.
+individual survivor credible. The correct number of UK-anchored papers is the
+number whose claims survive adversarial verification, and that number is five;
+the methods trio, having passed the same three-referee process on real large-
+scale GSE data, is a further and distinct contribution that strengthens rather
+than dilutes the P2 pillar and takes the portfolio to eight.
 
 ## 9. Conclusion
 
@@ -381,9 +524,21 @@ validate it, and shows it cannot. Together they map the transition's imprint on
 credit risk across the asset, the intermediary, the supervisor, the measurement
 substrate, and the household.
 
+The methods trio carries the same question, how a macroeconomic regime reshapes
+credit risk and how to measure that honestly on public data, from the UK
+registers onto the canonical public GSE mortgage panel, and gives Pillar 2 an
+empirical spine on real large-scale data: a class-conditional reliability
+collapse that marginal coverage conceals (UK-M1), a released multi-crisis
+robustness benchmark (UK-M2), and a supervisor-testable explanation battery
+(UK-M3), each secured by the same adversarial verification, including a mechanism
+claim the trio's own red team overturned.
+
 The connective tissue is methodological and it is the thesis's central intellectual
 claim: with public data alone, the defensible contribution is honest measurement
 and the disciplined negative, secured by adversarial verification, rather than the
 causal effect the same data invite one to claim. The programme demonstrates this
-by track record, including the record of its own reversals. That is why the thesis
-is five strong papers rather than twelve, and why five is the right answer.
+by track record, including the record of its own reversals. That is why the UK
+strand is five strong papers rather than twelve, and why the methods trio, being
+real large-scale GSE work held to the same standard, strengthens rather than
+dilutes that claim: the portfolio is eight papers whose surviving claims are the
+ones adversarial verification could not break.
