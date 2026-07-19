@@ -97,7 +97,22 @@ threshold lets it drift wildly across credit-score bands (spread 0.617 / 0.777 a
 Groups are OBSERVABLE SFLLD fields (credit-score bands); protected attributes are absent
 here (HMDA linkage is the future extension).
 
+## Finding 7 — lifetime-PD (survival) arm: the imbalance pathology recurs (honest limitation)
+Conformalised IFRS-9 lifetime PD (discrete-time pooled-logistic hazard, 6-year horizon,
+band |D - LPD| <= qhat; `code/run_survival_gse.py`, `results/survival_gse.json`). The
+pre-GFC-calibrated hazard grossly UNDER-predicts GFC lifetime default (mean predicted LPD
+2.6% vs realised 8.2%). Marginal band coverage degrades across the boundary (control 0.901
+-> GFC 0.877 at alpha=0.1) and ACI restores it (0.900), BUT as in the single-period case
+the |D - LPD| band's marginal coverage is carried by non-defaulters (the band brackets 0;
+a realised default D=1 is essentially never inside it), so in-regime recalibration does not
+help (0.847) and the honest metric is OUTCOME-conditional coverage. A satisfactory
+distribution-free lifetime-PD interval for the rare default event itself is left open — the
+same lesson as the cross-sectional core, not a separate contribution. Reported as a
+limitation, not overclaimed.
+
 ## Status / next
-RQ1 (break, multi-crisis), RQ2 (repair), RQ3 (equal reliability) all answered on real
-data. Remaining for M1: the conformalised lifetime-PD (survival) arm on real GSE data.
-Then integrate into the manuscript (Section 5 plan -> Section 6 results), figures, .docx.
+RQ1 (break, multi-crisis), RQ2 (repair), RQ3 (equal reliability) answered on real data;
+survival arm run and honestly bounded. M1 analysis is COMPLETE. Next: integrate the real
+results into the manuscript (Section 5 pre-registered plan -> Section 6 results, reframed
+around class-conditional reliability), figures, .docx; then M2 (CreditShift) and M3
+(temporal XAI) on the same regime splits.

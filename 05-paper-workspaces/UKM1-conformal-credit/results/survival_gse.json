@@ -1,0 +1,31 @@
+{
+  "horizon_years": 6,
+  "seed": 0,
+  "lifetime_default_rate": {
+    "calib": 0.01445,
+    "control": 0.0131,
+    "gfc": 0.0816
+  },
+  "by_alpha": {
+    "0.1": {
+      "control_cov": 0.9009,
+      "control_width": 0.10672989853144672,
+      "gfc_split_cov": 0.8770666666666667,
+      "gfc_split_width": 0.10478230611569067,
+      "gfc_inregime_cov": 0.8470333333333333,
+      "gfc_inregime_width": 0.08598570062240278,
+      "gfc_aci_cov": 0.9,
+      "gfc_aci_width": 0.27910755480964755
+    },
+    "0.2": {
+      "control_cov": 0.80365,
+      "control_width": 0.0686761500517255,
+      "gfc_split_cov": 0.7988333333333333,
+      "gfc_split_width": 0.06794215367869752,
+      "gfc_inregime_cov": 0.7317333333333333,
+      "gfc_inregime_width": 0.0533782846579602,
+      "gfc_aci_cov": 0.7999666666666667,
+      "gfc_aci_width": 0.08437375716088488
+    }
+  }
+}
