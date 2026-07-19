@@ -50,10 +50,32 @@ forfeits class-conditional reliability.
 - **Mondrian by regime** with in-regime calibration restores per-regime marginal coverage
   (GFC 0.895/0.796) — i.e. a little crisis-era labelled data recalibrates it.
 
+## Finding 4 — the collapse is universal (four boundaries, COVID included)
+At a 36-month horizon (so COVID and rate-shock vintages are observable), label-conditional
+default-class coverage collapses across EVERY boundary while marginal coverage stays high
+(`code/run_multiregime_coverage.py`, `results/multiregime_coverage.json`):
+
+| default-class coverage | alpha=0.1 (nom 0.90) | alpha=0.2 (nom 0.80) | marginal @0.1 |
+|---|---:|---:|---:|
+| pre-GFC control (in-regime) | 0.918 | 0.789 | 0.899 |
+| GFC | 0.762 | 0.518 | 0.921 |
+| post-GFC calm | 0.550 | 0.318 | 0.978 |
+| COVID (forbearance) | 0.452 | 0.183 | 0.989 |
+| rate-shock | 0.646 | 0.304 | 0.978 |
+
+Every shift, in EITHER macro direction, forfeits 14-45pp of default-class coverage, yet
+marginal coverage stays 0.90-0.99 (often OVER-covering as sets go uninformative for the
+easy majority). COVID is the worst despite the LOWEST default rate: its defaulters are
+prime-looking borrowers who defaulted for pandemic reasons the origination features never
+saw, so the calm-calibrated default threshold excludes them (and CARES-Act forbearance
+confounds the label — see FOUNDATION-RESULTS.md). The 60-month horizon reproduces the
+ordering (GFC 0.778, post-GFC 0.647, COVID 0.571). Marginal conformal coverage is not just
+insufficient under regime shift on imbalanced credit data — it is actively misleading.
+
 ## Status / next
-Verified core coverage result. Still to run: a class-conditional REPAIR (per-class ACI /
-in-regime recalibration of the default threshold); the equal-reliability fairness arm on
-observable groups (credit-score / LTV bands, first-time-homebuyer, region); the
-conformalised lifetime-PD (survival) arm on real data; the rate-shock boundary (shorter
-horizon) and the COVID boundary once 2020-2021 land. Then integrate into the manuscript
-(Section 5 plan -> Section 6 results), figures, .docx.
+Verified core + multi-crisis coverage result (GFC, post-GFC, COVID, rate-shock boundaries).
+Still to run: a class-conditional REPAIR (per-class ACI / in-regime recalibration of the
+default threshold); the equal-reliability fairness arm on observable groups (credit-score /
+LTV bands, first-time-homebuyer, region); the conformalised lifetime-PD (survival) arm on
+real data. Then integrate into the manuscript (Section 5 plan -> Section 6 results),
+figures, .docx.

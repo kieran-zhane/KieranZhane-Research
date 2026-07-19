@@ -53,10 +53,10 @@ for i, q in enumerate(quarters):
     t = time.time()
     o = g.read_origination(q.origination)
     p = g.read_performance(q.performance)
-    frame = g.build_modelling_frame(o, p)          # loan-level, full population
+    frame = g.build_modelling_frame(o, p, keep_diagnostics=True)   # rich sample
     n = len(frame)
     nd = int(frame[g.DEFAULT_COL].sum())
-    regime = str(frame[g.REGIME_COL].iloc[0]) if n else "NA"
+    regime = str(g.assign_regime(pd.Series([int(q.key[:4])]))[0])   # from vintage key
     rows.append({"key": q.key, "regime": regime, "n": n, "n_default": nd,
                  "rate": (nd / n) if n else np.nan, "secs": round(time.time() - t, 1)})
     pd.DataFrame(rows).to_csv(SUMMARY, index=False)  # incremental / resumable
@@ -69,8 +69,11 @@ for i, q in enumerate(quarters):
           f"n={n:>8,} def={ (nd/n if n else 0):.3%}  ({rows[-1]['secs']}s)", flush=True)
     del o, p, frame
 
-# regime-level rollup on the FULL population
+# regime-level rollup on the FULL population. Recompute regime from the vintage key
+# for ALL rows (robust: the old iloc[0] label mislabelled 2005Q2), and rewrite.
 summ = pd.DataFrame(rows)
+summ["regime"] = [str(g.assign_regime(pd.Series([int(str(k)[:4])]))[0]) for k in summ["key"]]
+summ.to_csv(SUMMARY, index=False)
 roll = (summ.groupby("regime")
         .apply(lambda d: pd.Series({"loans": d["n"].sum(),
                                     "defaults": d["n_default"].sum(),
