@@ -45,6 +45,7 @@ Four independent deep-dives (two field gap-analyses, a dataset verification pass
 | 16 | Insurance take-up & mortgage credit (RR 2.0) | P1 | 3 | J. Financial Stability | HMDA × NRI × NFIP |
 | 17 | Regulator-aligned XAI test battery | P2 | 3 | EJOR | GSE/HMDA |
 | 18 | Climate litigation in debt markets | P1 | 3 | J. Financial Stability | Sabin database × ratings |
+| 19 | Mortgage risk under regime change (multistate competing-risks) | P2 | 1 | EJOR / IJF (route-dependent) | GSE multistate performance |
 
 Tier 1 = start here (months 0–12) · Tier 2 = core pipeline (12–30) · Tier 3 = ambitious/opportunistic. Any 3–5 completed papers spanning ≥2 pillars form a coherent thesis (see [strategy](../00-strategy/phd-by-publication-strategy.md)).
 
@@ -392,6 +393,26 @@ Tier 1 = start here (months 0–12) · Tier 2 = core pipeline (12–30) · Tier 
 **Target journals:** Journal of Financial Stability → JBF → JEEM.
 
 **Why it wins:** shares every piece of infrastructure with #7/#10/#14, so marginal cost is low; clear novelty while the window lasts.
+
+---
+
+### 19. Mortgage Risk Under Regime Change: Multistate Competing-Risks Learning (UK-M4)
+
+**Pillar P2 · Tier 1 · Risk: moderate · Added 2026-07-19 (user proposal) · reuses the GSE infrastructure built for the methods trio**
+
+**Working title:** *"Mortgage Risk Under Regime Change: Dynamic Competing-Risk Learning, Spatial Dependence, and Out-of-Time Calibration"*
+
+**Contributions (as proposed).**
+1. A leakage-free multistate mortgage-performance dataset.
+2. Joint prediction of prepayment, delinquency, cure, modification and foreclosure.
+3. A spatial-temporal survival model compared with econometric and deep-learning benchmarks.
+4. Evaluation across the financial crisis, COVID-19 and the rate-hiking regime.
+5. Portfolio-level loss and calibration analysis.
+6. Reproducible code, model cards and sensitivity tests.
+
+**Publication routing (as proposed).** A considerably stronger publication story than pure default classification. The best route depends on discipline: a finance journal will expect economic mechanisms and valuation implications; an information-systems / data-science journal will weight methodological novelty, explainability, robustness and reproducibility more heavily. Q1 cannot be guaranteed, but the scale, methodological depth and economic relevance are competitive.
+
+**Programme fit / feasibility (added).** Very high infrastructure reuse: the Freddie SFLLD ingestion adapter (`_shared-credit-data/code/gse_freddie.py`), the regime taxonomy (pre-GFC / GFC / COVID / rate-shock), and UK-M1's conformal calibration transfer directly. It generalises UK-M1 from a single ever-default outcome to the full multistate transition structure the performance file already carries: prepayment (zero-balance code 01), the delinquency ladder (current loan delinquency status), cure (return to current), modification (modification flag), and foreclosure / REO (zero-balance codes 03/09). "Leakage-free" and "out-of-time calibration" are exactly this programme's discipline (no shuffled CV across a regime boundary; the survival apparatus already enforces `regime_ordered_split`). Honest constraints to design around: SFLLD geography is state / MSA / 3-digit ZIP, so "spatial dependence" is at MSA/ZIP3 resolution (Moran's I on MSA is feasible; parcel-level is not); the COVID (2020–2021) vintages are pending download; and a full-population competing-risks fit needs the person-period expansion vectorised (currently row-wise). Sequencing: a natural UK-M4 once M1–M3 land, since it reuses their pipeline end-to-end. Target: EJOR / Decision Support Systems if methods-led, or Journal of Financial Stability / IJF if mechanism-and-valuation-led.
 
 ---
 
