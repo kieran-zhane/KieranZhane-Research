@@ -86,7 +86,9 @@ print(f"lifetime default rate: calib {D_cal.mean():.3f}  control {D_ctl.mean():.
 
 out = {"horizon_years": H, "seed": SEED,
        "lifetime_default_rate": {"calib": float(D_cal.mean()), "control": float(D_ctl.mean()),
-                                 "gfc": float(D_gfc.mean())}, "by_alpha": {}}
+                                 "gfc": float(D_gfc.mean())},
+       "mean_predicted_lpd": {"calib": float(lpd_cal.mean()), "control": float(lpd_ctl.mean()),
+                              "gfc": float(lpd_gfc.mean())}, "by_alpha": {}}
 for alpha in (0.1, 0.2):
     clp = sv.ConformalLifetimePD(alpha=alpha).calibrate(lpd_cal, D_cal)
     cov_ctl, w_ctl = clp.coverage_and_width(lpd_ctl, D_ctl)

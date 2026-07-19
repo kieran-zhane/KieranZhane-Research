@@ -39,7 +39,7 @@ real regime retrain, and the GSE recourse action set.
   pre-GFC bootstrap-retrain baseline** (B=8, estimation variance), so a moving
   explanation is attributed to the *regime*, not to mere refit noise.
 - Model AUC degrades as expected off-distribution (out-of-time on the pre-GFC
-  eval pool): scorecard 0.874→0.816, gbm 0.865→0.809, mlp 0.869→0.810 when the
+  eval pool): scorecard 0.874→0.815, gbm 0.865→0.809, mlp 0.869→0.810 when the
   model is the GFC-retrained one scored on pre-GFC applicants.
 
 ---
@@ -174,9 +174,15 @@ direct, measured threat to "robust".
   crisis** — the Q1-headline-grade number the draft was gated on.
 - Every regime effect is **isolated against a bootstrap baseline**, so no result
   is confounded with estimation variance.
-- The regime effect is **heterogeneous and honestly reported**: decisive on
-  recourse and global ranking for all models; on *per-applicant top-3 reasons* it
-  is clear for the scorecard and modest (partly noise-dominated) for gbm/mlp.
+- The regime effect is **heterogeneous and honestly reported**: on recourse it is
+  decisive for the scorecard (0.429 drop, ~18 bootstrap SD) and mlp (0.266, ~6 SD)
+  but only **suggestive** for gbm (0.180, ~2 SD — the gbm's decisive regime signal
+  is instead the global driver ranking, not recourse); on the global driver ranking
+  it moves well below the bootstrap baseline for all three models; on *per-applicant
+  top-3 reasons* it is clear for the scorecard and, cleanly, for gbm-SHAP (~5 SD),
+  while the mlp's per-instance reasons are essentially null across all methods
+  (z 0.01–0.76). The gbm recourse effect is at exactly the 2-sigma boundary, so it
+  is characterised as suggestive rather than decisive throughout.
 
 ## Honest limitations
 - **One boundary.** This is the pre-GFC→GFC boundary only. The multi-crisis
@@ -190,10 +196,22 @@ direct, measured threat to "robust".
 - **Recourse actionability is an analogy**, not a literal supervisory
   requirement: the ECB "actionable" clause (footnote 51) is about the bank's human
   overseer, not the rejected consumer. The spec flags this and it stands.
-- **AUC/threshold policy.** τ is a fixed 25%-reject-rate quantile per model; the
-  GFC model's higher τ reflects the 5.5× higher crisis base rate. Recourse
-  survival is judged under each model's own decision rule (the operationally
-  honest question).
+- **AUC/threshold policy (operating-point confound).** τ is a fixed
+  25%-reject-rate quantile per model; the GFC model's higher τ reflects the 5.5×
+  higher crisis base rate (τ_pre→τ_GFC: scorecard 0.0060→0.0395, gbm 0.0052→0.0407,
+  mlp 0.0055→0.0455 — a 6.6–8.2× shift). Recourse survival is judged under each
+  model's own decision rule (the operationally honest question a lender faces), but
+  this means Finding 1's drop **bundles the operating-point shift with any genuine
+  reordering** and the bootstrap null does not separate them. The manuscript reads
+  Finding 1 as an operating-point / recourse-survival result and leans the
+  "logic changed" reading on Finding 3 (global ranking), where the ranking itself
+  moves. A threshold-neutralised or rank-based re-check is future work.
+- **Bootstrap B deviates from pre-registration.** The regime arm was run at B=8,
+  not the pre-registered B=10 (battery.py Taiwan arm uses 10). This only limits the
+  nonparametric resolution to 1/(B+1)≈0.11 and leaves the borderline gbm recourse
+  effect (~2 SD) short of rank-based significance; the scorecard/mlp and
+  global-ranking conclusions are unaffected. A re-run at B≥10 (~145s) is the clean
+  remedy.
 
 ## Reproduce
 ```

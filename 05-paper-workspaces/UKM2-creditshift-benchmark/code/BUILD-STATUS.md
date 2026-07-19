@@ -1,60 +1,49 @@
 # CreditShift (UK-M2) — BUILD STATUS
 
-**As of 2026-07-18.** What is real and runs now vs what is blocked on a licensed
-GSE download. The one-line verdict: **the harness (split rule + metric suite) is
-built and validated end-to-end on synthetic data; every benchmark *number* is
-GSE-gated and does not exist yet.**
+**Updated 2026-07-19.** The benchmark has been built and run on the real Freddie
+SFLLD. This file supersedes the earlier "DATA-HARD-BLOCKED / synthetic-only"
+status: the multi-crisis GSE data is now available (a licensed download prepared
+into a stratified loan-level sample), and every number in the paper is produced by
+`run_creditshift_gse.py` on that real data.
 
 ---
 
-## Real now (runs, validated on synthetic data)
+## Canonical artefacts (real, run)
 
 | Component | File | Evidence |
 |---|---|---|
-| Versioned, licence-clean **split rule** (regime windows + hash folds) | `build_splits.py` | `--synthetic` builds the GFC/COVID/RATE_SHOCK partition; folds land ~50/25/25 by loan-id hash; **content hashes byte-identical on rebuild (determinism PASS)**. |
-| Content-hash **manifest** (one-way sha256 receipt, no ID leakage) | `build_splits.py` | `data/processed/splits_manifest_synthetic.json` written; per-cell `loan_id_sha256` + counts. |
-| **Rule serialisation** (the redistributable recipe) | `build_splits.py` | `data/processed/SPLIT_RULE.json` (`rule_hash` pins the split). |
-| **Baseline zoo** — logistic · GBM · MLP · XGBoost · LightGBM | `baselines.py` | all five fit and score on this build (macOS/arm64, Py 3.13). |
-| **Standardized metric suite** — AUC / ECE / CP-coverage decay across regimes | `baselines.py` | decay table + `figures/Figure_1_regime_decay.png`; harness sanity PASS (coverage ~0.90 in ref regime, decays into crisis for every model). |
-| Reuse of UK-M1 machinery (`conformal.SplitConformal`, `metrics`, `data.generate_regime_panel`) | both | imports resolve; coverage metric is the shared split-conformal implementation. |
-| **GSE loader as a shipped recipe** | `build_splits.py` `load_freddie_frame` | structurally complete + schema-configurable; **raises with registration guidance** at the placeholder path (exit 2). |
+| Versioned canonical **split rule** (temporal out-of-time, 5 regimes by origination vintage) | `build_splits.py` → `data/processed/SPLIT_RULE.json` | `rule_version = creditshift-v1.0.0`, `rule_hash` pins the rule; matches `run_creditshift_gse.py` exactly. |
+| **Benchmark run** (splits + zoo + decay suite + adaptation + reference ranking) | `run_creditshift_gse.py` | `results/creditshift_gse.json`, SEED=0, ~8s; `rule_version` + `rule_hash` + data release stamped in. |
+| **Baseline zoo** (logistic · GBM · MLP · XGBoost · LightGBM) | `run_creditshift_gse.py` | all five fit on the pre_gfc calm train block; per-regime out-of-time evaluation. |
+| **Standardized decay suite** (AUC, ECE, Brier, marginal + class-conditional coverage) | `run_creditshift_gse.py` | full suite per model × regime × α∈{0.1,0.2} in the results JSON. |
+| **Figures** | `04_figures.py` | `figures/Figure_1..3` regenerated from the results JSON. |
+| Reuse of shared machinery (`conformal`, `metrics`, `gse_freddie`) | all | imports resolve; coverage uses the shared per-class LAC + split-conformal implementations. |
 
-**Synthetic-run numbers (STUB VALIDATION — not benchmark results):**
-- Split folds per regime ≈ `train 0.50 / cal 0.25 / test 0.25`; rebuild content
-  hashes identical (determinism PASS).
-- Decay across the synthetic boundary, mean of 5 seeds, α=0.1 (nominal cov 0.90),
-  reference regime `R0_calm` → crisis regime `R3_crisis`:
-  - **CP coverage:** ~0.906 → ~0.80 (loses ~0.10; **~0.09 below nominal**) for
-    every model.
-  - **ECE:** ~0.025 → ~0.32 (calibration collapses).
-  - **AUC:** ~essentially flat (ΔAUC ≈ +0.005…+0.012) — the macro-shock bump is
-    feature-independent, so ranking is preserved while coverage/calibration fail.
-    This is the pedagogical core: a discrimination-only review misses the failure.
+## Design (as run)
 
-These validate that the metric code computes and orders the three decays
-correctly. They say **nothing** about real credit models — the synthetic panel's
-shift is one we injected.
+- Train / calibrate / decay-reference control fold drawn ONLY from the pre_gfc
+  calm block (SEED=0 shuffle, positional slice 300k / 60k / 50k).
+- Each later regime (gfc, post_gfc_calm, covid_forbearance, rate_shock) a pure
+  out-of-time test set of ≤60k loans; per-regime draw seed keyed to canonical
+  position so observability changes cannot silently shift a draw.
+- 36-month fixed-horizon label; vintages fully observed only (cutoff 202209 at the
+  202509 release); rate_shock therefore truncated to 2022Q1–Q3 at this release.
+- Reference numbers computed on the ≤50k-loans-per-origination-quarter SEED=0
+  stratified sample (4,750,001 eligible loans).
 
----
+## Retired scaffold
 
-## GSE-gated (blocked until a licensed download exists)
-
-| Blocked item | Why | Unblock |
-|---|---|---|
-| **Every benchmark number** (real AUC/ECE/coverage decay across GFC/COVID/rate-shock) | UK-M2's contribution *is* the multi-crisis span; no no-registration dataset has even two regimes (DATA-ACCESS §4 = **BLOCKED**). | User registers **Freddie Clarity** (+ Fannie Data Dynamics) and downloads SFLLD Standard by origination year. |
-| Execution of `load_freddie_frame` / `derive_default` | No licensed rows here; the SFLLD default definition and column positions are **unverified against a live file**. | Supply real files; confirm `FreddieSchema` indices against the current File-Layout PDF. |
-| Real feature engineering (LTV, DTI, FICO bands, …) | Out of scope for the split machinery; needed for a credible zoo on real data. | Add a documented feature builder on the licensed origination fields. |
-| Cross-GSE robustness (Fannie replication of the Freddie splits) | Fannie not downloaded (registration-walled). | Register Fannie Data Dynamics; the rule applies unchanged (configure Fannie schema). |
-| Leaderboard / adaptation arm (reweighting, ACI wrappers, recalibration) | SPEC RQ2; depends on real decay to be meaningful. | After the GSE build, extend `baselines.py` with the adaptation variants (ACI/weighted-CP already exist in the shared `conformal.py`). |
-
----
+The pre-data scaffold (an earlier `build_splits.py` with three GFC/COVID/RATE_SHOCK
+regimes and a within-regime loan-id sha256 fold, plus
+`splits_manifest_synthetic.json`) is **removed**. It never matched the pipeline
+that produced the paper and would have built a non-reproducing benchmark. There is
+now one benchmark, one rule version, one rule hash.
 
 ## Honest bottom line
 
-The **infrastructure play is done and demonstrably correct**: a licence-compliant,
-versioned, deterministic split builder and a standardized three-way (discrimination
-/ calibration / coverage) decay suite, proven end-to-end on a synthetic multi-regime
-panel and reusing UK-M1's conformal machinery. **No empirical CreditShift result
-exists or can exist** until a user completes the free Freddie (and ideally Fannie)
-registration and runs these same scripts against the licensed data. The scripts are
-written so that is a data-swap, not a rewrite.
+The benchmark is real, versioned, and reproducible: the split logic reproduces
+byte-identically from a fixed frame, the reference scale is regenerated per
+licensed download from the documented stratified sampling rule, and comparability
+is pinned on three axes (rule version, data release, zoo). No model is robust in
+absolute terms; the paper reports the boosted-tree cluster rather than a single
+winner (see the manuscript §4.4 and Appendix D).

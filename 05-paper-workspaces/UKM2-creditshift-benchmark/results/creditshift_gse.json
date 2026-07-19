@@ -1,6 +1,9 @@
 {
   "benchmark": "CreditShift (UK-M2)",
   "data": "Freddie SFLLD (real)",
+  "rule_version": "creditshift-v1.0.0",
+  "rule_hash": "7741922bc6d396b3db56a7cf49c7b9aa6b35ecbac9cd4b84df8a1cedcda8d71f",
+  "data_release_latest_reporting_month": 202509,
   "latest": 202509,
   "horizon_months": 36,
   "cutoff_vintage": 202209,

@@ -1,44 +1,99 @@
 {
-  "rule_version": "creditshift-splits-v1.0.0",
-  "rule_hash": "205aa33ee087ffdd30b5b2afe4d7fbc5c46ee9831f3db83b64d0f352ac1bada7",
+  "rule_version": "creditshift-v1.0.0",
+  "rule_hash": "7741922bc6d396b3db56a7cf49c7b9aa6b35ecbac9cd4b84df8a1cedcda8d71f",
   "rule": {
-    "version": "creditshift-splits-v1.0.0",
-    "regimes": {
-      "GFC": [
-        200501,
-        200812
+    "version": "creditshift-v1.0.0",
+    "design": "temporal out-of-time: train/calibrate/control drawn ONLY from the pre_gfc calm block; each later regime is a pure test set; no test-regime loan ever enters training or calibration",
+    "regime_assignment": "by origination vintage (year)",
+    "regime_bins_year": [
+      [
+        1999,
+        2004,
+        "pre_gfc"
       ],
-      "COVID": [
-        201801,
-        202012
+      [
+        2005,
+        2008,
+        "gfc"
       ],
-      "RATE_SHOCK": [
-        202101,
-        202306
+      [
+        2009,
+        2019,
+        "post_gfc_calm"
+      ],
+      [
+        2020,
+        2021,
+        "covid_forbearance"
+      ],
+      [
+        2022,
+        2024,
+        "rate_shock"
+      ],
+      [
+        2025,
+        2100,
+        "post_rate_shock"
       ]
-    },
-    "label_horizon_months": 36,
-    "default_zero_balance_codes": [
-      "03",
-      "06",
-      "09"
     ],
-    "default_dlq_threshold_months": 6,
-    "id_salt": "creditshift/v1",
-    "fold_fractions": {
-      "train": 0.5,
-      "cal": 0.25,
-      "test": 0.25
+    "label": {
+      "horizon_months": 36,
+      "event": "default within horizon: 180 days past due (D180) OR a credit-event zero-balance code (short-sale/third-party, repurchase/charge-off, REO disposition)"
     },
-    "schema": {
-      "orig_loan_id_idx": 19,
-      "orig_first_payment_idx": 1,
-      "orig_months_to_origination": 2,
-      "perf_loan_id_idx": 0,
-      "perf_reporting_period_idx": 1,
-      "perf_dlq_status_idx": 3,
-      "perf_zero_balance_code_idx": 8,
-      "sep": "|"
-    }
+    "observation_window": {
+      "latest_reporting_month": 202509,
+      "cutoff_vintage": 202209,
+      "note": "vintages fully observed for the 36m horizon only; the data release (latest reporting month) is PART OF THE VERSION IDENTITY -- a later release changes the later-regime composition, e.g. matures the peak-rate 2023-2024 vintages absent from rate_shock at this release"
+    },
+    "sampling": {
+      "per_origination_quarter_cap": 50000,
+      "seed": 0,
+      "note": "the REFERENCE NUMBERS are computed on this stratified sample, regenerated per licensed download; the cap equalises quarters and re-weights within-regime time composition vs the full population, so full-population estimates may differ"
+    },
+    "calm_partition": {
+      "source_regime": "pre_gfc",
+      "shuffle_seed": 0,
+      "by": "positional slice of the SEED=0 shuffled pre_gfc block",
+      "train": 300000,
+      "calib": 60000,
+      "control": 50000
+    },
+    "oot_test": {
+      "cap_per_regime": 60000,
+      "canonical_test_order": [
+        "gfc",
+        "post_gfc_calm",
+        "covid_forbearance",
+        "rate_shock"
+      ],
+      "seed_rule": "0 + canonical_index(regime) + 1"
+    },
+    "features": [
+      "credit_score",
+      "mi_pct",
+      "number_of_units",
+      "original_cltv",
+      "original_dti",
+      "original_upb",
+      "original_ltv",
+      "original_interest_rate",
+      "original_loan_term",
+      "number_of_borrowers"
+    ],
+    "zoo": [
+      "logistic",
+      "gbm",
+      "mlp",
+      "xgboost",
+      "lightgbm"
+    ],
+    "alphas": [
+      0.1,
+      0.2
+    ],
+    "conformal": "per-class least-ambiguous-set (LAC) thresholds; split-conformal marginal also reported",
+    "canonical_script": "code/run_creditshift_gse.py",
+    "results_artifact": "results/creditshift_gse.json"
   }
 }

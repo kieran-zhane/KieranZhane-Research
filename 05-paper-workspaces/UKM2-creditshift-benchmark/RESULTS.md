@@ -120,9 +120,54 @@ terms: even the best forfeits ~39 pp of default-class coverage on average.
   distinct failures with distinct repairs.
 - A **leaderboard** rewarding robustness, not just AUC.
 
+## 6. Versioning + uncertainty + stability (added at G5 revision)
+
+**Version stamp.** `results/creditshift_gse.json` now carries `rule_version =
+creditshift-v1.0.0`, `rule_hash = 7741922bc6…` (from `code/build_splits.py` →
+`data/processed/SPLIT_RULE.json`), and `data_release_latest_reporting_month = 202509`.
+The re-run that added these keys reproduced every computed value byte-identically
+(diff = the three metadata keys only).
+
+**Uncertainty (Wilson 95% CIs on default-class coverage, gbm, α=0.1).** Derived
+from the per-regime defaulter counts n_def = n × default_rate in the JSON:
+
+| regime | n_def | cov_default | 95% Wilson CI | half-width |
+|---|---:|---:|---|---:|
+| pre-GFC control | 331 | 0.931 | [0.898, 0.953] | 2.8 pp |
+| GFC | 2006 | 0.763 | [0.744, 0.781] | 1.9 pp |
+| post-GFC calm | 556 | 0.451 | [0.411, 0.493] | 4.1 pp |
+| COVID | 529 | 0.321 | [0.283, 0.362] | 4.0 pp |
+| rate-shock | 800 | 0.520 | [0.485, 0.554] | 3.5 pp |
+
+The macro collapse (0.931 → 0.32–0.52) is an order of magnitude larger than these
+±2–4 pp intervals (safe); the boosted-tree cov-decay gaps of 1–3 pp are within them
+(the fine leaderboard order is NOT defended, only the boosted-vs-linear/neural tiers).
+
+**Reference-ranking stability under regime subsets (mean default-cov decay, α=0.1).**
+Derived from `decay` in the JSON:
+
+| model | four regimes | excl. COVID | GFC-only |
+|---|---:|---:|---:|
+| xgboost | 0.391 | 0.334 | 0.194 |
+| gbm | 0.417 | 0.352 | 0.167 |
+| lightgbm | 0.410 | 0.365 | 0.190 |
+| logistic | 0.583 | 0.510 | 0.268 |
+| mlp | 0.659 | 0.586 | 0.339 |
+
+Excluding COVID: gbm and lightgbm swap robustness ranks (gbm 0.352 < lightgbm
+0.365), combined summed order ties xgboost and gbm, and the mean forfeit falls from
+~39 to ~33 pp. GFC-only: gbm is most robust (0.167), not xgboost. The boosted trees
+remain one cluster clearly ahead of logistic/mlp in every subset; only the ordinal
+winner within the cluster moves → report the cluster, not a single winner.
+
 ## Reproduction
 ```
-_shared-credit-data/.venv/bin/python code/run_creditshift_gse.py
+# 1. build the <=50k/quarter SEED=0 stratified frame from a licensed download
+#    (gse_freddie.py, DEFAULT_REGIME_BINS)
+# 2. run the benchmark against that frame:
+_shared-credit-data/.venv/bin/python code/run_creditshift_gse.py --frame /path/to/frame
 ```
-→ `results/creditshift_gse.json`. Deterministic (SEED=0). Aggregate JSON + prose
-only; no raw GSE rows written (licence).
+→ `results/creditshift_gse.json`. Deterministic (SEED=0) for a fixed frame + data
+release; version + rule_hash + data release stamped in. Aggregate JSON + prose only;
+no raw GSE rows written (licence). Canonical rule: `code/build_splits.py` →
+`data/processed/SPLIT_RULE.json`.

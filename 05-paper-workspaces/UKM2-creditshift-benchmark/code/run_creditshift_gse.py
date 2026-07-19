@@ -15,6 +15,7 @@ misleading on imbalanced PD.
 Licence: reads the LOCAL loan-level sample; writes ONLY aggregate JSON + prose.
 Deterministic (SEED=0). Run with the shared venv.
 """
+import argparse
 import json
 import sys
 import time
@@ -35,9 +36,18 @@ SHARED = ROOT / "05-paper-workspaces/_shared-credit-data"
 sys.path.insert(0, str(SHARED / "code"))
 import conformal as cp        # noqa: E402
 import metrics as mx          # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_splits as rulemod  # noqa: E402  (the canonical versioned split rule)
 
-LOCAL = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/fsp")
 OUT = ROOT / "05-paper-workspaces/UKM2-creditshift-benchmark"
+# Default stratified-sample location (the reference frame the paper reports on).
+# Override with --frame to point at any conforming licensed frame directory.
+DEFAULT_FRAME = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/fsp")
+_ap = argparse.ArgumentParser(description="CreditShift (UK-M2) benchmark run.")
+_ap.add_argument("--frame", type=Path, default=DEFAULT_FRAME,
+                 help="directory of loan-level parquet shards for the (sampled) licensed frame")
+_args, _ = _ap.parse_known_args()
+LOCAL = _args.frame
 FEATURES = ["credit_score", "mi_pct", "number_of_units", "original_cltv",
             "original_dti", "original_upb", "original_ltv",
             "original_interest_rate", "original_loan_term", "number_of_borrowers"]
@@ -138,9 +148,14 @@ control = pre.iloc[N_TRAIN + N_CALIB:N_TRAIN + N_CALIB + N_CONTROL]
 # The observable out-of-time regimes (present before the horizon cutoff).
 obs_regimes = [r for r in TEST_REGIMES
                if (df["reg"] == r).sum() > 2000 and df.loc[df["reg"] == r, "date"].min() <= cutoff]
+# Per-regime draw seed is keyed to the regime's CANONICAL position in TEST_REGIMES
+# (not to its position among the observable regimes), so a future data release that
+# changes observability cannot silently shift any regime's draw. For the release
+# reported here all four regimes are observable in canonical order, so this is
+# byte-identical to the previous SEED + i + 1 with i the observable-list index.
 test_sets = {r: df[df["reg"] == r].sample(min(N_TEST_MAX, int((df["reg"] == r).sum())),
-                                          random_state=SEED + i + 1)
-             for i, r in enumerate(obs_regimes)}
+                                          random_state=SEED + TEST_REGIMES.index(r) + 1)
+             for r in obs_regimes}
 print(f"train={len(train):,} calib={len(calib):,} control={len(control):,}; "
       f"OOT regimes={obs_regimes}", flush=True)
 Xtr, ytr = train[FEATURES], train["y"].values
@@ -303,7 +318,10 @@ def leaderboard():
 
 board = leaderboard()
 
+_rule = rulemod.canonical_rule()
 results = {"benchmark": "CreditShift (UK-M2)", "data": "Freddie SFLLD (real)",
+           "rule_version": _rule["version"], "rule_hash": rulemod.rule_hash(_rule),
+           "data_release_latest_reporting_month": LATEST,
            "latest": LATEST, "horizon_months": H, "cutoff_vintage": int(cutoff),
            "seed": SEED, "train_regime": TRAIN_REGIME, "oot_regimes": obs_regimes,
            "split_sizes": {"train": len(train), "calib": len(calib),
