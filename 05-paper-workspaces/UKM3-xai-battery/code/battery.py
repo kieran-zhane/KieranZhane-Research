@@ -456,8 +456,8 @@ def run_battery(seed: int = SEED) -> dict:
     print("\n" + "=" * 78)
     print(f"report written: {out_dir / 'battery_report.json'}")
     try:
-        _make_figure(report, out_dir.parent / "figures" / "Figure_1_battery.png")
-        print(f"figure written: {out_dir.parent / 'figures' / 'Figure_1_battery.png'}")
+        _make_figure(report, out_dir.parent / "figures" / "Figure_3_battery.png")
+        print(f"figure written: {out_dir.parent / 'figures' / 'Figure_3_battery.png'}")
     except Exception as ex:                              # pragma: no cover
         print(f"(figure skipped: {ex})")
     return report

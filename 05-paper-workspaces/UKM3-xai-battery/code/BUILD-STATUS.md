@@ -24,7 +24,7 @@ by a labelled within-Taiwan covariate shift.**
 | T3 monotonicity (explanation-consistency + model-response) | ✅ ran | gbm_monotone = 1.000/1.000 (positive control fires) |
 | T4 recourse validity + robustness under **bootstrap** retrain | ✅ ran | validity ≥0.94 all models; robustness mlp 0.732 |
 | Pre-specification of every metric before results | ✅ | constants + metric fns defined at top of `battery.py` |
-| Machine-readable results + figure | ✅ | `battery_report.json`, `../figures/Figure_1_battery.png` |
+| Machine-readable results + figure | ✅ | `battery_report.json`, `../figures/Figure_3_battery.png` |
 | Protected-attribute exclusion (ECOA/Reg-B: SEX, MARRIAGE, AGE) | ✅ | dropped from model features; kept in `meta` for group slices |
 
 Built-in validations that fire (evidence the machinery is correct, not just

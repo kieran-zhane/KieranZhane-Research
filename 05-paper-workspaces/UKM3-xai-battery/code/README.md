@@ -24,7 +24,7 @@ supervisory expectation in [`battery_spec.md`](battery_spec.md).
 |---|---|
 | `models.py` | Taiwan model zoo: `scorecard` (logistic), `gbm` (xgboost), `mlp`, `gbm_monotone` (constrained). ECOA-protected columns (SEX/MARRIAGE/AGE) **dropped** from features; one shared standardised space; economic monotonicity priors declared in code. |
 | `explainers.py` | ≥3 per-instance attribution methods — **SHAP** (Linear/Tree/Permutation per model), **gradient/linear** saliency, **occlusion** counterfactual attribution — plus a global permutation-importance cross-check; `topk_reasons` turns attributions into adverse-action reasons. |
-| `battery.py` | The four pre-specified test families (T1–T4). Runs on Taiwan, prints every number, writes `battery_report.json` and `../figures/Figure_1_battery.png`. |
+| `battery.py` | The four pre-specified test families (T1–T4). Runs on Taiwan, prints every number, writes `battery_report.json` and `../figures/Figure_3_battery.png`. |
 | `battery_spec.md` | Test → supervisory-sentence mapping (confirmed facts only; verbatim PDF pins flagged as a G3 TODO). |
 | `battery_report.json` | Full machine-readable results of the last run. |
 
