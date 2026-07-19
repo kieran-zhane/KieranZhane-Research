@@ -91,7 +91,9 @@ The zoo is five models spanning the credit-scoring practice frontier: a logistic
 
 ### 3.5 The standardised decay suite
 
-For each model and each regime the suite computes discrimination (AUC), calibration (ECE and the Brier score), and distribution-free coverage. Coverage uses per-class LAC conformal thresholds calibrated on the calm calibration fold at a nominal level of 1 minus alpha; results are reported at alpha = 0.1 (nominal 0.90) with alpha = 0.2 also computed. The suite reports coverage three ways: default-class coverage (the fraction of true defaulters whose prediction set contains the default label), non-default-class coverage, and marginal coverage (the fraction over all cases). The central design decision is to report class-conditional coverage alongside the marginal figure, because on rare-event data the two diverge and only the class-conditional figure is informative. Decay for any metric is defined as the control-fold value minus the regime value, so that a positive decay denotes degradation; for coverage, decay is measured against the in-distribution control fold, isolating the boundary crossing from any machinery artefact.
+For each model and each regime the suite computes discrimination (AUC), calibration (ECE and the Brier score), and distribution-free coverage. Coverage uses per-class LAC conformal thresholds calibrated on the calm calibration fold at a nominal level of 1 minus alpha; results are reported at alpha = 0.1 (nominal 0.90) with alpha = 0.2 also computed. The suite reports coverage three ways: default-class coverage (the fraction of true defaulters whose prediction set contains the default label), non-default-class coverage, and marginal coverage (the fraction over all cases). The central design decision is to report class-conditional coverage alongside the marginal figure, because on rare-event data the two diverge and only the class-conditional figure is informative. Decay for any metric $M$ is defined as
+$$\mathrm{decay}(M) = M_{\text{control}} - M_{\text{regime}},$$
+so that a positive decay denotes degradation; for coverage, decay is measured against the in-distribution control fold, isolating the boundary crossing from any machinery artefact.
 
 ### 3.6 The adaptation comparison
 
@@ -225,7 +227,13 @@ Credit forecasting has measured whether default models rank borrowers and, less 
 
 ### Appendix A: The finite-sample per-class conformal threshold
 
-The coverage arm calibrates a separate LAC threshold for each true class on the calm calibration fold. For a class c with calibration nonconformity scores s_1 to s_m, where the LAC score is s = 1 minus the estimated probability of the true class, the class-conditional threshold is the k-th smallest score with k equal to the ceiling of (m plus 1) times (1 minus alpha). A test case is included in the prediction set for class c when its estimated probability for c is at least 1 minus the threshold for c. Reporting coverage per class, rather than only marginally, is what exposes the divergence between default-class and marginal coverage that carries the paper. When k exceeds m the threshold is taken as plus infinity and the class is always included, so coverage for that class is trivially maintained; this is the mechanism by which the majority-class prediction sets become uninformative yet marginally valid off-distribution.
+The coverage arm calibrates a separate LAC threshold for each true class on the calm calibration fold. The LAC nonconformity score for a labelled case is
+$$s(x, y) = 1 - \hat{p}(y \mid x),$$
+the estimated probability of the true class subtracted from one. For a class $c$ with calibration scores $s_1, \dots, s_m$, the class-conditional threshold is the $k$-th smallest score,
+$$\hat{q}_c = s_{(k)}, \qquad k = \left\lceil (m + 1)(1 - \alpha) \right\rceil,$$
+and a test case is included in the prediction set for class $c$ when
+$$\hat{p}(c \mid x) \ge 1 - \hat{q}_c.$$
+Reporting coverage per class, rather than only marginally, is what exposes the divergence between default-class and marginal coverage that carries the paper. When $k$ exceeds $m$ the threshold is taken as plus infinity and the class is always included, so coverage for that class is trivially maintained; this is the mechanism by which the majority-class prediction sets become uninformative yet marginally valid off-distribution.
 
 ### Appendix B: Results at alpha = 0.2
 
