@@ -1,0 +1,208 @@
+{
+  "horizon_months": 60,
+  "seed": 0,
+  "base": {
+    "pre_gfc_control": {
+      "n": 50000,
+      "default_rate": 0.01066,
+      "auc": 0.8490976473371241,
+      "ece": 0.0007248758591295599
+    },
+    "gfc": {
+      "n": 60000,
+      "default_rate": 0.07313333333333333,
+      "auc": 0.7489355270378022,
+      "ece": 0.06315547505886766
+    },
+    "post_gfc_calm": {
+      "n": 50000,
+      "default_rate": 0.01718,
+      "auc": 0.7563567112089304,
+      "ece": 0.011923260273364034
+    }
+  },
+  "n": {
+    "train": 300000,
+    "calib": 50000,
+    "control": 50000,
+    "gfc_calib": 20000,
+    "gfc_test": 60000,
+    "calm2": 50000
+  },
+  "by_alpha": {
+    "0.1": {
+      "split_cp": {
+        "lac": {
+          "pre_gfc_control": {
+            "coverage": 0.8981,
+            "avg_set_size": 0.9033,
+            "cov_nondefault": 0.9077769017728992,
+            "cov_default": 0.0
+          },
+          "gfc": {
+            "coverage": 0.8582833333333333,
+            "avg_set_size": 0.9138666666666667,
+            "cov_nondefault": 0.9260051787384018,
+            "cov_default": 0.0
+          },
+          "post_gfc_calm": {
+            "coverage": 0.94728,
+            "avg_set_size": 0.96162,
+            "cov_nondefault": 0.9638387497201929,
+            "cov_default": 0.0
+          }
+        },
+        "aps": {
+          "pre_gfc_control": {
+            "coverage": 0.90218,
+            "avg_set_size": 0.91526,
+            "cov_nondefault": 0.9113954757717266,
+            "cov_default": 0.04690431519699812
+          },
+          "gfc": {
+            "coverage": 0.8451166666666666,
+            "avg_set_size": 0.9140333333333334,
+            "cov_nondefault": 0.9113141048694526,
+            "cov_default": 0.006153144940747493
+          },
+          "post_gfc_calm": {
+            "coverage": 0.89248,
+            "avg_set_size": 0.9096,
+            "cov_nondefault": 0.9080604790297307,
+            "cov_default": 0.0011641443538998836
+          }
+        }
+      },
+      "class_conditional": {
+        "pre_gfc_control": {
+          "coverage": 0.89728,
+          "avg_set_size": 1.3007,
+          "cov_default": 0.9080675422138836,
+          "cov_nondefault": 0.8971637657428184
+        },
+        "gfc": {
+          "coverage": 0.9062666666666667,
+          "avg_set_size": 1.3360666666666667,
+          "cov_default": 0.7793983591613491,
+          "cov_nondefault": 0.9162770625044955
+        },
+        "post_gfc_calm": {
+          "coverage": 0.95302,
+          "avg_set_size": 1.23298,
+          "cov_default": 0.640279394644936,
+          "cov_nondefault": 0.9584868032803565
+        }
+      },
+      "aci_gfc": {
+        "coverage": 0.899975,
+        "avg_set_size": 1.08435,
+        "alpha_start": 0.1,
+        "alpha_end": 0.04500000000007812
+      },
+      "mondrian": {
+        "pre_gfc": {
+          "coverage": 0.8981,
+          "n": 50000,
+          "avg_set_size": 0.9033
+        },
+        "gfc": {
+          "coverage": 0.89545,
+          "n": 60000,
+          "avg_set_size": 0.9601
+        }
+      },
+      "weighted_gfc": {
+        "coverage": 0.8523333333333334,
+        "avg_set_size": 0.9013333333333333,
+        "n": 3000
+      }
+    },
+    "0.2": {
+      "split_cp": {
+        "lac": {
+          "pre_gfc_control": {
+            "coverage": 0.79824,
+            "avg_set_size": 0.80126,
+            "cov_nondefault": 0.806840924252532,
+            "cov_default": 0.0
+          },
+          "gfc": {
+            "coverage": 0.7589666666666667,
+            "avg_set_size": 0.7976333333333333,
+            "cov_nondefault": 0.8188520463209379,
+            "cov_default": 0.0
+          },
+          "post_gfc_calm": {
+            "coverage": 0.87818,
+            "avg_set_size": 0.88908,
+            "cov_nondefault": 0.8935308601778555,
+            "cov_default": 0.0
+          }
+        },
+        "aps": {
+          "pre_gfc_control": {
+            "coverage": 0.79884,
+            "avg_set_size": 0.80842,
+            "cov_nondefault": 0.8072856651909354,
+            "cov_default": 0.0150093808630394
+          },
+          "gfc": {
+            "coverage": 0.7514,
+            "avg_set_size": 0.8115166666666667,
+            "cov_nondefault": 0.810670358915342,
+            "cov_default": 0.00022789425706472196
+          },
+          "post_gfc_calm": {
+            "coverage": 0.79156,
+            "avg_set_size": 0.80582,
+            "cov_nondefault": 0.8053967155735536,
+            "cov_default": 0.0
+          }
+        }
+      },
+      "class_conditional": {
+        "pre_gfc_control": {
+          "coverage": 0.79658,
+          "avg_set_size": 1.0452,
+          "cov_default": 0.797373358348968,
+          "cov_nondefault": 0.796571451674854
+        },
+        "gfc": {
+          "coverage": 0.7920333333333334,
+          "avg_set_size": 1.0550833333333334,
+          "cov_default": 0.5836371923427529,
+          "cov_nondefault": 0.8084765877868086
+        },
+        "post_gfc_calm": {
+          "coverage": 0.8791,
+          "avg_set_size": 1.0343,
+          "cov_default": 0.4551804423748545,
+          "cov_nondefault": 0.8865102460267393
+        }
+      },
+      "aci_gfc": {
+        "coverage": 0.799975,
+        "avg_set_size": 0.854325,
+        "alpha_start": 0.2,
+        "alpha_end": 0.14000000000018042
+      },
+      "mondrian": {
+        "pre_gfc": {
+          "coverage": 0.79824,
+          "n": 50000,
+          "avg_set_size": 0.80126
+        },
+        "gfc": {
+          "coverage": 0.7956333333333333,
+          "n": 60000,
+          "avg_set_size": 0.8397333333333333
+        }
+      },
+      "weighted_gfc": {
+        "coverage": 0.7533333333333333,
+        "avg_set_size": 0.786,
+        "n": 3000
+      }
+    }
+  }
+}
