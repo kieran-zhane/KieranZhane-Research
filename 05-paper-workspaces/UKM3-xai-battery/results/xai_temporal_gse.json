@@ -1,0 +1,441 @@
+{
+  "dataset": "Freddie Mac SFLLD (Single-Family Loan-Level), rich stratified sample. REAL macro-regime retrain boundary (pre-GFC calm 1999-2004 -> GFC crisis 2005-2008). Replaces the Taiwan AGE-median covariate STUB in battery.py with a genuine temporal boundary \u2014 the GSE-gated wedge of UK-M3.",
+  "label": "fixed-horizon default within 36 months of origination",
+  "cutoff_vintage": 202209,
+  "seed": 0,
+  "topk": 3,
+  "target_reject_rate": 0.25,
+  "features_used": [
+    "credit_score",
+    "mi_pct",
+    "number_of_units",
+    "original_cltv",
+    "original_dti",
+    "original_upb",
+    "original_ltv",
+    "original_interest_rate",
+    "original_loan_term",
+    "number_of_borrowers"
+  ],
+  "protected_attributes": "ABSENT in SFLLD \u2014 adverse-action reasons are observable underwriting features by construction",
+  "economic_prior_sign": {
+    "credit_score": -1,
+    "original_ltv": 1,
+    "original_cltv": 1,
+    "original_dti": 1,
+    "original_interest_rate": 1,
+    "number_of_borrowers": -1
+  },
+  "imputation": {
+    "n_nan_cols": 10,
+    "imputed_with": "pre_gfc training medians"
+  },
+  "recourse_action_set": {
+    "raise_toward_good_standing": [
+      "credit_score"
+    ],
+    "lower_toward_good_standing": [
+      "original_ltv",
+      "original_cltv",
+      "original_dti"
+    ]
+  },
+  "n_train_per_block": 100000,
+  "n_eval_pool": 120000,
+  "B_bootstrap": 8,
+  "methods": [
+    "shap",
+    "gradient",
+    "occlusion"
+  ],
+  "block_default_rates": {
+    "pre_gfc": 0.0060108383423652855,
+    "gfc": 0.03301995872505159
+  },
+  "models": {
+    "scorecard": {
+      "auc_pre_gfc": 0.8738328519418151,
+      "auc_gfc_retrained": 0.8154757171631882,
+      "tau_pre_gfc": 0.006006445607406027,
+      "tau_gfc": 0.039477566983902854,
+      "n_declined_stability": 150,
+      "explanation_stability": {
+        "k3": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.7222222222222222,
+              "kendall_tau": 0.5754074074074075
+            },
+            "gradient": {
+              "rank_overlap@k": 0.7266666666666667,
+              "kendall_tau": 0.6065185185185185
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.7377777777777778,
+              "kendall_tau": 0.6098288426943651
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.8519444444444444,
+              "rank_overlap@k_std": 0.04092959175806034,
+              "kendall_tau": 0.8693703703703701
+            },
+            "gradient": {
+              "rank_overlap@k": 0.8913888888888889,
+              "rank_overlap@k_std": 0.04418587981820258,
+              "kendall_tau": 0.9172222222222219
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.9155555555555557,
+              "rank_overlap@k_std": 0.027999118151898074,
+              "kendall_tau": 0.9438456756169642
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.12972222222222218,
+            "gradient": 0.16472222222222221,
+            "occlusion": 0.17777777777777792
+          }
+        },
+        "k5": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.8039999999999998,
+              "kendall_tau": 0.5754074074074075
+            },
+            "gradient": {
+              "rank_overlap@k": 0.8293333333333331,
+              "kendall_tau": 0.6065185185185185
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.8639999999999998,
+              "kendall_tau": 0.6098288426943651
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.8886666666666665,
+              "rank_overlap@k_std": 0.02641548367487854,
+              "kendall_tau": 0.8693703703703701
+            },
+            "gradient": {
+              "rank_overlap@k": 0.9315,
+              "rank_overlap@k_std": 0.02448525633473702,
+              "kendall_tau": 0.9172222222222219
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.941,
+              "rank_overlap@k_std": 0.023149274046692907,
+              "kendall_tau": 0.9438456756169642
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.08466666666666667,
+            "gradient": 0.10216666666666685,
+            "occlusion": 0.07700000000000018
+          }
+        }
+      },
+      "global_importance_shift": {
+        "regime_global_kendall": 0.5555555555555555,
+        "bootstrap_global_kendall": 0.8555555555555554,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "original_interest_rate"
+      },
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.735,
+        "mean_action_level": 1.3945578231292517,
+        "robustness_bootstrap": 0.9430272108843538,
+        "robustness_bootstrap_std": 0.0236112982600592,
+        "robustness_regime_pre_to_gfc": 0.5136054421768708,
+        "regime_effect_robustness_drop": 0.42942176870748305
+      },
+      "T1_cross_method_disagreement": {
+        "n_instances": 300,
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.9077777777777777,
+            "sign_agree": 1.0,
+            "kendall_tau": 0.9431111111111109
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.8244444444444445,
+            "sign_agree": 0.9083175803402647,
+            "kendall_tau": 0.7925054625737402
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.84,
+            "sign_agree": 0.9434865900383141,
+            "kendall_tau": 0.7940535153241555
+          }
+        },
+        "mean_overlap@k": 0.8574074074074073,
+        "mean_sign_agree": 0.9506013901261929,
+        "mean_kendall_tau": 0.8432233630030023
+      }
+    },
+    "gbm": {
+      "auc_pre_gfc": 0.86490415437653,
+      "auc_gfc_retrained": 0.809174814944611,
+      "tau_pre_gfc": 0.005196323269046843,
+      "tau_gfc": 0.0407470241189003,
+      "n_declined_stability": 150,
+      "explanation_stability": {
+        "k3": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.62,
+              "kendall_tau": 0.456
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6377777777777777,
+              "kendall_tau": 0.3880078231020539
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.6022222222222222,
+              "kendall_tau": 0.26844887660219624
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.756111111111111,
+              "rank_overlap@k_std": 0.02679943798931631,
+              "kendall_tau": 0.6908148148148148
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6727777777777777,
+              "rank_overlap@k_std": 0.014218315435633018,
+              "kendall_tau": 0.5185982096609495
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.6816666666666666,
+              "rank_overlap@k_std": 0.03456520051178287,
+              "kendall_tau": 0.5812138675707155
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.13611111111111096,
+            "gradient": 0.03500000000000003,
+            "occlusion": 0.07944444444444443
+          }
+        },
+        "k5": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.7333333333333332,
+              "kendall_tau": 0.456
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6733333333333333,
+              "kendall_tau": 0.3880078231020539
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.7386666666666667,
+              "kendall_tau": 0.26844887660219624
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.7834999999999999,
+              "rank_overlap@k_std": 0.03106936683544666,
+              "kendall_tau": 0.6908148148148148
+            },
+            "gradient": {
+              "rank_overlap@k": 0.7109999999999999,
+              "rank_overlap@k_std": 0.01664999165832289,
+              "kendall_tau": 0.5185982096609495
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.7953333333333332,
+              "rank_overlap@k_std": 0.007859884081701045,
+              "kendall_tau": 0.5812138675707155
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.05016666666666669,
+            "gradient": 0.037666666666666515,
+            "occlusion": 0.05666666666666653
+          }
+        }
+      },
+      "global_importance_shift": {
+        "regime_global_kendall": 0.24444444444444444,
+        "bootstrap_global_kendall": 0.8166666666666667,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "credit_score"
+      },
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.56,
+        "mean_action_level": 1.1607142857142858,
+        "robustness_bootstrap": 0.8364955357142857,
+        "robustness_bootstrap_std": 0.09181510687922562,
+        "robustness_regime_pre_to_gfc": 0.65625,
+        "regime_effect_robustness_drop": 0.1802455357142857
+      },
+      "T1_cross_method_disagreement": {
+        "n_instances": 300,
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.3322222222222222,
+            "sign_agree": 0.49033977348434377,
+            "kendall_tau": 0.18648774153429
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.7244444444444444,
+            "sign_agree": 0.8536585365853658,
+            "kendall_tau": 0.6338861196957796
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.2511111111111111,
+            "sign_agree": 0.27573062261753495,
+            "kendall_tau": 0.07099702957286762
+          }
+        },
+        "mean_overlap@k": 0.4359259259259259,
+        "mean_sign_agree": 0.5399096442290815,
+        "mean_kendall_tau": 0.2971236302676457
+      }
+    },
+    "mlp": {
+      "auc_pre_gfc": 0.8693752064245339,
+      "auc_gfc_retrained": 0.809570085600324,
+      "tau_pre_gfc": 0.005538302941994181,
+      "tau_gfc": 0.04551148201328047,
+      "n_declined_stability": 150,
+      "explanation_stability": {
+        "k3": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.6133333333333333,
+              "kendall_tau": 0.4720000000000001
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6022222222222223,
+              "kendall_tau": 0.34903703703703703
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.6266666666666667,
+              "kendall_tau": 0.34651320432019245
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.6602777777777777,
+              "rank_overlap@k_std": 0.061908310337860845,
+              "kendall_tau": 0.5942222222222222
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6027777777777776,
+              "rank_overlap@k_std": 0.05350377856738395,
+              "kendall_tau": 0.40114814814814814
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.6572222222222222,
+              "rank_overlap@k_std": 0.041836690141254115,
+              "kendall_tau": 0.45939069811483213
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.046944444444444455,
+            "gradient": 0.0005555555555553093,
+            "occlusion": 0.030555555555555447
+          }
+        },
+        "k5": {
+          "regime_pre_to_gfc": {
+            "shap": {
+              "rank_overlap@k": 0.7013333333333333,
+              "kendall_tau": 0.4720000000000001
+            },
+            "gradient": {
+              "rank_overlap@k": 0.6559999999999999,
+              "kendall_tau": 0.34903703703703703
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.7706666666666666,
+              "kendall_tau": 0.34651320432019245
+            }
+          },
+          "bootstrap_baseline": {
+            "shap": {
+              "rank_overlap@k": 0.7141666666666666,
+              "rank_overlap@k_std": 0.04120376196417015,
+              "kendall_tau": 0.5942222222222222
+            },
+            "gradient": {
+              "rank_overlap@k": 0.7041666666666666,
+              "rank_overlap@k_std": 0.015569735600409746,
+              "kendall_tau": 0.40114814814814814
+            },
+            "occlusion": {
+              "rank_overlap@k": 0.8153333333333332,
+              "rank_overlap@k_std": 0.014922019523732923,
+              "kendall_tau": 0.45939069811483213
+            }
+          },
+          "regime_effect_overlap_drop": {
+            "shap": 0.012833333333333363,
+            "gradient": 0.04816666666666669,
+            "occlusion": 0.04466666666666663
+          }
+        }
+      },
+      "global_importance_shift": {
+        "regime_global_kendall": 0.28888888888888886,
+        "bootstrap_global_kendall": 0.661111111111111,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "original_interest_rate"
+      },
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.65,
+        "mean_action_level": 1.0538461538461539,
+        "robustness_bootstrap": 0.8278846153846153,
+        "robustness_bootstrap_std": 0.04508990033728213,
+        "robustness_regime_pre_to_gfc": 0.5615384615384615,
+        "regime_effect_robustness_drop": 0.2663461538461538
+      },
+      "T1_cross_method_disagreement": {
+        "n_instances": 300,
+        "methods": [
+          "shap",
+          "gradient",
+          "occlusion"
+        ],
+        "pairwise": {
+          "shap|gradient": {
+            "overlap@k": 0.6822222222222223,
+            "sign_agree": 0.6585160202360877,
+            "kendall_tau": 0.2831111111111111
+          },
+          "shap|occlusion": {
+            "overlap@k": 0.7122222222222222,
+            "sign_agree": 0.8291630716134599,
+            "kendall_tau": 0.594901466982928
+          },
+          "gradient|occlusion": {
+            "overlap@k": 0.64,
+            "sign_agree": 0.5980392156862745,
+            "kendall_tau": 0.3826332074052948
+          }
+        },
+        "mean_overlap@k": 0.6781481481481482,
+        "mean_sign_agree": 0.695239435845274,
+        "mean_kendall_tau": 0.42021526183311125
+      }
+    }
+  }
+}
