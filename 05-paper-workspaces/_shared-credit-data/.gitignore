@@ -6,6 +6,10 @@
 **/__pycache__/
 *.pyc
 
+# run logs (regenerable)
+*.log
+code/*.log
+
 # Bulk raw datasets — regenerate via code/01_download.py; data/raw/MANIFEST.md
 # carries the sha256 provenance. UCI sets are CC BY 4.0 but kept out of git.
 data/raw/*.xls

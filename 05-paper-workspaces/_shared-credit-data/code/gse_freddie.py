@@ -513,12 +513,13 @@ def compute_default_labels(
     is_ce_zb = p["zero_balance_code"].isin(zb_codes)
     zb_month = (p.loc[is_ce_zb]
                 .groupby("loan_sequence_number")["_mrp"].min())
-    credit_event_zb = g["zero_balance_code"].apply(
-        lambda s: bool(s.isin(zb_codes).any()))
+    # vectorised (was a per-group Python .apply — prohibitive at ~10M rows/quarter)
+    credit_event_zb = is_ce_zb.groupby(p["loan_sequence_number"], sort=False).any()
 
-    # terminal ZB = the (single) non-null zero-balance code on the loan
-    terminal_zb = g["zero_balance_code"].apply(
-        lambda s: s.dropna().iloc[-1] if s.notna().any() else pd.NA)
+    # terminal ZB = the (single) non-null zero-balance code on the loan. A loan has
+    # at most one zero-balance event, so last-of-non-null is unambiguous.
+    terminal_zb = (p.loc[p["zero_balance_code"].notna()]
+                   .groupby("loan_sequence_number")["zero_balance_code"].last())
 
     out = pd.DataFrame(index=g.size().index)
     out["ever_d180"] = ever_d180.reindex(out.index).fillna(False)
