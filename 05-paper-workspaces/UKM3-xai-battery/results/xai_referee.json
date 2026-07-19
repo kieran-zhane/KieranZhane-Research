@@ -1,0 +1,183 @@
+{
+  "generated_by": "run_xai_referee.py",
+  "purpose": "Referee computations for the UK-M3 temporal arm: (a) threshold-neutralised (matched reject-rate) recourse robustness, isolating the regime effect from the operating-point shift; (b) B=10 bootstrap global-importance Kendall with retained per-bootstrap values so Finding 3 has a real SD.",
+  "seed": 0,
+  "target_reject_rate": 0.25,
+  "B_bootstrap": 10,
+  "bootstrap_seed0": 1000,
+  "matched_threshold_definition": "Each model's decision threshold is reset to the (1 - r_pre) quantile of that model's PD on the held-out pre-GFC eval pool, where r_pre is the fraction of the SAME eval pool the pre-GFC model rejects. The GFC-retrained model and every bootstrap then reject an identical fraction of the common population, so recourse survival isolates the risk-ordering (logic) change from the base-rate-driven cutoff inflation. Raw = each model's own (1-0.25)-quantile-of-training tau.",
+  "eval_pool_note": "eval pool = held-out pre-GFC applicants (base.X_test_orig)",
+  "models": {
+    "scorecard": {
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.735,
+        "n_valid_counterfactuals": 294,
+        "mean_action_level": 1.3945578231292517,
+        "eval_pool_reject_rate_pre_gfc": 0.251975,
+        "tau_pre_gfc": 0.006006445607406027,
+        "tau_gfc_raw": 0.039477566983902854,
+        "tau_gfc_matched": 0.05873742552104552,
+        "tau_gfc_raw_over_matched": 0.6721024395214276,
+        "raw": {
+          "robustness_regime_gfc": 0.5136054421768708,
+          "robustness_bootstrap_mean": 0.9336734693877553,
+          "robustness_bootstrap_std": 0.028223095277427196,
+          "regime_effect_drop": 0.42006802721088454
+        },
+        "matched_threshold": {
+          "robustness_regime_gfc": 0.6802721088435374,
+          "robustness_bootstrap_mean": 0.9336734693877553,
+          "robustness_bootstrap_std": 0.028508596282721434,
+          "regime_effect_drop": 0.2534013605442179
+        },
+        "regime_drop_attributable_to_threshold_shift": 0.16666666666666663
+      },
+      "global_importance_kendall": {
+        "B": 10,
+        "regime_global_kendall": 0.5555555555555555,
+        "bootstrap_global_kendall_mean": 0.8533333333333332,
+        "bootstrap_global_kendall_std": 0.05277485372016852,
+        "bootstrap_global_kendall_values": [
+          0.911111111111111,
+          0.911111111111111,
+          0.911111111111111,
+          0.8222222222222221,
+          0.8222222222222221,
+          0.911111111111111,
+          0.7777777777777777,
+          0.7777777777777777,
+          0.8222222222222221,
+          0.8666666666666666
+        ],
+        "regime_effect_drop": 0.2977777777777777,
+        "regime_z_vs_bootstrap": 5.642417871145676,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "original_interest_rate"
+      },
+      "determinism_checks": {
+        "published_regime_raw_recourse": 0.5136054421768708,
+        "recomputed_regime_raw_recourse": 0.5136054421768708,
+        "raw_recourse_matches_published": true,
+        "published_regime_global_kendall": 0.5555555555555555,
+        "recomputed_regime_global_kendall": 0.5555555555555555,
+        "published_bootstrap_global_kendall_B8": 0.8555555555555554,
+        "recomputed_bootstrap_global_kendall_first8": 0.8555555555555554
+      }
+    },
+    "gbm": {
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.56,
+        "n_valid_counterfactuals": 224,
+        "mean_action_level": 1.1607142857142858,
+        "eval_pool_reject_rate_pre_gfc": 0.2521333333333333,
+        "tau_pre_gfc": 0.005196323269046843,
+        "tau_gfc_raw": 0.0407470241189003,
+        "tau_gfc_matched": 0.04767389598637817,
+        "tau_gfc_raw_over_matched": 0.8547030460976573,
+        "raw": {
+          "robustness_regime_gfc": 0.65625,
+          "robustness_bootstrap_mean": 0.8433035714285714,
+          "robustness_bootstrap_std": 0.08410055517118804,
+          "regime_effect_drop": 0.18705357142857137
+        },
+        "matched_threshold": {
+          "robustness_regime_gfc": 0.71875,
+          "robustness_bootstrap_mean": 0.8441964285714286,
+          "robustness_bootstrap_std": 0.08478500157661696,
+          "regime_effect_drop": 0.12544642857142863
+        },
+        "regime_drop_attributable_to_threshold_shift": 0.0625
+      },
+      "global_importance_kendall": {
+        "B": 10,
+        "regime_global_kendall": 0.24444444444444444,
+        "bootstrap_global_kendall_mean": 0.7555555555555555,
+        "bootstrap_global_kendall_std": 0.15807483772247766,
+        "bootstrap_global_kendall_values": [
+          0.7333333333333333,
+          0.9555555555555554,
+          0.911111111111111,
+          0.8666666666666666,
+          0.8666666666666666,
+          0.8666666666666666,
+          0.6,
+          0.7333333333333333,
+          0.4666666666666666,
+          0.5555555555555555
+        ],
+        "regime_effect_drop": 0.5111111111111111,
+        "regime_z_vs_bootstrap": 3.2333489534143167,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "credit_score"
+      },
+      "determinism_checks": {
+        "published_regime_raw_recourse": 0.65625,
+        "recomputed_regime_raw_recourse": 0.65625,
+        "raw_recourse_matches_published": true,
+        "published_regime_global_kendall": 0.24444444444444444,
+        "recomputed_regime_global_kendall": 0.24444444444444444,
+        "published_bootstrap_global_kendall_B8": 0.8166666666666667,
+        "recomputed_bootstrap_global_kendall_first8": 0.8166666666666667
+      }
+    },
+    "mlp": {
+      "recourse_robustness": {
+        "n_rejected": 400,
+        "recourse_validity": 0.65,
+        "n_valid_counterfactuals": 260,
+        "mean_action_level": 1.0538461538461539,
+        "eval_pool_reject_rate_pre_gfc": 0.2533166666666667,
+        "tau_pre_gfc": 0.005538302941994181,
+        "tau_gfc_raw": 0.04551148201328047,
+        "tau_gfc_matched": 0.06188244697323969,
+        "tau_gfc_raw_over_matched": 0.7354505879989096,
+        "raw": {
+          "robustness_regime_gfc": 0.5615384615384615,
+          "robustness_bootstrap_mean": 0.8157692307692306,
+          "robustness_bootstrap_std": 0.051728981953683334,
+          "regime_effect_drop": 0.25423076923076904
+        },
+        "matched_threshold": {
+          "robustness_regime_gfc": 0.6730769230769231,
+          "robustness_bootstrap_mean": 0.8115384615384615,
+          "robustness_bootstrap_std": 0.052959736855564626,
+          "regime_effect_drop": 0.1384615384615384
+        },
+        "regime_drop_attributable_to_threshold_shift": 0.11153846153846159
+      },
+      "global_importance_kendall": {
+        "B": 10,
+        "regime_global_kendall": 0.28888888888888886,
+        "bootstrap_global_kendall_mean": 0.6133333333333333,
+        "bootstrap_global_kendall_std": 0.17218996113609344,
+        "bootstrap_global_kendall_values": [
+          0.4666666666666666,
+          0.6,
+          0.5555555555555555,
+          0.7777777777777777,
+          0.7333333333333333,
+          0.9555555555555554,
+          0.4666666666666666,
+          0.7333333333333333,
+          0.37777777777777777,
+          0.4666666666666666
+        ],
+        "regime_effect_drop": 0.3244444444444444,
+        "regime_z_vs_bootstrap": 1.884223925156786,
+        "pre_gfc_top_feature": "credit_score",
+        "gfc_top_feature": "original_interest_rate"
+      },
+      "determinism_checks": {
+        "published_regime_raw_recourse": 0.5615384615384615,
+        "recomputed_regime_raw_recourse": 0.5615384615384615,
+        "raw_recourse_matches_published": true,
+        "published_regime_global_kendall": 0.28888888888888886,
+        "recomputed_regime_global_kendall": 0.28888888888888886,
+        "published_bootstrap_global_kendall_B8": 0.661111111111111,
+        "recomputed_bootstrap_global_kendall_first8": 0.661111111111111
+      }
+    }
+  }
+}

@@ -127,9 +127,13 @@ red-team referees demanded (R1-major-2/3/5), which the earlier draft could not r
 
    So the collapse is a COVARIATE shift in the defaulter feature distribution P(x|Y=1) --
    GFC defaulters are prime-looking loans whose feature profile differs from pre-crisis
-   defaulters -- and it is repairable by reweighting the defaulter calibration OR by
-   in-regime recalibration (Finding 5). This is a sharper, more useful mechanism than the
-   retracted "concept shift" framing, and it gives a second, label-free repair.
+   defaulters. This is a sharper, more useful mechanism than the retracted "concept shift"
+   framing. NOTE (honesty): the weighted-CP domain classifier is fit on the crisis-era
+   defaulter slice, so it uses the same in-regime information as in-regime recalibration
+   (Finding 5); it is therefore a mechanism-IDENTIFYING diagnostic (reweighting on the
+   defaulter feature distribution recovers coverage, so the score law is stable given
+   features), NOT a separate label-free repair. The operational repair remains in-regime
+   recalibration.
 
 2. MULTI-SEED CIs (8 seeds, default-class coverage, alpha=0.1): control 0.911 (SD 0.022),
    GFC 0.745 (0.038), post-GFC 0.533 (0.065), COVID 0.440 (0.099), rate-shock 0.600 (0.060).

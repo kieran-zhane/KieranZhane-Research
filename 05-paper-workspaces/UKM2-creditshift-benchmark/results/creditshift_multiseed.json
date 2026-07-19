@@ -1,0 +1,224 @@
+{
+  "analysis": "CreditShift (UK-M2) multi-seed split-and-fit CIs",
+  "complements": "analytic Wilson CIs in RESULTS.md (per-draw sampling noise)",
+  "quantifies": "split (train/calib/control) + per-regime OOT draw + gbm refit variation",
+  "model": "gbm (HistGradientBoosting, representative)",
+  "data": "Freddie SFLLD (real)",
+  "alpha": 0.1,
+  "horizon_months": 36,
+  "cutoff_vintage": 202209,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "panels": [
+    "pre_gfc_control",
+    "gfc",
+    "post_gfc_calm",
+    "covid_forbearance",
+    "rate_shock"
+  ],
+  "metric": "default_class_conformal_coverage",
+  "z_95": 1.959963984540054,
+  "per_seed": {
+    "0": {
+      "pre_gfc_control": 0.9305135951661632,
+      "gfc": 0.7632103688933201,
+      "post_gfc_calm": 0.45143884892086333,
+      "covid_forbearance": 0.32136105860113423,
+      "rate_shock": 0.52
+    },
+    "1": {
+      "pre_gfc_control": 0.8618421052631579,
+      "gfc": 0.6651741293532338,
+      "post_gfc_calm": 0.3156862745098039,
+      "covid_forbearance": 0.12280701754385964,
+      "rate_shock": 0.36363636363636365
+    },
+    "2": {
+      "pre_gfc_control": 0.8655737704918033,
+      "gfc": 0.6568077511473738,
+      "post_gfc_calm": 0.24040066777963273,
+      "covid_forbearance": 0.08270676691729323,
+      "rate_shock": 0.33719433719433717
+    },
+    "3": {
+      "pre_gfc_control": 0.8844884488448845,
+      "gfc": 0.7204568023833168,
+      "post_gfc_calm": 0.47619047619047616,
+      "covid_forbearance": 0.4357429718875502,
+      "rate_shock": 0.6081794195250659
+    },
+    "4": {
+      "pre_gfc_control": 0.8737864077669902,
+      "gfc": 0.6827551533433887,
+      "post_gfc_calm": 0.4478114478114478,
+      "covid_forbearance": 0.37406015037593987,
+      "rate_shock": 0.5481852315394243
+    },
+    "5": {
+      "pre_gfc_control": 0.9393939393939394,
+      "gfc": 0.7688492063492064,
+      "post_gfc_calm": 0.5490506329113924,
+      "covid_forbearance": 0.5295275590551181,
+      "rate_shock": 0.6369268897149938
+    }
+  },
+  "summary": {
+    "pre_gfc_control": {
+      "n_seeds": 6,
+      "seed_values": [
+        0.9305135951661632,
+        0.8618421052631579,
+        0.8655737704918033,
+        0.8844884488448845,
+        0.8737864077669902,
+        0.9393939393939394
+      ],
+      "mean": 0.8925997111544897,
+      "sd": 0.033832904536416034,
+      "se": 0.013812225438418924,
+      "ci95_mean": [
+        0.8655282467488407,
+        0.9196711755601387
+      ],
+      "ci95_spread": [
+        0.8262884367707324,
+        0.9589109855382469
+      ],
+      "min": 0.8618421052631579,
+      "max": 0.9393939393939394
+    },
+    "gfc": {
+      "n_seeds": 6,
+      "seed_values": [
+        0.7632103688933201,
+        0.6651741293532338,
+        0.6568077511473738,
+        0.7204568023833168,
+        0.6827551533433887,
+        0.7688492063492064
+      ],
+      "mean": 0.7095422352449733,
+      "sd": 0.048956543090654066,
+      "se": 0.01998642502377997,
+      "ci95_mean": [
+        0.6703695620186545,
+        0.7487149084712921
+      ],
+      "ci95_spread": [
+        0.6135891739797081,
+        0.8054952965102384
+      ],
+      "min": 0.6568077511473738,
+      "max": 0.7688492063492064
+    },
+    "post_gfc_calm": {
+      "n_seeds": 6,
+      "seed_values": [
+        0.45143884892086333,
+        0.3156862745098039,
+        0.24040066777963273,
+        0.47619047619047616,
+        0.4478114478114478,
+        0.5490506329113924
+      ],
+      "mean": 0.4134297246872694,
+      "sd": 0.11353552366877652,
+      "se": 0.04635068344469748,
+      "ci95_mean": [
+        0.3225840544768454,
+        0.5042753948976934
+      ],
+      "ci95_spread": [
+        0.19090418733057257,
+        0.6359552620439662
+      ],
+      "min": 0.24040066777963273,
+      "max": 0.5490506329113924
+    },
+    "covid_forbearance": {
+      "n_seeds": 6,
+      "seed_values": [
+        0.32136105860113423,
+        0.12280701754385964,
+        0.08270676691729323,
+        0.4357429718875502,
+        0.37406015037593987,
+        0.5295275590551181
+      ],
+      "mean": 0.31103425406348256,
+      "sd": 0.17603035481401813,
+      "se": 0.07186409142257015,
+      "ci95_mean": [
+        0.17018322309355124,
+        0.45188528503341385
+      ],
+      "ci95_spread": [
+        -0.03397890155779992,
+        0.656047409684765
+      ],
+      "min": 0.08270676691729323,
+      "max": 0.5295275590551181
+    },
+    "rate_shock": {
+      "n_seeds": 6,
+      "seed_values": [
+        0.52,
+        0.36363636363636365,
+        0.33719433719433717,
+        0.6081794195250659,
+        0.5481852315394243,
+        0.6369268897149938
+      ],
+      "mean": 0.5023537069350308,
+      "sd": 0.1250928151575456,
+      "se": 0.051068927937380014,
+      "ci95_mean": [
+        0.4022604474486946,
+        0.602446966421367
+      ],
+      "ci95_spread": [
+        0.25717629450151525,
+        0.7475311193685463
+      ],
+      "min": 0.33719433719433717,
+      "max": 0.6369268897149938
+    }
+  },
+  "headline_collapse_check": {
+    "definition": "each crisis regime CI95(mean) strictly below control CI95(mean): crisis_upper < control_lower",
+    "control_ci95_lower": 0.8655282467488407,
+    "by_regime": {
+      "gfc": {
+        "crisis_ci95_upper": 0.7487149084712921,
+        "control_ci95_lower": 0.8655282467488407,
+        "crisis_upper_below_control_lower": true,
+        "gap_pp": 11.681333827754859
+      },
+      "post_gfc_calm": {
+        "crisis_ci95_upper": 0.5042753948976934,
+        "control_ci95_lower": 0.8655282467488407,
+        "crisis_upper_below_control_lower": true,
+        "gap_pp": 36.125285185114734
+      },
+      "covid_forbearance": {
+        "crisis_ci95_upper": 0.45188528503341385,
+        "control_ci95_lower": 0.8655282467488407,
+        "crisis_upper_below_control_lower": true,
+        "gap_pp": 41.364296171542684
+      },
+      "rate_shock": {
+        "crisis_ci95_upper": 0.602446966421367,
+        "control_ci95_lower": 0.8655282467488407,
+        "crisis_upper_below_control_lower": true,
+        "gap_pp": 26.30812803274737
+      }
+    },
+    "headline_survives": true
+  }
+}

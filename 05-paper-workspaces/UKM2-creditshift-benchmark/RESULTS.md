@@ -160,14 +160,52 @@ Excluding COVID: gbm and lightgbm swap robustness ranks (gbm 0.352 < lightgbm
 remain one cluster clearly ahead of logistic/mlp in every subset; only the ordinal
 winner within the cluster moves → report the cluster, not a single winner.
 
+### Multi-seed split CIs (added at referee revision)
+
+The Wilson intervals above hold the SEED=0 draw fixed and quantify only sampling
+noise in the coverage estimate for that one partition. `code/run_multiseed_ci.py`
+quantifies a distinct source: how far the headline moves when the arbitrary calm
+train/calib/control split AND the four per-regime out-of-time test draws are
+re-drawn, and the representative gbm is refit from scratch, under six seeds (0 to
+5). Seed 0 reproduces the gbm coverage row in section 1 exactly. Default-class
+coverage, alpha=0.1; results in `results/creditshift_multiseed.json`.
+
+| regime | mean cov_default | SD | 95% normal CI (of mean) | seed min, max |
+|---|---:|---:|---|---:|
+| pre-GFC control | 0.893 | 0.034 | [0.866, 0.920] | 0.862, 0.939 |
+| GFC | 0.710 | 0.049 | [0.670, 0.749] | 0.657, 0.769 |
+| post-GFC calm | 0.413 | 0.114 | [0.323, 0.504] | 0.240, 0.549 |
+| COVID (forbearance) | 0.311 | 0.176 | [0.170, 0.452] | 0.083, 0.529 |
+| rate-shock | 0.502 | 0.125 | [0.402, 0.602] | 0.337, 0.637 |
+
+The collapse survives split-and-fit variation: every crisis regime's 95% CI upper
+bound lies strictly below the control CI lower bound (0.866), with margins of 11.7
+pp (GFC), 36.1 pp (post-GFC calm), 41.4 pp (COVID) and 26.3 pp (rate-shock). The
+control mean coverage (0.893) sits near nominal (0.90) while every out-of-time
+regime is far beneath it, so the finding that default-class coverage collapses
+across every regime boundary is not an artefact of the SEED=0 partition.
+
+Two honest caveats. First, split-and-fit variation is materially larger than the
+per-draw Wilson noise: the seed SD reaches 11 to 18 pp on the post-GFC-calm, COVID
+and rate-shock panels (against Wilson half-widths of 3 to 4 pp), because which
+loans land in the 300k train, 60k calib and 60k out-of-time draws matters when a
+panel rests on only 300 to 800 defaulters. Single-seed point estimates on those
+regimes should be read to roughly plus or minus 10 pp, not the plus or minus 4 pp
+the Wilson interval alone implies. Second, the ordering among the crisis regimes is
+not seed-stable (COVID is not always the worst; post-GFC-calm and rate-shock cross
+seeds), so only the control-versus-crisis gap is defended, never the fine
+crisis-to-crisis ranking, consistent with section 6's tier-not-ordinal position.
+
 ## Reproduction
 ```
 # 1. build the <=50k/quarter SEED=0 stratified frame from a licensed download
 #    (gse_freddie.py, DEFAULT_REGIME_BINS)
 # 2. run the benchmark against that frame:
 _shared-credit-data/.venv/bin/python code/run_creditshift_gse.py --frame /path/to/frame
+# 3. multi-seed split-and-fit CIs on the gbm default-class coverage headline:
+_shared-credit-data/.venv/bin/python code/run_multiseed_ci.py --frame /path/to/frame
 ```
-→ `results/creditshift_gse.json`. Deterministic (SEED=0) for a fixed frame + data
+→ `results/creditshift_gse.json` (+ `results/creditshift_multiseed.json`). Deterministic (SEED=0) for a fixed frame + data
 release; version + rule_hash + data release stamped in. Aggregate JSON + prose only;
 no raw GSE rows written (licence). Canonical rule: `code/build_splits.py` →
 `data/processed/SPLIT_RULE.json`.
