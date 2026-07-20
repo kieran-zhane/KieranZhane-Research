@@ -321,10 +321,19 @@ def derive_states(perf: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         default=UNKNOWN,
     ).astype(np.uint8)
 
+    # FORB_MOD sub-source bitmask (G2 composition-drift attack): which trigger(s)
+    # put the month in state 3 — 1 = modification_flag 'Y', 2 = borrower-assistance
+    # F/R/T, 4 = payment-deferral Y/P. Zero outside state 3.
+    fsrc = ((mod == "Y").to_numpy().astype(np.uint8)
+            + bac.isin(("F", "R", "T")).to_numpy().astype(np.uint8) * 2
+            + pdfl.isin(("Y", "P")).to_numpy().astype(np.uint8) * 4)
+    fsrc = np.where(state == 3, fsrc, 0).astype(np.uint8)
+
     out = pd.DataFrame({
         "lid": perf["loan_sequence_number"],
         "mrp": mrp,
         "state": state,
+        "fsrc": fsrc,
         "zb": zb,
         "zbdate": zbdate,
         "upb": pd.to_numeric(perf["current_actual_upb"], errors="coerce"),
@@ -366,7 +375,7 @@ def truncate_at_absorption(typed: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
     cutoff = np.minimum(term["mrp"].to_numpy(), term["terminal_month"].to_numpy())
     cutoff_map = pd.Series(cutoff, index=term["lid"].to_numpy())
 
-    inlife = typed.loc[~absorbing, ["lid", "mrp", "state"]].copy()
+    inlife = typed.loc[~absorbing, ["lid", "mrp", "state", "fsrc"]].copy()
     lim = inlife["lid"].map(cutoff_map)
     inlife = inlife[lim.isna() | (inlife["mrp"] < lim)]
 
@@ -374,6 +383,7 @@ def truncate_at_absorption(typed: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
         "lid": term["lid"].to_numpy(),
         "mrp": term["terminal_month"].to_numpy(),
         "state": term["state"].to_numpy(),
+        "fsrc": np.zeros(len(term), dtype=np.uint8),
     })
     states = pd.concat([inlife, term_rows], ignore_index=True)
     # Stable sort keeps terminal rows (appended last) last within a duplicated
@@ -384,6 +394,7 @@ def truncate_at_absorption(typed: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFr
                     .rename(columns={"lid": "loan_id", "mrp": "month"}))
     states["month"] = states["month"].astype(np.int32)
     states["state"] = states["state"].astype(np.uint8)
+    states["fsrc"] = states["fsrc"].astype(np.uint8)
     terminals = term[["lid", "state", "terminal_month"]].rename(
         columns={"lid": "loan_id", "state": "terminal_state"})
     return states, terminals

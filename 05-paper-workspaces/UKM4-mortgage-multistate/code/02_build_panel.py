@@ -124,6 +124,7 @@ PANEL_SCHEMA = pa.schema(
     [("loan_id", pa.string()),
      ("month", pa.int32()),                 # YYYYMM of t (the FROM month)
      ("from_state", pa.uint8()),
+     ("from_fsrc", pa.uint8()),             # FORB_MOD trigger bitmask at t (0 outside state 3)
      ("to_state", pa.uint8()),
      ("duration", pa.int16()),
      ("loan_age", pa.int16()),
@@ -195,10 +196,13 @@ def build_quarter_panel(states: pd.DataFrame, static: pd.DataFrame
 
     censored_no_next = int((from_ok & ~has_next).sum())   # right-censoring
 
+    fsrc = (df["fsrc"].to_numpy(np.uint8) if "fsrc" in df.columns
+            else np.zeros(len(df), np.uint8))
     panel = pd.DataFrame({
         "loan_id": lid[rows],
         "month": df["month"].to_numpy()[rows],
         "from_state": st[rows],
+        "from_fsrc": fsrc[rows],
         "to_state": st[1:][rows[:-1]],
         "duration": np.clip(duration[rows], 1, np.iinfo(np.int16).max)
                       .astype(np.int16),
