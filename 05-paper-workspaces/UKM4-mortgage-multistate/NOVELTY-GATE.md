@@ -35,7 +35,8 @@ D-calibration) NOT yet applied to mortgage multistate models across regimes.
 ## Already settled (never claim these)
 Joint competing-risk prepay/default hazards (Deng-Quigley-Van Order 2000 lineage); cure/
 resolution episodes (Ambrose & Capone 1998/2000) and modification-vs-self-cure redefault
-(An et al. 2021); multistate mortgage stress frameworks (Bocchio 2023, Djeundje 2025);
+(Calem, Jagtiani & Maingi 2021; corrected from the mis-attributed An et al. by S5
+reference verification); multistate mortgage stress frameworks (Bocchio 2023, Djeundje 2025);
 "ML beats econometrics" (Sirignano 2021, Blumenstock 2022); spatial frailty/contagion
 (Babii-Chen-Ghysels 2019, Calabrese & Crook 2020, now + ML + loss in Kündig-Sigrist).
 
