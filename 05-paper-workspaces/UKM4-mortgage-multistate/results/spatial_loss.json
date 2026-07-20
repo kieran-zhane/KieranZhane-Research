@@ -1,0 +1,859 @@
+{
+ "generated": "2026-07-21 00:24:18",
+ "script": "05-paper-workspaces/UKM4-mortgage-multistate/code/05_spatial_loss.py",
+ "seed": 0,
+ "f_keep": 0.08,
+ "panel": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts/panel.parquet",
+ "training_rows": null,
+ "arm1_spatial": {
+  "transitions": [
+   "0->1",
+   "2->5"
+  ],
+  "min_at_risk_per_state": 200,
+  "regimes": [
+   "calm_control",
+   "gfc",
+   "post_gfc",
+   "covid",
+   "rate_shock",
+   "post"
+  ],
+  "residuals_by_transition_regime": {
+   "0->1": {
+    "calm_control": {
+     "n_states": 53,
+     "at_risk_rows": 1262430,
+     "pop_weighted_mean_resid": -0.002255086312417081,
+     "pop_weighted_sd_resid": 0.0011156507200423514,
+     "worst5": [
+      {
+       "state": "GU",
+       "at_risk": 577,
+       "obs": 0.010398613518197574,
+       "pred": 0.019220721034036176,
+       "resid": -0.008822107515838602
+      },
+      {
+       "state": "DC",
+       "at_risk": 1597,
+       "obs": 0.005635566687539136,
+       "pred": 0.012597717587064752,
+       "resid": -0.006962150899525617
+      },
+      {
+       "state": "VT",
+       "at_risk": 5087,
+       "obs": 0.002162374680558286,
+       "pred": 0.007706650195611045,
+       "resid": -0.0055442755150527595
+      },
+      {
+       "state": "WY",
+       "at_risk": 2278,
+       "obs": 0.0030728709394205445,
+       "pred": 0.008371620608966268,
+       "resid": -0.005298749669545723
+      },
+      {
+       "state": "ME",
+       "at_risk": 5459,
+       "obs": 0.0031141234658362336,
+       "pred": 0.008008552080673009,
+       "resid": -0.0048944286148367745
+      }
+     ]
+    },
+    "gfc": {
+     "n_states": 54,
+     "at_risk_rows": 6984002,
+     "pop_weighted_mean_resid": -0.0004522078975094813,
+     "pop_weighted_sd_resid": 0.0012165918606263247,
+     "worst5": [
+      {
+       "state": "VI",
+       "at_risk": 286,
+       "obs": 0.0,
+       "pred": 0.007695710403636339,
+       "resid": -0.007695710403636339
+      },
+      {
+       "state": "GU",
+       "at_risk": 2610,
+       "obs": 0.00996168582375479,
+       "pred": 0.014407646259940055,
+       "resid": -0.0044459604361852655
+      },
+      {
+       "state": "ND",
+       "at_risk": 14749,
+       "obs": 0.003525662756797071,
+       "pred": 0.007585297860645638,
+       "resid": -0.004059635103848567
+      },
+      {
+       "state": "RI",
+       "at_risk": 21382,
+       "obs": 0.013703114769432232,
+       "pred": 0.009915247407811372,
+       "resid": 0.0037878673616208603
+      },
+      {
+       "state": "SD",
+       "at_risk": 18938,
+       "obs": 0.003643468159256521,
+       "pred": 0.006992025646553091,
+       "resid": -0.00334855748729657
+      }
+     ]
+    },
+    "post_gfc": {
+     "n_states": 54,
+     "at_risk_rows": 18823840,
+     "pop_weighted_mean_resid": -0.0019941830994328726,
+     "pop_weighted_sd_resid": 0.0005716262293795969,
+     "worst5": [
+      {
+       "state": "VI",
+       "at_risk": 960,
+       "obs": 0.0,
+       "pred": 0.0056287905446775945,
+       "resid": -0.0056287905446775945
+      },
+      {
+       "state": "WY",
+       "at_risk": 28114,
+       "obs": 0.004588461264850252,
+       "pred": 0.007873680628656258,
+       "resid": -0.003285219363806006
+      },
+      {
+       "state": "ND",
+       "at_risk": 37314,
+       "obs": 0.00316235193225063,
+       "pred": 0.006319269651238471,
+       "resid": -0.003156917718987841
+      },
+      {
+       "state": "AK",
+       "at_risk": 42203,
+       "obs": 0.0044783546193398575,
+       "pred": 0.007298350839936033,
+       "resid": -0.002819996220596176
+      },
+      {
+       "state": "WA",
+       "at_risk": 528283,
+       "obs": 0.004141719495043376,
+       "pred": 0.006901872235714011,
+       "resid": -0.0027601527406706343
+      }
+     ]
+    },
+    "covid": {
+     "n_states": 54,
+     "at_risk_rows": 4095729,
+     "pop_weighted_mean_resid": -0.0031943952641100564,
+     "pop_weighted_sd_resid": 0.0006938607312212597,
+     "worst5": [
+      {
+       "state": "VI",
+       "at_risk": 365,
+       "obs": 0.0,
+       "pred": 0.00483810061004582,
+       "resid": -0.00483810061004582
+      },
+      {
+       "state": "AZ",
+       "at_risk": 108582,
+       "obs": 0.0032694185039877696,
+       "pred": 0.007724187763708241,
+       "resid": -0.004454769259720472
+      },
+      {
+       "state": "FL",
+       "at_risk": 257754,
+       "obs": 0.004042614275627149,
+       "pred": 0.008440585070278719,
+       "resid": -0.00439797079465157
+      },
+      {
+       "state": "CT",
+       "at_risk": 47649,
+       "obs": 0.004260320258557367,
+       "pred": 0.00827784457213302,
+       "resid": -0.004017524313575652
+      },
+      {
+       "state": "MN",
+       "at_risk": 103377,
+       "obs": 0.0029890594619692967,
+       "pred": 0.006978183536964597,
+       "resid": -0.0039891240749953
+      }
+     ]
+    },
+    "rate_shock": {
+     "n_states": 54,
+     "at_risk_rows": 6041681,
+     "pop_weighted_mean_resid": -0.0024064835960662494,
+     "pop_weighted_sd_resid": 0.0004845247853121966,
+     "worst5": [
+      {
+       "state": "GU",
+       "at_risk": 1500,
+       "obs": 0.014,
+       "pred": 0.007458918068858323,
+       "resid": 0.0065410819311416775
+      },
+      {
+       "state": "AK",
+       "at_risk": 12147,
+       "obs": 0.003375319008808759,
+       "pred": 0.007198542604568392,
+       "resid": -0.003823223595759633
+      },
+      {
+       "state": "VI",
+       "at_risk": 446,
+       "obs": 0.011210762331838564,
+       "pred": 0.0076053262694479075,
+       "resid": 0.003605436062390657
+      },
+      {
+       "state": "ND",
+       "at_risk": 12503,
+       "obs": 0.003039270575061985,
+       "pred": 0.006524864220072817,
+       "resid": -0.0034855936450108316
+      },
+      {
+       "state": "IA",
+       "at_risk": 54438,
+       "obs": 0.004169881332892465,
+       "pred": 0.007398313694382885,
+       "resid": -0.00322843236149042
+      }
+     ]
+    },
+    "post": {
+     "n_states": 53,
+     "at_risk_rows": 1873584,
+     "pop_weighted_mean_resid": -0.0032192473507855223,
+     "pop_weighted_sd_resid": 0.0006445124252953076,
+     "worst5": [
+      {
+       "state": "GU",
+       "at_risk": 368,
+       "obs": 0.029891304347826088,
+       "pred": 0.010154187407066941,
+       "resid": 0.019737116940759147
+      },
+      {
+       "state": "CT",
+       "at_risk": 22837,
+       "obs": 0.003196566974646407,
+       "pred": 0.007681555663277593,
+       "resid": -0.004484988688631186
+      },
+      {
+       "state": "AK",
+       "at_risk": 3528,
+       "obs": 0.004251700680272109,
+       "pred": 0.00862204278349952,
+       "resid": -0.004370342103227411
+      },
+      {
+       "state": "AL",
+       "at_risk": 21918,
+       "obs": 0.005748699698877635,
+       "pred": 0.010034269364139505,
+       "resid": -0.00428556966526187
+      },
+      {
+       "state": "DE",
+       "at_risk": 7899,
+       "obs": 0.0031649575895683,
+       "pred": 0.007403446740845296,
+       "resid": -0.004238489151276996
+      }
+     ]
+    }
+   },
+   "2->5": {
+    "calm_control": {
+     "n_states": 4,
+     "at_risk_rows": 1201,
+     "pop_weighted_mean_resid": 0.0324729392173189,
+     "pop_weighted_sd_resid": 0.013534426270418577,
+     "worst5": [
+      {
+       "state": "TX",
+       "at_risk": 245,
+       "obs": 0.06938775510204082,
+       "pred": 0.0163265306122449,
+       "resid": 0.053061224489795916
+      },
+      {
+       "state": "IN",
+       "at_risk": 220,
+       "obs": 0.04090909090909091,
+       "pred": 0.004545454545454545,
+       "resid": 0.03636363636363636
+      },
+      {
+       "state": "OH",
+       "at_risk": 526,
+       "obs": 0.03802281368821293,
+       "pred": 0.0076045627376425855,
+       "resid": 0.030418250950570342
+      },
+      {
+       "state": "FL",
+       "at_risk": 210,
+       "obs": 0.02857142857142857,
+       "pred": 0.01904761904761905,
+       "resid": 0.009523809523809521
+      }
+     ]
+    },
+    "gfc": {
+     "n_states": 45,
+     "at_risk_rows": 112706,
+     "pop_weighted_mean_resid": 0.019635156957038668,
+     "pop_weighted_sd_resid": 0.01728046956187195,
+     "worst5": [
+      {
+       "state": "HI",
+       "at_risk": 368,
+       "obs": 0.01358695652173913,
+       "pred": 0.07880434782608696,
+       "resid": -0.06521739130434782
+      },
+      {
+       "state": "AZ",
+       "at_risk": 4523,
+       "obs": 0.05969489277028521,
+       "pred": 0.007074950254256025,
+       "resid": 0.05261994251602919
+      },
+      {
+       "state": "MN",
+       "at_risk": 1953,
+       "obs": 0.055299539170506916,
+       "pred": 0.0035842293906810036,
+       "resid": 0.05171530977982591
+      },
+      {
+       "state": "MI",
+       "at_risk": 4629,
+       "obs": 0.06264852019874703,
+       "pred": 0.01123352775977533,
+       "resid": 0.0514149924389717
+      },
+      {
+       "state": "MO",
+       "at_risk": 1591,
+       "obs": 0.05342551854179761,
+       "pred": 0.0056568196103079825,
+       "resid": 0.04776869893148963
+      }
+     ]
+    },
+    "post_gfc": {
+     "n_states": 50,
+     "at_risk_rows": 243411,
+     "pop_weighted_mean_resid": 0.023741737226328996,
+     "pop_weighted_sd_resid": 0.01570616076139157,
+     "worst5": [
+      {
+       "state": "MI",
+       "at_risk": 5354,
+       "obs": 0.07545760179305193,
+       "pred": 0.010833022039596563,
+       "resid": 0.06462457975345537
+      },
+      {
+       "state": "AZ",
+       "at_risk": 5476,
+       "obs": 0.07450693937180423,
+       "pred": 0.01789627465303141,
+       "resid": 0.056610664718772824
+      },
+      {
+       "state": "MO",
+       "at_risk": 3273,
+       "obs": 0.05957836846929423,
+       "pred": 0.007027192178429576,
+       "resid": 0.05255117629086465
+      },
+      {
+       "state": "ID",
+       "at_risk": 1432,
+       "obs": 0.06215083798882681,
+       "pred": 0.0111731843575419,
+       "resid": 0.05097765363128491
+      },
+      {
+       "state": "CO",
+       "at_risk": 1827,
+       "obs": 0.05473453749315818,
+       "pred": 0.0038314176245210726,
+       "resid": 0.05090311986863711
+      }
+     ]
+    },
+    "covid": {
+     "n_states": 27,
+     "at_risk_rows": 17525,
+     "pop_weighted_mean_resid": -0.013637660485021397,
+     "pop_weighted_sd_resid": 0.01508054091498299,
+     "worst5": [
+      {
+       "state": "CO",
+       "at_risk": 201,
+       "obs": 0.0,
+       "pred": 0.07462686567164178,
+       "resid": -0.07462686567164178
+      },
+      {
+       "state": "VA",
+       "at_risk": 445,
+       "obs": 0.006741573033707865,
+       "pred": 0.0696629213483146,
+       "resid": -0.06292134831460673
+      },
+      {
+       "state": "CT",
+       "at_risk": 366,
+       "obs": 0.00273224043715847,
+       "pred": 0.0546448087431694,
+       "resid": -0.051912568306010924
+      },
+      {
+       "state": "CA",
+       "at_risk": 1712,
+       "obs": 0.0011682242990654205,
+       "pred": 0.028037383177570093,
+       "resid": -0.026869158878504672
+      },
+      {
+       "state": "WI",
+       "at_risk": 324,
+       "obs": 0.0030864197530864196,
+       "pred": 0.027777777777777776,
+       "resid": -0.024691358024691357
+      }
+     ]
+    },
+    "rate_shock": {
+     "n_states": 32,
+     "at_risk_rows": 17798,
+     "pop_weighted_mean_resid": -0.009832565456792898,
+     "pop_weighted_sd_resid": 0.015822993721011928,
+     "worst5": [
+      {
+       "state": "CO",
+       "at_risk": 284,
+       "obs": 0.007042253521126761,
+       "pred": 0.08098591549295775,
+       "resid": -0.07394366197183098
+      },
+      {
+       "state": "TN",
+       "at_risk": 225,
+       "obs": 0.0,
+       "pred": 0.04888888888888889,
+       "resid": -0.04888888888888889
+      },
+      {
+       "state": "AZ",
+       "at_risk": 292,
+       "obs": 0.003424657534246575,
+       "pred": 0.04794520547945205,
+       "resid": -0.04452054794520548
+      },
+      {
+       "state": "OK",
+       "at_risk": 234,
+       "obs": 0.004273504273504274,
+       "pred": 0.038461538461538464,
+       "resid": -0.03418803418803419
+      },
+      {
+       "state": "PR",
+       "at_risk": 313,
+       "obs": 0.03194888178913738,
+       "pred": 0.0,
+       "resid": 0.03194888178913738
+      }
+     ]
+    },
+    "post": {
+     "n_states": 8,
+     "at_risk_rows": 2800,
+     "pop_weighted_mean_resid": -0.007857142857142858,
+     "pop_weighted_sd_resid": 0.011374289084935449,
+     "worst5": [
+      {
+       "state": "FL",
+       "at_risk": 665,
+       "obs": 0.012030075187969926,
+       "pred": 0.03308270676691729,
+       "resid": -0.021052631578947364
+      },
+      {
+       "state": "NY",
+       "at_risk": 263,
+       "obs": 0.0,
+       "pred": 0.019011406844106463,
+       "resid": -0.019011406844106463
+      },
+      {
+       "state": "IN",
+       "at_risk": 215,
+       "obs": 0.018604651162790697,
+       "pred": 0.004651162790697674,
+       "resid": 0.013953488372093023
+      },
+      {
+       "state": "CA",
+       "at_risk": 426,
+       "obs": 0.009389671361502348,
+       "pred": 0.02112676056338028,
+       "resid": -0.011737089201877934
+      },
+      {
+       "state": "OH",
+       "at_risk": 215,
+       "obs": 0.018604651162790697,
+       "pred": 0.009302325581395349,
+       "resid": 0.009302325581395349
+      }
+     ]
+    }
+   }
+  },
+  "ab_property_state_ici": {
+   "0->1": {
+    "calm_control": {
+     "n": 1262501,
+     "events": 9346,
+     "ici_base": 0.004299576372714914,
+     "ici_state": 0.003636483580679943,
+     "delta": -0.0006630927920349707
+    },
+    "gfc": {
+     "n": 1568693,
+     "events": 11318,
+     "ici_base": 0.005166244511401555,
+     "ici_state": 0.004512574199109395,
+     "delta": -0.0006536703122921603
+    },
+    "post_gfc": {
+     "n": 1664945,
+     "events": 18583,
+     "ici_base": 0.005892503073057189,
+     "ici_state": 0.005157432824467581,
+     "delta": -0.0007350702485896081
+    },
+    "covid": {
+     "n": 1539712,
+     "events": 7271,
+     "ici_base": 0.004823413498479793,
+     "ici_state": 0.0037354750287226395,
+     "delta": -0.0010879384697571538
+    },
+    "rate_shock": {
+     "n": 1520416,
+     "events": 7544,
+     "ici_base": 0.004629253783820982,
+     "ici_state": 0.003878143380910179,
+     "delta": -0.000751110402910803
+    },
+    "post": {
+     "n": 1533573,
+     "events": 7162,
+     "ici_base": 0.004887338918311633,
+     "ici_state": 0.00412025527594373,
+     "delta": -0.0007670836423679028
+    }
+   },
+   "2->5": {
+    "calm_control": {
+     "n": 4460,
+     "events": 178,
+     "ici_base": 0.05084518088037163,
+     "ici_state": 0.19708520179372196,
+     "delta": 0.14624002091335034
+    },
+    "gfc": {
+     "n": 113534,
+     "events": 3339,
+     "ici_base": 0.0386031435745043,
+     "ici_state": 0.16277943171208625,
+     "delta": 0.12417628813758196
+    },
+    "post_gfc": {
+     "n": 243703,
+     "events": 7889,
+     "ici_base": 0.040453551204810985,
+     "ici_state": 0.2017619807716764,
+     "delta": 0.16130842956686542
+    },
+    "covid": {
+     "n": 19956,
+     "events": 120,
+     "ici_base": 0.024776607152693236,
+     "ici_state": 0.17414101763506895,
+     "delta": 0.14936441048237573
+    },
+    "rate_shock": {
+     "n": 19397,
+     "events": 195,
+     "ici_base": 0.029098312205483864,
+     "ici_state": 0.19013249471567767,
+     "delta": 0.1610341825101938
+    },
+    "post": {
+     "n": 5616,
+     "events": 65,
+     "ici_base": 0.02983786403925294,
+     "ici_state": 0.1427254801097394,
+     "delta": 0.11288761607048646
+    }
+   }
+  },
+  "ab_note": "delta = ICI_state - ICI_base on identical held-out reservoirs; negative = one-hot property_state IMPROVES calibration."
+ },
+ "arm2_portfolio_loss": {
+  "regimes": [
+   "calm_pre",
+   "gfc",
+   "post_gfc",
+   "covid",
+   "rate_shock",
+   "post"
+  ],
+  "sign_convention": "loss = -actual_loss (Freddie actual_loss_calculation is negative for a loss); rates are positive fractions of UPB.",
+  "at_risk_definition": "a loan with >=1 non-absorbing panel loan-month whose transition (to) month lands in the regime; its original_upb counted once per regime it is at risk in (per-window exposure; a loan can appear in >1 regime).",
+  "severity_calm": {
+   "n_calm_ce_with_loss": 802,
+   "severity_bar_mean": 0.2201364679129352,
+   "severity_calm_median": 0.10717726947637293,
+   "note": "severity = (-actual_loss)/original_upb over calm-era (<=200612) credit events with non-null loss; held FIXED across regimes (the severity-stationarity assumption)."
+  },
+  "by_regime": {
+   "calm_pre": {
+    "at_risk_loans": 247085,
+    "at_risk_loan_months": 6396059,
+    "at_risk_upb": 35696636000.0,
+    "realised_ce_loans_total": 966,
+    "realised_ce_loans_with_loss": 802,
+    "realised_loss": 13044025.719999999,
+    "realised_loss_rate": 0.00036541330449177335,
+    "realised_severity": 0.16327278066365422,
+    "severity_vs_calm": 0.741688926926134,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 1185.311894499011,
+      "predicted_loss": 28908338.628576424,
+      "predicted_loss_rate": 0.0008098336949335065,
+      "over(1)_under(<1)_factor": 2.2162129429300474,
+      "expected_over_realised_ce_count": 1.227030946686347
+     },
+     "gbm": {
+      "expected_ce_count": 5281.729024216877,
+      "predicted_loss": 129907828.7062458,
+      "predicted_loss_rate": 0.0036392176760366383,
+      "over(1)_under(<1)_factor": 9.959182195344967,
+      "expected_over_realised_ce_count": 5.467628389458465
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 774.4337290986045,
+      "predicted_loss": 17138356.184896972,
+      "predicted_loss_rate": 0.0004801112403111871,
+      "over(1)_under(<1)_factor": 1.3138854946153062,
+      "expected_over_realised_ce_count": 0.8016912309509364
+     }
+    }
+   },
+   "gfc": {
+    "at_risk_loans": 249136,
+    "at_risk_loan_months": 7253204,
+    "at_risk_upb": 44096539000.0,
+    "realised_ce_loans_total": 3433,
+    "realised_ce_loans_with_loss": 3058,
+    "realised_loss": 227779036.17,
+    "realised_loss_rate": 0.0051654628988002885,
+    "realised_severity": 0.4222751866765293,
+    "severity_vs_calm": 1.9182427640455315,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 6317.8470585257755,
+      "predicted_loss": 255691455.70614767,
+      "predicted_loss_rate": 0.0057984472592315615,
+      "over(1)_under(<1)_factor": 1.1225416526713003,
+      "expected_over_realised_ce_count": 1.840328301347444
+     },
+     "gbm": {
+      "expected_ce_count": 6690.049377812835,
+      "predicted_loss": 222253458.37963304,
+      "predicted_loss_rate": 0.005040156516130053,
+      "over(1)_under(<1)_factor": 0.9757414998180824,
+      "expected_over_realised_ce_count": 1.9487472699716968
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 4140.5072996572,
+      "predicted_loss": 158540138.73168543,
+      "predicted_loss_rate": 0.0035952966452012353,
+      "over(1)_under(<1)_factor": 0.6960260320592498,
+      "expected_over_realised_ce_count": 1.206090096025983
+     }
+    }
+   },
+   "post_gfc": {
+    "at_risk_loans": 451732,
+    "at_risk_loan_months": 19415592,
+    "at_risk_upb": 92376260000.0,
+    "realised_ce_loans_total": 8069,
+    "realised_ce_loans_with_loss": 7718,
+    "realised_loss": 590291005.15,
+    "realised_loss_rate": 0.006390072570052089,
+    "realised_severity": 0.44194374744510245,
+    "severity_vs_calm": 2.0075898901943536,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 16441.30375029155,
+      "predicted_loss": 644968949.2055675,
+      "predicted_loss_rate": 0.006981977287298355,
+      "over(1)_under(<1)_factor": 1.0926287942362822,
+      "expected_over_realised_ce_count": 2.037588765682433
+     },
+     "gbm": {
+      "expected_ce_count": 20886.66635115583,
+      "predicted_loss": 794708211.2605841,
+      "predicted_loss_rate": 0.008602948541763697,
+      "over(1)_under(<1)_factor": 1.3462990361146352,
+      "expected_over_realised_ce_count": 2.5885074174192377
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 8408.2250146503,
+      "predicted_loss": 315842582.36509174,
+      "predicted_loss_rate": 0.0034190882199072762,
+      "over(1)_under(<1)_factor": 0.535062502409015,
+      "expected_over_realised_ce_count": 1.0420405272834674
+     }
+    }
+   },
+   "covid": {
+    "at_risk_loans": 269412,
+    "at_risk_loan_months": 4330887,
+    "at_risk_upb": 61691954000.0,
+    "realised_ce_loans_total": 126,
+    "realised_ce_loans_with_loss": 124,
+    "realised_loss": 4521435.1,
+    "realised_loss_rate": 7.3290515323927e-05,
+    "realised_severity": 0.2533158776402039,
+    "severity_vs_calm": 1.150722004590313,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 1822.0434747974077,
+      "predicted_loss": 73130333.75217874,
+      "predicted_loss_rate": 0.0011854112086023202,
+      "over(1)_under(<1)_factor": 16.17414208868745,
+      "expected_over_realised_ce_count": 14.460662498392125
+     },
+     "gbm": {
+      "expected_ce_count": 9211.807141514211,
+      "predicted_loss": 433529990.69946295,
+      "predicted_loss_rate": 0.00702733440246459,
+      "over(1)_under(<1)_factor": 95.88327181771623,
+      "expected_over_realised_ce_count": 73.10958048820802
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 1301.180920405126,
+      "predicted_loss": 68580723.91169736,
+      "predicted_loss_rate": 0.0011116639928717019,
+      "over(1)_under(<1)_factor": 15.167910717483784,
+      "expected_over_realised_ce_count": 10.326832701627984
+     }
+    }
+   },
+   "rate_shock": {
+    "at_risk_loans": 250717,
+    "at_risk_loan_months": 6295132,
+    "at_risk_upb": 63813049000.0,
+    "realised_ce_loans_total": 229,
+    "realised_ce_loans_with_loss": 201,
+    "realised_loss": 8325855.039999999,
+    "realised_loss_rate": 0.00013047260976356103,
+    "realised_severity": 0.2897763831268272,
+    "severity_vs_calm": 1.3163488352208632,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 2052.307817208111,
+      "predicted_loss": 84129848.91823928,
+      "predicted_loss_rate": 0.0013183800215883633,
+      "over(1)_under(<1)_factor": 10.10464973435801,
+      "expected_over_realised_ce_count": 8.962042869904414
+     },
+     "gbm": {
+      "expected_ce_count": 6991.678932007177,
+      "predicted_loss": 335262830.193616,
+      "predicted_loss_rate": 0.005253828730133487,
+      "over(1)_under(<1)_factor": 40.26767564207027,
+      "expected_over_realised_ce_count": 30.531349048066275
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 1703.4466321705531,
+      "predicted_loss": 97991575.71496943,
+      "predicted_loss_rate": 0.0015356040378977883,
+      "over(1)_under(<1)_factor": 11.769551024391777,
+      "expected_over_realised_ce_count": 7.4386315815307995
+     }
+    }
+   },
+   "post": {
+    "at_risk_loans": 233918,
+    "at_risk_loan_months": 1945600,
+    "at_risk_upb": 63534194000.0,
+    "realised_ce_loans_total": 75,
+    "realised_ce_loans_with_loss": 25,
+    "realised_loss": 320438.36,
+    "realised_loss_rate": 5.043557489688151e-06,
+    "realised_severity": 0.06652239152999792,
+    "severity_vs_calm": 0.3021870576950829,
+    "models": {
+     "mnl_hazard": {
+      "expected_ce_count": 586.9428977229593,
+      "predicted_loss": 26668729.69716045,
+      "predicted_loss_rate": 0.0004197539626796942,
+      "over(1)_under(<1)_factor": 83.22577140002979,
+      "expected_over_realised_ce_count": 7.8259053029727905
+     },
+     "gbm": {
+      "expected_ce_count": 2248.7968853002226,
+      "predicted_loss": 119172351.85573193,
+      "predicted_loss_rate": 0.00187571989747335,
+      "over(1)_under(<1)_factor": 371.9041373689839,
+      "expected_over_realised_ce_count": 29.983958470669634
+     },
+     "mlp_hazard": {
+      "expected_ce_count": 548.843773328129,
+      "predicted_loss": 34642483.06678794,
+      "predicted_loss_rate": 0.0005452572998216982,
+      "over(1)_under(<1)_factor": 108.10966285930293,
+      "expected_over_realised_ce_count": 7.3179169777083874
+     }
+    }
+   }
+  },
+  "caveats": [
+   "SEVERITY-STATIONARITY: predicted loss holds loss-given-CE fixed at the calm-era mean; realised_severity per regime shows how far this fails (house-price collapse raised GFC/post-GFC severities well above calm).",
+   "SAMPLED PANEL: ~8k loans/quarter, so credit events are sparse (calm 966, covid 126, rate_shock 229, post 75 CE loans); realised loss rates in thin regimes carry wide sampling error.",
+   "calm_pre predicted loss is partially IN-SAMPLE (models trained on 4/5 of calm loans); gfc/post_gfc/covid/rate_shock/post are fully out-of-sample.",
+   "expected CE count sums monthly hazards over at-risk months (actuarial expected-events); ~ cumulative P(CE) because monthly CE hazards are tiny."
+  ]
+ }
+}
