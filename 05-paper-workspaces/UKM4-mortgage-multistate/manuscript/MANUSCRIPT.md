@@ -88,11 +88,11 @@ Two secondary arms are scoped modestly. The regional arm asks whether property-s
 2. Schwartz, E.S. and Torous, W.N. (1989) Prepayment and the valuation of mortgage-backed securities. Journal of Finance, 44(2), pp. 375 to 392.
 3. Clapp, J.M., Deng, Y. and An, X. (2006) Unobserved heterogeneity in models of competing mortgage termination risks. Real Estate Economics, 34(2), pp. 243 to 273.
 4. Ambrose, B.W. and Capone, C.A. (1998) Modeling the conditional probability of foreclosure in the context of single-family mortgage default resolutions. Real Estate Economics, 26(3), pp. 391 to 429.
-5. An, X., Cordell, L. and Roll, one (2021) Redefault risk in the aftermath of the mortgage crisis: why did modifications improve more than self-cures? Journal of Real Estate Research, 43(2). [verify author list and pagination before submission]
+5. Calem, P.S., Jagtiani, J. and Maingi, R.Q. (2021) Redefault risk in the aftermath of the mortgage crisis: why did modifications improve more than self-cures? Journal of Real Estate Research, 43(2), pp. 145 to 180.
 6. Bocchio, C., Crook, J. and Andreeva, G. (2023) The impact of macroeconomic scenarios on recurrent delinquency: a stress testing framework of multi-state models for mortgages. International Journal of Forecasting, 39(4), pp. 1655 to 1677.
-7. Djeundje, V.B., Crook, J. and Andreeva, G. (2025) Multi-state competing-risk transition probabilities and portfolio profitability. European Journal of Operational Research, 327(2), pp. 703 to 715. [verify title and pagination before submission]
-8. Sirignano, J., Sadhwani, A. and Giesecke, K. (2021) Deep learning for mortgage risk. Journal of Financial Econometrics, 19(2), pp. 313 to 368.
+7. Djeundje, V.B., Crook, J. and Andreeva, G. (2025) The devil in the details: dynamic prediction of loan portfolio profitability with macroeconomic drivers through multi-state modelling. European Journal of Operational Research, 327(2), pp. 703 to 715.
+8. Sadhwani, A., Giesecke, K. and Sirignano, J. (2021) Deep learning for mortgage risk. Journal of Financial Econometrics, 19(2), pp. 313 to 368.
 9. Blumenstock, G., Lessmann, S. and Seow, H.-V. (2022) Deep learning for survival and competing risk modelling. Journal of the Operational Research Society, 73(1), pp. 26 to 38.
-10. Kundig, P. and Sigrist, F. (2026) A spatio-temporal machine learning model for mortgage credit risk: default probabilities and loan portfolios. European Journal of Operational Research, in press. [verify volume and pagination before submission]
-11. Medina-Olivares, V., Xia, Y., Lessmann, S. and Klein, N. (2026) A semi-structured multi-state model for mortgage delinquency. Working paper. [verify status and venue before submission]
-12. Austin, P.C., Putter, H., Giardiello, D. and van Klaveren, D. (2022) Graphical calibration curves and the integrated calibration index for competing risk models. Diagnostic and Prognostic Research, 6, article 2.
+10. Kündig, P. and Sigrist, F. (2026) A spatio-temporal machine learning model for mortgage credit risk: default probabilities and loan portfolios. European Journal of Operational Research, 331(3), pp. 1022 to 1041.
+11. Medina-Olivares, V., Xia, W., Lessmann, S. and Klein, N. (2026) Semi-structured multi-state delinquency model for mortgage default. Working paper, arXiv:2603.26309.
+12. Austin, P.C., Putter, H., Giardiello, D. and van Klaveren, D. (2022) Graphical calibration curves and the integrated calibration index (ICI) for competing risk models. Diagnostic and Prognostic Research, 6, article 2.
