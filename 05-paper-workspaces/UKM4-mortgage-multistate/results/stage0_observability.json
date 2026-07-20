@@ -1,0 +1,648 @@
+{
+  "generated": "2026-07-20 19:18:13",
+  "script": "05-paper-workspaces/UKM4-mortgage-multistate/code/00_stage0_observability.py",
+  "data_root": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/02-datasets/Freddie Data",
+  "chunk_rows": 1500000,
+  "countable_threshold_loans": 1000,
+  "vintages": {
+    "2003Q1": {
+      "vintage": "2003Q1",
+      "performance_rows": 68210744,
+      "perf_first_month": 200212,
+      "perf_last_month": 202509,
+      "loans_total_perf": 922453,
+      "delinquency": {
+        "ever_30p": 116036,
+        "ever_90p": 29033,
+        "ever_d180": 19176,
+        "pct_ever_30p": 12.579,
+        "pct_ever_90p": 3.147,
+        "pct_ever_d180": 2.079
+      },
+      "cure": {
+        "loans_90p_then_current": 15949,
+        "cure_rate_among_ever_90p": 54.93
+      },
+      "modification": {
+        "mod_flag_ever_Y": 6982,
+        "mod_flag_ever_P": 6980,
+        "mod_flag_ever_Y_or_P": 6988,
+        "payment_deferral_ever_YP": 900,
+        "mod_flag_month_value_counts": {
+          "(blank)": 67656780,
+          "P": 545632,
+          "Y": 8332
+        }
+      },
+      "borrower_assistance": {
+        "loans_ever_F_forbearance": 2498,
+        "loans_ever_R_repayment_plan": 1546,
+        "loans_ever_T_trial_mod": 3170,
+        "month_value_counts": {
+          "(blank)": 68175125,
+          "F": 16570,
+          "R": 6526,
+          "T": 12523
+        }
+      },
+      "terminal": {
+        "zb_counts": {
+          "01": 900586,
+          "09": 6861,
+          "16": 2202,
+          "02": 2078,
+          "03": 1057,
+          "96": 915,
+          "15": 405
+        },
+        "prepay_01": 900586,
+        "credit_event_02_03_09": 9996,
+        "sales_15_16": 2607,
+        "repurchase_96": 915,
+        "reo_acquisition_RA_loans": 6883,
+        "still_active_no_zb": 8349
+      },
+      "loss_fields_among_credit_zb": {
+        "n_credit_zb_loans": 9996,
+        "frac_actual_loss_populated": 0.9705,
+        "frac_net_sale_proceeds_populated": 0.9705,
+        "frac_total_expenses_populated": 0.9559,
+        "net_sale_proceeds_nonnumeric_tokens": {}
+      },
+      "spatial": {
+        "orig_loans": 922453,
+        "distinct_states": 54,
+        "distinct_msa": 450,
+        "pct_loans_with_msa": 39.07,
+        "distinct_postal3": 896
+      },
+      "cure_example": {
+        "loan": "F03Q10000583",
+        "months_monotone": true,
+        "trajectory": [
+          {
+            "month": 200302,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200303,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200304,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200305,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200306,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200307,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200308,
+            "status": "1",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200309,
+            "status": "2",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200310,
+            "status": "3",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200311,
+            "status": "4",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200312,
+            "status": "5",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200401,
+            "status": "6",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200402,
+            "status": "7",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200403,
+            "status": "8",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200404,
+            "status": "9",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200405,
+            "status": "10",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200406,
+            "status": "11",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200407,
+            "status": "12",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200408,
+            "status": "13",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200409,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200410,
+            "status": "0",
+            "zb": "96",
+            "assistance": null,
+            "mod": null
+          }
+        ]
+      },
+      "elapsed_s": 83.3,
+      "regime": "pre_gfc",
+      "regime_label": "calm / refi boom"
+    },
+    "2006Q3": {
+      "vintage": "2006Q3",
+      "performance_rows": 17037982,
+      "perf_first_month": 200606,
+      "perf_last_month": 202509,
+      "loans_total_perf": 283975,
+      "delinquency": {
+        "ever_30p": 69419,
+        "ever_90p": 39537,
+        "ever_d180": 32198,
+        "pct_ever_30p": 24.445,
+        "pct_ever_90p": 13.923,
+        "pct_ever_d180": 11.338
+      },
+      "cure": {
+        "loans_90p_then_current": 19536,
+        "cure_rate_among_ever_90p": 49.41
+      },
+      "modification": {
+        "mod_flag_ever_Y": 14230,
+        "mod_flag_ever_P": 14217,
+        "mod_flag_ever_Y_or_P": 14233,
+        "payment_deferral_ever_YP": 1210,
+        "mod_flag_month_value_counts": {
+          "(blank)": 15953331,
+          "P": 1066929,
+          "Y": 17722
+        }
+      },
+      "borrower_assistance": {
+        "loans_ever_F_forbearance": 2832,
+        "loans_ever_R_repayment_plan": 1827,
+        "loans_ever_T_trial_mod": 4707,
+        "month_value_counts": {
+          "(blank)": 16990820,
+          "F": 19590,
+          "R": 8362,
+          "T": 19210
+        }
+      },
+      "terminal": {
+        "zb_counts": {
+          "01": 248504,
+          "09": 12686,
+          "03": 5678,
+          "16": 5434,
+          "02": 2930,
+          "96": 1441,
+          "15": 1184
+        },
+        "prepay_01": 248504,
+        "credit_event_02_03_09": 21294,
+        "sales_15_16": 6618,
+        "repurchase_96": 1441,
+        "reo_acquisition_RA_loans": 12775,
+        "still_active_no_zb": 6118
+      },
+      "loss_fields_among_credit_zb": {
+        "n_credit_zb_loans": 21294,
+        "frac_actual_loss_populated": 0.934,
+        "frac_net_sale_proceeds_populated": 0.934,
+        "frac_total_expenses_populated": 0.9327,
+        "net_sale_proceeds_nonnumeric_tokens": {}
+      },
+      "spatial": {
+        "orig_loans": 283975,
+        "distinct_states": 54,
+        "distinct_msa": 453,
+        "pct_loans_with_msa": 82.51,
+        "distinct_postal3": 890
+      },
+      "cure_example": {
+        "loan": "F06Q30030651",
+        "months_monotone": true,
+        "trajectory": [
+          {
+            "month": 200608,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200609,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200610,
+            "status": "1",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200611,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200612,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200701,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200702,
+            "status": "1",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200703,
+            "status": "2",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200704,
+            "status": "3",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200705,
+            "status": "4",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200706,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200707,
+            "status": "1",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 200708,
+            "status": "2",
+            "zb": "01",
+            "assistance": null,
+            "mod": null
+          }
+        ]
+      },
+      "elapsed_s": 17.8,
+      "regime": "gfc",
+      "regime_label": "GFC crisis cohort"
+    },
+    "2020Q2": {
+      "vintage": "2020Q2",
+      "performance_rows": 42889108,
+      "perf_first_month": 202004,
+      "perf_last_month": 202509,
+      "loans_total_perf": 926252,
+      "delinquency": {
+        "ever_30p": 81069,
+        "ever_90p": 15846,
+        "ever_d180": 9612,
+        "pct_ever_30p": 8.752,
+        "pct_ever_90p": 1.711,
+        "pct_ever_d180": 1.038
+      },
+      "cure": {
+        "loans_90p_then_current": 14904,
+        "cure_rate_among_ever_90p": 94.06
+      },
+      "modification": {
+        "mod_flag_ever_Y": 2545,
+        "mod_flag_ever_P": 2500,
+        "mod_flag_ever_Y_or_P": 2545,
+        "payment_deferral_ever_YP": 9146,
+        "mod_flag_month_value_counts": {
+          "(blank)": 42831879,
+          "P": 54601,
+          "Y": 2628
+        }
+      },
+      "borrower_assistance": {
+        "loans_ever_F_forbearance": 15800,
+        "loans_ever_R_repayment_plan": 1075,
+        "loans_ever_T_trial_mod": 4053,
+        "month_value_counts": {
+          "(blank)": 42745679,
+          "F": 125669,
+          "T": 14066,
+          "R": 3694
+        }
+      },
+      "terminal": {
+        "zb_counts": {
+          "01": 380118,
+          "96": 1849,
+          "16": 224,
+          "02": 101,
+          "09": 76,
+          "15": 38,
+          "03": 7
+        },
+        "prepay_01": 380118,
+        "credit_event_02_03_09": 184,
+        "sales_15_16": 262,
+        "repurchase_96": 1849,
+        "reo_acquisition_RA_loans": 100,
+        "still_active_no_zb": 543839
+      },
+      "loss_fields_among_credit_zb": {
+        "n_credit_zb_loans": 184,
+        "frac_actual_loss_populated": 0.8696,
+        "frac_net_sale_proceeds_populated": 0.8696,
+        "frac_total_expenses_populated": 0.8696,
+        "net_sale_proceeds_nonnumeric_tokens": {}
+      },
+      "spatial": {
+        "orig_loans": 926252,
+        "distinct_states": 54,
+        "distinct_msa": 431,
+        "pct_loans_with_msa": 91.05,
+        "distinct_postal3": 888
+      },
+      "cure_example": {
+        "loan": "F20Q20022709",
+        "months_monotone": true,
+        "trajectory": [
+          {
+            "month": 202005,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202006,
+            "status": "1",
+            "zb": null,
+            "assistance": "F",
+            "mod": null
+          },
+          {
+            "month": 202007,
+            "status": "2",
+            "zb": null,
+            "assistance": "F",
+            "mod": null
+          },
+          {
+            "month": 202008,
+            "status": "3",
+            "zb": null,
+            "assistance": "F",
+            "mod": null
+          },
+          {
+            "month": 202009,
+            "status": "0",
+            "zb": "01",
+            "assistance": null,
+            "mod": null
+          }
+        ]
+      },
+      "elapsed_s": 45.2,
+      "regime": "covid_forbearance",
+      "regime_label": "COVID / CARES-Act forbearance"
+    },
+    "2022Q3": {
+      "vintage": "2022Q3",
+      "performance_rows": 11623821,
+      "perf_first_month": 202207,
+      "perf_last_month": 202509,
+      "loans_total_perf": 336779,
+      "delinquency": {
+        "ever_30p": 42018,
+        "ever_90p": 11156,
+        "ever_d180": 5450,
+        "pct_ever_30p": 12.476,
+        "pct_ever_90p": 3.313,
+        "pct_ever_d180": 1.618
+      },
+      "cure": {
+        "loans_90p_then_current": 8398,
+        "cure_rate_among_ever_90p": 75.28
+      },
+      "modification": {
+        "mod_flag_ever_Y": 3096,
+        "mod_flag_ever_P": 2941,
+        "mod_flag_ever_Y_or_P": 3096,
+        "payment_deferral_ever_YP": 3954,
+        "mod_flag_month_value_counts": {
+          "(blank)": 11593882,
+          "P": 26764,
+          "Y": 3175
+        }
+      },
+      "borrower_assistance": {
+        "loans_ever_F_forbearance": 6565,
+        "loans_ever_R_repayment_plan": 1667,
+        "loans_ever_T_trial_mod": 5314,
+        "month_value_counts": {
+          "(blank)": 11567148,
+          "F": 34751,
+          "T": 16638,
+          "R": 5284
+        }
+      },
+      "terminal": {
+        "zb_counts": {
+          "01": 52205,
+          "96": 1755,
+          "09": 102,
+          "02": 93,
+          "16": 55,
+          "03": 27,
+          "15": 22
+        },
+        "prepay_01": 52205,
+        "credit_event_02_03_09": 222,
+        "sales_15_16": 77,
+        "repurchase_96": 1755,
+        "reo_acquisition_RA_loans": 239,
+        "still_active_no_zb": 282520
+      },
+      "loss_fields_among_credit_zb": {
+        "n_credit_zb_loans": 222,
+        "frac_actual_loss_populated": 0.6532,
+        "frac_net_sale_proceeds_populated": 0.6532,
+        "frac_total_expenses_populated": 0.6532,
+        "net_sale_proceeds_nonnumeric_tokens": {}
+      },
+      "spatial": {
+        "orig_loans": 336779,
+        "distinct_states": 54,
+        "distinct_msa": 432,
+        "pct_loans_with_msa": 89.5,
+        "distinct_postal3": 889
+      },
+      "cure_example": {
+        "loan": "F22Q30021309",
+        "months_monotone": true,
+        "trajectory": [
+          {
+            "month": 202208,
+            "status": "0",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202209,
+            "status": "1",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202210,
+            "status": "2",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202211,
+            "status": "2",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202212,
+            "status": "3",
+            "zb": null,
+            "assistance": null,
+            "mod": null
+          },
+          {
+            "month": 202301,
+            "status": "0",
+            "zb": "96",
+            "assistance": null,
+            "mod": null
+          }
+        ]
+      },
+      "elapsed_s": 12.4,
+      "regime": "rate_shock",
+      "regime_label": "Fed hiking-cycle cohort"
+    }
+  }
+}

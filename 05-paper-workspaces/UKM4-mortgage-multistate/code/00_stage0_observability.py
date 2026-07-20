@@ -344,14 +344,14 @@ def scan_vintage(key: str) -> dict:
             "mod_flag_ever_Y_or_P": mod_any,
             "payment_deferral_ever_YP": pdf_yp,
             "mod_flag_month_value_counts":
-                {str(k): int(v) for k, v in (mod_month_counts or pd.Series(dtype=float)).items()},
+                {str(k): int(v) for k, v in (mod_month_counts if mod_month_counts is not None else pd.Series(dtype=float)).items()},
         },
         "borrower_assistance": {
             "loans_ever_F_forbearance": bac_f,
             "loans_ever_R_repayment_plan": bac_r,
             "loans_ever_T_trial_mod": bac_t,
             "month_value_counts":
-                {str(k): int(v) for k, v in (bac_month_counts or pd.Series(dtype=float)).items()},
+                {str(k): int(v) for k, v in (bac_month_counts if bac_month_counts is not None else pd.Series(dtype=float)).items()},
         },
         "terminal": {
             "zb_counts": zb_dict,
@@ -368,7 +368,7 @@ def scan_vintage(key: str) -> dict:
             "frac_net_sale_proceeds_populated": None if nsp_frac is None else round(nsp_frac, 4),
             "frac_total_expenses_populated": None if texp_frac is None else round(texp_frac, 4),
             "net_sale_proceeds_nonnumeric_tokens":
-                {str(k): int(v) for k, v in (nsp_tokens or pd.Series(dtype=float)).items()},
+                {str(k): int(v) for k, v in (nsp_tokens if nsp_tokens is not None else pd.Series(dtype=float)).items()},
         },
         "spatial": spatial,
         "cure_example": example,
