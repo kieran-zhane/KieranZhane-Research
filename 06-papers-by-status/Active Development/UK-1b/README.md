@@ -1,0 +1,10 @@
+# UK-1b: Premises energy efficiency and firm survival
+
+Target journal: Energy Economics (ladder: then Journal of Financial Stability, then Business Strategy and the Environment)
+Status: parked with a clock, not blocked indefinitely. Earliest viable: 2027 to 2028.
+
+UK-1b is the original question that UK-1 was created to answer, and the question remains open and worth answering: conditional on sector, size, age and region, do firms operating from energy-inefficient premises fail at higher rates. It is not currently identifiable, because Companies House removes dissolved companies from its published register rather than flagging them: dissolution_date is populated for zero of 5,734,779 rows in the Basic Company Data snapshot. Since the register is the only address source available for a firm-level panel, any address-matched panel built from it is conditioned on survival to the snapshot date, biasing the design in a way that cannot be repaired retrospectively; no archive, purchase, or freedom-of-information request recovers a register state that Companies House never published.
+
+The unblock is a forward-accruing monthly snapshot: a company present in one month and absent the next is treated as dissolved in between, and that is the event. Capture began July 2026 (5,734,779 companies at the first snapshot), run by the shared _shared-infrastructure/code/ch_snapshot.py cron and documented in _shared-infrastructure/docs/SNAPSHOT-CAPTURE.md. The paper is better powered at 24 months of accrued panel (2028) than at 12 (2027), and every month the cron runs without interruption is a month of panel that cannot be recreated later if missed. Keeping this cron running is named in 00-strategy/PROGRAMME-REPORT.md Section 7 as the single highest-leverage standing action available to the programme, since it also unblocks UK-9's firm-survival margin and is the only path to ever revisiting the survival question UK-4 was forced to abandon.
+
+Workspace: [`05-paper-workspaces/UK01b-premises-survival/`](../../../05-paper-workspaces/UK01b-premises-survival/).

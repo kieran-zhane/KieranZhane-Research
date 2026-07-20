@@ -1,0 +1,14 @@
+# Active Development
+
+This folder holds a short README per paper that is in development, parked, or queued, rather than heavy copies of drafts or figures, since none of these papers has a manuscript yet. Each paper's own workspace under 05-paper-workspaces/ remains the source of truth.
+
+- UK-M4/: mortgage risk under regime change. In development; gates G0 and G1 passed 2026-07-20; novelty verdict narrowing, defensible only as a conjunction of design choices; the state extractor is currently being built.
+- UK-10/: BritCredit, the open SME default benchmark. Pipeline in progress (accounts expansion, Gazette CVL extension, benchmark construction, baseline models).
+- UK-1b/: premises efficiency and firm survival. Parked with a clock: the Companies House snapshot panel needed to identify the design started capture in July 2026 and matures from 2027 onward.
+- UK-3/: household energy arrears. Blocked on a user-side UK Data Service registration for Understanding Society.
+- UK-6/: TCFD disclosure and credit. Queued behind the shared Companies House and Gazette insolvency-event infrastructure.
+- UK-9/: storms, floods and small-firm survival. Queued behind the same shared infrastructure as UK-6, and behind UK-1b's snapshot panel for its survival margin.
+
+## The next-wave pipeline
+
+Twenty further Q1-target candidates, drawn from three sector scans (energy, credit, sustainability), are indexed at [`04-research-proposals/NEXT-WAVE-INDEX.md`](../../04-research-proposals/NEXT-WAVE-INDEX.md), with full per-candidate specifications in NEXT-WAVE-ENERGY.md, NEXT-WAVE-CREDIT.md and NEXT-WAVE-SUSTAINABILITY.md in the same directory. None of the twenty duplicates an existing proposal or a do-not-resurrect item from this programme's own discontinued papers. The recommended first picks, on lowest identification risk and highest reuse of infrastructure already built, are CR-3 (petitioning-creditor census, reuses the Gazette pipeline outright), E6 (heat-pump subsidy incidence, EPC registers already on disk), SUS-1 (the statutory biodiversity market, an open daily register with zero empirical audits to date), E1 and E3 (Capacity Market and NESO forecast audits, live policy salience), and CR-2 (the April 2024 Debt Relief Order fee abolition, the cleanest natural experiment in the wave).

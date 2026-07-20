@@ -1,0 +1,8 @@
+# UK-1a: The registered-office artefact
+
+Target journal: Data & Policy (ladder: Energy Economics, then Journal of Business and Economic Statistics, then Data & Policy)
+Status: submission-ready, G5 complete
+
+Joining 1.3 million non-domestic EPC certificates to 5.7 million Companies House records on address produces a clean, significant, wrong-signed result when insolvency is regressed on premises energy-efficiency band, unless registered-office concentration is screened out. With a filter that excludes addresses hosting five or fewer companies, the gradient is monotone; without it, the gradient inverts at p < 1e-77. The corrected mechanism is reverse causality, not "well-rated agent buildings host shell companies": insolvency practitioners' offices accumulate failed companies' registered addresses on appointment, so 74.1 per cent of unfiltered events sit at addresses that are insolvent by construction of the address field. The paper's own title fact, a single address hosting 75,522 companies, in fact belongs to the population with the lowest event rate and barely enters the estimate. The paper generalises to any administrative join of firm registers to premises data on address, and was retargeted from Energy Economics to Data & Policy because the paper's own honest self-description, that this is not an energy result, is a likely desk rejection at an energy-economics venue.
+
+This folder holds copies only. The workspace at [`05-paper-workspaces/UK01a-address-matching-artefact/`](../../../05-paper-workspaces/UK01a-address-matching-artefact/) is the source of truth for the pipeline, data, code, and full manuscript history.
