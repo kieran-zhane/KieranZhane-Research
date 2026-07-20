@@ -1,0 +1,34 @@
+winding_up_order [G405010311] 2022-01-01..2024-12-31: 8,388 notices, 84 pages
+  ...page 25/84 (2,500 rows so far)
+  ...page 50/84 (5,000 rows so far)
+  ...page 75/84 (7,500 rows so far)
+administrator_appointment [G405010102] 2022-01-01..2024-12-31: 4,646 notices, 47 pages
+  ...page 25/47 (10,888 rows so far)
+cvl_resolution [G405010206] 2023-01-01..2023-12-31: 21,165 notices, 212 pages
+  ...page 25/212 (15,534 rows so far)
+  ...page 50/212 (18,034 rows so far)
+  ...page 75/212 (20,534 rows so far)
+  ...page 100/212 (23,034 rows so far)
+  ...page 125/212 (25,534 rows so far)
+  ...page 150/212 (28,034 rows so far)
+  ...page 175/212 (30,534 rows so far)
+  ...page 200/212 (33,034 rows so far)
+cvl_liquidator_appointment [G405010202] 2023-01-01..2023-12-31: 21,517 notices, 216 pages
+  ...page 25/216 (36,699 rows so far)
+  ...page 50/216 (39,199 rows so far)
+  ...page 75/216 (41,699 rows so far)
+  ...page 100/216 (44,199 rows so far)
+  ...page 125/216 (46,699 rows so far)
+  ...page 150/216 (49,199 rows so far)
+  ...page 175/216 (51,699 rows so far)
+  ...page 200/216 (54,199 rows so far)
+
+Wrote 55,716 unique notices to /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-infrastructure/data/processed/gazette_events_sample.parquet
+Company-number extraction coverage: 36,533/55,716 = 65.6%
+                            notices  with_company_number
+event_type                                              
+administrator_appointment      4646                 4326
+cvl_liquidator_appointment    21517                21315
+cvl_resolution                21165                 2768
+winding_up_order               8388                 8124
+EXIT 0

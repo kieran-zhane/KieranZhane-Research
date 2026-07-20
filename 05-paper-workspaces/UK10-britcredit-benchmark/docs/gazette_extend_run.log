@@ -1,0 +1,28 @@
+Start 2026-07-15 23:07:07 (inside fair-use window), delay 2.5s
+cvl_liquidator_appointment [G405010202] 2022-01-01..2022-12-31: 20,006 notices, 201 pages
+  ...page 25/201 (2,500 rows so far)
+  ...page 50/201 (5,000 rows so far)
+  ...page 75/201 (7,500 rows so far)
+  ...page 100/201 (10,000 rows so far)
+  ...page 125/201 (12,500 rows so far)
+  ...page 150/201 (15,000 rows so far)
+  ...page 175/201 (17,500 rows so far)
+  network error (HTTPSConnectionPool(host='www.thegazette.co.uk', port=443): Read timed out. (read timeout=60)); retry in 20s
+  ...page 200/201 (20,000 rows so far)
+cvl_liquidator_appointment [G405010202] 2024-01-01..2024-12-31: 20,296 notices, 203 pages
+  ...page 25/203 (22,506 rows so far)
+  ...page 50/203 (25,006 rows so far)
+  ...page 75/203 (27,506 rows so far)
+  ...page 100/203 (30,006 rows so far)
+  ...page 125/203 (32,506 rows so far)
+  ...page 150/203 (35,006 rows so far)
+  ...page 175/203 (37,506 rows so far)
+  ...page 200/203 (40,006 rows so far)
+
+Wrote 40,302 unique notices to /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK10-britcredit-benchmark/data/processed/gazette_cvl_liq_2022_2024.parquet
+Company-number extraction coverage: 40,146/40,302 = 99.6%
+      notices  with_company_number
+year                              
+2022    20006                19926
+2024    20296                20220
+End 2026-07-15 23:48:04

@@ -1,41 +1,164 @@
 
 === 2003Q1: 2003Q1: orig=historical_data_2003Q1.zip:historical_data_2003Q1.txt perf=historical_data_2003Q1.zip:historical_data_time_2003Q1.txt
   chunk   1  rows so far    1,500,000  elapsed    1.5s
-  chunk   2  rows so far    3,000,000  elapsed    3.0s
-  chunk   3  rows so far    4,500,000  elapsed    4.5s
-  chunk   4  rows so far    6,000,000  elapsed    5.9s
-  chunk   5  rows so far    7,500,000  elapsed    7.4s
-  chunk   6  rows so far    9,000,000  elapsed    8.9s
-  chunk   7  rows so far   10,500,000  elapsed   10.4s
-  chunk   8  rows so far   12,000,000  elapsed   11.9s
-  chunk   9  rows so far   13,500,000  elapsed   13.4s
-  chunk  10  rows so far   15,000,000  elapsed   14.9s
-  chunk  11  rows so far   16,500,000  elapsed   16.3s
-  chunk  12  rows so far   18,000,000  elapsed   17.8s
-  chunk  13  rows so far   19,500,000  elapsed   19.4s
-  chunk  14  rows so far   21,000,000  elapsed   20.9s
-  chunk  15  rows so far   22,500,000  elapsed   22.4s
-  chunk  16  rows so far   24,000,000  elapsed   23.9s
-  chunk  17  rows so far   25,500,000  elapsed   25.4s
-  chunk  18  rows so far   27,000,000  elapsed   26.9s
-  chunk  19  rows so far   28,500,000  elapsed   28.4s
-  chunk  20  rows so far   30,000,000  elapsed   29.9s
-  chunk  21  rows so far   31,500,000  elapsed   31.4s
-  chunk  22  rows so far   33,000,000  elapsed   32.9s
-  chunk  23  rows so far   34,500,000  elapsed   34.4s
-  chunk  24  rows so far   36,000,000  elapsed   35.9s
-  chunk  25  rows so far   37,500,000  elapsed   37.4s
-  chunk  26  rows so far   39,000,000  elapsed   38.9s
-  chunk  27  rows so far   40,500,000  elapsed   40.4s
-  chunk  28  rows so far   42,000,000  elapsed   41.9s
-  chunk  29  rows so far   43,500,000  elapsed   43.5s
-  chunk  30  rows so far   45,000,000  elapsed   45.0s
-  chunk  31  rows so far   46,500,000  elapsed   46.5s
-  chunk  32  rows so far   48,000,000  elapsed   48.0s
-  chunk  33  rows so far   49,500,000  elapsed   49.5s
-  chunk  34  rows so far   51,000,000  elapsed   51.0s
-  chunk  35  rows so far   52,500,000  elapsed   52.5s
-  chunk  36  rows so far   54,000,000  elapsed   54.0s
-  chunk  37  rows so far   55,500,000  elapsed   55.6s
-  chunk  38  rows so far   57,000,000  elapsed   57.1s
-  chunk  39  rows so far   58,500,000  elapsed   58.6s
+  chunk   2  rows so far    3,000,000  elapsed    3.1s
+  chunk   3  rows so far    4,500,000  elapsed    4.6s
+  chunk   4  rows so far    6,000,000  elapsed    6.1s
+  chunk   5  rows so far    7,500,000  elapsed    7.6s
+  chunk   6  rows so far    9,000,000  elapsed    9.1s
+  chunk   7  rows so far   10,500,000  elapsed   10.6s
+  chunk   8  rows so far   12,000,000  elapsed   12.1s
+  chunk   9  rows so far   13,500,000  elapsed   13.6s
+  chunk  10  rows so far   15,000,000  elapsed   15.1s
+  chunk  11  rows so far   16,500,000  elapsed   16.6s
+  chunk  12  rows so far   18,000,000  elapsed   18.1s
+  chunk  13  rows so far   19,500,000  elapsed   19.6s
+  chunk  14  rows so far   21,000,000  elapsed   21.1s
+  chunk  15  rows so far   22,500,000  elapsed   22.6s
+  chunk  16  rows so far   24,000,000  elapsed   24.1s
+  chunk  17  rows so far   25,500,000  elapsed   25.6s
+  chunk  18  rows so far   27,000,000  elapsed   27.1s
+  chunk  19  rows so far   28,500,000  elapsed   28.6s
+  chunk  20  rows so far   30,000,000  elapsed   30.2s
+  chunk  21  rows so far   31,500,000  elapsed   31.7s
+  chunk  22  rows so far   33,000,000  elapsed   33.2s
+  chunk  23  rows so far   34,500,000  elapsed   34.7s
+  chunk  24  rows so far   36,000,000  elapsed   36.1s
+  chunk  25  rows so far   37,500,000  elapsed   37.6s
+  chunk  26  rows so far   39,000,000  elapsed   39.1s
+  chunk  27  rows so far   40,500,000  elapsed   40.6s
+  chunk  28  rows so far   42,000,000  elapsed   42.2s
+  chunk  29  rows so far   43,500,000  elapsed   43.7s
+  chunk  30  rows so far   45,000,000  elapsed   46.2s
+  chunk  31  rows so far   46,500,000  elapsed   49.6s
+  chunk  32  rows so far   48,000,000  elapsed   53.3s
+  chunk  33  rows so far   49,500,000  elapsed   57.0s
+  chunk  34  rows so far   51,000,000  elapsed   60.7s
+  chunk  35  rows so far   52,500,000  elapsed   64.4s
+  chunk  36  rows so far   54,000,000  elapsed   67.5s
+  chunk  37  rows so far   55,500,000  elapsed   69.5s
+  chunk  38  rows so far   57,000,000  elapsed   71.0s
+  chunk  39  rows so far   58,500,000  elapsed   72.5s
+  chunk  40  rows so far   60,000,000  elapsed   74.0s
+  chunk  41  rows so far   61,500,000  elapsed   75.5s
+  chunk  42  rows so far   63,000,000  elapsed   77.0s
+  chunk  43  rows so far   64,500,000  elapsed   78.5s
+  chunk  44  rows so far   66,000,000  elapsed   80.0s
+  chunk  45  rows so far   67,500,000  elapsed   81.5s
+  chunk  46  rows so far   68,210,744  elapsed   82.2s
+  -> 2003Q1 done in 83.3s (922,453 loans, 68,210,744 rows)
+
+=== 2006Q3: 2006Q3: orig=historical_data_2006Q3.zip:historical_data_2006Q3.txt perf=historical_data_2006Q3.zip:historical_data_time_2006Q3.txt
+  chunk   1  rows so far    1,500,000  elapsed    1.5s
+  chunk   2  rows so far    3,000,000  elapsed    3.1s
+  chunk   3  rows so far    4,500,000  elapsed    4.6s
+  chunk   4  rows so far    6,000,000  elapsed    6.1s
+  chunk   5  rows so far    7,500,000  elapsed    7.7s
+  chunk   6  rows so far    9,000,000  elapsed    9.2s
+  chunk   7  rows so far   10,500,000  elapsed   10.7s
+  chunk   8  rows so far   12,000,000  elapsed   12.3s
+  chunk   9  rows so far   13,500,000  elapsed   13.8s
+  chunk  10  rows so far   15,000,000  elapsed   15.3s
+  chunk  11  rows so far   16,500,000  elapsed   16.9s
+  chunk  12  rows so far   17,037,982  elapsed   17.4s
+  -> 2006Q3 done in 17.8s (283,975 loans, 17,037,982 rows)
+
+=== 2020Q2: 2020Q2: orig=historical_data_2020Q2.zip:historical_data_2020Q2.txt perf=historical_data_2020Q2.zip:historical_data_time_2020Q2.txt
+  chunk   1  rows so far    1,500,000  elapsed    1.6s
+  chunk   2  rows so far    3,000,000  elapsed    3.1s
+  chunk   3  rows so far    4,500,000  elapsed    4.7s
+  chunk   4  rows so far    6,000,000  elapsed    6.2s
+  chunk   5  rows so far    7,500,000  elapsed    7.7s
+  chunk   6  rows so far    9,000,000  elapsed    9.3s
+  chunk   7  rows so far   10,500,000  elapsed   10.8s
+  chunk   8  rows so far   12,000,000  elapsed   12.3s
+  chunk   9  rows so far   13,500,000  elapsed   13.9s
+  chunk  10  rows so far   15,000,000  elapsed   15.4s
+  chunk  11  rows so far   16,500,000  elapsed   17.0s
+  chunk  12  rows so far   18,000,000  elapsed   18.5s
+  chunk  13  rows so far   19,500,000  elapsed   20.0s
+  chunk  14  rows so far   21,000,000  elapsed   21.6s
+  chunk  15  rows so far   22,500,000  elapsed   23.1s
+  chunk  16  rows so far   24,000,000  elapsed   24.6s
+  chunk  17  rows so far   25,500,000  elapsed   26.2s
+  chunk  18  rows so far   27,000,000  elapsed   27.7s
+  chunk  19  rows so far   28,500,000  elapsed   29.2s
+  chunk  20  rows so far   30,000,000  elapsed   30.8s
+  chunk  21  rows so far   31,500,000  elapsed   32.3s
+  chunk  22  rows so far   33,000,000  elapsed   33.8s
+  chunk  23  rows so far   34,500,000  elapsed   35.4s
+  chunk  24  rows so far   36,000,000  elapsed   36.9s
+  chunk  25  rows so far   37,500,000  elapsed   38.5s
+  chunk  26  rows so far   39,000,000  elapsed   40.0s
+  chunk  27  rows so far   40,500,000  elapsed   41.5s
+  chunk  28  rows so far   42,000,000  elapsed   43.0s
+  chunk  29  rows so far   42,889,108  elapsed   43.9s
+  -> 2020Q2 done in 45.2s (926,252 loans, 42,889,108 rows)
+
+=== 2022Q3: 2022Q3: orig=historical_data_2022Q3.zip:historical_data_2022Q3.txt perf=historical_data_2022Q3.zip:historical_data_time_2022Q3.txt
+  chunk   1  rows so far    1,500,000  elapsed    1.6s
+  chunk   2  rows so far    3,000,000  elapsed    3.1s
+  chunk   3  rows so far    4,500,000  elapsed    4.7s
+  chunk   4  rows so far    6,000,000  elapsed    6.2s
+  chunk   5  rows so far    7,500,000  elapsed    7.8s
+  chunk   6  rows so far    9,000,000  elapsed    9.3s
+  chunk   7  rows so far   10,500,000  elapsed   10.8s
+  chunk   8  rows so far   11,623,821  elapsed   12.0s
+  -> 2022Q3 done in 12.4s (336,779 loans, 11,623,821 rows)
+
+=====================================================================================================================
+STAGE-0 OBSERVABILITY — per-vintage loan counts
+=====================================================================================================================
+                                       2003Q1                  2006Q3                  2020Q2                  2022Q3
+---------------------------------------------------------------------------------------------------------------------
+loans (perf)                          922,453                 283,975                 926,252                 336,779
+perf rows                          68,210,744              17,037,982              42,889,108              11,623,821
+obs window                      200212-202509           200606-202509           202004-202509           202207-202509
+ever 30+  (loans)           116,036 (12.579%)        69,419 (24.445%)         81,069 (8.752%)        42,018 (12.476%)
+ever 90+  (loans)             29,033 (3.147%)        39,537 (13.923%)         15,846 (1.711%)         11,156 (3.313%)
+ever D180 (loans)             19,176 (2.079%)        32,198 (11.338%)          9,612 (1.038%)          5,450 (1.618%)
+cure 90+->current      15,949 (54.93% of 90+)  19,536 (49.41% of 90+)  14,904 (94.06% of 90+)   8,398 (75.28% of 90+)
+mod flag ever Y/P                       6,988                  14,233                   2,545                   3,096
+pmt deferral ever                         900                   1,210                   9,146                   3,954
+forbearance F loans                     2,498                   2,832                  15,800                   6,565
+repay-plan R loans                      1,546                   1,827                   1,075                   1,667
+trial-mod T loans                       3,170                   4,707                   4,053                   5,314
+ZB 01 prepay                          900,586                 248,504                 380,118                  52,205
+ZB 02/03/09 credit                      9,996                  21,294                     184                     222
+ZB 15/16 sales                          2,607                   6,618                     262                      77
+ZB 96 repurchase                          915                   1,441                   1,849                   1,755
+'RA' REO loans                          6,883                  12,775                     100                     239
+active (no ZB)                          8,349                   6,118                 543,839                 282,520
+loss populated                          97.0%                   93.4%                   87.0%                   65.3%
+net proceeds pop.                       97.0%                   93.4%                   87.0%                   65.3%
+states / MSAs                        54 / 450                54 / 453                54 / 431                54 / 432
+% loans with MSA                       39.07%                  82.51%                  91.05%                   89.5%
+=====================================================================================================================
+
+[2003Q1] transition-sequence sanity example — loan F03Q10000583 (months monotone: True)
+  200302:0 -> 200303:0 -> 200304:0 -> 200305:0 -> 200306:0 -> 200307:0 -> 200308:1 -> 200309:2 -> 200310:3 -> 200311:4 -> 200312:5 -> 200401:6 -> 200402:7 -> 200403:8 -> 200404:9 -> 200405:10 -> 200406:11 -> 200407:12 -> 200408:13 -> 200409:0 -> 200410:0/ZB96
+
+[2006Q3] transition-sequence sanity example — loan F06Q30030651 (months monotone: True)
+  200608:0 -> 200609:0 -> 200610:1 -> 200611:0 -> 200612:0 -> 200701:0 -> 200702:1 -> 200703:2 -> 200704:3 -> 200705:4 -> 200706:0 -> 200707:1 -> 200708:2/ZB01
+
+[2020Q2] transition-sequence sanity example — loan F20Q20022709 (months monotone: True)
+  202005:0 -> 202006:1/F -> 202007:2/F -> 202008:3/F -> 202009:0/ZB01
+
+[2022Q3] transition-sequence sanity example — loan F22Q30021309 (months monotone: True)
+  202208:0 -> 202209:1 -> 202210:2 -> 202211:2 -> 202212:3 -> 202301:0/ZB96
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/results/stage0_observability.json
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/STAGE0.md
+
+VERDICT SUMMARY
+  Prepayment (ZB 01)                               OBSERVABLE in countable quantity in ALL four vintages
+    2003Q1=900,586  2006Q3=248,504  2020Q2=380,118  2022Q3=52,205
+  Delinquency (ever 30+)                           OBSERVABLE in countable quantity in ALL four vintages
+    2003Q1=116,036  2006Q3=69,419  2020Q2=81,069  2022Q3=42,018
+  Cure (90+ then current)                          OBSERVABLE in countable quantity in ALL four vintages
+    2003Q1=15,949  2006Q3=19,536  2020Q2=14,904  2022Q3=8,398
+  Modification (mod flag Y/P)                      OBSERVABLE in countable quantity in ALL four vintages
+    2003Q1=6,988  2006Q3=14,233  2020Q2=2,545  2022Q3=3,096
+  Foreclosure/credit event (ZB 02/03/09 or RA)     OBSERVABLE but MARGINAL in at least one vintage (>=100, <1000 loans)
+    2003Q1=9,996  2006Q3=21,294  2020Q2=184  2022Q3=222
