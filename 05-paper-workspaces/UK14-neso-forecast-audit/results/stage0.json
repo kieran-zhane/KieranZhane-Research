@@ -1,0 +1,494 @@
+{
+  "run_date": "2026-07-20",
+  "checks": {
+    "c0_files": {
+      "1b_incentive_hh_demand_performance.csv": 9193613,
+      "archive_1dayahead.csv": 3828599,
+      "bmu_wind_sample_2024.json": 14152331,
+      "bmu_wind_sample_2025.json": 14875579,
+      "da_wind_bmu_current.csv": 963999,
+      "da_wind_national_current.csv": 2215,
+      "elexon_b1610_2025-01-24_sp10.json": 1243051,
+      "elexon_b1610_2025-01-24_sp20.json": 1243107,
+      "elexon_b1610_2025-01-24_sp30.json": 1243139,
+      "elexon_b1610_2025-01-24_sp40.json": 1243065,
+      "elexon_demand_outturn_2025-01.csv": 39751,
+      "elexon_system_prices_2025-01-24.json": 43527,
+      "elexon_windfor_sample_2023-06.json": 87818,
+      "embedded_archive_2019.csv": 260472832,
+      "embedded_archive_2020.csv": 498063149,
+      "embedded_archive_2021.csv": 513072735,
+      "embedded_archive_2022.csv": 506536805,
+      "embedded_archive_2023.csv": 510495378,
+      "embedded_archive_2024.csv": 512049380,
+      "embedded_archive_2025.csv": 645655728,
+      "embedded_archive_2026_jan_jun.csv": 221339857,
+      "embedded_definition.docx": 166457,
+      "historic_da_wind_national.csv": 9410088,
+      "pvlive_gsp0_2019-06.csv": 55309,
+      "pvlive_gsp0_2021-01.csv": 55142,
+      "pvlive_gsp0_2023-06.csv": 55370,
+      "pvlive_gsp0_2025-01.csv": 55244,
+      "pvlive_gsp0_2026-06.csv": 55527
+    },
+    "c1a_wind_national": {
+      "n_rows": 144793,
+      "columns": [
+        "Datetime_GMT",
+        "Date",
+        "Settlement_period",
+        "Capacity",
+        "Incentive_forecast",
+        "Forecast_Timestamp"
+      ],
+      "date_min": "2018-04-17",
+      "date_max": "2026-07-20",
+      "n_target_days": 3017,
+      "calendar_span_days": 3017,
+      "day_coverage_pct": 100.0,
+      "days_with_48plus_sp_pct": 99.64,
+      "pct_rows_forecast_timestamp_before_target_day_by_year": {
+        "2018": 98.83999999999999,
+        "2019": 100.0,
+        "2020": 99.72999999999999,
+        "2021": 100.0,
+        "2022": 100.0,
+        "2023": 65.75,
+        "2024": 99.72999999999999,
+        "2025": 86.56,
+        "2026": 47.339999999999996
+      },
+      "median_lag_target_minus_stamp_hours_by_year": {
+        "2018": 27.2,
+        "2019": 27.6,
+        "2020": 27.7,
+        "2021": 27.7,
+        "2022": 27.7,
+        "2023": 21.2,
+        "2024": 26.2,
+        "2025": 24.2,
+        "2026": 11.2
+      },
+      "median_registered_wind_capacity_mw_by_year": {
+        "2018": 11305,
+        "2019": 13428,
+        "2020": 15464,
+        "2021": 15593,
+        "2022": 15635,
+        "2023": 18774,
+        "2024": 20591,
+        "2025": 23208,
+        "2026": 24140
+      },
+      "current_file_columns": [
+        "Datetime_GMT",
+        "Date",
+        "Settlement_period",
+        "Capacity",
+        "Incentive_forecast"
+      ],
+      "schema_note": "archive and current national files share the same schema"
+    },
+    "c1b_wind_bmu": {
+      "bmu_archive_2024": {
+        "date_min": "2024-01-01",
+        "date_max": "2024-12-31",
+        "n_bmus": 209,
+        "n_rows": 3546588
+      },
+      "bmu_archive_2025": {
+        "date_min": "2025-01-01",
+        "date_max": "2025-12-31",
+        "n_bmus": 214,
+        "n_rows": 3683474
+      },
+      "bmu_per_quarter_2025": {
+        "2025-01": 209,
+        "2025-04": 211,
+        "2025-07": 211,
+        "2025-10": 213
+      },
+      "portal_fact": "NESO portal lists BMU-level HISTORIC resources for 2024 and 2025 only; national archive reaches back to 2018-04. No BMU-level archive resource exists for 2018-2023 or 2026 year-to-date (only the rolling current-day BMU file).",
+      "sample_days": {
+        "2024-01-22": {
+          "n_bmus": 191,
+          "n_sp": 48,
+          "fleet_capacity_mw": 20584,
+          "peak_forecast_mw": 18777
+        },
+        "2024-06-13": {
+          "n_bmus": 201,
+          "n_sp": 48,
+          "fleet_capacity_mw": 19932,
+          "peak_forecast_mw": 13383
+        },
+        "2024-12-07": {
+          "n_bmus": 208,
+          "n_sp": 48,
+          "fleet_capacity_mw": 21588,
+          "peak_forecast_mw": 17220
+        },
+        "2025-01-24": {
+          "n_bmus": 209,
+          "n_sp": 48,
+          "fleet_capacity_mw": 22051,
+          "peak_forecast_mw": 16996
+        },
+        "2025-06-15": {
+          "n_bmus": 211,
+          "n_sp": 48,
+          "fleet_capacity_mw": 23207,
+          "peak_forecast_mw": 7693
+        },
+        "2025-12-05": {
+          "n_bmus": 210,
+          "n_sp": 48,
+          "fleet_capacity_mw": 23548,
+          "peak_forecast_mw": 20439
+        }
+      },
+      "sample_pct_issued_before_target_day": 100.0,
+      "current_bmu_file": {
+        "n_bmus": 225,
+        "columns": [
+          "Datetime",
+          "Date",
+          "Settlement_Period",
+          "Generator_Name",
+          "Generator_Full_Name",
+          "Region",
+          "Capacity",
+          "Wind_Forecast"
+        ]
+      }
+    },
+    "c1c_join": {
+      "n_neso_bmus_eowyn_day": 209,
+      "n_elexon_b1610_units_sampled_periods": 6048,
+      "n_matched": 180,
+      "match_rate_pct": 86.12,
+      "unmatched_examples": [
+        "ACHLW-1",
+        "AG-BEDF03",
+        "BURBW-1",
+        "CAIRW-2",
+        "CAUSW-1",
+        "CMSTW-1",
+        "FAARW-1",
+        "FAARW-2"
+      ]
+    },
+    "c2_demand": {
+      "cardinal_archive": {
+        "n_rows": 57643,
+        "date_min": "2018-01-02",
+        "date_max": "2026-07-21",
+        "n_target_days": 3123,
+        "daysahead_values": [
+          1
+        ],
+        "rows_per_day_median": 22.0,
+        "cp_types": [
+          "F",
+          "P",
+          "T"
+        ],
+        "distinct_cardinal_points": 18,
+        "verdict": "CARDINAL POINTS, NOT settlement periods (median 22 rows/day vs 48 settlement periods)"
+      },
+      "half_hourly_performance_panel": {
+        "n_rows": 92945,
+        "date_min": "2021-04-01",
+        "date_max": "2026-07-20",
+        "pct_days_with_48plus_rows": 99.69,
+        "has_outturn": true,
+        "mean_ape_pct_by_year": {
+          "2021": 2.14,
+          "2022": 2.36,
+          "2023": 2.34,
+          "2024": 2.41,
+          "2025": 2.69,
+          "2026": 3.21
+        }
+      },
+      "elexon_indo_sample": {
+        "n_rows": 576,
+        "n_days": 12,
+        "sp_per_day_median": 48.0
+      },
+      "design_consequence": "Day-ahead demand at half-hourly resolution WITH outturn exists 2021-04 onwards (1B incentive panel); 2018-2021-03 exists at cardinal points only. RQ1 demand arm therefore runs half-hourly from 2021-04 and cardinal-point from 2018; Elexon INDO supplies independent outturn at 48 SP/day."
+    },
+    "c3_embedded_pvlive": {
+      "per_year": {
+        "2019": {
+          "n_rows": 2775615,
+          "n_vintages": 4431,
+          "target_date_min": "2019-06-18",
+          "target_date_max": "2020-01-02",
+          "horizon_days_max": 20,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            13080,
+            13083
+          ],
+          "wind_capacity_mw_first_last": [
+            6137,
+            6465
+          ],
+          "da_target_days": 187,
+          "da_coverage_pct_of_file_days": 93.97
+        },
+        "2020": {
+          "n_rows": 5304292,
+          "n_vintages": 8487,
+          "target_date_min": "2020-01-01",
+          "target_date_max": "2021-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            13082,
+            13101
+          ],
+          "wind_capacity_mw_first_last": [
+            6465,
+            6527
+          ],
+          "da_target_days": 356,
+          "da_coverage_pct_of_file_days": 93.93
+        },
+        "2021": {
+          "n_rows": 5465982,
+          "n_vintages": 8746,
+          "target_date_min": "2021-01-01",
+          "target_date_max": "2022-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            13082,
+            13101
+          ],
+          "wind_capacity_mw_first_last": [
+            6527,
+            6527
+          ],
+          "da_target_days": 365,
+          "da_coverage_pct_of_file_days": 96.56
+        },
+        "2022": {
+          "n_rows": 5391383,
+          "n_vintages": 8627,
+          "target_date_min": "2022-01-01",
+          "target_date_max": "2023-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            13082,
+            13101
+          ],
+          "wind_capacity_mw_first_last": [
+            6527,
+            6545
+          ],
+          "da_target_days": 365,
+          "da_coverage_pct_of_file_days": 96.56
+        },
+        "2023": {
+          "n_rows": 5434403,
+          "n_vintages": 8696,
+          "target_date_min": "2023-01-01",
+          "target_date_max": "2024-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            13082,
+            15926
+          ],
+          "wind_capacity_mw_first_last": [
+            6545,
+            6488
+          ],
+          "da_target_days": 365,
+          "da_coverage_pct_of_file_days": 96.56
+        },
+        "2024": {
+          "n_rows": 5451115,
+          "n_vintages": 8722,
+          "target_date_min": "2024-01-01",
+          "target_date_max": "2025-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            15907,
+            17215
+          ],
+          "wind_capacity_mw_first_last": [
+            6488,
+            6606
+          ],
+          "da_target_days": 366,
+          "da_coverage_pct_of_file_days": 96.57
+        },
+        "2025": {
+          "n_rows": 5369698,
+          "n_vintages": 8592,
+          "target_date_min": "2025-01-01",
+          "target_date_max": "2026-01-13",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [
+            "source_file"
+          ],
+          "solar_capacity_mw_first_last": [
+            17196,
+            21589
+          ],
+          "wind_capacity_mw_first_last": [
+            6606,
+            6606
+          ],
+          "da_target_days": 362,
+          "da_coverage_pct_of_file_days": 95.77
+        },
+        "2026": {
+          "n_rows": 2426662,
+          "n_vintages": 3883,
+          "target_date_min": "2026-01-01",
+          "target_date_max": "2026-06-25",
+          "horizon_days_max": 13,
+          "schema_extra_cols": [],
+          "solar_capacity_mw_first_last": [
+            21506,
+            23385
+          ],
+          "wind_capacity_mw_first_last": [
+            6606,
+            6606
+          ],
+          "da_target_days": 163,
+          "da_coverage_pct_of_file_days": 92.61
+        }
+      },
+      "new_system_2026_jun_dec_rows": 559556,
+      "pvlive_alignment_by_offset": {
+        "offset_-30min": {
+          "n_joined_halfhours": 5616,
+          "n_daylight": 2973,
+          "corr": 0.9534,
+          "mae_mw": 627.4,
+          "bias_mw": -207.5
+        },
+        "offset_0min": {
+          "n_joined_halfhours": 5616,
+          "n_daylight": 2924,
+          "corr": 0.9632,
+          "mae_mw": 536.4,
+          "bias_mw": -210.9
+        },
+        "offset_30min": {
+          "n_joined_halfhours": 5616,
+          "n_daylight": 3014,
+          "corr": 0.9473,
+          "mae_mw": 688.1,
+          "bias_mw": -204.6
+        }
+      },
+      "best_alignment": "offset_0min",
+      "capacity_definition_comparison": {
+        "2019-06": {
+          "pvlive_installed_mwp": 12858,
+          "neso_embedded_mw": 13082,
+          "ratio_neso_over_pvlive": 1.017
+        },
+        "2021-01": {
+          "pvlive_installed_mwp": 13537,
+          "neso_embedded_mw": 13082,
+          "ratio_neso_over_pvlive": 0.966
+        },
+        "2023-06": {
+          "pvlive_installed_mwp": 15891,
+          "neso_embedded_mw": 13966,
+          "ratio_neso_over_pvlive": 0.879
+        },
+        "2025-01": {
+          "pvlive_installed_mwp": 19228,
+          "neso_embedded_mw": 17736,
+          "ratio_neso_over_pvlive": 0.922
+        },
+        "2026-06": {
+          "pvlive_installed_mwp": 23300,
+          "neso_embedded_mw": 22313,
+          "ratio_neso_over_pvlive": 0.958
+        }
+      }
+    },
+    "c4_events_economics": {
+      "storm_coverage": {
+        "Arwen": {
+          "date": "2021-11-26",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": false
+        },
+        "Eunice": {
+          "date": "2022-02-18",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": false
+        },
+        "Babet": {
+          "date": "2023-10-19",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": false
+        },
+        "Henk": {
+          "date": "2024-01-02",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": true
+        },
+        "Isha": {
+          "date": "2024-01-21",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": true
+        },
+        "Darragh": {
+          "date": "2024-12-07",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": true
+        },
+        "Eowyn": {
+          "date": "2025-01-24",
+          "in_national_wind_archive": true,
+          "in_embedded_da_extract": true,
+          "in_hh_demand_panel": true,
+          "in_bmu_archive": true
+        }
+      },
+      "n_storms_full_stack": 7,
+      "system_prices_eowyn": {
+        "n_periods": 48,
+        "price_min_max_gbp_mwh": [
+          -19.0,
+          140.6
+        ],
+        "has_niv": true,
+        "niv_abs_max_mwh": 1536.8882735818713
+      }
+    }
+  },
+  "problems": [],
+  "notes": [
+    "forecast-timestamp-before-target-day < 95% in years {2023: 65.75, 2025: 86.56, 2026: 47.339999999999996}: the national archive's Forecast_Timestamp behaves as a publication/re-archival stamp in those years, so day-ahead status is not verifiable from this file alone. MITIGATION VERIFIED: Elexon WINDFOR serves every historic vintage with true publishTime (sample in raw/elexon_windfor_sample_2023-06.json, 16 vintages over 2 days); the pipeline reconstructs day-ahead vintages from WINDFOR and uses the NESO archive as the incentive-forecast cross-check",
+    "BMU-level archive depth is 2024-2025 (+ current-day file) only; unit-level audit is a 2-year sub-panel, not 2018-2026; the 2018-2026 skill-drift analysis is national-level",
+    "demand forecast archive 2018-2021-03 is CARDINAL POINTS (median 22 rows/day); half-hourly forecast-vs-outturn panel starts 2021-04"
+  ],
+  "verdict": "MARGINAL"
+}

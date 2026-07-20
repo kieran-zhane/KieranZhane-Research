@@ -1,0 +1,164 @@
+{
+  "retrieved": "2026-07-20",
+  "checks": {
+    "i_delivered_volumes": {
+      "winters_present": [
+        "2022/23",
+        "2023/24",
+        "2024/25",
+        "2025/26"
+      ],
+      "all_four_winters": true,
+      "per_winter": {
+        "2022/23 Live": {
+          "windows": 5,
+          "event_days": 2,
+          "windows_with_procurement": 5,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 318.1,
+          "mean_settled_mw": 272.0,
+          "max_settled_mw": 294.6,
+          "total_settled_mwh": 680.0,
+          "total_settled_cost_gbp": 3062271.0
+        },
+        "2022/23 Test": {
+          "windows": 40,
+          "event_days": 19,
+          "windows_with_procurement": 40,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 122.6,
+          "mean_settled_mw": 132.0,
+          "max_settled_mw": 269.2,
+          "total_settled_mwh": 2640.9,
+          "total_settled_cost_gbp": 7922750.0
+        },
+        "2023/24 Live": {
+          "windows": 6,
+          "event_days": 2,
+          "windows_with_procurement": 6,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 465.3,
+          "mean_settled_mw": 335.3,
+          "max_settled_mw": 358.0,
+          "total_settled_mwh": 1006.0,
+          "total_settled_cost_gbp": 4763625.0
+        },
+        "2023/24 Test": {
+          "windows": 26,
+          "event_days": 14,
+          "windows_with_procurement": 26,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 246.0,
+          "mean_settled_mw": 211.8,
+          "max_settled_mw": 412.0,
+          "total_settled_mwh": 2754.0,
+          "total_settled_cost_gbp": 7129160.0
+        },
+        "2024/25 Live": {
+          "windows": 308,
+          "event_days": 57,
+          "windows_with_procurement": 232,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 47.1,
+          "mean_settled_mw": 34.0,
+          "max_settled_mw": 203.7,
+          "total_settled_mwh": 3942.2,
+          "total_settled_cost_gbp": 945130.0
+        },
+        "2025/26 Live": {
+          "windows": 310,
+          "event_days": 50,
+          "windows_with_procurement": 208,
+          "settled_populated_pct_of_procured_windows": 100.0,
+          "mean_procured_mw": 35.1,
+          "mean_settled_mw": 22.6,
+          "max_settled_mw": 157.7,
+          "total_settled_mwh": 2348.9,
+          "total_settled_cost_gbp": 353520.0
+        },
+        "summer-2025 Live": {
+          "windows": 512,
+          "event_days": 83,
+          "windows_with_procurement": 351,
+          "settled_populated_pct_of_procured_windows": 99.4,
+          "mean_procured_mw": 25.0,
+          "mean_settled_mw": 14.0,
+          "max_settled_mw": 124.7,
+          "total_settled_mwh": 2440.4,
+          "total_settled_cost_gbp": 289527.0
+        }
+      },
+      "note": "2022/23 schema differs as anticipated: separate live/test datasets, GMT window columns, plus D0 (in-day updated) procurement and settled volume/cost; later winters use a single file with Service Requirement Type and Settled Volume MW. Delivered volume = event-window settled MW in every winter; per-unit files carry procured (accepted) MW only."
+    },
+    "ii_noise_floor_mde": {
+      "sigma_weekpersistence_mw": 3456.0,
+      "sigma_weekpersistence_robust_mw": 3164.0,
+      "sigma_da_forecast_error_mw": 1287.0,
+      "sigma_da_forecast_error_robust_mw": 1170.0,
+      "forecast_basis": "ND",
+      "forecast_error_n": 495,
+      "forecast_mean_error_mw": -866.0,
+      "mde_single_window_mw": 3275.0,
+      "n_live_windows_all": 802,
+      "mde_pooled_all_live_mw": 116.0,
+      "n_live_windows_2022_23": 5,
+      "mde_pooled_2022_23_live_mw": 1465.0,
+      "mean_settled_live_2022_23_mw": 272.0,
+      "mean_settled_live_all_mw": 26.0,
+      "credited_over_mde_2022_23": 0.19
+    },
+    "iii_gsp_granularity": {
+      "per_file": {
+        "dfs_2022-23_live_utilisation.csv": {
+          "rows": 170,
+          "accepted_rows": 165,
+          "gsp_columns_present": 15,
+          "rowsum_matches_total_pct": 100.0,
+          "accepted_rows_with_nonzero_regional_split_pct": 90.3
+        },
+        "dfs_2022-23_test_utilisation.csv": {
+          "rows": 739,
+          "accepted_rows": 613,
+          "gsp_columns_present": 15,
+          "rowsum_matches_total_pct": 100.0,
+          "accepted_rows_with_nonzero_regional_split_pct": 91.2
+        },
+        "dfs_2023-24_utilisation.csv": {
+          "rows": 1220,
+          "accepted_rows": 946,
+          "gsp_columns_present": 15,
+          "rowsum_matches_total_pct": 100.0,
+          "accepted_rows_with_nonzero_regional_split_pct": 82.7
+        },
+        "dfs_2025-26_archive_utilisation.csv": {
+          "rows": 9950,
+          "accepted_rows": 4216,
+          "gsp_columns_present": 15,
+          "rowsum_matches_total_pct": 99.1,
+          "accepted_rows_with_nonzero_regional_split_pct": 32.6
+        }
+      },
+      "archive_by_winter": {
+        "2024/25": {
+          "accepted_rows": 1523,
+          "rows_with_named_gsp_split_pct": 61.5,
+          "volume_share_in_named_gsp_pct": 79.5
+        },
+        "2025/26": {
+          "accepted_rows": 881,
+          "rows_with_named_gsp_split_pct": 8.4,
+          "volume_share_in_named_gsp_pct": 26.3
+        },
+        "summer-2025": {
+          "accepted_rows": 1812,
+          "rows_with_named_gsp_split_pct": 20.1,
+          "volume_share_in_named_gsp_pct": 25.7
+        }
+      },
+      "current_schema_zone_based": true,
+      "note": "All four study winters carry the 14 GSP-group + Other split per accepted unit-window; from April 2026 the schema moves to 12 zones (Z1-Z12)."
+    }
+  },
+  "verdict": "MARGINAL",
+  "verdict_detail": "All four winters present with populated per-window settled volumes; the demand-noise floor is computable from two independent open counterfactual bases. The credited volumes sit below the pooled detection floor (credited/MDE = 0.19 for 2022/23 live), which confirms the pre-registered honest-null framing of RQ1 (quantified detection floor + RQ2 forensics) rather than blocking the design. THIN: GSP-level granularity is full for 2022/23 and 2023/24 (83-91% of accepted rows carry a named-GSP split) but thin in the 2024/25+2025/26 archive, where only 32.6% of accepted rows carry one and most volume is lumped in 'Other', so RQ2's GSP-profile forensics carries full power only in the first two winters."
+}

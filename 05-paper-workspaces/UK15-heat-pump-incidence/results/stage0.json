@@ -1,0 +1,310 @@
+{
+  "run_date": "2026-07-20",
+  "ew": {
+    "year_stats": {
+      "2012": {
+        "rows": 1098515,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9877,
+        "fill_uprn": 0.9868,
+        "fill_postcode": 1.0,
+        "fill_tenure": 0.2585,
+        "fill_local_authority": 0.9998,
+        "hp": 7459,
+        "hp_new_dwelling": 4288,
+        "hp_rate_pct": 0.679
+      },
+      "2013": {
+        "rows": 2011837,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9903,
+        "fill_uprn": 0.9905,
+        "fill_postcode": 1.0,
+        "fill_tenure": 0.9306,
+        "fill_local_authority": 0.9999,
+        "hp": 11749,
+        "hp_new_dwelling": 5607,
+        "hp_rate_pct": 0.584
+      },
+      "2014": {
+        "rows": 2201229,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9909,
+        "fill_uprn": 0.9915,
+        "fill_postcode": 1.0,
+        "fill_tenure": 0.9836,
+        "fill_local_authority": 0.9999,
+        "hp": 23091,
+        "hp_new_dwelling": 6141,
+        "hp_rate_pct": 1.049
+      },
+      "2015": {
+        "rows": 1777922,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9814,
+        "fill_uprn": 0.9894,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9997,
+        "hp": 21476,
+        "hp_new_dwelling": 6027,
+        "hp_rate_pct": 1.208
+      },
+      "2016": {
+        "rows": 1490825,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9748,
+        "fill_uprn": 0.9892,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9998,
+        "hp": 11978,
+        "hp_new_dwelling": 5747,
+        "hp_rate_pct": 0.803
+      },
+      "2017": {
+        "rows": 1204963,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9713,
+        "fill_uprn": 0.9877,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9999,
+        "hp": 12502,
+        "hp_new_dwelling": 6361,
+        "hp_rate_pct": 1.038
+      },
+      "2018": {
+        "rows": 1383786,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.97,
+        "fill_uprn": 0.9864,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9999,
+        "hp": 14806,
+        "hp_new_dwelling": 7274,
+        "hp_rate_pct": 1.07
+      },
+      "2019": {
+        "rows": 1585204,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.977,
+        "fill_uprn": 0.9863,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9999,
+        "hp": 16897,
+        "hp_new_dwelling": 7224,
+        "hp_rate_pct": 1.066
+      },
+      "2020": {
+        "rows": 1498904,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9782,
+        "fill_uprn": 0.9829,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9997,
+        "hp": 17553,
+        "hp_new_dwelling": 7531,
+        "hp_rate_pct": 1.171
+      },
+      "2021": {
+        "rows": 1638765,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9757,
+        "fill_uprn": 0.9856,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9995,
+        "hp": 25524,
+        "hp_new_dwelling": 9569,
+        "hp_rate_pct": 1.558
+      },
+      "2022": {
+        "rows": 1744255,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9779,
+        "fill_uprn": 0.9874,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9995,
+        "hp": 33105,
+        "hp_new_dwelling": 13471,
+        "hp_rate_pct": 1.898
+      },
+      "2023": {
+        "rows": 1643681,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9816,
+        "fill_uprn": 0.9878,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9996,
+        "hp": 33522,
+        "hp_new_dwelling": 15877,
+        "hp_rate_pct": 2.039
+      },
+      "2024": {
+        "rows": 1646559,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9808,
+        "fill_uprn": 0.9877,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9994,
+        "hp": 46716,
+        "hp_new_dwelling": 24917,
+        "hp_rate_pct": 2.837
+      },
+      "2025": {
+        "rows": 1744897,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9838,
+        "fill_uprn": 0.9847,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9959,
+        "hp": 64596,
+        "hp_new_dwelling": 37995,
+        "hp_rate_pct": 3.702
+      },
+      "2026": {
+        "rows": 896921,
+        "fill_mainheat_description": 1.0,
+        "fill_main_fuel": 0.9849,
+        "fill_uprn": 0.973,
+        "fill_postcode": 1.0,
+        "fill_tenure": 1.0,
+        "fill_local_authority": 0.9668,
+        "hp": 38007,
+        "hp_new_dwelling": 23141,
+        "hp_rate_pct": 4.237
+      }
+    },
+    "lodg_year_all": {
+      "2012": 1098515,
+      "2013": 2011837,
+      "2014": 2201229,
+      "2015": 1777922,
+      "2016": 1490825,
+      "2017": 1204963,
+      "2018": 1383786,
+      "2019": 1585204,
+      "2020": 1498904,
+      "2021": 1638765,
+      "2022": 1744255,
+      "2023": 1643681,
+      "2024": 1646559,
+      "2025": 1744897,
+      "2026": 896921
+    },
+    "lodg_year_hp": {
+      "2012": 7459,
+      "2013": 11749,
+      "2014": 23091,
+      "2015": 21476,
+      "2016": 11978,
+      "2017": 12502,
+      "2018": 14806,
+      "2019": 16897,
+      "2020": 17553,
+      "2021": 25524,
+      "2022": 33105,
+      "2023": 33522,
+      "2024": 46716,
+      "2025": 64596,
+      "2026": 38007
+    },
+    "subtype": {
+      "air": 342027,
+      "ground": 32849,
+      "community": 431,
+      "welsh_language": 363
+    },
+    "tt_hp_top": {
+      "rental": 50082,
+      "marketed sale": 44108,
+      "rhi application": 31008,
+      "none of the above": 27167,
+      "assessment for green deal": 12579,
+      "eco assessment": 10875,
+      "fit application": 5476,
+      "stock condition survey": 5385,
+      "non-marketed sale": 3756,
+      "re-mortgaging": 2611
+    }
+  },
+  "prior": {
+    "bus_era_hp_uprns": 81267,
+    "with_prior_cert": 57646,
+    "with_prior_nonhp_cert": 42114,
+    "prior_cert_share": 0.7093,
+    "prior_nonhp_share": 0.5182
+  },
+  "detector": {
+    "la_grain_note": "LA x month not published; validation grain is LA cumulative (Q1.2, to Mar 2026) and LA x FY (A1.7)",
+    "n_bus_las": 318,
+    "n_common_las": 318,
+    "la_code_match_rate": 1.0,
+    "ew_bus_hp_redemptions_total": 79704,
+    "ew_epc_hp_lodgements_bus_era": 83378,
+    "epc_over_bus_national": 1.046,
+    "pearson_la": 0.8424,
+    "pearson_la_log": 0.7112,
+    "spearman_la": 0.7112,
+    "top3_validation": [
+      {
+        "la": "Cornwall",
+        "code": "E06000052",
+        "bus_redemptions": 2934,
+        "epc_hp_lodgements": 2947,
+        "epc_over_bus": 1.004
+      },
+      {
+        "la": "North Yorkshire [note 22]",
+        "code": "E06000065",
+        "bus_redemptions": 1928,
+        "epc_hp_lodgements": 2726,
+        "epc_over_bus": 1.414
+      },
+      {
+        "la": "Wiltshire",
+        "code": "E06000054",
+        "bus_redemptions": 1511,
+        "epc_hp_lodgements": 1492,
+        "epc_over_bus": 0.987
+      }
+    ],
+    "monthly_overlap_months": 49,
+    "monthly_pearson_lag0": 0.7359,
+    "monthly_best_lag": 0,
+    "monthly_pearson_best": 0.7359
+  },
+  "scotland": {
+    "n_quarterly_files": 40,
+    "files_missing_required_fields": {},
+    "early": {
+      "file": "Q2 2016.csv",
+      "rows": 33421,
+      "mainheat_fill": 1.0,
+      "tenure_fill": 1.0,
+      "hp": 372,
+      "hp_rate_pct": 1.113
+    },
+    "recent": {
+      "file": "Q1 2026.csv",
+      "rows": 51471,
+      "mainheat_fill": 1.0,
+      "tenure_fill": 1.0,
+      "hp": 2780,
+      "hp_rate_pct": 5.401
+    }
+  },
+  "verdict": "PASS",
+  "notes": [
+    "check (i) grain: LA x month not published; validated on LA cumulative + LA x FY + national monthly",
+    "lodgement span on disk: 2012-2026 (RQ1 window trims to this)"
+  ]
+}

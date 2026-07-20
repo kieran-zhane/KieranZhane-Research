@@ -1,0 +1,214 @@
+{
+  "paper": "UK19",
+  "candidate": "CR-4",
+  "date": "2026-07-20",
+  "checks": {
+    "A_coverage": {
+      "TE2020A": {
+        "cre_rows": 396232,
+        "banks_cre": 136,
+        "periods": [
+          "202003",
+          "202006"
+        ],
+        "gb_banks": 6,
+        "banks_with_stage_gca_loans_ac": 123,
+        "stage_gca_rows": 729,
+        "stage_imp_rows": 729,
+        "banks_npe_stage3_split": 123,
+        "banks_npe_stage2_split": 0
+      },
+      "TE2021": {
+        "cre_rows": 802844,
+        "banks_cre": 121,
+        "periods": [
+          "202009",
+          "202012",
+          "202103",
+          "202106"
+        ],
+        "gb_banks": 0,
+        "banks_with_stage_gca_loans_ac": 110,
+        "stage_gca_rows": 1278,
+        "stage_imp_rows": 1278,
+        "banks_npe_stage3_split": 110,
+        "banks_npe_stage2_split": 0
+      },
+      "TE2022": {
+        "cre_rows": 683340,
+        "banks_cre": 123,
+        "periods": [
+          "202109",
+          "202112",
+          "202203",
+          "202206"
+        ],
+        "gb_banks": 0,
+        "banks_with_stage_gca_loans_ac": 115,
+        "stage_gca_rows": 1290,
+        "stage_imp_rows": 1290,
+        "banks_npe_stage3_split": 115,
+        "banks_npe_stage2_split": 0
+      },
+      "TE2023": {
+        "cre_rows": 610325,
+        "banks_cre": 124,
+        "periods": [
+          "202209",
+          "202212",
+          "202303",
+          "202306"
+        ],
+        "gb_banks": 0,
+        "banks_with_stage_gca_loans_ac": 113,
+        "stage_gca_rows": 1338,
+        "stage_imp_rows": 1338,
+        "banks_npe_stage3_split": 113,
+        "banks_npe_stage2_split": 0
+      },
+      "TE2024": {
+        "cre_rows": 606922,
+        "banks_cre": 124,
+        "periods": [
+          "202309",
+          "202312",
+          "202403",
+          "202406"
+        ],
+        "gb_banks": 0,
+        "banks_with_stage_gca_loans_ac": 113,
+        "stage_gca_rows": 1314,
+        "stage_imp_rows": 1314,
+        "banks_npe_stage3_split": 113,
+        "banks_npe_stage2_split": 0
+      },
+      "TE2025": {
+        "cre_rows": 648951,
+        "banks_cre": 120,
+        "periods": [
+          "202409",
+          "202412",
+          "202503",
+          "202506"
+        ],
+        "gb_banks": 0,
+        "banks_with_stage_gca_loans_ac": 108,
+        "stage_gca_rows": 1278,
+        "stage_imp_rows": 1278,
+        "banks_npe_stage3_split": 108,
+        "banks_npe_stage2_split": 108
+      }
+    },
+    "B_panel": {
+      "pooled_periods": "202003..202506",
+      "n_periods": 22,
+      "contiguous_quarterly": true,
+      "banks_per_period_min": 99,
+      "banks_per_period_median": 105.5,
+      "banks_per_period_max": 120,
+      "banks_total_pooled": 142,
+      "banks_with_ge8_quarters": 114,
+      "banks_with_ge16_quarters": 93,
+      "banks_all_22_quarters": 79,
+      "lei_retention": {
+        "TE2020A->TE2021": 0.8456,
+        "TE2021->TE2022": 0.9008,
+        "TE2022->TE2023": 0.9593,
+        "TE2023->TE2024": 0.9677,
+        "TE2024->TE2025": 0.9516
+      },
+      "official_lei_concordance": "TR_Metadata List of Institutions carries LEI_Code_TE24..LEI_Code_TR15 columns (verified TE2025)"
+    },
+    "C_cells": {
+      "core_stage_panel": "tr_oth loans at amortised cost by stage, bank x quarter, all vintages",
+      "TE2025_full_stage_cells_bank_x_exposure": 3862,
+      "exposure_classes": [
+        "101",
+        "102",
+        "201",
+        "202",
+        "301",
+        "311",
+        "312",
+        "401",
+        "431",
+        "432"
+      ],
+      "median_cell_performing_gca_meur": 6434.0,
+      "np_stage3_by_exposure_cells_all_vintages": 22890,
+      "country_x_stage_rows_all_vintages": 0,
+      "narrowing": "No counterparty-country x stage split in any vintage; performing-of-which-stage-2 by exposure class exists only in TE2025. RQ1 conditioning therefore uses bank-level stage shares with portfolio-mix controls (exposure-class and country mix from tr_cre non-stage axes), plus the TE2025 within-class cross-section as validation; not within country x sector cells as originally worded."
+    },
+    "D_dispersion": {
+      "202012": {
+        "n_banks": 103,
+        "p10": 0.0337,
+        "p50": 0.0936,
+        "p90": 0.1715,
+        "iqr": 0.0872
+      },
+      "202306": {
+        "n_banks": 110,
+        "p10": 0.0285,
+        "p50": 0.0814,
+        "p90": 0.1592,
+        "iqr": 0.0658
+      },
+      "202506": {
+        "n_banks": 105,
+        "p10": 0.0239,
+        "p50": 0.0787,
+        "p90": 0.1416,
+        "iqr": 0.0575
+      }
+    },
+    "E_persistence": {
+      "n_banks_202012_and_202506": 84,
+      "spearman_rho": 0.5626,
+      "p_value": 2.55e-08
+    },
+    "F_leads": {
+      "bank_quarter_pairs_lead4q": 1799,
+      "spearman_s2_vs_ds3_4q": -0.138,
+      "p_value": 4.16e-09
+    },
+    "G_capital_join": {
+      "TE2020A": {
+        "item": "2020140",
+        "period_tested": "202006",
+        "banks_with_cet1": 136,
+        "banks_with_stage_data": 120,
+        "join_match_rate": 1.0,
+        "median_cet1_ratio": 0.1618
+      },
+      "TE2025": {
+        "item": "2520140",
+        "period_tested": "202506",
+        "banks_with_cet1": 120,
+        "banks_with_stage_data": 105,
+        "join_match_rate": 1.0,
+        "median_cet1_ratio": 0.1801
+      }
+    },
+    "H_uk": {
+      "gb_banks_by_vintage": {
+        "TE2020A": 6,
+        "TE2021": 0,
+        "TE2022": 0,
+        "TE2023": 0,
+        "TE2024": 0,
+        "TE2025": 0
+      },
+      "last_vintage_with_uk_banks": "TE2020A"
+    },
+    "I_events": {
+      "period": "202506",
+      "total_stage3_loans_ac_meur": 348342.7,
+      "median_s3_share": 0.0205,
+      "bank_quarters_with_s3_share_rise_4q": 622,
+      "bank_quarters_lead4q_total": 1799
+    }
+  },
+  "verdict": "PASS",
+  "narrowing_note": "Core design exists in the data: a contiguous quarterly bank-level IFRS 9 stage panel (loans at amortised cost, GCA and impairment by stage 1/2/3) 2020Q1-2025Q2 across ~108 banks, with CET1 joinable and stage-3 outcomes observable at 4-quarter leads. One structural narrowing vs the proposal wording: no counterparty-country x stage split exists in any vintage, and the by-exposure-class full stage split exists only in TE2025; RQ1 conditioning therefore runs on portfolio-mix controls plus the TE2025 within-class cross-section, not within country x sector cells. UK banks end at TE2020A as expected (BoE/Pillar 3 comparison arm stands). G1 must backfill TE2019/TE2020S (and pre-2018 for non-stage NPE history) and audit item redefinitions via the SDD concordance."
+}

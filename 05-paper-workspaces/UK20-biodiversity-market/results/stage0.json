@@ -1,0 +1,126 @@
+{
+ "n_sites": 312,
+ "extract_date": "2026-07-17T13:20:03.0813717",
+ "A_existence": {
+  "sites": 312,
+  "gridReference_present": 312,
+  "siteSize_present": 312,
+  "siteSize_ha_min": 0.01,
+  "siteSize_ha_max": 537.4,
+  "siteSize_ha_total": 9871.6,
+  "startDate_present": 132,
+  "startDate_min": "2020-06-30T00:00:00",
+  "startDate_max": "2026-03-31T00:00:00",
+  "removed_sites": 0
+ },
+ "B_estimand": {
+  "total_allocations": 2419,
+  "sites_with_allocation": 189,
+  "sites_unallocated_supply": 123,
+  "unique_developerReference": 2126,
+  "allocated_area_units": 2724.72,
+  "allocated_hedgerow_units": 39.41,
+  "allocated_watercourse_units": 13.59
+ },
+ "C_spatial": {
+  "sites_geolocated_to_en": 312,
+  "east_min_m": 91400,
+  "east_max_m": 643020,
+  "north_min_m": 11900,
+  "north_max_m": 640680,
+  "alloc_localPlanningAuthority_present": 2419,
+  "alloc_total": 2419,
+  "unique_development_LPAs": 302,
+  "geopandas_available": false,
+  "note_dev_location": "development side observed at LPA granularity, not point; point-vs-LPA is the honest RQ1 estimand (design states this)",
+  "note_tooling": "OSGB->E/N parses in pure python (100%); LSOA/IMD polygon join needs geopandas/pyproj (absent from shared venv) - a G1 tooling item, not a data blocker; E/N distances already computable"
+ },
+ "D_concentration": {
+  "unique_bodies_raw": 104,
+  "unique_bodies_normalised": 102,
+  "hhi_sites_raw": 679.8,
+  "hhi_sites_normalised": 801.2,
+  "hhi_area_normalised": 1445.1,
+  "top1_share_sites_pct": 26.0,
+  "top5_share_sites_pct": 42.9,
+  "top5_bodies": [
+   [
+    "RSK BIOCENSUS LTD",
+    81
+   ],
+   [
+    "HARRY FERGUSON HOLDINGS LTD",
+    27
+   ],
+   [
+    "NORTHUMBERLAND LPA",
+    10
+   ],
+   [
+    "NORTH YORKSHIRE LPA",
+    8
+   ],
+   [
+    "RSK BIOCENSUS",
+    8
+   ]
+  ]
+ },
+ "E_habitat": {
+  "baseline_rows": 6920,
+  "baseline_distinct_types": 94,
+  "improvement_rows": 6482,
+  "improvement_distinct_types": 74,
+  "baseline_condition_populated": 6753,
+  "improvement_condition_populated": 6482,
+  "intervention_Creation": 3688,
+  "intervention_Enhanced": 2793,
+  "baseline_broad_groups": {
+   "Grassland": 2144,
+   "Cropland": 1280,
+   "Native Hedgerow": 475,
+   "Woodland and forest": 468,
+   "Heathland and shrub": 363,
+   "Individual trees": 283,
+   "Native hedgerow with trees": 251,
+   "Species-rich native hedgerow": 239
+  },
+  "improvement_broad_groups": {
+   "Grassland": 2252,
+   "Heathland and shrub": 1278,
+   "Species-rich native hedgerow with trees": 678,
+   "Woodland and forest": 645,
+   "Lakes": 352,
+   "Species-rich native hedgerow": 341,
+   "Individual trees": 309,
+   "Ditches": 162
+  },
+  "note_distinctiveness": "type + condition present on both sides; the distinctiveness-BAND transition needs the open Statutory Biodiversity Metric habitat lookup (Natural England) joined on habitat type - an auxiliary table, not a data gap; the TYPE/broad-group matrix builds now"
+ },
+ "F_planning_key": {
+  "allocations": 2419,
+  "planningReference_populated": 2419,
+  "planningReference_needs_trim": 127,
+  "localPlanningAuthority_populated": 2419,
+  "note": "join keys to the open planning-application record exist and are 100% populated (light whitespace trim needed); the planning dataset pull is a G1 task, the KEY is present now"
+ },
+ "checks_pass": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "n_checks_pass": 8,
+ "marginal_flags": [
+  "start/registration date present for only 132/312 sites (extract date uniform 2026-07-17; a registration-date time series needs the register's daily snapshots)",
+  "development location is LPA-level, not a point; RQ1 displacement is site-point vs development-LPA (honest estimand)",
+  "LSOA/IMD polygon join and OSGB->WGS84 need geopandas/pyproj, absent from the shared venv (G1 tooling, not a data blocker)",
+  "distinctiveness-band transition needs the open Statutory Biodiversity Metric habitat lookup joined on type",
+  "responsible-body names need light entity resolution (RSK Biocensus appears in 3 variants); concentration is robust to it"
+ ],
+ "verdict": "PASS"
+}

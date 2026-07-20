@@ -1,0 +1,160 @@
+{
+  "run_date": "2026-07-20",
+  "checks": {
+    "S0_1": {
+      "reports": 111286,
+      "reporters": 10149,
+      "regime": {
+        "Regime-1": 99727,
+        "Regime-2": 7335,
+        "Regime-3": 4224
+      },
+      "end_year_counts": {
+        "2017": 861,
+        "2018": 13418,
+        "2019": 14997,
+        "2020": 13787,
+        "2021": 13408,
+        "2022": 13058,
+        "2023": 13091,
+        "2024": 13183,
+        "2025": 12617,
+        "2026": 2865
+      },
+      "end_date_typos": 1,
+      "reports_per_firm_median": 13.0,
+      "half_yearly_share": 0.9880488111712165
+    },
+    "S0_2": {
+      "non_null": {
+        "avg_days": 0.9171234476933307,
+        "pct_30": 0.9171234476933307,
+        "pct_31_60": 0.9171234476933307,
+        "pct_61plus": 0.9171234476933307,
+        "pct_late": 0.9176446273565408,
+        "shortest_terms": 0.9176446273565408,
+        "longest_terms": 0.6169778768218823
+      },
+      "bands_sum_98_102": 0.9155239652786514
+    },
+    "S0_3": {
+      "wellformed_share": 1.0,
+      "register_match_rate": 0.9475810424672382,
+      "reporters_in_register": 9617,
+      "reporters_total": 10149
+    },
+    "S0_4": {
+      "gazette_events_with_number": 36533,
+      "failed_reporters": 69,
+      "by_event_type": {
+        "administrator_appointment": 55,
+        "cvl_liquidator_appointment": 9,
+        "winding_up_order": 5
+      },
+      "minority_rate": 0.006798699379249187
+    },
+    "S0_5": {
+      "failed_with_pre_event_report": 69,
+      "pre_event_reports_median": 6.0,
+      "ge2": 64,
+      "ge4": 54,
+      "gap_months_median": 15.111695137976346,
+      "failed_last_avg_days_median": 40.5,
+      "panel_avg_days_median": 33.0
+    },
+    "S0_6": {
+      "share_silent_gt12m": 0.5507246376811594,
+      "n_silent_gt12m": 38
+    },
+    "S0_7": {
+      "dissolved_failed_reporters": 20,
+      "gazette_firms_in_sep23_accounts": 471,
+      "sep23_filers_since_dissolved": 49017,
+      "failed_reporters_in_sep23": 1,
+      "failed_reporters_in_may26": 0,
+      "autopsies": {
+        "CARILLION": {},
+        "BUCKINGHAM GROUP": {
+          "02181671": [
+            "BUCKINGHAM GROUP CONTRACTING LIMITED",
+            11,
+            "2023-06-30"
+          ]
+        },
+        "ISG": {
+          "00450103": [
+            "ISG CONSTRUCTION LIMITED",
+            13,
+            "2024-06-30"
+          ],
+          "02721627": [
+            "ISG RETAIL LIMITED",
+            13,
+            "2024-06-30"
+          ],
+          "02989004": [
+            "ISG INTERIOR SERVICES GROUP UK LIMITED",
+            13,
+            "2024-06-30"
+          ],
+          "02997684": [
+            "ISG CENTRAL SERVICES LIMITED",
+            9,
+            "2024-06-30"
+          ],
+          "06954059": [
+            "ISG FIT OUT LIMITED",
+            13,
+            "2024-06-30"
+          ],
+          "10289327": [
+            "ISG ENGINEERING SERVICES LIMITED",
+            11,
+            "2024-06-30"
+          ]
+        }
+      }
+    },
+    "S0_8": {
+      "shortest_terms": {
+        "round_mass_30_45_60_90_120": 0.5402491643877241,
+        "top5": {
+          "30": 33880,
+          "7": 13661,
+          "1": 7902,
+          "14": 6257,
+          "60": 6203
+        }
+      },
+      "longest_terms": {
+        "round_mass_30_45_60_90_120": 0.8171430258651234,
+        "top5": {
+          "60": 26406,
+          "90": 11799,
+          "30": 9444,
+          "45": 4339,
+          "120": 3362
+        }
+      },
+      "avg_days": {
+        "round_mass_30_45_60_90_120": 0.058941009798905986,
+        "top5": {
+          "30": 3322,
+          "28": 2813,
+          "29": 2680,
+          "33": 2679,
+          "32": 2665
+        }
+      }
+    }
+  },
+  "legs": {
+    "coverage": true,
+    "signal_fields": true,
+    "join_key": true,
+    "events": true,
+    "paths": "True",
+    "dissolved_persistence": true
+  },
+  "verdict": "PASS"
+}

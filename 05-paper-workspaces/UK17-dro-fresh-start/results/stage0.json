@@ -1,0 +1,158 @@
+{
+  "candidate": "CR-2 / UK-17",
+  "run_date": "2026-07-20",
+  "checks": {
+    "S0_1_coverage": {
+      "months": 318,
+      "span": [
+        "2000-01",
+        "2026-06"
+      ],
+      "calendar_gaps": 0,
+      "instruments": [
+        "bankruptcy",
+        "DRO",
+        "IVA"
+      ],
+      "sa_and_nsa": true,
+      "dro_series_first_month": "2009-04",
+      "reform_windows": {
+        "2021-06 DRO criteria widening": {
+          "months_pre": 146,
+          "months_post": 61
+        },
+        "2023-02 DRO hubs": {
+          "months_pre": 166,
+          "months_post": 41
+        },
+        "2023-10 FCA debt-packager referral ban in force": {
+          "months_pre": 174,
+          "months_post": 33
+        },
+        "2024-04 fee abolition (6 April 2024)": {
+          "months_pre": 180,
+          "months_post": 27
+        },
+        "2024-06 ceiling GBP30k->50k + vehicle limit (28 June 2024)": {
+          "months_pre": 182,
+          "months_post": 25
+        }
+      }
+    },
+    "S0_2_april2024_discontinuity": {
+      "dro_2024_03": 2592.0,
+      "dro_2024_04": 3808.0,
+      "dro_2024_05": 4006.0,
+      "dro_2024_06": 3869.0,
+      "mean_2024Q1": 2797.3333333333335,
+      "mean_2024Q2_fee_only_window": 3894.3333333333335,
+      "pct_jump_Q2_vs_Q1_2024": 39.2159199237369,
+      "pct_jump_may24_vs_mar24": 54.552469135802475,
+      "mean_12m_pre": 2741.8333333333335,
+      "mean_12m_post": 3827.0833333333335,
+      "pct_jump_12m": 39.58118047535104,
+      "dro_cy2023": 31717.0,
+      "dro_cy2024": 43249.0,
+      "pct_jump_cy2024_vs_cy2023": 36.35905035154649,
+      "fee_only_window_months": 3
+    },
+    "S0_3_substitution_margin": {
+      "bankruptcy": {
+        "missing_months_2019_2026": 0,
+        "mean_12m_pre_apr24": 662.5,
+        "mean_12m_post_apr24": 619.0833333333334,
+        "pct_change_12m": -6.553459119496852
+      },
+      "IVA": {
+        "missing_months_2019_2026": 0,
+        "mean_12m_pre_apr24": 5206.5,
+        "mean_12m_post_apr24": 5465.583333333333,
+        "pct_change_12m": 4.976151605365087
+      }
+    },
+    "S0_4_preperiod_depth": {
+      "dro_months_before_2024_04": 180
+    },
+    "S0_5_la_imd_join": {
+      "geography_rows": {
+        "Non-metropolitan District": 164,
+        "Unitary Authority": 84,
+        "Metropolitan District": 36,
+        "London Borough": 32,
+        "County": 21,
+        "Region": 9,
+        "Metropolitan County": 6,
+        "Country": 2
+      },
+      "n_lads_EW": 316,
+      "n_english_lads": 294,
+      "suppressed_or_na_dro_cells": {
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      },
+      "imd_2019_lads": 317,
+      "join_matched": 285,
+      "match_rate_pct_of_location_english_lads": 96.93877551020408,
+      "match_rate_pct_of_imd_lads": 89.90536277602524,
+      "la_dro_2024_sum_EW": 43016.0,
+      "longrun_dro_cy2024": 43249.0,
+      "coherence_pct": 99.46125921986635
+    },
+    "S0_6_provider_io": {
+      "header_row_index": 7,
+      "n_firms": 25,
+      "annual_registration_columns": [
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+      ],
+      "monthly_registration_columns_span": [
+        "Jan 2023",
+        "Dec 2025"
+      ],
+      "n_monthly_registration_columns": 36,
+      "firm_level_termination_columns": [],
+      "firm_level_terminations_published": false,
+      "concentration": {
+        "registrations_2023_2025_total": 196048.0,
+        "top5_share_pct": 49.93930057944993,
+        "top1_share_pct": 15.77164775973231
+      }
+    },
+    "S0_7_breathing_space_comparators": {
+      "breathing_space_first_month": "2021-05",
+      "breathing_space_last_month": "2026-06",
+      "breathing_space_months": 62,
+      "breathing_space_mean_2026H1": 4957.833333333333,
+      "scotland_tables_in_monthly_workbook": true,
+      "ni_tables_in_monthly_workbook": true,
+      "ward_csv_rows": 30278,
+      "ward_csv_cols": 16
+    }
+  },
+  "conditions": {
+    "monthly_series_complete_no_gaps": true,
+    "all_five_reforms_inside_coverage_with_12m_windows": true,
+    "april2024_jump_observable": true,
+    "substitution_series_complete": true,
+    "preperiod_depth_60m_plus": true,
+    "la_imd_join_above_90pct": true,
+    "la_coherence_within_10pct": true,
+    "provider_table_usable": true
+  },
+  "verdict": "PASS",
+  "notes": [
+    "Fee-only identification window is 2024-04 to 2024-06 (3 months) before the 2024-06-28 ceiling change; both reforms otherwise pool. This is a design fact, not a blocker: the ITS uses both dated steps.",
+    "Firm-level termination outcomes: NOT published at firm level in the 2025 edition; RQ3 provider-outcome analysis scopes to registration concentration + aggregate termination cohorts (Table 2), or earlier editions if they carry firm-level outcomes.",
+    "IMD 2019 uses 2019 LAD boundaries; unmatched current LADs are the post-2019 mergers; aggregation crosswalk needed at G1 (standard, deterministic)."
+  ]
+}

@@ -1,0 +1,83 @@
+=== Stage-0 UK-15 (E6) ===
+
+[1/5] England and Wales register, pass 1 (fields, detector, LA x month)
+  pass1 certificates-2012.csv: 1,098,515 rows, 7,459 HP (0.68%), 6s
+  pass1 certificates-2013.csv: 2,011,837 rows, 11,749 HP (0.58%), 18s
+  pass1 certificates-2014.csv: 2,201,229 rows, 23,091 HP (1.05%), 31s
+  pass1 certificates-2015.csv: 1,777,922 rows, 21,476 HP (1.21%), 43s
+  pass1 certificates-2016.csv: 1,490,825 rows, 11,978 HP (0.80%), 51s
+  pass1 certificates-2017.csv: 1,204,963 rows, 12,502 HP (1.04%), 58s
+  pass1 certificates-2018.csv: 1,383,786 rows, 14,806 HP (1.07%), 66s
+  pass1 certificates-2019.csv: 1,585,204 rows, 16,897 HP (1.07%), 75s
+  pass1 certificates-2020.csv: 1,498,904 rows, 17,553 HP (1.17%), 85s
+  pass1 certificates-2021.csv: 1,638,765 rows, 25,524 HP (1.56%), 98s
+  pass1 certificates-2022.csv: 1,744,255 rows, 33,105 HP (1.90%), 120s
+  pass1 certificates-2023.csv: 1,643,681 rows, 33,522 HP (2.04%), 138s
+  pass1 certificates-2024.csv: 1,646,559 rows, 46,716 HP (2.84%), 156s
+  pass1 certificates-2025.csv: 1,744,897 rows, 64,596 HP (3.70%), 175s
+  pass1 certificates-2026.csv: 896,921 rows, 38,007 HP (4.24%), 185s
+
+[2/5] England and Wales register, pass 2 (prior-certificate observability)
+  pass2 certificates-2012.csv: prior_any=4,688 prior_nonhp=2,811 10s
+  pass2 certificates-2013.csv: prior_any=12,188 prior_nonhp=7,628 28s
+  pass2 certificates-2014.csv: prior_any=20,431 prior_nonhp=12,002 48s
+  pass2 certificates-2015.csv: prior_any=27,290 prior_nonhp=15,766 80s
+  pass2 certificates-2016.csv: prior_any=30,725 prior_nonhp=18,287 102s
+  pass2 certificates-2017.csv: prior_any=33,192 prior_nonhp=20,272 135s
+  pass2 certificates-2018.csv: prior_any=35,896 prior_nonhp=22,553 170s
+  pass2 certificates-2019.csv: prior_any=39,352 prior_nonhp=25,440 214s
+  pass2 certificates-2020.csv: prior_any=42,477 prior_nonhp=28,136 245s
+  pass2 certificates-2021.csv: prior_any=47,053 prior_nonhp=32,041 280s
+  pass2 certificates-2022.csv: prior_any=51,408 prior_nonhp=36,028 316s
+  pass2 certificates-2023.csv: prior_any=54,220 prior_nonhp=38,782 361s
+  pass2 certificates-2024.csv: prior_any=56,506 prior_nonhp=41,017 372s
+  pass2 certificates-2025.csv: prior_any=57,464 prior_nonhp=41,961 381s
+  pass2 certificates-2026.csv: prior_any=57,646 prior_nonhp=42,114 386s
+
+[3/5] BUS official statistics tables
+  Q1.2 LAs: 318, E&W HP redemptions to Mar 2026: 79,704
+
+[4/5] Detector validation against BUS (check i)
+  la_grain_note: LA x month not published; validation grain is LA cumulative (Q1.2, to Mar 2026) and LA x FY (A1.7)
+  n_bus_las: 318
+  n_common_las: 318
+  la_code_match_rate: 1.0
+  ew_bus_hp_redemptions_total: 79704
+  ew_epc_hp_lodgements_bus_era: 83378
+  epc_over_bus_national: 1.046
+  pearson_la: 0.8424
+  pearson_la_log: 0.7112
+  spearman_la: 0.7112
+  top3_validation: [{'la': 'Cornwall', 'code': 'E06000052', 'bus_redemptions': 2934, 'epc_hp_lodgements': 2947, 'epc_over_bus': 1.004}, {'la': 'North Yorkshire [note 22]', 'code': 'E06000065', 'bus_redemptions': 1928, 'epc_hp_lodgements': 2726, 'epc_over_bus': 1.414}, {'la': 'Wiltshire', 'code': 'E06000054', 'bus_redemptions': 1511, 'epc_hp_lodgements': 1492, 'epc_over_bus': 0.987}]
+  monthly_overlap_months: 49
+  monthly_pearson_lag0: 0.7359
+  monthly_best_lag: 0
+  monthly_pearson_best: 0.7359
+
+[5/5] Scottish register compatibility (check iii)
+{
+  "n_quarterly_files": 40,
+  "files_missing_required_fields": {},
+  "early": {
+    "file": "Q2 2016.csv",
+    "rows": 33421,
+    "mainheat_fill": 1.0,
+    "tenure_fill": 1.0,
+    "hp": 372,
+    "hp_rate_pct": 1.113
+  },
+  "recent": {
+    "file": "Q1 2026.csv",
+    "rows": 51471,
+    "mainheat_fill": 1.0,
+    "tenure_fill": 1.0,
+    "hp": 2780,
+    "hp_rate_pct": 5.401
+  }
+}
+
+VERDICT: PASS
+  - check (i) grain: LA x month not published; validated on LA cumulative + LA x FY + national monthly
+  - lodgement span on disk: 2012-2026 (RQ1 window trims to this)
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/results/stage0.json

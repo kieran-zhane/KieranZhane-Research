@@ -1,0 +1,251 @@
+{
+  "paper": "UK-13 firmness audit (candidate E1)",
+  "run_date": "2026-07-20",
+  "seed": 0,
+  "checks": {
+    "i_register_bmu_coverage": {
+      "component_rows": 1850937,
+      "auctions": 25,
+      "dedup_component_rows": 1627311,
+      "awarded_cmu_delivery_year_pairs": 8173,
+      "elexon_bmu_registry_size": 3035,
+      "unit_note": "obligation unit is the CMU (component capacity columns are blank pre-2023 in the register CSV); weights are Auction Acquired Capacity Obligation MW; CMU matched if any component id is an Elexon or NG BMU id (exact match)",
+      "coverage_by_delivery_year": {
+        "2016": {
+          "n_cmus_awarded": 57,
+          "n_cmus_bmu_matched": 0,
+          "obligation_mw": 802.7,
+          "obligation_mw_bmu_matched": 0.0,
+          "match_rate_capacity_weighted": 0.0,
+          "match_rate_unweighted": 0.0
+        },
+        "2017": {
+          "n_cmus_awarded": 446,
+          "n_cmus_bmu_matched": 148,
+          "obligation_mw": 54733.4,
+          "obligation_mw_bmu_matched": 44227.8,
+          "match_rate_capacity_weighted": 0.8081,
+          "match_rate_unweighted": 0.3318
+        },
+        "2018": {
+          "n_cmus_awarded": 525,
+          "n_cmus_bmu_matched": 139,
+          "obligation_mw": 55039.0,
+          "obligation_mw_bmu_matched": 43480.9,
+          "match_rate_capacity_weighted": 0.79,
+          "match_rate_unweighted": 0.2648
+        },
+        "2019": {
+          "n_cmus_awarded": 438,
+          "n_cmus_bmu_matched": 137,
+          "obligation_mw": 49969.5,
+          "obligation_mw_bmu_matched": 41918.0,
+          "match_rate_capacity_weighted": 0.8389,
+          "match_rate_unweighted": 0.3128
+        },
+        "2020": {
+          "n_cmus_awarded": 516,
+          "n_cmus_bmu_matched": 141,
+          "obligation_mw": 53382.2,
+          "obligation_mw_bmu_matched": 43999.6,
+          "match_rate_capacity_weighted": 0.8242,
+          "match_rate_unweighted": 0.2733
+        },
+        "2021": {
+          "n_cmus_awarded": 598,
+          "n_cmus_bmu_matched": 137,
+          "obligation_mw": 52584.1,
+          "obligation_mw_bmu_matched": 45397.5,
+          "match_rate_capacity_weighted": 0.8633,
+          "match_rate_unweighted": 0.2291
+        },
+        "2022": {
+          "n_cmus_awarded": 601,
+          "n_cmus_bmu_matched": 137,
+          "obligation_mw": 50041.2,
+          "obligation_mw_bmu_matched": 42447.7,
+          "match_rate_capacity_weighted": 0.8483,
+          "match_rate_unweighted": 0.228
+        },
+        "2023": {
+          "n_cmus_awarded": 767,
+          "n_cmus_bmu_matched": 140,
+          "obligation_mw": 49452.5,
+          "obligation_mw_bmu_matched": 40539.5,
+          "match_rate_capacity_weighted": 0.8198,
+          "match_rate_unweighted": 0.1825
+        },
+        "2024": {
+          "n_cmus_awarded": 768,
+          "n_cmus_bmu_matched": 139,
+          "obligation_mw": 48402.0,
+          "obligation_mw_bmu_matched": 38406.7,
+          "match_rate_capacity_weighted": 0.7935,
+          "match_rate_unweighted": 0.181
+        },
+        "2025": {
+          "n_cmus_awarded": 820,
+          "n_cmus_bmu_matched": 140,
+          "obligation_mw": 50254.1,
+          "obligation_mw_bmu_matched": 40687.6,
+          "match_rate_capacity_weighted": 0.8096,
+          "match_rate_unweighted": 0.1707
+        },
+        "2026": {
+          "n_cmus_awarded": 737,
+          "n_cmus_bmu_matched": 137,
+          "obligation_mw": 50190.1,
+          "obligation_mw_bmu_matched": 40705.8,
+          "match_rate_capacity_weighted": 0.811,
+          "match_rate_unweighted": 0.1859
+        },
+        "2027": {
+          "n_cmus_awarded": 540,
+          "n_cmus_bmu_matched": 141,
+          "obligation_mw": 42830.5,
+          "obligation_mw_bmu_matched": 36912.9,
+          "match_rate_capacity_weighted": 0.8618,
+          "match_rate_unweighted": 0.2611
+        },
+        "2028": {
+          "n_cmus_awarded": 669,
+          "n_cmus_bmu_matched": 140,
+          "obligation_mw": 43055.1,
+          "obligation_mw_bmu_matched": 35759.0,
+          "match_rate_capacity_weighted": 0.8305,
+          "match_rate_unweighted": 0.2093
+        },
+        "2029": {
+          "n_cmus_awarded": 691,
+          "n_cmus_bmu_matched": 135,
+          "obligation_mw": 40108.6,
+          "obligation_mw_bmu_matched": 30644.1,
+          "match_rate_capacity_weighted": 0.764,
+          "match_rate_unweighted": 0.1954
+        }
+      },
+      "pre2020_capacity_weighted_match": 0.8074,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "derating_vector": {
+      "rows": 801,
+      "auctions": 25,
+      "storage_class_rows": 367,
+      "interconnector_rows": 0,
+      "pass": true
+    },
+    "ii_stress_hour_observability": {
+      "lolpdrm_floor_probes_rows": {
+        "2016-03-15": 0,
+        "2016-09-15": 1596,
+        "2017-01-15": 1548
+      },
+      "lolpdrm_archive_floor": "between 2016-03-15 (empty) and 2016-09-15 (populated); covers all CM delivery years (first delivery Oct 2017)",
+      "tight_day_sample": {
+        "2017-01-26": {
+          "rows": 1548,
+          "min_derated_margin_mw": 4361.1,
+          "n_records_below_500mw": 0,
+          "n_records_below_1000mw": 0
+        },
+        "2018-02-28": {
+          "rows": 1548,
+          "min_derated_margin_mw": 9946.7,
+          "n_records_below_500mw": 0,
+          "n_records_below_1000mw": 0
+        },
+        "2019-01-24": {
+          "rows": 1548,
+          "min_derated_margin_mw": 3247.0,
+          "n_records_below_500mw": 0,
+          "n_records_below_1000mw": 0
+        },
+        "2020-11-04": {
+          "rows": 1548,
+          "min_derated_margin_mw": -1800.5,
+          "n_records_below_500mw": 16,
+          "n_records_below_1000mw": 20
+        },
+        "2021-01-06": {
+          "rows": 1548,
+          "min_derated_margin_mw": 1674.8,
+          "n_records_below_500mw": 0,
+          "n_records_below_1000mw": 0
+        },
+        "2022-12-12": {
+          "rows": 1548,
+          "min_derated_margin_mw": 1288.1,
+          "n_records_below_500mw": 0,
+          "n_records_below_1000mw": 0
+        },
+        "2025-01-08": {
+          "rows": 1548,
+          "min_derated_margin_mw": 424.7,
+          "n_records_below_500mw": 2,
+          "n_records_below_1000mw": 13
+        }
+      },
+      "syswarn_cmn_publications_by_year": {
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 4,
+        "2025": 3,
+        "2026": 0
+      },
+      "syswarn_emn_publications_by_year": {
+        "2016": 0,
+        "2017": 0,
+        "2018": 0,
+        "2019": 0,
+        "2020": 0,
+        "2021": 0,
+        "2022": 0,
+        "2023": 0,
+        "2024": 0,
+        "2025": 4,
+        "2026": 11
+      },
+      "cmn_archive_found": true,
+      "cmn_archive_depth_note": "SYSWARN carries CAPACITY MARKET NOTICE publications only from 2024 onwards; pre-2024 CMNs are absent from this endpoint, so CMN archive depth is NOT confirmed for the full window",
+      "stress_hour_definition_committed": "primary: de-rated margin percentile from the LOLPDRM archive (fully archival to 2016); secondary: CMN-equivalent trigger reconstructed as 4h-ahead DRM < 500 MW from LOLPDRM, cross-checked against SYSWARN CMN/EMN publications where those exist",
+      "pass": true
+    },
+    "iii_b1610_backfill": {
+      "b1610_probe_record_counts": {
+        "2017-01-18": 0,
+        "2019-01-31": 0,
+        "2019-02-01": 4146,
+        "2020-01-15": 4725
+      },
+      "b1610_archive_floor": "2019-02-01 (2019-01-31 empty, 2019-02-01 populated)",
+      "reaches_2017": false,
+      "mels_probe_record_counts": {
+        "2016-06-15": 0,
+        "2016-10-15": 1925,
+        "2017-01-18": 1937
+      },
+      "mels_archive_floor": "between 2016-06-15 (empty) and 2016-10-15 (populated)",
+      "tight_sp_join_test": {
+        "settlement": "2025-01-08 SP35",
+        "b1610_bmus": 5996,
+        "mels_ids": 4187,
+        "dy2024_awarded_cmus": 768,
+        "dy2024_obligation_mw": 48402.0,
+        "share_mw_observed_in_mels": 0.7629,
+        "share_mw_observed_in_b1610": 0.7908
+      },
+      "literal_pass": false,
+      "mitigated_pass": true,
+      "consequence": "metered-capability leg (B1610) only from 2019-02-01: delivery years 2019 onward fully covered; 2017 and 2018 delivery years measurable on declared MEL only, unless S0142/P114 settlement metered volumes are obtained (Elexon Portal scripting key, registration-walled, user-side)"
+    }
+  },
+  "verdict": "MARGINAL",
+  "verdict_reason": "register-to-BMU crosswalk exists at usable capacity-weighted coverage incl. pre-2020; stress hours definable from the LOLPDRM archive (floor 2016) with the CMN/SYSWARN census as stated; B1610 metered backfill stops at 2019-02-01 so the first two delivery years carry a declared-MEL-only availability measure (thin leg), hence not a full PASS"
+}

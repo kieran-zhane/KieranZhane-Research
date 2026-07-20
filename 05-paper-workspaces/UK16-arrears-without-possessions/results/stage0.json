@@ -1,0 +1,255 @@
+{
+  "paper": "UK16 (CR-1) Arrears Without Possessions",
+  "run_date": "2026-07-20",
+  "checks": {
+    "C1_funnel_stages": {
+      "court_rows": 333095,
+      "court_mortgage_rows": 91485,
+      "court_years": [
+        1999,
+        2026
+      ],
+      "n_courts": 218,
+      "la_rows": 528532,
+      "la_mortgage_rows": 144698,
+      "la_years": [
+        2003,
+        2026
+      ],
+      "n_la_codes": 363,
+      "funnel_stages_present_court": [
+        "Claims",
+        "Outright_Orders",
+        "Repossessions",
+        "Suspended_Orders",
+        "Warrants"
+      ],
+      "funnel_stages_present_la": [
+        "Claims",
+        "Outright_Orders",
+        "Repossessions",
+        "Suspended_Orders",
+        "Warrants"
+      ],
+      "all_five_stages_court": true,
+      "all_five_stages_la": true,
+      "episode_event_counts": {
+        "episode1_1990_92": null,
+        "episode2_2008_10": {
+          "Claims": 311705,
+          "Outright_Orders": 148600,
+          "Suspended_Orders": 129268,
+          "Warrants": 230741,
+          "Repossessions": 91861
+        },
+        "episode3_2022_25": {
+          "Claims": 76894,
+          "Outright_Orders": 35313,
+          "Suspended_Orders": 17169,
+          "Warrants": 45859,
+          "Repossessions": 13598
+        }
+      }
+    },
+    "C2_mlar_severity": {
+      "n_quarters": 77,
+      "first_quarter": "2007Q1",
+      "last_quarter": "2026Q1",
+      "severity_band_rows_found": {
+        "1.5 < 2.5": 15,
+        "2.5 < 5.0": 6,
+        "5.0 < 7.5": 6,
+        "7.5 < 10": 6,
+        "10 % or more": 6,
+        "In possession": 6
+      },
+      "forbearance_rows_found": {
+        "A temporary concession": 3,
+        "A formal arrangement": 3,
+        "No concession or arrangement": 3
+      },
+      "possession_flow_rows_found": {
+        "New possessions in quarter": 3,
+        "Possession sales in quarter": 3,
+        "Stocks of possessions at end quarter": 3
+      },
+      "mlar_new_possessions_by_year": {
+        "2009": 52963,
+        "2019": 8826,
+        "2023": 5847,
+        "2024": 8209
+      },
+      "sections_summed": 2,
+      "arrears_stock_accounts": {
+        "2009Q2": 395464,
+        "2023Q4": 188932,
+        "2024Q4": 183658
+      }
+    },
+    "C3_historical_splice": {
+      "table1300_years": [
+        1969,
+        2013
+      ],
+      "table1300_n_years": 45,
+      "episode1_cml": {
+        "1990": {
+          "mortgages_outstanding": 9415000,
+          "arrears_6_12m": 123100,
+          "arrears_12m_plus": 36100,
+          "possessions": 43900
+        },
+        "1991": {
+          "mortgages_outstanding": 9815000,
+          "arrears_6_12m": 183600,
+          "arrears_12m_plus": 91700,
+          "possessions": 75500
+        },
+        "1992": {
+          "mortgages_outstanding": 9922000,
+          "arrears_6_12m": 205000,
+          "arrears_12m_plus": 147000,
+          "possessions": 68600
+        }
+      },
+      "table1301_years": [
+        1990,
+        2013
+      ],
+      "episode1_claims_orders": {
+        "1990": {
+          "mortgage_claims_issued": 145350,
+          "mortgage_orders": 103508
+        },
+        "1991": {
+          "mortgage_claims_issued": 186649,
+          "mortgage_orders": 142905
+        },
+        "1992": {
+          "mortgage_claims_issued": 142162,
+          "mortgage_orders": 126881
+        }
+      },
+      "table1301_span": "1990-2013"
+    },
+    "C4_geography_join": {
+      "ts054_ltla_rows": 331,
+      "mortgaged_share_range": [
+        0.1044,
+        0.3997
+      ],
+      "moj_la_codes_total": 363,
+      "moj_la_codes_ew_standard": 362,
+      "matched_to_ts054": 331,
+      "match_rate": 0.9144,
+      "unmatched_codes": [
+        "E06000028",
+        "E06000029",
+        "E06000063",
+        "E06000064",
+        "E06000065",
+        "E06000066",
+        "E07000004",
+        "E07000005",
+        "E07000006",
+        "E07000007",
+        "E07000048",
+        "E07000049",
+        "E07000050",
+        "E07000051",
+        "E07000052",
+        "E07000053",
+        "E07000150",
+        "E07000151",
+        "E07000152",
+        "E07000153",
+        "E07000154",
+        "E07000155",
+        "E07000156",
+        "E07000190",
+        "E07000191",
+        "E07000201",
+        "E07000204",
+        "E07000205",
+        "E07000206",
+        "E08000038",
+        "E08000039"
+      ],
+      "recent_2024plus_codes": 320,
+      "recent_match_rate": 0.9812
+    },
+    "C5_wedge": {
+      "annual_moj_mortgage_funnel": {
+        "2009": {
+          "Claims": 93533,
+          "Outright_Orders": 44856,
+          "Suspended_Orders": 38039,
+          "Warrants": 77461,
+          "Repossessions": 32457
+        },
+        "2023": {
+          "Claims": 16599,
+          "Outright_Orders": 7153,
+          "Suspended_Orders": 3528,
+          "Warrants": 9900,
+          "Repossessions": 2619
+        },
+        "2024": {
+          "Claims": 23138,
+          "Outright_Orders": 9827,
+          "Suspended_Orders": 4768,
+          "Warrants": 12355,
+          "Repossessions": 3481
+        },
+        "2025": {
+          "Claims": 23946,
+          "Outright_Orders": 12062,
+          "Suspended_Orders": 5526,
+          "Warrants": 14370,
+          "Repossessions": 4646
+        }
+      },
+      "per1000_2009": {
+        "arrears_stock_accounts": 395464,
+        "repossessions_per_1000_arrears": 82.1,
+        "claims_per_1000_arrears": 236.5
+      },
+      "per1000_2024": {
+        "arrears_stock_accounts": 190736,
+        "repossessions_per_1000_arrears": 18.3,
+        "claims_per_1000_arrears": 121.3
+      },
+      "compression_factor_2009_vs_2024": 4.49
+    },
+    "C6_its_windows": {
+      "pre_action_protocol_2008Q4": {
+        "quarters_before": 39,
+        "quarters_after": 69
+      },
+      "moratorium_2020Q1": {
+        "quarters_before": 84,
+        "quarters_after": 24
+      },
+      "mortgage_charter_2023Q2": {
+        "quarters_before": 97,
+        "quarters_after": 11
+      }
+    }
+  },
+  "named_checks_pass": {
+    "C1_all_five_stages": true,
+    "C1_episodes_2_and_3_covered": true,
+    "C2_severity_bands_quarterly": true,
+    "C2_forbearance_measurable": true,
+    "C3_episode1_open_series": true,
+    "C4_join_usable": true,
+    "C5_wedge_exists": true,
+    "C6_windows_adequate": true
+  },
+  "verdict": "PASS",
+  "caveats": [
+    "Episode 1 (1990-92) is annual, England and Wales claims/orders plus UK CML arrears/possessions; quarterly episode-1 depth needs the Commons Library SN04769 data file, whose host (researchbriefings.files.parliament.uk) sits behind a Cloudflare bot check for automated clients. User-side browser download is a documented enhancement, not a blocker: the annual open series carries the episode-1 comparison.",
+    "CML severity bands are months-in-arrears counts; MLAR bands are percent-of-balance. The severity crosswalk (months-equivalent mapping) is a G2 methods task, standard in the BoE/FCA literature.",
+    "LA-code join loses 31 codes to the 2023 local government reorganisation; a standard ONS LTLA 2021-to-2023 lookup closes it (G1 task)."
+  ]
+}
