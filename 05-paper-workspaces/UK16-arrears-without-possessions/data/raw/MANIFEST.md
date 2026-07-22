@@ -140,15 +140,76 @@ https://commonslibrary.parliament.uk/research-briefings/sn04769/ and drop the
 files here. Stage-0 passed without it: tables 1300 and 1301 carry episode 1
 at annual frequency, and the design does not depend on the upgrade.
 
-## Not yet pulled, G1 covariate layer, all known-open
+## G1 covariate layer, pulled 2026-07-22
 
-- Land Registry Price Paid, for the price-to-income leverage covariate; a
-  bulk copy already exists in 02-datasets/data/raw/house_prices.
-- Bank of England Bankstats effective rates, outstanding against new
-  mortgages.
-- HMCTS civil justice quarterly backlog statistics, for the court-capacity
-  arm of RQ3.
-- English IMD 2019; a copy already exists in
-  02-datasets/data/raw/deprivation.
-- ONS LTLA code-history lookup, to mechanise the boundary crosswalk described
-  above.
+### Bank of England Interactive Database, rates (csv)
+
+Retrieved 2026-07-22 by direct open download from the Interactive Database
+CSV endpoint, no registration:
+`https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=<CODE>&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N`
+
+Licence: Bank of England, free for publication with attribution.
+
+| File | Bytes | sha256 | Coverage |
+|---|---|---|---|
+| boe/IUMABEDR.csv | 9,082 | f7185637f9138fdb857add046e8a24d450ba0d285fa927e759e8b4eaae69b7a1 | Official Bank Rate, end month, 498 obs 1985-01 to 2026-06 |
+| boe/IUAABEDR.csv | 812 | bdfa5e56a94ac8b449f72f796dd78b49a12dcf0137c2ca99a72a9a48dcca31e2 | Official Bank Rate, annual average, 41 obs 1985 to 2025 |
+| boe/CFMHSDE.csv | 5,901 | 67ed3db879a5fc9e341efe4ce5c0543019e5f42117e2705cb944edaad2432c18 | Effective rate on the outstanding stock of sterling secured lending to households, 329 obs 1999-01 to 2026-05 |
+| boe/IUMBV34.csv | 6,760 | 6c22ff2813fd79fd860ec0a5edabdd32d6f3b8c162fe2d7b75d56d5f6568c4ac | Quoted rate, 2 year fixed 75% LTV, 378 obs 1995-01 to 2026-06 |
+| boe/IUMTLMV.csv | 6,757 | 5957efe8caab54bae3e82d795030a8a37cd336365aded4449d7d1f928c48f007 | Quoted standard variable rate, 378 obs 1995-01 to 2026-06 |
+
+The Interactive Database's HTML entry points return a rendered page rather
+than CSV; only the `_iadb-fromshowcolumns.asp?csv.x=yes` endpoint returns
+data, and series codes outside the household secured-lending family return
+HTTP 302 to an error page. Both were verified rather than assumed.
+
+### HM Land Registry Price Paid 2025 (csv)
+
+Source: `http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-2025.csv`
+retrieved 2026-07-22. Licence: Open Government Licence v3, contains HM Land
+Registry data (c) Crown copyright and database right.
+
+| File | Bytes | sha256 |
+|---|---|---|
+| landregistry/pp-2025.csv | 158,008,419 | bbf49244977435783a16942def93284b110d1464549ab8f672dc7e0557514d80 |
+
+907,694 transactions. UK16 downloaded its own copy because the shared copy at
+`02-datasets/data/raw/house_prices/pp-2025.csv` is TRUNCATED: it stops at
+exactly 37,748,736 bytes (36 MiB) in the middle of a quoted field and holds
+216,861 complete records, 23.9% of the file. The file is ordered by
+transaction identifier rather than randomly, so the truncation is not a random
+sample and any statistic computed on the shared copy is biased. This is a
+defect in the shared dataset, recorded here and flagged for the programme.
+
+### Already on disk in 02-datasets, read but not re-downloaded
+
+- `02-datasets/data/raw/deprivation/File_10_IoD2019_Local_Authority_District_Summaries_lower_tier.xlsx`,
+  English Indices of Multiple Deprivation 2019, 317 districts, OGL v3.
+- `02-datasets/data/raw/house_prices/UK-HPI-full-file-2026-04.csv`, HM Land
+  Registry UK House Price Index, 405 area codes, 1969 to 2026, OGL v3. Read
+  in full; no truncation detected.
+- `02-datasets/data/raw/earnings/ashe_resident_median_annual_pay_la_2012_2025.csv`,
+  ONS ASHE resident median annual gross pay by local authority, 2012 to 2025,
+  OGL v3.
+
+### HMCTS and MoJ court throughput
+
+Read from the MoJ possession statistics ODS already on disk, sheet `Data_3`:
+mean and median weeks from mortgage possession claim to order, warrant and
+repossession, 85 quarters 2005 Q1 to 2026 Q1. No separate HMCTS civil justice
+download was needed. Parsing caveat, measured: the published `Data_3` header
+repeats `MeanTime_WarrantPoss` and `MedTime_WarrantPoss` twice, and keying on
+the name without deduplication silently blanks the warrant-to-possession
+column in 62 of 85 quarters. `code/odsread.py` takes the first occurrence
+only.
+
+## Still not pulled
+
+- ONS LTLA code-history lookup. Not needed: `code/geo.py` encodes the
+  crosswalk directly and `code/01_crosswalk.py` verifies it against the data,
+  reaching a 100% code join over the whole 2003 to 2026 window.
+- Commons Library SN04769 quarterly national series back to 1987, still
+  behind the Cloudflare bot check described below. The MoJ ODS Table 1 turns
+  out to carry quarterly claims, orders, warrants, court repossessions and UK
+  lender possessions from 2009 Q1 and annual figures from 1987, which is more
+  than Stage-0 assumed but still leaves episode 1 annual.

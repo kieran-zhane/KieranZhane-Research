@@ -1,0 +1,66 @@
+{
+ "statutory_ladder": {
+  "Compensation inside LPA boundary or NCA of impact site": 1.0,
+  "Compensation outside LPA or NCA of impact site, but in neighbouring LPA or NCA": 0.75,
+  "Compensation outside LPA or NCA of impact site and neighbouring LPA or NCA": 0.5
+ },
+ "grid": [
+  1.0,
+  0.75,
+  0.5
+ ],
+ "sites": 312,
+ "allocations_total": 2419,
+ "improvement_area_parcels": 4969,
+ "allocations_with_area_units": 2206,
+ "allocations_citing_area_parcels": 2222,
+ "register_total_area_units": 2724.72,
+ "stageA_single_parcel_allocations": 1457,
+ "stageA_parcels": 403,
+ "stageA_parcels_with_g": 524,
+ "stageA2_extra_parcels": 121,
+ "stageA2_passes": 5,
+ "stageA_exact_reproduction_rate": 0.9224,
+ "stageA_parcels_with_2plus_buyers": 207,
+ "resolved_allocations": 1687,
+ "resolved_share_allocations": 0.6974,
+ "resolved_area_units": 1325.8,
+ "resolved_share_area_units": 0.4866,
+ "unresolved_reasons": {
+  "off ladder": 298,
+  "parcel density not identified": 221,
+  "no area units": 213
+ },
+ "resolved_status": {
+  "ok": 1549,
+  "ambiguous, took highest rung": 138
+ },
+ "resolved_ambiguous": 138,
+ "unresolved_area_units": 1398.92,
+ "headline_H": 0.88721,
+ "headline_premium": 1.191821,
+ "headline_wedge_units": 254.3167,
+ "headline_credited_units": 1325.8,
+ "tier_share_units": {
+  "0.5": 0.1243,
+  "0.75": 0.2026,
+  "1.0": 0.6731
+ },
+ "tier_share_allocations": {
+  "1.0": 0.6094,
+  "0.75": 0.2341,
+  "0.5": 0.1565
+ },
+ "headline_ci95": [
+  0.838196,
+  0.930644
+ ],
+ "headline_se": 0.024349,
+ "headline_clusters_sites": 158,
+ "headline_nboot": 4000,
+ "informative_allocations": 1269,
+ "informative_units": 817.11,
+ "informative_H": 0.834288,
+ "informative_premium": 1.284115,
+ "runtime_s": 4.6
+}

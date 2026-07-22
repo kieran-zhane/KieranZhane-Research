@@ -1,0 +1,459 @@
+{
+  "script": "04_attack.py",
+  "seed": 0,
+  "n_draws": 10000,
+  "attack_A_stock_vs_flow": {
+    "counts": {
+      "possessions": {
+        "2009": 52963.0,
+        "2023": 5847.0,
+        "2024": 8209.0,
+        "2025": 9418.0
+      },
+      "arrears_stock_Q2": {
+        "2009": 395464.0,
+        "2023": 165365.0,
+        "2024": 190736.0,
+        "2025": 177793.0
+      },
+      "arrears_inflow_year": {
+        "2009": 195913.0,
+        "2023": 81352.0,
+        "2024": 64966.0,
+        "2025": 56478.0
+      }
+    },
+    "rate_per_1000_stock": {
+      "2009": 133.93,
+      "2023": 35.36,
+      "2024": 43.04,
+      "2025": 52.97
+    },
+    "rate_per_1000_inflow": {
+      "2009": 270.34,
+      "2023": 71.87,
+      "2024": 126.36,
+      "2025": 166.76
+    },
+    "mean_arrears_duration_quarters_Q2_convention": {
+      "2009": 8.074,
+      "2023": 8.131,
+      "2024": 11.744,
+      "2025": 12.592
+    },
+    "mean_arrears_duration_quarters_mean4Q_convention": {
+      "2009": 7.924,
+      "2023": 8.479,
+      "2024": 11.57,
+      "2025": 12.382
+    },
+    "by_year": {
+      "2023": {
+        "compression_stock_matched": 3.788,
+        "compression_flow_matched": 3.761,
+        "duration_quarters_2009": 8.074,
+        "duration_quarters_year": 8.131,
+        "duration_ratio": 1.007,
+        "duration_quarters_2009_mean4Q": 7.924,
+        "duration_quarters_year_mean4Q": 8.479,
+        "duration_ratio_mean4Q": 1.07,
+        "share_of_log_compression_that_is_duration": 0.0052,
+        "identity_check_ratio": 1.0
+      },
+      "2024": {
+        "compression_stock_matched": 3.112,
+        "compression_flow_matched": 2.139,
+        "duration_quarters_2009": 8.074,
+        "duration_quarters_year": 11.744,
+        "duration_ratio": 1.454,
+        "duration_quarters_2009_mean4Q": 7.924,
+        "duration_quarters_year_mean4Q": 11.57,
+        "duration_ratio_mean4Q": 1.46,
+        "share_of_log_compression_that_is_duration": 0.33,
+        "identity_check_ratio": 1.0
+      },
+      "2025": {
+        "compression_stock_matched": 2.528,
+        "compression_flow_matched": 1.621,
+        "duration_quarters_2009": 8.074,
+        "duration_quarters_year": 12.592,
+        "duration_ratio": 1.56,
+        "duration_quarters_2009_mean4Q": 7.924,
+        "duration_quarters_year_mean4Q": 12.382,
+        "duration_ratio_mean4Q": 1.562,
+        "share_of_log_compression_that_is_duration": 0.4791,
+        "identity_check_ratio": 1.0
+      }
+    },
+    "trailing_window_sensitivity": {
+      "4q": {
+        "2023": 3.761,
+        "2024": 2.139,
+        "2025": 1.621
+      },
+      "8q": {
+        "2023": 2.78,
+        "2024": 2.185,
+        "2025": 1.581
+      },
+      "12q": {
+        "2023": 2.509,
+        "2024": 1.961,
+        "2025": 1.754
+      }
+    }
+  },
+  "attack_C_severity_composition": {
+    "denominator_grid": {
+      "all arrears cases": {
+        "rate_per_1000": {
+          "2009": 133.9,
+          "2023": 35.4,
+          "2024": 43.0,
+          "2025": 53.0
+        },
+        "compression": {
+          "2023": 3.788,
+          "2024": 3.112,
+          "2025": 2.528
+        }
+      },
+      "excluding the 1.5-2.5 band": {
+        "rate_per_1000": {
+          "2009": 187.8,
+          "2023": 45.3,
+          "2024": 53.6,
+          "2025": 65.3
+        },
+        "compression": {
+          "2023": 4.148,
+          "2024": 3.502,
+          "2025": 2.874
+        }
+      },
+      "2.5 per cent or more": {
+        "rate_per_1000": {
+          "2009": 206.2,
+          "2023": 47.0,
+          "2024": 56.0,
+          "2025": 69.5
+        },
+        "compression": {
+          "2023": 4.388,
+          "2024": 3.682,
+          "2025": 2.967
+        }
+      },
+      "5 per cent or more": {
+        "rate_per_1000": {
+          "2009": 428.3,
+          "2023": 70.9,
+          "2024": 82.7,
+          "2025": 100.6
+        },
+        "compression": {
+          "2023": 6.04,
+          "2024": 5.181,
+          "2025": 4.259
+        }
+      },
+      "10 per cent or more": {
+        "rate_per_1000": {
+          "2009": 1187.7,
+          "2023": 112.1,
+          "2024": 141.4,
+          "2025": 162.1
+        },
+        "compression": {
+          "2023": 10.591,
+          "2024": 8.4,
+          "2025": 7.327
+        }
+      },
+      "excluding cases already in possession": {
+        "rate_per_1000": {
+          "2009": 143.0,
+          "2023": 36.4,
+          "2024": 44.6,
+          "2025": 55.7
+        },
+        "compression": {
+          "2023": 3.926,
+          "2024": 3.209,
+          "2025": 2.567
+        }
+      }
+    },
+    "severity_mix_of_arrears_cases_Q2": {
+      "2009": {
+        "1.5-2.5": 0.2871,
+        "2.5-5.0": 0.3367,
+        "5.0-7.5": 0.1383,
+        "7.5-10": 0.0616,
+        "10+": 0.1128,
+        "in_possession": 0.0632
+      },
+      "2023": {
+        "1.5-2.5": 0.2197,
+        "2.5-5.0": 0.2537,
+        "5.0-7.5": 0.1154,
+        "7.5-10": 0.068,
+        "10+": 0.3153,
+        "in_possession": 0.0292
+      },
+      "2024": {
+        "1.5-2.5": 0.1976,
+        "2.5-5.0": 0.2477,
+        "5.0-7.5": 0.1335,
+        "7.5-10": 0.0828,
+        "10+": 0.3044,
+        "in_possession": 0.034
+      },
+      "2025": {
+        "1.5-2.5": 0.1894,
+        "2.5-5.0": 0.2352,
+        "5.0-7.5": 0.1211,
+        "7.5-10": 0.0789,
+        "10+": 0.3268,
+        "in_possession": 0.0486
+      }
+    },
+    "outcome": "fails to overturn; conditioning on deeper arrears raises the compression factor because the 2023-25 arrears book is more severe than 2009, not less",
+    "caveat": "the severity mix is endogenous to the wedge being measured"
+  },
+  "attack_B_segment_composition": {
+    "boundary_stability": {
+      "largest_quarterly_moves_in_regulated_share_of_book": [
+        [
+          "2007Q2",
+          0.0293
+        ],
+        [
+          "2007Q3",
+          0.0289
+        ],
+        [
+          "2007Q4",
+          0.0226
+        ],
+        [
+          "2008Q2",
+          0.0196
+        ],
+        [
+          "2008Q1",
+          0.016
+        ]
+      ],
+      "move_at_2014Q1_to_Q2": 0.00319,
+      "move_at_2016Q1_to_Q2": 0.00161,
+      "series_sd_of_quarterly_moves": 0.006,
+      "loan_accounts_first_quarter": {
+        "A": 6347549.0,
+        "B": 8699223.0
+      },
+      "loan_accounts_last_quarter": {
+        "A": 10281458.0,
+        "B": 2112824.0
+      }
+    },
+    "segment_rates_per_1000_stock": {
+      "2009": {
+        "A": 168.44,
+        "B": 90.86
+      },
+      "2023": {
+        "A": 22.42,
+        "B": 85.43
+      },
+      "2024": {
+        "A": 25.23,
+        "B": 106.5
+      },
+      "2025": {
+        "A": 35.88,
+        "B": 111.65
+      }
+    },
+    "segment_rates_per_1000_inflow": {
+      "2009": {
+        "A": 291.34,
+        "B": 231.71
+      },
+      "2023": {
+        "A": 49.47,
+        "B": 133.1
+      },
+      "2024": {
+        "A": 75.57,
+        "B": 292.12
+      },
+      "2025": {
+        "A": 114.06,
+        "B": 340.07
+      }
+    },
+    "regulated_share_of_arrears_stock": {
+      "2009": 0.5551,
+      "2023": 0.7946,
+      "2024": 0.7809,
+      "2025": 0.7744
+    },
+    "regulated_share_of_arrears_inflow": {
+      "2009": 0.6479,
+      "2023": 0.7321,
+      "2024": 0.7655,
+      "2025": 0.7668
+    },
+    "by_year": {
+      "2023": {
+        "aggregate_rate_2009": 133.93,
+        "aggregate_rate_year": 35.36,
+        "kitagawa_total_fall": 98.568,
+        "kitagawa_within_segment_rate_component": 83.478,
+        "kitagawa_between_segment_mix_component": 15.09,
+        "mix_share_of_fall_pct": 15.3,
+        "compression_stock_matched": 3.788,
+        "compression_mix_held_at_2009": 2.655,
+        "compression_mix_held_at_year": 4.313,
+        "within_segment_compression_regulated": 7.513,
+        "within_segment_compression_non_regulated": 1.064
+      },
+      "2024": {
+        "aggregate_rate_2009": 133.93,
+        "aggregate_rate_year": 43.04,
+        "kitagawa_total_fall": 90.888,
+        "kitagawa_within_segment_rate_component": 72.541,
+        "kitagawa_between_segment_mix_component": 18.346,
+        "mix_share_of_fall_pct": 20.2,
+        "compression_stock_matched": 3.112,
+        "compression_mix_held_at_2009": 2.182,
+        "compression_mix_held_at_year": 3.519,
+        "within_segment_compression_regulated": 6.676,
+        "within_segment_compression_non_regulated": 0.853
+      },
+      "2025": {
+        "aggregate_rate_2009": 133.93,
+        "aggregate_rate_year": 52.97,
+        "kitagawa_total_fall": 80.955,
+        "kitagawa_within_segment_rate_component": 64.338,
+        "kitagawa_between_segment_mix_component": 16.616,
+        "mix_share_of_fall_pct": 20.5,
+        "compression_stock_matched": 2.528,
+        "compression_mix_held_at_2009": 1.925,
+        "compression_mix_held_at_year": 2.849,
+        "within_segment_compression_regulated": 4.695,
+        "within_segment_compression_non_regulated": 0.814
+      }
+    },
+    "within_segment_flow_matched_compression": {
+      "2023": {
+        "regulated": 5.89,
+        "non_regulated": 1.741
+      },
+      "2024": {
+        "regulated": 3.855,
+        "non_regulated": 0.793
+      },
+      "2025": {
+        "regulated": 2.554,
+        "non_regulated": 0.681
+      }
+    }
+  },
+  "both_attacks": {
+    "2023": {
+      "compression_flow_matched_mix_at_2009": 3.426,
+      "compression_flow_matched_mix_at_year": 3.831,
+      "compression_flow_matched_unstandardised": 3.761,
+      "least_favourable": 3.426
+    },
+    "2024": {
+      "compression_flow_matched_mix_at_2009": 1.781,
+      "compression_flow_matched_mix_at_year": 2.195,
+      "compression_flow_matched_unstandardised": 2.139,
+      "least_favourable": 1.781
+    },
+    "2025": {
+      "compression_flow_matched_mix_at_2009": 1.396,
+      "compression_flow_matched_mix_at_year": 1.664,
+      "compression_flow_matched_unstandardised": 1.621,
+      "least_favourable": 1.396
+    }
+  },
+  "both_attacks_trailing_window": {
+    "4q": {
+      "2023": 3.426,
+      "2024": 1.781,
+      "2025": 1.396
+    },
+    "8q": {
+      "2023": 2.32,
+      "2024": 1.791,
+      "2025": 1.296
+    },
+    "12q": {
+      "2023": 1.936,
+      "2024": 1.48,
+      "2025": 1.414
+    }
+  },
+  "both_attacks_2025_window_range": [
+    1.296,
+    1.414
+  ],
+  "narrowing": {
+    "headline_2023_to_2025_pct": 33.3,
+    "fully_attacked_2023_to_2025_pct": 59.2
+  },
+  "simulation": {
+    "2023": {
+      "median": 3.426,
+      "ci95": [
+        3.333,
+        3.525
+      ],
+      "pr_below_1": 0.0,
+      "pr_below_2": 0.0
+    },
+    "2024": {
+      "median": 1.78,
+      "ci95": [
+        1.738,
+        1.824
+      ],
+      "pr_below_1": 0.0,
+      "pr_below_2": 1.0
+    },
+    "2025": {
+      "median": 1.396,
+      "ci95": [
+        1.366,
+        1.429
+      ],
+      "pr_below_1": 0.0,
+      "pr_below_2": 1.0
+    }
+  },
+  "verdict": {
+    "outcome": "WEAKENED",
+    "dated_year": 2025,
+    "headline": 2.528,
+    "after_attack_A_flow_matched": 1.621,
+    "after_attack_B_mix_standardised": 1.925,
+    "after_both": 1.396,
+    "after_both_least_favourable_any_cut": 1.296,
+    "log_share_of_compression_removed": 0.6402,
+    "log_share_removed_at_least_favourable_cut": 0.7204,
+    "aggregate_reversal": {
+      "2023": false,
+      "2024": false,
+      "2025": false
+    },
+    "non_regulated_segment_reversal": {
+      "2023": false,
+      "2024": true,
+      "2025": true
+    }
+  }
+}

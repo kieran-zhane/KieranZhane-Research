@@ -45,6 +45,16 @@ Retrieval date 2026-07-22, script `code/02_download_aux.py` (pure-python urllib,
 
 Coverage: 361 UK districts of which 296 are English; 34753 LSOA centroids of which 32844 join to IoD2019; 318 district rural-urban classifications; 433 district-to-planning-authority pairs.
 
+## 2b. National Character Areas, pulled at the G2 redesign
+
+Retrieval date 2026-07-22, script `code/07_download_nca.py` (pure-python urllib, no key, no login, no wall bypassed). Requested with `outSR=27700` and `maxAllowableOffset=100`, so the geometry arrives in British National Grid, generalised to 100 m, which is far finer than the areas themselves.
+
+| file | bytes | sha256 | source | licence |
+|---|---|---|---|---|
+| data/raw/nca_england_27700.json | 535968 | fbdf2ab7739196d9b46dfd52900e81ed60ed4eb78c87302f2cb1396eebf533c6 | Natural England, National Character Areas (England), ArcGIS FeatureServer, 159 areas | OGL v3.0, (c) Natural England |
+
+Why it is needed: the statutory spatial risk multiplier in the Biodiversity Metric is defined on the National Character Area as well as the local planning authority (workbook sheet G-3, cells S4:T6). Without NCA polygons the statutory rung a given trade requires cannot be reconstructed, and the multiplier recovered in `code/08_ladder.py` cannot be tested against the rule it is supposed to be.
+
 ## 3. Datasets still NOT pulled
 
 - Planning-application record. Open via planning.data.gov.uk and individual LPA planning registers. Join key: planningReference and localPlanningAuthority, present and 100 percent populated on all 2419 allocations (127 need a whitespace trim). Not required by any result computed at G2; it would be needed to observe the development's point location and the habitat destroyed there.

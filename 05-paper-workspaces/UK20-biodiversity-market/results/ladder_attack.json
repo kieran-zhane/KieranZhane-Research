@@ -1,0 +1,369 @@
+{
+ "a1_base_rate": 0.9224,
+ "a1_n": 1457,
+ "a1_perm_mean": 0.6257,
+ "a1_perm_p95": 0.6356,
+ "a1_perm_max": 0.6424,
+ "a1_perm_p": 0.0,
+ "a1_perm_draws": 200,
+ "a1_profile_top8": [
+  {
+   "x": 0.75,
+   "y": 0.5,
+   "rate": 0.9224
+  },
+  {
+   "x": 0.75,
+   "y": 0.45,
+   "rate": 0.8737
+  },
+  {
+   "x": 0.75,
+   "y": 0.55,
+   "rate": 0.8648
+  },
+  {
+   "x": 0.6,
+   "y": 0.45,
+   "rate": 0.86
+  },
+  {
+   "x": 0.75,
+   "y": 0.65,
+   "rate": 0.8593
+  },
+  {
+   "x": 0.75,
+   "y": 0.6,
+   "rate": 0.8559
+  },
+  {
+   "x": 0.75,
+   "y": 0.4,
+   "rate": 0.8545
+  },
+  {
+   "x": 0.8,
+   "y": 0.6,
+   "rate": 0.8524
+  }
+ ],
+ "a1_profile_statutory_rate": 0.9224,
+ "a1_profile_best": {
+  "x": 0.75,
+  "y": 0.5,
+  "rate": 0.9224
+ },
+ "a1_profile_statutory_rank": 1,
+ "a1_profile_cells": 53,
+ "a1c_rate_0.05": 0.8873,
+ "a1c_n_0.05": 843,
+ "a1c_placebo_0.05": 0.5339,
+ "a1c_rate_0.02": 0.8764,
+ "a1c_n_0.02": 534,
+ "a1c_placebo_0.02": 0.5437,
+ "a1c_rate_0.01": 0.8743,
+ "a1c_n_0.01": 342,
+ "a1c_placebo_0.01": 0.5643,
+ "a1c_rate_0.005": 0.8667,
+ "a1c_n_0.005": 195,
+ "a1c_placebo_0.005": 0.6219,
+ "a1d_{1} only": 0.6802,
+ "a1d_{1, 0.75}": 0.8346,
+ "a1d_{1, 0.5}": 0.7502,
+ "a1d_{1, 0.75, 0.5}": 0.9224,
+ "a1d_{1, 0.75, 0.5, 0.25}": 0.9231,
+ "a2_lad_neighbour_degree_mean": 5.399,
+ "a2_lad_isolated": 2,
+ "a2_nca_count": 159,
+ "a2_sites_in_nca": 188,
+ "a2_sites_outside_nca": 1,
+ "a2_districts_with_nca": 296,
+ "a2_mean_ncas_per_district": 2.733,
+ "a2a_n": 367,
+ "a2a_units": 357.94,
+ "a2a_share_m1_allocations": 0.9918,
+ "a2a_share_m1_units": 0.9994,
+ "a2a_distribution": {
+  "1.0": 364,
+  "0.75": 3
+ },
+ "a2b_concordance_allocations": 0.7336,
+ "a2b_concordance_units": 0.8056,
+ "a2b_kappa": 0.5451,
+ "a2b_correlation": 0.6385,
+ "a2b_crosstab": {
+  "0.5": {
+   "0.5": 237,
+   "0.75": 32,
+   "1.0": 113
+  },
+  "0.75": {
+   "0.5": 20,
+   "0.75": 226,
+   "1.0": 153
+  },
+  "1.0": {
+   "0.5": 2,
+   "0.75": 118,
+   "1.0": 743
+  }
+ },
+ "a2b_mean_recovered_by_required": {
+  "0.5": 0.6688,
+  "0.75": 0.8333,
+  "1.0": 0.9647
+ },
+ "a2c_by_distance": {
+  "<10": {
+   "n": 197.0,
+   "units": 185.37,
+   "H": 0.9989,
+   "share_m1": 0.9848
+  },
+  "10-25": {
+   "n": 441.0,
+   "units": 396.02,
+   "H": 0.9644,
+   "share_m1": 0.7415
+  },
+  "25-50": {
+   "n": 405.0,
+   "units": 327.61,
+   "H": 0.9024,
+   "share_m1": 0.6691
+  },
+  "50-100": {
+   "n": 285.0,
+   "units": 199.65,
+   "H": 0.8598,
+   "share_m1": 0.4702
+  },
+  "100-200": {
+   "n": 173.0,
+   "units": 136.83,
+   "H": 0.6527,
+   "share_m1": 0.3064
+  },
+  "200+": {
+   "n": 143.0,
+   "units": 67.03,
+   "H": 0.6133,
+   "share_m1": 0.2098
+  }
+ },
+ "a2c_spearman_m_distance": -0.5209,
+ "a2d_resolution_by_size_decile": {
+  "0": {
+   "n": 254.0,
+   "rate": 0.9685,
+   "med_units": 0.02
+  },
+  "1": {
+   "n": 219.0,
+   "rate": 0.9315,
+   "med_units": 0.05
+  },
+  "2": {
+   "n": 208.0,
+   "rate": 0.9038,
+   "med_units": 0.08
+  },
+  "3": {
+   "n": 204.0,
+   "rate": 0.8235,
+   "med_units": 0.14
+  },
+  "4": {
+   "n": 223.0,
+   "rate": 0.7758,
+   "med_units": 0.2
+  },
+  "5": {
+   "n": 221.0,
+   "rate": 0.7557,
+   "med_units": 0.32
+  },
+  "6": {
+   "n": 219.0,
+   "rate": 0.6758,
+   "med_units": 0.49
+  },
+  "7": {
+   "n": 220.0,
+   "rate": 0.6818,
+   "med_units": 0.8
+  },
+  "8": {
+   "n": 217.0,
+   "rate": 0.6037,
+   "med_units": 1.63
+  },
+  "9": {
+   "n": 221.0,
+   "rate": 0.5068,
+   "med_units": 5.0
+  }
+ },
+ "a2d_resolution_same_district": 0.7369,
+ "a2d_resolution_cross_district": 0.7763,
+ "a2d_H_informative": 0.8343,
+ "a2d_unresolved_units": 1398.92,
+ "a2d_unresolved_share": 0.5134,
+ "a2d_bound_lo": 0.6884,
+ "a2d_bound_hi": 0.9451,
+ "a2d_bound_mar": 0.8872,
+ "a2d_leave_one_broker_out": [
+  {
+   "drop": "RSK BIOCENSUS",
+   "H": 0.8725,
+   "n": 903
+  },
+  {
+   "drop": "HARRY FERGUSON HOLDINGS",
+   "H": 0.9144,
+   "n": 1451
+  },
+  {
+   "drop": "WIGAN LPA",
+   "H": 0.8824,
+   "n": 1671
+  },
+  {
+   "drop": "SOUTH NORFOLK LPA",
+   "H": 0.8886,
+   "n": 1595
+  },
+  {
+   "drop": "NORTH YORKSHIRE LPA",
+   "H": 0.8871,
+   "n": 1636
+  },
+  {
+   "drop": "COUNTY DURHAM LPA",
+   "H": 0.8835,
+   "n": 1672
+  },
+  {
+   "drop": "ELMBRIDGE LPA",
+   "H": 0.892,
+   "n": 1643
+  },
+  {
+   "drop": "VALE OF WHITE HORSE LPA",
+   "H": 0.885,
+   "n": 1670
+  },
+  {
+   "drop": "SOUTH DOWNS NATIONAL PARK LPA",
+   "H": 0.8872,
+   "n": 1618
+  },
+  {
+   "drop": "WEST OXFORDSHIRE LPA",
+   "H": 0.885,
+   "n": 1683
+  }
+ ],
+ "a2e_H_by_size_decile": {
+  "0": {
+   "n": 246.0,
+   "med_units": 0.02,
+   "H": 0.8455
+  },
+  "1": {
+   "n": 149.0,
+   "med_units": 0.04,
+   "H": 0.8372
+  },
+  "2": {
+   "n": 157.0,
+   "med_units": 0.07,
+   "H": 0.8503
+  },
+  "3": {
+   "n": 143.0,
+   "med_units": 0.1,
+   "H": 0.8269
+  },
+  "4": {
+   "n": 165.0,
+   "med_units": 0.15,
+   "H": 0.8788
+  },
+  "5": {
+   "n": 152.0,
+   "med_units": 0.22,
+   "H": 0.8586
+  },
+  "6": {
+   "n": 176.0,
+   "med_units": 0.35,
+   "H": 0.8736
+  },
+  "7": {
+   "n": 162.0,
+   "med_units": 0.57,
+   "H": 0.8843
+  },
+  "8": {
+   "n": 168.0,
+   "med_units": 1.06,
+   "H": 0.8824
+  },
+  "9": {
+   "n": 169.0,
+   "med_units": 3.15,
+   "H": 0.8935
+  }
+ },
+ "a2e_spearman_m_size": 0.0902,
+ "a2f_by_resolution": {
+  "False": {
+   "n": 519.0,
+   "med_km": 29.8706,
+   "p75_km": 60.699,
+   "mean_req": 0.8547,
+   "units": 1398.92
+  },
+  "True": {
+   "n": 1687.0,
+   "med_km": 34.6113,
+   "p75_km": 77.8669,
+   "mean_req": 0.8231,
+   "units": 1325.8
+  }
+ },
+ "a2f_H_geography_imputed": 0.9062,
+ "a2f_premium_geography_imputed": 1.1417,
+ "cuts": {
+  "headline, directly recovered": {
+   "H": 0.8872,
+   "premium": 1.1918,
+   "units": 1325.8
+  },
+  "within-parcel identified only": {
+   "H": 0.8343,
+   "premium": 1.2841,
+   "units": 817.11
+  },
+  "geography-imputed, whole register": {
+   "H": 0.9062,
+   "premium": 1.1417,
+   "units": 2678.59
+  }
+ },
+ "least_favourable_cut": "geography-imputed, whole register",
+ "least_favourable_H": 0.9062,
+ "least_favourable_premium": 1.1417,
+ "a2f_imputed_units": 2678.59,
+ "a2f_imputed_share": 0.9831,
+ "verdicts": [
+  "attack 1, the ladder is an artefact of a flexible fit: SURVIVED",
+  "attack 2 part one, the recovered quantity is not the spatial multiplier: SURVIVED",
+  "attack 2 part two, the resolved sample is selected: WEAKENED",
+  "combined outcome for the headline: WEAKENED"
+ ],
+ "attack_outcome": "WEAKENED",
+ "runtime_s": 18.9
+}

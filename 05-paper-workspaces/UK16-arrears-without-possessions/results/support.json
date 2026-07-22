@@ -1,0 +1,710 @@
+{
+  "script": "05_support.py",
+  "seed": 0,
+  "S1_funnel": {
+    "episode_totals": {
+      "1990-92": {
+        "claims": 474161.0,
+        "orders_total": 373294.0,
+        "warrants": null,
+        "court_repossessions": null,
+        "uk_lender_possessions": 188000.0
+      },
+      "2008-10": {
+        "claims": 311705.0,
+        "orders_total": 277868.0,
+        "warrants": 230741.0,
+        "court_repossessions": 91861.0,
+        "uk_lender_possessions": 127400.0
+      },
+      "2022-25": {
+        "claims": 76894.0,
+        "orders_total": 52482.0,
+        "warrants": 45859.0,
+        "court_repossessions": 13598.0,
+        "uk_lender_possessions": 24310.0
+      }
+    },
+    "cohort_conversion": {
+      "1999": {
+        "claims": 77818.0,
+        "order_conversion": 0.6687,
+        "warrant_conversion": 0.4417,
+        "years_of_follow_up": 26.75
+      },
+      "2000": {
+        "claims": 70140.0,
+        "order_conversion": 0.6789,
+        "warrant_conversion": 0.4096,
+        "years_of_follow_up": 25.75
+      },
+      "2001": {
+        "claims": 65555.0,
+        "order_conversion": 0.6566,
+        "warrant_conversion": 0.3687,
+        "years_of_follow_up": 24.75
+      },
+      "2002": {
+        "claims": 62862.0,
+        "order_conversion": 0.6213,
+        "warrant_conversion": 0.3316,
+        "years_of_follow_up": 23.75
+      },
+      "2003": {
+        "claims": 65373.0,
+        "order_conversion": 0.6178,
+        "warrant_conversion": 0.3324,
+        "years_of_follow_up": 22.75
+      },
+      "2004": {
+        "claims": 76993.0,
+        "order_conversion": 0.6317,
+        "warrant_conversion": 0.3593,
+        "years_of_follow_up": 21.75
+      },
+      "2005": {
+        "claims": 114733.0,
+        "order_conversion": 0.6611,
+        "warrant_conversion": 0.394,
+        "years_of_follow_up": 20.75
+      },
+      "2006": {
+        "claims": 131248.0,
+        "order_conversion": 0.6705,
+        "warrant_conversion": 0.403,
+        "years_of_follow_up": 19.75
+      },
+      "2007": {
+        "claims": 137725.0,
+        "order_conversion": 0.6893,
+        "warrant_conversion": 0.4379,
+        "years_of_follow_up": 18.75
+      },
+      "2008": {
+        "claims": 142741.0,
+        "order_conversion": 0.73,
+        "warrant_conversion": 0.4642,
+        "years_of_follow_up": 17.75
+      },
+      "2009": {
+        "claims": 93533.0,
+        "order_conversion": 0.739,
+        "warrant_conversion": 0.4647,
+        "years_of_follow_up": 16.75
+      },
+      "2010": {
+        "claims": 75431.0,
+        "order_conversion": 0.7483,
+        "warrant_conversion": 0.4884,
+        "years_of_follow_up": 15.75
+      },
+      "2011": {
+        "claims": 73181.0,
+        "order_conversion": 0.7275,
+        "warrant_conversion": 0.452,
+        "years_of_follow_up": 14.75
+      },
+      "2012": {
+        "claims": 59877.0,
+        "order_conversion": 0.6935,
+        "warrant_conversion": 0.4049,
+        "years_of_follow_up": 13.75
+      },
+      "2013": {
+        "claims": 53659.0,
+        "order_conversion": 0.657,
+        "warrant_conversion": 0.3729,
+        "years_of_follow_up": 12.75
+      },
+      "2014": {
+        "claims": 41151.0,
+        "order_conversion": 0.5817,
+        "warrant_conversion": 0.3138,
+        "years_of_follow_up": 11.75
+      },
+      "2015": {
+        "claims": 19852.0,
+        "order_conversion": 0.576,
+        "warrant_conversion": 0.3087,
+        "years_of_follow_up": 10.75
+      },
+      "2016": {
+        "claims": 18456.0,
+        "order_conversion": 0.5836,
+        "warrant_conversion": 0.3391,
+        "years_of_follow_up": 9.75
+      },
+      "2017": {
+        "claims": 19836.0,
+        "order_conversion": 0.5894,
+        "warrant_conversion": 0.3342,
+        "years_of_follow_up": 8.75
+      },
+      "2018": {
+        "claims": 19508.0,
+        "order_conversion": 0.6108,
+        "warrant_conversion": 0.3472,
+        "years_of_follow_up": 7.75
+      },
+      "2019": {
+        "claims": 25580.0,
+        "order_conversion": 0.567,
+        "warrant_conversion": 0.2887,
+        "years_of_follow_up": 6.75
+      },
+      "2020": {
+        "claims": 5553.0,
+        "order_conversion": 0.3708,
+        "warrant_conversion": 0.1752,
+        "years_of_follow_up": 5.75
+      },
+      "2021": {
+        "claims": 8636.0,
+        "order_conversion": 0.5954,
+        "warrant_conversion": 0.3739,
+        "years_of_follow_up": 4.75
+      },
+      "2022": {
+        "claims": 13211.0,
+        "order_conversion": 0.6207,
+        "warrant_conversion": 0.3689,
+        "years_of_follow_up": 3.75
+      },
+      "2023": {
+        "claims": 16599.0,
+        "order_conversion": 0.632,
+        "warrant_conversion": 0.3557,
+        "years_of_follow_up": 2.75
+      },
+      "2024": {
+        "claims": 23138.0,
+        "order_conversion": 0.6317,
+        "warrant_conversion": 0.3201,
+        "years_of_follow_up": 1.75
+      },
+      "2025": {
+        "claims": 23946.0,
+        "order_conversion": 0.5821,
+        "warrant_conversion": 0.1901,
+        "years_of_follow_up": 0.75
+      }
+    },
+    "order_conversion_1999_2004": 0.6458,
+    "order_conversion_2008_10": 0.7391,
+    "order_conversion_2022_24": 0.6281,
+    "censoring_note": "warrant and repossession conversions are cumulative to 2026 Q1 and therefore right censored by cohort age"
+  },
+  "S2_severity_crosswalk": {
+    "band_boundaries_pct_of_balance": [
+      1.5,
+      2.5,
+      5.0,
+      7.5,
+      10.0
+    ],
+    "months_equivalent_grid": {
+      "repay_4.0pc_15y": [
+        2.03,
+        3.38,
+        6.76,
+        10.14,
+        13.52
+      ],
+      "repay_4.0pc_20y": [
+        2.48,
+        4.13,
+        8.25,
+        12.38,
+        16.5
+      ],
+      "repay_4.0pc_25y": [
+        2.84,
+        4.74,
+        9.47,
+        14.21,
+        18.95
+      ],
+      "repay_6.0pc_15y": [
+        1.78,
+        2.96,
+        5.93,
+        8.89,
+        11.85
+      ],
+      "repay_6.0pc_20y": [
+        2.09,
+        3.49,
+        6.98,
+        10.47,
+        13.96
+      ],
+      "repay_6.0pc_25y": [
+        2.33,
+        3.88,
+        7.76,
+        11.64,
+        15.52
+      ],
+      "repay_8.0pc_15y": [
+        1.57,
+        2.62,
+        5.23,
+        7.85,
+        10.46
+      ],
+      "repay_8.0pc_20y": [
+        1.79,
+        2.99,
+        5.98,
+        8.97,
+        11.96
+      ],
+      "repay_8.0pc_25y": [
+        1.94,
+        3.24,
+        6.48,
+        9.72,
+        12.96
+      ],
+      "repay_10.0pc_15y": [
+        1.4,
+        2.33,
+        4.65,
+        6.98,
+        9.31
+      ],
+      "repay_10.0pc_20y": [
+        1.55,
+        2.59,
+        5.18,
+        7.77,
+        10.36
+      ],
+      "repay_10.0pc_25y": [
+        1.65,
+        2.75,
+        5.5,
+        8.25,
+        11.0
+      ],
+      "repay_12.0pc_15y": [
+        1.25,
+        2.08,
+        4.17,
+        6.25,
+        8.33
+      ],
+      "repay_12.0pc_20y": [
+        1.36,
+        2.27,
+        4.54,
+        6.81,
+        9.08
+      ],
+      "repay_12.0pc_25y": [
+        1.42,
+        2.37,
+        4.75,
+        7.12,
+        9.49
+      ],
+      "io_4.0pc": [
+        4.5,
+        7.5,
+        15.0,
+        22.5,
+        30.0
+      ],
+      "io_6.0pc": [
+        3.0,
+        5.0,
+        10.0,
+        15.0,
+        20.0
+      ],
+      "io_8.0pc": [
+        2.25,
+        3.75,
+        7.5,
+        11.25,
+        15.0
+      ],
+      "io_10.0pc": [
+        1.8,
+        3.0,
+        6.0,
+        9.0,
+        12.0
+      ],
+      "io_12.0pc": [
+        1.5,
+        2.5,
+        5.0,
+        7.5,
+        10.0
+      ]
+    },
+    "svr_spread_over_bank_rate_1995_2007": 1.641,
+    "era_anchored": {
+      "1991": {
+        "rate_pct": 13.21,
+        "rate_source": "Bank Rate plus the measured 1995-2007 SVR spread",
+        "monthly_payment_pct_of_balance_25y": 1.1438,
+        "monthly_payment_pct_of_balance_20y": 1.1867,
+        "months_for_2_5pc_band_25y": 2.19,
+        "months_for_2_5pc_band_20y": 2.11,
+        "months_for_10pc_band_25y": 8.74,
+        "months_for_10pc_band_20y": 8.43,
+        "pct_of_balance_for_6_months_25y": 6.86,
+        "pct_of_balance_for_6_months_20y": 7.12,
+        "pct_of_balance_for_12_months_25y": 13.73,
+        "pct_of_balance_for_12_months_20y": 14.24
+      },
+      "2009": {
+        "rate_pct": 3.71,
+        "rate_source": "MLAR-era effective rate on the outstanding secured stock",
+        "monthly_payment_pct_of_balance_25y": 0.5119,
+        "monthly_payment_pct_of_balance_20y": 0.5907,
+        "months_for_2_5pc_band_25y": 4.88,
+        "months_for_2_5pc_band_20y": 4.23,
+        "months_for_10pc_band_25y": 19.54,
+        "months_for_10pc_band_20y": 16.93,
+        "pct_of_balance_for_6_months_25y": 3.07,
+        "pct_of_balance_for_6_months_20y": 3.54,
+        "pct_of_balance_for_12_months_25y": 6.14,
+        "pct_of_balance_for_12_months_20y": 7.09
+      },
+      "2023": {
+        "rate_pct": 2.96,
+        "rate_source": "MLAR-era effective rate on the outstanding secured stock",
+        "monthly_payment_pct_of_balance_25y": 0.4723,
+        "monthly_payment_pct_of_balance_20y": 0.5527,
+        "months_for_2_5pc_band_25y": 5.29,
+        "months_for_2_5pc_band_20y": 4.52,
+        "months_for_10pc_band_25y": 21.17,
+        "months_for_10pc_band_20y": 18.09,
+        "pct_of_balance_for_6_months_25y": 2.83,
+        "pct_of_balance_for_6_months_20y": 3.32,
+        "pct_of_balance_for_12_months_25y": 5.67,
+        "pct_of_balance_for_12_months_20y": 6.63
+      },
+      "2025": {
+        "rate_pct": 3.88,
+        "rate_source": "MLAR-era effective rate on the outstanding secured stock",
+        "monthly_payment_pct_of_balance_25y": 0.5213,
+        "monthly_payment_pct_of_balance_20y": 0.5998,
+        "months_for_2_5pc_band_25y": 4.8,
+        "months_for_2_5pc_band_20y": 4.17,
+        "months_for_10pc_band_25y": 19.18,
+        "months_for_10pc_band_20y": 16.67,
+        "pct_of_balance_for_6_months_25y": 3.13,
+        "pct_of_balance_for_6_months_20y": 3.6,
+        "pct_of_balance_for_12_months_25y": 6.26,
+        "pct_of_balance_for_12_months_20y": 7.2
+      }
+    },
+    "episode1_cml": {
+      "1990": {
+        "mortgages": 9415000.0,
+        "arrears_6_12m": 123100.0,
+        "arrears_12m_plus": 36100.0,
+        "possessions": 43900.0,
+        "poss_per_1000_deep_arrears": 1216.066,
+        "poss_per_1000_all_arrears": 275.754
+      },
+      "1991": {
+        "mortgages": 9815000.0,
+        "arrears_6_12m": 183600.0,
+        "arrears_12m_plus": 91700.0,
+        "possessions": 75500.0,
+        "poss_per_1000_deep_arrears": 823.337,
+        "poss_per_1000_all_arrears": 274.246
+      },
+      "1992": {
+        "mortgages": 9922000.0,
+        "arrears_6_12m": 205000.0,
+        "arrears_12m_plus": 147000.0,
+        "possessions": 68600.0,
+        "poss_per_1000_deep_arrears": 466.667,
+        "poss_per_1000_all_arrears": 194.886
+      }
+    },
+    "mlar_10pc_band_possession_rate_per_1000": {
+      "2009": 1187.7,
+      "2023": 112.1,
+      "2024": 141.4,
+      "2025": 162.1
+    }
+  },
+  "S3_narrowing": {
+    "possessions_ratio_2025_over_2023": 1.611,
+    "arrears_stock_ratio_2025_over_2023": 1.075,
+    "claim_to_possession_weeks": {
+      "2019Q4": 113.7,
+      "2022Q4": 136.8,
+      "2023Q2": 133.8,
+      "2024Q2": 98.6,
+      "2025Q2": 96.7,
+      "2025Q4": 97.3,
+      "2026Q1": 83.1
+    },
+    "claim_to_possession_peak_quarter": "2021Q3",
+    "claim_to_possession_peak_weeks": 212.5,
+    "possession_stock": {
+      "2019Q4": 4214.0,
+      "2022Q4": 3247.0,
+      "2023Q4": 5236.0,
+      "2024Q4": 7123.0,
+      "2025Q4": 9319.0,
+      "2026Q1": 9247.0
+    },
+    "stock_flow_residual_2025Q2": 23.0,
+    "stock_flow_residual_mean_abs": 234.1,
+    "stock_flow_residual_max_abs": 1881.0,
+    "stock_flow_residual_max_abs_quarter": "2009Q2",
+    "stock_flow_residual_quarters": 76,
+    "regulated_share_of_arrears_cases": {
+      "2023": 0.7946,
+      "2024": 0.7809,
+      "2025": 0.7744
+    },
+    "share_in_10pc_band": {
+      "2023": 0.3154,
+      "2024": 0.3044,
+      "2025": 0.3268
+    },
+    "possession_rate_vs_effective_rate_corr_by_lag": {
+      "0": 0.692,
+      "2": 0.779,
+      "4": 0.834,
+      "6": 0.832,
+      "8": 0.796
+    },
+    "reading": "the narrowing is possessions rising, and it coincides with court throughput recovering and the lender possession stock rebuilding; the segment and severity mix barely move, so it is normalisation rather than composition"
+  },
+  "S4_charter_its": {
+    "outcome": "MoJ mortgage claims per 1,000 MLAR arrears cases, quarterly",
+    "covid_quarters_dropped": [
+      "2020Q2",
+      "2020Q3",
+      "2020Q4",
+      "2021Q1",
+      "2021Q2"
+    ],
+    "bootstrap_draws": 5000,
+    "block_length": 4,
+    "charter": {
+      "label": "Mortgage Charter, 2023 Q2",
+      "pre_window": [
+        "2013Q1",
+        "2023Q1"
+      ],
+      "pre_quarters": 36,
+      "post_window": [
+        "2023Q3",
+        "2026Q1"
+      ],
+      "post_quarters": 11,
+      "pre_mean": 29.98,
+      "post_mean": 30.72,
+      "pre_trend_per_quarter": -0.5668,
+      "detrended_sd": 7.976,
+      "counterfactual_mean_trend_extrapolated": 16.66,
+      "shift_level_only": 0.734,
+      "shift_trend_extrapolated": 14.053,
+      "shift_level_only_pct": 2.45,
+      "shift_trend_extrapolated_pct": 46.87,
+      "bootstrap_null_ci95": [
+        -8.125,
+        8.044
+      ],
+      "mde_abs": 6.738,
+      "mde_pct_of_pre_mean": 22.47
+    },
+    "placebo": {
+      "label": "placebo, 2022 Q1, no policy",
+      "pre_window": [
+        "2013Q1",
+        "2021Q4"
+      ],
+      "pre_quarters": 31,
+      "post_window": [
+        "2022Q2",
+        "2026Q1"
+      ],
+      "post_quarters": 16,
+      "pre_mean": 31.15,
+      "post_mean": 28.55,
+      "pre_trend_per_quarter": -0.6292,
+      "detrended_sd": 8.491,
+      "counterfactual_mean_trend_extrapolated": 16.37,
+      "shift_level_only": -2.607,
+      "shift_trend_extrapolated": 12.178,
+      "shift_level_only_pct": -8.37,
+      "shift_trend_extrapolated_pct": 39.09,
+      "bootstrap_null_ci95": [
+        -7.653,
+        7.014
+      ],
+      "mde_abs": 5.948,
+      "mde_pct_of_pre_mean": 19.09
+    },
+    "verdict": "null",
+    "reading": "level-only comparison is a null with a 22 per cent minimum detectable effect; the trend-extrapolated variant is not identified because a placebo date before the Charter produces a shift of the same sign and comparable size"
+  },
+  "S5_rq3": {
+    "authorities_with_census_join": 318,
+    "english_authorities_modelled": 290,
+    "claims_2022_25": 75726.0,
+    "court_repossessions_2022_25": 13268.0,
+    "claim_rate_per_1000_mortgaged": {
+      "median": 9.44,
+      "iqr": [
+        7.629,
+        12.249
+      ],
+      "range": [
+        3.293,
+        32.353
+      ]
+    },
+    "authorities_under_10_repossessions": 19,
+    "poisson_claims_model": {
+      "mortgaged_share": {
+        "coef": 0.0416,
+        "se": 0.0229,
+        "p": 0.06971,
+        "rate_ratio_per_sd": 1.0425
+      },
+      "price_to_income": {
+        "coef": 0.0896,
+        "se": 0.0301,
+        "p": 0.0029,
+        "rate_ratio_per_sd": 1.0937
+      },
+      "imd_score": {
+        "coef": 0.2914,
+        "se": 0.0271,
+        "p": 0.0,
+        "rate_ratio_per_sd": 1.3383
+      },
+      "outright_share": {
+        "coef": -0.021,
+        "se": 0.0199,
+        "p": 0.29249,
+        "rate_ratio_per_sd": 0.9793
+      }
+    },
+    "poisson_claims_pseudo_r2": 0.7134,
+    "poisson_repossessions_model": {
+      "mortgaged_share": {
+        "coef": -0.0795,
+        "se": 0.033,
+        "p": 0.01613,
+        "rate_ratio_per_sd": 0.9236
+      },
+      "price_to_income": {
+        "coef": -0.2908,
+        "se": 0.0617,
+        "p": 0.0,
+        "rate_ratio_per_sd": 0.7477
+      },
+      "imd_score": {
+        "coef": 0.2012,
+        "se": 0.0448,
+        "p": 1e-05,
+        "rate_ratio_per_sd": 1.2228
+      },
+      "outright_share": {
+        "coef": -0.0119,
+        "se": 0.0282,
+        "p": 0.67316,
+        "rate_ratio_per_sd": 0.9882
+      }
+    },
+    "court_throughput": {
+      "courts_with_50plus_claims": 136,
+      "order_conversion_median": 0.6845,
+      "order_conversion_p10_p90": [
+        0.5907,
+        0.7718
+      ],
+      "repossession_conversion_median": 0.1688,
+      "repossession_conversion_p10_p90": [
+        0.1203,
+        0.258
+      ],
+      "spearman_conversion_vs_workload": -0.0521
+    },
+    "limitation": "MoJ publishes claim-to-order and claim-to-possession timeliness nationally only, so no court-level backlog covariate exists in the public data"
+  },
+  "S6_mechanism": {
+    "concession_shares": {
+      "2009Q2": {
+        "temporary_concession": 5.891,
+        "formal_arrangement": 28.227,
+        "neither": 65.883
+      },
+      "2013Q2": {
+        "temporary_concession": 4.764,
+        "formal_arrangement": 26.206,
+        "neither": 69.029
+      },
+      "2019Q2": {
+        "temporary_concession": 4.269,
+        "formal_arrangement": 18.373,
+        "neither": 77.358
+      },
+      "2023Q2": {
+        "temporary_concession": 5.945,
+        "formal_arrangement": 11.813,
+        "neither": 82.24
+      },
+      "2024Q2": {
+        "temporary_concession": 5.912,
+        "formal_arrangement": 13.487,
+        "neither": 80.598
+      },
+      "2025Q2": {
+        "temporary_concession": 4.771,
+        "formal_arrangement": 15.609,
+        "neither": 79.621
+      },
+      "2026Q1": {
+        "temporary_concession": 4.82,
+        "formal_arrangement": 15.671,
+        "neither": 79.508
+      }
+    },
+    "arrears_amount_gbp_bn": {
+      "2009Q2": 2.168,
+      "2019Q4": 1.7,
+      "2023Q2": 1.915,
+      "2024Q2": 2.486,
+      "2025Q2": 2.552,
+      "2026Q1": 2.565
+    },
+    "arrears_case_balances_gbp_bn": {
+      "2009Q2": 42.602,
+      "2019Q4": 13.442,
+      "2023Q2": 16.629,
+      "2024Q2": 21.945,
+      "2025Q2": 21.201,
+      "2026Q1": 20.058
+    },
+    "peak_arrears_amount_gbp_bn": 2.587,
+    "peak_arrears_amount_quarter": "2025Q1",
+    "peak_arrears_case_balances_gbp_bn": 43.572,
+    "peak_arrears_case_balances_quarter": "2009Q1",
+    "arrears_amount_vs_2009Q2_pct": 19.3,
+    "arrears_case_balances_2025Q2_vs_peak_pct": 48.7,
+    "performance_of_arrears_cases_pct": {
+      "2009Q2": 46.35,
+      "2013Q2": 61.06,
+      "2019Q2": 55.36,
+      "2023Q2": 43.59,
+      "2024Q2": 45.66,
+      "2025Q2": 48.28
+    }
+  }
+}

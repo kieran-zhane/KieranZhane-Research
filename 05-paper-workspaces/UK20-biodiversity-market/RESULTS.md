@@ -1,327 +1,418 @@
-# UK20 / SUS-1 RESULTS at G2: the realised off-site biodiversity net gain market
+# UK20 / SUS-1 RESULTS at G2: the statutory spatial risk multiplier, recovered from England's biodiversity market
 
 All numbers below are computed by the scripts named against them and are printed to
-`results/*.json`. Sources: the Biodiversity Gain Sites Register (Natural England, extract
-2026-07-17, 312 sites, 2419 allocations, pulled 2026-07-20 by `code/01_download.py`) joined
-to ONS 2024 district boundaries, ONS LSOA 2011 population-weighted centroids, the ONS
-rural-urban classification, the ONS district-to-planning-authority lookup, MHCLG English
-Indices of Deprivation 2019 and the Defra Statutory Biodiversity Metric 1.0.4 workbook, all
-pulled 2026-07-22 by `code/02_download_aux.py`. Pipeline: `code/03_build_panel.py` (2.6 s),
-`code/04_headline.py` (1.0 s), `code/05_attack.py` (6.0 s), `code/06_supporting.py` (0.6 s).
-SEED = 0 throughout; the bootstrap uses 4000 draws and no wall-clock input. Machine-readable:
-`results/panel_build.json`, `results/headline.json`, `results/attack.json`,
-`results/supporting.json`.
+`results/*.json`. Nothing is estimated, assumed or carried forward.
 
-Geography is done without geopandas or pyproj. ONS layers are requested in EPSG:27700 and
-the point-in-polygon work is an even-odd ray cast in pure Python, so no reprojection happens
-anywhere in the pipeline. All 312 grid references parse, and all 312 sites fall inside an
-English district polygon exactly (no nearest-district fallback was used for any gain site).
+Sources: the Biodiversity Gain Sites Register (Natural England, extract 2026-07-17, 312 sites,
+2419 allocations, pulled 2026-07-20 by `code/01_download.py`); the Defra and Natural England
+Statutory Biodiversity Metric 1.0.4 workbook, ONS 2024 district boundaries, ONS LSOA 2011
+population-weighted centroids, the ONS rural-urban classification and the ONS
+district-to-planning-authority lookup (pulled 2026-07-22 by `code/02_download_aux.py`); and
+Natural England's 159 National Character Areas (pulled 2026-07-22 by `code/07_download_nca.py`).
+Pipeline for this record: `code/03_build_panel.py` (2.6 s), `code/08_ladder.py` (4.8 s),
+`code/09_ladder_attack.py` (22.5 s), `code/10_ladder_supporting.py` (4.1 s). SEED = 0
+throughout; 4000-draw cluster bootstrap, 200-draw permutation placebo, no wall-clock input.
+Machine-readable: `results/ladder.json`, `results/ladder_attack.json`,
+`results/ladder_supporting.json`, with `results/panel_build.json` for the panel.
+
+Geography is done without geopandas or pyproj. Every layer is requested in EPSG:27700 and the
+point-in-polygon work is an even-odd ray cast in pure Python, so no reprojection happens
+anywhere. Neighbour relations between districts and between National Character Areas are built
+here by hashing boundary vertices to a grid, which gives a mean district neighbour degree of
+5.40 (median 5, maximum 15) and a mean NCA neighbour degree of 5.02. The only two English
+districts with no land neighbour are the Isle of Wight and the Isles of Scilly, which is the
+correct answer and is the check that the neighbour build works.
 
 ---
+
+## Why this is a redesign, and what is retired
+
+The paper's first G2 headline was the biodiversity-unit-weighted shift in district deprivation
+percentile between the permitting authority and the compensation district, H = +2.802 points.
+Its own attack overturned it: deprivation in England is urban, land for habitat creation is
+rural, and the eight-class rural-urban composition term alone was 4.077, that is 145.5 per cent
+of the headline, with the within-class residual interval excluding the headline value. That
+question is retired and is not retried here. The record of it is kept in
+`results/headline.json` and `results/attack.json` and is not repaired.
+
+This record asks a different question of the same open data, chosen because no comparable
+mechanical confound exists for it: where does the realised market sit on the spatial hierarchy
+that the statute itself imposes, and what does that position cost in biodiversity value?
+
+## The mechanism, which is the paper's methodological contribution
+
+The Statutory Biodiversity Metric applies a spatial risk multiplier to off-site units. Read
+directly out of sheet G-3 of the workbook by `code/08_ladder.py`, not quoted from memory:
+
+| rung | statutory category |
+|---:|---|
+| 1.00 | compensation inside the LPA boundary or NCA of the impact site |
+| 0.75 | compensation outside the LPA or NCA of the impact site, but in a neighbouring LPA or NCA |
+| 0.50 | compensation outside the LPA or NCA of the impact site and its neighbours |
+
+The register does not publish this multiplier. It does publish, for every allocation, the
+biodiversity units credited to the development and the hectares of each named gain-site habitat
+parcel conveyed to it. A parcel is a fixed piece of land with a fixed habitat type, condition,
+strategic significance, technical difficulty and time to target condition, so its undiscounted
+unit density is a property of the land and is the same for every buyer. The only buyer-specific
+term in the statutory off-site calculation is the spatial multiplier. Therefore, for two
+developments buying from the same parcel, the ratio of credited units per conveyed hectare is
+the ratio of their spatial multipliers, and the multiplier is recoverable parcel by parcel.
+
+The register carries enough of this structure to make the recovery real: 4969 improvement area
+parcels, of which 994 have at least one buyer, and 1457 allocations that cite exactly one area
+parcel across 403 parcels, 207 of those parcels having two or more buyers.
 
 ## The named headline statistic
 
-Named in `code/04_headline.py` before any robustness work and before the attack:
+Named in `code/08_ladder.py` before any robustness work and before the attack was written:
 
-    H = the biodiversity-unit-weighted mean change in district deprivation percentile
-        between the local planning authority that permitted a development and the district
-        in which its off-site compensation is registered.
+    H = the credited-unit-weighted mean statutory spatial risk multiplier of the realised
+        off-site biodiversity market, recovered from the register's own unit arithmetic.
 
-Deprivation percentile is the population-weighted mean of a district's LSOAs' national IMD
-2019 rank percentile, 0 = most deprived, 100 = least deprived. H greater than zero means
-statutory biodiversity compensation is delivered in districts less deprived than the ones
-that granted the permission, which is the displacement the pre-mandate modelling literature
-warned about.
+Reported in its economic form as the spatial risk premium P, the gain-site biodiversity value
+conveyed per unit of credit received, P = sum(u_i / m_i) / sum(u_i); and as the wedge
+W = sum(u_i / m_i) - sum(u_i), the biodiversity value conveyed to developments and then
+discarded by the statutory discount. H = 1 would describe a market compensating inside the
+ecological area of the loss. H less than 1 means the statute is classifying part of what the
+market delivers as spatially risky and writing it down.
 
-Analysis sample: 2350 of 2419 allocations (97.1 per cent), 185 gain sites, 63 responsible
-bodies, 280 permitting districts, 98 receiving districts, 2665.30 allocated area units.
+Estimator, deterministic with no randomness in the recovery itself. For each parcel, the
+register's printed precision (units to 2 dp, hectares to 4 dp) bounds the product of gross
+density and multiplier inside a closed interval for every allocation; the candidate density is
+swept over all interval endpoints and the one covering the most allocations with some rung of
+the statutory ladder is taken, ties broken towards the highest mean multiplier, which is
+conservative because it shrinks the estimated discount. Parcels never sold alone are then
+identified from the residual units of allocations whose other parcels are already known,
+iterated to a fixed point (5 passes, 121 further parcels, 524 densities in total). An
+allocation is resolved only if the interval implied by the register's own precision, propagated
+through the interval-identified densities, contains a rung.
+
+Analysis sample: 1687 of 2419 allocations (69.7 per cent), carrying 1325.80 of the register's
+2724.72 credited area units (48.7 per cent), across 158 gain sites. Of the resolved, 138 had
+more than one feasible rung and were given the highest, again the conservative direction.
+Unresolved: 298 allocations off the ladder, 221 whose parcel densities are not identified, and
+213 that carry no area units at all.
 
 ---
 
-## Finding 1 (headline): the deprivation shift is real but small
+## Finding 1 (headline): the market runs at a spatial risk multiplier of 0.887
 
-| specification | H | 95% CI | clusters | boot p |
-|---|---:|---|---:|---:|
-| unit-weighted by allocated area units (headline) | 2.802 | [0.369, 5.355] | 185 sites | 0.022 |
-| weighted by all allocated units | 2.764 | [0.325, 5.318] | 185 sites | 0.025 |
-| one row per allocation, unweighted | 2.787 | [0.232, 5.174] | 185 sites | 0.032 |
-| one row per gain site, equal site weight | 3.424 | [1.865, 5.013] | 185 sites | 0.000 |
-| one row per gain site, clustered on responsible body | 3.424 | [1.624, 5.413] | 63 bodies | 0.002 |
-| all 2419 allocations, wide origin definition | 2.702 | [0.187, 5.240] | 189 sites | 0.035 |
+| quantity | value | 95 per cent CI |
+|---|---:|---|
+| H, credited-unit-weighted mean multiplier | 0.8872 | [0.8382, 0.9306] |
+| P, spatial risk premium | 1.1918 | |
+| W, wedge in biodiversity units | 254.32 | |
+| credited area units in the sample | 1325.80 | |
+| gain-site value conveyed | 1580.12 | |
 
-The unit-weighted mean permitting district sits at deprivation percentile 53.15 and the
-unit-weighted mean receiving district at 55.95. H is 2.802 percentile points, which is 0.17
-of the standard deviation of district deprivation across the 296 English districts (18.5 to
-90.0, sd 16.1).
+The interval is a 4000-draw bootstrap resampling whole gain sites, 158 clusters, standard error
+0.0243. It carries the sampling uncertainty in which sites are on the register; measurement
+error in the recovered multiplier is the business of the attack below, not of this interval.
 
-The mean is not the median. Only 37.0 per cent of allocated area units, and 45.5 per cent of
-allocations, land in a district less deprived than the permitting one; the unit-weighted
-median shift is 0.00 with quartiles at minus 0.58 and plus 10.09. The positive mean comes
-from asymmetric tails: units that move to a less deprived district move an average of 16.39
-percentile points, units that move to a more deprived district move minus 12.79. A referee
-reading only the mean would over-read the regularity of this market.
+The market's position on its own statutory hierarchy:
 
-Clustering matters before anything else does. The naive interval that treats 2350
-allocations as independent is [1.299, 4.450]; resampling whole gain sites widens the standard
-error by a factor of 1.57 to [0.369, 5.355]. The 2350 allocations are 185 landholdings.
+| rung | allocations | share of allocations | credited units | share of units | conveyed ha | share of ha |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.00 | 1028 | 60.9% | 892.45 | 67.3% | 178.97 | 61.6% |
+| 0.75 | 395 | 23.4% | 268.55 | 20.3% | 57.91 | 19.9% |
+| 0.50 | 264 | 15.7% | 164.80 | 12.4% | 53.74 | 18.5% |
 
-## Finding 2 (the named attack, part one): rural-urban composition over-explains the headline, which is therefore OVERTURNED
+39.1 per cent of allocations and 32.7 per cent of credited units carry a discount; 12.4 per
+cent of credited units sit on the bottom rung, which is the statute's own finding that the
+compensation is neither in nor next to the ecological area of the loss. The wedge is 16.1 per
+cent of everything conveyed: for every unit of credit a development receives from this market,
+1.19 units of gain-site biodiversity value change hands. At the sample's 0.2192 conveyed
+hectares per credited unit, the wedge is equivalent to 55.75 hectares of the 290.61 hectares
+conveyed.
 
-The first and most obvious confound in this data set: deprivation in England is an urban
-phenomenon, land for habitat creation is a rural commodity, so any off-site market must move
-units towards rural districts and rural districts score as less deprived whatever the market
-is doing. Measured on the ONS rural-urban classification of 2024 districts, the national
-population-weighted deprivation percentile is 44.70 for the 170 mainly urban districts (UUN)
-against 65.66 and 59.05 for the two largest rural classes (RMN, RIN); the coarse split is
-47.16 urban against 58.60 rural.
+## Finding 2 (attack one): the ladder is not an artefact of a flexible fit. SURVIVED
 
-Decomposing each allocation's shift into a between-class part, using the national class means,
-and a within-class residual:
+Three rungs and a free density per parcel is a lot of freedom against numbers printed to two
+decimal places. The attack is that any three-rung ladder would fit, so H measures the estimator
+and not the market. Four tests, all in `code/09_ladder_attack.py`.
 
-| classification | between-class | 95% CI | within-class | 95% CI | boot p | MDE |
-|---|---:|---|---:|---|---:|---:|
-| ONS RUC21, 8 classes | 4.077 | [2.494, 5.738] | -1.275 | [-4.339, 1.684] | 0.450 | 4.273 |
-| urban / rural flag, 2 classes | 1.763 | [0.790, 2.873] | 1.038 | [-0.856, 3.055] | 0.285 | 2.824 |
+Permutation placebo. Moving whole trades between parcels at random, 200 draws, destroys the
+fit: the exact-reproduction rate falls from 0.9224 to a mean of 0.6257, with a 95th percentile
+of 0.6356 and a maximum over all 200 draws of 0.6424. p = 0.000.
 
-On the eight-class classification the composition term alone is 4.077, which is 145.5 per
-cent of the headline; the residual is minus 1.275 and its 95 per cent interval, [-4.339,
-1.684], excludes the headline value of 2.802. That is a falsification and not merely an
-underpowered null: the data reject the hypothesis that the deprivation displacement survives
-at its headline magnitude once the rural-urban composition of origins and destinations is
-held fixed. On the coarse two-way split the residual is 1.038 with interval [-0.856, 3.055],
-which does contain 2.802, so the two-way split on its own is not decisive; the eight-class
-result is the one that carries the attack.
+Ladder profile. Refitting with {1, x, y} over 53 candidate pairs, the statutory pair is the
+unique argmax and wins by a clear margin:
 
-The restriction test agrees and is reported with its minimum detectable effect because it is
-a null:
+| rung 2 | rung 3 | reproduction rate |
+|---:|---:|---:|
+| 0.75 | 0.50 | 0.9224 |
+| 0.75 | 0.45 | 0.8737 |
+| 0.75 | 0.55 | 0.8648 |
+| 0.60 | 0.45 | 0.8600 |
+| 0.75 | 0.65 | 0.8593 |
 
-| subsample | H | 95% CI | n | clusters | boot p | MDE at 80 per cent power |
-|---|---:|---|---:|---:|---:|---:|
-| origin and destination in the same RUC21 class | 1.156 | [-0.854, 3.566] | 935 | 154 | 0.263 | 3.135 |
-| origin and destination in the same urban/rural flag | 1.062 | [-0.998, 3.394] | 1533 | 166 | 0.317 | 3.087 |
-| same RUC21 class and crossing a district boundary | 3.466 | [-2.309, 11.415] | 431 | 77 | 0.297 | 9.745 |
+The data pick 0.75 and 0.50 out of the grid without being told them. Nothing near 0.87 or 0.91,
+which is where a buyer-varying strategic significance multiplier would have shown up, comes
+close.
 
-Neither restricted estimate is distinguishable from zero, and each MDE is larger than the
-headline itself, so on their own these subsamples could not have detected an effect of the
-headline's size. They corroborate the decomposition rather than carrying the attack.
+Rung necessity. A one-rung model reproduces 0.6802 of allocations, {1, 0.75} reproduces 0.8346,
+{1, 0.5} reproduces 0.7502, the statutory {1, 0.75, 0.5} reproduces 0.9224, and adding a
+fictitious fourth rung at 0.25 buys 0.0007. The ladder has exactly the three rungs the statute
+has and no more.
 
-The mechanism is visible directly. Splitting by the type of permitting district:
+Rounding. Restricting to allocations whose printed precision leaves little relative
+uncertainty, the fit holds and the placebo does not:
 
-| origin district | H | 95% CI | n | clusters | boot p | MDE |
-|---|---:|---|---:|---:|---:|---:|
-| urban | 5.141 | [2.039, 8.644] | 1484 | 156 | 0.0005 | 4.686 |
-| rural | -0.572 | [-3.531, 1.941] | 866 | 141 | 0.639 | 3.849 |
+| relative precision better than | n | reproduction rate | placebo mean |
+|---:|---:|---:|---:|
+| 5 per cent | 843 | 0.8873 | 0.5339 |
+| 2 per cent | 534 | 0.8764 | 0.5437 |
+| 1 per cent | 342 | 0.8743 | 0.5643 |
+| 0.5 per cent | 195 | 0.8667 | 0.6219 |
 
-The entire deprivation gradient is produced by urban authorities sending units outward.
-Rural authorities show nothing, with an MDE of 3.849. The unit flows say the same: 37.78 per
-cent of area units run urban to urban, 35.09 per cent rural to rural, 21.27 per cent urban to
-rural and only 5.86 per cent rural to urban.
+## Finding 3 (attack two, part one): the recovered quantity really is the spatial multiplier. SURVIVED
 
-Outcome of attack one: OVERTURNED. H survives as a description of where units end up, but
-not as the environmental-justice claim it was named to support. Once the rural-urban class of
-both ends is held fixed the deprivation shift is not merely insignificant, its interval
-excludes the headline magnitude and its point estimate changes sign. The honest statement is
-that off-site biodiversity net gain moves units from urban districts to rural ones, and that
-urban districts are more deprived, so the deprivation gradient is a consequence of where
-agricultural land is rather than a market that selects on deprivation. Anyone wishing to
-argue that the urban-to-rural transfer is itself an environmental-justice result must make
-that argument about urbanity, since the deprivation index adds nothing to it.
+The attack is that within-parcel variation in units per hectare comes from something else
+buyer-specific, most plausibly the metric's temporal discount for habitat created in advance,
+in which case H is a number about timing dressed as a number about space.
 
-## Finding 3 (the named attack, part two): the headline's significance rests on one broker
+The hard falsification. Where the gain site lies inside the buyer's own district the statute
+forces the top rung, with no discretion and no dependence on NCA. There are 367 such
+allocations carrying 357.94 credited units. The recovered multiplier is 1.00 for 99.18 per cent
+of them and 99.94 per cent of their units. The three exceptions all sit at 0.75. A quantity
+that were really a temporal artefact would have no reason to obey a district boundary.
 
-The second obvious confound: the 2350 allocations come from 185 gain sites held by 63
-responsible bodies, and one body holds a large share of the register. Within the analysis
-sample RSK Biocensus holds 37.3 per cent of allocated area units and the top five bodies hold
-67.1 per cent; the largest single gain site holds 6.9 per cent and the largest receiving
-district, Northumberland, 9.2 per cent.
+Concordance with the full statutory rule. Building the required rung from the register's
+geography, using the district of the gain site, its National Character Area, the set of NCAs
+sampled inside the buyer's authority, and neighbour relations for both, gives 1644 allocations
+with both a recovered and a required rung:
 
-Leaving out each of the ten largest in turn:
+| required rung | recovered 0.50 | recovered 0.75 | recovered 1.00 | mean recovered |
+|---:|---:|---:|---:|---:|
+| 0.50 | 237 | 32 | 113 | 0.669 |
+| 0.75 | 20 | 226 | 153 | 0.833 |
+| 1.00 | 2 | 118 | 743 | 0.965 |
 
-| dimension | range of H across ten drops | drops giving a non-positive H | intervals containing zero |
-|---|---|---:|---:|
-| responsible body | 1.840 to 3.669 | 0 | 2 of 10 |
-| gain site | 2.426 to 3.606 | 0 | 0 of 10 |
-| receiving district | 2.193 to 3.606 | 0 | 2 of 10 |
+Exact concordance is 73.36 per cent of allocations and 80.56 per cent of credited units, with
+Cohen's kappa 0.5451 and correlation 0.6385, and the mean recovered rung rises monotonically
+across the required rungs. Only 2 of 863 allocations that the geography puts on the top rung
+were credited at the bottom.
 
-The sign never flips, so H is not an artefact of one landholding. But its statistical
-significance is: dropping RSK Biocensus alone takes H from 2.802 to 1.840 with interval
-[-1.284, 5.250] and p 0.233. Dropping North Yorkshire authority, North Yorkshire district or
-Cheshire East each also brings the interval across zero. The most influential single removal
-in each dimension moves H by minus 0.962 (RSK Biocensus), minus 0.376 (site BGS-160425002)
-and minus 0.609 (Cheshire East).
+Distance gradient. A spatial multiplier must fall with distance; a temporal artefact need not:
 
-Outcome of attack two: WEAKENED rather than overturned. The point estimate is robust to any
-single supplier, site or destination; the claim that it differs from zero is not robust to
-removing the largest broker.
+| distance from permitting district centroid to gain site | n | credited units | H | share at rung 1.00 |
+|---|---:|---:|---:|---:|
+| under 10 km | 197 | 185.37 | 0.999 | 98.5% |
+| 10 to 25 km | 441 | 396.02 | 0.964 | 74.2% |
+| 25 to 50 km | 405 | 327.61 | 0.902 | 66.9% |
+| 50 to 100 km | 285 | 199.65 | 0.860 | 47.0% |
+| 100 to 200 km | 173 | 136.83 | 0.653 | 30.6% |
+| over 200 km | 143 | 67.03 | 0.613 | 21.0% |
 
-Combined verdict recorded in `results/attack.json`: OVERTURNED.
+Spearman correlation of the recovered multiplier with distance is -0.5209.
 
-## Finding 4: what the register does show unambiguously, that compensation is not local
+## Finding 4 (attack two, part two): the resolved half is selected on size. WEAKENED
 
-These are descriptive facts about the same census and are not exposed to the rural-urban
-confound, because they do not use a deprivation index at all. They have not themselves been
-through a named-and-attacked gate, and are reported here as measurement rather than as a
-tested claim.
+This is where the headline loses ground, and it loses it honestly.
 
-- 62.6 per cent of allocated area units, and 78.6 per cent of allocations, are delivered
-  outside the local planning authority that permitted the development.
-- Median displacement from the permitting district's population-weighted centroid to the
-  gain site is 36.3 km. Deciles: p10 9.4 km, p25 18.2 km, p50 36.3 km, p75 84.3 km,
-  p90 190.0 km, p99 408.2 km.
-- 83.4 per cent of area units travel more than 10 km, 53.1 per cent more than 25 km, 22.1 per
-  cent more than 50 km, 9.3 per cent more than 100 km and 3.0 per cent more than 200 km.
-- Supply is spatially narrow relative to demand: 280 districts permit developments that buy
-  off-site units, but only 98 of England's 296 districts host a gain site that receives any.
-  The Herfindahl of units across receiving districts is 275.2.
-- Largest net importers of units: Redcar and Cleveland +130.2, Barnsley +97.8, South Norfolk
-  +82.3, North Yorkshire +58.7, Cheshire East +54.5. Largest net exporters: Cherwell -67.7,
-  Westmorland and Furness -60.2, Sheffield -50.6, Manchester -44.4, Warrington -36.8.
+Resolution is strongly related to how large the allocation is, because large allocations draw
+on several parcels at once and are harder to pin down. Across deciles of credited units the
+resolution rate falls from 0.9685 in the smallest decile to 0.5068 in the largest, whose median
+allocation is 5.00 units. The 51.3 per cent of the register's credited area units that do not
+resolve are therefore not a random half.
 
-The obvious confound for a cross-boundary share, that a short move crosses a boundary in a
-small district and not in a large one, is answered by the distance distribution rather than
-argued away: the median move is 36.3 km and a fifth of all units travel more than 50 km, which
-is not a boundary artefact at any English district size.
+Three things keep this from being fatal, and one thing keeps it from being harmless.
 
-## Finding 5, RQ2: supply is moderately concentrated, and price is not observable at all
+The recovered multiplier is close to flat in allocation size. Across deciles of credited units
+within the resolved sample the unweighted mean multiplier moves only between 0.827 and 0.894,
+and its Spearman correlation with log credited units is +0.0902. Whatever selects allocations
+into the resolved sample does not obviously select on the thing being measured.
 
-| basis | Herfindahl | top 1 | top 3 | top 5 | bodies |
-|---|---:|---:|---:|---:|---:|
-| site count | 968.6 | 28.1% | 42.0% | 47.0% | 99 |
-| site area in hectares | 1570.5 | 36.8% | 53.5% | 59.3% | 99 |
-| allocated area units | 1700.3 | 36.8% | 58.8% | 66.7% | 66 |
+The unresolved half is not further away. Its median distance is 29.87 km against 34.61 km for
+the resolved half, and its mean statutorily required rung is 0.855 against 0.823. If anything
+the unresolved trades are slightly more local, which would pull H up rather than down.
 
-104 raw responsible-body strings resolve to 99 entities. On the US Department of Justice
-bands the market is unconcentrated by site count (968.6) and moderately concentrated by the
-two economically meaningful bases, land (1570.5) and units actually sold (1700.3). The
-largest supplier, RSK Biocensus, accounts for 1003.28 of the register's 2724.72 allocated
-area units.
+H is not the property of one broker. Dropping each of the ten largest responsible bodies in
+turn moves H only between 0.8725 and 0.9144.
 
-The pricing half of RQ2 is not computable. There is no price, cost or value field anywhere in
-the register, at site or at allocation level, so concentration cannot be regressed on unit
-price from this source. This is recorded as a hard limit of the open data, not as a null.
+What does bite is that the point estimate moves materially across defensible cuts:
 
-## Finding 6, RQ3: the register measures the gain site's uplift, not what the development destroyed
+| cut | credited units | H | premium P |
+|---|---:|---:|---:|
+| within-parcel identified only (parcels with at least two buyers) | 817.11 | 0.8343 | 1.2841 |
+| headline, directly recovered | 1325.80 | 0.8872 | 1.1918 |
+| geography-imputed over the whole register (98.3 per cent of units) | 2678.59 | 0.9062 | 1.1417 |
 
-An estimand correction that matters more than the numbers. The register's "baseline" habitat
-rows describe the condition of the gain site itself before intervention, not the habitat lost
-at the development. The lost-versus-created comparison RQ3 asks for therefore cannot be built
-from the register, and no national open source publishes the development-side metric
-submission. What the register does measure is the uplift being manufactured and sold.
+Assumption-free bounds over the unresolved units, putting all of them on the bottom rung and
+then all of them on the top, give H in [0.6884, 0.9451]. Under missing at random it is 0.8872
+by construction.
 
-Distinctiveness bands come from the Statutory Biodiversity Metric 1.0.4 workbook (sheets G-1,
-G-6, G-7), 283 habitat labels, matched on the register's habitat type string with case and
-apostrophe normalisation. Bands resolve for 99.9 per cent of hectares on both sides.
+Applying the standing rule that the least favourable cut goes in the abstract, the number to
+carry is H = 0.9062 with premium 1.1417, which is the geography-imputed estimate covering 98.3
+per cent of the register's credited area units. The claim that survives is therefore that
+developers are conveyed at least 14.2 per cent more gain-site biodiversity value than they are
+credited with, 19.2 per cent on the directly recovered sample and 28.4 per cent where the
+multiplier is identified strictly within parcel.
 
-| distinctiveness band | share of gain-site baseline hectares | share of created or enhanced hectares |
-|---|---:|---:|
-| Very low | 0.7% | 0.0% |
-| Low | 68.7% | 0.3% |
-| Medium | 19.7% | 71.4% |
-| High | 7.5% | 14.3% |
-| Very high | 3.3% | 14.0% |
+Combined outcome recorded in `results/ladder_attack.json`: WEAKENED. Both falsification attacks
+were survived cleanly; the selection attack moved the headline from 0.887 to 0.906 and widened
+the honest range to 0.834 to 0.906.
 
-Area-weighted distinctiveness rises from 2.882 to 4.841, an uplift of 1.959 metric points
-across 9047.4 baseline hectares and 8683.3 improvement hectares. The register's off-site
-supply is being built overwhelmingly on low-distinctiveness land, 68.7 per cent of baseline
-hectares, and converted overwhelmingly to the medium band, 71.4 per cent of improvement
-hectares. The high-value end of the market is made by enhancement rather than creation: of
-1217.2 hectares of very-high-distinctiveness improvement, 1065.8 hectares are enhancement of
-habitat that already existed on the site and only 151.4 hectares are creation. The same
-pattern holds in the high band, 901.1 hectares enhanced against 339.0 created. Overall the
-improvement side splits 4792.5 hectares of creation (55.2 per cent) against 3890.6 hectares of
-enhancement (44.8 per cent).
+## Finding 5: who pays the discount
 
-## Finding 7: rare and high-salience cells, shown rather than averaged
+Not evenly. By destination the discount is concentrated on urban receiving districts, H 0.8646
+against 0.9088 for rural, which is the opposite sign to what a naive reading of the retired
+deprivation headline would suggest and is worth stating for that reason. By origin the
+difference is small, H 0.8819 for urban permitting districts against 0.8968 for rural.
 
-- No site has been removed from the register. The 30-year statutory maintenance obligation
-  has not yet been tested by a single removal, so nothing can be said about attrition.
-- 123 of 312 sites, holding 3294.4 of the register's 9871.6 hectares (33.4 per cent), are
-  banked supply with no development allocated to them yet. Any statistic about the market's
-  spatial pattern describes the 66.6 per cent of hectares that have found a buyer.
-- 213 of 2419 allocations carry zero area units (they are hedgerow or watercourse only) and
-  21 carry zero units of any kind.
-- 4 sites have more than one responsible body.
-- 34 habitat rows carry the literal type string "undefined - undefined" and cannot be banded.
-- 302.3 hectares of very-high-distinctiveness habitat already sit on the gain sites as
-  baseline, against 1217.2 hectares recorded as very-high-distinctiveness improvement.
+By supplier the spread is large. Among the ten largest responsible bodies in the resolved
+sample:
+
+| responsible body | allocations | credited units | H | share of units on the bottom rung |
+|---|---:|---:|---:|---:|
+| RSK Biocensus | 784 | 542.22 | 0.9085 | 4.6% |
+| Harry Ferguson Holdings | 236 | 234.96 | 0.7610 | 42.7% |
+| Wigan LPA | 16 | 64.26 | 0.9819 | 0.0% |
+| South Norfolk LPA | 92 | 54.51 | 0.8555 | 12.2% |
+| North Yorkshire LPA | 51 | 45.42 | 0.8913 | 1.1% |
+| County Durham LPA | 15 | 42.85 | 0.9977 | 0.1% |
+| Elmbridge LPA | 44 | 30.98 | 0.6862 | 56.5% |
+
+Two business models are visible in the same register. Most suppliers sell locally at the top
+rung. Harry Ferguson Holdings and Elmbridge sell nearly half their units at the statute's
+bottom rung, which is a national market in long-distance compensation operating legally inside
+a regime designed to discourage it.
+
+By destination, Redcar and Cleveland, the register's largest net importer, runs at H 0.6532 on
+127.60 credited units, while County Durham (0.9956) and Sheffield (0.9977) receive almost
+entirely local demand.
+
+84 of the 158 resolved gain sites sell at more than one rung and 41 sell at all three. The same
+hectare of habitat is worth twice as much to a neighbouring development as to a distant one,
+and the register shows suppliers routinely serving both.
+
+## Finding 6: the trades themselves
+
+Bottom-rung trades run a median of 167.94 km with a maximum of 486.56 km. Top-rung trades run a
+median of 24.04 km, a 90th percentile of 85.67 km and a maximum of 467.22 km. That the top rung
+can extend to 467 km is not an error: an NCA is a large object and the statute credits it
+without a distance limit, so a development can compensate the length of England away and still
+be treated as compensating inside the ecological area of its loss.
+
+## Finding 7: the register's ledger reconciles, and its supply is barely used
+
+Two audits of the register as an accountability instrument, neither of which needs the ladder.
+
+Ledger integrity. Summing every allocation of every habitat parcel against the parcel's
+registered size, 994 of 6482 registered improvement parcels have at least one buyer. Seven
+parcels on seven sites are sold beyond their registered size at zero tolerance, with a total
+excess of 0.4089 hectares; at a 0.1 per cent tolerance only two parcels remain, holding 0.4081
+of that excess, so five of the seven are rounding. The register's own arithmetic essentially
+reconciles, which is a positive finding and one that had not been checked.
+
+Utilisation. Parcels that have any buyer at all have sold 29.3 per cent of their registered
+size, and 5488 of 6482 improvement parcels have no buyer whatsoever. This is a market with a
+large unsold overhang, consistent with the 33.4 per cent of registered hectares recorded
+earlier as banked supply with no allocation.
+
+## Finding 8: independent validation of the recovered densities, and its limits
+
+The estimator never sees habitat type or condition, so the recovered gross densities can be
+checked against the statutory metric's own scores. Across 524 recovered parcels the Spearman
+correlation of density with distinctiveness times condition is 0.1879, rising to 0.4411 once
+the statutory technical-difficulty multiplier for creation or enhancement is included, which is
+the fair comparison because the metric applies it. Median recovered density is 2.81 units per
+hectare in the Low band (n = 3), 5.42 in Medium (368), 3.37 in High (68) and 6.67 in Very High
+(85); the non-monotonicity at High is expected, because high-distinctiveness habitats carry the
+harshest difficulty and temporal multipliers. Recovered densities span 1.47 at the 5th
+percentile, 5.38 at the median and 9.71 at the 95th.
+
+This is a partial validation and is reported as such. It is weaker evidence than Finding 3 and
+is not load-bearing for anything.
 
 ---
 
 ## Provenance, caveats and known limits
 
 Sample construction. The register is a census of the off-site segment, not a sample. All 312
-sites and 2419 allocations enter the panel. The headline sample is the 2350 allocations
-(97.1 per cent) whose permitting authority resolves one-to-one to a 2024 district. The 69
-excluded allocations belong to authorities that cover several districts: six national park
-authorities and the Broads Authority (31 allocations), ten county minerals-and-waste
-authorities (37), and the Old Oak and Park Royal Development Corporation (1). Putting them
-back with a population-weighted origin over their constituent districts gives H = 2.702 with
-interval [0.187, 5.240], so the exclusion does not drive the result.
+sites and 2419 allocations enter the panel. The resolved sample is the 1687 allocations whose
+multiplier the register's own arithmetic pins to a rung; it holds 48.7 per cent of credited
+area units and 158 of the 189 sites that have any allocation. The selection into it is
+size-related and is measured in Finding 4 rather than argued away.
 
-Name harmonisation. Planning-authority strings are matched to ONS district codes through the
-ONS 2024 district-to-planning-authority lookup after normalising case, whitespace, apostrophes
-and the "Council" and "LPA" suffixes, plus an explicit table for district names abolished in
-the 2021 and 2023 reorganisations. Zero allocations remain unmatched. The register itself
-carries a mis-decoded UTF-8 apostrophe: "King's Lynn and West Norfolk LPA" appears both
-correctly and as a mojibake variant on 14 allocations, and both forms are collapsed. Responsible
-bodies need light entity resolution, 104 raw strings to 99 entities, chiefly RSK Biocensus in
-three variants.
+The identifying assumption. The recovery rests on the gross unit density of a habitat parcel
+being the same for every buyer, so that the only within-parcel variation in credited units per
+conveyed hectare is the spatial multiplier. In the statutory metric the terms that could break
+this are strategic significance and the temporal discount. Strategic significance is assessed
+against the local strategy covering the gain site, which is buyer-invariant, and the ladder
+profile in Finding 2 shows no support for rungs at 0.87 or 0.91 where a buyer-varying strategic
+significance would appear. The temporal discount is the live risk; Finding 3 is the argument
+against it, and it is an argument from three independent directions rather than an assumption.
 
-Geography. LSOA 2011 population-weighted centroids are assigned to 2024 districts by
-point-in-polygon; 6 of 34753 centroids fell outside every generalised polygon and took the
-nearest district centroid. The boundary product is the ONS 20 m generalised clipped set, so
-placements within a few tens of metres of a district boundary are approximate. All 312 gain
-sites placed exactly, none by fallback.
+Rounding. The register prints credited units to two decimal places and allocated hectares to
+four. Every interval in the estimator is built from that precision explicitly rather than from
+a chosen tolerance, and Finding 2 repeats the fit on progressively better-measured subsamples.
+For very small allocations rounding is a large relative error; those allocations resolve most
+easily and contribute least to a unit-weighted mean, which is the right way round.
 
-Uncertainty. Every interval is a 4000-draw cluster bootstrap that resamples whole gain sites,
-because allocations within a site share a location, an owner and a habitat stock. Where the
-responsible body is the more conservative cluster, that is reported too. Naive intervals that
-treat allocations as independent are understated by a factor of 1.57 and are reported only for
-contrast. Bootstrap p values are two-sided percentile p values. Minimum detectable effects are
-2.802 times the clustered standard error, that is 80 per cent power at a 5 per cent two-sided
-level.
+The statutory requirement is only partly observable. The register locates a development to its
+planning authority, not to a point, so the impact's NCA is unobservable and is replaced by the
+set of NCAs sampled inside the authority using its LSOA population-weighted centroids, a mean
+of 2.73 NCAs per district over 296 districts. That set is generous, which makes the top rung an
+upper bound and any recovered discount on a nominally top-rung pair the conservative direction.
+It is also population-weighted, so a sparsely populated corner of a district may contribute no
+sample point and its NCA may be missed, which would make a required rung too harsh. The 113
+allocations credited at 1.00 where the geography requires 0.50 are therefore reported as a
+discrepancy to be explained, not as a finding of non-compliance. Establishing which they are
+needs the development's point location from the planning record, which is a later gate.
 
-Thin cells. 154 clusters carry the same-RUC21-class test and 77 the same-class cross-district
-test; the latter has an MDE of 9.745 and should not be read as evidence of anything. Rural
-origins carry 141 clusters and an MDE of 3.849. The eight-class national means are unequally
-supported: UUN covers 170 districts but UUF only 3, UIF 7 and RIF 10, so the class means for
-those three rest on very few districts.
+Geography. Gain sites are placed by point-in-polygon: 188 of the 189 allocated sites fall
+inside an NCA polygon and one falls outside every one of them. District and NCA neighbour
+relations are built by vertex proximity at 250 m and 500 m against generalised boundaries, so
+relations along very short shared edges may be missed. LSOA 2011 centroids are assigned to 2024
+districts as in the original panel, where 6 of 34753 took a nearest-district fallback.
 
-Deprivation measurement. IMD 2019 predates the mandate by five years and is measured on 2011
-LSOA geography carried onto 2024 districts. The deprivation of a district is a
-population-weighted average of neighbourhoods, so it describes where a district's residents
-live rather than where its development sites are. A finer test would place both the
-development and the gain site in their own LSOA; the development side is only observed at
-authority level in the register, so that test is not available here.
+Uncertainty. The headline interval is a 4000-draw cluster bootstrap resampling whole gain
+sites, because allocations within a site share a location, an owner and a habitat stock. The
+permutation placebo uses 200 draws. Both use SEED = 0 and no wall-clock input.
 
 What this design cannot support.
 
 - No causal claim. The register is a census of realised allocations with no counterfactual
-  market, so nothing here identifies the effect of the mandate, of the spatial risk multiplier
-  or of any policy parameter.
-- No claim about the habitat destroyed. The development-side loss is not in the register and
-  is not published nationally, so the like-for-like question at the heart of RQ3 stays open on
-  open data.
-- No pricing claim. The register publishes no price.
-- No time series. Start dates are present for only 132 of 312 sites in this single snapshot,
-  and every record carries the same extract timestamp, so registration dynamics need daily
-  snapshots accrued forward.
-- No claim about on-site delivery or statutory credits. Both are out of the register's frame,
-  and the off-site segment audited here is by construction the part of the regime that moves
-  nature away from the development.
-- No claim that biodiversity units are equivalent across the three currencies. Area, hedgerow
-  and watercourse units are reported separately and the headline is weighted on area units,
-  which are 98.1 per cent of the total.
+  market, so nothing here identifies the effect of the mandate or of the multiplier itself.
+- No compliance verdict. The recovered rung can be compared with the rung the observable
+  geography requires, but the geography is observable only at authority level, so a mismatch is
+  a discrepancy and not a finding of misapplication.
+- No claim about the habitat destroyed. The development-side loss is not in the register and is
+  not published nationally.
+- No pricing claim. The register publishes no price anywhere, at site or allocation level.
+- No time series. Every record carries the same extract timestamp and start dates are present
+  for only 132 of 312 sites, so nothing about the sequencing of trades is observable, including
+  the allocation dates that the temporal-discount confound would need.
+- No claim about hedgerow or watercourse units. The recovery here is on area units, which are
+  98.1 per cent of the register's allocated total; hedgerow and watercourse allocations are
+  separate currencies with far fewer multi-buyer parcels.
+- No claim about on-site delivery or statutory credits, both outside the register's frame.
 
 ## Where the attack leaves the paper
 
-The abstract cannot be carried by the deprivation statistic. Its own data kills it: the
-rural-urban composition term is 145.5 per cent of the headline and the within-class residual
-interval excludes the headline value. What is left standing, and is larger and simpler than
-what was named, is that England's statutory biodiversity market delivers 62.6 per cent of
-off-site units outside the authority that permitted the loss, at a median of 36.3 km, into 98
-of 296 districts, out of a supply base where one broker holds 37 per cent of the units and a
-third of the registered hectares have no buyer yet. That is a measurement paper about the
-locality of compensation and the narrowness of supply, not about deprivation. Promoting it to
-the headline requires its own named attack at the next gate, which this record does not claim
-to have run.
+The abstract can be carried by this statistic, at the least favourable cut and with the range
+stated. England's statutory biodiversity market is running at a spatial risk multiplier of
+0.906, so developers are conveyed at least 14.2 per cent more gain-site biodiversity value than
+they are credited with; on the directly recovered sample the figure is 0.887 with a 95 per cent
+interval of [0.838, 0.931] and a premium of 1.19, and on within-parcel identified trades alone
+it is 0.834 with a premium of 1.28. 39.1 per cent of allocations and 32.7 per cent of credited
+units carry a statutory discount, and 12.4 per cent of credited units sit on the bottom rung,
+where the statute's own finding is that the compensation is neither inside nor next to the
+ecological area of the loss.
+
+Three things make this a different paper from the one that was overturned. The quantity is
+recovered rather than assembled from an external index, so there is no third variable to
+decompose it into. The recovery is validated against a rule the estimator never saw, agreeing
+with the statutory in-district requirement on 99.2 per cent of the 367 allocations where that
+requirement binds. And the statutory ladder is identified from the data rather than imposed on
+them: over 53 candidate ladders the data pick 0.75 and 0.50, and a fourth rung adds nothing.
+
+The remaining exposure is coverage, not identification. Half the register's credited units do
+not resolve, the unresolved half is systematically the larger allocations, and the honest range
+across defensible cuts is 0.834 to 0.906. Narrowing it needs either the development's point
+location from the planning record, which would let the statutory rung be assigned directly to
+every allocation, or a longer run of daily register snapshots, which would let the temporal
+confound be tested rather than argued against. Both are G3 items. Neither is needed for the
+claim as stated.

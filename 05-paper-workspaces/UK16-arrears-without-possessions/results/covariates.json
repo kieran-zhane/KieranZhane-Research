@@ -1,0 +1,161 @@
+{
+  "script": "02_covariates.py",
+  "seed": 0,
+  "retrieval_date": "2026-07-22",
+  "sources": {
+    "boe_rates": {
+      "licence": "Bank of England, free for publication with attribution",
+      "series": {
+        "IUMABEDR": {
+          "description": "Official Bank Rate, end month",
+          "bytes": 9082,
+          "sha256": "f7185637f9138fdb857add046e8a24d450ba0d285fa927e759e8b4eaae69b7a1",
+          "n_obs": 498,
+          "first": "1985-01-31",
+          "last": "2026-06-30",
+          "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=IUMABEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+        },
+        "IUAABEDR": {
+          "description": "Official Bank Rate, annual average, from 1985",
+          "bytes": 812,
+          "sha256": "bdfa5e56a94ac8b449f72f796dd78b49a12dcf0137c2ca99a72a9a48dcca31e2",
+          "n_obs": 41,
+          "first": "1985-12-31",
+          "last": "2025-12-31",
+          "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=IUAABEDR&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+        },
+        "CFMHSDE": {
+          "description": "Effective interest rate, outstanding sterling secured lending to households, monthly average",
+          "bytes": 5901,
+          "sha256": "67ed3db879a5fc9e341efe4ce5c0543019e5f42117e2705cb944edaad2432c18",
+          "n_obs": 329,
+          "first": "1999-01-31",
+          "last": "2026-05-31",
+          "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=CFMHSDE&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+        },
+        "IUMBV34": {
+          "description": "Quoted rate, 2 year fixed 75% LTV mortgage",
+          "bytes": 6760,
+          "sha256": "6c22ff2813fd79fd860ec0a5edabdd32d6f3b8c162fe2d7b75d56d5f6568c4ac",
+          "n_obs": 378,
+          "first": "1995-01-31",
+          "last": "2026-06-30",
+          "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=IUMBV34&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+        },
+        "IUMTLMV": {
+          "description": "Quoted rate, standard variable mortgage",
+          "bytes": 6757,
+          "sha256": "5957efe8caab54bae3e82d795030a8a37cd336365aded4449d7d1f928c48f007",
+          "n_obs": 378,
+          "first": "1995-01-31",
+          "last": "2026-06-30",
+          "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/1985&Dateto=01/Jul/2026&SeriesCodes=IUMTLMV&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
+        }
+      },
+      "quarterly_panel_quarters": 166,
+      "bank_rate_2020Q4": 0.1,
+      "bank_rate_peak": 5.25,
+      "bank_rate_peak_quarter": "2023Q4",
+      "effective_stock_rate_2021Q4": 2.02,
+      "effective_stock_rate_peak": 7.17,
+      "effective_stock_rate_peak_quarter": "1999Q1",
+      "effective_stock_rate_2026Q1": 3.93
+    },
+    "moj_timeliness": {
+      "file": "moj_possession_tables_2026q1.ods",
+      "sheet": "Data_3",
+      "licence": "Open Government Licence v3",
+      "quarters": 85,
+      "first": "2005Q1",
+      "last": "2026Q1",
+      "mean_weeks_claim_to_possession": {
+        "2009Q2": 50.5,
+        "2019Q4": 113.7,
+        "2023Q2": 133.8,
+        "2024Q2": 98.6,
+        "2025Q4": 97.3,
+        "2026Q1": 83.1
+      },
+      "mean_weeks_claim_to_order": {
+        "2009Q2": 12.9,
+        "2019Q4": 12.8,
+        "2023Q2": 17.0,
+        "2024Q2": 16.9,
+        "2025Q4": 17.0,
+        "2026Q1": 18.3
+      }
+    },
+    "imd_2019": {
+      "file": "File_10_IoD2019_Local_Authority_District_Summaries_lower_tier.xlsx",
+      "licence": "Open Government Licence v3",
+      "source_rows": 317,
+      "harmonised_authorities": 296,
+      "imd_average_score_range": [
+        5.54,
+        45.04
+      ],
+      "aggregation": "Census 2021 household-weighted mean across predecessors",
+      "multi_district_successors": 7
+    },
+    "land_registry": {
+      "hpi_file": "UK-HPI-full-file-2026-04.csv",
+      "price_paid_file": "pp-2025.csv",
+      "ashe_file": "ashe_resident_median_annual_pay_la_2012_2025.csv",
+      "licence": "Open Government Licence v3 (HM Land Registry, ONS)",
+      "hpi_source_codes": 317,
+      "hpi_harmonised_codes": 317,
+      "price_to_income_authority_years": 4438,
+      "price_to_income_2025_median": 9.028,
+      "price_to_income_2025_range": [
+        4.273,
+        29.108
+      ],
+      "price_paid_transactions_2025": 907694,
+      "price_paid_url": "http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-2025.csv",
+      "price_paid_bytes": 158008419,
+      "price_paid_sha256": "bbf49244977435783a16942def93284b110d1464549ab8f672dc7e0557514d80",
+      "price_paid_districts_joined": 306,
+      "price_paid_vs_index_spearman": 0.9948,
+      "price_paid_vs_index_median_ratio": 0.9951,
+      "shared_copy_truncated": {
+        "path": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/02-datasets/data/raw/house_prices/pp-2025.csv",
+        "bytes": 37748736,
+        "authoritative_bytes": 158008419,
+        "pct_of_authoritative": 23.9,
+        "note": "the 02-datasets copy stops mid-record at 36 MiB and holds 216,861 of 907,694 transactions; UK16 downloaded its own"
+      }
+    }
+  },
+  "harmonisation_fallbacks": {
+    "groups_using_an_unweighted_mean": 3,
+    "reason": "predecessor codes retired before the 2021 census boundaries have no Census 2021 household weight",
+    "examples": [
+      "imd:E06000060",
+      "imd:E06000061",
+      "imd:E06000062"
+    ]
+  },
+  "covariate_table": {
+    "authorities": 318,
+    "with_imd_and_price_to_income": 290,
+    "missing_imd_all_welsh": true,
+    "leverage_exposure_range": [
+      1.1163,
+      6.5021
+    ],
+    "columns": [
+      "code",
+      "name",
+      "households",
+      "mortgaged_share",
+      "outright_share",
+      "n_source_districts",
+      "imd_average_score",
+      "imd_prop_lsoa_most_deprived_decile",
+      "avg_price_2025",
+      "median_pay_2025",
+      "price_to_income_2025",
+      "leverage_exposure"
+    ]
+  }
+}

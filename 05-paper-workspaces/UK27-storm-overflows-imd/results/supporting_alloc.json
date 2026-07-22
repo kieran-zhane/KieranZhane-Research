@@ -1,0 +1,198 @@
+{
+  "seed": 0,
+  "by_operator": {
+    "Anglian Water": {
+      "n_risk_set_2025": 757,
+      "improvement_rate_2025_pct": 20.61,
+      "investigation_rate_2025_pct": 96.7,
+      "statutory_improvement_pct": 15.85,
+      "operational_improvement_pct": 6.08,
+      "n_risk_set_2024": 218,
+      "improvement_rate_2024_pct": 11.01,
+      "mean_imd_5k": 16.94,
+      "mean_spill_count": 19.0
+    },
+    "Dwr Cymru Welsh Water": {
+      "n_risk_set_2025": 86,
+      "improvement_rate_2025_pct": 0.0,
+      "investigation_rate_2025_pct": 1.16,
+      "statutory_improvement_pct": 0.0,
+      "operational_improvement_pct": 0.0,
+      "n_risk_set_2024": 40,
+      "improvement_rate_2024_pct": 0.0,
+      "mean_imd_5k": 17.58,
+      "mean_spill_count": 31.3
+    },
+    "Northumbrian Water": {
+      "n_risk_set_2025": 892,
+      "improvement_rate_2025_pct": 29.15,
+      "investigation_rate_2025_pct": 84.75,
+      "statutory_improvement_pct": 0.0,
+      "operational_improvement_pct": 29.15,
+      "n_risk_set_2024": 345,
+      "improvement_rate_2024_pct": 40.0,
+      "mean_imd_5k": 25.27,
+      "mean_spill_count": 28.0
+    },
+    "Severn Trent Water": {
+      "n_risk_set_2025": 1335,
+      "improvement_rate_2025_pct": 53.93,
+      "investigation_rate_2025_pct": 99.93,
+      "statutory_improvement_pct": 4.79,
+      "operational_improvement_pct": 51.54,
+      "n_risk_set_2024": 512,
+      "improvement_rate_2024_pct": 66.02,
+      "mean_imd_5k": 19.46,
+      "mean_spill_count": 24.5
+    },
+    "South West Water": {
+      "n_risk_set_2025": 870,
+      "improvement_rate_2025_pct": 31.26,
+      "investigation_rate_2025_pct": 68.74,
+      "statutory_improvement_pct": 27.93,
+      "operational_improvement_pct": 5.52,
+      "n_risk_set_2024": 471,
+      "improvement_rate_2024_pct": 47.56,
+      "mean_imd_5k": 19.91,
+      "mean_spill_count": 50.5
+    },
+    "Southern Water": {
+      "n_risk_set_2025": 500,
+      "improvement_rate_2025_pct": 14.2,
+      "investigation_rate_2025_pct": 98.6,
+      "statutory_improvement_pct": 14.2,
+      "operational_improvement_pct": 0.0,
+      "n_risk_set_2024": 180,
+      "improvement_rate_2024_pct": 10.56,
+      "mean_imd_5k": 16.71,
+      "mean_spill_count": 28.5
+    },
+    "Thames Water": {
+      "n_risk_set_2025": 344,
+      "improvement_rate_2025_pct": 0.0,
+      "investigation_rate_2025_pct": 61.34,
+      "statutory_improvement_pct": 0.0,
+      "operational_improvement_pct": 0.0,
+      "n_risk_set_2024": 150,
+      "improvement_rate_2024_pct": 34.67,
+      "mean_imd_5k": 14.08,
+      "mean_spill_count": 25.3
+    },
+    "United Utilities": {
+      "n_risk_set_2025": 1517,
+      "improvement_rate_2025_pct": 36.72,
+      "investigation_rate_2025_pct": 42.25,
+      "statutory_improvement_pct": 28.08,
+      "operational_improvement_pct": 11.6,
+      "n_risk_set_2024": 887,
+      "improvement_rate_2024_pct": 81.29,
+      "mean_imd_5k": 24.59,
+      "mean_spill_count": 38.4
+    },
+    "Wessex Water": {
+      "n_risk_set_2025": 769,
+      "improvement_rate_2025_pct": 52.15,
+      "investigation_rate_2025_pct": 60.21,
+      "statutory_improvement_pct": 17.43,
+      "operational_improvement_pct": 42.13,
+      "n_risk_set_2024": 257,
+      "improvement_rate_2024_pct": 30.74,
+      "mean_imd_5k": 15.82,
+      "mean_spill_count": 29.3
+    },
+    "Yorkshire Water": {
+      "n_risk_set_2025": 1428,
+      "improvement_rate_2025_pct": 7.98,
+      "investigation_rate_2025_pct": 99.86,
+      "statutory_improvement_pct": 0.98,
+      "operational_improvement_pct": 7.14,
+      "n_risk_set_2024": 674,
+      "improvement_rate_2024_pct": 27.15,
+      "mean_imd_5k": 23.06,
+      "mean_spill_count": 33.9
+    }
+  },
+  "comparability": {
+    "share_of_outcome_variance_between_operators": 0.1391,
+    "share_of_outcome_variance_between_headline_strata": 0.1785,
+    "operator_improvement_rate_min_pct": 0.0,
+    "operator_improvement_rate_max_pct": 53.93,
+    "operators_reporting_zero_improvement": [
+      "Dwr Cymru Welsh Water",
+      "Thames Water"
+    ],
+    "n_assets_under_zero_reporting_operators": 430
+  },
+  "identifying_variation": {
+    "sd_R_raw": 0.2887,
+    "sd_R_within_headline_strata": 0.23,
+    "share_of_R_variance_surviving_strata": 0.6349,
+    "share_of_R_variance_surviving_operator_only": 0.8414,
+    "imd_5k_p10": 10.18,
+    "imd_5k_p50": 19.29,
+    "imd_5k_p90": 33.24
+  },
+  "risk_set_composition": {
+    "by_ruc2": {
+      "NA": {
+        "n": 1,
+        "improvement_rate_pct": 0.0,
+        "mean_imd_5k": 4.71,
+        "mean_spill_count": 80.0
+      },
+      "rural": {
+        "n": 4167,
+        "improvement_rate_pct": 32.69,
+        "mean_imd_5k": 16.65,
+        "mean_spill_count": 35.4
+      },
+      "urban": {
+        "n": 4330,
+        "improvement_rate_pct": 27.46,
+        "mean_imd_5k": 24.57,
+        "mean_spill_count": 28.5
+      }
+    },
+    "by_spill_band": {
+      "0-9": {
+        "n": 1557,
+        "improvement_rate_pct": 23.7,
+        "mean_imd_5k": 20.62,
+        "mean_spill_count": 4.7
+      },
+      "10-19": {
+        "n": 1876,
+        "improvement_rate_pct": 26.71,
+        "mean_imd_5k": 20.94,
+        "mean_spill_count": 14.3
+      },
+      "20-39": {
+        "n": 2602,
+        "improvement_rate_pct": 30.17,
+        "mean_imd_5k": 20.71,
+        "mean_spill_count": 28.5
+      },
+      "40-59": {
+        "n": 1330,
+        "improvement_rate_pct": 34.36,
+        "mean_imd_5k": 20.53,
+        "mean_spill_count": 48.4
+      },
+      "60+": {
+        "n": 1133,
+        "improvement_rate_pct": 38.75,
+        "mean_imd_5k": 20.47,
+        "mean_spill_count": 86.6
+      }
+    },
+    "risk_set_vs_all": {
+      "n_geolocated_2025": 14246,
+      "n_in_risk_set": 8498,
+      "share": 0.5965,
+      "mean_imd_5k_risk_set": 20.68,
+      "mean_imd_5k_all": 21.3,
+      "mean_spills_risk_set": 31.9,
+      "mean_spills_all": 20.5
+    }
+  }
+}

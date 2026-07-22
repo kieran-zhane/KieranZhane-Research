@@ -1,0 +1,241 @@
+{
+  "script": "01_crosswalk.py",
+  "seed": 0,
+  "purpose": "mechanise the LA boundary crosswalk named at Stage-0 C9",
+  "lgr_2023": {
+    "successors": {
+      "E06000063": "Cumberland",
+      "E06000064": "Westmorland and Furness",
+      "E06000065": "North Yorkshire",
+      "E06000066": "Somerset"
+    },
+    "predecessors_per_successor": {
+      "E06000063": 3,
+      "E06000064": 3,
+      "E06000065": 7,
+      "E06000066": 4
+    },
+    "n_predecessors_folded": 17,
+    "ts054_authorities_before": 331,
+    "ts054_authorities_after": 318
+  },
+  "recode_2025": {
+    "E08000038": {
+      "authority": "Barnsley",
+      "legacy_code": "E08000016",
+      "years_successor_code_active": [
+        2025,
+        2026
+      ],
+      "years_both_codes_active": [
+        2025
+      ],
+      "mortgage_events_2025_legacy_code": 235.0,
+      "mortgage_events_2025_successor_code": 52.0,
+      "share_of_2025_on_successor_code": 0.1812,
+      "all_years_successor_total": 109.0
+    },
+    "E08000039": {
+      "authority": "Sheffield",
+      "legacy_code": "E08000019",
+      "years_successor_code_active": [
+        2025,
+        2026
+      ],
+      "years_both_codes_active": [
+        2025
+      ],
+      "mortgage_events_2025_legacy_code": 304.0,
+      "mortgage_events_2025_successor_code": 98.0,
+      "share_of_2025_on_successor_code": 0.2438,
+      "all_years_successor_total": 222.0
+    }
+  },
+  "join_rate_full_window_naive": 0.9144,
+  "join_rate_full_window_crosswalked": 1.0,
+  "join_rate_2024plus_naive": 0.9812,
+  "join_rate_2024plus_crosswalked": 1.0,
+  "residual_unmatched_2024plus": [],
+  "residual_unmatched_full_window": [],
+  "join_rate_by_year": {
+    "2003": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2004": {
+      "codes": 348,
+      "join_rate_naive": 0.9282,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2005": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2006": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2007": {
+      "codes": 348,
+      "join_rate_naive": 0.9282,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2008": {
+      "codes": 348,
+      "join_rate_naive": 0.9282,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2009": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2010": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2011": {
+      "codes": 348,
+      "join_rate_naive": 0.9282,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2012": {
+      "codes": 348,
+      "join_rate_naive": 0.9282,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2013": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2014": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2015": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2016": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2017": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2018": {
+      "codes": 347,
+      "join_rate_naive": 0.928,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2019": {
+      "codes": 338,
+      "join_rate_naive": 0.9675,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2020": {
+      "codes": 338,
+      "join_rate_naive": 0.9675,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2021": {
+      "codes": 337,
+      "join_rate_naive": 0.9792,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2022": {
+      "codes": 330,
+      "join_rate_naive": 1.0,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2023": {
+      "codes": 334,
+      "join_rate_naive": 0.988,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2024": {
+      "codes": 318,
+      "join_rate_naive": 0.9874,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2025": {
+      "codes": 319,
+      "join_rate_naive": 0.9812,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    },
+    "2026": {
+      "codes": 317,
+      "join_rate_naive": 0.9811,
+      "join_rate_crosswalked": 1.0,
+      "unmatched_after": []
+    }
+  },
+  "naive_join_cost_2025_recodes": {
+    "E08000038": {
+      "authority": "Barnsley",
+      "claims_2025_legacy": 92.0,
+      "claims_2025_successor": 22.0,
+      "claims_2025_true_total": 114.0,
+      "pct_undercount_if_successor_dropped": 19.3,
+      "pct_undercount_if_legacy_dropped": 80.7
+    },
+    "E08000039": {
+      "authority": "Sheffield",
+      "claims_2025_legacy": 120.0,
+      "claims_2025_successor": 44.0,
+      "claims_2025_true_total": 164.0,
+      "pct_undercount_if_successor_dropped": 26.8,
+      "pct_undercount_if_legacy_dropped": 73.2
+    }
+  },
+  "naive_join_national_claims_loss_pct_2024plus": 0.26,
+  "share_of_2024plus_events_in_2023_lgr_unitaries": 1.93,
+  "legacy_codes_mapped_forward_on_moj_side": 42,
+  "moj_rows_carrying_a_superseded_code": 13432,
+  "moj_events_on_superseded_codes": 174144.0,
+  "panel_rows": 135141,
+  "panel_rows_with_census_join": 134686,
+  "panel_census_join_pct": 99.66,
+  "panel_events_census_join_pct": 99.18,
+  "panel_events_census_join_pct_2024plus": 98.31,
+  "not_identified_events": 27353.0,
+  "not_identified_pct_of_events": 0.82,
+  "national_totals_preserved": true,
+  "mortgaged_share_range_harmonised": [
+    0.1044,
+    0.3997
+  ]
+}

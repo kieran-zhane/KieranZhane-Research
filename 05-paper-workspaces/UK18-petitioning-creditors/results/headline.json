@@ -1,0 +1,693 @@
+{
+  "paper": "UK18",
+  "step": "11_headline",
+  "seed": 0,
+  "statistic_named_before_attack": "HMRC's share of UK company winding-up petitions, Gazette census of 24,688 petitions published 2022-01-01 to 2026-07-19, and its change from 2022 to 2025",
+  "E0_pooled_sample_unweighted_incl_backfill": {
+    "k": 172,
+    "n": 357,
+    "point": 0.4818,
+    "wilson95": [
+      0.4304,
+      0.5335
+    ],
+    "note": "the Stage-0 figure; pools 2016 and 2019 with 2022-2026 and ignores census year sizes"
+  },
+  "E1_year_stratified_design": {
+    "per_year": {
+      "2022": {
+        "k": 14,
+        "n": 60,
+        "share": 0.2333,
+        "wilson95": [
+          0.1444,
+          0.3544
+        ],
+        "census_N": 3336
+      },
+      "2023": {
+        "k": 33,
+        "n": 60,
+        "share": 0.55,
+        "wilson95": [
+          0.4249,
+          0.6691
+        ],
+        "census_N": 4834
+      },
+      "2024": {
+        "k": 24,
+        "n": 59,
+        "share": 0.4068,
+        "wilson95": [
+          0.2909,
+          0.5341
+        ],
+        "census_N": 5685
+      },
+      "2025": {
+        "k": 39,
+        "n": 59,
+        "share": 0.661,
+        "wilson95": [
+          0.5337,
+          0.7686
+        ],
+        "census_N": 6881
+      },
+      "2026": {
+        "k": 32,
+        "n": 60,
+        "share": 0.5333,
+        "wilson95": [
+          0.4089,
+          0.6537
+        ],
+        "census_N": 3952
+      }
+    },
+    "point": 0.5025,
+    "se": 0.0288,
+    "normal95": [
+      0.4461,
+      0.559
+    ],
+    "jeffreys_mc95": [
+      0.4476,
+      0.5577
+    ],
+    "note": "census year weights, sample rates; n=60 per year"
+  },
+  "E2_poststratified_on_census_template": {
+    "template_rates": {
+      "ChD_CompaniesCourt": {
+        "n_labelled": 125,
+        "k_hmrc": 125,
+        "rate_unweighted": 1.0,
+        "rate_census_weighted": 1.0,
+        "wilson95_unweighted": [
+          0.9702,
+          1.0
+        ],
+        "census_N_total": 11120,
+        "census_share": 0.4504,
+        "by_year": {
+          "2022": {
+            "N": 730,
+            "k": 12,
+            "n": 12
+          },
+          "2023": {
+            "N": 2170,
+            "k": 27,
+            "n": 27
+          },
+          "2024": {
+            "N": 2527,
+            "k": 21,
+            "n": 21
+          },
+          "2025": {
+            "N": 3594,
+            "k": 36,
+            "n": 36
+          },
+          "2026": {
+            "N": 2099,
+            "k": 29,
+            "n": 29
+          }
+        }
+      },
+      "BPC": {
+        "n_labelled": 85,
+        "k_hmrc": 0,
+        "rate_unweighted": 0.0,
+        "rate_census_weighted": 0.0,
+        "wilson95_unweighted": [
+          0.0,
+          0.0432
+        ],
+        "census_N_total": 5632,
+        "census_share": 0.2281,
+        "by_year": {
+          "2022": {
+            "N": 1329,
+            "k": 0,
+            "n": 31
+          },
+          "2023": {
+            "N": 1152,
+            "k": 0,
+            "n": 15
+          },
+          "2024": {
+            "N": 1245,
+            "k": 0,
+            "n": 17
+          },
+          "2025": {
+            "N": 1170,
+            "k": 0,
+            "n": 5
+          },
+          "2026": {
+            "N": 736,
+            "k": 0,
+            "n": 17
+          }
+        }
+      },
+      "HCJ_other": {
+        "n_labelled": 40,
+        "k_hmrc": 0,
+        "rate_unweighted": 0.0,
+        "rate_census_weighted": 0.0,
+        "wilson95_unweighted": [
+          0.0,
+          0.0876
+        ],
+        "census_N_total": 3966,
+        "census_share": 0.1606,
+        "by_year": {
+          "2022": {
+            "N": 711,
+            "k": 0,
+            "n": 7
+          },
+          "2023": {
+            "N": 700,
+            "k": 0,
+            "n": 5
+          },
+          "2024": {
+            "N": 959,
+            "k": 0,
+            "n": 10
+          },
+          "2025": {
+            "N": 1032,
+            "k": 0,
+            "n": 11
+          },
+          "2026": {
+            "N": 564,
+            "k": 0,
+            "n": 7
+          }
+        }
+      },
+      "county_court": {
+        "n_labelled": 5,
+        "k_hmrc": 0,
+        "rate_unweighted": 0.0,
+        "rate_census_weighted": 0.0,
+        "wilson95_unweighted": [
+          0.0,
+          0.4345
+        ],
+        "census_N_total": 405,
+        "census_share": 0.0164,
+        "by_year": {
+          "2022": {
+            "N": 95,
+            "k": 0,
+            "n": 2
+          },
+          "2023": {
+            "N": 106,
+            "k": 0,
+            "n": 2
+          },
+          "2024": {
+            "N": 94,
+            "k": 0,
+            "n": 1
+          },
+          "2025": {
+            "N": 76,
+            "k": 0,
+            "n": 0
+          },
+          "2026": {
+            "N": 34,
+            "k": 0,
+            "n": 0
+          }
+        }
+      },
+      "district_registry": {
+        "n_labelled": 2,
+        "k_hmrc": 0,
+        "rate_unweighted": 0.0,
+        "rate_census_weighted": 0.0,
+        "wilson95_unweighted": [
+          0.0,
+          0.6576
+        ],
+        "census_N_total": 164,
+        "census_share": 0.0066,
+        "by_year": {
+          "2022": {
+            "N": 33,
+            "k": 0,
+            "n": 1
+          },
+          "2023": {
+            "N": 44,
+            "k": 0,
+            "n": 1
+          },
+          "2024": {
+            "N": 38,
+            "k": 0,
+            "n": 0
+          },
+          "2025": {
+            "N": 23,
+            "k": 0,
+            "n": 0
+          },
+          "2026": {
+            "N": 26,
+            "k": 0,
+            "n": 0
+          }
+        }
+      },
+      "scots_craving": {
+        "n_labelled": 12,
+        "k_hmrc": 0,
+        "rate_unweighted": 0.0,
+        "rate_census_weighted": 0.0,
+        "wilson95_unweighted": [
+          0.0,
+          0.2425
+        ],
+        "census_N_total": 724,
+        "census_share": 0.0293,
+        "by_year": {
+          "2022": {
+            "N": 121,
+            "k": 0,
+            "n": 2
+          },
+          "2023": {
+            "N": 156,
+            "k": 0,
+            "n": 3
+          },
+          "2024": {
+            "N": 194,
+            "k": 0,
+            "n": 4
+          },
+          "2025": {
+            "N": 164,
+            "k": 0,
+            "n": 1
+          },
+          "2026": {
+            "N": 89,
+            "k": 0,
+            "n": 2
+          }
+        }
+      },
+      "company_address_frag": {
+        "n_labelled": 23,
+        "k_hmrc": 16,
+        "rate_unweighted": 0.6957,
+        "rate_census_weighted": 0.7037,
+        "wilson95_unweighted": [
+          0.4913,
+          0.844
+        ],
+        "census_N_total": 1798,
+        "census_share": 0.0728,
+        "by_year": {
+          "2022": {
+            "N": 245,
+            "k": 1,
+            "n": 4
+          },
+          "2023": {
+            "N": 367,
+            "k": 6,
+            "n": 7
+          },
+          "2024": {
+            "N": 392,
+            "k": 3,
+            "n": 4
+          },
+          "2025": {
+            "N": 527,
+            "k": 3,
+            "n": 4
+          },
+          "2026": {
+            "N": 267,
+            "k": 3,
+            "n": 4
+          }
+        }
+      },
+      "NI": {
+        "n_labelled": 6,
+        "k_hmrc": 1,
+        "rate_unweighted": 0.1667,
+        "rate_census_weighted": 0.0667,
+        "wilson95_unweighted": [
+          0.0301,
+          0.5635
+        ],
+        "census_N_total": 704,
+        "census_share": 0.0285,
+        "by_year": {
+          "2022": {
+            "N": 40,
+            "k": 1,
+            "n": 1
+          },
+          "2023": {
+            "N": 104,
+            "k": 0,
+            "n": 0
+          },
+          "2024": {
+            "N": 181,
+            "k": 0,
+            "n": 2
+          },
+          "2025": {
+            "N": 263,
+            "k": 0,
+            "n": 2
+          },
+          "2026": {
+            "N": 116,
+            "k": 0,
+            "n": 1
+          }
+        }
+      },
+      "other": {
+        "n_labelled": 0,
+        "k_hmrc": 0,
+        "rate_unweighted": null,
+        "rate_census_weighted": null,
+        "wilson95_unweighted": null,
+        "census_N_total": 175,
+        "census_share": 0.0071,
+        "by_year": {
+          "2022": {
+            "N": 32,
+            "k": 0,
+            "n": 0
+          },
+          "2023": {
+            "N": 35,
+            "k": 0,
+            "n": 0
+          },
+          "2024": {
+            "N": 55,
+            "k": 0,
+            "n": 0
+          },
+          "2025": {
+            "N": 32,
+            "k": 0,
+            "n": 0
+          },
+          "2026": {
+            "N": 21,
+            "k": 0,
+            "n": 0
+          }
+        }
+      }
+    },
+    "overall": {
+      "point": 0.5058,
+      "se": 0.0129,
+      "normal95": [
+        0.4806,
+        0.5311
+      ],
+      "jeffreys_mc95": [
+        0.4963,
+        0.5343
+      ],
+      "unlabelled_stratum_weight": 0.0071,
+      "manski_bounds": [
+        0.5058,
+        0.5129
+      ],
+      "cells": {
+        "ChD_CompaniesCourt": {
+          "N": 11120,
+          "k": 125,
+          "n": 125
+        },
+        "BPC": {
+          "N": 5632,
+          "k": 0,
+          "n": 85
+        },
+        "HCJ_other": {
+          "N": 3966,
+          "k": 0,
+          "n": 40
+        },
+        "county_court": {
+          "N": 405,
+          "k": 0,
+          "n": 5
+        },
+        "district_registry": {
+          "N": 164,
+          "k": 0,
+          "n": 2
+        },
+        "scots_craving": {
+          "N": 724,
+          "k": 0,
+          "n": 12
+        },
+        "company_address_frag": {
+          "N": 1798,
+          "k": 16,
+          "n": 23
+        },
+        "NI": {
+          "N": 704,
+          "k": 1,
+          "n": 6
+        },
+        "other": {
+          "N": 175,
+          "k": 0,
+          "n": 0
+        }
+      }
+    },
+    "by_year": {
+      "2022": {
+        "point": 0.2719,
+        "se": 0.0137,
+        "normal95": [
+          0.245,
+          0.2988
+        ],
+        "jeffreys_mc95": [
+          0.2673,
+          0.3066
+        ],
+        "unlabelled_stratum_weight": 0.0096,
+        "manski_bounds": [
+          0.2719,
+          0.2815
+        ]
+      },
+      "2023": {
+        "point": 0.5053,
+        "se": 0.0126,
+        "normal95": [
+          0.4806,
+          0.53
+        ],
+        "jeffreys_mc95": [
+          0.4963,
+          0.534
+        ],
+        "unlabelled_stratum_weight": 0.0072,
+        "manski_bounds": [
+          0.5053,
+          0.5125
+        ]
+      },
+      "2024": {
+        "point": 0.4978,
+        "se": 0.0129,
+        "normal95": [
+          0.4726,
+          0.523
+        ],
+        "jeffreys_mc95": [
+          0.4897,
+          0.5289
+        ],
+        "unlabelled_stratum_weight": 0.0097,
+        "manski_bounds": [
+          0.4978,
+          0.5075
+        ]
+      },
+      "2025": {
+        "point": 0.582,
+        "se": 0.0133,
+        "normal95": [
+          0.5559,
+          0.608
+        ],
+        "jeffreys_mc95": [
+          0.5687,
+          0.609
+        ],
+        "unlabelled_stratum_weight": 0.0047,
+        "manski_bounds": [
+          0.582,
+          0.5866
+        ]
+      },
+      "2026": {
+        "point": 0.583,
+        "se": 0.0118,
+        "normal95": [
+          0.5598,
+          0.6062
+        ],
+        "jeffreys_mc95": [
+          0.572,
+          0.6076
+        ],
+        "unlabelled_stratum_weight": 0.0053,
+        "manski_bounds": [
+          0.583,
+          0.5883
+        ]
+      }
+    }
+  },
+  "headline_change_2022_to_2025": {
+    "E1_2022": 0.2333,
+    "E1_2025": 0.661,
+    "E1_change_pp": 42.8,
+    "E1_change_z_p": [
+      4.6934,
+      0.0
+    ],
+    "E2_2022": 0.2719,
+    "E2_2025": 0.582,
+    "E2_change_pp": 31.0,
+    "E2_change_mc95_pp": [
+      29.2,
+      31.4
+    ],
+    "E2_change_ratio": 2.14
+  },
+  "implied_annual_counts_E2": {
+    "2022": {
+      "petitions_total": 3336,
+      "hmrc_implied": 907,
+      "hmrc_implied_95": [
+        892,
+        1023
+      ],
+      "non_hmrc_implied": 2429,
+      "non_hmrc_implied_95": [
+        2313,
+        2444
+      ]
+    },
+    "2023": {
+      "petitions_total": 4834,
+      "hmrc_implied": 2443,
+      "hmrc_implied_95": [
+        2399,
+        2581
+      ],
+      "non_hmrc_implied": 2391,
+      "non_hmrc_implied_95": [
+        2253,
+        2435
+      ]
+    },
+    "2024": {
+      "petitions_total": 5685,
+      "hmrc_implied": 2830,
+      "hmrc_implied_95": [
+        2784,
+        3007
+      ],
+      "non_hmrc_implied": 2855,
+      "non_hmrc_implied_95": [
+        2678,
+        2901
+      ]
+    },
+    "2025": {
+      "petitions_total": 6881,
+      "hmrc_implied": 4005,
+      "hmrc_implied_95": [
+        3913,
+        4191
+      ],
+      "non_hmrc_implied": 2876,
+      "non_hmrc_implied_95": [
+        2690,
+        2968
+      ]
+    },
+    "2026": {
+      "petitions_total": 3952,
+      "hmrc_implied": 2304,
+      "hmrc_implied_95": [
+        2261,
+        2401
+      ],
+      "non_hmrc_implied": 1648,
+      "non_hmrc_implied_95": [
+        1551,
+        1691
+      ]
+    }
+  },
+  "headline": {
+    "statistic": "HMRC's share of UK company winding-up petitions, Gazette census of 24,688 petitions published 2022-01-01 to 2026-07-19, and its change from 2022 to 2025",
+    "preferred_estimator": "E2 post-stratified on census-observable notice template",
+    "point": 0.5058,
+    "ci95": [
+      0.4963,
+      0.5343
+    ],
+    "stage0_value_for_comparison": 0.4818,
+    "correction_vs_stage0_pp": 2.4,
+    "year_profile_E2": {
+      "2022": 0.2719,
+      "2023": 0.5053,
+      "2024": 0.4978,
+      "2025": 0.582,
+      "2026": 0.583
+    },
+    "year_profile_E1_sample": {
+      "2022": 0.2333,
+      "2023": 0.55,
+      "2024": 0.4068,
+      "2025": 0.661,
+      "2026": 0.5333
+    }
+  }
+}

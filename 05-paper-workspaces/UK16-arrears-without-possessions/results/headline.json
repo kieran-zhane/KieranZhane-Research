@@ -1,0 +1,149 @@
+{
+  "script": "03_headline.py",
+  "seed": 0,
+  "reference_year": 2009,
+  "compare_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "parser": {
+    "quarters": 77,
+    "first": "2007Q1",
+    "last": "2026Q1",
+    "footnoted_cells_recovered": [
+      {
+        "row": 25,
+        "quarter": "2015Q1",
+        "raw": "(a)      131507"
+      }
+    ],
+    "section_arithmetic_ok": {
+      "1": true,
+      "5": true,
+      "29": true,
+      "30": true,
+      "31": true,
+      "35": true
+    }
+  },
+  "retired_headline": {
+    "value": 4.5,
+    "definition": "MoJ court repossessions (England and Wales) per 1,000 MLAR arrears cases (UK), 2009 over 2024",
+    "why_retired": "numerator and denominator cover different populations, and the court numerator excludes voluntary surrender and possession without court action",
+    "court_repossessions_as_share_of_mlar_possessions": {
+      "2009": 0.613,
+      "2023": 0.448,
+      "2024": 0.424,
+      "2025": 0.493
+    }
+  },
+  "named_statistic": {
+    "definition": "1000 x MLAR new lender possessions in year Y divided by MLAR arrears cases at end of Y Q2, table 1.7 section C, UK, regulated plus non-regulated; compression factor is the 2009 rate divided by the year-Y rate",
+    "rates_per_1000": {
+      "2009": 133.93,
+      "2023": 35.36,
+      "2024": 43.04,
+      "2025": 52.97
+    },
+    "counts": {
+      "2009": {
+        "possessions_in_year": 52963.0,
+        "arrears_cases_Q2": 395464.0
+      },
+      "2023": {
+        "possessions_in_year": 5847.0,
+        "arrears_cases_Q2": 165365.0
+      },
+      "2024": {
+        "possessions_in_year": 8209.0,
+        "arrears_cases_Q2": 190736.0
+      },
+      "2025": {
+        "possessions_in_year": 9418.0,
+        "arrears_cases_Q2": 177793.0
+      }
+    },
+    "compression": {
+      "2023": 3.788,
+      "2024": 3.112,
+      "2025": 2.528
+    },
+    "compression_poisson_ci95": {
+      "2023": [
+        3.687,
+        3.891
+      ],
+      "2024": [
+        3.04,
+        3.185
+      ],
+      "2025": [
+        2.473,
+        2.584
+      ]
+    },
+    "narrowing_2023_to_2025_pct": 33.3
+  },
+  "convention_grid": {
+    "MLAR_new_possessions_UK|Q1_stock|2023": 3.549,
+    "MLAR_new_possessions_UK|Q1_stock|2024": 3.08,
+    "MLAR_new_possessions_UK|Q1_stock|2025": 2.551,
+    "MLAR_new_possessions_UK|Q2_stock|2023": 3.788,
+    "MLAR_new_possessions_UK|Q2_stock|2024": 3.112,
+    "MLAR_new_possessions_UK|Q2_stock|2025": 2.528,
+    "MLAR_new_possessions_UK|Q3_stock|2023": 4.19,
+    "MLAR_new_possessions_UK|Q3_stock|2024": 3.11,
+    "MLAR_new_possessions_UK|Q3_stock|2025": 2.484,
+    "MLAR_new_possessions_UK|Q4_stock|2023": 4.617,
+    "MLAR_new_possessions_UK|Q4_stock|2024": 3.197,
+    "MLAR_new_possessions_UK|Q4_stock|2025": 2.571,
+    "MLAR_new_possessions_UK|mean_4Q_stock|2023": 4.025,
+    "MLAR_new_possessions_UK|mean_4Q_stock|2024": 3.124,
+    "MLAR_new_possessions_UK|mean_4Q_stock|2025": 2.533,
+    "UKFinance_lender_possessions_UK|Q1_stock|2023": 3.967,
+    "UKFinance_lender_possessions_UK|Q1_stock|2024": 3.625,
+    "UKFinance_lender_possessions_UK|Q1_stock|2025": 2.631,
+    "UKFinance_lender_possessions_UK|Q2_stock|2023": 4.233,
+    "UKFinance_lender_possessions_UK|Q2_stock|2024": 3.662,
+    "UKFinance_lender_possessions_UK|Q2_stock|2025": 2.608,
+    "UKFinance_lender_possessions_UK|Q3_stock|2023": 4.683,
+    "UKFinance_lender_possessions_UK|Q3_stock|2024": 3.661,
+    "UKFinance_lender_possessions_UK|Q3_stock|2025": 2.562,
+    "UKFinance_lender_possessions_UK|Q4_stock|2023": 5.161,
+    "UKFinance_lender_possessions_UK|Q4_stock|2024": 3.763,
+    "UKFinance_lender_possessions_UK|Q4_stock|2025": 2.652,
+    "UKFinance_lender_possessions_UK|mean_4Q_stock|2023": 4.498,
+    "UKFinance_lender_possessions_UK|mean_4Q_stock|2024": 3.676,
+    "UKFinance_lender_possessions_UK|mean_4Q_stock|2025": 2.613
+  },
+  "convention_range_by_year": {
+    "2023": [
+      3.549,
+      5.161
+    ],
+    "2024": [
+      3.08,
+      3.763
+    ],
+    "2025": [
+      2.484,
+      2.652
+    ]
+  },
+  "convention_range_all": [
+    2.484,
+    5.161
+  ],
+  "least_favourable_cell": {
+    "key": "MLAR_new_possessions_UK|Q3_stock|2025",
+    "value": 2.484
+  },
+  "ukfinance_to_mlar_possession_ratio": {
+    "2009": 0.9233,
+    "2023": 0.8261,
+    "2024": 0.7845,
+    "2025": 0.8951
+  },
+  "headline_sentence": "On scope-consistent UK MLAR data, new lender possessions per 1,000 arrears cases fell from 134 in 2009 to 53 in 2025, a compression factor of 2.53x (3.79x against 2023, 3.11x against 2024); across every measurement convention the 2025 factor lies between 2.48x and 2.65x."
+}

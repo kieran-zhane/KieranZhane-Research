@@ -1,0 +1,528 @@
+{
+  "paper": "UK18",
+  "step": "13_support",
+  "seed": 0,
+  "S1_creditor_type_composition": {
+    "estimator": "year-stratified design estimate, census year weights, n=298 parsed notices",
+    "types": {
+      "bank_or_lender": {
+        "census_weighted_share": 0.0447,
+        "se": 0.0153,
+        "normal95": [
+          0.0146,
+          0.0748
+        ],
+        "sample_k": 14,
+        "sample_n": 298,
+        "unweighted_share": 0.047,
+        "by_year_sample": {
+          "2022": 0.0667,
+          "2023": 0.0333,
+          "2024": 0.0508,
+          "2025": 0.0339,
+          "2026": 0.05
+        }
+      },
+      "company_or_officeholder": {
+        "census_weighted_share": 0.0178,
+        "se": 0.0125,
+        "normal95": [
+          0.0,
+          0.0423
+        ],
+        "sample_k": 6,
+        "sample_n": 298,
+        "unweighted_share": 0.0201,
+        "by_year_sample": {
+          "2022": 0.05,
+          "2023": 0.0167,
+          "2024": 0.0339,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "government_other": {
+        "census_weighted_share": 0.0318,
+        "se": 0.0147,
+        "normal95": [
+          0.003,
+          0.0606
+        ],
+        "sample_k": 8,
+        "sample_n": 298,
+        "unweighted_share": 0.0268,
+        "by_year_sample": {
+          "2022": 0.0,
+          "2023": 0.0167,
+          "2024": 0.0508,
+          "2025": 0.0508,
+          "2026": 0.0167
+        }
+      },
+      "hmrc": {
+        "census_weighted_share": 0.5025,
+        "se": 0.0288,
+        "normal95": [
+          0.4461,
+          0.559
+        ],
+        "sample_k": 142,
+        "sample_n": 298,
+        "unweighted_share": 0.4765,
+        "by_year_sample": {
+          "2022": 0.2333,
+          "2023": 0.55,
+          "2024": 0.4068,
+          "2025": 0.661,
+          "2026": 0.5333
+        }
+      },
+      "local_authority": {
+        "census_weighted_share": 0.0326,
+        "se": 0.0142,
+        "normal95": [
+          0.0048,
+          0.0604
+        ],
+        "sample_k": 10,
+        "sample_n": 298,
+        "unweighted_share": 0.0336,
+        "by_year_sample": {
+          "2022": 0.0167,
+          "2023": 0.05,
+          "2024": 0.0339,
+          "2025": 0.0169,
+          "2026": 0.05
+        }
+      },
+      "other_trade_landlord_individual": {
+        "census_weighted_share": 0.3706,
+        "se": 0.0278,
+        "normal95": [
+          0.316,
+          0.4251
+        ],
+        "sample_k": 118,
+        "sample_n": 298,
+        "unweighted_share": 0.396,
+        "by_year_sample": {
+          "2022": 0.6333,
+          "2023": 0.3333,
+          "2024": 0.4237,
+          "2025": 0.2373,
+          "2026": 0.35
+        }
+      }
+    },
+    "residual_other_bucket": 0.3706,
+    "caveat": "the residual bucket mixes trade creditors, landlords, insurers and individuals. Separating them needs a Companies House name match on the petitioner, which is not done here and is not attempted on 298 notices."
+  },
+  "S2_rq4_order_vs_no_order": {
+    "restatement": "the Stage-0 gate showed only 4.1% of petitions attract a 2461 dismissal notice, so RQ4 measures order versus no observed order and cannot decompose the no-order branch into dismissed, withdrawn or paid",
+    "censoring": "petitions published 2022-01-01..2024-06-30, outcomes observable to 2026-07",
+    "numbered_arm": {
+      "n": 7137,
+      "coverage_of_window": 0.6372,
+      "to_gazette_order": 0.6057,
+      "to_official_compulsory": 0.6556,
+      "to_either": 0.6672,
+      "no_observed_order": 0.3328,
+      "by_creditor_proxy": {
+        "hmrc_template_n": 4369,
+        "hmrc_template_rate": 0.6564,
+        "hmrc_wilson95": [
+          0.6422,
+          0.6704
+        ],
+        "other_n": 2768,
+        "other_rate": 0.6842,
+        "other_wilson95": [
+          0.6667,
+          0.7013
+        ],
+        "diff_pp": 2.78,
+        "z": 2.43,
+        "p": 0.0151
+      },
+      "selection_caveat": "the snippet carries a company number for 98.4% of HMRC-template notices but 51.8% of the next-largest template, so this arm is not comparable across creditor types without the name arm below"
+    },
+    "name_match_arm": {
+      "n": 11200,
+      "to_gazette_order_by_name": 0.6239,
+      "by_creditor_proxy": {
+        "hmrc_template_n": 4370,
+        "hmrc_template_rate": 0.6378,
+        "hmrc_wilson95": [
+          0.6234,
+          0.6519
+        ],
+        "other_n": 6830,
+        "other_rate": 0.6151,
+        "other_wilson95": [
+          0.6035,
+          0.6266
+        ],
+        "diff_pp": -2.27,
+        "z": -2.42,
+        "p": 0.0157
+      },
+      "caveat": "normalised company-name match against the 14,128-order census; no company number needed, so it covers 100% of the window, at the cost of name collisions and renamed companies"
+    },
+    "dismissal_branch": {
+      "dismissal_notices_2022_2026": 1018,
+      "petitions_2022_2026": 24688,
+      "ratio": 0.0412
+    }
+  },
+  "S3_reconciliation": {
+    "months": 54,
+    "monthly_r_gazette_vs_official": 0.712,
+    "quarterly_r_gazette_vs_official": 0.921,
+    "mean_level_ratio": 0.92,
+    "case_level_overlap": 0.972,
+    "n_gazette_order_numbers": 13348,
+    "gazette_orders_total": 14128
+  },
+  "S4_monthly_census_series": {
+    "n_months": 55,
+    "series": {
+      "2022-01": {
+        "petitions": 142,
+        "hmrc_share": 0.0517,
+        "hmrc_petitions": 7.3
+      },
+      "2022-02": {
+        "petitions": 152,
+        "hmrc_share": 0.0908,
+        "hmrc_petitions": 13.8
+      },
+      "2022-03": {
+        "petitions": 192,
+        "hmrc_share": 0.0977,
+        "hmrc_petitions": 18.8
+      },
+      "2022-04": {
+        "petitions": 186,
+        "hmrc_share": 0.0834,
+        "hmrc_petitions": 15.5
+      },
+      "2022-05": {
+        "petitions": 246,
+        "hmrc_share": 0.1673,
+        "hmrc_petitions": 41.2
+      },
+      "2022-06": {
+        "petitions": 214,
+        "hmrc_share": 0.1612,
+        "hmrc_petitions": 34.5
+      },
+      "2022-07": {
+        "petitions": 257,
+        "hmrc_share": 0.3098,
+        "hmrc_petitions": 79.6
+      },
+      "2022-08": {
+        "petitions": 323,
+        "hmrc_share": 0.2851,
+        "hmrc_petitions": 92.1
+      },
+      "2022-09": {
+        "petitions": 398,
+        "hmrc_share": 0.3868,
+        "hmrc_petitions": 153.9
+      },
+      "2022-10": {
+        "petitions": 406,
+        "hmrc_share": 0.2778,
+        "hmrc_petitions": 112.8
+      },
+      "2022-11": {
+        "petitions": 474,
+        "hmrc_share": 0.4218,
+        "hmrc_petitions": 199.9
+      },
+      "2022-12": {
+        "petitions": 346,
+        "hmrc_share": 0.4181,
+        "hmrc_petitions": 144.7
+      },
+      "2023-01": {
+        "petitions": 334,
+        "hmrc_share": 0.4479,
+        "hmrc_petitions": 149.6
+      },
+      "2023-02": {
+        "petitions": 375,
+        "hmrc_share": 0.4984,
+        "hmrc_petitions": 186.9
+      },
+      "2023-03": {
+        "petitions": 397,
+        "hmrc_share": 0.5101,
+        "hmrc_petitions": 202.5
+      },
+      "2023-04": {
+        "petitions": 409,
+        "hmrc_share": 0.5039,
+        "hmrc_petitions": 206.1
+      },
+      "2023-05": {
+        "petitions": 348,
+        "hmrc_share": 0.5066,
+        "hmrc_petitions": 176.3
+      },
+      "2023-06": {
+        "petitions": 533,
+        "hmrc_share": 0.5859,
+        "hmrc_petitions": 312.3
+      },
+      "2023-07": {
+        "petitions": 353,
+        "hmrc_share": 0.4836,
+        "hmrc_petitions": 170.7
+      },
+      "2023-08": {
+        "petitions": 447,
+        "hmrc_share": 0.5036,
+        "hmrc_petitions": 225.1
+      },
+      "2023-09": {
+        "petitions": 469,
+        "hmrc_share": 0.4761,
+        "hmrc_petitions": 223.3
+      },
+      "2023-10": {
+        "petitions": 454,
+        "hmrc_share": 0.5818,
+        "hmrc_petitions": 264.1
+      },
+      "2023-11": {
+        "petitions": 436,
+        "hmrc_share": 0.5457,
+        "hmrc_petitions": 237.9
+      },
+      "2023-12": {
+        "petitions": 279,
+        "hmrc_share": 0.3525,
+        "hmrc_petitions": 98.4
+      },
+      "2024-01": {
+        "petitions": 584,
+        "hmrc_share": 0.5783,
+        "hmrc_petitions": 337.7
+      },
+      "2024-02": {
+        "petitions": 421,
+        "hmrc_share": 0.4969,
+        "hmrc_petitions": 209.2
+      },
+      "2024-03": {
+        "petitions": 472,
+        "hmrc_share": 0.4843,
+        "hmrc_petitions": 228.6
+      },
+      "2024-04": {
+        "petitions": 582,
+        "hmrc_share": 0.5417,
+        "hmrc_petitions": 315.3
+      },
+      "2024-05": {
+        "petitions": 418,
+        "hmrc_share": 0.4489,
+        "hmrc_petitions": 187.6
+      },
+      "2024-06": {
+        "petitions": 553,
+        "hmrc_share": 0.6082,
+        "hmrc_petitions": 336.3
+      },
+      "2024-07": {
+        "petitions": 367,
+        "hmrc_share": 0.3012,
+        "hmrc_petitions": 110.5
+      },
+      "2024-08": {
+        "petitions": 502,
+        "hmrc_share": 0.5353,
+        "hmrc_petitions": 268.7
+      },
+      "2024-09": {
+        "petitions": 403,
+        "hmrc_share": 0.3907,
+        "hmrc_petitions": 157.5
+      },
+      "2024-10": {
+        "petitions": 410,
+        "hmrc_share": 0.4209,
+        "hmrc_petitions": 172.6
+      },
+      "2024-11": {
+        "petitions": 652,
+        "hmrc_share": 0.6228,
+        "hmrc_petitions": 406.0
+      },
+      "2024-12": {
+        "petitions": 321,
+        "hmrc_share": 0.3398,
+        "hmrc_petitions": 109.1
+      },
+      "2025-01": {
+        "petitions": 764,
+        "hmrc_share": 0.6542,
+        "hmrc_petitions": 499.8
+      },
+      "2025-02": {
+        "petitions": 475,
+        "hmrc_share": 0.5815,
+        "hmrc_petitions": 276.2
+      },
+      "2025-03": {
+        "petitions": 619,
+        "hmrc_share": 0.5962,
+        "hmrc_petitions": 369.1
+      },
+      "2025-04": {
+        "petitions": 561,
+        "hmrc_share": 0.5428,
+        "hmrc_petitions": 304.5
+      },
+      "2025-05": {
+        "petitions": 723,
+        "hmrc_share": 0.6257,
+        "hmrc_petitions": 452.4
+      },
+      "2025-06": {
+        "petitions": 553,
+        "hmrc_share": 0.602,
+        "hmrc_petitions": 332.9
+      },
+      "2025-07": {
+        "petitions": 528,
+        "hmrc_share": 0.5457,
+        "hmrc_petitions": 288.2
+      },
+      "2025-08": {
+        "petitions": 591,
+        "hmrc_share": 0.6111,
+        "hmrc_petitions": 361.2
+      },
+      "2025-09": {
+        "petitions": 548,
+        "hmrc_share": 0.4999,
+        "hmrc_petitions": 273.9
+      },
+      "2025-10": {
+        "petitions": 718,
+        "hmrc_share": 0.6144,
+        "hmrc_petitions": 441.2
+      },
+      "2025-11": {
+        "petitions": 525,
+        "hmrc_share": 0.5885,
+        "hmrc_petitions": 309.0
+      },
+      "2025-12": {
+        "petitions": 276,
+        "hmrc_share": 0.3349,
+        "hmrc_petitions": 92.4
+      },
+      "2026-01": {
+        "petitions": 702,
+        "hmrc_share": 0.6692,
+        "hmrc_petitions": 469.8
+      },
+      "2026-02": {
+        "petitions": 475,
+        "hmrc_share": 0.5326,
+        "hmrc_petitions": 253.0
+      },
+      "2026-03": {
+        "petitions": 542,
+        "hmrc_share": 0.5088,
+        "hmrc_petitions": 275.8
+      },
+      "2026-04": {
+        "petitions": 770,
+        "hmrc_share": 0.5981,
+        "hmrc_petitions": 460.6
+      },
+      "2026-05": {
+        "petitions": 482,
+        "hmrc_share": 0.5435,
+        "hmrc_petitions": 262.0
+      },
+      "2026-06": {
+        "petitions": 616,
+        "hmrc_share": 0.5711,
+        "hmrc_petitions": 351.8
+      },
+      "2026-07": {
+        "petitions": 365,
+        "hmrc_share": 0.6402,
+        "hmrc_petitions": 233.7
+      }
+    },
+    "min_month": [
+      "2022-01",
+      0.0517
+    ],
+    "max_month": [
+      "2026-01",
+      0.6692
+    ],
+    "mean_december_share": 0.3614,
+    "mean_january_share": 0.4803,
+    "december_january_gap_pp": 11.9,
+    "note": "monthly shares are the census template composition carried through the post-stratified rates, so they carry no month-level sampling error, only the uncertainty in the nine stratum rates"
+  },
+  "S5_coverage_and_constraints": {
+    "full_text_fetched": 360,
+    "census_size": 24688,
+    "labelled_share_of_census": 0.01215,
+    "hours_to_complete_full_text_census_at_4s": 27.4,
+    "scottish_route_share_of_census": 0.1022,
+    "scottish_route_share_by_year": {
+      "2022": 0.1097,
+      "2023": 0.1082,
+      "2024": 0.1031,
+      "2025": 0.1004,
+      "2026": 0.0901
+    },
+    "v1_parser_failure_rate": 0.1433,
+    "v1_failures_that_are_scottish_route": 0.8372,
+    "hmrc_share_of_scottish_route_notices": 0.4571,
+    "dissolved_firm_constraint": {
+      "census_numbers_resolving_to_live_ch_record": 0.8434,
+      "by_year": {
+        "2022": 0.6056,
+        "2023": 0.7354,
+        "2024": 0.8592,
+        "2025": 0.9439,
+        "2026": 0.9466
+      },
+      "n_numbers_tested": 15922
+    },
+    "northern_ireland_share_by_year": {
+      "2022": 0.012,
+      "2023": 0.0215,
+      "2024": 0.0318,
+      "2025": 0.0382,
+      "2026": 0.0294
+    }
+  },
+  "S6_mde_for_stated_nulls": {
+    "null_1": "no change in the HMRC share between 2023 and 2024",
+    "null_1_observed_pp": -0.7,
+    "null_1_mde_pp_sample_n60": 25.7,
+    "null_1_mde_pp_census_strata": 3.6,
+    "null_2": "no change in the HMRC share between 2025 and 2026 to date",
+    "null_2_observed_pp": 0.1,
+    "null_2_mde_pp_census_strata": 3.6,
+    "null_3": "no difference in petition-to-order conversion between HMRC and other creditors",
+    "null_3_numbered_arm_pp": 2.78,
+    "null_3_name_arm_pp": -2.27,
+    "null_3_mde_pp_numbered_arm": 3.21,
+    "null_3_verdict": "the two arms disagree in sign at similar p values, so the difference is an artefact of which matching key is used, not a finding",
+    "note": "the census-strata MDE is small because the template mix is measured on the whole census; the binding uncertainty is the nine stratum rates estimated on 298 notices, which is common to all years and therefore largely differences out"
+  }
+}

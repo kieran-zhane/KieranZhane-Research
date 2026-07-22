@@ -1,8 +1,9 @@
 # UK-16. Arrears Without Possessions: How Forbearance Rewired the UK Mortgage Distress Pipeline, 1990-2026
 
 Candidate code CR-1 (NEXT-WAVE-CREDIT.md) · Pillar: credit risk, mortgage
-sector · Tier 1 · Identification risk: low-moderate · Status: STAGE-0 PASSED
-(G0 complete, G1 started) · Added 2026-07-20.
+sector · Tier 1 · Identification risk: low-moderate · Status: G2 COMPLETE
+(G0, G1 and G2 done; headline attacked and WEAKENED; see RESULTS.md) ·
+Added 2026-07-20, G2 completed 2026-07-22.
 
 Target ladder: Journal of Financial Stability, then JBF, then International
 Journal of Forecasting (forecasting variant: possession-flow projection under
@@ -125,19 +126,26 @@ the Charter ITS as the policy layer, not a structural causal claim.
 ## Stage gates
 
 - G0 scaffold: this file, workspace tree. DONE 2026-07-20.
-- G1 data-real: lead datasets on disk, loadable, manifest written; join
-  caveats measured. DONE for the funnel core; data/raw/MANIFEST.md written
-  2026-07-22. REMAINING: mechanise the LA-code crosswalk (the 2023
-  reorganisation aggregation plus the 2025 Barnsley and Sheffield re-codings,
-  both specified in STAGE0.md C9), covariate layer (PPD, Bankstats, HMCTS
-  backlog, IMD), optional SN04769 user-side backfill.
-- G2 results-real: pipeline plus QA audit; the abstract-carrying statistic
-  (the severity-matched compression factor) already attacked once at Stage-0
-  by check C7, which showed it is a range of 2.53x to 5.51x rather than a
-  point and that scope choice moves it from 3.11x to 4.50x. G2 continues the
-  attack on the axes C7 did not settle: stock-vs-flow matching, regulated vs
-  non-regulated composition, the months-to-balance severity crosswalk, and
-  whether the year-on-year decline is normalisation or composition.
+- G1 data-real: DONE 2026-07-22. The LA-code crosswalk is mechanised in
+  code/geo.py and verified in code/01_crosswalk.py, closing the join to 100%
+  over the whole 2003-2026 window as well as on 2024+. Covariate layer pulled
+  and joined on the same 318 authorities: BoE rates, Land Registry HPI and
+  Price Paid, ASHE pay, IMD 2019, and MoJ/HMCTS court timeliness. Two data
+  faults found and recorded: the shared Price Paid copy in 02-datasets is
+  truncated to 23.9% of the file, and the MoJ ODS timeliness sheet has a
+  duplicated header that blanks the warrant-to-possession column in 62 of 85
+  quarters unless deduplicated. SN04769 user-side backfill still optional and
+  still the only route to quarterly episode 1.
+- G2 results-real: DONE 2026-07-22, see RESULTS.md. Headline named as the
+  scope-consistent MLAR-over-MLAR compression factor (3.79x 2023, 3.11x 2024,
+  2.53x 2025), then attacked on stock-versus-flow matching and on regulated
+  versus non-regulated composition. Outcome WEAKENED: the fully attacked 2025
+  factor is 1.40x, least favourable cut 1.30x, and 64% to 72% of the log
+  compression factor is duration and segment mix rather than possession
+  propensity. The wedge reverses inside the non-regulated book. A third
+  pre-registered attack on severity composition fails to overturn. The
+  months-to-balance crosswalk and the normalisation-versus-composition
+  question are settled in RESULTS.md findings 7 and 4.
 - G3 draft: full nearest-neighbour search rerun; references verified.
 - G4 manuscript .docx via the shared converter.
 - G5 three-referee red team, revisions, submission pack.

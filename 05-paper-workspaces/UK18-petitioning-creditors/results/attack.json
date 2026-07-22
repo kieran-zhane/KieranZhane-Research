@@ -1,0 +1,913 @@
+{
+  "paper": "UK18",
+  "step": "12_attack",
+  "seed": 0,
+  "statistic_under_attack": "HMRC's share of UK company winding-up petitions, Gazette census of 24,688 petitions published 2022-01-01 to 2026-07-19, and its change from 2022 to 2025",
+  "attack_A_composition": {
+    "A1_level_decomposition": {
+      "hmrc_counts": {
+        "2022": 907,
+        "2023": 2443,
+        "2024": 2830,
+        "2025": 4005,
+        "2026": 2304
+      },
+      "non_hmrc_counts": {
+        "2022": 2429,
+        "2023": 2391,
+        "2024": 2855,
+        "2025": 2876,
+        "2026": 1648
+      },
+      "delta_total_2022_2025": 3545,
+      "delta_hmrc_2022_2025": 3098,
+      "delta_non_hmrc_2022_2025": 447,
+      "share_of_recovery_that_is_hmrc": 0.8739,
+      "hmrc_multiple_2022_to_2025": 4.42,
+      "non_hmrc_multiple_2022_to_2025": 1.18
+    },
+    "A2_ciga_taper_base_year": {
+      "monthly_2022": {
+        "2022-01": 0.0517,
+        "2022-02": 0.0908,
+        "2022-03": 0.0977,
+        "2022-04": 0.0834,
+        "2022-05": 0.1673,
+        "2022-06": 0.1612,
+        "2022-07": 0.3098,
+        "2022-08": 0.2851,
+        "2022-09": 0.3868,
+        "2022-10": 0.2778,
+        "2022-11": 0.4218,
+        "2022-12": 0.4181
+      },
+      "quarters_2022": {
+        "2022Q1_taper_in_force": {
+          "n": 486,
+          "hmrc_share": 0.0821
+        },
+        "2022Q2": {
+          "n": 646,
+          "hmrc_share": 0.1413
+        },
+        "2022Q3": {
+          "n": 978,
+          "hmrc_share": 0.333
+        },
+        "2022Q4": {
+          "n": 1226,
+          "hmrc_share": 0.3726
+        }
+      },
+      "hmrc_share_2022H2_only": 0.3549,
+      "rise_from_full_2022_pp": 31.0,
+      "rise_from_2022H2_pp": 22.7,
+      "ratio_from_2022H2": 1.64
+    },
+    "A3_pre_covid_anchor": {
+      "backfill_labelled": {
+        "2016": {
+          "k": 23,
+          "n_parsed": 30,
+          "n_fetched": 30,
+          "share": 0.7667,
+          "wilson95": [
+            0.5907,
+            0.8821
+          ],
+          "window": [
+            "2016-07-27",
+            "2016-07-29"
+          ]
+        },
+        "2019": {
+          "k": 7,
+          "n_parsed": 29,
+          "n_fetched": 30,
+          "share": 0.2414,
+          "wilson95": [
+            0.1222,
+            0.4211
+          ],
+          "window": [
+            "2019-07-19",
+            "2019-07-31"
+          ]
+        }
+      },
+      "seasonal_factor_may_jul_over_annual_2022_2026": {
+        "2022": 0.7901,
+        "2023": 1.0527,
+        "2024": 0.9508,
+        "2025": 1.0235,
+        "2026": 0.9925
+      },
+      "seasonal_factor_range_used_excl_2022": [
+        0.9508,
+        1.0527
+      ],
+      "anchors": {
+        "2016": {
+          "may_jul_labelled_share": 0.7667,
+          "wilson95": [
+            0.5907,
+            0.8821
+          ],
+          "seasonality_adjusted_annual_range": [
+            0.7283,
+            0.8064
+          ],
+          "annual_petitions": 5389,
+          "implied_hmrc_petitions_range": [
+            3925,
+            4346
+          ]
+        },
+        "2019": {
+          "may_jul_labelled_share": 0.2414,
+          "wilson95": [
+            0.1222,
+            0.4211
+          ],
+          "seasonality_adjusted_annual_range": [
+            0.2293,
+            0.2539
+          ],
+          "annual_petitions": 5838,
+          "implied_hmrc_petitions_range": [
+            1339,
+            1482
+          ]
+        }
+      },
+      "hmrc_share_2025_census": 0.582,
+      "hmrc_petitions_2025": 4005,
+      "like_for_like_2016_vs_2025_labelled": {
+        "2016": [
+          23,
+          30,
+          0.7667
+        ],
+        "2025": [
+          39,
+          59,
+          0.661
+        ],
+        "z": -1.02,
+        "p": 0.3054,
+        "mde_pp_at_these_n": 28.8
+      },
+      "exact_binomial_2016_labelled_vs_2025_census": {
+        "k": 23,
+        "n": 30,
+        "p0_2025_census": 0.582,
+        "two_sided_p": 0.0565
+      },
+      "note": "the 2016/2019 frames are single May-July feed pages (100 ids, 30 labelled each), so these are anchors with wide intervals, not annual estimates"
+    },
+    "A3b_pre_covid_anchor_day_clustering": {
+      "clusters": {
+        "2016": {
+          "n_notices": 30,
+          "n_publication_days": 3,
+          "hmrc_by_day": {
+            "2016-07-27": [
+              23,
+              25
+            ],
+            "2016-07-28": [
+              0,
+              3
+            ],
+            "2016-07-29": [
+              0,
+              2
+            ]
+          },
+          "point": 0.7667,
+          "srs_se": 0.0772,
+          "day_clustered_bootstrap_se": 0.3741,
+          "design_effect": 23.5,
+          "day_clustered_95": [
+            0.0,
+            0.92
+          ]
+        },
+        "2019": {
+          "n_notices": 29,
+          "n_publication_days": 10,
+          "hmrc_by_day": {
+            "2019-07-19": [
+              2,
+              5
+            ],
+            "2019-07-21": [
+              0,
+              1
+            ],
+            "2019-07-22": [
+              0,
+              1
+            ],
+            "2019-07-23": [
+              1,
+              4
+            ],
+            "2019-07-24": [
+              0,
+              2
+            ],
+            "2019-07-25": [
+              0,
+              1
+            ],
+            "2019-07-26": [
+              0,
+              3
+            ],
+            "2019-07-29": [
+              0,
+              3
+            ],
+            "2019-07-30": [
+              2,
+              3
+            ],
+            "2019-07-31": [
+              2,
+              6
+            ]
+          },
+          "point": 0.2414,
+          "srs_se": 0.0795,
+          "day_clustered_bootstrap_se": 0.0722,
+          "design_effect": 0.8,
+          "day_clustered_95": [
+            0.087,
+            0.3714
+          ]
+        }
+      },
+      "verdict": "the 2016 frame spans three publication days and every HMRC notice in it falls on one of them, so the 76.7% is one bulk listing day, not a 2016 annual rate. The day-clustered interval covers essentially the whole unit interval. The pre-COVID comparison is therefore NOT established by the data on disk; it is blocked pending a proper backfill pull, and no claim either way is made from it."
+    },
+    "A4_firm_mix_standardisation": {
+      "n_census_with_number": 15922,
+      "ch_match_rate_overall": 0.8181,
+      "ch_match_rate_by_year": {
+        "2022": 0.6056,
+        "2023": 0.7354,
+        "2024": 0.8592,
+        "2025": 0.9439,
+        "2026": 0.9466
+      },
+      "n_joined": 13428,
+      "joined_share_of_census": 0.5439,
+      "crude_profile_on_joined": {
+        "2022": 0.4505,
+        "2023": 0.736,
+        "2024": 0.7061,
+        "2025": 0.7984,
+        "2026": 0.7991
+      },
+      "standardised_sic2_x_ageband": {
+        "2022": 0.5263,
+        "2023": 0.7334,
+        "2024": 0.6994,
+        "2025": 0.7921,
+        "2026": 0.8028
+      },
+      "standardised_sic2_only": {
+        "2022": 0.4651,
+        "2023": 0.7102,
+        "2024": 0.6976,
+        "2025": 0.7988,
+        "2026": 0.812
+      },
+      "standardised_ageband_only": {
+        "2022": 0.5021,
+        "2023": 0.7307,
+        "2024": 0.6992,
+        "2025": 0.7963,
+        "2026": 0.8016
+      },
+      "n_cells": 320,
+      "rise_crude_pp": 34.8,
+      "rise_standardised_pp": 26.6,
+      "share_of_rise_explained_by_firm_mix": 0.236,
+      "attenuation_by_year_pair": {
+        "2022->2025": 0.764,
+        "2023->2025": 0.9407,
+        "2024->2026": 1.1118,
+        "2023->2026": 1.0998
+      },
+      "caveat": "joinable only where the feed snippet carries a company number, which is itself template-dependent; used for the TREND comparison (crude vs standardised on the same rows), not for the level. The Companies House match rate itself rises from 60.6% (2022) to 94.7% (2026) because a company wound up in 2022 has since been dissolved off the register snapshot, so part of this attenuation is the dissolved-firm constraint and not firm mix. That makes it a conservative bound on the rise, which is the direction the standing rule requires."
+    },
+    "A5_jurisdiction_standardisation": {
+      "jurisdiction_mix_by_year": {
+        "england_wales": {
+          "2022": 0.8744,
+          "2023": 0.8676,
+          "2024": 0.8619,
+          "2025": 0.8595,
+          "2026": 0.873
+        },
+        "gazette_form_unknown": {
+          "2022": 0.0734,
+          "2023": 0.0759,
+          "2024": 0.069,
+          "2025": 0.0766,
+          "2026": 0.0676
+        },
+        "northern_ireland": {
+          "2022": 0.012,
+          "2023": 0.0217,
+          "2024": 0.0318,
+          "2025": 0.0382,
+          "2026": 0.0294
+        },
+        "scotland": {
+          "2022": 0.0366,
+          "2023": 0.0325,
+          "2024": 0.0343,
+          "2025": 0.0241,
+          "2026": 0.023
+        },
+        "unknown": {
+          "2022": 0.0036,
+          "2023": 0.0023,
+          "2024": 0.003,
+          "2025": 0.0016,
+          "2026": 0.0071
+        }
+      },
+      "crude_profile": {
+        "2022": 0.2739,
+        "2023": 0.5074,
+        "2024": 0.5,
+        "2025": 0.5815,
+        "2026": 0.5837
+      },
+      "standardised_profile": {
+        "2022": 0.2725,
+        "2023": 0.505,
+        "2024": 0.504,
+        "2025": 0.5822,
+        "2026": 0.5828
+      },
+      "rise_crude_pp": 30.8,
+      "rise_standardised_pp": 31.0
+    },
+    "A6_joint_least_favourable_cut": {
+      "profile_on_joined_subsample": {
+        "2022H1": {
+          "n": 104,
+          "crude": 0.2038,
+          "standardised": 0.2064
+        },
+        "2022H2": {
+          "n": 325,
+          "crude": 0.5294,
+          "standardised": 0.5901
+        },
+        "2023": {
+          "n": 983,
+          "crude": 0.736,
+          "standardised": 0.7334
+        },
+        "2024": {
+          "n": 1267,
+          "crude": 0.7061,
+          "standardised": 0.6994
+        },
+        "2025": {
+          "n": 1716,
+          "crude": 0.7984,
+          "standardised": 0.7921
+        },
+        "2026": {
+          "n": 940,
+          "crude": 0.7991,
+          "standardised": 0.8028
+        }
+      },
+      "rise_2022H2_to_2025_crude_pp": 26.9,
+      "rise_2022H2_to_2025_standardised_pp": 20.2,
+      "firm_mix_attenuation_factor": 0.7509,
+      "census_rise_2022H2_to_2025_pp": 22.7,
+      "census_rise_after_both_cuts_pp": 17.1,
+      "census_level_2022H2": 0.3549,
+      "census_level_2025": 0.582,
+      "implied_least_favourable_ratio": 1.48,
+      "headline_rise_before_any_cut_pp": 31.0,
+      "caveat": "the joined subsample over-represents the HMRC filing template because a company number survives the snippet truncation far more often on that template, so its LEVELS are not census levels; only the crude-to-standardised attenuation is used, and it is applied to the census rise. Standardising on sector also removes any part of an enforcement shift that operated through sector, so this is a lower bound."
+    }
+  },
+  "attack_B_parser_coverage": {
+    "B1_parser_generation": {
+      "v1_by_year": {
+        "2022": {
+          "k": 13,
+          "n": 54,
+          "share": 0.2407,
+          "parse_rate": 0.9
+        },
+        "2023": {
+          "k": 27,
+          "n": 46,
+          "share": 0.587,
+          "parse_rate": 0.7667
+        },
+        "2024": {
+          "k": 21,
+          "n": 51,
+          "share": 0.4118,
+          "parse_rate": 0.85
+        },
+        "2025": {
+          "k": 36,
+          "n": 54,
+          "share": 0.6667,
+          "parse_rate": 0.9
+        },
+        "2026": {
+          "k": 29,
+          "n": 52,
+          "share": 0.5577,
+          "parse_rate": 0.8667
+        }
+      },
+      "v2_by_year": {
+        "2022": {
+          "k": 14,
+          "n": 60,
+          "share": 0.2333,
+          "parse_rate": 1.0
+        },
+        "2023": {
+          "k": 33,
+          "n": 60,
+          "share": 0.55,
+          "parse_rate": 1.0
+        },
+        "2024": {
+          "k": 24,
+          "n": 59,
+          "share": 0.4068,
+          "parse_rate": 0.9833
+        },
+        "2025": {
+          "k": 39,
+          "n": 59,
+          "share": 0.661,
+          "parse_rate": 0.9833
+        },
+        "2026": {
+          "k": 32,
+          "n": 60,
+          "share": 0.5333,
+          "parse_rate": 1.0
+        }
+      },
+      "E2_year_profile_under_v1_labels": {
+        "2022": 0.2302,
+        "2023": 0.4689,
+        "2024": 0.4671,
+        "2025": 0.5402,
+        "2026": 0.5483
+      },
+      "E2_year_profile_under_v2_labels": {
+        "2022": 0.2719,
+        "2023": 0.5053,
+        "2024": 0.4978,
+        "2025": 0.582,
+        "2026": 0.583
+      },
+      "max_abs_gap_pp": 4.18
+    },
+    "B2_manski_bounds_on_parser_failure": {
+      "2022": {
+        "n": 60,
+        "unparsed": 0,
+        "lower": 0.2333,
+        "upper": 0.2333,
+        "width_pp": 0.0
+      },
+      "2023": {
+        "n": 60,
+        "unparsed": 0,
+        "lower": 0.55,
+        "upper": 0.55,
+        "width_pp": 0.0
+      },
+      "2024": {
+        "n": 60,
+        "unparsed": 1,
+        "lower": 0.4,
+        "upper": 0.4167,
+        "width_pp": 1.67
+      },
+      "2025": {
+        "n": 60,
+        "unparsed": 1,
+        "lower": 0.65,
+        "upper": 0.6667,
+        "width_pp": 1.67
+      },
+      "2026": {
+        "n": 60,
+        "unparsed": 0,
+        "lower": 0.5333,
+        "upper": 0.5333,
+        "width_pp": 0.0
+      }
+    },
+    "B3_template_map_stability": {
+      "by_template": {
+        "ChD_CompaniesCourt": {
+          "by_year": {
+            "2022": [
+              12,
+              12
+            ],
+            "2023": [
+              27,
+              27
+            ],
+            "2024": [
+              21,
+              21
+            ],
+            "2025": [
+              36,
+              36
+            ],
+            "2026": [
+              29,
+              29
+            ]
+          },
+          "pooled_rate": 1.0,
+          "chi2_homogeneity": 0.0,
+          "df": 4
+        },
+        "BPC": {
+          "by_year": {
+            "2022": [
+              0,
+              31
+            ],
+            "2023": [
+              0,
+              15
+            ],
+            "2024": [
+              0,
+              17
+            ],
+            "2025": [
+              0,
+              5
+            ],
+            "2026": [
+              0,
+              17
+            ]
+          },
+          "pooled_rate": 0.0,
+          "chi2_homogeneity": 0.0,
+          "df": 4
+        },
+        "HCJ_other": {
+          "by_year": {
+            "2022": [
+              0,
+              7
+            ],
+            "2023": [
+              0,
+              5
+            ],
+            "2024": [
+              0,
+              10
+            ],
+            "2025": [
+              0,
+              11
+            ],
+            "2026": [
+              0,
+              7
+            ]
+          },
+          "pooled_rate": 0.0,
+          "chi2_homogeneity": 0.0,
+          "df": 4
+        },
+        "county_court": {
+          "by_year": {
+            "2022": [
+              0,
+              2
+            ],
+            "2023": [
+              0,
+              2
+            ],
+            "2024": [
+              0,
+              1
+            ]
+          },
+          "pooled_rate": 0.0,
+          "chi2_homogeneity": 0.0,
+          "df": 2
+        },
+        "district_registry": {
+          "by_year": {
+            "2022": [
+              0,
+              1
+            ],
+            "2023": [
+              0,
+              1
+            ]
+          },
+          "pooled_rate": 0.0,
+          "chi2_homogeneity": 0.0,
+          "df": 1
+        },
+        "scots_craving": {
+          "by_year": {
+            "2022": [
+              0,
+              2
+            ],
+            "2023": [
+              0,
+              3
+            ],
+            "2024": [
+              0,
+              4
+            ],
+            "2025": [
+              0,
+              1
+            ],
+            "2026": [
+              0,
+              2
+            ]
+          },
+          "pooled_rate": 0.0,
+          "chi2_homogeneity": 0.0,
+          "df": 4
+        },
+        "company_address_frag": {
+          "by_year": {
+            "2022": [
+              1,
+              4
+            ],
+            "2023": [
+              6,
+              7
+            ],
+            "2024": [
+              3,
+              4
+            ],
+            "2025": [
+              3,
+              4
+            ],
+            "2026": [
+              3,
+              4
+            ]
+          },
+          "pooled_rate": 0.6957,
+          "chi2_homogeneity": 4.782,
+          "df": 4
+        },
+        "NI": {
+          "by_year": {
+            "2022": [
+              1,
+              1
+            ],
+            "2024": [
+              0,
+              2
+            ],
+            "2025": [
+              0,
+              2
+            ],
+            "2026": [
+              0,
+              1
+            ]
+          },
+          "pooled_rate": 0.1667,
+          "chi2_homogeneity": 6.0,
+          "df": 3
+        }
+      },
+      "leave_one_year_out": {
+        "2022": {
+          "predicted_from_other_years": 0.2784,
+          "observed_sample_share": 0.2333,
+          "n_observed": 60,
+          "z": -0.83,
+          "p": 0.4084
+        },
+        "2023": {
+          "predicted_from_other_years": 0.5044,
+          "observed_sample_share": 0.55,
+          "n_observed": 60,
+          "z": 0.71,
+          "p": 0.478
+        },
+        "2024": {
+          "predicted_from_other_years": 0.5,
+          "observed_sample_share": 0.4068,
+          "n_observed": 59,
+          "z": -1.46,
+          "p": 0.145
+        },
+        "2025": {
+          "predicted_from_other_years": 0.582,
+          "observed_sample_share": 0.661,
+          "n_observed": 59,
+          "z": 1.28,
+          "p": 0.1998
+        },
+        "2026": {
+          "predicted_from_other_years": 0.5837,
+          "observed_sample_share": 0.5333,
+          "n_observed": 60,
+          "z": -0.78,
+          "p": 0.4344
+        }
+      },
+      "loo_max_abs_error_pp": 9.3
+    },
+    "B4_map_outside_window": {
+      "2016": {
+        "n_frame": 100,
+        "predicted_by_2022_2026_map": 0.7385,
+        "observed_labelled_share": 0.7667,
+        "n_labelled": 30,
+        "error_pp": -2.8,
+        "template_x_hmrc_labelled": {
+          "ChD_CompaniesCourt": [
+            23,
+            23
+          ],
+          "HCJ_other": [
+            0,
+            3
+          ],
+          "company_address_frag": [
+            0,
+            1
+          ],
+          "county_court": [
+            0,
+            1
+          ],
+          "district_registry": [
+            0,
+            2
+          ]
+        }
+      },
+      "2019": {
+        "n_frame": 100,
+        "predicted_by_2022_2026_map": 0.1689,
+        "observed_labelled_share": 0.2414,
+        "n_labelled": 29,
+        "error_pp": -7.2,
+        "template_x_hmrc_labelled": {
+          "BPC": [
+            0,
+            12
+          ],
+          "ChD_CompaniesCourt": [
+            2,
+            4
+          ],
+          "HCJ_other": [
+            0,
+            2
+          ],
+          "company_address_frag": [
+            5,
+            7
+          ],
+          "county_court": [
+            0,
+            1
+          ],
+          "other": [
+            0,
+            1
+          ],
+          "scots_craving": [
+            0,
+            2
+          ]
+        }
+      }
+    },
+    "B5_sampling_error": {
+      "E1_sample_profile": {
+        "2022": 0.2333,
+        "2023": 0.55,
+        "2024": 0.4068,
+        "2025": 0.661,
+        "2026": 0.5333
+      },
+      "E2_census_profile": {
+        "2022": 0.2719,
+        "2023": 0.5053,
+        "2024": 0.4978,
+        "2025": 0.582,
+        "2026": 0.583
+      },
+      "abs_gap_pp": {
+        "2022": 3.9,
+        "2023": 4.5,
+        "2024": 9.1,
+        "2025": 7.9,
+        "2026": 5.0
+      },
+      "mean_abs_gap_pp": 6.1,
+      "mde_two_prop_n60": 25.6,
+      "note": "with n=60 per year the minimum detectable year-on-year difference at 80% power is the mde figure in pp; three of five annual sample figures move by more than 4.7 pp once census strata are used"
+    },
+    "B6_day_clustered_bootstrap_of_headline": {
+      "replicates": 2000,
+      "n_publication_days_in_labelled_sample": {
+        "2022": 51,
+        "2023": 42,
+        "2024": 44,
+        "2025": 47,
+        "2026": 37
+      },
+      "n_labelled": {
+        "2022": 60,
+        "2023": 60,
+        "2024": 59,
+        "2025": 59,
+        "2026": 60
+      },
+      "overall_point": 0.5058,
+      "overall_cluster_se": 0.0082,
+      "overall_cluster_95": [
+        0.4942,
+        0.5255
+      ],
+      "by_year_cluster_95": {
+        "2022": [
+          0.2611,
+          0.2885
+        ],
+        "2023": [
+          0.4941,
+          0.5246
+        ],
+        "2024": [
+          0.4878,
+          0.5194
+        ],
+        "2025": [
+          0.5678,
+          0.6042
+        ],
+        "2026": [
+          0.5718,
+          0.602
+        ]
+      },
+      "rise_2022_2025_cluster_95_pp": [
+        30.5,
+        31.9
+      ],
+      "note": "publication days are resampled with replacement inside each year, so an HMRC bulk listing day counts as one draw. This is the interval the paper should quote."
+    }
+  },
+  "survival": {
+    "level_survives": true,
+    "rise_survives_composition": true,
+    "rise_survives_taper_recut": true,
+    "rise_survives_day_clustering": true,
+    "year_profile_as_published_survives": false,
+    "pre_covid_comparison_resolvable_on_disk": false,
+    "verdict": "WEAKENED",
+    "verdict_reason": "the level and the direction survive every cut; the published magnitudes do not. The Stage-0 annual profile is wrong by up to 9.1 pp, the 2022 base year is a CIGA regime average rather than a rate, and the least favourable admissible cut puts the rise at +17.1 pp (1.48x) against the +42.8 pp implied by Stage 0. Whether the 2025 level is historically high cannot be settled with the data on disk."
+  }
+}

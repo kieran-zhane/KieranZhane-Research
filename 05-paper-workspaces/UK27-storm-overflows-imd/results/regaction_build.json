@@ -1,0 +1,120 @@
+{
+  "seed": 0,
+  "radius_m": 5000.0,
+  "years": [
+    2024,
+    2025
+  ],
+  "per_year": {
+    "2024": {
+      "rows_in_return": 14285,
+      "rows_geolocated": 14251,
+      "host_lsoa_matched": 14251,
+      "no_lsoa_centroid_within_5km": 117,
+      "median_pop_5k": 47310,
+      "risk_set_lta_trigger": 3740,
+      "risk_set_single_year_trigger": 2455,
+      "improvement_reported_share": 0.2525,
+      "investigation_reported_share": 0.4747,
+      "improvement_field_missing": 0,
+      "bathing_designated": 1128,
+      "shellfish_designated": 765,
+      "mean_imd_5k": 21.308,
+      "n_wasc": 10,
+      "n_catchment": 2693
+    },
+    "2025": {
+      "rows_in_return": 14303,
+      "rows_geolocated": 14246,
+      "host_lsoa_matched": 14245,
+      "no_lsoa_centroid_within_5km": 119,
+      "median_pop_5k": 47229,
+      "risk_set_lta_trigger": 8514,
+      "risk_set_single_year_trigger": 3470,
+      "improvement_reported_share": 0.2287,
+      "investigation_reported_share": 0.7013,
+      "improvement_field_missing": 0,
+      "bathing_designated": 1153,
+      "shellfish_designated": 884,
+      "mean_imd_5k": 21.296,
+      "n_wasc": 10,
+      "n_catchment": 2712
+    }
+  },
+  "risk_set_2025": {
+    "n": 8514,
+    "share_of_geolocated": 0.5976,
+    "mean_spill_count": 31.88,
+    "mean_lta_spill_count": 44.22,
+    "improvement_rate": 0.3003,
+    "investigation_rate": 0.7831,
+    "statutory_improvement_rate": 0.1259,
+    "operational_improvement_rate": 0.1938,
+    "by_wasc": {
+      "Anglian Water": {
+        "n": 758,
+        "improvement_rate": 0.2058,
+        "mean_imd_5k": 16.94
+      },
+      "Dwr Cymru Welsh Water": {
+        "n": 86,
+        "improvement_rate": 0.0,
+        "mean_imd_5k": 17.58
+      },
+      "Northumbrian Water": {
+        "n": 892,
+        "improvement_rate": 0.2915,
+        "mean_imd_5k": 25.27
+      },
+      "Severn Trent Water": {
+        "n": 1346,
+        "improvement_rate": 0.5394,
+        "mean_imd_5k": 19.47
+      },
+      "South West Water": {
+        "n": 872,
+        "improvement_rate": 0.3119,
+        "mean_imd_5k": 19.91
+      },
+      "Southern Water": {
+        "n": 500,
+        "improvement_rate": 0.142,
+        "mean_imd_5k": 16.71
+      },
+      "Thames Water": {
+        "n": 345,
+        "improvement_rate": 0.0,
+        "mean_imd_5k": 14.11
+      },
+      "United Utilities": {
+        "n": 1517,
+        "improvement_rate": 0.3672,
+        "mean_imd_5k": 24.59
+      },
+      "Wessex Water": {
+        "n": 770,
+        "improvement_rate": 0.5208,
+        "mean_imd_5k": 15.83
+      },
+      "Yorkshire Water": {
+        "n": 1428,
+        "improvement_rate": 0.0798,
+        "mean_imd_5k": 23.06
+      }
+    },
+    "by_ruc2": {
+      "NA": {
+        "n": 1,
+        "improvement_rate": 0.0
+      },
+      "rural": {
+        "n": 4177,
+        "improvement_rate": 0.3268
+      },
+      "urban": {
+        "n": 4336,
+        "improvement_rate": 0.2749
+      }
+    }
+  }
+}

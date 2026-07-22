@@ -1,0 +1,353 @@
+{
+  "seed": 0,
+  "headline": {
+    "point": -5.6535,
+    "boot_se": 2.4929,
+    "ci95_lo": -10.6338,
+    "ci95_hi": -0.8792,
+    "n_boot": 2000,
+    "z": -2.268,
+    "mde_80pct_power": 6.9841,
+    "n": 8498,
+    "outcome_mean_pct": 30.019,
+    "strata": "wascxruc2xspill_band",
+    "n_strata": 101,
+    "n_strata_singleton": 1,
+    "n_strata_with_outcome_variation": 80,
+    "n_rows_in_informative_strata": 8068,
+    "median_stratum_size": 65,
+    "max_stratum_size": 328
+  },
+  "F1_permutation": {
+    "free_within_stratum": {
+      "observed_pp": -5.6535,
+      "null_mean_pp": -0.0329,
+      "null_sd_pp": 1.5566,
+      "null_p2.5_pp": -3.1052,
+      "null_p97.5_pp": 3.0149,
+      "p_value_two_sided": 0.0002,
+      "n_perm": 5000,
+      "block": "row (free within stratum)"
+    },
+    "catchment_blocks": {
+      "observed_pp": -5.6535,
+      "null_mean_pp": 0.0525,
+      "null_sd_pp": 3.4768,
+      "null_p2.5_pp": -6.3474,
+      "null_p97.5_pp": 6.8141,
+      "p_value_two_sided": 0.102,
+      "n_perm": 5000,
+      "block": "cluster"
+    }
+  },
+  "F2_clustering": {
+    "cluster": {
+      "point": -5.6535,
+      "boot_se": 2.4922,
+      "ci95_lo": -10.8091,
+      "ci95_hi": -0.971,
+      "n_boot": 1000,
+      "z": -2.268,
+      "mde_80pct_power": 6.9821,
+      "cluster": "cluster",
+      "n_clusters": 2338,
+      "n": 8498
+    },
+    "catch_co": {
+      "point": -5.6535,
+      "boot_se": 2.6183,
+      "ci95_lo": -11.2529,
+      "ci95_hi": -0.9622,
+      "n_boot": 1000,
+      "z": -2.159,
+      "mde_80pct_power": 7.3355,
+      "cluster": "catch_co",
+      "n_clusters": 2350,
+      "n": 8498
+    },
+    "lad": {
+      "point": -5.6535,
+      "boot_se": 3.0196,
+      "ci95_lo": -11.5383,
+      "ci95_hi": 0.6066,
+      "n_boot": 1000,
+      "z": -1.872,
+      "mde_80pct_power": 8.4596,
+      "cluster": "lad",
+      "n_clusters": 300,
+      "n": 8498
+    }
+  },
+  "F3_leave_one_company_out": {
+    "Anglian Water": {
+      "dropped": "Anglian Water",
+      "n_remaining": 7741,
+      "point": -6.9899,
+      "ci95_lo": -12.5869,
+      "ci95_hi": -2.0474,
+      "excludes_zero": true,
+      "n_dropped": 757,
+      "dropped_improvement_rate_pct": 20.61
+    },
+    "Dwr Cymru Welsh Water": {
+      "dropped": "Dwr Cymru Welsh Water",
+      "n_remaining": 8412,
+      "point": -5.6732,
+      "ci95_lo": -11.6119,
+      "ci95_hi": -1.0955,
+      "excludes_zero": true,
+      "n_dropped": 86,
+      "dropped_improvement_rate_pct": 0.0
+    },
+    "Northumbrian Water": {
+      "dropped": "Northumbrian Water",
+      "n_remaining": 7606,
+      "point": -7.3252,
+      "ci95_lo": -12.9482,
+      "ci95_hi": -2.6295,
+      "excludes_zero": true,
+      "n_dropped": 892,
+      "dropped_improvement_rate_pct": 29.15
+    },
+    "Severn Trent Water": {
+      "dropped": "Severn Trent Water",
+      "n_remaining": 7163,
+      "point": -1.7206,
+      "ci95_lo": -7.6268,
+      "ci95_hi": 3.6994,
+      "excludes_zero": false,
+      "n_dropped": 1335,
+      "dropped_improvement_rate_pct": 53.93
+    },
+    "South West Water": {
+      "dropped": "South West Water",
+      "n_remaining": 7628,
+      "point": -4.8527,
+      "ci95_lo": -9.5388,
+      "ci95_hi": 0.2015,
+      "excludes_zero": false,
+      "n_dropped": 870,
+      "dropped_improvement_rate_pct": 31.26
+    },
+    "Southern Water": {
+      "dropped": "Southern Water",
+      "n_remaining": 7998,
+      "point": -5.3508,
+      "ci95_lo": -10.6075,
+      "ci95_hi": -0.3542,
+      "excludes_zero": true,
+      "n_dropped": 500,
+      "dropped_improvement_rate_pct": 14.2
+    },
+    "Thames Water": {
+      "dropped": "Thames Water",
+      "n_remaining": 8154,
+      "point": -5.8166,
+      "ci95_lo": -11.1843,
+      "ci95_hi": -0.4942,
+      "excludes_zero": true,
+      "n_dropped": 344,
+      "dropped_improvement_rate_pct": 0.0
+    },
+    "United Utilities": {
+      "dropped": "United Utilities",
+      "n_remaining": 6981,
+      "point": -5.5728,
+      "ci95_lo": -11.8605,
+      "ci95_hi": -0.2139,
+      "excludes_zero": true,
+      "n_dropped": 1517,
+      "dropped_improvement_rate_pct": 36.72
+    },
+    "Wessex Water": {
+      "dropped": "Wessex Water",
+      "n_remaining": 7729,
+      "point": -5.9978,
+      "ci95_lo": -10.9386,
+      "ci95_hi": -1.524,
+      "excludes_zero": true,
+      "n_dropped": 769,
+      "dropped_improvement_rate_pct": 52.15
+    },
+    "Yorkshire Water": {
+      "dropped": "Yorkshire Water",
+      "n_remaining": 7070,
+      "point": -7.144,
+      "ci95_lo": -13.5125,
+      "ci95_hi": -0.1428,
+      "excludes_zero": true,
+      "n_dropped": 1428,
+      "dropped_improvement_rate_pct": 7.98
+    }
+  },
+  "F3_summary": {
+    "min_point": -7.3252,
+    "max_point": -1.7206,
+    "n_specs_excluding_zero": 8,
+    "n_specs": 10
+  },
+  "F4_shape": {
+    "by_decile": {
+      "1": {
+        "n": 851,
+        "raw_rate_pct": 28.2,
+        "within_stratum_dev_pp": 0.189,
+        "mean_imd_5k": 8.44
+      },
+      "2": {
+        "n": 849,
+        "raw_rate_pct": 31.1,
+        "within_stratum_dev_pp": -0.514,
+        "mean_imd_5k": 11.36
+      },
+      "3": {
+        "n": 850,
+        "raw_rate_pct": 35.06,
+        "within_stratum_dev_pp": 2.177,
+        "mean_imd_5k": 13.49
+      },
+      "4": {
+        "n": 850,
+        "raw_rate_pct": 37.76,
+        "within_stratum_dev_pp": 2.789,
+        "mean_imd_5k": 15.73
+      },
+      "5": {
+        "n": 849,
+        "raw_rate_pct": 32.98,
+        "within_stratum_dev_pp": 0.626,
+        "mean_imd_5k": 18.05
+      },
+      "6": {
+        "n": 850,
+        "raw_rate_pct": 31.76,
+        "within_stratum_dev_pp": -1.123,
+        "mean_imd_5k": 20.8
+      },
+      "7": {
+        "n": 849,
+        "raw_rate_pct": 28.5,
+        "within_stratum_dev_pp": 0.42,
+        "mean_imd_5k": 23.65
+      },
+      "8": {
+        "n": 850,
+        "raw_rate_pct": 26.82,
+        "within_stratum_dev_pp": -0.473,
+        "mean_imd_5k": 27.03
+      },
+      "9": {
+        "n": 850,
+        "raw_rate_pct": 26.71,
+        "within_stratum_dev_pp": 0.025,
+        "mean_imd_5k": 31.07
+      },
+      "10": {
+        "n": 850,
+        "raw_rate_pct": 21.29,
+        "within_stratum_dev_pp": -4.114,
+        "mean_imd_5k": 37.23
+      }
+    },
+    "spearman_rho_dev_vs_decile": -0.4303,
+    "n_sign_changes_in_deviation": 7,
+    "r2_linear_in_rank": 0.00098,
+    "r2_decile_dummies": 0.002297,
+    "F_linear_vs_dummies": 1.384,
+    "note": "F is indicative only; it assumes independence and the design is clustered"
+  },
+  "F5_radius": {
+    "imd_2k": {
+      "point": -6.2023,
+      "boot_se": 2.2705,
+      "ci95_lo": -10.7631,
+      "ci95_hi": -1.944,
+      "n_boot": 1000,
+      "z": -2.732,
+      "mde_80pct_power": 6.3611,
+      "n": 8498,
+      "outcome_mean_pct": 30.019,
+      "strata": "wascxruc2xspill_band",
+      "n_strata": 101,
+      "n_strata_singleton": 1,
+      "n_strata_with_outcome_variation": 80,
+      "n_rows_in_informative_strata": 8068,
+      "median_stratum_size": 65,
+      "max_stratum_size": 328
+    },
+    "imd_5k": {
+      "point": -5.6535,
+      "boot_se": 2.4922,
+      "ci95_lo": -10.8091,
+      "ci95_hi": -0.971,
+      "n_boot": 1000,
+      "z": -2.268,
+      "mde_80pct_power": 6.9821,
+      "n": 8498,
+      "outcome_mean_pct": 30.019,
+      "strata": "wascxruc2xspill_band",
+      "n_strata": 101,
+      "n_strata_singleton": 1,
+      "n_strata_with_outcome_variation": 80,
+      "n_rows_in_informative_strata": 8068,
+      "median_stratum_size": 65,
+      "max_stratum_size": 328
+    },
+    "imd_10k": {
+      "point": -8.1487,
+      "boot_se": 2.7215,
+      "ci95_lo": -13.9424,
+      "ci95_hi": -3.2132,
+      "n_boot": 1000,
+      "z": -2.994,
+      "mde_80pct_power": 7.6244,
+      "n": 8498,
+      "outcome_mean_pct": 30.019,
+      "strata": "wascxruc2xspill_band",
+      "n_strata": 101,
+      "n_strata_singleton": 1,
+      "n_strata_with_outcome_variation": 80,
+      "n_rows_in_informative_strata": 8068,
+      "median_stratum_size": 65,
+      "max_stratum_size": 328
+    }
+  },
+  "F6_measurement_equity": {
+    "below90_all_overflows": {
+      "point": 1.4072,
+      "boot_se": 1.1063,
+      "ci95_lo": -0.9027,
+      "ci95_hi": 3.5205,
+      "n_boot": 1000,
+      "z": 1.272,
+      "mde_80pct_power": 3.0995,
+      "n": 14182,
+      "outcome_mean_pct": 7.129,
+      "strata": "wascxruc2xspill_band",
+      "n_strata": 101,
+      "n_strata_singleton": 1,
+      "n_strata_with_outcome_variation": 87,
+      "n_rows_in_informative_strata": 13867,
+      "median_stratum_size": 91,
+      "max_stratum_size": 909
+    },
+    "uptime_all_overflows": {
+      "point": -0.2888,
+      "boot_se": 0.3978,
+      "ci95_lo": -1.0868,
+      "ci95_hi": 0.4737,
+      "n_boot": 1000,
+      "z": -0.726,
+      "mde_80pct_power": 1.1144,
+      "n": 14182,
+      "outcome_mean_pct": 97.279,
+      "strata": "wascxruc2xspill_band",
+      "n_strata": 101,
+      "n_strata_singleton": 1,
+      "n_strata_with_outcome_variation": 100,
+      "n_rows_in_informative_strata": 14181,
+      "median_stratum_size": 91,
+      "max_stratum_size": 909
+    }
+  }
+}
