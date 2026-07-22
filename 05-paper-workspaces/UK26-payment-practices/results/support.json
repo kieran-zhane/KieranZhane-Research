@@ -1,0 +1,841 @@
+{
+  "levels": {
+    "final_avg_days": {
+      "k": 36,
+      "n": 55,
+      "share": 0.6545454545454545,
+      "wilson": [
+        0.5225390350756162,
+        0.7663729045791027
+      ],
+      "median_failed": 41.0,
+      "median_control_median": 35.0
+    },
+    "base_avg_days": {
+      "k": 35,
+      "n": 55,
+      "share": 0.6363636363636364,
+      "wilson": [
+        0.5042276149984125,
+        0.7506946846969275
+      ],
+      "median_failed": 43.0,
+      "median_control_median": 36.0
+    },
+    "final_pct_late": {
+      "k": 40,
+      "n": 55,
+      "share": 0.7272727272727273,
+      "wilson": [
+        0.5976780188832919,
+        0.8271924806089416
+      ],
+      "median_failed": 40.0,
+      "median_control_median": 20.0
+    },
+    "base_pct_late": {
+      "k": 36,
+      "n": 55,
+      "share": 0.6545454545454545,
+      "wilson": [
+        0.5225390350756162,
+        0.7663729045791027
+      ],
+      "median_failed": 37.5,
+      "median_control_median": 26.0
+    }
+  },
+  "last_report_nil": {
+    "k": 0,
+    "n": 55,
+    "share": 0.0,
+    "wilson": [
+      0.0,
+      0.06528490111708637
+    ],
+    "control_mean_share": 0.010536131909718385
+  },
+  "carillion_reports_in_export": 0,
+  "autopsies": {
+    "00450103": {
+      "name": "ISG CONSTRUCTION LIMITED",
+      "n_reports": 13,
+      "gazette_linked": false,
+      "first_end": "2018-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 41.0,
+      "final_avg_days": 17.0,
+      "baseline_pct_late": 43.0,
+      "final_pct_late": 21.0,
+      "path": [
+        {
+          "end": "2018-06-30",
+          "avg_days": 42.0,
+          "pct_late": 48.0,
+          "pct_61plus": 11.0,
+          "nil": true
+        },
+        {
+          "end": "2018-12-31",
+          "avg_days": 40.0,
+          "pct_late": 38.0,
+          "pct_61plus": 10.0,
+          "nil": false
+        },
+        {
+          "end": "2019-06-30",
+          "avg_days": 36.0,
+          "pct_late": 28.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 34.0,
+          "pct_late": 34.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 34.0,
+          "pct_late": 23.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 31.0,
+          "pct_late": 13.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 28.0,
+          "pct_late": 13.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 15.0,
+          "pct_late": 6.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 15.0,
+          "pct_late": 11.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 16.0,
+          "pct_late": 26.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 15.0,
+          "pct_late": 21.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 17.0,
+          "pct_late": 21.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 17.0,
+          "pct_late": 21.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        }
+      ]
+    },
+    "02181671": {
+      "name": "BUCKINGHAM GROUP CONTRACTING LIMITED",
+      "n_reports": 11,
+      "gazette_linked": true,
+      "first_end": "2018-06-30",
+      "last_end": "2023-06-30",
+      "baseline_avg_days": 44.0,
+      "final_avg_days": 39.0,
+      "baseline_pct_late": 19.5,
+      "final_pct_late": 14.0,
+      "path": [
+        {
+          "end": "2018-06-30",
+          "avg_days": 45.0,
+          "pct_late": 21.0,
+          "pct_61plus": 26.0,
+          "nil": true
+        },
+        {
+          "end": "2018-12-31",
+          "avg_days": 43.0,
+          "pct_late": 18.0,
+          "pct_61plus": 24.0,
+          "nil": false
+        },
+        {
+          "end": "2019-06-30",
+          "avg_days": 46.0,
+          "pct_late": 22.0,
+          "pct_61plus": 23.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 43.0,
+          "pct_late": 21.0,
+          "pct_61plus": 23.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 38.0,
+          "pct_late": 24.0,
+          "pct_61plus": 18.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 39.0,
+          "pct_late": 25.0,
+          "pct_61plus": 17.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 41.0,
+          "pct_late": 14.0,
+          "pct_61plus": 10.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 36.0,
+          "pct_late": 14.0,
+          "pct_61plus": 12.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 37.0,
+          "pct_late": 14.0,
+          "pct_61plus": 12.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 46.0,
+          "pct_late": 16.0,
+          "pct_61plus": 14.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 39.0,
+          "pct_late": 14.0,
+          "pct_61plus": 5.0,
+          "nil": false
+        }
+      ]
+    },
+    "02721627": {
+      "name": "ISG RETAIL LIMITED",
+      "n_reports": 13,
+      "gazette_linked": false,
+      "first_end": "2018-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 36.0,
+      "final_avg_days": 33.0,
+      "baseline_pct_late": 41.5,
+      "final_pct_late": 51.0,
+      "path": [
+        {
+          "end": "2018-06-30",
+          "avg_days": 36.0,
+          "pct_late": 50.0,
+          "pct_61plus": 6.0,
+          "nil": true
+        },
+        {
+          "end": "2018-12-31",
+          "avg_days": 36.0,
+          "pct_late": 33.0,
+          "pct_61plus": 8.0,
+          "nil": false
+        },
+        {
+          "end": "2019-06-30",
+          "avg_days": 29.0,
+          "pct_late": 12.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 27.0,
+          "pct_late": 11.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 27.0,
+          "pct_late": 11.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 28.0,
+          "pct_late": 19.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 28.0,
+          "pct_late": 14.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 28.0,
+          "pct_late": 25.0,
+          "pct_61plus": 1.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 29.0,
+          "pct_late": 29.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 28.0,
+          "pct_late": 67.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 30.0,
+          "pct_late": 63.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 34.0,
+          "pct_late": 56.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 33.0,
+          "pct_late": 51.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        }
+      ]
+    },
+    "02989004": {
+      "name": "ISG INTERIOR SERVICES GROUP UK LIMITED",
+      "n_reports": 13,
+      "gazette_linked": false,
+      "first_end": "2018-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 32.5,
+      "final_avg_days": 10.0,
+      "baseline_pct_late": 44.5,
+      "final_pct_late": 50.0,
+      "path": [
+        {
+          "end": "2018-06-30",
+          "avg_days": 46.0,
+          "pct_late": 50.0,
+          "pct_61plus": 23.0,
+          "nil": true
+        },
+        {
+          "end": "2018-12-31",
+          "avg_days": 19.0,
+          "pct_late": 39.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2019-06-30",
+          "avg_days": 54.0,
+          "pct_late": 18.0,
+          "pct_61plus": 13.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 49.0,
+          "pct_late": 14.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 57.0,
+          "pct_late": 46.0,
+          "pct_61plus": 40.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 78.0,
+          "pct_late": 8.0,
+          "pct_61plus": 15.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 33.0,
+          "pct_late": 33.0,
+          "pct_61plus": 33.0,
+          "nil": false
+        },
+        {
+          "end": "2021-07-31",
+          "avg_days": 249.0,
+          "pct_late": 100.0,
+          "pct_61plus": 100.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": null,
+          "pct_late": null,
+          "pct_61plus": null,
+          "nil": true
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 82.0,
+          "pct_late": 89.0,
+          "pct_61plus": 49.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 40.0,
+          "pct_late": 37.0,
+          "pct_61plus": 28.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 39.0,
+          "pct_late": 72.0,
+          "pct_61plus": 23.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 10.0,
+          "pct_late": 50.0,
+          "pct_61plus": 0.0,
+          "nil": false
+        }
+      ]
+    },
+    "02997684": {
+      "name": "ISG CENTRAL SERVICES LIMITED",
+      "n_reports": 9,
+      "gazette_linked": false,
+      "first_end": "2020-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 31.0,
+      "final_avg_days": 35.0,
+      "baseline_pct_late": 26.5,
+      "final_pct_late": 52.0,
+      "path": [
+        {
+          "end": "2020-06-30",
+          "avg_days": 29.0,
+          "pct_late": 29.0,
+          "pct_61plus": 6.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 33.0,
+          "pct_late": 24.0,
+          "pct_61plus": 9.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 27.0,
+          "pct_late": 20.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 28.0,
+          "pct_late": 22.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 32.0,
+          "pct_late": 53.0,
+          "pct_61plus": 6.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 24.0,
+          "pct_late": 65.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 35.0,
+          "pct_late": 64.0,
+          "pct_61plus": 6.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 42.0,
+          "pct_late": 58.0,
+          "pct_61plus": 13.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 35.0,
+          "pct_late": 52.0,
+          "pct_61plus": 8.0,
+          "nil": false
+        }
+      ]
+    },
+    "06954059": {
+      "name": "ISG FIT OUT LIMITED",
+      "n_reports": 13,
+      "gazette_linked": true,
+      "first_end": "2018-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 41.0,
+      "final_avg_days": 33.0,
+      "baseline_pct_late": 35.0,
+      "final_pct_late": 48.0,
+      "path": [
+        {
+          "end": "2018-06-30",
+          "avg_days": 43.0,
+          "pct_late": 33.0,
+          "pct_61plus": 15.0,
+          "nil": true
+        },
+        {
+          "end": "2018-12-31",
+          "avg_days": 39.0,
+          "pct_late": 37.0,
+          "pct_61plus": 13.0,
+          "nil": false
+        },
+        {
+          "end": "2019-06-30",
+          "avg_days": 41.0,
+          "pct_late": 25.0,
+          "pct_61plus": 14.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 30.0,
+          "pct_late": 23.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 32.0,
+          "pct_late": 20.0,
+          "pct_61plus": 6.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 32.0,
+          "pct_late": 13.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 29.0,
+          "pct_late": 12.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 28.0,
+          "pct_late": 14.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 35.0,
+          "pct_late": 45.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 35.0,
+          "pct_late": 68.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 35.0,
+          "pct_late": 64.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 24.0,
+          "pct_late": 53.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 33.0,
+          "pct_late": 48.0,
+          "pct_61plus": 9.0,
+          "nil": false
+        }
+      ]
+    },
+    "10289327": {
+      "name": "ISG ENGINEERING SERVICES LIMITED",
+      "n_reports": 11,
+      "gazette_linked": false,
+      "first_end": "2019-06-30",
+      "last_end": "2024-06-30",
+      "baseline_avg_days": 31.0,
+      "final_avg_days": 36.0,
+      "baseline_pct_late": 24.5,
+      "final_pct_late": 49.0,
+      "path": [
+        {
+          "end": "2019-06-30",
+          "avg_days": 34.0,
+          "pct_late": 25.0,
+          "pct_61plus": 10.0,
+          "nil": false
+        },
+        {
+          "end": "2019-12-31",
+          "avg_days": 28.0,
+          "pct_late": 24.0,
+          "pct_61plus": 4.0,
+          "nil": false
+        },
+        {
+          "end": "2020-06-30",
+          "avg_days": 29.0,
+          "pct_late": 27.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2020-12-31",
+          "avg_days": 28.0,
+          "pct_late": 22.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2021-06-30",
+          "avg_days": 27.0,
+          "pct_late": 18.0,
+          "pct_61plus": 3.0,
+          "nil": false
+        },
+        {
+          "end": "2021-12-31",
+          "avg_days": 27.0,
+          "pct_late": 28.0,
+          "pct_61plus": 2.0,
+          "nil": false
+        },
+        {
+          "end": "2022-06-30",
+          "avg_days": 32.0,
+          "pct_late": 45.0,
+          "pct_61plus": 7.0,
+          "nil": false
+        },
+        {
+          "end": "2022-12-31",
+          "avg_days": 34.0,
+          "pct_late": 70.0,
+          "pct_61plus": 9.0,
+          "nil": false
+        },
+        {
+          "end": "2023-06-30",
+          "avg_days": 33.0,
+          "pct_late": 59.0,
+          "pct_61plus": 9.0,
+          "nil": false
+        },
+        {
+          "end": "2023-12-31",
+          "avg_days": 30.0,
+          "pct_late": 52.0,
+          "pct_61plus": 6.0,
+          "nil": false
+        },
+        {
+          "end": "2024-06-30",
+          "avg_days": 36.0,
+          "pct_late": 49.0,
+          "pct_61plus": 13.0,
+          "nil": false
+        }
+      ]
+    }
+  },
+  "cut_table": {
+    "primary avg_days": {
+      "k": 30,
+      "n": 55,
+      "share": 0.5454545454545454,
+      "wilson": [
+        0.41522690241861226,
+        0.6697471974798342
+      ],
+      "binom_p": 0.5900533317766362
+    },
+    "primary pct_late": {
+      "k": 27,
+      "n": 55,
+      "share": 0.4909090909090909,
+      "wilson": [
+        0.36376777849003283,
+        0.619237401530278
+      ],
+      "binom_p": 1.0000000000000004
+    },
+    "naive event cutoff avg_days": {
+      "k": 29,
+      "n": 55,
+      "share": 0.5272727272727272,
+      "wilson": [
+        0.39791544355226105,
+        0.6530690163868068
+      ],
+      "binom_p": 0.7877061896700437
+    },
+    "naive event cutoff pct_late": {
+      "k": 29,
+      "n": 55,
+      "share": 0.5272727272727272,
+      "wilson": [
+        0.39791544355226105,
+        0.6530690163868068
+      ],
+      "binom_p": 0.7877061896700437
+    },
+    "demeaned avg_days": {
+      "k": 30,
+      "n": 55,
+      "share": 0.5454545454545454,
+      "wilson": [
+        0.41522690241861226,
+        0.6697471974798342
+      ],
+      "binom_p": 0.5900533317766362
+    },
+    "demeaned pct_late": {
+      "k": 30,
+      "n": 55,
+      "share": 0.5454545454545454,
+      "wilson": [
+        0.41522690241861226,
+        0.6697471974798342
+      ],
+      "binom_p": 0.5900533317766362
+    },
+    "sector-matched only": {
+      "k": 22,
+      "n": 43,
+      "share": 0.5116279069767442,
+      "wilson": [
+        0.3675230846944931,
+        0.6538255245328142
+      ],
+      "binom_p": 0.9999999999999993
+    },
+    "active controls avg_days": {
+      "k": 30,
+      "n": 55,
+      "share": 0.5454545454545454,
+      "wilson": [
+        0.41522690241861226,
+        0.6697471974798342
+      ],
+      "binom_p": 0.5900533317766362
+    },
+    "active controls pct_late": {
+      "k": 31,
+      "n": 55,
+      "share": 0.5636363636363636,
+      "wilson": [
+        0.43269816346414447,
+        0.6862655763936809
+      ],
+      "binom_p": 0.4187541882690158
+    }
+  },
+  "cut_range": [
+    0.4909090909090909,
+    0.5636363636363636
+  ],
+  "least_favourable_cut_for_null": {
+    "name": "active controls pct_late",
+    "k": 31,
+    "n": 55,
+    "share": 0.5636363636363636,
+    "wilson": [
+      0.43269816346414447,
+      0.6862655763936809
+    ],
+    "binom_p": 0.4187541882690158
+  },
+  "mde_share_n55": 0.6848621766032741
+}

@@ -1,0 +1,244 @@
+{
+  "fca_files": 27,
+  "cc_rows": 2647,
+  "cc_rows_before_dedup": 2668,
+  "duplicate_firm_period_rows_aggregated": 21,
+  "cc_firms": 315,
+  "cc_periods": 20,
+  "cc_period_span": [
+    "2016_h1",
+    "2025_h2"
+  ],
+  "exposure": {
+    "months_6": 2527,
+    "months_12": 94,
+    "months_other": 26,
+    "months_min": 6.0,
+    "months_max": 13.0,
+    "source_window": 2506,
+    "source_freq_label": 141,
+    "source_default": 0
+  },
+  "uphold": {
+    "rows_with_rate": 2627,
+    "rows_fraction_form": 2104,
+    "rows_from_counts": 525,
+    "rows_missing": 18,
+    "rate_outside_01": 0,
+    "periods_by_src": {
+      "from_counts": [
+        "2021_h2",
+        "2022_h1",
+        "2022_h2",
+        "2023_h2"
+      ]
+    }
+  },
+  "context_per1000": {
+    "rows_covered": 585,
+    "share_covered": 0.221,
+    "firms_ever_covered": 67
+  },
+  "fos": {
+    "files": 32,
+    "rows": 6696,
+    "businesses": 696,
+    "periods": 32,
+    "bc_uphold_rows": 2651
+  },
+  "fos_join": {
+    "cc_rows_with_fos_bc_new": 1432,
+    "cc_rows_with_fos_bc_upheld": 1246,
+    "join_periods": [
+      "2016_h1",
+      "2016_h2",
+      "2017_h1",
+      "2017_h2",
+      "2018_h1",
+      "2018_h2",
+      "2019_h1",
+      "2019_h2",
+      "2020_h1",
+      "2020_h2",
+      "2021_h1",
+      "2021_h2",
+      "2022_h1",
+      "2022_h2",
+      "2023_h1",
+      "2023_h2",
+      "2024_h1",
+      "2025_h1"
+    ]
+  },
+  "roster": {
+    "wonga": {
+      "label": "Wonga (WDFC UK / Wonga.com)",
+      "exit_year": 2018,
+      "fca_periods_observed": 4,
+      "fca_first": "2016_h2",
+      "fca_last": "2018_h1",
+      "pre_exit_periods": 3,
+      "event_period": "2017_h2",
+      "post_onset_rows_excluded": 1,
+      "nks": [
+        "wdfc",
+        "wdfc in administration"
+      ]
+    },
+    "casheuronet": {
+      "label": "CashEuroNet UK / QuickQuid / Pounds to Pocket",
+      "exit_year": 2019,
+      "fca_periods_observed": 6,
+      "fca_first": "2016_h2",
+      "fca_last": "2019_h1",
+      "pre_exit_periods": 5,
+      "event_period": "2018_h2",
+      "post_onset_rows_excluded": 1,
+      "nks": [
+        "casheuronet"
+      ]
+    },
+    "instant cash loans": {
+      "label": "Instant Cash Loans / Money Shop / Payday UK",
+      "exit_year": 2019,
+      "fca_periods_observed": 8,
+      "fca_first": "2016_h1",
+      "fca_last": "2020_h1",
+      "pre_exit_periods": 6,
+      "event_period": "2018_h2",
+      "post_onset_rows_excluded": 2,
+      "nks": [
+        "instant cash loans"
+      ]
+    },
+    "curo transatlantic": {
+      "label": "CURO Transatlantic / WageDayAdvance",
+      "exit_year": 2019,
+      "fca_periods_observed": 5,
+      "fca_first": "2016_h2",
+      "fca_last": "2018_h2",
+      "pre_exit_periods": 5,
+      "event_period": "2018_h2",
+      "post_onset_rows_excluded": 0,
+      "nks": [
+        "curo transatlantic"
+      ]
+    },
+    "elevate credit": {
+      "label": "Elevate Credit International / Sunny",
+      "exit_year": 2020,
+      "fca_periods_observed": 7,
+      "fca_first": "2016_h2",
+      "fca_last": "2019_h2",
+      "pre_exit_periods": 7,
+      "event_period": "2019_h2",
+      "post_onset_rows_excluded": 0,
+      "nks": [
+        "elevate credit international"
+      ]
+    },
+    "myjar": {
+      "label": "MYJAR",
+      "exit_year": 2020,
+      "fca_periods_observed": 10,
+      "fca_first": "2016_h1",
+      "fca_last": "2021_h1",
+      "pre_exit_periods": 7,
+      "event_period": "2019_h2",
+      "post_onset_rows_excluded": 3,
+      "nks": [
+        "myjar"
+      ]
+    },
+    "provident personal credit": {
+      "label": "Provident Personal Credit (home credit)",
+      "exit_year": 2021,
+      "fca_periods_observed": 7,
+      "fca_first": "2018_h2",
+      "fca_last": "2021_h2",
+      "pre_exit_periods": 5,
+      "event_period": "2020_h2",
+      "post_onset_rows_excluded": 2,
+      "nks": [
+        "provident personal credit"
+      ]
+    },
+    "greenwood": {
+      "label": "Greenwood Personal Credit",
+      "exit_year": 2021,
+      "fca_periods_observed": 0,
+      "fca_first": null,
+      "fca_last": null,
+      "pre_exit_periods": 0,
+      "event_period": null,
+      "post_onset_rows_excluded": 0,
+      "nks": []
+    },
+    "active securities": {
+      "label": "Active Securities / 247Moneybox",
+      "exit_year": 2022,
+      "fca_periods_observed": 7,
+      "fca_first": "2017_h1",
+      "fca_last": "2020_h1",
+      "pre_exit_periods": 7,
+      "event_period": "2020_h1",
+      "post_onset_rows_excluded": 0,
+      "nks": [
+        "active securities"
+      ]
+    },
+    "amigo": {
+      "label": "Amigo Loans (guarantor)",
+      "exit_year": 2023,
+      "fca_periods_observed": 12,
+      "fca_first": "2017_h1",
+      "fca_last": "2022_h2",
+      "pre_exit_periods": 12,
+      "event_period": "2022_h2",
+      "post_onset_rows_excluded": 0,
+      "nks": [
+        "amigo loans"
+      ]
+    },
+    "morses club": {
+      "label": "Morses Club (home collected credit)",
+      "exit_year": 2023,
+      "fca_periods_observed": 12,
+      "fca_first": "2018_h1",
+      "fca_last": "2023_h2",
+      "pre_exit_periods": 10,
+      "event_period": "2022_h2",
+      "post_onset_rows_excluded": 2,
+      "nks": [
+        "morses club"
+      ]
+    },
+    "oakam": {
+      "label": "Oakam",
+      "exit_year": 2023,
+      "fca_periods_observed": 5,
+      "fca_first": "2018_h1",
+      "fca_last": "2021_h1",
+      "pre_exit_periods": 5,
+      "event_period": "2021_h1",
+      "post_onset_rows_excluded": 0,
+      "nks": [
+        "oakam"
+      ]
+    },
+    "bamboo": {
+      "label": "Bamboo (near-prime)",
+      "exit_year": 2025,
+      "fca_periods_observed": 13,
+      "fca_first": "2019_h2",
+      "fca_last": "2025_h2",
+      "pre_exit_periods": 11,
+      "event_period": "2024_h2",
+      "post_onset_rows_excluded": 2,
+      "nks": [
+        "bamboo"
+      ]
+    }
+  },
+  "roster_events_with_pre_exit_obs": 12
+}

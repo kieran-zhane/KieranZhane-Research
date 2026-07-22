@@ -1,0 +1,191 @@
+{
+  "statistic_name": "Verified-exit hazard ratio on complaints intensity: odds ratio for verified lender exit per one within-period standard deviation of log exposure-adjusted complaints volume, pooled discrete-time logistic hazard, event measured on the last return ending before the exit year",
+  "risk_set_rows": 2634,
+  "risk_set_firms": 314,
+  "events": 12,
+  "post_onset_rows_excluded": 13,
+  "positive_class_rate": 0.004555808656036446,
+  "positive_class_rate_wilson": [
+    0.0026080632390200753,
+    0.00794657367040404
+  ],
+  "logit": {
+    "beta": 1.8720512835007384,
+    "cluster_se": 0.4496074567250168,
+    "cluster_se_ok": true,
+    "or_per_sd": 6.50161939458702,
+    "wald_ci": [
+      2.6934439897380718,
+      15.694053751673078
+    ],
+    "wald_p": 3.130682744655916e-05,
+    "perm_p_two_sided": 0.0,
+    "perm_draws": 2000,
+    "perm_abs_beta_p95": 0.5834629265699884,
+    "perm_abs_beta_max": 1.1180146050299795
+  },
+  "auc": {
+    "value": 0.8462897526501767,
+    "pairs": 1698,
+    "perm_p_one_sided": 0.0,
+    "perm_null_median": 0.5020612485276796,
+    "perm_null_p95": 0.639605418138987,
+    "perm_null_max": 0.7691401648998822
+  },
+  "concentration": {
+    "top_quintile": {
+      "k": 9,
+      "n": 12,
+      "share": 0.75,
+      "wilson": [
+        0.46769466500252677,
+        0.9110583316267461
+      ]
+    },
+    "top_decile": {
+      "k": 8,
+      "n": 12,
+      "share": 0.6666666666666666,
+      "wilson": [
+        0.39062208881531185,
+        0.8618799089375366
+      ]
+    }
+  },
+  "uphold_companion": {
+    "alone_or_per_10pp": 0.7137994827116416,
+    "alone_p": 0.029657942583192633,
+    "with_z": {
+      "z_beta": 1.8142856145202373,
+      "z_p": 4.702320120230547e-05,
+      "uphold_or_per_10pp": 0.6821263897667236,
+      "uphold_p": 0.0779192199743196
+    },
+    "rows": 2614,
+    "events": 12
+  },
+  "mde_hazard_ratio": 2.245095344883441,
+  "event_detail": {
+    "wonga": {
+      "label": "Wonga (WDFC UK / Wonga.com)",
+      "exit_year": 2018,
+      "event_period": "2017_h2",
+      "intensity_6m_equiv": 19176.0,
+      "months_window": 6.0,
+      "z": 1.527,
+      "pctl": 0.9618,
+      "upheld_rate": 0.3941
+    },
+    "casheuronet": {
+      "label": "CashEuroNet UK / QuickQuid / Pounds to Pocket",
+      "exit_year": 2019,
+      "event_period": "2018_h2",
+      "intensity_6m_equiv": 16661.0,
+      "months_window": 6.0,
+      "z": 1.405,
+      "pctl": 0.9496,
+      "upheld_rate": 0.1812
+    },
+    "instant cash loans": {
+      "label": "Instant Cash Loans / Money Shop / Payday UK",
+      "exit_year": 2019,
+      "event_period": "2018_h2",
+      "intensity_6m_equiv": 45396.0,
+      "months_window": 6.0,
+      "z": 1.833,
+      "pctl": 1.0,
+      "upheld_rate": 0.0936
+    },
+    "curo transatlantic": {
+      "label": "CURO Transatlantic / WageDayAdvance",
+      "exit_year": 2019,
+      "event_period": "2018_h2",
+      "intensity_6m_equiv": 16345.0,
+      "months_window": 6.0,
+      "z": 1.397,
+      "pctl": 0.9424,
+      "upheld_rate": 0.184
+    },
+    "elevate credit": {
+      "label": "Elevate Credit International / Sunny",
+      "exit_year": 2020,
+      "event_period": "2019_h2",
+      "intensity_6m_equiv": 10753.0,
+      "months_window": 6.0,
+      "z": 1.271,
+      "pctl": 0.9351,
+      "upheld_rate": 0.0934
+    },
+    "myjar": {
+      "label": "MYJAR",
+      "exit_year": 2020,
+      "event_period": "2019_h2",
+      "intensity_6m_equiv": 6825.0,
+      "months_window": 6.0,
+      "z": 1.083,
+      "pctl": 0.8961,
+      "upheld_rate": 0.1939
+    },
+    "provident personal credit": {
+      "label": "Provident Personal Credit (home credit)",
+      "exit_year": 2021,
+      "event_period": "2020_h2",
+      "intensity_6m_equiv": 41060.0,
+      "months_window": 6.0,
+      "z": 1.798,
+      "pctl": 0.9932,
+      "upheld_rate": 0.439
+    },
+    "active securities": {
+      "label": "Active Securities / 247Moneybox",
+      "exit_year": 2022,
+      "event_period": "2020_h1",
+      "intensity_6m_equiv": 8154.0,
+      "months_window": 6.0,
+      "z": 1.179,
+      "pctl": 0.9054,
+      "upheld_rate": 0.512
+    },
+    "amigo": {
+      "label": "Amigo Loans (guarantor)",
+      "exit_year": 2023,
+      "event_period": "2022_h2",
+      "intensity_6m_equiv": 2360.0,
+      "months_window": 6.0,
+      "z": 0.648,
+      "pctl": 0.7681,
+      "upheld_rate": 0.0909
+    },
+    "morses club": {
+      "label": "Morses Club (home collected credit)",
+      "exit_year": 2023,
+      "event_period": "2022_h2",
+      "intensity_6m_equiv": 11729.0,
+      "months_window": 6.0,
+      "z": 1.358,
+      "pctl": 0.971,
+      "upheld_rate": 0.6388
+    },
+    "oakam": {
+      "label": "Oakam",
+      "exit_year": 2023,
+      "event_period": "2021_h1",
+      "intensity_6m_equiv": 540.5,
+      "months_window": 12.0,
+      "z": -0.039,
+      "pctl": 0.3517,
+      "upheld_rate": 0.541
+    },
+    "bamboo": {
+      "label": "Bamboo (near-prime)",
+      "exit_year": 2025,
+      "event_period": "2024_h2",
+      "intensity_6m_equiv": 1106.0,
+      "months_window": 6.0,
+      "z": 0.081,
+      "pctl": 0.4902,
+      "upheld_rate": 0.1169
+    }
+  },
+  "exit_definition": "Verified exit = one of the 13 named lender failures in the Stage-0 roster, dated at year granularity by public record (administration or liquidation filings at Companies House and Gazette notices; scheme of arrangement and division closure for Provident and Greenwood; announced managed wind-down for Amigo; cessation or authorisation lapse for Active Securities, Oakam and Bamboo). Greenwood Personal Credit never appears on the FCA Consumer Credit sheet, so 12 of 13 events are usable. Half-year dating needs the FCA Register layer, a user-side unblock; year granularity is used and complaints are measured strictly before the exit year."
+}

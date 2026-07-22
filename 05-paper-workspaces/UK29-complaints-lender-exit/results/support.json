@@ -1,0 +1,81 @@
+{
+  "s1_proxy_arm": {
+    "events": 165,
+    "rows": 2647,
+    "positive_rate": 0.062334718549301095,
+    "positive_rate_wilson": [
+      0.053743798653937025,
+      0.07219412106261566
+    ],
+    "verified_exiters_inside_proxy_set": 11,
+    "or_per_sd_all": 0.6048784431179277,
+    "p_all": 1.1023021775475516e-09,
+    "events_ge_1000": 50,
+    "or_per_sd_ge_1000": 2.315871587652567,
+    "p_ge_1000": 1.7005341904828573e-07,
+    "top_quintile_flag": {
+      "precision": 0.029465930018416207,
+      "precision_wilson": [
+        0.018217335054244277,
+        0.04732535239976439
+      ],
+      "precision_counts": [
+        16,
+        543
+      ],
+      "recall": 0.09696969696969697,
+      "recall_wilson": [
+        0.06057200516251335,
+        0.1517067744243012
+      ],
+      "recall_counts": [
+        16,
+        165
+      ]
+    },
+    "caveat": "Disappearance from the published sheet is an exit PROXY contaminated by the FCA publication threshold: Stage-0 C8 measured 102 of 315 firms (32.4 per cent) disappearing and reappearing inside the panel. On the raw labels the complaints gradient REVERSES (small books drop below the threshold), so the naive panel-wide hazard is upside-down. The >=1,000 cut removes the churn-dominated stratum and the positive gradient reappears; the remaining label noise attenuates that estimate toward zero, so the >=1,000 odds ratio is a lower bound on the true-exit gradient and the all-events row must never be quoted as an exit hazard."
+  },
+  "s2_fca_uphold": {
+    "exiter_pooled": 0.25549872099807025,
+    "exiter_wilson": [
+      0.25418719708416204,
+      0.25681468177592404
+    ],
+    "exiter_n_closed": 423377.0,
+    "others_pooled": 0.4155833616966988,
+    "others_wilson": [
+      0.4151779996717621,
+      0.4159888379794316
+    ],
+    "others_n_closed": 5676336.0,
+    "exiter_median_row": 0.2721005557822499,
+    "others_median_firm": 0.4119318181818182,
+    "mannwhitney_p": 2.3593309657117696e-05,
+    "note": "Firm-reported uphold on the FCA consumer-credit return, last three returns ending before the exit year, pooled with closed complaints as denominators. Exiting lenders upheld a LOWER share of the complaints they closed than the surviving market while the surge was building."
+  },
+  "s3_fos_uphold": {
+    "exiter_median": 0.5692317824096941,
+    "exiter_mean": 0.5404500986408745,
+    "exiter_n_business_periods": 110,
+    "others_median": 0.3614457831325301,
+    "others_mean": 0.37513670151653405,
+    "others_n_business_periods": 2147,
+    "mannwhitney_p": 3.649117180529661e-20,
+    "denominator_caveat": "FOS publishes the uphold percentage but not the resolved-case denominator; the 30-case publication floor bounds the per-observation binomial se at about 9.1pp (=sqrt(0.25/30))."
+  },
+  "s4_mde": {
+    "verified_12_events": 2.245095344883441,
+    "proxy_all_events": {
+      "events": 165,
+      "mde_hr": 1.2437153048418124
+    },
+    "proxy_big_events": {
+      "events": 50,
+      "mde_hr": 1.4861724379990884
+    },
+    "per1000_covered_null": {
+      "events": 24,
+      "mde_hr": 1.7715789093265433
+    }
+  }
+}

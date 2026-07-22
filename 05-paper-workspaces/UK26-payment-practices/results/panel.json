@@ -1,0 +1,117 @@
+{
+  "raw_reports": 111286,
+  "typo_rows_dropped": 1,
+  "duplicate_period_rows_dropped": 1882,
+  "panel_reports": 109403,
+  "valid_reports": 101635,
+  "nil_reports": 15871,
+  "firms": 10149,
+  "failed_reporters": 69,
+  "failed_by_type": {
+    "administrator_appointment": 55,
+    "cvl_liquidator_appointment": 9,
+    "winding_up_order": 5
+  },
+  "event_not_subsequent_excluded_from_pool": 0,
+  "control_pool": 10080,
+  "firms_with_sic_section": 9252,
+  "failed_with_sic_section": 47,
+  "failed_sections": {
+    "UNKNOWN": 22,
+    "G": 14,
+    "F": 11,
+    "N": 5,
+    "C": 5,
+    "K": 4,
+    "M": 2,
+    "H": 1,
+    "S": 1,
+    "Q": 1,
+    "I": 1,
+    "R": 1,
+    "J": 1
+  },
+  "filing_lag_days_median": 29.0,
+  "half_year_medians": {
+    "2017H1": {
+      "avg_days": 30.0,
+      "pct_late": 2.0
+    },
+    "2017H2": {
+      "avg_days": 36.0,
+      "pct_late": 25.0
+    },
+    "2018H1": {
+      "avg_days": 35.0,
+      "pct_late": 27.0
+    },
+    "2018H2": {
+      "avg_days": 35.0,
+      "pct_late": 25.0
+    },
+    "2019H1": {
+      "avg_days": 35.0,
+      "pct_late": 24.0
+    },
+    "2019H2": {
+      "avg_days": 34.0,
+      "pct_late": 22.0
+    },
+    "2020H1": {
+      "avg_days": 34.0,
+      "pct_late": 24.0
+    },
+    "2020H2": {
+      "avg_days": 35.0,
+      "pct_late": 22.0
+    },
+    "2021H1": {
+      "avg_days": 34.0,
+      "pct_late": 21.0
+    },
+    "2021H2": {
+      "avg_days": 33.0,
+      "pct_late": 19.0
+    },
+    "2022H1": {
+      "avg_days": 33.0,
+      "pct_late": 20.0
+    },
+    "2022H2": {
+      "avg_days": 33.0,
+      "pct_late": 20.0
+    },
+    "2023H1": {
+      "avg_days": 32.0,
+      "pct_late": 19.0
+    },
+    "2023H2": {
+      "avg_days": 32.0,
+      "pct_late": 18.0
+    },
+    "2024H1": {
+      "avg_days": 32.0,
+      "pct_late": 17.0
+    },
+    "2024H2": {
+      "avg_days": 32.0,
+      "pct_late": 16.0
+    },
+    "2025H1": {
+      "avg_days": 32.0,
+      "pct_late": 16.0
+    },
+    "2025H2": {
+      "avg_days": 32.0,
+      "pct_late": 15.0
+    },
+    "2026H1": {
+      "avg_days": 31.0,
+      "pct_late": 15.0
+    },
+    "2026H2": {
+      "avg_days": 31.0,
+      "pct_late": 4.0
+    }
+  }
+}

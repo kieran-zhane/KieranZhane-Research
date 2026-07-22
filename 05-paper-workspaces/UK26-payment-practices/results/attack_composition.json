@@ -1,0 +1,220 @@
+{
+  "demeaned": {
+    "avg_days": {
+      "metric": "avg_days",
+      "demeaned": true,
+      "n_events": 55,
+      "k_exceed": 30,
+      "share": 0.5454545454545454,
+      "wilson_lo": 0.41522690241861226,
+      "wilson_hi": 0.6697471974798342,
+      "binom_p": 0.5900533317766362,
+      "mean_placement": 0.527174209431561,
+      "median_D_fail": 1.5,
+      "median_ctl_median": 1.0,
+      "median_paired_diff": 1.0,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    },
+    "pct_late": {
+      "metric": "pct_late",
+      "demeaned": true,
+      "n_events": 55,
+      "k_exceed": 30,
+      "share": 0.5454545454545454,
+      "wilson_lo": 0.41522690241861226,
+      "wilson_hi": 0.6697471974798342,
+      "binom_p": 0.5900533317766362,
+      "mean_placement": 0.5487078601785484,
+      "median_D_fail": 3.0,
+      "median_ctl_median": 1.5,
+      "median_paired_diff": 1.5,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    }
+  },
+  "sector_mix": {
+    "failed": {
+      "UNKNOWN": 0.3188405797101449,
+      "G": 0.2028985507246377,
+      "F": 0.15942028985507245,
+      "N": 0.07246376811594203,
+      "C": 0.07246376811594203,
+      "K": 0.057971014492753624,
+      "M": 0.028985507246376812,
+      "H": 0.014492753623188406,
+      "S": 0.014492753623188406,
+      "Q": 0.014492753623188406,
+      "I": 0.014492753623188406,
+      "R": 0.014492753623188406,
+      "J": 0.014492753623188406
+    },
+    "panel": {
+      "C": 0.16632265073329713,
+      "G": 0.13666485605649104,
+      "K": 0.11928299837045084,
+      "N": 0.09679521998913634,
+      "M": 0.09625203693644759,
+      "J": 0.0719174361759913,
+      "F": 0.05844649646931016,
+      "P": 0.04714828897338403,
+      "H": 0.04182509505703422,
+      "I": 0.0311787072243346
+    }
+  },
+  "construction_share": {
+    "failed": [
+      11,
+      47,
+      0.23404255319148937,
+      0.13603274586227188,
+      0.37224257550155593
+    ],
+    "panel_sic_known": 0.058446496469310154
+  },
+  "sector_matched_only": {
+    "metric": "avg_days",
+    "demeaned": false,
+    "n_events": 43,
+    "k_exceed": 22,
+    "share": 0.5116279069767442,
+    "wilson_lo": 0.3675230846944931,
+    "wilson_hi": 0.6538255245328142,
+    "binom_p": 0.9999999999999993,
+    "mean_placement": 0.4946582382236283,
+    "median_D_fail": -1.5,
+    "median_ctl_median": 0.0,
+    "median_paired_diff": 0.5,
+    "mde_share_at_80pct_power": 0.7078134698587925
+  },
+  "construction_events": {
+    "metric": "avg_days",
+    "demeaned": false,
+    "n_events": 10,
+    "k_exceed": 4,
+    "share": 0.4,
+    "wilson_lo": 0.16818032970623614,
+    "wilson_hi": 0.6873262302663417,
+    "binom_p": 0.7539062500000001,
+    "mean_placement": 0.44248756018150875,
+    "median_D_fail": -3.5,
+    "median_ctl_median": -2.75,
+    "median_paired_diff": -1.0,
+    "mde_share_at_80pct_power": 0.8923766421104149
+  },
+  "non_construction_events": {
+    "metric": "avg_days",
+    "demeaned": false,
+    "n_events": 33,
+    "k_exceed": 18,
+    "share": 0.5454545454545454,
+    "wilson_lo": 0.37985938536217456,
+    "wilson_hi": 0.7015706148612388,
+    "binom_p": 0.7283324808813629,
+    "mean_placement": 0.5104675346000282,
+    "median_D_fail": 0.5,
+    "median_ctl_median": 0.0,
+    "median_paired_diff": 0.5,
+    "mde_share_at_80pct_power": 0.7352333554843256
+  },
+  "final_report_regime_failed": {
+    "Regime-1": 55
+  },
+  "population_by_year": {
+    "2018": {
+      "filers": 6984,
+      "entrants": 6715,
+      "final_filing_in_year": 232
+    },
+    "2019": {
+      "filers": 7536,
+      "entrants": 834,
+      "final_filing_in_year": 663
+    },
+    "2020": {
+      "filers": 6966,
+      "entrants": 397,
+      "final_filing_in_year": 517
+    },
+    "2021": {
+      "filers": 6711,
+      "entrants": 322,
+      "final_filing_in_year": 463
+    },
+    "2022": {
+      "filers": 6460,
+      "entrants": 262,
+      "final_filing_in_year": 399
+    },
+    "2023": {
+      "filers": 6306,
+      "entrants": 326,
+      "final_filing_in_year": 325
+    },
+    "2024": {
+      "filers": 6673,
+      "entrants": 380,
+      "final_filing_in_year": 585
+    },
+    "2025": {
+      "filers": 6611,
+      "entrants": 406,
+      "final_filing_in_year": 775
+    },
+    "2026": {
+      "filers": 6177,
+      "entrants": 213,
+      "final_filing_in_year": 6177
+    }
+  },
+  "failed_first_valid_year": {
+    "2017": 6,
+    "2018": 42,
+    "2019": 2,
+    "2020": 3,
+    "2022": 2
+  },
+  "active_controls": {
+    "avg_days": {
+      "metric": "avg_days",
+      "demeaned": false,
+      "n_events": 55,
+      "k_exceed": 30,
+      "share": 0.5454545454545454,
+      "wilson_lo": 0.41522690241861226,
+      "wilson_hi": 0.6697471974798342,
+      "binom_p": 0.5900533317766362,
+      "mean_placement": 0.5233744400585161,
+      "median_D_fail": 0.0,
+      "median_ctl_median": 0.0,
+      "median_paired_diff": 1.0,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    },
+    "pct_late": {
+      "metric": "pct_late",
+      "demeaned": false,
+      "n_events": 55,
+      "k_exceed": 31,
+      "share": 0.5636363636363636,
+      "wilson_lo": 0.43269816346414447,
+      "wilson_hi": 0.6862655763936809,
+      "binom_p": 0.4187541882690158,
+      "mean_placement": 0.5424682439896418,
+      "median_D_fail": -2.5,
+      "median_ctl_median": -2.0,
+      "median_paired_diff": 1.5,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    }
+  },
+  "silence_ge4_reports": {
+    "n_failed": 54,
+    "failed_silent": 26,
+    "failed_share": 0.48148148148148145,
+    "failed_wilson": [
+      0.3539397274661188,
+      0.6114829980187293
+    ],
+    "control_silent_share_mean": 0.19191377356235292,
+    "expected_under_control_rates": 10.363343772367058,
+    "simulation_p_one_sided": 0.0,
+    "risk_ratio": 2.508842760704967
+  }
+}

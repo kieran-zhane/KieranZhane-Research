@@ -1,0 +1,671 @@
+{
+  "gap_any_filing_months": {
+    "n": 69,
+    "median": 15.111695137976346,
+    "p25": 4.829172141918528,
+    "p75": 33.54139290407359,
+    "max": 71.58344283837056,
+    "share_gt12m": 0.5507246376811594,
+    "n_gt12m": 38,
+    "share_gt12m_wilson": [
+      0.43378767502688115,
+      0.6623114437075628
+    ]
+  },
+  "naive_event_cutoff": {
+    "avg_days": {
+      "metric": "avg_days",
+      "demeaned": false,
+      "n_events": 55,
+      "k_exceed": 29,
+      "share": 0.5272727272727272,
+      "wilson_lo": 0.39791544355226105,
+      "wilson_hi": 0.6530690163868068,
+      "binom_p": 0.7877061896700437,
+      "mean_placement": 0.5222797022887601,
+      "median_D_fail": 0.0,
+      "median_ctl_median": -0.5,
+      "median_paired_diff": 1.0,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    },
+    "pct_late": {
+      "metric": "pct_late",
+      "demeaned": false,
+      "n_events": 55,
+      "k_exceed": 29,
+      "share": 0.5272727272727272,
+      "wilson_lo": 0.39791544355226105,
+      "wilson_hi": 0.6530690163868068,
+      "binom_p": 0.7877061896700437,
+      "mean_placement": 0.5451358572599442,
+      "median_D_fail": -2.5,
+      "median_ctl_median": -2.0,
+      "median_paired_diff": 0.5,
+      "mde_share_at_80pct_power": 0.6848621766032741
+    }
+  },
+  "staleness_terciles": {
+    "cut_points_months": [
+      5.519053876478318,
+      21.057818659658345
+    ],
+    "terciles": {
+      "fresh": {
+        "n": 19,
+        "k": 9,
+        "share": 0.47368421052631576,
+        "wilson_lo": 0.2732980516117956,
+        "wilson_hi": 0.6829219075488682,
+        "median_paired_diff": -0.5,
+        "gap_months_range": [
+          0.0,
+          5.519053876478318
+        ]
+      },
+      "mid": {
+        "n": 18,
+        "k": 11,
+        "share": 0.6111111111111112,
+        "wilson_lo": 0.38619041602237913,
+        "wilson_hi": 0.7969475342783637,
+        "median_paired_diff": 1.5,
+        "gap_months_range": [
+          5.519053876478318,
+          21.057818659658345
+        ]
+      },
+      "stale": {
+        "n": 18,
+        "k": 10,
+        "share": 0.5555555555555556,
+        "wilson_lo": 0.33716415642042774,
+        "wilson_hi": 0.7544048187299437,
+        "median_paired_diff": 0.5,
+        "gap_months_range": [
+          21.057818659658345,
+          53.350854139290405
+        ]
+      }
+    }
+  },
+  "silence": {
+    "n_failed_duty_established": 68,
+    "excluded_young": 1,
+    "failed_silent": 37,
+    "failed_share": 0.5441176470588235,
+    "failed_wilson": [
+      0.42656606428685023,
+      0.6569511707260847
+    ],
+    "control_silent_share_mean": 0.26940476898563714,
+    "control_silent_share_median": 0.2701709401709402,
+    "expected_silent_under_control_rates": 18.319524291023328,
+    "simulation_p_one_sided": 0.0,
+    "n_draws": 10000,
+    "risk_ratio_vs_mean_control": 2.0197030999396755,
+    "newcombe_diff_vs_pooled_controls": [
+      0.25797322601352,
+      0.14040219574291457,
+      0.3708268300155012
+    ],
+    "pooled_controls": {
+      "k": 49323,
+      "n": 172371
+    },
+    "events": [
+      {
+        "num_norm": "00088456",
+        "event_date": "2022-02-02",
+        "failed_silent": true,
+        "n_controls": 760,
+        "control_silent_share": 0.17894736842105263,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00159752",
+        "event_date": "2022-12-08",
+        "failed_silent": false,
+        "n_controls": 768,
+        "control_silent_share": 0.20963541666666666,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00319964",
+        "event_date": "2023-06-14",
+        "failed_silent": true,
+        "n_controls": 311,
+        "control_silent_share": 0.26688102893890675,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00365335",
+        "event_date": "2023-08-14",
+        "failed_silent": false,
+        "n_controls": 296,
+        "control_silent_share": 0.2635135135135135,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00425188",
+        "event_date": "2024-10-31",
+        "failed_silent": true,
+        "n_controls": 372,
+        "control_silent_share": 0.260752688172043,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00425809",
+        "event_date": "2023-05-24",
+        "failed_silent": true,
+        "n_controls": 1062,
+        "control_silent_share": 0.2608286252354049,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00428672",
+        "event_date": "2023-05-31",
+        "failed_silent": true,
+        "n_controls": 7568,
+        "control_silent_share": 0.30153276955602537,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "00533033",
+        "event_date": "2024-11-19",
+        "failed_silent": false,
+        "n_controls": 1014,
+        "control_silent_share": 0.2692307692307692,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00550055",
+        "event_date": "2022-03-21",
+        "failed_silent": false,
+        "n_controls": 7764,
+        "control_silent_share": 0.24574961360123648,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "00638574",
+        "event_date": "2022-05-04",
+        "failed_silent": true,
+        "n_controls": 670,
+        "control_silent_share": 0.21641791044776118,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00641365",
+        "event_date": "2023-07-20",
+        "failed_silent": true,
+        "n_controls": 7787,
+        "control_silent_share": 0.3085912418132785,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "00785922",
+        "event_date": "2022-06-05",
+        "failed_silent": true,
+        "n_controls": 1068,
+        "control_silent_share": 0.22940074906367042,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "00873093",
+        "event_date": "2024-05-09",
+        "failed_silent": false,
+        "n_controls": 380,
+        "control_silent_share": 0.24210526315789474,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01004276",
+        "event_date": "2022-06-27",
+        "failed_silent": true,
+        "n_controls": 1293,
+        "control_silent_share": 0.23588553750966745,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01006371",
+        "event_date": "2024-01-03",
+        "failed_silent": false,
+        "n_controls": 1261,
+        "control_silent_share": 0.32117367168913563,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01232753",
+        "event_date": "2023-07-24",
+        "failed_silent": true,
+        "n_controls": 711,
+        "control_silent_share": 0.2348804500703235,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01284170",
+        "event_date": "2024-02-19",
+        "failed_silent": false,
+        "n_controls": 1065,
+        "control_silent_share": 0.30704225352112674,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01534758",
+        "event_date": "2022-02-24",
+        "failed_silent": false,
+        "n_controls": 1061,
+        "control_silent_share": 0.22525918944392084,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01605108",
+        "event_date": "2023-05-31",
+        "failed_silent": true,
+        "n_controls": 7568,
+        "control_silent_share": 0.30153276955602537,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "01665672",
+        "event_date": "2023-12-06",
+        "failed_silent": true,
+        "n_controls": 1303,
+        "control_silent_share": 0.32233307751343054,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01674987",
+        "event_date": "2022-02-09",
+        "failed_silent": true,
+        "n_controls": 7833,
+        "control_silent_share": 0.24256351334099324,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "01897751",
+        "event_date": "2023-01-25",
+        "failed_silent": false,
+        "n_controls": 1254,
+        "control_silent_share": 0.2743221690590112,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "01985596",
+        "event_date": "2023-08-14",
+        "failed_silent": true,
+        "n_controls": 137,
+        "control_silent_share": 0.2773722627737226,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02065462",
+        "event_date": "2023-05-19",
+        "failed_silent": true,
+        "n_controls": 7517,
+        "control_silent_share": 0.29932153784754556,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "02181671",
+        "event_date": "2023-09-12",
+        "failed_silent": false,
+        "n_controls": 372,
+        "control_silent_share": 0.24731182795698925,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02294875",
+        "event_date": "2024-07-25",
+        "failed_silent": true,
+        "n_controls": 338,
+        "control_silent_share": 0.22189349112426035,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02450574",
+        "event_date": "2023-02-16",
+        "failed_silent": false,
+        "n_controls": 372,
+        "control_silent_share": 0.23387096774193547,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02509755",
+        "event_date": "2024-03-27",
+        "failed_silent": true,
+        "n_controls": 1065,
+        "control_silent_share": 0.3051643192488263,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02667809",
+        "event_date": "2023-10-27",
+        "failed_silent": false,
+        "n_controls": 1062,
+        "control_silent_share": 0.2900188323917137,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02717838",
+        "event_date": "2024-03-12",
+        "failed_silent": true,
+        "n_controls": 1065,
+        "control_silent_share": 0.3061032863849765,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02821207",
+        "event_date": "2023-10-11",
+        "failed_silent": true,
+        "n_controls": 7795,
+        "control_silent_share": 0.322771007055805,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "02916113",
+        "event_date": "2024-01-03",
+        "failed_silent": true,
+        "n_controls": 677,
+        "control_silent_share": 0.31610044313146235,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "02934327",
+        "event_date": "2022-11-22",
+        "failed_silent": false,
+        "n_controls": 996,
+        "control_silent_share": 0.23694779116465864,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "03121752",
+        "event_date": "2024-05-10",
+        "failed_silent": true,
+        "n_controls": 656,
+        "control_silent_share": 0.2865853658536585,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "03235904",
+        "event_date": "2022-06-01",
+        "failed_silent": false,
+        "n_controls": 382,
+        "control_silent_share": 0.22251308900523561,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "03259922",
+        "event_date": "2024-08-06",
+        "failed_silent": false,
+        "n_controls": 677,
+        "control_silent_share": 0.3190546528803545,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "03462566",
+        "event_date": "2023-05-31",
+        "failed_silent": true,
+        "n_controls": 7568,
+        "control_silent_share": 0.30153276955602537,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "03649523",
+        "event_date": "2023-05-31",
+        "failed_silent": true,
+        "n_controls": 7568,
+        "control_silent_share": 0.30153276955602537,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "03725308",
+        "event_date": "2023-02-10",
+        "failed_silent": false,
+        "n_controls": 1294,
+        "control_silent_share": 0.28979907264296756,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "04308218",
+        "event_date": "2023-02-14",
+        "failed_silent": true,
+        "n_controls": 7785,
+        "control_silent_share": 0.29441233140655104,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "04383521",
+        "event_date": "2024-06-24",
+        "failed_silent": false,
+        "n_controls": 1074,
+        "control_silent_share": 0.28584729981378026,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "04444181",
+        "event_date": "2022-05-16",
+        "failed_silent": true,
+        "n_controls": 7551,
+        "control_silent_share": 0.24937094424579526,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "04487275",
+        "event_date": "2024-10-22",
+        "failed_silent": true,
+        "n_controls": 57,
+        "control_silent_share": 0.3684210526315789,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "04749739",
+        "event_date": "2024-07-18",
+        "failed_silent": true,
+        "n_controls": 675,
+        "control_silent_share": 0.27111111111111114,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "05095978",
+        "event_date": "2023-06-23",
+        "failed_silent": true,
+        "n_controls": 1062,
+        "control_silent_share": 0.2645951035781544,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "05429759",
+        "event_date": "2023-05-31",
+        "failed_silent": true,
+        "n_controls": 7568,
+        "control_silent_share": 0.30153276955602537,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "05482990",
+        "event_date": "2023-10-12",
+        "failed_silent": false,
+        "n_controls": 350,
+        "control_silent_share": 0.23142857142857143,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "05840121",
+        "event_date": "2023-03-31",
+        "failed_silent": true,
+        "n_controls": 153,
+        "control_silent_share": 0.28104575163398693,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "06034603",
+        "event_date": "2024-10-09",
+        "failed_silent": false,
+        "n_controls": 187,
+        "control_silent_share": 0.2994652406417112,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "06069233",
+        "event_date": "2024-02-08",
+        "failed_silent": true,
+        "n_controls": 29,
+        "control_silent_share": 0.27586206896551724,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "06280106",
+        "event_date": "2022-02-15",
+        "failed_silent": true,
+        "n_controls": 7807,
+        "control_silent_share": 0.24298706289227617,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "06402509",
+        "event_date": "2023-11-20",
+        "failed_silent": true,
+        "n_controls": 7795,
+        "control_silent_share": 0.3277742142398974,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "06793980",
+        "event_date": "2023-11-21",
+        "failed_silent": false,
+        "n_controls": 30,
+        "control_silent_share": 0.13333333333333333,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "06954059",
+        "event_date": "2024-09-25",
+        "failed_silent": false,
+        "n_controls": 372,
+        "control_silent_share": 0.260752688172043,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "07101408",
+        "event_date": "2022-11-11",
+        "failed_silent": false,
+        "n_controls": 1062,
+        "control_silent_share": 0.24670433145009416,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "08856837",
+        "event_date": "2023-08-14",
+        "failed_silent": true,
+        "n_controls": 7786,
+        "control_silent_share": 0.3205753917287439,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "10909968",
+        "event_date": "2023-07-04",
+        "failed_silent": false,
+        "n_controls": 2098,
+        "control_silent_share": 0.31649189704480457,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "11143010",
+        "event_date": "2024-01-18",
+        "failed_silent": false,
+        "n_controls": 14,
+        "control_silent_share": 0.21428571428571427,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "11830440",
+        "event_date": "2023-09-22",
+        "failed_silent": false,
+        "n_controls": 121,
+        "control_silent_share": 0.256198347107438,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "NI011639",
+        "event_date": "2024-11-15",
+        "failed_silent": false,
+        "n_controls": 1014,
+        "control_silent_share": 0.2692307692307692,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "OC383616",
+        "event_date": "2023-05-05",
+        "failed_silent": false,
+        "n_controls": 274,
+        "control_silent_share": 0.1897810218978102,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "OC416421",
+        "event_date": "2023-07-10",
+        "failed_silent": true,
+        "n_controls": 7872,
+        "control_silent_share": 0.3074186991869919,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "SC013840",
+        "event_date": "2022-05-16",
+        "failed_silent": true,
+        "n_controls": 7551,
+        "control_silent_share": 0.24937094424579526,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "SC057709",
+        "event_date": "2024-01-16",
+        "failed_silent": false,
+        "n_controls": 350,
+        "control_silent_share": 0.24,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "SC202545",
+        "event_date": "2023-11-03",
+        "failed_silent": true,
+        "n_controls": 114,
+        "control_silent_share": 0.2982456140350877,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "SC204768",
+        "event_date": "2023-08-10",
+        "failed_silent": false,
+        "n_controls": 465,
+        "control_silent_share": 0.23010752688172043,
+        "sector_matched": true
+      },
+      {
+        "num_norm": "SC327869",
+        "event_date": "2023-06-06",
+        "failed_silent": false,
+        "n_controls": 7789,
+        "control_silent_share": 0.3040184876107331,
+        "sector_matched": false
+      },
+      {
+        "num_norm": "SC545400",
+        "event_date": "2024-01-16",
+        "failed_silent": false,
+        "n_controls": 656,
+        "control_silent_share": 0.2926829268292683,
+        "sector_matched": true
+      }
+    ]
+  },
+  "combined_silence_or_deterioration": {
+    "k": 50,
+    "n": 68,
+    "share": 0.7352941176470589,
+    "wilson": [
+      0.6199226601011089,
+      0.8255025933012111
+    ]
+  }
+}
