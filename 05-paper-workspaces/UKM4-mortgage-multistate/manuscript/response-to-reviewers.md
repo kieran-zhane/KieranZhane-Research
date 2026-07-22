@@ -1,5 +1,14 @@
 # UK-M4 response to reviewers (round 1)
 
+Note added after round 2. This section is left as written, because it is the record of what
+we said at the time, but two of its statements were themselves corrected in the round-2
+revision below and should not be read as current. Under R2.3 we wrote that the linear
+family "retains ranking on foreclosure (0.582 to 0.626) that the flexible family has lost";
+the correct range is 0.573 to 0.626, and, more importantly, the neural family reaches 0.627
+to 0.757 on the same cell, so the underlying claim that the data carry no ranking
+information was wrong. Under "the central decision" we dated the state's transition to
+multi-month spells to 2011; the correct year is 2014. Both corrections are set out in round 2.
+
 Three referee reports (one reject, two major revision) and an independent QA audit of 303
 numbers (verdict: material errors) were received on the draft titled "Transition-Specific
 Calibration Fails Where Pooled Calibration Passes". Rather than argue with the reports, we
@@ -126,3 +135,92 @@ paper without answering the diagnostic question.
 **R1.8 (make the trigger sources mutually exclusive).** Partly declined. The overlap is now
 reported rather than engineered away, because the overlap is itself a property of the
 administrative flags and a reader assembling this state faces it.
+
+---
+
+# UK-M4 response to reviewers (round 2)
+
+The reframed paper was sent to three fresh referees (two returned major revision, both
+judging it not yet publishable) and to an adversarial verifier whose sole task was to try
+to refute the four replacement claims, on the reasoning that a paper whose first headline
+collapsed should have its second one attacked before submission rather than after. The
+verifier checked 45 claims and returned four material failures. Every one was re-tested
+against the stored output before we acted, and every one held. The paper has been revised
+accordingly.
+
+## The material correction, which is the same error twice
+
+The verifier refuted Section 5.3 using our own output. We had claimed that the covariate
+set carries no ranking information about which seriously delinquent loans complete a
+foreclosure, on the evidence that the gradient-boosted hazard attains an area under the
+curve of 0.491 to 0.498 and the multinomial 0.573 to 0.626. Table 4 omitted the third
+family. On identical rows with an identical design matrix the neural hazard attains 0.717,
+0.665, 0.627, 0.678, 0.633 and 0.757 across the six regimes, on 244,346 rows and 7,894
+events in the post-crisis regime alone, and 0.628 to 0.714 on the transition into
+forbearance where the boosted model returns exactly 0.500.
+
+The claim was therefore false, and false in a specific and embarrassing way: it
+generalised one estimator's failure into a property of the data, which is precisely the
+error that destroyed this paper's original headline and which its own Appendix B
+documents. We made it twice.
+
+Section 5.3 is rewritten. The finding is now that discrimination on the rare
+loss-relevant transitions is an artefact of the estimator rather than a property of the
+data, with three families spanning 0.49 to 0.76 in area under the curve on the same cell,
+and the practical warning is sharper than the one it replaces: a study that fits a single
+flexible model, observes chance-level discrimination on the loss-relevant transitions and
+concludes that the data carry no signal will be wrong, and its error will be invisible
+because the calibration statistics on those cells look entirely reasonable. Under the
+paper's own evidence standard, stated in Section 4.1, disagreement across families
+licenses no claim about the data, only a claim about estimators. Appendix B now records
+that the error was made twice, which is the strongest argument the paper can offer for
+the discipline it recommends.
+
+## The other three material corrections
+
+**The positive result was over-generalised.** The bound of 0.0008 on the change in the
+calibration index for the current-to-early-delinquency transition holds for the boosted
+family only. The neural family moves by 0.0020 and the multinomial by 0.0094, twelve
+times the stated bound, with a mean predicted probability rising to 0.0147 in the pandemic
+against a realised 0.0042. The abstract, Section 5.5 and the conclusion had attached the
+bound to a sentence that also claimed the result held for the linear family. The result is
+now stated family by family: the discrimination half is family-independent, the
+calibration half is not.
+
+**A wrong instrument date in a paper about instrument dates.** We stated that the
+forbearance state becomes multi-month from 2011. Taken year by year rather than by regime
+bucket, every calendar year from 1999 to 2013 has a maximum spell of exactly one month and
+the first year containing any multi-month spell is 2014. The 2011 figure was an artefact
+of the post-crisis regime bucket absorbing later spells, and it contradicted the paper's
+own adjacent observation that the state becomes multi-month at almost exactly the point
+the assistance field begins to be populated, which is correct and is now stated with the
+right year.
+
+**The degenerate sojourn is forced by our own rule.** The verifier established that before
+2014 the only available trigger is the modification flag, which the data dictionary defines
+as a modification in the current period, so consecutive months cannot arise by
+construction: on the full raw 2005Q1 performance file, consecutive-month pairs are 0.04
+per cent of flagged loan-months against 60 to 92 per cent for the borrower-assistance code
+once it exists. The one-month sojourn is therefore a joint property of the field design and
+of any state rule using that field, not an empirical finding about how long forbearance
+lasted in 2005. Section 5.2 now states the mechanism. The modelling consequence, that
+duration is constant on the calibration-era training cell so out-of-time evaluation
+extrapolates, is unaffected and remains the point of the section.
+
+## Minor corrections
+
+Four cells in Table 4 were marked unavailable although the values exist in our own output
+and are now reported (0.821, 0.762, 0.709 and 0.573); the transcription had followed a
+console print that suppressed the control column. The multinomial's range on the
+credit-event transition is 0.573 to 0.626, not 0.582 to 0.626, the lower endpoint having
+silently dropped the control value. The forbearance-exit area under the curve is below
+chance in four regimes, not two.
+
+## Standing
+
+Two referees judged the reframed paper not yet publishable, and their principal objections
+concerned exactly the claims the verifier refuted. With those corrected we regard the
+paper as materially stronger than the version they read, and we would welcome a further
+round. We note that the corrections were generated by the paper's own recommended
+protocol, applied to itself, which we take to be evidence for the protocol rather than
+against it.
