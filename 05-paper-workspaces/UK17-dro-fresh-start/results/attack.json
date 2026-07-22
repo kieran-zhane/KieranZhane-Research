@@ -1,0 +1,865 @@
+{
+  "seed": 0,
+  "statistic_under_attack": "12-month excess DROs in England and Wales from 2024-04 against a pre-treatment-only quasi-Poisson ITS counterfactual",
+  "baseline": {
+    "counterfactual_point": 36834.09296589642,
+    "counterfactual_lo95": 35060.975,
+    "counterfactual_hi95": 38509.05,
+    "actual": 45925.0,
+    "excess_point": 9090.907034103577,
+    "excess_lo95": 7415.95,
+    "excess_hi95": 10864.025,
+    "excess_se": 871.9369409234745,
+    "pct_excess_point": 24.68068656535285,
+    "pct_excess_lo95": 19.25768099451767,
+    "pct_excess_hi95": 30.98608923713806,
+    "mde_95": 1708.99640421001,
+    "n_fit": 96,
+    "phi": 12.559492912863512
+  },
+  "attack1": {
+    "calendar_year_totals": {
+      "2015": 24177.0,
+      "2016": 26196.0,
+      "2017": 24894.0,
+      "2018": 27684.0,
+      "2019": 27467.0,
+      "2020": 20473.0,
+      "2021": 20136.0,
+      "2022": 24221.0,
+      "2023": 31717.0,
+      "2024": 43249.0,
+      "2025": 46939.0
+    },
+    "fit_window_sweep": {
+      "2015-01": {
+        "label": "long, 111 months",
+        "counterfactual_point": 36834.09296589642,
+        "counterfactual_lo95": 35088.3,
+        "counterfactual_hi95": 38516.125,
+        "actual": 45925.0,
+        "excess_point": 9090.907034103577,
+        "excess_lo95": 7408.875,
+        "excess_hi95": 10836.699999999997,
+        "excess_se": 879.9640619666956,
+        "pct_excess_point": 24.68068656535285,
+        "pct_excess_lo95": 19.23577467583335,
+        "pct_excess_hi95": 30.884085901481516,
+        "mde_95": 1724.7295614547234,
+        "n_fit": 96,
+        "phi": 12.559492912863512
+      },
+      "2016-01": {
+        "label": "97 months",
+        "counterfactual_point": 36981.89895280951,
+        "counterfactual_lo95": 35206.875,
+        "counterfactual_hi95": 38748.325,
+        "actual": 45925.0,
+        "excess_point": 8943.101047190488,
+        "excess_lo95": 7176.675,
+        "excess_hi95": 10718.125,
+        "excess_se": 914.8854304059796,
+        "pct_excess_point": 24.182373811042712,
+        "pct_excess_lo95": 18.521252534041242,
+        "pct_excess_hi95": 30.443272862418784,
+        "mde_95": 1793.17544359572,
+        "n_fit": 84,
+        "phi": 12.452564487099322
+      },
+      "2017-01": {
+        "label": "85 months",
+        "counterfactual_point": 37611.61329441876,
+        "counterfactual_lo95": 35780.925,
+        "counterfactual_hi95": 39462.0,
+        "actual": 45925.0,
+        "excess_point": 8313.386705581237,
+        "excess_lo95": 6463.0,
+        "excess_hi95": 10144.074999999999,
+        "excess_se": 945.0603577706902,
+        "pct_excess_point": 22.103244124374942,
+        "pct_excess_lo95": 16.37778115655568,
+        "pct_excess_hi95": 28.3505108039266,
+        "mde_95": 1852.3183012305528,
+        "n_fit": 72,
+        "phi": 12.243060667653529
+      },
+      "2018-01": {
+        "label": "73 months",
+        "counterfactual_point": 36804.03145669574,
+        "counterfactual_lo95": 34777.0,
+        "counterfactual_hi95": 38907.174999999996,
+        "actual": 45925.0,
+        "excess_point": 9120.968543304261,
+        "excess_lo95": 7017.825,
+        "excess_hi95": 11148.0,
+        "excess_se": 1046.5068755904467,
+        "pct_excess_point": 24.782525669874378,
+        "pct_excess_lo95": 18.03735438573731,
+        "pct_excess_hi95": 32.055668976622485,
+        "mde_95": 2051.1534761572757,
+        "n_fit": 60,
+        "phi": 13.248766352797352
+      },
+      "2019-01": {
+        "label": "61 months",
+        "counterfactual_point": 37713.296279441834,
+        "counterfactual_lo95": 35119.9,
+        "counterfactual_hi95": 40610.799999999996,
+        "actual": 45925.0,
+        "excess_point": 8211.703720558166,
+        "excess_lo95": 5314.2,
+        "excess_hi95": 10805.099999999999,
+        "excess_se": 1437.7032817173647,
+        "pct_excess_point": 21.774028076762164,
+        "pct_excess_lo95": 13.085683351525912,
+        "pct_excess_hi95": 30.76631771309978,
+        "mde_95": 2817.8984321660346,
+        "n_fit": 48,
+        "phi": 14.59952778010026
+      },
+      "2021-06": {
+        "label": "34 months, post-COVID only",
+        "counterfactual_point": 37378.57619903766,
+        "counterfactual_lo95": 34719.8,
+        "counterfactual_hi95": 40233.125,
+        "actual": 45925.0,
+        "excess_point": 8546.423800962337,
+        "excess_lo95": 5691.875,
+        "excess_hi95": 11205.199999999999,
+        "excess_se": 1416.2141961315076,
+        "pct_excess_point": 22.864497982623444,
+        "pct_excess_lo95": 14.147235685238996,
+        "pct_excess_hi95": 32.27322755155522,
+        "mde_95": 2775.7798244177548,
+        "n_fit": 34,
+        "phi": 20.247521401078686
+      },
+      "2022-01": {
+        "label": "27 months",
+        "counterfactual_point": 34028.90381106071,
+        "counterfactual_lo95": 29987.85,
+        "counterfactual_hi95": 38319.025,
+        "actual": 45925.0,
+        "excess_point": 11896.096188939293,
+        "excess_lo95": 7605.975,
+        "excess_hi95": 15937.15,
+        "excess_se": 2134.720529164548,
+        "pct_excess_point": 34.958799304821,
+        "pct_excess_lo95": 19.849082800938564,
+        "pct_excess_hi95": 53.145357352466704,
+        "mde_95": 4184.052237162515,
+        "n_fit": 27,
+        "phi": 20.191194499270686
+      },
+      "2022-07": {
+        "label": "21 months",
+        "counterfactual_point": 40911.20863594053,
+        "counterfactual_lo95": 36408.875,
+        "counterfactual_hi95": 45508.075,
+        "actual": 45925.0,
+        "excess_point": 5013.791364059471,
+        "excess_lo95": 416.925,
+        "excess_hi95": 9516.125,
+        "excess_se": 2324.621214365717,
+        "pct_excess_point": 12.255300029573934,
+        "pct_excess_lo95": 0.9161560994712031,
+        "pct_excess_hi95": 26.136827960529565,
+        "mde_95": 4556.2575801568055,
+        "n_fit": 21,
+        "phi": 19.921345818100022
+      },
+      "2023-01": {
+        "label": "15 months, steepest recent trend",
+        "counterfactual_point": 43319.553907936184,
+        "counterfactual_lo95": 36840.725,
+        "counterfactual_hi95": 51195.09999999999,
+        "actual": 45925.0,
+        "excess_point": 2605.4460920638157,
+        "excess_lo95": -5270.099999999999,
+        "excess_hi95": 9084.274999999998,
+        "excess_se": 3599.4021451083863,
+        "pct_excess_point": 6.014480429786917,
+        "pct_excess_lo95": -10.294143367277131,
+        "pct_excess_hi95": 24.658241931521538,
+        "mde_95": 7054.828204412437,
+        "n_fit": 15,
+        "phi": 23.336325445051873
+      }
+    },
+    "sweep_excess_range": [
+      2605.4460920638157,
+      11896.096188939293
+    ],
+    "sweep_min_lower_bound": -5270.099999999999,
+    "out_of_sample_admissibility": {
+      "2015-01": {
+        "cf_late": 47325.3715596837,
+        "actual_late": 59941.0,
+        "implied_late_effect": 12615.6284403163,
+        "admissible": true
+      },
+      "2016-01": {
+        "cf_late": 47346.98747386227,
+        "actual_late": 59941.0,
+        "implied_late_effect": 12594.012526137732,
+        "admissible": true
+      },
+      "2017-01": {
+        "cf_late": 49319.21592567432,
+        "actual_late": 59941.0,
+        "implied_late_effect": 10621.784074325682,
+        "admissible": true
+      },
+      "2018-01": {
+        "cf_late": 47029.86870028858,
+        "actual_late": 59941.0,
+        "implied_late_effect": 12911.131299711422,
+        "admissible": true
+      },
+      "2019-01": {
+        "cf_late": 49891.06990334753,
+        "actual_late": 59941.0,
+        "implied_late_effect": 10049.930096652468,
+        "admissible": true
+      },
+      "2021-06": {
+        "cf_late": 49860.44440836387,
+        "actual_late": 59941.0,
+        "implied_late_effect": 10080.555591636134,
+        "admissible": true
+      },
+      "2022-01": {
+        "cf_late": 39754.81327679727,
+        "actual_late": 59941.0,
+        "implied_late_effect": 20186.18672320273,
+        "admissible": true
+      },
+      "2022-07": {
+        "cf_late": 61326.48230737606,
+        "actual_late": 59941.0,
+        "implied_late_effect": -1385.4823073760635,
+        "admissible": false
+      },
+      "2023-01": {
+        "cf_late": 69715.31082596665,
+        "actual_late": 59941.0,
+        "implied_late_effect": -9774.310825966648,
+        "admissible": false
+      }
+    },
+    "admissible_specs": [
+      "2015-01",
+      "2016-01",
+      "2017-01",
+      "2018-01",
+      "2019-01",
+      "2021-06",
+      "2022-01"
+    ],
+    "admissible_excess_range": [
+      8211.703720558166,
+      11896.096188939293
+    ],
+    "admissible_min_lower_bound": 5314.2,
+    "placebo": {
+      "2016-04": {
+        "counterfactual_point": 27898.750054708737,
+        "counterfactual_lo95": 26571.9,
+        "counterfactual_hi95": 29211.025,
+        "actual": 25593.0,
+        "excess_point": -2305.7500547087366,
+        "excess_lo95": -3618.025,
+        "excess_hi95": -978.9000000000005,
+        "excess_se": 679.5966928932893,
+        "pct_excess_point": -8.264707380033942,
+        "pct_excess_lo95": -12.38582007741574,
+        "pct_excess_hi95": -3.6839668441531126,
+        "mde_95": 1332.009518070847,
+        "n_fit": 15,
+        "phi": 14.339122666658454
+      },
+      "2017-04": {
+        "counterfactual_point": 25834.275216613736,
+        "counterfactual_lo95": 23117.6,
+        "counterfactual_hi95": 28912.25,
+        "actual": 25319.0,
+        "excess_point": -515.2752166137361,
+        "excess_lo95": -3593.25,
+        "excess_hi95": 2201.399999999998,
+        "excess_se": 1511.007344730301,
+        "pct_excess_point": -1.9945410207690584,
+        "pct_excess_lo95": -12.428122772164674,
+        "pct_excess_hi95": 9.522616083947142,
+        "mde_95": 2961.57439567139,
+        "n_fit": 27,
+        "phi": 17.506844010498426
+      },
+      "2018-04": {
+        "counterfactual_point": 26070.51992629655,
+        "counterfactual_lo95": 24603.9,
+        "counterfactual_hi95": 27563.175,
+        "actual": 28086.0,
+        "excess_point": 2015.4800737034493,
+        "excess_lo95": 522.825,
+        "excess_hi95": 3482.0999999999995,
+        "excess_se": 756.4239810705167,
+        "pct_excess_point": 7.730877939532355,
+        "pct_excess_lo95": 1.89682445561354,
+        "pct_excess_hi95": 14.152634412013109,
+        "mde_95": 1482.5910028982128,
+        "n_fit": 39,
+        "phi": 10.622884518802662
+      },
+      "2019-04": {
+        "counterfactual_point": 28514.742212141504,
+        "counterfactual_lo95": 26903.9,
+        "counterfactual_hi95": 30086.624999999996,
+        "actual": 27436.0,
+        "excess_point": -1078.7422121415038,
+        "excess_lo95": -2650.625,
+        "excess_hi95": 532.0999999999995,
+        "excess_se": 819.289982665233,
+        "pct_excess_point": -3.7831035052534268,
+        "pct_excess_lo95": -8.809976322113705,
+        "pct_excess_hi95": 1.9777802280889747,
+        "mde_95": 1605.8083660238565,
+        "n_fit": 51,
+        "phi": 9.384730056666537
+      },
+      "2022-04": {
+        "counterfactual_point": 23992.82804839244,
+        "counterfactual_lo95": 21921.925,
+        "counterfactual_hi95": 26116.0,
+        "actual": 24797.0,
+        "excess_point": 804.1719516075609,
+        "excess_lo95": -1319.0,
+        "excess_hi95": 2875.075,
+        "excess_se": 1099.2095559508646,
+        "pct_excess_point": 3.351718063354525,
+        "pct_excess_lo95": -5.0505437279828485,
+        "pct_excess_hi95": 13.115066360828315,
+        "mde_95": 2154.4507296636943,
+        "n_fit": 72,
+        "phi": 12.265612356722123
+      },
+      "2023-04": {
+        "counterfactual_point": 29511.54871261546,
+        "counterfactual_lo95": 27006.425,
+        "counterfactual_hi95": 31985.125,
+        "actual": 32902.0,
+        "excess_point": 3390.4512873845415,
+        "excess_lo95": 916.875,
+        "excess_hi95": 5895.574999999997,
+        "excess_se": 1277.3302305624431,
+        "pct_excess_point": 11.488557650433329,
+        "pct_excess_lo95": 2.8665669419614592,
+        "pct_excess_hi95": 21.83027032329057,
+        "mde_95": 2503.5672519023883,
+        "n_fit": 84,
+        "phi": 12.595062641736678
+      }
+    },
+    "placebo_pct_mean": 1.4214669578772972,
+    "placebo_pct_sd": 7.449288406258042,
+    "placebo_pct_max": 11.488557650433329,
+    "true_vs_placebo_z": 3.1223411336760454,
+    "sa_series": {
+      "pre12_mean": 2765.9166666666665,
+      "post12_mean": 3823.5833333333335,
+      "pct": 38.23928173299993,
+      "its": {
+        "counterfactual_point": 36384.15281524238,
+        "counterfactual_lo95": 34702.975,
+        "counterfactual_hi95": 38117.174999999996,
+        "actual": 45883.0,
+        "excess_point": 9498.847184757622,
+        "excess_lo95": 7765.825,
+        "excess_hi95": 11180.025,
+        "excess_se": 855.9501722674646,
+        "pct_excess_point": 26.10710006906709,
+        "pct_excess_lo95": 20.373558737528782,
+        "pct_excess_hi95": 32.216330158808276,
+        "mde_95": 1677.6623376442305,
+        "n_fit": 96,
+        "phi": 12.2718455779502
+      }
+    },
+    "no_workday_control": {
+      "counterfactual_point": 37067.80043633966,
+      "counterfactual_lo95": 35119.5,
+      "counterfactual_hi95": 38861.424999999996,
+      "actual": 45925.0,
+      "excess_point": 8857.199563660339,
+      "excess_lo95": 7063.575,
+      "excess_hi95": 10805.499999999996,
+      "excess_se": 945.8441298385137,
+      "pct_excess_point": 23.89459169251684,
+      "pct_excess_lo95": 18.17631549570851,
+      "pct_excess_hi95": 30.767808093050114,
+      "mde_95": 1853.8544944834869,
+      "n_fit": 96,
+      "phi": 15.878790650245348
+    },
+    "post_window_length": {
+      "3": {
+        "counterfactual_point": 8993.164014239243,
+        "counterfactual_lo95": 8244.95,
+        "counterfactual_hi95": 9791.074999999999,
+        "actual": 11683.0,
+        "excess_point": 2689.8359857607575,
+        "excess_lo95": 1891.925,
+        "excess_hi95": 3438.0499999999997,
+        "excess_se": 391.93372498598626,
+        "pct_excess_point": 29.909784604193046,
+        "pct_excess_lo95": 19.32295510684226,
+        "pct_excess_hi95": 41.69885829217095,
+        "mde_95": 768.1901009725331,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 896.6119952535859
+      },
+      "6": {
+        "counterfactual_point": 18084.1991069783,
+        "counterfactual_lo95": 16916.95,
+        "counterfactual_hi95": 19333.075,
+        "actual": 23958.0,
+        "excess_point": 5873.8008930217,
+        "excess_lo95": 4624.925,
+        "excess_hi95": 7041.049999999999,
+        "excess_se": 608.7510563796351,
+        "pct_excess_point": 32.48029320112455,
+        "pct_excess_lo95": 23.922345586822388,
+        "pct_excess_hi95": 41.62127338653356,
+        "mde_95": 1193.1520705040848,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 978.9668155036167
+      },
+      "12": {
+        "counterfactual_point": 36834.09296589642,
+        "counterfactual_lo95": 35088.3,
+        "counterfactual_hi95": 38516.125,
+        "actual": 45925.0,
+        "excess_point": 9090.907034103577,
+        "excess_lo95": 7408.875,
+        "excess_hi95": 10836.699999999997,
+        "excess_se": 879.9640619666956,
+        "pct_excess_point": 24.68068656535285,
+        "pct_excess_lo95": 19.23577467583335,
+        "pct_excess_hi95": 30.884085901481516,
+        "mde_95": 1724.7295614547234,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 757.5755861752981
+      },
+      "18": {
+        "counterfactual_point": 55352.65043600139,
+        "counterfactual_lo95": 52995.85,
+        "counterfactual_hi95": 57968.225,
+        "actual": 69798.0,
+        "excess_point": 14445.349563998607,
+        "excess_lo95": 11829.775,
+        "excess_hi95": 16802.149999999998,
+        "excess_se": 1284.479783054423,
+        "pct_excess_point": 26.096942874849848,
+        "pct_excess_lo95": 20.4073439216126,
+        "pct_excess_hi95": 31.70465238657343,
+        "mde_95": 2517.580374786669,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 802.5194202221448
+      },
+      "24": {
+        "counterfactual_point": 74751.37910067296,
+        "counterfactual_lo95": 71660.55,
+        "counterfactual_hi95": 77868.34999999999,
+        "actual": 94269.0,
+        "excess_point": 19517.62089932704,
+        "excess_lo95": 16400.65,
+        "excess_hi95": 22608.449999999997,
+        "excess_se": 1553.1370625323143,
+        "pct_excess_point": 26.110047913686362,
+        "pct_excess_lo95": 21.062023369267692,
+        "pct_excess_hi95": 31.549367322761707,
+        "mde_95": 3044.148642563336,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 813.2342041386268
+      },
+      "27": {
+        "counterfactual_point": 84159.46452558012,
+        "counterfactual_lo95": 81020.7,
+        "counterfactual_hi95": 87531.9,
+        "actual": 105866.0,
+        "excess_point": 21706.535474419885,
+        "excess_lo95": 18334.1,
+        "excess_hi95": 24845.3,
+        "excess_se": 1699.9546195042788,
+        "pct_excess_point": 25.792150172037065,
+        "pct_excess_lo95": 20.945621466366706,
+        "pct_excess_hi95": 30.665373239943815,
+        "mde_95": 3331.911054228386,
+        "n_fit": 96,
+        "phi": 12.559492912863512,
+        "per_month": 803.9457583118476
+      }
+    }
+  },
+  "attack2": {
+    "breathing_space": {
+      "annual": {
+        "2022": 70787.0,
+        "2023": 88390.0,
+        "2024": 89020.0,
+        "2025": 89130.0
+      },
+      "pre12": 89352.0,
+      "post12": 89042.0,
+      "ratio": 0.9965305757005999,
+      "ratio_ci95": [
+        0.9873246918182828,
+        1.0058222958825225
+      ],
+      "dro_ratio": 1.3958118047535104,
+      "did_dro_vs_bs": 1.4006713278939789,
+      "did_ci95": [
+        1.3771612065884171,
+        1.424582800763292
+      ],
+      "did_mde_80pct_power": 1.0244911752854247,
+      "its_note": "ITS on Breathing Space over-predicts because the scheme launched 2021-05 and was still ramping; reported but not used",
+      "its": {
+        "counterfactual_point": 109636.18362990924,
+        "counterfactual_lo95": 103103.825,
+        "counterfactual_hi95": 116592.075,
+        "actual": 89042.0,
+        "excess_point": -20594.18362990924,
+        "excess_lo95": -27550.075,
+        "excess_hi95": -14061.824999999999,
+        "excess_se": 3445.6195066736827,
+        "pct_excess_point": -18.784112095170613,
+        "pct_excess_lo95": -23.62945766130595,
+        "pct_excess_hi95": -13.638509521829157,
+        "mde_95": 6753.414233080418,
+        "n_fit": 34,
+        "phi": 34.16993882253528
+      }
+    },
+    "northern_ireland_did": {
+      "12m": {
+        "ew_pre": 32902.0,
+        "ew_post": 45925.0,
+        "ew_ratio": 1.3958118047535104,
+        "ni_pre": 166.0,
+        "ni_post": 227.0,
+        "ni_ratio": 1.3674698795180722,
+        "ni_ratio_ci95": [
+          1.119410472023454,
+          1.670498818908665
+        ],
+        "did_ratio": 1.0207258131677655,
+        "did_ci95": [
+          0.8351482139487889,
+          1.2475404584064451
+        ],
+        "mde_ratio_80pct_power": 1.3321907109760214
+      },
+      "fee_only_3m": {
+        "ew_pre": 7209.0,
+        "ew_post": 11683.0,
+        "ew_ratio": 1.6206131224857816,
+        "ni_pre": 55.0,
+        "ni_post": 41.0,
+        "ni_ratio": 0.7454545454545455,
+        "ni_ratio_ci95": [
+          0.49749963548045684,
+          1.116990726640789
+        ],
+        "did_ratio": 2.1739932130906827,
+        "did_ci95": [
+          1.4493314056986328,
+          3.2609839764605946
+        ],
+        "mde_ratio_80pct_power": 1.785273975748299
+      },
+      "6m": {
+        "ew_pre": 15503.0,
+        "ew_post": 23958.0,
+        "ew_ratio": 1.545378313874734,
+        "ni_pre": 96.0,
+        "ni_post": 100.0,
+        "ni_ratio": 1.0416666666666667,
+        "ni_ratio_ci95": [
+          0.787232863643828,
+          1.3783335205570997
+        ],
+        "did_ratio": 1.4835631813197445,
+        "did_ci95": [
+          1.1203776873794797,
+          1.9644801371540355
+        ],
+        "mde_ratio_80pct_power": 1.4938400769695435
+      }
+    },
+    "scotland": {
+      "map_pre": 1410.0,
+      "map_post": 1310.0,
+      "map_ratio": 0.9290780141843972,
+      "map_ci95": [
+        0.8617633326773847,
+        1.0016508288406962
+      ],
+      "total_pre": 8082.0,
+      "total_post": 7403.0,
+      "total_ratio": 0.9159861420440485,
+      "total_ci95": [
+        0.8875546022584382,
+        0.9453284454632694
+      ]
+    }
+  },
+  "check_a_ceiling": {
+    "fee_only": {
+      "counterfactual_point": 8993.164014239243,
+      "counterfactual_lo95": 8258.925,
+      "counterfactual_hi95": 9764.025,
+      "actual": 11683.0,
+      "excess_point": 2689.8359857607575,
+      "excess_lo95": 1918.975,
+      "excess_hi95": 3424.0750000000003,
+      "excess_se": 382.25130433514084,
+      "pct_excess_point": 29.909784604193046,
+      "pct_excess_lo95": 19.65352406396696,
+      "pct_excess_hi95": 41.4590886536393,
+      "mde_95": 749.212556496876,
+      "n_fit": 96,
+      "phi": 12.559492912863512
+    },
+    "full_sample_step_model": {
+      "step_fee_2024_04": {
+        "coef": 0.26025320693437415,
+        "se": 0.02204636822168564,
+        "pct": 29.725851993615017,
+        "pct_lo95": 24.23966857378399,
+        "pct_hi95": 35.45429466012256,
+        "z": 11.804810856709691
+      },
+      "step_ceiling_2024_07": {
+        "coef": -0.04162762473714654,
+        "se": 0.022494172266940254,
+        "pct": -4.077309355263847,
+        "pct_lo95": -8.214532076570846,
+        "pct_hi95": 0.24639835362287865,
+        "z": -1.8505959785115886
+      },
+      "announce_2024_03": {
+        "coef": -0.19520635940948816,
+        "se": 0.03141361601380182,
+        "pct": -17.73351240994493,
+        "pct_lo95": -22.64593420910648,
+        "pct_hi95": -12.509123971588076,
+        "z": -6.214068425733692
+      },
+      "step_2021_06": {
+        "coef": -0.25905738640138,
+        "se": 0.04109739512216444,
+        "pct": -22.82212678312321,
+        "pct_lo95": -28.795080854949195,
+        "pct_hi95": -16.348137378731685,
+        "z": -6.303498935426846
+      },
+      "step_2023_02": {
+        "coef": 0.2415481046385799,
+        "se": 0.0348884624335077,
+        "pct": 27.321870116985348,
+        "pct_lo95": 18.906432730620516,
+        "pct_hi95": 36.33289837911271,
+        "z": 6.923437944533532
+      },
+      "step_2023_10": {
+        "coef": 0.12262781228070674,
+        "se": 0.026800663003632593,
+        "pct": 13.046359797150231,
+        "pct_lo95": 7.261384223569034,
+        "pct_hi95": 19.143339011456174,
+        "z": 4.575551443040257
+      }
+    }
+  },
+  "check_b_announcement": {
+    "march_history": {
+      "2015": {
+        "march": 2273.0,
+        "yoy_pct": -12.945231711987748
+      },
+      "2016": {
+        "march": 2524.0,
+        "yoy_pct": 11.042674879014513
+      },
+      "2017": {
+        "march": 2460.0,
+        "yoy_pct": -2.535657686212356
+      },
+      "2018": {
+        "march": 2372.0,
+        "yoy_pct": -3.577235772357723
+      },
+      "2019": {
+        "march": 2433.0,
+        "yoy_pct": 2.571669477234395
+      },
+      "2020": {
+        "march": 2314.0,
+        "yoy_pct": -4.891080969995887
+      },
+      "2021": {
+        "march": 1594.0,
+        "yoy_pct": -31.114952463267066
+      },
+      "2022": {
+        "march": 2513.0,
+        "yoy_pct": 57.65370138017565
+      },
+      "2023": {
+        "march": 3383.0,
+        "yoy_pct": 34.61997612415439
+      },
+      "2024": {
+        "march": 2592.0,
+        "yoy_pct": -23.38161395211351
+      },
+      "2025": {
+        "march": 3712.0,
+        "yoy_pct": 43.209876543209866
+      },
+      "2026": {
+        "march": 4637.0,
+        "yoy_pct": 24.91918103448276
+      }
+    },
+    "march_2024": {
+      "counterfactual_point": 3191.831629601867,
+      "counterfactual_lo95": 2767.975,
+      "counterfactual_hi95": 3641.05,
+      "actual": 2592.0,
+      "excess_point": -599.831629601867,
+      "excess_lo95": -1049.05,
+      "excess_hi95": -175.9749999999999,
+      "excess_se": 223.52461443220133,
+      "pct_excess_point": -18.792708990000417,
+      "pct_excess_lo95": -28.81174334181508,
+      "pct_excess_hi95": -6.357535445621496,
+      "mde_95": 438.1082442871146,
+      "n_fit": 95,
+      "phi": 12.559492912864284
+    },
+    "deferred_orders_point": 599.831629601867,
+    "headline_net_of_deferral": 8491.07540450171,
+    "headline_retained_pct": 93.40185058155734
+  },
+  "check_c_channel": {
+    "bodies": {
+      "Benesse Advice Ltd": {
+        "pre12": 16970.0,
+        "post12": 23216.0,
+        "ratio": 1.3680612846199176
+      },
+      "National Association of Citizens Advice Bureau": {
+        "pre12": 9348.0,
+        "post12": 14767.0,
+        "ratio": 1.579696191698759
+      },
+      "The Institute of Money Advisers": {
+        "pre12": 1551.0,
+        "post12": 2213.0,
+        "ratio": 1.4268214055448099
+      },
+      "Community Money Advice": {
+        "pre12": 1533.0,
+        "post12": 1946.0,
+        "ratio": 1.269406392694064
+      },
+      "Christians Against Poverty": {
+        "pre12": 1480.0,
+        "post12": 1442.0,
+        "ratio": 0.9743243243243244
+      },
+      "AdviceUK": {
+        "pre12": 927.0,
+        "post12": 1334.0,
+        "ratio": 1.4390507011866236
+      },
+      "National Debt Line": {
+        "pre12": 253.0,
+        "post12": 404.0,
+        "ratio": 1.5968379446640317
+      },
+      "Moneyplus": {
+        "pre12": 65.0,
+        "post12": 372.0,
+        "ratio": 5.723076923076923
+      },
+      "Payplan Partnership Limited": {
+        "pre12": 157.0,
+        "post12": 189.0,
+        "ratio": 1.2038216560509554
+      },
+      "StepChange Debt Charity": {
+        "pre12": 585.0,
+        "post12": 0.0,
+        "ratio": 0.0
+      }
+    },
+    "n_bodies_ge100": 10,
+    "n_growing_gt10pct": 8,
+    "hhi_pre": 3543.581499155019,
+    "hhi_post": 3650.5010743594216
+  },
+  "verdict": {
+    "attack1_survived_every_spec": false,
+    "attack1_survived_every_admissible_spec": true,
+    "attack1_survived_placebo_test": true,
+    "attack1_min_lower_bound_excess_all_specs": -5270.099999999999,
+    "attack1_min_lower_bound_excess_admissible": 5314.2,
+    "attack1_excess_range_all_specs": [
+      2605.4460920638157,
+      11896.096188939293
+    ],
+    "attack1_excess_range_admissible": [
+      8211.703720558166,
+      11896.096188939293
+    ],
+    "attack1_true_pct_vs_max_placebo_pct": [
+      24.68068656535285,
+      11.488557650433329
+    ],
+    "attack1_true_vs_placebo_z": 3.1223411336760454,
+    "attack2_survived": true,
+    "attack2_breathing_space_ratio_12m": 0.9965305757005999,
+    "attack2_breathing_space_ratio_ci95": [
+      0.9873246918182828,
+      1.0058222958825225
+    ],
+    "attack2_did_dro_vs_breathing_space": 1.4006713278939789,
+    "attack2_scotland_total_ratio_12m": 0.9159861420440485,
+    "attack2_ni_did_fee_only": 2.1739932130906827,
+    "attack2_ni_did_6m": 1.4835631813197445,
+    "attack2_ni_did_12m": 1.0207258131677655,
+    "attack2_ni_did_12m_ci95": [
+      0.8351482139487889,
+      1.2475404584064451
+    ],
+    "attack2_ni_mde_12m": 1.3321907109760214,
+    "check_a_fee_step_pct": 29.725851993615017,
+    "check_a_ceiling_step_pct": -4.077309355263847,
+    "check_a_fee_only_monthly_excess": 896.6119952535859,
+    "check_b_deferred_orders": 599.831629601867,
+    "check_b_headline_retained_pct": 93.40185058155734,
+    "check_c_bodies_growing": "8/10",
+    "check_c_hhi_change": [
+      3543.581499155019,
+      3650.5010743594216
+    ],
+    "outcome": "SURVIVES with a documented weakening: the headline is robust across every admissible counterfactual and well outside the placebo distribution, and both demand-shock controls reject a common shock; but one inadmissible short-window specification cannot reject zero, the Northern Ireland comparator is null at 12 months, and the originally named net-entry statistic is not identified at all."
+  }
+}

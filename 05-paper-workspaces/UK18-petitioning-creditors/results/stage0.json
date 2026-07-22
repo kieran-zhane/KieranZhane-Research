@@ -1,0 +1,252 @@
+{
+  "paper": "UK18",
+  "candidate": "CR-3",
+  "run_date": "2026-07-22",
+  "seed": 0,
+  "s0_1": {
+    "feed_total_2450_by_year": {
+      "2010": 7979,
+      "2011": 8400,
+      "2012": 7459,
+      "2013": 6080,
+      "2014": 6290,
+      "2015": 5460,
+      "2016": 5389,
+      "2017": 5111,
+      "2018": 5816,
+      "2019": 5838,
+      "2020": 2197,
+      "2021": 825,
+      "2022": 3336,
+      "2023": 4834,
+      "2024": 5685,
+      "2025": 6881,
+      "2026": 3952
+    },
+    "feed_total_2461_by_year": {
+      "2015": 578,
+      "2016": 531,
+      "2017": 562,
+      "2018": 546,
+      "2019": 465,
+      "2020": 227,
+      "2021": 29,
+      "2022": 128,
+      "2023": 255,
+      "2024": 209,
+      "2025": 264,
+      "2026": 162
+    },
+    "feed_total_2451_by_year": {
+      "2022": 10,
+      "2023": 15,
+      "2024": 18,
+      "2025": 23,
+      "2026": 17
+    },
+    "petitions_2450_2010_2019_backfill_depth": 63822,
+    "petitions_2450_all_years_total": 91532,
+    "bulk_census_2450_2022_2026": 24688,
+    "bulk_census_2461_2022_2026": 1018,
+    "bulk_orders_2452_2025_2026_topup": 5740,
+    "bulk_2450_months_covered": 55,
+    "bulk_2450_min_month_count": 142,
+    "ciga_trough_2021_over_2019": 0.141,
+    "resumption_2025_over_2019": 1.179,
+    "dismissal_to_petition_ratio_2022_2026": 0.0412
+  },
+  "s0_2": {
+    "sample_n_2450": 360,
+    "parse_rate_by_stratum": {
+      "2450_2022": {
+        "n": 60,
+        "v1": 0.9,
+        "v2": 1.0
+      },
+      "2450_2023": {
+        "n": 60,
+        "v1": 0.767,
+        "v2": 1.0
+      },
+      "2450_2024": {
+        "n": 60,
+        "v1": 0.85,
+        "v2": 0.983
+      },
+      "2450_2025": {
+        "n": 60,
+        "v1": 0.9,
+        "v2": 0.983
+      },
+      "2450_2026": {
+        "n": 60,
+        "v1": 0.867,
+        "v2": 1.0
+      },
+      "2450_backfill_2016": {
+        "n": 30,
+        "v1": 1.0,
+        "v2": 1.0
+      },
+      "2450_backfill_2019": {
+        "n": 30,
+        "v1": 0.633,
+        "v2": 0.967
+      }
+    },
+    "parse_rate_v1_2022_2026": 0.857,
+    "parse_rate_v2_2022_2026": 0.993,
+    "parse_n_2022_2026": 300,
+    "parse_rate_v1_backfill_2016_2019": 0.817,
+    "parse_rate_v2_backfill_2016_2019": 0.983,
+    "parse_rate_v2_all": 0.992,
+    "parse_rate_v2_2022_2026_wilson95": [
+      0.976,
+      0.998
+    ],
+    "scottish_share_of_sample": 0.128,
+    "scottish_share_of_v1_failures": 0.833,
+    "residual_unparsed_v2": 3
+  },
+  "s0_3": {
+    "n_classified": 357,
+    "type_shares_all_parsed_v2": {
+      "hmrc": 0.482,
+      "other_trade_landlord_individual": 0.387,
+      "bank_or_lender": 0.048,
+      "local_authority": 0.036,
+      "government_other": 0.031,
+      "company_or_officeholder": 0.017
+    },
+    "hmrc_share_by_year_2022_2026": {
+      "2022": 0.233,
+      "2023": 0.55,
+      "2024": 0.407,
+      "2025": 0.661,
+      "2026": 0.533
+    },
+    "hmrc_share_by_year_wilson95": {
+      "2022": [
+        0.144,
+        0.354
+      ],
+      "2023": [
+        0.425,
+        0.669
+      ],
+      "2024": [
+        0.291,
+        0.534
+      ],
+      "2025": [
+        0.534,
+        0.769
+      ],
+      "2026": [
+        0.409,
+        0.654
+      ]
+    },
+    "n_by_year_2022_2026": {
+      "2022": 60,
+      "2023": 60,
+      "2024": 59,
+      "2025": 59,
+      "2026": 60
+    },
+    "hmrc_share_pooled_v2": 0.482,
+    "hmrc_share_pooled_v1": 0.493,
+    "hmrc_share_pooled_v2_wilson95": [
+      0.42,
+      0.533
+    ],
+    "n_recovered_by_v2_only": 51,
+    "type_shares_recovered_by_v2_only": {
+      "other_trade_landlord_individual": 0.51,
+      "hmrc": 0.412,
+      "company_or_officeholder": 0.059,
+      "bank_or_lender": 0.02
+    },
+    "hmrc_share_among_v2_only_recovered": 0.412,
+    "hmrc_share_among_v2_only_recovered_wilson95": [
+      0.288,
+      0.548
+    ],
+    "unclassified_share": 0.387
+  },
+  "s0_4": {
+    "company_number_rate_fulltext_v1": 0.889,
+    "company_number_rate_fulltext_v2": 1.0,
+    "company_number_rate_feed_snippet_v1": 0.644,
+    "company_number_rate_feed_snippet_v2": 0.645,
+    "fulltext_extraction_source_mix": {
+      "keyword": 320,
+      "debtor_paren": 38,
+      "windup_paren": 2
+    },
+    "audit_n": 360,
+    "audit_found_in_ch_register": 0.756,
+    "audit_name_agreement_given_found": 0.985,
+    "audit_n_found": 272
+  },
+  "s0_5": {
+    "sample_petitions_2022_2024H1_with_number": 149,
+    "sample_petition_to_gazette_order_rate": 0.591,
+    "sample_petition_to_official_cl_rate": 0.691,
+    "sample_petition_to_either_rate": 0.698,
+    "bulk_petitions_2022_2024H1_with_number": 7137,
+    "bulk_petition_to_gazette_order_rate": 0.606,
+    "bulk_petition_to_official_cl_rate": 0.656,
+    "bulk_petition_to_either_rate": 0.667,
+    "dismissal_sample_n": 25,
+    "dismissal_sample_number_rate": 1.0,
+    "dismissal_bulk_number_rate": 0.824,
+    "dismissal_notices_per_petition_2022_2026": 0.0412,
+    "unresolved_petition_share_bulk": 0.333
+  },
+  "s0_6": {
+    "gazette_orders_by_year": {
+      "2022": 2057,
+      "2023": 2928,
+      "2024": 3403,
+      "2025": 3636,
+      "2026": 2104
+    },
+    "gazette_orders_total_2022_2026": 14128,
+    "months_compared": 54,
+    "pearson_r_monthly_gazette_vs_official_recordlevel": 0.712,
+    "pearson_r_monthly_gazette_vs_official_ew_longrun": 0.695,
+    "pearson_r_quarterly_gazette_vs_official_recordlevel": 0.921,
+    "mean_ratio_gazette_over_official": 0.92,
+    "case_level_gazette_orders_in_official_cl": 0.972,
+    "n_gazette_order_numbers": 13348
+  },
+  "s0_7": {
+    "fetch_delay_seconds": 4.0,
+    "notices_2450_2022_2026": 24688,
+    "hours_full_text_2022_2026": 27.4,
+    "notices_2450_2010_2026": 91532,
+    "hours_full_text_2010_2026": 101.7,
+    "snippet_only_shortfall_pp": 35.5
+  },
+  "grades": {
+    "petitioner_parse": "pass",
+    "join_key": "pass",
+    "reconciliation": "pass",
+    "sequencing": "pass",
+    "classification": "pass"
+  },
+  "verdict": "PASS",
+  "verdict_reasons": [
+    "petitioner parse rate 99.3% of 2450 notices 2022-2026 (v2 parser, n=300)",
+    "company number recovered from full text for 100.0% of notices, 98.5% name agreement against the Companies House register",
+    "reconciliation: case-level overlap 97.2%, quarterly r 0.92, level ratio 0.92",
+    "petition-to-outcome sequencing on n=7,137 numbered petitions 2022-01..2024-06",
+    "HMRC and the other creditor types are classifiable from parsed names"
+  ],
+  "caveats": [
+    "the 2461 dismissal branch is largely unobserved: only 4.1% of petitions attract a dismissal notice, so RQ4 can measure order versus no-order but not dismissal versus withdrawal",
+    "the feed snippet carries a company number for only 64.5% of petitions, so the census needs a full-text fetch of every notice: 27.4 hours for 2022-2026 at the fair-use delay",
+    "residual 3/360 notices name no petitioner in the notice text at all (mostly Scottish craving-form petitions)"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "check1_existence_load": {
+    "capital_project_records": 617,
+    "completed_capital_project_records": 1211,
+    "unit_is_scheme": true,
+    "sample_active_notation": "2020/21-000989",
+    "sample_active_label": "Burrow Beck Conveyance Improvements"
+  },
+  "check2_scale": {
+    "active_schemes": 617,
+    "completed_schemes": 1211,
+    "total_schemes": 1828,
+    "claimed_order": 2000,
+    "note": "active current-programme count (617) matches the GOV.UK 2026/27 in-year list exactly; total is of the same order as the ~2,000 claim"
+  },
+  "check3_fields": {
+    "active_field_population_pct": {
+      "easting": 100.0,
+      "northing": 100.0,
+      "governmentInvestment": 100.0,
+      "grantInAid": 100.0,
+      "projectType": 100.0,
+      "riskSource": 99.2,
+      "county": 100.0,
+      "notation": 100.0,
+      "westminsterConstituency": 86.7,
+      "leadRiskManagementAuthority": 83.8
+    },
+    "completed_field_population_pct": {
+      "easting": 100.0,
+      "northing": 100.0,
+      "homesBetterProtected": 100.0,
+      "isPartOf": 100.0,
+      "notation": 100.0,
+      "authorityType": 100.0
+    },
+    "refdoc_fields_absent_from_live_active": {
+      "homesProtected": true,
+      "homesProtectedOnCompletion": true,
+      "contributions": true,
+      "indicativeContributions": true,
+      "governmentIndicativeInvestment": true
+    },
+    "governmentInvestment_equals_grantInAid": true,
+    "active_governmentInvestment_sum_gbp_k": 755553.0,
+    "active_governmentInvestment_min_k": 2.0,
+    "active_governmentInvestment_max_k": 59293.0,
+    "completed_homesBetterProtected_sum": 350491,
+    "funding_and_homes_disjoint": true
+  },
+  "check4_join": {
+    "active": {
+      "valid_bng_pct": 100.0,
+      "imd_decile_attached_pct": 100.0,
+      "nearest_centroid_dist_m_p50": 537,
+      "nearest_centroid_dist_m_p90": 2612,
+      "nearest_centroid_dist_m_max": 19669,
+      "within_2km_pct": 83.6,
+      "within_5km_pct": 98.7,
+      "investment_k_by_imd_decile": {
+        "1": {
+          "n": 57,
+          "sum": 77914.0
+        },
+        "2": {
+          "n": 49,
+          "sum": 46394.0
+        },
+        "3": {
+          "n": 66,
+          "sum": 109745.0
+        },
+        "4": {
+          "n": 81,
+          "sum": 86662.0
+        },
+        "5": {
+          "n": 85,
+          "sum": 146983.0
+        },
+        "6": {
+          "n": 81,
+          "sum": 57928.0
+        },
+        "7": {
+          "n": 60,
+          "sum": 62589.0
+        },
+        "8": {
+          "n": 60,
+          "sum": 112261.0
+        },
+        "9": {
+          "n": 53,
+          "sum": 44671.0
+        },
+        "10": {
+          "n": 25,
+          "sum": 10406.0
+        }
+      }
+    },
+    "completed": {
+      "valid_bng_pct": 100.0,
+      "imd_decile_attached_pct": 100.0,
+      "within_2km_pct": 86.0,
+      "homes_by_imd_decile": {
+        "1": {
+          "n": 89,
+          "sum": 52665.0
+        },
+        "2": {
+          "n": 98,
+          "sum": 25721.0
+        },
+        "3": {
+          "n": 135,
+          "sum": 47337.0
+        },
+        "4": {
+          "n": 166,
+          "sum": 45594.0
+        },
+        "5": {
+          "n": 138,
+          "sum": 28900.0
+        },
+        "6": {
+          "n": 152,
+          "sum": 65369.0
+        },
+        "7": {
+          "n": 134,
+          "sum": 34529.0
+        },
+        "8": {
+          "n": 107,
+          "sum": 19389.0
+        },
+        "9": {
+          "n": 115,
+          "sum": 14195.0
+        },
+        "10": {
+          "n": 77,
+          "sum": 16792.0
+        }
+      }
+    },
+    "join_method": "nearest LSOA21 population-weighted centroid (scipy cKDTree); point-in-polygon would refine but needs geopandas (absent from venv)"
+  },
+  "check5_vintage": {
+    "active_notation_year_prefixes": {
+      "-1": 22,
+      "2019": 16,
+      "2020": 319,
+      "2021": 31,
+      "2022": 35,
+      "2023": 51,
+      "2024": 71,
+      "2025": 72
+    },
+    "active_pre_2024_start": 452,
+    "active_2024plus_start": 143,
+    "active_nonyear_notation": 22,
+    "completed_isPartOf_programme": {
+      "CapitalProgramme2015To2023": 1067,
+      "CapitalProgramme2024To2025": 144
+    },
+    "note": "active notation year = scheme INCEPTION year on a single 2026/27 allocation snapshot, a proxy not a funding-formula regime tag; but the completed isPartOf @id cleanly separates CapitalProgramme2015To2023 vs CapitalProgramme2024To2025, so the before/after vintage split IS observable on the homes-protected outcome side (no funding on completed)"
+  },
+  "check6_exposure": {
+    "at_risk_postcodes": 270314,
+    "properties_at_risk_all_bands": 2455362,
+    "properties_at_risk_by_band": {
+      "VeryLow": 799975,
+      "Low": 981991,
+      "Medium": 341114,
+      "High": 332282
+    },
+    "granularity": "unit postcode (PC); aggregable to LSOA via open ONSPD/NSPL postcode->LSOA lookup (build-time step, not yet downloaded)"
+  },
+  "verdict": "MARGINAL",
+  "verdict_reasons": [
+    "PASS core: 617 active schemes carry government investment (sum \u00a3755.6m) + 100% valid BNG coordinates + 100% IMD-decile attachment, so RQ1 (investment incidence by deprivation decile conditional on exposure) is fully computable on real open data.",
+    "THIN 1: funding lives ONLY on active projects and homes-better-protected ONLY on completed projects, on disjoint record sets with no per-scheme join key, so the specified headline 'investment per protected household' cannot be formed at scheme level (funding_and_homes_disjoint=True).",
+    "THIN 2: RQ2's partnership-funding / benefit-cost mechanism is not testable: the live schema exposes only governmentInvestment (== grantInAid); no partnership contributions, no avoided-damage benefit, no benefit-cost ratio.",
+    "PARTIAL: RQ3's before/after vintage split is observable on the OUTCOME side: completed isPartOf separates CapitalProgramme2015To2023 (1067 schemes) from CapitalProgramme2024To2025 (144); on the funding side the split is only a scheme-inception-year proxy on a single 2026/27 snapshot (pre-2024 start=452, 2024+=143).",
+    "Exposure denominator observable: 2455362 properties at risk across 270314 postcodes, aggregable to LSOA via ONSPD."
+  ],
+  "retrieval_date": "2026-07-21"
+}

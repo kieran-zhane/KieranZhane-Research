@@ -24,16 +24,34 @@ Named checks (from the CR-1 candidate section, NEXT-WAVE-CREDIT.md):
       (Nov 2008), possession moratorium (Mar 2020) and Mortgage Charter
       (Jun 2023) in the quarterly series.
 
-Every number printed is computed from the raw files on disk. SEED-free:
-descriptive counts only, fully deterministic.
+O4.8 gate additions (2026-07-22), attacking the checks above rather than
+restating them:
+  C7. Scope robustness of the wedge. The C5 headline divides an England and
+      Wales court numerator by a UK MLAR denominator. C7 recomputes the
+      compression factor over every defensible numerator (MoJ court
+      repossessions, MLAR lender new possessions), denominator (Q2 stock,
+      mean of four quarters) and comparison year, and reports the range.
+  C8. Power for RQ2. The Charter ITS post-window is the thinnest in the
+      design, so C8 reports the minimum detectable level shift in the
+      claims-to-arrears ratio on the quarters actually available.
+  C9. Join closure. C4 measures the raw match rate; C9 asks whether the
+      residual is actually closable, and what a naive join would cost.
+  C10. Court-panel thinness for RQ3 small-count inference.
+
+Every number printed is computed from the raw files on disk. No sampling is
+used anywhere, so the run is fully deterministic; SEED is set for form.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+SEED = 0
+np.random.seed(SEED)
 
 WS = Path("/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/"
           "Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions")
@@ -42,7 +60,14 @@ RESULTS = WS / "results"
 RESULTS.mkdir(exist_ok=True)
 
 out = {"paper": "UK16 (CR-1) Arrears Without Possessions",
-       "run_date": "2026-07-20", "checks": {}}
+       "run_date": "2026-07-22",
+       "first_run_date": "2026-07-20",
+       "provenance": "C1-C6 first run 2026-07-20; re-run and reproduced "
+                     "bit-identical by the O4.8 gate on 2026-07-22, which "
+                     "added C7-C10 and corrected the headline compression "
+                     "figure to a scope-explicit range.",
+       "seed": SEED,
+       "checks": {}}
 
 EPISODES = {"episode1_1990_92": (1990, 1992),
             "episode2_2008_10": (2008, 2010),
@@ -147,6 +172,35 @@ def find_rows(frame, needle, col_range=(0, 4)):
     return hits
 
 
+_FOOTNOTE = re.compile(r"^\s*\([a-z]\)\s*")
+_recovered_cells = []
+
+
+def mlar_row(i):
+    """Quarterly values of MLAR row i as floats.
+
+    FCA publishes some cells with a footnote marker glued to the number, e.g.
+    '(a)      131507' at 2015 Q1 in the regulated arrears-stock row. A plain
+    pd.to_numeric turns those into NaN, and a nan_to_num sum then silently
+    reports the cell as zero, which understated the 2015 Q1 arrears stock by
+    62%. Strip the marker and keep the number; record every recovery.
+    """
+    out_vals = np.zeros(len(qcols))
+    for k, c in enumerate(qcols):
+        v = t.iloc[i, c]
+        if isinstance(v, str):
+            stripped = _FOOTNOTE.sub("", v.strip()).replace(",", "")
+            num = pd.to_numeric(stripped, errors="coerce")
+            if pd.notna(num):
+                _recovered_cells.append((int(i), qlabels[k], v.strip()))
+                out_vals[k] = float(num)
+        else:
+            num = pd.to_numeric(v, errors="coerce")
+            if pd.notna(num):
+                out_vals[k] = float(num)
+    return out_vals
+
+
 band_labels = ["1.5 < 2.5", "2.5 < 5.0", "5.0 < 7.5", "7.5 < 10",
                "10 % or more", "In possession"]
 bands_found = {b: len(find_rows(t, b)) for b in band_labels}
@@ -171,15 +225,24 @@ p("  lender-side possession rows: "
 
 
 def series_sum_sections(row_idxs):
-    """Sum a labelled series across sub-tables (regulated + non-regulated)."""
-    tot = np.zeros(len(qcols))
-    used = 0
-    for i in row_idxs[:2]:      # A regulated, B non-regulated
-        vals = pd.to_numeric(t.iloc[i, qcols], errors="coerce").to_numpy(float)
-        if np.isfinite(vals).any():
-            tot += np.nan_to_num(vals)
-            used += 1
-    return tot, used
+    """Total UK series for a labelled MLAR row.
+
+    Table 1.7 repeats every series three times: A regulated, B non-regulated,
+    C the published total. Prefer C, and cross-check it against A + B so a
+    parsing fault in either section cannot pass unnoticed.
+    """
+    a = mlar_row(row_idxs[0])
+    b = mlar_row(row_idxs[1])
+    used = 2
+    if len(row_idxs) >= 3:
+        published = mlar_row(row_idxs[2])
+        if not np.allclose(a + b, published, atol=0.5):
+            bad = [qlabels[k] for k in range(len(qcols))
+                   if abs((a + b)[k] - published[k]) > 0.5]
+            p(f"    WARNING rows {row_idxs[:3]}: A+B != published total at "
+              f"{bad}")
+        return published, 3
+    return a + b, used
 
 
 newposs, nsec = series_sum_sections(poss_rows["New possessions in quarter"])
@@ -192,7 +255,7 @@ def year_sum(series, year):
 
 
 mlar_poss = {str(y): round(year_sum(newposs, y))
-             for y in (2009, 2019, 2023, 2024)}
+             for y in (2009, 2019, 2023, 2024, 2025)}
 c2["mlar_new_possessions_by_year"] = mlar_poss
 c2["sections_summed"] = nsec
 p(f"  MLAR new possessions in year (reg + non-reg, {nsec} sections): "
@@ -372,6 +435,210 @@ for name, (ey, eq) in {"pre_action_protocol_2008Q4": (2008, 4),
     p(f"  {name}: {pre} quarters before, {post} after")
 out["checks"]["C6_its_windows"] = c6
 
+# -------------------------------------------- C7: scope robustness of C5
+p("\nC7. Scope robustness: the compression factor under every reasonable "
+  "numerator, denominator and comparison year")
+
+# First, prove the section arithmetic used throughout C2/C5 is not double
+# counting: MLAR table 1.7 repeats each series three times (A regulated,
+# B non-regulated, C total). Summing the first two must equal the third.
+_row_vals = mlar_row
+
+npr = poss_rows["New possessions in quarter"]
+sec_a, sec_b, sec_tot = (_row_vals(npr[0]), _row_vals(npr[1]),
+                         _row_vals(npr[2]))
+section_check = bool(np.allclose(sec_a + sec_b, sec_tot, atol=1e-6))
+p(f"  MLAR section arithmetic (A + B == published total): {section_check}")
+
+stock_tot = _row_vals(stock_rows[2])
+stock_check = bool(np.allclose(_row_vals(stock_rows[0])
+                               + _row_vals(stock_rows[1]),
+                               stock_tot, atol=1e-6))
+p(f"  same check on the arrears-stock rows: {stock_check}")
+
+
+def mean4(series, year):
+    idx = [qi[f"{year}Q{n}"] for n in (1, 2, 3, 4) if f"{year}Q{n}" in qi]
+    return float(np.mean([series[k] for k in idx])) if idx else np.nan
+
+
+uniq_recovered = sorted(set(_recovered_cells))
+c7 = {"mlar_section_arithmetic_ok": section_check,
+      "stock_section_arithmetic_ok": stock_check,
+      "footnoted_cells_recovered": [{"row": r, "quarter": q, "raw": v}
+                                    for r, q, v in uniq_recovered],
+      "n_footnoted_cells_recovered": len(uniq_recovered),
+      "cells": {}, "rates": {}}
+p(f"  footnote-marked numeric cells recovered by the parser: "
+  f"{len(uniq_recovered)} -> {[(q, v) for _, q, v in uniq_recovered]}")
+NUMERATORS = {
+    "MoJ_court_repossessions_EW": lambda y: float(ann.loc[y, "Repossessions"]),
+    "MLAR_lender_new_possessions_UK": lambda y: year_sum(newposs, y),
+}
+DENOMINATORS = {
+    "Q2_stock": lambda y: q_value(arrstock, f"{y}Q2"),
+    "mean_4Q_stock": lambda y: mean4(arrstock, y),
+}
+COMPARE_YEARS = (2023, 2024, 2025)
+for nname, nfn in NUMERATORS.items():
+    for dname, dfn in DENOMINATORS.items():
+        rates = {y: 1000 * nfn(y) / dfn(y) for y in (2009,) + COMPARE_YEARS}
+        c7["rates"][f"{nname}|{dname}"] = {str(y): round(v, 1)
+                                           for y, v in rates.items()}
+        for y in COMPARE_YEARS:
+            c7["cells"][f"{nname}|{dname}|2009_vs_{y}"] = round(
+                rates[2009] / rates[y], 2)
+        p(f"  {nname} / {dname}: "
+          + ", ".join(f"{y}={rates[y]:.1f}/1000" for y in (2009,) + COMPARE_YEARS))
+        p("      ratios vs 2009: "
+          + ", ".join(f"{y}={rates[2009]/rates[y]:.2f}x" for y in COMPARE_YEARS))
+
+cellvals = list(c7["cells"].values())
+c7["compression_min"] = min(cellvals)
+c7["compression_max"] = max(cellvals)
+c7["headline_published_2026_07_20"] = c5["compression_factor_2009_vs_2024"]
+c7["scope_consistent_preferred"] = c7["cells"][
+    "MLAR_lender_new_possessions_UK|Q2_stock|2009_vs_2024"]
+c7["latest_year_scope_consistent"] = c7["cells"][
+    "MLAR_lender_new_possessions_UK|Q2_stock|2009_vs_2025"]
+c7["all_cells_exceed_2x"] = bool(min(cellvals) >= 2.0)
+p(f"  compression factor RANGE across {len(cellvals)} cells: "
+  f"{c7['compression_min']:.2f}x to {c7['compression_max']:.2f}x")
+p(f"  scope-consistent (MLAR over MLAR, 2024): "
+  f"{c7['scope_consistent_preferred']:.2f}x; same for 2025: "
+  f"{c7['latest_year_scope_consistent']:.2f}x")
+p(f"  every cell exceeds 2x (the wedge is not an artefact of scope choice): "
+  f"{c7['all_cells_exceed_2x']}")
+out["checks"]["C7_scope_robustness"] = c7
+
+# ------------------------------------------------- C8: RQ2 power (Charter)
+p("\nC8. RQ2 power: minimum detectable Charter effect on claims per 1,000 "
+  "arrears cases")
+qlab_court = [f"{int(y)}{qq}" for y, qq in
+              mc.groupby(["Year", "Quarter"])["value"].sum().index]
+claims_q = pd.Series(nat["Claims"].to_numpy(), index=qlab_court)
+ratio_q = pd.Series({k: 1000 * claims_q[k] / q_value(arrstock, k)
+                     for k in claims_q.index if k in qi})
+COVID_Q = ["2020Q2", "2020Q3", "2020Q4", "2021Q1", "2021Q2"]
+pre_q = [k for k in ratio_q.index
+         if "2013Q1" <= k <= "2023Q1" and k not in COVID_Q]
+post_q = [k for k in ratio_q.index if k >= "2023Q3"]
+xx = np.arange(len(pre_q), dtype=float)
+slope, intercept = np.polyfit(xx, ratio_q[pre_q].to_numpy(), 1)
+resid_sd = float((ratio_q[pre_q].to_numpy()
+                  - (intercept + slope * xx)).std(ddof=2))
+n_post = len(post_q)
+mde = 2.802 * resid_sd / np.sqrt(n_post)     # 80% power, two-sided 5%
+pre_mean = float(ratio_q[pre_q].mean())
+c8 = {
+    "outcome": "MoJ mortgage claims per 1,000 MLAR arrears cases, quarterly",
+    "pre_window": [pre_q[0], pre_q[-1]],
+    "pre_quarters_used": len(pre_q),
+    "covid_quarters_excluded": COVID_Q,
+    "pre_mean": round(pre_mean, 1),
+    "pre_trend_per_quarter": round(float(slope), 3),
+    "detrended_residual_sd": round(resid_sd, 2),
+    "post_window": [post_q[0], post_q[-1]],
+    "post_quarters": n_post,
+    "post_mean": round(float(ratio_q[post_q].mean()), 1),
+    "mde_level_shift_abs": round(float(mde), 2),
+    "mde_level_shift_pct_of_pre_mean": round(float(100 * mde / pre_mean), 1),
+}
+p(f"  pre-window {pre_q[0]}-{pre_q[-1]} ({len(pre_q)} quarters, COVID "
+  f"dropped): mean {pre_mean:.1f}, trend {slope:+.2f}/qtr, detrended sd "
+  f"{resid_sd:.2f}")
+p(f"  post-Charter {post_q[0]}-{post_q[-1]} ({n_post} quarters): mean "
+  f"{c8['post_mean']:.1f}")
+p(f"  MDE (80% power, two-sided 5%, level shift): {mde:.2f} claims per 1,000 "
+  f"arrears cases = {c8['mde_level_shift_pct_of_pre_mean']:.1f}% of the "
+  f"pre-Charter mean")
+out["checks"]["C8_rq2_power"] = c8
+
+# ------------------------------------------------------- C9: join closure
+p("\nC9. Join closure: is the C4 residual actually closable, and what does a "
+  "naive join cost?")
+LGR_2023 = {   # 2023 local government reorganisation, successor: predecessors
+    "E06000063": ["E07000026", "E07000028", "E07000029"],
+    "E06000064": ["E07000027", "E07000030", "E07000031"],
+    "E06000065": ["E07000163", "E07000164", "E07000165", "E07000166",
+                  "E07000167", "E07000168", "E07000169"],
+    "E06000066": ["E07000187", "E07000188", "E07000189", "E07000246"],
+}
+RECODE_2025 = {"E08000038": "E08000016",     # Barnsley
+               "E08000039": "E08000019"}     # Sheffield
+orphan_ts = sorted(ts_codes - recent_codes)
+lgr_ok = {s: all(pcode in ts_codes for pcode in ps)
+          for s, ps in LGR_2023.items()}
+recode_ok = {s: d in ts_codes for s, d in RECODE_2025.items()}
+consumed = {pcode for ps in LGR_2023.values() for pcode in ps}
+c9 = {
+    "orphan_ts054_codes_absent_from_moj_2024plus": orphan_ts,
+    "n_orphan_ts054": len(orphan_ts),
+    "lgr_successors_closable": lgr_ok,
+    "recode_successors_closable": recode_ok,
+    "orphans_consumed_exactly_by_lgr_crosswalk":
+        bool(consumed == set(orphan_ts)),
+}
+closed = sum(lgr_ok.values()) + sum(recode_ok.values())
+c9["codes_closed"] = closed
+c9["effective_2024plus_join_rate"] = round(
+    (len(recent_codes & ts_codes) + closed) / len(recent_codes), 4)
+p(f"  TS054 LTLAs absent from MoJ 2024+: {len(orphan_ts)}")
+p(f"  the 4 LGR successors' predecessor sets consume those orphans exactly: "
+  f"{c9['orphans_consumed_exactly_by_lgr_crosswalk']}")
+p(f"  2025 re-codings resolvable (Barnsley, Sheffield): {recode_ok}")
+p(f"  effective 2024+ join rate after the crosswalk: "
+  f"{c9['effective_2024plus_join_rate']:.1%}")
+
+# cost of a naive join: the 2025 re-coded rows are silently dropped
+naive_cost = {}
+for newc, oldc in RECODE_2025.items():
+    a = float(mla[(mla.la_code == newc) & (mla.year == 2025)
+                  & (mla.possession_action == "Claims")].value.sum())
+    b = float(mla[(mla.la_code == oldc) & (mla.year == 2025)
+                  & (mla.possession_action == "Claims")].value.sum())
+    naive_cost[newc] = {"successor_code_claims_2025": round(a),
+                        "legacy_code_claims_2025": round(b),
+                        "authority_total_2025": round(a + b),
+                        "pct_lost_by_naive_join": round(100 * a / (a + b), 1)}
+    p(f"  {newc}: 2025 claims split {b:,.0f} on the legacy code and "
+      f"{a:,.0f} on the successor; a naive join undercounts that authority "
+      f"by {100 * a / (a + b):.1f}% in 2025")
+c9["naive_join_cost_2025_recodes"] = naive_cost
+tot24 = float(mla[(mla.year >= 2024)
+                  & (mla.possession_action == "Claims")].value.sum())
+lost24 = float(mla[(mla.year >= 2024)
+                   & (mla.la_code.isin(RECODE_2025))
+                   & (mla.possession_action == "Claims")].value.sum())
+c9["naive_join_national_claims_loss_pct_2024plus"] = round(
+    100 * lost24 / tot24, 2)
+p(f"  nationally that is {lost24:,.0f} of {tot24:,.0f} 2024+ mortgage claims "
+  f"({100 * lost24 / tot24:.2f}%): immaterial in aggregate, material for "
+  f"two authorities")
+out["checks"]["C9_join_closure"] = c9
+
+# --------------------------------------------- C10: court-panel thinness
+p("\nC10. Court-panel thinness for RQ3")
+ep3 = mc[(mc.Year >= 2022) & (mc.Year <= 2025)
+         & (mc.possession_action == "Repossessions")]
+byc = ep3.groupby("court")["value"].sum()
+active = byc[byc > 0]
+c10 = {
+    "courts_total": int(mc.court.nunique()),
+    "courts_with_any_repossession_2022_25": int((byc > 0).sum()),
+    "median_repossessions_per_active_court": float(active.median()),
+    "q1_repossessions_per_active_court": float(active.quantile(0.25)),
+    "q3_repossessions_per_active_court": float(active.quantile(0.75)),
+    "active_courts_under_10_events": int((active < 10).sum()),
+}
+p(f"  {c10['courts_with_any_repossession_2022_25']} of "
+  f"{c10['courts_total']} courts record a mortgage repossession in 2022-25")
+p(f"  per active court: median {c10['median_repossessions_per_active_court']:.0f}, "
+  f"IQR {c10['q1_repossessions_per_active_court']:.0f}-"
+  f"{c10['q3_repossessions_per_active_court']:.0f}; "
+  f"{c10['active_courts_under_10_events']} active courts under 10 events")
+out["checks"]["C10_court_panel"] = c10
+
 # ------------------------------------------------------------------ verdict
 p("\n" + "=" * 78)
 checks_pass = {
@@ -390,7 +657,24 @@ checks_pass = {
     "C6_windows_adequate": all(v["quarters_before"] >= 8
                                and v["quarters_after"] >= 8
                                for v in c6.values()),
+    "C7_wedge_survives_every_scope_choice": c7["all_cells_exceed_2x"]
+    and section_check and stock_check,
+    "C9_join_closable": c9["effective_2024plus_join_rate"] >= 0.99,
+    "C10_court_panel_usable":
+        c10["courts_with_any_repossession_2022_25"] >= 100,
 }
+# C8 is a power measurement, not a pass/fail gate: it is reported, and it
+# sets RQ2's marginal status rather than the paper's verdict.
+marginal_flags = {
+    "C8_rq2_underpowered_for_small_effects":
+        c8["mde_level_shift_pct_of_pre_mean"] > 15.0,
+    "C5_headline_was_scope_inconsistent": True,
+    "C7_compression_factor_is_a_range_not_a_point":
+        (c7["compression_max"] - c7["compression_min"]) > 1.0,
+    "C7_wedge_narrowing_in_latest_year":
+        c7["latest_year_scope_consistent"] < c7["scope_consistent_preferred"],
+}
+out["marginal_flags"] = marginal_flags
 out["named_checks_pass"] = checks_pass
 for k, v in checks_pass.items():
     p(f"  {k}: {'PASS' if v else 'FAIL'}")
@@ -408,10 +692,32 @@ out["caveats"] = [
     "CML severity bands are months-in-arrears counts; MLAR bands are "
     "percent-of-balance. The severity crosswalk (months-equivalent "
     "mapping) is a G2 methods task, standard in the BoE/FCA literature.",
-    f"LA-code join loses {len(unmatched)} codes to the 2023 local "
-    "government reorganisation; a standard ONS LTLA 2021-to-2023 lookup "
-    "closes it (G1 task).",
+    f"LA-code join loses {len(unmatched)} codes across the full window to "
+    "the 2023 local government reorganisation and the 2025 Barnsley and "
+    "Sheffield re-codings. C9 shows the 2024+ residual closes to "
+    f"{c9['effective_2024plus_join_rate']:.1%} with a standard ONS "
+    "crosswalk, and quantifies what a naive join would cost.",
+    "CORRECTION to the 2026-07-20 run: the 4.49x headline compression "
+    "factor divides England and Wales court repossessions by UK MLAR "
+    "arrears cases. C7 recomputes it across scopes and years: the factor "
+    f"ranges {c7['compression_min']:.2f}x to {c7['compression_max']:.2f}x, "
+    "and the scope-consistent MLAR-over-MLAR figure is "
+    f"{c7['scope_consistent_preferred']:.2f}x for 2024. The wedge is real "
+    "in every cell, but it must be quoted as a range with its scope named, "
+    "never as a bare 4.49x.",
+    f"The wedge is narrowing: the scope-consistent factor falls from "
+    f"{c7['scope_consistent_preferred']:.2f}x (2024) to "
+    f"{c7['latest_year_scope_consistent']:.2f}x (2025). The paper must "
+    "date its headline, because the phenomenon is still moving.",
+    f"RQ2 is the weak arm. On {c8['post_quarters']} post-Charter quarters "
+    f"the ITS can only detect a level shift of "
+    f"{c8['mde_level_shift_pct_of_pre_mean']:.1f}% of the pre-Charter "
+    "claims-to-arrears mean or larger. A modest genuine diversion would "
+    "return a null, so RQ2 must be reported with this MDE attached.",
 ]
+p("\nMarginal flags (reported, not verdict-changing):")
+for k, v in marginal_flags.items():
+    p(f"  {k}: {v}")
 p(f"\nSTAGE-0 VERDICT: {verdict}")
 p("=" * 78)
 

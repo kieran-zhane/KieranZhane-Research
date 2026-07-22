@@ -1,7 +1,7 @@
-# UK-26 — Stretching the Chain: Mandated Payment-Practices Disclosure as a Corporate Distress Signal
+# UK-26. Stretching the Chain: Mandated Payment-Practices Disclosure as a Corporate Distress Signal
 
 Candidate code CR-6 (NEXT-WAVE-CREDIT.md) · Pillar: credit risk · Sector: SME/corporate trade credit
-Tier 2 · Identification risk: moderate · Status: STAGE-0 GATE (opened 2026-07-20)
+Tier 2 · Identification risk: moderate · Status: STAGE-0 PASSED (gate run 2026-07-20, verified 2026-07-21)
 Target ladder: Journal of Banking and Finance -> Journal of Corporate Finance -> IRFA.
 
 Working title: "Stretching the Chain: Do a Firm's Own Payment Practices Reveal Its

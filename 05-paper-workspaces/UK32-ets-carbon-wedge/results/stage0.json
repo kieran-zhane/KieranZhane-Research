@@ -1,0 +1,415 @@
+{
+  "candidate": "SUS-6 / UK32",
+  "title": "The post-Brexit carbon-cost wedge",
+  "seed": 0,
+  "retrieval_date": "2026-07-22",
+  "uk_registry": {
+    "accounts_total": 1415,
+    "stationary_installations_OHA": 779,
+    "aircraft_operators_AOHA": 636,
+    "distinct_operators": 495,
+    "distinct_installation_ids": 779,
+    "nace_present": 759,
+    "nace_distinct": 90,
+    "surrender_status_present_by_year": {
+      "2021": 699,
+      "2022": 693,
+      "2023": 695,
+      "2024": 704,
+      "2025": 703
+    },
+    "surrender_status_values": [
+      "A",
+      "B",
+      "C",
+      "EXCLUDED",
+      "NOT_APPLICABLE"
+    ]
+  },
+  "emissions_by_year": {
+    "2021": {
+      "installations_reporting": 687,
+      "total_tco2e": 104383814
+    },
+    "2022": {
+      "installations_reporting": 678,
+      "total_tco2e": 102779945
+    },
+    "2023": {
+      "installations_reporting": 686,
+      "total_tco2e": 87874628
+    },
+    "2024": {
+      "installations_reporting": 688,
+      "total_tco2e": 76633536
+    },
+    "2025": {
+      "installations_reporting": 682,
+      "total_tco2e": 71124762
+    }
+  },
+  "emissions_2026_partial_installations": 0,
+  "external_validation_2024": {
+    "desnz_report_installation_total_tco2e": 76644696,
+    "registry_sum_tco2e": 76633536,
+    "relative_gap": -0.000146
+  },
+  "concentration_2024": {
+    "top10_installation_share": 0.3157,
+    "top50_installation_share": 0.6843,
+    "top_sectors_tco2e": {
+      "Production of electricity": 30194037,
+      "Manufacture of refined petroleum products": 11263477,
+      "Manufacture of basic iron and steel and of ferro-alloys ": 6521212,
+      "Extraction of crude petroleum": 5995861,
+      "Manufacture of cement": 5106468,
+      "Extraction of natural gas": 4535910
+    }
+  },
+  "free_allocation_by_year": {
+    "2021": {
+      "rows_with_installation_id": 784,
+      "rows_with_entitlement": 784,
+      "total_free_allocation": 37804803
+    },
+    "2022": {
+      "rows_with_installation_id": 784,
+      "rows_with_entitlement": 784,
+      "total_free_allocation": 35343805
+    },
+    "2023": {
+      "rows_with_installation_id": 784,
+      "rows_with_entitlement": 784,
+      "total_free_allocation": 32530766
+    },
+    "2024": {
+      "rows_with_installation_id": 784,
+      "rows_with_entitlement": 784,
+      "total_free_allocation": 30827723
+    },
+    "2025": {
+      "rows_with_installation_id": 784,
+      "rows_with_entitlement": 784,
+      "total_free_allocation": 24857799
+    }
+  },
+  "free_allocation_crosscheck_govuk_table": {
+    "2021": {
+      "joined_installations": 483,
+      "registry_installations_with_nonzero_allocation": 464,
+      "row_agreement_within_1_allowance": 1.0,
+      "registry_total": 37804803,
+      "govuk_table_total": 37804803,
+      "total_gap": 0.0
+    },
+    "2022": {
+      "joined_installations": 483,
+      "registry_installations_with_nonzero_allocation": 450,
+      "row_agreement_within_1_allowance": 1.0,
+      "registry_total": 35343805,
+      "govuk_table_total": 35343805,
+      "total_gap": 0.0
+    },
+    "2023": {
+      "joined_installations": 483,
+      "registry_installations_with_nonzero_allocation": 441,
+      "row_agreement_within_1_allowance": 1.0,
+      "registry_total": 32530766,
+      "govuk_table_total": 32530766,
+      "total_gap": 0.0
+    },
+    "2024": {
+      "joined_installations": 483,
+      "registry_installations_with_nonzero_allocation": 434,
+      "row_agreement_within_1_allowance": 1.0,
+      "registry_total": 30827723,
+      "govuk_table_total": 30827723,
+      "total_gap": 0.0
+    },
+    "2025": {
+      "joined_installations": 483,
+      "registry_installations_with_nonzero_allocation": 416,
+      "row_agreement_within_1_allowance": 1.0,
+      "registry_total": 24857799,
+      "govuk_table_total": 24857799,
+      "total_gap": 0.0
+    }
+  },
+  "net_short_by_year": {
+    "2021": {
+      "id_join_rate": 1.0,
+      "installations_with_emissions_and_alloc": 687,
+      "net_short_installations": 633,
+      "net_short_share": 0.9214,
+      "sum_positive_short_tco2e": 68827803,
+      "aggregate_net_short_tco2e": 66579011,
+      "total_emissions_tco2e": 104383814,
+      "total_free_alloc_allowances": 37804803,
+      "free_alloc_share_of_emissions": 0.3622
+    },
+    "2022": {
+      "id_join_rate": 1.0,
+      "installations_with_emissions_and_alloc": 678,
+      "net_short_installations": 623,
+      "net_short_share": 0.9189,
+      "sum_positive_short_tco2e": 70023271,
+      "aggregate_net_short_tco2e": 67436140,
+      "total_emissions_tco2e": 102779945,
+      "total_free_alloc_allowances": 35343805,
+      "free_alloc_share_of_emissions": 0.3439
+    },
+    "2023": {
+      "id_join_rate": 1.0,
+      "installations_with_emissions_and_alloc": 686,
+      "net_short_installations": 619,
+      "net_short_share": 0.9023,
+      "sum_positive_short_tco2e": 57227437,
+      "aggregate_net_short_tco2e": 55343862,
+      "total_emissions_tco2e": 87874628,
+      "total_free_alloc_allowances": 32530766,
+      "free_alloc_share_of_emissions": 0.3702
+    },
+    "2024": {
+      "id_join_rate": 1.0,
+      "installations_with_emissions_and_alloc": 688,
+      "net_short_installations": 614,
+      "net_short_share": 0.8924,
+      "sum_positive_short_tco2e": 48310297,
+      "aggregate_net_short_tco2e": 45805813,
+      "total_emissions_tco2e": 76633536,
+      "total_free_alloc_allowances": 30827723,
+      "free_alloc_share_of_emissions": 0.4023
+    },
+    "2025": {
+      "id_join_rate": 1.0,
+      "installations_with_emissions_and_alloc": 682,
+      "net_short_installations": 608,
+      "net_short_share": 0.8915,
+      "sum_positive_short_tco2e": 48227906,
+      "aggregate_net_short_tco2e": 46266963,
+      "total_emissions_tco2e": 71124762,
+      "total_free_alloc_allowances": 24857799,
+      "free_alloc_share_of_emissions": 0.3495
+    }
+  },
+  "eu_comparison": {
+    "eea_verified_emission_countries_2024": 30,
+    "eea_free_allocation_metric_present": true,
+    "GB_baseline_years": "2005-2020",
+    "XI_northern_ireland_years": "2005-2025",
+    "eu_activity_codes": 31,
+    "XI_verified_emissions_by_year": {
+      "2021": 6224972,
+      "2022": 5996184,
+      "2023": 4399842,
+      "2024": 4105388,
+      "2025": 3885344
+    },
+    "XI_distinct_activity_codes_2021_2025": 2,
+    "XI_activity_by_year_cells_2021_2025": 10
+  },
+  "price_wedge": {
+    "uka_source": "DESNZ Functioning of the UK carbon market reports, Table 1 auction outcomes",
+    "eua_source": "EEX EUA primary market auction reports, contract T3PA, successful auctions",
+    "fx_source": "ECB reference exchange rate, GBP per EUR, daily",
+    "uka_parse_validation": [
+      {
+        "year": 2021,
+        "source": "desnz_functioning_uk_carbon_market_2021_2022.pdf",
+        "page": 10,
+        "n_auctions": 16,
+        "parsed_min": 42.01,
+        "parsed_max": 71.32,
+        "prose_min": 42.01,
+        "prose_max": 71.32,
+        "prose_agrees": true
+      },
+      {
+        "year": 2022,
+        "source": "desnz_functioning_uk_carbon_market_2021_2022.pdf",
+        "page": 12,
+        "n_auctions": 25,
+        "parsed_min": 62.21,
+        "parsed_max": 90.0,
+        "prose_min": 62.21,
+        "prose_max": 90.0,
+        "prose_agrees": true
+      },
+      {
+        "year": 2023,
+        "source": "desnz_functioning_uk_carbon_market_2023.pdf",
+        "page": 10,
+        "n_auctions": 25,
+        "parsed_min": 33.1,
+        "parsed_max": 79.55,
+        "prose_min": 33.1,
+        "prose_max": 79.55,
+        "prose_agrees": true
+      },
+      {
+        "year": 2024,
+        "source": "desnz_functioning_uk_carbon_market_2024.pdf",
+        "page": 11,
+        "n_auctions": 25,
+        "parsed_min": 32.1,
+        "parsed_max": 46.92,
+        "prose_min": 32.1,
+        "prose_max": 46.92,
+        "prose_agrees": true
+      }
+    ],
+    "uka_auction_years": [
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "eua_auction_years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "fx_observations": 1421,
+    "annual_panel": [
+      {
+        "year": 2021,
+        "uka_auctions": 16,
+        "eua_auctions": 223,
+        "computable": true,
+        "window_start": "2021-05-19",
+        "window_end": "2021-12-15",
+        "matched_n_eua_auctions": 147.0,
+        "matched_fx_gbp_per_eur": 0.85371,
+        "matched_uka_gbp": 51.41,
+        "matched_eua_gbp": 50.4,
+        "matched_wedge_gbp": 1.01,
+        "calendar_n_eua_auctions": 223.0,
+        "calendar_fx_gbp_per_eur": 0.8596,
+        "calendar_uka_gbp": 51.41,
+        "calendar_eua_gbp": 45.49,
+        "calendar_wedge_gbp": 5.92
+      },
+      {
+        "year": 2022,
+        "uka_auctions": 25,
+        "eua_auctions": 213,
+        "computable": true,
+        "window_start": "2022-01-12",
+        "window_end": "2022-12-14",
+        "matched_n_eua_auctions": 208.0,
+        "matched_fx_gbp_per_eur": 0.8521,
+        "matched_uka_gbp": 75.42,
+        "matched_eua_gbp": 67.87,
+        "matched_wedge_gbp": 7.55,
+        "calendar_n_eua_auctions": 213.0,
+        "calendar_fx_gbp_per_eur": 0.85276,
+        "calendar_uka_gbp": 75.42,
+        "calendar_eua_gbp": 68.0,
+        "calendar_wedge_gbp": 7.41
+      },
+      {
+        "year": 2023,
+        "uka_auctions": 25,
+        "eua_auctions": 215,
+        "computable": true,
+        "window_start": "2023-01-11",
+        "window_end": "2023-12-13",
+        "matched_n_eua_auctions": 210.0,
+        "matched_fx_gbp_per_eur": 0.86961,
+        "matched_uka_gbp": 53.38,
+        "matched_eua_gbp": 72.67,
+        "matched_wedge_gbp": -19.3,
+        "calendar_n_eua_auctions": 215.0,
+        "calendar_fx_gbp_per_eur": 0.86979,
+        "calendar_uka_gbp": 53.38,
+        "calendar_eua_gbp": 72.41,
+        "calendar_wedge_gbp": -19.03
+      },
+      {
+        "year": 2024,
+        "uka_auctions": 25,
+        "eua_auctions": 213,
+        "computable": true,
+        "window_start": "2024-01-10",
+        "window_end": "2024-12-11",
+        "matched_n_eua_auctions": 210.0,
+        "matched_fx_gbp_per_eur": 0.84714,
+        "matched_uka_gbp": 37.18,
+        "matched_eua_gbp": 54.83,
+        "matched_wedge_gbp": -17.65,
+        "calendar_n_eua_auctions": 213.0,
+        "calendar_fx_gbp_per_eur": 0.84662,
+        "calendar_uka_gbp": 37.18,
+        "calendar_eua_gbp": 54.81,
+        "calendar_wedge_gbp": -17.63
+      },
+      {
+        "year": 2025,
+        "uka_auctions": 0,
+        "eua_auctions": 213,
+        "computable": false,
+        "window_start": null,
+        "window_end": null,
+        "matched_n_eua_auctions": null,
+        "matched_fx_gbp_per_eur": null,
+        "matched_uka_gbp": null,
+        "matched_eua_gbp": null,
+        "matched_wedge_gbp": null,
+        "calendar_n_eua_auctions": null,
+        "calendar_fx_gbp_per_eur": null,
+        "calendar_uka_gbp": null,
+        "calendar_eua_gbp": null,
+        "calendar_wedge_gbp": null
+      }
+    ],
+    "max_abs_wedge_gbp_matched": 19.3,
+    "sign_switches": true,
+    "convention_spread_gbp_by_year": {
+      "2021": 4.91,
+      "2022": 0.14,
+      "2023": 0.27,
+      "2024": 0.02
+    },
+    "max_convention_spread_gbp": 4.91,
+    "max_convention_spread_gbp_ex_partial_2021": 0.27,
+    "years_not_computable": [
+      2025
+    ],
+    "scheme_wide_wedge_gbp_bn_matched": {
+      "2021": 0.07,
+      "2022": 0.529,
+      "2023": -1.104,
+      "2024": -0.853
+    }
+  },
+  "rq3_window": {
+    "complete_scheme_years": 5,
+    "post_cbam_announcement_years": [
+      2024,
+      2025
+    ]
+  },
+  "verdict_conditions": {
+    "installation-level verified emissions observable (>=500 in 2024)": true,
+    "emissions panel spans 2021-2025": true,
+    "registry emissions total agrees with the DESNZ published 2024 total (<0.1%)": true,
+    "installation-level free allocation observable": true,
+    "gov.uk allocation table agrees with the registry (>=95% of rows)": true,
+    "emissions<->allocation ID join >= 0.95 (2024)": true,
+    "net short position computable; majority net-short (2024)": true,
+    "sector (NACE) present for the distributional cut": true,
+    "operator identity present for the CH bridge": true,
+    "per-year surrender status present for the RQ3 compliance read": true,
+    "EU comparison group observable (EEA verified emissions + allocation)": true,
+    "EU-priced control inside the UK (XI / Northern Ireland) spans 2021-2025": true,
+    "UKA auction series parsed and validated against the reports' own prose": true,
+    "price wedge computable from published auctions for >=4 of 5 panel years": true,
+    "price wedge materially non-zero and time-varying": true,
+    "wedge robust to the price convention across all panel years (spread < GBP 3/tCO2e)": false,
+    "wedge robust to the price convention in the full UK auction years 2022-2024 (spread < GBP 3/tCO2e)": true
+  },
+  "conditions_met": "16/17",
+  "verdict": "MARGINAL"
+}

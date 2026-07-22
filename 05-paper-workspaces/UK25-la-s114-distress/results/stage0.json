@@ -1,0 +1,178 @@
+{
+  "candidate": "CR-5",
+  "paper": "UK25",
+  "run_date": "2026-07-21",
+  "verdict": "MARGINAL",
+  "panel": {
+    "vintages": 15,
+    "span": [
+      "2010-11",
+      "2024-25"
+    ],
+    "per_year": {
+      "2015-16": {
+        "file": "RS_2015-16_data_by_LA_-_Revision.xlsx",
+        "la_rows": 444,
+        "ons_coded": 443
+      },
+      "2016-17": {
+        "file": "RS_2016-17_data_by_LA.xlsx",
+        "la_rows": 446,
+        "ons_coded": 445
+      },
+      "2017-18": {
+        "file": "RS_2017-18_data_by_LA_-_revised_.ods",
+        "la_rows": 445,
+        "ons_coded": 444
+      },
+      "2018-19": {
+        "file": "RS_2018-19_data_by_LA.ods",
+        "la_rows": 444,
+        "ons_coded": 443
+      },
+      "2019-20": {
+        "file": "RS_2019-20_data_by_LA.ods",
+        "la_rows": 436,
+        "ons_coded": 435
+      },
+      "2020-21": {
+        "file": "RS_2020-21_data_by_LA_March_2025.ods",
+        "la_rows": 432,
+        "ons_coded": 431
+      },
+      "2021-22": {
+        "file": "RS_2021-22_data_by_LA_July_2025.ods",
+        "la_rows": 427,
+        "ons_coded": 426
+      },
+      "2022-23": {
+        "file": "RS_2022-23_data_by_LA.ods",
+        "la_rows": 427,
+        "ons_coded": 426
+      },
+      "2023-24": {
+        "file": "RS_2023-24_data_by_LA.ods",
+        "la_rows": 412,
+        "ons_coded": 411
+      },
+      "2024-25": {
+        "file": "RS_LA_Data_2024-25_data_by_LA.ods",
+        "la_rows": 411,
+        "ons_coded": 410
+      },
+      "2010-11": {
+        "file": "Revenue_Outturn_Summary__RS__data_2010-11_by_LA_-_27-Nov-2012-v2.xls",
+        "la_rows": 444,
+        "ons_coded": 0
+      },
+      "2011-12": {
+        "file": "Revenue_Outturn_Summary__RS__data_2011-12_by_LA_-_Revised_28-Nov-2013.xls",
+        "la_rows": 444,
+        "ons_coded": 0
+      },
+      "2012-13": {
+        "file": "Revenue_Outturn_Summary__RS__data_2012-13_by_LA__Revised__-_18-Feb-2014.xls",
+        "la_rows": 444,
+        "ons_coded": 0
+      },
+      "2013-14": {
+        "file": "Revenue_Outturn_Summary__RS__data_2013-14_by_LA_-_Revised_28-Jan-2015.xls",
+        "la_rows": 444,
+        "ons_coded": 0
+      },
+      "2014-15": {
+        "file": "Revenue_Outturn_Summary__RS__data_2014-15_by_LA_-_02-Feb-2016.xls",
+        "la_rows": 444,
+        "ons_coded": 369
+      }
+    },
+    "principal_authorities_recent": 317,
+    "fields": {
+      "unallocated_reserves_opening": true,
+      "unallocated_reserves_closing": true,
+      "earmarked_reserves_closing": true,
+      "net_current_expenditure": true,
+      "total_service_expenditure": true,
+      "external_interest_payments": true,
+      "council_tax_requirement": true
+    },
+    "core_panel_ok": true
+  },
+  "events": {
+    "efs_authority_year": 87,
+    "efs_distinct": 50,
+    "s114_total": 17,
+    "s114_modern_2018plus": 11,
+    "s114_distinct": 13,
+    "events_thin_flag": true
+  },
+  "join": {
+    "efs_matched": 50,
+    "efs_total": 50,
+    "efs_rate": 1.0,
+    "efs_unmatched": [],
+    "s114_matched": 13,
+    "s114_total": 13,
+    "s114_rate": 1.0,
+    "s114_unmatched": [],
+    "s114_modern_matched": 7,
+    "s114_modern_total": 7,
+    "pwlb_borrowers_matched": 267,
+    "pwlb_borrowers_total": 1455,
+    "join_ok": true
+  },
+  "triangulation": {
+    "pwlb_stock": {
+      "loans": 16076,
+      "borrowers": 1456,
+      "advance_min": "1946-08-23",
+      "advance_max": "2026-03-31",
+      "loans_2010plus": 10236,
+      "has_outstanding_balance": true,
+      "has_rate": true,
+      "has_maturity": true
+    },
+    "pwlb_monthly": {
+      "monthly_files": [
+        "pwl202601.xls",
+        "pwl202602.xls",
+        "pwl202603.xls",
+        "pwl202604.xls",
+        "pwl202605.xls",
+        "pwl202606.xls"
+      ],
+      "n_monthly": 6,
+      "monthly_columns": [
+        "Settlement Date",
+        "Maturity Date",
+        "Counterparty Name",
+        "Amount Advanced (\u00a3)",
+        "Loan Type and Repayment Method",
+        "Interest Rate (%)",
+        "Months to Expenditure",
+        "Concessionary Rate"
+      ]
+    },
+    "council_tax": {
+      "files": [
+        "Table_6_2015-16.xlsx",
+        "Table_6_2020-21_revised.xlsx",
+        "Table_6_2024-25.ods"
+      ],
+      "n_years_sampled": 3,
+      "ons_keyed": true
+    },
+    "triangulation_ok": true
+  },
+  "secondary": {
+    "audit": {
+      "files": [],
+      "present": false
+    },
+    "gaps": [
+      "audit-delay record not yet downloaded (RQ3, G1 pull)",
+      "PWLB monthly history thin (6 months on disk); reconstruct drawdowns from stock advance-dates or backfill monthly (G2)",
+      "council-tax collection only 3 years sampled (G1 full pull)"
+    ]
+  }
+}

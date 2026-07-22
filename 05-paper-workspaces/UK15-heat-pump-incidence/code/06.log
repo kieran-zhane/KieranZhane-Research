@@ -1,0 +1,31 @@
+RQ2 coverage validation (England and Wales):
+  epc_bus_window_retrofit_properties_ew: 75,393
+  bus_redemptions_paid_hp_to_mar2026_ew: 79,704
+  raw_ratio_epc_over_bus: 0.9459
+  detector_false_positive_prior_cert_already_heat_pump: 18,096
+  false_positive_share: 0.24
+  properties_after_stripping_known_prior_heat_pump: 57,297
+  ratio_after_stripping: 0.7189
+  observed_switchers: 34,284
+  no_prior_certificate: 23,013
+
+composition against the official BUS population:
+  epc_detected_rural_share_england: 0.5682
+  bus_official_rural_share: 0.4883
+  epc_switchers_previously_mains_gas_share: 0.2879
+  epc_switchers_with_readable_prior_fuel: 31047
+  bus_official_on_gas_grid_share: 0.6203
+
+reweighted to the official rural share (0.488): C_IMD = -0.0028 [-0.0207, +0.0163], C_value = +0.1359 [+0.1138, +0.1548]
+
+RQ1 profile, BUS-window properties (England and Wales):
+  property type: {'House': 46148, 'Bungalow': 16510, 'Flat': 11942, 'Maisonette': 722, 'Park home': 71}
+  tenure: {'owner-occupied': 36565, 'rented (social)': 26973, 'rented (private)': 8728, 'unknown': 3127}
+  technology: {'air_source': 70179, 'ground_source': 4719, 'water_source': 427, 'other_hp': 59, 'community': 9}
+  country: {'England': 69343, 'Wales': 6048, 'England and Wales': 2}
+  median floor area: 82 m2
+
+Scottish register (RQ1 diffusion census only):
+  Scotland: 40 quarterly files, 1,500,351 certificates, 57,957 heat-pump certificates (8s)
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/results/supporting.json

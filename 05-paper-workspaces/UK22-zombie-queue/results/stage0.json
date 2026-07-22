@@ -1,0 +1,283 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "seed": 0,
+  "retrieval_date": "2026-07-21",
+  "checks": {
+    "i_repd": {
+      "n_vintages_on_disk": 3,
+      "vintages": [
+        {
+          "file": "REPD_Publication_Q3_2025.csv",
+          "rows": 13524,
+          "has_development_status_short": true,
+          "date_cols_present": {
+            "Planning Application Submitted": true,
+            "Planning Permission Granted": true,
+            "Under Construction": true,
+            "Operational": true,
+            "Planning Permission Refused": true,
+            "Planning Application Withdrawn": true
+          },
+          "date_cols_nonnull": {
+            "Planning Application Submitted": 13246,
+            "Planning Permission Granted": 8940,
+            "Under Construction": 2397,
+            "Operational": 3049,
+            "Planning Permission Refused": 1970,
+            "Planning Application Withdrawn": 835
+          },
+          "id_col": "Ref ID",
+          "has_operator_col": true
+        },
+        {
+          "file": "REPD_publication_Q1_2026.csv",
+          "rows": 14316,
+          "has_development_status_short": true,
+          "date_cols_present": {
+            "Planning Application Submitted": true,
+            "Planning Permission Granted": true,
+            "Under Construction": true,
+            "Operational": true,
+            "Planning Permission Refused": true,
+            "Planning Application Withdrawn": true
+          },
+          "date_cols_nonnull": {
+            "Planning Application Submitted": 14029,
+            "Planning Permission Granted": 9645,
+            "Under Construction": 2453,
+            "Operational": 3105,
+            "Planning Permission Refused": 2062,
+            "Planning Application Withdrawn": 874
+          },
+          "id_col": "Ref ID",
+          "has_operator_col": true
+        },
+        {
+          "file": "repd-september-2021.csv",
+          "rows": 6688,
+          "has_development_status_short": true,
+          "date_cols_present": {
+            "Planning Application Submitted": true,
+            "Planning Permission Granted": true,
+            "Under Construction": true,
+            "Operational": true,
+            "Planning Permission Refused": true,
+            "Planning Application Withdrawn": true
+          },
+          "date_cols_nonnull": {
+            "Planning Application Submitted": 6379,
+            "Planning Permission Granted": 4154,
+            "Under Construction": 2043,
+            "Operational": 2735,
+            "Planning Permission Refused": 1438,
+            "Planning Application Withdrawn": 563
+          },
+          "id_col": "Ref",
+          "has_operator_col": true
+        }
+      ],
+      "all_have_development_status_short": true,
+      "all_have_submitted_dates": true,
+      "latest_vintage": "REPD_publication_Q1_2026.csv",
+      "latest_status_counts": {
+        "Awaiting Construction": 5597,
+        "Operational": 3100,
+        "Application Submitted": 1684,
+        "Application Refused": 900,
+        "Revised": 814,
+        "Application Withdrawn": 647,
+        "Under Construction": 436,
+        "Abandoned": 387,
+        "Planning Permission Expired": 336,
+        "Appeal Refused": 314,
+        "Appeal Withdrawn": 49,
+        "Decommissioned": 32,
+        "No Application Required": 14,
+        "Appeal Lodged": 5,
+        "Application Granted": 1
+      },
+      "latest_attrition_rows": 2665,
+      "latest_progression_rows": 9134,
+      "latest_pending_rows": 2517,
+      "duration_app_to_operational_yrs": {
+        "n": 2916,
+        "median": 2.04,
+        "p90": 6.58
+      },
+      "schema_note": "'Planning Permission  Granted' has a double space in the 2025/2026 vintages vs single space in Sep-2021; header whitespace normalised. Sep-2021 uses 'Ref' not 'Ref ID'."
+    },
+    "ii_tec": {
+      "n_snapshots": 7,
+      "date_span": [
+        "2023-02-14",
+        "2026-07-17"
+      ],
+      "snapshots": [
+        {
+          "date": "2023-02-14",
+          "file": "tec_snapshot_2023-02-14.csv",
+          "rows": 1063,
+          "unique_project_ids": 953,
+          "median_id_len": 15,
+          "has_gate": false
+        },
+        {
+          "date": "2023-12-08",
+          "file": "tec_snapshot_2023-12-08.csv",
+          "rows": 1560,
+          "unique_project_ids": 1421,
+          "median_id_len": 15,
+          "has_gate": false
+        },
+        {
+          "date": "2024-06-01",
+          "file": "tec_snapshot_2024-06-01.csv",
+          "rows": 1838,
+          "unique_project_ids": 1689,
+          "median_id_len": 18,
+          "has_gate": false
+        },
+        {
+          "date": "2024-10-02",
+          "file": "tec_snapshot_2024-10-02.csv",
+          "rows": 1896,
+          "unique_project_ids": 1755,
+          "median_id_len": 18,
+          "has_gate": false
+        },
+        {
+          "date": "2024-12-25",
+          "file": "tec_snapshot_2024-12-25.csv",
+          "rows": 1970,
+          "unique_project_ids": 1832,
+          "median_id_len": 18,
+          "has_gate": false
+        },
+        {
+          "date": "2025-07-24",
+          "file": "tec_snapshot_2025-07-24.csv",
+          "rows": 2280,
+          "unique_project_ids": 2081,
+          "median_id_len": 18,
+          "has_gate": false
+        },
+        {
+          "date": "2026-07-17",
+          "file": "tec-register-17-july-2026.csv",
+          "rows": 2216,
+          "unique_project_ids": 2070,
+          "median_id_len": 18,
+          "has_gate": true
+        }
+      ],
+      "gate_column_present_current": true,
+      "gate_distribution_current": {
+        "nan": 1431,
+        "1.0": 725,
+        "2.0": 60
+      },
+      "diff_first_to_last": {
+        "exits": 61,
+        "entries": 1178,
+        "persisted": 892
+      },
+      "consecutive_diff_exit_total": 129,
+      "consecutive_diff_detail": [
+        {
+          "from": "2023-02-14",
+          "to": "2023-12-08",
+          "exits": 18,
+          "entries": 486,
+          "persisted": 935
+        },
+        {
+          "from": "2023-12-08",
+          "to": "2024-06-01",
+          "exits": 14,
+          "entries": 282,
+          "persisted": 1407
+        },
+        {
+          "from": "2024-06-01",
+          "to": "2024-10-02",
+          "exits": 22,
+          "entries": 88,
+          "persisted": 1667
+        },
+        {
+          "from": "2024-10-02",
+          "to": "2024-12-25",
+          "exits": 19,
+          "entries": 96,
+          "persisted": 1736
+        },
+        {
+          "from": "2024-12-25",
+          "to": "2025-07-24",
+          "exits": 29,
+          "entries": 278,
+          "persisted": 1803
+        },
+        {
+          "from": "2025-07-24",
+          "to": "2026-07-17",
+          "exits": 27,
+          "entries": 16,
+          "persisted": 2054
+        }
+      ],
+      "id_format_note": "Project IDs are Salesforce record IDs: 15-char in the 2023 snapshot, 18-char (15 + checksum) from 2024 on; reconciled by 15-char truncation. Project Number (PRO-00xxxx) present from 2024 as an alternate key.",
+      "tec_projname_in_repd_sitename": {
+        "hits": 172,
+        "n": 2216,
+        "rate": 0.0776
+      },
+      "tec_custname_in_repd_operator": {
+        "hits": 528,
+        "n": 2216,
+        "rate": 0.2383
+      }
+    },
+    "iii_ch": {
+      "ch_rows": 5734779,
+      "ch_unique_norm_names": 5728499,
+      "unique_developer_names": 1386,
+      "unique_match_rate": 0.9639,
+      "unique_matched": 1336,
+      "sample_n": 100,
+      "sample_match_rate": 0.97,
+      "sample_matched": 97,
+      "matched_accounts_category": {
+        "FULL": 354,
+        "TOTAL EXEMPTION FULL": 266,
+        "SMALL": 264,
+        "AUDIT EXEMPTION SUBSIDIARY": 161,
+        "MICRO ENTITY": 110,
+        "DORMANT": 106,
+        "NO ACCOUNTS FILED": 46,
+        "GROUP": 18,
+        "UNAUDITED ABRIDGED": 9,
+        "MEDIUM": 1,
+        "AUDITED ABRIDGED": 1
+      },
+      "matched_thin_accounts": 262,
+      "matched_thin_share": 0.1961,
+      "matched_status": {
+        "Active": 1330,
+        "Active - Proposal to Strike off": 4,
+        "Liquidation": 1,
+        "In Administration/Administrative Receiver": 1
+      },
+      "matched_in_gazette_feed": 0,
+      "gazette_feed_rows": 55716,
+      "matched_insolvency_status": 6,
+      "note": "exact-normalised join is a conservative lower bound; UK-1a fuzzy/address-assisted matching recovers more. Substance taxonomy (accounts_category) observable now. The on-disk gazette_events_linked parquet is a PARTIAL sample feed (55.7k rows), so 0 direct hits is expected; the insolvency margin is already visible via CH company_status (matched_insolvency_status) and the full Gazette pull (shared pipeline) is a G1 task, not a Stage-0 blocker."
+    }
+  },
+  "leg_verdicts": {
+    "i_repd_survival": "PASS",
+    "ii_tec_attrition": "PASS",
+    "iii_developer_credit": "PASS"
+  },
+  "verdict": "PASS"
+}

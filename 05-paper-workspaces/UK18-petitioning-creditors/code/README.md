@@ -13,7 +13,17 @@ requests is absent from the venv so all HTTP uses stdlib urllib):
 3. 02_pull_insolvency_service.py: Insolvency Service June 2026 company insolvency
    statistics (long-run CSV, data tables, record-level zip). Independent of 1-2.
 4. 00_stage0.py: the Stage-0 identification checks. Reads only local files written
-   by 1-3 plus the shared-infrastructure orders parquet. Writes results/stage0.json.
+   by 1-3 plus the shared-infrastructure orders and Companies House parquets.
+   Writes results/stage0.json. Deterministic (SEED=0): re-running reproduces the
+   JSON byte for byte.
+
+   Two extractor generations are kept deliberately. v1 handles only the England
+   and Wales notice template; v2 adds the Scottish sheriff-court and Northern
+   Ireland templates and the bare-parenthetical company number used by the modern
+   London and Belfast Gazette layout. v2 is the parser to build the census with:
+   v1 recovers the petitioner from 85.7% of 2022-2026 notices against v2's 99.3%,
+   and 83% of v1's failures are Scottish notices. v1 is retained only so that gap
+   stays measurable and cannot be reintroduced unnoticed.
 
 STAGE0.md (workspace root) is the human-readable verdict; results/stage0.json is the
 machine record. DATA-MANIFEST.md sits in data/raw/.

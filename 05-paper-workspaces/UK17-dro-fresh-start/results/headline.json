@@ -1,0 +1,340 @@
+{
+  "seed": 0,
+  "windows": {
+    "pre": [
+      "2015-01",
+      "2024-03"
+    ],
+    "post12": [
+      "2024-04",
+      "2025-03"
+    ],
+    "fee_only": [
+      "2024-04",
+      "2024-06"
+    ]
+  },
+  "series": {
+    "DRO": {
+      "counterfactual_point": 36834.09296589642,
+      "counterfactual_lo95": 35060.975,
+      "counterfactual_hi95": 38509.05,
+      "actual": 45925.0,
+      "excess_point": 9090.907034103577,
+      "excess_lo95": 7415.95,
+      "excess_hi95": 10864.025,
+      "excess_se": 871.9369409234745,
+      "pct_excess_point": 24.68068656535285,
+      "pct_excess_lo95": 19.25768099451767,
+      "pct_excess_hi95": 30.98608923713806,
+      "mde_95": 1708.99640421001,
+      "n_fit": 96,
+      "phi": 12.559492912863512,
+      "months": 12,
+      "announce_coef": -0.20816515208916808,
+      "announce_se": 0.030094895987189882,
+      "announce_pct": -18.7927089901061
+    },
+    "debtor_bankruptcy": {
+      "counterfactual_point": 6815.986557955808,
+      "counterfactual_lo95": 6384.975,
+      "counterfactual_hi95": 7245.05,
+      "actual": 5473.0,
+      "excess_point": -1342.9865579558082,
+      "excess_lo95": -1772.05,
+      "excess_hi95": -911.9749999999999,
+      "excess_se": 214.81797901252762,
+      "pct_excess_point": -19.70348014240487,
+      "pct_excess_lo95": -24.458768260215333,
+      "pct_excess_hi95": -14.283141229640265,
+      "mde_95": 421.0432388645541,
+      "n_fit": 96,
+      "phi": 5.309681020818155,
+      "months": 12,
+      "announce_coef": -0.11781451357649075,
+      "announce_se": 0.029214615331736485,
+      "announce_pct": -11.113909104416242
+    },
+    "IVA": {
+      "counterfactual_point": 71850.71124175747,
+      "counterfactual_lo95": 62725.375,
+      "counterfactual_hi95": 82101.85,
+      "actual": 65587.0,
+      "excess_point": -6263.711241757468,
+      "excess_lo95": -16514.85,
+      "excess_hi95": 2861.6250000000023,
+      "excess_se": 4912.12282353387,
+      "pct_excess_point": -8.717674652769736,
+      "pct_excess_lo95": -20.115076244860923,
+      "pct_excess_hi95": 4.562149296119281,
+      "mde_95": 9627.760734126387,
+      "n_fit": 96,
+      "phi": 147.90370788638046,
+      "months": 12,
+      "announce_coef": -0.013366909174852282,
+      "announce_se": 0.08262475727967646,
+      "announce_pct": -1.3277968771538529
+    },
+    "debtor_initiated_total": {
+      "counterfactual_point": 115824.3052962059,
+      "counterfactual_lo95": 107042.525,
+      "counterfactual_hi95": 124971.25,
+      "actual": 116985.0,
+      "excess_point": 1160.694703794099,
+      "excess_lo95": -7986.25,
+      "excess_hi95": 9942.475000000002,
+      "excess_se": 4551.715932742072,
+      "pct_excess_point": 1.0021166980676233,
+      "pct_excess_lo95": -6.390469442949458,
+      "pct_excess_hi95": 9.288341329630516,
+      "mde_95": 8921.363228174461,
+      "n_fit": 96,
+      "phi": 89.94784958585456,
+      "months": 12,
+      "announce_coef": -0.0846933576668647,
+      "announce_se": 0.051019984510035296,
+      "announce_pct": -8.12060176605912
+    },
+    "all_individual_insolvency": {
+      "counterfactual_point": 117154.79744344513,
+      "counterfactual_lo95": 108506.9,
+      "counterfactual_hi95": 126296.225,
+      "actual": 118941.0,
+      "excess_point": 1786.2025565548684,
+      "excess_lo95": -7355.225,
+      "excess_hi95": 10434.1,
+      "excess_se": 4522.151685788201,
+      "pct_excess_point": 1.5246516536526311,
+      "pct_excess_lo95": -5.823788466582067,
+      "pct_excess_hi95": 9.616070502373578,
+      "mde_95": 8863.417304144874,
+      "n_fit": 96,
+      "phi": 86.90289669039696,
+      "months": 12,
+      "announce_coef": -0.08257907262646036,
+      "announce_se": 0.04931267195723769,
+      "announce_pct": -7.9261370243459695
+    },
+    "creditor_bankruptcy": {
+      "counterfactual_point": 1744.783151672144,
+      "counterfactual_lo95": 1576.0,
+      "counterfactual_hi95": 1930.025,
+      "actual": 1956.0,
+      "excess_point": 211.21684832785604,
+      "excess_lo95": 25.97500000000001,
+      "excess_hi95": 380.0,
+      "excess_se": 88.87529992451034,
+      "pct_excess_point": 12.105621728719274,
+      "pct_excess_lo95": 1.345838151995124,
+      "pct_excess_hi95": 24.111675126903553,
+      "mde_95": 174.19558785204026,
+      "n_fit": 96,
+      "phi": 3.731328621327608,
+      "months": 12,
+      "announce_coef": -0.04216851523155096,
+      "announce_se": 0.051197848013054936,
+      "announce_pct": -4.129178997668426
+    }
+  },
+  "headline": {
+    "definition": "net-entry share = excess(DRO+own-petition bankruptcy+IVA) / excess(DRO), 12 months from 2024-04, quasi-Poisson ITS counterfactual fitted on pre-treatment months only",
+    "excess_dro": 9090.907034103577,
+    "excess_dro_ci95": [
+      7415.95,
+      10864.025
+    ],
+    "excess_dro_pct": 24.68068656535285,
+    "excess_dro_pct_ci95": [
+      19.25768099451767,
+      30.98608923713806
+    ],
+    "offset_own_petition_bankruptcy": 1342.9865579558082,
+    "offset_iva": 6263.711241757468,
+    "excess_debtor_initiated": 1160.694703794099,
+    "excess_debtor_initiated_ci95": [
+      -7986.25,
+      9942.475000000002
+    ],
+    "net_entry_share": 0.12767644630396896,
+    "net_entry_share_ci95": [
+      -0.8913379472496893,
+      1.1110051016247986
+    ],
+    "substitution_share": 0.872323553696031,
+    "mde_excess_dro_95": 1708.99640421001,
+    "mde_offset_bankruptcy_95": 421.0432388645541,
+    "mde_offset_iva_95": 9627.760734126387,
+    "extra_dros_per_month": 757.5755861752981,
+    "named_statistic_identified": false,
+    "identification_note": "The named statistic is NOT identified with useful precision. The IVA counterfactual carries a Pearson dispersion of 148 and a 95% interval on its 12-month excess of [-16,515, 2,862], an interval wider than the entire DRO excess of 9,091. The minimum detectable IVA offset at 95% is 9,628 orders, so a net-entry share of 0% and one of 100% are both inside the interval. The point estimate also swings from 12.8% (ITS) to a different value under model-free counterfactuals; see net_entry_share_sensitivity."
+  },
+  "fee_only": {
+    "DRO": {
+      "counterfactual_point": 8993.164014239243,
+      "counterfactual_lo95": 8258.925,
+      "counterfactual_hi95": 9764.025,
+      "actual": 11683.0,
+      "excess_point": 2689.8359857607575,
+      "excess_lo95": 1918.975,
+      "excess_hi95": 3424.0750000000003,
+      "excess_se": 382.25130433514084,
+      "pct_excess_point": 29.909784604193046,
+      "pct_excess_lo95": 19.65352406396696,
+      "pct_excess_hi95": 41.4590886536393,
+      "mde_95": 749.212556496876,
+      "n_fit": 96,
+      "phi": 12.559492912863512,
+      "months": 3,
+      "announce_coef": -0.20816515208916808,
+      "announce_se": 0.030094895987189882,
+      "announce_pct": -18.7927089901061
+    },
+    "debtor_bankruptcy": {
+      "counterfactual_point": 1671.982999410659,
+      "counterfactual_lo95": 1478.0,
+      "counterfactual_hi95": 1882.0,
+      "actual": 1526.0,
+      "excess_point": -145.98299941065898,
+      "excess_lo95": -356.0,
+      "excess_hi95": 48.0,
+      "excess_se": 102.49814731734604,
+      "pct_excess_point": -8.731129411131278,
+      "pct_excess_lo95": -18.91604675876727,
+      "pct_excess_hi95": 3.247631935047357,
+      "mde_95": 200.89636874199823,
+      "n_fit": 96,
+      "phi": 5.309681020818155,
+      "months": 3,
+      "announce_coef": -0.11781451357649075,
+      "announce_se": 0.029214615331736485,
+      "announce_pct": -11.113909104416242
+    },
+    "IVA": {
+      "counterfactual_point": 17482.481117564614,
+      "counterfactual_lo95": 13938.925,
+      "counterfactual_hi95": 21543.175,
+      "actual": 17036.0,
+      "excess_point": -446.48111756461367,
+      "excess_lo95": -4507.175,
+      "excess_hi95": 3097.0750000000003,
+      "excess_se": 1921.0778324261903,
+      "pct_excess_point": -2.553877304726704,
+      "pct_excess_lo95": -20.92159097334387,
+      "pct_excess_hi95": 22.218894349737248,
+      "mde_95": 3765.312551555333,
+      "n_fit": 96,
+      "phi": 147.90370788638046,
+      "months": 3,
+      "announce_coef": -0.013366909174852282,
+      "announce_se": 0.08262475727967646,
+      "announce_pct": -1.3277968771538529
+    },
+    "debtor_initiated_total": {
+      "counterfactual_point": 28243.652380613432,
+      "counterfactual_lo95": 24652.95,
+      "counterfactual_hi95": 32182.550000000003,
+      "actual": 30245.0,
+      "excess_point": 2001.347619386568,
+      "excess_lo95": -1937.5499999999997,
+      "excess_hi95": 5592.05,
+      "excess_se": 1886.4691404719363,
+      "pct_excess_point": 7.086008538896693,
+      "pct_excess_lo95": -6.020497616605645,
+      "pct_excess_hi95": 22.683086627979083,
+      "mde_95": 3697.479515324995,
+      "n_fit": 96,
+      "phi": 89.94784958585456,
+      "months": 3,
+      "announce_coef": -0.0846933576668647,
+      "announce_se": 0.051019984510035296,
+      "announce_pct": -8.12060176605912
+    },
+    "net_entry_share": 0.7440407630729698,
+    "annualised_excess_dro": 10759.34394304303
+  },
+  "net_entry_share_sensitivity": {
+    "flat_pre12_mean": {
+      "DRO": {
+        "actual": 45925.0,
+        "cf": 32902.0,
+        "excess": 13023.0
+      },
+      "debtor_bankruptcy": {
+        "actual": 5473.0,
+        "cf": 6162.0,
+        "excess": -689.0
+      },
+      "IVA": {
+        "actual": 65587.0,
+        "cf": 62478.0,
+        "excess": 3109.0
+      },
+      "debtor_initiated_total": {
+        "actual": 116985.0,
+        "cf": 101542.0,
+        "excess": 15443.0
+      },
+      "net_entry_share": 1.1858250787069031
+    },
+    "seasonal_naive_prior_year": {
+      "DRO": {
+        "actual": 45925.0,
+        "cf": 32902.0,
+        "excess": 13023.0
+      },
+      "debtor_bankruptcy": {
+        "actual": 5473.0,
+        "cf": 6162.0,
+        "excess": -689.0
+      },
+      "IVA": {
+        "actual": 65587.0,
+        "cf": 62478.0,
+        "excess": 3109.0
+      },
+      "debtor_initiated_total": {
+        "actual": 116985.0,
+        "cf": 101542.0,
+        "excess": 15443.0
+      },
+      "net_entry_share": 1.1858250787069031
+    },
+    "its_primary": {
+      "DRO": {
+        "actual": 45925.0,
+        "cf": 36834.09296589642,
+        "excess": 9090.907034103577
+      },
+      "debtor_bankruptcy": {
+        "actual": 5473.0,
+        "cf": 6815.986557955808,
+        "excess": -1342.9865579558082
+      },
+      "IVA": {
+        "actual": 65587.0,
+        "cf": 71850.71124175747,
+        "excess": -6263.711241757468
+      },
+      "debtor_initiated_total": {
+        "actual": 116985.0,
+        "cf": 115824.3052962059,
+        "excess": 1160.694703794099
+      },
+      "net_entry_share": 0.12767644630396896
+    }
+  },
+  "headline_surviving": {
+    "statistic": "effect of the 6 April 2024 abolition of the GBP90 DRO fee on debt relief order take-up in England and Wales, 12 months, against a pre-treatment-only quasi-Poisson ITS counterfactual",
+    "excess_orders": 9090.907034103577,
+    "excess_orders_ci95": [
+      7415.95,
+      10864.025
+    ],
+    "pct": 24.68068656535285,
+    "pct_ci95": [
+      19.25768099451767,
+      30.98608923713806
+    ],
+    "per_month": 757.5755861752981
+  }
+}

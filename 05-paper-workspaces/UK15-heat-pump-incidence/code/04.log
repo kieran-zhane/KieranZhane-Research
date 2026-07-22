@@ -1,0 +1,44 @@
+English analysis frame: 32,844 LSOAs, 24,845,794 households
+BUS-window retrofit heat-pump lodgements: 82,691
+  deduped to properties: 75,393 (LSOA join 99.879%)
+  in the English frame: 69,259
+
+HEADLINE  C_IMD = +0.0173 [-0.0005, +0.0357] on 69,259 adoptions in 32,844 LSOAs
+
+adoption rate per 1,000 households by IMD decile (1 = most deprived):
+ imd_decile  lsoas   households  installs  rate_per_1000  lo95  hi95
+          1   3284 2.443094e+06      5055          2.069 2.012 2.127
+          2   3284 2.473684e+06      4673          1.889 1.835 1.944
+          3   3285 2.532857e+06      5607          2.214 2.156 2.272
+          4   3284 2.542288e+06      8344          3.282 3.212 3.353
+          5   3285 2.531615e+06      9241          3.650 3.576 3.725
+          6   3284 2.571458e+06     10439          4.060 3.982 4.138
+          7   3284 2.493111e+06      9005          3.612 3.538 3.687
+          8   3285 2.484893e+06      7545          3.036 2.968 3.106
+          9   3284 2.434579e+06      5574          2.290 2.230 2.350
+         10   3285 2.338215e+06      3776          1.615 1.564 1.667
+
+least-deprived / most-deprived rate ratio: 0.78 [0.75, 0.81]
+share of adoptions in the less deprived half: 0.525 (households 0.496)
+
+C_value (against LSOA median sale price) = +0.1596 [+0.1408, +0.1782]; Gini(value) = 0.2993; Kakwani = -0.1397
+ value_decile  lsoas   households  installs  rate_per_1000  lo95  hi95
+            1   3284 2.407835e+06      4862          2.019 1.963 2.077
+            2   3283 2.479454e+06      3697          1.491 1.443 1.540
+            3   3283 2.491481e+06      4332          1.739 1.687 1.791
+            4   3284 2.507863e+06      5719          2.280 2.222 2.340
+            5   3283 2.517764e+06      6924          2.750 2.686 2.816
+            6   3283 2.538287e+06      7920          3.120 3.052 3.190
+            7   3284 2.538581e+06      8961          3.530 3.457 3.604
+            8   3283 2.513867e+06      8768          3.488 3.415 3.562
+            9   3283 2.448339e+06      9033          3.689 3.614 3.766
+           10   3284 2.397177e+06      9043          3.772 3.695 3.851
+
+internal benchmarks (same machinery, same frame):
+  rhi_era_hp                       C = +0.0746 [+0.0503, +0.0990]  n = 75,322
+  pre_rhi_hp                       C = +0.1078 [+0.0747, +0.1430]  n = 10,773
+  eco_assessments_bus_window       C = -0.2484 [-0.2608, -0.2374]  n = 154,094
+  all_lodgements_bus_window        C = -0.0884 [-0.0915, -0.0853]  n = 6,176,944
+  new_dwelling_hp_bus_window       C = +0.1502 [+0.1267, +0.1729]  n = 85,743
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/results/headline.json

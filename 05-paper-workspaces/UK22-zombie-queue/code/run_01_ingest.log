@@ -1,0 +1,28 @@
+
+==============================================================================
+01 INGEST - TEC Register snapshots (NESO)
+==============================================================================
+  2023-02-14: raw_rows= 1063  projects=  953  capacity=  300.50 GW  proj_no_col=None  cap_fallback=0
+  2023-12-08: raw_rows= 1560  projects= 1421  capacity=  482.79 GW  proj_no_col=Project No  cap_fallback=0
+  2024-06-01: raw_rows= 1838  projects= 1689  capacity=  587.56 GW  proj_no_col=Project No  cap_fallback=0
+  2024-10-02: raw_rows= 1896  projects= 1755  capacity=  601.13 GW  proj_no_col=Project Number  cap_fallback=0
+  2024-12-25: raw_rows= 1970  projects= 1832  capacity=  626.13 GW  proj_no_col=Project Number  cap_fallback=0
+  2025-07-24: raw_rows= 2280  projects= 2081  capacity=  703.20 GW  proj_no_col=Project Number  cap_fallback=0
+  2026-07-17: raw_rows= 2216  projects= 2070  capacity=  691.37 GW  proj_no_col=Project Number  cap_fallback=2
+  TEC panel rows (project x snapshot) = 11801  unique projects ever = 2198
+
+==============================================================================
+01 INGEST - REPD vintages (DESNZ)
+==============================================================================
+  2021-09: rows=  6688  id_col=Ref     date_cols=11/11  capacity=  142.79 GW
+  2025-Q3: rows= 13524  id_col=Ref ID  date_cols=11/11  capacity=  362.46 GW
+  2026-Q1: rows= 14316  id_col=Ref ID  date_cols=11/11  capacity=  375.03 GW
+  REPD stacked rows = 34528 across 3 vintages
+  Latest vintage status counts: {'Awaiting Construction': 5597, 'Operational': 3100, 'Application Submitted': 1684, 'Application Refused': 900, 'Revised': 814, 'Application Withdrawn': 647} ...
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/results/ingest.json
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/data/processed/tec_panel.parquet
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/data/processed/repd_panel.parquet
+real 0.82
+user 0.73
+sys 0.07

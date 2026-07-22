@@ -1,0 +1,429 @@
+{
+  "seed": 0,
+  "n_boot": 500,
+  "rq2_reduction_by_decile": {
+    "by_decile": {
+      "1": {
+        "mean_exposure_2024": 917.9,
+        "mean_exposure_2025": 690.37,
+        "abs_change": -227.54,
+        "pct_change": -24.79
+      },
+      "2": {
+        "mean_exposure_2024": 669.71,
+        "mean_exposure_2025": 474.62,
+        "abs_change": -195.09,
+        "pct_change": -29.13
+      },
+      "3": {
+        "mean_exposure_2024": 573.64,
+        "mean_exposure_2025": 397.42,
+        "abs_change": -176.22,
+        "pct_change": -30.72
+      },
+      "4": {
+        "mean_exposure_2024": 498.32,
+        "mean_exposure_2025": 336.41,
+        "abs_change": -161.92,
+        "pct_change": -32.49
+      },
+      "5": {
+        "mean_exposure_2024": 462.49,
+        "mean_exposure_2025": 309.62,
+        "abs_change": -152.86,
+        "pct_change": -33.05
+      },
+      "6": {
+        "mean_exposure_2024": 432.52,
+        "mean_exposure_2025": 285.18,
+        "abs_change": -147.34,
+        "pct_change": -34.07
+      },
+      "7": {
+        "mean_exposure_2024": 447.35,
+        "mean_exposure_2025": 295.42,
+        "abs_change": -151.93,
+        "pct_change": -33.96
+      },
+      "8": {
+        "mean_exposure_2024": 445.06,
+        "mean_exposure_2025": 288.12,
+        "abs_change": -156.94,
+        "pct_change": -35.26
+      },
+      "9": {
+        "mean_exposure_2024": 420.93,
+        "mean_exposure_2025": 271.69,
+        "abs_change": -149.24,
+        "pct_change": -35.46
+      },
+      "10": {
+        "mean_exposure_2024": 396.25,
+        "mean_exposure_2025": 247.44,
+        "abs_change": -148.81,
+        "pct_change": -37.55
+      }
+    },
+    "national_mean_2024": 526.54,
+    "national_mean_2025": 359.74,
+    "national_pct_change": -31.68,
+    "ci_2024": {
+      "point": -0.13957,
+      "boot_se": 0.01863,
+      "ci95_lo": -0.1714,
+      "ci95_hi": -0.10102,
+      "n_boot": 500,
+      "z": -7.492,
+      "mde_80pct_power": 0.05219
+    },
+    "ci_2025": {
+      "point": -0.17153,
+      "boot_se": 0.02094,
+      "ci95_lo": -0.20765,
+      "ci95_hi": -0.12828,
+      "n_boot": 500,
+      "z": -8.192,
+      "mde_80pct_power": 0.05866
+    },
+    "ci_difference_2025_minus_2024": {
+      "point": -0.03196,
+      "boot_se": 0.00542,
+      "ci95_lo": -0.04211,
+      "ci95_hi": -0.02078,
+      "n_boot": 500,
+      "z": -5.9,
+      "mde_80pct_power": 0.01517
+    }
+  },
+  "rq2_matched_overflow_change_by_host_decile": {
+    "n_matched": 14170,
+    "by_decile": {
+      "1": {
+        "n_overflows": 1244,
+        "spills_2024": 28276,
+        "spills_2025": 22020,
+        "pct_change": -22.12
+      },
+      "2": {
+        "n_overflows": 1103,
+        "spills_2024": 23945,
+        "spills_2025": 17823,
+        "pct_change": -25.57
+      },
+      "3": {
+        "n_overflows": 1125,
+        "spills_2024": 30223,
+        "spills_2025": 21442,
+        "pct_change": -29.05
+      },
+      "4": {
+        "n_overflows": 1477,
+        "spills_2024": 46231,
+        "spills_2025": 32573,
+        "pct_change": -29.54
+      },
+      "5": {
+        "n_overflows": 1696,
+        "spills_2024": 56565,
+        "spills_2025": 37404,
+        "pct_change": -33.87
+      },
+      "6": {
+        "n_overflows": 1852,
+        "spills_2024": 66753,
+        "spills_2025": 41663,
+        "pct_change": -37.59
+      },
+      "7": {
+        "n_overflows": 1832,
+        "spills_2024": 63913,
+        "spills_2025": 38806,
+        "pct_change": -39.28
+      },
+      "8": {
+        "n_overflows": 1603,
+        "spills_2024": 57000,
+        "spills_2025": 33196,
+        "pct_change": -41.76
+      },
+      "9": {
+        "n_overflows": 1336,
+        "spills_2024": 47150,
+        "spills_2025": 28619,
+        "pct_change": -39.3
+      },
+      "10": {
+        "n_overflows": 902,
+        "spills_2024": 27461,
+        "spills_2025": 15936,
+        "pct_change": -41.97
+      }
+    }
+  },
+  "tail_routine_spillers": {
+    "routine_5k_2025": {
+      "by_decile": {
+        "1": 12.573,
+        "2": 8.726,
+        "3": 7.314,
+        "4": 6.169,
+        "5": 5.733,
+        "6": 5.285,
+        "7": 5.435,
+        "8": 5.318,
+        "9": 5.04,
+        "10": 4.612
+      },
+      "ci": {
+        "point": -0.16806,
+        "boot_se": 0.02109,
+        "ci95_lo": -0.20461,
+        "ci95_hi": -0.12455,
+        "n_boot": 500,
+        "z": -7.97,
+        "mde_80pct_power": 0.05908
+      }
+    },
+    "routine_5k_2024": {
+      "by_decile": {
+        "1": 15.717,
+        "2": 11.59,
+        "3": 9.908,
+        "4": 8.533,
+        "5": 7.914,
+        "6": 7.327,
+        "7": 7.53,
+        "8": 7.453,
+        "9": 7.062,
+        "10": 6.707
+      },
+      "ci": {
+        "point": -0.14476,
+        "boot_se": 0.01952,
+        "ci95_lo": -0.17886,
+        "ci95_hi": -0.10383,
+        "n_boot": 500,
+        "z": -7.416,
+        "mde_80pct_power": 0.05469
+      }
+    },
+    "share_pop_within_5km_of_a_routine_spiller_2025": {
+      "1": 0.9408,
+      "2": 0.8722,
+      "3": 0.8184,
+      "4": 0.7948,
+      "5": 0.7696,
+      "6": 0.7569,
+      "7": 0.7601,
+      "8": 0.7695,
+      "9": 0.7526,
+      "10": 0.6991
+    }
+  },
+  "bathing_waters": {
+    "n_england_geocoded": 464,
+    "by_classification": {
+      "Closed": {
+        "n": 2,
+        "mean_spills_5k_2025": 93.5,
+        "median_spills_5k_2025": 93.5,
+        "mean_hours_5k_2025": 972.3,
+        "mean_overflows_5k": 4.0,
+        "mean_local_imd_score": 27.26,
+        "total_local_population": 12948
+      },
+      "Excellent": {
+        "n": 297,
+        "mean_spills_5k_2025": 214.6,
+        "median_spills_5k_2025": 152.0,
+        "mean_hours_5k_2025": 1181.1,
+        "mean_overflows_5k": 11.5,
+        "mean_local_imd_score": 22.25,
+        "total_local_population": 12169121
+      },
+      "Good": {
+        "n": 95,
+        "mean_spills_5k_2025": 228.0,
+        "median_spills_5k_2025": 171.0,
+        "mean_hours_5k_2025": 1073.5,
+        "mean_overflows_5k": 13.79,
+        "mean_local_imd_score": 24.34,
+        "total_local_population": 6500343
+      },
+      "Poor": {
+        "n": 32,
+        "mean_spills_5k_2025": 274.6,
+        "median_spills_5k_2025": 200.0,
+        "mean_hours_5k_2025": 1854.4,
+        "mean_overflows_5k": 13.41,
+        "mean_local_imd_score": 20.6,
+        "total_local_population": 1732803
+      },
+      "Sufficient": {
+        "n": 25,
+        "mean_spills_5k_2025": 189.2,
+        "median_spills_5k_2025": 133.0,
+        "mean_hours_5k_2025": 1028.3,
+        "mean_overflows_5k": 8.56,
+        "mean_local_imd_score": 26.48,
+        "total_local_population": 1109069
+      }
+    },
+    "poor_minus_excellent_local_imd": -1.65,
+    "n_poor": 31,
+    "n_excellent": 295,
+    "note": "IMD score is higher = more deprived"
+  },
+  "overflow_level": {
+    "n": 14180,
+    "pearson_spills_imd_decile": 0.0291,
+    "spearman_spills_imd_decile": 0.0541,
+    "mean_spills_by_host_decile": {
+      "1": 17.79,
+      "2": 16.32,
+      "3": 18.98,
+      "4": 22.26,
+      "5": 21.99,
+      "6": 22.62,
+      "7": 21.03,
+      "8": 20.7,
+      "9": 21.45,
+      "10": 17.78
+    },
+    "n_overflows_by_host_decile": {
+      "1": 1242,
+      "2": 1109,
+      "3": 1122,
+      "4": 1468,
+      "5": 1698,
+      "6": 1858,
+      "7": 1835,
+      "8": 1607,
+      "9": 1334,
+      "10": 907
+    },
+    "stage0_pearson_for_comparison": 0.035
+  },
+  "monitor_uptime_by_host_decile": {
+    "2024": {
+      "1": 94.588,
+      "2": 93.861,
+      "3": 95.768,
+      "4": 95.815,
+      "5": 96.164,
+      "6": 96.351,
+      "7": 96.27,
+      "8": 96.089,
+      "9": 95.693,
+      "10": 95.836
+    },
+    "2025": {
+      "1": 96.74,
+      "2": 96.302,
+      "3": 96.966,
+      "4": 97.115,
+      "5": 97.221,
+      "6": 97.543,
+      "7": 97.289,
+      "8": 97.452,
+      "9": 97.299,
+      "10": 97.066
+    }
+  },
+  "water_company_2025": {
+    "Anglian Water": {
+      "n_overflows": 1442,
+      "total_spills_2025": 16779,
+      "total_spills_2024": 43919,
+      "pct_change": -61.8,
+      "mean_spills_per_overflow": 11.64,
+      "share_routine_20plus": 0.1942,
+      "mean_pct_operational": 96.3
+    },
+    "Dwr Cymru Welsh Water": {
+      "n_overflows": 122,
+      "total_spills_2025": 2843,
+      "total_spills_2024": 5101,
+      "pct_change": -44.27,
+      "mean_spills_per_overflow": 23.3,
+      "share_routine_20plus": 0.4672,
+      "mean_pct_operational": 98.37
+    },
+    "Northumbrian Water": {
+      "n_overflows": 1527,
+      "total_spills_2025": 26895,
+      "total_spills_2024": 40792,
+      "pct_change": -34.07,
+      "mean_spills_per_overflow": 17.61,
+      "share_routine_20plus": 0.3477,
+      "mean_pct_operational": 95.52
+    },
+    "Severn Trent Water": {
+      "n_overflows": 2452,
+      "total_spills_2025": 36471,
+      "total_spills_2024": 62085,
+      "pct_change": -41.26,
+      "mean_spills_per_overflow": 14.87,
+      "share_routine_20plus": 0.2757,
+      "mean_pct_operational": 98.43
+    },
+    "South West Water": {
+      "n_overflows": 1365,
+      "total_spills_2025": 46164,
+      "total_spills_2024": 56173,
+      "pct_change": -17.82,
+      "mean_spills_per_overflow": 33.82,
+      "share_routine_20plus": 0.5187,
+      "mean_pct_operational": 98.54
+    },
+    "Southern Water": {
+      "n_overflows": 977,
+      "total_spills_2025": 15554,
+      "total_spills_2024": 29355,
+      "pct_change": -47.01,
+      "mean_spills_per_overflow": 15.92,
+      "share_routine_20plus": 0.2897,
+      "mean_pct_operational": 94.81
+    },
+    "Thames Water": {
+      "n_overflows": 576,
+      "total_spills_2025": 9118,
+      "total_spills_2024": 23061,
+      "pct_change": -60.46,
+      "mean_spills_per_overflow": 15.83,
+      "share_routine_20plus": 0.2917,
+      "mean_pct_operational": 97.99
+    },
+    "United Utilities": {
+      "n_overflows": 2270,
+      "total_spills_2025": 60843,
+      "total_spills_2024": 77817,
+      "pct_change": -21.81,
+      "mean_spills_per_overflow": 26.8,
+      "share_routine_20plus": 0.4533,
+      "mean_pct_operational": 97.2
+    },
+    "Wessex Water": {
+      "n_overflows": 1330,
+      "total_spills_2025": 24147,
+      "total_spills_2024": 43931,
+      "pct_change": -45.03,
+      "mean_spills_per_overflow": 18.16,
+      "share_routine_20plus": 0.3526,
+      "mean_pct_operational": 98.79
+    },
+    "Yorkshire Water": {
+      "n_overflows": 2185,
+      "total_spills_2025": 51393,
+      "total_spills_2024": 68164,
+      "pct_change": -24.6,
+      "mean_spills_per_overflow": 23.52,
+      "share_routine_20plus": 0.4476,
+      "mean_pct_operational": 96.28
+    }
+  },
+  "rq3_financial_join": {
+    "attempted": false,
+    "reason": "RQ3 requires operator-level financial-resilience indicators (gearing, credit ratings, regulatory accounts) which are not in this workspace's data/raw. Ofwat monitoring reports and Companies House filings are open but were not pulled at G2; with ten WaSCs the cross-section is n=10 regardless, so the arm can only ever be descriptive."
+  }
+}

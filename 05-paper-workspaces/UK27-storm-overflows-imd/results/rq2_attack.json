@@ -1,0 +1,116 @@
+{
+  "seed": 0,
+  "n_boot": 1000,
+  "R1_standardised_ci_difference": {
+    "point": -0.00949,
+    "boot_se": 0.00347,
+    "ci95_lo": -0.0165,
+    "ci95_hi": -0.00278,
+    "n_boot": 1000,
+    "z": -2.739,
+    "mde_80pct_power": 0.00971,
+    "raw_difference": -0.03196,
+    "ci_2024_standardised": -0.00715,
+    "ci_2025_standardised": -0.01664
+  },
+  "R2_within_catchment_ci_difference": {
+    "point": -0.00623,
+    "boot_se": 0.00189,
+    "ci95_lo": -0.00958,
+    "ci95_hi": -0.00249,
+    "n_boot": 500,
+    "z": -3.299,
+    "mde_80pct_power": 0.00529,
+    "n_lsoa": 30606,
+    "n_catchments": 1182
+  },
+  "R3_matched_change_by_decile_within_company": {
+    "1": {
+      "n_cells": 7,
+      "pooled_pct_change": -22.09,
+      "company_demeaned_pct_change": 7.85
+    },
+    "2": {
+      "n_cells": 9,
+      "pooled_pct_change": -26.91,
+      "company_demeaned_pct_change": 4.25
+    },
+    "3": {
+      "n_cells": 9,
+      "pooled_pct_change": -29.36,
+      "company_demeaned_pct_change": 1.97
+    },
+    "4": {
+      "n_cells": 10,
+      "pooled_pct_change": -29.68,
+      "company_demeaned_pct_change": 1.02
+    },
+    "5": {
+      "n_cells": 9,
+      "pooled_pct_change": -33.28,
+      "company_demeaned_pct_change": -0.82
+    },
+    "6": {
+      "n_cells": 9,
+      "pooled_pct_change": -37.45,
+      "company_demeaned_pct_change": -0.43
+    },
+    "7": {
+      "n_cells": 9,
+      "pooled_pct_change": -39.38,
+      "company_demeaned_pct_change": -2.49
+    },
+    "8": {
+      "n_cells": 9,
+      "pooled_pct_change": -41.79,
+      "company_demeaned_pct_change": -2.05
+    },
+    "9": {
+      "n_cells": 9,
+      "pooled_pct_change": -39.27,
+      "company_demeaned_pct_change": -0.68
+    },
+    "10": {
+      "n_cells": 8,
+      "pooled_pct_change": -42.17,
+      "company_demeaned_pct_change": -1.8
+    }
+  },
+  "R4_matched_wls": {
+    "unconditional": {
+      "point": -0.02076,
+      "boot_se": 0.00203,
+      "ci95_lo": -0.02474,
+      "ci95_hi": -0.01684,
+      "n_boot": 500,
+      "z": -10.22,
+      "mde_80pct_power": 0.00569
+    },
+    "plus_company": {
+      "point": -0.00824,
+      "boot_se": 0.00171,
+      "ci95_lo": -0.01141,
+      "ci95_hi": -0.00482,
+      "n_boot": 500,
+      "z": -4.813,
+      "mde_80pct_power": 0.00479
+    },
+    "plus_company_and_ruc": {
+      "point": -0.00582,
+      "boot_se": 0.00171,
+      "ci95_lo": -0.00912,
+      "ci95_hi": -0.00253,
+      "n_boot": 500,
+      "z": -3.406,
+      "mde_80pct_power": 0.00479
+    },
+    "n_overflows": 10222,
+    "note": "outcome is (spills2025-spills2024)/spills2024 on overflows with >=5 spills in 2024, weighted by 2024 spills, clustered on WFD catchment; positive beta means less deprived host areas improved LESS"
+  },
+  "rq2_attack_verdict": {
+    "verdict": "WEAKENED",
+    "ratio": 0.297,
+    "same_sign": true,
+    "joint_excludes_zero": true
+  }
+}

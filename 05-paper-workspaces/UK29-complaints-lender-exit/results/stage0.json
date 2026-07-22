@@ -1,0 +1,500 @@
+{
+  "paper": "UK29 (CR-7) Complained Out of Existence",
+  "run_date": "2026-07-22",
+  "seed": 0,
+  "checks": {
+    "C1_fca_panel": {
+      "fca_files": 27,
+      "cc_periods": 20,
+      "cc_period_span": [
+        "2016_h1",
+        "2025_h2"
+      ],
+      "cc_firm_half_year_rows": 2668,
+      "cc_distinct_firms_normkey": 315,
+      "cc_periods_with_clean_uphold": 16,
+      "cc_rows_by_period": {
+        "2016_h1": 31,
+        "2016_h2": 62,
+        "2017_h1": 122,
+        "2017_h2": 132,
+        "2018_h1": 142,
+        "2018_h2": 141,
+        "2019_h1": 153,
+        "2019_h2": 156,
+        "2020_h1": 149,
+        "2020_h2": 149,
+        "2021_h1": 146,
+        "2021_h2": 146,
+        "2022_h1": 115,
+        "2022_h2": 139,
+        "2023_h1": 147,
+        "2023_h2": 141,
+        "2024_h1": 150,
+        "2024_h2": 154,
+        "2025_h1": 142,
+        "2025_h2": 151
+      },
+      "example_total_return_firm_counts": {
+        "2024_h2": 220,
+        "2025_h1": 218,
+        "2025_h2": 219
+      },
+      "received_min_median_max_latest": [
+        1.0,
+        1657.0,
+        600919.0
+      ],
+      "verdict": "PASS"
+    },
+    "C2_fos_panel": {
+      "fos_files": 32,
+      "fos_periods": 32,
+      "fos_period_span": [
+        "2009_h1",
+        "2025_h1"
+      ],
+      "fos_business_half_year_rows": 7320,
+      "fos_distinct_businesses_normkey": 697,
+      "fos_periods_with_uphold": 28,
+      "fos_missing_periods_in_span": [
+        "2024_h2"
+      ],
+      "verdict": "PASS"
+    },
+    "C3_segment": {
+      "fca_cc_firms_peakperiod": 153,
+      "fca_cc_received_total_peak": 459455.0,
+      "peak_period": "2019_h1",
+      "fos_bankcredit_businesses_peak": 153,
+      "fos_bankcredit_businesses_by_period_sample": {
+        "2023_h1": 161,
+        "2023_h2": 144,
+        "2024_h1": 151,
+        "2025_h1": 155
+      },
+      "taxonomy_caveat": "FOS bundles banking with credit under 'Banking & Credit'; pure high-cost isolation is name-based (the case-study roster), which the design already uses.",
+      "verdict": "PASS"
+    },
+    "C4_join": {
+      "join_period": "2019_h1",
+      "join_periods_covered": 18,
+      "per_period": {
+        "2016_h1": {
+          "fca_cc_names": 31,
+          "fos_bankcredit_names": 122,
+          "intersection": 26,
+          "rate_fca_in_fos": 0.839,
+          "rate_fos_in_fca": 0.213
+        },
+        "2016_h2": {
+          "fca_cc_names": 62,
+          "fos_bankcredit_names": 141,
+          "intersection": 45,
+          "rate_fca_in_fos": 0.726,
+          "rate_fos_in_fca": 0.319
+        },
+        "2017_h1": {
+          "fca_cc_names": 122,
+          "fos_bankcredit_names": 143,
+          "intersection": 72,
+          "rate_fca_in_fos": 0.59,
+          "rate_fos_in_fca": 0.503
+        },
+        "2017_h2": {
+          "fca_cc_names": 131,
+          "fos_bankcredit_names": 140,
+          "intersection": 76,
+          "rate_fca_in_fos": 0.58,
+          "rate_fos_in_fca": 0.543
+        },
+        "2018_h1": {
+          "fca_cc_names": 141,
+          "fos_bankcredit_names": 139,
+          "intersection": 80,
+          "rate_fca_in_fos": 0.567,
+          "rate_fos_in_fca": 0.576
+        },
+        "2018_h2": {
+          "fca_cc_names": 139,
+          "fos_bankcredit_names": 134,
+          "intersection": 76,
+          "rate_fca_in_fos": 0.547,
+          "rate_fos_in_fca": 0.567
+        },
+        "2019_h1": {
+          "fca_cc_names": 151,
+          "fos_bankcredit_names": 152,
+          "intersection": 88,
+          "rate_fca_in_fos": 0.583,
+          "rate_fos_in_fca": 0.579
+        },
+        "2019_h2": {
+          "fca_cc_names": 154,
+          "fos_bankcredit_names": 149,
+          "intersection": 89,
+          "rate_fca_in_fos": 0.578,
+          "rate_fos_in_fca": 0.597
+        },
+        "2020_h1": {
+          "fca_cc_names": 148,
+          "fos_bankcredit_names": 156,
+          "intersection": 91,
+          "rate_fca_in_fos": 0.615,
+          "rate_fos_in_fca": 0.583
+        },
+        "2020_h2": {
+          "fca_cc_names": 147,
+          "fos_bankcredit_names": 155,
+          "intersection": 92,
+          "rate_fca_in_fos": 0.626,
+          "rate_fos_in_fca": 0.594
+        },
+        "2021_h1": {
+          "fca_cc_names": 145,
+          "fos_bankcredit_names": 160,
+          "intersection": 92,
+          "rate_fca_in_fos": 0.634,
+          "rate_fos_in_fca": 0.575
+        },
+        "2021_h2": {
+          "fca_cc_names": 145,
+          "fos_bankcredit_names": 147,
+          "intersection": 86,
+          "rate_fca_in_fos": 0.593,
+          "rate_fos_in_fca": 0.585
+        },
+        "2022_h1": {
+          "fca_cc_names": 115,
+          "fos_bankcredit_names": 132,
+          "intersection": 73,
+          "rate_fca_in_fos": 0.635,
+          "rate_fos_in_fca": 0.553
+        },
+        "2022_h2": {
+          "fca_cc_names": 138,
+          "fos_bankcredit_names": 137,
+          "intersection": 79,
+          "rate_fca_in_fos": 0.572,
+          "rate_fos_in_fca": 0.577
+        },
+        "2023_h1": {
+          "fca_cc_names": 146,
+          "fos_bankcredit_names": 160,
+          "intersection": 93,
+          "rate_fca_in_fos": 0.637,
+          "rate_fos_in_fca": 0.581
+        },
+        "2023_h2": {
+          "fca_cc_names": 140,
+          "fos_bankcredit_names": 143,
+          "intersection": 90,
+          "rate_fca_in_fos": 0.643,
+          "rate_fos_in_fca": 0.629
+        },
+        "2024_h1": {
+          "fca_cc_names": 149,
+          "fos_bankcredit_names": 150,
+          "intersection": 91,
+          "rate_fca_in_fos": 0.611,
+          "rate_fos_in_fca": 0.607
+        },
+        "2025_h1": {
+          "fca_cc_names": 140,
+          "fos_bankcredit_names": 154,
+          "intersection": 93,
+          "rate_fca_in_fos": 0.664,
+          "rate_fos_in_fca": 0.604
+        }
+      },
+      "fca_cc_names": 151,
+      "fos_bankcredit_names": 152,
+      "normalised_name_intersection": 88,
+      "match_rate_of_fca_cc_in_fos": 0.583,
+      "match_rate_of_fos_bc_in_fca": 0.579,
+      "match_rate_fca_in_fos_min": 0.547,
+      "match_rate_fca_in_fos_median": 0.613,
+      "match_rate_fca_in_fos_max": 0.839,
+      "frn_in_published_complaints": false,
+      "join_note": "Published complaints files carry firm/business NAME + GROUP but no FRN; FOS<->FCA is a name join (measured above). The link to the FCA Register (status/cancellation dates) and Companies House accounts is name->FRN/company-number via free-but-registered APIs = user-side layer for G1.",
+      "verdict": "MEASURED"
+    },
+    "C5_events": {
+      "targets": 13,
+      "observed": 13,
+      "observed_in_both_sources": 12,
+      "not_observed": [],
+      "peaks_on_annual_windows": 2,
+      "detail": {
+        "wonga": {
+          "label": "Wonga (WDFC UK / Wonga.com)",
+          "stated_exit_year": 2018,
+          "fca_periods": 4,
+          "fca_first": "2016_h2",
+          "fca_last_observed": "2018_h1",
+          "fca_peak_period": "2018_h1",
+          "fca_peak_received": 24814,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 14,
+          "fos_last_observed": "2019_h1"
+        },
+        "casheuronet": {
+          "label": "CashEuroNet UK / QuickQuid / Pounds to Pocket",
+          "stated_exit_year": 2019,
+          "fca_periods": 6,
+          "fca_first": "2016_h2",
+          "fca_last_observed": "2019_h1",
+          "fca_peak_period": "2018_h1",
+          "fca_peak_received": 21485,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 12,
+          "fos_last_observed": "2019_h2"
+        },
+        "instant cash loans": {
+          "label": "Instant Cash Loans / Money Shop / Payday UK",
+          "stated_exit_year": 2019,
+          "fca_periods": 8,
+          "fca_first": "2016_h1",
+          "fca_last_observed": "2020_h1",
+          "fca_peak_period": "2020_h1",
+          "fca_peak_received": 180239,
+          "fca_peak_is_annual_window": true,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 9,
+          "fos_last_observed": "2019_h2"
+        },
+        "curo transatlantic": {
+          "label": "CURO Transatlantic / WageDayAdvance",
+          "stated_exit_year": 2019,
+          "fca_periods": 5,
+          "fca_first": "2016_h2",
+          "fca_last_observed": "2018_h2",
+          "fca_peak_period": "2018_h2",
+          "fca_peak_received": 16345,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 6,
+          "fos_last_observed": "2019_h2"
+        },
+        "elevate credit": {
+          "label": "Elevate Credit International / Sunny",
+          "stated_exit_year": 2020,
+          "fca_periods": 7,
+          "fca_first": "2016_h2",
+          "fca_last_observed": "2019_h2",
+          "fca_peak_period": "2018_h2",
+          "fca_peak_received": 15701,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 9,
+          "fos_last_observed": "2020_h1"
+        },
+        "myjar": {
+          "label": "MYJAR",
+          "stated_exit_year": 2020,
+          "fca_periods": 10,
+          "fca_first": "2016_h1",
+          "fca_last_observed": "2021_h1",
+          "fca_peak_period": "2018_h2",
+          "fca_peak_received": 8948,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 10,
+          "fos_last_observed": "2020_h2"
+        },
+        "provident personal credit": {
+          "label": "Provident Personal Credit (home credit)",
+          "stated_exit_year": 2021,
+          "fca_periods": 7,
+          "fca_first": "2018_h2",
+          "fca_last_observed": "2021_h2",
+          "fca_peak_period": "2020_h2",
+          "fca_peak_received": 41060,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 20,
+          "fos_last_observed": "2021_h2"
+        },
+        "greenwood": {
+          "label": "Greenwood Personal Credit",
+          "stated_exit_year": 2021,
+          "fca_periods": 0,
+          "fca_first": null,
+          "fca_last_observed": null,
+          "fca_peak_period": null,
+          "fca_peak_received": null,
+          "fca_peak_is_annual_window": null,
+          "fca_peak_rows_summed": null,
+          "fos_periods": 3,
+          "fos_last_observed": "2021_h1"
+        },
+        "amigo": {
+          "label": "Amigo Loans (guarantor)",
+          "stated_exit_year": 2023,
+          "fca_periods": 12,
+          "fca_first": "2017_h1",
+          "fca_last_observed": "2022_h2",
+          "fca_peak_period": "2021_h1",
+          "fca_peak_received": 35095,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 13,
+          "fos_last_observed": "2021_h1"
+        },
+        "morses club": {
+          "label": "Morses Club (home collected credit)",
+          "stated_exit_year": 2023,
+          "fca_periods": 12,
+          "fca_first": "2018_h1",
+          "fca_last_observed": "2023_h2",
+          "fca_peak_period": "2022_h2",
+          "fca_peak_received": 11729,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 10,
+          "fos_last_observed": "2023_h1"
+        },
+        "active securities": {
+          "label": "Active Securities / 247Moneybox",
+          "stated_exit_year": 2022,
+          "fca_periods": 7,
+          "fca_first": "2017_h1",
+          "fca_last_observed": "2020_h1",
+          "fca_peak_period": "2018_h2",
+          "fca_peak_received": 9294,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 8,
+          "fos_last_observed": "2019_h2"
+        },
+        "oakam": {
+          "label": "Oakam",
+          "stated_exit_year": 2023,
+          "fca_periods": 5,
+          "fca_first": "2018_h1",
+          "fca_last_observed": "2021_h1",
+          "fca_peak_period": "2021_h1",
+          "fca_peak_received": 1081,
+          "fca_peak_is_annual_window": true,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 4,
+          "fos_last_observed": "2021_h1"
+        },
+        "bamboo": {
+          "label": "Bamboo (near-prime)",
+          "stated_exit_year": 2025,
+          "fca_periods": 13,
+          "fca_first": "2019_h2",
+          "fca_last_observed": "2025_h2",
+          "fca_peak_period": "2020_h2",
+          "fca_peak_received": 2357,
+          "fca_peak_is_annual_window": false,
+          "fca_peak_rows_summed": 1,
+          "fos_periods": 11,
+          "fos_last_observed": "2025_h1"
+        }
+      },
+      "verdict": "PASS"
+    },
+    "C6_regimes": {
+      "fca_periods_before_consumer_duty": 15,
+      "fca_periods_from_consumer_duty": 5,
+      "fos_periods_before_consumer_duty": 29,
+      "fos_periods_from_consumer_duty": 3,
+      "fca_periods_motor_finance_2024on": 4,
+      "fos_periods_motor_finance_2024on": 2,
+      "verdict": "PASS"
+    },
+    "C7_exposure": {
+      "cc_rows_total": 2668,
+      "cc_rows_annual_window": 95,
+      "cc_share_annual_window": 0.0356,
+      "annual_rows_by_period": {
+        "2016_h1": 2,
+        "2016_h2": 12,
+        "2017_h1": 5,
+        "2017_h2": 9,
+        "2018_h1": 3,
+        "2018_h2": 6,
+        "2019_h1": 4,
+        "2019_h2": 6,
+        "2020_h1": 4,
+        "2020_h2": 3,
+        "2021_h1": 4,
+        "2021_h2": 8,
+        "2022_h1": 4,
+        "2022_h2": 0,
+        "2023_h1": 3,
+        "2023_h2": 5,
+        "2024_h1": 2,
+        "2024_h2": 6,
+        "2025_h1": 4,
+        "2025_h2": 5
+      },
+      "rows_with_parsable_window": 1241,
+      "window_start_month_counts": {
+        "1": 468,
+        "2": 20,
+        "3": 46,
+        "4": 79,
+        "5": 5,
+        "6": 7,
+        "7": 466,
+        "8": 17,
+        "9": 46,
+        "10": 73,
+        "11": 4,
+        "12": 10
+      },
+      "modal_start_month": 1,
+      "share_on_modal_start_month": 0.3771,
+      "verdict": "MEASURED"
+    },
+    "C8_exit_events": {
+      "panel_periods": 20,
+      "distinct_firms": 315,
+      "at_risk_firm_periods": 2972,
+      "disappearance_events": 165,
+      "positive_class_rate": 0.0555,
+      "events_last_received_ge_1000": 50,
+      "events_last_received_lt_1000": 115,
+      "firms_with_interior_gap": 102,
+      "interior_gap_firm_periods": 325,
+      "interior_gap_share_of_firms": 0.3238,
+      "firms_seen_in_one_period_only": 45,
+      "gap_firms_with_near_duplicate_key": 0,
+      "mde_hazard_ratio_all_events": 1.2437153048418124,
+      "mde_hazard_ratio_large_events": 1.4861724379990884,
+      "definition_note": "An event is a firm whose last observed reporting period precedes the final panel period. Disappearance is a PROXY for exit: a firm also leaves the sheet when its whole-return complaint volume drops below the FCA publication threshold. The interior-gap rate measures how often that proxy misfires within the panel.",
+      "verdict": "PASS"
+    }
+  },
+  "subverdicts": {
+    "C1": "PASS",
+    "C2": "PASS",
+    "C3": "PASS",
+    "C4": "MEASURED",
+    "C5": "PASS",
+    "C6": "PASS",
+    "C7": "MEASURED",
+    "C8": "PASS"
+  },
+  "overall_verdict": "PASS",
+  "headline_numbers": {
+    "fca_cc_firm_period_rows": 2668,
+    "fca_cc_periods": 20,
+    "fca_cc_distinct_firms": 315,
+    "fos_business_half_year_rows": 7320,
+    "fos_periods": 32,
+    "failed_lenders_observed": 13,
+    "failed_lenders_targets": 13,
+    "join_name_match_rate_fos_bc_in_fca": 0.579,
+    "join_name_match_rate_median_all_periods": 0.613,
+    "exit_events": 165,
+    "positive_class_rate": 0.0555,
+    "mde_hazard_ratio": 1.2437153048418124,
+    "share_rows_annual_window": 0.0356
+  }
+}

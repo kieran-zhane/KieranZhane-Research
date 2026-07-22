@@ -1,0 +1,7 @@
+{
+  "n_points": 2000,
+  "median_error_m": 2.049,
+  "p95_error_m": 2.149,
+  "max_error_m": 2.217,
+  "source": "ONS Open Geography LSOA Dec 2011 PWC served in EPSG:4326"
+}

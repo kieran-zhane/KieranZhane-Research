@@ -1,0 +1,442 @@
+{
+  "seed": 0,
+  "n_boot": 1000,
+  "column": "spills_5k_2025",
+  "raw_headline": {
+    "point": -0.17153,
+    "boot_se": 0.02097,
+    "ci95_lo": -0.20889,
+    "ci95_hi": -0.12758,
+    "n_boot": 2000,
+    "z": -8.18,
+    "mde_80pct_power": 0.05875
+  },
+  "A1_ci_within_ruc_class": {
+    "A1": {
+      "point": -0.17532,
+      "boot_se": 0.03044,
+      "ci95_lo": -0.23606,
+      "ci95_hi": -0.12144,
+      "n_boot": 500,
+      "z": -5.76,
+      "mde_80pct_power": 0.08527,
+      "n_lsoa": 11523,
+      "population": 19610013,
+      "mean_exposure": 482.409,
+      "label": "Urban major conurbation"
+    },
+    "B1": {
+      "point": -0.04908,
+      "boot_se": 0.02639,
+      "ci95_lo": -0.09638,
+      "ci95_hi": 0.00452,
+      "n_boot": 500,
+      "z": -1.86,
+      "mde_80pct_power": 0.07395,
+      "n_lsoa": 1208,
+      "population": 1962770,
+      "mean_exposure": 755.369,
+      "label": "Urban minor conurbation"
+    },
+    "C1": {
+      "point": -0.08973,
+      "boot_se": 0.02733,
+      "ci95_lo": -0.14558,
+      "ci95_hi": -0.03715,
+      "n_boot": 500,
+      "z": -3.283,
+      "mde_80pct_power": 0.07658,
+      "n_lsoa": 14456,
+      "population": 23772629,
+      "mean_exposure": 297.616,
+      "label": "Urban city and town"
+    },
+    "D1": {
+      "point": -0.13819,
+      "boot_se": 0.03714,
+      "ci95_lo": -0.19652,
+      "ci95_hi": -0.05954,
+      "n_boot": 500,
+      "z": -3.72,
+      "mde_80pct_power": 0.10406,
+      "n_lsoa": 2937,
+      "population": 4839036,
+      "mean_exposure": 202.724,
+      "label": "Rural town and fringe"
+    },
+    "E1": {
+      "point": 0.02881,
+      "boot_se": 0.03516,
+      "ci95_lo": -0.03411,
+      "ci95_hi": 0.09837,
+      "n_boot": 500,
+      "z": 0.819,
+      "mde_80pct_power": 0.0985,
+      "n_lsoa": 2361,
+      "population": 3961304,
+      "mean_exposure": 145.866,
+      "label": "Rural village and dispersed"
+    }
+  },
+  "A2_standardised_ruc": {
+    "point": -0.11768,
+    "boot_se": 0.0184,
+    "ci95_lo": -0.15416,
+    "ci95_hi": -0.08032,
+    "n_boot": 1000,
+    "z": -6.396,
+    "mde_80pct_power": 0.05155,
+    "spec": "ruc",
+    "n_terms": 8
+  },
+  "A3_standardised_ruc_density": {
+    "point": -0.13553,
+    "boot_se": 0.01833,
+    "ci95_lo": -0.1696,
+    "ci95_hi": -0.0996,
+    "n_boot": 1000,
+    "z": -7.394,
+    "mde_80pct_power": 0.05135,
+    "spec": "ruc+density",
+    "n_terms": 10
+  },
+  "A4_urban_only": {
+    "point": -0.15439,
+    "boot_se": 0.02103,
+    "ci95_lo": -0.1906,
+    "ci95_hi": -0.11057,
+    "n_boot": 1000,
+    "z": -7.34,
+    "mde_80pct_power": 0.05893,
+    "n_lsoa": 27246,
+    "population": 45435978,
+    "mean_exposure": 397.019
+  },
+  "B1_standardised_rainfall": {
+    "point": -0.11608,
+    "boot_se": 0.01602,
+    "ci95_lo": -0.14441,
+    "ci95_hi": -0.08026,
+    "n_boot": 1000,
+    "z": -7.244,
+    "mde_80pct_power": 0.04489,
+    "spec": "rain",
+    "n_terms": 3
+  },
+  "B2_standardised_wasc": {
+    "point": -0.08239,
+    "boot_se": 0.01448,
+    "ci95_lo": -0.10592,
+    "ci95_hi": -0.0475,
+    "n_boot": 1000,
+    "z": -5.69,
+    "mde_80pct_power": 0.04057,
+    "spec": "wasc",
+    "n_terms": 10
+  },
+  "B3_standardised_rainfall_wasc": {
+    "point": -0.08621,
+    "boot_se": 0.01398,
+    "ci95_lo": -0.10813,
+    "ci95_hi": -0.05183,
+    "n_boot": 1000,
+    "z": -6.169,
+    "mde_80pct_power": 0.03916,
+    "spec": "rain+wasc",
+    "n_terms": 12
+  },
+  "B4_within_wfd_catchment": {
+    "point": -0.02238,
+    "boot_se": 0.00454,
+    "ci95_lo": -0.02799,
+    "ci95_hi": -0.01055,
+    "n_boot": 500,
+    "z": -4.929,
+    "mde_80pct_power": 0.01272,
+    "n_lsoa": 30606,
+    "n_groups": 1182,
+    "min_group_size": 5
+  },
+  "JOINT_standardised_all": {
+    "point": -0.01664,
+    "boot_se": 0.01005,
+    "ci95_lo": -0.03674,
+    "ci95_hi": 0.00243,
+    "n_boot": 1000,
+    "z": -1.656,
+    "mde_80pct_power": 0.02815,
+    "spec": "ruc+density+rain+wasc",
+    "n_terms": 21
+  },
+  "attack_verdict": {
+    "verdict": "OVERTURNED",
+    "ratio_joint_to_raw": 0.097,
+    "same_sign": true,
+    "raw_excludes_zero": true,
+    "joint_excludes_zero": false,
+    "rule": "OVERTURNED if sign flips, or joint CI covers zero while raw did not, or |joint|<0.25|raw|; WEAKENED if ratio in [0.25,0.75); else SURVIVES"
+  },
+  "FULL_joint_plus_catchment_fe": {
+    "point": -0.00837,
+    "boot_se": 0.0048,
+    "ci95_lo": -0.0167,
+    "ci95_hi": 0.00164,
+    "n_boot": 500,
+    "z": -1.742,
+    "mde_80pct_power": 0.01346,
+    "n_lsoa": 30606,
+    "n_catchments": 1182
+  },
+  "attack_on_alternative_exposures": {
+    "spills_2k_2025": {
+      "raw": {
+        "point": -0.167,
+        "boot_se": 0.02768,
+        "ci95_lo": -0.21991,
+        "ci95_hi": -0.11101,
+        "n_boot": 500,
+        "z": -6.032,
+        "mde_80pct_power": 0.07756
+      },
+      "joint_standardised": {
+        "point": -0.02677,
+        "boot_se": 0.01803,
+        "ci95_lo": -0.06281,
+        "ci95_hi": 0.00786,
+        "n_boot": 400,
+        "z": -1.485,
+        "mde_80pct_power": 0.0505,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.1603,
+      "joint_excludes_zero": false
+    },
+    "spills_10k_2025": {
+      "raw": {
+        "point": -0.15706,
+        "boot_se": 0.02211,
+        "ci95_lo": -0.19639,
+        "ci95_hi": -0.11061,
+        "n_boot": 500,
+        "z": -7.102,
+        "mde_80pct_power": 0.06196
+      },
+      "joint_standardised": {
+        "point": -0.01042,
+        "boot_se": 0.00834,
+        "ci95_lo": -0.0266,
+        "ci95_hi": 0.00516,
+        "n_boot": 400,
+        "z": -1.249,
+        "mde_80pct_power": 0.02337,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.0663,
+      "joint_excludes_zero": false
+    },
+    "hours_5k_2025": {
+      "raw": {
+        "point": -0.09274,
+        "boot_se": 0.02357,
+        "ci95_lo": -0.13298,
+        "ci95_hi": -0.04414,
+        "n_boot": 500,
+        "z": -3.934,
+        "mde_80pct_power": 0.06605
+      },
+      "joint_standardised": {
+        "point": 0.01074,
+        "boot_se": 0.01342,
+        "ci95_lo": -0.01465,
+        "ci95_hi": 0.03792,
+        "n_boot": 400,
+        "z": 0.8,
+        "mde_80pct_power": 0.03761,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.1158,
+      "joint_excludes_zero": false
+    },
+    "routine_5k_2025": {
+      "raw": {
+        "point": -0.16806,
+        "boot_se": 0.02109,
+        "ci95_lo": -0.20461,
+        "ci95_hi": -0.12455,
+        "n_boot": 500,
+        "z": -7.97,
+        "mde_80pct_power": 0.05908
+      },
+      "joint_standardised": {
+        "point": -0.01403,
+        "boot_se": 0.01021,
+        "ci95_lo": -0.03455,
+        "ci95_hi": 0.00566,
+        "n_boot": 400,
+        "z": -1.374,
+        "mde_80pct_power": 0.0286,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.0835,
+      "joint_excludes_zero": false
+    },
+    "n_ovf_5k_2025": {
+      "raw": {
+        "point": -0.18448,
+        "boot_se": 0.02231,
+        "ci95_lo": -0.22719,
+        "ci95_hi": -0.1363,
+        "n_boot": 500,
+        "z": -8.271,
+        "mde_80pct_power": 0.06249
+      },
+      "joint_standardised": {
+        "point": -0.03415,
+        "boot_se": 0.00992,
+        "ci95_lo": -0.05152,
+        "ci95_hi": -0.01371,
+        "n_boot": 400,
+        "z": -3.443,
+        "mde_80pct_power": 0.02778,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.1851,
+      "joint_excludes_zero": true
+    },
+    "spills_5k_2024": {
+      "raw": {
+        "point": -0.13957,
+        "boot_se": 0.01863,
+        "ci95_lo": -0.1714,
+        "ci95_hi": -0.10102,
+        "n_boot": 500,
+        "z": -7.492,
+        "mde_80pct_power": 0.05219
+      },
+      "joint_standardised": {
+        "point": -0.00493,
+        "boot_se": 0.00911,
+        "ci95_lo": -0.02342,
+        "ci95_hi": 0.01222,
+        "n_boot": 400,
+        "z": -0.541,
+        "mde_80pct_power": 0.02552,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.0353,
+      "joint_excludes_zero": false
+    },
+    "hours_5k_2024": {
+      "raw": {
+        "point": -0.03903,
+        "boot_se": 0.02014,
+        "ci95_lo": -0.07471,
+        "ci95_hi": 0.00298,
+        "n_boot": 500,
+        "z": -1.938,
+        "mde_80pct_power": 0.05643
+      },
+      "joint_standardised": {
+        "point": 0.02584,
+        "boot_se": 0.01152,
+        "ci95_lo": 0.00216,
+        "ci95_hi": 0.04695,
+        "n_boot": 400,
+        "z": 2.243,
+        "mde_80pct_power": 0.03228,
+        "spec": "ruc+density+rain+wasc",
+        "n_terms": 21
+      },
+      "ratio": 0.6621,
+      "joint_excludes_zero": true
+    }
+  },
+  "confound_descriptives_by_ruc": {
+    "A1": {
+      "label": "Urban major conurbation",
+      "n_lsoa": 11523,
+      "population": 19610013,
+      "mean_imd_score": 25.95,
+      "mean_spills_5k_2025": 482.41,
+      "mean_overflows_5k_2025": 32.1,
+      "mean_rain_mm_2025": 626.8,
+      "median_density_per_km2": 5368.6
+    },
+    "B1": {
+      "label": "Urban minor conurbation",
+      "n_lsoa": 1208,
+      "population": 1962770,
+      "mean_imd_score": 27.29,
+      "mean_spills_5k_2025": 755.37,
+      "mean_overflows_5k_2025": 43.21,
+      "mean_rain_mm_2025": 707.3,
+      "median_density_per_km2": 3770.4
+    },
+    "C1": {
+      "label": "Urban city and town",
+      "n_lsoa": 14456,
+      "population": 23772629,
+      "mean_imd_score": 20.53,
+      "mean_spills_5k_2025": 297.62,
+      "mean_overflows_5k_2025": 19.95,
+      "mean_rain_mm_2025": 698.5,
+      "median_density_per_km2": 3537.6
+    },
+    "C2": {
+      "label": "Urban city and town in a sparse setting",
+      "n_lsoa": 59,
+      "population": 90566,
+      "mean_imd_score": 25.64,
+      "mean_spills_5k_2025": 233.6,
+      "mean_overflows_5k_2025": 13.52,
+      "mean_rain_mm_2025": 842.2,
+      "median_density_per_km2": 1851.7
+    },
+    "D1": {
+      "label": "Rural town and fringe",
+      "n_lsoa": 2937,
+      "population": 4839036,
+      "mean_imd_score": 13.97,
+      "mean_spills_5k_2025": 202.72,
+      "mean_overflows_5k_2025": 10.32,
+      "mean_rain_mm_2025": 704.3,
+      "median_density_per_km2": 560.5
+    },
+    "D2": {
+      "label": "Rural town and fringe in a sparse setting",
+      "n_lsoa": 119,
+      "population": 192588,
+      "mean_imd_score": 18.61,
+      "mean_spills_5k_2025": 226.89,
+      "mean_overflows_5k_2025": 7.28,
+      "mean_rain_mm_2025": 1028.5,
+      "median_density_per_km2": 650.3
+    },
+    "E1": {
+      "label": "Rural village and dispersed",
+      "n_lsoa": 2361,
+      "population": 3961304,
+      "mean_imd_score": 14.81,
+      "mean_spills_5k_2025": 145.87,
+      "mean_overflows_5k_2025": 6.76,
+      "mean_rain_mm_2025": 726.8,
+      "median_density_per_km2": 67.4
+    },
+    "E2": {
+      "label": "Rural village and dispersed in a sparse setting",
+      "n_lsoa": 181,
+      "population": 299298,
+      "mean_imd_score": 20.62,
+      "mean_spills_5k_2025": 155.59,
+      "mean_overflows_5k_2025": 4.33,
+      "mean_rain_mm_2025": 1039.0,
+      "median_density_per_km2": 24.7
+    }
+  }
+}

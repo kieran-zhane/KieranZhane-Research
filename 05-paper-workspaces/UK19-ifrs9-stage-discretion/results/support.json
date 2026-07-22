@@ -1,0 +1,383 @@
+{
+  "step": "05_support",
+  "seed": 0,
+  "A_falsification": {
+    "s2_share": {
+      "label": "IFRS 9 stage-2 share (the classification under study)",
+      "n_obs": 2340,
+      "mean": 0.09415359415758262,
+      "style_share_quarter_only": 0.8515568311686651,
+      "style_share_after_portfolio": 0.6127363215840013,
+      "sd_mu_after_portfolio": 0.0381390036469497,
+      "sd_mu_over_mean_after_portfolio": 0.4050722013130732,
+      "portfolio_r2": 0.49714257690652486
+    },
+    "pd3090_share": {
+      "label": "performing but past due 30-90 days (objective day count)",
+      "n_obs": 2340,
+      "mean": 0.0029176439884712945,
+      "style_share_quarter_only": 0.6387789166639509,
+      "style_share_after_portfolio": 0.39164847916651224,
+      "sd_mu_after_portfolio": 0.001596867219310578,
+      "sd_mu_over_mean_after_portfolio": 0.5473139374167647,
+      "portfolio_r2": 0.3948726491017688
+    },
+    "npl_ratio": {
+      "label": "non-performing ratio (regulatory NPE definition)",
+      "n_obs": 2340,
+      "mean": 0.029952916021158914,
+      "style_share_quarter_only": 0.5918318350743235,
+      "style_share_after_portfolio": 0.31424890125982013,
+      "sd_mu_after_portfolio": 0.015713185804622977,
+      "sd_mu_over_mean_after_portfolio": 0.5245961960272278,
+      "portfolio_r2": 0.41816085707173
+    },
+    "s3_share": {
+      "label": "stage-3 share (credit-impaired)",
+      "n_obs": 2340,
+      "mean": 0.02898428254085174,
+      "style_share_quarter_only": 0.5474930752804599,
+      "style_share_after_portfolio": 0.282175049774788,
+      "sd_mu_after_portfolio": 0.015202025180823583,
+      "sd_mu_over_mean_after_portfolio": 0.5244920297543046,
+      "portfolio_r2": 0.3957310122045412
+    },
+    "cov_tot": {
+      "label": "total coverage ratio of loans at amortised cost",
+      "n_obs": 2337,
+      "mean": 0.019281645755276904,
+      "style_share_quarter_only": 0.6507576235747528,
+      "style_share_after_portfolio": 0.328112324661554,
+      "sd_mu_after_portfolio": 0.008375532107227754,
+      "sd_mu_over_mean_after_portfolio": 0.43437848685377806,
+      "portfolio_r2": 0.4926581737349771
+    },
+    "cov_s2": {
+      "label": "stage-2 coverage ratio (provisioning intensity given stage 2)",
+      "n_obs": 2269,
+      "mean": 0.04241382109350634,
+      "style_share_quarter_only": 0.8672360019349111,
+      "style_share_after_portfolio": 0.7025679795504366,
+      "sd_mu_after_portfolio": 0.0201362003106765,
+      "sd_mu_over_mean_after_portfolio": 0.4747556289796158,
+      "portfolio_r2": 0.45846027560361324
+    },
+    "cov_s1": {
+      "label": "stage-1 coverage ratio",
+      "n_obs": 2337,
+      "mean": 0.00286548432832817,
+      "style_share_quarter_only": 0.8960807081403896,
+      "style_share_after_portfolio": 0.7197451332085829,
+      "sd_mu_after_portfolio": 0.001694348859221627,
+      "sd_mu_over_mean_after_portfolio": 0.5912958038092545,
+      "portfolio_r2": 0.5772063757754424
+    }
+  },
+  "B_predictive": {
+    "n_obs": 675,
+    "n_banks": 102,
+    "r2": 0.19281235089379212,
+    "coefficients": {
+      "style_h1": {
+        "coef": 0.008298468531276788,
+        "se": 0.01799175410250789,
+        "t": 0.4612373248320493,
+        "p": 0.6456201043175629,
+        "mde_80pct_power_5pct": 0.05041289499522711,
+        "sd_regressor": 0.03151887197709447,
+        "effect_per_sd_pp": 0.026155836724326028,
+        "mde_per_sd_pp": 0.15889575833492697
+      },
+      "s2_dev": {
+        "coef": 0.004892889968535145,
+        "se": 0.011280358634702068,
+        "t": 0.43375305049992097,
+        "p": 0.6653928604363586,
+        "mde_80pct_power_5pct": 0.0316075648944352,
+        "sd_regressor": 0.0317521270042706,
+        "effect_per_sd_pp": 0.015535966369884954,
+        "mde_per_sd_pp": 0.10036074148238311
+      }
+    },
+    "outcome": "change in the stage-3 share over the following four quarters",
+    "note": "style_h1 is the bank's persistent staging component estimated on the first eleven quarters only; s2_dev is the within-bank deviation from it. The evaluation sample is the second half."
+  },
+  "C_class_conditional": {
+    "event_definition": "stage-3 share rises by more than 0.5 pp over four quarters",
+    "n": 675,
+    "n_events": 73,
+    "base_rate": 0.10814814814814815,
+    "auc_by_single_signal": {
+      "style_h1": 0.5364765848996496,
+      "s2_dev": 0.517953852455286,
+      "s2_share_raw": 0.710599371956492,
+      "npl_ratio": 0.5154962909024712,
+      "pd3090_share": 0.41692076639512127
+    },
+    "cv_auc_grouped_by_bank": {
+      "portfolio_plus_quality": 0.7987922060131118,
+      "folds_portfolio_plus_quality": [
+        0.7841,
+        0.7342,
+        0.7386,
+        0.9129,
+        0.8241
+      ],
+      "plus_style_and_deviation": 0.7929525460215356,
+      "plus_raw_s2_share": 0.827803700442028,
+      "raw_s2_share_alone": 0.6966074102436471,
+      "delta_from_style": -0.005839659991576207,
+      "delta_from_raw_s2": 0.02901149442891615
+    },
+    "event_threshold_robustness": {
+      "any_rise": {
+        "threshold": 0.0,
+        "n_events": 327,
+        "base_rate": 0.48444444444444446,
+        "auc_portfolio_quality": 0.6597011042778902,
+        "auc_plus_staging": 0.6420456396634121,
+        "delta": -0.01765546461447809
+      },
+      "rise_gt_0.25pp": {
+        "threshold": 0.0025,
+        "n_events": 142,
+        "base_rate": 0.21037037037037037,
+        "auc_portfolio_quality": 0.744906543446341,
+        "auc_plus_staging": 0.734763881438341,
+        "delta": -0.010142662007999959
+      },
+      "rise_gt_1pp": {
+        "threshold": 0.01,
+        "n_events": 34,
+        "base_rate": 0.05037037037037037,
+        "auc_portfolio_quality": 0.7828218754190132,
+        "auc_plus_staging": 0.7777890038381603,
+        "delta": -0.00503287158085286
+      }
+    }
+  },
+  "D_capital_interaction": {
+    "n_obs": 661,
+    "n_banks": 100,
+    "r2": 0.22628183089360965,
+    "terms": {
+      "style_h1": {
+        "coef": 0.006327280987203518,
+        "se": 0.017675720494741393,
+        "p": 0.7211319511500296,
+        "mde_80pct_power_5pct": 0.049527368826265385
+      },
+      "s2_dev": {
+        "coef": 0.003258060916110545,
+        "se": 0.009840389876374641,
+        "p": 0.7412758010882601,
+        "mde_80pct_power_5pct": 0.027572772433601744
+      },
+      "cet1_c": {
+        "coef": -0.011835087349488588,
+        "se": 0.010179594222105055,
+        "p": 0.24777514892247,
+        "mde_80pct_power_5pct": 0.028523223010338366
+      },
+      "dev_x_cet1": {
+        "coef": 0.37109396441435977,
+        "se": 0.21876730722611332,
+        "p": 0.09297235080525956,
+        "mde_80pct_power_5pct": 0.6129859948475695
+      },
+      "style_x_cet1": {
+        "coef": 0.7716360467297705,
+        "se": 0.3012950990199579,
+        "p": 0.011944476465787446,
+        "mde_80pct_power_5pct": 0.844228867453922
+      }
+    },
+    "style_vs_cet1_cross_section": {
+      "n_banks": 112,
+      "spearman_rho": -0.05460074486623159,
+      "p": 0.5674681167408248
+    },
+    "cet1_terciles": {
+      "low": {
+        "n_obs": 221,
+        "n_banks": 45,
+        "r2": 0.3703229571336786,
+        "cet1_range": [
+          0.0941921731,
+          0.1497475841668
+        ],
+        "terms": {
+          "style_h1": {
+            "coef": -0.013189705206004862,
+            "se": 0.018776905346955454,
+            "p": 0.48610272347301664,
+            "mde_80pct_power_5pct": 0.05261288878216918
+          },
+          "s2_dev": {
+            "coef": -0.012589797804843731,
+            "se": 0.018613238209305886,
+            "p": 0.5023336956527766,
+            "mde_80pct_power_5pct": 0.05215429346247509
+          }
+        }
+      },
+      "mid": {
+        "n_obs": 220,
+        "n_banks": 56,
+        "r2": 0.1902770790303191,
+        "cet1_range": [
+          0.14978685543216,
+          0.1797316305
+        ],
+        "terms": {
+          "style_h1": {
+            "coef": -0.012570677640517653,
+            "se": 0.03485625723015918,
+            "p": 0.7197475331914593,
+            "mde_80pct_power_5pct": 0.09766723275890601
+          },
+          "s2_dev": {
+            "coef": -0.003000226243119254,
+            "se": 0.017349218432014993,
+            "p": 0.8633401161368883,
+            "mde_80pct_power_5pct": 0.04861251004650601
+          }
+        }
+      },
+      "high": {
+        "n_obs": 220,
+        "n_banks": 44,
+        "r2": 0.20902334142704593,
+        "cet1_range": [
+          0.1797819393,
+          0.5891377596
+        ],
+        "terms": {
+          "style_h1": {
+            "coef": 0.01717754176081853,
+            "se": 0.02053760947738559,
+            "p": 0.40755714476149607,
+            "mde_80pct_power_5pct": 0.05754638175563443
+          },
+          "s2_dev": {
+            "coef": 0.014682410541478178,
+            "se": 0.01631616279564886,
+            "p": 0.3732020080377936,
+            "mde_80pct_power_5pct": 0.04571788815340811
+          }
+        }
+      }
+    }
+  },
+  "E_coverage_decomposition": {
+    "cov_tot": {
+      "n": 2337,
+      "mean": 0.019281645755276904,
+      "style_share_quarter_only": 0.6507576235747528,
+      "portfolio_r2": 0.4926581737349771,
+      "style_share_after_portfolio": 0.328112324661554,
+      "portfolio_plus_quality_r2": 0.9260974446056583,
+      "style_share_after_both": 0.5462609827615674,
+      "sd_mu_after_both": 0.004112471775305157
+    },
+    "cov_s2": {
+      "n": 2269,
+      "mean": 0.04241382109350634,
+      "style_share_quarter_only": 0.8672360019349111,
+      "portfolio_r2": 0.45846027560361324,
+      "style_share_after_portfolio": 0.7025679795504366,
+      "portfolio_plus_quality_r2": 0.5555476921285065,
+      "style_share_after_both": 0.6299795502216603,
+      "sd_mu_after_both": 0.017294343998255385
+    },
+    "cov_s3": {
+      "n": 2289,
+      "mean": 0.41931216798375687,
+      "style_share_quarter_only": 0.8662003527415286,
+      "portfolio_r2": 0.5927903592383165,
+      "style_share_after_portfolio": 0.6155486094254458,
+      "portfolio_plus_quality_r2": 0.9726407365313335,
+      "style_share_after_both": 0.19489573428242937,
+      "sd_mu_after_both": 0.012107104270083964
+    }
+  },
+  "F_regimes": {
+    "bank_stress_2023": {
+      "n_obs": 321,
+      "n_banks": 111,
+      "quarters": [
+        "202306",
+        "202309",
+        "202312"
+      ],
+      "median_s2_share": 0.08404444546742627,
+      "iqr_s2_share": 0.06520729762856856,
+      "style_share_quarter_only": 0.9686723290022095,
+      "style_share_after_both": 0.5179529033116501,
+      "sd_mu_after_both_pp": 2.1225799974097326
+    },
+    "covid": {
+      "n_obs": 651,
+      "n_banks": 126,
+      "quarters": [
+        "202003",
+        "202006",
+        "202009",
+        "202012",
+        "202103",
+        "202106"
+      ],
+      "median_s2_share": 0.08296002405683842,
+      "iqr_s2_share": 0.07601837516908706,
+      "style_share_quarter_only": 0.8391032510097206,
+      "style_share_after_both": 0.5650460163540637,
+      "sd_mu_after_both_pp": 2.669457873108747
+    },
+    "post": {
+      "n_obs": 629,
+      "n_banks": 111,
+      "quarters": [
+        "202403",
+        "202406",
+        "202409",
+        "202412",
+        "202503",
+        "202506"
+      ],
+      "median_s2_share": 0.08267429810561973,
+      "iqr_s2_share": 0.0600123634674367,
+      "style_share_quarter_only": 0.9667720175265664,
+      "style_share_after_both": 0.6573358819653814,
+      "sd_mu_after_both_pp": 3.7447567158050505
+    },
+    "rate_shock": {
+      "n_obs": 436,
+      "n_banks": 115,
+      "quarters": [
+        "202206",
+        "202209",
+        "202212",
+        "202303"
+      ],
+      "median_s2_share": 0.08429283765145568,
+      "iqr_s2_share": 0.06952199853980781,
+      "style_share_quarter_only": 0.9298262904699706,
+      "style_share_after_both": 0.5184043387291799,
+      "sd_mu_after_both_pp": 2.6592577275882276
+    },
+    "reopening": {
+      "n_obs": 306,
+      "n_banks": 107,
+      "quarters": [
+        "202109",
+        "202112",
+        "202203"
+      ],
+      "median_s2_share": 0.08490468645229227,
+      "iqr_s2_share": 0.07074223230839402,
+      "style_share_quarter_only": 0.9472653095542436,
+      "style_share_after_both": 0.5281652061638504,
+      "sd_mu_after_both_pp": 1.973759659540634
+    }
+  }
+}

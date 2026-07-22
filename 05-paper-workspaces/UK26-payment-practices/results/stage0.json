@@ -1,5 +1,6 @@
 {
-  "run_date": "2026-07-20",
+  "run_date": "2026-07-21",
+  "data_retrieved": "2026-07-20",
   "checks": {
     "S0_1": {
       "reports": 111286,
@@ -35,7 +36,11 @@
         "shortest_terms": 0.9176446273565408,
         "longest_terms": 0.6169778768218823
       },
-      "bands_sum_98_102": 0.9155239652786514
+      "bands_sum_98_102": 0.9155239652786514,
+      "null_avg_days": 9223,
+      "null_avg_days_flagged_nil_return": 9223,
+      "nil_return_share_of_nulls": 1.0,
+      "flagged_false_with_value": 8143
     },
     "S0_3": {
       "wellformed_share": 1.0,
@@ -51,7 +56,18 @@
         "cvl_liquidator_appointment": 9,
         "winding_up_order": 5
       },
-      "minority_rate": 0.006798699379249187
+      "minority_rate": 0.006798699379249187,
+      "reporter_register_status": {
+        "Active": 9361,
+        "ABSENT_dissolved": 532,
+        "Liquidation": 155,
+        "In Administration": 73,
+        "Active - Proposal to Strike off": 19,
+        "In Administration/Administrative Receiver": 6,
+        "Voluntary Arrangement": 3
+      },
+      "reporters_insolvency_adjacent_status_scale_only": 237,
+      "reporters_absent_from_register": 532
     },
     "S0_5": {
       "failed_with_pre_event_report": 69,
@@ -153,7 +169,7 @@
     "signal_fields": true,
     "join_key": true,
     "events": true,
-    "paths": "True",
+    "paths": true,
     "dissolved_persistence": true
   },
   "verdict": "PASS"

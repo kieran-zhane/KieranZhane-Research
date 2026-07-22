@@ -1,0 +1,7 @@
+[D] fetching EA Hydrology daily rainfall totals 2024-2025
+    995 rainfall stations with a daily total measure
+    25/995 stations    50/995 stations    75/995 stations    100/995 stations    125/995 stations    150/995 stations    175/995 stations    200/995 stations    225/995 stations    250/995 stations    275/995 stations    300/995 stations    325/995 stations    350/995 stations    375/995 stations    400/995 stations    425/995 stations    450/995 stations    475/995 stations    525/995 stations    550/995 stations    575/995 stations    600/995 stations    625/995 stations    650/995 stations    675/995 stations    700/995 stations    725/995 stations    750/995 stations    775/995 stations    800/995 stations    825/995 stations    850/995 stations    875/995 stations    900/995 stations    925/995 stations    950/995 stations    975/995 stations    698,955 daily readings; 1,934 station-years (1,867 with >=330 days)
+      2024: n=940 mean annual rainfall 1088 mm (p10 679, p90 1556)
+      2025: n=927 mean annual rainfall 867 mm (p10 492, p90 1398)
+    wrote ea_rainfall_daily_2024_2025.csv.gz  bytes=2,894,725  sha256=311444038c5af8dea63b350812a1402a53ce628e018749793dba429690fe0b6a
+    wrote ea_rainfall_station_year.csv  bytes=161,019  sha256=249d1180d1f1135b80af841d245868013605807e6f8c4e5b620b42ddb7c70fa8

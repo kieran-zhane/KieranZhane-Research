@@ -1,0 +1,76 @@
+baseline  C_IMD = +0.0173 [-0.0005, +0.0357]  C_value = +0.1596 [+0.1377, +0.1781]
+
+=== ATTACK A: the numerator is lodgements, not installations ===
+  denominator households_dwelling_stock    C_IMD = +0.0173 [-0.0005, +0.0357]
+  denominator epc_covered_uprn_stock       C_IMD = +0.0673 [+0.0490, +0.0865]
+  denominator bus_window_lodgements        C_IMD = +0.1145 [+0.0960, +0.1334]
+  propensity all_bus_window_lodgements_per_household      C = -0.0884
+  propensity epc_covered_stock_per_household              C = -0.0455
+  numerator: 69,259 English properties = 31,165 observed switchers + 17,339 already had a heat pump + 20,755 no prior certificate
+  numerator variant observed_switchers_only      C_IMD = -0.0108 [-0.0315, +0.0097]  C_value = +0.0993  n = 31,165
+  numerator variant excluding_prior_heat_pump    C_IMD = +0.0164 [-0.0020, +0.0353]  C_value = +0.1449  n = 51,920
+  numerator variant no_prior_certificate_only    C_IMD = +0.0574 [+0.0303, +0.0835]  C_value = +0.2134  n = 20,755
+  tenure owner_occupied   n=32,907 (47.5%)  C_IMD = +0.1235 [+0.1066, +0.1398]  C_value = +0.2372
+  tenure social_rented    n=25,589 (36.9%)  C_IMD = -0.1243 [-0.1537, -0.0916]  C_value = +0.0165
+  tenure private_rented   n= 8,070 (11.7%)  C_IMD = -0.0117 [-0.0507, +0.0274]  C_value = +0.2166
+
+=== ATTACK B: the gas grid and rurality ===
+
+  imd_by_gas_quintile: total C = +0.0173, within = +0.0411, between = -0.0238
+    1              n=43,260 rate= 8.706  C=+0.0723 [+0.0469, +0.0997]
+    2              n=11,591 rate= 2.333  C=+0.0004 [-0.0538, +0.0442]
+    3              n= 6,993 rate= 1.407  C=+0.0016 [-0.0401, +0.0411]
+    4              n= 4,964 rate= 0.999  C=-0.0588 [-0.0939, -0.0183]
+    5              n= 2,451 rate= 0.493  C=-0.0027 [-0.0345, +0.0324]
+
+  imd_by_rural_urban: total C = +0.0173, within = -0.1316, between = +0.1489
+    rural          n=39,355 rate= 8.788  C=-0.1778 [-0.2017, -0.1537]
+    urban          n=29,904 rate= 1.468  C=-0.0708 [-0.0981, -0.0445]
+
+  imd_by_rural_x_gas: total C = +0.0173, within = -0.0700, between = +0.0873
+    rural_q1       n=34,088 rate=15.966  C=-0.1145 [-0.1392, -0.0915]
+    rural_q2       n= 3,318 rate= 3.508  C=+0.0693 [-0.0015, +0.1485]
+    rural_q3       n= 1,221 rate= 1.898  C=+0.0460 [-0.0108, +0.1046]
+    rural_q4       n=   559 rate= 1.177  C=+0.1108 [+0.0384, +0.1844]
+    rural_q5       n=   169 rate= 0.604  C=+0.0651 [-0.0507, +0.1689]
+    urban_q1       n= 9,172 rate= 3.236  C=-0.0027 [-0.0704, +0.0625]
+    urban_q2       n= 8,273 rate= 2.056  C=-0.0847 [-0.1363, -0.0249]
+    urban_q3       n= 5,772 rate= 1.334  C=-0.0301 [-0.0816, +0.0181]
+    urban_q4       n= 4,405 rate= 0.980  C=-0.0862 [-0.1250, -0.0450]
+    urban_q5       n= 2,282 rate= 0.487  C=-0.0109 [-0.0436, +0.0257]
+
+  value_by_gas_quintile: total C = +0.1596, within = +0.0986, between = +0.0610
+    1              n=43,260 rate= 8.706  C=+0.1510 [+0.1229, +0.1781]
+    2              n=11,591 rate= 2.333  C=+0.0419 [-0.0071, +0.0920]
+    3              n= 6,993 rate= 1.407  C=-0.0212 [-0.0592, +0.0182]
+    4              n= 4,964 rate= 0.999  C=-0.0129 [-0.0522, +0.0242]
+    5              n= 2,451 rate= 0.493  C=+0.0102 [-0.0201, +0.0448]
+
+  value_by_rural_urban: total C = +0.1596, within = +0.0805, between = +0.0791
+    rural          n=39,355 rate= 8.788  C=+0.1204 [+0.0971, +0.1456]
+    urban          n=29,904 rate= 1.468  C=+0.0279 [+0.0001, +0.0565]
+  gas measures agree at r = 0.9684
+
+  indirect standardisation (Poisson, household offset):
+    imd_gas_rural              C* = -0.0190 [-0.0368, +0.0005]  (MDE 0.0259)
+    imd_gas_rural_flex         C* = -0.0199 [-0.0373, -0.0003]  (MDE 0.0257)
+    imd_gas_rural_stock        C* = -0.0236 [-0.0408, -0.0043]  (MDE 0.0254)
+    imd_gasflag_rural          C* = -0.0168 [-0.0349, +0.0029]  (MDE 0.0259)
+    value_gas_rural            C* = +0.0157 [-0.0039, +0.0350]  (MDE 0.0268)
+    value_gasflag_rural        C* = +0.0105 [-0.0086, +0.0293]  (MDE 0.0268)
+    value_gas_rural_stock      C* = +0.0318 [+0.0121, +0.0506]  (MDE 0.0267)
+
+  observed switchers previously on mains gas: 0.287 overall
+ imd_decile    n  on_gas  share_prev_mains_gas
+        1.0 2509    1637                0.6525
+        2.0 2553    1004                0.3933
+        3.0 2721     760                0.2793
+        4.0 3652     667                0.1826
+        5.0 4120     594                0.1442
+        6.0 4608     695                0.1508
+        7.0 3801     717                0.1886
+        8.0 3158     903                0.2859
+        9.0 2235     838                0.3749
+       10.0 1808    1123                0.6211
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/results/attack.json

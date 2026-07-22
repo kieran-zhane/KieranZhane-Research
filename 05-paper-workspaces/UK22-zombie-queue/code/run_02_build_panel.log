@@ -1,0 +1,36 @@
+
+==============================================================================
+02 PANEL - Companies House reference tables
+==============================================================================
+  Companies House rows with a usable normalised name: 5,734,779
+  Distinct registered-office keys: 2,652,932; largest holds 87,557 companies (71 75 SHELTON STREET|WC2H9JQ)
+  Normalised names resolving to >1 company: 6,163 (0.108 per cent of names)
+  Gazette event feed (PARTIAL sample on disk): 55,716 rows, 33,347 companies
+
+==============================================================================
+02 PANEL - TEC queue panel joined to Companies House
+==============================================================================
+  Current register: 2,070 projects, 691.37 GW, 1,386 distinct developer names
+  Matched to Companies House: 2,001 projects (96.7 per cent), 670.53 GW (97.0 per cent of capacity)
+  Unique-developer match rate: 96.4 per cent (1336/1386)
+  Thin (Tier A+B) projects in current register: 306 (107.28 GW)
+    of which group-affiliated (address, filter<= 50): 53 (18.30 GW)
+    of which group-affiliated (name stem):            107 (42.65 GW)
+    union of the two:                                 146 (55.86 GW)
+    over-inclusive union (no concentration filter):   215 (78.47 GW)
+  Matched developers whose primary SIC is an energy / holding / construction code: 80.5 per cent
+  Developer table: 1,386 entities holding 691.37 GW
+
+==============================================================================
+02 PANEL - REPD planning panel joined to Companies House
+==============================================================================
+  REPD 2026-Q1: 14,316 projects, 375.03 GW, 6,508 distinct operators
+  Matched to Companies House: 24.8 per cent of projects, 28.0 per cent of capacity
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/results/panel.json
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/data/processed/queue_panel.parquet
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/data/processed/developers.parquet
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/data/processed/repd_matched.parquet
+real 47.34
+user 41.03
+sys 6.03

@@ -26,9 +26,14 @@ CARES-Act lesson (forbearance creates measurement breaks that masquerade as
 low risk) is precisely the phenomenon, made the object of study rather than a
 nuisance.
 
-Stage-0 has now measured the wedge directly: repossessions per 1,000 arrears
-cases were 82.1 in 2009 and 18.3 in 2024, a 4.49x compression at matched
-arrears-stock exposure.
+Stage-0 has now measured the wedge directly. On a like-for-like MLAR basis
+(lender possessions over MLAR arrears cases) the compression is 3.11x for
+2024; using MoJ court repossessions over the same denominator it is 4.50x.
+Across every defensible numerator, denominator and comparison year the factor
+ranges 2.53x to 5.51x, and it is falling as rates normalise (3.79x, 3.11x and
+2.53x for 2023, 2024 and 2025 on the like-for-like basis). The wedge is
+robust; the single number is not, so the paper quotes the range with its scope
+and date attached.
 
 ## Research questions
 
@@ -121,23 +126,41 @@ the Charter ITS as the policy layer, not a structural causal claim.
 
 - G0 scaffold: this file, workspace tree. DONE 2026-07-20.
 - G1 data-real: lead datasets on disk, loadable, manifest written; join
-  caveats measured. DONE for the funnel core (this run); REMAINING: LA-code
-  lookup for the 2023 reorganisation, covariate layer (PPD, Bankstats,
-  HMCTS backlog, IMD), optional SN04769 user-side backfill.
+  caveats measured. DONE for the funnel core; data/raw/MANIFEST.md written
+  2026-07-22. REMAINING: mechanise the LA-code crosswalk (the 2023
+  reorganisation aggregation plus the 2025 Barnsley and Sheffield re-codings,
+  both specified in STAGE0.md C9), covariate layer (PPD, Bankstats, HMCTS
+  backlog, IMD), optional SN04769 user-side backfill.
 - G2 results-real: pipeline plus QA audit; the abstract-carrying statistic
-  (the severity-matched compression factor, provisionally 4.49x on
-  stock-based matching) named and attacked first: denominator choices,
-  stock-vs-flow matching, England-and-Wales vs UK scope, regulated vs
-  non-regulated composition.
+  (the severity-matched compression factor) already attacked once at Stage-0
+  by check C7, which showed it is a range of 2.53x to 5.51x rather than a
+  point and that scope choice moves it from 3.11x to 4.50x. G2 continues the
+  attack on the axes C7 did not settle: stock-vs-flow matching, regulated vs
+  non-regulated composition, the months-to-balance severity crosswalk, and
+  whether the year-on-year decline is normalisation or composition.
 - G3 draft: full nearest-neighbour search rerun; references verified.
 - G4 manuscript .docx via the shared converter.
 - G5 three-referee red team, revisions, submission pack.
 
 ## Stage-0 verdict
 
-PASS (2026-07-20). All eight named identification checks passed on real
-downloaded data; see STAGE0.md and results/stage0.json. Key numbers: full
-five-stage funnel at 218 courts 1999-2026; MLAR severity bands for 77
-quarters; episode-1 open annual series 1969-2013 (possessions 75,500 in
-1991); LA join 98.1% on 2024+ codes; compression factor 4.49x; ITS windows
-39/69, 84/24 and 97/11 quarters around the three institutional dates.
+PASS (first run 2026-07-20; re-run and audited by the O4.8 gate 2026-07-22).
+All eleven pass-fail checks hold on real downloaded data; see STAGE0.md and
+results/stage0.json. Key numbers: full five-stage funnel at 218 courts
+1999-2026 (13,598 mortgage repossessions in 2022-25 against 91,861 in
+2008-10); MLAR severity bands and forbearance shares for 77 quarters,
+2007Q1-2026Q1; episode-1 open annual series 1969-2013 (possessions 75,500 in
+1991); LA join 98.1% on 2024+ codes, closing to 100% with the named boundary
+crosswalk; compression factor 2.53x to 5.51x depending on scope and year,
+3.11x on the like-for-like MLAR basis for 2024; ITS windows 39/69, 84/24 and
+97/11 quarters around the three institutional dates.
+
+Two marginal flags carried forward, neither verdict-changing. The compression
+factor is a shrinking range rather than a point, so it is always quoted with
+scope and date. RQ2 is the weak arm: on 11 post-Charter quarters the ITS can
+only detect a level shift of 22.5% of the pre-Charter claims-to-arrears mean
+or larger, so any RQ2 null must be reported with that MDE beside it.
+
+The gate also fixed a silent parsing fault (a footnote marker glued to the
+MLAR 2015Q1 regulated arrears-stock value was being read as zero, understating
+that quarter by 62%) and wrote the missing data/raw/MANIFEST.md.

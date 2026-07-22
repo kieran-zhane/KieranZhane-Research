@@ -1,0 +1,124 @@
+================================================================================
+UK32 / SUS-6  Stage-0 identification checks
+The post-Brexit carbon-cost wedge (UK ETS x EUTL)
+================================================================================
+
+UK ETS compliance report: 1415 accounts (779 stationary installations [OHA]; 636 aircraft operators [AOHA])
+
+[A] Installation-level verified emissions (the recently-widened field)
+    2021: installations reporting =  687   total emissions =     104,383,814 tCO2e
+    2022: installations reporting =  678   total emissions =     102,779,945 tCO2e
+    2023: installations reporting =  686   total emissions =      87,874,628 tCO2e
+    2024: installations reporting =  688   total emissions =      76,633,536 tCO2e
+    2025: installations reporting =  682   total emissions =      71,124,762 tCO2e
+    2026: installations reporting =    0   (scheme year in progress)
+    external validation: DESNZ 2024 report states 76,644,696 tCO2e for installations; registry sum = 76,633,536 tCO2e (gap -0.0146%)
+
+[D] Sector classification for the distributional cut
+    NACE present on 759/779 installations; 90 distinct 4-digit NACE codes
+    Top sectors by 2024 emissions (tCO2e):
+         30,194,037  (39.4%)  Production of electricity
+         11,263,477  (14.7%)  Manufacture of refined petroleum products
+          6,521,212  ( 8.5%)  Manufacture of basic iron and steel and of fer
+          5,995,861  ( 7.8%)  Extraction of crude petroleum
+          5,106,468  ( 6.7%)  Manufacture of cement
+          4,535,910  ( 5.9%)  Extraction of natural gas
+    concentration: top 10 installations = 31.6% of 2024 emissions; top 50 = 68.4%
+
+[E] Operator identity for the Companies House bridge (RQ2)
+    Account Holder Name present on 779/779; 495 distinct operators; 779 distinct installation IDs
+    per-year surrender status present (RQ3): {2021: 699, 2022: 693, 2023: 695, 2024: 704, 2025: 703}
+    surrender status values: ['A', 'B', 'C', 'EXCLUDED', 'NOT_APPLICABLE']
+
+[B] Installation-level free allocation (OHA participant reports)
+    2021: rows with installation ID =  784   non-null entitlement =  784   free allocation total =      37,804,803 allowances
+    2022: rows with installation ID =  784   non-null entitlement =  784   free allocation total =      35,343,805 allowances
+    2023: rows with installation ID =  784   non-null entitlement =  784   free allocation total =      32,530,766 allowances
+    2024: rows with installation ID =  784   non-null entitlement =  784   free allocation total =      30,827,723 allowances
+    2025: rows with installation ID =  784   non-null entitlement =  784   free allocation total =      24,857,799 allowances
+
+[B2] gov.uk UK ETS allocation table as cross-check on free allocation
+    2021:  483 installations join the gov.uk table ( 464 registry rows carry a non-zero entitlement); row agreement 100.0%;  registry total   37,804,803 vs gov.uk   37,804,803 (gap +0.000%)
+    2022:  483 installations join the gov.uk table ( 450 registry rows carry a non-zero entitlement); row agreement 100.0%;  registry total   35,343,805 vs gov.uk   35,343,805 (gap +0.000%)
+    2023:  483 installations join the gov.uk table ( 441 registry rows carry a non-zero entitlement); row agreement 100.0%;  registry total   32,530,766 vs gov.uk   32,530,766 (gap +0.000%)
+    2024:  483 installations join the gov.uk table ( 434 registry rows carry a non-zero entitlement); row agreement 100.0%;  registry total   30,827,723 vs gov.uk   30,827,723 (gap +0.000%)
+    2025:  483 installations join the gov.uk table ( 416 registry rows carry a non-zero entitlement); row agreement 100.0%;  registry total   24,857,799 vs gov.uk   24,857,799 (gap +0.000%)
+
+[C] Net short position = verified emissions - free allocation (join on Installation ID)
+    2021: ID-join 100.0%  | with emissions  687  | net-short  633 (92.1%)  | short pos    68,827,803  | free alloc =  36% of emissions
+    2022: ID-join 100.0%  | with emissions  678  | net-short  623 (91.9%)  | short pos    70,023,271  | free alloc =  34% of emissions
+    2023: ID-join 100.0%  | with emissions  686  | net-short  619 (90.2%)  | short pos    57,227,437  | free alloc =  37% of emissions
+    2024: ID-join 100.0%  | with emissions  688  | net-short  614 (89.2%)  | short pos    48,310,297  | free alloc =  40% of emissions
+    2025: ID-join 100.0%  | with emissions  682  | net-short  608 (89.1%)  | short pos    48,227,906  | free alloc =  35% of emissions
+
+[F] EU comparison group (EEA EU-ETS database from EUTL)
+    verified-emission metric present; free-allocation metric present = True
+    countries reporting verified emissions in 2024 = 30
+    GB (pre-Brexit EU-ETS baseline) years present   = 2005..2020
+    XI (Northern Ireland, still EU-priced) years     = 2005..2025
+    distinct EU main activity codes for sector matching = 31
+    XI post-Brexit verified emissions by year (tCO2e): {'2021': 6224972, '2022': 5996184, '2023': 4399842, '2024': 4105388, '2025': 3885344}
+    XI distinct activity codes in 2021-2025 = 2; activity-by-year cells = 10 (the control is aggregate, not installation level)
+
+[G] UKA vs EUA price wedge (all inputs parsed from published sources)
+    UKA auction tables parsed from the DESNZ reports (validated against each report's own stated price range):
+      2021: 16 auctions, parsed range GBP 42.01-71.32; report prose says GBP 42.01-71.32  -> agrees = True
+      2022: 25 auctions, parsed range GBP 62.21-90.00; report prose says GBP 62.21-90.00  -> agrees = True
+      2023: 25 auctions, parsed range GBP 33.10-79.55; report prose says GBP 33.10-79.55  -> agrees = True
+      2024: 25 auctions, parsed range GBP 32.10-46.92; report prose says GBP 32.10-46.92  -> agrees = True
+    UKA auction years available = [2021, 2022, 2023, 2024]
+    EUA auction years available (EEX, contract T3PA) = [2021, 2022, 2023, 2024, 2025]
+    ECB GBP/EUR daily observations = 1421 (2021-01-04 to 2026-07-21)
+
+    Annual volume-weighted prices and wedge (GBP per tCO2e):
+      year  conv       UKA     EUA    wedge   (n UKA / n EUA auctions)
+      2021  matched     51.41   50.40    +1.01   (16 / 147)
+      2021  calendar    51.41   45.49    +5.92   (16 / 223)
+      2022  matched     75.42   67.87    +7.55   (25 / 208)
+      2022  calendar    75.42   68.00    +7.41   (25 / 213)
+      2023  matched     53.38   72.67   -19.30   (25 / 210)
+      2023  calendar    53.38   72.41   -19.03   (25 / 215)
+      2024  matched     37.18   54.83   -17.65   (25 / 210)
+      2024  calendar    37.18   54.81   -17.63   (25 / 213)
+      2025  NOT COMPUTABLE: UKA auctions on disk = 0, EUA auctions = 213
+
+    max |wedge| (matched window) = GBP 19.30/tCO2e; sign switches over time = True
+    convention spread by year (GBP/tCO2e) = {2021: 4.91, 2022: 0.14, 2023: 0.27, 2024: 0.02}
+    max convention spread = GBP 4.91/tCO2e (GBP 0.27 excluding the partial 2021 UK auction year)
+    price wedge NOT computable for [2025]: no published UKA auction table on disk (the DESNZ report for that scheme year is not yet published)
+
+    Order of magnitude on the real net-short positions:
+      2021: positive short   68,827,803 tCO2e x GBP   +1.01 = GBP  +0.070 bn scheme-wide wedge
+      2022: positive short   70,023,271 tCO2e x GBP   +7.55 = GBP  +0.529 bn scheme-wide wedge
+      2023: positive short   57,227,437 tCO2e x GBP  -19.30 = GBP  -1.104 bn scheme-wide wedge
+      2024: positive short   48,310,297 tCO2e x GBP  -17.65 = GBP  -0.853 bn scheme-wide wedge
+
+[H] RQ3 CBAM-2027 anticipation window
+    complete scheme years of installation emissions = 5 (2021-2025)
+    scheme years after the UK CBAM announcement (Dec 2023) = [2024, 2025] -> 2 post-announcement years, 3 pre
+
+================================================================================
+VERDICT CONDITIONS
+  [x] installation-level verified emissions observable (>=500 in 2024)
+  [x] emissions panel spans 2021-2025
+  [x] registry emissions total agrees with the DESNZ published 2024 total (<0.1%)
+  [x] installation-level free allocation observable
+  [x] gov.uk allocation table agrees with the registry (>=95% of rows)
+  [x] emissions<->allocation ID join >= 0.95 (2024)
+  [x] net short position computable; majority net-short (2024)
+  [x] sector (NACE) present for the distributional cut
+  [x] operator identity present for the CH bridge
+  [x] per-year surrender status present for the RQ3 compliance read
+  [x] EU comparison group observable (EEA verified emissions + allocation)
+  [x] EU-priced control inside the UK (XI / Northern Ireland) spans 2021-2025
+  [x] UKA auction series parsed and validated against the reports' own prose
+  [x] price wedge computable from published auctions for >=4 of 5 panel years
+  [x] price wedge materially non-zero and time-varying
+  [ ] wedge robust to the price convention across all panel years (spread < GBP 3/tCO2e)
+  [x] wedge robust to the price convention in the full UK auction years 2022-2024 (spread < GBP 3/tCO2e)
+
+STAGE-0 VERDICT: MARGINAL  (16/17 conditions met)
+KNOWN GAP (not a blocker): no published UKA auction table for [2025]; the wedge for that year is left uncomputed.
+================================================================================
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK32-ets-carbon-wedge/results/stage0.json

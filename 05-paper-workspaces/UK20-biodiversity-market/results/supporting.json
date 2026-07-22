@@ -1,0 +1,265 @@
+{
+ "hhi_site": 1570.5,
+ "shares_site": {
+  "top1": 36.8,
+  "top3": 53.5,
+  "top5": 59.3,
+  "n_bodies": 99
+ },
+ "hhi_allocated": 1700.3,
+ "shares_allocated": {
+  "top1": 36.8,
+  "top3": 58.8,
+  "top5": 66.7,
+  "n_bodies": 66
+ },
+ "bodies_raw": 104,
+ "bodies_normalised": 99,
+ "top10_bodies_by_units": [
+  [
+   "RSK BIOCENSUS",
+   1003.28
+  ],
+  [
+   "HARRY FERGUSON HOLDINGS",
+   391.54
+  ],
+  [
+   "NORTHUMBERLAND LPA",
+   207.08
+  ],
+  [
+   "SOUTH DOWNS NATIONAL PARK LPA",
+   110.58
+  ],
+  [
+   "SOUTH CAMBRIDGESHIRE LPA",
+   105.51
+  ],
+  [
+   "WIGAN LPA",
+   91.47
+  ],
+  [
+   "SOUTH NORFOLK LPA",
+   83.06
+  ],
+  [
+   "NORTH YORKSHIRE LPA",
+   67.98
+  ],
+  [
+   "COUNTY DURHAM LPA",
+   44.6
+  ],
+  [
+   "MID DEVON LPA",
+   39.79
+  ]
+ ],
+ "price_fields_in_register": [],
+ "distance_km_quantiles": {
+  "0.1": 9.4,
+  "0.25": 18.2,
+  "0.5": 36.3,
+  "0.75": 84.3,
+  "0.9": 190.0,
+  "0.99": 408.2
+ },
+ "unit_share_over_0km_pct": 100.0,
+ "unit_share_over_10km_pct": 83.4,
+ "unit_share_over_25km_pct": 53.1,
+ "unit_share_over_50km_pct": 22.1,
+ "unit_share_over_100km_pct": 9.3,
+ "unit_share_over_200km_pct": 3.0,
+ "receiving_district_hhi": 275.2,
+ "top10_receiving_districts": [
+  [
+   "Northumberland",
+   246.34
+  ],
+  [
+   "Redcar and Cleveland",
+   134.48
+  ],
+  [
+   "South Cambridgeshire",
+   105.51
+  ],
+  [
+   "Barnsley",
+   101.08
+  ],
+  [
+   "North Yorkshire",
+   97.05
+  ],
+  [
+   "Vale of White Horse",
+   95.54
+  ],
+  [
+   "Wigan",
+   91.47
+  ],
+  [
+   "South Norfolk",
+   91.12
+  ],
+  [
+   "County Durham",
+   83.23
+  ],
+  [
+   "Cheshire East",
+   74.63
+  ]
+ ],
+ "n_permitting_districts": 280,
+ "biggest_net_importers": [
+  [
+   "Redcar and Cleveland",
+   130.19
+  ],
+  [
+   "Barnsley",
+   97.8
+  ],
+  [
+   "South Norfolk",
+   82.27
+  ],
+  [
+   "North Yorkshire",
+   58.69
+  ],
+  [
+   "Cheshire East",
+   54.49
+  ]
+ ],
+ "biggest_net_exporters": [
+  [
+   "Cherwell",
+   -67.74
+  ],
+  [
+   "Westmorland and Furness",
+   -60.16
+  ],
+  [
+   "Sheffield",
+   -50.59
+  ],
+  [
+   "Manchester",
+   -44.4
+  ],
+  [
+   "Warrington",
+   -36.84
+  ]
+ ],
+ "distinctiveness_lut_entries": 283,
+ "distinctiveness": {
+  "gain-site baseline": {
+   "parcels": 5080,
+   "hectares": 9047.37,
+   "band_resolved_parcels": 5043,
+   "band_resolved_ha_pct": 99.94716696675387,
+   "band_share_of_ha_pct": {
+    "V.Low": 0.7,
+    "Low": 68.7,
+    "Medium": 19.7,
+    "High": 7.5,
+    "V.High": 3.3
+   },
+   "area_weighted_distinctiveness_score": 2.8817208344069565,
+   "unmatched_types": [
+    "Cropland - Modified grassland",
+    "Grassland - Cereal crops",
+    "Grassland - undefined",
+    "undefined - Modified grassland",
+    "undefined - undefined"
+   ]
+  },
+  "created or enhanced": {
+   "parcels": 4969,
+   "hectares": 8683.2763,
+   "band_resolved_parcels": 4961,
+   "band_resolved_ha_pct": 99.85618446806767,
+   "band_share_of_ha_pct": {
+    "V.Low": 0.0,
+    "Low": 0.3,
+    "Medium": 71.4,
+    "High": 14.3,
+    "V.High": 14.0
+   },
+   "area_weighted_distinctiveness_score": 4.8410756281401115,
+   "unmatched_types": [
+    "Cropland - Mixed scrub",
+    "Heathland and shrub - Other Neutral Grassland",
+    "Heathland and shrub - Other woodland; broadleaved",
+    "Heathland and shrub - Traditional Orchards",
+    "Woodland and forest - Other neutral grassland",
+    "Woodland and forest - Willow scrub",
+    "undefined - Other neutral grassland",
+    "undefined - undefined"
+   ]
+  }
+ },
+ "intervention_area_ha": {
+  "Creation": [
+   3036,
+   4792.5
+  ],
+  "Enhanced": [
+   1932,
+   3890.6
+  ],
+  "Unable to Map": [
+   1,
+   0.2
+  ]
+ },
+ "intervention_by_band_ha": {
+  "Creation": {
+   "V.Low": 2.1,
+   "Low": 5.3,
+   "Medium": 4282.7,
+   "High": 339.0,
+   "V.High": 151.4
+  },
+  "Enhanced": {
+   "V.Low": 0.0,
+   "Low": 18.7,
+   "Medium": 1904.6,
+   "High": 901.1,
+   "V.High": 1065.8
+  },
+  "Unable to Map": {
+   "V.Low": 0.0,
+   "Low": 0.0,
+   "Medium": 0.2,
+   "High": 0.0,
+   "V.High": 0.0
+  }
+ },
+ "distinctiveness_uplift_score": 1.959354793733155,
+ "rq3_scope_note": "register records the gain site's own baseline, not the habitat lost at the development; like-for-like replacement of the loss is not computable from the register",
+ "thin_cells": {
+  "sites_removed_from_register": 0,
+  "sites_with_no_allocation_yet": 123,
+  "sites_with_allocation": 189,
+  "allocations_with_zero_area_units": 213,
+  "allocations_with_zero_total_units": 21,
+  "sites_with_multiple_responsible_bodies": 4,
+  "baseline_ha_very_high_distinctiveness": 302.31000000000006,
+  "created_ha_very_high_distinctiveness": 1217.2314999999999,
+  "habitat_rows_type_undefined": 34,
+  "allocations_dropped_from_primary": 69,
+  "sites_outside_england": 0
+ },
+ "unallocated_banked_ha": 3294.38,
+ "allocated_site_ha": 6577.219999999999
+}

@@ -1,0 +1,92 @@
+
+==============================================================================
+03 HEADLINE - zombie capacity share, GB transmission queue, 2026-07-17
+==============================================================================
+  Register total                       :   691.37 GW across 2,070 projects
+  Matched to Companies House           :   670.53 GW (97.0 per cent)
+  Unmatched residual                   :    20.84 GW (3.0 per cent)
+
+  Tier A (dormant / no accounts filed) :    60.37 GW
+  Tier B (micro-entity / small exempt) :    46.92 GW
+  THIN = A + B                         :   107.28 GW
+
+  HEADLINE (share of full register)    :  15.52 per cent
+  (share of matched capacity only)     :  16.00 per cent
+  Bounds from the unmatched residual   : [15.52, 18.53] per cent (none / all of the unmatched are thin)
+  Developer-cluster bootstrap (2,000 reps, SEED=0): mean 15.54, 95 per cent interval [12.46, 18.99] per cent
+  Project-count share: 306/2070 = 14.78 per cent (Wilson 95 per cent [13.32, 16.38])
+
+==============================================================================
+03 HEADLINE - composition
+==============================================================================
+
+  By project status:
+                                  projects      gw  thin_projects  thin_gw  thin_share
+status                                                                                
+Scoping                               1440 520.589            269   94.572       0.182
+Built                                  349  79.597              4    0.277       0.003
+Awaiting Consents                      121  48.914             18    9.254       0.189
+Consents Approved                      146  39.188             14    2.802       0.072
+Under Construction/Commissioning        13   3.082              1    0.380       0.123
+NaN                                      1   0.000              0    0.000         NaN
+
+  By transmission owner:
+         projects      gw  thin_projects  thin_gw  thin_share
+host_to                                                      
+NGET         1194 513.399            159   72.876       0.142
+SHET          417  91.044             63   14.823       0.163
+SPT           444  82.753             84   19.584       0.237
+OFTO           15   4.175              0    0.000       0.000
+
+  By agreement type:
+                   projects      gw  thin_projects  thin_gw  thin_share
+agreement                                                              
+Direct Connection      1623 650.781            259  101.288       0.156
+Embedded                447  40.590             47    5.996       0.148
+
+  By lead technology:
+                                   projects      gw  thin_projects  thin_gw  thin_share
+tech                                                                                   
+Energy Storage System                  1208 368.359            256   88.439       0.240
+Wind Offshore                           132 115.580              5    5.000       0.043
+CCGT (Combined Cycle Gas Turbine)        65  69.522              3    3.380       0.049
+Wind Onshore                            469  61.722             34    6.965       0.113
+Nuclear                                  27  29.760              0    0.000       0.000
+Pump Storage                             17  13.584              3    2.800       0.206
+PV Array (Photo Voltaic/solar)           41  12.059              1    0.400       0.033
+Biomass                                  10   8.895              0    0.000       0.000
+Interconnector                            2   3.600              0    0.000       0.000
+Demand                                    2   2.699              0    0.000       0.000
+
+  Live pipeline (status != Built): 611.77 GW, zombie share 17.49 per cent (107.01 GW)
+
+  By Gate classification (reform marker, descriptive only):
+              projects      gw  thin_projects  thin_gw  thin_share
+gate_lbl                                                          
+Unclassified      1304 406.585            147   46.238       0.114
+Gate 1             707 275.242            151   59.705       0.217
+Gate 2              59   9.543              8    1.342       0.141
+
+  Thin capacity is held by 260 distinct entities; top 10 hold 28.34 GW of 107.28 GW (26.4 per cent)
+customer
+SSE DE SOLAR HOLDCO LIMITED                 5.400
+Apatura Battery Ltd                         4.370
+KARI ENERGY LIMITED                         4.000
+ER PROJECT DEVELOPMENT CO LIMITED           3.770
+CERULEAN WINDS LIMITED                      2.000
+Greta IV Limited                            2.000
+Old Rides Energy Storage Limited            2.000
+GLEN EARRACH ENERGY LIMITED                 1.800
+SOUTH ENG FLEXIBLE GENERATION LIMITED       1.500
+THEDDLETHORPE FLEXIBLE GENERATION LIMITED   1.500
+
+==============================================================================
+03 HEADLINE - robustness to the capacity definition
+==============================================================================
+  Capacity as the sum of MW Increase / Decrease rather than the maximum cumulative total: 609.63 GW, thin 106.95 GW = 17.54 per cent
+  Unweighted by capacity: 260 of 1336 matched developer entities file thin accounts = 19.46 per cent
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/results/headline.json
+real 0.41
+user 0.30
+sys 0.05

@@ -1,0 +1,678 @@
+{
+ "seed": 0,
+ "bootstrap_draws": 4000,
+ "headline_H": 2.8016669796083615,
+ "headline_ci": [
+  0.369470915621923,
+  5.3553117250989155
+ ],
+ "ruc_class_mean_imd_pct": {
+  "RIF": 57.08139896515985,
+  "RIN": 59.04566850082745,
+  "RMF": 48.04740650030359,
+  "RMN": 65.66144440852331,
+  "UIF": 49.20828526238231,
+  "UIN": 62.440160587957656,
+  "UUF": 43.14216089380034,
+  "UUN": 44.70160341141398
+ },
+ "ruc_flag_mean_imd_pct": {
+  "Rural": 58.60226417587758,
+  "Urban": 47.16089235395449
+ },
+ "unit_flow_shares_pct": {
+  "Rural->Rural": 35.09,
+  "Rural->Urban": 5.86,
+  "Urban->Rural": 21.27,
+  "Urban->Urban": 37.78
+ },
+ "attack1_rural_urban": {
+  "RUC21 8-class": {
+   "between": {
+    "label": "H_between, RUC21 8-class",
+    "estimate": 4.077010280004722,
+    "ci_lo": 2.4935055015490732,
+    "ci_hi": 5.738065431348902,
+    "se": 0.8438818638620295,
+    "boot_p_two_sided": 0.0,
+    "n_rows": 2350,
+    "n_clusters": 185,
+    "units": 2665.3,
+    "mde_80pct_power": 2.364556982541407
+   },
+   "within": {
+    "label": "H_within,  RUC21 8-class",
+    "estimate": -1.2753433003963597,
+    "ci_lo": -4.338775459217817,
+    "ci_hi": 1.684323318319423,
+    "se": 1.5249887805924962,
+    "boot_p_two_sided": 0.45,
+    "n_rows": 2350,
+    "n_clusters": 185,
+    "units": 2665.3,
+    "mde_80pct_power": 4.273018563220174
+   },
+   "between_share_of_H": 1.4552087416808681,
+   "within_share_of_H": -0.4552087416808678
+  },
+  "urban/rural flag": {
+   "between": {
+    "label": "H_between, urban/rural flag",
+    "estimate": 1.7633183143703706,
+    "ci_lo": 0.7897337262201974,
+    "ci_hi": 2.873314845154094,
+    "se": 0.5406636076013468,
+    "boot_p_two_sided": 0.0005,
+    "n_rows": 2350,
+    "n_clusters": 185,
+    "units": 2665.3,
+    "mde_80pct_power": 1.5149394284989737
+   },
+   "within": {
+    "label": "H_within,  urban/rural flag",
+    "estimate": 1.0383486652379912,
+    "ci_lo": -0.856108704132832,
+    "ci_hi": 3.0547108864008745,
+    "se": 1.0080184597894835,
+    "boot_p_two_sided": 0.285,
+    "n_rows": 2350,
+    "n_clusters": 185,
+    "units": 2665.3,
+    "mde_80pct_power": 2.8244677243301326
+   },
+   "between_share_of_H": 0.6293818384570677,
+   "within_share_of_H": 0.37061816154293237
+  },
+  "same_RUC21_class": {
+   "label": "H | same RUC21 class",
+   "estimate": 1.1555600587566632,
+   "ci_lo": -0.8542740748533932,
+   "ci_hi": 3.565735411386571,
+   "se": 1.1188982081414287,
+   "boot_p_two_sided": 0.263,
+   "n_rows": 935,
+   "n_clusters": 154,
+   "units": 1496.86,
+   "mde_80pct_power": 3.1351527792122833
+  },
+  "same_urban_rural_flag": {
+   "label": "H | same urban/rural flag",
+   "estimate": 1.0619430617681898,
+   "ci_lo": -0.9981217659008311,
+   "ci_hi": 3.394362376729495,
+   "se": 1.1017713300723624,
+   "boot_p_two_sided": 0.317,
+   "n_rows": 1533,
+   "n_clusters": 166,
+   "units": 1942.2699999999998,
+   "mde_80pct_power": 3.0871632668627593
+  },
+  "same_RUC21_and_cross_district": {
+   "label": "H | same RUC21 class and cross-district",
+   "estimate": 3.4655225788397557,
+   "ci_lo": -2.308992576767104,
+   "ci_hi": 11.415435170758892,
+   "se": 3.4779118079233156,
+   "boot_p_two_sided": 0.297,
+   "n_rows": 431,
+   "n_clusters": 77,
+   "units": 499.12,
+   "mde_80pct_power": 9.74510888580113
+  },
+  "cross_district_only": {
+   "label": "H | cross-district (any class)",
+   "estimate": 4.477969608739815,
+   "ci_lo": 0.5816023737051903,
+   "ci_hi": 8.614682201104214,
+   "se": 2.0655478733010715,
+   "boot_p_two_sided": 0.0265,
+   "n_rows": 1846,
+   "n_clusters": 154,
+   "units": 1667.56,
+   "mde_80pct_power": 5.787665140989603
+  },
+  "origin_Urban": {
+   "label": "H | origin district is Urban",
+   "estimate": 5.141200663742484,
+   "ci_lo": 2.0386673592457836,
+   "ci_hi": 8.644232753832778,
+   "se": 1.6725227454886702,
+   "boot_p_two_sided": 0.0005,
+   "n_rows": 1484,
+   "n_clusters": 156,
+   "units": 1573.87,
+   "mde_80pct_power": 4.686408732859254
+  },
+  "origin_Rural": {
+   "label": "H | origin district is Rural",
+   "estimate": -0.5720004836720772,
+   "ci_lo": -3.5305600309058156,
+   "ci_hi": 1.9410715630742599,
+   "se": 1.3737723434859255,
+   "boot_p_two_sided": 0.639,
+   "n_rows": 866,
+   "n_clusters": 141,
+   "units": 1091.43,
+   "mde_80pct_power": 3.849310106447563
+  }
+ },
+ "top_body_unit_share_pct": 37.291111694743556,
+ "top5_body_unit_share_pct": 67.10426593629235,
+ "top_site_unit_share_pct": 6.876524218662065,
+ "top5_site_unit_share_pct": 21.694743556072485,
+ "top_dest_district_unit_share_pct": 9.242486774471915,
+ "attack2_concentration": {
+  "responsible body": [
+   {
+    "label": "drop RSK BIOCENSUS",
+    "estimate": 1.839578283758861,
+    "ci_lo": -1.2843807472534081,
+    "ci_hi": 5.250439777332961,
+    "se": 1.6557069553175998,
+    "boot_p_two_sided": 0.2325,
+    "n_rows": 1232,
+    "n_clusters": 119,
+    "units": 1671.38,
+    "mde_80pct_power": 4.6392908887999145,
+    "dropped": "RSK BIOCENSUS",
+    "dropped_unit_share_pct": 37.291111694743556
+   },
+   {
+    "label": "drop HARRY FERGUSON HOLDINGS",
+    "estimate": 3.6692019590646825,
+    "ci_lo": 1.544540299559333,
+    "ci_hi": 5.991842940293469,
+    "se": 1.156519905239546,
+    "boot_p_two_sided": 0.0005,
+    "n_rows": 2041,
+    "n_clusters": 166,
+    "units": 2274.75,
+    "mde_80pct_power": 3.240568774481208,
+    "dropped": "HARRY FERGUSON HOLDINGS",
+    "dropped_unit_share_pct": 14.653134731549919
+   },
+   {
+    "label": "drop NORTHUMBERLAND LPA",
+    "estimate": 2.9874380509764986,
+    "ci_lo": 0.34181668988788616,
+    "ci_hi": 5.621403945340576,
+    "se": 1.3547058580646685,
+    "boot_p_two_sided": 0.022,
+    "n_rows": 2316,
+    "n_clusters": 180,
+    "units": 2458.2200000000003,
+    "mde_80pct_power": 3.795885814297201,
+    "dropped": "NORTHUMBERLAND LPA",
+    "dropped_unit_share_pct": 7.769481859452969
+   },
+   {
+    "label": "drop SOUTH CAMBRIDGESHIRE LPA",
+    "estimate": 2.761251778068386,
+    "ci_lo": 0.22162022585210497,
+    "ci_hi": 5.353354583008919,
+    "se": 1.2999785476674193,
+    "boot_p_two_sided": 0.0345,
+    "n_rows": 2321,
+    "n_clusters": 180,
+    "units": 2559.79,
+    "mde_80pct_power": 3.642539890564109,
+    "dropped": "SOUTH CAMBRIDGESHIRE LPA",
+    "dropped_unit_share_pct": 3.9586538100776645
+   },
+   {
+    "label": "drop WIGAN LPA",
+    "estimate": 3.066025535557421,
+    "ci_lo": 0.537837554677604,
+    "ci_hi": 5.65515344786201,
+    "se": 1.3282257059559546,
+    "boot_p_two_sided": 0.0215,
+    "n_rows": 2323,
+    "n_clusters": 183,
+    "units": 2573.83,
+    "mde_80pct_power": 3.721688428088585,
+    "dropped": "WIGAN LPA",
+    "dropped_unit_share_pct": 3.43188384046824
+   },
+   {
+    "label": "drop SOUTH NORFOLK LPA",
+    "estimate": 2.559497328397088,
+    "ci_lo": 0.07031637779966382,
+    "ci_hi": 5.123351498852785,
+    "se": 1.282447124754501,
+    "boot_p_two_sided": 0.042,
+    "n_rows": 2251,
+    "n_clusters": 184,
+    "units": 2582.41,
+    "mde_80pct_power": 3.593416843562112,
+    "dropped": "SOUTH NORFOLK LPA",
+    "dropped_unit_share_pct": 3.109968859040258
+   },
+   {
+    "label": "drop SOUTH DOWNS NATIONAL PARK LPA",
+    "estimate": 2.7480747182562393,
+    "ci_lo": 0.22568175562893067,
+    "ci_hi": 5.388400305389326,
+    "se": 1.3049261622689363,
+    "boot_p_two_sided": 0.0335,
+    "n_rows": 2268,
+    "n_clusters": 180,
+    "units": 2587.16,
+    "mde_80pct_power": 3.6564031066775597,
+    "dropped": "SOUTH DOWNS NATIONAL PARK LPA",
+    "dropped_unit_share_pct": 2.9317525231681234
+   },
+   {
+    "label": "drop NORTH YORKSHIRE LPA",
+    "estimate": 2.366162328615123,
+    "ci_lo": -0.028397865426894993,
+    "ci_hi": 4.959627832805071,
+    "se": 1.2567614714644793,
+    "boot_p_two_sided": 0.0535,
+    "n_rows": 2261,
+    "n_clusters": 181,
+    "units": 2598.63,
+    "mde_80pct_power": 3.521445643043471,
+    "dropped": "NORTH YORKSHIRE LPA",
+    "dropped_unit_share_pct": 2.5014069710726745
+   },
+   {
+    "label": "drop COUNTY DURHAM LPA",
+    "estimate": 2.8599401774630984,
+    "ci_lo": 0.3405055714665233,
+    "ci_hi": 5.548512641524439,
+    "se": 1.3204266135770408,
+    "boot_p_two_sided": 0.0195,
+    "n_rows": 2332,
+    "n_clusters": 182,
+    "units": 2620.7,
+    "mde_80pct_power": 3.6998353712428687,
+    "dropped": "COUNTY DURHAM LPA",
+    "dropped_unit_share_pct": 1.6733575957678308
+   },
+   {
+    "label": "drop MID DEVON LPA",
+    "estimate": 2.8993832388864607,
+    "ci_lo": 0.4036348885275191,
+    "ci_hi": 5.530609976469615,
+    "se": 1.3219115252986586,
+    "boot_p_two_sided": 0.0235,
+    "n_rows": 2313,
+    "n_clusters": 183,
+    "units": 2625.58,
+    "mde_80pct_power": 3.7039960938868415,
+    "dropped": "MID DEVON LPA",
+    "dropped_unit_share_pct": 1.4902637601770907
+   }
+  ],
+  "responsible body_summary": {
+   "min": 1.839578283758861,
+   "max": 3.6692019590646825,
+   "n_nonpositive": 0,
+   "n_ci_contains_zero": 2
+  },
+  "gain site": [
+   {
+    "label": "drop BGS-210325001",
+    "estimate": 3.008550696912259,
+    "ci_lo": 0.4715106699144006,
+    "ci_hi": 5.637073840659197,
+    "se": 1.3376944679076597,
+    "boot_p_two_sided": 0.025,
+    "n_rows": 2347,
+    "n_clusters": 184,
+    "units": 2482.0200000000004,
+    "mde_80pct_power": 3.7482198990772626,
+    "dropped": "BGS-210325001",
+    "dropped_unit_share_pct": 6.876524218662065
+   },
+   {
+    "label": "drop BGS-091024001",
+    "estimate": 3.6063295406788534,
+    "ci_lo": 1.5539253693196318,
+    "ci_hi": 5.830401911217488,
+    "se": 1.0828940641156855,
+    "boot_p_two_sided": 0.0005,
+    "n_rows": 2227,
+    "n_clusters": 184,
+    "units": 2530.8199999999997,
+    "mde_80pct_power": 3.0342691676521505,
+    "dropped": "BGS-091024001",
+    "dropped_unit_share_pct": 5.045585862754661
+   },
+   {
+    "label": "drop BGS-090525002",
+    "estimate": 2.8876032050765366,
+    "ci_lo": 0.28829475187261516,
+    "ci_hi": 5.460459823627224,
+    "se": 1.3106009130413028,
+    "boot_p_two_sided": 0.026,
+    "n_rows": 2337,
+    "n_clusters": 184,
+    "units": 2572.69,
+    "mde_80pct_power": 3.6723037583417306,
+    "dropped": "BGS-090525002",
+    "dropped_unit_share_pct": 3.474655761077552
+   },
+   {
+    "label": "drop BGS-221124001",
+    "estimate": 3.0758892105701396,
+    "ci_lo": 0.6551839738879758,
+    "ci_hi": 5.704100003683724,
+    "se": 1.2928884428484637,
+    "boot_p_two_sided": 0.0155,
+    "n_rows": 2329,
+    "n_clusters": 184,
+    "units": 2580.33,
+    "mde_80pct_power": 3.6226734168613954,
+    "dropped": "BGS-221124001",
+    "dropped_unit_share_pct": 3.1880088545379506
+   },
+   {
+    "label": "drop BGS-051124001",
+    "estimate": 2.559497328397088,
+    "ci_lo": 0.07031637779966382,
+    "ci_hi": 5.123351498852785,
+    "se": 1.282447124754501,
+    "boot_p_two_sided": 0.042,
+    "n_rows": 2251,
+    "n_clusters": 184,
+    "units": 2582.41,
+    "mde_80pct_power": 3.593416843562112,
+    "dropped": "BGS-051124001",
+    "dropped_unit_share_pct": 3.109968859040258
+   },
+   {
+    "label": "drop BGS-260225002",
+    "estimate": 3.162551535476978,
+    "ci_lo": 0.7465557266535683,
+    "ci_hi": 5.720754265663442,
+    "se": 1.271125562143684,
+    "boot_p_two_sided": 0.012,
+    "n_rows": 2341,
+    "n_clusters": 184,
+    "units": 2586.23,
+    "mde_80pct_power": 3.561693825126603,
+    "dropped": "BGS-260225002",
+    "dropped_unit_share_pct": 2.966645405770457
+   },
+   {
+    "label": "drop BGS-121125001",
+    "estimate": 2.570019796797265,
+    "ci_lo": 0.19304338394121667,
+    "ci_hi": 5.093172105408193,
+    "se": 1.2617046855360277,
+    "boot_p_two_sided": 0.028,
+    "n_rows": 2343,
+    "n_clusters": 184,
+    "units": 2602.33,
+    "mde_80pct_power": 3.5352965288719496,
+    "dropped": "BGS-121125001",
+    "dropped_unit_share_pct": 2.3625858252354335
+   },
+   {
+    "label": "drop BGS-101024003",
+    "estimate": 2.538036801755034,
+    "ci_lo": 0.13233754647690785,
+    "ci_hi": 4.999075422005913,
+    "se": 1.2460557786623712,
+    "boot_p_two_sided": 0.0375,
+    "n_rows": 2296,
+    "n_clusters": 184,
+    "units": 2612.2799999999997,
+    "mde_80pct_power": 3.491448291811964,
+    "dropped": "BGS-101024003",
+    "dropped_unit_share_pct": 1.989269500619067
+   },
+   {
+    "label": "drop BGS-130325001",
+    "estimate": 2.863004901938293,
+    "ci_lo": 0.45284874027519745,
+    "ci_hi": 5.40955208111142,
+    "se": 1.280855368323326,
+    "boot_p_two_sided": 0.018,
+    "n_rows": 2313,
+    "n_clusters": 184,
+    "units": 2621.92,
+    "mde_80pct_power": 3.5889567420419595,
+    "dropped": "BGS-130325001",
+    "dropped_unit_share_pct": 1.6275841368701458
+   },
+   {
+    "label": "drop BGS-160425002",
+    "estimate": 2.4259167560221044,
+    "ci_lo": 0.12041341975500006,
+    "ci_hi": 4.807455271937795,
+    "se": 1.2055000706020447,
+    "boot_p_two_sided": 0.042,
+    "n_rows": 2330,
+    "n_clusters": 184,
+    "units": 2622.76,
+    "mde_80pct_power": 3.3778111978269294,
+    "dropped": "BGS-160425002",
+    "dropped_unit_share_pct": 1.5960679848422314
+   }
+  ],
+  "gain site_summary": {
+   "min": 2.4259167560221044,
+   "max": 3.6063295406788534,
+   "n_nonpositive": 0,
+   "n_ci_contains_zero": 0
+  },
+  "receiving district": [
+   {
+    "label": "drop Northumberland",
+    "estimate": 3.015727813474637,
+    "ci_lo": 0.24418798698988178,
+    "ci_hi": 5.713006669409535,
+    "se": 1.3757974942649422,
+    "boot_p_two_sided": 0.034,
+    "n_rows": 2283,
+    "n_clusters": 179,
+    "units": 2418.96,
+    "mde_80pct_power": 3.854984578930368,
+    "dropped": "Northumberland",
+    "dropped_unit_share_pct": 9.242486774471915
+   },
+   {
+    "label": "drop Redcar and Cleveland",
+    "estimate": 3.6063295406788534,
+    "ci_lo": 1.5539253693196318,
+    "ci_hi": 5.830401911217488,
+    "se": 1.0828940641156855,
+    "boot_p_two_sided": 0.0005,
+    "n_rows": 2227,
+    "n_clusters": 184,
+    "units": 2530.8199999999997,
+    "mde_80pct_power": 3.0342691676521505,
+    "dropped": "Redcar and Cleveland",
+    "dropped_unit_share_pct": 5.045585862754661
+   },
+   {
+    "label": "drop South Cambridgeshire",
+    "estimate": 2.761251778068386,
+    "ci_lo": 0.22162022585210497,
+    "ci_hi": 5.353354583008919,
+    "se": 1.2999785476674193,
+    "boot_p_two_sided": 0.0345,
+    "n_rows": 2321,
+    "n_clusters": 180,
+    "units": 2559.79,
+    "mde_80pct_power": 3.642539890564109,
+    "dropped": "South Cambridgeshire",
+    "dropped_unit_share_pct": 3.9586538100776645
+   },
+   {
+    "label": "drop Barnsley",
+    "estimate": 3.3161517551208615,
+    "ci_lo": 0.7897533274045979,
+    "ci_hi": 5.8577929269679165,
+    "se": 1.3045560860965617,
+    "boot_p_two_sided": 0.0125,
+    "n_rows": 2321,
+    "n_clusters": 183,
+    "units": 2564.22,
+    "mde_80pct_power": 3.655366153242566,
+    "dropped": "Barnsley",
+    "dropped_unit_share_pct": 3.792443627359021
+   },
+   {
+    "label": "drop North Yorkshire",
+    "estimate": 2.340750056237089,
+    "ci_lo": -0.12075573616796222,
+    "ci_hi": 4.9117066844475685,
+    "se": 1.2651407110754782,
+    "boot_p_two_sided": 0.0615,
+    "n_rows": 2220,
+    "n_clusters": 176,
+    "units": 2568.25,
+    "mde_80pct_power": 3.54492427243349,
+    "dropped": "North Yorkshire",
+    "dropped_unit_share_pct": 3.641241136082242
+   },
+   {
+    "label": "drop Vale of White Horse",
+    "estimate": 2.5646398864540023,
+    "ci_lo": 0.11086775605860702,
+    "ci_hi": 5.232344536474399,
+    "se": 1.3065519645034904,
+    "boot_p_two_sided": 0.0405,
+    "n_rows": 2323,
+    "n_clusters": 182,
+    "units": 2569.7599999999998,
+    "mde_80pct_power": 3.6609586045387803,
+    "dropped": "Vale of White Horse",
+    "dropped_unit_share_pct": 3.5845871008892054
+   },
+   {
+    "label": "drop Wigan",
+    "estimate": 3.066025535557421,
+    "ci_lo": 0.537837554677604,
+    "ci_hi": 5.65515344786201,
+    "se": 1.3282257059559546,
+    "boot_p_two_sided": 0.0215,
+    "n_rows": 2323,
+    "n_clusters": 183,
+    "units": 2573.83,
+    "mde_80pct_power": 3.721688428088585,
+    "dropped": "Wigan",
+    "dropped_unit_share_pct": 3.43188384046824
+   },
+   {
+    "label": "drop South Norfolk",
+    "estimate": 2.534573697968766,
+    "ci_lo": 0.0800669667736403,
+    "ci_hi": 5.211222010100894,
+    "se": 1.315455750041627,
+    "boot_p_two_sided": 0.0405,
+    "n_rows": 2193,
+    "n_clusters": 182,
+    "units": 2574.1800000000003,
+    "mde_80pct_power": 3.685907011616639,
+    "dropped": "South Norfolk",
+    "dropped_unit_share_pct": 3.4187521104566088
+   },
+   {
+    "label": "drop County Durham",
+    "estimate": 2.972411349462526,
+    "ci_lo": 0.46786359501513675,
+    "ci_hi": 5.663509739443572,
+    "se": 1.3039372947580112,
+    "boot_p_two_sided": 0.024,
+    "n_rows": 2315,
+    "n_clusters": 179,
+    "units": 2582.07,
+    "mde_80pct_power": 3.6536322999119477,
+    "dropped": "County Durham",
+    "dropped_unit_share_pct": 3.1227253967658424
+   },
+   {
+    "label": "drop Cheshire East",
+    "estimate": 2.1929671233331396,
+    "ci_lo": -0.19476372462132774,
+    "ci_hi": 4.554138041552052,
+    "se": 1.2074936577207416,
+    "boot_p_two_sided": 0.0675,
+    "n_rows": 2293,
+    "n_clusters": 181,
+    "units": 2590.67,
+    "mde_80pct_power": 3.383397228933518,
+    "dropped": "Cheshire East",
+    "dropped_unit_share_pct": 2.8000600307657675
+   }
+  ],
+  "receiving district_summary": {
+   "min": 2.1929671233331396,
+   "max": 3.6063295406788534,
+   "n_nonpositive": 0,
+   "n_ci_contains_zero": 2
+  }
+ },
+ "single_unit_influence": {
+  "body": {
+   "largest_downward_delta": {
+    "unit": "RSK BIOCENSUS",
+    "delta_H": -0.9620886958495005,
+    "H_without": 1.839578283758861
+   },
+   "largest_upward_delta": {
+    "unit": "HARRY FERGUSON HOLDINGS",
+    "delta_H": 0.867534979456321,
+    "H_without": 3.6692019590646825
+   }
+  },
+  "site": {
+   "largest_downward_delta": {
+    "unit": "BGS-160425002",
+    "delta_H": -0.3757502235862571,
+    "H_without": 2.4259167560221044
+   },
+   "largest_upward_delta": {
+    "unit": "BGS-091024001",
+    "delta_H": 0.8046625610704918,
+    "H_without": 3.6063295406788534
+   }
+  },
+  "dest_district": {
+   "largest_downward_delta": {
+    "unit": "Cheshire East",
+    "delta_H": -0.6086998562752219,
+    "H_without": 2.1929671233331396
+   },
+   "largest_upward_delta": {
+    "unit": "Redcar and Cleveland",
+    "delta_H": 0.8046625610704918,
+    "H_without": 3.6063295406788534
+   }
+  }
+ },
+ "naive_vs_clustered_se_ratio": 1.5735034281859304,
+ "H_wide_origin_sample": {
+  "label": "H on all 2419 allocations (wide origin)",
+  "estimate": 2.702496843433343,
+  "ci_lo": 0.1874952020865371,
+  "ci_hi": 5.239880723286531,
+  "se": 1.2786483800114488,
+  "boot_p_two_sided": 0.035,
+  "n_rows": 2419,
+  "n_clusters": 189,
+  "units": 2724.72,
+  "mde_80pct_power": 3.5827727607920794
+ },
+ "attack_verdict": "OVERTURNED",
+ "verdict_inputs": {
+  "within_class_estimate": -1.2753433003963597,
+  "within_class_ci": [
+   -4.338775459217817,
+   1.684323318319423
+  ],
+  "within_class_mde": 4.273018563220174,
+  "same_class_estimate": 1.1555600587566632,
+  "same_class_ci": [
+   -0.8542740748533932,
+   3.565735411386571
+  ],
+  "same_class_mde": 3.1351527792122833,
+  "loo_min_H": 1.839578283758861,
+  "loo_intervals_containing_zero": 4
+ }
+}

@@ -1,0 +1,278 @@
+{
+  "seed": 0,
+  "bus_window": [
+    "2022-05-23",
+    "2026-03-31"
+  ],
+  "grant_per_hp_gbp": 7500.0,
+  "counts": {
+    "hp_lodgements_all_2012_2026": 378981,
+    "bus_window_retrofit_hp_lodgements": 82691,
+    "bus_window_properties_deduped": 75393,
+    "lsoa_join_rate": 0.9988,
+    "england_installs_in_frame": 69259
+  },
+  "headline_C_IMD": {
+    "ci": 0.0173,
+    "lo95": -0.0005,
+    "hi95": 0.0357,
+    "se": 0.0091,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0255
+  },
+  "decile_table_imd": [
+    {
+      "imd_decile": 1,
+      "lsoas": 3284,
+      "households": 2443094.2211576817,
+      "installs": 5055,
+      "rate_per_1000": 2.069,
+      "lo95": 2.012,
+      "hi95": 2.127
+    },
+    {
+      "imd_decile": 2,
+      "lsoas": 3284,
+      "households": 2473683.8742171437,
+      "installs": 4673,
+      "rate_per_1000": 1.889,
+      "lo95": 1.835,
+      "hi95": 1.944
+    },
+    {
+      "imd_decile": 3,
+      "lsoas": 3285,
+      "households": 2532856.8335699923,
+      "installs": 5607,
+      "rate_per_1000": 2.214,
+      "lo95": 2.156,
+      "hi95": 2.272
+    },
+    {
+      "imd_decile": 4,
+      "lsoas": 3284,
+      "households": 2542288.197953631,
+      "installs": 8344,
+      "rate_per_1000": 3.282,
+      "lo95": 3.212,
+      "hi95": 3.353
+    },
+    {
+      "imd_decile": 5,
+      "lsoas": 3285,
+      "households": 2531615.438497296,
+      "installs": 9241,
+      "rate_per_1000": 3.65,
+      "lo95": 3.576,
+      "hi95": 3.725
+    },
+    {
+      "imd_decile": 6,
+      "lsoas": 3284,
+      "households": 2571457.760383138,
+      "installs": 10439,
+      "rate_per_1000": 4.06,
+      "lo95": 3.982,
+      "hi95": 4.138
+    },
+    {
+      "imd_decile": 7,
+      "lsoas": 3284,
+      "households": 2493110.5348340347,
+      "installs": 9005,
+      "rate_per_1000": 3.612,
+      "lo95": 3.538,
+      "hi95": 3.687
+    },
+    {
+      "imd_decile": 8,
+      "lsoas": 3285,
+      "households": 2484893.229465346,
+      "installs": 7545,
+      "rate_per_1000": 3.036,
+      "lo95": 2.968,
+      "hi95": 3.106
+    },
+    {
+      "imd_decile": 9,
+      "lsoas": 3284,
+      "households": 2434578.9331350517,
+      "installs": 5574,
+      "rate_per_1000": 2.29,
+      "lo95": 2.23,
+      "hi95": 2.35
+    },
+    {
+      "imd_decile": 10,
+      "lsoas": 3285,
+      "households": 2338214.976786685,
+      "installs": 3776,
+      "rate_per_1000": 1.615,
+      "lo95": 1.564,
+      "hi95": 1.667
+    }
+  ],
+  "decile10_over_decile1": {
+    "ratio": 0.78,
+    "lo95": 0.748,
+    "hi95": 0.814
+  },
+  "share_installs_less_deprived_half": 0.5247,
+  "share_households_less_deprived_half": 0.4959,
+  "spend_note": "no spending total is reported: the grant is flat per installation, so the concentration index of spending equals the concentration index of adoption whatever the grant level, and the detected numerator is not the BUS-funded population (see RESULTS.md Finding 5)",
+  "value_arm": {
+    "C_value": {
+      "ci": 0.1596,
+      "lo95": 0.1408,
+      "hi95": 0.1782,
+      "se": 0.0095,
+      "n_areas": 32834,
+      "n_events": 69259,
+      "mde_80pct": 0.0268
+    },
+    "gini_lsoa_median_price": 0.2993,
+    "kakwani_C_minus_gini": -0.1397,
+    "lsoas_used": 32834,
+    "min_price_txn_per_lsoa": 5
+  },
+  "decile_table_value": [
+    {
+      "value_decile": 1,
+      "lsoas": 3284,
+      "households": 2407834.9377772603,
+      "installs": 4862,
+      "rate_per_1000": 2.019,
+      "lo95": 1.963,
+      "hi95": 2.077
+    },
+    {
+      "value_decile": 2,
+      "lsoas": 3283,
+      "households": 2479454.3550412566,
+      "installs": 3697,
+      "rate_per_1000": 1.491,
+      "lo95": 1.443,
+      "hi95": 1.54
+    },
+    {
+      "value_decile": 3,
+      "lsoas": 3283,
+      "households": 2491481.2950508893,
+      "installs": 4332,
+      "rate_per_1000": 1.739,
+      "lo95": 1.687,
+      "hi95": 1.791
+    },
+    {
+      "value_decile": 4,
+      "lsoas": 3284,
+      "households": 2507863.3599254224,
+      "installs": 5719,
+      "rate_per_1000": 2.28,
+      "lo95": 2.222,
+      "hi95": 2.34
+    },
+    {
+      "value_decile": 5,
+      "lsoas": 3283,
+      "households": 2517763.6620986364,
+      "installs": 6924,
+      "rate_per_1000": 2.75,
+      "lo95": 2.686,
+      "hi95": 2.816
+    },
+    {
+      "value_decile": 6,
+      "lsoas": 3283,
+      "households": 2538286.8786164625,
+      "installs": 7920,
+      "rate_per_1000": 3.12,
+      "lo95": 3.052,
+      "hi95": 3.19
+    },
+    {
+      "value_decile": 7,
+      "lsoas": 3284,
+      "households": 2538581.110802489,
+      "installs": 8961,
+      "rate_per_1000": 3.53,
+      "lo95": 3.457,
+      "hi95": 3.604
+    },
+    {
+      "value_decile": 8,
+      "lsoas": 3283,
+      "households": 2513867.200121216,
+      "installs": 8768,
+      "rate_per_1000": 3.488,
+      "lo95": 3.415,
+      "hi95": 3.562
+    },
+    {
+      "value_decile": 9,
+      "lsoas": 3283,
+      "households": 2448338.7158326097,
+      "installs": 9033,
+      "rate_per_1000": 3.689,
+      "lo95": 3.614,
+      "hi95": 3.766
+    },
+    {
+      "value_decile": 10,
+      "lsoas": 3284,
+      "households": 2397176.7452442367,
+      "installs": 9043,
+      "rate_per_1000": 3.772,
+      "lo95": 3.695,
+      "hi95": 3.851
+    }
+  ],
+  "benchmarks": {
+    "rhi_era_hp": {
+      "ci": 0.0746,
+      "lo95": 0.0503,
+      "hi95": 0.099,
+      "se": 0.0122,
+      "n_areas": 32844,
+      "n_events": 75322,
+      "mde_80pct": 0.0342
+    },
+    "pre_rhi_hp": {
+      "ci": 0.1078,
+      "lo95": 0.0747,
+      "hi95": 0.143,
+      "se": 0.0174,
+      "n_areas": 32844,
+      "n_events": 10773,
+      "mde_80pct": 0.0487
+    },
+    "eco_assessments_bus_window": {
+      "ci": -0.2484,
+      "lo95": -0.2608,
+      "hi95": -0.2374,
+      "se": 0.0061,
+      "n_areas": 32844,
+      "n_events": 154094,
+      "mde_80pct": 0.017
+    },
+    "all_lodgements_bus_window": {
+      "ci": -0.0884,
+      "lo95": -0.0915,
+      "hi95": -0.0853,
+      "se": 0.0016,
+      "n_areas": 32844,
+      "n_events": 6176944,
+      "mde_80pct": 0.0045
+    },
+    "new_dwelling_hp_bus_window": {
+      "ci": 0.1502,
+      "lo95": 0.1267,
+      "hi95": 0.1729,
+      "se": 0.0117,
+      "n_areas": 32844,
+      "n_events": 85743,
+      "mde_80pct": 0.0328
+    }
+  }
+}

@@ -1,0 +1,749 @@
+{
+  "seed": 0,
+  "baseline": {
+    "C_IMD": {
+      "ci": 0.0173,
+      "lo95": -0.0005,
+      "hi95": 0.0357,
+      "se": 0.0091,
+      "n_areas": 32844,
+      "n_events": 69259,
+      "mde_80pct": 0.0255
+    },
+    "C_value": {
+      "ci": 0.1596,
+      "lo95": 0.1377,
+      "hi95": 0.1781,
+      "se": 0.0102,
+      "n_areas": 32843,
+      "n_events": 69259,
+      "mde_80pct": 0.0287
+    }
+  },
+  "attack_A_observability": {
+    "denominator_swap": {
+      "households_dwelling_stock": {
+        "ci": 0.0173,
+        "lo95": -0.0005,
+        "hi95": 0.0357,
+        "se": 0.0091,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0255
+      },
+      "epc_covered_uprn_stock": {
+        "ci": 0.0673,
+        "lo95": 0.049,
+        "hi95": 0.0865,
+        "se": 0.0093,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.026
+      },
+      "bus_window_lodgements": {
+        "ci": 0.1145,
+        "lo95": 0.096,
+        "hi95": 0.1334,
+        "se": 0.0094,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0263
+      }
+    },
+    "lodgement_propensity_gradient": {
+      "all_bus_window_lodgements_per_household": {
+        "ci": -0.0884,
+        "lo95": -0.0915,
+        "hi95": -0.0853,
+        "se": 0.0016,
+        "n_areas": 32844,
+        "n_events": 6176944,
+        "mde_80pct": 0.0045
+      },
+      "epc_covered_stock_per_household": {
+        "ci": -0.0455,
+        "lo95": -0.0472,
+        "hi95": -0.0438,
+        "se": 0.0009,
+        "n_areas": 32844,
+        "n_events": 16977464,
+        "mde_80pct": 0.0025
+      }
+    },
+    "numerator_composition": {
+      "england_bus_properties": 69259,
+      "observed_switchers_prior_non_hp": 31165,
+      "prior_certificate_already_heat_pump": 17339,
+      "no_prior_certificate": 20755,
+      "false_positive_share_prior_hp": 0.2504
+    },
+    "numerator_variants": {
+      "observed_switchers_only": {
+        "ci": -0.0108,
+        "lo95": -0.0315,
+        "hi95": 0.0097,
+        "se": 0.0103,
+        "n_areas": 32844,
+        "n_events": 31165,
+        "mde_80pct": 0.0287
+      },
+      "observed_switchers_only__value": {
+        "ci": 0.0993,
+        "lo95": 0.0774,
+        "hi95": 0.1204,
+        "se": 0.0112,
+        "n_areas": 32843,
+        "n_events": 31165,
+        "mde_80pct": 0.0314
+      },
+      "excluding_prior_heat_pump": {
+        "ci": 0.0164,
+        "lo95": -0.002,
+        "hi95": 0.0353,
+        "se": 0.0092,
+        "n_areas": 32844,
+        "n_events": 51920,
+        "mde_80pct": 0.0258
+      },
+      "excluding_prior_heat_pump__value": {
+        "ci": 0.1449,
+        "lo95": 0.1244,
+        "hi95": 0.1629,
+        "se": 0.0098,
+        "n_areas": 32843,
+        "n_events": 51920,
+        "mde_80pct": 0.0274
+      },
+      "no_prior_certificate_only": {
+        "ci": 0.0574,
+        "lo95": 0.0303,
+        "hi95": 0.0835,
+        "se": 0.0137,
+        "n_areas": 32844,
+        "n_events": 20755,
+        "mde_80pct": 0.0383
+      },
+      "no_prior_certificate_only__value": {
+        "ci": 0.2134,
+        "lo95": 0.1866,
+        "hi95": 0.2388,
+        "se": 0.0133,
+        "n_areas": 32843,
+        "n_events": 20755,
+        "mde_80pct": 0.0372
+      }
+    },
+    "numerator_by_tenure": {
+      "owner_occupied": {
+        "properties": 32907,
+        "share_of_numerator": 0.4751,
+        "C_IMD": {
+          "ci": 0.1235,
+          "lo95": 0.1066,
+          "hi95": 0.1398,
+          "se": 0.0088,
+          "n_areas": 32844,
+          "n_events": 32907,
+          "mde_80pct": 0.0247
+        },
+        "C_value": {
+          "ci": 0.2372,
+          "lo95": 0.2176,
+          "hi95": 0.254,
+          "se": 0.0091,
+          "n_areas": 32843,
+          "n_events": 32907,
+          "mde_80pct": 0.0255
+        }
+      },
+      "social_rented": {
+        "properties": 25589,
+        "share_of_numerator": 0.3695,
+        "C_IMD": {
+          "ci": -0.1243,
+          "lo95": -0.1537,
+          "hi95": -0.0916,
+          "se": 0.0156,
+          "n_areas": 32844,
+          "n_events": 25589,
+          "mde_80pct": 0.0438
+        },
+        "C_value": {
+          "ci": 0.0165,
+          "lo95": -0.02,
+          "hi95": 0.049,
+          "se": 0.0177,
+          "n_areas": 32843,
+          "n_events": 25589,
+          "mde_80pct": 0.0495
+        }
+      },
+      "private_rented": {
+        "properties": 8070,
+        "share_of_numerator": 0.1165,
+        "C_IMD": {
+          "ci": -0.0117,
+          "lo95": -0.0507,
+          "hi95": 0.0274,
+          "se": 0.0201,
+          "n_areas": 32844,
+          "n_events": 8070,
+          "mde_80pct": 0.0563
+        },
+        "C_value": {
+          "ci": 0.2166,
+          "lo95": 0.1733,
+          "hi95": 0.258,
+          "se": 0.0218,
+          "n_areas": 32843,
+          "n_events": 8070,
+          "mde_80pct": 0.0612
+        }
+      }
+    }
+  },
+  "attack_B_gas_rurality": {
+    "imd_by_gas_quintile": {
+      "C_total": {
+        "ci": 0.0173,
+        "lo95": -0.0005,
+        "hi95": 0.0357,
+        "se": 0.0091,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0255
+      },
+      "strata": [
+        {
+          "group": "1",
+          "lsoas": 6005,
+          "installs": 43260,
+          "households": 4969046.3901939755,
+          "rate_per_1000": 8.706,
+          "C": 0.0723,
+          "lo95": 0.0469,
+          "hi95": 0.0997,
+          "mde_80pct": 0.038
+        },
+        {
+          "group": "2",
+          "lsoas": 6275,
+          "installs": 11591,
+          "households": 4968729.445204356,
+          "rate_per_1000": 2.333,
+          "C": 0.0004,
+          "lo95": -0.0538,
+          "hi95": 0.0442,
+          "mde_80pct": 0.0715
+        },
+        {
+          "group": "3",
+          "lsoas": 6582,
+          "installs": 6993,
+          "households": 4969388.901211377,
+          "rate_per_1000": 1.407,
+          "C": 0.0016,
+          "lo95": -0.0401,
+          "hi95": 0.0411,
+          "mde_80pct": 0.06
+        },
+        {
+          "group": "4",
+          "lsoas": 6869,
+          "installs": 4964,
+          "households": 4969127.149413,
+          "rate_per_1000": 0.999,
+          "C": -0.0588,
+          "lo95": -0.0939,
+          "hi95": -0.0183,
+          "mde_80pct": 0.0553
+        },
+        {
+          "group": "5",
+          "lsoas": 7113,
+          "installs": 2451,
+          "households": 4969502.113977292,
+          "rate_per_1000": 0.493,
+          "C": -0.0027,
+          "lo95": -0.0345,
+          "hi95": 0.0324,
+          "mde_80pct": 0.0484
+        }
+      ],
+      "within_component": 0.0411,
+      "between_residual": -0.0238
+    },
+    "imd_by_rural_urban": {
+      "C_total": {
+        "ci": 0.0173,
+        "lo95": -0.0005,
+        "hi95": 0.0357,
+        "se": 0.0091,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0255
+      },
+      "strata": [
+        {
+          "group": "rural",
+          "lsoas": 5679,
+          "installs": 39355,
+          "households": 4478504.912178243,
+          "rate_per_1000": 8.788,
+          "C": -0.1778,
+          "lo95": -0.2017,
+          "hi95": -0.1537,
+          "mde_80pct": 0.0347
+        },
+        {
+          "group": "urban",
+          "lsoas": 27165,
+          "installs": 29904,
+          "households": 20367289.087821756,
+          "rate_per_1000": 1.468,
+          "C": -0.0708,
+          "lo95": -0.0981,
+          "hi95": -0.0445,
+          "mde_80pct": 0.0385
+        }
+      ],
+      "within_component": -0.1316,
+      "between_residual": 0.1489
+    },
+    "imd_by_rural_x_gas": {
+      "C_total": {
+        "ci": 0.0173,
+        "lo95": -0.0005,
+        "hi95": 0.0357,
+        "se": 0.0091,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0255
+      },
+      "strata": [
+        {
+          "group": "rural_q1",
+          "lsoas": 2757,
+          "installs": 34088,
+          "households": 2135035.614033701,
+          "rate_per_1000": 15.966,
+          "C": -0.1145,
+          "lo95": -0.1392,
+          "hi95": -0.0915,
+          "mde_80pct": 0.0368
+        },
+        {
+          "group": "rural_q2",
+          "lsoas": 1176,
+          "installs": 3318,
+          "households": 945721.5235816044,
+          "rate_per_1000": 3.508,
+          "C": 0.0693,
+          "lo95": -0.0015,
+          "hi95": 0.1485,
+          "mde_80pct": 0.1123
+        },
+        {
+          "group": "rural_q3",
+          "lsoas": 787,
+          "installs": 1221,
+          "households": 643160.5363254949,
+          "rate_per_1000": 1.898,
+          "C": 0.046,
+          "lo95": -0.0108,
+          "hi95": 0.1046,
+          "mde_80pct": 0.0824
+        },
+        {
+          "group": "rural_q4",
+          "lsoas": 609,
+          "installs": 559,
+          "households": 474976.78530097764,
+          "rate_per_1000": 1.177,
+          "C": 0.1108,
+          "lo95": 0.0384,
+          "hi95": 0.1844,
+          "mde_80pct": 0.1092
+        },
+        {
+          "group": "rural_q5",
+          "lsoas": 350,
+          "installs": 169,
+          "households": 279610.45293646504,
+          "rate_per_1000": 0.604,
+          "C": 0.0651,
+          "lo95": -0.0507,
+          "hi95": 0.1689,
+          "mde_80pct": 0.1593
+        },
+        {
+          "group": "urban_q1",
+          "lsoas": 3248,
+          "installs": 9172,
+          "households": 2834010.776160275,
+          "rate_per_1000": 3.236,
+          "C": -0.0027,
+          "lo95": -0.0704,
+          "hi95": 0.0625,
+          "mde_80pct": 0.0969
+        },
+        {
+          "group": "urban_q2",
+          "lsoas": 5099,
+          "installs": 8273,
+          "households": 4023007.9216227517,
+          "rate_per_1000": 2.056,
+          "C": -0.0847,
+          "lo95": -0.1363,
+          "hi95": -0.0249,
+          "mde_80pct": 0.0809
+        },
+        {
+          "group": "urban_q3",
+          "lsoas": 5795,
+          "installs": 5772,
+          "households": 4326228.364885882,
+          "rate_per_1000": 1.334,
+          "C": -0.0301,
+          "lo95": -0.0816,
+          "hi95": 0.0181,
+          "mde_80pct": 0.0735
+        },
+        {
+          "group": "urban_q4",
+          "lsoas": 6260,
+          "installs": 4405,
+          "households": 4494150.364112022,
+          "rate_per_1000": 0.98,
+          "C": -0.0862,
+          "lo95": -0.125,
+          "hi95": -0.045,
+          "mde_80pct": 0.0561
+        },
+        {
+          "group": "urban_q5",
+          "lsoas": 6763,
+          "installs": 2282,
+          "households": 4689891.661040828,
+          "rate_per_1000": 0.487,
+          "C": -0.0109,
+          "lo95": -0.0436,
+          "hi95": 0.0257,
+          "mde_80pct": 0.0478
+        }
+      ],
+      "within_component": -0.07,
+      "between_residual": 0.0873
+    },
+    "value_by_gas_quintile": {
+      "C_total": {
+        "ci": 0.1596,
+        "lo95": 0.1377,
+        "hi95": 0.1781,
+        "se": 0.0102,
+        "n_areas": 32843,
+        "n_events": 69259,
+        "mde_80pct": 0.0287
+      },
+      "strata": [
+        {
+          "group": "1",
+          "lsoas": 6005,
+          "installs": 43260,
+          "households": 4969046.3901939755,
+          "rate_per_1000": 8.706,
+          "C": 0.151,
+          "lo95": 0.1229,
+          "hi95": 0.1781,
+          "mde_80pct": 0.0388
+        },
+        {
+          "group": "2",
+          "lsoas": 6275,
+          "installs": 11591,
+          "households": 4968729.445204356,
+          "rate_per_1000": 2.333,
+          "C": 0.0419,
+          "lo95": -0.0071,
+          "hi95": 0.092,
+          "mde_80pct": 0.0732
+        },
+        {
+          "group": "3",
+          "lsoas": 6582,
+          "installs": 6993,
+          "households": 4969388.901211377,
+          "rate_per_1000": 1.407,
+          "C": -0.0212,
+          "lo95": -0.0592,
+          "hi95": 0.0182,
+          "mde_80pct": 0.0557
+        },
+        {
+          "group": "4",
+          "lsoas": 6869,
+          "installs": 4964,
+          "households": 4969127.149413,
+          "rate_per_1000": 0.999,
+          "C": -0.0129,
+          "lo95": -0.0522,
+          "hi95": 0.0242,
+          "mde_80pct": 0.0532
+        },
+        {
+          "group": "5",
+          "lsoas": 7112,
+          "installs": 2451,
+          "households": 4968955.113977293,
+          "rate_per_1000": 0.493,
+          "C": 0.0102,
+          "lo95": -0.0201,
+          "hi95": 0.0448,
+          "mde_80pct": 0.0471
+        }
+      ],
+      "within_component": 0.0986,
+      "between_residual": 0.061
+    },
+    "value_by_rural_urban": {
+      "C_total": {
+        "ci": 0.1596,
+        "lo95": 0.1377,
+        "hi95": 0.1781,
+        "se": 0.0102,
+        "n_areas": 32843,
+        "n_events": 69259,
+        "mde_80pct": 0.0287
+      },
+      "strata": [
+        {
+          "group": "rural",
+          "lsoas": 5679,
+          "installs": 39355,
+          "households": 4478504.912178243,
+          "rate_per_1000": 8.788,
+          "C": 0.1204,
+          "lo95": 0.0971,
+          "hi95": 0.1456,
+          "mde_80pct": 0.0372
+        },
+        {
+          "group": "urban",
+          "lsoas": 27164,
+          "installs": 29904,
+          "households": 20366742.087821756,
+          "rate_per_1000": 1.468,
+          "C": 0.0279,
+          "lo95": 0.0001,
+          "hi95": 0.0565,
+          "mde_80pct": 0.0409
+        }
+      ],
+      "within_component": 0.0805,
+      "between_residual": 0.0791
+    },
+    "indirect_standardisation": {
+      "imd_gas_rural": {
+        "tag": "IMD, standardised on gas and rurality",
+        "covariates": [
+          "gas_share",
+          "rural_share"
+        ],
+        "lsoas": 32844,
+        "C_standardised": {
+          "ci": -0.019,
+          "lo95": -0.0368,
+          "hi95": 0.0005,
+          "se": 0.0092,
+          "n_areas": 32844,
+          "n_events": 69259,
+          "mde_80pct": 0.0259
+        },
+        "deviance_explained": 0.4301
+      },
+      "imd_gas_rural_flex": {
+        "tag": "IMD, standardised on gas (quadratic) and rurality",
+        "covariates": [
+          "gas_share",
+          "gas_share2",
+          "rural_share"
+        ],
+        "lsoas": 32844,
+        "C_standardised": {
+          "ci": -0.0199,
+          "lo95": -0.0373,
+          "hi95": -0.0003,
+          "se": 0.0092,
+          "n_areas": 32844,
+          "n_events": 69259,
+          "mde_80pct": 0.0257
+        },
+        "deviance_explained": 0.4432
+      },
+      "imd_gas_rural_stock": {
+        "tag": "IMD, standardised on gas, rurality, flat share and floor area",
+        "covariates": [
+          "gas_share",
+          "gas_share2",
+          "rural_share",
+          "flat_share",
+          "mean_floor_area"
+        ],
+        "lsoas": 32844,
+        "C_standardised": {
+          "ci": -0.0236,
+          "lo95": -0.0408,
+          "hi95": -0.0043,
+          "se": 0.0091,
+          "n_areas": 32844,
+          "n_events": 69259,
+          "mde_80pct": 0.0254
+        },
+        "deviance_explained": 0.4523
+      },
+      "imd_gasflag_rural": {
+        "tag": "IMD, standardised on the certificate mains-gas flag and rurality",
+        "covariates": [
+          "gasflag_share",
+          "rural_share"
+        ],
+        "lsoas": 32844,
+        "C_standardised": {
+          "ci": -0.0168,
+          "lo95": -0.0349,
+          "hi95": 0.0029,
+          "se": 0.0092,
+          "n_areas": 32844,
+          "n_events": 69259,
+          "mde_80pct": 0.0259
+        },
+        "deviance_explained": 0.4282
+      },
+      "value_gas_rural": {
+        "tag": "value, standardised on gas and rurality",
+        "covariates": [
+          "gas_share",
+          "rural_share"
+        ],
+        "lsoas": 32843,
+        "C_standardised": {
+          "ci": 0.0157,
+          "lo95": -0.0039,
+          "hi95": 0.035,
+          "se": 0.0096,
+          "n_areas": 32843,
+          "n_events": 69259,
+          "mde_80pct": 0.0268
+        },
+        "deviance_explained": 0.4301
+      },
+      "value_gasflag_rural": {
+        "tag": "value, standardised on the certificate mains-gas flag and rurality",
+        "covariates": [
+          "gasflag_share",
+          "rural_share"
+        ],
+        "lsoas": 32843,
+        "C_standardised": {
+          "ci": 0.0105,
+          "lo95": -0.0086,
+          "hi95": 0.0293,
+          "se": 0.0096,
+          "n_areas": 32843,
+          "n_events": 69259,
+          "mde_80pct": 0.0268
+        },
+        "deviance_explained": 0.4282
+      },
+      "value_gas_rural_stock": {
+        "tag": "value, standardised on gas, rurality, flat share and floor area",
+        "covariates": [
+          "gas_share",
+          "gas_share2",
+          "rural_share",
+          "flat_share",
+          "mean_floor_area"
+        ],
+        "lsoas": 32843,
+        "C_standardised": {
+          "ci": 0.0318,
+          "lo95": 0.0121,
+          "hi95": 0.0506,
+          "se": 0.0095,
+          "n_areas": 32843,
+          "n_events": 69259,
+          "mde_80pct": 0.0267
+        },
+        "deviance_explained": 0.4523
+      }
+    },
+    "gas_measure_agreement": {
+      "pearson_gas_share_vs_gasflag_share": 0.9684,
+      "lsoas": 32844,
+      "note": "gas_share is the share of an LSOA's 2012-2026 certificates whose main_fuel is mains gas; gasflag_share is the share of those with a readable mains_gas_flag that carry Y"
+    },
+    "pre_install_fuel_by_imd_decile": [
+      {
+        "imd_decile": 1.0,
+        "n": 2509,
+        "on_gas": 1637,
+        "share_prev_mains_gas": 0.6525
+      },
+      {
+        "imd_decile": 2.0,
+        "n": 2553,
+        "on_gas": 1004,
+        "share_prev_mains_gas": 0.3933
+      },
+      {
+        "imd_decile": 3.0,
+        "n": 2721,
+        "on_gas": 760,
+        "share_prev_mains_gas": 0.2793
+      },
+      {
+        "imd_decile": 4.0,
+        "n": 3652,
+        "on_gas": 667,
+        "share_prev_mains_gas": 0.1826
+      },
+      {
+        "imd_decile": 5.0,
+        "n": 4120,
+        "on_gas": 594,
+        "share_prev_mains_gas": 0.1442
+      },
+      {
+        "imd_decile": 6.0,
+        "n": 4608,
+        "on_gas": 695,
+        "share_prev_mains_gas": 0.1508
+      },
+      {
+        "imd_decile": 7.0,
+        "n": 3801,
+        "on_gas": 717,
+        "share_prev_mains_gas": 0.1886
+      },
+      {
+        "imd_decile": 8.0,
+        "n": 3158,
+        "on_gas": 903,
+        "share_prev_mains_gas": 0.2859
+      },
+      {
+        "imd_decile": 9.0,
+        "n": 2235,
+        "on_gas": 838,
+        "share_prev_mains_gas": 0.3749
+      },
+      {
+        "imd_decile": 10.0,
+        "n": 1808,
+        "on_gas": 1123,
+        "share_prev_mains_gas": 0.6211
+      }
+    ],
+    "pre_install_mains_gas_share_overall": 0.2868
+  }
+}

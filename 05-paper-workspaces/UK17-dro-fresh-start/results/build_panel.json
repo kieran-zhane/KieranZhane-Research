@@ -1,0 +1,84 @@
+{
+  "script": "01_build_panel.py",
+  "seed": 0,
+  "steps": {
+    "ew_monthly": {
+      "rows": 318,
+      "calendar_gaps": 0,
+      "span": [
+        "2000-01",
+        "2026-06"
+      ]
+    },
+    "ni_monthly": {
+      "rows": 90,
+      "span": [
+        "2019-01",
+        "2026-06"
+      ],
+      "dro_annual": {
+        "2019": 515.0,
+        "2020": 289.0,
+        "2021": 211.0,
+        "2022": 170.0,
+        "2023": 168.0,
+        "2024": 203.0,
+        "2025": 246.0
+      }
+    },
+    "scotland_quarterly": {
+      "rows": 41,
+      "span": [
+        "2016Q1",
+        "2026Q1"
+      ]
+    },
+    "channels": {
+      "dro_bodies": 15,
+      "iva_firms": 30,
+      "monthly_span": [
+        "Jan 2023",
+        "Jun 2026"
+      ]
+    },
+    "working_days": {
+      "mean": 21.056603773584907,
+      "min": 18,
+      "max": 23,
+      "n_bank_holidays_2024": 8
+    },
+    "la_panel": {
+      "n_english_lads": 294,
+      "imd_joined": 294,
+      "imd_exact_match": 285,
+      "unmatched_before_crosswalk": [
+        "E06000060",
+        "E06000061",
+        "E06000062",
+        "E06000063",
+        "E06000064",
+        "E06000065",
+        "E06000066",
+        "E08000038",
+        "E08000039"
+      ],
+      "crosswalk_covered": [
+        "E06000060",
+        "E06000061",
+        "E06000062",
+        "E06000063",
+        "E06000064",
+        "E06000065",
+        "E06000066",
+        "E08000038",
+        "E08000039"
+      ],
+      "adult_pop_missing": 0
+    },
+    "coherence_2024": {
+      "la_table": 43249.0,
+      "longrun": 43249.0,
+      "pct": 100.0
+    }
+  }
+}

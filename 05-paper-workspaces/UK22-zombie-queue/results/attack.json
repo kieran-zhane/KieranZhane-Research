@@ -1,0 +1,282 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "G2 attack",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "headline_under_attack": 0.15518,
+  "threshold_survives": 0.10345,
+  "threshold_overturned": 0.05173,
+  "attack_1_spv": {
+    "strict": {
+      "detector": "grp_addr",
+      "group_affiliated_projects": 53,
+      "group_affiliated_gw": 18.3038,
+      "residual_standalone_gw": 88.98049,
+      "residual_share": 0.1287,
+      "ratio_to_headline": 0.8294,
+      "verdict": "SURVIVES"
+    },
+    "primary": {
+      "detector": "grp_any",
+      "group_affiliated_projects": 146,
+      "group_affiliated_gw": 55.85819,
+      "residual_standalone_gw": 51.4261,
+      "residual_share": 0.07438,
+      "ratio_to_headline": 0.4793,
+      "verdict": "WEAKENED"
+    },
+    "maximal": {
+      "detector": "grp_any_open",
+      "group_affiliated_projects": 215,
+      "group_affiliated_gw": 78.47069,
+      "residual_standalone_gw": 28.8136,
+      "residual_share": 0.04168,
+      "ratio_to_headline": 0.2686,
+      "verdict": "OVERTURNED"
+    },
+    "addr_filter_sensitivity": {
+      "10": 0.15404,
+      "20": 0.15002,
+      "50": 0.1287,
+      "100": 0.11066,
+      "250": 0.09636,
+      "1000": 0.08306
+    },
+    "primary_bootstrap": {
+      "mean": 0.07454,
+      "lo95": 0.05149,
+      "hi95": 0.10125
+    },
+    "behavioural": [
+      {
+        "grp": "substantive",
+        "at_risk": 7751,
+        "exits": 85,
+        "gw_at_risk": 2551.404383,
+        "exit_rate": 0.0109663269,
+        "ci_lo": 0.008878035,
+        "ci_hi": 0.0135391168
+      },
+      {
+        "grp": "thin, group-affiliated",
+        "at_risk": 411,
+        "exits": 6,
+        "gw_at_risk": 132.79274,
+        "exit_rate": 0.0145985401,
+        "ci_lo": 0.0067073641,
+        "ci_hi": 0.0314794142
+      },
+      {
+        "grp": "thin, standalone",
+        "at_risk": 479,
+        "exits": 17,
+        "gw_at_risk": 170.2444,
+        "exit_rate": 0.0354906054,
+        "ci_lo": 0.0222747526,
+        "ci_hi": 0.0560976782
+      },
+      {
+        "grp": "unmatched",
+        "at_risk": 1090,
+        "exits": 21,
+        "gw_at_risk": 446.86441,
+        "exit_rate": 0.019266055,
+        "ci_lo": 0.0126352583,
+        "ci_hi": 0.0292734282
+      }
+    ],
+    "behavioural_test": {
+      "thin_standalone_exits": 17,
+      "thin_standalone_at_risk": 479,
+      "substantive_exits": 85,
+      "substantive_at_risk": 7751,
+      "odds_ratio": 3.3186,
+      "p_value": 7.263521164366124e-05,
+      "mde_rate_ratio_80pc_power": 2.492
+    },
+    "behavioural_by_age": [
+      {
+        "age_band": "3-5",
+        "grp": "substantive",
+        "at_risk": 1329,
+        "exits": 9,
+        "exit_rate": 0.006772009
+      },
+      {
+        "age_band": "3-5",
+        "grp": "thin, standalone",
+        "at_risk": 279,
+        "exits": 15,
+        "exit_rate": 0.0537634409
+      },
+      {
+        "age_band": "5+",
+        "grp": "substantive",
+        "at_risk": 6245,
+        "exits": 72,
+        "exit_rate": 0.0115292234
+      },
+      {
+        "age_band": "5+",
+        "grp": "thin, standalone",
+        "at_risk": 152,
+        "exits": 1,
+        "exit_rate": 0.0065789474
+      },
+      {
+        "age_band": "<3",
+        "grp": "substantive",
+        "at_risk": 177,
+        "exits": 4,
+        "exit_rate": 0.0225988701
+      },
+      {
+        "age_band": "<3",
+        "grp": "thin, standalone",
+        "at_risk": 48,
+        "exits": 1,
+        "exit_rate": 0.0208333333
+      }
+    ],
+    "behavioural_by_status": [
+      {
+        "status": "Awaiting Consents",
+        "grp": "substantive",
+        "at_risk": 664,
+        "exits": 2,
+        "exit_rate": 0.0030120482
+      },
+      {
+        "status": "Awaiting Consents",
+        "grp": "thin, standalone",
+        "at_risk": 10,
+        "exits": 0,
+        "exit_rate": 0.0
+      },
+      {
+        "status": "Built",
+        "grp": "substantive",
+        "at_risk": 1548,
+        "exits": 5,
+        "exit_rate": 0.0032299742
+      },
+      {
+        "status": "Built",
+        "grp": "thin, standalone",
+        "at_risk": 6,
+        "exits": 0,
+        "exit_rate": 0.0
+      },
+      {
+        "status": "Consents Approved",
+        "grp": "substantive",
+        "at_risk": 554,
+        "exits": 6,
+        "exit_rate": 0.0108303249
+      },
+      {
+        "status": "Consents Approved",
+        "grp": "thin, standalone",
+        "at_risk": 28,
+        "exits": 0,
+        "exit_rate": 0.0
+      },
+      {
+        "status": "Scoping",
+        "grp": "substantive",
+        "at_risk": 4898,
+        "exits": 70,
+        "exit_rate": 0.0142915476
+      },
+      {
+        "status": "Scoping",
+        "grp": "thin, standalone",
+        "at_risk": 429,
+        "exits": 17,
+        "exit_rate": 0.0396270396
+      },
+      {
+        "status": "Under Construction/Commissioning",
+        "grp": "substantive",
+        "at_risk": 87,
+        "exits": 2,
+        "exit_rate": 0.0229885057
+      },
+      {
+        "status": "Under Construction/Commissioning",
+        "grp": "thin, standalone",
+        "at_risk": 6,
+        "exits": 0,
+        "exit_rate": 0.0
+      }
+    ]
+  },
+  "attack_2_age": {
+    "mean_age_thin": 4.003,
+    "mean_age_substantive": 11.379,
+    "age_ge_3": {
+      "projects": 1786,
+      "gw": 564.69722,
+      "thin_gw": 64.34719,
+      "share": 0.11395,
+      "ratio_to_headline": 0.7343,
+      "verdict": "SURVIVES"
+    },
+    "age_ge_5": {
+      "projects": 1220,
+      "gw": 331.97989,
+      "thin_gw": 15.46839,
+      "share": 0.04659,
+      "ratio_to_headline": 0.3003,
+      "verdict": "OVERTURNED"
+    },
+    "standardised_to_2023_age_composition": {
+      "share": 0.15344,
+      "ratio_to_headline": 0.9888,
+      "verdict": "SURVIVES",
+      "bands": [
+        {
+          "age_band": "<2",
+          "weight_2023": 0.0875885463,
+          "thin_share_2026": 0.9492974703,
+          "gw_2026": 21.9279
+        },
+        {
+          "age_band": "2-3",
+          "weight_2023": 0.0918982411,
+          "thin_share_2026": 0.2636320949,
+          "gw_2026": 83.9086
+        },
+        {
+          "age_band": "3-5",
+          "weight_2023": 0.1417386573,
+          "thin_share_2026": 0.210035067,
+          "gw_2026": 232.71733
+        },
+        {
+          "age_band": "5-10",
+          "weight_2023": 0.1176447127,
+          "thin_share_2026": 0.0950044662,
+          "gw_2026": 144.85519
+        },
+        {
+          "age_band": "10+",
+          "weight_2023": 0.5611298426,
+          "thin_share_2026": 0.0091195871,
+          "gw_2026": 187.1247
+        }
+      ]
+    },
+    "feb2023_register_share": 0.02422
+  },
+  "joint_attack": {
+    "gw": 564.69722,
+    "thin_standalone_gw": 32.2019,
+    "share": 0.05703,
+    "ratio_to_headline": 0.3675,
+    "verdict": "WEAKENED"
+  },
+  "attack_1_verdict": "WEAKENED",
+  "attack_2_verdict": "SURVIVES",
+  "overall_verdict": "WEAKENED"
+}

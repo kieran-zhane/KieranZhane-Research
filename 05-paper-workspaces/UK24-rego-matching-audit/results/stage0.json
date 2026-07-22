@@ -1,0 +1,133 @@
+{
+  "paper": "UK-24",
+  "candidate": "E5",
+  "retrieval_date": "2026-07-21",
+  "checks": {
+    "i_redemption_granularity": {
+      "suppliers": 23,
+      "stations": 1050,
+      "rows": 5626,
+      "total_mwh": 24346520.0,
+      "months": 12,
+      "month_span": [
+        "2010-04",
+        "2011-03"
+      ],
+      "tech_counts": {
+        "LG": 2225,
+        "NW": 1479,
+        "HY": 1178,
+        "BW": 271,
+        "SG": 215,
+        "MW": 88,
+        "FW": 86,
+        "PV": 49,
+        "BG": 25,
+        "OE": 7,
+        "WP": 2
+      },
+      "region_counts": {
+        "EN": 3399,
+        "SC": 1680,
+        "WA": 511,
+        "NI": 35
+      },
+      "compliance_years_on_disk_open": 1,
+      "granularity_proven": true,
+      "five_year_open_coverage": false,
+      "multi_year_path": "Ofgem RER public reports, email-gated SharePoint (renewable.enquiry@ofgem.gov.uk)",
+      "verdict": "PASS on granularity (one full open year); FAIL on >=5-year open coverage (1 of 5) -> user-side unblock needed"
+    },
+    "ii_bmu_join": {
+      "elexon_gen_units": 1652,
+      "fuel_counts": {
+        "WIND": 228,
+        "OTHER": 69,
+        "CCGT": 60,
+        "NPSHYD": 22,
+        "OCGT": 20,
+        "PS": 16,
+        "BIOMASS": 13,
+        "NUCLEAR": 12,
+        "COAL": 6,
+        "INTELEC": 2,
+        "INTNED": 1,
+        "INTEW": 1,
+        "INTFR": 1,
+        "INTGRNL": 1,
+        "INTIFA2": 1,
+        "INTIRL": 1,
+        "INTNSL": 1,
+        "INTVKL": 1,
+        "INTNEM": 1
+      },
+      "metered_eligible_wind": 228,
+      "metered_eligible_biomass": 13,
+      "metered_eligible_hydro": 22,
+      "metered_eligible_total": 263,
+      "osuked_stations": 277,
+      "osuked_with_bmu_id": 271,
+      "tech_from_accreditation_code": true,
+      "name_capacity_join_needs_gated_station_register": true,
+      "verdict": "PARTIAL: tech/region assignable from code now; name/capacity->BMU metered match needs the gated REGO accredited-station register"
+    },
+    "iii_embedded_approx": {
+      "b1610_bmus_in_sample_sp": 9110,
+      "b1610_generating": 725,
+      "b1610_sp_mwh": 14138.0,
+      "pvlive_hh_points": 49,
+      "pvlive_peak_mw": 11473.0,
+      "rego_frac_embedded_typical": 0.6889,
+      "verdict": "PASS on ingredients present (metered HH truth + tech profiles); bounding is build-time"
+    }
+  },
+  "raw_files": {
+    "elexon_b1610_2026-06-15_sp20.json": {
+      "bytes": 1866405,
+      "sha256_16": "fed6880a9d13a372"
+    },
+    "elexon_bmunits_all.json": {
+      "bytes": 2102246,
+      "sha256_16": "023e8a178e7ac5c8"
+    },
+    "fmd_2024.pdf": {
+      "bytes": 133065,
+      "sha256_16": "46ba1ffd06bf7dcd"
+    },
+    "fmd_2025.pdf": {
+      "bytes": 227356,
+      "sha256_16": "ab42e5f70e53663a"
+    },
+    "fmd_parent.html": {
+      "bytes": 80990,
+      "sha256_16": "688a7af5a5467fa2"
+    },
+    "fmd_publication.html": {
+      "bytes": 77073,
+      "sha256_16": "3d0006666cd40128"
+    },
+    "ofgem_fmd_letter_2025.pdf": {
+      "bytes": 124192,
+      "sha256_16": "fe255bf5858f742c"
+    },
+    "ofgem_fmd_letter_2026.pdf": {
+      "bytes": 139766,
+      "sha256_16": "31deaee55e0dbcd6"
+    },
+    "osuked_ids.csv": {
+      "bytes": 33967,
+      "sha256_16": "ce99b838b0236d02"
+    },
+    "pvlive_gsp0_2026-06-15.csv": {
+      "bytes": 1480,
+      "sha256_16": "6e7cdab9c9e47e10"
+    },
+    "rego_fmd_2010-2011.xlsx": {
+      "bytes": 2166945,
+      "sha256_16": "b9ad64fea0fd666e"
+    }
+  },
+  "verdict": "BLOCKED",
+  "reason": "The design provably EXISTS in the data for one open compliance year (2010-11): 23 suppliers x 1050 stations x monthly x 24,346,520 MWh, with technology/region assignable straight from the accreditation code, and all generation-timing infrastructure (Elexon B1610, BMU registry, OSUKED bridge, PV_Live) present and loadable. A single-year, technology-profile-resolution matching audit is therefore executable on fully open on-disk data (thin proof-of-concept). BLOCKED for the paper AS SPECIFIED: check (i) requires >=5 compliance years and RQ2 needs the recent 2018-2026 price-era years; only 1 of 5 is open on disk. Both the additional years AND the station-name/capacity register that check (ii) needs to pin the metered subset sit behind the SAME user-side gate -- the Ofgem RER public-reports SharePoint, unblocked by emailing renewable.enquiry@ofgem.gov.uk for access instructions (Wayback reconstruction of the decommissioned renewablesandchp.ofgem.gov.uk reports is the open fallback to verify).",
+  "named_unblock": "USER-SIDE: email renewable.enquiry@ofgem.gov.uk for RER public-report SharePoint access; obtain station-level REGO issuance/redemption reports and the accredited-station register for >=5 recent compliance years. Open fallback: Wayback Machine captures of renewablesandchp.ofgem.gov.uk public reports."
+}

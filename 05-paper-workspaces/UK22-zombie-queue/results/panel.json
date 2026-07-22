@@ -1,0 +1,55 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "G1 panel",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "ch_rows": 5734779,
+  "ch_addr_keys": 2652932,
+  "ch_addr_max_companies": 87557,
+  "ch_addr_p50_companies": 1.0,
+  "ch_ambiguous_names": 6163,
+  "gazette_feed_rows": 55716,
+  "gazette_feed_unique_companies": 33347,
+  "tec_current": {
+    "projects": 2070,
+    "capacity_gw": 691.37078,
+    "distinct_developers": 1386,
+    "matched_projects": 2001,
+    "matched_project_rate": 0.9667,
+    "matched_capacity_gw": 670.53372,
+    "matched_capacity_rate": 0.9699,
+    "unique_developer_match_rate": 0.9639,
+    "unique_developers_matched": 1336
+  },
+  "addr_concentration_filter": 50,
+  "group_signals_thin_current": {
+    "thin_projects": 306,
+    "thin_capacity_gw": 107.28429,
+    "grp_addr_projects": 53,
+    "grp_addr_gw": 18.3038,
+    "grp_stem_projects": 107,
+    "grp_stem_gw": 42.64929,
+    "grp_any_projects": 146,
+    "grp_any_gw": 55.85819,
+    "grp_any_open_projects": 215,
+    "grp_any_open_gw": 78.47069
+  },
+  "matched_sic_plausible_rate": 0.8046,
+  "matched_sic_top": {
+    "35110 - Production of electricity": 1209,
+    "42220 - Construction of utility projects for electricity and telecommunications": 94,
+    "96090 - Other service activities n.e.c.": 88,
+    "64209 - Activities of other holding companies n.e.c.": 83,
+    "82990 - Other business support service activities n.e.c.": 72,
+    "None Supplied": 70,
+    "74909 - Other professional, scientific and technical activities n.e.c.": 58,
+    "41100 - Development of building projects": 57
+  },
+  "repd_latest": {
+    "projects": 14316,
+    "capacity_gw": 375.02516,
+    "distinct_operators": 6508,
+    "matched_project_rate": 0.2476,
+    "matched_capacity_rate": 0.2801
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "per_year": {
+    "2021": {
+      "n_rows": 14471,
+      "n_geolocated": 14432,
+      "ngr_parse_rate": 0.9973,
+      "n_spill_count": 12393,
+      "total_spills": 372525,
+      "total_duration_hours": 2667445.2,
+      "n_routine_20plus": 5751,
+      "n_high_40plus": 3456,
+      "mean_pct_operational": 28.81,
+      "n_unique_id": 0,
+      "n_bathing_flagged": 974,
+      "n_catchments": 2583,
+      "n_wasc": 10
+    },
+    "2022": {
+      "n_rows": 14383,
+      "n_geolocated": 14314,
+      "ngr_parse_rate": 0.9952,
+      "n_spill_count": 13079,
+      "total_spills": 301063,
+      "total_duration_hours": 1754671.7,
+      "n_routine_20plus": 5062,
+      "n_high_40plus": 2661,
+      "mean_pct_operational": 33.23,
+      "n_unique_id": 0,
+      "n_bathing_flagged": 1090,
+      "n_catchments": 2664,
+      "n_wasc": 10
+    },
+    "2023": {
+      "n_rows": 14392,
+      "n_geolocated": 14369,
+      "ngr_parse_rate": 0.9984,
+      "n_spill_count": 13902,
+      "total_spills": 463513,
+      "total_duration_hours": 3603729.9,
+      "n_routine_20plus": 6822,
+      "n_high_40plus": 4421,
+      "mean_pct_operational": 86.94,
+      "n_unique_id": 14265,
+      "n_bathing_flagged": 1046,
+      "n_catchments": 2693,
+      "n_wasc": 10
+    },
+    "2024": {
+      "n_rows": 14285,
+      "n_geolocated": 14251,
+      "ngr_parse_rate": 0.9976,
+      "n_spill_count": 14182,
+      "total_spills": 450398,
+      "total_duration_hours": 3614428.0,
+      "n_routine_20plus": 6944,
+      "n_high_40plus": 4221,
+      "mean_pct_operational": 95.74,
+      "n_unique_id": 14285,
+      "n_bathing_flagged": 1134,
+      "n_catchments": 2694,
+      "n_wasc": 10
+    },
+    "2025": {
+      "n_rows": 14303,
+      "n_geolocated": 14246,
+      "ngr_parse_rate": 0.996,
+      "n_spill_count": 14239,
+      "total_spills": 291492,
+      "total_duration_hours": 1873751.2,
+      "n_routine_20plus": 5200,
+      "n_high_40plus": 2486,
+      "mean_pct_operational": 97.14,
+      "n_unique_id": 14302,
+      "n_bathing_flagged": 1165,
+      "n_catchments": 2714,
+      "n_wasc": 10
+    }
+  },
+  "reconciliation_vs_stage0": {
+    "2021": {
+      "stage0_rows": 14471,
+      "panel_rows": 14471,
+      "rows_match": true,
+      "stage0_geo": 14432,
+      "panel_geo": 14432,
+      "geo_match": true
+    },
+    "2022": {
+      "stage0_rows": 14383,
+      "panel_rows": 14383,
+      "rows_match": true,
+      "stage0_geo": 14314,
+      "panel_geo": 14314,
+      "geo_match": true
+    },
+    "2023": {
+      "stage0_rows": 14392,
+      "panel_rows": 14392,
+      "rows_match": true,
+      "stage0_geo": 14369,
+      "panel_geo": 14369,
+      "geo_match": true
+    },
+    "2024": {
+      "stage0_rows": 14285,
+      "panel_rows": 14285,
+      "rows_match": true,
+      "stage0_geo": 14251,
+      "panel_geo": 14251,
+      "geo_match": true
+    },
+    "2025": {
+      "stage0_rows": 14303,
+      "panel_rows": 14303,
+      "rows_match": true,
+      "stage0_geo": 14246,
+      "panel_geo": 14246,
+      "geo_match": true
+    }
+  },
+  "key_diagnostics": {
+    "2024": {
+      "n_rows": 14285,
+      "n_distinct_unique_id": 14285,
+      "n_distinct_permit": 13067,
+      "n_distinct_ngr": 12976,
+      "unique_id_is_key": true
+    },
+    "2025": {
+      "n_rows": 14303,
+      "n_distinct_unique_id": 14302,
+      "n_distinct_permit": 13068,
+      "n_distinct_ngr": 13046,
+      "unique_id_is_key": false
+    }
+  },
+  "seed": 0
+}

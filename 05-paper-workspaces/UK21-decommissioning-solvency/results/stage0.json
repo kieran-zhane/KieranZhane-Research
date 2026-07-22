@@ -1,0 +1,101 @@
+{
+  "paper": "UK-21 / SUS-2 decommissioning provisions vs operator solvency",
+  "run_date": "2026-07-21",
+  "checks": {
+    "check1_liability_side": {
+      "fields_total": 478,
+      "fields_with_current_operator": 456,
+      "status_counts": {
+        "PRODUCING": 217,
+        "PRODUCTION CEASED": 188,
+        "POST-COP": 37,
+        "PRODUCTION CEASED - VENT CONSENT NEEDED": 19,
+        "PRODUCTION SUSPENDED - POSSIBLE RESERVES REMAIN": 7,
+        "SHELVED": 3,
+        "CONSTRUCTION-FDP APPROV": 2,
+        "UNDER APPRAI-FUTURE FDP": 2,
+        "PRODUCTION SUSPENDED": 1,
+        "NO APPRAISAL": 1
+      },
+      "fields_ceased_or_postcop_or_suspended": 255,
+      "fields_with_equity_data": 432,
+      "fields_equity_sum_in_99_101": 393,
+      "equity_sum_mean": 99.53
+    },
+    "check2_physical_units": {
+      "wellbores_total": 13374,
+      "wellbores_with_responsible_operator": 13374,
+      "distinct_responsible_operators": 211,
+      "surface_points_in_place": 309,
+      "surface_points_removed": 11,
+      "surface_reporting_groups": 30
+    },
+    "check3_join": {
+      "operators_with_ch_number": 73,
+      "licensees_with_ch_number": 157,
+      "administrators_with_ch_number": 75,
+      "equity_col_ch_numbers": 0,
+      "union_ukcs_entities": 160,
+      "matched_into_register": 160,
+      "match_rate": 1.0
+    },
+    "check4_solvency_side": {
+      "parsed_parquet_present": {
+        "accounts_may2026.parquet": [],
+        "accounts_september2023.parquet": [
+          "09245321",
+          "11825473",
+          "12649411"
+        ]
+      },
+      "parsed_parquet_present_counts": {
+        "accounts_may2026.parquet": 0,
+        "accounts_september2023.parquet": 3
+      },
+      "raw_zip_present": {
+        "Accounts_Monthly_Data-May2026.zip": 0,
+        "Accounts_Monthly_Data-March2024.zip": 2
+      },
+      "raw_zip_present_ids": {
+        "Accounts_Monthly_Data-May2026.zip": [],
+        "Accounts_Monthly_Data-March2024.zip": [
+          "09698591",
+          "11971748"
+        ]
+      },
+      "provisions_tag_probe": {
+        "09698591": {
+          "provisions_total_tag_readable": true,
+          "decommissioning_specific_tag": false,
+          "regime": "small-companies"
+        }
+      },
+      "n_entities": 160
+    },
+    "check5_event_side": {
+      "entities_in_register": 160,
+      "register_status_counts": {
+        "Active": 160
+      },
+      "register_distress_status_count": 0,
+      "gazette_insolvency_notices_among_entities": 0
+    }
+  },
+  "verdict": "MARGINAL",
+  "thin_sides": [
+    "solvency panel thin on disk: 3/160 operators (1.9%) captured by the 2-3 monthly Accounts snapshots held; the monthly product only contains filings lodged that month, so a full annual panel needs ~12 more monthly zips (open bulk downloads, no wall, but ~2GB each so beyond the per-candidate cap) plus an iXBRL-parser extension to extract ProvisionsForLiabilitiesBalanceSheetSubtotal.",
+    "RQ3 default-event outcome absent on disk: 0 distress events among the matched UKCS entities in the current register snapshot and the 2022-2024 Gazette sample (all matched operators are Active). Operator insolvency is genuinely rare; RQ3 needs a longer or hand-curated event history (the SPEC's flagged option) and class-conditional/MDE handling.",
+    "provisions are readable only as a TOTAL line (ProvisionsForLiabilitiesBalanceSheetSubtotal); the FRC taxonomy has no decommissioning-specific structured tag, so decommissioning provision is a bounded proxy (total provisions) for pure-play operators, disclosed as such."
+  ],
+  "summary_numbers": {
+    "fields_total": 478,
+    "fields_ceased_or_postcop_or_suspended": 255,
+    "ukcs_entities_with_ch_number": 160,
+    "join_match_rate": 1.0,
+    "wellbores_with_responsible_operator": 13374,
+    "solvency_operators_on_disk": 3,
+    "solvency_coverage_share": 0.0187,
+    "provisions_tag_readable": true,
+    "default_events_on_disk": 0
+  }
+}

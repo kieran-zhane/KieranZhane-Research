@@ -1,0 +1,347 @@
+{
+  "generated_utc": "2026-07-20T23:27:01+00:00",
+  "candidate": "E7 / UK31",
+  "checks": {
+    "A_national_archive": {
+      "months_present": [
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2026-07"
+      ],
+      "n_months": 13,
+      "gaps": [
+        [
+          "2024-02",
+          "2026-07",
+          28
+        ]
+      ],
+      "longest_contiguous": [
+        "2023-03",
+        "2024-02",
+        12
+      ],
+      "total_rows": 1954558,
+      "total_forward_forecasts": 1281810,
+      "total_error_observations": 1269903,
+      "per_month": [
+        {
+          "month": "2023-03",
+          "rows": 90959,
+          "windows": 906,
+          "days": 20,
+          "window_coverage_pct": 94.4,
+          "with_actual": 30830,
+          "forward_forecasts": 58864,
+          "error_obs": 53505,
+          "span": [
+            "2023-03-13 03:00",
+            "2023-03-31 23:30"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "rows": 150005,
+          "windows": 1378,
+          "days": 31,
+          "window_coverage_pct": 92.6,
+          "with_actual": 55989,
+          "forward_forecasts": 92112,
+          "error_obs": 91636,
+          "span": [
+            "2023-04-01 00:00",
+            "2023-04-30 23:30"
+          ]
+        },
+        {
+          "month": "2023-05",
+          "rows": 181698,
+          "windows": 1488,
+          "days": 32,
+          "window_coverage_pct": 96.9,
+          "with_actual": 59635,
+          "forward_forecasts": 119872,
+          "error_obs": 119800,
+          "span": [
+            "2023-05-01 00:00",
+            "2023-05-31 23:30"
+          ]
+        },
+        {
+          "month": "2023-06",
+          "rows": 189020,
+          "windows": 1440,
+          "days": 31,
+          "window_coverage_pct": 96.8,
+          "with_actual": 62442,
+          "forward_forecasts": 124306,
+          "error_obs": 124306,
+          "span": [
+            "2023-06-01 00:00",
+            "2023-06-30 23:30"
+          ]
+        },
+        {
+          "month": "2023-07",
+          "rows": 196063,
+          "windows": 1488,
+          "days": 32,
+          "window_coverage_pct": 96.9,
+          "with_actual": 64439,
+          "forward_forecasts": 129489,
+          "error_obs": 129489,
+          "span": [
+            "2023-07-01 00:00",
+            "2023-07-31 23:30"
+          ]
+        },
+        {
+          "month": "2023-08",
+          "rows": 198614,
+          "windows": 1488,
+          "days": 32,
+          "window_coverage_pct": 96.9,
+          "with_actual": 65381,
+          "forward_forecasts": 130953,
+          "error_obs": 130953,
+          "span": [
+            "2023-08-01 00:00",
+            "2023-08-31 23:30"
+          ]
+        },
+        {
+          "month": "2023-09",
+          "rows": 176850,
+          "windows": 1440,
+          "days": 31,
+          "window_coverage_pct": 96.8,
+          "with_actual": 56555,
+          "forward_forecasts": 118361,
+          "error_obs": 118361,
+          "span": [
+            "2023-09-01 00:00",
+            "2023-09-30 23:30"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "rows": 173026,
+          "windows": 1397,
+          "days": 32,
+          "window_coverage_pct": 91.0,
+          "with_actual": 60022,
+          "forward_forecasts": 110983,
+          "error_obs": 110983,
+          "span": [
+            "2023-10-01 00:00",
+            "2023-10-31 23:30"
+          ]
+        },
+        {
+          "month": "2023-11",
+          "rows": 188072,
+          "windows": 1440,
+          "days": 31,
+          "window_coverage_pct": 96.8,
+          "with_actual": 61804,
+          "forward_forecasts": 124127,
+          "error_obs": 124127,
+          "span": [
+            "2023-11-01 00:00",
+            "2023-11-30 23:30"
+          ]
+        },
+        {
+          "month": "2023-12",
+          "rows": 193346,
+          "windows": 1488,
+          "days": 32,
+          "window_coverage_pct": 96.9,
+          "with_actual": 63610,
+          "forward_forecasts": 127539,
+          "error_obs": 127539,
+          "span": [
+            "2023-12-01 00:00",
+            "2023-12-31 23:30"
+          ]
+        },
+        {
+          "month": "2024-01",
+          "rows": 191952,
+          "windows": 1488,
+          "days": 32,
+          "window_coverage_pct": 96.9,
+          "with_actual": 63196,
+          "forward_forecasts": 126588,
+          "error_obs": 126588,
+          "span": [
+            "2024-01-01 00:00",
+            "2024-01-31 23:30"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "rows": 19481,
+          "windows": 219,
+          "days": 6,
+          "window_coverage_pct": 76.0,
+          "with_actual": 4276,
+          "forward_forecasts": 15006,
+          "error_obs": 10746,
+          "span": [
+            "2024-02-01 00:00",
+            "2024-02-05 13:00"
+          ]
+        },
+        {
+          "month": "2026-07",
+          "rows": 5472,
+          "windows": 247,
+          "days": 6,
+          "window_coverage_pct": 85.8,
+          "with_actual": 1802,
+          "forward_forecasts": 3610,
+          "error_obs": 1870,
+          "span": [
+            "2026-07-16 19:30",
+            "2026-07-21 22:30"
+          ]
+        }
+      ]
+    },
+    "B_horizon_and_join": {
+      "horizon_buckets": {
+        "0-2h": 54310,
+        "2-8h": 162834,
+        "8-24h": 433108,
+        "24-48h": 645137,
+        "48-1000h": 0
+      },
+      "windows_total": 15907,
+      "windows_with_h24_forecast_and_actual": 15187,
+      "window_join_pct": 95.47,
+      "note": "horizon = window_utc - capture_utc; 0-48h fully populated, none beyond 48h (API horizon cap)"
+    },
+    "C_ground_truth": {
+      "ngeso_history_rows": 95407,
+      "ngeso_with_actual": 94798,
+      "ngeso_span": [
+        "2017-09-11 23:30",
+        "2023-03-31 00:00"
+      ],
+      "ci_index_band_rows": 70,
+      "ci_index_band_years": [
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026,
+        2027,
+        2028,
+        2029,
+        2030
+      ],
+      "archive_window_match_to_ngeso_pct": 5.4
+    },
+    "D_regional": {
+      "has_actual_column": false,
+      "sample": [
+        {
+          "file": "regional_2023-06a.sqlite",
+          "rows": 554191,
+          "regions": 18,
+          "forecast_rows": 554191,
+          "columns": [
+            "window_utc",
+            "region_id",
+            "capture_utc",
+            "forecast",
+            "biomass",
+            "coal",
+            "gas",
+            "hydro",
+            "imports",
+            "nuclear",
+            "other",
+            "solar",
+            "wind"
+          ]
+        }
+      ]
+    },
+    "E_generation_mix": {
+      "files": [
+        {
+          "file": "generation_2023.sqlite",
+          "rows": 57441,
+          "span": [
+            "2023-03-14 16:30",
+            "2023-12-31 23:00"
+          ]
+        },
+        {
+          "file": "generation_2024.sqlite",
+          "rows": 6560,
+          "span": [
+            "2024-01-01 01:00",
+            "2024-02-03 13:00"
+          ]
+        },
+        {
+          "file": "generation_2026.sqlite",
+          "rows": 225,
+          "span": [
+            "2026-07-16 19:30",
+            "2026-07-19 22:30"
+          ]
+        }
+      ],
+      "note": "within-archive average generation mix present; marginal inference needs Elexon (open, not in this download)"
+    },
+    "F_capture": {
+      "capture_rate": {
+        "month": "2023-06",
+        "distinct_captures": 1451,
+        "days": 32.9,
+        "theoretical_twice_hourly": 1580,
+        "capture_rate_pct": 91.8,
+        "recorded_gap_rows": 0
+      },
+      "live_api": {
+        "reachable": true,
+        "has_forecast": true,
+        "has_actual": true,
+        "sample": {
+          "from": "2026-07-20T22:30Z",
+          "forecast": 184,
+          "actual": 174
+        }
+      },
+      "note": "own forward-capture cron is a user-side standing action (CH-snapshot lesson); every un-captured slot is unrecoverable"
+    }
+  },
+  "verdict": "MARGINAL",
+  "verdict_reasoning": {
+    "core_design_computable": true,
+    "thin_flags": [
+      "usable contiguous span is only 12 months (2023-03..2024-02); no 2024-2026 coverage (28-month gap)",
+      "regional arm has no published actual (forecast-only) -> RQ1 regional limited to revisions/modelled actual",
+      "RQ3 marginal wedge needs Elexon marginal-unit inference (crowded MEF literature) - inputs exist, cleanliness unproven"
+    ]
+  }
+}

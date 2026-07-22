@@ -27,7 +27,7 @@ RAW = WS / "data" / "raw" / "ppr_export_2026-07-20.csv"
 OUT = WS / "results"
 OUT.mkdir(exist_ok=True)
 
-res = {"run_date": "2026-07-20", "checks": {}}
+res = {"run_date": "2026-07-21", "data_retrieved": "2026-07-20", "checks": {}}
 
 
 def norm_number(s):
@@ -93,7 +93,28 @@ for k, c in sig_cols.items():
 band_sum = num["pct_30"] + num["pct_31_60"] + num["pct_61plus"]
 band_ok = float(((band_sum >= 98) & (band_sum <= 102)).mean())
 print(f"payment bands sum to 98-102 (share of reports): {band_ok:.3f}")
-res["checks"]["S0_2"] = {"non_null": cov, "bands_sum_98_102": band_ok}
+
+# Is the non-null gap missingness, or structural nil returns? The export carries a
+# dedicated "Payments made in reporting period" flag; a nil return is a distinct
+# reporting state, not an absent value.
+made = ppr["Payments made in reporting period"].str.strip().str.lower()
+null_avg = num["avg_days"].isna()
+n_null = int(null_avg.sum())
+n_null_flagged = int((null_avg & (made == "false")).sum())
+nil_share_of_nulls = n_null_flagged / n_null if n_null else float("nan")
+n_false_with_value = int(((made == "false") & ~null_avg).sum())
+print(f"reports with null average-time-to-pay        : {n_null} ({null_avg.mean():.4f})")
+print(f"  of which flagged payments-made=false       : {n_null_flagged} "
+      f"({nil_share_of_nulls:.4f} of nulls)")
+print(f"reports flagged false that DO carry a value  : {n_false_with_value}")
+print("  -> the gap is a structural nil-return state, not silent missingness")
+res["checks"]["S0_2"] = {
+    "non_null": cov, "bands_sum_98_102": band_ok,
+    "null_avg_days": n_null,
+    "null_avg_days_flagged_nil_return": n_null_flagged,
+    "nil_return_share_of_nulls": nil_share_of_nulls,
+    "flagged_false_with_value": n_false_with_value,
+}
 
 print()
 print("=" * 72)
@@ -152,11 +173,35 @@ print(f"  by first-event type                     : {by_type}")
 print(f"  minority-class rate among reporters     : {rate:.4f}")
 print(f"  event-date range                        : "
       f"{hit['event_date'].min().date()} -> {hit['event_date'].max().date()}")
+# Scale corroboration ONLY (never labels: the programme's dissolved-firm constraint
+# forbids building survival labels from register presence/status). This says how much
+# outcome mass the bounded Gazette window is missing, i.e. how large the full
+# 2017-2026 pull should come back.
+status_map = dict(zip(reg["company_number"], reg["company_status"]))
+firms["reg_status"] = firms["num_norm"].map(status_map)
+status_counts = firms["reg_status"].value_counts(dropna=False)
+insolv_statuses = [s for s in status_counts.index
+                   if isinstance(s, str) and any(
+                       t in s.upper() for t in
+                       ["LIQUIDAT", "ADMINISTRAT", "RECEIVER", "VOLUNTARY ARRANGEMENT"])]
+n_insolvent_now = int(firms["reg_status"].isin(insolv_statuses).sum())
+n_absent = int(firms["reg_status"].isna().sum())
+print(f"reporter register-status distribution     : "
+      f"{ {(k if isinstance(k, str) else 'ABSENT(dissolved)'): int(v) for k, v in status_counts.items()} }")
+print(f"reporters in an insolvency-adjacent register status : {n_insolvent_now}")
+print(f"reporters absent from register (dissolved)          : {n_absent}")
+print("  -> SCALE CORROBORATION ONLY, not labels: the bounded Gazette window")
+print("     (69) is a small fraction of the outcome mass the full pull will carry")
 res["checks"]["S0_4"] = {
     "gazette_events_with_number": len(gaz),
     "failed_reporters": n_failed,
     "by_event_type": by_type,
     "minority_rate": rate,
+    "reporter_register_status": {
+        (k if isinstance(k, str) else "ABSENT_dissolved"): int(v)
+        for k, v in status_counts.items()},
+    "reporters_insolvency_adjacent_status_scale_only": n_insolvent_now,
+    "reporters_absent_from_register": n_absent,
 }
 
 print()
@@ -275,12 +320,12 @@ print("=" * 72)
 print("VERDICT")
 print("=" * 72)
 legs = {
-    "coverage": n_reports > 50000 and n_firms > 5000 and len(by_year) >= 8,
-    "signal_fields": cov["avg_days"] > 0.9 and cov["pct_late"] > 0.9,
-    "join_key": float(wellformed.mean()) > 0.99,
-    "events": n_failed >= 50,
-    "paths": pre_counts.size >= 40 and pre_counts.median() >= 3,
-    "dissolved_persistence": dissolved_failed > 0 and diss23 > 1000,
+    "coverage": bool(n_reports > 50000 and n_firms > 5000 and len(by_year) >= 8),
+    "signal_fields": bool(cov["avg_days"] > 0.9 and cov["pct_late"] > 0.9),
+    "join_key": bool(float(wellformed.mean()) > 0.99),
+    "events": bool(n_failed >= 50),
+    "paths": bool(pre_counts.size >= 40 and pre_counts.median() >= 3),
+    "dissolved_persistence": bool(dissolved_failed > 0 and diss23 > 1000),
 }
 thin = {
     "events_thin": 20 <= n_failed < 50,

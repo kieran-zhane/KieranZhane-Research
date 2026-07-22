@@ -1,0 +1,368 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "G2 headline",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "statistic_name": "zombie capacity share",
+  "definition": "share of TEC Register contracted capacity (max cumulative total capacity per project, 17 July 2026) held by developers whose latest Companies House accounts_category is DORMANT, NO ACCOUNTS FILED, MICRO ENTITY or TOTAL EXEMPTION SMALL",
+  "headline": {
+    "register_total_gw": 691.37078,
+    "register_projects": 2070,
+    "matched_gw": 670.53372,
+    "unmatched_gw": 20.83706,
+    "tier_a_gw": 60.3674,
+    "tier_b_gw": 46.91689,
+    "thin_gw": 107.28429,
+    "share_of_full_register": 0.15518,
+    "share_of_matched_capacity": 0.16,
+    "bound_lower_all_unmatched_substantive": 0.15518,
+    "bound_upper_all_unmatched_thin": 0.18531,
+    "cluster_bootstrap": {
+      "reps": 2000,
+      "mean": 0.1554,
+      "lo95": 0.12461,
+      "hi95": 0.18988
+    },
+    "project_count_share": {
+      "k": 306,
+      "n": 2070,
+      "share": 0.14783,
+      "wilson_lo95": 0.13319,
+      "wilson_hi95": 0.16377
+    },
+    "tier_a_only_share": 0.08732
+  },
+  "by_status": [
+    {
+      "status": "Scoping",
+      "projects": 1440,
+      "gw": 520.58921,
+      "thin_projects": 269,
+      "thin_gw": 94.5717,
+      "thin_share": 0.1816628124
+    },
+    {
+      "status": "Built",
+      "projects": 349,
+      "gw": 79.59719,
+      "thin_projects": 4,
+      "thin_gw": 0.2766,
+      "thin_share": 0.003474997
+    },
+    {
+      "status": "Awaiting Consents",
+      "projects": 121,
+      "gw": 48.91387,
+      "thin_projects": 18,
+      "thin_gw": 9.254,
+      "thin_share": 0.189189692
+    },
+    {
+      "status": "Consents Approved",
+      "projects": 146,
+      "gw": 39.18819,
+      "thin_projects": 14,
+      "thin_gw": 2.80199,
+      "thin_share": 0.0715008782
+    },
+    {
+      "status": "Under Construction/Commissioning",
+      "projects": 13,
+      "gw": 3.08232,
+      "thin_projects": 1,
+      "thin_gw": 0.38,
+      "thin_share": 0.1232837603
+    },
+    {
+      "status": null,
+      "projects": 1,
+      "gw": 0.0,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": null
+    }
+  ],
+  "by_host_to": [
+    {
+      "host_to": "NGET",
+      "projects": 1194,
+      "gw": 513.39923,
+      "thin_projects": 159,
+      "thin_gw": 72.8765,
+      "thin_share": 0.1419489858
+    },
+    {
+      "host_to": "SHET",
+      "projects": 417,
+      "gw": 91.04444,
+      "thin_projects": 63,
+      "thin_gw": 14.82329,
+      "thin_share": 0.1628137863
+    },
+    {
+      "host_to": "SPT",
+      "projects": 444,
+      "gw": 82.75261,
+      "thin_projects": 84,
+      "thin_gw": 19.5845,
+      "thin_share": 0.2366632303
+    },
+    {
+      "host_to": "OFTO",
+      "projects": 15,
+      "gw": 4.1745,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    }
+  ],
+  "by_agreement": [
+    {
+      "agreement": "Direct Connection",
+      "projects": 1623,
+      "gw": 650.781,
+      "thin_projects": 259,
+      "thin_gw": 101.2885,
+      "thin_share": 0.1556414523
+    },
+    {
+      "agreement": "Embedded",
+      "projects": 447,
+      "gw": 40.58978,
+      "thin_projects": 47,
+      "thin_gw": 5.99579,
+      "thin_share": 0.1477167405
+    }
+  ],
+  "by_tech": [
+    {
+      "tech": "Energy Storage System",
+      "projects": 1208,
+      "gw": 368.35889,
+      "thin_projects": 256,
+      "thin_gw": 88.43879,
+      "thin_share": 0.2400886538
+    },
+    {
+      "tech": "Wind Offshore",
+      "projects": 132,
+      "gw": 115.57975,
+      "thin_projects": 5,
+      "thin_gw": 5.0,
+      "thin_share": 0.0432601732
+    },
+    {
+      "tech": "CCGT (Combined Cycle Gas Turbine)",
+      "projects": 65,
+      "gw": 69.522,
+      "thin_projects": 3,
+      "thin_gw": 3.38,
+      "thin_share": 0.0486177037
+    },
+    {
+      "tech": "Wind Onshore",
+      "projects": 469,
+      "gw": 61.72205,
+      "thin_projects": 34,
+      "thin_gw": 6.9655,
+      "thin_share": 0.1128527001
+    },
+    {
+      "tech": "Nuclear",
+      "projects": 27,
+      "gw": 29.76,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Pump Storage",
+      "projects": 17,
+      "gw": 13.584,
+      "thin_projects": 3,
+      "thin_gw": 2.8,
+      "thin_share": 0.2061248528
+    },
+    {
+      "tech": "PV Array (Photo Voltaic/solar)",
+      "projects": 41,
+      "gw": 12.05851,
+      "thin_projects": 1,
+      "thin_gw": 0.4,
+      "thin_share": 0.0331715942
+    },
+    {
+      "tech": "Biomass",
+      "projects": 10,
+      "gw": 8.895,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Interconnector",
+      "projects": 2,
+      "gw": 3.6,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Demand",
+      "projects": 2,
+      "gw": 2.699,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "OCGT (Open Cycle Gas Turbine)",
+      "projects": 15,
+      "gw": 2.5569,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Hydro",
+      "projects": 30,
+      "gw": 1.0241,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "CHP (Combined Heat and Power)",
+      "projects": 12,
+      "gw": 0.81104,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Tidal",
+      "projects": 2,
+      "gw": 0.39,
+      "thin_projects": 1,
+      "thin_gw": 0.21,
+      "thin_share": 0.5384615385
+    },
+    {
+      "tech": "Thermal",
+      "projects": 7,
+      "gw": 0.24914,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Waste",
+      "projects": 4,
+      "gw": 0.2279,
+      "thin_projects": 1,
+      "thin_gw": 0.04,
+      "thin_share": 0.175515577
+    },
+    {
+      "tech": "Gas Reciprocating",
+      "projects": 6,
+      "gw": 0.196,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Oil & AGT (Advanced Gas Turbine)",
+      "projects": 3,
+      "gw": 0.0615,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Coal",
+      "projects": 1,
+      "gw": 0.05,
+      "thin_projects": 1,
+      "thin_gw": 0.05,
+      "thin_share": 1.0
+    },
+    {
+      "tech": "Reactive Compensation",
+      "projects": 16,
+      "gw": 0.02,
+      "thin_projects": 1,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    },
+    {
+      "tech": "Hydrogen",
+      "projects": 1,
+      "gw": 0.005,
+      "thin_projects": 0,
+      "thin_gw": 0.0,
+      "thin_share": 0.0
+    }
+  ],
+  "live_pipeline": {
+    "gw": 611.77359,
+    "projects": 1721,
+    "thin_gw": 107.00769,
+    "thin_share": 0.17491
+  },
+  "by_gate": [
+    {
+      "gate_lbl": "Unclassified",
+      "projects": 1304,
+      "gw": 406.58514,
+      "thin_projects": 147,
+      "thin_gw": 46.23759,
+      "thin_share": 0.1137217902
+    },
+    {
+      "gate_lbl": "Gate 1",
+      "projects": 707,
+      "gw": 275.24221,
+      "thin_projects": 151,
+      "thin_gw": 59.7047,
+      "thin_share": 0.2169169474
+    },
+    {
+      "gate_lbl": "Gate 2",
+      "projects": 59,
+      "gw": 9.54343,
+      "thin_projects": 8,
+      "thin_gw": 1.342,
+      "thin_share": 0.1406203011
+    }
+  ],
+  "thin_concentration": {
+    "distinct_entities": 260,
+    "top10_gw": 28.34,
+    "top10_share_of_thin": 0.26416,
+    "top10": {
+      "SSE DE SOLAR HOLDCO LIMITED": 5.4,
+      "Apatura Battery Ltd": 4.37,
+      "KARI ENERGY LIMITED": 4.0,
+      "ER PROJECT DEVELOPMENT CO LIMITED": 3.77,
+      "CERULEAN WINDS LIMITED": 2.0,
+      "Greta IV Limited": 2.0,
+      "Old Rides Energy Storage Limited": 2.0,
+      "GLEN EARRACH ENERGY LIMITED": 1.8,
+      "SOUTH ENG FLEXIBLE GENERATION LIMITED": 1.5,
+      "THEDDLETHORPE FLEXIBLE GENERATION LIMITED": 1.5
+    }
+  },
+  "robustness": {
+    "alt_capacity_sum_of_increments": {
+      "total_gw": 609.6278,
+      "thin_gw": 106.95069,
+      "share": 0.17544
+    },
+    "unweighted_developer_share": {
+      "thin_developers": 260,
+      "matched_developers": 1336,
+      "share": 0.19461
+    }
+  }
+}

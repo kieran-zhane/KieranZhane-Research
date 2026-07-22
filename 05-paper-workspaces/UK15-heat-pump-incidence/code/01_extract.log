@@ -1,0 +1,19 @@
+  certificates-2012.csv: 1,098,515 rows, cum 1,098,515, 6s
+  certificates-2013.csv: 2,011,837 rows, cum 3,110,352, 16s
+  certificates-2014.csv: 2,201,229 rows, cum 5,311,581, 28s
+  certificates-2015.csv: 1,777,922 rows, cum 7,089,503, 38s
+  certificates-2016.csv: 1,490,825 rows, cum 8,580,328, 46s
+  certificates-2017.csv: 1,204,963 rows, cum 9,785,291, 52s
+  certificates-2018.csv: 1,383,786 rows, cum 11,169,077, 60s
+  certificates-2019.csv: 1,585,204 rows, cum 12,754,281, 69s
+  certificates-2020.csv: 1,498,904 rows, cum 14,253,185, 77s
+  certificates-2021.csv: 1,638,765 rows, cum 15,891,950, 86s
+  certificates-2022.csv: 1,744,255 rows, cum 17,636,205, 95s
+  certificates-2023.csv: 1,643,681 rows, cum 19,279,886, 104s
+  certificates-2024.csv: 1,646,559 rows, cum 20,926,445, 113s
+  certificates-2025.csv: 1,744,897 rows, cum 22,671,342, 122s
+  certificates-2026.csv: 896,921 rows, cum 23,568,263, 127s
+hp_lodgements: 378,981 rows -> hp_lodgements.parquet
+pc_stock: 1,381,315 postcodes, 23,568,263 certificates, 17,926,902 distinct UPRNs
+month_counts: 174 months -> month_counts.csv
+total rows streamed: 23,568,263 in 132s

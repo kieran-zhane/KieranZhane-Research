@@ -1,0 +1,33 @@
+{
+  "seed": 0,
+  "radii_m": [
+    2000,
+    5000,
+    10000
+  ],
+  "routine_threshold": 20,
+  "pip": {
+    "n_distinct_outlet_points": 15273,
+    "n_inside_an_lsoa_polygon": 14212,
+    "pip_rate": 0.9305,
+    "n_outside_all_polygons": 1061,
+    "agreement_pip_vs_nearest_centroid": 0.62,
+    "median_nn_centroid_m": 552.7,
+    "fallback_share_overflow_rows": 0.0781
+  },
+  "rainfall_gauges": {
+    "2024": 940,
+    "2025": 927
+  },
+  "lsoa_panel": {
+    "n_lsoa": 32844,
+    "population_total": 54728204,
+    "n_missing_ruc": 0,
+    "n_missing_area": 0,
+    "share_with_overflow_within_5km_2025": 0.9738,
+    "share_with_overflow_within_2km_2025": 0.7508,
+    "mean_spills_5km_2025": 363.25,
+    "mean_spills_5km_2024": 530.16,
+    "median_dist_nearest_ovf_m_2025": 1114.5
+  }
+}

@@ -1,0 +1,127 @@
+
+==============================================================================
+S1 - TEC queue attrition, 2023-02-14 to 2026-07-17
+==============================================================================
+                       at_risk  exits  years  gw_at_risk  gw_exited  exit_rate  annualised_hazard
+from_snap  to_snap                                                                               
+2023-02-14 2023-12-08      953     18 0.8131    300.5048     3.5428     0.0189             0.0232
+2023-12-08 2024-06-01     1421     14 0.4819    482.7863     6.6580     0.0099             0.0204
+2024-06-01 2024-10-02     1689     22 0.3368    587.5638    12.3917     0.0130             0.0387
+2024-10-02 2024-12-25     1755     19 0.2300    601.1273    11.9418     0.0108             0.0471
+2024-12-25 2025-07-24     1832     29 0.5777    626.1281     5.2096     0.0158             0.0274
+2025-07-24 2026-07-17     2081     27 0.9802    703.1956    11.0745     0.0130             0.0132
+
+  Total over 3.42 years: 129 queue exits removing 50.82 GW
+  Pooled exit hazard: 129 exits on 5,530 project-years = 2.33 per cent per year (Wilson on the event count: [1.97, 2.76])
+  For comparison, the register grew from 300.5 GW to 691.4 GW over the same span.
+
+  Discrete-time survival of a queue position (all cohorts pooled):
+  snapshot  at_risk  exits  survival
+2023-12-08      953     18   0.98111
+2024-06-01     1421     14   0.97145
+2024-10-02     1689     22   0.95879
+2024-12-25     1755     19   0.94841
+2025-07-24     1832     29   0.93340
+2026-07-17     2081     27   0.92129
+
+  Exit rate by lead plant type (top 8 by exposure):
+                                   at_risk  exits   rate
+tech                                                    
+Energy Storage System                 5541     64 0.0116
+Wind Onshore                          1709     13 0.0076
+Wind Offshore                          775     15 0.0194
+CCGT (Combined Cycle Gas Turbine)      372      4 0.0108
+Demand                                 266      1 0.0038
+PV Array (Photo Voltaic/solar)         215      7 0.0326
+Hydro                                  180      0 0.0000
+Reactive Compensation                  116      8 0.0690
+
+==============================================================================
+S2 - substance gradient in queue exit (RQ3, predictive not causal)
+==============================================================================
+               at_risk  exits         gw   rate     lo     hi
+tier4                                                        
+A_none             326      6   115.8615 0.0184 0.0085 0.0396
+B_minimal          564     17   187.1756 0.0301 0.0189 0.0477
+C_substantive     7751     85 2,551.4044 0.0110 0.0089 0.0135
+Z unmatched       1090     21   446.8644 0.0193 0.0126 0.0293
+  A_none: rate ratio 1.68, 6 exits on 326 project-intervals, Fisher p = 0.1841
+  B_minimal: rate ratio 2.75, 17 exits on 564 project-intervals, Fisher p = 0.0004559
+  Minimum detectable rate ratio for A_none at alpha 0.05, power 0.80: 2.83x
+  Minimum detectable rate ratio for B_minimal at alpha 0.05, power 0.80: 2.37x
+  Minimum detectable rate ratio for Z unmatched at alpha 0.05, power 0.80: 1.99x
+
+  Share of projects at a consented-or-later stage, by substance tier:
+                  n  advanced       gw   rate
+tier                                         
+A_none          162         6  60.3674 0.0370
+B_minimal       144        13  46.9169 0.0903
+C_substantive  1695       456 563.2494 0.2690
+Z_unmatched      69        33  20.8371 0.4783
+
+==============================================================================
+S3 - REPD planning survival, competing risks
+==============================================================================
+  Usable REPD spells (application date present): 14,029
+  Attrition events 2,334; operational events 2,915; censored 8,780
+  Attrition-status rows with no dated attrition event (treated as censored, a known undercount): 224
+
+  Cumulative incidence from planning application, all technologies:
+    t=   1y  attrition   8.7 per cent   operational   4.9 per cent   still at risk 10,679
+    t=   2y  attrition  12.3 per cent   operational  12.0 per cent   still at risk 7,833
+    t=   3y  attrition  13.7 per cent   operational  16.4 per cent   still at risk 5,580
+    t=   5y  attrition  20.5 per cent   operational  25.6 per cent   still at risk 2,263
+    t=  10y  attrition  25.5 per cent   operational  40.6 per cent   still at risk 759
+  Solar Photovoltaics    n=7,175  5y attrition  15.6 pc   5y operational  25.1 pc
+  Wind Onshore           n=2,650  5y attrition  33.8 pc   5y operational  20.4 pc
+  Battery                n=2,578  5y attrition  18.2 pc   5y operational  11.1 pc
+  Wind Offshore          n=   96  5y attrition   4.6 pc   5y operational  17.4 pc
+
+  Application-to-operational duration among the operational: n=2,915 median 2.04 y, p90 6.58 y
+                        n  median  p90
+technology                            
+Solar Photovoltaics  1334    1.20 2.44
+Wind Onshore          767    4.46 8.76
+Landfill Gas          244    1.95 6.06
+Anaerobic Digestion   147    2.28 5.26
+Battery               147    3.07 5.65
+Biomass (dedicated)    70    3.72 6.36
+
+==============================================================================
+S4 - Gate classification composition (descriptive regime marker)
+==============================================================================
+              projects       gw  thin_projects  mean_age  thin_gw  thin_share
+gate_lbl                                                                     
+Gate 1             707 275.2422            151    8.3708  59.7047      0.2169
+Gate 2              59   9.5434              8    7.8438   1.3420      0.1406
+Unclassified      1304 406.5851            147   11.4124  46.2376      0.1137
+  Note: the Gate column appears only in the current register, so this is a cross-section, not a before-and-after comparison. No causal reading.
+
+==============================================================================
+S5 - insolvency and strike-off margin among queue developers
+==============================================================================
+  Developers with an insolvency or strike-off Companies House status: 6 of 1336 matched, holding 1.943 GW
+                     customer                            company_status          accounts_category  cap_mw
+              ARL O09 LIMITED In Administration/Administrative Receiver       TOTAL EXEMPTION FULL    40.0
+ENSO GREEN HOLDINGS G LIMITED           Active - Proposal to Strike off                       FULL   120.0
+            JEPIPHANY LIMITED           Active - Proposal to Strike off AUDIT EXEMPTION SUBSIDIARY    90.0
+      Queequeg Renewables Ltd                               Liquidation       TOTAL EXEMPTION FULL  1580.0
+    South Street BESS Limited           Active - Proposal to Strike off                    DORMANT    63.0
+        UK RENFREWSHIRE 1 LTD           Active - Proposal to Strike off                    DORMANT    49.9
+  Developers with a Dissolved status: 0, 0.000 GW
+  Developers appearing in the on-disk Gazette feed: 0 (the feed is a PARTIAL sample, so this is a floor, not the insolvency count)
+  Of the 6 insolvency-status developers, 2 file thin accounts. Event counts are too small for any classifier statement; reported class-conditionally only.
+
+==============================================================================
+S6 - developer-to-Companies House match audit
+==============================================================================
+  Unique developer names: 1,386; matched 1,336 (96.4 per cent)
+  Projects matched: 96.7 per cent; capacity matched: 97.0 per cent
+  Seeded 100-entry sample (SEED=0) match rate: 96.0 per cent (96/100) - reconciles with Stage 0
+  Matched developers whose primary SIC is an energy, holding or construction code: 80.5 per cent (a false-positive-match check, not a filter)
+  Matched developers registered at an address holding more than 50 companies: 46.3 per cent - this is why the UK-1a registered-office concentration filter is applied before any address-based statistic
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/results/supporting.json
+real 1.01
+user 0.93
+sys 0.10

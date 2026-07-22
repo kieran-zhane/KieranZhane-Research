@@ -1,6 +1,9 @@
 {
   "paper": "UK16 (CR-1) Arrears Without Possessions",
-  "run_date": "2026-07-20",
+  "run_date": "2026-07-22",
+  "first_run_date": "2026-07-20",
+  "provenance": "C1-C6 first run 2026-07-20; re-run and reproduced bit-identical by the O4.8 gate on 2026-07-22, which added C7-C10 and corrected the headline compression figure to a scope-explicit range.",
+  "seed": 0,
   "checks": {
     "C1_funnel_stages": {
       "court_rows": 333095,
@@ -77,9 +80,10 @@
         "2009": 52963,
         "2019": 8826,
         "2023": 5847,
-        "2024": 8209
+        "2024": 8209,
+        "2025": 9418
       },
-      "sections_summed": 2,
+      "sections_summed": 3,
       "arrears_stock_accounts": {
         "2009Q2": 395464,
         "2023Q4": 188932,
@@ -234,7 +238,155 @@
         "quarters_before": 97,
         "quarters_after": 11
       }
+    },
+    "C7_scope_robustness": {
+      "mlar_section_arithmetic_ok": true,
+      "stock_section_arithmetic_ok": true,
+      "footnoted_cells_recovered": [
+        {
+          "row": 25,
+          "quarter": "2015Q1",
+          "raw": "(a)      131507"
+        }
+      ],
+      "n_footnoted_cells_recovered": 1,
+      "cells": {
+        "MoJ_court_repossessions_EW|Q2_stock|2009_vs_2023": 5.18,
+        "MoJ_court_repossessions_EW|Q2_stock|2009_vs_2024": 4.5,
+        "MoJ_court_repossessions_EW|Q2_stock|2009_vs_2025": 3.14,
+        "MoJ_court_repossessions_EW|mean_4Q_stock|2009_vs_2023": 5.51,
+        "MoJ_court_repossessions_EW|mean_4Q_stock|2009_vs_2024": 4.51,
+        "MoJ_court_repossessions_EW|mean_4Q_stock|2009_vs_2025": 3.15,
+        "MLAR_lender_new_possessions_UK|Q2_stock|2009_vs_2023": 3.79,
+        "MLAR_lender_new_possessions_UK|Q2_stock|2009_vs_2024": 3.11,
+        "MLAR_lender_new_possessions_UK|Q2_stock|2009_vs_2025": 2.53,
+        "MLAR_lender_new_possessions_UK|mean_4Q_stock|2009_vs_2023": 4.02,
+        "MLAR_lender_new_possessions_UK|mean_4Q_stock|2009_vs_2024": 3.12,
+        "MLAR_lender_new_possessions_UK|mean_4Q_stock|2009_vs_2025": 2.53
+      },
+      "rates": {
+        "MoJ_court_repossessions_EW|Q2_stock": {
+          "2009": 82.1,
+          "2023": 15.8,
+          "2024": 18.3,
+          "2025": 26.1
+        },
+        "MoJ_court_repossessions_EW|mean_4Q_stock": {
+          "2009": 83.6,
+          "2023": 15.2,
+          "2024": 18.5,
+          "2025": 26.6
+        },
+        "MLAR_lender_new_possessions_UK|Q2_stock": {
+          "2009": 133.9,
+          "2023": 35.4,
+          "2024": 43.0,
+          "2025": 53.0
+        },
+        "MLAR_lender_new_possessions_UK|mean_4Q_stock": {
+          "2009": 136.5,
+          "2023": 33.9,
+          "2024": 43.7,
+          "2025": 53.9
+        }
+      },
+      "compression_min": 2.53,
+      "compression_max": 5.51,
+      "headline_published_2026_07_20": 4.49,
+      "scope_consistent_preferred": 3.11,
+      "latest_year_scope_consistent": 2.53,
+      "all_cells_exceed_2x": true
+    },
+    "C8_rq2_power": {
+      "outcome": "MoJ mortgage claims per 1,000 MLAR arrears cases, quarterly",
+      "pre_window": [
+        "2013Q1",
+        "2023Q1"
+      ],
+      "pre_quarters_used": 36,
+      "covid_quarters_excluded": [
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2021Q2"
+      ],
+      "pre_mean": 30.0,
+      "pre_trend_per_quarter": -0.567,
+      "detrended_residual_sd": 7.98,
+      "post_window": [
+        "2023Q3",
+        "2026Q1"
+      ],
+      "post_quarters": 11,
+      "post_mean": 30.7,
+      "mde_level_shift_abs": 6.74,
+      "mde_level_shift_pct_of_pre_mean": 22.5
+    },
+    "C9_join_closure": {
+      "orphan_ts054_codes_absent_from_moj_2024plus": [
+        "E07000026",
+        "E07000027",
+        "E07000028",
+        "E07000029",
+        "E07000030",
+        "E07000031",
+        "E07000163",
+        "E07000164",
+        "E07000165",
+        "E07000166",
+        "E07000167",
+        "E07000168",
+        "E07000169",
+        "E07000187",
+        "E07000188",
+        "E07000189",
+        "E07000246"
+      ],
+      "n_orphan_ts054": 17,
+      "lgr_successors_closable": {
+        "E06000063": true,
+        "E06000064": true,
+        "E06000065": true,
+        "E06000066": true
+      },
+      "recode_successors_closable": {
+        "E08000038": true,
+        "E08000039": true
+      },
+      "orphans_consumed_exactly_by_lgr_crosswalk": true,
+      "codes_closed": 6,
+      "effective_2024plus_join_rate": 1.0,
+      "naive_join_cost_2025_recodes": {
+        "E08000038": {
+          "successor_code_claims_2025": 22,
+          "legacy_code_claims_2025": 92,
+          "authority_total_2025": 114,
+          "pct_lost_by_naive_join": 19.3
+        },
+        "E08000039": {
+          "successor_code_claims_2025": 44,
+          "legacy_code_claims_2025": 120,
+          "authority_total_2025": 164,
+          "pct_lost_by_naive_join": 26.8
+        }
+      },
+      "naive_join_national_claims_loss_pct_2024plus": 0.26
+    },
+    "C10_court_panel": {
+      "courts_total": 218,
+      "courts_with_any_repossession_2022_25": 135,
+      "median_repossessions_per_active_court": 84.0,
+      "q1_repossessions_per_active_court": 46.0,
+      "q3_repossessions_per_active_court": 129.5,
+      "active_courts_under_10_events": 3
     }
+  },
+  "marginal_flags": {
+    "C8_rq2_underpowered_for_small_effects": true,
+    "C5_headline_was_scope_inconsistent": true,
+    "C7_compression_factor_is_a_range_not_a_point": true,
+    "C7_wedge_narrowing_in_latest_year": true
   },
   "named_checks_pass": {
     "C1_all_five_stages": true,
@@ -244,12 +396,18 @@
     "C3_episode1_open_series": true,
     "C4_join_usable": true,
     "C5_wedge_exists": true,
-    "C6_windows_adequate": true
+    "C6_windows_adequate": true,
+    "C7_wedge_survives_every_scope_choice": true,
+    "C9_join_closable": true,
+    "C10_court_panel_usable": true
   },
   "verdict": "PASS",
   "caveats": [
     "Episode 1 (1990-92) is annual, England and Wales claims/orders plus UK CML arrears/possessions; quarterly episode-1 depth needs the Commons Library SN04769 data file, whose host (researchbriefings.files.parliament.uk) sits behind a Cloudflare bot check for automated clients. User-side browser download is a documented enhancement, not a blocker: the annual open series carries the episode-1 comparison.",
     "CML severity bands are months-in-arrears counts; MLAR bands are percent-of-balance. The severity crosswalk (months-equivalent mapping) is a G2 methods task, standard in the BoE/FCA literature.",
-    "LA-code join loses 31 codes to the 2023 local government reorganisation; a standard ONS LTLA 2021-to-2023 lookup closes it (G1 task)."
+    "LA-code join loses 31 codes across the full window to the 2023 local government reorganisation and the 2025 Barnsley and Sheffield re-codings. C9 shows the 2024+ residual closes to 100.0% with a standard ONS crosswalk, and quantifies what a naive join would cost.",
+    "CORRECTION to the 2026-07-20 run: the 4.49x headline compression factor divides England and Wales court repossessions by UK MLAR arrears cases. C7 recomputes it across scopes and years: the factor ranges 2.53x to 5.51x, and the scope-consistent MLAR-over-MLAR figure is 3.11x for 2024. The wedge is real in every cell, but it must be quoted as a range with its scope named, never as a bare 4.49x.",
+    "The wedge is narrowing: the scope-consistent factor falls from 3.11x (2024) to 2.53x (2025). The paper must date its headline, because the phenomenon is still moving.",
+    "RQ2 is the weak arm. On 11 post-Charter quarters the ITS can only detect a level shift of 22.5% of the pre-Charter claims-to-arrears mean or larger. A modest genuine diversion would return a null, so RQ2 must be reported with this MDE attached."
   ]
 }

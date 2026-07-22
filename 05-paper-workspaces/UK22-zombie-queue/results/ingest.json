@@ -1,0 +1,147 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "G1 ingest",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "tec": [
+    {
+      "snapshot": "2023-02-14",
+      "file": "tec_snapshot_2023-02-14.csv",
+      "bytes": 174559,
+      "sha256": "80482aa39dfa512b4c318718f1ac85bc0bef03b162331b97301024c01f17b07f",
+      "raw_rows": 1063,
+      "projects": 953,
+      "capacity_gw": 300.5048,
+      "has_gate": false,
+      "project_number_col": null,
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2023-12-08",
+      "file": "tec_snapshot_2023-12-08.csv",
+      "bytes": 285162,
+      "sha256": "595e842feee25923a693aa2221810979859a82bfa423485f29756af0bd4ff918",
+      "raw_rows": 1560,
+      "projects": 1421,
+      "capacity_gw": 482.78631,
+      "has_gate": false,
+      "project_number_col": "Project No",
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2024-06-01",
+      "file": "tec_snapshot_2024-06-01.csv",
+      "bytes": 341334,
+      "sha256": "3fc4851ca611557a604094d537a8b51000393bdbd72492806b69d949a65ce83d",
+      "raw_rows": 1838,
+      "projects": 1689,
+      "capacity_gw": 587.56381,
+      "has_gate": false,
+      "project_number_col": "Project No",
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2024-10-02",
+      "file": "tec_snapshot_2024-10-02.csv",
+      "bytes": 353128,
+      "sha256": "6d67b93c46956218ba9acb334ee538037e0c7782519e703faf8ef2c74646bd8d",
+      "raw_rows": 1896,
+      "projects": 1755,
+      "capacity_gw": 601.12731,
+      "has_gate": false,
+      "project_number_col": "Project Number",
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2024-12-25",
+      "file": "tec_snapshot_2024-12-25.csv",
+      "bytes": 368215,
+      "sha256": "f56108a13e0b80d768ce1ba12889deb2eac4ac879aae7f5026eb28e7d86b03f4",
+      "raw_rows": 1970,
+      "projects": 1832,
+      "capacity_gw": 626.12808,
+      "has_gate": false,
+      "project_number_col": "Project Number",
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2025-07-24",
+      "file": "tec_snapshot_2025-07-24.csv",
+      "bytes": 429514,
+      "sha256": "d875470279cc562b07fbe128ecc66f6215711614eee8bf5134012dbbec97bde3",
+      "raw_rows": 2280,
+      "projects": 2081,
+      "capacity_gw": 703.19563,
+      "has_gate": false,
+      "project_number_col": "Project Number",
+      "capacity_fallback_projects": 0
+    },
+    {
+      "snapshot": "2026-07-17",
+      "file": "tec-register-17-july-2026.csv",
+      "bytes": 443434,
+      "sha256": "931c9474bf9cad5ebc1e128587968afacac8b4388eb9d87314163edd8cfcf964",
+      "raw_rows": 2216,
+      "projects": 2070,
+      "capacity_gw": 691.37078,
+      "has_gate": true,
+      "project_number_col": "Project Number",
+      "capacity_fallback_projects": 2
+    }
+  ],
+  "repd": [
+    {
+      "vintage": "2021-09",
+      "file": "repd-september-2021.csv",
+      "bytes": 2250729,
+      "sha256": "8453c2231a4ca2d3b5811214e4bb236dbe3ed450b2f975acad42f1d8ad957a47",
+      "rows": 6688,
+      "id_col": "Ref",
+      "date_cols_present": 11,
+      "date_cols_tested": 11,
+      "capacity_mw_sum": 142790.94
+    },
+    {
+      "vintage": "2025-Q3",
+      "file": "REPD_Publication_Q3_2025.csv",
+      "bytes": 4765956,
+      "sha256": "fd619fdfb7646dcb32bf3e7fe14862b9695c5a2d24291d3706d74086a1080e11",
+      "rows": 13524,
+      "id_col": "Ref ID",
+      "date_cols_present": 11,
+      "date_cols_tested": 11,
+      "capacity_mw_sum": 362456.77
+    },
+    {
+      "vintage": "2026-Q1",
+      "file": "REPD_publication_Q1_2026.csv",
+      "bytes": 4951077,
+      "sha256": "3aa6752bfdc6b5275f8be0585ad8bd00a8646bd522d686cfb57d95cc9d8688a3",
+      "rows": 14316,
+      "id_col": "Ref ID",
+      "date_cols_present": 11,
+      "date_cols_tested": 11,
+      "capacity_mw_sum": 375025.16
+    }
+  ],
+  "tec_panel_rows": 11801,
+  "tec_unique_projects_ever": 2198,
+  "repd_stacked_rows": 34528,
+  "repd_latest_status_counts": {
+    "Awaiting Construction": 5597,
+    "Operational": 3100,
+    "Application Submitted": 1684,
+    "Application Refused": 900,
+    "Revised": 814,
+    "Application Withdrawn": 647,
+    "Under Construction": 436,
+    "Abandoned": 387,
+    "Planning Permission Expired": 336,
+    "Appeal Refused": 314,
+    "Appeal Withdrawn": 49,
+    "Decommissioned": 32,
+    "No Application Required": 14,
+    "Appeal Lodged": 5,
+    "Application Granted": 1
+  }
+}

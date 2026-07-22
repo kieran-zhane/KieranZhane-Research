@@ -1,0 +1,102 @@
+{
+  "step": "02_panel",
+  "panel": {
+    "rows": 2343,
+    "banks": 142,
+    "periods": [
+      "202003",
+      "202006",
+      "202009",
+      "202012",
+      "202103",
+      "202106",
+      "202109",
+      "202112",
+      "202203",
+      "202206",
+      "202209",
+      "202212",
+      "202303",
+      "202306",
+      "202309",
+      "202312",
+      "202403",
+      "202406",
+      "202409",
+      "202412",
+      "202503",
+      "202506"
+    ],
+    "banks_per_period_min": 99,
+    "banks_per_period_median": 105.5,
+    "banks_per_period_max": 120,
+    "banks_ge8q": 114,
+    "banks_ge16q": 93,
+    "banks_all22q": 79,
+    "nsa_countries": 29,
+    "kept_counterparty_countries": [
+      "9",
+      "10",
+      "15",
+      "28",
+      "43",
+      "30",
+      "21",
+      "29",
+      "2",
+      "6",
+      "19",
+      "1",
+      "8",
+      "22",
+      "5"
+    ],
+    "nonmissing_rate": {
+      "s2_share": 1.0,
+      "w_core": 1.0,
+      "ns_F_construction": 0.9953,
+      "cw_9": 0.8609,
+      "npl_ratio": 1.0,
+      "pd3090_share": 1.0,
+      "forb_share": 1.0,
+      "cet1_ratio_trans": 0.9979,
+      "irb_share": 0.8848,
+      "log_assets": 1.0
+    },
+    "regime_counts": {
+      "covid": 651,
+      "post": 629,
+      "rate_shock": 436,
+      "bank_stress_2023": 321,
+      "reopening": 306
+    }
+  },
+  "scope_check_oth_stage_total_vs_cre_loans_total": {
+    "median_ratio": 0.9948,
+    "p05": 0.7096,
+    "p95": 1.0,
+    "note": "tr_oth *21019 is loans and advances at amortised cost only; tr_cre *20603 is loans and advances at amortised cost and fair value. The ratio is the scope gap; mix controls built on tr_cre are therefore proxies for the amortised-cost book, not identities."
+  },
+  "te2025_byclass": {
+    "rows": 3865,
+    "banks": 108,
+    "periods": [
+      "202409",
+      "202412",
+      "202503",
+      "202506"
+    ],
+    "exposure_classes": [
+      "101",
+      "102",
+      "201",
+      "202",
+      "301",
+      "311",
+      "312",
+      "401",
+      "431",
+      "432"
+    ]
+  }
+}

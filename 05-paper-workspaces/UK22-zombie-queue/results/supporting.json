@@ -1,0 +1,570 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "G2 supporting",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "S1_queue_attrition": {
+    "intervals": [
+      {
+        "from_snap": "2023-02-14",
+        "to_snap": "2023-12-08",
+        "at_risk": 953,
+        "exits": 18,
+        "years": 0.8131416838,
+        "gw_at_risk": 300.504805,
+        "gw_exited": 3.5428,
+        "exit_rate": 0.018887723,
+        "annualised_hazard": 0.0232280836
+      },
+      {
+        "from_snap": "2023-12-08",
+        "to_snap": "2024-06-01",
+        "at_risk": 1421,
+        "exits": 14,
+        "years": 0.4818617385,
+        "gw_at_risk": 482.786307,
+        "gw_exited": 6.658,
+        "exit_rate": 0.0098522167,
+        "annualised_hazard": 0.0204461487
+      },
+      {
+        "from_snap": "2024-06-01",
+        "to_snap": "2024-10-02",
+        "at_risk": 1689,
+        "exits": 22,
+        "years": 0.3367556468,
+        "gw_at_risk": 587.563807,
+        "gw_exited": 12.3917,
+        "exit_rate": 0.0130254589,
+        "annualised_hazard": 0.0386792589
+      },
+      {
+        "from_snap": "2024-10-02",
+        "to_snap": "2024-12-25",
+        "at_risk": 1755,
+        "exits": 19,
+        "years": 0.2299794661,
+        "gw_at_risk": 601.127307,
+        "gw_exited": 11.9418,
+        "exit_rate": 0.0108262108,
+        "annualised_hazard": 0.0470746846
+      },
+      {
+        "from_snap": "2024-12-25",
+        "to_snap": "2025-07-24",
+        "at_risk": 1832,
+        "exits": 29,
+        "years": 0.5776865161,
+        "gw_at_risk": 626.128077,
+        "gw_exited": 5.20958,
+        "exit_rate": 0.0158296943,
+        "annualised_hazard": 0.0274018761
+      },
+      {
+        "from_snap": "2025-07-24",
+        "to_snap": "2026-07-17",
+        "at_risk": 2081,
+        "exits": 27,
+        "years": 0.9801505818,
+        "gw_at_risk": 703.19563,
+        "gw_exited": 11.0745,
+        "exit_rate": 0.0129745315,
+        "annualised_hazard": 0.0132372839
+      }
+    ],
+    "total_exits": 129,
+    "total_gw_exited": 50.81838,
+    "span_years": 3.42,
+    "project_years_at_risk": 5530.1,
+    "pooled_annual_exit_hazard": 0.02333,
+    "register_gw_first": 300.5048,
+    "register_gw_last": 691.37078
+  },
+  "S1_survival": [
+    {
+      "snapshot": "2023-12-08",
+      "at_risk": 953,
+      "exits": 18,
+      "survival": 0.98111
+    },
+    {
+      "snapshot": "2024-06-01",
+      "at_risk": 1421,
+      "exits": 14,
+      "survival": 0.97145
+    },
+    {
+      "snapshot": "2024-10-02",
+      "at_risk": 1689,
+      "exits": 22,
+      "survival": 0.95879
+    },
+    {
+      "snapshot": "2024-12-25",
+      "at_risk": 1755,
+      "exits": 19,
+      "survival": 0.94841
+    },
+    {
+      "snapshot": "2025-07-24",
+      "at_risk": 1832,
+      "exits": 29,
+      "survival": 0.9334
+    },
+    {
+      "snapshot": "2026-07-17",
+      "at_risk": 2081,
+      "exits": 27,
+      "survival": 0.92129
+    }
+  ],
+  "S1_by_tech": [
+    {
+      "tech": "Energy Storage System",
+      "at_risk": 5541,
+      "exits": 64,
+      "rate": 0.0115502617
+    },
+    {
+      "tech": "Wind Onshore",
+      "at_risk": 1709,
+      "exits": 13,
+      "rate": 0.0076067876
+    },
+    {
+      "tech": "Wind Offshore",
+      "at_risk": 775,
+      "exits": 15,
+      "rate": 0.0193548387
+    },
+    {
+      "tech": "CCGT (Combined Cycle Gas Turbine)",
+      "at_risk": 372,
+      "exits": 4,
+      "rate": 0.0107526882
+    },
+    {
+      "tech": "Demand",
+      "at_risk": 266,
+      "exits": 1,
+      "rate": 0.0037593985
+    },
+    {
+      "tech": "PV Array (Photo Voltaic/solar)",
+      "at_risk": 215,
+      "exits": 7,
+      "rate": 0.0325581395
+    },
+    {
+      "tech": "Hydro",
+      "at_risk": 180,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Reactive Compensation",
+      "at_risk": 116,
+      "exits": 8,
+      "rate": 0.0689655172
+    },
+    {
+      "tech": "OCGT (Open Cycle Gas Turbine)",
+      "at_risk": 95,
+      "exits": 1,
+      "rate": 0.0105263158
+    },
+    {
+      "tech": "Pump Storage",
+      "at_risk": 90,
+      "exits": 5,
+      "rate": 0.0555555556
+    },
+    {
+      "tech": "CHP (Combined Heat and Power)",
+      "at_risk": 83,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Gas Reciprocating",
+      "at_risk": 58,
+      "exits": 3,
+      "rate": 0.0517241379
+    },
+    {
+      "tech": "Nuclear",
+      "at_risk": 57,
+      "exits": 2,
+      "rate": 0.0350877193
+    },
+    {
+      "tech": "Biomass",
+      "at_risk": 55,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Thermal",
+      "at_risk": 49,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Tidal",
+      "at_risk": 18,
+      "exits": 1,
+      "rate": 0.0555555556
+    },
+    {
+      "tech": "Waste",
+      "at_risk": 18,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Oil & AGT (Advanced Gas Turbine)",
+      "at_risk": 16,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Coal",
+      "at_risk": 14,
+      "exits": 5,
+      "rate": 0.3571428571
+    },
+    {
+      "tech": "Interconnector",
+      "at_risk": 2,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Hydrogen",
+      "at_risk": 1,
+      "exits": 0,
+      "rate": 0.0
+    },
+    {
+      "tech": "Hybrid",
+      "at_risk": 1,
+      "exits": 0,
+      "rate": 0.0
+    }
+  ],
+  "S2_substance_gradient": {
+    "table": [
+      {
+        "tier4": "A_none",
+        "at_risk": 326,
+        "exits": 6,
+        "gw": 115.8615,
+        "rate": 0.018404908,
+        "lo": 0.0084617531,
+        "hi": 0.0395657413
+      },
+      {
+        "tier4": "B_minimal",
+        "at_risk": 564,
+        "exits": 17,
+        "gw": 187.17564,
+        "rate": 0.030141844,
+        "lo": 0.0189028349,
+        "hi": 0.0477380526
+      },
+      {
+        "tier4": "C_substantive",
+        "at_risk": 7751,
+        "exits": 85,
+        "gw": 2551.404383,
+        "rate": 0.0109663269,
+        "lo": 0.008878035,
+        "hi": 0.0135391168
+      },
+      {
+        "tier4": "Z unmatched",
+        "at_risk": 1090,
+        "exits": 21,
+        "gw": 446.86441,
+        "rate": 0.019266055,
+        "lo": 0.0126352583,
+        "hi": 0.0292734282
+      }
+    ],
+    "baseline_rate_substantive": 0.01097,
+    "mde_rate_ratio": {
+      "A_none": 2.833,
+      "B_minimal": 2.37,
+      "Z unmatched": 1.989
+    },
+    "note": "substance tier is measured from the CURRENT Companies House snapshot and applied to earlier register snapshots, so the gradient is a predictive association measured with a look-ahead in the classifier, not a causal effect"
+  },
+  "S2_progression": [
+    {
+      "tier": "A_none",
+      "n": 162,
+      "advanced": 6,
+      "gw": 60.3674,
+      "rate": 0.037037037
+    },
+    {
+      "tier": "B_minimal",
+      "n": 144,
+      "advanced": 13,
+      "gw": 46.91689,
+      "rate": 0.0902777778
+    },
+    {
+      "tier": "C_substantive",
+      "n": 1695,
+      "advanced": 456,
+      "gw": 563.24943,
+      "rate": 0.2690265487
+    },
+    {
+      "tier": "Z_unmatched",
+      "n": 69,
+      "advanced": 33,
+      "gw": 20.83706,
+      "rate": 0.4782608696
+    }
+  ],
+  "S3_cif_all": {
+    "1.0": {
+      "attrition": 0.0874,
+      "operational": 0.04885,
+      "at_risk": 10679
+    },
+    "2.0": {
+      "attrition": 0.12261,
+      "operational": 0.1197,
+      "at_risk": 7833
+    },
+    "3.0": {
+      "attrition": 0.13724,
+      "operational": 0.1638,
+      "at_risk": 5580
+    },
+    "5.0": {
+      "attrition": 0.20479,
+      "operational": 0.25597,
+      "at_risk": 2263
+    },
+    "10.0": {
+      "attrition": 0.25506,
+      "operational": 0.40596,
+      "at_risk": 759
+    }
+  },
+  "S3_cif_by_tech": {
+    "Solar Photovoltaics": {
+      "1.0": {
+        "attrition": 0.07328,
+        "operational": 0.08232,
+        "at_risk": 5165
+      },
+      "2.0": {
+        "attrition": 0.08411,
+        "operational": 0.18376,
+        "at_risk": 3605
+      },
+      "3.0": {
+        "attrition": 0.08632,
+        "operational": 0.21958,
+        "at_risk": 2270
+      },
+      "5.0": {
+        "attrition": 0.15635,
+        "operational": 0.25119,
+        "at_risk": 511
+      },
+      "10.0": {
+        "attrition": 0.22434,
+        "operational": 0.27915,
+        "at_risk": 189
+      }
+    },
+    "Wind Onshore": {
+      "1.0": {
+        "attrition": 0.14665,
+        "operational": 0.00391,
+        "at_risk": 2146
+      },
+      "2.0": {
+        "attrition": 0.24218,
+        "operational": 0.03173,
+        "at_risk": 1725
+      },
+      "3.0": {
+        "attrition": 0.28704,
+        "operational": 0.07982,
+        "at_risk": 1409
+      },
+      "5.0": {
+        "attrition": 0.3379,
+        "operational": 0.20374,
+        "at_risk": 918
+      },
+      "10.0": {
+        "attrition": 0.38451,
+        "operational": 0.36918,
+        "at_risk": 332
+      }
+    },
+    "Battery": {
+      "1.0": {
+        "attrition": 0.07671,
+        "operational": 0.00738,
+        "at_risk": 1946
+      },
+      "2.0": {
+        "attrition": 0.09683,
+        "operational": 0.02411,
+        "at_risk": 1354
+      },
+      "3.0": {
+        "attrition": 0.1025,
+        "operational": 0.04281,
+        "at_risk": 965
+      },
+      "5.0": {
+        "attrition": 0.18175,
+        "operational": 0.11143,
+        "at_risk": 275
+      },
+      "10.0": {
+        "attrition": 0.19789,
+        "operational": 0.27687,
+        "at_risk": 4
+      }
+    },
+    "Wind Offshore": {
+      "1.0": {
+        "attrition": 0.01042,
+        "operational": 0.0,
+        "at_risk": 95
+      },
+      "2.0": {
+        "attrition": 0.0327,
+        "operational": 0.01076,
+        "at_risk": 82
+      },
+      "3.0": {
+        "attrition": 0.0327,
+        "operational": 0.06034,
+        "at_risk": 72
+      },
+      "5.0": {
+        "attrition": 0.04647,
+        "operational": 0.17395,
+        "at_risk": 52
+      },
+      "10.0": {
+        "attrition": 0.04647,
+        "operational": 0.73113,
+        "at_risk": 10
+      }
+    }
+  },
+  "S3_durations": {
+    "n": 2915,
+    "median_yrs": 2.037,
+    "p90_yrs": 6.58,
+    "by_technology": [
+      {
+        "technology": "Solar Photovoltaics",
+        "n": 1334,
+        "median": 1.2019164956,
+        "p90": 2.4386036961
+      },
+      {
+        "technology": "Wind Onshore",
+        "n": 767,
+        "median": 4.4572210815,
+        "p90": 8.7627652293
+      },
+      {
+        "technology": "Landfill Gas",
+        "n": 244,
+        "median": 1.9534565366,
+        "p90": 6.0646132786
+      },
+      {
+        "technology": "Anaerobic Digestion",
+        "n": 147,
+        "median": 2.2806297057,
+        "p90": 5.2605065024
+      },
+      {
+        "technology": "Battery",
+        "n": 147,
+        "median": 3.0718685832,
+        "p90": 5.6503764545
+      },
+      {
+        "technology": "Biomass (dedicated)",
+        "n": 70,
+        "median": 3.7234770705,
+        "p90": 6.3611225188
+      }
+    ]
+  },
+  "S3_counts": {
+    "usable_spells": 14029,
+    "attrition_events": 2334,
+    "operational_events": 2915,
+    "censored": 8780,
+    "attrition_status_without_dated_event": 224,
+    "censoring_date": "2026-03-31"
+  },
+  "S4_gate": [
+    {
+      "gate_lbl": "Gate 1",
+      "projects": 707,
+      "gw": 275.24221,
+      "thin_projects": 151,
+      "mean_age": 8.3707781633,
+      "thin_gw": 59.7047,
+      "thin_share": 0.2169169474
+    },
+    {
+      "gate_lbl": "Gate 2",
+      "projects": 59,
+      "gw": 9.54343,
+      "thin_projects": 8,
+      "mean_age": 7.8438480965,
+      "thin_gw": 1.342,
+      "thin_share": 0.1406203011
+    },
+    {
+      "gate_lbl": "Unclassified",
+      "projects": 1304,
+      "gw": 406.58514,
+      "thin_projects": 147,
+      "mean_age": 11.4123720337,
+      "thin_gw": 46.23759,
+      "thin_share": 0.1137217902
+    }
+  ],
+  "S5_insolvency": {
+    "matched_developers": 1336,
+    "insolvent_status_developers": 6,
+    "insolvent_status_gw": 1.9429,
+    "insolvent_thin": 2,
+    "dissolved_developers": 0,
+    "dissolved_gw": 0.0,
+    "in_gazette_feed": 0,
+    "gazette_note": "the on-disk gazette_events_linked.parquet is a partial sample feed; a full Gazette pull is required before any insolvency-dated analysis"
+  },
+  "S6_match_audit": {
+    "unique_developer_names": 1386,
+    "unique_matched": 1336,
+    "unique_match_rate": 0.9639,
+    "project_match_rate": 0.9667,
+    "capacity_match_rate": 0.9699,
+    "seeded_sample_n": 100,
+    "seeded_sample_match_rate": 0.96,
+    "sic_plausible_rate": 0.8046,
+    "share_at_mass_registration_address": 0.4629
+  }
+}

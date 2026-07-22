@@ -1,0 +1,12 @@
+=== 02 build geo frame ===
+  ONSPD: 2,416,546 E&W postcodes (6s)
+  pc_stock: 1,381,315 postcodes from the register
+  fuel poverty LSOA21: 33,755 LSOAs, 24,845,794 households (England)
+  households apportioned to 32,844 LSOA11s, total 24,845,794
+  IMD 2019: 32,844 English LSOAs
+  price paid: 5,989,395 arms-length sales 2019-2026, 34,751 LSOAs (6s)
+
+  lsoa_frame: 34,753 LSOAs (32,844 English), households 24,845,794
+  with IMD decile: 32,844; with households: 32,844; with median price: 34,751
+  gas_share: mean 0.835, median 0.914
+  postcode_lookup: 2,416,546 postcodes

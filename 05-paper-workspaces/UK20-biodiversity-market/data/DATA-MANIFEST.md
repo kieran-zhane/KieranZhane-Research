@@ -29,13 +29,26 @@ Files:
 
 Well within the 2 GB per-candidate cap (about 6.8 MB total).
 
-## 2. Datasets NOT yet pulled (join targets for G2)
+## 2. Auxiliary datasets pulled at G2
 
-These are confirmed open and are downloaded at G2, not at the Stage-0 gate. The register already carries the join keys to all of them.
+Retrieval date 2026-07-22, script `code/02_download_aux.py` (pure-python urllib, no key, no login, no wall bypassed). Every ONS layer is requested with `outSR=27700` so the geometry arrives in British National Grid and no reprojection library is needed.
 
-- Planning-application record. Open via planning.data.gov.uk and individual LPA planning registers. Join key: planningReference and localPlanningAuthority, present and 100 percent populated on all 2419 allocations (127 need a whitespace trim).
-- Statutory Biodiversity Metric habitat list, Natural England. Open. Maps habitat type to distinctiveness band; needed for the RQ3 distinctiveness transition matrix. Join key: habitat type string.
-- English Indices of Deprivation 2019 at LSOA (MHCLG). Open. For the nature-deprivation join around each gain-site grid reference. Needs the LSOA boundary set and a point-in-polygon join (geopandas / pyproj, absent from the shared venv; a G2 tooling item).
+| file | bytes | sha256 | source | licence |
+|---|---|---|---|---|
+| data/raw/lad24_bgc_27700.json | 15292451 | 4efc3789ba145a730845ddd8f5d7cebec02df88a84e95d7cc9e8a2d09d9b5b22 | ONS Open Geography, Local Authority Districts (December 2024) Boundaries UK BGC, ArcGIS FeatureServer | OGL v3.0, (c) Crown copyright and database right 2024, (c) OS AC0000807064 |
+| data/raw/lsoa11_pwc_27700.json | 7207213 | 5e40087c6d2e1e874af322f3386839083b842b77548671e17fa5b5f898e4b2bc | ONS Open Geography, LSOA (December 2011) Population Weighted Centroids, England and Wales | OGL v3.0 |
+| data/raw/lad24_ruc21.json | 63098 | ac81edbcec124fc42159591ee6d2d176cf2eaeb30b22faecdbfd28b3bcc4a07e | ONS Open Geography, LAD (2024) to Rural Urban Classification (2021) lookup | OGL v3.0 |
+| data/raw/lad24_lpa24.json | 76387 | 5736bca8e9b6ee8a5bae59ba6ead410e2a4d975dc46270c35981652ce432c5f7 | ONS Open Geography, LAD (2024) to Local Planning Authority (2024) lookup | OGL v3.0 |
+| data/raw/lad24_cty24.json | 31228 | 862393fd7bab0a3589cd104db1856ba07308696a98a3970186af06662aa5ea03 | ONS Open Geography, LAD (2024) to County (2024) lookup, England | OGL v3.0 |
+| data/raw/iod2019_file7.csv | 9727566 | af86bf505d9174a65cc87eb9ad97b85b2b53bf481d0e75c7cf41aa5645622aa2 | MHCLG, English Indices of Deprivation 2019, File 7 (all scores, ranks, deciles and population denominators at LSOA 2011), 32844 rows | OGL v3.0 |
+| data/raw/statutory_biodiversity_metric_1_0_4.xlsx | 4245778 | ecf81786e8c6d540ae1469f8f159226ae9e437ca0cff04fdd13820b1a321d3e8 | Defra and Natural England, Statutory Biodiversity Metric calculation tool 1.0.4, macro-disabled workbook; sheets G-1, G-6 and G-7 carry the habitat-to-distinctiveness map | OGL v3.0 |
+
+Coverage: 361 UK districts of which 296 are English; 34753 LSOA centroids of which 32844 join to IoD2019; 318 district rural-urban classifications; 433 district-to-planning-authority pairs.
+
+## 3. Datasets still NOT pulled
+
+- Planning-application record. Open via planning.data.gov.uk and individual LPA planning registers. Join key: planningReference and localPlanningAuthority, present and 100 percent populated on all 2419 allocations (127 need a whitespace trim). Not required by any result computed at G2; it would be needed to observe the development's point location and the habitat destroyed there.
+- Development-side biodiversity metric submissions. These are the only source for what habitat a development actually destroyed. They are lodged with individual planning authorities as application documents and are not published in any national register, so the like-for-like half of RQ3 is not computable from open national data.
 
 ## Tooling note
-The shared venv lacks geopandas, pyproj, shapely and requests. Grid references are parsed to easting and northing in pure Python (`code/00_stage0.py`, 312 of 312 parse), which supports distance work. The OSGB36 to WGS84 transform and the LSOA polygon join are deferred to G2 with a geo stack; this is a tooling gap, not a data gap. No packages were installed (16 agents share the venv).
+The shared venv lacks geopandas, pyproj, shapely and requests, and no package was installed (agents share the venv). Grid references parse to easting and northing in pure Python (312 of 312), and the point-in-polygon work is done with an even-odd ray-casting routine in `code/03_build_panel.py` against ONS boundaries already served in EPSG:27700, so no reprojection is required at any point. The OSGB36 to WGS84 transform was never needed.

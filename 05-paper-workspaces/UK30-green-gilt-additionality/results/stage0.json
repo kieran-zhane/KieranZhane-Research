@@ -1,0 +1,446 @@
+{
+  "paper": "UK30 / SUS-5 green-gilt additionality",
+  "retrieval_date": "2026-07-21",
+  "C1_existence": {
+    "n_expenditures_2024_master": 52,
+    "n_departments": 6,
+    "departments": [
+      "DBT",
+      "DEFRA",
+      "DEFRA, DESNZ, FCDO, DSIT",
+      "DESNZ",
+      "DSIT",
+      "DfT"
+    ],
+    "n_categories": 7,
+    "categories": [
+      "Clean Transportation",
+      "Climate Change Adaptation",
+      "Energy Efficiency",
+      "Living & Natural Resources",
+      "Multiple",
+      "Pollution Prevention & Control",
+      "Renewable Energy"
+    ],
+    "financial_years_exposed": [
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24"
+    ],
+    "total_allocated_to_date_gbp_m": 36839.6
+  },
+  "C2_panel_continuity": {
+    "n_named_lines_2022_report": 27,
+    "n_named_lines_2023_reported_metrics": 27,
+    "n_named_lines_2024_master": 52,
+    "note": "2024 master consolidates all three vintages (2022/2023/2024) into one table; core lines from 2022 recur, later vintages add new lines -> a repeated but growing panel."
+  },
+  "C3_pre_period": {
+    "internal_pre_launch_years": 1,
+    "pre_launch_fy": "2020-21",
+    "launch_fy": "2021-22",
+    "n_expenditures_with_nonzero_pre_launch_spend": 22,
+    "implication": "The reports expose only ONE pre-launch year (2020-21). A DiD pre-trend needs several pre-2021 years, which must come from an EXTERNAL public spending series -> see C4."
+  },
+  "C4_join": {
+    "cra_source": "CRA 2024 database (HMT), outturn 2019-20..2023-24",
+    "cra_granularity": "department x organisation x accounting SEGMENT x COFOG function x region x year; segments are accounting labels, not named programmes",
+    "n_green_lines": 52,
+    "dept_level_match_rate": 1.0,
+    "named_programme_strong_match_count_jaccard_ge_0p5": 4,
+    "named_programme_weak_shared_token_count": 35,
+    "named_programme_strong_match_rate": 0.077,
+    "verdict": "Department-level join is trivial and useless for the DiD; named-programme-level join at the granularity the DiD needs (separable line with a pre-2021 series and matched non-green controls) is NOT observable in the public machine-readable spending data. Green programmes are sub-components of broad accounting segments (e.g. rail lines sit inside S004DD09-NETWORK RAIL; EV grants have no dedicated segment)."
+  },
+  "C4_join_per_line": [
+    {
+      "name": "Cycling & walking fund",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.33,
+      "best_segment": "S004FF16-CYCLING"
+    },
+    {
+      "name": "Electric Vehicle Homecharge Scheme",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.17,
+      "best_segment": "S004EE08-VEHICLE CERTIFICATION AGENCY"
+    },
+    {
+      "name": "Low Carbon VIP R&D \u2013 Innovate UK",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.29,
+      "best_segment": "S004FF14-CLEANER VEHICLES AND LOW CARBON"
+    },
+    {
+      "name": "On-Street Residential Chargepoint Scheme",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Plug in Car Grant",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.17,
+      "best_segment": "S004EE04-GOVERNMENT CAR & DESPATCH AGENCY"
+    },
+    {
+      "name": "Plug in Van Grant",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Rail enhancement schemes",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S004DD09-NETWORK RAIL"
+    },
+    {
+      "name": "Track maintenance",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S004EE24-NATIONAL HIGHWAYS MAINTENANCE"
+    },
+    {
+      "name": "Track renewal",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Zero emission buses",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S004FF09-GREEN BUSES"
+    },
+    {
+      "name": "Flood & Coastal Erosion Risk Management",
+      "green_dept": "DEFRA",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.5,
+      "best_segment": "S0032165-FLOOD RISK MANAGEMENT (FLOOD RE)"
+    },
+    {
+      "name": "Green Homes Grant voucher scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S066A029-GREEN DEAL"
+    },
+    {
+      "name": "Home Upgrade Grant",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.11,
+      "best_segment": "S066A015-DRIVE AMBITIOUS ACTION ON CLIMATE CHANGE AT HOME AN"
+    },
+    {
+      "name": "Local Authority Delivery",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S066A037-COAL AUTHORITY"
+    },
+    {
+      "name": "Public Sector Decarbonisation Scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Social Housing Decarbonisation Fund",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Agri-environment schemes",
+      "green_dept": "DEFRA",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S0033138-NATURAL ENVIRONMENT"
+    },
+    {
+      "name": "Green Recovery Challenge Fund",
+      "green_dept": "DEFRA",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S0036201-GREEN FINANCE PROGRAMME"
+    },
+    {
+      "name": "Nature for Climate Fund",
+      "green_dept": "DEFRA",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.33,
+      "best_segment": "S0033139-CLIMATE"
+    },
+    {
+      "name": "CCUS infrastructure (formerly CCS infrastructure)",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Heat Networks Transformation Programme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.17,
+      "best_segment": "S066A022-RENEWABLE HEAT INCENTIVE"
+    },
+    {
+      "name": "Net Zero Innovation Portfolio R&D",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.29,
+      "best_segment": "S066A062-NET ZERO BUILDINGS AND HEAT"
+    },
+    {
+      "name": "Renewable Heat Incentive",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.75,
+      "best_segment": "S066A022-RENEWABLE HEAT INCENTIVE"
+    },
+    {
+      "name": "Advanced Propulsion Centre",
+      "green_dept": "DBT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Air quality transportation projects",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.17,
+      "best_segment": "S004DD13-RAIL PROJECTS"
+    },
+    {
+      "name": "Automotive Transformation Fund",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "City Region Sustainable Transport Settlements",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.33,
+      "best_segment": "S004FF05-SUSTAINABLE TRANSPORT"
+    },
+    {
+      "name": "Energy Savings Trust",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.17,
+      "best_segment": "S004AA18-Air Travel Trust Fund"
+    },
+    {
+      "name": "Hydrogen for Transport Programme",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S004AA13-TRANSPORT SECURITY"
+    },
+    {
+      "name": "Local EV Infrastructure Fund",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S004CC01-CAPITAL INFRASTRUCTURE INVESTMENT"
+    },
+    {
+      "name": "Low Carbon Vehicle Zemo Partnership",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S004FF14-CLEANER VEHICLES AND LOW CARBON"
+    },
+    {
+      "name": "Low Emission Taxi Scheme",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.14,
+      "best_segment": "S004FF14-CLEANER VEHICLES AND LOW CARBON"
+    },
+    {
+      "name": "Nexus Metro fleet",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S004DD30-Train Fleet"
+    },
+    {
+      "name": "Office for Zero Emission Vehicles funding",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.11,
+      "best_segment": "S004FF14-CLEANER VEHICLES AND LOW CARBON"
+    },
+    {
+      "name": "OLEV grant system",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Plug in 2 Wheeler Grant",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Transforming Cities Fund (Nexus Metro Flow)",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Transport decarbonisation R&D",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.25,
+      "best_segment": "S004AA13-TRANSPORT SECURITY"
+    },
+    {
+      "name": "Workplace Chargepoint Scheme",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Zero Emission Road Freight Trials",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.14,
+      "best_segment": "S004FF08-FREIGHT GRANTS"
+    },
+    {
+      "name": "Industrial Energy Transformation Fund",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S066A038-BRITISH ENERGY"
+    },
+    {
+      "name": "DEFRA green finance",
+      "green_dept": "DEFRA",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.5,
+      "best_segment": "S0036201-GREEN FINANCE PROGRAMME"
+    },
+    {
+      "name": "Emissions Trading Scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Boiler Upgrade Scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Net Zero Hydrogen Fund",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.33,
+      "best_segment": "S066A062-NET ZERO BUILDINGS AND HEAT"
+    },
+    {
+      "name": "Offshore Wind Manufacturing Investment Fund",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.14,
+      "best_segment": "S066A064-GREEN INVESTMENT BANK"
+    },
+    {
+      "name": "Strategic Priorities Fund",
+      "green_dept": "DSIT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Rapid Charging Fund",
+      "green_dept": "DfT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "Green Heat Network Fund",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S066A029-GREEN DEAL"
+    },
+    {
+      "name": "Heat Networks Efficiency Scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.2,
+      "best_segment": "S066A032-NATIONAL ENERGY EFFICIENCY"
+    },
+    {
+      "name": "Industrial Decarbonisation and Hydrogen Revenue Support Scheme",
+      "green_dept": "DESNZ",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.0,
+      "best_segment": ""
+    },
+    {
+      "name": "International Climate Finance",
+      "green_dept": "DEFRA, DESNZ, FCDO, DSIT",
+      "dept_covered": true,
+      "best_segment_jaccard": 0.5,
+      "best_segment": "S066A020-INTERNATIONAL CLIMATE FUND"
+    }
+  ],
+  "C5_additionality_signal": {
+    "n_expenditures_preexisting_nonzero_2020_21": 22,
+    "share_expenditures_preexisting": 0.423,
+    "gbp_m_allocated_to_pre_launch_2020_21_spend": 7994.5,
+    "share_of_total_allocations_to_pre_launch_year": 0.217,
+    "gbp_m_to_date_on_lines_that_predate_programme": 34881.7,
+    "share_to_date_on_lines_that_predate_programme": 0.947,
+    "interpretation": "Direct 'new label, same project' analogue: proceeds allocated to spend in a year BEFORE the programme launched, and the share of cumulative allocation going to programmes that already existed."
+  },
+  "C6_impact_metrics": {
+    "n_distinct_impact_metrics_2023": 47,
+    "example_metrics": [
+      "GHG emissions reduced/avoided",
+      "Project lifetime GHG impacts",
+      "Project lifetime reduced CO2 emissions",
+      "Reduction of air pollutants - Particulate matter",
+      "Reduction of air pollutants - Sulphur oxides",
+      "Reduction of air pollutants - Nitrogen oxides"
+    ],
+    "n_expenditures_in_metrics_table": 27,
+    "feasibility": "Reproducibility audit of impact metrics is feasible: a metric x expenditure matrix with reported values exists in the 2023 data file."
+  },
+  "verdict": "MARGINAL",
+  "verdict_reasoning": "PANEL EXISTS and is well structured (52 named expenditures, 6 departments, 7 categories, FY2020-21..2023-24, GBP tagged and department-tagged), so RQ2 (new-vs-refinance additionality taxonomy) and RQ3 (impact-metric reproducibility audit) are FULLY feasible from the reports alone and can be run today. The RQ1 external difference-in-differences, as specified (match each named line to its line in departmental spending data and run a DiD against matched non-green lines), does NOT cleanly exist: the only machine-readable public spending series at scale (CRA/PESA) resolves to accounting SEGMENT x COFOG function, not to named programmes, so named green lines are neither individually identifiable nor separable from non-green spend, and their pre-2021 trajectory is not recoverable at line granularity (strong programme-level match rate = 8%). This matches the candidate section's own caveat that a clean causal additionality estimate is impossible from fungible public money; the defensible paper is the bounded additionality taxonomy plus reporting-quality audit, with RQ1 downgraded to a hand-curated subset or dropped."
+}
