@@ -1,0 +1,104 @@
+==============================================================================
+T1  FORB_MOD trigger population by calendar year (the instrument change)
+      modification  assistance  deferral
+yr                                      
+2000             5           0         0
+2001            28           0         0
+2002            70           0         0
+2003            73           0         0
+2004            45           0         0
+2005            47           0         0
+2006           104           0         0
+2007            97           0         0
+2008           332           0         0
+2009           613           0         0
+2010          1986           0         0
+2011          1382           0         0
+2012           906           0         0
+2013          1068           0         0
+2014           937        5362         0
+2015           736        5652         0
+2016           558        4125        31
+2017           479        5863       192
+2018           779        5815       151
+2019           407        3353        74
+2020           285       72562      3207
+2021           388       45499      3482
+2022           782       10620       992
+2023           350        6904       447
+2024           359        6814       547
+2025           391        5512       455
+  first populated year: {'modification': 2000, 'assistance': 2014, 'deferral': 2016}
+==============================================================================
+T2  duration-in-state support, by origin state and regime
+  CURRENT:
+    calm_control  n=1,262,559  max=  94  mean= 18.29  share(dur==1)=0.0455  p95=48
+    gfc           n=6,984,214  max= 142  mean= 34.54  share(dur==1)=0.0259  p95=83
+    post_gfc      n=18,831,202  max= 252  mean= 42.95  share(dur==1)=0.0215  p95=116
+    covid         n=4,150,850  max= 276  mean= 52.07  share(dur==1)=0.0221  p95=129
+    rate_shock    n=6,181,815  max= 310  mean= 51.75  share(dur==1)=0.0196  p95=144
+    post          n=1,909,751  max= 319  mean= 54.59  share(dur==1)=0.0182  p95=153
+  DELINQ_EARLY:
+    calm_control  n=   18,454  max=  47  mean=  2.81  share(dur==1)=0.5114  p95=9
+    gfc           n=  152,804  max=  86  mean=  3.34  share(dur==1)=0.4101  p95=11
+    post_gfc      n=  304,652  max= 158  mean=  4.56  share(dur==1)=0.3909  p95=17
+    covid         n=   36,159  max=  98  mean=  3.49  share(dur==1)=0.5363  p95=13
+    rate_shock    n=   65,251  max= 121  mean=  3.35  share(dur==1)=0.4972  p95=11
+    post          n=   22,133  max= 130  mean=  3.48  share(dur==1)=0.4541  p95=12
+  DELINQ_SERIOUS:
+    calm_control  n=    4,499  max=  52  mean=  6.81  share(dur==1)=0.2096  p95=25
+    gfc           n=  113,753  max= 108  mean=  7.47  share(dur==1)=0.1363  p95=20
+    post_gfc      n=  245,042  max= 154  mean= 15.41  share(dur==1)=0.1008  p95=49
+    covid         n=   21,398  max= 138  mean= 10.25  share(dur==1)=0.2656  p95=41
+    rate_shock    n=   23,789  max= 172  mean=  9.70  share(dur==1)=0.2509  p95=41
+    post          n=    6,840  max= 181  mean=  6.45  share(dur==1)=0.3167  p95=24
+  FORB_MOD:
+    calm_control  n=       87  max=   1  mean=  1.00  share(dur==1)=1.0000  p95=1
+    gfc           n=    2,896  max=   1  mean=  1.00  share(dur==1)=1.0000  p95=1
+    post_gfc      n=   38,151  max=  28  mean=  2.58  share(dur==1)=0.4230  p95=7
+    covid         n=  123,904  max=  25  mean=  5.89  share(dur==1)=0.1587  p95=15
+    rate_shock    n=   25,108  max=  46  mean=  4.32  share(dur==1)=0.2695  p95=13
+    post          n=    7,118  max=  21  mean=  2.91  share(dur==1)=0.3133  p95=7
+==============================================================================
+T4  calm-era TRAINING person-months available per origin state
+  CURRENT        : 5,019,324
+  DELINQ_EARLY   : 73,144
+  DELINQ_SERIOUS : 17,822
+  FORB_MOD       : 280
+==============================================================================
+T3  AUC / ICI / delta-ICI vs held-out calm control, all three families
+  --- mnl_hazard ---
+    0->1   calm_ICI=0.0023  gfc:AUC=0.829,d=+0.0015  post_gfc:AUC=0.843,d=+0.0060  covid:AUC=0.787,d=+0.0094  rate_sho:AUC=0.813,d=+0.0091  post:AUC=0.835,d=+0.0077
+    0->4   calm_ICI=0.0015  gfc:AUC=0.599,d=+0.0074  post_gfc:AUC=0.624,d=+0.0072  covid:AUC=0.579,d=+0.0172  rate_sho:AUC=0.557,d=+0.0169  post:AUC=0.563,d=+0.0283
+    0->5   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC= - ,d=  n.a.  covid:AUC= - ,d=  n.a.  rate_sho:AUC= - ,d=  n.a.  post:AUC= - ,d=  n.a.
+    1->0   calm_ICI=0.0843  gfc:AUC=0.520,d=+0.0852  post_gfc:AUC=0.556,d=+0.0891  covid:AUC=0.570,d=+0.1283  rate_sho:AUC=0.553,d=+0.1306  post:AUC=0.525,d=+0.1112
+    1->2   calm_ICI=0.0040  gfc:AUC=0.547,d=+0.0507  post_gfc:AUC=0.558,d=+0.0221  covid:AUC=0.531,d=+0.0103  rate_sho:AUC=0.558,d=+0.0132  post:AUC=0.551,d=+0.0167
+    2->0   calm_ICI=0.0246  gfc:AUC=0.466,d=+0.0278  post_gfc:AUC=0.487,d=+0.0150  covid:AUC=0.566,d=+0.0336  rate_sho:AUC=0.542,d=+0.0310  post:AUC=0.504,d=+0.0312
+    2->3   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC=0.527,d=  n.a.  covid:AUC=0.545,d=  n.a.  rate_sho:AUC=0.498,d=  n.a.  post:AUC=0.484,d=  n.a.
+    2->5   calm_ICI=0.0074  gfc:AUC=0.589,d=+0.0165  post_gfc:AUC=0.582,d=+0.0236  covid:AUC=0.586,d=+0.0591  rate_sho:AUC=0.598,d=+0.0568  post:AUC=0.626,d=+0.0489
+    3->0   calm_ICI= n.a.   gfc:AUC=0.525,d=  n.a.  post_gfc:AUC=0.528,d=  n.a.  covid:AUC=0.512,d=  n.a.  rate_sho:AUC=0.477,d=  n.a.  post:AUC=0.498,d=  n.a.
+    3->2   calm_ICI= n.a.   gfc:AUC=0.510,d=  n.a.  post_gfc:AUC=0.527,d=  n.a.  covid:AUC=0.563,d=  n.a.  rate_sho:AUC=0.555,d=  n.a.  post:AUC=0.502,d=  n.a.
+  --- gbm ---
+    0->1   calm_ICI=0.0043  gfc:AUC=0.804,d=+0.0001  post_gfc:AUC=0.807,d=+0.0003  covid:AUC=0.745,d=+0.0003  rate_sho:AUC=0.762,d=-0.0000  post:AUC=0.768,d=+0.0008
+    0->4   calm_ICI=0.0031  gfc:AUC=0.560,d=+0.0009  post_gfc:AUC=0.557,d=+0.0006  covid:AUC=0.503,d=+0.0137  rate_sho:AUC=0.518,d=+0.0007  post:AUC=0.555,d=+0.0057
+    0->5   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC= - ,d=  n.a.  covid:AUC= - ,d=  n.a.  rate_sho:AUC= - ,d=  n.a.  post:AUC= - ,d=  n.a.
+    1->0   calm_ICI=0.0796  gfc:AUC=0.699,d=+0.0298  post_gfc:AUC=0.725,d=+0.0185  covid:AUC=0.715,d=+0.0424  rate_sho:AUC=0.724,d=+0.0300  post:AUC=0.711,d=+0.0341
+    1->2   calm_ICI=0.0260  gfc:AUC=0.754,d=+0.0285  post_gfc:AUC=0.734,d=+0.0171  covid:AUC=0.759,d=+0.0121  rate_sho:AUC=0.757,d=+0.0168  post:AUC=0.734,d=+0.0238
+    2->0   calm_ICI=0.0991  gfc:AUC=0.509,d=-0.0052  post_gfc:AUC=0.511,d=+0.0080  covid:AUC=0.518,d=+0.0177  rate_sho:AUC=0.515,d=+0.0309  post:AUC=0.524,d=+0.0324
+    2->3   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC=0.500,d=  n.a.  covid:AUC=0.500,d=  n.a.  rate_sho:AUC=0.500,d=  n.a.  post:AUC=0.500,d=  n.a.
+    2->5   calm_ICI=0.0508  gfc:AUC=0.496,d=-0.0122  post_gfc:AUC=0.498,d=-0.0105  covid:AUC=0.491,d=-0.0269  rate_sho:AUC=0.493,d=-0.0234  post:AUC=0.491,d=-0.0226
+    3->0   calm_ICI= n.a.   gfc:AUC=0.530,d=  n.a.  post_gfc:AUC=0.448,d=  n.a.  covid:AUC=0.499,d=  n.a.  rate_sho:AUC=0.483,d=  n.a.  post:AUC=0.479,d=  n.a.
+    3->2   calm_ICI= n.a.   gfc:AUC=0.484,d=  n.a.  post_gfc:AUC=0.531,d=  n.a.  covid:AUC=0.566,d=  n.a.  rate_sho:AUC=0.515,d=  n.a.  post:AUC=0.511,d=  n.a.
+  --- mlp_hazard ---
+    0->1   calm_ICI=0.0007  gfc:AUC=0.856,d=+0.0020  post_gfc:AUC=0.872,d=+0.0017  covid:AUC=0.798,d=+0.0013  rate_sho:AUC=0.826,d=+0.0020  post:AUC=0.835,d=+0.0015
+    0->4   calm_ICI=0.0021  gfc:AUC=0.563,d=+0.0026  post_gfc:AUC=0.591,d=+0.0063  covid:AUC=0.546,d=+0.0211  rate_sho:AUC=0.548,d=+0.0033  post:AUC=0.563,d=+0.0061
+    0->5   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC= - ,d=  n.a.  covid:AUC= - ,d=  n.a.  rate_sho:AUC= - ,d=  n.a.  post:AUC= - ,d=  n.a.
+    1->0   calm_ICI=0.0434  gfc:AUC=0.701,d=+0.1022  post_gfc:AUC=0.687,d=+0.1561  covid:AUC=0.638,d=+0.2164  rate_sho:AUC=0.641,d=+0.2183  post:AUC=0.637,d=+0.2098
+    1->2   calm_ICI=0.0056  gfc:AUC=0.738,d=+0.0301  post_gfc:AUC=0.622,d=+0.0271  covid:AUC=0.554,d=+0.0294  rate_sho:AUC=0.583,d=+0.0294  post:AUC=0.596,d=+0.0353
+    2->0   calm_ICI=0.0218  gfc:AUC=0.589,d=+0.0463  post_gfc:AUC=0.599,d=+0.1341  covid:AUC=0.578,d=+0.3388  rate_sho:AUC=0.545,d=+0.3301  post:AUC=0.587,d=+0.2611
+    2->3   calm_ICI= n.a.   gfc:AUC= - ,d=  n.a.  post_gfc:AUC=0.679,d=  n.a.  covid:AUC=0.714,d=  n.a.  rate_sho:AUC=0.670,d=  n.a.  post:AUC=0.628,d=  n.a.
+    2->5   calm_ICI=0.0076  gfc:AUC=0.665,d=+0.0060  post_gfc:AUC=0.627,d=+0.0087  covid:AUC=0.678,d=+0.0149  rate_sho:AUC=0.633,d=+0.0134  post:AUC=0.757,d=+0.0069
+    3->0   calm_ICI= n.a.   gfc:AUC=0.430,d=  n.a.  post_gfc:AUC=0.541,d=  n.a.  covid:AUC=0.492,d=  n.a.  rate_sho:AUC=0.459,d=  n.a.  post:AUC=0.492,d=  n.a.
+    3->2   calm_ICI= n.a.   gfc:AUC=0.420,d=  n.a.  post_gfc:AUC=0.510,d=  n.a.  covid:AUC=0.535,d=  n.a.  rate_sho:AUC=0.542,d=  n.a.  post:AUC=0.499,d=  n.a.
+==============================================================================
+wrote results/reframe_tables.json

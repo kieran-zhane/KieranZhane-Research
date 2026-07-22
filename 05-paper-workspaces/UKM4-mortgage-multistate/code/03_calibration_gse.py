@@ -123,8 +123,32 @@ def predict(model, name, X, from_state):
 
 
 # ---------------- pass B: streamed per-regime evaluation --------------------- #
-acc = {m: {r: {f"{f}->{t}": {"n": 0, "ev": 0, "sum_p": 0.0, "pp": [], "yy": []}
+# Reservoir: adaptive Bernoulli, NOT first-come. The original first-come cap
+# filled in parquet row-group order, which is origination-quarter ascending, so a
+# capped cell was measured on the OLDEST vintages only (a referee-identified bias:
+# the high-volume 0->1 cell was 8.4% of post-GFC rows from 25 of 107 vintages).
+# Each cell now keeps rows with probability `rate` (starting at 1.0); when the
+# buffer exceeds RES_CAP the retained rows are randomly halved and `rate` halves,
+# which yields a uniform random sample of the cell in one streaming pass.
+acc = {m: {r: {f"{f}->{t}": {"n": 0, "ev": 0, "sum_p": 0.0, "pp": [], "yy": [],
+                             "rate": 1.0, "buf": 0}
               for f, t in TRANSITIONS} for r in REGIMES} for m in models}
+
+
+def reservoir_add(a, p, y):
+    """Uniform-random streaming subsample of one (transition, regime) cell."""
+    if a["rate"] < 1.0:
+        keep = rng.random(len(p)) < a["rate"]
+        p, y = p[keep], y[keep]
+    if len(p):
+        a["pp"].append(p); a["yy"].append(y); a["buf"] += len(p)
+    while a["buf"] > RES_CAP:                      # halve retained + future rate
+        pp = np.concatenate(a["pp"]); yy = np.concatenate(a["yy"])
+        m = rng.random(len(pp)) < 0.5
+        a["pp"] = [pp[m]]; a["yy"] = [yy[m]]; a["buf"] = int(m.sum())
+        a["rate"] *= 0.5
+
+
 pool = {m: {r: {"conf": [], "hit": []} for r in REGIMES} for m in models}
 for batch in pf.iter_batches(batch_size=2_000_000, columns=COLS):
     d = batch.to_pandas()
@@ -160,8 +184,7 @@ for batch in pf.iter_batches(batch_size=2_000_000, columns=COLS):
                 a = acc[mname][r][f"{f}->{t}"]
                 a["n"] += int(mk.sum()); a["ev"] += int(y.sum())
                 a["sum_p"] += float(p.sum())
-                if sum(len(x) for x in a["pp"]) < RES_CAP:
-                    a["pp"].append(p); a["yy"].append(y)
+                reservoir_add(a, p, y)
 print(f"[B] streamed evaluation done ({time.time()-t0:.0f}s)", flush=True)
 
 
@@ -212,7 +235,8 @@ for mname in models:
             lo, hi = wilson(a["ev"], a["n"])
             ent = {"n": a["n"], "events": a["ev"], "freq": a["ev"] / a["n"],
                    "mean_pred": a["sum_p"] / a["n"], "wilson95": [lo, hi],
-                   "ece": ece_q(p, y), "ici": ici(p, y)}
+                   "ece": ece_q(p, y), "ici": ici(p, y),
+                   "ici_sample_n": int(len(p)), "ici_sample_rate": a["rate"]}
             if len(p) and y.sum() >= 20 and (len(y) - y.sum()) >= 20:
                 ent["auc"] = float(roc_auc_score(y, p))
             rres[key] = ent

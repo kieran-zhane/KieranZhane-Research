@@ -1,0 +1,27 @@
+[A] training rows 618,199 (weighted N 5,107,902); class counts [422805, 74544, 18279, 284, 101500, 787]  (1s)
+[fit] multinomial logistic done (3s)
+[fit] gbm done (4s)
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (40) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[fit] mlp done (34s)
+[B] streamed evaluation done (79s)
+
+=== GBM: transition-specific calibration by regime (freq / mean_pred / ICI) ===
+transition                    calm_control                       gfc                  post_gfc                     covid                rate_shock                      post
+0->1            0.0074/0.0097/0.0043  0.0086/0.0090/0.0044  0.0059/0.0079/0.0046  0.0042/0.0081/0.0046  0.0051/0.0074/0.0043  0.0049/0.0081/0.0051
+0->4            0.0196/0.0183/0.0031  0.0122/0.0144/0.0041  0.0123/0.0097/0.0037  0.0254/0.0086/0.0168  0.0064/0.0103/0.0039  0.0067/0.0155/0.0089
+0->5            0.0000/0.0009/  -     0.0000/0.0008/  -     0.0000/0.0010/  -     0.0000/0.0015/  -     0.0000/0.0012/  -     0.0000/0.0011/  -   
+1->0            0.4181/0.4102/0.0796  0.2894/0.3817/0.1094  0.3067/0.3771/0.0981  0.4114/0.4929/0.1220  0.3983/0.4739/0.1096  0.3558/0.4359/0.1137
+1->2            0.0501/0.0491/0.0260  0.1011/0.0631/0.0545  0.0691/0.0726/0.0431  0.0465/0.0692/0.0382  0.0504/0.0768/0.0428  0.0574/0.0823/0.0498
+2->0            0.0740/0.0350/0.0991  0.0419/0.0583/0.0939  0.0324/0.0814/0.1071  0.0285/0.0956/0.1168  0.0477/0.0940/0.1300  0.0440/0.1004/0.1315
+2->3            0.0002/0.0000/  -     0.0001/0.0000/0.0001  0.0221/0.0000/0.0221  0.1875/0.0000/0.1875  0.1542/0.0000/0.1542  0.2036/0.0000/0.2036
+2->5            0.0399/0.0119/0.0508  0.0294/0.0098/0.0386  0.0323/0.0086/0.0404  0.0057/0.0184/0.0240  0.0090/0.0188/0.0275  0.0107/0.0179/0.0282
+3->0            0.7586/0.6766/  -     0.7870/0.6563/0.2221  0.2690/0.7813/0.5834  0.0955/0.8779/0.7958  0.1465/0.8193/0.7064  0.1566/0.7856/0.6737
+3->2            0.0115/0.0027/  -     0.0595/0.0041/0.0606  0.0799/0.0062/0.0834  0.0328/0.0012/0.0325  0.1063/0.0013/0.1061  0.1195/0.0016/0.1193
+
+=== pooled confidence-ECE per regime (all models) ===
+  mnl_hazard  : calm_control=0.0036  gfc=0.0050  post_gfc=0.0042  covid=0.0392  rate_shock=0.0082  post=0.0188
+  gbm         : calm_control=0.0073  gfc=0.0085  post_gfc=0.0119  covid=0.0480  rate_shock=0.0112  post=0.0131
+  mlp_hazard  : calm_control=0.0029  gfc=0.0045  post_gfc=0.0129  covid=0.0466  rate_shock=0.0105  post=0.0081
+
+DONE in 91.8s -> results/calibration_by_regime.json
