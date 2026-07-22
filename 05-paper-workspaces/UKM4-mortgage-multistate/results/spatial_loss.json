@@ -1,9 +1,9 @@
 {
- "generated": "2026-07-21 00:24:18",
+ "generated": "2026-07-22 16:23:41",
  "script": "05-paper-workspaces/UKM4-mortgage-multistate/code/05_spatial_loss.py",
  "seed": 0,
  "f_keep": 0.08,
- "panel": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts/panel.parquet",
+ "panel": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3/panel.parquet",
  "training_rows": null,
  "arm1_spatial": {
   "transitions": [
@@ -109,9 +109,9 @@
     },
     "post_gfc": {
      "n_states": 54,
-     "at_risk_rows": 18823840,
-     "pop_weighted_mean_resid": -0.0019941830994328726,
-     "pop_weighted_sd_resid": 0.0005716262293795969,
+     "at_risk_rows": 18828908,
+     "pop_weighted_mean_resid": -0.0019945040850249704,
+     "pop_weighted_sd_resid": 0.0005721975104774872,
      "worst5": [
       {
        "state": "VI",
@@ -143,139 +143,139 @@
       },
       {
        "state": "WA",
-       "at_risk": 528283,
-       "obs": 0.004141719495043376,
-       "pred": 0.006901872235714011,
-       "resid": -0.0027601527406706343
+       "at_risk": 528345,
+       "obs": 0.004154482393133274,
+       "pred": 0.006910131072235566,
+       "resid": -0.002755648679102292
       }
      ]
     },
     "covid": {
      "n_states": 54,
-     "at_risk_rows": 4095729,
-     "pop_weighted_mean_resid": -0.0031943952641100564,
-     "pop_weighted_sd_resid": 0.0006938607312212597,
+     "at_risk_rows": 4149752,
+     "pop_weighted_mean_resid": -0.003853405662224184,
+     "pop_weighted_sd_resid": 0.000834912944655119,
      "worst5": [
       {
-       "state": "VI",
-       "at_risk": 365,
-       "obs": 0.0,
-       "pred": 0.00483810061004582,
-       "resid": -0.00483810061004582
+       "state": "FL",
+       "at_risk": 262606,
+       "obs": 0.004272560413699611,
+       "pred": 0.009594773517037875,
+       "resid": -0.005322213103338264
       },
       {
        "state": "AZ",
-       "at_risk": 108582,
-       "obs": 0.0032694185039877696,
-       "pred": 0.007724187763708241,
-       "resid": -0.004454769259720472
-      },
-      {
-       "state": "FL",
-       "at_risk": 257754,
-       "obs": 0.004042614275627149,
-       "pred": 0.008440585070278719,
-       "resid": -0.00439797079465157
+       "at_risk": 109941,
+       "obs": 0.0034109204027614813,
+       "pred": 0.008707644355009533,
+       "resid": -0.005296723952248051
       },
       {
        "state": "CT",
-       "at_risk": 47649,
-       "obs": 0.004260320258557367,
-       "pred": 0.00827784457213302,
-       "resid": -0.004017524313575652
+       "at_risk": 48636,
+       "obs": 0.004585081009951477,
+       "pred": 0.009613832724578678,
+       "resid": -0.005028751714627201
       },
       {
-       "state": "MN",
-       "at_risk": 103377,
-       "obs": 0.0029890594619692967,
-       "pred": 0.006978183536964597,
-       "resid": -0.0039891240749953
+       "state": "VI",
+       "at_risk": 376,
+       "obs": 0.0,
+       "pred": 0.004863259760269916,
+       "resid": -0.004863259760269916
+      },
+      {
+       "state": "NJ",
+       "at_risk": 117253,
+       "obs": 0.00463101157326465,
+       "pred": 0.009444461738154419,
+       "resid": -0.004813450164889769
       }
      ]
     },
     "rate_shock": {
      "n_states": 54,
-     "at_risk_rows": 6041681,
-     "pop_weighted_mean_resid": -0.0024064835960662494,
-     "pop_weighted_sd_resid": 0.0004845247853121966,
+     "at_risk_rows": 6181214,
+     "pop_weighted_mean_resid": -0.0023737819877593705,
+     "pop_weighted_sd_resid": 0.0005321240458534198,
      "worst5": [
       {
        "state": "GU",
-       "at_risk": 1500,
-       "obs": 0.014,
-       "pred": 0.007458918068858323,
-       "resid": 0.0065410819311416775
+       "at_risk": 1646,
+       "obs": 0.013973268529769137,
+       "pred": 0.007732539073832459,
+       "resid": 0.006240729455936678
       },
       {
        "state": "AK",
-       "at_risk": 12147,
-       "obs": 0.003375319008808759,
-       "pred": 0.007198542604568392,
-       "resid": -0.003823223595759633
+       "at_risk": 12504,
+       "obs": 0.0036788227767114525,
+       "pred": 0.007507688719441437,
+       "resid": -0.0038288659427299847
+      },
+      {
+       "state": "OH",
+       "at_risk": 245971,
+       "obs": 0.004768854865004411,
+       "pred": 0.007953896886680484,
+       "resid": -0.003185042021676073
       },
       {
        "state": "VI",
-       "at_risk": 446,
-       "obs": 0.011210762331838564,
-       "pred": 0.0076053262694479075,
-       "resid": 0.003605436062390657
-      },
-      {
-       "state": "ND",
-       "at_risk": 12503,
-       "obs": 0.003039270575061985,
-       "pred": 0.006524864220072817,
-       "resid": -0.0034855936450108316
+       "at_risk": 474,
+       "obs": 0.010548523206751054,
+       "pred": 0.007410842100471655,
+       "resid": 0.003137681106279399
       },
       {
        "state": "IA",
-       "at_risk": 54438,
-       "obs": 0.004169881332892465,
-       "pred": 0.007398313694382885,
-       "resid": -0.00322843236149042
+       "at_risk": 54804,
+       "obs": 0.004415736077658565,
+       "pred": 0.007548549753369071,
+       "resid": -0.0031328136757105057
       }
      ]
     },
     "post": {
      "n_states": 53,
-     "at_risk_rows": 1873584,
-     "pop_weighted_mean_resid": -0.0032192473507855223,
-     "pop_weighted_sd_resid": 0.0006445124252953076,
+     "at_risk_rows": 1909413,
+     "pop_weighted_mean_resid": -0.0031196601646368404,
+     "pop_weighted_sd_resid": 0.0006628766342428815,
      "worst5": [
       {
        "state": "GU",
-       "at_risk": 368,
-       "obs": 0.029891304347826088,
-       "pred": 0.010154187407066941,
-       "resid": 0.019737116940759147
+       "at_risk": 413,
+       "obs": 0.026634382566585957,
+       "pred": 0.009824325843204569,
+       "resid": 0.016810056723381386
       },
       {
        "state": "CT",
-       "at_risk": 22837,
-       "obs": 0.003196566974646407,
-       "pred": 0.007681555663277593,
-       "resid": -0.004484988688631186
+       "at_risk": 23395,
+       "obs": 0.0038897200256465055,
+       "pred": 0.00832020025023092,
+       "resid": -0.004430480224584414
       },
       {
-       "state": "AK",
-       "at_risk": 3528,
-       "obs": 0.004251700680272109,
-       "pred": 0.00862204278349952,
-       "resid": -0.004370342103227411
+       "state": "IA",
+       "at_risk": 16727,
+       "obs": 0.004603335923955282,
+       "pred": 0.008732223442924408,
+       "resid": -0.004128887518969126
       },
       {
        "state": "AL",
-       "at_risk": 21918,
-       "obs": 0.005748699698877635,
-       "pred": 0.010034269364139505,
-       "resid": -0.00428556966526187
+       "at_risk": 22231,
+       "obs": 0.006252530250551032,
+       "pred": 0.01033287251621867,
+       "resid": -0.004080342265667638
       },
       {
-       "state": "DE",
-       "at_risk": 7899,
-       "obs": 0.0031649575895683,
-       "pred": 0.007403446740845296,
-       "resid": -0.004238489151276996
+       "state": "MI",
+       "at_risk": 67040,
+       "obs": 0.004997016706443914,
+       "pred": 0.008964674321044783,
+       "resid": -0.00396765761460087
       }
      ]
     }
@@ -362,9 +362,9 @@
     },
     "post_gfc": {
      "n_states": 50,
-     "at_risk_rows": 243411,
-     "pop_weighted_mean_resid": 0.023741737226328996,
-     "pop_weighted_sd_resid": 0.01570616076139157,
+     "at_risk_rows": 244054,
+     "pop_weighted_mean_resid": 0.023679185753964153,
+     "pop_weighted_sd_resid": 0.015686576843815535,
      "worst5": [
       {
        "state": "MI",
@@ -375,10 +375,10 @@
       },
       {
        "state": "AZ",
-       "at_risk": 5476,
-       "obs": 0.07450693937180423,
-       "pred": 0.01789627465303141,
-       "resid": 0.056610664718772824
+       "at_risk": 5489,
+       "obs": 0.07433047914009838,
+       "pred": 0.01785388959737657,
+       "resid": 0.05647658954272181
       },
       {
        "state": "MO",
@@ -396,139 +396,139 @@
       },
       {
        "state": "CO",
-       "at_risk": 1827,
-       "obs": 0.05473453749315818,
-       "pred": 0.0038314176245210726,
-       "resid": 0.05090311986863711
+       "at_risk": 1834,
+       "obs": 0.05452562704471101,
+       "pred": 0.003816793893129771,
+       "resid": 0.05070883315158124
       }
      ]
     },
     "covid": {
-     "n_states": 27,
-     "at_risk_rows": 17525,
-     "pop_weighted_mean_resid": -0.013637660485021397,
-     "pop_weighted_sd_resid": 0.01508054091498299,
+     "n_states": 29,
+     "at_risk_rows": 19142,
+     "pop_weighted_mean_resid": -0.012955803991223487,
+     "pop_weighted_sd_resid": 0.014634753414115029,
      "worst5": [
       {
        "state": "CO",
-       "at_risk": 201,
+       "at_risk": 235,
        "obs": 0.0,
-       "pred": 0.07462686567164178,
-       "resid": -0.07462686567164178
+       "pred": 0.06382978723404255,
+       "resid": -0.06382978723404255
       },
       {
        "state": "VA",
-       "at_risk": 445,
-       "obs": 0.006741573033707865,
-       "pred": 0.0696629213483146,
-       "resid": -0.06292134831460673
+       "at_risk": 467,
+       "obs": 0.006423982869379015,
+       "pred": 0.06852248394004283,
+       "resid": -0.062098501070663815
       },
       {
        "state": "CT",
-       "at_risk": 366,
-       "obs": 0.00273224043715847,
-       "pred": 0.0546448087431694,
-       "resid": -0.051912568306010924
+       "at_risk": 388,
+       "obs": 0.002577319587628866,
+       "pred": 0.05412371134020619,
+       "resid": -0.051546391752577324
       },
       {
        "state": "CA",
-       "at_risk": 1712,
-       "obs": 0.0011682242990654205,
-       "pred": 0.028037383177570093,
-       "resid": -0.026869158878504672
+       "at_risk": 1822,
+       "obs": 0.0010976948408342481,
+       "pred": 0.027442371020856202,
+       "resid": -0.026344676180021953
       },
       {
-       "state": "WI",
-       "at_risk": 324,
-       "obs": 0.0030864197530864196,
-       "pred": 0.027777777777777776,
-       "resid": -0.024691358024691357
+       "state": "MD",
+       "at_risk": 609,
+       "obs": 0.003284072249589491,
+       "pred": 0.026272577996715927,
+       "resid": -0.022988505747126436
       }
      ]
     },
     "rate_shock": {
-     "n_states": 32,
-     "at_risk_rows": 17798,
-     "pop_weighted_mean_resid": -0.009832565456792898,
-     "pop_weighted_sd_resid": 0.015822993721011928,
+     "n_states": 34,
+     "at_risk_rows": 22198,
+     "pop_weighted_mean_resid": -0.010045950085593296,
+     "pop_weighted_sd_resid": 0.01443672886055678,
      "worst5": [
       {
        "state": "CO",
-       "at_risk": 284,
-       "obs": 0.007042253521126761,
-       "pred": 0.08098591549295775,
-       "resid": -0.07394366197183098
-      },
-      {
-       "state": "TN",
-       "at_risk": 225,
-       "obs": 0.0,
-       "pred": 0.04888888888888889,
-       "resid": -0.04888888888888889
+       "at_risk": 340,
+       "obs": 0.0058823529411764705,
+       "pred": 0.06764705882352941,
+       "resid": -0.06176470588235294
       },
       {
        "state": "AZ",
-       "at_risk": 292,
-       "obs": 0.003424657534246575,
-       "pred": 0.04794520547945205,
-       "resid": -0.04452054794520548
+       "at_risk": 376,
+       "obs": 0.0026595744680851063,
+       "pred": 0.04521276595744681,
+       "resid": -0.04255319148936171
       },
       {
-       "state": "OK",
-       "at_risk": 234,
-       "obs": 0.004273504273504274,
-       "pred": 0.038461538461538464,
-       "resid": -0.03418803418803419
+       "state": "TN",
+       "at_risk": 301,
+       "obs": 0.0,
+       "pred": 0.036544850498338874,
+       "resid": -0.036544850498338874
       },
       {
        "state": "PR",
-       "at_risk": 313,
-       "obs": 0.03194888178913738,
+       "at_risk": 318,
+       "obs": 0.031446540880503145,
        "pred": 0.0,
-       "resid": 0.03194888178913738
+       "resid": 0.031446540880503145
+      },
+      {
+       "state": "OK",
+       "at_risk": 272,
+       "obs": 0.003676470588235294,
+       "pred": 0.03308823529411765,
+       "resid": -0.029411764705882353
       }
      ]
     },
     "post": {
-     "n_states": 8,
-     "at_risk_rows": 2800,
-     "pop_weighted_mean_resid": -0.007857142857142858,
-     "pop_weighted_sd_resid": 0.011374289084935449,
+     "n_states": 10,
+     "at_risk_rows": 3888,
+     "pop_weighted_mean_resid": -0.00874485596707819,
+     "pop_weighted_sd_resid": 0.013070390293141006,
      "worst5": [
       {
-       "state": "FL",
-       "at_risk": 665,
-       "obs": 0.012030075187969926,
-       "pred": 0.03308270676691729,
-       "resid": -0.021052631578947364
+       "state": "NY",
+       "at_risk": 376,
+       "obs": 0.0,
+       "pred": 0.03723404255319149,
+       "resid": -0.03723404255319149
       },
       {
-       "state": "NY",
-       "at_risk": 263,
-       "obs": 0.0,
-       "pred": 0.019011406844106463,
-       "resid": -0.019011406844106463
+       "state": "MI",
+       "at_risk": 235,
+       "obs": 0.01702127659574468,
+       "pred": 0.03404255319148936,
+       "resid": -0.01702127659574468
+      },
+      {
+       "state": "FL",
+       "at_risk": 772,
+       "obs": 0.011658031088082901,
+       "pred": 0.02849740932642487,
+       "resid": -0.01683937823834197
       },
       {
        "state": "IN",
-       "at_risk": 215,
-       "obs": 0.018604651162790697,
-       "pred": 0.004651162790697674,
-       "resid": 0.013953488372093023
-      },
-      {
-       "state": "CA",
-       "at_risk": 426,
-       "obs": 0.009389671361502348,
-       "pred": 0.02112676056338028,
-       "resid": -0.011737089201877934
+       "at_risk": 254,
+       "obs": 0.01968503937007874,
+       "pred": 0.003937007874015748,
+       "resid": 0.015748031496062992
       },
       {
        "state": "OH",
-       "at_risk": 215,
-       "obs": 0.018604651162790697,
-       "pred": 0.009302325581395349,
-       "resid": 0.009302325581395349
+       "at_risk": 241,
+       "obs": 0.016597510373443983,
+       "pred": 0.008298755186721992,
+       "resid": 0.008298755186721992
       }
      ]
     }
@@ -551,32 +551,32 @@
      "delta": -0.0006536703122921603
     },
     "post_gfc": {
-     "n": 1664945,
-     "events": 18583,
-     "ici_base": 0.005892503073057189,
-     "ici_state": 0.005157432824467581,
-     "delta": -0.0007350702485896081
+     "n": 1665615,
+     "events": 18638,
+     "ici_base": 0.005912225563338671,
+     "ici_state": 0.005172438337725471,
+     "delta": -0.0007397872256131996
     },
     "covid": {
-     "n": 1539712,
-     "events": 7271,
-     "ici_base": 0.004823413498479793,
-     "ici_state": 0.0037354750287226395,
-     "delta": -0.0010879384697571538
+     "n": 1560945,
+     "events": 7704,
+     "ici_base": 0.005312349548479649,
+     "ici_state": 0.004001349828452877,
+     "delta": -0.001310999720026772
     },
     "rate_shock": {
-     "n": 1520416,
-     "events": 7544,
-     "ici_base": 0.004629253783820982,
-     "ici_state": 0.003878143380910179,
-     "delta": -0.000751110402910803
+     "n": 1503434,
+     "events": 8373,
+     "ici_base": 0.00493061658225714,
+     "ici_state": 0.003981252749072755,
+     "delta": -0.0009493638331843851
     },
     "post": {
-     "n": 1533573,
-     "events": 7162,
-     "ici_base": 0.004887338918311633,
-     "ici_state": 0.00412025527594373,
-     "delta": -0.0007670836423679028
+     "n": 1512206,
+     "events": 7922,
+     "ici_base": 0.0051421327257754395,
+     "ici_state": 0.004270883648359235,
+     "delta": -0.0008712490774162047
     }
    },
    "2->5": {
@@ -595,32 +595,32 @@
      "delta": 0.12417628813758196
     },
     "post_gfc": {
-     "n": 243703,
-     "events": 7889,
-     "ici_base": 0.040453551204810985,
-     "ici_state": 0.2017619807716764,
-     "delta": 0.16130842956686542
+     "n": 244346,
+     "events": 7894,
+     "ici_base": 0.040387816194284575,
+     "ici_state": 0.20164438951323058,
+     "delta": 0.161256573318946
     },
     "covid": {
-     "n": 19956,
-     "events": 120,
-     "ici_base": 0.024776607152693236,
-     "ici_state": 0.17414101763506895,
-     "delta": 0.14936441048237573
+     "n": 21272,
+     "events": 122,
+     "ici_base": 0.023951841518038672,
+     "ici_state": 0.1725193896112474,
+     "delta": 0.14856754809320874
     },
     "rate_shock": {
-     "n": 19397,
-     "events": 195,
-     "ici_base": 0.029098312205483864,
-     "ici_state": 0.19013249471567767,
-     "delta": 0.1610341825101938
+     "n": 23682,
+     "events": 214,
+     "ici_base": 0.027487442147285525,
+     "ici_state": 0.18368381048897897,
+     "delta": 0.15619636834169345
     },
     "post": {
-     "n": 5616,
-     "events": 65,
-     "ici_base": 0.02983786403925294,
-     "ici_state": 0.1427254801097394,
-     "delta": 0.11288761607048646
+     "n": 6814,
+     "events": 73,
+     "ici_base": 0.028233925750166974,
+     "ici_state": 0.14096950209297335,
+     "delta": 0.11273557634280637
     }
    }
   },
@@ -724,25 +724,25 @@
     "severity_vs_calm": 2.0075898901943536,
     "models": {
      "mnl_hazard": {
-      "expected_ce_count": 16441.30375029155,
-      "predicted_loss": 644968949.2055675,
-      "predicted_loss_rate": 0.006981977287298355,
-      "over(1)_under(<1)_factor": 1.0926287942362822,
-      "expected_over_realised_ce_count": 2.037588765682433
+      "expected_ce_count": 16466.6227020345,
+      "predicted_loss": 646132801.1870071,
+      "predicted_loss_rate": 0.006994576324988769,
+      "over(1)_under(<1)_factor": 1.094600452234262,
+      "expected_over_realised_ce_count": 2.0407265710787583
      },
      "gbm": {
-      "expected_ce_count": 20886.66635115583,
-      "predicted_loss": 794708211.2605841,
-      "predicted_loss_rate": 0.008602948541763697,
-      "over(1)_under(<1)_factor": 1.3462990361146352,
-      "expected_over_realised_ce_count": 2.5885074174192377
+      "expected_ce_count": 20911.10204698402,
+      "predicted_loss": 795050362.1443152,
+      "predicted_loss_rate": 0.008606652425031228,
+      "over(1)_under(<1)_factor": 1.3468786669759325,
+      "expected_over_realised_ce_count": 2.59153575994349
      },
      "mlp_hazard": {
-      "expected_ce_count": 8408.2250146503,
-      "predicted_loss": 315842582.36509174,
-      "predicted_loss_rate": 0.0034190882199072762,
-      "over(1)_under(<1)_factor": 0.535062502409015,
-      "expected_over_realised_ce_count": 1.0420405272834674
+      "expected_ce_count": 8382.089374626246,
+      "predicted_loss": 314744938.6414616,
+      "predicted_loss_rate": 0.003407205905948797,
+      "over(1)_under(<1)_factor": 0.5332030064755623,
+      "expected_over_realised_ce_count": 1.0388015088147535
      }
     }
    },
@@ -758,25 +758,25 @@
     "severity_vs_calm": 1.150722004590313,
     "models": {
      "mnl_hazard": {
-      "expected_ce_count": 1822.0434747974077,
-      "predicted_loss": 73130333.75217874,
-      "predicted_loss_rate": 0.0011854112086023202,
-      "over(1)_under(<1)_factor": 16.17414208868745,
-      "expected_over_realised_ce_count": 14.460662498392125
+      "expected_ce_count": 1870.1881746368376,
+      "predicted_loss": 75669869.43296172,
+      "predicted_loss_rate": 0.001226575988060967,
+      "over(1)_under(<1)_factor": 16.735807936945005,
+      "expected_over_realised_ce_count": 14.842763290768552
      },
      "gbm": {
-      "expected_ce_count": 9211.807141514211,
-      "predicted_loss": 433529990.69946295,
-      "predicted_loss_rate": 0.00702733440246459,
-      "over(1)_under(<1)_factor": 95.88327181771623,
-      "expected_over_realised_ce_count": 73.10958048820802
+      "expected_ce_count": 10106.355009722869,
+      "predicted_loss": 476701123.7314205,
+      "predicted_loss_rate": 0.007727119872575612,
+      "over(1)_under(<1)_factor": 105.43137592120266,
+      "expected_over_realised_ce_count": 80.2091667438323
      },
      "mlp_hazard": {
-      "expected_ce_count": 1301.180920405126,
-      "predicted_loss": 68580723.91169736,
-      "predicted_loss_rate": 0.0011116639928717019,
-      "over(1)_under(<1)_factor": 15.167910717483784,
-      "expected_over_realised_ce_count": 10.326832701627984
+      "expected_ce_count": 1045.2966998057466,
+      "predicted_loss": 52773861.63094042,
+      "predicted_loss_rate": 0.0008554415642425659,
+      "over(1)_under(<1)_factor": 11.671927267282998,
+      "expected_over_realised_ce_count": 8.296005554013862
      }
     }
    },
@@ -792,25 +792,25 @@
     "severity_vs_calm": 1.3163488352208632,
     "models": {
      "mnl_hazard": {
-      "expected_ce_count": 2052.307817208111,
-      "predicted_loss": 84129848.91823928,
-      "predicted_loss_rate": 0.0013183800215883633,
-      "over(1)_under(<1)_factor": 10.10464973435801,
-      "expected_over_realised_ce_count": 8.962042869904414
+      "expected_ce_count": 2195.5325441204986,
+      "predicted_loss": 91579954.87195475,
+      "predicted_loss_rate": 0.0014351289635440355,
+      "over(1)_under(<1)_factor": 10.999465452133883,
+      "expected_over_realised_ce_count": 9.587478358604798
      },
      "gbm": {
-      "expected_ce_count": 6991.678932007177,
-      "predicted_loss": 335262830.193616,
-      "predicted_loss_rate": 0.005253828730133487,
-      "over(1)_under(<1)_factor": 40.26767564207027,
-      "expected_over_realised_ce_count": 30.531349048066275
+      "expected_ce_count": 8350.5321808222,
+      "predicted_loss": 400192185.82547945,
+      "predicted_loss_rate": 0.006271322121365482,
+      "over(1)_under(<1)_factor": 48.06619667323436,
+      "expected_over_realised_ce_count": 36.46520602979127
      },
      "mlp_hazard": {
-      "expected_ce_count": 1703.4466321705531,
-      "predicted_loss": 97991575.71496943,
-      "predicted_loss_rate": 0.0015356040378977883,
-      "over(1)_under(<1)_factor": 11.769551024391777,
-      "expected_over_realised_ce_count": 7.4386315815307995
+      "expected_ce_count": 691.1408775307474,
+      "predicted_loss": 32079293.13467088,
+      "predicted_loss_rate": 0.000502707418582536,
+      "over(1)_under(<1)_factor": 3.85297281547084,
+      "expected_over_realised_ce_count": 3.0180824346320847
      }
     }
    },
@@ -826,25 +826,25 @@
     "severity_vs_calm": 0.3021870576950829,
     "models": {
      "mnl_hazard": {
-      "expected_ce_count": 586.9428977229593,
-      "predicted_loss": 26668729.69716045,
-      "predicted_loss_rate": 0.0004197539626796942,
-      "over(1)_under(<1)_factor": 83.22577140002979,
-      "expected_over_realised_ce_count": 7.8259053029727905
+      "expected_ce_count": 611.0139299795475,
+      "predicted_loss": 28366005.622886114,
+      "predicted_loss_rate": 0.0004464683320431532,
+      "over(1)_under(<1)_factor": 88.52250280798502,
+      "expected_over_realised_ce_count": 8.1468523997273
      },
      "gbm": {
-      "expected_ce_count": 2248.7968853002226,
-      "predicted_loss": 119172351.85573193,
-      "predicted_loss_rate": 0.00187571989747335,
-      "over(1)_under(<1)_factor": 371.9041373689839,
-      "expected_over_realised_ce_count": 29.983958470669634
+      "expected_ce_count": 2512.382828198764,
+      "predicted_loss": 132601652.13712505,
+      "predicted_loss_rate": 0.0020870911203677983,
+      "over(1)_under(<1)_factor": 413.8132904472643,
+      "expected_over_realised_ce_count": 33.49843770931685
      },
      "mlp_hazard": {
-      "expected_ce_count": 548.843773328129,
-      "predicted_loss": 34642483.06678794,
-      "predicted_loss_rate": 0.0005452572998216982,
-      "over(1)_under(<1)_factor": 108.10966285930293,
-      "expected_over_realised_ce_count": 7.3179169777083874
+      "expected_ce_count": 191.12840172346372,
+      "predicted_loss": 10723333.239301184,
+      "predicted_loss_rate": 0.0001687805032877443,
+      "over(1)_under(<1)_factor": 33.4645740893855,
+      "expected_over_realised_ce_count": 2.548378689646183
      }
     }
    }

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-07-20 20:22:36",
+  "generated": "2026-07-22 16:18:02",
   "script": "05-paper-workspaces/UKM4-mortgage-multistate/code/02_build_panel.py",
-  "parts_dir": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts",
-  "panel_path": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts/panel.parquet",
+  "parts_dir": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3",
+  "panel_path": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3/panel.parquet",
   "quarters": [
     "1999Q1",
     "1999Q2",
@@ -137,50 +137,50 @@
     "censored_no_successor": 224477
   },
   "monthly_state_counts": {
-    "CURRENT": 44321412,
-    "DELINQ_EARLY": 657549,
-    "DELINQ_SERIOUS": 426653,
-    "FORB_MOD": 462219,
+    "CURRENT": 44560024,
+    "DELINQ_EARLY": 675211,
+    "DELINQ_SERIOUS": 434265,
+    "FORB_MOD": 198333,
     "PREPAID": 611905,
     "CREDIT_EVENT": 12898,
     "OTHER_EXIT": 7020
   },
   "transitions_pooled": {
     "CURRENT": {
-      "CURRENT": 43209468,
-      "DELINQ_EARLY": 270409,
-      "DELINQ_SERIOUS": 739,
-      "FORB_MOD": 25521,
-      "PREPAID": 594592,
+      "CURRENT": 43434616,
+      "DELINQ_EARLY": 276234,
+      "DELINQ_SERIOUS": 769,
+      "FORB_MOD": 26192,
+      "PREPAID": 597371,
       "CREDIT_EVENT": 77,
-      "OTHER_EXIT": 4409
+      "OTHER_EXIT": 4631
     },
     "DELINQ_EARLY": {
-      "CURRENT": 220231,
-      "DELINQ_EARLY": 372780,
-      "DELINQ_SERIOUS": 46076,
-      "FORB_MOD": 6905,
-      "PREPAID": 8598,
+      "CURRENT": 224781,
+      "DELINQ_EARLY": 383286,
+      "DELINQ_SERIOUS": 47260,
+      "FORB_MOD": 7675,
+      "PREPAID": 8802,
       "CREDIT_EVENT": 116,
-      "OTHER_EXIT": 663
+      "OTHER_EXIT": 720
     },
     "DELINQ_SERIOUS": {
-      "CURRENT": 15990,
-      "DELINQ_EARLY": 9985,
-      "DELINQ_SERIOUS": 370062,
-      "FORB_MOD": 13046,
-      "PREPAID": 2837,
-      "CREDIT_EVENT": 12568,
-      "OTHER_EXIT": 1323
+      "CURRENT": 16342,
+      "DELINQ_EARLY": 10238,
+      "DELINQ_SERIOUS": 375342,
+      "FORB_MOD": 14451,
+      "PREPAID": 2955,
+      "CREDIT_EVENT": 12602,
+      "OTHER_EXIT": 1351
     },
     "FORB_MOD": {
-      "CURRENT": 20849,
-      "DELINQ_EARLY": 3998,
-      "DELINQ_SERIOUS": 9679,
-      "FORB_MOD": 416735,
-      "PREPAID": 5145,
-      "CREDIT_EVENT": 68,
-      "OTHER_EXIT": 487
+      "CURRENT": 29411,
+      "DELINQ_EARLY": 5076,
+      "DELINQ_SERIOUS": 10797,
+      "FORB_MOD": 150003,
+      "PREPAID": 2044,
+      "CREDIT_EVENT": 34,
+      "OTHER_EXIT": 180
     }
   },
   "transitions_by_regime": {
@@ -222,38 +222,38 @@
     },
     "covid": {
       "CURRENT": {
-        "CURRENT": 3961957,
-        "DELINQ_EARLY": 16668,
-        "DELINQ_SERIOUS": 32,
-        "FORB_MOD": 13126,
-        "PREPAID": 103946,
-        "OTHER_EXIT": 985
+        "CURRENT": 4013123,
+        "DELINQ_EARLY": 17612,
+        "DELINQ_SERIOUS": 49,
+        "FORB_MOD": 13467,
+        "PREPAID": 105501,
+        "OTHER_EXIT": 1098
       },
       "DELINQ_EARLY": {
-        "CURRENT": 14056,
-        "DELINQ_EARLY": 14918,
-        "DELINQ_SERIOUS": 1468,
-        "FORB_MOD": 2185,
-        "PREPAID": 817,
-        "OTHER_EXIT": 93
+        "CURRENT": 14831,
+        "DELINQ_EARLY": 16259,
+        "DELINQ_SERIOUS": 1677,
+        "FORB_MOD": 2400,
+        "PREPAID": 883,
+        "OTHER_EXIT": 109
       },
       "DELINQ_SERIOUS": {
-        "CURRENT": 505,
-        "DELINQ_EARLY": 353,
-        "DELINQ_SERIOUS": 14934,
-        "FORB_MOD": 3766,
-        "PREPAID": 278,
-        "CREDIT_EVENT": 120,
-        "OTHER_EXIT": 120
+        "CURRENT": 607,
+        "DELINQ_EARLY": 381,
+        "DELINQ_SERIOUS": 15872,
+        "FORB_MOD": 3988,
+        "PREPAID": 302,
+        "CREDIT_EVENT": 122,
+        "OTHER_EXIT": 126
       },
       "FORB_MOD": {
-        "CURRENT": 5730,
-        "DELINQ_EARLY": 594,
-        "DELINQ_SERIOUS": 3773,
-        "FORB_MOD": 168432,
-        "PREPAID": 3224,
-        "CREDIT_EVENT": 5,
-        "OTHER_EXIT": 226
+        "CURRENT": 11818,
+        "DELINQ_EARLY": 1070,
+        "DELINQ_SERIOUS": 4058,
+        "FORB_MOD": 105285,
+        "PREPAID": 1579,
+        "CREDIT_EVENT": 3,
+        "OTHER_EXIT": 91
       }
     },
     "gfc": {
@@ -292,113 +292,113 @@
     },
     "post": {
       "CURRENT": {
-        "CURRENT": 1852471,
-        "DELINQ_EARLY": 8388,
-        "DELINQ_SERIOUS": 13,
-        "FORB_MOD": 263,
-        "PREPAID": 12594,
-        "OTHER_EXIT": 180
+        "CURRENT": 1887014,
+        "DELINQ_EARLY": 9444,
+        "DELINQ_SERIOUS": 16,
+        "FORB_MOD": 309,
+        "PREPAID": 12775,
+        "OTHER_EXIT": 193
       },
       "DELINQ_EARLY": {
-        "CURRENT": 7074,
-        "DELINQ_EARLY": 10172,
-        "DELINQ_SERIOUS": 1071,
-        "FORB_MOD": 477,
-        "PREPAID": 244,
-        "OTHER_EXIT": 13
+        "CURRENT": 7869,
+        "DELINQ_EARLY": 12122,
+        "DELINQ_SERIOUS": 1269,
+        "FORB_MOD": 592,
+        "PREPAID": 263,
+        "OTHER_EXIT": 18
       },
       "DELINQ_SERIOUS": {
-        "CURRENT": 263,
-        "DELINQ_EARLY": 202,
-        "DELINQ_SERIOUS": 3871,
-        "FORB_MOD": 1103,
-        "PREPAID": 112,
-        "CREDIT_EVENT": 65,
-        "OTHER_EXIT": 19
+        "CURRENT": 300,
+        "DELINQ_EARLY": 235,
+        "DELINQ_SERIOUS": 4693,
+        "FORB_MOD": 1387,
+        "PREPAID": 126,
+        "CREDIT_EVENT": 73,
+        "OTHER_EXIT": 26
       },
       "FORB_MOD": {
-        "CURRENT": 652,
-        "DELINQ_EARLY": 163,
-        "DELINQ_SERIOUS": 674,
-        "FORB_MOD": 45450,
-        "PREPAID": 268,
-        "CREDIT_EVENT": 10,
-        "OTHER_EXIT": 30
+        "CURRENT": 1114,
+        "DELINQ_EARLY": 258,
+        "DELINQ_SERIOUS": 850,
+        "FORB_MOD": 4835,
+        "PREPAID": 54,
+        "CREDIT_EVENT": 2,
+        "OTHER_EXIT": 5
       }
     },
     "post_gfc": {
       "CURRENT": {
-        "CURRENT": 18474476,
-        "DELINQ_EARLY": 110690,
+        "CURRENT": 18479008,
+        "DELINQ_EARLY": 111154,
         "DELINQ_SERIOUS": 265,
-        "FORB_MOD": 7535,
-        "PREPAID": 230831,
+        "FORB_MOD": 7569,
+        "PREPAID": 230869,
         "CREDIT_EVENT": 43,
-        "OTHER_EXIT": 2274
+        "OTHER_EXIT": 2294
       },
       "DELINQ_EARLY": {
-        "CURRENT": 92917,
-        "DELINQ_EARLY": 182406,
-        "DELINQ_SERIOUS": 20903,
-        "FORB_MOD": 3067,
-        "PREPAID": 2575,
+        "CURRENT": 93322,
+        "DELINQ_EARLY": 184112,
+        "DELINQ_SERIOUS": 21025,
+        "FORB_MOD": 3124,
+        "PREPAID": 2587,
         "CREDIT_EVENT": 74,
-        "OTHER_EXIT": 391
+        "OTHER_EXIT": 408
       },
       "DELINQ_SERIOUS": {
-        "CURRENT": 7905,
-        "DELINQ_EARLY": 5190,
-        "DELINQ_SERIOUS": 216189,
-        "FORB_MOD": 5343,
-        "PREPAID": 1187,
-        "CREDIT_EVENT": 7889,
-        "OTHER_EXIT": 695
+        "CURRENT": 7929,
+        "DELINQ_EARLY": 5247,
+        "DELINQ_SERIOUS": 216669,
+        "FORB_MOD": 5412,
+        "PREPAID": 1195,
+        "CREDIT_EVENT": 7894,
+        "OTHER_EXIT": 696
       },
       "FORB_MOD": {
-        "CURRENT": 9897,
-        "DELINQ_EARLY": 2245,
-        "DELINQ_SERIOUS": 2983,
-        "FORB_MOD": 30712,
-        "PREPAID": 244,
-        "CREDIT_EVENT": 26,
-        "OTHER_EXIT": 95
+        "CURRENT": 10246,
+        "DELINQ_EARLY": 2398,
+        "DELINQ_SERIOUS": 3045,
+        "FORB_MOD": 22198,
+        "PREPAID": 186,
+        "CREDIT_EVENT": 21,
+        "OTHER_EXIT": 57
       }
     },
     "rate_shock": {
       "CURRENT": {
-        "CURRENT": 5974103,
-        "DELINQ_EARLY": 27890,
-        "DELINQ_SERIOUS": 46,
-        "FORB_MOD": 1212,
-        "PREPAID": 38429,
+        "CURRENT": 6109010,
+        "DELINQ_EARLY": 31251,
+        "DELINQ_SERIOUS": 56,
+        "FORB_MOD": 1462,
+        "PREPAID": 39434,
         "CREDIT_EVENT": 1,
-        "OTHER_EXIT": 525
+        "OTHER_EXIT": 601
       },
       "DELINQ_EARLY": {
-        "CURRENT": 23375,
-        "DELINQ_EARLY": 28010,
-        "DELINQ_SERIOUS": 2628,
-        "FORB_MOD": 1174,
-        "PREPAID": 734,
-        "OTHER_EXIT": 82
+        "CURRENT": 25950,
+        "DELINQ_EARLY": 33519,
+        "DELINQ_SERIOUS": 3283,
+        "FORB_MOD": 1557,
+        "PREPAID": 841,
+        "OTHER_EXIT": 101
       },
       "DELINQ_SERIOUS": {
-        "CURRENT": 941,
-        "DELINQ_EARLY": 543,
-        "DELINQ_SERIOUS": 14545,
-        "FORB_MOD": 2822,
-        "PREPAID": 351,
-        "CREDIT_EVENT": 195,
-        "OTHER_EXIT": 93
+        "CURRENT": 1130,
+        "DELINQ_EARLY": 678,
+        "DELINQ_SERIOUS": 17585,
+        "FORB_MOD": 3652,
+        "PREPAID": 423,
+        "CREDIT_EVENT": 214,
+        "OTHER_EXIT": 107
       },
       "FORB_MOD": {
-        "CURRENT": 2013,
-        "DELINQ_EARLY": 474,
-        "DELINQ_SERIOUS": 2072,
-        "FORB_MOD": 172141,
-        "PREPAID": 1406,
-        "CREDIT_EVENT": 27,
-        "OTHER_EXIT": 131
+        "CURRENT": 3676,
+        "DELINQ_EARLY": 828,
+        "DELINQ_SERIOUS": 2667,
+        "FORB_MOD": 17685,
+        "PREPAID": 222,
+        "CREDIT_EVENT": 8,
+        "OTHER_EXIT": 22
       }
     }
   }

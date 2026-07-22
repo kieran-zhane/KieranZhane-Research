@@ -4,16 +4,16 @@ composition across regimes?
 
 The FORB_MOD state (3) pools three triggers, recorded per loan-month in the
 `from_fsrc` bitmask: bit 1 = modification_flag 'Y', bit 2 = borrower-assistance
-F/R/T, bit 4 = payment-deferral Y/P. In the calm era FORB_MOD is mostly
+F/R/T, bit 4 = payment-deferral 'Y' (current-period only; 'P' is a prior-period marker and was found to trap performing loans, see RESULTS.md defect notice). In the calm era FORB_MOD is mostly
 modification-flag driven; in COVID it is mostly assistance/deferral driven. If the
 FORB_MOD -> CURRENT exit-rate collapse holds WITHIN a fixed trigger source across
 regimes, it is behavioural/institutional change (the finding stands). If the
 collapse only appears when the source mix changes, it is composition drift (the
 finding must be reframed).
 
-This refits the same three families as 03 on the v2 panel (identical transitions,
+This refits the same three families as 03 on the v3 panel (identical transitions,
 plus the from_fsrc column), then decomposes the 3->0 transition by trigger source
-x regime. Deterministic (SEED=0). Requires the v2 panel (extraction with fsrc).
+x regime. Deterministic (SEED=0). Requires the v3 panel (fsrc + corrected deferral rule).
 """
 import json
 import time
@@ -27,7 +27,7 @@ from sklearn.isotonic import IsotonicRegression
 from sklearn.linear_model import LogisticRegression
 from sklearn.neural_network import MLPClassifier
 
-PANEL = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v2/panel.parquet")
+PANEL = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3/panel.parquet")
 OUT = Path(__file__).resolve().parent.parent / "results"
 SEED = 0
 F_KEEP = 0.08

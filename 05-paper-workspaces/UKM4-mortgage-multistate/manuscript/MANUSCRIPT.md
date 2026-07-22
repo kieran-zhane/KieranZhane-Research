@@ -52,13 +52,33 @@ The design is strictly out-of-time. All model fitting and all calibration use on
 
 ### 4.2 Three model families as a calibration test
 
-Three discrete-time hazard models predict the next-month state given the current state and covariates. The first is a multinomial logistic hazard, the econometric baseline. The second is a gradient-boosted hazard, a histogram gradient-boosting classifier over the same design. The third is a neural hazard, a small multilayer perceptron in the spirit of deep discrete-time competing-risk models, labelled honestly as a multilayer-perceptron hazard rather than as any specific published architecture. The three are run not as a contest to crown a winner but as a calibration test: a calibration failure common to all three families is evidence about the regime, not about a modelling choice, because it is implausible that three learners of such different inductive biases share an estimator-specific artefact.
+Let $S_t \in \{0,1,2,3,4,5\}$ denote the state of a loan in month $t$, indexing current, early delinquency, serious delinquency, forbearance or modification, prepayment, and credit event, the last two absorbing. For a loan observed in state $j$ at month $t$ with covariate vector $x_t$, the discrete-time transition hazard is
 
-The dominant current-to-current training cell is downsampled at an 8 per cent keep rate with a compensating weight, so that the models remain calibrated while the fit is tractable; the two weight-capable families receive the sample weights directly, and the neural family, which cannot take sample weights in this implementation, receives the equivalent prior correction applied to its predicted current-to-current probability and renormalised. All randomness is governed by a fixed seed.
+$$p_{jk}(x_t) \;=\; \Pr\!\left(S_{t+1}=k \mid S_t=j,\, x_t\right), \qquad \sum_{k} p_{jk}(x_t) = 1,$$
+
+where $x_t$ collects the origination covariates, an indicator of the current state, the duration already spent in that state, and the loan age, all measurable at $t$. Estimation targets $p_{jk}$ directly on the person-period representation, so that the model is a competing-risk hazard over the full exit-state space rather than a binary default classifier.
+
+Three discrete-time hazard models predict the next-month state given the current state and covariates. The first is a multinomial logistic hazard, the econometric baseline, which specifies
+
+$$p_{jk}(x_t) \;=\; \frac{\exp\!\left(\beta_k^{\top} x_t\right)}{\sum_{m} \exp\!\left(\beta_m^{\top} x_t\right)}.$$ The second is a gradient-boosted hazard, a histogram gradient-boosting classifier over the same design. The third is a neural hazard, a small multilayer perceptron in the spirit of deep discrete-time competing-risk models, labelled honestly as a multilayer-perceptron hazard rather than as any specific published architecture. The three are run not as a contest to crown a winner but as a calibration test: a calibration failure common to all three families is evidence about the regime, not about a modelling choice, because it is implausible that three learners of such different inductive biases share an estimator-specific artefact.
+
+The dominant current-to-current training cell is downsampled at a keep rate $\kappa = 0.08$ with the compensating weight
+
+$$w_i \;=\; \begin{cases} \kappa^{-1}, & (j,k) = (\text{current},\,\text{current}),\\[2pt] 1, & \text{otherwise,} \end{cases}$$
+
+so that the models remain calibrated while the fit is tractable; the two weight-capable families receive the sample weights directly, and the neural family, which cannot take sample weights in this implementation, receives the equivalent prior correction applied to its predicted current-to-current probability and renormalised. All randomness is governed by a fixed seed.
 
 ### 4.3 Transition-specific calibration
 
-For each model family, each regime, and each of the informative transitions, we compute the realised transition frequency, the mean predicted transition probability, a Wilson 95 per cent interval on the realised frequency, the expected calibration error over quantile bins, and the integrated calibration index. The integrated calibration index is the mean absolute difference between an isotonic-smoothed estimate of the observed transition probability and the predicted probability, the competing-risk calibration measure adapted from biostatistics; it is reported per transition and per regime. The informative transitions are the movements out of the current, early-delinquency, serious-delinquency, and forbearance-or-modification states into the outcomes that matter for loss and cure.
+For each model family, each regime, and each of the informative transitions, we compute the realised transition frequency, the mean predicted transition probability, a Wilson 95 per cent interval on the realised frequency, the expected calibration error over quantile bins, and the integrated calibration index. Writing $p_i$ for the predicted probability of the transition of interest on person-period row $i$ and $y_i \in \{0,1\}$ for whether that transition was realised, the expected calibration error over quantile bins $B_1,\dots,B_M$ is
+
+$$\mathrm{ECE} \;=\; \sum_{m=1}^{M} \frac{|B_m|}{n} \left| \, \overline{y}(B_m) - \overline{p}(B_m) \, \right|,$$
+
+and the integrated calibration index is
+
+$$\mathrm{ICI} \;=\; \frac{1}{n} \sum_{i=1}^{n} \left| \, \hat{g}(p_i) - p_i \, \right|,$$
+
+where $\hat{g}$ is an isotonic regression of $y$ on $p$, an estimate of the observed transition probability as a function of the predicted one. The index is the competing-risk calibration measure adapted from biostatistics[12]; unlike the binned error it does not depend on a bin count, and it penalises miscalibration wherever it occurs on the probability scale. Both are reported per transition and per regime. The informative transitions are the movements out of the current, early-delinquency, serious-delinquency, and forbearance-or-modification states into the outcomes that matter for loss and cure.
 
 Alongside the transition-specific measures we compute, for each model and regime, a single pooled confidence calibration error over the model's top predicted class, the statistic a conventional validation would report. The comparison between the pooled statistic and the worst transition-specific index is the paper's central object.
 

@@ -1,0 +1,56 @@
+[A] training rows 618,199 (weighted N 5,107,902); class counts [422805, 74544, 18279, 284, 101500, 787]; property_state cats 54  (2s)
+[fit] mnl done (3s)
+[fit] gbm (base) done (4s)
+[fit] gbm (+property_state) done (7s)
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (40) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[fit] mlp done (39s)
+[B] row group 20/107  (54s)
+[B] row group 40/107  (80s)
+[B] row group 60/107  (109s)
+[B] row group 80/107  (133s)
+[B] row group 100/107  (150s)
+[B] streamed evaluation done (152s)
+
+=== ARM 1 SPATIAL: population-weighted SD of per-state residuals ===
+  transition 0->1:
+    calm_control SD=0.0011  mean_resid=-0.0023  n_states=53  worst=GU(-0.0088)
+    gfc          SD=0.0012  mean_resid=-0.0005  n_states=54  worst=VI(-0.0077)
+    post_gfc     SD=0.0006  mean_resid=-0.0020  n_states=54  worst=VI(-0.0056)
+    covid        SD=0.0008  mean_resid=-0.0039  n_states=54  worst=FL(-0.0053)
+    rate_shock   SD=0.0005  mean_resid=-0.0024  n_states=54  worst=GU(+0.0062)
+    post         SD=0.0007  mean_resid=-0.0031  n_states=53  worst=GU(+0.0168)
+  transition 2->5:
+    calm_control SD=0.0135  mean_resid=+0.0325  n_states=4  worst=TX(+0.0531)
+    gfc          SD=0.0173  mean_resid=+0.0196  n_states=45  worst=HI(-0.0652)
+    post_gfc     SD=0.0157  mean_resid=+0.0237  n_states=50  worst=MI(+0.0646)
+    covid        SD=0.0146  mean_resid=-0.0130  n_states=29  worst=CO(-0.0638)
+    rate_shock   SD=0.0144  mean_resid=-0.0100  n_states=34  worst=CO(-0.0618)
+    post         SD=0.0131  mean_resid=-0.0087  n_states=10  worst=NY(-0.0372)
+
+=== ARM 1 A/B: property_state one-hot ICI delta (neg = improves) ===
+  transition 0->1:
+    calm_control base=0.0043 state=0.0036 delta=-0.0007  (n=1,262,501, ev=9346)
+    gfc          base=0.0052 state=0.0045 delta=-0.0007  (n=1,568,693, ev=11318)
+    post_gfc     base=0.0059 state=0.0052 delta=-0.0007  (n=1,665,615, ev=18638)
+    covid        base=0.0053 state=0.0040 delta=-0.0013  (n=1,560,945, ev=7704)
+    rate_shock   base=0.0049 state=0.0040 delta=-0.0009  (n=1,503,434, ev=8373)
+    post         base=0.0051 state=0.0043 delta=-0.0009  (n=1,512,206, ev=7922)
+  transition 2->5:
+    calm_control base=0.0508 state=0.1971 delta=+0.1462  (n=4,460, ev=178)
+    gfc          base=0.0386 state=0.1628 delta=+0.1242  (n=113,534, ev=3339)
+    post_gfc     base=0.0404 state=0.2016 delta=+0.1613  (n=244,346, ev=7894)
+    covid        base=0.0240 state=0.1725 delta=+0.1486  (n=21,272, ev=122)
+    rate_shock   base=0.0275 state=0.1837 delta=+0.1562  (n=23,682, ev=214)
+    post         base=0.0282 state=0.1410 delta=+0.1127  (n=6,814, ev=73)
+
+=== ARM 2 PORTFOLIO LOSS (severity_bar=0.2201 from 802 calm CE) ===
+regime       atrisk_loans  realised_rate  gbm_pred_rate   factor  real_sev
+calm_pre          247,085        0.00037        0.00364     9.96     0.163
+gfc               249,136        0.00517        0.00504     0.98     0.422
+post_gfc          451,732        0.00639        0.00861     1.35     0.442
+covid             269,412        0.00007        0.00773   105.43     0.253
+rate_shock        250,717        0.00013        0.00627    48.07     0.290
+post              233,918        0.00001        0.00209   413.81     0.067
+
+DONE in 153.7s -> results/spatial_loss.json
