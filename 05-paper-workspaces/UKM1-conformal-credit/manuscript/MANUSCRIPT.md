@@ -2,7 +2,7 @@
 
 Target journal: European Journal of Operational Research
 Manuscript type: Innovative Applications of O.R. / Decision Analytics
-Status: G2-real draft. Empirical results computed on the Freddie Mac Single-Family Loan-Level Dataset (1999 to 2025). Every numeric claim traces to results/gse_coverage.json, results/multiregime_coverage.json, results/repair_fairness.json, or results/survival_gse.json.
+Status: G5 complete. Three-referee red team addressed (see manuscript/response-to-reviewers.md); references verified; every empirical number computed on the Freddie Mac Single-Family Loan-Level Dataset with SEED=0. The mechanism claim was corrected from concept shift to covariate shift of the defaulter distribution after a referee-demanded experiment.
 
 Kieran Zhane
 

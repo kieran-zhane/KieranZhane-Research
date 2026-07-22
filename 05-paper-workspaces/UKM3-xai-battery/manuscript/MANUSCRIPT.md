@@ -2,7 +2,7 @@
 
 Target journal: European Journal of Operational Research
 Manuscript type: Innovative Applications of O.R. / Decision Analytics
-Status: G3 draft with the empirical headline now run on real data. The pre-registered wedge (recourse robustness across a macroeconomic regime boundary) has been computed on the Freddie Mac Single-Family Loan-Level dataset across a genuine pre-crisis to global-financial-crisis retrain boundary, using the pre-specified battery metrics unchanged; Section 5 now reports those real results. Section 6 retains the public UCI Taiwan cross-section as a secondary in-sample battery demonstration, labelled as such wherever it appears. Every number traces to results/xai_temporal_gse.json (regime arm) or code/battery_report.json (Taiwan arm).
+Status: G5 complete. Three-referee red team addressed (see manuscript/response-to-reviewers.md); references verified; every empirical number computed with SEED=0. The pre-registered battery was run on a real regime retrain rather than a bootstrap surrogate.
 
 Kieran Zhane
 
@@ -99,6 +99,7 @@ Table 1: Mapping of each battery test to the two supervisory documents, with the
 | T4 recourse validity | Annex I, p. 23 | para 64, p. 24 (actionable; extended) | yes | validity under the pre-crisis model |
 | T4 recourse robustness | Annex I, p. 23 | para 41, p. 18 | bootstrap (estimation variance) | temporal-regime robustness, computed (the wedge) |
 
+Where this study draws on the Freddie Mac Single-Family Loan-Level Dataset, the licence prohibits redistribution of the underlying rows. We therefore release the code that rebuilds every input from a reader's own licensed download, and publish no rows.
 ## 4 The battery
 
 This section gives the formal definition of every metric, matching the released code exactly, and states the pre-specified constants. The battery is the contribution; the model zoo exists only to give the battery something to explain across model classes, and the design resists drifting into a model comparison. All metrics are fixed in code before any result is observed.
