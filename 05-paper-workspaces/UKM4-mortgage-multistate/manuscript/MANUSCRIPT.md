@@ -8,7 +8,7 @@ kieranzhane@gmail.com
 
 ## Abstract
 
-A mortgage risk model calibrated in a calm market must remain reliable when the market changes, and the standard evidence that it does is a calibration statistic computed on the pooled prediction. This paper shows that pooled calibration is the wrong test for a multistate model, because it is dominated by the one transition that does not break. We build a leakage-free multistate performance panel from the public Freddie Mac Single-Family Loan-Level Dataset, spanning 1999 to 2025 and 45.6 million monthly transition rows, in which each loan-month occupies one of six states: current, early delinquency, serious delinquency, forbearance or modification, prepayment, and credit event. Three model families, a discrete-time multinomial hazard, a gradient-boosted hazard, and a neural hazard, are calibrated once on the pre-2007 calm era and evaluated out-of-time, transition by transition, across the global financial crisis, the COVID-19 forbearance period, and the 2022 to 2024 rate-hiking regime. The pooled confidence calibration error stays low in every regime, which would ordinarily be read as the model surviving. The transition-specific audit contradicts this directly. [Results pending final G2 numbers.] We interpret this as the multistate generalisation of a class-conditional reliability failure, provide a released build recipe for the panel, and connect calibration failure to portfolio-level loss. All results are produced in Python from public data with a fixed seed.
+A mortgage risk model calibrated in a calm market must remain reliable when the market changes, and the standard evidence that it does is a calibration statistic computed on the pooled prediction. This paper shows that pooled calibration is the wrong test for a multistate model, because it is dominated by the one transition that does not break. We build a leakage-free multistate performance panel from the public Freddie Mac Single-Family Loan-Level Dataset, spanning 1999 to 2025 and 45.6 million monthly transition rows, in which each loan-month occupies one of six states: current, early delinquency, serious delinquency, forbearance or modification, prepayment, and credit event. Three model families, a discrete-time multinomial hazard, a gradient-boosted hazard and a neural hazard, are calibrated once on the pre-2007 calm era and evaluated out-of-time, transition by transition, across the global financial crisis, the COVID-19 forbearance period and the 2022 to 2024 rate-hiking regime. The pooled calibration error never exceeds 0.05 in any regime for any family, which would ordinarily be read as the model surviving. On the same predictions the transition out of forbearance carries an integrated calibration index of 0.80 in the pandemic, larger by a factor of sixteen, while the transition into forbearance from serious delinquency, assigned a structural zero by the calm-fitted model, accounts for a fifth of movements out of serious delinquency by 2025. The pooled statistic passes because the high-volume current-to-delinquency transition never breaks, with an index between 0.0043 and 0.0058 in every regime. Decomposing the forbearance state further shows its apparent behavioural collapse is not behavioural: no trigger source collapses, and the pooled exit rate falls from 0.787 to 0.095 only because the state's composition inverts from wholly modification-driven to 96 per cent assistance-driven, so the label denotes a different economic object over time. Calibration failure carries into portfolio loss, where crisis-era aggregate loss matches realised within 2 per cent only because a twofold over-prediction of event frequency cancels a twofold under-estimate of severity. We release the panel build recipe. All results are produced in Python from public data with a fixed seed.
 
 ## 1. Introduction
 
@@ -92,15 +92,133 @@ Two secondary arms are scoped modestly. The regional arm asks whether property-s
 
 ## 5. Results
 
-[Section pending completion of the G2 gate: the composition-attack verdict on Finding 1, the spatial and portfolio-loss arms, and the independent QA audit of every number. The findings established on the full panel, to be finalised here, are the pooled-conceals-transition-specific headline, the appearance of a training-absent pathway, and the sign-flipping bias by transition, as recorded in RESULTS.md.]
+### 5.1 Pooled calibration passes in every regime
+
+Table 1 reports the pooled confidence calibration error for each model family and regime, the statistic a conventional out-of-time validation would report.
+
+| model | calm control | gfc | post-gfc | covid | rate shock | post |
+|---|---:|---:|---:|---:|---:|---:|
+| multinomial hazard | 0.0039 | 0.0050 | 0.0041 | 0.0389 | 0.0079 | 0.0189 |
+| gradient boosting | 0.0071 | 0.0086 | 0.0114 | 0.0496 | 0.0105 | 0.0134 |
+| MLP hazard | 0.0036 | 0.0041 | 0.0129 | 0.0468 | 0.0103 | 0.0072 |
+
+Table 1. Pooled confidence calibration error by model family and regime. Every entry lies at or below 0.05.
+
+No entry exceeds 0.05. On this evidence a calm-calibrated multistate model passes the financial crisis, the pandemic and the rate shock with a calibration error that never leaves the range routinely accepted in model validation. The rest of this section shows that this reading is wrong, and shows precisely why the statistic cannot see the failure.
+
+### 5.2 Transition-specific calibration fails, by up to a factor of sixteen
+
+Table 2 reports, for the gradient-boosted hazard, the realised transition frequency, the mean predicted probability and the integrated calibration index for each informative transition and regime.
+
+| transition | calm control | gfc | post-gfc | covid | rate shock | post |
+|---|---|---|---|---|---|---|
+| current to early delinquency | .0074/.0097/.0043 | .0086/.0090/.0051 | .0059/.0079/.0058 | .0042/.0081/.0052 | .0051/.0074/.0049 | .0049/.0081/.0051 |
+| serious delinquency to credit event | .0399/.0119/.0508 | .0294/.0098/.0386 | .0323/.0086/.0404 | .0057/.0184/.0240 | .0090/.0188/.0275 | .0107/.0179/.0282 |
+| serious delinquency to forbearance | .0002/.0000/n.a. | .0001/.0000/.0001 | .0221/.0000/.0221 | .1875/.0000/.1875 | .1542/.0000/.1542 | .2036/.0000/.2036 |
+| forbearance to current | .7586/.6766/n.a. | .7870/.6563/.2221 | .2690/.7813/.5834 | .0955/.8779/.7958 | .1465/.8193/.7064 | .1566/.7856/.6737 |
+| forbearance to serious delinquency | .0115/.0027/n.a. | .0595/.0041/.0606 | .0799/.0062/.0834 | .0328/.0012/.0325 | .1063/.0013/.1061 | .1195/.0016/.1193 |
+| serious delinquency to current | .0740/.0350/.0991 | .0419/.0583/.0939 | .0324/.0814/.1071 | .0285/.0956/.1168 | .0477/.0940/.1300 | .0440/.1004/.1315 |
+
+Table 2. Realised frequency, mean predicted probability and integrated calibration index, gradient-boosted hazard. Cells marked n.a. have too few events for a stable index.
+
+The contrast with Table 1 is the paper's central result. In the COVID-19 regime the pooled statistic reads 0.0496 while the forbearance-exit transition carries an index of 0.7958, larger by a factor of sixteen. The mechanism is arithmetic rather than subtle. A pooled statistic weights each transition by its frequency, the overwhelming majority of loan-months are loans that were current and remained current or slipped to early delinquency, and the current-to-early-delinquency transition is precisely the one that never breaks: its index stays between 0.0043 and 0.0058 in every regime, including the crisis. The pooled reliability of a multistate model is therefore, to a very good approximation, the reliability of its most frequent transition, and that transition is the one least disturbed by a regime change. The transitions that determine loss, cure and forbearance behaviour are simultaneously the rarest and the worst calibrated.
+
+### 5.3 The forbearance failure is the state changing meaning, not borrowers changing behaviour
+
+The forbearance-exit collapse in Table 2 invites an immediate behavioural reading, that borrowers stopped leaving forbearance. Before adopting it we decompose the state by the trigger that placed each loan-month in it, because the mix of triggers is not constant across regimes. Table 3 gives the composition and Table 4 the exit rate by source.
+
+| regime | modification flag | borrower assistance | payment deferral | total |
+|---|---:|---:|---:|---:|
+| calm control | 87 | 0 | 0 | 87 |
+| gfc | 2,892 | 0 | 0 | 2,892 |
+| post-gfc | 7,411 | 30,367 | 455 | 38,094 |
+| covid | 706 | 119,197 | 6,821 | 123,813 |
+| rate shock | 1,394 | 22,159 | 1,787 | 25,086 |
+| post | 424 | 6,197 | 504 | 7,113 |
+
+Table 3. Composition of the forbearance or modification state, loan-months by trigger.
+
+| source | calm control | gfc | post-gfc | covid | rate shock | post |
+|---|---:|---:|---:|---:|---:|---:|
+| modification flag | 0.759 | 0.787 | 0.852 | 0.846 | 0.869 | 0.866 |
+| borrower assistance | n.a. | n.a. | 0.122 | 0.064 | 0.054 | 0.053 |
+| payment deferral | n.a. | n.a. | 0.659 | 0.774 | 0.815 | 0.845 |
+| pooled | 0.759 | 0.787 | 0.269 | 0.095 | 0.147 | 0.157 |
+
+Table 4. Realised exit-to-current rate from the forbearance or modification state, by trigger source.
+
+No source collapses. The modification sub-state is stable and mildly rising across every regime, from 0.787 in the financial crisis on 2,892 loan-months to 0.869 in the rate shock on 1,394. The deferral sub-state is likewise stable and rising, from 0.659 to 0.845. Only the assistance sub-state declines, and it declines modestly, from 0.122 to 0.054. The pooled rate nevertheless falls from 0.787 to 0.095 because the composition of the state inverts: it is essentially all modification in the calm era and the crisis, and 96 per cent borrower assistance in the pandemic.
+
+The behavioural reading is therefore not supported. What changed is what the state denotes. A permanent modification, after which the loan is contractually current, and a pandemic-era payment suspension designed to run for many months, are different economic objects that a single flag-driven label pools. A model calibrated when the label predominantly meant the first and applied when it predominantly means the second is miscalibrated by construction, and no recalibration of the pooled state repairs the conflation, because the pooled state is not a stable object to recalibrate. The sub-states must be modelled separately.
+
+This failure is invisible twice over. It is invisible to the pooled statistic of Table 1, and it is also invisible to the transition-specific audit of Table 2 taken alone, which would have supported a confident and incorrect behavioural claim. Only decomposing the state exposes it. We regard this as the strongest practical lesson of the paper: a reliability audit must interrogate not merely whether a predicted probability matches a realised frequency, but whether the event being predicted is still the same event.
+
+### 5.4 A transition absent from the calibration regime, which recalibration cannot repair
+
+The transition from serious delinquency into forbearance has a realised frequency of 0.0002 in the calm era, where the calm-fitted model predicts 0.0000, correctly for the world it was fitted in. It then rises to 0.0221 post-crisis, 0.1875 in the pandemic, 0.1542 in the rate shock and 0.2036 afterwards. The pathway is a policy creation, crisis-era modification programmes followed by statutory pandemic forbearance. Because the calm model assigns it a structural zero, its calibration index simply equals the realised rate, and no monotone recalibration of a probability the model sets to zero can recover it. This is a state-space break rather than parameter drift, and unlike the result of Section 5.3 it is robust to any sub-state definition, since the pathway is absent from calm training data however the destination is defined. The mirror transition behaves the same way: forbearance to serious delinquency rises from 0.0115 to 0.1195 against predictions near 0.0015, so loans in assistance increasingly roll into serious delinquency rather than curing.
+
+### 5.5 The direction of the error flips across transitions within the same regime
+
+Foreclosure is under-predicted in the model's own era, with a realised 0.0399 against 0.0119 predicted in the calm control and 0.0294 against 0.0098 in the crisis, and over-predicted afterwards, 0.0057 against 0.0184 in the pandemic and 0.0090 against 0.0188 in the rate shock, as moratoria and lengthened timelines suppressed completions. Cure from serious delinquency is over-predicted off-regime throughout, 0.0285 to 0.0477 realised against 0.0940 to 0.1004 predicted. A single scalar or single monotone adjustment therefore cannot repair the model, because within one regime its errors point in opposite directions on different transitions. All three families reproduce this pattern, which locates the failure in the data-generating regime rather than in an estimator.
+
+### 5.6 Regional dependence is measurable but not exploitable
+
+The population-weighted standard deviation of per-state calibration residuals is 0.0005 to 0.0012 for the early-delinquency transition and 0.0131 to 0.0173 for foreclosure. For early delinquency this dispersion is smaller than the population-level bias and the extreme units are small territories, so geography is calibration noise. For foreclosure the dispersion is genuine and comparable to the population bias, with the largest residuals in large foreclosure markets.
+
+Whether that dispersion is usable is settled by an A/B test. Adding a property-state indicator to the gradient-boosted model under the identical training rule changes the out-of-regime index by between -0.0007 and -0.0013 for early delinquency, a negligible improvement, and by between +0.113 and +0.161 for foreclosure, making that transition three to six times worse calibrated as the index rises from the 0.024 to 0.051 range to the 0.141 to 0.202 range. The foreclosure cell carries only 73 to 7,894 events spread across 54 states, so per-state effects overfit. Regional dependence is real and measurable, but naive regional controls degrade the thin high-severity transition out-of-regime, which is why this paper treats geography as a controlled component rather than as a contribution.
+
+### 5.7 Aggregate portfolio loss conceals the calibration failure by cancellation
+
+Table 5 sets the realised credit-event loss rate against the loss implied by each model's predicted credit-event hazard and a calm-era severity anchor of 0.2201 estimated from 802 calm credit events.
+
+| regime | at-risk loans | realised rate | predicted rate | ratio | realised severity |
+|---|---:|---:|---:|---:|---:|
+| calm (in-sample) | 247,085 | 0.00037 | 0.00364 | 9.96 | 0.163 |
+| gfc | 249,136 | 0.00517 | 0.00504 | 0.98 | 0.422 |
+| post-gfc | 451,732 | 0.00639 | 0.00861 | 1.35 | 0.442 |
+| covid | 269,412 | 0.00007 | 0.00773 | 105.4 | 0.253 |
+| rate shock | 250,717 | 0.00013 | 0.00627 | 48.1 | 0.290 |
+| post | 233,918 | 0.00001 | 0.00209 | 413.8 | 0.067 |
+
+Table 5. Realised against predicted portfolio credit-event loss rate, gradient-boosted hazard.
+
+The crisis row is the instructive one. Aggregate predicted loss in the financial crisis is within 2 per cent of realised, which reads as a model that came through the crisis intact. It did not. The frequency channel over-predicts credit events by roughly a factor of two, while the calm severity anchor under-states realised crisis severity by roughly the same factor, 0.422 realised against 0.2201 assumed, and the two errors cancel. An aggregate loss check would have certified this model in the one episode it most needed to be questioned. In the modern regimes nothing cancels and the over-prediction runs to one and two orders of magnitude, because moratoria and forbearance broke the mapping from serious delinquency to a completed loss. We report those multiples as orders of magnitude rather than point estimates, for reasons set out in Section 5.8.
+
+### 5.8 Limits of these results
+
+Six limits bound the claims. First, modern-regime credit events are thin, with 122 events in the pandemic, 214 in the rate shock and 73 afterwards in the foreclosure evaluation, so the direction of the loss over-prediction is robust across all three families but the exact multiples are not. Second, loss realisation is right-censored for recent vintages, since a recent loan that will eventually produce a loss has not yet done so, which contributes to the small realised rates in the last three rows of Table 5 independently of any policy effect; the crisis and post-crisis rows, which are fully matured, carry the weight of the cancellation argument. Third, the calm ratio of 9.96 in Table 5 is partly in-sample and is inflated by a family-specific over-weighting of the near-zero direct current-to-credit-event hazard summed over long at-risk histories, which is why all three families are reported. Fourth, the calm-control forbearance cells are thin at 87 loan-months, because active assistance is rare before 2007, so the crisis row is used as the early comparison throughout Section 5.3. Fifth, the neural family is capped at 40 iterations and did not fully converge; it is reported for agreement of pattern across families rather than as a tuned benchmark. Sixth, the panel samples 8,000 loans per origination quarter under a quarter-dependent seed, and although the rule reproduces byte-identically, point estimates on a full licensed download could differ from these figures.
+
+A defect in our own state definition, found and corrected during this work, is reported in Appendix A, because it materially changed the results and because the way it was found is part of the paper's argument.
 
 ## 6. Discussion
 
-[Pending Results.]
+The practical implication is narrow and actionable. A multistate credit model should not be validated by a pooled calibration statistic, because that statistic is a frequency-weighted average dominated by the transition least sensitive to the conditions the validation exists to probe. Section 5.2 quantifies the gap at a factor of sixteen in the pandemic. Validation should be conducted transition by transition, with the rare transitions that drive loss and cure reported separately and with interval estimates, and a supervisor reviewing a multistate model has a concrete question to ask: not what the calibration error is, but what it is on the transition into foreclosure and on the transition out of forbearance.
+
+The deeper implication concerns what a state means. The result of Section 5.3 is not that a model degraded, but that a label ceased to denote a stable object while the model continued to treat it as one. The forbearance state of 2021 and the modification state of 2005 share a field in a data dictionary and very little else, and pooling them produced an apparent behavioural collapse that survives neither decomposition nor interpretation. This is a species of failure that no amount of recalibration addresses, because recalibration presumes the target is fixed. It is also a failure that the current supervisory vocabulary handles poorly: model risk frameworks ask whether a model still fits, and rarely whether the administrative categories it consumes still mean what they meant at fitting time. The mortgage case is unlikely to be unique, since any prediction target defined by an administrative flag inherits the flag's institutional history.
+
+The results also caution against the reflex of adding structure to fix an out-of-regime failure. Regional dependence is genuinely present in the foreclosure residuals, and adding it made calibration substantially worse on precisely that transition, because the cell is thin and per-state effects overfit. When the failure is temporal, spatial richness is not a remedy for it.
+
+Finally, the cancellation in Table 5 is a warning about aggregate validation generally. A portfolio-loss check certified the crisis-era model to within 2 per cent while both of its components were wrong by roughly a factor of two in opposing directions. Aggregates are where errors go to hide, and a validation regime built on them will be most reassuring exactly when it is least informative.
+
+Two limits of interpretation should be stated plainly. This is a measurement exercise, not an identification exercise: we do not claim to estimate the causal effect of forbearance policy on borrower behaviour, and Section 5.3 is deliberately framed as a statement about what the data record rather than about why borrowers acted as they did. And the setting is the United States agency market through a particular set of policy episodes; the specific magnitudes are not portable, though the validation lesson is.
 
 ## 7. Conclusion
 
-[Pending Results.]
+A mortgage model calibrated before 2007 and applied through the financial crisis, the pandemic and the rate shock passes a pooled calibration check in every regime, with an error never exceeding 0.05. The same model, on the same rows, is miscalibrated by up to 0.80 on the transition out of forbearance, assigns a structural zero to a transition into forbearance that later accounts for a fifth of the movements out of serious delinquency, and reverses the sign of its foreclosure error across 2010. The pooled check passes because it is dominated by the one transition that never breaks.
+
+Decomposing the forbearance state further shows that its apparent behavioural collapse is a change in what the state denotes rather than in how borrowers behave: no trigger source collapses, while the composition inverts from wholly modification-driven to almost wholly assistance-driven. Calibration failure carries into portfolio loss, where aggregate crisis-era loss matches realised within 2 per cent only because a twofold over-prediction of frequency cancels a twofold under-estimate of severity.
+
+We release the build recipe for the multistate panel so that these checks can be reproduced and extended on a reader's own licensed download. The recommendation for practice is to audit calibration transition by transition, to report the rare transitions separately with intervals, and to test periodically whether the administrative categories a model consumes still denote what they denoted when it was fitted.
+
+## Appendix A. A defect in the state definition, and how it was found
+
+The pre-specified attack on Section 5.3 returned an exit rate of exactly 0.000 for the deferral sub-state in every regime. Because an exact zero across six regimes is more consistent with a definitional artefact than with behaviour, the number was attacked directly, and the defect proved to be in our own state rule rather than in the data or the models.
+
+The state was entered when the payment-deferral flag took the value Y or P. The value P denotes a deferral granted in a prior period, exactly as the modification flag's P does, which the rule already excluded, and it is near-permanent once set. On the 2020 second-quarter performance file, P outnumbers Y by 290,198 to 10,100 loan-months, the flag clears for only 5.7 per cent of flagged loans, and 87.5 per cent of loan-months after the flag is first set carry a delinquency status of zero, meaning the servicer records the loan as current while the rule recorded it as in forbearance. The rule therefore trapped performing loans in the state and manufactured the zero exit rate. Because deferral-triggered months were 89 per cent of the modern state under the faulty rule, it also inflated the pooled collapse: the rate-shock pooled exit rate was 0.011 under the faulty rule against 0.147 once corrected.
+
+The rule was narrowed to admit only a current-period Y, matching the treatment of the modification flag. On the same quarter, forbearance loan-months fall from 3,653 to 1,347, of which 2,028 are reclassified as current, and the deferral sub-state's exit rate becomes 0.659 to 0.845, in line with the modification sub-state rather than absorbing. The full panel was rebuilt and every analysis re-run; no number from the earlier panels survives into this paper. The diagnostic script is released with the code.
+
+We report this because the correction changed a headline number and because the sequence is the paper's own argument applied to itself: a pre-specified decomposition, run against a result we expected to confirm, produced an implausible value, and attacking that value rather than explaining it revealed a defect that a plausible-looking aggregate had concealed.
 
 ## References
 
