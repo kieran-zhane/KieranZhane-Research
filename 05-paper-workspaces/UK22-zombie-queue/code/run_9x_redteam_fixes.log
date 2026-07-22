@@ -1,0 +1,122 @@
+
+==============================================================================
+M1 - behavioural leg: is the carve-out validated, or is it one company?
+==============================================================================
+  Baseline thin-standalone against substantive: {"exits": 17, "at_risk": 479, "rate": 0.035491, "rate_ratio": 3.2363, "fisher_p": 7.263521164366124e-05, "distinct_developers_exiting": 4}
+  Exits in the thin-standalone arm, by developer:
+    548 UK INVESTMENT HOLDINGS LIMITED            14
+    CELTIC SEA OFFSHORE WIND FARM LIMITED         1
+    CSE30 LIMITED                                 1
+    WRE BROOMHILL LIMITED                         1
+  548 UK INVESTMENT HOLDINGS LIMITED: 60 at-risk intervals, 14 exits, {'2023-12-08': 1, '2024-06-01': 1, '2024-10-02': 0, '2024-12-25': 0, '2025-07-24': 12}
+  Excluding 548 UK INVESTMENT HOLDINGS LIMITED: 3/419 = 0.72 per cent against 1.10 per cent, rate ratio 0.65, Fisher p = 0.6286
+    drop 548 UK INVESTMENT HOLDINGS LIMITED         -> rate  0.72 pc, RR  0.65, p = 0.6286
+    drop APATURA BATTERY LIMITED                    -> rate  4.01 pc, RR  3.66, p = 1.676e-05
+    drop ER PROJECT DEVELOPMENT CO LIMITED          -> rate  3.94 pc, RR  3.59, p = 2.108e-05
+    drop KARI ENERGY LIMITED                        -> rate  3.64 pc, RR  3.32, p = 5.388e-05
+    drop GRIDMOVE LIMITED                           -> rate  3.60 pc, RR  3.28, p = 6.11e-05
+    drop AGILE ENERGY RECOVERY INVERURIE LIMITED    -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop AL BOUM PHOTO LIMITED                      -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop ANGLO ENERGY STORAGE LIMITED               -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop BLACKHILLOCK FLEXPOWER LIMITED             -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop CSE25 LIMITED                              -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop ECODEV ALYTH LIMITED                       -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+    drop FIELD GAIA LIMITED                         -> rate  3.59 pc, RR  3.28, p = 6.265e-05
+  Full developer jackknife over 103 holders: rate ratio spans 0.65 to 3.66
+  Developer-cluster level (a developer counts once, exit = lost any position):
+    substantive               63 of  1047 = 6.02 per cent
+    thin, group-affiliated     6 of    93 = 6.45 per cent
+    thin, standalone           4 of   103 = 3.88 per cent
+    standalone against substantive: rate ratio 0.65, Fisher p = 0.5092
+  Developer-cluster bootstrap of the rate ratio: mean 3.10, 95 per cent [0.18, 8.08]
+  status Scoping                         : 17/429 =  3.96 pc against 1.43 pc, RR  2.77, p = 0.0004614
+  status Scoping_excl_largest_holder     : 3/369 =  0.81 pc against 1.43 pc, RR  0.57, p = 0.4859
+
+==============================================================================
+M2 - tier B: a clear positive result, or the same company?
+==============================================================================
+  Tier B baseline: 17/564 = 3.01 per cent, rate ratio 2.75, p = 0.0004559
+  Tier B excluding 548 UK INVESTMENT HOLDINGS LIMITED: 3/504 = 0.60 per cent against 1.10 per cent, rate ratio 0.54, Fisher p = 0.3739, MDE rate ratio 2.45
+
+==============================================================================
+M3 - age measured at risk time rather than at the end of the panel
+==============================================================================
+  3,155 of 9,731 risk-set rows change age band once age is measured at risk time rather than at 2026-07-17
+  as_published_end_of_panel:
+                                    at_risk  exits   rate
+band_end_of_panel grp                                    
+3-5               substantive          1329      9 0.0068
+                  thin, standalone      279     15 0.0538
+5+                substantive          6245     72 0.0115
+                  thin, standalone      152      1 0.0066
+<3                substantive           177      4 0.0226
+                  thin, standalone       48      1 0.0208
+  corrected_at_risk_time:
+                               at_risk  exits   rate
+band_at_risk grp                                    
+3-5          substantive          1544     11 0.0071
+             thin, standalone       93      1 0.0108
+5+           substantive          4759     61 0.0128
+             thin, standalone       88      1 0.0114
+<3           substantive          1448     13 0.0090
+             thin, standalone      298     15 0.0503
+    band <3                          : 15/298 =  5.03 pc, RR  5.61, p = 9.742e-06, exiting developers 2
+    band <3_excl_largest_holder      : 1/238 =  0.42 pc, RR  0.47, p = 0.7067, exiting developers 1
+    band 3-5                         : 1/93 =  1.08 pc, RR  1.51, p = 0.5055, exiting developers 1
+    band 3-5_excl_largest_holder     : 1/93 =  1.08 pc, RR  1.51, p = 0.5055, exiting developers 1
+    band 5+                          : 1/88 =  1.14 pc, RR  0.89, p = 1, exiting developers 1
+    band 5+_excl_largest_holder      : 1/88 =  1.14 pc, RR  0.89, p = 1, exiting developers 1
+
+==============================================================================
+M4 - the carved-out cell is a null; report its MDE
+==============================================================================
+  Carved-out cell: 6/411 = 1.46 per cent, Wilson [0.67, 3.15], rate ratio 1.33, MDE rate ratio 2.62
+  Baseline substantive rate 1.10 per cent on 7,751 intervals
+
+==============================================================================
+m5 - per-interval annualised hazard, compound transform as defined
+==============================================================================
+                       at_risk  exits   years  gw_at_risk  gw_exited  exit_rate  annualised_simple  annualised_compound
+from_snap  to_snap                                                                                                     
+2023-02-14 2023-12-08      953     18 0.81314   300.50480    3.54280    0.01889            0.02323              0.02318
+2023-12-08 2024-06-01     1421     14 0.48186   482.78631    6.65800    0.00985            0.02045              0.02034
+2024-06-01 2024-10-02     1689     22 0.33676   587.56381   12.39170    0.01303            0.03868              0.03819
+2024-10-02 2024-12-25     1755     19 0.22998   601.12731   11.94180    0.01083            0.04707              0.04623
+2024-12-25 2025-07-24     1832     29 0.57769   626.12808    5.20958    0.01583            0.02740              0.02724
+2025-07-24 2026-07-17     2081     27 0.98015   703.19563   11.07450    0.01297            0.01324              0.01324
+
+==============================================================================
+m6 - concentration of the restated 51.43 GW residual
+==============================================================================
+  Raw thin measure: top ten of 260 entities hold 28.34 GW = 26.4 per cent
+  Restated residual: top ten of 132 entities hold 21.94 GW = 42.7 per cent of the 51.43 GW
+    APATURA BATTERY LIMITED                       4.37 GW
+    KARI ENERGY LIMITED                           4.00 GW
+    ER PROJECT DEVELOPMENT CO LIMITED             3.77 GW
+    OLD RIDES ENERGY STORAGE LIMITED              2.00 GW
+    GLEN EARRACH ENERGY LIMITED                   1.80 GW
+    THEDDLETHORPE FLEXIBLE GENERATION LIMITED     1.50 GW
+    SOUTH ENG FLEXIBLE GENERATION LIMITED         1.50 GW
+    SOUTH KENT ENERGY PARK LIMITED                1.00 GW
+    NP SPV 43 LIMITED                             1.00 GW
+    HYDROSTOR UK LIMITED                          1.00 GW
+
+==============================================================================
+m7 - Gate 1 against no gate label, with cluster uncertainty
+==============================================================================
+  Gate 1 thin share 21.7 per cent, cluster bootstrap [16.0, 28.4]
+  No gate label   11.4 per cent, cluster bootstrap [8.8, 14.5]
+  Difference 10.4 points, [4.3, 17.1]; project-count Fisher p = 2.6e-09
+
+==============================================================================
+m8 - name-to-registry matching against vehicle-to-parent resolution
+==============================================================================
+  Name-to-registry: 96.4 per cent of names, 97.0 per cent of capacity
+  Vehicle-to-parent analogue: 69.6 per cent of matched projects (1392/2001), 47.7 per cent of thin projects (146/306)
+
+==============================================================================
+m9 - raw against restated: nested statistics, no test is available
+==============================================================================
+  The raw and restated shares share a numerator up to a deterministic carve-out and share a denominator exactly, so they are nested statistics computed on the same census, not two independent estimates. Non-overlap of their developer-cluster bootstrap intervals is not a test of any hypothesis and no test is run. The inference sentence is deleted.
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/results/redteam_fixes.json

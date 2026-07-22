@@ -2,15 +2,25 @@
 
 G2 stage. Every number below is computed by the numbered scripts in `code/` from the
 open Insolvency Service and MHCLG files manifested in `data/raw/DATA-MANIFEST.md`,
-and written to `results/*.json`. SEED = 0 throughout; the three analysis scripts
+and written to `results/*.json`. SEED = 0 throughout; the four analysis scripts
 reproduce byte-identical JSON on re-run (verified).
 
 Pipeline: `code/01_build_panel.py` (ingest and panel build) ->
 `code/02_headline.py` (name and compute the abstract-carrying statistic) ->
 `code/03_attack.py` (the G2 attack, run before any construction defence) ->
-`code/04_supporting.py` (supporting findings). Shared estimator in `code/common.py`.
+`code/04_supporting.py` (supporting findings) ->
+`code/9x_redteam_fixes.py` (corrections forced by adversarial verification).
+Shared estimator in `code/common.py`.
 Machine-readable: `results/build_panel.json`, `results/headline.json`,
-`results/attack.json`, `results/supporting.json`.
+`results/attack.json`, `results/supporting.json`, `results/redteam_fixes.json`.
+
+READ THE RED-TEAM CORRECTIONS SECTION AT THE END OF THIS FILE BEFORE QUOTING
+ANYTHING FROM FINDING 2 OR FINDING 8. An adversarial verification pass found three
+material errors, all reproduced on re-running this pipeline. Finding 8's headline
+claim is withdrawn in full; Finding 2's admissibility rule is demoted to a post hoc
+diagnostic; Finding 2's robustness envelope is restated in two dimensions. The
+corrected numbers are in `results/redteam_fixes.json` and are the ones the
+manuscript uses.
 
 Estimator, used identically everywhere: quasi-Poisson interrupted time series on
 monthly counts, log link, linear trend, eleven month indicators, a log
@@ -75,8 +85,12 @@ The identified component, and the statistic the abstract can carry:
 
 Abolishing the GBP90 debt relief order fee on 6 April 2024 produced 9,091 extra
 debt relief orders in England and Wales in the following twelve months
-(95 per cent interval 7,416 to 10,864), which is 24.7 per cent above the
-counterfactual (19.3 to 31.0 per cent), or 758 extra orders per month.
+(95 per cent interval 7,409 to 10,864, the wider envelope across the 2,000- and
+4,000-draw runs of the identical specification; the 4,000-draw run alone gives
+7,416 to 10,864), which is 24.7 per cent above the counterfactual (19.24 to 30.99
+per cent), or 758 extra orders per month. That is the primary specification only;
+Finding 2 and the red-team corrections report what it does under ten alternatives,
+and the answer is that it moves a great deal.
 
 The raw twelve-month change was larger, from 32,902 to 45,925, or +39.6 per cent.
 The interrupted time series attributes 3,932 of that 13,023-order increase to
@@ -110,7 +124,7 @@ statutory debt relief.
 
 ---
 
-## Finding 2 (the attack, part one) - pre-existing trend and seasonality: survives, with one documented weakening
+## Finding 2 (the attack, part one) - pre-existing trend and seasonality: the sign survives, the magnitude does not
 
 This is the confound most likely to destroy the headline, because DRO volumes were
 already growing hard: calendar-year totals 24,221 (2022), 31,717 (2023, +30.9 per
@@ -121,25 +135,29 @@ on its face, a treatment effect at all.
 Counterfactual fit-window sweep, all ending 2024-03, all evaluated on the same
 twelve-month post window:
 
-| fit window starts | months | counterfactual | excess | 95% interval | per cent | admissible |
+| fit window starts | months | counterfactual | excess | 95% interval | per cent | flagged by the diagnostic |
 |---|---:|---:|---:|---|---:|---|
-| 2015-01 | 96 | 36,834 | 9,091 | [7,409, 10,837] | +24.7 | yes |
-| 2016-01 | 84 | 36,982 | 8,943 | [7,177, 10,718] | +24.2 | yes |
-| 2017-01 | 72 | 37,612 | 8,313 | [6,463, 10,144] | +22.1 | yes |
-| 2018-01 | 60 | 36,804 | 9,121 | [7,018, 11,148] | +24.8 | yes |
-| 2019-01 | 48 | 37,713 | 8,212 | [5,314, 10,805] | +21.8 | yes |
-| 2021-06 | 34 | 37,379 | 8,546 | [5,692, 11,205] | +22.9 | yes |
-| 2022-01 | 27 | 34,029 | 11,896 | [7,606, 15,937] | +35.0 | yes |
-| 2022-07 | 21 | 40,911 | 5,014 | [417, 9,516] | +12.3 | no |
-| 2023-01 | 15 | 43,320 | 2,605 | [-5,270, 9,084] | +6.0 | no |
+| 2015-01 | 96 | 36,834 | 9,091 | [7,409, 10,837] | +24.7 | no |
+| 2016-01 | 84 | 36,982 | 8,943 | [7,177, 10,718] | +24.2 | no |
+| 2017-01 | 72 | 37,612 | 8,313 | [6,463, 10,144] | +22.1 | no |
+| 2018-01 | 60 | 36,804 | 9,121 | [7,018, 11,148] | +24.8 | no |
+| 2019-01 | 48 | 37,713 | 8,212 | [5,314, 10,805] | +21.8 | no |
+| 2021-06 | 34 | 37,379 | 8,546 | [5,692, 11,205] | +22.9 | no |
+| 2022-01 | 27 | 34,029 | 11,896 | [7,606, 15,937] | +35.0 | no |
+| 2022-07 | 21 | 40,911 | 5,014 | [417, 9,516] | +12.3 | yes |
+| 2023-01 | 15 | 43,320 | 2,605 | [-5,270, 9,084] | +6.0 | yes |
 
 Across all nine specifications the point excess ranges from 2,605 to 11,896, and
 the shortest window cannot reject zero. That is the weakening, and it is real: a
 counterfactual fitted only to the fifteen months to March 2024 extrapolates the
 2023 recovery so steeply that it absorbs most of the step.
 
-Admissibility settles it. A counterfactual is only usable if projecting it beyond
-the evaluation window does not imply that abolishing a price reduced take-up.
+CORRECTION (see Red-team corrections, M2 and M3). This sweep holds the trend
+LINEAR throughout, so its range is the range attributable to the fit window alone.
+Adding trend order as a second dimension moves the estimate almost as much: on the
+same 96-month primary window a quadratic trend gives 7,687 [4,214, 10,819] and a
+cubic 6,421 [408, 11,391]. The admissibility rule below is NOT pre-committed and
+is no longer used to bound the estimate; it is reported as a post hoc diagnostic.
 Projecting each specification to 2025-04 to 2026-06, against an observed 59,941
 orders:
 
@@ -155,11 +173,15 @@ orders:
 | 2022-07 | 61,326 | -1,385 |
 | 2023-01 | 69,715 | -9,774 |
 
-The two specifications that weakened the headline are exactly the two that are
-inadmissible: they project 61,326 and 69,715 orders for a fifteen-month window in
-which 59,941 actually occurred, implying that a price cut to zero reduced take-up.
-Among the seven admissible specifications the excess ranges 8,212 to 11,896 with a
-lowest 95 per cent lower bound of 5,314.
+The two specifications that weakened the headline are exactly the two that fail:
+they project 61,326 and 69,715 orders for a fifteen-month window in which 59,941
+actually occurred, implying that a price cut to zero reduced take-up. On the
+linear-only sweep the seven unflagged specifications range 8,212 to 11,896 with a
+lowest 95 per cent lower bound of 5,314. THAT ENVELOPE IS SUPERSEDED. Once trend
+order enters, the unflagged one-at-a-time range is 6,421 to 11,896 with a lowest
+lower bound of 408, and the flagging statistic correlates with the estimate it
+screens at Spearman 0.983 and Pearson 0.996, so it can only ever delete low
+estimates. See M2 and M3 below.
 
 Placebo reform dates, same machinery, fake 6 April reform in each pre-treatment
 year:
@@ -175,10 +197,14 @@ year:
 
 Placebo mean +1.4 per cent, standard deviation 7.4; the true reform at +24.7 per
 cent sits 3.12 placebo standard deviations above the mean and 13.2 percentage
-points above the largest placebo. Two placebos are individually significant, so
-the machinery is capable of false positives of up to about 11.5 per cent, and the
-headline should be read as roughly 13 percentage points of clear space rather than
-24.7 points. The 2023-04 placebo is not a pure placebo: the February 2023 DRO hub
+points above the largest placebo. THREE of the six intervals exclude zero, not two:
+2016-04 on the negative side, 2018-04 and 2023-04 on the positive. The realised
+two-sided false-positive rate of this machinery on this series is therefore 3 of 6
+against a nominal 5 per cent, and the positive false-positive rate is 2 of 6,
+reaching +11.5 per cent. Two consequences: the headline should be read as roughly
+13 percentage points of clear space rather than 24.7 points, and every nominal 95
+per cent interval in this file should be read as an understatement of the true
+uncertainty. The 2023-04 placebo is not a pure placebo: the February 2023 DRO hub
 reform sits two months before it and is only partly absorbed.
 
 Two further robustness passes leave the estimate alone. The Insolvency Service's
@@ -187,10 +213,11 @@ month terms or the working-day term, gives 9,499 [7,766, 11,180], +26.1 per cent
 its raw twelve-month means move 2,766 to 3,824 per month, +38.2 per cent. Dropping
 the working-day control gives 8,857 [7,064, 10,805], +23.9 per cent.
 
-Verdict on attack one: survives on every admissible counterfactual and on the
-placebo distribution, with the documented weakening that the two steepest-trend
-specifications cut the estimate to +12.3 and +6.0 per cent before being ruled out
-on out-of-sample grounds.
+Verdict on attack one, restated after the red-team pass: the SIGN survives on every
+one of the eleven one-at-a-time perturbations and on the placebo distribution; the
+MAGNITUDE does not. The point excess runs 2,605 to 11,896 across the eleven, one of
+them cannot reject zero, and the least favourable that the sign diagnostic does not
+flag is 6,421 with a lower bound of 408.
 
 ---
 
@@ -370,19 +397,36 @@ statistic is computed anywhere in this file.
 
 ---
 
-## Finding 8 - more than half of the published rise in individual insolvency is the fee, not distress
+## Finding 8 (WITHDRAWN and replaced) - the published total's composition moved, its level did not
+
+The original claim was that more than half of the published rise in individual
+insolvency is the fee, not distress. IT IS WITHDRAWN. See Red-team corrections, M1.
 
 Published individual insolvencies in England and Wales, 2024-04 to 2025-03: 118,941,
-against 103,330 in the preceding twelve months, +15.1 per cent. The headline
-fee-attributable excess of 9,091 orders is 7.6 per cent of the published total. Net
-of it, the same comparison is +6.3 per cent.
+against 103,330 in the preceding twelve months, a rise of 15,611 or +15.11 per cent.
+Three attributions of that rise to the reform, all computed with the same estimator:
 
-So 58 per cent of the published year-on-year increase in individual insolvency is
-the removal of an administrative fee rather than any change in household distress.
-The sign is preserved, but the magnitude is not: an analyst reading the official
-series as a distress indicator over that window overstates the change by a factor
-of about 2.4. The measurement-validity claim in RQ4 holds on the programme's own
-terms, and applies to the programme's own UK papers that use insolvency counts.
+| what is subtracted | excess | 95 per cent interval | share of the 15,611 rise | menu-adjusted | factor | factor interval |
+|---|---:|---|---:|---:|---:|---|
+| gross DRO excess (WITHDRAWN) | 9,091 | [7,416, 10,864] | 58.2% | +6.31% | 2.39 | [1.90, 3.29] |
+| published total series | 1,786 | [-7,355, +10,434] | 11.4% | +13.38% | 1.13 | [0.68, 2.98] |
+| debtor-initiated total | 1,161 | [-7,986, +9,942] | 7.4% | +13.98% | 1.08 | [0.66, 2.69] |
+
+The first row assumes the modelled offsets on the other two instruments are exactly
+zero, which this file's own Finding 0 contradicts: bankruptcies came in 1,343 below
+counterfactual and IVAs 6,264 below. Subtracting the gross DRO excess from a total
+containing those series double-counts the switching that could not be priced.
+
+The second row is the correct comparison and it is a null: the published total shows
+an excess of 1,786 [-7,355, +10,434], +1.5 per cent, against an MDE of 8,863; the
+share of the rise is 11.4 per cent with an interval of -47.1 to +66.8 per cent; and
+the overstatement factor is 1.13 with an interval of 0.68 to 2.98 that spans one.
+
+What survives: composition moved sharply (DROs +9,091, own-petition bankruptcies
+-1,343, IVAs -6,264 against counterfactual), the level did not detectably move at
+all, and the design could not have detected a level distortion smaller than the
+9,627-order minimum detectable IVA offset. The RQ4 measurement-validity result is a
+null about levels and a live warning about instrument mix, not a factor of 2.4.
 
 The local geography is less stable than it looks: the Spearman correlation of local
 authority rankings by DRO rate between 2023 and 2024 is 0.892, and 148 of 294
@@ -401,10 +445,16 @@ for the Economy. Scotland is Table 8, quarterly only, sourced from the Accountan
 in Bankruptcy. Breathing Space is inside the long-run CSV from 2021-05. The
 local-authority panel is Tables 1a, 2a, 3a, 3b and 4a of the Individual
 Insolvencies by Location 2015 to 2025 release: 294 English lower-tier authorities,
-zero suppressed or missing DRO cells in 2023, 2024 or 2025, and the LA table's 2024
-England and Wales DRO total of 43,249 reconciles to the long-run CSV at 100.00 per
-cent. Provider tables are the IVA Outcomes and Providers 2025 release and Tables 7a
-and 7b of the monthly workbook.
+zero suppressed or missing DRO cells in 2023, 2024 or 2025. Coherence is reported
+at three levels, because the published 100.00 per cent figure was not a check on
+the rows used: the location release's own England and Wales total row for 2024
+(43,249) reconciles to the long-run CSV at 100.00 per cent, but that compares two
+published national totals; the 316 England and Wales lower-tier rows sum to 43,016,
+or 99.46 per cent; and the 294 English rows that actually enter the panel sum to
+40,811, or 94.36 per cent of the England and Wales total and 94.87 per cent of the
+lower-tier row sum, the difference being 2,205 orders in the 22 Welsh authorities
+that the England-only IMD excludes. Provider tables are the IVA Outcomes and
+Providers 2025 release and Tables 7a and 7b of the monthly workbook.
 
 The IMD join. IMD 2019 is England only, so 22 Welsh authorities leave the
 distributional arm. 285 of 294 English authorities match IMD 2019 on exact code.
@@ -440,8 +490,8 @@ It cannot speak to informal debt arrangements, which are not in any official
 series, so "net entry" here means net of the two statutory alternatives only. It
 cannot say anything about provider-level IVA outcomes, which are not published.
 And it is a national policy change with no untreated England and Wales comparison
-group, so every estimate rests on a modelled counterfactual, which is why nine of
-them are reported and two are ruled inadmissible.
+group, so every estimate rests on a modelled counterfactual, which is why 27 of
+them are reported and none is suppressed.
 
 Two further data caveats carried from the source publications. Registrations by
 firm may be unreliable where IVAs transferred between providers, and a November
@@ -463,9 +513,152 @@ unidentified in any case; every single-series interval is unaffected.
 |---|---|
 | statistic named first | net-entry share of the surge |
 | its outcome | not identified, 95 per cent interval -89.1 to +111.1 per cent; reported, not repaired |
-| statistic that survives | 9,091 extra DROs in 12 months [7,416, 10,864], +24.7 per cent [19.3, 31.0] |
-| attack 1, trend and seasonality | survives on 7 of 9 specifications, all 7 admissible; 3.12 placebo standard deviations clear |
+| statistic that survives | 9,091 extra DROs in 12 months [7,409, 10,864], +24.7 per cent [19.24, 30.99] |
+| attack 1, trend and seasonality | sign survives all 11 one-at-a-time cuts; magnitude does not, range 2,605 to 11,896, one cut cannot reject zero, least favourable unflagged cut 6,421 [408, 11,391] |
+| placebo machinery | 3 of 6 intervals exclude zero at a nominal 5 per cent; nominal intervals are too narrow |
 | attack 2, common distress shock | rejected: Breathing Space x0.997, Scotland x0.916, fee-only Northern Ireland difference x2.174 |
 | ceiling confound | ceiling step -4.1 per cent; the fee carries the whole effect |
 | announcement confound | 600 orders deferred; 93.4 per cent of the headline retained |
-| overall | SURVIVES with documented weakening |
+| measurement validity (Finding 8) | WITHDRAWN: published-total excess 1,786 [-7,355, +10,434], factor 1.13 [0.68, 2.98], both spanning the null |
+| overall | SURVIVES on sign and persistence, WEAKENED on magnitude, one claim WITHDRAWN |
+
+---
+
+## Red-team corrections
+
+An adversarial verification pass checked 63 claims in this file and the manuscript
+and returned CLAIM_FAILS on three material findings and five minor ones. All eight
+were re-tested by re-running this pipeline. All eight are confirmed. The corrections
+are computed by `code/9x_redteam_fixes.py` and written to
+`results/redteam_fixes.json`. Nothing below is a new finding; everything below is a
+correction to, or a withdrawal of, a claim made earlier in this file.
+
+### M1 (WITHDRAWN) - the 58 per cent claim and the overstatement factor of 2.4
+
+The claim was that 58 per cent of the published rise in individual insolvency over
+the reform year is the fee rather than distress, and that an analyst reading the
+official series as a distress indicator overstates the change by a factor of about
+2.4. Both numbers arise from subtracting the GROSS DRO excess of 9,091 from the
+published individual-insolvency total, which assumes the modelled offsets on
+own-petition bankruptcy (-1,343) and IVAs (-6,264) are exactly zero. Finding 0 of
+this file says they are not, and says the IVA offset cannot be priced at all.
+
+Applying the identical estimator to the published total gives an excess of 1,786
+orders with a 95 per cent interval of -7,355 to +10,434, which SPANS ZERO. That is
+11.4 per cent of the 15,611-order published rise, with an interval of -47.1 to +66.8
+per cent, and an overstatement factor of 1.13 with an interval of 0.68 to 2.98 that
+SPANS ONE. The debtor-initiated total gives 1,161 [-7,986, +9,942], 7.4 per cent of
+the rise, and a factor of 1.08 [0.66, 2.69]. Full table in Finding 8 above.
+
+Withdrawn: the 58 per cent, the factor of 2.4, and every sentence that reads the
+published series as demonstrably distorted in level. Retained: the composition
+result, which is unaffected, and the warning that the design could not have
+detected a level distortion smaller than the 9,627-order minimum detectable IVA
+offset.
+
+### M2 (RELABELLED) - the admissibility rule is post hoc and is one-sided
+
+Three claims about the rule are withdrawn: that it is pre-committed, that it is
+pre-specified, and that it can be checked before the excess is seen. The rule
+appears nowhere in `SPEC.md` or `STAGE0.md`. It was introduced in `03_attack.py`
+section 1(a2), and in that script it is computed AFTER the sweep excesses of section
+1(a) have been computed and printed.
+
+It is also not independent of what it screens. Across the nine linear specifications
+the 12-month excess and the screening statistic correlate at Spearman 0.983
+(p < 0.0001) and Pearson 0.996; across the 11 one-at-a-time cells, Spearman 0.991
+and Pearson 0.996; across the 26 non-divergent cells of the full cross, Spearman
+0.994. Both quantities are monotone functions of the same extrapolated trend, so
+the rule can only ever delete a specification whose counterfactual is steep, which
+is exactly a specification whose estimate is low. It cannot delete one that
+under-projects: 2022-01 is retained with an implied later effect of +20,186 over 15
+months, or 1,346 orders a month, against this file's own 27-month persistence
+estimate of 804 a month, and on the full cross the rule retains a cell implying
++544 per cent.
+
+The rule is therefore reported as a post hoc diagnostic describing each
+counterfactual's out-of-sample behaviour, with its correlation with the estimate
+printed beside it, and is no longer used to define the headline envelope or to
+exclude low estimates.
+
+### M3 (RESTATED) - the robustness envelope was one-dimensional
+
+All nine specifications of Finding 2's sweep hold the trend LINEAR and vary only the
+fit-window start, so the published range measured one thing. Trend order is now
+swept as a second dimension. On the same 96-month primary window:
+
+| trend | parameters | residual dof | counterfactual | excess | 95 per cent interval | per cent | screening statistic |
+|---|---:|---:|---:|---:|---|---:|---:|
+| linear | 18 | 78 | 36,834 | 9,091 | [7,409, 10,837] | +24.7 | +12,616 |
+| quadratic | 19 | 77 | 38,238 | 7,687 | [4,214, 10,819] | +20.1 | +7,834 |
+| cubic | 20 | 76 | 39,504 | 6,421 | [408, 11,391] | +16.3 | +2,415 |
+
+None of the three is flagged by the diagnostic. Trend order therefore costs 2,670
+orders of the estimate on the primary window, against a fit-window range of 3,684
+orders among the unflagged linear specs.
+
+Restated envelopes (11 one-at-a-time perturbations: 9 fit windows at linear trend,
+plus quadratic and cubic on the primary window):
+
+| envelope | point range | lowest 95 per cent lower bound | cannot reject zero |
+|---|---|---:|---:|
+| linear only and unflagged (as published, SUPERSEDED) | 8,212 to 11,896 | 5,314 | 0 of 7 |
+| linear only, all nine | 2,605 to 11,896 | -5,270 | 1 of 9 |
+| one-at-a-time, unflagged | 6,421 to 11,896 | 408 | 0 of 9 |
+| one-at-a-time, all eleven | 2,605 to 11,896 | -5,270 | 1 of 11 |
+| full 9 x 3 cross, unflagged | 6,205 to 38,793 | -20,227 | 3 of 19 |
+| full 9 x 3 cross, all 27 | -23,661 to 38,793 | -72,627 | 9 of 26 |
+
+The full cross is reported for completeness and is not a usable envelope: short
+windows cannot carry high-order trends. The 15-month window with a cubic trend
+leaves 3 residual degrees of freedom and its projection diverges to a 65-digit
+number, so 26 of 27 cells are point-estimable. The operative statement is the
+one-at-a-time envelope. The abstract now quotes the least favourable cut of it: the
+15-month window at +6.0 per cent with an interval spanning zero, and, among the
+cells the diagnostic does not flag, 6,421 orders at +16.3 per cent with a lower
+bound of 408. The 5,314 figure the abstract previously called the least favourable
+cut is withdrawn.
+
+### Minor corrections, all confirmed
+
+1. Placebo count. Three of six placebo intervals exclude zero (2016-04 negative,
+   2018-04 and 2023-04 positive), not two. The realised two-sided false-positive
+   rate of this machinery on this series is 3 of 6 at a nominal 5 per cent level,
+   and the positive rate is 2 of 6. Consequence stated in Finding 2: every nominal
+   95 per cent interval in this file is an understatement of the true uncertainty.
+
+2. Bootstrap envelope. The abstract quoted [7,416, 10,864] and [19.3, 31.0] from the
+   4,000-draw run while the paper's own rule is to quote the wider envelope across
+   the 2,000- and 4,000-draw runs of the identical specification, which is
+   [7,409, 10,864] and [19.24, 30.99]. Corrected throughout.
+
+3. Table 2 reconciliation. The debtor-initiated excess of 1,161 does not equal
+   9,091 - 1,343 - 6,264 = 1,484. The gap of 324 is exactly the difference between
+   the sum of the three separate counterfactuals (115,501) and the counterfactual of
+   the summed series fitted directly (115,824): the counterfactual of a sum is not
+   the sum of the counterfactuals under a multiplicative log-linear model. The
+   directly fitted figure is the one reported, because its interval is estimated on
+   the series it describes. Now stated explicitly in Section 5.1 of the manuscript.
+
+4. "Stated beside every appearance of the gross figure" was false. Sections 5.2,
+   5.3, 5.7, 5.11, 6.1 and the conclusion quoted the gross figure alone, and in the
+   revised manuscript the gross count still appears 26 times against 8 for the net
+   count. The claim is deleted and replaced by an accurate statement of where the
+   net figure is reported, plus an instruction to the reader to carry it.
+
+5. LA coherence. The 100.00 per cent figure compares the location release's own
+   England and Wales total row with the long-run CSV, that is, two published
+   national totals; it is not a check on the panel. The 316 England and Wales
+   lower-tier rows sum to 43,016, or 99.46 per cent; the 294 English rows actually
+   used sum to 40,811, or 94.36 per cent of the England and Wales total and 94.87
+   per cent of the lower-tier row sum, the residual being 2,205 Welsh orders that
+   the England-only IMD excludes. All three figures are now reported.
+
+### What the corrections do not touch
+
+Findings 1, 3, 4, 5, 6 and 7 are unaffected. The persistence result (804 orders a
+month at 27 months), the three comparator rejections of a common distress shock,
+the ceiling and announcement checks, the channel decomposition, the cross-sectional
+substitution bound, the incidence result and the supply-side description are all
+computed from series and windows that none of the three material findings touches,
+and none of them was queried by the verification pass.

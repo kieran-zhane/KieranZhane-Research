@@ -1,0 +1,781 @@
+{
+  "paper": "UK-22 (E2) The Zombie Queue",
+  "stage": "red-team corrections",
+  "seed": 0,
+  "M1_behavioural_validation": {
+    "baseline_thin_standalone": {
+      "exits": 17,
+      "at_risk": 479,
+      "rate": 0.035491,
+      "wilson_lo": 0.022275,
+      "wilson_hi": 0.056098,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 3.2363,
+      "fisher_odds_ratio": 3.3186,
+      "fisher_p": 7.263521164366124e-05,
+      "mde_rate_ratio_80pc": 2.492,
+      "distinct_developers_at_risk": 103,
+      "distinct_developers_exiting": 4
+    },
+    "exits_by_developer": {
+      "548 UK INVESTMENT HOLDINGS LIMITED": 14,
+      "CELTIC SEA OFFSHORE WIND FARM LIMITED": 1,
+      "CSE30 LIMITED": 1,
+      "WRE BROOMHILL LIMITED": 1
+    },
+    "largest_holder": {
+      "name": "548 UK INVESTMENT HOLDINGS LIMITED",
+      "accounts_category": "MICRO ENTITY",
+      "tier": "B_minimal",
+      "queue_positions_per_snapshot": {
+        "2023-12-08": 12,
+        "2024-06-01": 12,
+        "2024-10-02": 12,
+        "2024-12-25": 12,
+        "2025-07-24": 12
+      },
+      "at_risk_intervals": 60,
+      "exits": 14,
+      "exits_by_interval": {
+        "2023-12-08": 1,
+        "2024-06-01": 1,
+        "2024-10-02": 0,
+        "2024-12-25": 0,
+        "2025-07-24": 12
+      },
+      "in_current_register": 0
+    },
+    "excl_largest_holder": {
+      "exits": 3,
+      "at_risk": 419,
+      "rate": 0.00716,
+      "wilson_lo": 0.002438,
+      "wilson_hi": 0.020837,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 0.6529,
+      "fisher_odds_ratio": 0.6504,
+      "fisher_p": 0.6285645217882472,
+      "mde_rate_ratio_80pc": 2.601,
+      "distinct_developers_at_risk": 102,
+      "distinct_developers_exiting": 3
+    },
+    "leave_one_out_top12": [
+      {
+        "dropped": "548 UK INVESTMENT HOLDINGS LIMITED",
+        "dropped_at_risk": 60,
+        "dropped_exits": 14,
+        "rate": 0.00716,
+        "rate_ratio": 0.6529,
+        "fisher_p": 0.6285645217882472
+      },
+      {
+        "dropped": "APATURA BATTERY LIMITED",
+        "dropped_at_risk": 55,
+        "dropped_exits": 0,
+        "rate": 0.040094,
+        "rate_ratio": 3.6561,
+        "fisher_p": 1.6756518253183685e-05
+      },
+      {
+        "dropped": "ER PROJECT DEVELOPMENT CO LIMITED",
+        "dropped_at_risk": 47,
+        "dropped_exits": 0,
+        "rate": 0.039352,
+        "rate_ratio": 3.5884,
+        "fisher_p": 2.1084053515876738e-05
+      },
+      {
+        "dropped": "KARI ENERGY LIMITED",
+        "dropped_at_risk": 12,
+        "dropped_exits": 0,
+        "rate": 0.036403,
+        "rate_ratio": 3.3195,
+        "fisher_p": 5.388039186984465e-05
+      },
+      {
+        "dropped": "GRIDMOVE LIMITED",
+        "dropped_at_risk": 7,
+        "dropped_exits": 0,
+        "rate": 0.036017,
+        "rate_ratio": 3.2843,
+        "fisher_p": 6.110298077421702e-05
+      },
+      {
+        "dropped": "AGILE ENERGY RECOVERY INVERURIE LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "AL BOUM PHOTO LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "ANGLO ENERGY STORAGE LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "BLACKHILLOCK FLEXPOWER LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "CSE25 LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "ECODEV ALYTH LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      },
+      {
+        "dropped": "FIELD GAIA LIMITED",
+        "dropped_at_risk": 6,
+        "dropped_exits": 0,
+        "rate": 0.035941,
+        "rate_ratio": 3.2774,
+        "fisher_p": 6.264521138170361e-05
+      }
+    ],
+    "jackknife_all_developers": {
+      "n_developers": 103,
+      "rate_min": 0.00716,
+      "rate_max": 0.040094,
+      "rate_ratio_min": 0.6529,
+      "rate_ratio_max": 3.6562
+    },
+    "developer_cluster_level": {
+      "substantive": {
+        "developers": 1047,
+        "developers_with_an_exit": 63,
+        "rate": 0.060172,
+        "wilson_lo": 0.047312,
+        "wilson_hi": 0.076247
+      },
+      "thin, group-affiliated": {
+        "developers": 93,
+        "developers_with_an_exit": 6,
+        "rate": 0.064516,
+        "wilson_lo": 0.029901,
+        "wilson_hi": 0.13368
+      },
+      "thin, standalone": {
+        "developers": 103,
+        "developers_with_an_exit": 4,
+        "rate": 0.038835,
+        "wilson_lo": 0.015204,
+        "wilson_hi": 0.095628
+      },
+      "test_standalone_vs_substantive": {
+        "rate_ratio": 0.6454,
+        "fisher_odds_ratio": 0.6311,
+        "fisher_p": 0.5091621013782124,
+        "mde_rate_ratio_80pc": 2.333
+      }
+    },
+    "cluster_bootstrap_rate_ratio": {
+      "replications": 2000,
+      "mean": 3.096,
+      "lo95": 0.1834,
+      "hi95": 8.0841,
+      "share_of_replications_below_1": 0.291
+    },
+    "status_conditional": {
+      "Scoping": {
+        "exits": 17,
+        "at_risk": 429,
+        "rate": 0.039627,
+        "wilson_lo": 0.024886,
+        "wilson_hi": 0.06254,
+        "baseline_exits": 70,
+        "baseline_at_risk": 4898,
+        "baseline_rate": 0.014292,
+        "rate_ratio": 2.7728,
+        "fisher_odds_ratio": 2.8459,
+        "fisher_p": 0.0004614488220121567,
+        "mde_rate_ratio_80pc": 2.389,
+        "distinct_developers_at_risk": 92,
+        "distinct_developers_exiting": 4
+      },
+      "Scoping_excl_largest_holder": {
+        "exits": 3,
+        "at_risk": 369,
+        "rate": 0.00813,
+        "wilson_lo": 0.002769,
+        "wilson_hi": 0.023627,
+        "baseline_exits": 70,
+        "baseline_at_risk": 4898,
+        "baseline_rate": 0.014292,
+        "rate_ratio": 0.5689,
+        "fisher_odds_ratio": 0.5653,
+        "fisher_p": 0.48587561001935387,
+        "mde_rate_ratio_80pc": 2.501,
+        "distinct_developers_at_risk": 91,
+        "distinct_developers_exiting": 3
+      }
+    },
+    "verdict": "WITHDRAWN: the behavioural validation of the carve-out is not supported. 14 of the 17 exits in the thin-standalone arm belong to one developer and only 4 distinct developers exit at all. Removing that developer leaves 3 exits on 419 intervals, 0.72 per cent, BELOW the 1.10 per cent substantive rate, Fisher p = 0.63. At the developer-cluster level the ordering is the same way round."
+  },
+  "M2_tier_b": {
+    "baseline_A_none": {
+      "exits": 6,
+      "at_risk": 326,
+      "rate": 0.018405,
+      "wilson_lo": 0.008462,
+      "wilson_hi": 0.039566,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 1.6783,
+      "fisher_odds_ratio": 1.691,
+      "fisher_p": 0.18407366089161117,
+      "mde_rate_ratio_80pc": 2.833,
+      "distinct_developers_at_risk": 102,
+      "distinct_developers_exiting": 6
+    },
+    "baseline_B_minimal": {
+      "exits": 17,
+      "at_risk": 564,
+      "rate": 0.030142,
+      "wilson_lo": 0.018903,
+      "wilson_hi": 0.047738,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 2.7486,
+      "fisher_odds_ratio": 2.8029,
+      "fisher_p": 0.0004558893490343381,
+      "mde_rate_ratio_80pc": 2.37,
+      "distinct_developers_at_risk": 94,
+      "distinct_developers_exiting": 4
+    },
+    "baseline_Z unmatched": {
+      "exits": 21,
+      "at_risk": 1090,
+      "rate": 0.019266,
+      "wilson_lo": 0.012635,
+      "wilson_hi": 0.029273,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 1.7568,
+      "fisher_odds_ratio": 1.7717,
+      "fisher_p": 0.024872740600319247,
+      "mde_rate_ratio_80pc": 1.989,
+      "distinct_developers_at_risk": 240,
+      "distinct_developers_exiting": 19
+    },
+    "tierB_exits_by_developer": {
+      "548 UK INVESTMENT HOLDINGS LIMITED": 14,
+      "GPC 1039 LIMITED": 1,
+      "SECTION 31 SOLUTIONS LIMITED": 1,
+      "WRE BROOMHILL LIMITED": 1
+    },
+    "tierB_excl_largest_holder": {
+      "exits": 3,
+      "at_risk": 504,
+      "rate": 0.005952,
+      "wilson_lo": 0.002026,
+      "wilson_hi": 0.017353,
+      "baseline_exits": 85,
+      "baseline_at_risk": 7751,
+      "baseline_rate": 0.010966,
+      "rate_ratio": 0.5428,
+      "fisher_odds_ratio": 0.54,
+      "fisher_p": 0.3739135028675927,
+      "mde_rate_ratio_80pc": 2.453,
+      "distinct_developers_at_risk": 93,
+      "distinct_developers_exiting": 3
+    },
+    "tierB_leave_one_out_top10": [
+      {
+        "dropped": "548 UK INVESTMENT HOLDINGS LIMITED",
+        "rate": 0.005952,
+        "rate_ratio": 0.5428,
+        "fisher_p": 0.3739135028675927
+      },
+      {
+        "dropped": "APATURA BATTERY LIMITED",
+        "rate": 0.033399,
+        "rate_ratio": 3.0456,
+        "fisher_p": 0.0001463954539893561
+      },
+      {
+        "dropped": "ER PROJECT DEVELOPMENT CO LIMITED",
+        "rate": 0.032882,
+        "rate_ratio": 2.9985,
+        "fisher_p": 0.0001746710033301446
+      },
+      {
+        "dropped": "FIELD DEVCO LIMITED",
+        "rate": 0.032692,
+        "rate_ratio": 2.9812,
+        "fisher_p": 0.00018643266223876824
+      },
+      {
+        "dropped": "KARI ENERGY LIMITED",
+        "rate": 0.030797,
+        "rate_ratio": 2.8083,
+        "fisher_p": 0.00036115462085703075
+      },
+      {
+        "dropped": "GREEN ENERGY MAB LIMITED",
+        "rate": 0.030686,
+        "rate_ratio": 2.7982,
+        "fisher_p": 0.00037565624787070723
+      },
+      {
+        "dropped": "GRETA IV LIMITED",
+        "rate": 0.030686,
+        "rate_ratio": 2.7982,
+        "fisher_p": 0.00037565624787070723
+      },
+      {
+        "dropped": "GPC 1039 LIMITED",
+        "rate": 0.028725,
+        "rate_ratio": 2.6194,
+        "fisher_p": 0.0010352610252425038
+      },
+      {
+        "dropped": "GRIDMOVE LIMITED",
+        "rate": 0.030521,
+        "rate_ratio": 2.7831,
+        "fisher_p": 0.00039834366443809613
+      },
+      {
+        "dropped": "ABERTHAW ENERGY LIMITED",
+        "rate": 0.030466,
+        "rate_ratio": 2.7781,
+        "fisher_p": 0.00040616236353570653
+      }
+    ],
+    "verdict": "WITHDRAWN: tier B is not a positive result. 14 of its 17 exits belong to one developer. Excluding it gives 3 exits on 504 intervals, 0.60 per cent against tier C's 1.10 per cent, a rate ratio of 0.54 and Fisher p = 0.37, that is BELOW baseline rather than 2.75 times it."
+  },
+  "M3_age_at_risk_time": {
+    "age_measure_difference": {
+      "rows": 9731,
+      "rows_reclassified": 3155,
+      "mean_age_end_of_panel": 12.3272,
+      "mean_age_at_risk": 10.4372
+    },
+    "as_published_end_of_panel": [
+      {
+        "band_end_of_panel": "3-5",
+        "grp": "substantive",
+        "at_risk": 1329,
+        "exits": 9,
+        "rate": 0.006772009
+      },
+      {
+        "band_end_of_panel": "3-5",
+        "grp": "thin, standalone",
+        "at_risk": 279,
+        "exits": 15,
+        "rate": 0.0537634409
+      },
+      {
+        "band_end_of_panel": "5+",
+        "grp": "substantive",
+        "at_risk": 6245,
+        "exits": 72,
+        "rate": 0.0115292234
+      },
+      {
+        "band_end_of_panel": "5+",
+        "grp": "thin, standalone",
+        "at_risk": 152,
+        "exits": 1,
+        "rate": 0.0065789474
+      },
+      {
+        "band_end_of_panel": "<3",
+        "grp": "substantive",
+        "at_risk": 177,
+        "exits": 4,
+        "rate": 0.0225988701
+      },
+      {
+        "band_end_of_panel": "<3",
+        "grp": "thin, standalone",
+        "at_risk": 48,
+        "exits": 1,
+        "rate": 0.0208333333
+      }
+    ],
+    "corrected_at_risk_time": [
+      {
+        "band_at_risk": "3-5",
+        "grp": "substantive",
+        "at_risk": 1544,
+        "exits": 11,
+        "rate": 0.0071243523
+      },
+      {
+        "band_at_risk": "3-5",
+        "grp": "thin, standalone",
+        "at_risk": 93,
+        "exits": 1,
+        "rate": 0.0107526882
+      },
+      {
+        "band_at_risk": "5+",
+        "grp": "substantive",
+        "at_risk": 4759,
+        "exits": 61,
+        "rate": 0.0128178189
+      },
+      {
+        "band_at_risk": "5+",
+        "grp": "thin, standalone",
+        "at_risk": 88,
+        "exits": 1,
+        "rate": 0.0113636364
+      },
+      {
+        "band_at_risk": "<3",
+        "grp": "substantive",
+        "at_risk": 1448,
+        "exits": 13,
+        "rate": 0.0089779006
+      },
+      {
+        "band_at_risk": "<3",
+        "grp": "thin, standalone",
+        "at_risk": 298,
+        "exits": 15,
+        "rate": 0.0503355705
+      }
+    ],
+    "corrected_band_tests": {
+      "<3": {
+        "exits": 15,
+        "at_risk": 298,
+        "rate": 0.050336,
+        "wilson_lo": 0.030738,
+        "wilson_hi": 0.081379,
+        "baseline_exits": 13,
+        "baseline_at_risk": 1448,
+        "baseline_rate": 0.008978,
+        "rate_ratio": 5.6066,
+        "fisher_odds_ratio": 5.8508,
+        "fisher_p": 9.742228939303874e-06,
+        "mde_rate_ratio_80pc": 3.547,
+        "distinct_developers_at_risk": 73,
+        "distinct_developers_exiting": 2
+      },
+      "<3_excl_largest_holder": {
+        "exits": 1,
+        "at_risk": 238,
+        "rate": 0.004202,
+        "wilson_lo": 0.000742,
+        "wilson_hi": 0.023412,
+        "baseline_exits": 13,
+        "baseline_at_risk": 1448,
+        "baseline_rate": 0.008978,
+        "rate_ratio": 0.468,
+        "fisher_odds_ratio": 0.4658,
+        "fisher_p": 0.7067493162699978,
+        "mde_rate_ratio_80pc": 3.833,
+        "distinct_developers_at_risk": 72,
+        "distinct_developers_exiting": 1
+      },
+      "3-5": {
+        "exits": 1,
+        "at_risk": 93,
+        "rate": 0.010753,
+        "wilson_lo": 0.001901,
+        "wilson_hi": 0.058419,
+        "baseline_exits": 11,
+        "baseline_at_risk": 1544,
+        "baseline_rate": 0.007124,
+        "rate_ratio": 1.5093,
+        "fisher_odds_ratio": 1.5148,
+        "fisher_p": 0.5055485936124617,
+        "mde_rate_ratio_80pc": 6.385,
+        "distinct_developers_at_risk": 33,
+        "distinct_developers_exiting": 1
+      },
+      "3-5_excl_largest_holder": {
+        "exits": 1,
+        "at_risk": 93,
+        "rate": 0.010753,
+        "wilson_lo": 0.001901,
+        "wilson_hi": 0.058419,
+        "baseline_exits": 11,
+        "baseline_at_risk": 1544,
+        "baseline_rate": 0.007124,
+        "rate_ratio": 1.5093,
+        "fisher_odds_ratio": 1.5148,
+        "fisher_p": 0.5055485936124617,
+        "mde_rate_ratio_80pc": 6.385,
+        "distinct_developers_at_risk": 33,
+        "distinct_developers_exiting": 1
+      },
+      "5+": {
+        "exits": 1,
+        "at_risk": 88,
+        "rate": 0.011364,
+        "wilson_lo": 0.002009,
+        "wilson_hi": 0.061595,
+        "baseline_exits": 61,
+        "baseline_at_risk": 4759,
+        "baseline_rate": 0.012818,
+        "rate_ratio": 0.8865,
+        "fisher_odds_ratio": 0.8852,
+        "fisher_p": 1.0,
+        "mde_rate_ratio_80pc": 4.553,
+        "distinct_developers_at_risk": 21,
+        "distinct_developers_exiting": 1
+      },
+      "5+_excl_largest_holder": {
+        "exits": 1,
+        "at_risk": 88,
+        "rate": 0.011364,
+        "wilson_lo": 0.002009,
+        "wilson_hi": 0.061595,
+        "baseline_exits": 61,
+        "baseline_at_risk": 4759,
+        "baseline_rate": 0.012818,
+        "rate_ratio": 0.8865,
+        "fisher_odds_ratio": 0.8852,
+        "fisher_p": 1.0,
+        "mde_rate_ratio_80pc": 4.553,
+        "distinct_developers_at_risk": 21,
+        "distinct_developers_exiting": 1
+      }
+    },
+    "verdict": "REVERSED: with age measured at risk time the within-band gradient disappears from the 3-to-5 band and appears only in the under-3 band, which is exactly the band in which the filing-lifecycle confound is not controlled. The claim that the gradient survives within the 3-to-5-year band is withdrawn."
+  },
+  "M4_carveout_null_mde": {
+    "exits": 6,
+    "at_risk": 411,
+    "rate": 0.014599,
+    "wilson_lo": 0.006707,
+    "wilson_hi": 0.031479,
+    "baseline_exits": 85,
+    "baseline_at_risk": 7751,
+    "baseline_rate": 0.010966,
+    "rate_ratio": 1.3312,
+    "fisher_odds_ratio": 1.3361,
+    "fisher_p": 0.4647123555586865,
+    "mde_rate_ratio_80pc": 2.618,
+    "distinct_developers_at_risk": 93,
+    "distinct_developers_exiting": 6,
+    "interpretation": "The carved-out cell holds 6 exits on 411 project-intervals. At that size the design can only detect a rate ratio of 2.62 or larger at 80 per cent power. The observed ratio of 1.33 sits below that, so non-distinguishability from the substantive rate is uninformative about anything smaller than a 2.62-fold difference and cannot validate the carve-out.",
+    "rate_ratio_ruled_out_above": 2.618
+  },
+  "m5_annualised_hazard": [
+    {
+      "from_snap": "2023-02-14",
+      "to_snap": "2023-12-08",
+      "at_risk": 953,
+      "exits": 18,
+      "years": 0.8131416838,
+      "gw_at_risk": 300.504805,
+      "gw_exited": 3.5428,
+      "exit_rate": 0.018887723,
+      "annualised_simple": 0.0232280836,
+      "annualised_compound": 0.0231774279
+    },
+    {
+      "from_snap": "2023-12-08",
+      "to_snap": "2024-06-01",
+      "at_risk": 1421,
+      "exits": 14,
+      "years": 0.4818617385,
+      "gw_at_risk": 482.786307,
+      "gw_exited": 6.658,
+      "exit_rate": 0.0098522167,
+      "annualised_simple": 0.0204461487,
+      "annualised_compound": 0.020337873
+    },
+    {
+      "from_snap": "2024-06-01",
+      "to_snap": "2024-10-02",
+      "at_risk": 1689,
+      "exits": 22,
+      "years": 0.3367556468,
+      "gw_at_risk": 587.563807,
+      "gw_exited": 12.3917,
+      "exit_rate": 0.0130254589,
+      "annualised_simple": 0.0386792589,
+      "annualised_compound": 0.0381852126
+    },
+    {
+      "from_snap": "2024-10-02",
+      "to_snap": "2024-12-25",
+      "at_risk": 1755,
+      "exits": 19,
+      "years": 0.2299794661,
+      "gw_at_risk": 601.127307,
+      "gw_exited": 11.9418,
+      "exit_rate": 0.0108262108,
+      "annualised_simple": 0.0470746846,
+      "annualised_compound": 0.0462286955
+    },
+    {
+      "from_snap": "2024-12-25",
+      "to_snap": "2025-07-24",
+      "at_risk": 1832,
+      "exits": 29,
+      "years": 0.5776865161,
+      "gw_at_risk": 626.128077,
+      "gw_exited": 5.20958,
+      "exit_rate": 0.0158296943,
+      "annualised_simple": 0.0274018761,
+      "annualised_compound": 0.0272431002
+    },
+    {
+      "from_snap": "2025-07-24",
+      "to_snap": "2026-07-17",
+      "at_risk": 2081,
+      "exits": 27,
+      "years": 0.9801505818,
+      "gw_at_risk": 703.19563,
+      "gw_exited": 11.0745,
+      "exit_rate": 0.0129745315,
+      "annualised_simple": 0.0132372839,
+      "annualised_compound": 0.0132355374
+    }
+  ],
+  "m5_pooled": {
+    "exits": 129,
+    "project_years": 5530.1,
+    "pooled_annual_hazard": 0.023327,
+    "note": "the pooled figure is a person-time rate, exits over project-years at risk, exactly as Section 4.7 defines it; only the per-interval column needed the compound transform"
+  },
+  "m6_concentration": {
+    "raw_thin_gw": 107.28429,
+    "raw_thin_entities": 260,
+    "raw_top10_gw": 28.34,
+    "raw_top10_share": 0.26416,
+    "restated_residual_gw": 51.4261,
+    "restated_residual_projects": 160,
+    "restated_residual_entities": 132,
+    "restated_top10_gw": 21.94,
+    "restated_top10_share": 0.42663,
+    "restated_top10": [
+      {
+        "developer": "APATURA BATTERY LIMITED",
+        "gw": 4.37
+      },
+      {
+        "developer": "KARI ENERGY LIMITED",
+        "gw": 4.0
+      },
+      {
+        "developer": "ER PROJECT DEVELOPMENT CO LIMITED",
+        "gw": 3.77
+      },
+      {
+        "developer": "OLD RIDES ENERGY STORAGE LIMITED",
+        "gw": 2.0
+      },
+      {
+        "developer": "GLEN EARRACH ENERGY LIMITED",
+        "gw": 1.8
+      },
+      {
+        "developer": "THEDDLETHORPE FLEXIBLE GENERATION LIMITED",
+        "gw": 1.5
+      },
+      {
+        "developer": "SOUTH ENG FLEXIBLE GENERATION LIMITED",
+        "gw": 1.5
+      },
+      {
+        "developer": "SOUTH KENT ENERGY PARK LIMITED",
+        "gw": 1.0
+      },
+      {
+        "developer": "NP SPV 43 LIMITED",
+        "gw": 1.0
+      },
+      {
+        "developer": "HYDROSTOR UK LIMITED",
+        "gw": 1.0
+      }
+    ],
+    "restated_top5_share": 0.30996
+  },
+  "m7_gate_comparison": {
+    "gate1_gw": 275.24221,
+    "gate1_thin_gw": 59.7047,
+    "gate1_thin_share": 0.21692,
+    "nogate_gw": 406.58514,
+    "nogate_thin_gw": 46.23759,
+    "nogate_thin_share": 0.11372,
+    "gate1_bootstrap": {
+      "mean": 0.21799,
+      "lo95": 0.16006,
+      "hi95": 0.28425
+    },
+    "nogate_bootstrap": {
+      "mean": 0.11422,
+      "lo95": 0.0875,
+      "hi95": 0.1448
+    },
+    "difference_bootstrap": {
+      "mean": 0.10377,
+      "lo95": 0.04334,
+      "hi95": 0.17108,
+      "share_below_zero": 0.001
+    },
+    "project_count_thin": {
+      "gate1": [
+        151,
+        707
+      ],
+      "nogate": [
+        147,
+        1304
+      ],
+      "gate1_rate": 0.21358,
+      "nogate_rate": 0.11273,
+      "fisher_odds_ratio": 2.1376,
+      "fisher_p": 2.6004878998293764e-09
+    },
+    "replications": 2000
+  },
+  "m8_resolution_like_for_like": {
+    "name_to_registry_names": 0.96392,
+    "name_to_registry_projects": 0.96667,
+    "name_to_registry_capacity": 0.96986,
+    "vehicle_to_parent_projects": 0.69565,
+    "vehicle_to_parent_projects_n": 1392,
+    "vehicle_to_parent_projects_d": 2001,
+    "vehicle_to_parent_thin_projects": 0.47712,
+    "vehicle_to_parent_thin_n": 146,
+    "vehicle_to_parent_thin_d": 306,
+    "note": "96.4 per cent is name-to-registry matching, which the US study did not attempt because no equivalent free bulk register exists there. The comparable quantity to the US 43.3 per cent, which is vehicle-to-parent resolution done by hand, is this paper's group-affiliation detector, which resolves a traceable capitalised affiliate for the share reported here and is a heuristic rather than an ownership graph."
+  },
+  "m9_nested_intervals": {
+    "raw_share": 0.15518,
+    "restated_share": 0.0744,
+    "note": "The raw and restated shares share a numerator up to a deterministic carve-out and share a denominator exactly, so they are nested statistics computed on the same census, not two independent estimates. Non-overlap of their developer-cluster bootstrap intervals is not a test of any hypothesis and no test is run. The inference sentence is deleted."
+  }
+}

@@ -1,7 +1,7 @@
 # Who Receives Heat-Pump Subsidy in England? A Well-Powered Null, and Why an Adoption Concentration Index Does Not Identify Subsidy Incidence
 Target journal: Energy Policy (fallback ladder: Ecological Economics, then Energy Economics)
 Manuscript type: Research article (measurement and identification; reported null)
-Status: G3 draft. All numbers frozen at the G2 pipeline run recorded in RESULTS.md (2026-07-22), SEED = 0 throughout.
+Status: G3 draft, revised after adversarial verification. All numbers frozen at the G2 pipeline run recorded in RESULTS.md (2026-07-22) together with the corrections recorded in `results/redteam_fixes.json` (`code/9x_redteam_fixes.py`), SEED = 0 throughout.
 
 Kieran Zhane
 Independent Author
@@ -9,7 +9,7 @@ kieranzhane@gmail.com
 
 ## Abstract
 
-The Boiler Upgrade Scheme pays a flat grant per heat pump with no income test, and the department's 2026-2030 business case asserts that the scheme has no distributional impacts for specific groups. We measure the household-weighted concentration index of retrofit heat-pump adoption detected in the England and Wales energy performance certificate register across the scheme window, on 69,259 English adoptions, 32,844 lower-layer super output areas and 24,845,794 households. Against deprivation the index is C = +0.0173 (95 per cent bootstrap interval -0.0005 to +0.0357, standard error 0.0091), a null with a minimum detectable effect of 0.0255 at 80 per cent power: a true gradient of that size or larger is excluded, a smaller one is not. Against property value the paired index is clearly positive, C = +0.1596 (+0.1408 to +0.1782). That contrast organises the paper. Indirect standardisation on mains-gas prevalence and rural share removes the value gradient, leaving between +0.0105 (-0.0086 to +0.0293) and +0.0318 (+0.0121 to +0.0506) depending on the covariate set, with two area covariates explaining 43 per cent of the Poisson deviance. The deprivation null is a cancellation of owner-occupied +0.1235 against social rented -0.1243, is pro-deprived within both rural England (-0.1778) and urban England (-0.0708), and ranges from -0.024 to +0.115 across defensible specifications of the same quantity. Because the numerator is a certificate lodgement rather than an installation, and lodgement propensity is itself pro-deprived (C = -0.0884), the index is not identified as a subsidy-incidence statistic. On the identical frame, obligation-funded ECO assessments reach C = -0.2484.
+The Boiler Upgrade Scheme pays a flat grant per heat pump with no income test, and the department's 2026-2030 business case asserts that the scheme has no distributional impacts for specific groups. We measure the household-weighted concentration index of retrofit heat-pump adoption detected in the England and Wales energy performance certificate register across the scheme window, on 69,259 English adoptions, 32,844 lower-layer super output areas and 24,845,794 households. Against deprivation the index is C = +0.0173 (95 per cent bootstrap interval -0.0005 to +0.0357, standard error 0.0091), a null with a minimum detectable effect of 0.0255 at 80 per cent power: a true gradient of that size or larger is excluded, a smaller one is not. Against property value the paired index is clearly positive, C = +0.1596 (+0.1377 to +0.1781). That contrast organises the paper. Indirect standardisation on area covariates describing the physical suitability of the dwelling stock removes most of the value gradient: the least favourable cut, a five-covariate model on gas share, its square, rural share, flat share and mean floor area, leaves +0.0318 (+0.0121 to +0.0506), while standardising on mains-gas prevalence and rural share alone leaves +0.0157 (-0.0039 to +0.0350), or +0.0105 (-0.0086 to +0.0293) on a second, independently constructed gas measure, neither distinguishable from zero; two area covariates explain 43 per cent of the Poisson deviance. The deprivation null is a cancellation of owner-occupied +0.1235 against social rented -0.1243, is pro-deprived within both rural England (-0.1778) and urban England (-0.0708), and ranges from -0.024 to +0.115 across defensible specifications of the same quantity. Because the numerator is a certificate lodgement rather than an installation, and lodgement propensity is itself pro-deprived (C = -0.0884), the index is not identified as a subsidy-incidence statistic. On the identical frame, obligation-funded ECO assessments reach C = -0.2484, 14.4 times the aggregate heat-pump index but only 1.4 to 2.3 times the largest heat-pump indices this paper reports.
 
 ## 1 Introduction
 
@@ -23,11 +23,11 @@ The measured values are these. The household-weighted concentration index of obs
 
 C_IMD = +0.0173, 95 per cent bootstrap interval -0.0005 to +0.0357, standard error 0.0091.
 
-The design detects a true absolute index of 0.0255 or larger with 80 per cent power at the 5 per cent level. The interval spans zero. The correct reading is that a deprivation gradient of 0.0255 or larger in either direction is ruled out, not that no gradient exists. This is a null with a stated resolution, and its value is that the resolution is good: on the identical frame, using the identical machinery, obligation-funded ECO assessments over the same window reach C = -0.2484 (-0.2608 to -0.2374), an order of magnitude larger in absolute value.
+The design detects a true absolute index of 0.0255 or larger with 80 per cent power at the 5 per cent level. The interval spans zero. The correct reading is that a deprivation gradient of 0.0255 or larger in either direction is ruled out, not that no gradient exists. This is a null with a stated resolution, and its value is that the resolution is good: on the identical frame, using the identical machinery, obligation-funded ECO assessments over the same window reach C = -0.2484 (-0.2608 to -0.2374), 14.4 times the aggregate heat-pump index in absolute value and comfortably outside its interval. Section 5.4 states the limits of that comparison, which are narrower than they first appear.
 
 Paired with it is the same index computed against LSOA median property value, and here the answer is not null:
 
-C_value = +0.1596, 95 per cent bootstrap interval +0.1408 to +0.1782.
+C_value = +0.1596, 95 per cent bootstrap interval +0.1377 to +0.1781.
 
 Adoption is clearly concentrated in higher-value property while being roughly flat across deprivation deciles. That tension is the organising problem of this paper, and resolving it is what dismantles both indices. Section 5.3 shows that the property-value gradient is the gas grid rather than wealth: indirectly standardising the adoption rate on LSOA mains-gas prevalence and rural share, two covariates that together explain 43 per cent of the Poisson deviance in adoption counts, removes between 80 and 93 per cent of the value index depending on the covariate set, and in the two specifications built on gas prevalence and rurality alone leaves an index that is not distinguishable from zero. Section 5.2 shows that the deprivation null is not a flat distribution but a cancellation: owner-occupied adoption has C_IMD = +0.1235 and social rented adoption has C_IMD = -0.1243, and adoption is pro-deprived inside both rural England (-0.1778) and urban England (-0.0708), the positive aggregate arising entirely from the between-group term.
 
@@ -69,7 +69,7 @@ Context-only work is noted and not leaned on: Zhou et al. [14] model the fuel-po
 
 What survives is not the null and not the question. It is the measurement-identification result: that a concentration index of heat-pump adoption is not identified as a subsidy-incidence statistic, demonstrated quantitatively on the census. Five components support it, and none of them appears in any source above.
 
-First, the gas-grid decomposition (Section 5.3). C_value = +0.1596 collapses to +0.0157 (-0.0039 to +0.0350) under indirect standardisation on LSOA gas prevalence and rural share, on either of two independently constructed gas measures that agree at r = 0.9684. Arvanitopoulos et al. [10] named rural and off-gas status as drivers; removing them from a distributional index and showing the index die is new, and it is what reinterprets the 45-against-19 headline of Leather and Marshall [3].
+First, the gas-grid decomposition (Section 5.3). C_value = +0.1596 collapses to +0.0157 (-0.0039 to +0.0350) under indirect standardisation on LSOA gas prevalence and rural share, on either of two independently constructed gas measures that agree at r = 0.9684, and to +0.0318 (+0.0121 to +0.0506) on the least favourable specification, which adds a quadratic gas term, the flat share and mean floor area. Arvanitopoulos et al. [10] named rural and off-gas status as drivers; removing them from a distributional index and showing the index die is new, and it is what reinterprets the 45-against-19 headline of Leather and Marshall [3].
 
 Second, the Simpson reversal (Section 5.3). C_IMD decomposes into a within rural-urban component of -0.1316 and a between residual of +0.1489. A live policy statistic whose sign flips on stratification is a publishable object in its own right.
 
@@ -79,7 +79,7 @@ Fourth, the observability gradient (Section 5.2). Lodgement propensity per house
 
 Fifth, both detector error bounds, externally anchored (Section 5.5). Horsfall et al. [8] had no external count to validate against. Here there is one: 79,704 official BUS heat-pump redemptions paid to March 2026.
 
-Supporting all five is inference discipline. Every existing distributional statement about GB heat pumps is a share or a correlation reported without uncertainty. Here every index carries a bootstrap interval, every null carries a minimum detectable effect, and the null is calibrated against a targeted scheme measured on the identical frame with the identical estimator. No signal at a resolution where a targeted instrument on the same data shows one an order of magnitude larger is a claim no other source can currently make.
+Supporting all five is inference discipline. Every existing distributional statement about GB heat pumps is a share or a correlation reported without uncertainty. Here every index carries a bootstrap interval, every null carries a minimum detectable effect, and the null is calibrated against a targeted scheme measured on the identical frame with the identical estimator. No signal at a resolution where a targeted instrument on the same data shows one 14.4 times as large is a claim no other source can currently make.
 
 ### 2.4 Reconciliation with the nearest neighbour
 
@@ -93,7 +93,7 @@ The residual literature risk is recorded here in the open. The BUS Evaluation Fi
 
 The lead source is the domestic Energy Performance Certificate register for England and Wales, held locally as annual extracts `certificates-2012.csv` through `certificates-2026.csv`, comprising 23,568,263 certificates. The full register is streamed in a single pass in 132 seconds. Every certificate carries a heat-source free-text description, main fuel, lodgement date, transaction type, tenure, floor area, property type, postcode, local authority and, for most records, a Unique Property Reference Number (UPRN).
 
-The adoption detector fires when `mainheat_description` matches "heat pump" or the Welsh-language "pwmp gwres". Detector behaviour across schema vintages was verified before any pipeline was built: the `mainheat_description` fill rate is 1.000 in every annual file from 2012 to 2026, the detector fires in every year from 7,459 certificates in 2012 to 64,596 in 2025, and UPRN fill runs from 97.3 to 99.2 per cent by year. Over the whole register the detector returns 378,981 heat-pump certificates, 1.61 per cent of the register, resolving into 342,027 air source, 32,849 ground source, 431 community and 363 Welsh-language descriptions. New-dwelling lodgements are separated from retrofit lodgements using `transaction_type`, giving 181,170 new-dwelling and 197,811 retrofit-candidate lodgements.
+The adoption detector fires when `mainheat_description` matches "heat pump" or the Welsh-language "pwmp gwres". Detector behaviour across schema vintages was verified before any pipeline was built: the `mainheat_description` fill rate is 1.000 in every annual file from 2012 to 2026, the detector fires in every year from 7,459 certificates in 2012 to 64,596 in 2025, and UPRN fill runs from 97.3 to 99.2 per cent by year. Over the whole register the detector returns 378,981 heat-pump certificates, 1.61 per cent of the register. The heat-source description resolves them exhaustively into 341,657 air source, 32,753 ground source, 2,738 water source, 431 community and 1,402 that name no source type, on a mutually exclusive assignment with priority community, then water, then air, then ground; 363 of the descriptions are in Welsh, which is a language tag rather than a technology and cuts across those five categories. An earlier Stage-0 pass reported 342,027 air source and 32,849 ground source using independent substring counters that can fire more than once on the same description; the 370-row and 96-row differences are exactly the descriptions that also name a water source or a community scheme, and those Stage-0 figures are superseded here. New-dwelling lodgements are separated from retrofit lodgements using `transaction_type`, giving 181,170 new-dwelling and 197,811 retrofit-candidate lodgements.
 
 The analysis numerator is the set of retrofit heat-pump lodgements dated within the BUS window of 23 May 2022 to 31 March 2026, deduplicated to the earliest such lodgement per UPRN. Rows without a UPRN are retained as separate properties. This gives 82,691 lodgements resolving to 75,393 distinct properties in England and Wales, of which 69,343 are in England and 6,048 in Wales. After the postcode-to-LSOA join, which succeeds at 99.88 per cent, 69,259 English properties enter the incidence frame.
 
@@ -109,13 +109,13 @@ Two alternative denominators are used in the observability attack and are constr
 
 Deprivation is the 2019 English Index of Multiple Deprivation, File 7, LSOA level. Deciles run 1 for the most deprived to 10 for the least deprived, so a positive concentration index means adoption is concentrated in less deprived areas throughout this paper.
 
-Property value is the LSOA median transacted price from HM Land Registry Price Paid data, 2019 to 2026, restricted to arms-length transactions, 5,989,395 sales in total. LSOAs with fewer than five qualifying transactions are dropped, leaving 32,834 of 32,844 in the value arm. This is an area median, not the transacted value of the adopting property, and every value-arm result inherits that approximation.
+Property value is the LSOA median transacted price from HM Land Registry Price Paid data, 2019 to 2026, restricted to arms-length transactions, 5,989,395 sales in total. Exactly one of the 32,844 English LSOAs records no arms-length transaction at all and therefore has no median, so the value arm runs on 32,843 areas. A stricter rule requiring at least five qualifying transactions would drop a further nine; Section 5.1 shows those nine make no difference to anything, since they carry no adoptions, and the reported value arm is the 32,843 frame throughout. This is an area median, not the transacted value of the adopting property, and every value-arm result inherits that approximation.
 
 Because IMD 2019 is an English index and the fuel poverty household table is England only, the incidence measurement is England only. Wales enters the counts and the coverage validation but not the indices.
 
 ### 3.4 Gas-grid and rurality covariates
 
-No gas-grid connection record is held locally. Two independent LSOA measures of mains-gas prevalence are therefore built from the register, both over all certificates rather than heat-pump certificates. The first, `gas_share`, is the share of an LSOA's 2012 to 2026 certificates whose main fuel is mains gas. The second, `gasflag_share`, is the share of certificates with a readable `mains_gas_flag` that carry Y; the flag is readable on 15,683,910 of 23,568,263 certificates. The two agree at Pearson r = 0.9684 across 32,844 LSOAs, and every standardisation is reported on both. Neither is a connection record: main fuel says what the dwelling burns, and the flag is missing on 57.2 per cent of heat-pump certificates across 2012 to 2026, though on only 7.9 per cent within the BUS window. The Xoserve off-gas postcode list, which would give a direct connection measure, is an open download that has not been taken and is the obvious next improvement.
+No gas-grid connection record is held locally. Two independent LSOA measures of mains-gas prevalence are therefore built from the register, both over all certificates rather than heat-pump certificates. The first, `gas_share`, is the share of an LSOA's 2012 to 2026 certificates whose main fuel is mains gas. The second, `gasflag_share`, is the share of certificates with a readable `mains_gas_flag` that carry Y; the flag is readable on 15,683,910 of 23,568,263 certificates. The two agree at Pearson r = 0.9684 across 32,844 LSOAs, and every standardisation is reported on both. Neither is a connection record: main fuel says what the dwelling burns, and the flag is missing on 57.2 per cent of the 378,981 heat-pump certificates lodged from 2012 to 2026 and on 57.7 per cent of the 180,119 lodged inside the BUS window. That missingness is almost entirely a new-dwelling artefact: the flag is readable on 2 of the 97,428 new-dwelling heat-pump certificates in the window against 76,157 of the 82,691 retrofit ones, so within the retrofit population the paper actually measures it is missing on 7.9 per cent. The Xoserve off-gas postcode list, which would give a direct connection measure, is an open download that has not been taken and is the obvious next improvement.
 
 Rurality is the ONS rural-urban classification of the property postcode, carried through the ONS Postcode Directory, aggregated to an LSOA rural share. Two further stock covariates enter the widest standardisation: the LSOA share of certificates for flats, and mean certificate floor area.
 
@@ -125,7 +125,7 @@ The DESNZ Boiler Upgrade Scheme official statistics, May 2026 edition, provide t
 
 ### 3.6 Data availability
 
-Every source is a public, open download requiring no account: the domestic EPC registers for England and Wales and for Scotland; the DESNZ Boiler Upgrade Scheme official statistics; the English Index of Multiple Deprivation 2019; the ONS Postcode Directory; the DESNZ sub-regional fuel poverty statistics; and HM Land Registry Price Paid data. Raw payloads are not redistributed. The analysis pipeline is deterministic with SEED = 0 in every script, the only stochastic element being the bootstrap, which draws from `numpy.random.default_rng(0)`. Full-data runtimes are 132 s for the register extract, 81 s for stock composition, 24 s for the geography build, 77 s for the prior-certificate pass, 18 s for the headline, 73 s for the attack and 14 s for the supporting results.
+Every source is a public, open download requiring no account: the domestic EPC registers for England and Wales and for Scotland; the DESNZ Boiler Upgrade Scheme official statistics; the English Index of Multiple Deprivation 2019; the ONS Postcode Directory; the DESNZ sub-regional fuel poverty statistics; and HM Land Registry Price Paid data. Raw payloads are not redistributed. The analysis pipeline is deterministic with SEED = 0 in every script, the only stochastic element being the bootstrap, which draws from `numpy.random.default_rng(0)`. Full-data runtimes are 132 s for the register extract, 81 s for stock composition, 24 s for the geography build, 77 s for the prior-certificate pass, 18 s for the headline, 73 s for the attack, 14 s for the supporting results and 269 s for the red-team recomputation, which includes a second streaming pass over the heat-source description field and the full standardisation bootstrap of Table 7b.
 
 ## 4 Method
 
@@ -173,7 +173,9 @@ where $\mathbf{x}_i$ contains the mains-gas prevalence and rural share of area $
 
 $$C^{*} \;=\; \frac{2}{\bar{\rho}} \sum_{i} \tilde{w}_i \, \rho_i \left( R_i - \tfrac{1}{2} \right), \qquad \tilde{w}_i = \frac{\hat{n}_i}{\sum_j \hat{n}_j}, \qquad \bar{\rho} = \frac{\sum_i n_i}{\sum_i \hat{n}_i},$$
 
-with $R_i$ the fractional expected-count rank. Model fit is reported as the share of null deviance explained, $1 - D/D_0$. The bootstrap is applied to $C^{*}$ exactly as to $C$.
+with $R_i$ the fractional expected-count rank. Model fit is reported as the share of null deviance explained, $1 - D/D_0$.
+
+The bootstrap for $C^{*}$ is not the same object as the bootstrap for $C$, and the difference is stated rather than glossed. The intervals reported in Table 7 fit the Poisson model once on the full sample, hold the fitted expected counts $\hat{n}_i$ fixed, and then resample areas. They are therefore conditional on the fitted model and propagate no coefficient uncertainty. A full bootstrap that refits the model inside every replicate is reported alongside them in Table 7b. It does not widen the intervals; it narrows them, by between 2 and 28 per cent, because a refitted expectation absorbs part of the resampling variation in the observed counts. The wider conditional interval is the one retained in the main text throughout, as the more conservative of the two, and the one place where the choice changes a verbal conclusion is flagged in Section 5.3.
 
 Indirect standardisation is a descriptive device here. It answers what the index looks like once areas are compared to like areas on gas and rurality. It does not identify a causal effect of the gas grid on adoption, and none is claimed.
 
@@ -187,7 +189,7 @@ The abstract-carrying statistic was named before computation at the Stage-0 iden
 
 The named statistic and its attack verdict are stated first, before any table, because the verdict conditions everything that follows.
 
-Measured values: C_IMD = +0.0173 (-0.0005 to +0.0357) and C_value = +0.1596 (+0.1408 to +0.1782).
+Measured values: C_IMD = +0.0173 (-0.0005 to +0.0357) and C_value = +0.1596 (+0.1377 to +0.1781).
 
 Attack outcome: overturned. Neither index survives as a distributional statement about the scheme. C_IMD is a cancellation of two large opposed components: it moves from -0.1243 to +0.1235 between tenures and from -0.024 to +0.115 across defensible specifications of the same quantity. C_value loses between 80 and 93 per cent of its magnitude once gas prevalence and rurality are conditioned on, and is not distinguishable from zero in the two specifications built on those two covariates alone. The finding is reported as it stands. No repaired headline has been constructed, and the pipeline was stopped rather than searched for one.
 
@@ -218,7 +220,7 @@ Even that carefully phrased exclusion is of limited use, for two reasons develop
 
 Table 2 gives the paired value arm.
 
-Table 2. Observed retrofit heat-pump adoption by LSOA median-price decile, BUS window, England.
+Table 2. Observed retrofit heat-pump adoption by LSOA median-price decile, BUS window, England. The deciles are cut on the stricter 32,834-area frame described in Section 3.3, which is why the LSOA column sums to 32,834 rather than 32,843; the nine areas that differ carry no adoptions, so the adoption column is complete.
 
 | value decile | LSOAs | households | adoptions | per 1,000 | 95% CI |
 |---|---:|---:|---:|---:|---|
@@ -233,7 +235,11 @@ Table 2. Observed retrofit heat-pump adoption by LSOA median-price decile, BUS w
 | 9 | 3,283 | 2,448,339 | 9,033 | 3.689 | 3.614 to 3.766 |
 | 10 (highest value) | 3,284 | 2,397,177 | 9,043 | 3.772 | 3.695 to 3.851 |
 
-The value profile is close to monotone above decile 2, and the index is unambiguously positive, C_value = +0.1596 (+0.1408 to +0.1782), standard error 0.0095, on 32,834 LSOAs. On the slightly different LSOA frame used in the attack scripts, which retains 32,843 areas, the same point estimate carries a wider interval of +0.1377 to +0.1781 with standard error 0.0102; the wider interval is the one quoted wherever the two differ. For completeness the Kakwani-style comparison, C_value minus a household-weighted Gini of LSOA median price of 0.2993, is -0.1397. That figure inherits every limitation of the area-median value proxy, is not a household-level progressivity statistic, and is not quoted as a headline.
+The value profile is close to monotone above decile 2, and the index is unambiguously positive, C_value = +0.1596 (+0.1377 to +0.1781), standard error 0.0102, on 69,259 adoptions across 32,843 LSOAs.
+
+Two intervals for this one index appear in the pipeline artefacts, +0.1408 to +0.1782 from the headline script and +0.1377 to +0.1781 from the attack script, and an earlier draft attributed the gap to the two scripts running on slightly different LSOA frames, 32,834 areas against 32,843. That explanation was wrong and is withdrawn. The nine extra areas in the wider frame are areas with fewer than five qualifying price transactions; between them they carry zero adoptions and 0.019 per cent of the households, and they move the point estimate by 5e-05, from +0.159586 to +0.159636. The actual cause is Monte Carlo error. The resampler draws `rng.integers(0, m, m)`, so changing the number of areas m changes the random stream: the two runs are independent bootstrap draws at B = 1,000, not the same draw on different data. Rerunning both frames across twenty seeds each at B = 1,000 gives lower limits anywhere between +0.1374 and +0.1414 and upper limits anywhere between +0.1753 and +0.1797, a range that contains both reported intervals, and the two frames have indistinguishable mean bootstrap standard errors of 0.0097. Taking B = 20,000 converges them, to +0.1396 to +0.1778 on the narrower frame and +0.1396 to +0.1779 on the wider. The wider of the two B = 1,000 intervals, +0.1377 to +0.1781, is the one quoted throughout the paper, as the least favourable cut; no substantive statement depends on the choice.
+
+For completeness the Kakwani-style comparison, C_value minus a household-weighted Gini of LSOA median price of 0.2993, is -0.1397. That figure inherits every limitation of the area-median value proxy, is not a household-level progressivity statistic, and is not quoted as a headline.
 
 So the two arms of the named statistic disagree in a specific way: adoption is concentrated in higher-value property while being roughly flat across deprivation deciles. Sections 5.2 and 5.3 resolve the disagreement, and in resolving it destroy both numbers.
 
@@ -302,30 +308,48 @@ The stratification reverses the sign of the deprivation index. Decomposing C_IMD
 
 Table 7 gives the indirect standardisations. Two covariates, LSOA gas prevalence and rural share, explain 43.0 per cent of the Poisson deviance in adoption counts, rising to 45.2 per cent with a quadratic gas term, the flat share and mean floor area.
 
-Table 7. Indirectly standardised indices, Poisson model with log household offset.
+Table 7. Indirectly standardised indices, Poisson model with log household offset. Each row names its covariates in full; the rows are alternative specifications and are not cumulative.
 
-| standardisation | deviance explained | C_IMD* | 95% CI | MDE (80%) |
-|---|---:|---:|---|---:|
-| none | . | +0.0173 | -0.0005 to +0.0357 | 0.0255 |
-| gas share, rural share | 0.4301 | -0.0190 | -0.0368 to +0.0005 | 0.0259 |
-| gas share (quadratic), rural share | 0.4432 | -0.0199 | -0.0373 to -0.0003 | 0.0257 |
-| gas flag share, rural share | 0.4282 | -0.0168 | -0.0349 to +0.0029 | 0.0259 |
-| plus flat share and mean floor area | 0.4523 | -0.0236 | -0.0408 to -0.0043 | 0.0254 |
+| covariates in the Poisson model | k | deviance explained | C_IMD* | 95% CI | MDE (80%) |
+|---|---:|---:|---:|---|---:|
+| none (raw index) | 0 | . | +0.0173 | -0.0005 to +0.0357 | 0.0255 |
+| gas share, rural share | 2 | 0.4301 | -0.0190 | -0.0368 to +0.0005 | 0.0259 |
+| gas share, gas share squared, rural share | 3 | 0.4432 | -0.0199 | -0.0373 to -0.0003 | 0.0257 |
+| gas flag share, rural share | 2 | 0.4282 | -0.0168 | -0.0349 to +0.0029 | 0.0259 |
+| gas share, gas share squared, rural share, flat share, mean floor area | 5 | 0.4523 | -0.0236 | -0.0408 to -0.0043 | 0.0254 |
 
-| standardisation | deviance explained | C_value* | 95% CI | MDE (80%) |
-|---|---:|---:|---|---:|
-| none | . | +0.1596 | +0.1408 to +0.1782 | 0.0268 |
-| gas share, rural share | 0.4301 | +0.0157 | -0.0039 to +0.0350 | 0.0268 |
-| gas flag share, rural share | 0.4282 | +0.0105 | -0.0086 to +0.0293 | 0.0268 |
-| plus flat share and mean floor area | 0.4523 | +0.0318 | +0.0121 to +0.0506 | 0.0267 |
+| covariates in the Poisson model | k | deviance explained | C_value* | 95% CI | MDE (80%) |
+|---|---:|---:|---:|---|---:|
+| none (raw index) | 0 | . | +0.1596 | +0.1377 to +0.1781 | 0.0287 |
+| gas share, rural share | 2 | 0.4301 | +0.0157 | -0.0039 to +0.0350 | 0.0268 |
+| gas flag share, rural share | 2 | 0.4282 | +0.0105 | -0.0086 to +0.0293 | 0.0268 |
+| gas share, gas share squared, rural share, flat share, mean floor area | 5 | 0.4523 | +0.0318 | +0.0121 to +0.0506 | 0.0267 |
 
-The value index, the one arm of the named headline that was clearly non-zero, collapses. On gas prevalence and rurality alone it retains a tenth of its magnitude and is not distinguishable from zero, on either gas measure. Adding the flat share and mean floor area, the least favourable cut for the collapse claim, leaves +0.0318 (+0.0121 to +0.0506), which is distinguishable from zero but still barely a fifth of the raw index and only modestly above the design's own detection floor of 0.0267. The honest summary across the three specifications is that between 80 and 93 per cent of the value gradient is removed by area covariates that describe the physical suitability of the dwelling stock rather than the wealth of its occupants. The property-value gradient in BUS-era heat-pump adoption is the gas grid, not wealth.
+The value index, the one arm of the named headline that was clearly non-zero, collapses. The least favourable cut for that claim is the five-covariate model, and it is the one quoted first: standardising on gas share, its square, rural share, the flat share and mean floor area leaves +0.0318 (+0.0121 to +0.0506), which is distinguishable from zero but still barely a fifth of the raw index and only modestly above the design's own detection floor of 0.0267. On gas prevalence and rurality alone, which is the two-covariate specification and not the five-covariate one, the index retains a tenth of its magnitude and is not distinguishable from zero, at +0.0157 (-0.0039 to +0.0350) on the main-fuel gas measure and +0.0105 (-0.0086 to +0.0293) on the certificate flag measure. The honest summary across the three specifications is that between 80 and 93 per cent of the value gradient is removed by area covariates that describe the physical suitability of the dwelling stock rather than the wealth of its occupants. The property-value gradient in BUS-era heat-pump adoption is the gas grid, not wealth.
 
 The deprivation index changes sign under the same treatment, from +0.0173 to between -0.0168 and -0.0236, with two of the four standardised intervals excluding zero. None of the standardised values is large: the whole range sits inside a band of roughly plus or minus 0.024, which is at the edge of what the design can resolve.
 
-The property-level evidence agrees with the area-level story. Among the 31,047 observed switchers with a readable pre-install fuel, 28.8 per cent were on mains gas before installing a heat pump, and that share is U-shaped in deprivation: 65.3 per cent in decile 1 and 62.1 per cent in decile 10, against 14.4 per cent in decile 5 (Appendix Table A2). Adoption at the two ends of the deprivation distribution is a different physical event, replacement of a mains gas boiler, from adoption in the middle, replacement of oil, LPG, solid fuel or electric heating off the gas grid. That is exactly why a single rank index over the whole distribution has no stable meaning here.
+Table 7b gives the same seven specifications under a full bootstrap that refits the Poisson model inside every replicate, so that coefficient uncertainty is propagated rather than conditioned away. Every point estimate is unchanged to four decimal places. Every interval is narrower, not wider, by between 2 and 28 per cent, because a refitted expectation absorbs part of the resampling variation in the observed counts; the standard error ratios run from 0.72 to 0.98.
 
-A final external check on the same confound. DESNZ table 1.5 puts 48.83 per cent of BUS heat-pump redemptions in rural areas; the EPC-detected English population is 56.82 per cent rural on the identical ONS classification. Reweighting detected adoptions to the official rural share, with weights of 0.8594 on rural and 1.185 on urban areas, gives C_IMD = -0.0028 (-0.0207 to +0.0163) and C_value = +0.1359 (+0.1138 to +0.1548). The reweighted deprivation index is not distinguishable from the unweighted one, and both are nulls. The reweighted value index is not distinguishable from the unweighted one either, but the point estimate falls by about 15 per cent, so the detector's rural over-representation accounts for about 15 per cent of the raw value index before any conditioning at all.
+Table 7b. The same standardisations under the conditional bootstrap reported above and under a full bootstrap refitting the model in every replicate, B = 1,000 at SEED = 0 in both.
+
+| covariates | index | conditional 95% CI | full 95% CI | width ratio |
+|---|---|---|---|---:|
+| gas share, rural share | C_IMD* | -0.0368 to +0.0005 | -0.0355 to -0.0009 | 0.93 |
+| gas share, gas share squared, rural share | C_IMD* | -0.0373 to -0.0003 | -0.0360 to -0.0020 | 0.92 |
+| gas flag share, rural share | C_IMD* | -0.0349 to +0.0029 | -0.0326 to +0.0009 | 0.89 |
+| five covariates | C_IMD* | -0.0408 to -0.0043 | -0.0377 to -0.0083 | 0.81 |
+| gas share, rural share | C_value* | -0.0039 to +0.0350 | -0.0032 to +0.0337 | 0.95 |
+| gas flag share, rural share | C_value* | -0.0086 to +0.0293 | -0.0077 to +0.0294 | 0.98 |
+| five covariates | C_value* | +0.0121 to +0.0506 | +0.0175 to +0.0453 | 0.72 |
+
+One verbal conclusion depends on the choice. Under the conditional bootstrap two of the four standardised deprivation intervals exclude zero; under the full bootstrap three do, because the interval for C_IMD* on gas share and rural share tightens from one that just spans zero to one that just excludes it. The wider conditional intervals are retained in Table 7 and in every statement in this paper, as the least favourable cut. Nothing in the value arm changes sign or significance.
+
+The property-level evidence agrees with the area-level story. Of the 31,165 observed switchers in the English frame, 8,938 were on mains gas before installing a heat pump. That is 28.68 per cent of all switchers and 28.79 per cent of the 31,047 whose prior certificate carries a readable main fuel, the two denominators differing by the 118 switchers with no readable prior fuel; the first is the figure quoted here and in Appendix Table A2, because it is the one the decile table's columns sum to. The share is U-shaped in deprivation: 65.25 per cent in decile 1 and 62.11 per cent in decile 10, against 14.42 per cent in decile 5 (Appendix Table A2). Adoption at the two ends of the deprivation distribution is a different physical event, replacement of a mains gas boiler, from adoption in the middle, replacement of oil, LPG, solid fuel or electric heating off the gas grid. That is exactly why a single rank index over the whole distribution has no stable meaning here.
+
+A final external check on the same confound, and it has to be done at the right grain. DESNZ table 1.5 classifies each redeeming property individually, so the EPC comparator must classify each detected property individually too, using the ONS rural-urban class of its own postcode rather than the majority class of its LSOA. Both flags are available. At property level 57.94 per cent of the 69,259 English detected adoptions are rural, against 56.82 per cent under the LSOA majority rule; the two disagree on 1,466 properties, 1,120 rural properties sitting in majority-urban LSOAs and 346 urban properties in majority-rural ones. The property-level flag is the like-for-like one and is used here.
+
+DESNZ table 1.5 puts 48.83 per cent of BUS heat-pump redemptions in rural areas. Reweighting detected adoptions to that share, with weights of 0.8428 on rural and 1.2166 on urban properties, gives C_IMD = -0.0067 (-0.0247 to +0.0126) and C_value = +0.1323 (+0.1098 to +0.1514). The reweighted deprivation index is not distinguishable from the unweighted one, and both are nulls. The reweighted value index is not distinguishable from the unweighted one either, but the point estimate falls by 17.1 per cent from +0.1596, so the detector's rural over-representation accounts for about a sixth of the raw value index before any conditioning at all. The superseded LSOA-majority version of this check gave -0.0028 and +0.1359, a 14.9 per cent fall, so the correction strengthens the finding slightly rather than weakening it.
 
 ### 5.4 Finding 4: the internal benchmark, and what a real gradient looks like on this frame
 
@@ -342,7 +366,9 @@ Table 8. Six populations on one frame, England, household-denominated.
 | pre-RHI retrofit heat pumps | 10,773 | +0.1078 | +0.0747 to +0.1430 | 0.0174 | 0.0487 |
 | BUS-window new-dwelling heat pumps | 85,743 | +0.1502 | +0.1267 to +0.1729 | 0.0117 | 0.0328 |
 
-The obligation-funded scheme designed to target deprivation reaches C = -0.2484, an order of magnitude larger in absolute value than anything measured for heat pumps. Against that yardstick the relevant statement about the flat grant is not that it is regressive but that it carries no deprivation signal at all, in either direction, at a resolution where a targeted instrument on the same data and the same estimator shows one clearly. This is the sense in which the null is well powered rather than merely quiet.
+The obligation-funded scheme designed to target deprivation reaches C = -0.2484. An earlier draft called this an order of magnitude larger in absolute value than anything measured for heat pumps. That was false and is withdrawn. It is 14.4 times the aggregate BUS-window heat-pump index of +0.0173, but the aggregate is a near-zero number, so a ratio against it says almost nothing about magnitude. Against the heat-pump indices that are not near zero the multiple is small: 1.40 times the within-rural index of -0.1778 (Table A3), 1.65 times the new-dwelling index of +0.1502 in the row three above, 2.01 times the owner-occupied index of +0.1235 (Table 4), 2.00 times the social rented index of -0.1243 and 2.30 times the pre-RHI retrofit index of +0.1078. The defensible statement is therefore the narrower one: the ECO gradient is between 1.4 and 2.3 times the largest gradients this paper measures for heat pumps, and 14.4 times the aggregate that the paper's own headline reports.
+
+Against that yardstick the relevant statement about the flat grant is not that it is regressive but that it carries no deprivation signal in aggregate, in either direction, at a resolution where a targeted instrument on the same data and the same estimator shows one clearly. This is the sense in which the null is well powered rather than merely quiet. It is not a claim that heat-pump adoption contains no gradients comparable to ECO's, because Table 4 and Table A3 show that it does; it is a claim that they cancel in the aggregate.
 
 The three heat-pump eras drift monotonically towards the deprived end over time, from +0.1078 pre-RHI through +0.0746 in the RHI era to +0.0173 in the BUS window. The drift is real between the RHI era and the BUS window, whose intervals do not overlap. It is not established between the pre-RHI and RHI eras, whose intervals overlap substantially and which are therefore not statistically distinguishable from each other. New-build heat pumps, which no household subsidy touches, are the most pro-affluent series in the table, at +0.1502; they are not distinguishable from the pre-RHI retrofit series, and they are distinguishable from every other row.
 
@@ -350,7 +376,11 @@ Two cautions on Table 8. First, the ECO row is a count of assessment lodgements,
 
 ### 5.5 Finding 5: both detector error bounds are large, and they offset
 
-The Stage-0 gate recorded a national ratio of EPC-detected BUS-era retrofit heat-pump lodgements to official redemptions of 1.046 (83,378 against 79,704) and warned that it must never be read as coverage. Detector validation against the official statistics was otherwise reassuring: all 318 BUS local authorities matched EPC local authority codes at a rate of 1.000; the cross-section over those 318 authorities gave Pearson r = 0.8424 (0.7112 in logs) and Spearman rho = 0.7112; the national monthly series correlated at r = 0.7359 across 49 overlapping months, best at lag zero; and the three largest authorities by redemptions gave Cornwall 2,947 detected against 2,934 redeemed (ratio 1.004), Wiltshire 1,492 against 1,511 (0.987) and North Yorkshire 2,726 against 1,928 (1.414), the last inflated by the 2023 local government reorganisation.
+The Stage-0 gate recorded a national ratio of EPC-detected BUS-era retrofit heat-pump lodgements to official redemptions of 1.046 (83,378 against 79,704) and warned that it must never be read as coverage. Table 9 below reports 0.946. The two are not the same ratio, and the reconciliation is exact rather than approximate.
+
+Stage 0 counted lodgements at month grain, taking every month from 2022-05 to 2026-03 inclusive and keeping only rows with a local authority code, which gives 83,378. The analysis pipeline counts them at date grain, from 23 May 2022 to 31 March 2026, on all rows: removing the 778 lodgements made between 1 and 22 May 2022 and adding back the 91 window lodgements with no local authority code gives 83,378 minus 778 plus 91, which is exactly the 82,691 lodgements of Section 3.1. Those 82,691 lodgements then deduplicate to 75,393 distinct properties, 7,298 of them being repeat lodgements on a property already counted. So the numerator of 1.046 is lodgements and the numerator of 0.946 is properties. Stated on one denominator of 79,704 redemptions, the three ratios are 1.0461 for Stage-0 month-grain lodgements, 1.0375 for date-exact window lodgements and 0.9459 for deduplicated properties. Only the last is the ratio Table 9 uses, and none of the three is a coverage rate.
+
+Detector validation against the official statistics was otherwise reassuring: all 318 BUS local authorities matched EPC local authority codes at a rate of 1.000; the cross-section over those 318 authorities gave Pearson r = 0.8424 (0.7112 in logs) and Spearman rho = 0.7112; the national monthly series correlated at r = 0.7359 across 49 overlapping months, best at lag zero; and the three largest authorities by redemptions gave Cornwall 2,947 detected against 2,934 redeemed (ratio 1.004), Wiltshire 1,492 against 1,511 (0.987) and North Yorkshire 2,726 against 1,928 (1.414), the last inflated by the 2023 local government reorganisation.
 
 The prior-certificate pass shows why the aggregate agreement is nevertheless meaningless as a coverage claim. Table 9 works on the deduplicated England and Wales population.
 
@@ -368,7 +398,7 @@ Table 9. Detector error bounds against the official redemption count.
 
 At least 24.0 per cent of detected BUS-window heat-pump lodgements are relodgements of properties that already had a heat pump before the scheme opened. This is a floor, not an estimate, because it counts only properties with an observable earlier certificate; on the English analysis frame the equivalent share is 25.0 per cent. Stripping those properties leaves a count 28 per cent below the official redemption total, so the false-negative channel, installations that never trigger a relodgement, is at least as large as the false-positive channel. The two errors are of similar magnitude and opposite sign, and that is the entire explanation of the near-unity raw ratio.
 
-The detected population is also compositionally different from the official one, at 56.8 per cent rural against 48.8 per cent, which is the discrepancy the reweighting in Section 5.3 exploits. A like-for-like comparison on gas is not available: BUS table 1.6 measures Xoserve gas-grid connection of the postcode (62.03 per cent on grid) while the EPC switcher figure measures the dwelling's own pre-install heating fuel (28.8 per cent previously on mains gas), and these are not the same quantity. Only the rural-urban comparison is like for like, and it is the one used for the reweighting check.
+The detected population is also compositionally different from the official one. On the property-level ONS classification, which is the grain DESNZ table 1.5 uses, 59.94 per cent of the 75,302 detected England and Wales properties with a readable rural class are rural, against 48.83 per cent of redemptions; restricting to the English analysis frame of 69,259 properties, all of which carry a readable class, the detected share is 57.94 per cent. It is the second of these that the reweighting in Section 5.3 exploits, because the reweighting runs on the English frame. A like-for-like comparison on gas is not available: BUS table 1.6 measures Xoserve gas-grid connection of the postcode (62.03 per cent on grid) while the EPC switcher figure measures the dwelling's own pre-install heating fuel (28.68 per cent previously on mains gas), and these are not the same quantity. Only the rural-urban comparison is like for like, and it is the one used for the reweighting check.
 
 Any use of EPC lodgements as an install census must carry both bounds. Neither bound is small, and the offsetting structure means that agreement in the aggregate is not evidence that either is small.
 
@@ -385,7 +415,7 @@ Table 10. Heat-pump lodgements by era and dwelling status, England and Wales.
 | BUS window (2022-05-23 to 2026-03-31) | 97,428 | 82,691 |
 | after the window (to the register cut) | 12,256 | 7,791 |
 
-New-build overtook retrofit during the BUS window. The 75,393 BUS-window retrofit properties are 61.2 per cent houses, 21.9 per cent bungalows, 15.8 per cent flats and 1.0 per cent maisonettes, with a median floor area of 82 square metres; 93.1 per cent are air source and 6.3 per cent ground source. Of the 34,284 observed switchers in England and Wales, 29,784 (86.9 per cent) held a prior energy band of D or worse (D 12,928, E 10,073, F 4,848, G 1,935) against 4,500 in bands A to C, so the switching stock is drawn from the poorer-performing end of the register. The most common prior main fuels among switchers are electricity (12,072), mains gas (8,693) and oil (7,024).
+New-build overtook retrofit during the BUS window. The 75,393 BUS-window retrofit properties are 61.2 per cent houses, 21.9 per cent bungalows, 15.8 per cent flats and 1.0 per cent maisonettes, with a median floor area of 82 square metres; on the same exhaustive assignment used in Section 3.1, 93.1 per cent are air source (70,179), 6.3 per cent ground source (4,719) and the remaining 0.7 per cent water source (427), unnamed (59) or community (9). Of the 34,284 observed switchers in England and Wales, 29,784 (86.9 per cent) held a prior energy band of D or worse (D 12,928, E 10,073, F 4,848, G 1,935) against 4,500 in bands A to C, so the switching stock is drawn from the poorer-performing end of the register. The most common prior main fuels among switchers are electricity (12,072), mains gas (8,693) and oil (7,024).
 
 Scotland, which enters the diffusion census only, shows the same acceleration: heat-pump certificates rise from 1,204 in 2016 to 11,202 in 2025 within a register of 1,500,351 certificates, and the Scottish heat-pump stock is 55.8 per cent owner-occupied and 21.8 per cent social rented.
 
@@ -399,7 +429,7 @@ The population is not identified. The numerator mixes at least four funding rout
 
 The register is not neutral. The numerator is an act of documentation and the denominator is a stock of dwellings, and the mapping between them varies systematically with deprivation. This paper measures that mapping directly rather than assuming it away: lodgement propensity per household has C = -0.0884 and EPC-covered stock per household has C = -0.0455, both estimated with very high precision on millions of events. The consequence is that the sign of the observability bias is known. It runs pro-deprived, and it therefore biases a household-denominated index of any EPC-detected event towards the deprived end. Applied to this paper's own headline, that means the true index for the underlying event is more pro-affluent than +0.0173, not less. Applied more widely, it is a warning to every EPC-based small-area study, including the wood-burner mapping of Horsfall et al. [8], whose Census-based correction assumes missingness is uncorrelated with the outcome within LSOA and housing type. That assumption is testable in the direction shown here, and it should be tested rather than stated.
 
-The ranking variable is not the treatment-relevant one. Heat-pump installation is governed first by whether a dwelling is on the gas grid and second by its form, and both are spatially organised. Once those are conditioned on, a value gradient of +0.1596 becomes at most +0.0318 and plausibly +0.0105 (Table 7), and a deprivation index of +0.0173 becomes -0.0190. The between-group term is not noise to be adjusted away; it is the whole of the positive aggregate, and it exists because rural England is both less deprived and vastly more likely to adopt. Arvanitopoulos et al. [10] documented the rural and off-gas correlates qualitatively; the contribution here is to show that removing them from a distributional index removes the index.
+The ranking variable is not the treatment-relevant one. Heat-pump installation is governed first by whether a dwelling is on the gas grid and second by its form, and both are spatially organised. Once those are conditioned on, a value gradient of +0.1596 becomes +0.0318 on the least favourable five-covariate cut and +0.0157 or +0.0105 on the two-covariate cuts (Table 7), and a deprivation index of +0.0173 becomes -0.0190. The between-group term is not noise to be adjusted away; it is the whole of the positive aggregate, and it exists because rural England is both less deprived and vastly more likely to adopt. Arvanitopoulos et al. [10] documented the rural and off-gas correlates qualitatively; the contribution here is to show that removing them from a distributional index removes the index.
 
 Taken together, these three failures mean that the concentration index of heat-pump adoption is not identified as a subsidy-incidence statistic. It is identified as a description of where the adoptions that get certificated happen to be, which is a much weaker object, and one that should not be quoted in an equity annexe.
 
@@ -439,17 +469,17 @@ Deprivation coverage is England only, because IMD 2019 is an English index and t
 
 Property value is an LSOA median of 2019 to 2026 arms-length sales, not the transacted value of the adopting dwelling. The value arm is therefore an area-level approximation throughout, and the Kakwani-style figure derived from it is reported for completeness only.
 
-Neither gas measure is a gas-grid connection record. Main fuel says what a dwelling burns and the certificate flag is missing on 57.2 per cent of heat-pump certificates across the full period, though on only 7.9 per cent within the BUS window. Both measures are built over all certificates rather than heat-pump certificates, they agree at r = 0.9684, and both are carried through the standardisation. The Xoserve off-gas postcode list would give a direct connection measure and is an open download that has not been taken; that is the obvious next improvement and it would strengthen or falsify Section 5.3 directly.
+Neither gas measure is a gas-grid connection record. Main fuel says what a dwelling burns, and the certificate flag is missing on 57.2 per cent of all heat-pump certificates across the full period and on 57.7 per cent of those inside the BUS window, the two figures being close because the missingness is a new-dwelling artefact rather than a period effect; within the BUS-window retrofit population that the paper actually measures the flag is missing on 7.9 per cent. Both measures are built over all certificates rather than heat-pump certificates, they agree at r = 0.9684, and both are carried through the standardisation. The Xoserve off-gas postcode list would give a direct connection measure and is an open download that has not been taken; that is the obvious next improvement and it would strengthen or falsify Section 5.3 directly.
 
 Thin cells are not interpreted. In the rural-by-gas decomposition the rural high-gas cells are small, 559 adoptions in rural quintile 4 and 169 in rural quintile 5, with minimum detectable effects of 0.109 and 0.159, so nothing is inferred from them. Every other cell reported carries at least 1,221 adoptions.
 
 Coverage validation grain is a recorded scope limit: the scheme publishes no local authority by month table, so validation runs on the local authority cumulative table, the local authority by financial year table and the national monthly series, and not on a finer grain.
 
-Finally, the small discrepancy between the two LSOA frames in the value arm, 32,834 areas in the headline script against 32,843 in the attack script, produces intervals of +0.1408 to +0.1782 and +0.1377 to +0.1781 around an identical point estimate. The wider of the two is quoted wherever the difference matters.
+Two limitations of the inference machinery itself are recorded rather than buried. First, the bootstrap is Monte Carlo at B = 1,000, and Section 5.1 shows that at that size the 2.5th percentile of the value index moves by up to 0.004 between seeds. Two runs of the same estimator on essentially the same data therefore produced +0.1408 to +0.1782 and +0.1377 to +0.1781; the wider is quoted throughout, and a B = 20,000 run converges to +0.1396 to +0.1778. Any interval in this paper should be read as carrying that much Monte Carlo error on top of its sampling error. Second, the standardised intervals in Table 7 are conditional on a Poisson model fitted once on the full sample and so propagate no coefficient uncertainty. Table 7b shows that refitting the model inside every replicate narrows them rather than widening them, so the reported intervals are the conservative ones, but they are not the intervals a fully propagated design would give.
 
 ## 7 Conclusion
 
-The household-weighted deprivation concentration index of BUS-era retrofit heat-pump adoption in England is +0.0173, with a 95 per cent bootstrap interval of -0.0005 to +0.0357 and a standard error of 0.0091, on 69,259 adoptions across 32,844 LSOAs and 24,845,794 households. The design would have detected a true index of 0.0255 or larger with 80 per cent probability, so a deprivation gradient of that size or larger is excluded and a smaller one is not. Measured against property value instead, the same adoptions give +0.1596 (+0.1408 to +0.1782), clearly positive. Adoption is concentrated in higher-value property while being roughly flat across deprivation deciles.
+The household-weighted deprivation concentration index of BUS-era retrofit heat-pump adoption in England is +0.0173, with a 95 per cent bootstrap interval of -0.0005 to +0.0357 and a standard error of 0.0091, on 69,259 adoptions across 32,844 LSOAs and 24,845,794 households. The design would have detected a true index of 0.0255 or larger with 80 per cent probability, so a deprivation gradient of that size or larger is excluded and a smaller one is not. Measured against property value instead, the same adoptions give +0.1596 (+0.1377 to +0.1781), clearly positive. Adoption is concentrated in higher-value property while being roughly flat across deprivation deciles.
 
 Resolving that tension destroys both numbers. Indirect standardisation on two area covariates that describe the gas grid and rurality, and that explain 43 per cent of the Poisson deviance in adoption counts, removes between 80 and 93 per cent of the value index, leaving it indistinguishable from zero on gas prevalence and rurality alone. The deprivation null is not flatness but cancellation: owner-occupied +0.1235 against social rented -0.1243, pro-deprived within both rural and urban England with the entire positive aggregate coming from the between-group term, and a range of -0.024 to +0.115 across defensible specifications of the same quantity. And the numerator is a certificate lodgement rather than an installation, on a register whose lodgement propensity is itself pro-deprived at C = -0.0884, with a false-positive floor of 24.0 per cent and a false-negative channel of at least comparable size.
 
@@ -512,22 +542,23 @@ Table A1. Rural-by-gas strata, deprivation index within each cell, BUS window, E
 | urban, gas q4 | 6,260 | 4,405 | 0.980 | -0.0862 | -0.1250 to -0.0450 | 0.0561 |
 | urban, gas q5 | 6,763 | 2,282 | 0.487 | -0.0109 | -0.0436 to +0.0257 | 0.0478 |
 
-Table A2. Share of observed switchers previously heated by mains gas, by IMD decile, England, among the 31,047 switchers with a readable prior main fuel.
+Table A2. Share of observed switchers previously heated by mains gas, by IMD decile, England. The table covers all 31,165 English observed switchers. The prior main fuel is readable on 31,047 of them; the 118 without a readable prior fuel are retained in the denominator and cannot be on mains gas, so the fourth column is the share quoted in Section 5.3 and the fifth is the same numerator over the readable subset only. The two differ by at most 0.4 percentage points in any decile.
 
-| IMD decile | switchers with readable prior fuel | previously on mains gas | share |
-|---|---:|---:|---:|
-| 1 (most deprived) | 2,509 | 1,637 | 65.3% |
-| 2 | 2,553 | 1,004 | 39.3% |
-| 3 | 2,721 | 760 | 27.9% |
-| 4 | 3,652 | 667 | 18.3% |
-| 5 | 4,120 | 594 | 14.4% |
-| 6 | 4,608 | 695 | 15.1% |
-| 7 | 3,801 | 717 | 18.9% |
-| 8 | 3,158 | 903 | 28.6% |
-| 9 | 2,235 | 838 | 37.5% |
-| 10 (least deprived) | 1,808 | 1,123 | 62.1% |
+| IMD decile | switchers | of which readable prior fuel | previously on mains gas | share of switchers | share of readable |
+|---|---:|---:|---:|---:|---:|
+| 1 (most deprived) | 2,509 | 2,505 | 1,637 | 65.25% | 65.35% |
+| 2 | 2,553 | 2,529 | 1,004 | 39.33% | 39.70% |
+| 3 | 2,721 | 2,701 | 760 | 27.93% | 28.14% |
+| 4 | 3,652 | 3,628 | 667 | 18.26% | 18.38% |
+| 5 | 4,120 | 4,107 | 594 | 14.42% | 14.46% |
+| 6 | 4,608 | 4,599 | 695 | 15.08% | 15.11% |
+| 7 | 3,801 | 3,793 | 717 | 18.86% | 18.90% |
+| 8 | 3,158 | 3,151 | 903 | 28.59% | 28.66% |
+| 9 | 2,235 | 2,227 | 838 | 37.49% | 37.63% |
+| 10 (least deprived) | 1,808 | 1,807 | 1,123 | 62.11% | 62.15% |
+| all | 31,165 | 31,047 | 8,938 | 28.68% | 28.79% |
 
-Table A3. Rural and urban strata for both ranking variables, BUS window, England. The value arm runs on one fewer urban LSOA (27,164) because one area has too few price transactions to qualify; adoption counts are unaffected.
+Table A3. Rural and urban strata for both ranking variables, BUS window, England. The value arm runs on one fewer urban LSOA (27,164) because one urban area, E01000422, records no arms-length price transaction at all over 2019 to 2026 and so has no median; it holds 547 households and zero adoptions, so adoption counts are unaffected.
 
 | stratum | LSOAs | adoptions | per 1,000 | C_IMD | 95% CI | C_value | 95% CI |
 |---|---:|---:|---:|---:|---|---:|---|

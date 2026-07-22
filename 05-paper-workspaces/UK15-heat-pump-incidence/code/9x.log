@@ -1,0 +1,45 @@
+R1 order-of-magnitude ratios
+    'an order of magnitude larger' is false against every heat-pump index in the paper except the BUS-window aggregate itself; the correct statement is a factor of 1.40 to 4.33 against the individual heat-pump populations, and 14.4 against the aggregate BUS-window index
+R2 the two C_value intervals
+    extra LSOAs carry 0 adoptions; point estimates differ by 5e-05
+    seed sweep, headline frame: {'se_mean': 0.0097, 'se_min': 0.0093, 'se_max': 0.01, 'lo95_mean': 0.1396, 'lo95_min': 0.1374, 'lo95_max': 0.1413, 'hi95_mean': 0.1778, 'hi95_min': 0.1753, 'hi95_max': 0.1788, 'width_mean': 0.0382, 'width_min': 0.0355, 'width_max': 0.0408}
+    seed sweep, attack frame:   {'se_mean': 0.0097, 'se_min': 0.0093, 'se_max': 0.0102, 'lo95_mean': 0.14, 'lo95_min': 0.1377, 'lo95_max': 0.1414, 'hi95_mean': 0.178, 'hi95_min': 0.1764, 'hi95_max': 0.1797, 'width_mean': 0.038, 'width_min': 0.0356, 'width_max': 0.0404}
+R3 heat-pump subtype counts
+    subtype pass certificates-2012.csv: cum 7,459 (2s)
+    subtype pass certificates-2013.csv: cum 19,208 (6s)
+    subtype pass certificates-2014.csv: cum 42,299 (11s)
+    subtype pass certificates-2015.csv: cum 63,775 (14s)
+    subtype pass certificates-2016.csv: cum 75,753 (17s)
+    subtype pass certificates-2017.csv: cum 88,255 (20s)
+    subtype pass certificates-2018.csv: cum 103,061 (23s)
+    subtype pass certificates-2019.csv: cum 119,958 (26s)
+    subtype pass certificates-2020.csv: cum 137,511 (30s)
+    subtype pass certificates-2021.csv: cum 163,035 (33s)
+    subtype pass certificates-2022.csv: cum 196,140 (37s)
+    subtype pass certificates-2023.csv: cum 229,662 (41s)
+    subtype pass certificates-2024.csv: cum 276,378 (44s)
+    subtype pass certificates-2025.csv: cum 340,974 (48s)
+    subtype pass certificates-2026.csv: cum 378,981 (50s)
+    {'air_source': 341657, 'ground_source': 32753, 'water_source': 2738, 'other_hp': 1402, 'community': 431}
+R4 switcher denominators
+    {'england_switchers_all': 31165, 'england_switchers_with_readable_prior_fuel': 31047, 'england_switchers_without_readable_prior_fuel': 118, 'previously_on_mains_gas': 8938, 'share_over_all_switchers': 0.2868, 'share_over_readable_only': 0.2879, 'check_on_gas_all_equals_readable': True}
+R5 property-level rural share
+    property-level 0.5794 against LSOA majority 0.5682
+R6 lodgement reconciliation
+    {'stage0_month_grain_with_la': 83378, 'less_lodgements_before_23_may_2022_with_la': 778, 'plus_window_lodgements_without_la': 91, 'equals_g2_exact_window': 82691, 'check': True}
+R7 standardisation covariate sets
+R8 full bootstrap of the standardised indices
+  imd_gas_rural            conditional [-0.0368, +0.0005]  full [-0.0355, -0.0009]  width x0.93 (8s)
+  imd_gas_rural_flex       conditional [-0.0373, -0.0003]  full [-0.0360, -0.0020]  width x0.92 (9s)
+  imd_gas_rural_stock      conditional [-0.0408, -0.0043]  full [-0.0377, -0.0083]  width x0.81 (11s)
+  imd_gasflag_rural        conditional [-0.0349, +0.0029]  full [-0.0326, +0.0009]  width x0.89 (8s)
+  value_gas_rural          conditional [-0.0039, +0.0350]  full [-0.0032, +0.0337]  width x0.95 (8s)
+  value_gasflag_rural      conditional [-0.0086, +0.0293]  full [-0.0077, +0.0294]  width x0.98 (8s)
+  value_gas_rural_stock    conditional [+0.0121, +0.0506]  full [+0.0175, +0.0453]  width x0.72 (11s)
+R9 mains_gas_flag missingness
+    all heat-pump certificates, 2012 to 2026: 0.5716
+    all heat-pump certificates in the BUS window: 0.5772
+    retrofit heat-pump certificates in the BUS window: 0.079
+    new-dwelling heat-pump certificates in the BUS window: 1.0
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/results/redteam_fixes.json in 269s

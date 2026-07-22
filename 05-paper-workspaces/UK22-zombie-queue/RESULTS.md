@@ -2,10 +2,20 @@
 
 All numbers below are computed by the numbered pipeline under `code/`, SEED=0, no network,
 no wall-clock dependence: `01_ingest.py` (0.8s), `02_build_panel.py` (47.3s),
-`03_headline.py` (0.4s), `04_attack.py` (1.0s), `05_supporting.py` (1.0s). Console logs are
-kept beside the scripts as `code/run_*.log`. Machine-readable output:
+`03_headline.py` (0.4s), `04_attack.py` (1.0s), `05_supporting.py` (1.0s), and
+`9x_redteam_fixes.py`, which holds the corrections forced by an adversarial verification
+pass. Console logs are kept beside the scripts as `code/run_*.log`. Machine-readable output:
 `results/ingest.json`, `results/panel.json`, `results/headline.json`, `results/attack.json`,
-`results/supporting.json`.
+`results/supporting.json`, `results/redteam_fixes.json`.
+
+READ THIS FIRST. Three claims carried by the earlier version of this file are WITHDRAWN,
+not weakened. (1) The behavioural validation of the special-purpose-vehicle carve-out in
+Finding 2. (2) The tier B positive result in Finding 6. (3) The survival of the exit
+gradient within the three-to-five-year developer age band, which was an artefact of
+measuring developer age at the end of the panel. Every one of them was driven by a single
+developer, 548 UK INVESTMENT HOLDINGS LIMITED, which held twelve queue positions and lost
+twelve of them in one interval. The withdrawals are implemented in place below and the
+arithmetic is in the Red-team corrections section at the end.
 
 Sources, all open and all hashed in `data/raw/MANIFEST.md` (the pipeline recomputes every
 sha256 at ingest and all ten reconcile with the manifest): the NESO Transmission Entry
@@ -56,6 +66,15 @@ material uncertainty is concentration: one entity can hold many queue positions,
 interval reported is a developer-cluster bootstrap, which asks how much the number moves if
 a different draw of developers had entered. Thin capacity is held by 260 distinct entities
 and the largest ten hold 28.34 GW, 26.4 per cent of the thin total.
+
+That 26.4 per cent is concentration on the RAW measure, which this file says should never
+be quoted alone, so it is the wrong statistic to leave standing. On the restated 51.43 GW
+residual of Finding 2 the top ten of 132 entities hold 21.94 GW, 42.7 per cent, and the top
+five hold 15.94 GW, 31.0 per cent. Concentration is worse after the carve-out than before
+it: Apatura Battery Ltd 4.37 GW, KARI ENERGY LIMITED 4.00, ER PROJECT DEVELOPMENT CO
+LIMITED 3.77, Old Rides Energy Storage Limited 2.00, GLEN EARRACH ENERGY LIMITED 1.80,
+THEDDLETHORPE FLEXIBLE GENERATION LIMITED 1.50, SOUTH ENG FLEXIBLE GENERATION LIMITED 1.50,
+SOUTH KENT ENERGY PARK LIMITED 1.00, NP SPV 43 LIMITED 1.00, HYDROSTOR UK LIMITED 1.00.
 
 The number is not an artefact of the capacity definition or of capacity weighting. Using
 the sum of the register's MW Increase / Decrease column instead of the maximum cumulative
@@ -126,29 +145,69 @@ filter is the whole game here, and the sensitivity is monotone and large:
 Developer-cluster bootstrap on the primary attacked statistic: mean 7.45 per cent, 95 per
 cent interval [5.15, 10.13].
 
-The attack lands on the measurement, so the behavioural leg decides whether the carve-out
-is substantively right. If a thin filing were only the SPV legal form of a capitalised
-parent, thin entities would behave in the queue like capitalised ones. They do not.
-Per-interval queue-exit rates over the six snapshot intervals:
+The raw and restated bootstrap intervals do not overlap ([12.46, 18.99] against [5.15,
+10.13]). No inference is drawn from that: the two shares are nested statistics on the same
+census, sharing a denominator exactly and differing in the numerator by a deterministic
+carve-out, so non-overlap is not a test of any hypothesis and none is run. What can be said
+without a test is arithmetic: the carve-out removes 55.86 GW, more than half the thin
+total.
 
-| group | at-risk project-intervals | exits | exit rate | Wilson 95 pc |
-|---|---:|---:|---:|---|
-| substantive (Tier C) | 7,751 | 85 | 1.10 pc | [0.89, 1.35] |
-| thin, group-affiliated | 411 | 6 | 1.46 pc | [0.67, 3.15] |
-| thin, standalone | 479 | 17 | 3.55 pc | [2.23, 5.61] |
-| unmatched | 1,090 | 21 | 1.93 pc | [1.26, 2.93] |
+### The behavioural leg is WITHDRAWN
 
-Thin-standalone positions leave the queue at 3.24 times the substantive rate (Fisher exact
-odds ratio 3.32, p = 7.3e-05, against a minimum detectable rate ratio of 2.49 at 80 per
-cent power); thin but group-affiliated positions leave at only 1.33 times, and their
-interval covers the substantive rate. The carve-out is therefore doing real work rather
-than removing arbitrary capacity: the entities the detector calls SPVs of capitalised
-groups behave like capitalised developers, and the residual does not. The gradient is not a
-proxy for project youth or for early stage. Within the 3-to-5-year age band it is stronger
-(substantive 9 exits on 1,329, 0.68 per cent; thin-standalone 15 on 279, 5.38 per cent) and
-within Scoping status it persists (70 on 4,898, 1.43 per cent, against 17 on 429, 3.96 per
-cent). In the 5-plus band the thin-standalone cell has one exit on 152 intervals and
-carries no information.
+The earlier version of this finding argued that the carve-out was validated by behaviour:
+if a thin filing were only the SPV legal form of a capitalised parent, thin entities would
+behave in the queue like capitalised ones, and they appeared not to. Per-interval
+queue-exit rates over the six snapshot intervals, now with the distinct-developer count
+that should have been on the table from the start:
+
+| group | at-risk project-intervals | exits | exit rate | Wilson 95 pc | exiting developers |
+|---|---:|---:|---:|---|---:|
+| substantive (Tier C) | 7,751 | 85 | 1.10 pc | [0.89, 1.35] | 63 of 1,047 |
+| thin, group-affiliated | 411 | 6 | 1.46 pc | [0.67, 3.15] | 6 of 93 |
+| thin, standalone | 479 | 17 | 3.55 pc | [2.23, 5.61] | 4 of 103 |
+| unmatched | 1,090 | 21 | 1.93 pc | [1.26, 2.93] | 19 of 240 |
+
+Only four developers exit in the thin-standalone arm, and 14 of its 17 exits are 548 UK
+INVESTMENT HOLDINGS LIMITED, a MICRO ENTITY filer that held twelve queue positions at every
+snapshot in which it appears, lost one position in each of the two earliest intervals, lost
+all twelve in the 2025-07-24 to 2026-07-17 interval, and holds nothing in the current
+register. The other three exits are one position each from CELTIC SEA OFFSHORE WIND FARM
+LIMITED, CSE30 LIMITED and WRE Broomhill Limited.
+
+| thin-standalone arm | at risk | exits | rate | rate ratio to Tier C | Fisher p |
+|---|---:|---:|---:|---:|---:|
+| as first computed | 479 | 17 | 3.55 pc | 3.24 | 7.3e-05 |
+| excluding 548 UK INVESTMENT HOLDINGS | 419 | 3 | 0.72 pc | 0.65 | 0.63 |
+
+Developer-level leave-one-out over all 103 holders in the arm: dropping any holder other
+than 548 UK INVESTMENT HOLDINGS moves the rate ratio only within [3.28, 3.66]; dropping 548
+UK INVESTMENT HOLDINGS moves it to 0.65. The full jackknife spans [0.65, 3.66], so one of
+103 leave-one-out estimates carries the entire finding.
+
+At the developer-cluster level, which is the level at which the observations are
+independent, 4 of 103 thin-standalone developers lost any position (3.88 pc, Wilson [1.52,
+9.56]) against 63 of 1,047 substantive developers (6.02 pc, Wilson [4.73, 7.62]) and 6 of
+93 carved-out developers (6.45 pc, Wilson [2.99, 13.37]): rate ratio 0.65, Fisher p = 0.51,
+MDE rate ratio 2.33. A developer-cluster bootstrap of the project-interval rate ratio,
+which prices the concentration rather than removing it, gives mean 3.10 with 95 per cent
+interval [0.18, 8.08], which covers 1.
+
+The conditional cuts go the same way. Within Scoping, 17 on 429 (3.96 pc) against 1.43 pc;
+excluding 548 UK INVESTMENT HOLDINGS, 3 on 369 (0.81 pc) against 1.43 pc, rate ratio 0.57,
+p = 0.49. The age-band cut is treated in the Red-team corrections section, because the age
+variable itself was measured at the wrong time.
+
+The carved-out cell is a null and is now reported as one. 6 exits on 411 intervals from 6
+developers, 1.46 pc, Wilson [0.67, 3.15], rate ratio 1.33, Fisher p = 0.46, MDE rate ratio
+2.62. It can rule out only a difference of 2.62-fold or larger, so it is consistent both
+with carved-out entities behaving exactly like capitalised filers and with their exiting at
+two and a half times the capitalised rate. Non-distinguishability at that resolution is not
+evidence of similarity and does not support the carve-out.
+
+CONCLUSION ON THE BEHAVIOURAL LEG: WITHDRAWN. The queue-exit data neither validate nor
+refute the carve-out. Three exits from three developers cannot distinguish anything. What
+remains supporting the carve-out is the definitional argument that it removes entities for
+which the register itself evidences a capitalised affiliate, and nothing else.
 
 ## Finding 3 (the G2 attack, part 2). The age confound does not explain the number, but it entangles with it
 
@@ -188,8 +247,10 @@ GW). The queue did not become thin; the capacity added since 2023 arrived thin.
 That is the honest limit of a cross-section: the substance signal and the entrant-cohort
 signal are not separable here, and any claim of the form "unfunded entities crowd the
 queue" is inseparable, on these data, from "the queue's new capacity is held by newly
-incorporated vehicles". The behavioural gradient in Finding 2 is the only evidence that
-distinguishes them, and it does so only within the three-to-five-year band.
+incorporated vehicles". The behavioural gradient in Finding 2 was previously the only
+evidence that distinguished them; it is withdrawn, so nothing in this file distinguishes
+them. The three-year test and the standardisation remain and are measurement checks on the
+capacity share, not evidence about behaviour.
 
 ## Finding 4. The restated headline, and the G2 outcome
 
@@ -203,15 +264,20 @@ The three numbers a manuscript can carry, in descending order of defensibility:
 1. 15.52 per cent (107.28 GW) of the 691.37 GW register is held by entities whose latest
    filing shows negligible balance-sheet substance. This is a measurement of the register
    and is true as stated; it is what the raw data says.
-2. 7.44 per cent (51.43 GW) survives a generous carve-out of every entity with a traceable
-   capitalised affiliate, and the entities carved out demonstrably behave differently in
-   the queue.
+2. 7.44 per cent (51.43 GW) survives a carve-out of every entity with a traceable
+   capitalised affiliate under the pre-specified primary detector, which is the detector
+   the verdict rule uses.
 3. 5.70 per cent (32.20 GW) survives that carve-out and a three-year incorporation
-   requirement simultaneously.
+   requirement simultaneously; 4.17 per cent (28.81 GW) survives the maximal carve-out and
+   crosses the pre-specified overturn boundary.
 
-The recommendation to G3 is to lead on 2, with 1 as the raw measurement and 3 as the floor,
-and never to state 1 without the SPV decomposition in the same sentence. Leading on 1 alone
-is the failure mode this gate exists to prevent.
+What changed at the verification pass is the basis for preferring 2 to 3. That basis was
+the behavioural leg, which is now withdrawn, so the only argument for the primary detector
+over the maximal one is definitional. Under the programme rule that the least favourable
+cut is quoted, the abstract carries 4.17 per cent; 7.44 per cent is reported as the
+pre-specified verdict figure rather than as a validated headline; 1 is never stated without
+the SPV decomposition in the same sentence; and the honest description of what the
+carve-out decision is worth is the range 4.17 to 12.87 per cent across the three detectors.
 
 ## Finding 5. Queue attrition is slow: 2.33 per cent of positions leave per year while the queue doubled
 
@@ -221,11 +287,16 @@ events across all six intervals.
 | interval | at risk | exits | GW at risk | GW exited | exit rate | annualised |
 |---|---:|---:|---:|---:|---:|---:|
 | 2023-02-14 to 2023-12-08 | 953 | 18 | 300.50 | 3.54 | 1.89 pc | 2.32 pc |
-| 2023-12-08 to 2024-06-01 | 1,421 | 14 | 482.79 | 6.66 | 0.99 pc | 2.04 pc |
-| 2024-06-01 to 2024-10-02 | 1,689 | 22 | 587.56 | 12.39 | 1.30 pc | 3.87 pc |
-| 2024-10-02 to 2024-12-25 | 1,755 | 19 | 601.13 | 11.94 | 1.08 pc | 4.71 pc |
-| 2024-12-25 to 2025-07-24 | 1,832 | 29 | 626.13 | 5.21 | 1.58 pc | 2.74 pc |
+| 2023-12-08 to 2024-06-01 | 1,421 | 14 | 482.79 | 6.66 | 0.99 pc | 2.03 pc |
+| 2024-06-01 to 2024-10-02 | 1,689 | 22 | 587.56 | 12.39 | 1.30 pc | 3.82 pc |
+| 2024-10-02 to 2024-12-25 | 1,755 | 19 | 601.13 | 11.94 | 1.08 pc | 4.62 pc |
+| 2024-12-25 to 2025-07-24 | 1,832 | 29 | 626.13 | 5.21 | 1.58 pc | 2.72 pc |
 | 2025-07-24 to 2026-07-17 | 2,081 | 27 | 703.20 | 11.07 | 1.30 pc | 1.32 pc |
+
+The annualised column is now the compound transform 1 - (1 - h)^(1/years) that the methods
+define, replacing the simple ratio h/years reported earlier. The largest change is 0.09
+percentage points, on the shortest interval. The pooled hazard below was and remains a
+person-time rate, exits over project-years at risk, which is what the methods define it as.
 
 Over 3.42 years, 129 exits removed 50.82 GW. Pooled over 5,530 project-years the exit
 hazard is 2.33 per cent per year, Wilson [1.97, 2.76]. The discrete-time survival of a
@@ -235,22 +306,35 @@ By lead plant type the exit rate is 1.16 per cent per interval for Energy Storag
 (64 exits on 5,541), 0.76 per cent for Wind Onshore (13 on 1,709), 1.94 per cent for Wind
 Offshore (15 on 775) and 3.26 per cent for standalone PV (7 on 215).
 
-## Finding 6 (RQ3). The substance gradient in exit is real at Tier B and undetermined at Tier A
+## Finding 6 (RQ3). The substance gradient in exit is undetermined at BOTH tiers
 
 Queue exit by substance tier, pooled over the six intervals:
 
-| tier | at risk | exits | rate | Wilson 95 pc | rate ratio | Fisher p | MDE rate ratio |
-|---|---:|---:|---:|---|---:|---:|---:|
-| A, no substance | 326 | 6 | 1.84 pc | [0.85, 3.96] | 1.68 | 0.184 | 2.83 |
-| B, minimal | 564 | 17 | 3.01 pc | [1.89, 4.77] | 2.75 | 0.00046 | 2.37 |
-| C, substantive | 7,751 | 85 | 1.10 pc | [0.89, 1.35] | 1.00 | n/a | n/a |
-| unmatched | 1,090 | 21 | 1.93 pc | [1.26, 2.93] | 1.76 | n/a | 1.99 |
+| tier | at risk | exits | exiting developers | rate | Wilson 95 pc | rate ratio | Fisher p | MDE rate ratio |
+|---|---:|---:|---:|---:|---|---:|---:|---:|
+| A, no substance | 326 | 6 | 6 of 102 | 1.84 pc | [0.85, 3.96] | 1.68 | 0.184 | 2.83 |
+| B, minimal | 564 | 17 | 4 of 94 | 3.01 pc | [1.89, 4.77] | 2.75 | 0.00046 | 2.37 |
+| C, substantive | 7,751 | 85 | 63 of 1,047 | 1.10 pc | [0.89, 1.35] | 1.00 | n/a | n/a |
+| unmatched | 1,090 | 21 | 19 of 240 | 1.93 pc | [1.26, 2.93] | 1.76 | n/a | 1.99 |
 
-Tier B is a clear positive result. Tier A is a null at this sample size and is reported as
-one: with 326 at-risk project-intervals the design can only detect a rate ratio of 2.83 or
-larger at 80 per cent power, and the observed 1.68 sits below that. The Tier A null is
-therefore uninformative about anything smaller than a near-tripling of the exit rate, not
-evidence that dormant developers behave like capitalised ones.
+The earlier version of this finding called Tier B a clear positive result. That is
+WITHDRAWN. Tier B's 17 exits come from four developers and 14 of them belong to 548 UK
+INVESTMENT HOLDINGS LIMITED, whose accounts category is MICRO ENTITY; the other three are
+one position each from GPC 1039 LIMITED, SECTION 31 SOLUTIONS LIMITED and WRE Broomhill
+Limited. Excluding that holder leaves 3 exits on 504 project-intervals, 0.60 pc, against
+Tier C's 1.10 pc: rate ratio 0.54, Fisher p = 0.37, MDE rate ratio 2.45. Tier B is not 2.75
+times the substantive rate; on the data that remain it sits BELOW the substantive rate, and
+the correct statement is that Tier B is a null at a resolution of 2.45-fold.
+
+Tier A was already reported as a null and remains one: with 326 at-risk project-intervals
+the design can only detect a rate ratio of 2.83 or larger at 80 per cent power, and the
+observed 1.68 sits below that. Both tier nulls are uninformative about anything smaller
+than a near-tripling of the exit rate, and neither is evidence that thin-filing developers
+behave like capitalised ones.
+
+The general lesson: 129 exit events on a register where one developer can hold twelve
+positions and lose them together. Every exit-rate cell in this file now carries its
+distinct-developer count, and no exit-rate cell should be read without one.
 
 Progression rather than exit shows a much sharper gradient. Share of projects standing at a
 consented-or-later stage in the current register: Tier A 6 of 162 (3.70 per cent), Tier B
@@ -293,15 +377,21 @@ Wind Onshore 4.46 and 8.76 on n=767; Battery 3.07 and 5.65 on n=147).
 The Gate column exists only in the current register, so this is a cross-section and carries
 no before-and-after reading of the November 2025 reform.
 
-| gate | projects | GW | thin GW | thin share | mean developer age |
-|---|---:|---:|---:|---:|---:|
-| Gate 1 | 707 | 275.24 | 59.70 | 21.7 pc | 8.37 y |
-| Gate 2 | 59 | 9.54 | 1.34 | 14.1 pc | 7.84 y |
-| Unclassified | 1,304 | 406.59 | 46.24 | 11.4 pc | 11.41 y |
+| gate | projects | GW | thin GW | thin share | developer-cluster bootstrap | mean developer age |
+|---|---:|---:|---:|---:|---|---:|
+| Gate 1 | 707 | 275.24 | 59.70 | 21.7 pc | [16.0, 28.4] | 8.37 y |
+| Gate 2 | 59 | 9.54 | 1.34 | 14.1 pc | not reported, 59 projects | 7.84 y |
+| Unclassified | 1,304 | 406.59 | 46.24 | 11.4 pc | [8.8, 14.5] | 11.41 y |
 
 Gate 1, the holding category for projects that have not met the milestone requirements,
-carries almost twice the thin share of the unclassified remainder. Gate 2 has 59 projects
-and 9.54 GW, far too few for the eight thin projects in it to support any statement.
+carries almost twice the thin share of the unclassified remainder. The comparison now
+carries uncertainty, as the cluster argument in Finding 1 requires: the developer-cluster
+bootstrap of the difference over 2,000 replications gives 10.4 percentage points, 95 per
+cent interval [4.3, 17.1], with 99.9 per cent of replications placing Gate 1 above the
+unclassified capacity. On unweighted project counts, 151 of 707 Gate 1 projects are thin
+against 147 of 1,304 unclassified, Fisher exact odds ratio 2.14, p = 2.6e-09. Gate 2 has 59
+projects and 9.54 GW, far too few for the eight thin projects in it to support any
+statement.
 
 ## Finding 9. The insolvency margin is real but too thin to carry weight
 
@@ -341,17 +431,32 @@ and is a lower bound; a UK-1a-style fuzzy and address-assisted matcher would rec
 of the 20.84 GW residual, and that residual is heterogeneous, containing both large
 operators and numbered SPVs.
 
+The 96.4 per cent is NOT like-for-like with the 43.3 per cent that reference [5] reports
+for the PJM queue, and must not be quoted as if it were. Ours is name-to-registry matching:
+the entity named on the queue is found on the company register and its filing regime,
+incorporation date and registered office are recovered. Theirs is vehicle-to-parent
+resolution: which developer controls a given limited liability company, which no free bulk
+register supplies in either jurisdiction. The comparable quantity here is the
+group-affiliation detector, which finds a traceable capitalised affiliate for 1,392 of
+2,001 matched projects (69.6 pc) and 146 of 306 thin projects (47.7 pc), and which is a
+registry heuristic rather than an ownership graph.
+
 The UK-1a artefact. 46.3 per cent of matched developers are registered at an address
 holding more than fifty companies. No address-based statistic in this file is reported
 without the registered-office concentration filter, and Finding 2 reports the full
 sensitivity of the attack to that threshold precisely because the filter, not the data,
 drives the answer.
 
-Thin cells. Tier A queue exits: 6 events on 326 project-intervals (MDE rate ratio 2.83).
-Thin-standalone exits: 17 on 479. Thin-group-affiliated exits: 6 on 411. Gate 2: 59
+Thin cells, restated at the level of the counterparty. Tier A queue exits: 6 events on 326
+project-intervals from 6 of 102 developers (MDE rate ratio 2.83). Tier B: 17 on 564 from 4
+of 94 developers, 14 of the 17 from one (MDE 2.37 as computed, 2.45 with that one removed).
+Thin-standalone exits: 17 on 479 from 4 of 103 developers, 14 of the 17 from the same one.
+Thin-group-affiliated exits: 6 on 411 from 6 of 93 developers (MDE 2.62). Gate 2: 59
 projects, 8 of them thin. Insolvency statuses: 6 developers. Thin-standalone exits in the
-5-plus age band: 1 on 152. Wind Offshore REPD spells: 96. None of these supports a point
-estimate and none is used as one.
+5-plus age band, age measured at risk time: 1 on 88. Wind Offshore REPD spells: 96. None of
+these supports a point estimate and none is used as one. The verification pass established
+that project-interval denominators in this file were flattering single-company events into
+population results, which is why the distinct-developer counts are now compulsory.
 
 What the design cannot support. It cannot separate balance-sheet substance from entrant
 cohort: the thin capacity and the post-2023 queue growth are the same capacity, and Finding
@@ -384,3 +489,147 @@ embedded in the Q1 2026 extract rather than a stacked vintage history.
 Licences. REPD under the Open Government Licence v3.0; TEC Register under the NESO Data
 Portal open terms; Companies House and Gazette under the Open Government Licence. No
 account, wall or CAPTCHA was involved at any point; every file is a direct open download.
+
+---
+
+## Red-team corrections
+
+An adversarial verification pass checked 62 claims in this file and the manuscript and
+returned CLAIM_FAILS. Everything below is computed by `code/9x_redteam_fixes.py` (SEED=0,
+no network) and written to `results/redteam_fixes.json`. The findings are implemented in
+place above; this section is the audit trail.
+
+### M1. The carve-out's behavioural validation is one company. WITHDRAWN
+
+Thin-standalone arm, 479 project-intervals, 17 exits, four distinct exiting developers of
+103 at risk. 548 UK INVESTMENT HOLDINGS LIMITED (MICRO ENTITY, Active, 12 queue positions,
+registered at an address holding 450 companies so not group-flagged) supplies 14 of the 17:
+1 exit in the 2023-12-08 interval, 1 in 2024-06-01, and 12 in 2025-07-24. It holds no
+position in the current register. The other three exits are one each from CELTIC SEA
+OFFSHORE WIND FARM LIMITED, CSE30 LIMITED and WRE Broomhill Limited.
+
+| cut | at risk | exits | rate | rate ratio to Tier C | Fisher p |
+|---|---:|---:|---:|---:|---:|
+| as published | 479 | 17 | 3.55 pc | 3.24 | 7.3e-05 |
+| excluding 548 UK INVESTMENT HOLDINGS | 419 | 3 | 0.72 pc | 0.65 | 0.63 |
+
+Developer-level leave-one-out, twelve largest holders: dropping APATURA BATTERY gives rate
+ratio 3.66 (p = 1.7e-05), ER PROJECT DEVELOPMENT CO 3.59 (2.1e-05), KARI ENERGY 3.32
+(5.4e-05), and every other holder in the top twelve 3.28 (6.3e-05). Dropping 548 UK
+INVESTMENT HOLDINGS gives 0.65 (p = 0.63). Full jackknife over all 103 holders: rate ratio
+spans [0.65, 3.66].
+
+Developer-cluster restatement, one row per developer, outcome = lost any position:
+
+| group | developers | with an exit | rate | Wilson 95 pc |
+|---|---:|---:|---:|---|
+| substantive (Tier C) | 1,047 | 63 | 6.02 pc | [4.73, 7.62] |
+| thin, group-affiliated | 93 | 6 | 6.45 pc | [2.99, 13.37] |
+| thin, standalone | 103 | 4 | 3.88 pc | [1.52, 9.56] |
+
+Standalone against substantive at the developer level: rate ratio 0.65, Fisher p = 0.51,
+MDE rate ratio 2.33. Developer-cluster bootstrap of the project-interval rate ratio, 2,000
+replications: mean 3.10, 95 per cent [0.18, 8.08], covering 1, with 29.1 per cent of
+replications below 1.
+
+Status-conditional cut, Scoping only: as published 17 on 429 (3.96 pc) against 70 on 4,898
+(1.43 pc), rate ratio 2.77, p = 4.6e-04; excluding 548 UK INVESTMENT HOLDINGS, 3 on 369
+(0.81 pc) against 1.43 pc, rate ratio 0.57, p = 0.49.
+
+VERDICT: nothing survives. The sentence "the carve-out is behaviourally validated" is
+withdrawn from the abstract, Section 1, Section 5.4, Section 5.6, Section 6.1, Section 6.3
+and Section 7 of the manuscript and from Findings 2, 3 and 4 of this file.
+
+### M2. The Tier B result inverts when that company is removed. WITHDRAWN
+
+| Tier B | at risk | exits | rate | rate ratio to Tier C | Fisher p | MDE rate ratio |
+|---|---:|---:|---:|---:|---:|---:|
+| as published | 564 | 17 | 3.01 pc | 2.75 | 4.6e-04 | 2.37 |
+| excluding 548 UK INVESTMENT HOLDINGS | 504 | 3 | 0.60 pc | 0.54 | 0.37 | 2.45 |
+
+Tier B's 17 exits come from four developers: 548 UK INVESTMENT HOLDINGS 14, GPC 1039
+LIMITED 1, SECTION 31 SOLUTIONS LIMITED 1, WRE Broomhill Limited 1. Tier B is a null at a
+resolution of 2.45-fold, not a positive result.
+
+### M3. The age control was measured at the wrong time, and correcting it reverses the finding
+
+`02_build_panel.py` line 125 sets `age_yrs` from the fixed `AS_AT` of 2026-07-17 for every
+snapshot row, and `04_attack.py` line 199 bands the pooled 2023-2026 risk set on it, so the
+published age bands are age at the end of the panel. Recomputing age at the start of each
+at-risk interval reclassifies 3,155 of 9,731 risk-set rows.
+
+| band | as published (end of panel) | corrected (at risk time) |
+|---|---|---|
+| under 3, substantive | 4 on 177, 2.26 pc | 13 on 1,448, 0.90 pc |
+| under 3, thin standalone | 1 on 48, 2.08 pc | 15 on 298, 5.03 pc |
+| 3 to 5, substantive | 9 on 1,329, 0.68 pc | 11 on 1,544, 0.71 pc |
+| 3 to 5, thin standalone | 15 on 279, 5.38 pc | 1 on 93, 1.08 pc |
+| 5 plus, substantive | 72 on 6,245, 1.15 pc | 61 on 4,759, 1.28 pc |
+| 5 plus, thin standalone | 1 on 152, 0.66 pc | 1 on 88, 1.14 pc |
+
+Corrected tests: under 3, rate ratio 5.61, p = 9.7e-06, but excluding 548 UK INVESTMENT
+HOLDINGS 1 on 238 (0.42 pc), rate ratio 0.47, p = 0.71. 3 to 5, rate ratio 1.51, p = 0.51,
+one exit. 5 plus, rate ratio 0.89, p = 1.00, one exit.
+
+The published claim that the gradient is stronger within the three-to-five-year band (0.68
+against 5.38 pc) is an artefact of the misdated age variable. Correcting it moves the 15
+exits into the under-three band, where they are 548 UK INVESTMENT HOLDINGS positions, and
+the under-three band is precisely the band in which the filing-lifecycle confound is not
+controlled. The claim is WITHDRAWN. The direct standardisation of Finding 3 is unaffected,
+because it already uses age at each snapshot's own observation date on both sides; the
+methods text has been corrected to say what the code does and to record where age is
+measured at risk time.
+
+### M4. The carved-out null now carries its MDE
+
+Carved-out cell: 6 exits on 411 project-intervals from 6 of 93 developers, 1.46 pc, Wilson
+[0.67, 3.15], against a substantive baseline of 85 on 7,751, 1.10 pc. Rate ratio 1.33,
+Fisher p = 0.46, minimum detectable rate ratio 2.62 at alpha 0.05 and 80 per cent power by
+the bisection of the methods. The cell can rule out only a 2.62-fold or larger difference.
+The abstract no longer reads non-distinguishability as confirmation.
+
+### Confirmed minors
+
+m5. The annualised per-interval hazard is now the compound transform the methods define,
+1 - (1 - h)^(1/years), replacing the simple ratio h/years that the code computed: 2.32,
+2.03, 3.82, 4.62, 2.72, 1.32 per cent against the published 2.32, 2.04, 3.87, 4.71, 2.74,
+1.32. The pooled 2.33 per cent per year is a person-time rate and was always computed as
+the methods define it.
+
+m6. Concentration is now reported on the restated residual as well as on the raw measure.
+Raw: top ten of 260 entities hold 28.34 GW, 26.4 pc of 107.28 GW. Restated: top ten of 132
+entities hold 21.94 GW, 42.7 pc of 51.43 GW; top five hold 15.94 GW, 31.0 pc. The carve-out
+makes the numerator more concentrated, not less, and that belongs in the paper.
+
+m7. The Gate 1 against unclassified comparison now carries uncertainty. Gate 1 21.7 pc,
+developer-cluster bootstrap [16.0, 28.4]; unclassified 11.4 pc, [8.8, 14.5]; difference
+10.4 points, [4.3, 17.1], with 99.9 pc of replications above zero. Project counts: 151 of
+707 against 147 of 1,304, Fisher odds ratio 2.14, p = 2.6e-09.
+
+m8. The 96.4 pc name-resolution figure is not like-for-like with the 43.3 pc US comparator,
+which is SPV-to-parent resolution. The comparable quantity here is the group-affiliation
+detector: 1,392 of 2,001 matched projects (69.6 pc) and 146 of 306 thin projects (47.7 pc).
+The manuscript now states the distinction in Section 1, Section 2.6, the abstract and the
+conclusion.
+
+m9. The claim in Finding 2 that the raw and restated bootstrap intervals are "statistically
+distinguishable" because they do not overlap is deleted. They are nested statistics on the
+same census with a shared denominator and numerators differing by a deterministic carve-out.
+No test is run and none is available.
+
+### Where the verifier was wrong
+
+Two points. First, the file and line attribution on M3 is wrong: `age_yrs` is set at
+`02_build_panel.py` line 125, not `common.py` line 125, which only defines the `AS_AT`
+constant. The substance of the finding is correct. Second, M3 asserts that Methods Section
+4.6 "states the opposite of what the code does". Section 4.6 describes the direct
+standardisation, and for that calculation the code is correct: the 2023 reference weights
+use age at 2023-02-14 and the 2026 rates use age at 2026-07-17, both age at observation.
+The misdated variable is in the behavioural leg of Section 5.4, which Section 4.6 did not
+describe at all. Section 4.6 has been extended to record where age is measured at risk
+time rather than corrected for an error it did not contain.
+
+Everything else the verifier reported on these points reconciles exactly, including the
+3/504 = 0.60 per cent tier B restatement, the rate ratio of 0.54, the Fisher p of 0.37, the
+42.7 per cent top-ten share of the restated residual, and the count of 14 exits from one
+developer with 12 in a single interval.
