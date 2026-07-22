@@ -1,0 +1,28 @@
+[A] training rows 618,199  (2s)
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (40) reached and the optimization hasn't converged yet.
+  warnings.warn(
+[fit] three families done (37s)
+[B] 3->0 decomposition done (39s)
+
+=== FORB_MOD state composition by regime (loan-month counts) ===
+regime               mod_flag   assistance     deferral          any
+calm_control             87            0            0           87
+gfc                   2,892            0            0        2,892
+post_gfc              7,411       30,367        8,952       46,107
+covid                   706      119,197       71,886      181,758
+rate_shock            1,394       22,159      159,218      178,133
+post                    424        6,197       41,717       47,217
+
+=== GBM realised 3->0 exit rate (predicted ~calm) by source x regime ===
+source           calm_control          gfc     post_gfc        covid   rate_shock         post
+mod_flag              0.759        0.787        0.852        0.846        0.869        0.866
+assistance                -            -        0.120        0.044        0.042        0.046
+deferral                  -            -        0.000        0.000        0.000        0.000
+any                   0.759        0.787        0.215        0.032        0.011        0.014
+
+=== WITHIN-SOURCE COLLAPSE VERDICT (GBM) ===
+  mod_flag    : calm_control 0.759 (n=87) -> rate_shock 0.869 (n=1394)  drop -0.111  [no within-source collapse]
+  assistance  : post_gfc 0.120 (n=30367) -> rate_shock 0.042 (n=22159)  drop 0.078  [no within-source collapse]
+
+FINDING 1 needs REFRAMING (see inconclusive note) -> results/composition_attack.json
+DONE in 38.8s

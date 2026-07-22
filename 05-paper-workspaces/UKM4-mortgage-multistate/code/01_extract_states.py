@@ -33,7 +33,10 @@ STATE SEMANTICS (uint8; Stage-0 verified all are observable on disk)
                    means modified in a PRIOR period and does NOT trigger the
                    state, per STAGE0.md semantics note) OR
                    borrower_assistance_status_code in {F, R, T} OR
-                   payment_deferral_flag in {Y, P}.
+                   payment_deferral_flag == 'Y' ('P' is a prior-period deferral
+                   and is near-permanent once set, so it does NOT trigger the
+                   state either; including it trapped performing loans in
+                   FORB_MOD and manufactured a zero exit rate).
                    OVERRIDE RULE: state 3 overrides 0/1/2 in the month the
                    assistance is reported — a delinquent loan in forbearance
                    is in the forbearance pathway, not the delinquency ladder
@@ -306,7 +309,14 @@ def derive_states(perf: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     unexpected_zb = int((zb.notna() & zb_state.isna()).sum())
     zb_state = zb_state.where(zb_state.notna() | zb.isna(), 6)  # unknown -> 6
 
-    assist = (mod == "Y") | bac.isin(("F", "R", "T")) | pdfl.isin(("Y", "P"))
+    # ACTIVE assistance only. payment_deferral_flag 'P' means a deferral in a PRIOR
+    # period, exactly as modification_flag 'P' does, and it is near-permanent once
+    # set: on 2020Q2, 'P' outnumbers 'Y' 290,198 to 10,100 loan-months, the flag
+    # clears for only 5.7% of flagged loans, and 87.5% of post-set flagged
+    # loan-months carry delinquency status 0 (the servicer calls the loan current).
+    # Including 'P' therefore trapped performing loans in FORB_MOD by construction
+    # and manufactured a 0.000 forbearance-exit rate. Only current-period 'Y' counts.
+    assist = (mod == "Y") | bac.isin(("F", "R", "T")) | (pdfl == "Y")
 
     # Precedence: ZB terminal > 'RA' credit event > assistance override (3)
     # > delinquency ladder. np.select takes the FIRST matching condition.
@@ -326,7 +336,7 @@ def derive_states(perf: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     # F/R/T, 4 = payment-deferral Y/P. Zero outside state 3.
     fsrc = ((mod == "Y").to_numpy().astype(np.uint8)
             + bac.isin(("F", "R", "T")).to_numpy().astype(np.uint8) * 2
-            + pdfl.isin(("Y", "P")).to_numpy().astype(np.uint8) * 4)
+            + (pdfl == "Y").to_numpy().astype(np.uint8) * 4)
     fsrc = np.where(state == 3, fsrc, 0).astype(np.uint8)
 
     out = pd.DataFrame({
