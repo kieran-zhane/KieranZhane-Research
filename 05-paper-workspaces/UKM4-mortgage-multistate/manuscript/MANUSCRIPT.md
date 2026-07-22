@@ -1,4 +1,8 @@
-Transition-Specific Calibration Fails Where Pooled Calibration Passes: A Multistate Audit of Mortgage Risk Across the Financial Crisis, the Pandemic, and the Rate Shock
+# Transition-Specific Calibration Fails Where Pooled Calibration Passes: A Multistate Audit of Mortgage Risk Across the Financial Crisis, the Pandemic, and the Rate Shock
+
+Target journal: International Journal of Forecasting
+Manuscript type: Research paper (forecasting methods and evaluation)
+Status: G3 draft on the corrected v3 panel. Every empirical number reproduces from results/calibration_by_regime.json, results/composition_attack.json and results/spatial_loss.json (SEED=0) computed on the real Freddie Mac Single-Family Loan-Level Dataset 1999-2025. Honest caveats retained: modern-regime credit events are thin and the loss multiples are orders of magnitude not point estimates; loss realisation is right-censored for recent vintages; the calm loss ratio is partly in-sample; the neural family did not converge; the panel is a seeded 8,000-loans-per-quarter sample. A defect in our own state definition, found by the pre-specified attack and corrected before these results, is reported in Appendix A.
 
 Kieran Zhane
 
