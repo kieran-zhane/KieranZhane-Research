@@ -7,9 +7,18 @@ Nothing is estimated, assumed or carried over from Stage 0.
 Scripts, all SEED=0 and deterministic, run in order:
 `01_ingest.py` (5.7s, dictionary audit and extraction), `02_panel.py` (0.8s, panel assembly),
 `03_headline.py` (3.5s, the named statistic), `04_attack.py` (22s, the confound attack),
-`05_support.py` (1.6s, supporting findings).
+`05_support.py` (1.6s, supporting findings), `06_redteam_fixes.py` (8.7s, the verified
+red-team corrections).
 Machine-readable outputs: `results/ingest.json`, `results/panel.json`, `results/headline.json`,
-`results/attack.json`, `results/support.json`.
+`results/attack.json`, `results/support.json`, `results/redteam_fixes.json`.
+
+An adversarial verifier checked 218 claims against this pipeline and returned five confirmed
+failures: a look-ahead leak in the first stage behind every split-half figure, a missing
+confidence interval on the headline, a persistence comparison whose ordering was driven by a
+term the table omitted, a null benchmarked against the wrong statistic, and two description
+errors. All five are computed and repaired in the section "Red-team corrections" at the end of
+this file, and every figure they touch is corrected in place above. Read that section before
+quoting anything from this one.
 
 Analysis panel: 2,343 bank-quarter observations on 142 banks over 22 contiguous quarters,
 2020-03 to 2025-06, 29 home supervisors. 99 to 120 banks per quarter (median 105.5);
@@ -49,21 +58,35 @@ first stage:
 | S1a + mechanical denominator dilution | 0.0040 | 6.76 pp | 2.67 pp | 0.8651 | 118.6 | 0.917 |
 | S1b + full portfolio composition | 0.5252 | 3.90 pp | 3.10 pp | 0.6129 | 30.0 | 0.655 |
 | S2 + observed credit quality only | 0.0958 | 6.45 pp | 2.51 pp | 0.8680 | 121.5 | 0.931 |
-| S3 + BOTH confounds (the attack) | 0.6362 | 3.25 pp | 2.93 pp | 0.5514 | 23.5 | 0.591 |
-| S4 + home-supervisor fixed effects | 0.7054 | 2.72 pp | 2.87 pp | 0.4747 | 17.6 | 0.458 |
+| S3 + BOTH confounds (the attack) | 0.6362 | 3.25 pp | 2.93 pp | 0.5514 | 23.5 | 0.612 |
+| S4 + home-supervisor fixed effects | 0.7054 | 2.72 pp | 2.87 pp | 0.4747 | 17.6 | 0.586 |
+
+The split-half column for S0, S3 and S4 is the corrected figure from `06_redteam_fixes.py`,
+which fits the first stage separately in each half. The S1a, S1b and S2 rows still carry the
+uncorrected pooled-first-stage figure of 0.917, 0.655 and 0.931; those three specifications
+are not used for any persistence claim. The published pooled-first-stage values for the three
+corrected rows were 0.918 (S0, identical because a quarter-dummy first stage is exactly
+within-quarter demeaning and cannot transmit information across halves), 0.591 (S3) and 0.458
+(S4). See correction A.
 
 Attack outcome: WEAKENED, not overturned. The two confounds remove 76.9 per cent of the
 persistent between-bank variance in the stage-2 share. The style share falls from 0.865 to
-0.551 and the persistent component from 6.76 pp to 3.25 pp. What remains is nowhere near
-chance: the F statistic against no bank effect is 23.5 on (125, 2104) degrees of freedom
-(p below 1e-300), and a randomisation null that shuffles bank labels within each quarter,
-preserving quarter composition and the residual marginal distribution, produces a style
-share with median 0.000 and 95th percentile 0.012 over 500 draws, against the observed
-0.551. A bank-cluster bootstrap gives a composition range of 0.235 to 0.575 with median
-0.434; that median sits below the point estimate by construction, because resampling banks
-with replacement shrinks the number of distinct portfolios and lets the near-time-invariant
-portfolio controls absorb more style. It is reported as a composition sensitivity, not as
-an unbiased interval.
+0.551 and the persistent component from 6.76 pp to 3.25 pp. The delete-one-bank jackknife
+puts a 95 per cent interval of 0.379 to 0.724 around the 0.551 and 0.258 to 0.692 around the
+0.475, so the two are not statistically distinguishable (difference 0.077, jackknife standard
+error of the difference 0.058, z = 1.32, p = 0.187). See correction B. What remains is
+nowhere near chance: the F statistic against no bank effect is 23.5 on (125, 2104) degrees of
+freedom (p below 1e-300), and a randomisation null that shuffles bank labels within each
+quarter, preserving quarter composition and the residual marginal distribution, produces a
+style share with median 0.000 and 95th percentile 0.012 over 500 draws, against the observed
+0.551. That null is for the style share only. The separate null for the split-half
+correlation, which is a different statistic on a different scale, has median -0.003, 95th
+percentile 0.172 and maximum 0.324 over 1,000 draws, against the observed 0.612. The two must
+never be juxtaposed. See correction D. A bank-cluster bootstrap gives a composition range of
+0.235 to 0.575 with median 0.434; that median sits below the point estimate by construction,
+because resampling banks with replacement shrinks the number of distinct portfolios and lets
+the near-time-invariant portfolio controls absorb more style. It is reported as a composition
+sensitivity, not as an unbiased interval.
 
 The honest reading is a bound rather than a point. The portfolio controls have a mean
 between-bank variance share of 0.906 (median 0.944), against 0.870 for the stage-2 share
@@ -94,50 +117,77 @@ artefact.
 The identical decomposition, same panel, same portfolio controls, applied to measures of the
 same loan books that carry no classification discretion:
 
-| measure | mean | style share, quarter only | style share, after portfolio | sigma_mu / mean |
-|---|---:|---:|---:|---:|
-| stage-2 share (the classification under study) | 9.42% | 0.852 | 0.613 | 0.405 |
-| performing but past due 30-90 days | 0.29% | 0.639 | 0.392 | 0.547 |
-| non-performing ratio | 3.00% | 0.592 | 0.314 | 0.525 |
-| stage-3 share | 2.90% | 0.547 | 0.282 | 0.524 |
-| total coverage ratio | 1.93% | 0.651 | 0.328 | 0.434 |
-| stage-2 coverage ratio | 4.24% | 0.867 | 0.703 | 0.475 |
-| stage-1 coverage ratio | 0.29% | 0.896 | 0.720 | 0.591 |
+| measure | mean | style share, quarter only | style share, after portfolio | sigma_mu | sigma_eps | sigma_mu / mean | sigma_eps / mean |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| stage-2 share (the classification under study) | 9.42% | 0.852 | 0.613 | 3.81 pp | 3.03 pp | 0.405 | 0.322 |
+| performing but past due 30-90 days | 0.29% | 0.639 | 0.392 | 0.16 pp | 0.20 pp | 0.547 | 0.682 |
+| non-performing ratio | 3.00% | 0.592 | 0.314 | 1.57 pp | 2.32 pp | 0.525 | 0.775 |
+| stage-3 share | 2.90% | 0.547 | 0.282 | 1.52 pp | 2.42 pp | 0.524 | 0.837 |
+| total coverage ratio | 1.93% | 0.651 | 0.328 | 0.84 pp | 1.20 pp | 0.434 | 0.622 |
+| stage-2 coverage ratio | 4.24% | 0.867 | 0.703 | 2.01 pp | 1.31 pp | 0.475 | 0.309 |
+| stage-1 coverage ratio | 0.29% | 0.896 | 0.720 | 0.17 pp | 0.11 pp | 0.591 | 0.369 |
 
 Each row is trimmed at its own 0.1 and 99.9 percentiles so that a single reporting artefact
 in a ratio with a small denominator cannot drive the comparison; the stage-2 row therefore
 runs on 2,340 of the 2,343 observations and its mean reads 9.42 per cent against 9.50 per
-cent untrimmed.
+cent untrimmed. The sigma_eps columns were added by `06_redteam_fixes.py`; the earlier
+version of this table reported sigma_mu / mean alone, which is what allowed the ordering to
+be read as a statement about the persistent component.
 
-Conditional on the same portfolio, the stage-2 classification is roughly twice as persistent
-a bank characteristic (0.613) as the objective day-count and regulatory deterioration
-measures on those same books (0.28 to 0.39). Two constructions that are pure model output,
-the stage-1 and stage-2 coverage ratios, are the most persistent of all (0.720 and 0.703),
-which is what one would expect if the expected-credit-loss model itself is a bank trait.
+The ordering of style shares is real but it is not what the earlier draft said it was. The
+style share is a signal-to-noise ratio, sigma2_mu / (sigma2_mu + sigma2_eps), and once both
+terms are in the table the source of the stage-2 row's lead is unambiguous. Relative to its
+own mean the stage-2 share has a SMALLER persistent component than the objective measures
+(0.405 against 0.52 to 0.55) and a much smaller transitory component (0.322 against 0.68 to
+0.84, a factor of 2.4). Equalising the transitory term reverses the ordering in both
+directions: give the stage-2 share the objective measures' mean relative noise and its style
+share falls from 0.613 to 0.219, the lowest of the four; give the objective measures the
+stage-2 share's relative noise and they rise to 0.726, 0.726 and 0.743, all above the stage-2
+share's own 0.613. The earlier claim that the stage-2 classification is roughly twice as
+persistent a bank characteristic is therefore withdrawn. It was a statement about the
+denominator.
 
-The counterpoint is reported in the same table and must be carried into the paper: relative
-to their own means the objective measures are MORE dispersed across banks (sigma_mu / mean
-of 0.52 to 0.55) than the stage-2 share (0.405). The stage-2 share is not more dispersed;
-it is more persistent. The claim this supports is about the stickiness of classification,
-not about its spread.
+What the table does support, stated so that the decomposition backs it: a bank's position in
+the cross-sectional distribution of stage-2 shares is far more stable quarter to quarter than
+its position in the objective deterioration distributions, because the stage-2 share carries
+proportionally about a third of their quarterly noise. That is a claim about the stability of
+a bank's rank, which is what makes it a comparability problem, and it is the claim the
+out-of-time split-half correlation independently supports. In absolute percentage points both
+of the stage-2 share's components are larger than the objective measures' (3.81 pp persistent
+and 3.03 pp transitory against 1.57 and 2.32 for the non-performing ratio), because its mean
+is three times larger; the normalisation by the mean is what makes the relative comparison,
+and it cuts against the paper on the persistent component.
+
+Two constructions that are pure model output, the stage-1 and stage-2 coverage ratios, have
+the highest style shares of all (0.720 and 0.703), and the same caution applies to them: both
+have low relative transitory terms (0.369 and 0.309). The reading that the expected-credit-loss
+model is itself a bank trait is consistent with the table but is not established by the style
+share alone.
 
 ## Finding 4 - the surviving style predicts nothing about the bank's own stage-3 formation (null, with MDE)
 
-Style is estimated on the first eleven quarters only and scored on the last eleven, so
-nothing looks ahead. Outcome: the change in the bank's stage-3 share over the following four
-quarters. Sample 675 bank-quarters, 102 banks, targets 2022-12 to 2024-06, quarter effects
-and the credit-quality controls included, standard errors clustered by bank.
+Style is averaged over the first eleven quarters only and scored on the last eleven. In
+`05_support.py` the first stage behind that style is still fitted by pooled OLS on all 22
+quarters, so the assurance that nothing looks ahead was not true of the code as published;
+correction A re-runs the test with the first stage fitted on the first half alone and the
+result is unchanged. Outcome: the change in the bank's stage-3 share over the following four
+quarters. Sample 675 bank-quarters, 102 banks, base observation dates 2022-12 to 2024-06 and
+therefore target dates 2023-12 to 2025-06, quarter effects and the credit-quality controls
+included, standard errors clustered by bank. The earlier version of this line called the base
+dates targets, which was wrong by four quarters.
 
 | regressor | coefficient | s.e. | p | effect per SD | MDE at 80% power, 5% |
 |---|---:|---:|---:|---:|---:|
 | persistent staging style | +0.0083 | 0.0180 | 0.646 | +0.026 pp | 0.159 pp |
 | within-bank deviation from own style | +0.0049 | 0.0113 | 0.665 | +0.016 pp | 0.100 pp |
 
-Both are null. The minimum detectable effects are tight relative to the object: a one
-standard deviation move in staging style would have had to shift the four-quarter change in
-the stage-3 share by 0.159 pp to be detected, against a mean stage-3 share of 2.90 pp, so
-the design can exclude effects larger than about 5 per cent of the stage-3 level per
-standard deviation of style.
+Both are null. A one standard deviation move in staging style would have had to shift the
+four-quarter change in the stage-3 share by 0.159 pp to be detected. The right denominator is
+the evaluation sample's own mean stage-3 share, which is 2.20 per cent, not the trimmed
+full-panel mean of 2.90 per cent used in the earlier draft: the corrected figure is 7.2 per
+cent of the stage-3 level per standard deviation of style, not 5.5 per cent. Against the
+outcome's own standard deviation in that sample, 0.604 pp, the minimum detectable effect is
+0.263 of one standard deviation. Reported both ways because the second is the scale-free one.
 
 Class-conditional evaluation on the minority outcome, as the rare-event rule requires. The
 event is a rise in the stage-3 share of more than 0.5 pp over four quarters: 73 events in
@@ -276,7 +326,10 @@ as an independent estimate of style.
   at least 16 quarters. On that continuously reporting core the attacked style share falls to
   0.318 (sigma_mu 1.84 pp, F = 10.9, split-half r = 0.257 with p = 0.013; bootstrap
   composition range 0.104 to 0.288). This is the least favourable robustness cut and it is
-  the one a referee will run. Other cuts are milder: banks with at least half the book in
+  the one a referee will run. It also sits below the full-panel jackknife lower confidence
+  limit of 0.379, so it is a sample-composition effect and not sampling error restated. The
+  0.257 is a pooled-first-stage figure and still carries the leak described in correction A;
+  it was not recomputed. Other cuts are milder: banks with at least half the book in
   core lending give 0.528, banks with a loan book above EUR 10bn give 0.515, and winsorising
   the stage-2 share at the 1st and 99th percentiles gives 0.463.
 - Specialised institutions are in the panel and they matter. Morgan Stanley Europe Holding SE
@@ -302,6 +355,195 @@ as an independent estimate of style.
 - Regime windows are an analyst choice, fixed before estimation in `code/common.py`, and the
   EBA publishes no regime label.
 - Determinism. SEED=0 throughout; the only stochastic elements are the bank-cluster bootstrap,
-  the randomisation null and the cross-validation folds, all drawn from a seeded generator or
-  a deterministic splitter. The full pipeline re-runs end to end in about 34 seconds and
-  reproduced identical figures on a second run.
+  the randomisation nulls and the cross-validation folds, all drawn from a seeded generator or
+  a deterministic splitter. The full pipeline re-runs end to end in about 43 seconds including
+  `06_redteam_fixes.py` and reproduced identical figures on a second run.
+
+---
+
+## Red-team corrections
+
+An adversarial verifier checked 218 claims and returned five confirmed failures. All five are
+computed in `code/06_redteam_fixes.py` and written to `results/redteam_fixes.json`. Two of the
+five change a headline number, one withdraws a claim, one adds an uncertainty the paper did not
+have, and one is a pair of description errors. None of them overturns the paper's finding, and
+one of them makes it slightly stronger.
+
+### A. The look-ahead leak in every split-half figure
+
+`04_attack.py` line 161 and `05_support.py` line 168 fit the first stage by pooled OLS on all
+22 quarters and restrict only the AVERAGING of residuals to each half. The 53 control
+coefficients used to build style_h1 are therefore estimated partly on second-half data, so the
+assurances that nothing in the second half informs the first-half estimate and that nothing
+looks ahead were both literally false as the code stood. Recomputed two ways: (i) first stages
+fitted separately within each half, using only that half's rows and that half's imputation
+medians; (ii) a first stage fitted on the first half alone whose control coefficients are then
+applied out of sample to the second half, with the second half's own quarter means removed
+afterwards, a step that uses no bank identity and so cannot carry a bank's own second-half
+position into its estimate.
+
+| spec | published, pooled first stage | (i) per-half first stages | (ii) H1 first stage applied OOS to H2 |
+|---|---:|---:|---:|
+| S0 quarter effects only | 0.918 | 0.918 | 0.918 |
+| S3 both confounds (the attack) | 0.591 | 0.612 | 0.623 |
+| S4 plus home-supervisor effects | 0.458 | 0.586 | 0.409 |
+
+S0 is identical under all three because a quarter-dummy first stage is exactly within-quarter
+demeaning, so no information can cross the split; that identity is the check that the corrected
+estimator is doing what it claims. At S3 the leak was DEFLATING and the published 0.591 was
+conservative, which is the direction the verifier expected and it is confirmed: the corrected
+figures are 0.612 (Spearman 0.562) and 0.623 (Spearman 0.554), both on the same 106 banks. The
+verifier's expected magnitude of about 0.76 for variant (ii) is NOT reproduced. 0.623 is what
+the estimator gives, and it is not an artefact of the quarter-demeaning convention: leaving the
+second half in levels instead gives 0.623 as well. 0.612 is adopted as the headline persistence
+number because per-half first stages are the cleaner statement of the claim being made.
+
+S4 is the one place where the direction depends on the variant, and it is reported rather than
+resolved. Per-half first stages give 0.586, well above the published 0.458, because 29
+home-supervisor dummies fitted within a half absorb less than the same dummies fitted on the
+pooled panel. Applying the first half's supervisor coefficients out of sample to the second
+half gives 0.409 (Spearman 0.337, p = 0.00042), below the published figure, because those
+coefficients transfer poorly. Both remain far outside the null in D. The honest statement is
+that the S4 out-of-time correlation is between 0.41 and 0.59 depending on how the supervisor
+effects are estimated, and no single figure should be quoted for it.
+
+The predictive test of Finding 4 was re-run on a style built from an H1-only first stage, so
+that the no-look-ahead assurance is true of the code and not only of the averaging step. Same
+sample of 675 bank-quarters and 102 banks: the style coefficient moves from +0.0083 (s.e.
+0.0180, p = 0.646) to +0.0103 (s.e. 0.0174, p = 0.554), with the minimum detectable effect per
+standard deviation moving from 0.159 pp to 0.143 pp. The null is unchanged.
+
+The split-half figures for the robustness cuts in the caveats below, including the 0.257 on the
+continuous-reporter core, were NOT recomputed under the corrected estimator and remain
+pooled-first-stage figures. On the S3 evidence they are likely to be conservative in the same
+direction, but that is an expectation and not a measurement.
+
+### B. A confidence interval on the headline
+
+The paper reported no uncertainty on the style share at all. A delete-one-bank jackknife over
+all 142 banks in the panel, re-running the full two-stage estimation on each of the 142
+leave-one-out samples:
+
+| spec | style share | jackknife s.e. | 95 per cent interval | min and max leave-one-out |
+|---|---:|---:|---|---:|
+| S0 quarter effects only | 0.8652 | 0.0849 | 0.699 to 1.032 | 0.783 to 0.876 |
+| S3 both confounds | 0.5514 | 0.0882 | 0.379 to 0.724 | 0.482 to 0.568 |
+| S4 plus home-supervisor effects | 0.4747 | 0.1108 | 0.258 to 0.692 | 0.384 to 0.491 |
+
+The S0 upper limit exceeds the parameter's upper bound of one, which is what a normal-approximation
+interval does to a variance ratio near the boundary; it is reported as computed rather than
+truncated silently.
+
+S3 and S4 are NOT statistically distinguishable. Because the two estimates use every observation
+in common, the correct test is a jackknife on the difference rather than a comparison of two
+marginal intervals: the difference is 0.0767 with a jackknife standard error of 0.0581, z = 1.32,
+p = 0.187, and a 95 per cent interval of -0.037 to 0.190 that contains zero. The naive
+independent-sample standard error would have been 0.142, so treating the two as independent
+would have understated the precision, and even that comparison fails to separate them. The S3
+lower confidence limit of 0.379 falls below the S4 point estimate of 0.475, and the two
+intervals overlap over their whole upper and lower ranges respectively.
+
+Two consequences for how the ladder is quoted. The gap between S3 and S4 cannot be described as
+a measured reduction; it is within noise, and the correct reading of S4 is that absorbing
+supervisor effects does not detectably change the persistent component rather than that it
+lowers it. And the 0.318 of the continuous-reporter cut sits below the S3 lower confidence
+limit of 0.379, so that cut is a genuine sample-composition effect and not a restatement of
+sampling error.
+
+### C. What the persistence comparison actually shows
+
+The style share is lambda = sigma2_mu / (sigma2_mu + sigma2_eps), so an ordering across measures
+can be produced entirely by the transitory denominator. The earlier Table 3 reported sigma_mu /
+mean and omitted sigma_eps / mean, and the omitted column is the one that carries the result.
+Computed on the same trimmed samples with the same MIX controls, the four measures the claim
+compared:
+
+| measure | mean | lambda after portfolio | sigma_mu | sigma_eps | sigma_mu / mean | sigma_eps / mean |
+|---|---:|---:|---:|---:|---:|---:|
+| stage-2 share | 9.42% | 0.613 | 3.81 pp | 3.03 pp | 0.405 | 0.322 |
+| performing but past due 30-90 days | 0.29% | 0.392 | 0.16 pp | 0.20 pp | 0.547 | 0.682 |
+| non-performing ratio | 3.00% | 0.314 | 1.57 pp | 2.32 pp | 0.525 | 0.775 |
+| stage-3 share | 2.90% | 0.282 | 1.52 pp | 2.42 pp | 0.524 | 0.837 |
+
+The mean relative transitory term across the three objective measures is 0.765 against 0.322 for
+the stage-2 share, a factor of 2.37. Two counterfactuals settle it. Assign the stage-2 share the
+objective measures' mean relative noise and its style share falls from 0.613 to 0.219, which is
+below all three of them. Assign each objective measure the stage-2 share's relative noise and
+they rise to 0.743, 0.726 and 0.726, all above the stage-2 share's own 0.613. The ordering
+reverses completely in both directions, so it is a statement about the denominator.
+
+Verdict: YES, the stage-2 share is simply a smoother quarterly series than the past-due and
+non-performing ratios once each is scaled by its own mean, and the "roughly twice as persistent"
+claim is withdrawn. The defensible replacement is that a bank's rank in the stage-2 distribution
+is markedly more stable over time than its rank in the objective deterioration distributions,
+which is a comparability claim and is what the out-of-time split-half correlation measures
+directly. Relative to its own mean the stage-2 share's persistent component is SMALLER than the
+objective measures', 0.405 against 0.52 to 0.55, and the paper must not imply otherwise. In
+absolute percentage points both components of the stage-2 share are larger than the objective
+measures', because its mean is three times theirs; the normalisation by the mean is what makes
+the comparison relative, and on that normalisation the paper loses the persistent-component
+argument and keeps only the noise argument.
+
+### D. The correct null for the split-half correlation
+
+The abstract benchmarked a split-half r of 0.591 against a null 95th percentile of 0.012. That
+0.012 is the null for the STYLE SHARE, a variance ratio truncated at zero whose null median is
+exactly 0.000 by construction of the estimator. A Pearson correlation on about 106 bank means
+has a null centred on zero with a standard deviation near 1 / sqrt(n - 3), roughly 0.098, so the
+two numbers are two orders of magnitude apart in scale and the juxtaposition was meaningless.
+
+The correct null, built by shuffling bank labels within each reference date on the S3 residuals
+and re-running the same split-half estimator, 1,000 draws:
+
+| residual set | observed r | null median | null 95th pct | null 99th pct | null max | null s.d. |
+|---|---:|---:|---:|---:|---:|---:|
+| per-half first stages (corrected) | 0.612 | -0.003 | 0.172 | 0.246 | 0.324 | 0.100 |
+| pooled first stage (as published) | 0.591 | -0.002 | 0.164 | 0.230 | 0.276 | 0.101 |
+
+Zero of 1,000 draws reached the observed value in either case, giving an empirical one-sided
+p below 0.001. The corrected statement is available and clean: a split-half correlation of
+0.612 against a randomisation null whose 95th percentile is 0.172 and whose maximum over 1,000
+draws is 0.324. The observed null standard deviation of 0.100 matches the 0.098 that the
+analytic approximation predicts, which is the check that the shuffle is doing what it should.
+
+### E. Two description errors
+
+(i) The minimum detectable effect of 0.159 pp was divided by the trimmed full-panel mean stage-3
+share of 2.90 per cent to yield "about 5 per cent of the stage-3 level". The minimum detectable
+effect is estimated on the 675-observation second-half evaluation sample, whose own mean stage-3
+share is 2.20 per cent. The corrected figure is 7.2 per cent, not 5.5 per cent. Expressed against
+the outcome's own dispersion, which is the scale-free version and the one that should lead, the
+outcome has a standard deviation of 0.604 pp in that sample and a mean of -0.020 pp, so the
+minimum detectable effect is 0.263 of one standard deviation of the outcome.
+
+(ii) `05_support.py` prints `ev.Period.min()..max()`, which are the BASE observation dates, and
+both RESULTS and the manuscript described them as target dates. The outcome is measured four
+quarters after the base date. Base observation dates run 2022-12 to 2024-06; target dates run
+2023-12 to 2025-06. Both ranges are now stated wherever the sample is described.
+
+### What the verifier missed or got wrong
+
+- The expected magnitude in (A) is wrong. The verifier expected roughly 0.76 for the H1-fitted
+  out-of-sample variant at S3. The estimator gives 0.623, and the alternative convention that
+  leaves the second half in levels gives 0.623 as well, so the discrepancy is not a convention
+  artefact. The direction the verifier identified is confirmed; the magnitude is not.
+- (A) at S4 is not a single number. The verifier asked for both variants at S0, S3 and S4 without
+  anticipating that they would straddle the published figure at S4, 0.586 against 0.409. That
+  specification's out-of-time correlation should not be quoted as a point at all.
+- (B) needed a jackknife of the DIFFERENCE, not two marginal intervals. S3 and S4 are estimated
+  on the same rows, so their errors are strongly positively correlated; the jackknife standard
+  error of the difference is 0.058 against a naive independent-sample 0.142. Comparing the two
+  marginal intervals would have understated the precision by a factor of 2.4 and would still have
+  reached the same conclusion, but the reasoning would have been wrong.
+- (C) has an absolute-versus-relative wrinkle the brief did not flag. In absolute percentage
+  points the stage-2 share has both a LARGER persistent component and a LARGER transitory
+  component than the objective measures. The reversal is a property of normalising by each
+  measure's own mean, which is the normalisation Table 3 already used. The claim is withdrawn on
+  the table's own terms, but a reader who prefers absolute units would not see the reversal, and
+  that is stated rather than suppressed.
+- The randomisation null of 0.012 is correctly described in RESULTS as a null for the style
+  share; only the manuscript's abstract and conclusion attach it to the split-half correlation.
+  The defect is a manuscript defect, not a pipeline defect.
+- Not corrected, and recorded as an open limitation: the split-half correlations in the four
+  robustness cuts, including the 0.257 that the continuous-reporter row reports, are still
+  pooled-first-stage figures and carry the same leak.

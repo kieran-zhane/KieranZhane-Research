@@ -1,0 +1,397 @@
+{
+  "step": "06_redteam_fixes",
+  "seed": 0,
+  "A_leakage_fix": {
+    "S0": {
+      "label": "quarter effects only",
+      "n_controls": 0,
+      "published_pooled_first_stage": {
+        "n_banks": 106,
+        "pearson_r": 0.9175027659762895,
+        "pearson_p": 1.932526966926297e-43,
+        "spearman_rho": 0.7588005018447221,
+        "spearman_p": 4.4067439973280225e-21
+      },
+      "per_half_first_stages": {
+        "n_banks": 106,
+        "pearson_r": 0.9175027659762898,
+        "pearson_p": 1.932526966926025e-43,
+        "spearman_rho": 0.7588005018447221,
+        "spearman_p": 4.4067439973280225e-21
+      },
+      "h1_fitted_applied_oos_to_h2": {
+        "n_banks": 106,
+        "pearson_r": 0.9175027659762898,
+        "pearson_p": 1.932526966926025e-43,
+        "spearman_rho": 0.7588005018447221,
+        "spearman_p": 4.4067439973280225e-21
+      },
+      "h1_fitted_applied_oos_to_h2_no_quarter_demeaning": {
+        "n_banks": 106,
+        "pearson_r": 0.9175580991373791,
+        "pearson_p": 1.8689569514106143e-43,
+        "spearman_rho": 0.7595783003756266,
+        "spearman_p": 3.808285719432652e-21
+      },
+      "first_stage_rank_pooled": 22,
+      "first_stage_rank_h1": 11,
+      "first_stage_rank_h2": 11
+    },
+    "S3": {
+      "label": "portfolio and credit quality",
+      "n_controls": 53,
+      "published_pooled_first_stage": {
+        "n_banks": 106,
+        "pearson_r": 0.5911228794205867,
+        "pearson_p": 2.539780429128424e-11,
+        "spearman_rho": 0.5169005214499837,
+        "spearman_p": 1.4061843107654339e-08
+      },
+      "per_half_first_stages": {
+        "n_banks": 106,
+        "pearson_r": 0.6115799874469914,
+        "pearson_p": 3.312044205305612e-12,
+        "spearman_rho": 0.5618308688313978,
+        "spearman_p": 3.7037181423258583e-10
+      },
+      "h1_fitted_applied_oos_to_h2": {
+        "n_banks": 106,
+        "pearson_r": 0.6229340617635399,
+        "pearson_p": 1.002400594495582e-12,
+        "spearman_rho": 0.5544348439428674,
+        "spearman_p": 6.996640730354736e-10
+      },
+      "h1_fitted_applied_oos_to_h2_no_quarter_demeaning": {
+        "n_banks": 106,
+        "pearson_r": 0.6233479984721869,
+        "pearson_p": 9.587821910086258e-13,
+        "spearman_rho": 0.5558354535607224,
+        "spearman_p": 6.210019760952024e-10
+      },
+      "first_stage_rank_pooled": 82,
+      "first_stage_rank_h1": 70,
+      "first_stage_rank_h2": 70
+    },
+    "S4": {
+      "label": "portfolio, credit quality and home-supervisor effects",
+      "n_controls": 53,
+      "published_pooled_first_stage": {
+        "n_banks": 106,
+        "pearson_r": 0.45810167073857455,
+        "pearson_p": 7.903864489181319e-07,
+        "spearman_rho": 0.4598987329017306,
+        "spearman_p": 7.064317379571223e-07
+      },
+      "per_half_first_stages": {
+        "n_banks": 106,
+        "pearson_r": 0.5857317998385964,
+        "pearson_p": 4.243701885318459e-11,
+        "spearman_rho": 0.617734337607376,
+        "spearman_p": 1.7431687184689939e-12
+      },
+      "h1_fitted_applied_oos_to_h2": {
+        "n_banks": 106,
+        "pearson_r": 0.4092068550157396,
+        "pearson_p": 1.328409275026287e-05,
+        "spearman_rho": 0.3367559261405144,
+        "spearman_p": 0.00041605365912556326
+      },
+      "h1_fitted_applied_oos_to_h2_no_quarter_demeaning": {
+        "n_banks": 106,
+        "pearson_r": 0.4089165687097934,
+        "pearson_p": 1.3491260534197008e-05,
+        "spearman_rho": 0.33571806433735546,
+        "spearman_p": 0.00043460186440856925
+      },
+      "first_stage_rank_pooled": 110,
+      "first_stage_rank_h1": 98,
+      "first_stage_rank_h2": 96
+    },
+    "verdict_at_S3": "DEFLATING: the leak lowered the published correlation, so 0.591 is conservative"
+  },
+  "A2_predictive_without_lookahead": {
+    "published_pooled_first_stage": {
+      "n_obs": 675,
+      "n_banks": 102,
+      "r2": 0.19281235089379212,
+      "terms": {
+        "style_h1": {
+          "coef": 0.008298468531276788,
+          "se": 0.01799175410250789,
+          "p": 0.6456201043175629,
+          "sd_regressor": 0.03151887197709447,
+          "effect_per_sd_pp": 0.026155836724326028,
+          "mde_per_sd_pp": 0.15889575833492697
+        },
+        "s2_dev": {
+          "coef": 0.004892889968535145,
+          "se": 0.011280358634702068,
+          "p": 0.6653928604363586,
+          "sd_regressor": 0.0317521270042706,
+          "effect_per_sd_pp": 0.015535966369884954,
+          "mde_per_sd_pp": 0.10036074148238311
+        }
+      }
+    },
+    "corrected_h1_only_first_stage": {
+      "n_obs": 675,
+      "n_banks": 102,
+      "r2": 0.19362241144149883,
+      "terms": {
+        "style_h1": {
+          "coef": 0.010330373379602659,
+          "se": 0.017415017854783648,
+          "p": 0.5543815850057152,
+          "sd_regressor": 0.029362314687405085,
+          "effect_per_sd_pp": 0.03033236740102856,
+          "mde_per_sd_pp": 0.14327893471780978
+        },
+        "s2_dev": {
+          "coef": -0.001233795589905223,
+          "se": 0.010858694348677483,
+          "p": 0.9097623381535933,
+          "sd_regressor": 0.03330240128932004,
+          "effect_per_sd_pp": -0.004108835584401708,
+          "mde_per_sd_pp": 0.10132609118909973
+        }
+      }
+    }
+  },
+  "B_jackknife": {
+    "S0": {
+      "label": "quarter effects only",
+      "style_share": 0.8652366110784177,
+      "jackknife_se": 0.08494337788850939,
+      "n_banks_deleted": 142,
+      "ci95_low": 0.6987475904169392,
+      "ci95_high": 1.0317256317398962,
+      "min_leave_one_out": 0.7830083586273179,
+      "max_leave_one_out": 0.8763413230263796
+    },
+    "S3": {
+      "label": "portfolio and credit quality",
+      "style_share": 0.5513906516926057,
+      "jackknife_se": 0.0881743604126189,
+      "n_banks_deleted": 142,
+      "ci95_low": 0.37856890528387266,
+      "ci95_high": 0.7242123981013388,
+      "min_leave_one_out": 0.4822300501546142,
+      "max_leave_one_out": 0.5677952870397759
+    },
+    "S4": {
+      "label": "portfolio, credit quality and home-supervisor effects",
+      "style_share": 0.47473867942732,
+      "jackknife_se": 0.11082358064730567,
+      "n_banks_deleted": 142,
+      "ci95_low": 0.2575244613586009,
+      "ci95_high": 0.6919528974960392,
+      "min_leave_one_out": 0.383907738377931,
+      "max_leave_one_out": 0.49065100052644084
+    },
+    "S3_minus_S4": {
+      "difference": 0.0766519722652857,
+      "jackknife_se_of_difference": 0.05808369679649495,
+      "z": 1.3196813648733055,
+      "p_value": 0.18694142437164118,
+      "ci95_low": -0.03719207345584441,
+      "ci95_high": 0.1904960179864158,
+      "naive_independent_se_for_reference": 0.141621269100599,
+      "distinguishable_at_5pc": false,
+      "S3_lower_cl_below_S4_point": true,
+      "S3_ci_overlaps_S4_ci": true
+    }
+  },
+  "C_transitory_term": {
+    "by_measure": {
+      "s2_share": {
+        "label": "IFRS 9 stage-2 share (the classification under study)",
+        "n_obs": 2340,
+        "mean": 0.09415359415758262,
+        "style_share_quarter_only": 0.8515568311686651,
+        "style_share_after_portfolio": 0.6127363215840013,
+        "sd_mu_after_portfolio": 0.0381390036469497,
+        "sd_eps_after_portfolio": 0.030320468938898965,
+        "sd_mu_pp": 3.81390036469497,
+        "sd_eps_pp": 3.0320468938898966,
+        "sd_mu_over_mean": 0.4050722013130732,
+        "sd_eps_over_mean": 0.32203198624741103,
+        "sd_eps_over_sd_mu": 0.7949989784624054,
+        "median_abs_qoq_change_over_mean": 0.04866096654933816,
+        "n_consecutive_steps": 2161
+      },
+      "pd3090_share": {
+        "label": "performing but past due 30-90 days (objective day count)",
+        "n_obs": 2340,
+        "mean": 0.0029176439884712945,
+        "style_share_quarter_only": 0.6387789166639509,
+        "style_share_after_portfolio": 0.39164847916651224,
+        "sd_mu_after_portfolio": 0.001596867219310578,
+        "sd_eps_after_portfolio": 0.001990205318820831,
+        "sd_mu_pp": 0.1596867219310578,
+        "sd_eps_pp": 0.1990205318820831,
+        "sd_mu_over_mean": 0.5473139374167647,
+        "sd_eps_over_mean": 0.6821275408119971,
+        "sd_eps_over_sd_mu": 1.2463186010419016,
+        "median_abs_qoq_change_over_mean": 0.1284429139127981,
+        "n_consecutive_steps": 2160
+      },
+      "npl_ratio": {
+        "label": "non-performing ratio (regulatory NPE definition)",
+        "n_obs": 2340,
+        "mean": 0.029952916021158914,
+        "style_share_quarter_only": 0.5918318350743235,
+        "style_share_after_portfolio": 0.31424890125982013,
+        "sd_mu_after_portfolio": 0.015713185804622977,
+        "sd_eps_after_portfolio": 0.023211896107991795,
+        "sd_mu_pp": 1.5713185804622978,
+        "sd_eps_pp": 2.3211896107991796,
+        "sd_mu_over_mean": 0.5245961960272278,
+        "sd_eps_over_mean": 0.7749461218264951,
+        "sd_eps_over_sd_mu": 1.4772240586095928,
+        "median_abs_qoq_change_over_mean": 0.033171842760430406,
+        "n_consecutive_steps": 2162
+      },
+      "s3_share": {
+        "label": "stage-3 share (credit-impaired)",
+        "n_obs": 2340,
+        "mean": 0.02898428254085174,
+        "style_share_quarter_only": 0.5474930752804599,
+        "style_share_after_portfolio": 0.282175049774788,
+        "sd_mu_after_portfolio": 0.015202025180823583,
+        "sd_eps_after_portfolio": 0.02424663178185174,
+        "sd_mu_pp": 1.5202025180823582,
+        "sd_eps_pp": 2.424663178185174,
+        "sd_mu_over_mean": 0.5244920297543046,
+        "sd_eps_over_mean": 0.8365441424219302,
+        "sd_eps_over_sd_mu": 1.594960638036396,
+        "median_abs_qoq_change_over_mean": 0.03261371221931454,
+        "n_consecutive_steps": 2162
+      },
+      "cov_tot": {
+        "label": "total coverage ratio of loans at amortised cost",
+        "n_obs": 2337,
+        "mean": 0.019281645755276904,
+        "style_share_quarter_only": 0.6507576235747528,
+        "style_share_after_portfolio": 0.328112324661554,
+        "sd_mu_after_portfolio": 0.008375532107227754,
+        "sd_eps_after_portfolio": 0.011985315567748154,
+        "sd_mu_pp": 0.8375532107227754,
+        "sd_eps_pp": 1.1985315567748154,
+        "sd_mu_over_mean": 0.43437848685377806,
+        "sd_eps_over_mean": 0.6215919387725538,
+        "sd_eps_over_sd_mu": 1.430991537529335,
+        "median_abs_qoq_change_over_mean": 0.025806728097837947,
+        "n_consecutive_steps": 2157
+      },
+      "cov_s2": {
+        "label": "stage-2 coverage ratio",
+        "n_obs": 2269,
+        "mean": 0.04241382109350634,
+        "style_share_quarter_only": 0.8672360019349111,
+        "style_share_after_portfolio": 0.7025679795504366,
+        "sd_mu_after_portfolio": 0.0201362003106765,
+        "sd_eps_after_portfolio": 0.01310168661923061,
+        "sd_mu_pp": 2.0136200310676498,
+        "sd_eps_pp": 1.310168661923061,
+        "sd_mu_over_mean": 0.4747556289796158,
+        "sd_eps_over_mean": 0.30890135058443274,
+        "sd_eps_over_sd_mu": 0.6506533713951937,
+        "median_abs_qoq_change_over_mean": 0.051984652042738194,
+        "n_consecutive_steps": 2093
+      },
+      "cov_s1": {
+        "label": "stage-1 coverage ratio",
+        "n_obs": 2337,
+        "mean": 0.00286548432832817,
+        "style_share_quarter_only": 0.8960807081403896,
+        "style_share_after_portfolio": 0.7197451332085829,
+        "sd_mu_after_portfolio": 0.001694348859221627,
+        "sd_eps_after_portfolio": 0.0010572800747571485,
+        "sd_mu_pp": 0.16943488592216271,
+        "sd_eps_pp": 0.10572800747571484,
+        "sd_mu_over_mean": 0.5912958038092545,
+        "sd_eps_over_mean": 0.368970810380947,
+        "sd_eps_over_sd_mu": 0.6240037693553003,
+        "median_abs_qoq_change_over_mean": 0.04063802948916198,
+        "n_consecutive_steps": 2157
+      }
+    },
+    "objective_measures": [
+      "pd3090_share",
+      "npl_ratio",
+      "s3_share"
+    ],
+    "mean_sd_eps_over_mean_objective": 0.7645392683534742,
+    "sd_eps_over_mean_stage2": 0.32203198624741103,
+    "ratio_objective_to_stage2_transitory": 2.374109718921192,
+    "counterfactual_stage2_lambda_at_objective_noise": 0.2191860265903292,
+    "counterfactual_objective_lambda_at_stage2_noise": {
+      "pd3090_share": 0.7428325793380081,
+      "npl_ratio": 0.7263050377255363,
+      "s3_share": 0.7262260790242485
+    },
+    "stage2_still_highest_after_cf1": false,
+    "stage2_still_highest_after_cf2": false,
+    "verdict": "Relative to its own mean the stage-2 share has a SMALLER persistent component than the objective measures (0.405 against 0.52 to 0.55) and a much smaller transitory component (0.32 against 0.68 to 0.84). Its higher style share is produced by the denominator of lambda, not by the numerator: equalising the relative transitory term reverses the ordering completely in both directions. In absolute percentage points both of the stage-2 share's components are larger than the objective measures', because its mean is three times larger. Lambda is a signal-to-noise ratio, so the defensible statement is that a bank's position in the stage-2 distribution is more stable quarter to quarter, not that its persistent component is larger."
+  },
+  "D_split_half_null": {
+    "per_half_first_stages": {
+      "observed_r": 0.6115799874469914,
+      "null": {
+        "reps": 1000,
+        "null_p50": -0.0026198961299598745,
+        "null_p95": 0.1721249628619991,
+        "null_p99": 0.2463278025005072,
+        "null_max": 0.32357527639032235,
+        "null_min": -0.28448614672050654,
+        "null_sd": 0.10027040268230018,
+        "null_p95_abs": 0.19675809160353966,
+        "null_max_abs": 0.32357527639032235,
+        "exceedances_of_observed": 0,
+        "empirical_p_one_sided": 0.000999000999000999
+      }
+    },
+    "published_pooled_first_stage": {
+      "observed_r": 0.5911228794205867,
+      "null": {
+        "reps": 1000,
+        "null_p50": -0.002440179540904173,
+        "null_p95": 0.16450129953428536,
+        "null_p99": 0.22996756412549646,
+        "null_max": 0.2756481816409738,
+        "null_min": -0.27983709605925167,
+        "null_sd": 0.10055977198637542,
+        "null_p95_abs": 0.1934183002378663,
+        "null_max_abs": 0.27983709605925167,
+        "exceedances_of_observed": 0,
+        "empirical_p_one_sided": 0.000999000999000999
+      }
+    },
+    "note": "The 0.012 quoted in the abstract is the 95th percentile of the null for the STYLE SHARE, a variance ratio truncated at zero. The split-half correlation is a Pearson correlation on about 106 bank means, so its null is centred on zero with a standard deviation near 1/sqrt(n-3) and a 95th percentile two orders of magnitude larger. The two must not be juxtaposed."
+  },
+  "E_description_errors": {
+    "mde_benchmark": {
+      "n_obs": 675,
+      "n_banks": 102,
+      "mde_pp": 0.15889575833492697,
+      "published_denominator_trimmed_full_panel_mean_s3_share_pc": 2.898428254085174,
+      "published_pc_of_level": 5.482135295602788,
+      "correct_denominator_eval_sample_mean_s3_share_pc": 2.1997756527588055,
+      "corrected_pc_of_level": 7.223271070195317,
+      "eval_sample_sd_of_outcome_pp": 0.6039454380756548,
+      "mde_as_fraction_of_outcome_sd": 0.26309621418983625,
+      "eval_sample_mean_of_outcome_pp": -0.020117228804600023
+    },
+    "evaluation_window": {
+      "base_observation_dates": [
+        "202212",
+        "202406"
+      ],
+      "target_dates_four_quarters_ahead": [
+        "202312",
+        "202506"
+      ],
+      "note": "05_support.py prints ev.Period.min()..max(), which are the BASE observation dates. The outcome is measured four quarters later, so the target dates are the base dates shifted by four quarters."
+    }
+  }
+}
