@@ -26,6 +26,10 @@ This folder holds a short README per paper that is in development, parked, or qu
 
 Nine further second-wave papers are parked at a MARGINAL Stage-0 verdict and one, UK-24, is blocked on a user-side registration; see [`PARKED.md`](PARKED.md) for the one-line reason each.
 
+## Wave-3 papers (Stage-0 running as of 2026-07-23)
+
+Ten papers selected from the wave-3 scouts (04-research-proposals/WAVE3-INDEX.md) are now in development: UK-33/, UK-34/, UK-35/, UK-36/, UK-37/, UK-38/, UK-39/, UK-40/, UK-41/ and UK-42/, each with a short README covering title, axis, countries, one-paragraph design and pre-specified attack, and a link to its workspace. Workspaces are being scaffolded by concurrent gate agents; these READMEs link to them rather than duplicating their contents. The candidates not selected are held in [`WAVE3-BENCH.md`](WAVE3-BENCH.md), with promotion conditions where the index states one.
+
 ## The next-wave pipeline
 
 Twenty further Q1-target candidates, drawn from three sector scans (energy, credit, sustainability), are indexed at [`04-research-proposals/NEXT-WAVE-INDEX.md`](../../04-research-proposals/NEXT-WAVE-INDEX.md), with full per-candidate specifications in NEXT-WAVE-ENERGY.md, NEXT-WAVE-CREDIT.md and NEXT-WAVE-SUSTAINABILITY.md in the same directory. None of the twenty duplicates an existing proposal or a do-not-resurrect item from this programme's own discontinued papers. The recommended first picks, on lowest identification risk and highest reuse of infrastructure already built, are CR-3 (petitioning-creditor census, reuses the Gazette pipeline outright), E6 (heat-pump subsidy incidence, EPC registers already on disk), SUS-1 (the statutory biodiversity market, an open daily register with zero empirical audits to date), E1 and E3 (Capacity Market and NESO forecast audits, live policy salience), and CR-2 (the April 2024 Debt Relief Order fee abolition, the cleanest natural experiment in the wave).

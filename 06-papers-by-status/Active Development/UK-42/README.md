@@ -1,0 +1,11 @@
+# UK-42: Connection-queue attrition across institutional designs
+
+Full title: The Attrition Atlas: connection queues under three institutional designs
+Axis: Energy
+Countries: Great Britain, United States, Ireland
+Target journal: Joule (ambition; the Rand et al. 2024 precedent is the format) (ladder: then Nature Energy analysis format, then Energy Policy)
+Status: Stage-0 running as of 2026-07-23
+
+UK-42 compares grid connection-queue attrition under three institutional designs that every current reform debate treats as untested: Great Britain's historical first-come-first-served TEC queue, now reformed to a gated Gate 1 and Gate 2 process; the United States' cluster-study transition under FERC Order 2023; and Ireland's batch-gated ECP process. It builds harmonised survival curves from application to connection or withdrawal across all three, using LBNL's complete US interconnection-request dataset, EirGrid's ECP batch publications and connected-and-contracted lists for Ireland, and the UK-22 zombie-queue infrastructure (already submission-ready, GB side complete) for Great Britain. The central question is whether gating moves attrition earlier in the queue's life and raises eventual completion, the exact proposition GB's Gate 2, FERC's Order 2023 and Ireland's next connection policy have each just wagered on without cross-design evidence. The pre-specified attack fixes the completion-and-attrition difference by queue design against three named threats: cohort maturity and right-censoring, since the US record runs deeper than GB or Ireland's, addressed by restricting headline claims to horizon-limited completion rates within matched application vintages rather than lifetime rates across unmatched cohorts; definitional harmonisation, since withdrawn, expired, duplicate-reapplied and transferred projects are recorded differently in each register, addressed with a published crosswalk and dual definitions; and composition, since technology and project-size mixes differ by country, addressed by reporting within-technology and standardised-composition results and stating plainly that queue design is itself endogenous to system stress, so no causal claim is made, only ordering and timing-profile comparisons.
+
+Workspace: [`05-paper-workspaces/UK42-queue-attrition-atlas/`](../../../05-paper-workspaces/UK42-queue-attrition-atlas/).

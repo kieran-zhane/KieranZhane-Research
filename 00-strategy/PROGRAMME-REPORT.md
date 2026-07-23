@@ -61,6 +61,16 @@ Nine papers are submission-ready: the five UK survivors, **UK-1a** (Data & Polic
 | UK-30 | Parked; Stage-0 MARGINAL | Climate Policy | n/a |
 | UK-31 | Parked; Stage-0 MARGINAL | Applied Energy | n/a |
 | UK-32 | Parked; Stage-0 MARGINAL (16 of 17 conditions met) | Energy Economics | n/a |
+| UK-33 | Stage-0 in progress | Energy Economics, then Energy Policy, then Utilities Policy (Nature Energy ambition) | n/a |
+| UK-34 | Stage-0 in progress | Nature Climate Change (stretch), then Journal of Financial Stability, then Climate Policy | n/a |
+| UK-35 | Stage-0 in progress | Nature Energy, then Energy Economics, then Energy Policy | n/a |
+| UK-36 | Stage-0 in progress | Nature Energy, then Energy Economics, then Ecological Economics | n/a |
+| UK-37 | Stage-0 in progress | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Housing Economics | n/a |
+| UK-38 | Stage-0 in progress | Journal of Financial Stability, then Journal of Banking and Finance, then International Journal of Forecasting | n/a |
+| UK-39 | Stage-0 in progress | International Journal of Forecasting, then Data and Policy, then Journal of Official Statistics | n/a |
+| UK-40 | Stage-0 in progress | Journal of Financial Stability, then Journal of Banking and Finance, then Climate Policy | n/a |
+| UK-41 | Stage-0 in progress | Journal of Financial Stability, then Journal of Banking and Finance, then Global Environmental Change | n/a |
+| UK-42 | Stage-0 in progress | Joule (ambition), then Nature Energy, then Energy Policy | n/a |
 
 ### The five submission-ready survivors
 

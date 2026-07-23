@@ -1,0 +1,11 @@
+# UK-34: Comparative supervisory climate-exercise backtest
+
+Full title: Five Supervisors, One Verdict? First comparative backtest of supervisory climate exercises
+Axis: Climate
+Countries: UK, euro area, US, Canada, Australia
+Target journal: Nature Climate Change (stretch; earned only if three or more legs are quantitatively scoreable and the verdict is clean) (ladder: then Journal of Financial Stability, then Climate Policy)
+Status: Stage-0 running as of 2026-07-23
+
+UK-34 confronts the first generation of supervisory climate exercises, the Bank of England's CBES, the ECB's 2022 climate stress test, the Federal Reserve's 2023 pilot, the Bank of Canada and OSFI's 2021 to 2022 pilot, and APRA's Climate Vulnerability Assessment, with the realised sectoral credit outcomes their near-term projection windows have since produced. The CBES leg imports directly from UK-8, already submission-ready as the only existing single-jurisdiction backtest of this kind; UK-34 generalises it to five jurisdictions with a three-way verdict protocol (informative, uninformative, not-activated) so that an exercise whose scenario shock never materialised is scored separately from one whose projection was simply wrong. The pre-specified attack targets the cross-exercise verdict on two named confounds: baseline-convention sensitivity, since UK-8's own headline flipped under its fourth baseline and the full lattice of defensible baselines must be pre-registered per jurisdiction before any correlation is computed and the verdict stated at the level of the whole lattice, and the activation confound, since the 2022 to 2024 energy and rate shock resembles a disorderly transition in some price channels but not others, so a pre-specified scenario-resemblance test gates every leg before it can be called wrong rather than untested. A Stage-0 identification check on whether the ECB, Bank of Canada and OSFI, and APRA outputs carry sector-resolved numeric projections at usable precision decides, before any build, whether the flagship backtest is viable or the paper collapses to a registry of what cannot yet be scored.
+
+Workspace: [`05-paper-workspaces/UK34-supervisor-climate-backtest/`](../../../05-paper-workspaces/UK34-supervisor-climate-backtest/).
