@@ -1,15 +1,257 @@
-  E&W 2012: 1,098,515 rows (1s)
-  E&W 2013: 2,011,837 rows (3s)
-  E&W 2014: 2,201,229 rows (5s)
-  E&W 2015: 1,777,922 rows (7s)
+  E&W 2012: 1,098,515 rows (2s)
+  E&W 2013: 2,011,837 rows (4s)
+  E&W 2014: 2,201,229 rows (6s)
+  E&W 2015: 1,777,922 rows (8s)
   E&W 2016: 1,490,825 rows (9s)
-  E&W 2017: 1,204,963 rows (11s)
+  E&W 2017: 1,204,963 rows (10s)
   E&W 2018: 1,383,786 rows (12s)
-  E&W 2019: 1,585,204 rows (14s)
-  E&W 2020: 1,498,904 rows (16s)
-  E&W 2021: 1,638,765 rows (19s)
-  E&W 2022: 1,744,255 rows (21s)
-  E&W 2023: 1,643,681 rows (23s)
-  E&W 2024: 1,646,559 rows (25s)
-  E&W 2025: 1,744,897 rows (27s)
-  E&W 2026: 896,921 rows (28s)
+  E&W 2019: 1,585,204 rows (13s)
+  E&W 2020: 1,498,904 rows (14s)
+  E&W 2021: 1,638,765 rows (16s)
+  E&W 2022: 1,744,255 rows (18s)
+  E&W 2023: 1,643,681 rows (19s)
+  E&W 2024: 1,646,559 rows (21s)
+  E&W 2025: 1,744,897 rows (22s)
+  E&W 2026: 896,921 rows (23s)
+{
+  "n_certificates": 23568263,
+  "n_with_valid_uprn": 23263265,
+  "uprn_match_rate": 0.9871,
+  "n_usable_rows": 23263265,
+  "n_after_dedup": 23116262,
+  "n_distinct_dwellings": 17926902,
+  "n_pairs": 5189360,
+  "pairs_by_interval": {
+    "0-1y": 1262878,
+    "1-2y": 500827,
+    "2-5y": 849341,
+    "5-10y": 1184008,
+    "10y+": 1348768,
+    "0d_same_day": 43538
+  },
+  "n_pairs_within_2y": 1807243,
+  "n_pairs_over_2y": 3382117,
+  "le2y": {
+    "n": 1763705,
+    "n_disagree": 907215,
+    "disagree_rate": 0.5144,
+    "share_up": 0.3761,
+    "share_down": 0.1382,
+    "n_2plus_classes": 230246
+  },
+  "le1y": {
+    "n": 1262878,
+    "n_disagree": 623448,
+    "disagree_rate": 0.4937,
+    "share_up": 0.3641,
+    "share_down": 0.1295,
+    "n_2plus_classes": 146565
+  },
+  "le2y_same_method": {
+    "n": 1723291,
+    "n_disagree": 880352,
+    "disagree_rate": 0.5109,
+    "share_up": 0.3758,
+    "share_down": 0.135,
+    "n_2plus_classes": 221463
+  },
+  "method_note": "method = report_type code; RdSAP revision dating by lodgement date is a G1 task"
+}
+E&W done in 51s
+{
+  "n_files": 40,
+  "n_certificates": 1500351,
+  "n_with_valid_osg_uprn": 1388565,
+  "osg_key_match_rate": 0.9255,
+  "n_with_valid_building_ref": 1500351,
+  "building_ref_match_rate": 1.0,
+  "pairing_key_used": "BUILDING_REFERENCE_NUMBER (Property_UPRN)",
+  "n_usable_rows": 1500350,
+  "n_after_dedup": 1500341,
+  "n_distinct_dwellings": 1500341,
+  "n_distinct_osg": 1388556,
+  "n_dwellings_2plus_certs": 0,
+  "n_pairs": 0,
+  "pairs_by_interval": {
+    "0-1y": 0,
+    "1-2y": 0,
+    "2-5y": 0,
+    "5-10y": 0,
+    "10y+": 0,
+    "0d_same_day": 0
+  },
+  "n_pairs_within_2y": 0,
+  "n_pairs_over_2y": 0,
+  "le2y": {
+    "n": 0
+  },
+  "le1y": {
+    "n": 0
+  },
+  "le2y_same_method": {
+    "n": 0
+  },
+  "publication_note": "Scottish quarterly extracts appear deduplicated to one row per dwelling at publication (near-zero repeated Property_UPRN or OSG_UPRN across 40 quarterly files spanning 2016 Q2 to 2026 Q1); repeat pairs are structurally absent from the published open extract. G1 must confirm against the EPD publication note and the Scottish EPC register team."
+}
+Scotland done in 3s
+{
+  "n_dpe03existant_total": 15280141,
+  "n_dpe_france_old_method_total": 10728950,
+  "monthly_counts_2021": {
+    "2021-01": {
+      "old_method": 127828,
+      "new_method": 0
+    },
+    "2021-02": {
+      "old_method": 143042,
+      "new_method": 0
+    },
+    "2021-03": {
+      "old_method": 167098,
+      "new_method": 0
+    },
+    "2021-04": {
+      "old_method": 149324,
+      "new_method": 0
+    },
+    "2021-05": {
+      "old_method": 139818,
+      "new_method": 0
+    },
+    "2021-06": {
+      "old_method": 194360,
+      "new_method": 0
+    },
+    "2021-07": {
+      "old_method": 15747,
+      "new_method": 79666
+    },
+    "2021-08": {
+      "old_method": 4142,
+      "new_method": 81196
+    },
+    "2021-09": {
+      "old_method": 3909,
+      "new_method": 116472
+    },
+    "2021-10": {
+      "old_method": 178,
+      "new_method": 124661
+    },
+    "2021-11": {
+      "old_method": 3,
+      "new_method": 146578
+    },
+    "2021-12": {
+      "old_method": 70,
+      "new_method": 143738
+    }
+  },
+  "n_with_numero_dpe_remplace": 1383653,
+  "n_with_identifiant_ban": 14795919,
+  "sample_departement": "17",
+  "sample_departement_n": 148696,
+  "selected_columns": [
+    "numero_dpe",
+    "date_etablissement_dpe",
+    "etiquette_dpe",
+    "etiquette_ges",
+    "numero_dpe_remplace",
+    "identifiant_ban",
+    "score_ban",
+    "type_batiment",
+    "code_postal_ban",
+    "version_dpe",
+    "methode_application_dpe",
+    "surface_habitable_logement",
+    "complement_adresse_logement",
+    "periode_construction"
+  ],
+  "sample_rows_downloaded": 148696,
+  "sample_bytes_on_disk": 3958670,
+  "replacement_pairs": {
+    "n_rows_with_link_in_sample": 13797,
+    "n_resolved_within_sample": 0,
+    "resolve_rate": 0.0,
+    "n_le2y": 0,
+    "disagree_rate_le2y": null,
+    "median_gap_days": null
+  },
+  "replacement_purge_probe": {
+    "2101E0112115E": 0,
+    "2101E0424822J": 0,
+    "2101E0424964V": 0,
+    "2116E0393276Q": 0,
+    "2117E0003563S": 0
+  },
+  "ban_key": {
+    "n_sample": 148696,
+    "n_with_ban_id": 148675,
+    "ban_match_rate": 0.9999,
+    "n_maison_with_ban": 82081
+  },
+  "version_dpe_distribution": {
+    "2.4": 38677,
+    "2.3": 35214,
+    "2.2": 27329,
+    "2.6": 14250,
+    "2.1": 13211,
+    "2.5": 9636,
+    "1.0": 4456,
+    "2.0": 3189,
+    "1.1": 2734
+  },
+  "ban_pairs_maison": {
+    "n_pairs": 14353,
+    "pairs_by_interval": {
+      "0-1y": 5308,
+      "1-2y": 1709,
+      "2-5y": 1902,
+      "5-10y": 0,
+      "10y+": 0,
+      "0d_same_day": 5434
+    },
+    "n_pairs_within_2y": 12451,
+    "n_pairs_over_2y": 1902,
+    "le2y": {
+      "n": 7017,
+      "n_disagree": 3287,
+      "disagree_rate": 0.4684,
+      "share_up": 0.3077,
+      "share_down": 0.1608,
+      "n_2plus_classes": 1067
+    },
+    "le1y": {
+      "n": 5308,
+      "n_disagree": 2256,
+      "disagree_rate": 0.425,
+      "share_up": 0.2675,
+      "share_down": 0.1575,
+      "n_2plus_classes": 639
+    },
+    "le2y_same_method": {
+      "n": 7017,
+      "n_disagree": 3287,
+      "disagree_rate": 0.4684,
+      "share_up": 0.3077,
+      "share_down": 0.1608,
+      "n_2plus_classes": 1067
+    }
+  }
+}
+France done in 4s
+{
+  "status": "BLOCKED_USER_SIDE",
+  "api_endpoints": {
+    "GET /api/v5/Mutatiebestand/DownloadInfo/{datum}": "api_key",
+    "GET /api/v5/Mutatiebestand/DownloadInfo": "api_key",
+    "GET /api/v5/PandEnergielabel/Adres": "api_key",
+    "GET /api/v5/PandEnergielabel/AdresseerbaarObject/{adresseerbaarObjectId}": "api_key",
+    "GET /api/v5/Ping": "open"
+  },
+  "ping_anonymous": "200 OK",
+  "rivm_snapshot_bytes": 3404710148,
+  "note": "Every EP-Online v5 data endpoint requires a free personal API key (Authorization header); only Ping is anonymous. The open RIVM derivative is a 3.4 GB current-label snapshot: no superseded labels, so no repeat pairs. NL leg needs the user-side API key; NTA 8800 break check deferred until unblocked."
+}
+
+Wrote results/stage0.json in 58s total

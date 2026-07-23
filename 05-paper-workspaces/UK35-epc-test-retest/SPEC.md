@@ -10,8 +10,8 @@ Prepared: 2026-07-23
 ## Countries and registers
 
 1. England and Wales: domestic EPC register, on disk (02-datasets/data/raw/epc, certificates-2012..2026, about 25M rows). Stable key: UPRN.
-2. Scotland: domestic EPC register quarterly extracts, on disk (UK15 workspace, scotland_epc, 40 quarterly files 2016 to 2026 Q1). Stable key: OSG_REFERENCE_NUMBER (One Scotland Gazetteer UPRN).
-3. France: ADEME DPE open data (data.ademe.fr, Licence Ouverte / Etalab 2.0, no registration). Post-July-2021 method: dataset dpe03existant (15.28M rows at Stage-0). Pre-July-2021 method: dataset dpe-france (10.73M rows). Keys: numero_dpe_remplace (explicit replacement linkage) and identifiant_ban (BAN address identifier) with type_batiment restriction for single-dwelling addresses.
+2. Scotland: domestic EPC register quarterly extracts, on disk (UK15 workspace, scotland_epc, 40 quarterly files 2016 to 2026 Q1). Stable key: OSG_REFERENCE_NUMBER (One Scotland Gazetteer UPRN). Stage-0 finding: the published extract series retains one certificate per dwelling (at most 9 repeated OSG_UPRN across 1.5M rows over ten years), so repeat pairs are structurally absent from the open publication; recovery is a G1 archival or register-team task, documented in STAGE0.md.
+3. France: ADEME DPE open data (data.ademe.fr, Licence Ouverte / Etalab 2.0, no registration). Post-July-2021 method: dataset dpe03existant (15.28M rows at Stage-0). Pre-July-2021 method: dataset dpe-france (10.73M rows). Keys: identifiant_ban (BAN address identifier) with type_batiment restriction for single-dwelling addresses. Stage-0 finding: the explicit replacement key numero_dpe_remplace does not resolve in the open data (replaced certificates are purged from dpe03existant; 0 of 13,797 sampled links resolved and a five-number register-wide probe found none), so pairing rests on the BAN key.
 4. Netherlands: EP-Online (RVO) national label register. Stage-0 finding: every data endpoint of the public REST API (v5) requires a free personal API key; no anonymous bulk route exists. User-side unblock, documented below. Optional fifth register (Ireland SEAI BER) is likewise a documented user-side unblock and is not load-bearing.
 
 ## Gap
@@ -28,7 +28,7 @@ RQ3: What does measured noise imply at the statutory cliff edges: how many dwell
 
 - E&W EPC register: on disk, verified this session. Fields used at Stage-0: uprn, lodgement_date, current_energy_rating, report_type, transaction_type.
 - Scotland EPC register: on disk, verified this session. Two header rows per file; fields OSG_REFERENCE_NUMBER, LODGEMENT_DATE (ISO), CURRENT_ENERGY_RATING, TYPE_OF_ASSESSMENT.
-- France ADEME: dpe03existant and dpe-france, open API verified this session; per-departement bulk sampling within the download cap; replacement linkage field numero_dpe_remplace verified present in schema.
+- France ADEME: dpe03existant and dpe-france, open API verified this session; per-departement bulk sampling within the download cap; replacement linkage field numero_dpe_remplace present in schema but purged of its targets in the open data (STAGE0.md check 1), so the BAN address key is the working key.
 - Netherlands EP-Online: API key gated (user-side unblock). The open RIVM derivative (energielabels_2025.zip, 3.4 GB) is a current-label snapshot and cannot support repeat pairs; it is not a substitute.
 - Policy thresholds (for RQ3, later gates): EPBD 2024/1275; loi Climat et Resilience ban dates; UK PRS EPC C proposal.
 

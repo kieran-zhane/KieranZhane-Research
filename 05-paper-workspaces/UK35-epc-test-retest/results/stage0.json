@@ -2,49 +2,49 @@
   "meta": {
     "seed": 0,
     "date": "2026-07-23",
-    "runtime_seconds": 157.7
+    "runtime_seconds": 58.2
   },
   "england_wales": {
     "n_certificates": 23568263,
     "n_with_valid_uprn": 23263265,
     "uprn_match_rate": 0.9871,
     "n_usable_rows": 23263265,
-    "n_after_dedup": 22434497,
+    "n_after_dedup": 23116262,
     "n_distinct_dwellings": 17926902,
-    "n_pairs": 4507595,
+    "n_pairs": 5189360,
     "pairs_by_interval": {
-      "0-1y": 3814942,
-      "1-2y": 0,
-      "2-5y": 0,
-      "5-10y": 0,
-      "10y+": 0,
-      "0d_same_day": 692653
+      "0-1y": 1262878,
+      "1-2y": 500827,
+      "2-5y": 849341,
+      "5-10y": 1184008,
+      "10y+": 1348768,
+      "0d_same_day": 43538
     },
-    "n_pairs_within_2y": 4507595,
-    "n_pairs_over_2y": 0,
+    "n_pairs_within_2y": 1807243,
+    "n_pairs_over_2y": 3382117,
     "le2y": {
-      "n": 3814942,
-      "n_disagree": 2132976,
-      "disagree_rate": 0.5591,
-      "share_up": 0.4307,
-      "share_down": 0.1284,
-      "n_2plus_classes": 511894
+      "n": 1763705,
+      "n_disagree": 907215,
+      "disagree_rate": 0.5144,
+      "share_up": 0.3761,
+      "share_down": 0.1382,
+      "n_2plus_classes": 230246
     },
     "le1y": {
-      "n": 3814942,
-      "n_disagree": 2132976,
-      "disagree_rate": 0.5591,
-      "share_up": 0.4307,
-      "share_down": 0.1284,
-      "n_2plus_classes": 511894
+      "n": 1262878,
+      "n_disagree": 623448,
+      "disagree_rate": 0.4937,
+      "share_up": 0.3641,
+      "share_down": 0.1295,
+      "n_2plus_classes": 146565
     },
     "le2y_same_method": {
-      "n": 3518672,
-      "n_disagree": 1954263,
-      "disagree_rate": 0.5554,
-      "share_up": 0.4512,
-      "share_down": 0.1042,
-      "n_2plus_classes": 479030
+      "n": 1723291,
+      "n_disagree": 880352,
+      "disagree_rate": 0.5109,
+      "share_up": 0.3758,
+      "share_down": 0.135,
+      "n_2plus_classes": 221463
     },
     "method_note": "method = report_type code; RdSAP revision dating by lodgement date is a G1 task"
   },
@@ -55,10 +55,12 @@
     "osg_key_match_rate": 0.9255,
     "n_with_valid_building_ref": 1500351,
     "building_ref_match_rate": 1.0,
-    "pairing_key_used": "OSG_REFERENCE_NUMBER (OSG_UPRN)",
-    "n_usable_rows": 1388564,
-    "n_after_dedup": 1388556,
-    "n_distinct_dwellings": 1388556,
+    "pairing_key_used": "BUILDING_REFERENCE_NUMBER (Property_UPRN)",
+    "n_usable_rows": 1500350,
+    "n_after_dedup": 1500341,
+    "n_distinct_dwellings": 1500341,
+    "n_distinct_osg": 1388556,
+    "n_dwellings_2plus_certs": 0,
     "n_pairs": 0,
     "pairs_by_interval": {
       "0-1y": 0,
@@ -78,7 +80,8 @@
     },
     "le2y_same_method": {
       "n": 0
-    }
+    },
+    "publication_note": "Scottish quarterly extracts appear deduplicated to one row per dwelling at publication (near-zero repeated Property_UPRN or OSG_UPRN across 40 quarterly files spanning 2016 Q2 to 2026 Q1); repeat pairs are structurally absent from the published open extract. G1 must confirm against the EPD publication note and the Scottish EPC register team."
   },
   "france": {
     "n_dpe03existant_total": 15280141,
@@ -163,6 +166,13 @@
       "disagree_rate_le2y": null,
       "median_gap_days": null
     },
+    "replacement_purge_probe": {
+      "2101E0112115E": 0,
+      "2101E0424822J": 0,
+      "2101E0424964V": 0,
+      "2116E0393276Q": 0,
+      "2117E0003563S": 0
+    },
     "ban_key": {
       "n_sample": 148696,
       "n_with_ban_id": 148675,
@@ -183,38 +193,38 @@
     "ban_pairs_maison": {
       "n_pairs": 14353,
       "pairs_by_interval": {
-        "0-1y": 3368,
-        "1-2y": 0,
-        "2-5y": 0,
+        "0-1y": 5308,
+        "1-2y": 1709,
+        "2-5y": 1902,
         "5-10y": 0,
         "10y+": 0,
-        "0d_same_day": 10985
+        "0d_same_day": 5434
       },
-      "n_pairs_within_2y": 14353,
-      "n_pairs_over_2y": 0,
+      "n_pairs_within_2y": 12451,
+      "n_pairs_over_2y": 1902,
       "le2y": {
-        "n": 3368,
-        "n_disagree": 2012,
-        "disagree_rate": 0.5974,
-        "share_up": 0.454,
-        "share_down": 0.1434,
-        "n_2plus_classes": 836
+        "n": 7017,
+        "n_disagree": 3287,
+        "disagree_rate": 0.4684,
+        "share_up": 0.3077,
+        "share_down": 0.1608,
+        "n_2plus_classes": 1067
       },
       "le1y": {
-        "n": 3368,
-        "n_disagree": 2012,
-        "disagree_rate": 0.5974,
-        "share_up": 0.454,
-        "share_down": 0.1434,
-        "n_2plus_classes": 836
+        "n": 5308,
+        "n_disagree": 2256,
+        "disagree_rate": 0.425,
+        "share_up": 0.2675,
+        "share_down": 0.1575,
+        "n_2plus_classes": 639
       },
       "le2y_same_method": {
-        "n": 3368,
-        "n_disagree": 2012,
-        "disagree_rate": 0.5974,
-        "share_up": 0.454,
-        "share_down": 0.1434,
-        "n_2plus_classes": 836
+        "n": 7017,
+        "n_disagree": 3287,
+        "disagree_rate": 0.4684,
+        "share_up": 0.3077,
+        "share_down": 0.1608,
+        "n_2plus_classes": 1067
       }
     }
   },
