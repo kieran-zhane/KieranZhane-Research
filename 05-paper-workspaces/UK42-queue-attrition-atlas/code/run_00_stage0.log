@@ -1,0 +1,67 @@
+==============================================================================
+RAW FILE INVENTORY (for MANIFEST.md)
+     193,685  36406ffe7bda5076...  2021-Batch-ECP-2.2-Results-Joint-SO-Publication_November-2021_Final.pdf
+     309,039  13038cbf933bc30e...  2021-Batch-ECP-2.2-Results-TSO-Publication-October-2024.pdf
+     245,614  169a964c85e43608...  2021-Batch-ECP-2.2-Results-TSO-Publication_May-2022_Final.pdf
+     328,017  72125952e6bb2092...  2022-Batch-ECP-2.3-Results-Joint-SO-Publication_June-2023_Final.pdf
+     379,298  f0bc6ba3e6416b50...  2024-Batch-ECP-2.5-ECP-2.5.1-Results-JSO-Publication-May-2025.pdf
+     272,384  f88fe4d72aa097c7...  2024-Batch-ECP-2.5-Results-JSO-Publication-January-2025.pdf
+  15,571,236  794582d3281c6a30...  LBNL_Ix_Queue_Data_File_thru2025.xlsx
+     320,055  70ba22607c03d887...  TSO-Contracted-Non-Wind-Report-28-11-2025.pdf
+     200,808  dd10fd6f2e08ffce...  TSO-Contracted-Wind-Report-28-11-2025.pdf
+==============================================================================
+CHECK 1  US: LBNL complete interconnection-request dataset through 2025
+  request-level rows: 38,201
+  counts by q_status: {'withdrawn': 24221, 'active': 8513, 'operational': 4789, 'suspended': 668, 'unknown': 10}
+  capacity GW by q_status: {'active': 1864.8, 'operational': 567.5, 'suspended': 137.2, 'unknown': 1.2, 'withdrawn': 4527.7}
+  2000-2020 entry cohort (Generation): 22,279 requests, 3,577 GW requested
+  capacity shares by end-2025: {'active': 0.1066, 'operational': 0.1283, 'suspended': 0.0131, 'unknown': 0.0, 'withdrawn': 0.7519}
+  project-count shares by end-2025: {'withdrawn': 0.7087, 'operational': 0.1881, 'active': 0.0894, 'suspended': 0.0136, 'unknown': 0.0002}
+  published Queued Up 2026 headline: {'operational': 0.13, 'withdrawn': 0.75, 'active': 0.1}; abs deviation: {'operational': 0.002, 'withdrawn': 0.002, 'active': 0.007}
+  reproduces published rates within 3pp: True
+==============================================================================
+CHECK 2  IE: EirGrid ECP batch publications and contracted lists
+Consider using the pymupdf_layout package for a greatly improved page layout analysis.
+  ECP-2.2 initial Category A list (Nov 2021): words-parser rows 84 (table parser 43), stated list size 85, parsed MEC sum 2,880.4 MW (stated total 2,897 MW)
+  ECP-2.2 summary table (type: n, MW): {'Solar': {'n': 61, 'mw': 1533.0}, 'Battery': {'n': 2, 'mw': 150.0}, 'Hybrid Wind and': {'n': 4, 'mw': 7.0}, 'Total Applications': {'n': 85, 'mw': 2897.0}}
+  ECP-2.2 TSO-leg baseline list (May 2022): parsed rows 28, coordinate hits 28
+  ECP-2.2 TSO publication (Oct 2024): 28 project rows with explicit per-project Status; tally {'Contracted': 19, 'Energised': 1, 'Removed': 2, 'Live': 2, 'Lapsed': 4}
+  ECP-2.3 batch publication (Jun 2023): parsed rows 74, coordinate hits 23; summary {'Solar': {'n': 49, 'mw': 1797.0}, 'Battery': {'n': 7, 'mw': 555.0}, 'Anaerobic Digester': {'n': 1, 'mw': 7.0}, 'Hybrid Solar and': {'n': 4, 'mw': 140.8}}
+  ECP-2.5 batch publication (Jan 2025): parsed rows 65, easting-northing pairs 65; summary {'Solar': {'n': 37, 'mw': 1819.0}, 'Battery': {'n': 10, 'mw': 715.0}, 'Hybrid (Solar / Battery)': {'n': 4, 'mw': 425.0}, 'Grand Total': {'n': 65, 'mw': 4509.0}}
+  TSO contracted lists (28 Nov 2025): 106 non-wind + 22 wind = 128 projects
+  contracted by processing batch: {'ECP-2.3': 30, 'ECP-2.4': 24, 'ECP-2.1': 22, 'ECP-2.2': 18, 'Non GPA': 7, 'ECP-1': 7, 'T-3 2024/25': 6, 'LCIS 2024': 3, 'ECP-2.5': 3, 'T-4 2026/27': 3, 'PCI': 2, 'TEG2': 2, 'T- 2027/28': 1}
+  linkage: 21 of 84 ECP-2.2 initial-list names match a contracted-list entry (11 carrying processing type ECP-2.2)
+    e.g. 'Acragar Solar Farm Ardagh South Energy Storage' -> 'Ardagh South Energy Storage' [ECP-2.2, signed Sep 2023]
+    e.g. 'Aught Wind Farm' -> 'Aught Wind Farm' [ECP-2.4, signed Jun 2025]
+    e.g. 'Ballymac PV & Storage' -> 'Ballymac' [ECP-2.4, signed May 2025]
+    e.g. 'Ballymoneen Solar Park' -> 'Ballymoneen Phase 2' [ECP-2.4, signed May 2025]
+    e.g. 'Ballyroe Solar' -> 'Ballyroe Solar' [ECP-2.2, signed Jan 2023]
+  IE status transitions recoverable at project level: True
+==============================================================================
+CHECK 3  GB: UK-22 TEC register snapshot panel (owned, complete)
+  snapshots: ['2023-02-14', '2023-12-08', '2024-06-01', '2024-10-02', '2024-12-25', '2025-07-24', '2026-07-17']
+  projects per snapshot: {'2023-02-14': 953, '2023-12-08': 1421, '2024-06-01': 1689, '2024-10-02': 1755, '2024-12-25': 1832, '2025-07-24': 2081, '2026-07-17': 2070}
+  distinct projects across panel: 2,198
+  first-seen cohorts -> outcome by final snapshot (2026-07-17): exited-without-built / built / still queued
+    2023-02-14: n=  953  exited=  54  built= 358  still=  541
+    2023-12-08: n=  486  exited=  42  built=  12  still=  432
+    2024-06-01: n=  282  exited=  20  built=   0  still=  262
+    2024-10-02: n=   88  exited=   4  built=   6  still=   78
+    2024-12-25: n=   95  exited=   0  built=   0  still=   95
+    2025-07-24: n=  278  exited=   1  built=   2  still=  275
+==============================================================================
+CHECK 4  Institutional coding table drafted in SPEC.md (GB pre/post Gate 2,
+         US Order 2003 serial vs Order 2023 clusters, IE ECP batches),
+         citing CRU/20/060, FERC Order No. 2023 and 2023-A, Ofgem TMO4+
+         decision, CUSC CMP434/435, LBNL codebook. Verification at G1/G3.
+==============================================================================
+CHECK 5  Common estimand instantiated: horizon-limited cohort attrition
+  A_j(v,h) = share of vintage-v entered capacity/projects exited without
+  connection by queue age h; C_j(v,h) = share connected; active censored.
+  US_v2021_h4.5: {'n': 3124, 'gw': 577.3, 'A_withdrawn_cap': 0.5867, 'C_operational_cap': 0.018, 'censored_active_cap': 0.3953}
+  IE_ECP22_TSOleg_h3.1: {'n': 28, 'A_removed_lapsed_proj': 0.2143, 'C_energised_proj': 0.0357, 'censored_contracted_live_proj': 0.75, 'status_tally': {'Contracted': 19, 'Energised': 1, 'Removed': 2, 'Live': 2, 'Lapsed': 4}}
+  GB_firstseen_2023-12-08_h2.9: {'n': 486, 'A_exited_proj': 0.0864, 'C_built_proj': 0.0247, 'censored_proj': 0.8889}
+  one real vintage-horizon cell per jurisdiction at h in [2.9, 4.5]: True
+==============================================================================
+GATE INPUTS: {'us': True, 'ie': True, 'gb': True, 'coding_table': True, 'estimand': True}
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/stage0.json

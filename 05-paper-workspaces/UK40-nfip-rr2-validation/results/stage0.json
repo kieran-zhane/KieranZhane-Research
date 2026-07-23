@@ -1,0 +1,143 @@
+{
+  "run_date": "2026-07-23",
+  "seed": 0,
+  "checks": {
+    "meta": {
+      "FimaNfipPolicies": {
+        "version": 2,
+        "recordCount": 73601802,
+        "lastRefresh": "2026-07-21T21:40:34.077Z"
+      },
+      "FimaNfipClaims": {
+        "version": 2,
+        "recordCount": 2721780,
+        "lastRefresh": "2026-07-21T21:40:34.077Z"
+      }
+    },
+    "check1_dictionary": {
+      "policies_fields": 81,
+      "claims_fields": 73,
+      "rateMethod_documents_RatingEngine": true,
+      "rateMethod_description": "Indicates policy rating method: 1 - Manual; 2 - Specific; 3 - Alternative; 4 - V-Zone Risk Factor Rating Form; 5 - Underinsured Condominium Master Policy; 6 - Provisional; 7 - Preferred Risk Policy (PRPs issued for eligible properties located within a non-Special Flood Hazard Area [non-SFHA]); 8 - Tentative; 9 - MPPP Policy; A - Optional Post-1981 V Zone; B - Pre-FIRM policies with elevation rating - Flood Insurance Manual rate tables; E - FEMA Pre-FIRM Special Rates; F - Leased Federal Property; G - Group Flood Insurance Policy (GFIP); P - Preferred Risk Policy (A PRP renewal issued in the first year following a map revision for an eligible property that was newly mapped into the SFHA by the map revision, or new business written for an eligible property that was newly mapped into the SFHA by a map revision effective on or after October 1, 2008 - PRP Eligibility Extension); Q - Preferred Risk Policy (subsequent PRP renewals where the previous policy year was reported as a 'P' or 'Q'); R - Newly Mapped into SFHA; S - FEMA Special Rates; T - Severe Repetitive Loss Properties (formerly Target Group Full Risk). Effective October 1, 2013, code will no longer be valid; W - Pre-FIRM policies with elevation rating - Submit-for-Rate procedures; RatingEngine : Risk Rated policies where FEMA calculates the rates based on various risk factors.",
+      "premium_description": "Total Insurance Premium of the Policy in whole dollars. Negative values indicate a refund.",
+      "claims_has_rateMethod": true,
+      "claims_has_floodEvent": true
+    },
+    "check1_first_appearance": {
+      "2021-08": 0,
+      "2021-09": 0,
+      "2021-10": 52288,
+      "2021-11": 38908,
+      "2022-04": 293408,
+      "2023-04": 292196
+    },
+    "check2_claims": {
+      "by_year": {
+        "2020": 33184,
+        "2021": 46697,
+        "2022": 60209,
+        "2023": 21684,
+        "2024": 102016,
+        "2025": 13114,
+        "2026": 2078
+      },
+      "named_events": {
+        "Hurricane Ian": 48776,
+        "Hurricane Idalia": 5521,
+        "Hurricane Helene": 58071,
+        "Hurricane Milton": 21664
+      }
+    },
+    "check3_join": {
+      "n_shared_fields": 42,
+      "geo_shared": [
+        "censusTract",
+        "countyCode",
+        "latitude",
+        "longitude",
+        "occupancyType",
+        "originalConstructionDate",
+        "rateMethod",
+        "ratedFloodZone",
+        "reportedCity",
+        "reportedZipCode"
+      ],
+      "property_key": false
+    },
+    "check4_regimes": {
+      "by_year": {
+        "2020": {
+          "total": 4174908,
+          "rr2": 0,
+          "legacy": 4174908,
+          "rr2_share": 0.0
+        },
+        "2021": {
+          "total": 4089509,
+          "rr2": 132597,
+          "legacy": 3956912,
+          "rr2_share": 0.0324
+        },
+        "2022": {
+          "total": 3856897,
+          "rr2": 3201989,
+          "legacy": 654908,
+          "rr2_share": 0.8302
+        },
+        "2023": {
+          "total": 3737194,
+          "rr2": 3733275,
+          "legacy": 3919,
+          "rr2_share": 0.999
+        },
+        "2024": {
+          "total": 3701244,
+          "rr2": 3687476,
+          "legacy": 13768,
+          "rr2_share": 0.9963
+        },
+        "2025": {
+          "total": 3572415,
+          "rr2": 3559013,
+          "legacy": 13402,
+          "rr2_share": 0.9962
+        }
+      },
+      "overlap_2022_both_regimes_gt_1m": false
+    },
+    "check5_panel": {
+      "state": "SC",
+      "sc_policies_2022": 149509,
+      "sc_policies_2022_rr2": 123959,
+      "policy_rows_downloaded": 149509,
+      "claim_rows_downloaded": 2774,
+      "sc_claims_by_year": {
+        "2022": 1243,
+        "2023": 541,
+        "2024": 899,
+        "2025": 91
+      },
+      "tract_nonnull_policies": 0.9917,
+      "tract_nonnull_claims2022": 0.9976,
+      "cells_min20": 646,
+      "tracts_both_regimes_min20": 220,
+      "confrontation": {
+        "RR2.0": {
+          "n_cells": 426,
+          "n_claims": 1165,
+          "spearman_premrate_vs_freq": 0.159,
+          "spearman_p": 0.0009947363778082814,
+          "cell_AUC_claim_class": 0.8647
+        },
+        "legacy": {
+          "n_cells": 220,
+          "n_claims": 51,
+          "spearman_premrate_vs_freq": 0.2814,
+          "spearman_p": 2.2730613178008972e-05,
+          "cell_AUC_claim_class": 0.85
+        }
+      },
+      "ian_share_of_2022_claims": 0.8616
+    }
+  }
+}

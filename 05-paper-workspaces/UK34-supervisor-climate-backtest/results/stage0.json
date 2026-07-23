@@ -1,0 +1,239 @@
+{
+  "stage": "G0",
+  "paper": "UK-34",
+  "date": "2026-07-23",
+  "seed": 0,
+  "ecb_chart14_sector_labels_found": 22,
+  "boc_chart16_sector_labels_found": 9,
+  "legs": {
+    "CBES": {
+      "granularity_finest": "sector-level, chart-only (Chart 4.4: 7 CBES sectors x 3 scenarios, cumulative 30-year impairment); no bank-level results",
+      "scenario_window": "2021-2050 (30 years)",
+      "near_term_object": "sectoral risk ordering, scored by UK-8 against 2016Q1-2026Q1 realised insolvencies under a pre-registered convention lattice",
+      "horizon_elapsed_for_scoring": true,
+      "scoreable": true,
+      "scoring_status": "SCORED (UK-8, submission-ready; imported)"
+    },
+    "ECB": {
+      "granularity_finest": "sector-level, chart-only (Chart 14: 22 GHG-intensive sectors, cumulative loan losses in bp of REA, short-term disorderly vs baseline by 2024); aggregate of 41 bottom-up banks; no bank-level results",
+      "scenario_window": "short-term disorderly 2022-2024; long-term 2030-2050; physical one-year 2022",
+      "near_term_object": "22-sector cumulative loss ordering to end-2024",
+      "horizon_elapsed_for_scoring": true,
+      "scoreable": true,
+      "scoring_status": "SCOREABLE NOW (digitisation of Chart 14 with perturbation certificate required at G1)"
+    },
+    "FED": {
+      "granularity_finest": "asset-class-level participant averages (Figure 10: CRE and corporate PD, 2 scenarios); qualitative-heavy; no sector breakdown published",
+      "scenario_window": "transition 2023-2032; physical one-year 2023 (hypothetical hurricane)",
+      "near_term_object": "none published at scoreable granularity",
+      "horizon_elapsed_for_scoring": false,
+      "scoreable": false,
+      "scoring_status": "NOT SCOREABLE: granularity (aggregate, qualitative) AND horizon (2032) AND activation (hypothetical event) all fail; earliest scoreable date 2033-01 if outputs were published, which they were not"
+    },
+    "BOC_OSFI": {
+      "granularity_finest": "sector-level, chart-only (Charts 16-18: 9-10 sectors, percentage change in PD vs baseline; segment detail in Chart 18); no bank-level results",
+      "scenario_window": "2020-2050; published time axis nodes 2030, 2040, 2050 (Chart 17)",
+      "near_term_object": "none: earliest published node is 2030, and all outputs are relative to a counterfactual baseline, not levels",
+      "horizon_elapsed_for_scoring": false,
+      "scoreable": false,
+      "scoring_status": "NOT SCOREABLE before 2031 (2030 node); activation gate additionally binds (no below-2C immediate policy realised)"
+    },
+    "APRA": {
+      "granularity_finest": "sector-level and regional, chart-only (Figure 12: ANZSIC divisions, annualised loss rates; Figures 3-8: SA4 regions); aggregate of 5 banks",
+      "scenario_window": "2022-2050 (NGFS Phase II vintage); published changes measured from 2030 to 2050; scenario divergence 2031-2050",
+      "near_term_object": "none: quantitative results are whole-horizon annualised rates or 2030-2050 changes; the Delayed Transition scenario is baseline by construction before 2031",
+      "horizon_elapsed_for_scoring": false,
+      "scoreable": false,
+      "scoring_status": "NOT SCOREABLE before 2031 at the earliest; publication convention (changes from 2030) blocks any near-term read"
+    }
+  },
+  "acpr_supplementary": {
+    "granularity_finest": "sector-level cost-of-risk and PD dynamics, chart-only",
+    "scenario_window": "2020-2050; time intervals anchored 2025, 2035, 2050; dynamics measured 2025-2050 relative to 2025",
+    "scoreable": false,
+    "scoring_status": "NOT a rescue third leg: first projection interval ends 2035; nothing near-term has elapsed"
+  },
+  "register_uk": {
+    "cbes_chart44_rows": 7,
+    "cbes_sectors": 7,
+    "uk_panel_rows": 902,
+    "uk_panel_quarters": 41,
+    "uk_panel_sections": 22,
+    "uk_panel_last_quarter": "2026Q1"
+  },
+  "register_eurostat": {
+    "endpoint": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_rb_q?format=JSON&lang=en&geo=EA20&sinceTimePeriod=2022-Q1&s_adj=NSA",
+    "indicators": [
+      "REG",
+      "BKRT"
+    ],
+    "nace_groupings": [
+      "B-S_X_O_S94",
+      "B-E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K-N",
+      "P-S_X_S94"
+    ],
+    "n_nace_groupings": 9,
+    "quarters_available": [
+      "2022-Q1",
+      "2026-Q2"
+    ],
+    "n_values_in_slice": 756,
+    "bankruptcy_indicator_present": true
+  },
+  "register_eba": {
+    "vintages_on_disk": [
+      "TE2020_autumn",
+      "TE2021",
+      "TE2022",
+      "TE2023",
+      "TE2024",
+      "TE2025"
+    ],
+    "te2024_distinct_nonzero_nace_codes": 19,
+    "te2024_periods": [
+      202309,
+      202312,
+      202403,
+      202406
+    ]
+  },
+  "register_reachability": {
+    "OSB_insolvency_stats_CA": {
+      "url": "https://ised-isde.canada.ca/site/office-superintendent-bankruptcy/en/statistics-and-research",
+      "status": 200
+    },
+    "ASIC_insolvency_stats_AU": {
+      "url": "https://asic.gov.au/regulatory-resources/find-a-document/statistics/insolvency-statistics/",
+      "status": 200
+    },
+    "APRA_quarterly_adi_stats_AU": {
+      "url": "https://www.apra.gov.au/quarterly-authorised-deposit-taking-institution-statistics",
+      "status": 200
+    },
+    "FFIEC_CDR_public_US": {
+      "url": "https://cdr.ffiec.gov/public/",
+      "status": 200
+    }
+  },
+  "concordance": {
+    "ecb22_to_nace_sections": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "L"
+    ],
+    "ecb_cells_at_eba_section_level": 9,
+    "ecb_sectors_covered_by_eurostat_groupings": 20,
+    "eurostat_groupings_hit": [
+      "B-E",
+      "F",
+      "G",
+      "H",
+      "K-N"
+    ],
+    "ecb_cells_at_eurostat_grouping_level": 5,
+    "cbes_cells": 7,
+    "critical_spearman_n7_alpha05": 0.75,
+    "critical_spearman_n9_alpha05": 0.667,
+    "cell_floor_from_spec": "8-10"
+  },
+  "reports": {
+    "CBES": {
+      "file": "boe_cbes_2021_results_may2022.pdf",
+      "bytes": 1702276,
+      "sha256": "f2742f7af07ef3a2c080e390f9f206bf01db5d5ed2feb4cce815e95b4f8bcf82",
+      "pages": 78,
+      "anchors_found": 2,
+      "anchors_total": 2,
+      "anchor_detail": {
+        "Chart 4.4": true,
+        "Chart 4.4: Climate-vulnerable sectors account for a large proportion": true
+      }
+    },
+    "ECB": {
+      "file": "ecb_2022_cst_report.pdf",
+      "bytes": 1131998,
+      "sha256": "30fbb1789738ca0e73199361c3da5ab2fdb97c66d83aeb0e0320562669f43194",
+      "pages": 57,
+      "anchors_found": 4,
+      "anchors_total": 4,
+      "anchor_detail": {
+        "Cumulative loan losses in the short-term disorderly vs baseline scenario by 2024": true,
+        "73 basis points": true,
+        "the 41 banks": true,
+        "belonging to the 22 carbon-intensive sectors (Chart 6)": true
+      }
+    },
+    "FED": {
+      "file": "fed_pilot_csa_summary_2024.pdf",
+      "bytes": 2191551,
+      "sha256": "b61f0b1de38d3f90da87f229600a76d6f719c4094470b98a39aeb6a88040b840",
+      "pages": 46,
+      "anchors_found": 3,
+      "anchors_total": 3,
+      "anchor_detail": {
+        "over a 10-year horizon from 2023-32": true,
+        "portfolios over a one-year horizon in 2023": true,
+        "Average of participant estimates of": true
+      }
+    },
+    "BOC_OSFI": {
+      "file": "boc_osfi_pilot_final_2022.pdf",
+      "bytes": 2407957,
+      "sha256": "2dd4756d4f3d0fa69bd684e34e6c9a5aa0d6f693dfc518d0267b9264b2c13269",
+      "pages": 62,
+      "anchors_found": 3,
+      "anchors_total": 3,
+      "anchor_detail": {
+        "Chart 17: Change in probability of default in Canada across the transition scenarios": true,
+        "by 2050 relative to the": true,
+        "REGEX:2030\\s*\\n2040\\s*\\n2050": true
+      }
+    },
+    "APRA": {
+      "file": "apra_cva_results_2022.pdf",
+      "bytes": 1099894,
+      "sha256": "bd893e9fe119fa472aaf39bd9291683150c69008996a9c5ec2ce78e6ed195f7f",
+      "pages": 43,
+      "anchors_found": 4,
+      "anchors_total": 4,
+      "anchor_detail": {
+        "rates from 2030 to 2050": true,
+        "by ANZSIC": true,
+        "across the five banks": true,
+        "NGFS Phase II scenarios": true
+      }
+    },
+    "ACPR_SUPP": {
+      "file": "acpr_pilot_results_2021.pdf",
+      "bytes": 3717499,
+      "sha256": "d6bd6785547b299a3c54c382b745e8325b04608f5c9a82a85fd78588603d6832",
+      "pages": 61,
+      "anchors_found": 2,
+      "anchors_total": 2,
+      "anchor_detail": {
+        "the dynamics of the cost of risk between 2025 and 2050": true,
+        "2020-2050 period": true
+      }
+    }
+  },
+  "scoreable_legs": [
+    "CBES",
+    "ECB"
+  ],
+  "n_scoreable": 2,
+  "n_required": 3,
+  "verdict": "FAIL",
+  "verdict_reason": "Only 2 of 5 legs (CBES via UK-8; ECB 2022 short-term disorderly, 22 sectors to end-2024) can be confronted with an open realised-outcome register at matching granularity over an elapsed horizon. Fed pilot fails granularity (asset-class aggregates, qualitative-heavy), horizon (2023-32) and activation (hypothetical hurricane). BoC/OSFI publishes sector PD changes only versus a counterfactual baseline with earliest node 2030. APRA publishes whole-horizon annualised rates or changes measured from 2030, with scenario divergence 2031-2050. ACPR (candidate substitute) starts its first projection interval at 2025 ending 2035. The five-supervisor comparative backtest with at least 3 scored legs does not exist in the published record before 2031."
+}

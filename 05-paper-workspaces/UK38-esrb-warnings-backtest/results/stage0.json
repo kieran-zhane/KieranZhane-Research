@@ -1,0 +1,890 @@
+{
+  "paper": "UK38",
+  "candidate": "W3A-6",
+  "date": "2026-07-23",
+  "checks": {
+    "1_register": {
+      "acts_country_specific": 26,
+      "acts_non_country": [],
+      "by_year": {
+        "2016": {
+          "Warning": [
+            "AT",
+            "BE",
+            "DK",
+            "FI",
+            "GB",
+            "LU",
+            "NL",
+            "SE"
+          ],
+          "Recommendation": []
+        },
+        "2019": {
+          "Warning": [
+            "CZ",
+            "DE",
+            "FR",
+            "IS",
+            "NO"
+          ],
+          "Recommendation": [
+            "BE",
+            "DK",
+            "FI",
+            "LU",
+            "NL",
+            "SE"
+          ]
+        },
+        "2021": {
+          "Warning": [
+            "BG",
+            "HR",
+            "HU",
+            "LI",
+            "SK"
+          ],
+          "Recommendation": [
+            "AT",
+            "DE"
+          ]
+        }
+      },
+      "warned_union": [
+        "AT",
+        "BE",
+        "BG",
+        "CZ",
+        "DE",
+        "DK",
+        "FI",
+        "FR",
+        "GB",
+        "HR",
+        "HU",
+        "IS",
+        "LI",
+        "LU",
+        "NL",
+        "NO",
+        "SE",
+        "SK"
+      ],
+      "controls": [
+        "CY",
+        "EE",
+        "ES",
+        "GR",
+        "IE",
+        "IT",
+        "LT",
+        "LV",
+        "MT",
+        "PL",
+        "PT",
+        "RO",
+        "SI"
+      ],
+      "register": [
+        {
+          "identifier": "ESRB/2016/05",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "AT",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Austria",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/06",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "BE",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Belgium",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/07",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "DK",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Denmark",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/08",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "FI",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Finland",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/09",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "LU",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Luxembourg",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/10",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "NL",
+          "title": "medium-term vulnerabilities in the residential real estate sector of the Netherlands",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/11",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "SE",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Sweden",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2016/12",
+          "instrument": "Warning",
+          "adopted": "22 September 2016",
+          "published": "2016-11-28",
+          "country": "GB",
+          "title": "medium-term vulnerabilities in the residential real estate sector of the United Kingdom",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/04",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "BE",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Belgium",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/05",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "DK",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Denmark",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/06",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "LU",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Luxembourg",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/07",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "NL",
+          "title": "medium-term vulnerabilities in the residential real estate sector in the Netherlands",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/08",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "FI",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Finland",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/09",
+          "instrument": "Recommendation",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "SE",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Sweden",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/10",
+          "instrument": "Warning",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "CZ",
+          "title": "medium-term vulnerabilities in the residential real estate sector in the Czech Republic",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/11",
+          "instrument": "Warning",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "DE",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Germany",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/12",
+          "instrument": "Warning",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "FR",
+          "title": "medium-term vulnerabilities in the residential real estate sector in France",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/13",
+          "instrument": "Warning",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "IS",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Iceland",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2019/14",
+          "instrument": "Warning",
+          "adopted": "27 June 2019",
+          "published": "2019-09-23",
+          "country": "NO",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Norway",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/10",
+          "instrument": "Recommendation",
+          "adopted": "2 December 2021",
+          "published": "2022-02-11",
+          "country": "DE",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Germany",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/11",
+          "instrument": "Recommendation",
+          "adopted": "2 December 2021",
+          "published": "2022-02-11",
+          "country": "AT",
+          "title": "medium-term vulnerabilities in the residential real estate sector in Austria",
+          "page": "recommendations_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/12",
+          "instrument": "Warning",
+          "adopted": "2 December 2021",
+          "published": "2021-12-02",
+          "country": "BG",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Bulgaria",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/13",
+          "instrument": "Warning",
+          "adopted": "2 December 2021",
+          "published": "2021-12-02",
+          "country": "HR",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Croatia",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/14",
+          "instrument": "Warning",
+          "adopted": "2 December 2021",
+          "published": "2021-12-02",
+          "country": "LI",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Liechtenstein",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/15",
+          "instrument": "Warning",
+          "adopted": "2 December 2021",
+          "published": "2021-12-02",
+          "country": "HU",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Hungary",
+          "page": "warnings_index.html"
+        },
+        {
+          "identifier": "ESRB/2021/16",
+          "instrument": "Warning",
+          "adopted": "2 December 2021",
+          "published": "2021-12-02",
+          "country": "SK",
+          "title": "medium-term vulnerabilities in the residential real estate sector of Slovakia",
+          "page": "warnings_index.html"
+        }
+      ]
+    },
+    "2a_eba": {
+      "panel_quarters": 22,
+      "panel_countries": 26,
+      "window": [
+        "202112",
+        "202506"
+      ],
+      "countries_with_series": 24,
+      "warned_with_series": 15,
+      "controls_with_series": 9,
+      "missing": [
+        "CY",
+        "GR",
+        "HR",
+        "IS",
+        "LI",
+        "MT",
+        "SI"
+      ],
+      "thin_lt_1bn": [
+        "BG"
+      ],
+      "per_country": {
+        "AT": {
+          "warned": true,
+          "t0_share": 0.0133,
+          "t0_total_meur": 58828.735,
+          "t0_banks": 9.0,
+          "t1_share": 0.0135,
+          "t1_total_meur": 59575.2637,
+          "t1_banks": 12.0,
+          "d_share_pp": 0.0171
+        },
+        "BE": {
+          "warned": true,
+          "t0_share": 0.0106,
+          "t0_total_meur": 253557.4543,
+          "t0_banks": 13.0,
+          "t1_share": 0.0103,
+          "t1_total_meur": 270077.8677,
+          "t1_banks": 18.0,
+          "d_share_pp": -0.0347
+        },
+        "BG": {
+          "warned": true,
+          "t0_share": 0.0,
+          "t0_total_meur": 1.3545,
+          "t0_banks": 2.0,
+          "t1_share": 0.0058,
+          "t1_total_meur": 6.9439,
+          "t1_banks": 2.0,
+          "d_share_pp": 0.5802
+        },
+        "CZ": {
+          "warned": true,
+          "t0_share": 0.0088,
+          "t0_total_meur": 57191.7836,
+          "t0_banks": 5.0,
+          "t1_share": 0.0066,
+          "t1_total_meur": 66479.4453,
+          "t1_banks": 5.0,
+          "d_share_pp": -0.2269
+        },
+        "DE": {
+          "warned": true,
+          "t0_share": 0.0052,
+          "t0_total_meur": 492597.8818,
+          "t0_banks": 47.0,
+          "t1_share": 0.0078,
+          "t1_total_meur": 544851.6074,
+          "t1_banks": 51.0,
+          "d_share_pp": 0.2677
+        },
+        "DK": {
+          "warned": true,
+          "t0_share": 0.0073,
+          "t0_total_meur": 280408.8425,
+          "t0_banks": 6.0,
+          "t1_share": 0.0069,
+          "t1_total_meur": 266144.7128,
+          "t1_banks": 9.0,
+          "d_share_pp": -0.0362
+        },
+        "EE": {
+          "warned": false,
+          "t0_share": 0.003,
+          "t0_total_meur": 6964.7695,
+          "t0_banks": 3.0,
+          "t1_share": 0.0037,
+          "t1_total_meur": 4769.6396,
+          "t1_banks": 1.0,
+          "d_share_pp": 0.0737
+        },
+        "ES": {
+          "warned": false,
+          "t0_share": 0.0426,
+          "t0_total_meur": 416305.7156,
+          "t0_banks": 33.0,
+          "t1_share": 0.0242,
+          "t1_total_meur": 408892.1012,
+          "t1_banks": 34.0,
+          "d_share_pp": -1.8341
+        },
+        "FI": {
+          "warned": true,
+          "t0_share": 0.0202,
+          "t0_total_meur": 96415.0619,
+          "t0_banks": 6.0,
+          "t1_share": 0.0149,
+          "t1_total_meur": 42587.618,
+          "t1_banks": 8.0,
+          "d_share_pp": -0.5296
+        },
+        "FR": {
+          "warned": true,
+          "t0_share": 0.0094,
+          "t0_total_meur": 1204033.9059,
+          "t0_banks": 49.0,
+          "t1_share": 0.0103,
+          "t1_total_meur": 1341635.7892,
+          "t1_banks": 52.0,
+          "d_share_pp": 0.0946
+        },
+        "GB": {
+          "warned": true,
+          "t0_share": 0.0151,
+          "t0_total_meur": 299481.1615,
+          "t0_banks": 41.0,
+          "t1_share": 0.0135,
+          "t1_total_meur": 270586.5915,
+          "t1_banks": 38.0,
+          "d_share_pp": -0.1628
+        },
+        "HU": {
+          "warned": true,
+          "t0_share": 0.0444,
+          "t0_total_meur": 4301.5029,
+          "t0_banks": 3.0,
+          "t1_share": 0.0161,
+          "t1_total_meur": 2202.0976,
+          "t1_banks": 3.0,
+          "d_share_pp": -2.8277
+        },
+        "IE": {
+          "warned": false,
+          "t0_share": 0.0492,
+          "t0_total_meur": 65832.0402,
+          "t0_banks": 10.0,
+          "t1_share": 0.0093,
+          "t1_total_meur": 51376.722,
+          "t1_banks": 8.0,
+          "d_share_pp": -3.9829
+        },
+        "IT": {
+          "warned": false,
+          "t0_share": 0.0325,
+          "t0_total_meur": 305835.4608,
+          "t0_banks": 25.0,
+          "t1_share": 0.0137,
+          "t1_total_meur": 293822.7899,
+          "t1_banks": 22.0,
+          "d_share_pp": -1.876
+        },
+        "LT": {
+          "warned": false,
+          "t0_share": 0.0068,
+          "t0_total_meur": 6873.5512,
+          "t0_banks": 3.0,
+          "t1_share": 0.0039,
+          "t1_total_meur": 8998.3176,
+          "t1_banks": 2.0,
+          "d_share_pp": -0.2876
+        },
+        "LU": {
+          "warned": true,
+          "t0_share": 0.0064,
+          "t0_total_meur": 35897.2866,
+          "t0_banks": 28.0,
+          "t1_share": 0.0156,
+          "t1_total_meur": 33179.8124,
+          "t1_banks": 31.0,
+          "d_share_pp": 0.9232
+        },
+        "LV": {
+          "warned": false,
+          "t0_share": 0.0055,
+          "t0_total_meur": 1741.3364,
+          "t0_banks": 1.0,
+          "t1_share": 0.0049,
+          "t1_total_meur": 2115.5309,
+          "t1_banks": 1.0,
+          "d_share_pp": -0.0572
+        },
+        "NL": {
+          "warned": true,
+          "t0_share": 0.0066,
+          "t0_total_meur": 569801.4837,
+          "t0_banks": 32.0,
+          "t1_share": 0.0057,
+          "t1_total_meur": 602194.9118,
+          "t1_banks": 33.0,
+          "d_share_pp": -0.0895
+        },
+        "NO": {
+          "warned": true,
+          "t0_share": 0.0017,
+          "t0_total_meur": 65798.9183,
+          "t0_banks": 9.0,
+          "t1_share": 0.0031,
+          "t1_total_meur": 175860.8672,
+          "t1_banks": 9.0,
+          "d_share_pp": 0.1447
+        },
+        "PL": {
+          "warned": false,
+          "t0_share": 0.0238,
+          "t0_total_meur": 14836.5271,
+          "t0_banks": 10.0,
+          "t1_share": 0.0189,
+          "t1_total_meur": 12733.6814,
+          "t1_banks": 10.0,
+          "d_share_pp": -0.4913
+        },
+        "PT": {
+          "warned": false,
+          "t0_share": 0.0139,
+          "t0_total_meur": 49457.2729,
+          "t0_banks": 6.0,
+          "t1_share": 0.0102,
+          "t1_total_meur": 71914.5761,
+          "t1_banks": 5.0,
+          "d_share_pp": -0.3631
+        },
+        "RO": {
+          "warned": false,
+          "t0_share": 0.0348,
+          "t0_total_meur": 1789.2378,
+          "t0_banks": 3.0,
+          "t1_share": 0.023,
+          "t1_total_meur": 5501.3885,
+          "t1_banks": 4.0,
+          "d_share_pp": -1.1869
+        },
+        "SE": {
+          "warned": true,
+          "t0_share": 0.0008,
+          "t0_total_meur": 375111.1745,
+          "t0_banks": 14.0,
+          "t1_share": 0.0024,
+          "t1_total_meur": 358382.4945,
+          "t1_banks": 18.0,
+          "d_share_pp": 0.1623
+        },
+        "SK": {
+          "warned": true,
+          "t0_share": 0.0099,
+          "t0_total_meur": 30094.2667,
+          "t0_banks": 4.0,
+          "t1_share": 0.0109,
+          "t1_total_meur": 29521.106,
+          "t1_banks": 4.0,
+          "d_share_pp": 0.0983
+        }
+      }
+    },
+    "2b_silc": {
+      "countries_with_series": 28,
+      "missing": [
+        "GB",
+        "IS",
+        "LI"
+      ],
+      "warned_with_series": 15,
+      "latest_years": {
+        "2025.0": 28
+      },
+      "per_country": {
+        "AT": {
+          "base_2021": 3.0,
+          "latest_year": 2025.0,
+          "latest": 4.5,
+          "d_arrears_pp": 1.5,
+          "warned": true
+        },
+        "BE": {
+          "base_2021": 1.8,
+          "latest_year": 2025.0,
+          "latest": 1.8,
+          "d_arrears_pp": 0.0,
+          "warned": true
+        },
+        "BG": {
+          "base_2021": 1.2,
+          "latest_year": 2025.0,
+          "latest": 0.8,
+          "d_arrears_pp": -0.4,
+          "warned": true
+        },
+        "CY": {
+          "base_2021": 5.2,
+          "latest_year": 2025.0,
+          "latest": 4.5,
+          "d_arrears_pp": -0.7,
+          "warned": false
+        },
+        "CZ": {
+          "base_2021": 1.6,
+          "latest_year": 2025.0,
+          "latest": 2.0,
+          "d_arrears_pp": 0.4,
+          "warned": true
+        },
+        "DE": {
+          "base_2021": 2.2,
+          "latest_year": 2025.0,
+          "latest": 2.2,
+          "d_arrears_pp": 0.0,
+          "warned": true
+        },
+        "DK": {
+          "base_2021": 1.9,
+          "latest_year": 2025.0,
+          "latest": 1.9,
+          "d_arrears_pp": 0.0,
+          "warned": true
+        },
+        "EE": {
+          "base_2021": 1.3,
+          "latest_year": 2025.0,
+          "latest": 2.1,
+          "d_arrears_pp": 0.8,
+          "warned": false
+        },
+        "ES": {
+          "base_2021": 6.5,
+          "latest_year": 2025.0,
+          "latest": 5.2,
+          "d_arrears_pp": -1.3,
+          "warned": false
+        },
+        "FI": {
+          "base_2021": 4.0,
+          "latest_year": 2025.0,
+          "latest": 5.0,
+          "d_arrears_pp": 1.0,
+          "warned": true
+        },
+        "FR": {
+          "base_2021": 5.4,
+          "latest_year": 2025.0,
+          "latest": 4.9,
+          "d_arrears_pp": -0.5,
+          "warned": true
+        },
+        "GR": {
+          "base_2021": 8.5,
+          "latest_year": 2025.0,
+          "latest": 10.6,
+          "d_arrears_pp": 2.1,
+          "warned": false
+        },
+        "HR": {
+          "base_2021": 0.7,
+          "latest_year": 2025.0,
+          "latest": 0.3,
+          "d_arrears_pp": -0.4,
+          "warned": true
+        },
+        "HU": {
+          "base_2021": 2.1,
+          "latest_year": 2025.0,
+          "latest": 0.7,
+          "d_arrears_pp": -1.4,
+          "warned": true
+        },
+        "IE": {
+          "base_2021": 7.0,
+          "latest_year": 2025.0,
+          "latest": 5.3,
+          "d_arrears_pp": -1.7,
+          "warned": false
+        },
+        "IT": {
+          "base_2021": 2.5,
+          "latest_year": 2025.0,
+          "latest": 2.0,
+          "d_arrears_pp": -0.5,
+          "warned": false
+        },
+        "LT": {
+          "base_2021": 0.9,
+          "latest_year": 2025.0,
+          "latest": 0.8,
+          "d_arrears_pp": -0.1,
+          "warned": false
+        },
+        "LU": {
+          "base_2021": 2.3,
+          "latest_year": 2025.0,
+          "latest": 2.2,
+          "d_arrears_pp": -0.1,
+          "warned": true
+        },
+        "LV": {
+          "base_2021": 1.6,
+          "latest_year": 2025.0,
+          "latest": 1.6,
+          "d_arrears_pp": 0.0,
+          "warned": false
+        },
+        "MT": {
+          "base_2021": 1.8,
+          "latest_year": 2025.0,
+          "latest": 1.8,
+          "d_arrears_pp": 0.0,
+          "warned": false
+        },
+        "NL": {
+          "base_2021": 1.7,
+          "latest_year": 2025.0,
+          "latest": 2.0,
+          "d_arrears_pp": 0.3,
+          "warned": true
+        },
+        "NO": {
+          "base_2021": 2.9,
+          "latest_year": 2025.0,
+          "latest": 3.2,
+          "d_arrears_pp": 0.3,
+          "warned": true
+        },
+        "PL": {
+          "base_2021": 0.5,
+          "latest_year": 2025.0,
+          "latest": 0.6,
+          "d_arrears_pp": 0.1,
+          "warned": false
+        },
+        "PT": {
+          "base_2021": 2.5,
+          "latest_year": 2025.0,
+          "latest": 1.9,
+          "d_arrears_pp": -0.6,
+          "warned": false
+        },
+        "RO": {
+          "base_2021": 1.0,
+          "latest_year": 2025.0,
+          "latest": 0.5,
+          "d_arrears_pp": -0.5,
+          "warned": false
+        },
+        "SE": {
+          "base_2021": 2.6,
+          "latest_year": 2025.0,
+          "latest": 4.2,
+          "d_arrears_pp": 1.6,
+          "warned": true
+        },
+        "SI": {
+          "base_2021": 1.8,
+          "latest_year": 2025.0,
+          "latest": 1.2,
+          "d_arrears_pp": -0.6,
+          "warned": false
+        },
+        "SK": {
+          "base_2021": 2.6,
+          "latest_year": 2025.0,
+          "latest": 2.1,
+          "d_arrears_pp": -0.5,
+          "warned": true
+        }
+      },
+      "union_coverage": 29,
+      "union_uncovered": [
+        "IS",
+        "LI"
+      ]
+    },
+    "3_contingency": {
+      "eba_gt0": {
+        "a": 8,
+        "b": 7,
+        "c": 1,
+        "d": 8,
+        "share_warned": 0.533,
+        "share_controls": 0.111,
+        "fisher_or": 9.143,
+        "fisher_p": 0.0803
+      },
+      "eba_gt25bp": {
+        "a": 3,
+        "b": 12,
+        "c": 0,
+        "d": 9,
+        "share_warned": 0.2,
+        "share_controls": 0.0,
+        "fisher_or": Infinity,
+        "fisher_p": 0.2663
+      },
+      "silc_gt0": {
+        "a": 6,
+        "b": 9,
+        "c": 3,
+        "d": 10,
+        "share_warned": 0.4,
+        "share_controls": 0.231,
+        "fisher_or": 2.222,
+        "fisher_p": 0.4348
+      },
+      "eba_continuous": {
+        "warned_n": 15,
+        "warned_median_pp": 0.017,
+        "warned_mean_pp": -0.108,
+        "control_n": 9,
+        "control_median_pp": -0.491,
+        "control_mean_pp": -1.112,
+        "mannwhitney_p": 0.0073
+      },
+      "silc_continuous": {
+        "warned_n": 15,
+        "warned_median_pp": 0.0,
+        "warned_mean_pp": 0.12,
+        "control_n": 13,
+        "control_median_pp": -0.5,
+        "control_mean_pp": -0.231,
+        "mannwhitney_p": 0.1268
+      },
+      "confounder_boom": {
+        "hpi_growth_warned_median": 50.18,
+        "hpi_growth_control_median": 46.88,
+        "mannwhitney_p": 0.3904,
+        "warned_support": [
+          10.5,
+          108.0
+        ],
+        "controls_in_support": 11,
+        "controls_total": 12,
+        "hpi_corr_2021_24_warned_median": 11.28,
+        "hpi_corr_2021_24_control_median": 25.24
+      }
+    },
+    "4_power": {
+      "eba": {
+        "n_warned": 15,
+        "n_control": 9,
+        "mde_prop": 0.463,
+        "sd_pp": 1.117,
+        "mde_continuous_pp": 1.319
+      },
+      "silc": {
+        "n_warned": 15,
+        "n_control": 13,
+        "mde_prop": 0.467,
+        "sd_pp": 0.866,
+        "mde_continuous_pp": 0.919
+      },
+      "rank": {
+        "n": 29,
+        "min_detectable_rho": 0.549
+      }
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+ "script": "00_stage0.py",
+ "seed": 0,
+ "run_date": "2026-07-23",
+ "checks": {
+  "ireland_cbi": {
+   "file": "moa-open-data.csv",
+   "bytes": 2367862,
+   "sha256_16": "67b8ac6b677928f8",
+   "rows": 19199,
+   "coverage": [
+    "2009Q3",
+    "2026Q1"
+   ],
+   "n_quarters": 67,
+   "gap_quarters": [],
+   "field_population": {
+    "arrears_total": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "arrears_le90": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "arrears_91_180": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "arrears_gt180": {
+     "first": "2009Q3",
+     "last": "2012Q2",
+     "n_quarters": 12
+    },
+    "arrears_gt720_old": {
+     "first": "2012Q3",
+     "last": "2019Q2",
+     "n_quarters": 28
+    },
+    "arrears_2_5": {
+     "first": "2019Q3",
+     "last": "2026Q1",
+     "n_quarters": 27
+    },
+    "arrears_5_10": {
+     "first": "2019Q3",
+     "last": "2026Q1",
+     "n_quarters": 27
+    },
+    "arrears_gt10": {
+     "first": "2019Q3",
+     "last": "2026Q1",
+     "n_quarters": 27
+    },
+    "legal_in_progress": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "repo_on_order": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "repo_voluntary": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "repo_disposed": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    },
+    "outstanding": {
+     "first": "2009Q3",
+     "last": "2026Q1",
+     "n_quarters": 67
+    }
+   },
+   "gt720_splice": {
+    "old_bucket_last": "2019Q2",
+    "old_value": 40989.0,
+    "new_sum_first": "2019Q3",
+    "new_value": 38753.0,
+    "boundary_step_pct": -5.46
+   },
+   "partial_quarters": [
+    "2009Q3",
+    "2009Q4",
+    "2010Q1",
+    "2010Q2",
+    "2010Q3",
+    "2010Q4",
+    "2011Q1",
+    "2011Q2",
+    "2011Q3",
+    "2011Q4",
+    "2012Q1",
+    "2026Q1"
+   ],
+   "latest_complete_quarter": "2025Q4",
+   "repossession_cell_sparsity": "some quarters carry fewer than 4 entity-format cells on repossession rows; absent cells are treated as zero pending G1 reconciliation against the published CBI release tables (zero-omission vs suppression)",
+   "latest": {
+    "quarter": "2025Q4",
+    "outstanding": 745765.0,
+    "arrears_total": 41018.0,
+    "arrears_gt90": 26449.0,
+    "arrears_gt720": 16598.0,
+    "legal_in_progress": 5039.0
+   },
+   "pass": true
+  },
+  "ireland_courts": {
+   "files": [
+    "courts_ie_annual_report_2017.csv",
+    "courts_ie_annual_report_2018.csv",
+    "courts_ie_annual_report_2019.csv",
+    "courts_ie_annual_report_2020.csv",
+    "courts_ie_annual_report_2021.csv",
+    "courts_ie_annual_report_2022.csv",
+    "courts_ie_annual_report_2023.csv",
+    "courts_ie_annual_report_2024.csv"
+   ],
+   "years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "possession_incoming_by_year": {
+    "2017": 3941,
+    "2018": 1607,
+    "2019": 1217,
+    "2020": 327,
+    "2021": 548,
+    "2022": 898,
+    "2023": 1091,
+    "2024": 1135
+   },
+   "possession_resolved_by_year": {
+    "2017": 2674,
+    "2018": 1992,
+    "2019": 1451,
+    "2020": 502,
+    "2021": 452,
+    "2022": 618,
+    "2023": 467,
+    "2024": 431
+   },
+   "granularity_limit": "orders granted only in annual-report PDFs; open CSV carries incoming and resolved 2017-2024",
+   "pass": true
+  },
+  "spain": {
+   "ine": {
+    "table_24468_hab_dwellings": {
+     "coverage": [
+      "2014T1",
+      "2026T1"
+     ],
+     "n_quarters": 49,
+     "annual": {
+      "2014": 34880.0,
+      "2015": 30495.0,
+      "2016": 21247.0,
+      "2017": 10992.0,
+      "2018": 6618.0,
+      "2019": 5361.0,
+      "2020": 7588.0,
+      "2021": 12166.0,
+      "2022": 11713.0,
+      "2023": 9317.0,
+      "2024": 8940.0,
+      "2025": 10854.0,
+      "2026": 3328.0
+     }
+    },
+    "table_7709_total_fincas": {
+     "coverage": [
+      "2014T1",
+      "2026T1"
+     ],
+     "n_quarters": 49,
+     "latest_value": 6602.0
+    }
+   },
+   "cgpj": {
+    "file": "cgpj_series_crisis_tsj_2026T1.xlsx",
+    "bytes": 971666,
+    "sha256_16": "6c72240817fc88e2",
+    "eh_filings": {
+     "coverage": [
+      "2007Q1",
+      "2026Q1"
+     ],
+     "annual": {
+      "2007": 25943.0,
+      "2008": 58686.0,
+      "2009": 93319.0,
+      "2010": 93636.0,
+      "2011": 77854.0,
+      "2012": 91622.0,
+      "2013": 82688.0,
+      "2014": 80785.0,
+      "2015": 68165.0,
+      "2016": 48410.0,
+      "2017": 30094.0,
+      "2018": 27404.0,
+      "2019": 17411.0,
+      "2020": 20460.0,
+      "2021": 27874.0,
+      "2022": 24935.0,
+      "2023": 19577.0,
+      "2024": 23164.0,
+      "2025": 31416.0
+     }
+    },
+    "lanzamientos_mortgage": {
+     "coverage": [
+      "2013Q1",
+      "2026Q1"
+     ],
+     "annual": {
+      "2013": 25811.0,
+      "2014": 28877.0,
+      "2015": 29225.0,
+      "2016": 26397.0,
+      "2017": 22330.0,
+      "2018": 18945.0,
+      "2019": 14193.0,
+      "2020": 6915.0,
+      "2021": 10103.0,
+      "2022": 8509.0,
+      "2023": 5260.0,
+      "2024": 5073.0,
+      "2025": 4346.0
+     }
+    }
+   },
+   "breaks": {
+    "cgpj_lanzamiento_split_starts": "2013Q1",
+    "ine_series_starts": "2014Q1",
+    "statutes": [
+     "RDL 6/2012 (Code of Good Practice, 9 Mar 2012)",
+     "RDL 27/2012 (launch moratorium, 15 Nov 2012)",
+     "CJEU Aziz C-415/11 (14 Mar 2013)",
+     "Ley 1/2013 (14 May 2013)"
+    ],
+    "filings_2012_to_2013_pct": -9.8,
+    "filings_2013_to_2014_pct": -2.3
+   },
+   "scope_caveat": "no public account-level arrears-stock series for Spain; funnel runs initiation -> completion (eviction), plus BdE household NPL ratios as the G1 stock proxy",
+   "pass": true
+  },
+  "us_freddie": {
+   "sample_parts": 107,
+   "loans": 5350000,
+   "classification_source": "Ghent and Kudlyak (2011, RFS) judicial list; ambiguous {HI,MA,MD,NE,RI} held out; pinned at G1",
+   "regime_counts": {
+    "non_judicial": 2936154,
+    "judicial": 2099628,
+    "ambiguous": 304896,
+    "territory": 9322
+   },
+   "conditional_funnel": {
+    "judicial": {
+     "loans": 2099628,
+     "ever_d180": 79790,
+     "p_d180": 0.038,
+     "p_completion_given_d180": 0.3087,
+     "p_shortsale_given_d180": 0.0904,
+     "median_months_d180_to_completion": 21.0,
+     "n_completions": 24628
+    },
+    "non_judicial": {
+     "loans": 2936154,
+     "ever_d180": 91685,
+     "p_d180": 0.0312,
+     "p_completion_given_d180": 0.3634,
+     "p_shortsale_given_d180": 0.0802,
+     "median_months_d180_to_completion": 11.0,
+     "n_completions": 33320
+    },
+    "ambiguous": {
+     "loans": 304896,
+     "ever_d180": 9138,
+     "p_d180": 0.03,
+     "p_completion_given_d180": 0.2301,
+     "p_shortsale_given_d180": 0.0837,
+     "median_months_d180_to_completion": 23.0,
+     "n_completions": 2103
+    }
+   },
+   "signature": {
+    "completion_rate_diff_level": -0.0547,
+    "resolution_time_ratio": 1.91
+   },
+   "fhfa": {
+    "file": "fhfa_fpr_1q2026.pdf",
+    "bytes": 6387936,
+    "sha256_16": "4bdd0fa9981d092a",
+    "pages": 46,
+    "foreclosure_starts_snippet": null,
+    "third_party_sales_snippet": null
+   },
+   "pass": true
+  },
+  "ew_anchor": {
+   "uk16_headline_compression": {
+    "2023": 3.788,
+    "2024": 3.112,
+    "2025": 2.528
+   },
+   "uk16_rates_per_1000": {
+    "2009": 133.93,
+    "2023": 35.36,
+    "2024": 43.04,
+    "2025": 52.97
+   },
+   "moj_years": [
+    1999,
+    2026
+   ],
+   "mlar_quarters": 77,
+   "arrears_stock_2024Q4": 183658.0,
+   "new_possessions_2024": 8209.0,
+   "pass": true
+  },
+  "funnel_table": {
+   "csv": "data/processed/stage0_funnel_annual.csv",
+   "years_all_stages_all_systems": 8,
+   "common_window": "2017-2024 (full four-system, all three stages); 2013/2014-2025 for three systems; 2007-2025 two systems",
+   "ratios_2024": {
+    "IE_repo_per_1000_gt90dpd": 3.33,
+    "IE_repo_per_1000_gt720dpd": 5.76,
+    "EW_poss_per_1000_arrears_cases": 44.7,
+    "US_lifetime_p_completion_d180_judicial": 0.3087,
+    "US_lifetime_p_completion_d180_nonjudicial": 0.3634,
+    "ES_lanz_per_filing": 0.219
+   },
+   "scope_caveats": {
+    "IE": "accounts, PDH+BTL, banks+non-banks; repossession flow includes voluntary surrender/abandonment; stock at Q4",
+    "EW": "MLAR arrears cases are >=1.5% of balance (balance metric, not days); MLAR is UK scope while MoJ claims are England and Wales",
+    "ES": "initiations and evictions only; no public account-level arrears stock; lanzamientos include occupied-at-eviction cases only",
+    "US": "Freddie 30y fixed-rate standard book sample, 50k per origination quarter; counts sample-scaled; completions = ZB 02 third-party sale + 09 REO; short sales reported separately"
+   },
+   "pass": true
+  }
+ },
+ "verdict": "PASS",
+ "check_passes": {
+  "ireland_cbi": true,
+  "ireland_courts": true,
+  "spain": true,
+  "us_freddie": true,
+  "ew_anchor": true,
+  "funnel_table": true
+ }
+}

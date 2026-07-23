@@ -1,0 +1,182 @@
+{
+  "run_date": "2026-07-23",
+  "checks": {
+    "nl": {
+      "named": 28,
+      "crisis_window": 9,
+      "date_min": "2018-09-12",
+      "date_max": "2024-12-09"
+    },
+    "cz": {
+      "named": 21,
+      "dated": 21,
+      "dpi_wave": 7,
+      "bohemia_group_confirmed": true
+    },
+    "es": {
+      "named": 69,
+      "name_parsed": 65,
+      "by_year": {
+        "2012": 2,
+        "2013": 29,
+        "2015": 1,
+        "2016": 21,
+        "2017": 6,
+        "2018": 1,
+        "2019": 3,
+        "2021": 2,
+        "2022": 3,
+        "2023": 1
+      },
+      "crisis_window": 4
+    },
+    "be": {
+      "named": 2,
+      "ec_tally": 3,
+      "note": "third BE event not yet sourced; vreg.be unreachable live from this network"
+    },
+    "fr": {
+      "event_documented": true,
+      "named": 0,
+      "note": "named attribution (press: Hydroption) is G1 work; Legifrance returns 403 to non-browser clients"
+    },
+    "de": {
+      "aggregate_suppliers": 38,
+      "aggregate_customers": 950000,
+      "named_list_assembled": false,
+      "note": "named DE list is bounded reconstruction at G1; the aggregate bounds its completeness"
+    },
+    "gb": {
+      "events": 56,
+      "with_customers": 51,
+      "census_quarters": 47,
+      "cap_periods": 24
+    },
+    "ec_coverage": {
+      "NL": {
+        "expected": 6,
+        "first_cut": 9,
+        "window": "ACM withdrawal dates Sep 2021 - Jun 2022 (administrative lag)"
+      },
+      "CZ": {
+        "expected": 5,
+        "first_cut": 7,
+        "window": "DPI-wave suppliers (failure proxy dates Oct 2021 - Jan 2022)"
+      },
+      "BE-VL": {
+        "expected": 3,
+        "first_cut": 2,
+        "window": "event dates Sep 2021 - Feb 2022"
+      },
+      "IT": "IT: several failures per EC answer; no IT arm attempted at Stage-0"
+    },
+    "customers": {
+      "BE-VL": {
+        "with_customers": 0,
+        "events": 2,
+        "share_pct": 0.0
+      },
+      "CZ": {
+        "with_customers": 1,
+        "events": 21,
+        "share_pct": 4.8
+      },
+      "ES": {
+        "with_customers": 0,
+        "events": 69,
+        "share_pct": 0.0
+      },
+      "FR": {
+        "with_customers": 0,
+        "events": 1,
+        "share_pct": 0.0
+      },
+      "GB": {
+        "with_customers": 51,
+        "events": 56,
+        "share_pct": 91.1
+      },
+      "NL": {
+        "with_customers": 0,
+        "events": 28,
+        "share_pct": 0.0
+      }
+    },
+    "mechanism": {
+      "regimes_constructible": 6,
+      "ember_countries": [
+        "CZ",
+        "DE",
+        "ES",
+        "FR",
+        "NL"
+      ],
+      "ember_rows": 3224,
+      "exposure": [
+        {
+          "jurisdiction": "FR",
+          "spot_dec2021": 274.51,
+          "reset_lag_months": 12,
+          "trailing_mean_over_lag": 89.99,
+          "momentum_gap_lag": 184.52,
+          "momentum_gap_12m": 184.52
+        },
+        {
+          "jurisdiction": "CZ",
+          "spot_dec2021": 228.59,
+          "reset_lag_months": 12,
+          "trailing_mean_over_lag": 85.62,
+          "momentum_gap_lag": 142.97,
+          "momentum_gap_12m": 142.97
+        },
+        {
+          "jurisdiction": "DE",
+          "spot_dec2021": 220.96,
+          "reset_lag_months": 12,
+          "trailing_mean_over_lag": 81.8,
+          "momentum_gap_lag": 139.16,
+          "momentum_gap_12m": 139.16
+        },
+        {
+          "jurisdiction": "NL",
+          "spot_dec2021": 237.8,
+          "reset_lag_months": 6,
+          "trailing_mean_over_lag": 122.04,
+          "momentum_gap_lag": 115.76,
+          "momentum_gap_12m": 150.94
+        },
+        {
+          "jurisdiction": "ES",
+          "spot_dec2021": 238.97,
+          "reset_lag_months": 0,
+          "trailing_mean_over_lag": 193.72,
+          "momentum_gap_lag": 45.25,
+          "momentum_gap_12m": 143.98
+        }
+      ]
+    }
+  },
+  "conditions": {
+    "c1_nl_named_with_dates": true,
+    "c1_cz_named_with_dates": true,
+    "c1_es_reconstructable_2016plus": true,
+    "c1_be_events": true,
+    "c1_fr_event_documented": true,
+    "c1_de_aggregate_bound": true,
+    "c1_ec_nl_coverage": true,
+    "c1_ec_cz_coverage": true,
+    "c1_ec_be_coverage": false,
+    "c2_gb_customer_share_ge_80pct": true,
+    "c2_any_nonGB_customer_figure": true,
+    "c3_exposure_ge_3_regimes": true,
+    "c4_gb_anchor_loads": true
+  },
+  "n_pass": 12,
+  "n_conditions": 13,
+  "registry": {
+    "events": 177,
+    "dated": 177,
+    "jurisdictions": 6
+  },
+  "verdict": "MARGINAL"
+}

@@ -1,0 +1,294 @@
+{
+  "paper": "UK-42 (INT-3) The Attrition Atlas",
+  "stage": "Stage-0 gate",
+  "seed": 0,
+  "run_date": "2026-07-23",
+  "checks": {
+    "1_us_lbnl": {
+      "rows": 38201,
+      "status_counts": {
+        "withdrawn": 24221,
+        "active": 8513,
+        "operational": 4789,
+        "suspended": 668,
+        "unknown": 10
+      },
+      "status_gw": {
+        "active": 1864.8,
+        "operational": 567.5,
+        "suspended": 137.2,
+        "unknown": 1.2,
+        "withdrawn": 4527.7
+      },
+      "cohort_2000_2020_generation": {
+        "n_requests": 22279,
+        "gw_requested": 3577.4,
+        "capacity_shares": {
+          "active": 0.1066,
+          "operational": 0.1283,
+          "suspended": 0.0131,
+          "unknown": 0.0,
+          "withdrawn": 0.7519
+        },
+        "count_shares": {
+          "withdrawn": 0.7087,
+          "operational": 0.1881,
+          "active": 0.0894,
+          "suspended": 0.0136,
+          "unknown": 0.0002
+        },
+        "published_headline": {
+          "operational": 0.13,
+          "withdrawn": 0.75,
+          "active": 0.1
+        },
+        "abs_deviation": {
+          "operational": 0.002,
+          "withdrawn": 0.002,
+          "active": 0.007
+        },
+        "reproduces_within_3pp": true
+      }
+    },
+    "2_ie_ecp": {
+      "ecp22_initial_rows_words_parser": 84,
+      "ecp22_initial_rows_table_parser": 43,
+      "ecp22_initial_stated_size": 85,
+      "ecp22_initial_mec_mw_parsed": 2880.4,
+      "ecp22_initial_mec_mw_stated": 2897,
+      "ecp22_summary_by_type": {
+        "Solar": {
+          "n": 61,
+          "mw": 1533.0
+        },
+        "Battery": {
+          "n": 2,
+          "mw": 150.0
+        },
+        "Hybrid Wind and": {
+          "n": 4,
+          "mw": 7.0
+        },
+        "Total Applications": {
+          "n": 85,
+          "mw": 2897.0
+        }
+      },
+      "ecp22_tso_baseline_may2022_rows": 28,
+      "ecp22_oct2024_status_rows": 28,
+      "ecp22_oct2024_status_tally": {
+        "Contracted": 19,
+        "Energised": 1,
+        "Removed": 2,
+        "Live": 2,
+        "Lapsed": 4
+      },
+      "ecp23_rows_parsed": 74,
+      "ecp23_summary_by_type": {
+        "Solar": {
+          "n": 49,
+          "mw": 1797.0
+        },
+        "Battery": {
+          "n": 7,
+          "mw": 555.0
+        },
+        "Anaerobic Digester": {
+          "n": 1,
+          "mw": 7.0
+        },
+        "Hybrid Solar and": {
+          "n": 4,
+          "mw": 140.8
+        }
+      },
+      "ecp25_rows_parsed": 65,
+      "ecp25_pairs": 65,
+      "ecp25_summary_by_type": {
+        "Solar": {
+          "n": 37,
+          "mw": 1819.0
+        },
+        "Battery": {
+          "n": 10,
+          "mw": 715.0
+        },
+        "Hybrid (Solar / Battery)": {
+          "n": 4,
+          "mw": 425.0
+        },
+        "Grand Total": {
+          "n": 65,
+          "mw": 4509.0
+        }
+      },
+      "tso_contracted_nonwind": 106,
+      "tso_contracted_wind": 22,
+      "contracted_by_processing_batch": {
+        "ECP-2.2": 18,
+        "Non GPA": 7,
+        "ECP-2.1": 22,
+        "ECP-2.3": 30,
+        "ECP-2.4": 24,
+        "ECP-1": 7,
+        "LCIS 2024": 3,
+        "T- 2027/28": 1,
+        "T-3 2024/25": 6,
+        "PCI": 2,
+        "ECP-2.5": 3,
+        "T-4 2026/27": 3,
+        "TEG2": 2
+      },
+      "ecp22_matched_to_contracted": 21,
+      "ecp22_matched_with_ecp22_tag": 11,
+      "transitions_recoverable": true
+    },
+    "3_gb_uk22": {
+      "snapshots": [
+        "2023-02-14",
+        "2023-12-08",
+        "2024-06-01",
+        "2024-10-02",
+        "2024-12-25",
+        "2025-07-24",
+        "2026-07-17"
+      ],
+      "projects_per_snapshot": {
+        "2023-02-14": 953,
+        "2023-12-08": 1421,
+        "2024-06-01": 1689,
+        "2024-10-02": 1755,
+        "2024-12-25": 1832,
+        "2025-07-24": 2081,
+        "2026-07-17": 2070
+      },
+      "distinct_projects": 2198,
+      "first_seen_cohort_outcomes": {
+        "2023-02-14": {
+          "n": 953,
+          "exited_not_built": 54,
+          "built": 358,
+          "still_queued": 541
+        },
+        "2023-12-08": {
+          "n": 486,
+          "exited_not_built": 42,
+          "built": 12,
+          "still_queued": 432
+        },
+        "2024-06-01": {
+          "n": 282,
+          "exited_not_built": 20,
+          "built": 0,
+          "still_queued": 262
+        },
+        "2024-10-02": {
+          "n": 88,
+          "exited_not_built": 4,
+          "built": 6,
+          "still_queued": 78
+        },
+        "2024-12-25": {
+          "n": 95,
+          "exited_not_built": 0,
+          "built": 0,
+          "still_queued": 95
+        },
+        "2025-07-24": {
+          "n": 278,
+          "exited_not_built": 1,
+          "built": 2,
+          "still_queued": 275
+        }
+      },
+      "panel_loads_and_transitions_observable": true
+    },
+    "4_coding_table": {
+      "drafted_in_spec": true,
+      "verification_due": "G1/G3"
+    },
+    "5_estimand_cells": {
+      "US_v2021_h4.5": {
+        "n": 3124,
+        "gw": 577.3,
+        "A_withdrawn_cap": 0.5867,
+        "C_operational_cap": 0.018,
+        "censored_active_cap": 0.3953
+      },
+      "IE_ECP22_TSOleg_h3.1": {
+        "n": 28,
+        "A_removed_lapsed_proj": 0.2143,
+        "C_energised_proj": 0.0357,
+        "censored_contracted_live_proj": 0.75,
+        "status_tally": {
+          "Contracted": 19,
+          "Energised": 1,
+          "Removed": 2,
+          "Live": 2,
+          "Lapsed": 4
+        }
+      },
+      "GB_firstseen_2023-12-08_h2.9": {
+        "n": 486,
+        "A_exited_proj": 0.0864,
+        "C_built_proj": 0.0247,
+        "censored_proj": 0.8889
+      }
+    },
+    "5_estimand_instantiated": true
+  },
+  "raw_inventory": [
+    {
+      "file": "2021-Batch-ECP-2.2-Results-Joint-SO-Publication_November-2021_Final.pdf",
+      "bytes": 193685,
+      "sha256": "36406ffe7bda507667eabfeab7d795251d68c60e4fa4531b0176604e5101bf48"
+    },
+    {
+      "file": "2021-Batch-ECP-2.2-Results-TSO-Publication-October-2024.pdf",
+      "bytes": 309039,
+      "sha256": "13038cbf933bc30eedf8d5e2cb62ba04c6bc996128bc18d177db59dc27d4f84d"
+    },
+    {
+      "file": "2021-Batch-ECP-2.2-Results-TSO-Publication_May-2022_Final.pdf",
+      "bytes": 245614,
+      "sha256": "169a964c85e43608108a8cba9d4769b4bed723838f756fdc73d41f644fbcba70"
+    },
+    {
+      "file": "2022-Batch-ECP-2.3-Results-Joint-SO-Publication_June-2023_Final.pdf",
+      "bytes": 328017,
+      "sha256": "72125952e6bb2092ee1b05330be0729b26583718ad4dac8a2f666923998b8fc5"
+    },
+    {
+      "file": "2024-Batch-ECP-2.5-ECP-2.5.1-Results-JSO-Publication-May-2025.pdf",
+      "bytes": 379298,
+      "sha256": "f0bc6ba3e6416b5085253f09865210614de202de9489dc2973f6db9d8f42bd5b"
+    },
+    {
+      "file": "2024-Batch-ECP-2.5-Results-JSO-Publication-January-2025.pdf",
+      "bytes": 272384,
+      "sha256": "f88fe4d72aa097c7d583fb356e3cf14939c9d874c8dcfbbadc9d36b4960c2d6f"
+    },
+    {
+      "file": "LBNL_Ix_Queue_Data_File_thru2025.xlsx",
+      "bytes": 15571236,
+      "sha256": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6"
+    },
+    {
+      "file": "TSO-Contracted-Non-Wind-Report-28-11-2025.pdf",
+      "bytes": 320055,
+      "sha256": "70ba22607c03d8876bc02646cecfcce6f78486656f31d212cac3882a6f42a926"
+    },
+    {
+      "file": "TSO-Contracted-Wind-Report-28-11-2025.pdf",
+      "bytes": 200808,
+      "sha256": "dd10fd6f2e08ffce1675c77fe1cc9a178619ec865cdfa345505e8036f669913c"
+    }
+  ],
+  "gate_inputs": {
+    "us": true,
+    "ie": true,
+    "gb": true,
+    "coding_table": true,
+    "estimand": true
+  }
+}

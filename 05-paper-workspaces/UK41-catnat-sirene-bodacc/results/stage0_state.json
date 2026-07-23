@@ -1,0 +1,193 @@
+{
+  "bytes_downloaded": {
+    "gaspar.zip": 9621641,
+    "bodacc_collective_2024-01-01_2024-12-31.csv": 104656581,
+    "sirene_ul_rangereads": 192375842,
+    "sirene_etab_rangereads": 385811015
+  },
+  "checks": {
+    "c1_gaspar": {
+      "file": "catnat_gaspar_2026-07-08.csv",
+      "n_acts": 247701,
+      "n_communes": 34699,
+      "date_min": "1982-08-15",
+      "date_max": "2026-05-09",
+      "perils_top": {
+        "Inondations et/ou Coulées de Boue": 139788,
+        "Sécheresse": 43570,
+        "Mouvement de Terrain": 31742,
+        "Tempête": 16025,
+        "Chocs Mécaniques liés à l'action des Vagues": 6725,
+        "Glissement de Terrain": 3182,
+        "Poids de la Neige": 2758,
+        "Inondations Remontée Nappe": 1370,
+        "Grêle": 1333,
+        "Secousse Sismique": 749,
+        "Avalanche": 120,
+        "Effondrement et/ou Affaisement": 105
+      },
+      "admin_lag_days": {
+        "n": 247391,
+        "median_days": 40.0,
+        "p25": 4.0,
+        "p75": 156.0,
+        "p95": 808.0
+      },
+      "columns": [
+        "id_gaspar",
+        "code_commune",
+        "libelle_commune",
+        "num_risque_jo",
+        "lib_risque_jo",
+        "date_debut",
+        "date_fin",
+        "date_signature_arrete",
+        "date_publication_jo",
+        "date_modification",
+        "date_debut_p",
+        "date_fin_p",
+        "date_signature_arrete_p",
+        "date_publication_jo_p",
+        "date_modification_p"
+      ]
+    },
+    "c5_refusals": {
+      "decision_like_columns_in_catnat": [],
+      "decision_value_counts": {},
+      "zip_members_with_refusal_fields": {},
+      "datagouv_refusal_datasets": []
+    },
+    "c3_bodacc": {
+      "depth_by_year": {
+        "2008": 167257,
+        "2009": 186158,
+        "2010": 201378,
+        "2011": 198705,
+        "2012": 195917,
+        "2013": 197622,
+        "2014": 199535,
+        "2015": 206358,
+        "2016": 200542,
+        "2017": 184490,
+        "2018": 176357,
+        "2019": 173768,
+        "2020": 138298,
+        "2021": 126069,
+        "2022": 122673,
+        "2023": 147276,
+        "2024": 175892,
+        "2025": 197602,
+        "2026": 117866
+      },
+      "notice_types": {
+        "Avis d’annulation": 2244,
+        "Avis initial": 3299808,
+        "Avis rectificatif": 11711
+      },
+      "window": [
+        "2024-01-01",
+        "2024-12-31"
+      ],
+      "window_notices": 175892,
+      "window_siren_parse_rate": 0.9381836581538672,
+      "window_unique_sirens": 124999,
+      "top_natures": {
+        "Jugement de clôture pour insuffisance d'actif": 44964,
+        "Jugement d'ouverture de liquidation judiciaire": 43452,
+        "Dépôt de l'état des créances": 22135,
+        "Jugement d'ouverture d'une procédure de redressement judiciaire": 18981,
+        "Jugement de conversion en liquidation judiciaire": 12590,
+        "Liste des créances nées après le jugement d'ouverture d'une procédure de liquidation judiciaire": 8063,
+        "Jugement de plan de redressement": 3204,
+        "Autre jugement prononçant": 3028
+      }
+    },
+    "c2a_ul": {
+      "num_rows": 29803585,
+      "etat_counts": {
+        "A": 16722675,
+        "C": 13080910
+      },
+      "bytes_fetched": 192375842,
+      "n_requests": 723
+    },
+    "c2b_etab": {
+      "num_rows": 43700154,
+      "field_population_sample_rows": 354070,
+      "field_population": {
+        "siren": 1.0,
+        "etablissementSiege": 1.0,
+        "etatAdministratifEtablissement": 1.0,
+        "codeCommuneEtablissement": 0.9917671646849493,
+        "siret": 1.0,
+        "numeroVoieEtablissement": 0.8489959612506002,
+        "typeVoieEtablissement": 0.9192165391024374,
+        "libelleVoieEtablissement": 0.9832547236422177,
+        "codePostalEtablissement": 0.998302595531957,
+        "libelleCommuneEtablissement": 0.9917671646849493,
+        "dateCreationEtablissement": 0.915508232835315,
+        "dateDebut": 0.9880645070183862,
+        "activitePrincipaleEtablissement": 0.9992091959217104
+      },
+      "sample_closed_share": 0.3830061852176123,
+      "closed_dateDebut_populated": 0.9688373362042902,
+      "bytes_fetched": 385811015
+    },
+    "c4_joins": {
+      "etab_census_rows": 43700154,
+      "etat_counts": {
+        "F_closed": 26903164,
+        "A_active": 16796990
+      },
+      "closed_share": 0.6156308739781557,
+      "ul_siren_universe": 29803585,
+      "bodacc_unique_sirens": 124999,
+      "bodacc_match_rate_ul": 0.9997839982719862,
+      "bodacc_match_rate_etab": 0.9997839982719862,
+      "certified_communes_any_peril": 34699,
+      "flood_2016_2023_communes": 10433,
+      "etab_share_in_certified_commune": 0.8807742270893542,
+      "n_etab_in_flood_2016_2023_communes": 22272258,
+      "misplaced_if_siege_flood_communes": 0.227942312809056,
+      "misplaced_if_siege_flood_communes_active": 0.07623040090936829,
+      "seeded_sample_communes": [
+        "01304",
+        "02596",
+        "06035",
+        "09126",
+        "18233",
+        "2B283",
+        "30148",
+        "32199",
+        "37222",
+        "47048",
+        "47167",
+        "51618",
+        "53243",
+        "59266",
+        "60679",
+        "61103",
+        "62058",
+        "62519",
+        "65009",
+        "74298",
+        "76165",
+        "77326",
+        "82114",
+        "85154",
+        "91363"
+      ],
+      "seeded_sample_etabs": 24756,
+      "seeded_sample_active": 9877,
+      "seeded_sample_closed": 14879,
+      "seeded_misplaced_if_siege": 0.22168363225076748,
+      "seeded_misplaced_if_siege_active": 0.07411157233977929,
+      "bodacc_debtors_matched_to_etabs": 124972,
+      "debtors_share_in_certified_commune": 0.9287920494190699,
+      "debtors_in_seeded_communes": 112
+    }
+  },
+  "total_bytes_downloaded": 692465079,
+  "seed": 0,
+  "retrieval_date": "2026-07-23"
+}

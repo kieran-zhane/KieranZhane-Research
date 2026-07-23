@@ -1,0 +1,38 @@
+
+[epc] 15 year files under /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/02-datasets/data/raw/epc
+  certificates-2012.csv: sampled 348,515 rows (elapsed    3.9s)
+  certificates-2013.csv: sampled 500,000 rows (elapsed    9.3s)
+  certificates-2014.csv: sampled 500,000 rows (elapsed   14.9s)
+  certificates-2015.csv: sampled 500,000 rows (elapsed   21.0s)
+  certificates-2016.csv: sampled 500,000 rows (elapsed   26.6s)
+  certificates-2017.csv: sampled 454,963 rows (elapsed   31.2s)
+  certificates-2018.csv: sampled 500,000 rows (elapsed   36.5s)
+  certificates-2019.csv: sampled 500,000 rows (elapsed   42.3s)
+  certificates-2020.csv: sampled 500,000 rows (elapsed   48.2s)
+  certificates-2021.csv: sampled 500,000 rows (elapsed   54.1s)
+  certificates-2022.csv: sampled 500,000 rows (elapsed   59.7s)
+  certificates-2023.csv: sampled 500,000 rows (elapsed   67.2s)
+  certificates-2024.csv: sampled 500,000 rows (elapsed   79.2s)
+  certificates-2025.csv: sampled 500,000 rows (elapsed   91.6s)
+  certificates-2026.csv: sampled 250,000 rows (elapsed   96.6s)
+[epc] done in 96.6s; sampled 7,053,478 rows; years 2012-2026
+field                                        birth year (>=1%)
+uprn                                                      2012
+uprn_source                                               2012
+tenure                                                    2012
+lodgement_datetime                                        2012
+report_type                                               2012
+energy_tariff                                             2012
+mains_gas_flag                                            2014
+photo_supply                                              2014
+fixed_lighting_outlets_count                              2012
+low_energy_fixed_lighting_outlets_count                   2012
+mechanical_ventilation                                    2012
+floor_height                                              2012
+unheated_corridor_length                                  2012
+construction_age_band                                     2012
+address                                                   2012
+current_energy_rating                                     2012
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/data/processed/table1_field_birthdays.csv (5 rows)
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/results/stage0.json

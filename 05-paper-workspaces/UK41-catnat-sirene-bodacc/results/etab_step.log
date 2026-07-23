@@ -1,0 +1,45 @@
+
+===== CHECK 2b: SIRENE StockEtablissement (establishments) =====
+remote parquet: 2,193,088,813 bytes, rows 43,700,154, row groups 353, columns 54
+schema columns: ['siren', 'nic', 'siret', 'statutDiffusionEtablissement', 'dateCreationEtablissement', 'trancheEffectifsEtablissement', 'anneeEffectifsEtablissement', 'activitePrincipaleRegistreMetiersEtablissement', 'dateDernierTraitementEtablissement', 'etablissementSiege', 'nombrePeriodesEtablissement', 'complementAdresseEtablissement', 'numeroVoieEtablissement', 'indiceRepetitionEtablissement', 'dernierNumeroVoieEtablissement', 'indiceRepetitionDernierNumeroVoieEtablissement', 'typeVoieEtablissement', 'libelleVoieEtablissement', 'codePostalEtablissement', 'libelleCommuneEtablissement', 'libelleCommuneEtrangerEtablissement', 'distributionSpecialeEtablissement', 'codeCommuneEtablissement', 'codeCedexEtablissement', 'libelleCedexEtablissement', 'codePaysEtrangerEtablissement', 'libellePaysEtrangerEtablissement', 'identifiantAdresseEtablissement', 'coordonneeLambertAbscisseEtablissement', 'coordonneeLambertOrdonneeEtablissement', 'complementAdresse2Etablissement', 'numeroVoie2Etablissement', 'indiceRepetition2Etablissement', 'typeVoie2Etablissement', 'libelleVoie2Etablissement', 'codePostal2Etablissement', 'libelleCommune2Etablissement', 'libelleCommuneEtranger2Etablissement', 'distributionSpeciale2Etablissement', 'codeCommune2Etablissement', 'codeCedex2Etablissement', 'libelleCedex2Etablissement', 'codePaysEtranger2Etablissement', 'libellePaysEtranger2Etablissement', 'dateDebut', 'etatAdministratifEtablissement', 'enseigne1Etablissement', 'enseigne2Etablissement', 'enseigne3Etablissement', 'denominationUsuelleEtablissement', 'activitePrincipaleEtablissement', 'nomenclatureActivitePrincipaleEtablissement', 'caractereEmployeurEtablissement', 'activitePrincipaleNAF25Etablissement']
+   column siren: total compressed 81.6 MB
+   column etablissementSiege: total compressed 4.6 MB
+   column etatAdministratifEtablissement: total compressed 5.1 MB
+   column codeCommuneEtablissement: total compressed 93.6 MB
+
+field-population sample: row groups [0, 176, 352], 354,070 rows
+siren                              1.000000
+etablissementSiege                 1.000000
+etatAdministratifEtablissement     1.000000
+siret                              1.000000
+activitePrincipaleEtablissement    0.999209
+codePostalEtablissement            0.998303
+codeCommuneEtablissement           0.991767
+libelleCommuneEtablissement        0.991767
+dateDebut                          0.988065
+libelleVoieEtablissement           0.983255
+typeVoieEtablissement              0.919217
+dateCreationEtablissement          0.915508
+numeroVoieEtablissement            0.848996
+sample closed establishments: 135,611 (38.3 per cent)
+closed rows with dateDebut (closure-period start) populated: 96.9 per cent; closure years span 1960-2028
+establishment creation years span 1900-2027
+   row group 0/353, 13 MB fetched, 1s
+   row group 20/353, 34 MB fetched, 16s
+   row group 40/353, 55 MB fetched, 31s
+   row group 60/353, 76 MB fetched, 46s
+   row group 80/353, 98 MB fetched, 61s
+   row group 100/353, 119 MB fetched, 77s
+   row group 120/353, 140 MB fetched, 92s
+   row group 140/353, 161 MB fetched, 108s
+   row group 160/353, 182 MB fetched, 124s
+   row group 180/353, 203 MB fetched, 140s
+   row group 200/353, 225 MB fetched, 155s
+   row group 220/353, 246 MB fetched, 171s
+   row group 240/353, 267 MB fetched, 187s
+   row group 260/353, 288 MB fetched, 202s
+   row group 280/353, 310 MB fetched, 218s
+   row group 300/353, 331 MB fetched, 233s
+   row group 320/353, 352 MB fetched, 249s
+   row group 340/353, 373 MB fetched, 264s
+census read complete: 43,700,154 rows via 1437 range requests, 385,811,015 bytes fetched

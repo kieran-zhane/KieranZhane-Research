@@ -1,0 +1,116 @@
+{
+  "paper": "UK36",
+  "date": "2026-07-23",
+  "countries": {
+    "england_wales": {
+      "epc_certificates_total": 23568263,
+      "epc_las": 320,
+      "poss_las": 318,
+      "match_rate_epc_to_poss": 0.9938,
+      "match_rate_epc_to_imd": 0.925,
+      "imd_wales_covered": 0,
+      "epc_wales_las": 22,
+      "panel_cells_la_year_2015_2025": 3490,
+      "median_mortgage_claims_per_la_year": 38.0,
+      "median_claims_per_1000_hh": 0.644,
+      "share_cells_with_10plus_claims": 0.9381,
+      "median_certs_per_la_2015_2025": 41838.0,
+      "median_EFG_share": 0.1424
+    },
+    "scotland": {
+      "epc_rows_last4q": 192684,
+      "epc_las": 32,
+      "aib_las": 32,
+      "aib_total_2024_25": 7386,
+      "match_rate_epc_to_aib": 1.0,
+      "unmatched_epc_names": [],
+      "median_insolvencies_per_la_2024_25": 178.0,
+      "median_EFG_share_last4q": 0.0678,
+      "share_mains_gas_last4q": 0.2264,
+      "simd_datazones": 6976,
+      "epc_dz_in_simd_share": 1.0
+    },
+    "france": {
+      "dpe_total_labelled": 14769494,
+      "dpe_departements": 104,
+      "median_FG_share": 0.1068,
+      "suren_departement_sheets": 101,
+      "suren_deps_matched_to_code": 101,
+      "suren_unmatched_names": [],
+      "joined_departements": 101,
+      "join_rate_vs_ademe": 0.9712,
+      "median_dossiers_per_dep": 846.0,
+      "min_dossiers_per_dep": 37,
+      "national_dossiers_implied": 112117,
+      "fuel_field_categories": 15,
+      "confound_note": "type_energie_principale_chauffage per-dep via qs filter verified (dep 59); Filosofi commune-level income open on data.gouv.fr (aggregable to dep)"
+    },
+    "netherlands": {
+      "wsnp_gemeente_year_cells_2015plus": 1706,
+      "wsnp_gemeenten_covered": 351,
+      "wsnp_years_covered": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "wsnp_national_per_year_gm_sum": {
+        "2015": 11210,
+        "2016": 9290,
+        "2017": 7800,
+        "2018": 5310,
+        "2019": 4025,
+        "2020": 2320,
+        "2021": 1635,
+        "2022": 1280,
+        "2023": 1225,
+        "2024": 1800
+      },
+      "wsnp_median_count_per_gm_year": 15.0,
+      "wsnp_share_cells_10plus": 0.8828,
+      "ep_online_bulk": "BLOCKED without free instant API key (Stage-0 check falsifies the scout note that the key was mutation-feed only); user-side unblock",
+      "cbs_woz_gemeente_codes": 418,
+      "problem_debts_gemeente": "exists (Schuldenproblematiek in beeld, 724110 households, 8.6 pct on 1 Jan 2025) but ships via Shiny dashboard, no static machine-readable route found this session"
+    },
+    "ireland": {
+      "ber_years": "2009-2026",
+      "ber_ratings": [
+        "All BER ratings",
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C",
+        "D",
+        "E",
+        "F-G"
+      ],
+      "ber_counties_incl_dublin_pd": 52,
+      "ber_total_all_years": 1350427,
+      "ber_latest_year": "2026",
+      "ber_median_per_county_latest": 607.5,
+      "fuel_dim_in_table": "Main Space Heating Fuel (6 cat) in same open cube",
+      "cbi_latest_complete_quarter": "2025-12-01",
+      "cbi_pdh_total_accounts": 698445,
+      "cbi_pdh_over90_accounts": 21833,
+      "cbi_pdh_over90_rate_pct": 3.13,
+      "subnational_outcome": "NOT FOUND machine-readable: CBI arrears national; ISI quarterly and Courts Service possession stats are PDF-grade; data.courts.ie portal exists, county-grain possession table unconfirmed"
+    }
+  },
+  "verdicts": {
+    "england_wales": "PASS",
+    "scotland": "PASS",
+    "france": "PASS",
+    "netherlands": "MARGINAL",
+    "ireland": "MARGINAL"
+  },
+  "overall": "PASS (3 of 5 legs clear all four checks outright; NL and IE partial as specified)"
+}

@@ -1,0 +1,151 @@
+==============================================================================
+UK33 Stage-0: European supplier-failure census, first-cut registry
+==============================================================================
+
+--- NL: ACM register, withdrawn (ingetrokken) supply licences ---
+NL named withdrawn-licence suppliers (deduped across fuels): 28
+NL withdrawal-date range: 2018-09-12 to 2024-12-09
+NL withdrawals dated Sep 2021 - Jun 2022 (crisis window, register date semantics): 9
+   2021-11-16  Allure Energie B.V.  [electricity+gas]
+   2021-11-08  ENSTROGA B.V.  [electricity+gas]
+   2021-12-17  FENOR B.V.  [electricity+gas]
+   2021-12-02  Kleinverbruik Energie Nederland B.V. (KEN)  [electricity+gas]
+   2022-06-23  NG&E Services Netherlands B.V  [electricity+gas]
+   2021-12-22  Naked Energy B.V.  [electricity+gas]
+   2021-12-10  NeoSmart B.V.  [electricity+gas]
+   2021-12-09  SEPA Green Energy B.V.  [electricity+gas]
+   2021-10-27  Welkom Energie B.V.  [electricity+gas]
+
+--- CZ: ERU named ceased-supplier lists (Wayback snapshot of the regulator's own page, 2022-05-20) ---
+CZ named ceased suppliers parsed (deduped across fuels): 21, with a usable event date: 21
+   2021-10-17  BOHEMIA ENERGY entity s.r.o  [gas]  (DPI end minus 6 months)
+   2021-10-14  COMFORT ENERGY s.r.o  [electricity+gas]  (DPI end minus 6 months)
+   2022-09-30  CONTE spol. s.r.o  [electricity]  (licence cancellation date)
+   2022-07-09  Czech Energy s.r.o  [gas]  (licence cancellation date)
+   2021-10-10  EAGLE ENERGY a.s  [gas]  (DPI end minus 6 months)
+   2022-09-11  ENERGO LaR s.r.o  [electricity]  (licence cancellation date)
+   2022-06-25  Energie pro Tebe a.s  [gas]  (licence cancellation date)
+   2022-09-16  Energie s Rozumem, s.r.o  [electricity]  (licence cancellation date)
+   2021-10-14  Energie ČS, a.s  [electricity+gas]  (DPI end minus 6 months)
+   2021-10-14  Europe Easy Energy a.s  [electricity+gas]  (DPI end minus 6 months)
+   2022-06-27  Františkovy Energie s.r.o  [gas]  (licence cancellation date)
+   2021-10-19  Kolibřík energie, a. s  [electricity+gas]  (DPI end minus 6 months)
+   2022-07-12  Lumius, spol. s.r.o  [electricity+gas]  (licence cancellation date)
+   2022-09-23  Manta Commodities SE  [electricity+gas]  (licence cancellation date)
+   2022-06-14  Microenergy s.r.o  [electricity+gas]  (licence cancellation date)
+   2022-02-25  Nezávislá energie s.r.o  [electricity+gas]  (licence cancellation date)
+   2022-09-13  První moravská plynární s.r.o  [gas]  (licence cancellation date)
+   2022-03-29  Ray Energy a.s  [electricity+gas]  (licence cancellation date)
+   2022-04-26  SVINOS s.r.o  [gas]  (licence cancellation date)
+   2021-10-14  X Energie, s.r.o  [electricity+gas]  (DPI end minus 6 months)
+   2022-03-26  Český Energetický Dodavatel a.s  [electricity+gas]  (licence cancellation date)
+ERU live page confirms Bohemia Energy group: supply ended 15 Oct 2021 present=True; ~900 thousand delivery points present=True
+CZ suppliers whose customers passed through DPI (crisis wave): 7
+
+--- ES: BOE disqualification and customer-transfer orders ---
+ES named orders (energy comercializacion, deduped): 69
+ES orders by year:
+2012     2
+2013    29
+2015     1
+2016    21
+2017     6
+2018     1
+2019     3
+2021     2
+2022     3
+2023     1
+ES orders in Sep 2021 - Dec 2022: 4
+   2021-12-18  Tameco Energía, SLU  [gas]
+   2022-09-17  Green Gas And Kilovats, SL  [gas]
+   2022-02-10  Fusiona Soluciones Energéticas, SA  [gas]
+   2022-01-14  Another Energy Option, SL  [gas]
+ES supplier name parsed from title: 65/69
+
+--- BE-Flanders: VREG event pages (Wayback snapshots) ---
+Vlaamse Energieleverancier bankruptcy, 7 Dec 2021, verified in snapshot: True
+Watz grid-access termination, 21 Dec 2021, verified in snapshot: True
+
+--- FR: CRE fourniture de secours (framework + Q4 2021 event) ---
+CRE Q4 2021 observatory documents a supplier failure with several thousand sites moved to secours (Nov-Dec 2021): True
+CRE deliberation 2021-315 (14 Oct 2021) on disk, pages=46, mentions of secours=167
+
+--- DE: BNetzA Monitoringbericht 2022 aggregate bound ---
+BNetzA (electricity, 2021): suppliers that ended deliveries or went insolvent, counted via prior-year filings: 38
+BNetzA estimate of customers involuntarily switched: 950,000
+Gas-side passage (a larger gas supplier among the exits) present: True
+
+--- GB: UK-2 anchor loads ---
+GB failure events: 56; with customer counts: 51 (91%)
+GB quarterly census panel: 47 quarters, 20 columns
+GB cap periods: 24; wholesale monthly rows: 198
+GB failure-date range: 2016-11-26 to 2025-11-05
+
+--- Check 1: registry first cut and EC E-000053/2022 coverage ---
+jurisdiction  events  dated
+       BE-VL       2      2
+          CZ      21     21
+          ES      69     69
+          FR       1      1
+          GB      56     56
+          NL      28     28
+Registry first cut written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/data/processed/registry_first_cut.csv (177 rows)
+EC tally NL: expected ~6, first cut 9  (ACM withdrawal dates Sep 2021 - Jun 2022 (administrative lag))
+EC tally CZ: expected ~5, first cut 7  (DPI-wave suppliers (failure proxy dates Oct 2021 - Jan 2022))
+EC tally BE-VL: expected ~3, first cut 2  (event dates Sep 2021 - Feb 2022)
+IT: several failures per EC answer; no IT arm attempted at Stage-0
+
+--- Check 2: customer-count attachability ---
+              sum  size  share
+jurisdiction                  
+BE-VL           0     2    0.0
+CZ              1    21    4.8
+ES              0    69    0.0
+FR              0     1    0.0
+GB             51    56   91.1
+NL              0    28    0.0
+DE aggregate (not per event): 950,000 customers across 38 suppliers (electricity, 2021)
+CZ: 900,000 delivery points attached at group level (Bohemia Energy entity); per-entity split not published in the fetched sources
+NL/ES at Stage-0: 0 per cent; routes named in STAGE0.md (ACM decisions and curator reports; CNMC/CUR filings)
+
+--- Check 3: backward-priced-rigidity exposure constructibility ---
+Ember monthly price coverage for needed jurisdictions: ['CZ', 'DE', 'ES', 'FR', 'NL'] (of ['CZ', 'DE', 'ES', 'FR', 'GB', 'NL'])
+Ember date range: 2015-01-01 to 2024-10-01, rows=3224
+Regime coding table written (6 regimes):
+jurisdiction  reset_lag_months
+          GB                 6
+          FR                12
+          ES                 0
+          DE                12
+          NL                 6
+          CZ                12
+Exposure first cut (EUR/MWh), December 2021 spot vs trailing mean over each regime's reset lag:
+jurisdiction  spot_dec2021  reset_lag_months  trailing_mean_over_lag  momentum_gap_lag  momentum_gap_12m
+          FR        274.51                12                   89.99            184.52            184.52
+          CZ        228.59                12                   85.62            142.97            142.97
+          DE        220.96                12                   81.80            139.16            139.16
+          NL        237.80                 6                  122.04            115.76            150.94
+          ES        238.97                 0                  193.72             45.25            143.98
+GB exposure from the owned UK-2 panel, 2021Q4: momentum gap vs 6-month trailing = GBP 679.38 per typical customer-year, vs 12-month = GBP 905.84 (UK-2 panel units; cap reset lag 6 months). Not directly comparable to the EUR/MWh column above; the harmonised per-MWh GB series is G1 work on the owned Ofgem data.
+Backward-priced exposure constructible at Stage-0 for 6 regimes (requirement: >= 3)
+
+==============================================================================
+Registry first cut: 177 events, 177 with dates, across 6 jurisdictions
+  PASS  c1_nl_named_with_dates
+  PASS  c1_cz_named_with_dates
+  PASS  c1_es_reconstructable_2016plus
+  PASS  c1_be_events
+  PASS  c1_fr_event_documented
+  PASS  c1_de_aggregate_bound
+  PASS  c1_ec_nl_coverage
+  PASS  c1_ec_cz_coverage
+  FAIL  c1_ec_be_coverage
+  PASS  c2_gb_customer_share_ge_80pct
+  PASS  c2_any_nonGB_customer_figure
+  PASS  c3_exposure_ge_3_regimes
+  PASS  c4_gb_anchor_loads
+Conditions met: 12/13
+
+STAGE-0 VERDICT: MARGINAL
+(Thin points are named in STAGE0.md; MARGINAL means the design exists in the data with named gaps, not that every arm is complete.)
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/results/stage0.json
