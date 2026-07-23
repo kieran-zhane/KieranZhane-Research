@@ -1,0 +1,167 @@
+{
+ "f1_share_at_top_rung_by_distance": {
+  "<10": {
+   "n": 197,
+   "share_alloc_m1": 0.9848,
+   "share_units_m1": 0.9954
+  },
+  "10-25": {
+   "n": 441,
+   "share_alloc_m1": 0.7415,
+   "share_units_m1": 0.8584
+  },
+  "25-50": {
+   "n": 405,
+   "share_alloc_m1": 0.6691,
+   "share_units_m1": 0.6366
+  },
+  "50-100": {
+   "n": 285,
+   "share_alloc_m1": 0.4702,
+   "share_units_m1": 0.568
+  },
+  "100-200": {
+   "n": 173,
+   "share_alloc_m1": 0.3064,
+   "share_units_m1": 0.1784
+  },
+  "200+": {
+   "n": 143,
+   "share_alloc_m1": 0.2098,
+   "share_units_m1": 0.2245
+  }
+ },
+ "f1_note": "results/ladder_attack.json a2c share_m1 is the allocation share ((m==1).mean()); the manuscript body wrongly named it a unit share.  Corrected to 'share of allocations at rung 1.00'.",
+ "f2_bottom_rung_allocations": 264,
+ "f2_resolved_allocations": 1687,
+ "f2_bottom_rung_share_alloc": 0.1565,
+ "f2_bottom_rung_share_alloc_1dp_pct": 15.6,
+ "f2_note": "264/1687 = 15.6 per cent to one decimal; the manuscript's 15.7 was a double-rounding of the 4dp value 0.1565.",
+ "f3_top10_bodies": {
+  "RSK BIOCENSUS": {
+   "allocations": 784.0,
+   "credited_units": 542.22,
+   "H": 0.9085,
+   "share_bottom": 0.0461
+  },
+  "HARRY FERGUSON HOLDINGS": {
+   "allocations": 236.0,
+   "credited_units": 234.96,
+   "H": 0.761,
+   "share_bottom": 0.4267
+  },
+  "WIGAN LPA": {
+   "allocations": 16.0,
+   "credited_units": 64.26,
+   "H": 0.9819,
+   "share_bottom": 0.0003
+  },
+  "SOUTH NORFOLK LPA": {
+   "allocations": 92.0,
+   "credited_units": 54.51,
+   "H": 0.8555,
+   "share_bottom": 0.1222
+  },
+  "NORTH YORKSHIRE LPA": {
+   "allocations": 51.0,
+   "credited_units": 45.42,
+   "H": 0.8913,
+   "share_bottom": 0.0114
+  },
+  "COUNTY DURHAM LPA": {
+   "allocations": 15.0,
+   "credited_units": 42.85,
+   "H": 0.9977,
+   "share_bottom": 0.0014
+  },
+  "ELMBRIDGE LPA": {
+   "allocations": 44.0,
+   "credited_units": 30.98,
+   "H": 0.6862,
+   "share_bottom": 0.5649
+  },
+  "VALE OF WHITE HORSE LPA": {
+   "allocations": 17.0,
+   "credited_units": 29.88,
+   "H": 0.9827,
+   "share_bottom": 0.0318
+  },
+  "SOUTH DOWNS NATIONAL PARK LPA": {
+   "allocations": 69.0,
+   "credited_units": 27.51,
+   "H": 0.8878,
+   "share_bottom": 0.0189
+  },
+  "WEST OXFORDSHIRE LPA": {
+   "allocations": 4.0,
+   "credited_units": 25.45,
+   "H": 1.0,
+   "share_bottom": 0.0
+  }
+ },
+ "f3_note": "Table 8 listed seven of these ten; the three omitted are Vale of White Horse, South Downs National Park and West Oxfordshire.  All ten now shown so the caption is honoured.",
+ "f4_unresolved_units": 1398.92,
+ "f4_whole_register_units": 2724.72,
+ "f4_H_bound_lo": 0.6884,
+ "f4_H_bound_hi": 0.9451,
+ "f4_premium_at_H_hi_all_top": 1.0933,
+ "f4_premium_at_H_lo_all_bottom": 1.6068,
+ "f4_overdelivery_floor_assumption_free_pct": 9.3,
+ "f4_overdelivery_ceiling_assumption_free_pct": 60.7,
+ "f4_coverage_cut_overdelivery_pct": {
+  "headline, directly recovered": 19.2,
+  "within-parcel identified only": 28.4,
+  "geography-imputed, whole register": 14.2
+ },
+ "f4_least_favourable_coverage_cut_overdelivery_pct": 14.2,
+ "f4_jensen_inverse_H_headline": 1.1271,
+ "f4_jensen_premium_headline": 1.1918,
+ "f4_jensen_note": "P is the unit-weighted mean of 1/m and exceeds 1/H by Jensen's inequality: 1/H = 1.1271 (12.7 per cent) vs P = 1.1918 (19.2 per cent) on the directly recovered sample.",
+ "f4_note": "The abstract's 'at least 14.2 per cent' is the least favourable of three coverage cuts, not a hard floor: the assumption-free bound puts over-delivery as low as 9.3 per cent (all unresolved units on the top rung).  The SIGN is robust (P > 1 at every bound); the verifier's '5.8 per cent' used 1/H_hi rather than the premium P and is not the paper's stated currency.",
+ "f5_sites": 158,
+ "f5_kish_effective_clusters": 42.7,
+ "f5_top1_site_unit_share": 0.0962,
+ "f5_top5_site_unit_share": 0.2348,
+ "f5_top10_site_unit_share": 0.3427,
+ "f5_leave_one_site_out_H_range": [
+  0.882,
+  0.9121
+ ],
+ "f5_note": "The 95 per cent interval carries site-membership sampling uncertainty only, not measurement or coverage error, and the 158 clusters are effectively about 43 once unit weight is accounted for; dropping any one of the ten largest sites keeps H within [0.8820, 0.9121].",
+ "standing_rule_ledger": {
+  "H_across_three_coverage_cuts": {
+   "range": [
+    0.8343,
+    0.9062
+   ],
+   "abstract_carries": 0.9062,
+   "is_least_favourable": true
+  },
+  "H_assumption_free_bounds": {
+   "range": [
+    0.6884,
+    0.9451
+   ],
+   "direction_robust_below_1": true
+  },
+  "premium_across_three_coverage_cuts": {
+   "range": [
+    1.1417,
+    1.2841
+   ],
+   "abstract_carries": 1.1417,
+   "is_least_favourable_smallest_overdelivery": true
+  },
+  "premium_assumption_free_bounds": {
+   "range": [
+    1.0933,
+    1.6068
+   ],
+   "floor_overdelivery_pct": 9.3
+  },
+  "headline_ci95": [
+   0.8382,
+   0.9306
+  ]
+ }
+}

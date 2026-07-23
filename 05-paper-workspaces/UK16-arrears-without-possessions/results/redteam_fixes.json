@@ -1,0 +1,428 @@
+{
+  "script": "9x_redteam_fixes.py",
+  "seed": 0,
+  "n_draws": 10000,
+  "M1_kitagawa_conventions": {
+    "by_year": {
+      "2023": {
+        "base_2009_as_implemented": {
+          "rate_component": 83.478,
+          "mix_component": 15.09,
+          "mix_share_of_fall_pct": 15.3
+        },
+        "mirror_base_year": {
+          "rate_component": 117.147,
+          "mix_component": -18.579,
+          "mix_share_of_fall_pct": -18.8
+        },
+        "symmetric_as_stated_in_methods": {
+          "rate_component": 100.312,
+          "mix_component": -1.744,
+          "mix_share_of_fall_pct": -1.8
+        },
+        "total_fall": 98.568
+      },
+      "2024": {
+        "base_2009_as_implemented": {
+          "rate_component": 72.541,
+          "mix_component": 18.346,
+          "mix_share_of_fall_pct": 20.2
+        },
+        "mirror_base_year": {
+          "rate_component": 108.4,
+          "mix_component": -17.512,
+          "mix_share_of_fall_pct": -19.3
+        },
+        "symmetric_as_stated_in_methods": {
+          "rate_component": 90.47,
+          "mix_component": 0.417,
+          "mix_share_of_fall_pct": 0.5
+        },
+        "total_fall": 90.888
+      },
+      "2025": {
+        "base_2009_as_implemented": {
+          "rate_component": 64.338,
+          "mix_component": 16.616,
+          "mix_share_of_fall_pct": 20.5
+        },
+        "mirror_base_year": {
+          "rate_component": 97.965,
+          "mix_component": -17.011,
+          "mix_share_of_fall_pct": -21.0
+        },
+        "symmetric_as_stated_in_methods": {
+          "rate_component": 81.152,
+          "mix_component": -0.197,
+          "mix_share_of_fall_pct": -0.2
+        },
+        "total_fall": 80.955
+      }
+    },
+    "mix_component_2025_range_per_1000": [
+      -17.011,
+      16.616
+    ],
+    "verdict": "the 20.5 per cent mix share is an artefact of the index base; under the symmetric convention the Methods printed, the mix component is approximately zero, and under the mirror base it is negative; the manuscript must state the convention dependence and describe the base-weighted split the code implements"
+  },
+  "M2_charter_mde": {
+    "published_iid_mde": {
+      "abs": 6.738,
+      "pct_of_pre_mean": 22.47
+    },
+    "stored_bootstrap_null_ci95": [
+      -8.125,
+      8.044
+    ],
+    "implied_null_se_from_stored_interval": 4.125,
+    "mde_from_stored_interval": {
+      "abs": 11.556,
+      "pct_of_pre_mean": 38.55
+    },
+    "fresh_recomputation_main": {
+      "pre_quarters": 36,
+      "post_quarters": 11,
+      "pre_mean": 29.98,
+      "post_mean": 30.72,
+      "shift_level_only": 0.734,
+      "shift_pct_of_pre_mean": 2.45,
+      "boot_null_ci95": [
+        -8.125,
+        8.044
+      ],
+      "boot_null_se": 4.134,
+      "mde_normal": 11.582,
+      "mde_percentile": 11.523,
+      "mde_normal_pct_of_pre_mean": 38.63,
+      "mde_percentile_pct_of_pre_mean": 38.43
+    },
+    "fresh_recomputation_excl_2026Q1": {
+      "pre_quarters": 36,
+      "post_quarters": 10,
+      "pre_mean": 29.98,
+      "post_mean": 30.65,
+      "shift_level_only": 0.67,
+      "shift_pct_of_pre_mean": 2.23,
+      "boot_null_ci95": [
+        -8.205,
+        7.858
+      ],
+      "boot_null_se": 4.218,
+      "mde_normal": 11.817,
+      "mde_percentile": 11.408,
+      "mde_normal_pct_of_pre_mean": 39.41,
+      "mde_percentile_pct_of_pre_mean": 38.05
+    },
+    "mde_carried": {
+      "abs": 11.582,
+      "pct_of_pre_mean": 38.63
+    },
+    "verdict": "the published 6.74 (22.5 per cent) is an iid formula inconsistent with the paper's own moving-block bootstrap null; the corrected MDE is about 11.6 per 1,000, about 39 per cent of the pre-Charter mean; the null verdict stands"
+  },
+  "R1_segment_grid": {
+    "within_segment_factors": {
+      "regulated": {
+        "2023": {
+          "stock_matched_Q2": 7.513,
+          "flow_matched_4q": 5.89,
+          "flow_matched_8q": 4.804,
+          "flow_matched_12q": 4.77,
+          "flow_matched_lag4q": 3.773,
+          "flow_matched_lag8q": 4.164
+        },
+        "2024": {
+          "stock_matched_Q2": 6.676,
+          "flow_matched_4q": 3.855,
+          "flow_matched_8q": 4.127,
+          "flow_matched_12q": 4.069,
+          "flow_matched_lag4q": 4.386,
+          "flow_matched_lag8q": 4.184
+        },
+        "2025": {
+          "stock_matched_Q2": 4.695,
+          "flow_matched_4q": 2.554,
+          "flow_matched_8q": 2.673,
+          "flow_matched_12q": 3.16,
+          "flow_matched_lag4q": 2.786,
+          "flow_matched_lag8q": 3.488
+        }
+      },
+      "non_regulated": {
+        "2023": {
+          "stock_matched_Q2": 1.064,
+          "flow_matched_4q": 1.741,
+          "flow_matched_8q": 1.057,
+          "flow_matched_12q": 0.816,
+          "flow_matched_lag4q": 0.596,
+          "flow_matched_lag8q": 0.525
+        },
+        "2024": {
+          "stock_matched_Q2": 0.853,
+          "flow_matched_4q": 0.793,
+          "flow_matched_8q": 0.775,
+          "flow_matched_12q": 0.599,
+          "flow_matched_lag4q": 0.763,
+          "flow_matched_lag8q": 0.538
+        },
+        "2025": {
+          "stock_matched_Q2": 0.814,
+          "flow_matched_4q": 0.681,
+          "flow_matched_8q": 0.591,
+          "flow_matched_12q": 0.621,
+          "flow_matched_lag4q": 0.53,
+          "flow_matched_lag8q": 0.602
+        }
+      }
+    },
+    "pooled": {
+      "regulated": {
+        "possessions_2023_25": 11644.0,
+        "inflow_2023_25": 152595.0,
+        "flow_matched_vs_2009": 3.818,
+        "stock_matched_vs_2009": 6.047,
+        "flow_matched_pooled_2008_10_vs_pooled_2023_25": 3.422
+      },
+      "non_regulated": {
+        "possessions_2023_25": 11830.0,
+        "inflow_2023_25": 50201.0,
+        "flow_matched_vs_2009": 0.983,
+        "stock_matched_vs_2009": 0.89,
+        "flow_matched_pooled_2008_10_vs_pooled_2023_25": 0.802
+      }
+    },
+    "poisson_ci95": {
+      "regulated": {
+        "2023": {
+          "point": 5.89,
+          "ci95": [
+            5.678,
+            6.125
+          ]
+        },
+        "2024": {
+          "point": 3.855,
+          "ci95": [
+            3.728,
+            3.986
+          ]
+        },
+        "2025": {
+          "point": 2.554,
+          "ci95": [
+            2.479,
+            2.633
+          ]
+        },
+        "pooled_2023_25": {
+          "point": 3.818,
+          "ci95": [
+            3.74,
+            3.898
+          ]
+        }
+      },
+      "non_regulated": {
+        "2023": {
+          "point": 1.741,
+          "ci95": [
+            1.673,
+            1.811
+          ]
+        },
+        "2024": {
+          "point": 0.793,
+          "ci95": [
+            0.768,
+            0.82
+          ]
+        },
+        "2025": {
+          "point": 0.681,
+          "ci95": [
+            0.659,
+            0.704
+          ]
+        },
+        "pooled_2023_25": {
+          "point": 0.983,
+          "ci95": [
+            0.96,
+            1.007
+          ]
+        }
+      }
+    },
+    "non_regulated_2025_range": [
+      0.53,
+      0.814
+    ],
+    "regulated_2025_range": [
+      2.554,
+      4.695
+    ],
+    "non_regulated_all_cells_range": [
+      0.525,
+      1.741
+    ],
+    "regulated_all_cells_range": [
+      2.554,
+      7.513
+    ],
+    "restated_finding": "compression is confined to the regulated book (2025 grid minimum 2.55, pooled 3.82); the non-regulated book shows none over the episode (pooled 2023-25 0.98, parity); 2024 and 2025 sit below parity on every cut, 2023 crosses parity with the window, and the below-parity years coincide with the court-backlog discharge, so a behavioural reversal is not identified separately from queue mechanics",
+    "withdrawn": "the abstract-carried '0.68, 47 per cent more likely' single-cut reversal claim"
+  },
+  "R2_baseline_sensitivity": {
+    "rate_per_1000_stock_by_year": {
+      "2007": 104.4,
+      "2008": 151.5,
+      "2009": 133.9,
+      "2010": 107.2,
+      "2011": 113.4,
+      "2012": 116.5,
+      "2013": 100.5,
+      "2014": 90.6,
+      "2015": 53.1,
+      "2016": 43.5,
+      "2017": 43.3,
+      "2018": 41.1,
+      "2019": 48.7,
+      "2020": 16.5,
+      "2021": 16.0,
+      "2022": 35.6,
+      "2023": 35.4,
+      "2024": 43.0,
+      "2025": 53.0
+    },
+    "rate_per_1000_inflow_by_year": {
+      "2007": 128.1,
+      "2008": 198.8,
+      "2009": 270.3,
+      "2010": 239.4,
+      "2011": 265.7,
+      "2012": 245.9,
+      "2013": 224.7,
+      "2014": 214.3,
+      "2015": 131.7,
+      "2016": 115.2,
+      "2017": 121.3,
+      "2018": 110.2,
+      "2019": 135.1,
+      "2020": 46.7,
+      "2021": 55.4,
+      "2022": 105.2,
+      "2023": 71.9,
+      "2024": 126.4,
+      "2025": 166.8
+    },
+    "factors_2025_vs_alternative_baselines": {
+      "2008": {
+        "stock_matched_2025": 2.861,
+        "flow_matched_2025": 1.192
+      },
+      "2010": {
+        "stock_matched_2025": 2.024,
+        "flow_matched_2025": 1.436
+      },
+      "2019": {
+        "stock_matched_2025": 0.92,
+        "flow_matched_2025": 0.81
+      },
+      "2015_19_mean": {
+        "stock_matched_2025": 0.867
+      }
+    },
+    "flow_matched_rate_peak_year": 2009,
+    "stock_matched_rate_peak_year": 2008
+  },
+  "R3_lagged_windows": {
+    "aggregate_flow_matched_lagged": {
+      "4q_ending_4q_earlier": {
+        "2023": 1.966,
+        "2024": 2.222,
+        "2025": 1.547
+      },
+      "8q_ending_4q_earlier": {
+        "2023": 1.969,
+        "2024": 1.884,
+        "2025": 1.812
+      }
+    },
+    "fully_attacked_lagged": {
+      "lag4q": {
+        "2023": {
+          "mix_at_2009": 1.447,
+          "mix_at_year": 2.197,
+          "least": 1.447
+        },
+        "2024": {
+          "mix_at_2009": 1.803,
+          "mix_at_year": 2.421,
+          "least": 1.803
+        },
+        "2025": {
+          "mix_at_2009": 1.22,
+          "mix_at_year": 1.713,
+          "least": 1.22
+        }
+      },
+      "lag8q": {
+        "2023": {
+          "mix_at_2009": 1.347,
+          "mix_at_year": 2.358,
+          "least": 1.347
+        },
+        "2024": {
+          "mix_at_2009": 1.374,
+          "mix_at_year": 2.207,
+          "least": 1.374
+        },
+        "2025": {
+          "mix_at_2009": 1.425,
+          "mix_at_year": 2.116,
+          "least": 1.425
+        }
+      }
+    },
+    "fully_attacked_2025_window_family_range": [
+      1.22,
+      1.425
+    ],
+    "least_favourable_attacked_2025": {
+      "value": 1.22,
+      "cut": "lagged 4-quarter window",
+      "log_share_removed_pct": 78.6
+    },
+    "flow_matched_2025_window_family_range": [
+      1.547,
+      1.812
+    ],
+    "duration_share_2025_range_pct": [
+      35.9,
+      53.0
+    ]
+  },
+  "R4_minor": {
+    "in_possession_exclusion_deltas": {
+      "2023": 0.138,
+      "2024": 0.097,
+      "2025": 0.039
+    },
+    "ukf_substitution_would_raise_2025_attacked_factor_pct": 3.15,
+    "price_to_income_2025_authorities": 312,
+    "price_to_income_2025_missing": [
+      "Isles of Scilly",
+      "City of London",
+      "Cumberland",
+      "Westmorland and Furness",
+      "North Yorkshire",
+      "Somerset"
+    ],
+    "segment_2009_flow_propensity_gap_pct": 25.7,
+    "window_non_monotonicity_2025": {
+      "4q": 1.621,
+      "8q": 1.581,
+      "12q": 1.754
+    },
+    "geography_fixed_effects": "the E06/E07/E08/E09 ONS prefix encodes authority type (unitary, district, metropolitan borough, London borough), not region; renamed authority-type effects throughout"
+  }
+}

@@ -9,11 +9,14 @@ Scripts, all SEED=0 and deterministic, run in order:
 `02_covariates.py` (3.0s, the G1 covariate layer),
 `03_headline.py` (0.6s, the named statistic),
 `04_attack.py` (0.4s, the attack),
-`05_support.py` (1.6s, supporting findings).
+`05_support.py` (1.6s, supporting findings),
+`9x_redteam_fixes.py` (2s, the review-round recomputations; see the Red-team
+corrections section below).
 Shared modules: `mlar.py` (the footnote-stripping MLAR table 1.7 reader), `geo.py` (one
 definition of the harmonised geography), `odsread.py` (the standard-library ODS reader).
 Machine-readable outputs: `results/crosswalk.json`, `results/covariates.json`,
-`results/headline.json`, `results/attack.json`, `results/support.json`.
+`results/headline.json`, `results/attack.json`, `results/support.json`,
+`results/redteam_fixes.json`.
 
 The full pipeline re-runs end to end in about eight seconds and produced byte-identical
 JSON on a second run, checked by diff.
@@ -51,8 +54,10 @@ Bankstats and Interactive Database rates (Bank Rate from 1985, effective rate on
 outstanding stock of household secured lending from 1999, quoted two-year fixed and
 standard variable rates from 1995), HM Land Registry UK House Price Index and Price Paid,
 ONS ASHE resident median pay, and English IMD 2019. Price-to-income has a 2025 median of
-9.03 across 317 authorities with an interquartile range of 7.14 to 10.93 and a range of
-4.27 to 29.11. IMD 2019 covers 296 English authorities after harmonisation, household
+9.03 across 312 authorities with an interquartile range of 7.14 to 10.93 and a range of
+4.27 to 29.11; the six without a 2025 value are the Isles of Scilly (no house-price
+index) and City of London, Cumberland, Westmorland and Furness, North Yorkshire and
+Somerset (no ASHE 2025 pay). IMD 2019 covers 296 English authorities after harmonisation, household
 weighted where a successor absorbs several districts, with three groups falling back to an
 unweighted mean because their predecessors pre-date the 2021 census boundaries. Wales has
 no IMD 2019, so 22 Welsh authorities carry price-to-income but not deprivation.
@@ -125,16 +130,22 @@ attack.
 
 ---
 
-## Finding 1 (headline) - the attack does not overturn the wedge but removes two thirds of it
+## Finding 1 (headline) - the attack does not overturn the wedge but removes most of it
 
-Two confounds were attacked, the two the gate named as strongest, both as exact
-decompositions of the headline itself.
+Two confounds were attacked, both fixed before any decomposition was computed (the
+statistic itself was fixed earlier still, in `03_headline.py`). The Stage-0 gate named
+severity and scope as robustness axes; stock-flow matching and segment composition were
+specified at the design of the attack step, and the record must not call them
+gate-named. Both are exact decompositions of the headline itself.
 
 Attack A, stock versus flow matching. The headline divides a flow of possessions by a
 stock of arrears cases. The identity possessions/stock = (possessions/inflow) x
 (inflow/stock) splits the compression factor without residual into a change in the
 propensity of an entering arrears case to end in possession and a change in how long
-arrears cases persist, where duration is the stock divided by the quarterly inflow. The
+arrears cases persist, where duration is the stock divided by the quarterly inflow.
+That duration is an implied turnover ratio, equal to mean cohort duration only in
+steady state; with inflow falling steeply in 2023-25 it overstates cohort mean
+duration, which is one reason the duration share below is quoted as a range. The
 identity was checked numerically and holds to nine decimal places in all three years.
 
 | year | possessions | arrears stock Q2 | arrears inflow | per 1,000 stock | per 1,000 inflow | duration, quarters |
@@ -152,41 +163,65 @@ identity was checked numerically and holds to nine decimal places in all three y
 
 Attack B, regulated versus non-regulated composition. The arrears book has shifted from
 55.5 per cent regulated in 2009 to 77.4 per cent in 2025, and the two segments behave
-completely differently. A Kitagawa decomposition of the 2009 to 2025 fall in the aggregate
-rate gives 64.3 per 1,000 to within-segment rate change and 16.6 per 1,000, 20.5 per cent,
-to the mix shift. Holding the segment mix fixed, the compression factor is 1.92x at the
-2009 mix and 2.85x at the 2025 mix, against the headline 2.53x.
+completely differently. The decomposition of the 2009 to 2025 fall in the aggregate rate
+into a rate component and a mix component is convention dependent, because the segment
+rates cross between the two years: the base-weighted split implemented in `04_attack.py`
+(2009 shares on the rate component, year-2025 rates on the mix component) assigns 16.6
+per 1,000, 20.5 per cent of the fall, to the mix shift; the mirror split assigns -17.0
+per 1,000; the symmetric Kitagawa split assigns -0.2, essentially zero
+(`9x_redteam_fixes.py`). No single mix share is identified and none is quoted. What is
+convention-explicit and unaffected is the mix-standardised factor: holding the segment
+mix fixed, the compression factor is 1.92x at the 2009 mix and 2.85x at the 2025 mix,
+against the headline 2.53x.
 
 The two attacks together, flow-matched and mix-standardised:
 
-| year | headline | after A | after B | after both | after both, trailing 8q and 12q inflow |
-|---|---:|---:|---:|---:|---|
-| 2023 | 3.79x | 3.76x | 2.65x | 3.43x | 2.32x, 1.94x |
-| 2024 | 3.11x | 2.14x | 2.18x | 1.78x | 1.79x, 1.48x |
-| 2025 | 2.53x | 1.62x | 1.92x | 1.40x | 1.30x, 1.41x |
+| year | headline | after A | after B | after both | after both, trailing 8q and 12q inflow | after both, lagged 4q and 8q |
+|---|---:|---:|---:|---:|---|---|
+| 2023 | 3.79x | 3.76x | 2.65x | 3.43x | 2.32x, 1.94x | 1.45x, 1.35x |
+| 2024 | 3.11x | 2.14x | 2.18x | 1.78x | 1.79x, 1.48x | 1.80x, 1.37x |
+| 2025 | 2.53x | 1.62x | 1.92x | 1.40x | 1.30x, 1.41x | 1.22x, 1.43x |
 
-Attack outcome: WEAKENED, not overturned. The wedge does not disappear in aggregate: the
-fully attacked 2025 factor is 1.40x on the contemporaneous inflow denominator, with a
-seeded Poisson 95 per cent interval of 1.37 to 1.43 over 10,000 draws, and the probability
-that it lies below 1 is zero to four decimal places. But 64 per cent of the log
-compression factor is removed by the two confounds, 72 per cent at the least favourable
-cut, and the least favourable defensible figure is 1.30x dated 2025, which is what the
-abstract must carry.
+Attack outcome: WEAKENED, not overturned. The wedge does not disappear in aggregate:
+every computed cut of the fully attacked factor lies above 1. The fully attacked 2025
+factor is 1.40x on the contemporaneous inflow denominator, and across the full window
+family (trailing 4, 8 and 12 quarter windows, and lagged 4 and 8 quarter windows ending
+four quarters before Y Q4, computed in `9x_redteam_fixes.py`) it spans 1.22x to 1.43x.
+The least favourable defensible figure is 1.22x dated 2025, on the lagged 4-quarter
+window, and that is what the abstract must carry; 62 to 79 per cent of the log
+compression is removed across the family, 64 per cent at the named convention. Sampling
+uncertainty is a formality beside these convention ranges (the seeded Poisson 95 per
+cent interval on the named convention is 1.37 to 1.43, narrower than the convention
+range itself) and is reported as such, not as the operative uncertainty.
 
-The cohort-timing objection to attack A was answered rather than assumed away. Possessions
-in a given year come from cohorts that entered arrears earlier, and inflow was rising in
-2009 and falling in 2023-25, so a longer denominator window mechanically raises the
-factor. Recomputed over trailing inflow windows of 4, 8 and 12 quarters, the flow-matched
-2025 factor is 1.62x, 1.58x and 1.75x, and the fully attacked figure is 1.40x, 1.30x and
-1.41x. The attack is not an artefact of the shortest window.
+The cohort-timing objection to attack A was answered rather than assumed away.
+Possessions in a given year come from cohorts that entered arrears earlier. Recomputed
+over trailing inflow windows of 4, 8 and 12 quarters, the flow-matched 2025 factor is
+1.62x, 1.58x and 1.75x, and the fully attacked figure 1.40x, 1.30x and 1.41x; over
+lagged 4 and 8 quarter windows the flow-matched factor is 1.55x and 1.81x and the fully
+attacked figure 1.22x and 1.43x. The window effect is not monotone in either direction,
+so the full family is reported and the least favourable cut is taken from the whole of
+it. The implied duration share of the 2025 log compression is 48 per cent at the exact
+identity and 36 to 53 per cent across the family, and is quoted as a range.
 
 The narrowing the Stage-0 gate identified survives the attack and gets steeper. On the
 headline the factor falls 33 per cent between 2023 and 2025; fully attacked it falls 59
 per cent, from 3.43x to 1.40x.
 
-## Finding 2 - the wedge is a regulated-book phenomenon, and it reverses outside it
+The 2009 baseline is an episode peak, and the full series now says so. Across 2007 to
+2025 the stock-matched rate peaks in 2008 (151.5 per 1,000) and the flow-matched rate in
+2009 (270.3), so 2009 is the most favourable flow-matched baseline in the record:
+against 2008 the 2025 stock-matched factor is 2.86x (flow-matched 1.19x), against 2010
+it is 2.02x (1.44x), against 2019 it is 0.92x and against the 2015-19 mean 0.87x. There
+is no compression at all against the pre-COVID norm; the compressed regime was fully in
+place by 2015. The paper's claim is an episode-peak comparison at matched severity, not
+a statement about today against the recent norm, and the manuscript states this.
 
-This is the finding the attack produced and it changes what the paper is about.
+## Finding 2 - compression is confined to the regulated book; outside it there is none
+
+This is the finding the attack produced and it changes what the paper is about. It was
+restated at the review round after the segment factors were given the same
+convention-grid discipline as the aggregate, which the round-1 draft had not done.
 
 | year | regulated, per 1,000 stock | non-regulated, per 1,000 stock | regulated, per 1,000 inflow | non-regulated, per 1,000 inflow |
 |---|---:|---:|---:|---:|
@@ -195,19 +230,43 @@ This is the finding the attack produced and it changes what the paper is about.
 | 2024 | 25.2 | 106.5 | 75.6 | 292.1 |
 | 2025 | 35.9 | 111.7 | 114.1 | 340.1 |
 
-Within-segment compression, flow-matched: regulated 5.89x, 3.86x and 2.55x for 2023, 2024
-and 2025; non-regulated 1.74x, 0.79x and 0.68x. In the non-regulated book the factor
-REVERSES. An entering non-regulated arrears case was 47 per cent more likely to end in
-possession in 2025 than in 2009, and 26 per cent more likely in 2024. On the stock-matched
-measure the same reversal appears from 2024 (0.85x and 0.81x).
+In 2009 the two entering-case propensities were within 26 per cent of each other (291.3
+against 231.7 per 1,000 of inflow); by 2025 the gap is a factor of three (114.1 against
+340.1), and on the stock measure the 2009 ordering has inverted. The full within-segment
+grid, computed in `9x_redteam_fixes.py` with the same cuts as the aggregate:
 
-In 2009 the regulated segment had the HIGHER possession rate, 168.4 against 90.9 per 1,000
-arrears cases. By 2025 the ordering has inverted and the gap is a factor of three the
-other way, 35.9 against 111.7. The paper's institutional story, the Pre-Action Protocol,
-MCOB, the moratorium and the Mortgage Charter, applies to regulated lending; the data say
-the wedge lives exactly where those institutions bind and is absent, indeed reversed,
-where they do not. That is a stronger and much more falsifiable claim than the aggregate
-compression factor, and it is the claim the paper should now lead with.
+| segment, year | stock Q2 | flow 4q | flow 8q | flow 12q | lag 4q | lag 8q |
+|---|---:|---:|---:|---:|---:|---:|
+| regulated 2023 | 7.51x | 5.89x | 4.80x | 4.77x | 3.77x | 4.16x |
+| regulated 2024 | 6.68x | 3.85x | 4.13x | 4.07x | 4.39x | 4.18x |
+| regulated 2025 | 4.70x | 2.55x | 2.67x | 3.16x | 2.79x | 3.49x |
+| non-regulated 2023 | 1.06x | 1.74x | 1.06x | 0.82x | 0.60x | 0.53x |
+| non-regulated 2024 | 0.85x | 0.79x | 0.78x | 0.60x | 0.76x | 0.54x |
+| non-regulated 2025 | 0.81x | 0.68x | 0.59x | 0.62x | 0.53x | 0.60x |
+
+Pooled over 2023-25 against 2009, flow-matched: regulated 3.82x (seeded Poisson 95 per
+cent interval 3.74 to 3.90), non-regulated 0.98x (0.96 to 1.01), parity. Pooled episode
+against pooled episode (2008-10 against 2023-25): regulated 3.42x, non-regulated 0.80x.
+
+The regulated book compresses at every cut, every year, both eras pooled; its least
+favourable 2025 cut is 2.55x. The non-regulated book shows NO compression over the
+episode: pooled 2023-25 it sits at parity with 2009. Its 2024 and 2025 cells all lie
+below parity (the 2025 4-quarter cell of 0.68x has Poisson interval 0.66 to 0.70, so
+count noise is not the issue; convention choice is), but 2023 spans 0.53x to 1.74x and
+crosses parity with the window, and the below-parity years are exactly the years in
+which the discharged moratorium backlog lands in the possession counts (mean claim to
+repossession falling from 133.8 weeks at 2023 Q2 to 83.1 at 2026 Q1) while the segment's
+inflow collapses (21,794 in 2023 to 13,171 in 2025). A period flow rate whose numerator
+carries a multi-year queue discharge and whose denominator is a collapsing
+contemporaneous inflow exceeds its steady-state value mechanically, so a behavioural
+reversal is not identified separately from queue arithmetic on present data.
+
+WITHDRAWN at the review round: the round-1 claims that an entering non-regulated arrears
+case was 47 per cent more likely to end in possession in 2025 than in 2009 and 26 per
+cent more likely in 2024. Each was the single most favourable cell of a grid that had
+not been computed, in violation of the standing least-favourable rule. The claim the
+data support at every cut is the contrast: clear regulated-book compression against no
+episode-level compression outside the perimeter.
 
 The obvious objection was tested first. If MLAR had moved loans between sections A and B,
 the decomposition would be measuring a reclassification. It has not: the five largest
@@ -215,7 +274,20 @@ quarterly moves in the regulated share of the loan book all fall in 2007 and 200
 period of rapid book growth, and the moves at the two candidate regulatory dates are 0.0032
 at the 2014 mortgage market review and 0.0016 at the 2016 mortgage credit directive,
 against a series standard deviation of quarterly moves of 0.0060. No definitional break is
-visible.
+visible. A deeper composition caveat survives the break test and is stated with the
+finding: the non-regulated book shrinks from 8.70m accounts in 2007 Q1 to 2.11m in 2026
+Q1, its 2009 arrears book blending legacy pre-2004 owner-occupier loans with buy-to-let
+while its 2025 book is close to pure buy-to-let, where possession is the standard remedy;
+a within-buy-to-let propensity comparison could show no change at all, and MLAR cannot
+run it.
+
+Institutional scope, corrected at the review round. The Mortgage Arrears Pre-Action
+Protocol applies to unregulated residential mortgages as well as regulated ones, and the
+2020 possession stay applied to all Part 55 possession claims; of the four institutions
+the round-1 draft listed, only MCOB conduct rules and the Mortgage Charter align cleanly
+with the MLAR section A/B boundary. The stay's universality is itself informative: both
+books were stayed, and only the regulated book compressed, which points the incidence at
+the perimeter-aligned instruments rather than the universal ones.
 
 ## Finding 3 - the severity attack fails, and that is reported too
 
@@ -236,10 +308,11 @@ The 10-per-cent-or-more band holds 11.3 per cent of arrears cases in 2009 and 32
 cent in 2025. Today's arrears book is deeper, not shallower, so conditioning on severity
 raises the compression factor rather than removing it. Two honest riders. The published
 arrears-case count INCLUDES cases already in possession, which is why the last row exists;
-removing them changes the factor by less than 0.05x, so it is a definitional tidy rather
-than a result. And the severity mix is endogenous to the wedge itself, because a case that
-would have been repossessed stays in the book and accumulates arrears. Attack C therefore
-fails to overturn the headline and is also not counted as evidence for it.
+removing them changes the 2025 factor by 0.04x, a definitional tidy rather than a result,
+but the 2023 and 2024 deltas are 0.14x and 0.10x, so the tidy statement is dated 2025 and
+not generalised. And the severity mix is endogenous to the wedge itself, because a case
+that would have been repossessed stays in the book and accumulates arrears. Attack C
+therefore fails to overturn the headline and is also not counted as evidence for it.
 
 ## Finding 4 - the year-on-year narrowing is normalisation, not composition
 
@@ -276,8 +349,13 @@ to 2023 Q1, 36 quarters after dropping the five COVID quarters (2020 Q2 to 2021 
 On the level-only comparison the shift is +0.73 per 1,000, +2.5 per cent of the
 pre-Charter mean, inside a seeded moving-block bootstrap 95 per cent interval of -8.12 to
 +8.04. That is a null. The minimum detectable level shift at 80 per cent power and
-two-sided 5 per cent is 6.74 per 1,000, 22.5 per cent of the pre-Charter mean, and the
-null must never be quoted without it.
+two-sided 5 per cent, computed from the same moving-block bootstrap null the inference
+uses, is 11.6 per 1,000, 39 per cent of the pre-Charter mean, and the null must never be
+quoted without it. The round-1 figure of 6.74 per 1,000, 22.5 per cent, came from an iid
+formula inconsistent with the paper's own null (a 6.74 shift would sit inside the
+bootstrap interval and could not be rejected) and is withdrawn; see the Red-team
+corrections section. Excluding the provisional 2026 Q1 quarter the shift is +0.67, +2.2
+per cent, and the minimum detectable effect 11.8 per 1,000, 39.4 per cent.
 
 The trend-extrapolated variant returns +14.05 per 1,000, +46.9 per cent, and it must not
 be read as a Charter effect. Applying the identical estimator to a placebo date a year
@@ -289,8 +367,8 @@ the work.
 
 RQ2's honest statement is therefore that the design cannot separate a Charter diversion
 from the post-moratorium recovery in court activity that runs through the same window, and
-that it could not have detected a diversion smaller than about a fifth of the claims rate
-in any case.
+that it could not have detected a diversion smaller than about two fifths of the claims
+rate in any case.
 
 ## Finding 6 (RQ3) - claims load on deprivation, possessions load away from leverage
 
@@ -301,9 +379,18 @@ per 1,000 mortgaged households have a median of 9.44, an interquartile range of 
 repossessions across the whole episode, so possession counts are kept visible beside every
 rate.
 
-Poisson count models with offset log(mortgaged households), HC1 standard errors, region
-prefix effects, regressors standardised, on the 290 English authorities that carry both
-IMD 2019 and price-to-income:
+Poisson count models with offset log(mortgaged households), HC1 standard errors,
+authority-type effects, regressors standardised, on the 290 English authorities that
+carry both IMD 2019 and price-to-income. The fixed effects are built on the first three
+characters of the ONS code, and that prefix encodes local-authority TYPE (E06 unitary,
+E07 non-metropolitan district, E08 metropolitan borough, E09 London borough), not
+region; only the London prefix is a place. The round-1 label "region prefix effects" was
+wrong and is corrected. One consequence is stated with the results: north-south
+geography is not absorbed, so the price-to-income coefficients may partly reflect
+geography, and a rerun on true ITL1 region dummies needs a code-to-region lookup that is
+outside the current data layer and is recorded as revision work, not silently skipped.
+HC1 sandwich errors are consistent under the overdispersion certain in authority-level
+counts, which is why they are used rather than model-based Poisson errors.
 
 | regressor | claims, rate ratio per SD | p | repossessions, rate ratio per SD | p |
 |---|---:|---:|---:|---:|
@@ -365,8 +452,8 @@ MoJ Table 2 gives cohort conversions: of claims issued in a year, the share that
 an order, a warrant and a repossession to date. The warrant and repossession columns are
 right censored by cohort age (the 2025 cohort has 0.8 years of follow-up against 16.8 for
 2009) and are therefore not compared across episodes. The claim-to-order conversion
-completes fast enough to compare, the mean claim-to-order interval being 13 weeks in 2009
-Q2 and 17 weeks in 2023 Q2.
+completes fast enough to compare, the mean claim-to-order interval being 12.9 weeks in 2009
+Q2 and 17.0 weeks in 2023 Q2.
 
 Order conversion: 64.6 per cent for 1999-2004, 73.9 per cent for 2008-10, 62.8 per cent for
 2022-24. The 11.1 point fall from the crisis to today is real, but 2008-10 is the outlier:
@@ -422,6 +509,70 @@ means every time it quotes a figure.
 
 ---
 
+## Red-team corrections (review round 1)
+
+The paper was returned by an adversarial verifier (178 claims checked, two material and
+three minor failures) and two referees, both recommending major revision. Every finding
+was recomputed against the raw workbooks before any text changed
+(`code/9x_redteam_fixes.py`, `results/redteam_fixes.json`); the recomputation also
+caught two errors in the reviews themselves and one standing-rule breach none of the
+three reports found. The corrections, in order of consequence:
+
+1. The central claim is restated at its least favourable cut. The round-1 draft carried
+   the non-regulated reversal at its single most favourable cell (0.68x flow-matched
+   2025, "47 per cent more likely"). The full six-cut grid per segment-year, pooled
+   factors and seeded Poisson intervals now exist (Finding 2). Pooled 2023-25 the
+   non-regulated factor is 0.98x (interval 0.96 to 1.01), parity with 2009; the claims
+   "47 per cent more likely" (2025) and "26 per cent more likely" (2024) are WITHDRAWN
+   and replaced by the contrast that survives every cut: regulated compression (least
+   favourable 2025 cut 2.55x, pooled 3.82x) against no episode-level compression
+   outside the perimeter.
+
+2. The standing-rule breach the reviews missed: extending the window family to lagged
+   windows, as referee 1 demanded, lowers the fully attacked floor. The lagged
+   4-quarter cut gives 1.22x for 2025, below the 1.30x the round-1 abstract carried.
+   The abstract now carries 1.22x. Referee 1's own claim that lagged windows
+   systematically raise the factor (making 1.30 safe) is wrong: the lagged 4-quarter
+   window lowers the flow-matched factor to 1.55x against the contemporaneous 1.62x.
+
+3. The Kitagawa mix share was an artefact of an undeclared convention. Methods stated
+   the symmetric decomposition; the code implements a base-weighted split. For 2025 the
+   mix component is +16.6 per 1,000 (20.5 per cent) base-weighted, -17.0 mirror,
+   -0.2 symmetric. No point mix share is quoted anywhere any more; the
+   convention-explicit mix-standardised factors (1.92x/2.85x) and the attacked chain
+   are unaffected.
+
+4. The Charter MDE was computed with an iid formula inconsistent with the paper's own
+   moving-block bootstrap null. Corrected from 6.74 per 1,000 (22.5 per cent) to 11.6
+   per 1,000 (39 per cent): the design is 1.7 times weaker than claimed. The null
+   verdict stands (+0.73 sits deep inside every null interval).
+
+5. Minor corrections, all applied: the in-possession sensitivity is dated 2025 (deltas
+   0.14x in 2023, 0.10x in 2024, 0.04x in 2025); the geography fixed effects are
+   authority-type effects, not region effects; the duration measure is labelled an
+   implied turnover ratio and its share quoted as a range (36 to 53 per cent, 48 at the
+   exact identity); the 2009 baseline is framed as an episode peak with the full R(Y)
+   series and alternative baselines shown; the "longer windows mechanically raise the
+   factor" sentence was false (the 8-quarter cut sits below the 4-quarter cut) and is
+   replaced by a non-monotonicity statement; the Pre-Action Protocol and possession
+   stay scope statements are corrected; pre-specification language for attacks A and B
+   is scoped to what the Stage-0 record actually names; price-to-income 2025 covers
+   312 authorities, not 317; the claim-to-order interval is quoted as 12.9/17.0 weeks
+   consistently.
+
+Where the reviews were wrong, recorded rather than dropped: referee 2's segment window
+figures (0.74 to 0.87 for the 2025 non-regulated trailing cuts) do not reproduce; the
+data give 0.59 and 0.62, and referee 1's figures are the correct ones. Referee 1's
+assurance that the lagged family could only raise the attacked figure is refuted by the
+lagged 4-quarter cut (point 2 above). The verifier's and orchestrator's "mix share
+ranges 0 to 20.5 per cent" understates the convention dependence; the mirror base gives
+-21 per cent. All three reports treated "below-parity cells confined to 2024-25" as a
+fact; on lagged windows the 2023 non-regulated cells (0.60x, 0.53x) also sit below
+parity, which strengthens the reversal's breadth but not its identification against the
+backlog discharge.
+
+---
+
 ## Provenance, caveats and known limits
 
 - Data. FCA and Bank of England MLAR long-run detailed tables (77 quarters, 2007 Q1 to
@@ -474,9 +625,10 @@ means every time it quotes a figure.
   Cloudflare bot check, no bypass attempted) is still the only route to quarterly episode 1.
   IMD 2019 covers England only, so the 22 Welsh authorities are outside the deprivation arm.
 - Determinism. SEED=0 throughout. The only stochastic elements are the Poisson simulation
-  in `04_attack.py` (10,000 draws) and the moving-block bootstrap in `05_support.py` (5,000
-  draws, block length 4), both from a seeded generator. The pipeline re-ran end to end and
-  produced byte-identical JSON.
+  in `04_attack.py` (10,000 draws), the moving-block bootstrap in `05_support.py` (5,000
+  draws, block length 4), and the seeded Poisson intervals and bootstrap recomputation in
+  `9x_redteam_fixes.py`, all from seeded generators. The pipeline re-ran end to end and
+  produced byte-identical JSON, including `redteam_fixes.json` across three runs.
 - Stage-0 numbers reproduced. The compression factor grid, the LA join rates, the MLAR
   footnote recovery and the RQ2 minimum detectable effect all reproduce the Stage-0 values
   exactly on the rebuilt pipeline, which is the check that the new parser is reading the
@@ -489,17 +641,19 @@ means every time it quotes a figure.
 1. The abstract carries a scope-explicit, dated, attacked figure: on UK MLAR data the
    possession rate per arrears case in 2009 was 2.53 times its 2025 level (3.79x against
    2023, 3.11x against 2024), and once the measure is matched flow to flow and standardised
-   for the regulated and non-regulated mix, 1.30x. The retired 4.49x and 4.50x must not
-   appear except as a documented correction.
+   for the regulated and non-regulated mix, 1.40x on the named convention and 1.22x at the
+   least favourable cut of the window family. The retired 4.49x and 4.50x must not appear
+   except as a documented correction.
 2. The paper's subject changes from "forbearance compressed the UK possession pipeline" to
    "forbearance compressed the REGULATED possession pipeline, while the non-regulated
-   pipeline ran faster than in 2009". Finding 2 is the paper.
+   pipeline shows no episode-level compression at all". Finding 2 is the paper, restated
+   at its least favourable cut; the single-cell reversal claims are withdrawn.
 3. Roughly half of what looked like compression against 2025 is arrears cases lasting
-   longer rather than fewer of them ending in possession. Both are forbearance outcomes and
-   the loss-given-default argument in RQ4 needs the second, so the manuscript must carry
-   the decomposition, not the aggregate.
-4. RQ2 is a null with a 22.5 per cent minimum detectable effect and a failed placebo. It
+   longer rather than fewer of them ending in possession (36 to 53 per cent across window
+   conventions). Both are forbearance outcomes and the loss-given-default argument in RQ4
+   needs the second, so the manuscript must carry the decomposition, not the aggregate.
+4. RQ2 is a null with a 39 per cent minimum detectable effect and a failed placebo. It
    should be written as a measurement limit on what public quarterly data can detect, not
    as evidence that the Charter did nothing.
 5. RQ3 gains a real result and loses its stated hypothesis: leverage raises claims and
-   lowers possessions.
+   lowers possessions, with the authority-type caveat of Finding 6 attached.

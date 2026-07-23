@@ -116,7 +116,7 @@ The market's position on its own statutory hierarchy:
 |---:|---:|---:|---:|---:|---:|---:|
 | 1.00 | 1028 | 60.9% | 892.45 | 67.3% | 178.97 | 61.6% |
 | 0.75 | 395 | 23.4% | 268.55 | 20.3% | 57.91 | 19.9% |
-| 0.50 | 264 | 15.7% | 164.80 | 12.4% | 53.74 | 18.5% |
+| 0.50 | 264 | 15.6% | 164.80 | 12.4% | 53.74 | 18.5% |
 
 39.1 per cent of allocations and 32.7 per cent of credited units carry a discount; 12.4 per
 cent of credited units sit on the bottom rung, which is the statute's own finding that the
@@ -196,7 +196,7 @@ were credited at the bottom.
 
 Distance gradient. A spatial multiplier must fall with distance; a temporal artefact need not:
 
-| distance from permitting district centroid to gain site | n | credited units | H | share at rung 1.00 |
+| distance from permitting district centroid to gain site | n | credited units | H | share of allocations at rung 1.00 |
 |---|---:|---:|---:|---:|
 | under 10 km | 197 | 185.37 | 0.999 | 98.5% |
 | 10 to 25 km | 441 | 396.02 | 0.964 | 74.2% |
@@ -205,7 +205,12 @@ Distance gradient. A spatial multiplier must fall with distance; a temporal arte
 | 100 to 200 km | 173 | 136.83 | 0.653 | 30.6% |
 | over 200 km | 143 | 67.03 | 0.613 | 21.0% |
 
-Spearman correlation of the recovered multiplier with distance is -0.5209.
+The final column is the share of allocations, not of credited units, on the top rung
+(`share_m1` in `results/ladder_attack.json` is `(m==1).mean()`, an unweighted row
+fraction). The credited-unit-weighted top-rung share is not monotone across these bands
+(99.5, 85.8, 63.7, 56.8, 17.8, 22.4 per cent) and is not the quantity shown. H itself is
+credited-unit-weighted throughout. Spearman correlation of the recovered multiplier with
+distance is -0.5209.
 
 ## Finding 4 (attack two, part two): the resolved half is selected on size. WEAKENED
 
@@ -241,14 +246,22 @@ What does bite is that the point estimate moves materially across defensible cut
 
 Assumption-free bounds over the unresolved units, putting all of them on the bottom rung and
 then all of them on the top, give H in [0.6884, 0.9451]. Under missing at random it is 0.8872
-by construction.
+by construction. In the premium currency the same bounds put over-delivery between 60.7 per
+cent (all unresolved on the bottom rung, premium 1.6068) and 9.3 per cent (all unresolved on
+the top rung, premium 1.0933); the premium exceeds one at both extremes.
 
-Applying the standing rule that the least favourable cut goes in the abstract, the number to
-carry is H = 0.9062 with premium 1.1417, which is the geography-imputed estimate covering 98.3
-per cent of the register's credited area units. The claim that survives is therefore that
-developers are conveyed at least 14.2 per cent more gain-site biodiversity value than they are
-credited with, 19.2 per cent on the directly recovered sample and 28.4 per cent where the
-multiplier is identified strictly within parcel.
+Applying the standing rule that the least favourable defensible cut goes in the abstract, the
+coverage cut to carry is H = 0.9062 with premium 1.1417, the geography-imputed estimate
+covering 98.3 per cent of the register's credited area units. On that cut developments are
+conveyed 14.2 per cent more gain-site biodiversity value than they are credited with, against
+19.2 per cent on the directly recovered sample and 28.4 per cent where the multiplier is
+identified strictly within parcel. The 14.2 per cent is the least favourable of the three
+coverage cuts, not a hard floor: it rests on imputing the unresolved half within its statutory
+tier, and the assumption-free bound puts over-delivery as low as 9.3 per cent when every
+unresolved unit is placed on the top rung. What is robust is the direction. The premium exceeds
+one on all three cuts and at both assumption-free bounds, so the sign is not in question; the
+magnitude is 14.2 per cent under the geography imputation and at least about nine per cent with
+no imputation at all.
 
 Combined outcome recorded in `results/ladder_attack.json`: WEAKENED. Both falsification attacks
 were survived cleanly; the selection attack moved the headline from 0.887 to 0.906 and widened
@@ -273,6 +286,9 @@ sample:
 | North Yorkshire LPA | 51 | 45.42 | 0.8913 | 1.1% |
 | County Durham LPA | 15 | 42.85 | 0.9977 | 0.1% |
 | Elmbridge LPA | 44 | 30.98 | 0.6862 | 56.5% |
+| Vale of White Horse LPA | 17 | 29.88 | 0.9827 | 3.2% |
+| South Downs National Park LPA | 69 | 27.51 | 0.8878 | 1.9% |
+| West Oxfordshire LPA | 4 | 25.45 | 1.0000 | 0.0% |
 
 Two business models are visible in the same register. Most suppliers sell locally at the top
 rung. Harry Ferguson Holdings and Elmbridge sell nearly half their units at the statute's
@@ -392,15 +408,17 @@ What this design cannot support.
 
 ## Where the attack leaves the paper
 
-The abstract can be carried by this statistic, at the least favourable cut and with the range
-stated. England's statutory biodiversity market is running at a spatial risk multiplier of
-0.906, so developers are conveyed at least 14.2 per cent more gain-site biodiversity value than
-they are credited with; on the directly recovered sample the figure is 0.887 with a 95 per cent
-interval of [0.838, 0.931] and a premium of 1.19, and on within-parcel identified trades alone
-it is 0.834 with a premium of 1.28. 39.1 per cent of allocations and 32.7 per cent of credited
-units carry a statutory discount, and 12.4 per cent of credited units sit on the bottom rung,
-where the statute's own finding is that the compensation is neither inside nor next to the
-ecological area of the loss.
+The abstract can be carried by this statistic, at the least favourable coverage cut and with
+the range stated. England's statutory biodiversity market is running at a spatial risk
+multiplier of 0.906 on the least favourable of three coverage cuts, so developments are
+conveyed 14.2 per cent more gain-site biodiversity value than they are credited with; on the
+directly recovered sample the figure is 0.887 with a 95 per cent interval of [0.838, 0.931] and
+a premium of 1.19, and on within-parcel identified trades alone it is 0.834 with a premium of
+1.28. The 14.2 per cent is the least favourable of the coverage cuts, not a hard floor; the
+direction holds to a floor of about nine per cent under assumption-free bounds. 39.1 per cent
+of allocations and 32.7 per cent of credited units carry a statutory discount, and 12.4 per
+cent of credited units sit on the bottom rung, where the statute's own finding is that the
+compensation is neither inside nor next to the ecological area of the loss.
 
 Three things make this a different paper from the one that was overturned. The quantity is
 recovered rather than assembled from an external index, so there is no third variable to
@@ -416,3 +434,70 @@ location from the planning record, which would let the statutory rung be assigne
 every allocation, or a longer run of daily register snapshots, which would let the temporal
 confound be tested rather than argued against. Both are G3 items. Neither is needed for the
 claim as stated.
+
+---
+
+## Red-team corrections (review round one)
+
+Computed by `code/9x_redteam_fixes.py`, written to `results/redteam_fixes.json`. One
+verifier pass and two referee reports were run against the frozen artefacts. The verdict
+was minor issues only; the headline holds and reproduces byte-identically. Every number
+below was recomputed from `data/processed/geo_tiers.parquet` and `ladder_all.parquet`;
+nothing in the headline pipeline was re-estimated.
+
+Framing (referee one, central objection). The paper originally sold the wedge as a
+discovery of over-delivery. A positive wedge is the mechanical consequence of any binding
+discount, so its existence is guaranteed and is not the finding. The contribution is
+reframed throughout as measuring how hard the statutory spatial-risk ladder bites on the
+realised market: which rung each trade lands on, how often each rung binds, the realised
+multiplier distribution, and its incidence across suppliers. Title, abstract and discussion
+are rewritten; every number is unchanged.
+
+F1, distance-gradient top-rung share (verifier). Table 6's final column is
+`(m==1).mean()`, the share of ALLOCATIONS at rung 1.00, not of credited units, though the
+manuscript body called it a unit share. Relabelled to "share of allocations at rung 1.00"
+in both documents; the displayed values are unchanged and correct as allocation shares. The
+credited-unit-weighted top-rung share, recomputed, is 99.5, 85.8, 63.7, 56.8, 17.8, 22.4
+per cent across the six bands, which is not monotone and is therefore not the cleaner
+quantity to display; H itself is credited-unit-weighted throughout.
+
+F2, bottom-rung allocation share (verifier). 264/1687 = 15.649 per cent, which is 15.6 per
+cent to one decimal. The manuscript's 15.7 was a double-rounding of the 4dp value 0.1565.
+Corrected to 15.6 in Table 2 and Section 2 of the manuscript and the rung table here.
+
+F3, Table 8 completeness (verifier). The caption reads "ten largest responsible bodies" but
+seven were shown. The three omitted (Vale of White Horse 29.88 units H 0.983, South Downs
+National Park 27.51 units H 0.888, West Oxfordshire 25.45 units H 1.000) are now listed in
+both documents. Every value already shown was correct.
+
+F4, the "at least 14.2 per cent" floor (verifier and both referees). The 14.2 per cent is
+the premium of the geography-imputed cut and is the least favourable of the three coverage
+cuts, so it satisfies the standing rule as applied to cuts. It is not a hard floor across the
+paper's own assumption-free bounds. In the premium currency the paper actually uses,
+over-delivery = P - 1, the bounds run from 60.7 per cent (all unresolved on the bottom rung,
+P = 1.6068) to 9.3 per cent (all unresolved on the top rung, P = 1.0933). The hard-floor
+"at least 14.2 per cent" language is dropped in the abstract, results, discussion and
+conclusion and replaced with: 14.2 per cent on the least favourable coverage cut, at least
+about nine per cent under assumption-free bounds, and a direction (P greater than one) that
+survives every cut and both bounds. Note: the verifier stated the assumption-free floor as
+5.8 per cent, which is 1/H_hi - 1 rather than P - 1; the paper's currency is P - 1, so the
+correct floor is 9.3 per cent. The sign point the verifier made is unaffected.
+
+F5, the interval's effective clusters (referee two). The 95 per cent interval carries
+site-membership sampling only, not measurement or coverage error. Unit weight is
+concentrated, the largest importing site holding 9.6 per cent of resolved units and the top
+ten 34.3 per cent, so the effective number of clusters is about 43 by Kish's measure, not
+the nominal 158. Dropping any one of the ten largest sites keeps H in [0.882, 0.912]. Stated
+in Section 4.3 of the manuscript.
+
+Jensen note (referee two). P = 1.19 is the credited-unit-weighted mean of 1/m and exceeds
+1/H = 1.13 by Jensen's inequality. A one-line note is added in Section 5.1 so the 0.887
+multiplier and the 1.19 premium are not read as inconsistent.
+
+Standing-rule re-verification. Every range in the paper, with the abstract carrying the
+least favourable end: H across the three coverage cuts [0.834, 0.906], abstract carries
+0.906 (least favourable); premium across the three cuts [1.14, 1.28], abstract carries 1.14
+(smallest over-delivery); H assumption-free bounds [0.688, 0.945], direction below one at
+both ends; premium assumption-free bounds [1.093, 1.607], floor 9.3 per cent stated; headline
+95 per cent interval [0.838, 0.931]. The abstract no longer states a hard floor it cannot
+support and quotes the least favourable coverage cut throughout.

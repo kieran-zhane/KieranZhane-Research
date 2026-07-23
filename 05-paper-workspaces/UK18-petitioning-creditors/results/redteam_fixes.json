@@ -1,0 +1,360 @@
+{
+  "paper": "UK18",
+  "step": "9x_redteam_fixes",
+  "seed": 0,
+  "M1_conversion_like_for_like": {
+    "finding": "Methods 4.4 described the name arm as matching against the official record as well; the code matches Gazette orders only. The official file carries company numbers but no names, so an either-outcome name arm cannot be built. The comparison is restated like for like.",
+    "as_published": {
+      "numbered_arm_either_outcome": 0.6672,
+      "name_arm_order_only": 0.6239
+    },
+    "overall_rates": {
+      "numbered_subset_order_only": 0.6057,
+      "numbered_subset_official_only": 0.6556,
+      "numbered_subset_either": 0.6672,
+      "numbered_subset_name_key_order_only": 0.6379,
+      "full_window_name_key_order_only": 0.6239,
+      "n_numbered": 7137,
+      "n_window": 11200
+    },
+    "by_template_proxy": {
+      "numbered_number_key_order_only": {
+        "hmrc_template_n": 4369,
+        "hmrc_template_rate": 0.6427,
+        "other_n": 2768,
+        "other_rate": 0.5473,
+        "diff_pp": -9.54,
+        "z": -8.03,
+        "p": 0.0
+      },
+      "numbered_number_key_either": {
+        "hmrc_template_n": 4369,
+        "hmrc_template_rate": 0.6564,
+        "other_n": 2768,
+        "other_rate": 0.6842,
+        "diff_pp": 2.78,
+        "z": 2.43,
+        "p": 0.0151
+      },
+      "numbered_name_key_order_only": {
+        "hmrc_template_n": 4369,
+        "hmrc_template_rate": 0.6379,
+        "other_n": 2768,
+        "other_rate": 0.638,
+        "diff_pp": 0.01,
+        "z": 0.01,
+        "p": 0.993
+      },
+      "full_window_name_key_order_only": {
+        "hmrc_template_n": 4370,
+        "hmrc_template_rate": 0.6378,
+        "other_n": 6830,
+        "other_rate": 0.6151,
+        "diff_pp": -2.27,
+        "z": -2.42,
+        "p": 0.0157
+      }
+    },
+    "decomposition_note": "holding population (numbered subset) and outcome (Gazette order) fixed and switching only the key isolates the key effect; switching outcome on the numbered arm isolates the outcome-universe effect; extending the name arm to the full window isolates the population effect.",
+    "proxy_misclassification": {
+      "hmrc_share_of_census": 0.5058,
+      "chd_template_census_share": 0.4504,
+      "hmrc_share_of_non_chd_arm": 0.1008,
+      "attenuation_factor_on_true_creditor_diff": 0.8992,
+      "mde_pp_on_template_split": 3.21,
+      "mde_pp_on_creditor_scale_after_attenuation": 3.57,
+      "note": "the split is HMRC-template versus non-HMRC-template, not HMRC versus others: about one HMRC petition in ten (Advocate General and NI filings) sits in the comparison arm, attenuating any true creditor difference toward the null"
+    }
+  },
+  "M2_mde_recomputed_at_80pc_power": {
+    "finding": "13_support.py computed the census-strata MDEs as 2 x SE, a 5 per cent significance detectability bound, while Methods 4.2 states 80 per cent power; the correct multiplier is 2.80.",
+    "null_2023_2024": {
+      "observed_pp": -0.7,
+      "mde_pp_as_published": 3.6,
+      "mde_pp_corrected": 5.1
+    },
+    "null_2025_2026": {
+      "observed_pp": 0.1,
+      "mde_pp_as_published": 3.6,
+      "mde_pp_corrected": 5.0
+    },
+    "both_nulls_survive": true,
+    "n60_mde_reconciliation": {
+      "attack_B5_n60_n60": 25.6,
+      "support_S6_n60_n59": 25.7,
+      "note": "both are correct at their own sample sizes; the manuscript quoted the two without saying so"
+    }
+  },
+  "M3_rise_family_and_withdrawal": {
+    "finding": "the abstract's +17.1 pp (1.48x) multiplied the H2-2022 rebased rise by a firm-mix attenuation factor that A4 itself shows is mostly the dissolved-firm selection artefact (coverage-stable pairs give 0.94 to 1.11); it is also not the smallest member of the paper's own menu. The single number is withdrawn and the family is reported instead.",
+    "family_pp": {
+      "calendar_2022_to_2025_crude": 31.0,
+      "calendar_crude_jeffreys95": [
+        29.2,
+        31.4
+      ],
+      "H2_2022_to_calendar_2025": 22.7,
+      "H2_2022_to_H2_2025_like_for_like": 19.9,
+      "plateau_2023_to_2025": 7.7
+    },
+    "bases": {
+      "H2_2022": {
+        "share": 0.3553,
+        "n": 2204
+      },
+      "H2_2025": {
+        "share": 0.5543,
+        "n": 3186
+      },
+      "note_on_H2_2022": "still inside the resumption transient: the monthly series keeps rising through H1 2023 (44.8 per cent in 2023-01 to 58.6 in 2023-06) before plateauing"
+    },
+    "withdrawn": {
+      "joint_cut_pp": 17.1,
+      "joint_cut_ratio": 1.48,
+      "reason_1": "multiplies a valid rebase by an attenuation factor the paper's own A4 invalidates as mostly dissolved-firm selection",
+      "reason_2": "not least favourable even within the paper's own menu: the like-for-like H2-to-H2 rise is smaller before attenuation, and a 2023 plateau base gives a far smaller figure",
+      "attenuation_factor_applied_in_A6": 0.7509,
+      "attenuation_factor_quoted_in_A4": 0.764,
+      "note": "A4's text quoted the calendar-pair factor 0.764 while A6 applied the H2-based 0.7509; the discrepancy was undisclosed"
+    }
+  },
+  "M4_recovery_share_uncertainty": {
+    "finding": "the abstract's 87.4 per cent recovery share carried no interval, and the H2-rebase objection to the 2022 base was never applied to it.",
+    "calendar_2022_base": {
+      "point": 0.8739,
+      "jeffreys_mc95": [
+        0.8305,
+        0.9165
+      ]
+    },
+    "H2_2022_annualised_base": {
+      "annualised_base_petitions": 4408,
+      "recovery_petitions": 2473,
+      "point": 0.9861,
+      "jeffreys_mc95": [
+        0.9235,
+        1.0557
+      ],
+      "note": "a share above one means non-HMRC volume fell on this base"
+    },
+    "least_favourable_base": "calendar 2022; every rebase that answers the CIGA-taper objection raises the HMRC share of the recovery, so the calendar figure is the one the abstract carries"
+  },
+  "M5_rate_homogeneity_band": {
+    "finding": "year and month profiles hold the nine stratum rates fixed across the window (an assumption Methods never stated); the band lets the two mixed strata move anywhere in their pooled Wilson intervals in any year, which is the worst case the labelled data admit.",
+    "mixed_strata_wilson": {
+      "company_address_frag": [
+        0.4913,
+        0.844
+      ],
+      "NI": [
+        0.0301,
+        0.5635
+      ]
+    },
+    "year_bands": {
+      "2022": {
+        "point": 0.2739,
+        "lo": 0.2577,
+        "hi": 0.2903,
+        "half_width_pp": 1.6
+      },
+      "2023": {
+        "point": 0.5074,
+        "lo": 0.4904,
+        "hi": 0.5289,
+        "half_width_pp": 1.9
+      },
+      "2024": {
+        "point": 0.5,
+        "lo": 0.484,
+        "hi": 0.5257,
+        "half_width_pp": 2.1
+      },
+      "2025": {
+        "point": 0.5815,
+        "lo": 0.5637,
+        "hi": 0.6113,
+        "half_width_pp": 2.4
+      },
+      "2026": {
+        "point": 0.5837,
+        "lo": 0.5682,
+        "hi": 0.6079,
+        "half_width_pp": 2.0
+      }
+    },
+    "rise_2022_2025_band_pp": [
+      27.3,
+      35.4
+    ],
+    "note": "the band widens each year interval by about plus or minus 1.5 to 2 pp beyond the quoted sampling intervals; the 2023-2024 and 2025-2026 nulls and the direction of every step survive, and the plateau reading holds"
+  },
+  "M6_advocate_general_audit": {
+    "finding": "a bare Advocate General petitioner string would route to government_other under the classifier's pattern order; Advocate General petitions are HMRC's Scottish filing route, so the headline could be biased down. The audit finds the risk is empirically empty in the labelled sample.",
+    "government_other_n": 8,
+    "advocate_general_in_government_other": 0,
+    "government_other_composition": {
+      "secretary_of_state": 3,
+      "ni_department_of_finance_rating": 5
+    },
+    "scottish_hmrc_notices_labelled": 16,
+    "of_which_advocate_general_string": 16,
+    "audit_verdict": "every one of the 16 Scottish-route HMRC notices is an Advocate General filing whose extracted string retains the Commissioners for HM Revenue and Customs phrase, so the HMRC pattern (checked first) classifies it correctly; no bare Advocate General string occurs anywhere in the labelled sample, and the eight government_other notices are three Secretary of State petitions and five Northern Ireland rating-authority petitions",
+    "sensitivity_recode_ag_as_hmrc": {
+      "E2_point": 0.5058,
+      "jeffreys_mc95": [
+        0.4963,
+        0.5343
+      ],
+      "shift_pp_vs_published": 0.0
+    }
+  },
+  "M7_bank_classifier_audit": {
+    "finding": "the bank_or_lender pattern mixes named institutions with generic suffix patterns (FINANCE LTD, CAPITAL LTD, LENDING) on a 14-notice cell, and the classifier has no reported audit unlike the parser.",
+    "bank_cell_n": 14,
+    "matched_by_named_institution_or_bank": 7,
+    "matched_by_generic_suffix_only": 7,
+    "residual_bucket_n": 118,
+    "residual_lender_like_names_on_wider_sweep": 6,
+    "hand_audit": "all 14 in-cell strings inspected in session: each is a deposit-taking bank, a named non-bank lender, or an equipment or invoice finance company by name; no false positive found. The wider sweep of the residual bucket finds petitions by an insurance premium finance lender (five notices), an equipment lessor and a bridging lender that the pattern missed, so the classifier's recall is imperfect in exactly the direction the paper assumed: 4.5 per cent is a lower bound on lender-initiated petitions, before counting assignees and debt purchasers petitioning in their own names, which no regex can recover.",
+    "sensitivity_recode_sweep_matches_as_lenders": {
+      "sample_k": 20,
+      "sample_n": 298,
+      "census_weighted_share": 0.0611,
+      "normal95": [
+        0.0289,
+        0.0933
+      ]
+    }
+  },
+  "M8_submission_form_stratum": {
+    "finding": "the census-level 'Scottish submission form' label resolves the Edinburgh/Belfast ambiguity by assertion; the labelled notices' edition field settles it for the sample.",
+    "census_n": 1798,
+    "census_rows_with_snippet_company_number": 0,
+    "labelled_n": 24,
+    "labelled_edition_counts": {
+      "The Edinburgh Gazette": 23,
+      "The London Gazette": 1
+    }
+  },
+  "M9_official_record_geography": {
+    "finding": "the record-level official file covers England, Wales and Scotland (manifest), so the numbered arm's either-outcome is differentially weaker for Northern Ireland petitions.",
+    "numbered_arm_by_jurisdiction": {
+      "england_wales": {
+        "n": 6689,
+        "to_official": 0.649,
+        "to_gazette_order": 0.6418
+      },
+      "northern_ireland": {
+        "n": 61,
+        "to_official": 0.0,
+        "to_gazette_order": 0.4262
+      },
+      "scotland": {
+        "n": 382,
+        "to_official": 0.8743,
+        "to_gazette_order": 0.0
+      },
+      "unknown": {
+        "n": 5,
+        "to_official": 0.8,
+        "to_gazette_order": 0.8
+      }
+    }
+  },
+  "M10_loo_joint_test": {
+    "z_by_year": {
+      "2022": -0.83,
+      "2023": 0.71,
+      "2024": -1.46,
+      "2025": 1.28,
+      "2026": -0.78
+    },
+    "chi2": 5.57,
+    "df": 5,
+    "p": 0.35,
+    "note": "closes the ex-post sampling-error objection to the Stage-0-to-census divergences jointly rather than year by year"
+  },
+  "M11_folk_figure_check": {
+    "finding": "the abstract claimed 60 per cent 'lies outside every interval computed here'; mechanically false as a universal.",
+    "intervals": {
+      "E0_wilson": [
+        0.4304,
+        0.5335
+      ],
+      "E1_normal": [
+        0.4461,
+        0.559
+      ],
+      "E1_jeffreys": [
+        0.4476,
+        0.5577
+      ],
+      "E2_jeffreys": [
+        0.4963,
+        0.5343
+      ],
+      "E2_day_clustered": [
+        0.4942,
+        0.5255
+      ],
+      "E2_manski": [
+        0.5058,
+        0.5129
+      ],
+      "year_2025_jeffreys": [
+        0.5687,
+        0.609
+      ],
+      "year_2025_day_clustered": [
+        0.5678,
+        0.6042
+      ],
+      "year_2026_jeffreys": [
+        0.572,
+        0.6076
+      ],
+      "year_2026_day_clustered": [
+        0.5718,
+        0.602
+      ],
+      "E1_2025_wilson": [
+        0.5337,
+        0.7686
+      ],
+      "anchor_2016_wilson": [
+        0.5907,
+        0.8821
+      ]
+    },
+    "contains_60pc": {
+      "E0_wilson": false,
+      "E1_normal": false,
+      "E1_jeffreys": false,
+      "E2_jeffreys": false,
+      "E2_day_clustered": false,
+      "E2_manski": false,
+      "year_2025_jeffreys": true,
+      "year_2025_day_clustered": true,
+      "year_2026_jeffreys": true,
+      "year_2026_day_clustered": true,
+      "E1_2025_wilson": true,
+      "anchor_2016_wilson": true
+    },
+    "corrected_claim": "60 per cent lies outside every 95 per cent interval for the 2022-2026 window share, and inside the 2025 and 2026 year intervals: the folk figure fails as a description of the window average and cannot be rejected as a description of the current period"
+  },
+  "M12_small_statement_corrections": {
+    "northern_ireland_share_by_year": {
+      "2022": 0.012,
+      "2023": 0.0215,
+      "2024": 0.0318,
+      "2025": 0.0382,
+      "2026": 0.0294
+    },
+    "ni_correction": "3.8 per cent is the 2025 peak; the window endpoint (2026 to 19 July) is 2.9 per cent",
+    "degenerate_strata": "six of the nine strata are degenerate in the labelled sample: five at exactly 0 (BPC 0/85, HCJ_other 0/40, scots_craving 0/12, county_court 0/5, district_registry 0/2) and one at exactly 1 (ChD Companies Court 125/125); the manuscript said five",
+    "hmrc_over_residual_factor": 1.36,
+    "factor_correction": "1.36 unrounded (0.5025/0.3706); the manuscript's 1.35 came from the rounded display values",
+    "abstract_sample_description": "E2 rates rest on the 298 parsed in-window notices, not the 360-notice fetched sample"
+  }
+}

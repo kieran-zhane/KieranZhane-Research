@@ -1,0 +1,533 @@
+{
+  "seed": 0,
+  "draws": 2000,
+  "F1_separation_counts": {
+    "max_event_z": 1.83345049798613,
+    "rows_strictly_above": 25,
+    "rows_at_or_above_including_event_row": 26,
+    "panel_max_z": 2.681678524342259
+  },
+  "F2_uphold_counts": {
+    "rows_with_harmonised_rate": 2627,
+    "of_which_fraction_form": 2102,
+    "of_which_from_counts": 525,
+    "rows_with_source_label_but_nan_rate": 2
+  },
+  "F3_uphold_medians": {
+    "exiter_row_level_median": 0.2721005557822499,
+    "control_row_level_median": 0.4343058013765978,
+    "control_firm_level_median": 0.4119318181818182,
+    "mannwhitney_row_level_p": 2.3593309657117696e-05
+  },
+  "F4_ladder_inference": {
+    "0": {
+      "events": 12,
+      "or_per_sd": 6.611197000671833,
+      "beta": 1.8887647268292338,
+      "cluster_se": 0.44764574047045785,
+      "wald_ci": [
+        2.7493900181893216,
+        15.897317402234979
+      ],
+      "wald_p": 2.450303126702159e-05,
+      "or_perm_p_two_sided": 0.0004997501249375312,
+      "or_perm_null_abs_p95": 0.5786587743444924,
+      "or_perm_null_abs_max": 1.3211847448276879,
+      "auc": 0.8463873709775349,
+      "pairs": 1647,
+      "wins": 1394.0,
+      "ties": 0.0,
+      "auc_perm_p_one_sided": 0.0004997501249375312,
+      "auc_perm_null_p95": 0.6396782027929568,
+      "auc_perm_null_max": 0.8136004857316332,
+      "auc_event_boot_ci": [
+        0.7113664921080349,
+        0.9516237514407343
+      ],
+      "firth_or": 6.397351663697725,
+      "firth_wald_ci": [
+        2.7294996130709244,
+        14.9939967432238
+      ],
+      "mde_at_event_count": 2.245095344883441
+    },
+    "1": {
+      "events": 12,
+      "or_per_sd": 7.914649890271509,
+      "beta": 2.068715458655522,
+      "cluster_se": 0.4242130715675213,
+      "wald_ci": [
+        3.4461505944465523,
+        18.177291203269366
+      ],
+      "wald_p": 1.0793257075463961e-06,
+      "or_perm_p_two_sided": 0.0004997501249375312,
+      "or_perm_null_abs_p95": 0.5998876895700028,
+      "or_perm_null_abs_max": 1.1838683541663475,
+      "auc": 0.8621553884711779,
+      "pairs": 1596,
+      "wins": 1376.0,
+      "ties": 0.0,
+      "auc_perm_p_one_sided": 0.0004997501249375312,
+      "auc_perm_null_p95": 0.6384711779448622,
+      "auc_perm_null_max": 0.7734962406015038,
+      "auc_event_boot_ci": [
+        0.747328960694478,
+        0.9502868994614425
+      ],
+      "firth_or": 7.627852530586632,
+      "firth_wald_ci": [
+        3.1752726980540698,
+        18.324137723362906
+      ],
+      "mde_at_event_count": 2.245095344883441
+    },
+    "2": {
+      "events": 12,
+      "or_per_sd": 5.431165565873025,
+      "beta": 1.6921537639264719,
+      "cluster_se": 0.3241529220438845,
+      "wald_ci": [
+        2.8771897505957247,
+        10.252212040522304
+      ],
+      "wald_p": 1.7869821458880287e-07,
+      "or_perm_p_two_sided": 0.0004997501249375312,
+      "or_perm_null_abs_p95": 0.6051973830547975,
+      "or_perm_null_abs_max": 1.3768651231347526,
+      "auc": 0.849609375,
+      "pairs": 1536,
+      "wins": 1305.0,
+      "ties": 0.0,
+      "auc_perm_p_one_sided": 0.0004997501249375312,
+      "auc_perm_null_p95": 0.6416178385416667,
+      "auc_perm_null_max": 0.759765625,
+      "auc_event_boot_ci": [
+        0.7395442059048616,
+        0.9399264167427965
+      ],
+      "firth_or": 5.2690329830903835,
+      "firth_wald_ci": [
+        2.2982678337654003,
+        12.079840377615568
+      ],
+      "mde_at_event_count": 2.245095344883441
+    },
+    "3": {
+      "events": 11,
+      "or_per_sd": 4.941430363854921,
+      "beta": 1.5976548366281431,
+      "cluster_se": 0.3415097986282308,
+      "wald_ci": [
+        2.5301931186709194,
+        9.650541636779776
+      ],
+      "wald_p": 2.893889242697393e-06,
+      "or_perm_p_two_sided": 0.0004997501249375312,
+      "or_perm_null_abs_p95": 0.6119887828524867,
+      "or_perm_null_abs_max": 1.265831434756289,
+      "auc": 0.8327489481065918,
+      "pairs": 1426,
+      "wins": 1187.0,
+      "ties": 1.0,
+      "auc_perm_p_one_sided": 0.0004997501249375312,
+      "auc_perm_null_p95": 0.6504382889200561,
+      "auc_perm_null_max": 0.7931276297335204,
+      "auc_event_boot_ci": [
+        0.7260898628183796,
+        0.9183259828242812
+      ],
+      "firth_or": 4.786268211327217,
+      "firth_wald_ci": [
+        2.0478256660189675,
+        11.18667656670988
+      ],
+      "mde_at_event_count": 2.3273021619728613
+    },
+    "4": {
+      "events": 11,
+      "or_per_sd": 3.1242693412685405,
+      "beta": 1.1392004450562927,
+      "cluster_se": 0.32451568893273036,
+      "wald_ci": [
+        1.653922426153738,
+        5.901763445756211
+      ],
+      "wald_p": 0.00044732640294481115,
+      "or_perm_p_two_sided": 0.0014992503748125937,
+      "or_perm_null_abs_p95": 0.6366424979118215,
+      "or_perm_null_abs_max": 1.1778915486395818,
+      "auc": 0.7574013157894737,
+      "pairs": 1216,
+      "wins": 921.0,
+      "ties": 0.0,
+      "auc_perm_p_one_sided": 0.00399800099950025,
+      "auc_perm_null_p95": 0.6525493421052632,
+      "auc_perm_null_max": 0.7915296052631579,
+      "auc_event_boot_ci": [
+        0.6338638882048757,
+        0.8658149178080841
+      ],
+      "firth_or": 3.0121238076422716,
+      "firth_wald_ci": [
+        1.375720572728233,
+        6.59500919912294
+      ],
+      "mde_at_event_count": 2.3273021619728613
+    }
+  },
+  "F5_headline_inference": {
+    "beta": 1.8720512835007384,
+    "cluster_se": 0.4496074567250168,
+    "or_per_sd": 6.50161939458702,
+    "wald_ci": [
+      2.6934439897380718,
+      15.694053751673078
+    ],
+    "row_level_perm_p_two_sided_addone": 0.0004997501249375312,
+    "firm_level_perm_p_two_sided": 0.0004997501249375312,
+    "firm_level_perm_null_abs_p95": 0.5879823553409245,
+    "firm_level_perm_null_abs_max": 1.103859353227644,
+    "firth_or": 6.282104132676401,
+    "firth_wald_ci": [
+      2.6531902720564418,
+      14.87448252371339
+    ],
+    "cluster_boot_or_ci": [
+      2.8330230024550667,
+      19.240515448176524
+    ],
+    "cluster_boot_draws_used": 2000,
+    "cluster_boot_degenerate": 0,
+    "auc": 0.8462897526501767,
+    "pairs": 1698,
+    "wins": 1437.0,
+    "ties": 0.0,
+    "auc_event_boot_ci": [
+      0.7183175675050433,
+      0.949086126637009
+    ],
+    "auc_perm_p_one_sided_addone": 0.0004997501249375312
+  },
+  "F6_balanced_ladder": {
+    "firms": [
+      "casheuronet",
+      "instant cash loans",
+      "curo transatlantic",
+      "elevate credit",
+      "myjar",
+      "provident personal credit",
+      "active securities",
+      "amigo",
+      "morses club",
+      "oakam",
+      "bamboo"
+    ],
+    "excluded": [
+      "wonga"
+    ],
+    "excluded_reason": "Wonga has only 3 pre-exit returns: the Consumer Credit sheet starts 2016 H1 and Wonga first appears 2016 H2, so its history is truncated.",
+    "ladder": {
+      "0": {
+        "events": 11,
+        "or_per_sd": 6.051998911022429,
+        "wald_p": 8.355500378263994e-05,
+        "auc": 0.8371634931057124,
+        "pairs": 1523
+      },
+      "1": {
+        "events": 11,
+        "or_per_sd": 7.544198989084193,
+        "wald_p": 4.734282267861056e-06,
+        "auc": 0.8556005398110661,
+        "pairs": 1482
+      },
+      "2": {
+        "events": 11,
+        "or_per_sd": 5.334683575814224,
+        "wald_p": 9.780928626127167e-07,
+        "auc": 0.8493243243243244,
+        "pairs": 1480
+      },
+      "3": {
+        "events": 11,
+        "or_per_sd": 4.941430363854921,
+        "wald_p": 2.893889242697393e-06,
+        "auc": 0.8327489481065918,
+        "pairs": 1426
+      },
+      "4": {
+        "events": 11,
+        "or_per_sd": 3.1242693412685405,
+        "wald_p": 0.00044732640294481115,
+        "auc": 0.7574013157894737,
+        "pairs": 1216
+      }
+    }
+  },
+  "F7_sensitivity": {
+    "h4_leave_one_out": {
+      "casheuronet": {
+        "or": 3.055693364638034,
+        "wald_p": 0.0013296898110920872,
+        "auc": 0.753448275862069
+      },
+      "instant cash loans": {
+        "or": 2.7514890834951857,
+        "wald_p": 0.0009704254382720817,
+        "auc": 0.7491379310344828
+      },
+      "curo transatlantic": {
+        "or": 3.5998904719456877,
+        "wald_p": 0.000163777379713545,
+        "auc": 0.7655172413793103
+      },
+      "elevate credit": {
+        "or": 2.9878884627052513,
+        "wald_p": 0.0013866283161218839,
+        "auc": 0.7417582417582418
+      },
+      "myjar": {
+        "or": 3.3744088992757604,
+        "wald_p": 0.0005904830629254957,
+        "auc": 0.7695099818511797
+      },
+      "provident personal credit": {
+        "or": 2.937319442104355,
+        "wald_p": 0.0013824236708181884,
+        "auc": 0.7396504139834407
+      },
+      "active securities": {
+        "or": 3.0524500814528257,
+        "wald_p": 0.0013338468618287987,
+        "auc": 0.7465437788018433
+      },
+      "amigo": {
+        "or": 2.633060982499328,
+        "wald_p": 0.0004730348379190508,
+        "auc": 0.7262569832402235
+      },
+      "morses club": {
+        "or": 3.155106989766895,
+        "wald_p": 0.0011484704581358463,
+        "auc": 0.7523277467411545
+      },
+      "oakam": {
+        "or": 3.6041335272205868,
+        "wald_p": 0.000158624420245306,
+        "auc": 0.7981566820276498
+      },
+      "bamboo": {
+        "or": 3.4366845859125874,
+        "wald_p": 0.00044487717306410026,
+        "auc": 0.7890841813135985
+      }
+    },
+    "h4_loo_or_span": [
+      2.633060982499328,
+      3.6041335272205868
+    ],
+    "h4_loo_worst_event": "amigo",
+    "h4_loo_any_or_below_one": false,
+    "mde_10_events": 2.4252607275129887,
+    "leave_one_type_out": {
+      "admin_and_cva_only": {
+        "h0": {
+          "events": 7,
+          "or": 13.832535409154051,
+          "wald_p": 8.230673340310725e-13,
+          "auc": 0.9541577825159915
+        },
+        "h4": {
+          "events": 6,
+          "or": 2.9751117596830947,
+          "wald_p": 0.002775355745694663,
+          "auc": 0.7828467153284672
+        }
+      },
+      "drop_cessation_lapse": {
+        "h0": {
+          "events": 9,
+          "or": 12.384457933447962,
+          "wald_p": 1.9048225303035533e-09,
+          "auc": 0.9382716049382716
+        },
+        "h4": {
+          "events": 8,
+          "or": 4.111270643104267,
+          "wald_p": 0.0004231155002149964,
+          "auc": 0.8388278388278388
+        }
+      },
+      "drop_provident": {
+        "h0": {
+          "events": 11,
+          "or": 5.727566184035505,
+          "wald_p": 6.138199769498112e-05,
+          "auc": 0.8325581395348837
+        },
+        "h4": {
+          "events": 10,
+          "or": 2.937319442104355,
+          "wald_p": 0.0013824236708181884,
+          "auc": 0.7396504139834407
+        }
+      },
+      "drop_amigo": {
+        "h0": {
+          "events": 11,
+          "or": 7.344282991717547,
+          "wald_p": 3.7405696354103786e-05,
+          "auc": 0.8531746031746031
+        },
+        "h4": {
+          "events": 10,
+          "or": 2.633060982499328,
+          "wald_p": 0.0004730348379190508,
+          "auc": 0.7262569832402235
+        }
+      }
+    }
+  },
+  "F8_calendar_gaps": {
+    "per_event": {
+      "wonga": {
+        "label": "Wonga (WDFC UK / Wonga.com)",
+        "exit_year": 2018,
+        "event_return_end": "2017-12",
+        "months_event_end_to_exit_year_start": 1
+      },
+      "casheuronet": {
+        "label": "CashEuroNet UK / QuickQuid / Pounds to Pocket",
+        "exit_year": 2019,
+        "event_return_end": "2018-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2016-12",
+        "months_h4_end_to_exit_year_start": 25
+      },
+      "instant cash loans": {
+        "label": "Instant Cash Loans / Money Shop / Payday UK",
+        "exit_year": 2019,
+        "event_return_end": "2018-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2016-12",
+        "months_h4_end_to_exit_year_start": 25
+      },
+      "curo transatlantic": {
+        "label": "CURO Transatlantic / WageDayAdvance",
+        "exit_year": 2019,
+        "event_return_end": "2018-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2016-12",
+        "months_h4_end_to_exit_year_start": 25
+      },
+      "elevate credit": {
+        "label": "Elevate Credit International / Sunny",
+        "exit_year": 2020,
+        "event_return_end": "2019-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2017-12",
+        "months_h4_end_to_exit_year_start": 25
+      },
+      "myjar": {
+        "label": "MYJAR",
+        "exit_year": 2020,
+        "event_return_end": "2019-08",
+        "months_event_end_to_exit_year_start": 5,
+        "h4_return_end": "2017-05",
+        "months_h4_end_to_exit_year_start": 32
+      },
+      "provident personal credit": {
+        "label": "Provident Personal Credit (home credit)",
+        "exit_year": 2021,
+        "event_return_end": "2020-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2018-12",
+        "months_h4_end_to_exit_year_start": 25
+      },
+      "active securities": {
+        "label": "Active Securities / 247Moneybox",
+        "exit_year": 2022,
+        "event_return_end": "2020-03",
+        "months_event_end_to_exit_year_start": 22,
+        "h4_return_end": "2018-06",
+        "months_h4_end_to_exit_year_start": 43
+      },
+      "amigo": {
+        "label": "Amigo Loans (guarantor)",
+        "exit_year": 2023,
+        "event_return_end": "2022-09",
+        "months_event_end_to_exit_year_start": 4,
+        "h4_return_end": "2020-09",
+        "months_h4_end_to_exit_year_start": 28
+      },
+      "morses club": {
+        "label": "Morses Club (home collected credit)",
+        "exit_year": 2023,
+        "event_return_end": "2022-08",
+        "months_event_end_to_exit_year_start": 5,
+        "h4_return_end": "2020-08",
+        "months_h4_end_to_exit_year_start": 29
+      },
+      "oakam": {
+        "label": "Oakam",
+        "exit_year": 2023,
+        "event_return_end": "2021-06",
+        "months_event_end_to_exit_year_start": 19,
+        "h4_return_end": "2018-06",
+        "months_h4_end_to_exit_year_start": 55
+      },
+      "bamboo": {
+        "label": "Bamboo (near-prime)",
+        "exit_year": 2025,
+        "event_return_end": "2024-12",
+        "months_event_end_to_exit_year_start": 1,
+        "h4_return_end": "2022-12",
+        "months_h4_end_to_exit_year_start": 25
+      }
+    },
+    "h4_gap_months_min": 25,
+    "h4_gap_months_max": 55,
+    "h4_gap_months_median": 25.0,
+    "note": "Gaps run to the START of the exit year; the lead on the exit event itself is up to 12 months longer."
+  },
+  "F9_group_dependence": {
+    "event_groups": {
+      "wonga": "nan",
+      "casheuronet": "NO GROUP",
+      "instant cash loans": "AURAJOKI HOLDINGS UK LIMITED",
+      "curo transatlantic": "SPEEDY CASH",
+      "elevate credit": "ELEVATE CREDIT, INC.",
+      "myjar": "MYJAR HOLDINGS LIMITED",
+      "provident personal credit": "PROVIDENT FINANCIAL PLC",
+      "active securities": "ACTIVE SECURITIES LIMITED",
+      "amigo": "NO GROUP",
+      "morses club": "NO GROUP",
+      "oakam": "NO GROUP",
+      "bamboo": "NO GROUP"
+    },
+    "duplicated_groups_among_events": [],
+    "independent": true
+  },
+  "F10_window_sources": {
+    "exiter_pre_exit_rows": 83,
+    "exiter_pre_exit_by_source": {
+      "window": 74,
+      "freq_label": 9
+    },
+    "event_rows_by_source": {
+      "window": 12
+    },
+    "wonga_first_period": "2016_h2",
+    "panel_first_period": "2016_h1",
+    "wonga_pre_exit_returns": 3
+  },
+  "F11_scale_surge_firth": {
+    "events": 12,
+    "rows": 2003,
+    "scale_or_firth": 6.460950374271667,
+    "surge_or_firth": 6.449137919721679,
+    "scale_or_mle": 6.7899,
+    "surge_or_mle": 6.3163
+  }
+}

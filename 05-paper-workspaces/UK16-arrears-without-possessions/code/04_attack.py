@@ -1,10 +1,13 @@
 """UK16 G2 step 2: attack the named statistic.
 
 The statistic is fixed in 03_headline.py and is not touched here. Two confounds
-are attacked, the two the Stage-0 gate named as the strongest open axes. Both
-are decompositions of the headline itself, so neither can be accused of
-answering a different question, and both are exact: the identities below hold
-to floating point on the published data.
+are attacked. The Stage-0 gate named severity and scope as robustness axes;
+stock-flow matching and segment composition were specified at the design of
+this step, after the statistic was fixed and before these decompositions were
+computed, and the record should not call them gate-named. Both are
+decompositions of the headline itself, so neither can be accused of answering
+a different question, and both are exact: the identities below hold to
+floating point on the published data.
 
 ATTACK A. Stock versus flow matching.
 
@@ -30,10 +33,11 @@ ATTACK A. Stock versus flow matching.
 
   Timing sensitivity: possessions in year Y come from cohorts that entered
   arrears over the preceding years, not only during Y. The inflow denominator
-  is therefore recomputed over trailing windows of 4, 8 and 12 quarters. In
-  2009 inflow was rising and in 2023-25 it is falling, so longer windows push
-  the compression factor UP. The sensitivity is run and reported in full
-  rather than stopping at the window that favours the attack.
+  is therefore recomputed over trailing windows of 4, 8 and 12 quarters. The
+  effect of window length is NOT monotone (for 2025 the 8-quarter factor sits
+  below the 4-quarter one), so the sensitivity is run and reported in full
+  rather than stopping at any single window; lagged windows are added in
+  9x_redteam_fixes.py.
 
 ATTACK B. Regulated versus non-regulated composition.
 
@@ -41,10 +45,15 @@ ATTACK B. Regulated versus non-regulated composition.
   non-regulated lending. The arrears book has shifted heavily towards the
   regulated segment since 2009. If the two segments have different possession
   propensities, part of the aggregate compression is that mix shift rather than
-  a change in behaviour anywhere. Attacked by a Kitagawa decomposition of the
-  change in the aggregate rate into a within-segment rate component and a
-  between-segment mix component, and by re-computing the compression factor
-  with the segment mix held fixed at 2009 and at year Y.
+  a change in behaviour anywhere. Attacked by a decomposition of the change in
+  the aggregate rate into a within-segment rate component and a between-segment
+  mix component, computed here as a base-weighted (Laspeyres) split: 2009
+  shares on the rate component, year-Y rates on the mix component. Because the
+  segment rates cross between 2009 and 2025 the mix share is convention
+  dependent; the symmetric and mirror conventions are computed in
+  9x_redteam_fixes.py and the manuscript reports the range, not a point. The
+  compression factor is also re-computed with the segment mix held fixed at
+  2009 and at year Y, which is convention-explicit and unaffected.
 
   The A/B boundary is itself checked for a definitional break, because if MLAR
   moved loans between sections the decomposition would be measuring a
@@ -176,9 +185,10 @@ for nq in (4, 8, 12):
     lagged[nq] = {str(y): round(row[REF] / row[y], 3) for y in YEARS}
     p(f"      trailing {nq:2d} quarters: "
       + ", ".join(f"{y} {row[REF] / row[y]:.2f}x" for y in YEARS))
-p("      longer windows raise the factor, because 2009 inflow was rising and "
-  "2023-25 inflow is falling; the 4-quarter window is the least favourable "
-  "and the 12-quarter window the most.")
+p("      the window effect is not monotone: for 2025 the 8-quarter factor "
+  "(1.58) sits below the 4-quarter one (1.62) and the 12-quarter one (1.75) "
+  "above it, so the full family is reported and the least favourable cut is "
+  "taken from the whole of it.")
 
 out["attack_A_stock_vs_flow"] = {
     "counts": {"possessions": {str(y): P["C"][y] for y in (REF,) + YEARS},

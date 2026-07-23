@@ -19,10 +19,11 @@ all reported, because the difference between them is a result:
       but with n = 60 per year the annual rates carry +/- 12 pp of sampling error.
   E2  post-stratified on the census-observable notice template. The court heading
       survives the feed's 201-character truncation for all 24,688 notices, so the
-      template is known for the WHOLE census and for every sampled notice. Five of
-      the nine templates are degenerate in the labelled sample (0 HMRC of 85, 0 of
-      40, 0 of 13, 0 of 5, 0 of 2) and one is perfect (125 HMRC of 125), so
-      post-stratification removes most of the sampling error rather than a little.
+      template is known for the WHOLE census and for every sampled notice. Six of
+      the nine templates are degenerate in the labelled sample: five at zero
+      (0 HMRC of 85, 0 of 40, 0 of 12, 0 of 5, 0 of 2) and one perfect
+      (125 HMRC of 125), so post-stratification removes most of the sampling
+      error rather than a little.
 
 Uncertainty: Jeffreys-prior Monte Carlo over the stratum rates (20,000 draws,
 SEED=0), which is the only honest treatment of strata observed at 0 of 85 and

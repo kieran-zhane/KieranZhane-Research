@@ -52,6 +52,21 @@ unnoticed, and `12_attack.py` rebuilds the whole headline on v1 labels to price 
   census series, coverage and the dissolved-firm constraint, and MDEs for the stated nulls.
   Writes `results/support.json`.
 
+## Round-1 review pass (run after 10-13)
+
+- `9x_redteam_fixes.py` (0.9 s) - the recomputation pass answering the round-1 review
+  (one adversarial verifier, two referees): the like-for-like conversion decomposition,
+  MDEs recomputed at the stated 80 per cent power, the rise family that replaces the
+  withdrawn +17.1 joint cut, Jeffreys uncertainty on the recovery decomposition, the
+  rate-homogeneity band, the Advocate General and bank-classifier audits, the
+  submission-form and official-record coverage checks, the leave-one-year-out joint test
+  and the folk-figure interval check. Writes `results/redteam_fixes.json`; written up in
+  the "Red-team corrections (round 1)" section of `RESULTS.md`. Reads the published
+  `results/*.json` and the processed parquets; modifies nothing upstream.
+- `9v_visual_abstract.py` - renders `figures/visual_abstract.png` from the released JSONs
+  at run time. The accent colour marks only what was withdrawn; withdrawn claims are drawn
+  as withdrawn (outlined, hatched), nulls carry their MDE band.
+
 The one new measurement idea in this pipeline is in `uk18lib.census_template`. The Gazette
 Atom feed truncates notice content at 201 characters, so the petitioner is unobservable for
 24,688 of 24,688 notices, but the court heading survives the truncation for all of them and
