@@ -308,3 +308,79 @@ nineteen claims withdrawn, but they do not yet carry the response-to-reviewers d
 and visual abstracts that the other nine have. They are one production artefact behind, not
 one review round behind. The reviews happened and are recorded in the workflow record and
 in each paper's RESULTS.md; the candidate-facing documents have not been written.
+
+## Five more papers ready (23 July 2026)
+
+UK-16, UK-18, UK-20, UK-26 and UK-29 have completed the same G5 red-team pass as the rest
+of this pack (adversarial verification plus implementation of every correction it forced,
+reference verification, docx regeneration) and now carry every production artefact the
+first nine papers carry: manuscript/UK{n}.docx, figures/visual_abstract.png and
+manuscript/response-to-reviewers.md, each on file in the paper's own workspace and copied
+into 06-papers-by-status/Completed Papers/. Twenty-nine claims were withdrawn across the
+five at this pass (UK-16: 8; UK-18: 6; UK-20: 2; UK-26: 8; UK-29: 5), each listed by name in
+its own response-to-reviewers.md rather than left to be inferred from a diff. As with the
+four papers above, none of these five has had an independent adversarial read from outside
+the pipeline that built it; the same standing question about commissioning one applies here
+too.
+
+UK-16, arrears without possessions. Target Journal of Financial Stability (ladder: then
+Journal of Banking and Finance, then International Journal of Forecasting for a
+possession-flow forecasting variant). One honest caveat: the fully attacked, least
+favourable compression factor is 1.22, barely above one, so the paper's real contribution is
+the regulated-book compression finding, not the larger 2.53 aggregate headline, and the
+non-regulated book's below-parity single-year readings cannot be distinguished from a
+court-backlog discharge artefact.
+
+UK-18, who pulls the trigger. Target Journal of Financial Stability (submission ladder: then
+Journal of Banking and Finance, then Journal of Corporate Finance; note this reverses the
+ordering given for UK-18 in 06-papers-by-status/STATUS.md and in 00-strategy/PROGRAMME-REPORT.md
+Section 2, both of which name Journal of Corporate Finance first, see the contradiction note
+below). One honest caveat: the least favourable admissible interval for HMRC's
+petitioning-creditor share straddles 50 per cent, 44.6 to 55.9, so no majority is claimed, and
+the census covers advertised petitions only, since pre-advertisement settlements are
+creditor-correlated and structurally excluded from the public record.
+
+UK-20, compensation on the ground. Target Ecological Economics (ladder: then Land Use Policy,
+then Global Environmental Change, then People and Nature; note this differs substantially from
+the ladder given for UK-20 in STATUS.md and PROGRAMME-REPORT.md Section 2, which name Nature
+Sustainability first and do not mention Ecological Economics as the target at all, see the
+contradiction note below). One honest caveat: the recovered spatial-risk multiplier is reported
+as an interval, 0.834 to 0.906, not a point, and the over-delivery magnitude collapses to an
+assumption-free floor of about 9 per cent once the withdrawn 14.2 per cent hard floor claim is
+properly bounded.
+
+UK-26, stretching the chain. Target Journal of Financial Stability (ladder: then British
+Accounting Review, then International Review of Financial Analysis; note this differs from the
+ladder given for UK-26 in STATUS.md and PROGRAMME-REPORT.md Section 2, which name Journal of
+Banking and Finance first and Journal of Corporate Finance second, neither of which appears in
+the manuscript's own stated ladder, see the contradiction note below). One honest caveat: the
+primary finding is a null, no disclosed deterioration signal survives at 0.545 against one
+half, and the surviving contribution is that non-filing itself is the informative margin; the
+secondary late-share metric's baseline-matched cut, 0.636, leaves masked deterioration on that
+metric an open question rather than a closed one.
+
+UK-29, complained out of existence. Target Journal of Banking and Finance (ladder: then
+International Review of Financial Analysis, then Journal of Financial Stability). One honest
+caveat: the headline odds ratio of 6.50 weakens to 3.12 under the least favourable
+pre-specified timing cut, whose interval's lower bound, 1.65, sits below the design's own
+11-event minimum detectable ratio of 2.33, and only the narrower claims-management-company PPI
+channel was tested and excluded, not the broader contamination channel.
+
+Contradiction note, disk versus the existing status documents. Three of the five manuscripts
+state a target-journal ladder in their own front matter that does not match the ladder already
+on record in 06-papers-by-status/STATUS.md and 00-strategy/PROGRAMME-REPORT.md Section 2 (no
+row for any of these five papers exists in this document's own Section 1 master table, so the
+comparison is against those two other documents, not against this one): UK-18's manuscript puts
+Journal of Financial Stability first and Journal of Corporate Finance last, the reverse of the
+existing record; UK-26's manuscript names Journal of Financial Stability first and British
+Accounting Review second, where the existing record names Journal of Banking and Finance and
+Journal of Corporate Finance, neither of which the manuscript mentions; and UK-20's manuscript
+names Ecological Economics as the target itself, with Land Use Policy, Global Environmental
+Change and People and Nature as the ladder, where the existing record names Nature
+Sustainability first and does not mention Ecological Economics or People and Nature at all.
+This document's own stated rule is that a workspace wins where this document and a workspace
+disagree, so the ladders given above for these three papers follow the manuscripts; STATUS.md
+and PROGRAMME-REPORT.md have not been changed to match beyond their status column, since a
+prose or ladder rewrite there was out of scope for this update, and the candidate should
+reconcile the three documents before relying on any one of them for the actual submission
+ladder.

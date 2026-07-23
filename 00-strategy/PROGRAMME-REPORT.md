@@ -44,20 +44,20 @@ Nine papers are submission-ready: the five UK survivors, **UK-1a** (Data & Polic
 | UK-13 | Parked; Stage-0 MARGINAL | Energy Economics, then The Energy Journal, then Energy Policy | n/a |
 | UK-14 | Parked; Stage-0 MARGINAL | International Journal of Forecasting, then Applied Energy, then Wind Energy | n/a |
 | UK-15 | Submission-ready (docx, visual abstract, response-to-reviewers on file; one red-team round) | Ecological Economics, then Energy Policy, then Energy Economics | n/a |
-| UK-16 | Active development; G2 complete, headline attacked and weakened | Journal of Financial Stability, then Journal of Banking and Finance, then International Journal of Forecasting | n/a |
+| UK-16 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team round, 8 claims withdrawn) | Journal of Financial Stability, then Journal of Banking and Finance, then International Journal of Forecasting | n/a |
 | UK-17 | Submission-ready (docx, visual abstract, response-to-reviewers on file; one red-team round) | Journal of Banking and Finance, then Journal of Financial Stability, then Fiscal Studies | n/a |
-| UK-18 | Active development; G2 complete, headline attacked and weakened, G3 draft underway | Journal of Corporate Finance, then Journal of Banking and Finance, then Journal of Financial Stability | n/a |
+| UK-18 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team round, 6 claims withdrawn) | Journal of Corporate Finance, then Journal of Banking and Finance, then Journal of Financial Stability | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Corporate Finance |
 | UK-19 | Submission-ready (docx, visual abstract, response-to-reviewers on file; one red-team round) | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Financial Intermediation | n/a |
-| UK-20 | Active development; G2 complete after a mid-gate redesign | Nature Sustainability, then Global Environmental Change, then Ecological Economics | n/a |
+| UK-20 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team round, 2 claims withdrawn) | Nature Sustainability, then Global Environmental Change, then Ecological Economics | Ecological Economics, then Land Use Policy, then Global Environmental Change |
 | UK-21 | Parked; Stage-0 MARGINAL | Energy Policy, then Journal of Financial Stability, then Energy Economics | n/a |
 | UK-22 | Submission-ready (docx, visual abstract, response-to-reviewers on file; one red-team round) | Energy Policy, then Energy Economics, then Utilities Policy | n/a |
 | UK-23 | Parked; Stage-0 MARGINAL | Energy Economics, then Applied Energy, then Energy Policy | n/a |
 | UK-24 | Blocked on a user-side registration (Ofgem Renewable Electricity Register access) | Energy Policy, then Ecological Economics, then Energy Economics | n/a |
 | UK-25 | Parked; Stage-0 MARGINAL | Journal of Financial Stability, then Journal of Banking and Finance, then EJOR | n/a |
-| UK-26 | Active development; Stage-0 passed, G2 build in progress (headline and two attacks computed, not yet reconciled into RESULTS.md) | Journal of Banking and Finance, then Journal of Corporate Finance, then International Review of Financial Analysis | n/a |
+| UK-26 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team round, 8 claims withdrawn) | Journal of Banking and Finance, then Journal of Corporate Finance, then International Review of Financial Analysis | Journal of Financial Stability, then British Accounting Review, then International Review of Financial Analysis |
 | UK-27 | Discontinued (retired at G2, on its second design) | was Global Environmental Change, then Ecological Economics, then Environmental Research Letters | n/a |
 | UK-28 | Parked; Stage-0 MARGINAL | Climate Policy | n/a |
-| UK-29 | Active development; Stage-0 passed, G2 build in progress (headline computed, attack not yet run) | Journal of Banking and Finance, then International Review of Financial Analysis, then Journal of Financial Stability | n/a |
+| UK-29 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team round, 5 claims withdrawn) | Journal of Banking and Finance, then International Review of Financial Analysis, then Journal of Financial Stability | n/a |
 | UK-30 | Parked; Stage-0 MARGINAL | Climate Policy | n/a |
 | UK-31 | Parked; Stage-0 MARGINAL | Applied Energy | n/a |
 | UK-32 | Parked; Stage-0 MARGINAL (16 of 17 conditions met) | Energy Economics | n/a |

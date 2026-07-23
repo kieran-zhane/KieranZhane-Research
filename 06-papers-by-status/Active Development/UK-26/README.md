@@ -1,9 +1,7 @@
-# UK-26: Stretching the chain
+# UK-26
 
-Full title: Stretching the Chain: Mandated Payment-Practices Disclosure as a Corporate Distress Signal
-Target journal: Journal of Banking and Finance (ladder: then Journal of Corporate Finance, then International Review of Financial Analysis)
-Status: Stage-0 passed. As of this update the G2 build is actively in progress: panel-build, a headline statistic and two adversarial-attack scripts (cessation, composition) have since appeared in code/ and results/ (headline.json, attack_cessation.json, attack_composition.json), but no RESULTS.md has been written yet to reconcile them, so no headline is quoted here. The next update to this README should read RESULTS.md directly rather than the raw JSON, since the named statistic is not citable until its attack is written up and any correction applied.
-
-The paper asks whether a company's own mandatorily disclosed payment behaviour, average days to pay, late-payment share, standard terms, predicts its subsequent insolvency or distress six to thirty six months ahead, beyond what ordinary financial statements show. The idea draws on the Carillion collapse and the payables-stretching pattern that preceded it, using the gov.uk payment practices register, which nobody has previously linked to failure outcomes. Stage 0 passed convincingly: the full register, 111,286 reports from 10,149 reporters, joins cleanly to Companies House at 94.8 per cent and to 69 confirmed Gazette insolvency events, with a median of six pre-event reports per failed reporter and a demonstrated ability to retrieve financial data for firms that have since dissolved. The 69-event count is a bounded lower bound on the current sample, and Stage 0 flags a MARGINAL risk if the full 2017 to 2026 Gazette pull ultimately lands under roughly 150 events.
-
-This folder carries no heavy copies of drafts or figures, since the paper has not reached a headline result. The workspace at [`05-paper-workspaces/UK26-payment-practices/`](../../../05-paper-workspaces/UK26-payment-practices/) is the source of truth, including STAGE0.md.
+This paper is COMPLETE and has moved to Completed Papers/UK-26. It is submission
+ready (G5 complete; a precise null on disclosed deterioration in payment practices,
+with the surviving signal being that failed reporters go silent rather than file a
+deteriorating return, 28 of 55 failed groups silent at their first event against
+a pooled control rate of 0.273). Source of truth: 05-paper-workspaces/UK26-payment-practices/

@@ -1,9 +1,7 @@
-# UK-29: Complained out of existence
+# UK-29
 
-Full title: Complained Out of Existence: Ombudsman Data, Redress Shocks and Lender Exit in UK Consumer Credit
-Target journal: Journal of Banking and Finance (ladder: then International Review of Financial Analysis, then Journal of Financial Stability)
-Status: Stage-0 passed (rerun and re-derived from source on 2026-07-22). As of this update the G2 build is actively in progress: panel-build and a named headline statistic have since appeared in code/ and results/headline.json, and an attack script exists in code/03_attack.py, but no attack result or RESULTS.md exists yet to say whether the headline survives. The raw headline figure is deliberately not quoted here, since this whole programme's own discipline is to name a statistic and then attack it before treating it as a finding; the next update to this README should read RESULTS.md once it exists.
-
-The paper studies a decade of high-cost consumer credit lender failures in the UK, Wonga, QuickQuid, Provident, Amigo, Morses Club and others, asking whether these firms were essentially complained out of existence rather than killed by credit losses. It uses half-yearly Financial Ombudsman Service and FCA complaints data to build a firm-level panel and test whether complaint surges and rising uphold rates predict lender exit ahead of accounts-based signals, then decomposes whether failures were loss-driven or redress-driven, and examines whether the 2023 Consumer Duty reform shifted complaint dynamics, with a live monitoring hook into the ongoing motor-finance commission redress episode. Stage 0 passed after a rerun that fixed two loader defects and added two new checks, which themselves flagged real measurement issues to fix at G1: the name-join rate to the FCA register varies from 55 to 84 per cent across periods, and 32.4 per cent of firms that appear to disappear from the panel in fact reappear later, a threshold-churn contamination of the naive exit proxy. All thirteen named failed lenders are confirmed in the record with observable pre-exit complaint surges.
-
-This folder carries no heavy copies of drafts or figures, since the paper has not reached a headline result. The workspace at [`05-paper-workspaces/UK29-complaints-lender-exit/`](../../../05-paper-workspaces/UK29-complaints-lender-exit/) is the source of truth, including STAGE0.md and DATA-MANIFEST.md.
+This paper is COMPLETE and has moved to Completed Papers/UK-29. It is submission
+ready (G5 complete; complaints intensity predicts verified lender exit with an odds
+ratio of 6.50, weakened under the least favourable pre-specified cut to 3.12 with
+interval 1.65 to 5.90, the abstract's honest carrier). Source of truth:
+05-paper-workspaces/UK29-complaints-lender-exit/

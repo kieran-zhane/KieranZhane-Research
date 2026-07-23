@@ -1,9 +1,7 @@
-# UK-20: Compensation on the ground
+# UK-20
 
-Full title: Compensation on the Ground: An Ex-Post Audit of England's Biodiversity Net Gain Market, February 2024 to 2026
-Target journal: Nature Sustainability (ladder: then Global Environmental Change, then Ecological Economics, then Land Use Policy)
-Status: G2 complete but redesigned mid-gate after the first headline was overturned by its own attack. The surviving headline is a statutory spatial risk multiplier, H, which has itself been attacked and weakened, not overturned. Manuscript not yet drafted.
-
-The paper originally set out to test whether realised biodiversity compensation is spatially displaced away from deprived, urban, developing areas, headlined as a biodiversity-unit-weighted shift in deprivation percentile of plus 2.802 points between the permitting authority and the compensation district. That headline was overturned by its own attack: England's deprivation is urban while land for habitat creation is rural, and the rural-urban composition term alone accounted for 4.077, that is, 145.5 per cent of the headline, with the within-class residual excluding the original value, so the finding was a mechanical confound rather than a real distributional result. The paper was redesigned around a statutory spatial risk multiplier, H, recovered directly from the register's own unit arithmetic rather than assumed: the credited-unit-weighted mean multiplier is 0.8872 on the directly recovered sample, 95 per cent interval 0.8382 to 0.9306, meaning developers are conveyed 1.19 units of gain-site biodiversity value for every unit of credit received. This survived two falsification attacks, a permutation placebo and 73.4 per cent concordance with the full statutory geographic rule, but was weakened by a size-related selection attack: larger allocations resolve far less often, so the least favourable cut, covering 98.3 per cent of credited units via geography imputation, moves H to 0.9062, meaning at least 14.2 per cent more biodiversity value is conveyed than credited, with the honest range across cuts running 0.834 to 0.906.
-
-This folder carries no heavy copies of drafts or figures, since the paper has not reached a manuscript. The workspace at [`05-paper-workspaces/UK20-biodiversity-market/`](../../../05-paper-workspaces/UK20-biodiversity-market/) is the source of truth, including STAGE0.md and RESULTS.md.
+This paper is COMPLETE and has moved to Completed Papers/UK-20. It is submission
+ready (G5 complete; redesigned mid-gate after its first headline was overturned
+by its own attack, now a statutory spatial risk multiplier recovered from the
+register's own arithmetic, H = 0.887, weakened but not overturned by a size-related
+selection attack). Source of truth: 05-paper-workspaces/UK20-biodiversity-market/
