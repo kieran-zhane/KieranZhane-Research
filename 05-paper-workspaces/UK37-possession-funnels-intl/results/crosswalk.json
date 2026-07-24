@@ -1,0 +1,130 @@
+{
+ "script": "04_severity_crosswalk.py",
+ "seed": 0,
+ "mapping": "days_min = 30.44 * (arrears_balance_share) / m(r, n); m = annuity payment share of balance",
+ "interpretation": "balance share b implies AT LEAST b/m months past due (equality when payments stop entirely)",
+ "central_case": {
+  "rate": 0.04,
+  "remaining_term_years": 20,
+  "monthly_payment_pct": 0.606
+ },
+ "grid": {
+  "rates": [
+   0.02,
+   0.03,
+   0.04,
+   0.05,
+   0.06
+  ],
+  "terms_years": [
+   10,
+   15,
+   20,
+   25
+  ]
+ },
+ "band_edge_days_equivalent": {
+  "1.5": {
+   "central": 75.0,
+   "grid_min": 41.0,
+   "grid_max": 108.0
+  },
+  "2.5": {
+   "central": 126.0,
+   "grid_min": 69.0,
+   "grid_max": 180.0
+  },
+  "5.0": {
+   "central": 251.0,
+   "grid_min": 137.0,
+   "grid_max": 359.0
+  },
+  "7.5": {
+   "central": 377.0,
+   "grid_min": 206.0,
+   "grid_max": 539.0
+  },
+  "10.0": {
+   "central": 502.0,
+   "grid_min": 274.0,
+   "grid_max": 718.0
+  }
+ },
+ "dpd_threshold_balance_share": {
+  "90": {
+   "central": 1.79,
+   "grid_min": 1.25,
+   "grid_max": 3.28
+  },
+  "180": {
+   "central": 3.58,
+   "grid_min": 2.51,
+   "grid_max": 6.56
+  },
+  "720": {
+   "central": 14.33,
+   "grid_min": 10.03,
+   "grid_max": 26.26
+  }
+ },
+ "matched_cuts": {
+  "gt90": {
+   "central_share_pct": 1.79,
+   "variant_loose": {
+    "cut": ">=1.5%",
+    "band_items": [
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "note": "90dpd central equivalent 1.79% sits inside the 1.5-2.5 band; the loose cut includes the whole band"
+   },
+   "variant_tight": {
+    "cut": ">=2.5%",
+    "band_items": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "note": "drops the straddling band entirely"
+   }
+  },
+  "gt180": {
+   "central_share_pct": 3.58,
+   "variant_loose": {
+    "cut": ">=2.5%",
+    "band_items": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "note": "180dpd central equivalent 3.58% sits inside the 2.5-5.0 band"
+   },
+   "variant_tight": {
+    "cut": ">=5.0%",
+    "band_items": [
+     23,
+     24,
+     25
+    ]
+   }
+  },
+  "gt720": {
+   "central_share_pct": 14.33,
+   "variant_only": {
+    "cut": ">=10%",
+    "band_items": [
+     25
+    ],
+    "note": "720dpd central equivalent 14.3% exceeds the top published edge; the 10%+ band is the only available cut and includes loans from about 500dpd (central), overstating the matched denominator and understating the E&W intensity: conservative for the gap claim"
+   }
+  }
+ },
+ "csv": "data/processed/severity_crosswalk.csv",
+ "limit": "no loan-level UK data exists to validate the mapping empirically; the grid bounds stand in for that validation and every downstream figure is reported across the bounds",
+ "pass": true
+}

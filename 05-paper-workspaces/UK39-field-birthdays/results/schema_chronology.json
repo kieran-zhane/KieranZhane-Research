@@ -1,0 +1,269 @@
+{
+ "retrieved": "2026-07-24",
+ "chronology": {
+  "freddie_sflld": {
+   "register": "Freddie Mac Single-Family Loan-Level Dataset",
+   "documentation": [
+    {
+     "doc": "SFLLD Release Notes, January 2026 edition",
+     "url": "https://www.freddiemac.com/fmac-resources/research/pdf/release_notes.pdf",
+     "retrieved": "2026-07-24"
+    }
+   ],
+   "events": [
+    {
+     "event": "Release 25, September 2020: added disclosure of delinquency due to natural disaster or national emergency, of the borrower payment relief option (forbearance, repayment, trial mod) for a given servicing cycle, and of a Deferred Payment Plan flag",
+     "fields": [
+      "delinquency_due_to_disaster",
+      "borrower_assistance_status_code",
+      "payment_deferral_flag"
+     ],
+     "computed_population_start": {
+      "delinquency_due_to_disaster": "201404",
+      "borrower_assistance_status_code": "201401",
+      "payment_deferral_flag": "201611"
+     },
+     "reading": "population starts are BACKFILL HORIZONS of the September 2020 disclosure, not events; identical in all 27 vintages"
+    },
+    {
+     "event": "Release 21, October 2018: 'Disclose Estimated LTV to the performance dataset', calculated for cycles on or after April 2017",
+     "fields": [
+      "estimated_loan_to_value"
+     ],
+     "computed_population_start": {
+      "estimated_loan_to_value": "201704"
+     },
+     "reading": "documented limited backfill to 2017-04"
+    },
+    {
+     "event": "Release 24, April 2020: added columns for Removal UPB and Delinquent Accrued Interest dollar amounts",
+     "fields": [
+      "zero_balance_removal_upb",
+      "delinquent_accrued_interest"
+     ],
+     "computed_population_start": {
+      "zero_balance_removal_upb": "1999",
+      "delinquent_accrued_interest": "2000"
+     },
+     "reading": "FULLY backfilled: the 2020 schema event is invisible in the population history, which shows lifecycle onset 1999/2000 instead"
+    },
+    {
+     "event": "Release 28, July 2021: inclusion of monthly modification cost in the performance dataset",
+     "fields": [
+      "current_month_modification_cost"
+     ],
+     "computed_population_start": {
+      "current_month_modification_cost": "2000"
+     },
+     "reading": "fully backfilled, schema event invisible in population history"
+    }
+   ]
+  },
+  "hmda_lar": {
+   "register": "HMDA Loan/Application Register (public LAR)",
+   "documentation": [
+    {
+     "doc": "Home Mortgage Disclosure (Regulation C) final rule, 80 FR 66128, 28 October 2015; most data collection provisions effective 1 January 2018",
+     "url": "https://www.federalregister.gov/documents/2015/10/28/2015-26607/home-mortgage-disclosure-regulation-c",
+     "retrieved": "cited; rule identity and effective date are matters of public record"
+    },
+    {
+     "doc": "FFIEC/CFPB Public LAR data fields documentation (2018 onwards schema)",
+     "url": "https://ffiec.cfpb.gov/documentation/publications/loan-level-datasets/lar-data-fields",
+     "retrieved": "cited"
+    },
+    {
+     "doc": "EGRRCPA partial exemptions (2018), reflected as 'Exempt' tokens in the public LAR",
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1003/",
+     "retrieved": "cited"
+    }
+   ],
+   "events": [
+    {
+     "event": "2018 reporting expansion: 59 fields born at a stroke (computed, DC census), 5 fields die",
+     "reading": "upgrade-born by regulation fixed in 2015, effective 2018-01-01; no coincident borrower phenomenon"
+    }
+   ]
+  },
+  "uk_epc": {
+   "register": "UK EPC domestic certificates, England and Wales",
+   "documentation": [
+    {
+     "doc": "SAP 2012 The Government's Standard Assessment Procedure, version 9.92 (October 2013), BRE",
+     "url": "https://files.bregroup.com/SAP/SAP-2012_9-92.pdf",
+     "retrieved": "2026-07-24"
+    },
+    {
+     "doc": "RdSAP Conventions for RdSAP 9.92 (v8.1, August 2015; v9.0, August 2016), BRE",
+     "url": "https://files.bregroup.com/bre-co-uk-file-library-copy/filelibrary/SAP/2012/RdSAP-Conventions.pdf",
+     "retrieved": "2026-07-24"
+    },
+    {
+     "doc": "Practitioner documentation of the 8 December 2014 EPC process change (extra measurements and photos mandatory)",
+     "url": "https://www.london-epc.co.uk/changes-epc-process/",
+     "retrieved": "2026-07-24",
+     "note": "secondary source; the computed monthly series dates the go-live independently"
+    },
+    {
+     "doc": "MHCLG EPC open data service (get-energy-performance-data.communities.gov.uk), UPRN fields added to the published extract November 2020",
+     "url": "https://get-energy-performance-data.communities.gov.uk/guidance",
+     "retrieved": "2026-07-24",
+     "note": "service guidance index retrieved; the November 2020 UPRN addition is recorded in the scout verification (WAVE3-REPLICATION, verified live 2026-07-23) and its backfill is COMPUTED on the full file here"
+    }
+   ],
+   "events": [
+    {
+     "event": "RdSAP 2012 (9.92) go-live for lodgements, 8 December 2014",
+     "fields": [
+      "mains_gas_flag",
+      "photo_supply"
+     ],
+     "reading": "upgrade-born: methodology vintage, no gas or photography phenomenon"
+    },
+    {
+     "event": "UPRN added to published extract November 2020, backfilled to all lodgement years",
+     "fields": [
+      "uprn",
+      "uprn_source"
+     ],
+     "reading": "fully backfilled release event, invisible in population history"
+    }
+   ]
+  },
+  "fr_dpe": {
+   "register": "France DPE (ADEME open data, both generations)",
+   "documentation": [
+    {
+     "doc": "Arrete du 31 mars 2021 relatif aux methodes et procedures applicables au diagnostic de performance energetique (JORF), applicable 1 July 2021; DPE made opposable by loi ELAN art. 179",
+     "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043353381",
+     "retrieved": "cited"
+    },
+    {
+     "doc": "ADEME publishes the two generations as separate datasets titled 'avant juillet 2021' and 'depuis juillet 2021'",
+     "url": "https://data.ademe.fr/datasets/dpe-france",
+     "retrieved": "2026-07-23/24 (computed from the API)"
+    }
+   ],
+   "events": [
+    {
+     "event": "register re-versioning 1 July 2021: 22-field schema replaced by 230-field schema, 3 substantive names survive",
+     "reading": "upgrade-born: regulatory reform fixed in advance; the June 2021 lodgement rush and July trough are a real anticipation phenomenon in VOLUME, so volume series are contaminated at the boundary and the demonstration uses a field-presence share instead"
+    }
+   ]
+  },
+  "nl_ep_online": {
+   "register": "Netherlands EP-Online",
+   "documentation": [
+    {
+     "doc": "RVO: energy labels registered from 1 January 2021 are calculated under NTA 8800 (kWh/m2/yr); earlier labels under EI/EPC methodologies",
+     "url": "https://www.rvo.nl/onderwerpen/wetten-en-regels-gebouwen/nta-8800",
+     "retrieved": "cited"
+    }
+   ],
+   "events": [
+    {
+     "event": "NTA 8800 methodology switch 2021-01-01",
+     "reading": "documented upgrade-born event; data check BLOCKED user-side (free instant API key, named unblock)"
+    }
+   ]
+  }
+ },
+ "classification": [
+  {
+   "register": "Freddie",
+   "field": "borrower_assistance_status_code",
+   "population_birth": "201401",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "disclosed at Release 25 (2020-09) with backfill to 2014-01; no assistance phenomenon at 2014-01 (HAMP-era loss mitigation ran from 2009; witnesses show distress peaked 2010 and moved nowhere at the birthday)"
+  },
+  {
+   "register": "Freddie",
+   "field": "payment_deferral_flag",
+   "population_birth": "201611",
+   "class": "phenomenon_linked",
+   "in_clean_set": false,
+   "reason": "the deferred payment plan is itself a servicing solution rolled out in the window it is recorded (disaster relief 2017 onwards, COVID deferral 2020); a break at its population start is partly real. UK-M4 leaned on this field; it is EXCLUDED from the clean headline here"
+  },
+  {
+   "register": "Freddie",
+   "field": "delinquency_due_to_disaster",
+   "population_birth": "201404",
+   "class": "phenomenon_linked",
+   "in_clean_set": false,
+   "reason": "material population begins with the 2017 hurricane season; the naive series conflates the 2020-09 disclosure backfill horizon with a recurring phenomenon; excluded (conservative)"
+  },
+  {
+   "register": "Freddie",
+   "field": "estimated_loan_to_value",
+   "population_birth": "201704",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "AVM-based disclosure enhancement, Release 21 (2018-10), documented limited backfill to April 2017 cycles; no collateral phenomenon at 2017-04"
+  },
+  {
+   "register": "Freddie",
+   "field": "liquidation-outcome and cost fields first populated 2000-2001 (mi_recoveries, net_sale_proceeds, expenses, modification costs, delinquent_accrued_interest, zero_balance_removal_upb and kin)",
+   "population_birth": "2000-2001",
+   "class": "lifecycle_mechanical",
+   "in_clean_set": false,
+   "reason": "population onset is loan seasoning after the 1999Q3 window start (loans must first liquidate or modify), not a schema event; several of these columns were in fact ADDED in Releases 24 and 28 (2020-2021) and fully backfilled, so their true schema events are invisible in population history (attack 2 exhibit)"
+  },
+  {
+   "register": "HMDA",
+   "field": "59 fields born 2018 (incl. applicant_age_above_62)",
+   "population_birth": "2018",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "2015 Regulation C final rule, adopted 2015-10, effective 2018-01-01; regulation fixed years before the data; no borrower phenomenon at the boundary"
+  },
+  {
+   "register": "UK EPC",
+   "field": "mains_gas_flag",
+   "population_birth": "2014-12",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "RdSAP 2012 (9.92) go-live 2014-12-08; a methodology vintage, not a change in gas penetration (witness: mainheat_description gas share continuous through the boundary)"
+  },
+  {
+   "register": "UK EPC",
+   "field": "photo_supply",
+   "population_birth": "2014-12",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "same event (photos mandatory under the 9.92 process)"
+  },
+  {
+   "register": "UK EPC",
+   "field": "glazed_area, glazed_type, heat_loss_corridor",
+   "population_birth": "2014-12",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "same RdSAP 9.92 event, found only by the FULL-FILE census (glazing detail and heat-loss-corridor measurements added with the 9.92 data set; heat_loss_corridor is conditional on flats so plateaus near 19 per cent)"
+  },
+  {
+   "register": "UK EPC",
+   "field": "tenure",
+   "population_birth": "ramp 2012-2015",
+   "class": "undocumented",
+   "in_clean_set": false,
+   "reason": "ramp, not a step; no release document found dating it; measured but not classified (programme rule: undocumented, never inferred)"
+  },
+  {
+   "register": "FR DPE",
+   "field": "register re-versioning (230-field schema incl. surface_habitable_logement)",
+   "population_birth": "2021-07",
+   "class": "reporting_only",
+   "in_clean_set": true,
+   "reason": "regulatory re-versioning fixed in advance (arrete 2021-03-31, applicable 2021-07-01); volume series at the boundary carry a real anticipation rush and are NOT used; the field-presence share is"
+  },
+  {
+   "register": "NL EP-Online",
+   "field": "NTA 8800 switch",
+   "population_birth": "2021-01",
+   "class": "reporting_only",
+   "in_clean_set": false,
+   "reason": "documented upgrade-born event but the data check is blocked user-side (API key); cannot enter a computed headline"
+  }
+ ]
+}

@@ -1,0 +1,795 @@
+{
+ "script": "07_attack.py",
+ "seed": 0,
+ "attack1_severity_matching": {
+  "cells": {
+   "2024": {
+    "gt90|loose_ge1.5": {
+     "ie_stock": 32694.0,
+     "ie_per_1000": 3.33,
+     "ew_stock": 176451.0,
+     "ew_per_1000": 46.52,
+     "ew_over_ie": 13.95,
+     "ci95": [
+      11.55,
+      16.85
+     ]
+    },
+    "gt90|tight_ge2.5": {
+     "ie_stock": 32694.0,
+     "ie_per_1000": 3.33,
+     "ew_stock": 141463.0,
+     "ew_per_1000": 58.03,
+     "ew_over_ie": 17.41,
+     "ci95": [
+      14.41,
+      21.02
+     ]
+    },
+    "gt90|gridmax_ge5.0": {
+     "ie_stock": 32694.0,
+     "ie_per_1000": 3.33,
+     "ew_stock": 97790.0,
+     "ew_per_1000": 83.94,
+     "ew_over_ie": 25.18,
+     "ci95": [
+      20.85,
+      30.41
+     ]
+    },
+    "gt180|loose_ge2.5": {
+     "ie_stock": 28522.0,
+     "ie_per_1000": 3.82,
+     "ew_stock": 141463.0,
+     "ew_per_1000": 58.03,
+     "ew_over_ie": 15.18,
+     "ci95": [
+      12.57,
+      18.34
+     ]
+    },
+    "gt180|tight_ge5.0": {
+     "ie_stock": 28522.0,
+     "ie_per_1000": 3.82,
+     "ew_stock": 97790.0,
+     "ew_per_1000": 83.94,
+     "ew_over_ie": 21.97,
+     "ci95": [
+      18.19,
+      26.53
+     ]
+    },
+    "gt180|gridmax_ge7.5": {
+     "ie_stock": 28522.0,
+     "ie_per_1000": 3.82,
+     "ew_stock": 74759.0,
+     "ew_per_1000": 109.81,
+     "ew_over_ie": 28.73,
+     "ci95": [
+      23.79,
+      34.7
+     ]
+    },
+    "gt720|only_ge10": {
+     "ie_stock": 18916.0,
+     "ie_per_1000": 5.76,
+     "ew_stock": 59404.0,
+     "ew_per_1000": 138.19,
+     "ew_over_ie": 23.98,
+     "ci95": [
+      19.86,
+      28.96
+     ]
+    }
+   },
+   "2025": {
+    "gt90|loose_ge1.5": {
+     "ie_stock": 26449.0,
+     "ie_per_1000": 4.8,
+     "ew_stock": 160160.0,
+     "ew_per_1000": 58.8,
+     "ew_over_ie": 12.25,
+     "ci95": [
+      10.28,
+      14.59
+     ]
+    },
+    "gt90|tight_ge2.5": {
+     "ie_stock": 26449.0,
+     "ie_per_1000": 4.8,
+     "ew_stock": 127756.0,
+     "ew_per_1000": 73.72,
+     "ew_over_ie": 15.35,
+     "ci95": [
+      12.89,
+      18.29
+     ]
+    },
+    "gt90|gridmax_ge5.0": {
+     "ie_stock": 26449.0,
+     "ie_per_1000": 4.8,
+     "ew_stock": 88026.0,
+     "ew_per_1000": 106.99,
+     "ew_over_ie": 22.28,
+     "ci95": [
+      18.71,
+      26.54
+     ]
+    },
+    "gt180|loose_ge2.5": {
+     "ie_stock": 23310.0,
+     "ie_per_1000": 5.45,
+     "ew_stock": 127756.0,
+     "ew_per_1000": 73.72,
+     "ew_over_ie": 13.53,
+     "ci95": [
+      11.36,
+      16.12
+     ]
+    },
+    "gt180|tight_ge5.0": {
+     "ie_stock": 23310.0,
+     "ie_per_1000": 5.45,
+     "ew_stock": 88026.0,
+     "ew_per_1000": 106.99,
+     "ew_over_ie": 19.64,
+     "ci95": [
+      16.49,
+      23.39
+     ]
+    },
+    "gt180|gridmax_ge7.5": {
+     "ie_stock": 23310.0,
+     "ie_per_1000": 5.45,
+     "ew_stock": 67913.0,
+     "ew_per_1000": 138.68,
+     "ew_over_ie": 25.45,
+     "ci95": [
+      21.37,
+      30.32
+     ]
+    },
+    "gt720|only_ge10": {
+     "ie_stock": 16598.0,
+     "ie_per_1000": 7.65,
+     "ew_stock": 55125.0,
+     "ew_per_1000": 170.85,
+     "ew_over_ie": 22.33,
+     "ci95": [
+      18.75,
+      26.6
+     ]
+    }
+   }
+  },
+  "range_2024": {
+   "min": 13.95,
+   "min_cut": "gt90|loose_ge1.5",
+   "max": 28.73,
+   "max_cut": "gt180|gridmax_ge7.5"
+  },
+  "reading": "matching on arrears depth does not close the gap"
+ },
+ "attack1_us_classification": {
+  "delay_ratio_range": [
+   1.75,
+   1.91
+  ],
+  "ex_covid": 1.91,
+  "gfc_only": 2.0
+ },
+ "attack2_convention_grid": {
+  "2024": [
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.04,
+    "ew_per_1000": 43.05,
+    "ew_over_ie": 14.14,
+    "ci95": [
+     11.71,
+     17.08
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.48,
+    "ew_per_1000": 43.05,
+    "ew_over_ie": 29.09,
+    "ci95": [
+     22.22,
+     38.08
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.04,
+    "ew_per_1000": 44.46,
+    "ew_over_ie": 14.61,
+    "ci95": [
+     12.09,
+     17.64
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.48,
+    "ew_per_1000": 44.46,
+    "ew_over_ie": 30.04,
+    "ci95": [
+     22.95,
+     39.32
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.12,
+    "ew_per_1000": 43.04,
+    "ew_over_ie": 13.79,
+    "ci95": [
+     11.42,
+     16.65
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.52,
+    "ew_per_1000": 43.04,
+    "ew_over_ie": 28.35,
+    "ci95": [
+     21.66,
+     37.12
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.12,
+    "ew_per_1000": 44.56,
+    "ew_over_ie": 14.27,
+    "ci95": [
+     11.82,
+     17.24
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.52,
+    "ew_per_1000": 44.56,
+    "ew_over_ie": 29.35,
+    "ci95": [
+     22.42,
+     38.42
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.2,
+    "ew_per_1000": 44.0,
+    "ew_over_ie": 13.75,
+    "ci95": [
+     11.39,
+     16.61
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.56,
+    "ew_per_1000": 44.0,
+    "ew_over_ie": 28.28,
+    "ci95": [
+     21.6,
+     37.02
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.2,
+    "ew_per_1000": 45.63,
+    "ew_over_ie": 14.26,
+    "ci95": [
+     11.81,
+     17.22
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.56,
+    "ew_per_1000": 45.63,
+    "ew_over_ie": 29.33,
+    "ci95": [
+     22.4,
+     38.39
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.33,
+    "ew_per_1000": 44.7,
+    "ew_over_ie": 13.41,
+    "ci95": [
+     11.1,
+     16.19
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.62,
+    "ew_per_1000": 44.7,
+    "ew_over_ie": 27.57,
+    "ci95": [
+     21.06,
+     36.09
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.33,
+    "ew_per_1000": 46.52,
+    "ew_over_ie": 13.95,
+    "ci95": [
+     11.55,
+     16.85
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.62,
+    "ew_per_1000": 46.52,
+    "ew_over_ie": 28.7,
+    "ci95": [
+     21.92,
+     37.57
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.17,
+    "ew_per_1000": 43.69,
+    "ew_over_ie": 13.78,
+    "ci95": [
+     11.41,
+     16.64
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.54,
+    "ew_per_1000": 43.69,
+    "ew_over_ie": 28.33,
+    "ci95": [
+     21.64,
+     37.09
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.17,
+    "ew_per_1000": 45.28,
+    "ew_over_ie": 14.28,
+    "ci95": [
+     11.82,
+     17.24
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.54,
+    "ew_per_1000": 45.28,
+    "ew_over_ie": 29.36,
+    "ci95": [
+     22.43,
+     38.44
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.0,
+    "ew_per_1000": 43.45,
+    "ew_over_ie": 14.5,
+    "ci95": [
+     12.01,
+     17.51
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.46,
+    "ew_per_1000": 43.45,
+    "ew_over_ie": 29.82,
+    "ci95": [
+     22.78,
+     39.04
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.0,
+    "ew_per_1000": 44.68,
+    "ew_over_ie": 14.91,
+    "ci95": [
+     12.35,
+     18.01
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 1.46,
+    "ew_per_1000": 44.68,
+    "ew_over_ie": 30.67,
+    "ci95": [
+     23.43,
+     40.14
+    ]
+   }
+  ],
+  "2025": [
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.07,
+    "ew_per_1000": 51.99,
+    "ew_over_ie": 12.78,
+    "ci95": [
+     10.73,
+     15.22
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.53,
+    "ew_per_1000": 51.99,
+    "ew_over_ie": 20.55,
+    "ci95": [
+     16.47,
+     25.63
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.07,
+    "ew_per_1000": 54.29,
+    "ew_over_ie": 13.35,
+    "ci95": [
+     11.2,
+     15.9
+    ]
+   },
+   {
+    "denominator_quarter": "Q1",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.53,
+    "ew_per_1000": 54.29,
+    "ew_over_ie": 21.45,
+    "ci95": [
+     17.2,
+     26.76
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.3,
+    "ew_per_1000": 52.97,
+    "ew_over_ie": 12.31,
+    "ci95": [
+     10.34,
+     14.66
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.68,
+    "ew_per_1000": 52.97,
+    "ew_over_ie": 19.79,
+    "ci95": [
+     15.87,
+     24.69
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.3,
+    "ew_per_1000": 55.67,
+    "ew_over_ie": 12.94,
+    "ci95": [
+     10.86,
+     15.41
+    ]
+   },
+   {
+    "denominator_quarter": "Q2",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.68,
+    "ew_per_1000": 55.67,
+    "ew_over_ie": 20.8,
+    "ci95": [
+     16.68,
+     25.95
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.39,
+    "ew_per_1000": 55.1,
+    "ew_over_ie": 12.54,
+    "ci95": [
+     10.53,
+     14.94
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.73,
+    "ew_per_1000": 55.1,
+    "ew_over_ie": 20.16,
+    "ci95": [
+     16.17,
+     25.15
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.39,
+    "ew_per_1000": 58.18,
+    "ew_over_ie": 13.24,
+    "ci95": [
+     11.12,
+     15.78
+    ]
+   },
+   {
+    "denominator_quarter": "Q3",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.73,
+    "ew_per_1000": 58.18,
+    "ew_over_ie": 21.29,
+    "ci95": [
+     17.07,
+     26.56
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.8,
+    "ew_per_1000": 55.59,
+    "ew_over_ie": 11.58,
+    "ci95": [
+     9.72,
+     13.79
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.99,
+    "ew_per_1000": 55.59,
+    "ew_over_ie": 18.61,
+    "ci95": [
+     14.92,
+     23.21
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.8,
+    "ew_per_1000": 58.8,
+    "ew_over_ie": 12.25,
+    "ci95": [
+     10.28,
+     14.59
+    ]
+   },
+   {
+    "denominator_quarter": "Q4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.99,
+    "ew_per_1000": 58.8,
+    "ew_over_ie": 19.69,
+    "ci95": [
+     15.78,
+     24.56
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.38,
+    "ew_per_1000": 53.87,
+    "ew_over_ie": 12.31,
+    "ci95": [
+     10.34,
+     14.66
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.72,
+    "ew_per_1000": 53.87,
+    "ew_over_ie": 19.79,
+    "ci95": [
+     15.87,
+     24.69
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 4.38,
+    "ew_per_1000": 56.68,
+    "ew_over_ie": 12.95,
+    "ci95": [
+     10.87,
+     15.43
+    ]
+   },
+   {
+    "denominator_quarter": "mean4Q",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.72,
+    "ew_per_1000": 56.68,
+    "ew_over_ie": 20.82,
+    "ci95": [
+     16.69,
+     25.97
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.88,
+    "ew_per_1000": 51.28,
+    "ew_over_ie": 13.2,
+    "ci95": [
+     11.08,
+     15.72
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "incl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.42,
+    "ew_per_1000": 51.28,
+    "ew_over_ie": 21.22,
+    "ci95": [
+     17.01,
+     26.47
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "incl_voluntary",
+    "ie_per_1000": 3.88,
+    "ew_per_1000": 53.37,
+    "ew_over_ie": 13.74,
+    "ci95": [
+     11.54,
+     16.37
+    ]
+   },
+   {
+    "denominator_quarter": "prevQ4",
+    "ew_scope": "excl_in_possession",
+    "ie_numerator": "on_order_only",
+    "ie_per_1000": 2.42,
+    "ew_per_1000": 53.37,
+    "ew_over_ie": 22.09,
+    "ci95": [
+     17.71,
+     27.55
+    ]
+   }
+  ]
+ },
+ "abstract_number": {
+  "least_favourable_cut": "convention|Q4|incl_in_possession",
+  "ew_over_ie": 13.41,
+  "ci95": [
+   11.1,
+   16.19
+  ],
+  "named_unmatched_2024": 13.4,
+  "all_candidate_cuts": {
+   "matched|gt90|loose_ge1.5": 13.95,
+   "matched|gt90|tight_ge2.5": 17.41,
+   "matched|gt90|gridmax_ge5.0": 25.18,
+   "matched|gt180|loose_ge2.5": 15.18,
+   "matched|gt180|tight_ge5.0": 21.97,
+   "matched|gt180|gridmax_ge7.5": 28.73,
+   "matched|gt720|only_ge10": 23.98,
+   "convention|Q1|incl_in_possession": 14.14,
+   "convention|Q1|excl_in_possession": 14.61,
+   "convention|Q2|incl_in_possession": 13.79,
+   "convention|Q2|excl_in_possession": 14.27,
+   "convention|Q3|incl_in_possession": 13.75,
+   "convention|Q3|excl_in_possession": 14.26,
+   "convention|Q4|incl_in_possession": 13.41,
+   "convention|Q4|excl_in_possession": 13.95,
+   "convention|mean4Q|incl_in_possession": 13.78,
+   "convention|mean4Q|excl_in_possession": 14.28,
+   "convention|prevQ4|incl_in_possession": 14.5,
+   "convention|prevQ4|excl_in_possession": 14.91
+  },
+  "verdict": "SURVIVES"
+ },
+ "pass": true
+}

@@ -1,0 +1,104 @@
+{
+ "script": "05_cbi_reconciliation.py",
+ "seed": 0,
+ "cells_total": 244,
+ "cells_full": 186,
+ "identity_share_exact_in_full_cells": 0.4247,
+ "identity_max_abs_residual_full_cells": 260.0,
+ "partial_cells": 58,
+ "partial_classification": {
+  "suppression_residual_reconstructs": 34,
+  "zero_consistent": 24
+ },
+ "continuity_breaks": 53,
+ "annual_flow_bounds": {
+  "2009": {
+   "reported": 211.0,
+   "upper": 211.0,
+   "gap": 0.0
+  },
+  "2010": {
+   "reported": 362.0,
+   "upper": 362.0,
+   "gap": 0.0
+  },
+  "2011": {
+   "reported": 608.0,
+   "upper": 608.0,
+   "gap": 0.0
+  },
+  "2012": {
+   "reported": 765.0,
+   "upper": 765.0,
+   "gap": 0.0
+  },
+  "2013": {
+   "reported": 1049.0,
+   "upper": 1049.0,
+   "gap": 0.0
+  },
+  "2014": {
+   "reported": 1771.0,
+   "upper": 1825.0,
+   "gap": 54.0
+  },
+  "2015": {
+   "reported": 2376.0,
+   "upper": 2393.0,
+   "gap": 17.0
+  },
+  "2016": {
+   "reported": 2848.0,
+   "upper": 2848.0,
+   "gap": 0.0
+  },
+  "2017": {
+   "reported": 3413.0,
+   "upper": 3419.0,
+   "gap": 6.0
+  },
+  "2018": {
+   "reported": 1303.0,
+   "upper": 1381.0,
+   "gap": 78.0
+  },
+  "2019": {
+   "reported": 718.0,
+   "upper": 718.0,
+   "gap": 0.0
+  },
+  "2020": {
+   "reported": 238.0,
+   "upper": 238.0,
+   "gap": 0.0
+  },
+  "2021": {
+   "reported": 224.0,
+   "upper": 224.0,
+   "gap": 0.0
+  },
+  "2022": {
+   "reported": 128.0,
+   "upper": 129.0,
+   "gap": 1.0
+  },
+  "2023": {
+   "reported": 113.0,
+   "upper": 114.0,
+   "gap": 1.0
+  },
+  "2024": {
+   "reported": 109.0,
+   "upper": 110.0,
+   "gap": 1.0
+  },
+  "2025": {
+   "reported": 127.0,
+   "upper": 128.0,
+   "gap": 1.0
+  }
+ },
+ "csv": "data/processed/cbi_repossession_cells.csv",
+ "verdict": "absent flow cells absorb up to 78 properties in a year; headline uses reported flows and the upper bound is carried as a sensitivity",
+ "pass": true
+}

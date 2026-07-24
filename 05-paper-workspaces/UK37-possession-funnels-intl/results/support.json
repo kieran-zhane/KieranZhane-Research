@@ -1,0 +1,143 @@
+{
+ "script": "08_support.py",
+ "seed": 0,
+ "s1_funnel_stage_matrix": {
+  "2024": {
+   "ireland": {
+    "stock_gt90": 32694.0,
+    "legal_proceedings_stock": 4615.0,
+    "court_incoming": 1135.0,
+    "cc_orders_granted": 141.0,
+    "p_order_given_decided": 0.472,
+    "p_order_given_decided_wilson95": [
+     0.416,
+     0.528
+    ],
+    "repossessions_on_order": 53.0,
+    "repossessions_total": 109.0,
+    "per_1000_gt90": {
+     "in_legal_proceedings": 141.2,
+     "new_proceedings": 34.7,
+     "orders_granted": 4.3,
+     "dispossessions": 3.3
+    }
+   },
+   "england_wales": {
+    "arrears_cases_q4": 183658.0,
+    "moj_claims": 23138.0,
+    "moj_orders": 14595.0,
+    "moj_county_court_repossessions": 3481.0,
+    "mlar_new_possessions": 8209.0,
+    "p_order_given_claim_same_year": 0.631,
+    "per_1000_arrears": {
+     "claims": 126.0,
+     "orders": 79.5,
+     "dispossessions": 44.7
+    },
+    "scope": "MoJ claims/orders are England and Wales; MLAR arrears stock and possessions are UK: stage ratios mix scopes and are labelled accordingly (UK-16 wedge, documented)"
+   },
+   "us_judicial": {
+    "p_completion_given_d180": 0.3087,
+    "median_months": 21.0,
+    "per_1000_loanyears": 90.1
+   },
+   "us_non_judicial": {
+    "p_completion_given_d180": 0.3634,
+    "median_months": 11.0,
+    "per_1000_loanyears": 130.7
+   }
+  }
+ },
+ "s2_ireland_duration_in_proceedings": {
+  "2024Q4": {
+   "counts": {
+    "le1y": 1842.0,
+    "y1_2": 941.0,
+    "y2_5": 744.0,
+    "gt5y": 1088.0
+   },
+   "total_with_hearing": 4615.0,
+   "share_gt2y": 0.397,
+   "share_gt5y": 0.236
+  },
+  "2025Q4": {
+   "counts": {
+    "le1y": 2067.0,
+    "y1_2": 1057.0,
+    "y2_5": 982.0,
+    "gt5y": 933.0
+   },
+   "total_with_hearing": 5039.0,
+   "share_gt2y": 0.38,
+   "share_gt5y": 0.185
+  }
+ },
+ "s3_spain_flows": {
+  "2013": {
+   "filings": 82688.0,
+   "evictions_mortgage": 25811.0,
+   "evictions_per_filing": 0.312
+  },
+  "2014": {
+   "filings": 80785.0,
+   "evictions_mortgage": 28877.0,
+   "evictions_per_filing": 0.357
+  },
+  "2015": {
+   "filings": 68165.0,
+   "evictions_mortgage": 29225.0,
+   "evictions_per_filing": 0.429
+  },
+  "2016": {
+   "filings": 48410.0,
+   "evictions_mortgage": 26397.0,
+   "evictions_per_filing": 0.545
+  },
+  "2017": {
+   "filings": 30094.0,
+   "evictions_mortgage": 22330.0,
+   "evictions_per_filing": 0.742
+  },
+  "2018": {
+   "filings": 27404.0,
+   "evictions_mortgage": 18945.0,
+   "evictions_per_filing": 0.691
+  },
+  "2019": {
+   "filings": 17411.0,
+   "evictions_mortgage": 14193.0,
+   "evictions_per_filing": 0.815
+  },
+  "2020": {
+   "filings": 20460.0,
+   "evictions_mortgage": 6915.0,
+   "evictions_per_filing": 0.338
+  },
+  "2021": {
+   "filings": 27874.0,
+   "evictions_mortgage": 10103.0,
+   "evictions_per_filing": 0.362
+  },
+  "2022": {
+   "filings": 24935.0,
+   "evictions_mortgage": 8509.0,
+   "evictions_per_filing": 0.341
+  },
+  "2023": {
+   "filings": 19577.0,
+   "evictions_mortgage": 5260.0,
+   "evictions_per_filing": 0.269
+  },
+  "2024": {
+   "filings": 23164.0,
+   "evictions_mortgage": 5073.0,
+   "evictions_per_filing": 0.219
+  },
+  "2025": {
+   "filings": 31416.0,
+   "evictions_mortgage": 4346.0,
+   "evictions_per_filing": 0.138
+  }
+ },
+ "pass": true
+}

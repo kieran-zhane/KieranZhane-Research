@@ -1,0 +1,30 @@
+vintages: 27 (1999Q3..2025Q3)
+[1999Q3] 9,893,499 rows  (6s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201612', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2000Q3] 5,578,155 rows  (10s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201612', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201410'}
+[2001Q3] 20,251,354 rows  (23s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201406'}
+[2002Q3] 40,226,912 rows  (48s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201405'}
+[2003Q3] 112,197,571 rows  (122s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201405'}
+[2004Q3] 23,455,100 rows  (138s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2005Q3] 40,446,057 rows  (167s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2006Q3] 17,037,982 rows  (184s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2007Q3] 15,785,583 rows  (202s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2008Q3] 9,637,545 rows  (213s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2009Q3] 28,992,227 rows  (246s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2010Q3] 34,925,627 rows  (273s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2011Q3] 25,209,317 rows  (292s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2012Q3] 51,646,808 rows  (339s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2013Q3] 29,123,187 rows  (375s)  first: {'borrower_assistance_status_code': '201401', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201404'}
+[2014Q3] 21,839,742 rows  (403s)  first: {'borrower_assistance_status_code': '201410', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201410'}
+[2015Q3] 23,822,667 rows  (442s)  first: {'borrower_assistance_status_code': '201510', 'payment_deferral_flag': '201611', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201509'}
+[2016Q3] 31,989,541 rows  (471s)  first: {'borrower_assistance_status_code': '201609', 'payment_deferral_flag': '201701', 'estimated_loan_to_value': '201704', 'delinquency_due_to_disaster': '201610'}
+[2017Q3] 21,313,357 rows  (487s)  first: {'borrower_assistance_status_code': '201708', 'payment_deferral_flag': '201802', 'estimated_loan_to_value': '201707', 'delinquency_due_to_disaster': '201709'}
+[2018Q3] 12,692,929 rows  (498s)  first: {'borrower_assistance_status_code': '201809', 'payment_deferral_flag': '201902', 'estimated_loan_to_value': '201807', 'delinquency_due_to_disaster': '201809'}
+[2019Q3] 21,058,115 rows  (511s)  first: {'borrower_assistance_status_code': '201910', 'payment_deferral_flag': '202001', 'estimated_loan_to_value': '201907', 'delinquency_due_to_disaster': '201909'}
+[2020Q3] 59,418,290 rows  (548s)  first: {'borrower_assistance_status_code': '202008', 'payment_deferral_flag': '202011', 'estimated_loan_to_value': '202007', 'delinquency_due_to_disaster': '202008'}
+[2021Q3] 47,001,603 rows  (577s)  first: {'borrower_assistance_status_code': '202108', 'payment_deferral_flag': '202110', 'estimated_loan_to_value': '202107', 'delinquency_due_to_disaster': '202109'}
+[2022Q3] 11,623,821 rows  (584s)  first: {'borrower_assistance_status_code': '202208', 'payment_deferral_flag': '202212', 'estimated_loan_to_value': '202207', 'delinquency_due_to_disaster': '202209'}
+[2023Q3] 6,108,609 rows  (588s)  first: {'borrower_assistance_status_code': '202309', 'payment_deferral_flag': '202312', 'estimated_loan_to_value': '202307', 'delinquency_due_to_disaster': '202309'}
+[2024Q3] 3,726,597 rows  (590s)  first: {'borrower_assistance_status_code': '202409', 'payment_deferral_flag': '202412', 'estimated_loan_to_value': '202407', 'delinquency_due_to_disaster': '202409'}
+[2025Q3] 254,093 rows  (590s)  first: {'borrower_assistance_status_code': '202508', 'payment_deferral_flag': None, 'estimated_loan_to_value': '202507', 'delinquency_due_to_disaster': '202509'}
+
+DONE in 590.5s -> results/freddie_monthly.json

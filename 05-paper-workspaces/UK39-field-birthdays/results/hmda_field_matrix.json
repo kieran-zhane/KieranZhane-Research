@@ -1,0 +1,959 @@
+{
+ "state": "DC",
+ "records": {
+  "2017": 30927,
+  "2018": 31345
+ },
+ "fields": {
+  "2017": 46,
+  "2018": 99
+ },
+ "matrix_2017": {
+  "as_of_year": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "respondent_id": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "agency_code": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_type": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "property_type": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_purpose": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "owner_occupancy": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_amount_000s": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "preapproval": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "action_taken": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "msamd": {
+   "populated": 30845,
+   "share": 0.9973,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "state_abbr": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "state_code": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "county_code": {
+   "populated": 30855,
+   "share": 0.9977,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "census_tract_number": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_ethnicity": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_1": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_2": {
+   "populated": 339,
+   "share": 0.011,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_3": {
+   "populated": 44,
+   "share": 0.0014,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_4": {
+   "populated": 14,
+   "share": 0.0005,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_5": {
+   "populated": 10,
+   "share": 0.0003,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_race_1": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_race_2": {
+   "populated": 67,
+   "share": 0.0022,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_race_3": {
+   "populated": 3,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_race_4": {
+   "populated": 3,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_race_5": {
+   "populated": 3,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_sex": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co_applicant_sex": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_income_000s": {
+   "populated": 27550,
+   "share": 0.8908,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "purchaser_type": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason_1": {
+   "populated": 3513,
+   "share": 0.1136,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason_2": {
+   "populated": 717,
+   "share": 0.0232,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason_3": {
+   "populated": 100,
+   "share": 0.0032,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "rate_spread": {
+   "populated": 323,
+   "share": 0.0104,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "hoepa_status": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "lien_status": {
+   "populated": 30927,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "edit_status": {
+   "populated": 0,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "sequence_number": {
+   "populated": 0,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "population": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "minority_population": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "hud_median_family_income": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_to_msamd_income": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "number_of_owner_occupied_units": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "number_of_1_to_4_family_units": {
+   "populated": 30846,
+   "share": 0.9974,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "application_date_indicator": {
+   "populated": 0,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  }
+ },
+ "matrix_2018": {
+  "activity_year": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "lei": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_msa-md": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "state_code": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "county_code": {
+   "populated": 31169,
+   "share": 0.9944,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "census_tract": {
+   "populated": 31164,
+   "share": 0.9942,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "conforming_loan_limit": {
+   "populated": 31120,
+   "share": 0.9928,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_loan_product_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_dwelling_category": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_ethnicity": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_race": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "derived_sex": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "action_taken": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "purchaser_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "preapproval": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_purpose": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "lien_status": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "reverse_mortgage": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "open-end_line_of_credit": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "business_or_commercial_purpose": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_amount": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "loan_to_value_ratio": {
+   "populated": 20625,
+   "share": 0.658,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "interest_rate": {
+   "populated": 20882,
+   "share": 0.6662,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "rate_spread": {
+   "populated": 14579,
+   "share": 0.4651,
+   "exempt": 659,
+   "exempt_share": 0.021
+  },
+  "hoepa_status": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "total_loan_costs": {
+   "populated": 16217,
+   "share": 0.5174,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "total_points_and_fees": {
+   "populated": 690,
+   "share": 0.022,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "origination_charges": {
+   "populated": 16424,
+   "share": 0.524,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "discount_points": {
+   "populated": 6292,
+   "share": 0.2007,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "lender_credits": {
+   "populated": 6500,
+   "share": 0.2074,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "loan_term": {
+   "populated": 30854,
+   "share": 0.9843,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "prepayment_penalty_term": {
+   "populated": 2112,
+   "share": 0.0674,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "intro_rate_period": {
+   "populated": 7393,
+   "share": 0.2359,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "negative_amortization": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "interest_only_payment": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "balloon_payment": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "other_nonamortizing_features": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "property_value": {
+   "populated": 25638,
+   "share": 0.8179,
+   "exempt": 661,
+   "exempt_share": 0.0211
+  },
+  "construction_method": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "occupancy_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "manufactured_home_secured_property_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "manufactured_home_land_property_interest": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "total_units": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "multifamily_affordable_units": {
+   "populated": 793,
+   "share": 0.0253,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "income": {
+   "populated": 27818,
+   "share": 0.8875,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "debt_to_income_ratio": {
+   "populated": 20065,
+   "share": 0.6401,
+   "exempt": 660,
+   "exempt_share": 0.0211
+  },
+  "applicant_credit_score_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_credit_score_type": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity-1": {
+   "populated": 31334,
+   "share": 0.9996,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity-2": {
+   "populated": 568,
+   "share": 0.0181,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity-3": {
+   "populated": 17,
+   "share": 0.0005,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity-4": {
+   "populated": 3,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity-5": {
+   "populated": 1,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity-1": {
+   "populated": 31342,
+   "share": 0.9999,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity-2": {
+   "populated": 205,
+   "share": 0.0065,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity-3": {
+   "populated": 4,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity-4": {
+   "populated": 0,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity-5": {
+   "populated": 0,
+   "share": 0.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_ethnicity_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_ethnicity_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race-1": {
+   "populated": 31338,
+   "share": 0.9998,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race-2": {
+   "populated": 1006,
+   "share": 0.0321,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race-3": {
+   "populated": 128,
+   "share": 0.0041,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race-4": {
+   "populated": 12,
+   "share": 0.0004,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race-5": {
+   "populated": 6,
+   "share": 0.0002,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race-1": {
+   "populated": 31342,
+   "share": 0.9999,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race-2": {
+   "populated": 312,
+   "share": 0.01,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race-3": {
+   "populated": 26,
+   "share": 0.0008,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race-4": {
+   "populated": 4,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race-5": {
+   "populated": 2,
+   "share": 0.0001,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_race_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_race_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_sex": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_sex": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_sex_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_sex_observed": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_age": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_age": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "applicant_age_above_62": {
+   "populated": 27445,
+   "share": 0.8756,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "co-applicant_age_above_62": {
+   "populated": 9054,
+   "share": 0.2888,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "submission_of_application": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "initially_payable_to_institution": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "aus-1": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "aus-2": {
+   "populated": 1737,
+   "share": 0.0554,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "aus-3": {
+   "populated": 1085,
+   "share": 0.0346,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "aus-4": {
+   "populated": 695,
+   "share": 0.0222,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "aus-5": {
+   "populated": 537,
+   "share": 0.0171,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason-1": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason-2": {
+   "populated": 1132,
+   "share": 0.0361,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason-3": {
+   "populated": 203,
+   "share": 0.0065,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "denial_reason-4": {
+   "populated": 21,
+   "share": 0.0007,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_population": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_minority_population_percent": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "ffiec_msa_md_median_family_income": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_to_msa_income_percentage": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_owner_occupied_units": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_one_to_four_family_homes": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  },
+  "tract_median_age_of_housing_units": {
+   "populated": 31345,
+   "share": 1.0,
+   "exempt": 0,
+   "exempt_share": 0.0
+  }
+ },
+ "demo_applicant_age": {
+  "series": "share of LAR records with applicant_age_above_62 == 'Yes', missing field coalesced to No (the naive pooled read)",
+  "value_2017": 0.0,
+  "value_2017_note": "applicant_age_above_62 absent from the 2017 schema; the naive coalesce makes the 2017 value 0 by construction",
+  "records_2017": 30927,
+  "value_2018": 0.1525,
+  "records_2018": 31345,
+  "count_2018_yes": 4780,
+  "wilson_95_2018": [
+   0.1486,
+   0.1565
+  ],
+  "field_populated_share_2018": 0.8756,
+  "manufactured_jump_pp": 15.25,
+  "note": "two annual points cannot host a break battery; the discontinuity magnitude is the demonstration statistic for this register"
+ },
+ "fields_2018_fully_populated": [
+  "action_taken",
+  "activity_year",
+  "applicant_age",
+  "applicant_credit_score_type",
+  "applicant_ethnicity-1",
+  "applicant_ethnicity_observed",
+  "applicant_race-1",
+  "applicant_race_observed",
+  "applicant_sex",
+  "applicant_sex_observed",
+  "aus-1",
+  "balloon_payment",
+  "business_or_commercial_purpose",
+  "co-applicant_age",
+  "co-applicant_credit_score_type",
+  "co-applicant_ethnicity-1",
+  "co-applicant_ethnicity_observed",
+  "co-applicant_race-1",
+  "co-applicant_race_observed",
+  "co-applicant_sex",
+  "co-applicant_sex_observed",
+  "construction_method",
+  "denial_reason-1",
+  "derived_dwelling_category",
+  "derived_ethnicity",
+  "derived_loan_product_type",
+  "derived_msa-md",
+  "derived_race",
+  "derived_sex",
+  "ffiec_msa_md_median_family_income",
+  "hoepa_status",
+  "initially_payable_to_institution",
+  "interest_only_payment",
+  "lei",
+  "lien_status",
+  "loan_amount",
+  "loan_purpose",
+  "loan_type",
+  "manufactured_home_land_property_interest",
+  "manufactured_home_secured_property_type",
+  "negative_amortization",
+  "occupancy_type",
+  "open-end_line_of_credit",
+  "other_nonamortizing_features",
+  "preapproval",
+  "purchaser_type",
+  "reverse_mortgage",
+  "state_code",
+  "submission_of_application",
+  "total_units",
+  "tract_median_age_of_housing_units",
+  "tract_minority_population_percent",
+  "tract_one_to_four_family_homes",
+  "tract_owner_occupied_units",
+  "tract_population",
+  "tract_to_msa_income_percentage"
+ ]
+}

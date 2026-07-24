@@ -1,0 +1,146 @@
+{
+ "script": "06_headline.py",
+ "seed": 0,
+ "ireland": {
+  "2024": {
+   "repossessions_total": 109.0,
+   "repossessions_on_order": 53.0,
+   "stock_gt90_q4": 32694.0,
+   "stock_gt180_q4": 28522.0,
+   "stock_gt720_q4": 18916.0,
+   "arrears_total_q4": 49574.0,
+   "per_1000_gt90": 3.33,
+   "per_1000_gt90_poisson95": [
+    2.74,
+    4.02
+   ],
+   "per_1000_gt180": 3.82,
+   "per_1000_gt180_poisson95": [
+    3.14,
+    4.61
+   ],
+   "per_1000_gt720": 5.76,
+   "per_1000_gt720_poisson95": [
+    4.73,
+    6.95
+   ],
+   "share_gt720_of_gt90": 0.579
+  },
+  "2025": {
+   "repossessions_total": 127.0,
+   "repossessions_on_order": 79.0,
+   "stock_gt90_q4": 26449.0,
+   "stock_gt180_q4": 23310.0,
+   "stock_gt720_q4": 16598.0,
+   "arrears_total_q4": 41018.0,
+   "per_1000_gt90": 4.8,
+   "per_1000_gt90_poisson95": [
+    4.0,
+    5.71
+   ],
+   "per_1000_gt180": 5.45,
+   "per_1000_gt180_poisson95": [
+    4.54,
+    6.48
+   ],
+   "per_1000_gt720": 7.65,
+   "per_1000_gt720_poisson95": [
+    6.38,
+    9.1
+   ]
+  }
+ },
+ "england_wales": {
+  "2024": {
+   "new_possessions": 8209.0,
+   "arrears_cases_q4": 183658.0,
+   "per_1000_arrears": 44.7,
+   "per_1000_poisson95": [
+    43.74,
+    45.67
+   ]
+  },
+  "2025": {
+   "new_possessions": 9418.0,
+   "arrears_cases_q4": 169426.0,
+   "per_1000_arrears": 55.59,
+   "per_1000_poisson95": [
+    54.47,
+    56.72
+   ]
+  }
+ },
+ "named_gap_ew_over_ie": {
+  "2024": {
+   "ew_over_ie_ratio": 13.41,
+   "ci95": [
+    11.1,
+    16.19
+   ]
+  },
+  "2025": {
+   "ew_over_ie_ratio": 11.58,
+   "ci95": [
+    9.72,
+    13.79
+   ]
+  }
+ },
+ "us_delay_signature": {
+  "delay_ratio_median_months": 1.91,
+  "judicial_median_months": 21.0,
+  "judicial_median_boot95": [
+   20.0,
+   21.0
+  ],
+  "non_judicial_median_months": 11.0,
+  "non_judicial_median_boot95": [
+   11.0,
+   12.0
+  ],
+  "level_gap_p_completion": -0.0547,
+  "p_completion_judicial": 0.3087,
+  "p_completion_judicial_wilson95": [
+   0.3055,
+   0.3119
+  ],
+  "p_completion_non_judicial": 0.3634,
+  "p_completion_non_judicial_wilson95": [
+   0.3603,
+   0.3665
+  ],
+  "completions_per_1000_loanyears_postD180": {
+   "judicial": 90.1,
+   "non_judicial": 130.7
+  },
+  "range_across_classification_schemes": [
+   1.75,
+   1.91
+  ]
+ },
+ "us_population_benchmark_2024": {
+  "third_party_and_foreclosure_sales": 12059.0,
+  "foreclosure_starts": 78949.0,
+  "mean_60plus_dpd_stock": 230250.0,
+  "sales_per_1000_60plus": 52.37,
+  "starts_per_1000_60plus": 342.88
+ },
+ "spain_flows_2024": {
+  "eh_filings": 23164.0,
+  "lanzamientos_mortgage": 5073.0,
+  "lanz_per_same_year_filing": 0.219,
+  "scope": "flows/events panel only; Spain has no public account-level arrears stock, so it sits outside the matched-severity claim"
+ },
+ "named_statistic": {
+  "definition": "matched-severity dispossession intensity, 2024: completed dispossessions per 1,000 deep-arrears cases (IE: repossessions incl voluntary per 1,000 accounts >90dpd at Q4; E&W: MLAR new possessions per 1,000 MLAR arrears cases at Q4), the E&W/IE ratio, and the US judicial/non-judicial delay ratio at matched D180",
+  "ie_per_1000_gt90_2024": 3.33,
+  "ew_per_1000_arrears_2024": 44.7,
+  "ew_over_ie_2024": 13.41,
+  "ew_over_ie_2024_ci95": [
+   11.1,
+   16.19
+  ],
+  "us_delay_ratio": 1.91
+ },
+ "pass": true
+}

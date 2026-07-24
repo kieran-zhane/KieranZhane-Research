@@ -1,0 +1,216 @@
+{
+  "stage": "G2 scoring",
+  "paper": "UK-34",
+  "date": "2026-07-24",
+  "rubric_source": "results/index_spec.json (pre-registered)",
+  "passages_checked": 19,
+  "passages_failed": 0,
+  "scores": {
+    "CBES": {
+      "arm": "sectoral cumulative 30-year impairment (Chart 4.4)",
+      "G": 0.5,
+      "H": 0.5,
+      "C": 1.0,
+      "R": 1.0,
+      "index": 0.25,
+      "evidence": {
+        "G": {
+          "score": 0.5,
+          "passage": "Chart 4.4: Climate-vulnerable sectors account for a large proportion",
+          "reading": "7-sector x 3-scenario numeric cross-section published chart-only; no machine-readable annex (UK-8 digitised it with a certificate)"
+        },
+        "H": {
+          "score": 0.5,
+          "passage": "Each scenario is assumed to take place over a period of 30 years.",
+          "reading": "no elapsed node: the only published sectoral quantity is the 30-year cumulative object (2021-2050); confrontable now only under UK-8's pre-registered ordinal-stability convention; the strict reading scores 0"
+        },
+        "C": {
+          "score": 1.0,
+          "passage": "were projected by banks to have cumulative impairment rates of 35%, more than twice the aggregate projected impairment rate on corporate portfolios",
+          "reading": "sectoral impairment quantities are published as rates and changes from the scenario's observed start, not versus an unpublished counterfactual path (the counterfactual-relative presentation in Chart 4.3 is portfolio-level, not the scored arm)"
+        },
+        "R": {
+          "score": 1.0,
+          "passage": null,
+          "reading": "Insolvency Service record-level register by SIC on disk in UK-8 (902-row section x quarter panel); register existence is a fact of this programme's holdings, not of the CBES text"
+        }
+      }
+    },
+    "ECB": {
+      "arm": "short-term disorderly sectoral losses by 2024 (Chart 14)",
+      "G": 0.5,
+      "H": 1.0,
+      "C": 0.5,
+      "R": 1.0,
+      "index": 0.25,
+      "evidence": {
+        "G": {
+          "score": 0.5,
+          "passage": "Cumulative loan losses in the short-term disorderly vs baseline scenario by 2024",
+          "reading": "22-sector numeric cross-section, chart-only (no machine-readable annex of Chart 14); digitised in 03 with a perturbation certificate"
+        },
+        "H": {
+          "score": 1.0,
+          "passage": "banks show an increase in cumulated impairments of around 73 basis points compared with the baseline over the scenario horizon",
+          "reading": "the short-term disorderly scenario runs 2022-2024 (Chart 13 axis 2022/2023/2024); end-2024 has elapsed"
+        },
+        "C": {
+          "score": 0.5,
+          "passage": "Losses from 22 GHG-intensive sectors increase significantly in a short-term disorderly transition scenario",
+          "reading": "the chart is titled 'short-term disorderly vs baseline' and the text mixes level language ('cumulated loan losses of more than 200 basis points') with increase language; whether bars are levels or excesses over the model baseline is not stated on the chart, so the confrontation survives only ordinally"
+        },
+        "R": {
+          "score": 1.0,
+          "passage": null,
+          "reading": "EBA transparency NACE template on disk (UK-19) and Eurostat sts_rb_q live; both verified at Stage-0 and built in 04"
+        }
+      }
+    },
+    "FED": {
+      "arm": "transition module PD paths 2023-32 (Figure 10)",
+      "G": 0.0,
+      "H": 0.0,
+      "C": 1.0,
+      "R": 1.0,
+      "index": 0.0,
+      "evidence": {
+        "G": {
+          "score": 0.0,
+          "passage": "Figure 10. Average of participant estimates of probability of default in the transition risk module",
+          "reading": "participant-average PD for 2 portfolios (CRE, corporate) x 2 scenarios: a 2-cell cross-section, below the 5-cell floor at which a rank test can ever reject; no sector breakdown anywhere in the publication"
+        },
+        "H": {
+          "score": 0.0,
+          "passage": "on corporate and CRE loan portfolios over a 10-year horizon from 2023-32",
+          "reading": "window ends 2032; nothing has elapsed"
+        },
+        "C": {
+          "score": 1.0,
+          "passage": "The Federal Reserve did not independently estimate the impact on risk parameters. All reported results are based on estimates provided by participants.",
+          "reading": "Figure 10 shows PD levels under named NGFS pathways; level-anchored, though scenario-conditional; the binding failures are G and H"
+        },
+        "R": {
+          "score": 1.0,
+          "passage": null,
+          "reading": "FFIEC CDR call-report aggregates by loan class (HTTP 200 at Stage-0) match the published asset-class resolution"
+        }
+      },
+      "second_arm_note": {
+        "name": "physical module one-year 2023 hypothetical shock",
+        "C": {
+          "score": 0.0,
+          "passage": "The physical risk module focused on estimating the effect of common and idiosyncratic shocks of varying levels of severity on residential real estate (RRE) and commercial real estate (CRE) loan portfolios over a one-year horizon in 2023",
+          "reading": "conditional on a hypothetical severe hurricane (common shock) that did not occur: counterfactual event, unscoreable"
+        }
+      }
+    },
+    "BOC_OSFI": {
+      "arm": "sectoral PD change vs baseline, nodes 2030/2040/2050",
+      "G": 0.5,
+      "H": 0.0,
+      "C": 0.0,
+      "R": 1.0,
+      "index": 0.0,
+      "evidence": {
+        "G": {
+          "score": 0.5,
+          "passage": "the exposure-weighted average percentage change in PD for each sector (by 2050 relative to the baseline) projected by the estimated credit model",
+          "reading": "9-10 sector numeric cross-section, chart-only (Charts 16-18)"
+        },
+        "H": {
+          "score": 0.0,
+          "passage": "REGEX:2030\\s*\\n2040\\s*\\n2050",
+          "reading": "the published time axis starts at 2030 (Chart 17 nodes 2030/2040/2050); nothing has elapsed"
+        },
+        "C": {
+          "score": 0.0,
+          "passage": "baseline (2019 policies)",
+          "reading": "all credit outputs are percentage changes in PD relative to the 2019-policies counterfactual baseline; baseline PD levels are not published, so no realised quantity can be arithmetically confronted without reconstructing the baseline"
+        },
+        "R": {
+          "score": 1.0,
+          "passage": null,
+          "reading": "OSB insolvency statistics by NAICS reachable (HTTP 200 at Stage-0)"
+        }
+      }
+    },
+    "APRA": {
+      "arm": "ANZSIC-division lending loss rates, changes 2030 to 2050",
+      "G": 0.5,
+      "H": 0.0,
+      "C": 1.0,
+      "R": 0.5,
+      "index": 0.0,
+      "evidence": {
+        "G": {
+          "score": 0.5,
+          "passage": "Aggregate increases in lending losses under the Delayed Transition Scenario arose predominantly from the mining, manufacturing, and transport sectors (Figure 12)",
+          "reading": "ANZSIC-division cross-section, chart-only (Figure 12); regional SA4 arm also chart-only (Figures 3-8)"
+        },
+        "H": {
+          "score": 0.0,
+          "passage": "The NGFS model assumes current climate policies until 2030.",
+          "reading": "the Delayed Transition scenario equals current policies until 2030 by construction, and published quantitative changes are measured from 2030 to 2050; no near-term object exists"
+        },
+        "C": {
+          "score": 1.0,
+          "passage": "increases in loss rates from 2030 to 2050",
+          "reading": "annualised loss rates and their changes are published as levels within scenario, anchored to observable units; the binding failure is H"
+        },
+        "R": {
+          "score": 0.5,
+          "passage": null,
+          "reading": "ASIC insolvency statistics cover the ANZSIC sector arm (HTTP 200); no open bank-loss register exists at SA4 resolution, so the regional arm is uncovered"
+        }
+      }
+    },
+    "ACPR": {
+      "arm": "sectoral cost-of-risk dynamics, intervals 2025/2035/2050",
+      "G": 0.5,
+      "H": 0.0,
+      "C": 0.5,
+      "R": 1.0,
+      "index": 0.0,
+      "evidence": {
+        "G": {
+          "score": 0.5,
+          "passage": "the dynamics of the cost of risk between 2025 and 2050",
+          "reading": "sector cost-of-risk dynamics published chart-only"
+        },
+        "H": {
+          "score": 0.0,
+          "passage": "the dynamics of the cost of risk between 2025 and 2050",
+          "reading": "first projection interval is 2025-2035: nothing has elapsed before 2035"
+        },
+        "C": {
+          "score": 0.5,
+          "passage": "This cost is 12.2% higher than that observed",
+          "reading": "dynamics expressed as variations between scenario bounds and vs the orderly path; partially scenario-relative"
+        },
+        "R": {
+          "score": 1.0,
+          "passage": null,
+          "reading": "Banque de France / INSEE insolvency series by sector are open; not verified at Stage-0 because the leg fails on H regardless"
+        }
+      }
+    }
+  },
+  "headline": {
+    "statistic": "The number of the five first-generation supervisory climate exercises (CBES, ECB 2022 CST, Fed pilot CSA, BoC/OSFI pilot, APRA CVA) whose scoreability index is exactly zero under the graded rubric below, reported with the maximum index value achieved by any exercise. The index of an exercise is the maximum over its published projection arms of the product G x H x C x R.",
+    "zero_count_of_5": 3,
+    "zero_set": [
+      "FED",
+      "BOC_OSFI",
+      "APRA"
+    ],
+    "wilson_95_on_zero_share": [
+      0.2307,
+      0.8824
+    ],
+    "nonzero_indices": {
+      "CBES": 0.25,
+      "ECB": 0.25
+    },
+    "max_index_achieved": 0.25
+  }
+}

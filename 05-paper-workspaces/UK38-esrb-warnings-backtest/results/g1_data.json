@@ -1,0 +1,124 @@
+{
+  "paper": "UK38",
+  "gate": "G1",
+  "date": "2026-07-24",
+  "downloads": [
+    {
+      "file": "ecb/mir_hh_house_outstanding.csv",
+      "url": "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A22.A.R.A.2250.EUR.O",
+      "note": "MIR outstanding-amount annualised agreed rate, lending to households for house purchase, total maturity, by member state; the experienced-rate pass-through conditioner (euro area only)",
+      "status": "already_on_disk",
+      "bytes": 1004852,
+      "sha256": "3b91da550d77bfc86bfe2c4f37c35425632f362bd9925d3eab65e4f136be00ae"
+    },
+    {
+      "file": "bis/cbpol_m.csv",
+      "url": "https://stats.bis.org/api/v1/data/WS_CBPOL/M./all",
+      "note": "BIS central bank policy rates, monthly; universal rate-shock conditioner (euro members mapped to XM)",
+      "status": "already_on_disk",
+      "bytes": 1397655,
+      "sha256": "ff14de2ac8675b4508c1b3a110756f4ce360ae8864580761ff554be0c909d04f"
+    },
+    {
+      "file": "bis/dsr_households_q.csv",
+      "url": "https://stats.bis.org/api/v1/data/WS_DSR/Q..H/all",
+      "note": "BIS debt service ratios, households and NPISHs, quarterly; partial coverage recorded",
+      "status": "already_on_disk",
+      "bytes": 49235,
+      "sha256": "ea4b23c7ad1905c0976510d4ef91664acc7bc10af13c426898bad35ae738a5b2"
+    },
+    {
+      "file": "bis/tc_households_gdp_q.csv",
+      "url": "https://stats.bis.org/api/v1/data/WS_TC/Q..H.A.M.770.A/all",
+      "note": "BIS total credit to households, % of GDP, market value, adjusted for breaks; boom conditioner fill for non-EU members",
+      "status": "already_on_disk",
+      "bytes": 260785,
+      "sha256": "078d86588dc808880e99b4c1318172ec7991f5c3cd8616c00855f017d1ef77ab"
+    },
+    {
+      "file": "bis/spp_gb_q.csv",
+      "url": "https://stats.bis.org/api/v1/data/WS_SPP/Q.GB.N.628/all",
+      "note": "BIS selected residential property prices, GB, nominal index; fills the GB house-price boom and correction conditioners (Eurostat prc_hpi_a has no GB after Brexit); source flagged in the panel",
+      "status": "already_on_disk",
+      "bytes": 1719,
+      "sha256": "40540252982f8ad0bf87b83125dc9c37964683b8a60b47529fff6199791f89ae"
+    },
+    {
+      "file": "eurostat/tipspd22.json",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tipspd22",
+      "note": "Eurostat MIP scoreboard household debt, consolidated, % of GDP; the scoreboard-family boom conditioner",
+      "status": "already_on_disk",
+      "bytes": 32349,
+      "sha256": "a02a9863ae46232d94d97efad1f1ca0f45a075a9f28f42a158476be5a57bc6b5"
+    },
+    {
+      "file": "esrb/esrb.measures_overview_macroprudential_measures.xlsx",
+      "url": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+      "note": "ESRB overview of national macroprudential measures (borrower-based and other), the RQ3 compliance-bound dataset",
+      "status": "already_on_disk",
+      "bytes": 379189,
+      "sha256": "79d7d74140746cc328de84299c21fa7c149df03cd1329f23145041d4b0f88bd1"
+    },
+    {
+      "file": "esrb/rd_20160929_annex2.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/20160929_annex2.en.pdf",
+      "note": "Risk dashboard statistical annex, 29 Sep 2016 issue; vintage nearest the 22 Sep 2016 warning adoptions",
+      "status": "already_on_disk",
+      "bytes": 216161,
+      "sha256": "fa0769f1f6a62f1908dc3a0f5394bb16efe09c2ed6912f838f9857d49c312f4f"
+    },
+    {
+      "file": "esrb/rd_20160929_dashboard.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/20160929_risk_dashboard.en.pdf",
+      "note": "Risk dashboard, 29 Sep 2016 issue",
+      "status": "already_on_disk",
+      "bytes": 1050531,
+      "sha256": "e4aace1f2e4fc44bc874b6957abad816f5ad36ad0dbb1a79703b3713292e813f"
+    },
+    {
+      "file": "esrb/rd_20190704_annex2.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/esrb.risk_dashboard_annex2_190704~834e512b10.en.pdf",
+      "note": "Risk dashboard statistical annex, 4 Jul 2019 issue; vintage bracketing the 27 Jun 2019 adoptions (data cut-off precedes adoption)",
+      "status": "already_on_disk",
+      "bytes": 159623,
+      "sha256": "71a651ff690920b64f0c2479919642b248753babb82eeb9dd204c420845c633c"
+    },
+    {
+      "file": "esrb/rd_20190704_dashboard.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/esrb.risk_dashboard190704~b9dcdd7d57.en.pdf",
+      "note": "Risk dashboard, 4 Jul 2019 issue",
+      "status": "already_on_disk",
+      "bytes": 867508,
+      "sha256": "299a573668e84a73c3027f2b127818dd6074483f3cee9c05150b43fd12881b03"
+    },
+    {
+      "file": "esrb/rd_20211209_annex2.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/esrb.risk_dashboard_annex2_211209~568a30c83d.en.pdf",
+      "note": "Risk dashboard statistical annex, 9 Dec 2021 issue; vintage bracketing the 2 Dec 2021 adoptions (data cut-off precedes adoption)",
+      "status": "already_on_disk",
+      "bytes": 204303,
+      "sha256": "9cd3bb384b69332d5946e83b17a009c1aea5719a87d82fb2ef78eaa3763abba2"
+    },
+    {
+      "file": "esrb/rd_20211209_dashboard.pdf",
+      "url": "https://www.esrb.europa.eu/pub/pdf/dashboard/esrb.risk_dashboard211209~c09aef002a.en.pdf",
+      "note": "Risk dashboard, 9 Dec 2021 issue",
+      "status": "already_on_disk",
+      "bytes": 1069278,
+      "sha256": "7b6fe93fc11eaee3fdd9e722a3a7ef0eb8a7e9736cf576289bc6573776375788"
+    }
+  ],
+  "scoreboard_vintages": {
+    "archive_depth": "ESRB risk dashboard archive reaches issue 1 territory; issues verified on the index page back to 2016-03-24, so every warning cohort has a bracketing vintage",
+    "vintages_on_disk": [
+      "2016-09-29",
+      "2019-07-04",
+      "2021-12-09"
+    ],
+    "note": "Adoption dates 2016-09-22, 2019-06-27, 2021-12-02 are each bracketed by a dashboard issue published within seven days whose data cut-off precedes adoption. The quantitative conditioning in 04_attack.py uses current-vintage Eurostat and BIS series for the same indicator definitions; the vintage PDFs are on disk for manuscript-stage cross-checks and the revision caveat is recorded in RESULTS.md."
+  },
+  "is_li_memo": {
+    "IS": "No open, definition-comparable RRE distress series recovered at this gate. The EBA panel has no IS cell at both endpoints, Eurostat SILC delivery for IS stops before 2022, and the IMF FSI API endpoint attempted (api.imf.org sdmx 2.1, FSANL_PT) returned 404; a whole-book FSI NPL ratio would in any case not be definition-comparable with the IRB RRE defaulted share. IS is a documented exclusion from the outcome sample (warned set 17 of 18 in the union).",
+    "LI": "No comparable open register exists (recorded at Stage 0); documented exclusion, shrinking the warned outcome set to 16 of 18 in the union, 15 on the EBA leg."
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "script": "01_fhfa_tables.py",
+ "seed": 0,
+ "file": "fhfa_fpr_1q2026.pdf",
+ "bytes": 6387936,
+ "sha256_16": "4bdd0fa9981d092a",
+ "pages": 46,
+ "table_1i": {
+  "page": 22,
+  "rows": [
+   "total_loans_serviced_000",
+   "total_delinquent_000",
+   "dpd_30_59_000",
+   "dpd_60_89_000",
+   "dpd_60_plus_000"
+  ],
+  "identity_max_abs_err_000": 1.0
+ },
+ "table_4": {
+  "page": 32,
+  "rows": [
+   "short_sales",
+   "deeds_in_lieu",
+   "third_party_sales",
+   "foreclosure_sales",
+   "third_party_and_foreclosure_sales",
+   "foreclosure_starts"
+  ],
+  "identity_max_abs_err": 0.0
+ },
+ "quarters": [
+  "2022Q1",
+  "2022Q2",
+  "2022Q3",
+  "2022Q4",
+  "2023Q1",
+  "2023Q2",
+  "2023Q3",
+  "2023Q4",
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4",
+  "2026Q1"
+ ],
+ "population_benchmark_per_1000_60plus": {
+  "2022": {
+   "third_party_and_foreclosure_sales": 13375.0,
+   "foreclosure_starts": 76032.0,
+   "mean_60plus_dpd_stock": 285500.0,
+   "sales_per_1000_60plus": 46.85,
+   "starts_per_1000_60plus": 266.31
+  },
+  "2023": {
+   "third_party_and_foreclosure_sales": 14380.0,
+   "foreclosure_starts": 75948.0,
+   "mean_60plus_dpd_stock": 229500.0,
+   "sales_per_1000_60plus": 62.66,
+   "starts_per_1000_60plus": 330.93
+  },
+  "2024": {
+   "third_party_and_foreclosure_sales": 12059.0,
+   "foreclosure_starts": 78949.0,
+   "mean_60plus_dpd_stock": 230250.0,
+   "sales_per_1000_60plus": 52.37,
+   "starts_per_1000_60plus": 342.88
+  },
+  "2025": {
+   "third_party_and_foreclosure_sales": 13127.0,
+   "foreclosure_starts": 94768.0,
+   "mean_60plus_dpd_stock": 242500.0,
+   "sales_per_1000_60plus": 54.13,
+   "starts_per_1000_60plus": 390.8
+  }
+ },
+ "note": "counts in table 1(i) are thousands of loans; table 4 is loans. Enterprises = Fannie Mae + Freddie Mac combined, whole conventional book (30.6-31.0m loans).",
+ "pass": true
+}

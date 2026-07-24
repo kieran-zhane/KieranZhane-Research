@@ -1,0 +1,155 @@
+{
+ "attack1_genuine_change": {
+  "rule": "headline computed on reporting_only events only, classified from register documentation before the break tests",
+  "clean_events": [
+   "Freddie: borrower_assistance_status_code",
+   "Freddie: estimated_loan_to_value",
+   "HMDA: 59 fields born 2018 (incl. applicant_age_above_62)",
+   "UK EPC: mains_gas_flag",
+   "UK EPC: photo_supply",
+   "UK EPC: glazed_area, glazed_type, heat_loss_corridor",
+   "FR DPE: register re-versioning (230-field schema incl. surface_habitable_logement)"
+  ],
+  "removed_events": [
+   {
+    "event": "Freddie: payment_deferral_flag",
+    "class": "phenomenon_linked",
+    "reason": "the deferred payment plan is itself a servicing solution rolled out in the window it is recorded (disaster relief 2017 onwards, COVID deferral 2020); a break at its population start is partly real. UK-M4 leaned on this field; it is EXCLUDED from the clean headline here"
+   },
+   {
+    "event": "Freddie: delinquency_due_to_disaster",
+    "class": "phenomenon_linked",
+    "reason": "material population begins with the 2017 hurricane season; the naive series conflates the 2020-09 disclosure backfill horizon with a recurring phenomenon; excluded (conservative)"
+   },
+   {
+    "event": "Freddie: liquidation-outcome and cost fields first populated 2000-2001 (mi_recoveries, net_sale_proceeds, expenses, modification costs, delinquent_accrued_interest, zero_balance_removal_upb and kin)",
+    "class": "lifecycle_mechanical",
+    "reason": "population onset is loan seasoning after the 1999Q3 window start (loans must first liquidate or modify), not a schema event; several of these columns were in fact ADDED in Releases 24 and 28 (2020-2021) and fully backfilled, so their true schema events are invisible in population history (attack 2 exhibit)"
+   },
+   {
+    "event": "UK EPC: tenure",
+    "class": "undocumented",
+    "reason": "ramp, not a step; no release document found dating it; measured but not classified (programme rule: undocumented, never inferred)"
+   },
+   {
+    "event": "NL EP-Online: NTA 8800 switch",
+    "class": "reporting_only",
+    "reason": "documented upgrade-born event but the data check is blocked user-side (API key); cannot enter a computed headline"
+   }
+  ],
+  "effect_on_headline": "all four demonstration fields survive (each was pre-named from the clean set), but the Freddie clean set shrinks from four candidate instrument births to two: payment_deferral (the UK-M4 exemplar) and delinquency_due_to_disaster are EXCLUDED as phenomenon-linked",
+  "verdict": "headline survives on the clean set; the census vocabulary is weakened (2 of 11 classified events phenomenon-linked, 1 undocumented, 1 lifecycle bundle)"
+ },
+ "attack2_backfill": {
+  "rule": "test each field for retro-population before claiming a break; population history alone cannot date schema events",
+  "demonstration_field_tests": {
+   "freddie_assistance": {
+    "test": "first populated month identical across the 15 vintages originated before the horizon (cohort ages 0 to 15 years at 2014-01); post-horizon vintages start at their own origination, as a calendar event predicts",
+    "distinct_first_months_pre_horizon_vintages": [
+     "201401"
+    ],
+    "pass": true
+   },
+   "epc_mains_gas_flag": {
+    "test": "structural zeros pre-birth in the current release (backfill would erase them)",
+    "share_2012": 0.0,
+    "share_2013": 0.0,
+    "pass": true
+   },
+   "dpe_surface_habitable": {
+    "test": "field structurally absent from the frozen old-register schema (no retro-population possible)",
+    "in_old_schema": false,
+    "pass": true
+   },
+   "hmda_applicant_age": {
+    "test": "2018 fields structurally absent from the 2017 historic-file schema",
+    "in_2017_schema": false,
+    "pass": true
+   }
+  },
+  "all_demonstration_fields_pass": true,
+  "exhibits_where_backfill_breaks_the_reading": {
+   "epc_uprn": {
+    "documented_release": "November 2020",
+    "share_by_lodgement_year": {
+     "2012": 0.9868,
+     "2013": 0.9905,
+     "2014": 0.9915,
+     "2015": 0.9894,
+     "2016": 0.9892,
+     "2017": 0.9877,
+     "2018": 0.9864,
+     "2019": 0.9863,
+     "2020": 0.9829,
+     "2021": 0.9856,
+     "2022": 0.9874,
+     "2023": 0.9878,
+     "2024": 0.9877,
+     "2025": 0.9847,
+     "2026": 0.973
+    },
+    "reading": "full-file: 97 to 99 per cent populated in every lodgement year including 2012; the release event is invisible in population history"
+   },
+   "dpe_old_register_geocoding": {
+    "fields": [
+     "latitude",
+     "longitude",
+     "geo_adresse"
+    ],
+    "latitude_share_by_year": {
+     "2013": 0.713,
+     "2014": 0.824,
+     "2015": 0.823,
+     "2016": 0.822,
+     "2017": 0.819,
+     "2018": 0.817,
+     "2019": 0.817,
+     "2020": 0.819,
+     "2021": 0.817
+    },
+    "reading": "flat at about 0.82 across 2014-2021 lodgement years: publication-time enrichment, not a field birth"
+   },
+   "freddie_full_backfills": {
+    "fields": [
+     "zero_balance_removal_upb (Release 24, 2020-04)",
+     "delinquent_accrued_interest (Release 24, 2020-04)",
+     "current_month_modification_cost (Release 28, 2021-07)"
+    ],
+    "population_history_shows": {
+     "zero_balance_removal_upb": 1999,
+     "delinquent_accrued_interest": 2000,
+     "current_month_modification_cost": 2000
+    },
+    "reading": "documented 2020/2021 schema events appear as 1999-2000 lifecycle onsets: fully backfilled columns misdate their own birth by two decades in a population-history-only reading"
+   }
+  },
+  "verdict": "the four demonstration breaks survive (no retro-population); the GENERAL population-history reading is broken by backfill in three registers, so the audit tool must join population histories to release documentation, which becomes a design requirement, not a caveat"
+ },
+ "census_summary": {
+  "freddie_fields_total": 32,
+  "freddie_mid_window_population_onsets": 18,
+  "epc_fields_total": 93,
+  "epc_mid_window_births_full_file": {
+   "glazed_area": 2014,
+   "glazed_type": 2014,
+   "heat_loss_corridor": 2015,
+   "mains_gas_flag": 2014,
+   "photo_supply": 2014
+  },
+  "hmda_fields_2017": 46,
+  "hmda_fields_2018": 99,
+  "hmda_births_2018": 59,
+  "dpe_new_register_fields": 230,
+  "dpe_new_register_fields_born_after_2021": {
+   "numero_dpe_immeuble_associe": "2022",
+   "facteur_couverture_solaire_n1": "2022",
+   "cop_generateur_n1_ecs_n1": "2022",
+   "type_energie_climatisation": "2022",
+   "surface_totale_capteurs_pv": "2024",
+   "nombre_module": "2026"
+  },
+  "dpe_unqueryable_fields": 11
+ },
+ "overall_attack_outcome": "WEAKENED",
+ "overall_reading": "the four pre-named demonstrations survive both attacks unchanged; the attacks bite the census around them: 2 of 4 Freddie instrument births are phenomenon-linked and leave the clean set (including UK-M4's deferral exemplar), and backfill makes population history alone an unreliable dating instrument in 3 of 5 registers"
+}

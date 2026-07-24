@@ -1,0 +1,17 @@
+[freddie] done
+[epc] done
+[dpe] done
+{
+ "statistic": "manufactured-break magnitude at the documented schema event, one clean upgrade-born field per register, true change zero",
+ "manufactured_jumps_pp": {
+  "freddie": 0.231,
+  "hmda": 15.25,
+  "epc": 71.21,
+  "dpe": 97.861
+ },
+ "least_favourable_register": "freddie",
+ "least_favourable_jump_pp": 0.231
+}
+freddie: top break 202004 (F=146.6, p=0.0001), birthday rank 1; local break 201402 jump 0.231 pp (p=0.0001)
+epc: top break 2014-12 (F=7405.9, p=0.0001), birthday rank 1; local break 2014-12 jump 71.21 pp (p=0.0001)
+dpe: top break 2021-07 (F=148628.1, p=0.0001), birthday rank 1; local break 2021-07 jump 97.861 pp (p=0.0001)

@@ -1,0 +1,74 @@
+{
+  "stage": "G2 confrontation",
+  "paper": "UK-34",
+  "cbes_leg": {
+    "import_source": "UK-8 processed CSVs on disk",
+    "rho_levels_recomputed": -0.3214,
+    "rho_rates_recomputed": 0.0357,
+    "lattice_range": [
+      -0.7143,
+      0.1429
+    ],
+    "n": 7,
+    "exact_critical": 0.7857,
+    "verdict_imported": "not positively informative; sign not robust to trend or rate conventions; no cell reaches the MDE floor"
+  },
+  "ecb_leg": {
+    "grid": {
+      "primary: mean agg vs EBA delta-NPE 202112-202412": {
+        "rho": -0.3667,
+        "exact_p": 0.3363,
+        "n": 9,
+        "exact_critical": 0.7,
+        "reaches_mde": false
+      },
+      "robust: median agg vs EBA delta-NPE": {
+        "rho": -0.5,
+        "exact_p": 0.1777,
+        "n": 9,
+        "exact_critical": 0.7,
+        "reaches_mde": false
+      },
+      "robust: mean agg vs EBA delta-impairment-ratio": {
+        "rho": -0.2667,
+        "exact_p": 0.4933,
+        "n": 9,
+        "exact_critical": 0.7,
+        "reaches_mde": false
+      },
+      "robust: drop L (real estate), n=8": {
+        "rho": -0.0952,
+        "exact_p": 0.8401,
+        "n": 8,
+        "exact_critical": 0.7381,
+        "reaches_mde": false
+      },
+      "robust: Eurostat BKRT pct change 2022-24 vs 2021, n=5": {
+        "rho": 0.1,
+        "exact_p": 0.95,
+        "n": 5,
+        "exact_critical": 0.9,
+        "reaches_mde": false
+      }
+    },
+    "exact_criticals": {
+      "n9": 0.7,
+      "n8": 0.7381,
+      "n7": 0.7857,
+      "n5": 0.9
+    },
+    "stress_propagation": {
+      "rho_95pc": [
+        -0.4667,
+        -0.3333
+      ],
+      "rho_min_max": [
+        -0.5667,
+        -0.3333
+      ],
+      "share_reaching_critical": 0.0
+    },
+    "framing": "capacity demonstrated, verdict withheld: no cut reaches its exact MDE floor",
+    "ranking_statements": "VOIDED by the failed stress certificate in 03; only rho objects with propagated intervals are reported"
+  }
+}

@@ -1,0 +1,130 @@
+ already_on_disk  1,004,852  ecb/mir_hh_house_outstanding.csv
+ already_on_disk  1,397,655  bis/cbpol_m.csv
+ already_on_disk     49,235  bis/dsr_households_q.csv
+ already_on_disk    260,785  bis/tc_households_gdp_q.csv
+ already_on_disk      1,719  bis/spp_gb_q.csv
+ already_on_disk     32,349  eurostat/tipspd22.json
+ already_on_disk    379,189  esrb/esrb.measures_overview_macroprudential_measures.xlsx
+ already_on_disk    216,161  esrb/rd_20160929_annex2.pdf
+ already_on_disk  1,050,531  esrb/rd_20160929_dashboard.pdf
+ already_on_disk    159,623  esrb/rd_20190704_annex2.pdf
+ already_on_disk    867,508  esrb/rd_20190704_dashboard.pdf
+ already_on_disk    204,303  esrb/rd_20211209_annex2.pdf
+ already_on_disk  1,069,278  esrb/rd_20211209_dashboard.pdf
+
+wrote results/g1_data.json
+analysis panel: 31 countries; 18 warned
+coverage: {"d_share_pp": 24, "d_silc_pp": 28, "boom_hpi_15_21": 29, "d_hh_debt_15_21": 29, "dsr_2021q4": 12, "d_policy_pp": 29, "d_mir_out_2112_2312": 18, "hpi_21_24": 29, "d_pre_pp": 25}
+EBA outcome sample: 24 (15 warned, 9 controls)
+hh debt fill via BIS: ['GB', 'NO']
+hh debt missing: ['IS', 'LI']
+policy-rate coverage: 29 | DSR coverage: 12 | MIR coverage: 18
+wrote data/processed/analysis_panel.csv and results/panel.json
+== The named statistic (fixed before the attack)
+   warned-minus-control difference in the 2021Q4-2025Q2 change of the
+   EBA IRB RRE defaulted-loan share, conditional on pre-warning boom
+   intensity and starting defaulted-share level
+
+EBA continuous first cut (n 15 warned, 9 controls):
+  warned median +0.017pp mean -0.108pp
+  control median -0.491pp mean -1.112pp
+  Mann-Whitney exact p 0.0054
+  Hodges-Lehmann shift +0.637pp [95 pct +0.194, +1.798]
+  mean difference +1.004pp (se 0.431), label-permutation p 0.0219
+
+Binary contingency (descriptive only; MDE makes a null uninformative):
+  threshold  0.0pp: warned 8/15 (share 0.53, Wilson [0.30, 0.75]) vs controls 1/9 (share 0.11, Wilson [0.02, 0.43]); Fisher p 0.080; MDE +0.46 -> UNINFORMATIVE
+  threshold 0.25pp: warned 3/15 (share 0.20, Wilson [0.07, 0.45]) vs controls 0/9 (share 0.00, Wilson [0.00, 0.30]); Fisher p 0.266; MDE +0.34 -> UNINFORMATIVE
+
+SILC substitution first cut (n 15 warned, 13 controls):
+  warned median +0.00pp vs control median -0.50pp; MWU p 0.1325; HL +0.30pp [-0.10, +1.00]
+
+wrote results/headline.json
+
+== EBA defaulted-share change (outcome d_share_pp)
+  S0_unconditional       n 24  beta  +1.004pp (se 0.431)  perm p 0.0219 | rank perm p 0.0050
+  S1_boom                n 24  beta  +0.499pp (se 0.456)  perm p 0.2895 | rank perm p 0.0735
+  S2_level               n 24  beta  +0.115pp (se 0.207)  perm p 0.5904 | rank perm p 0.0078
+  S2b_pretrend           n 24  beta  +0.569pp (se 0.416)  perm p 0.1908 | rank perm p 0.0393
+  S3_boom_plus_level     n 24  beta  -0.020pp (se 0.208)  perm p 0.9243 | rank perm p 0.0620
+  S4_full                n 23  beta  -0.236pp (se 0.324)  perm p 0.4785 | rank perm p 0.2970
+
+  S3 jackknife: beta range [-0.120, +0.120]; most influential LT (drop -> -0.120), HU (drop -> +0.120)
+
+  starting-level strata (attack 2, seen directly):
+    low_le1    warned n 10 median +0.121 | control n 3 median -0.057
+    mid_1_2p5  warned n 4 median -0.099 | control n 2 median -0.427
+    high_gt2p5 warned n 1 median -2.828 | control n 4 median -1.855
+
+== EBA excluding thin cells BG HU (BG 2 banks EUR 7m, HU 3 banks EUR 2.2bn) (outcome d_share_pp)
+  S0_unconditional       n 22  beta  +1.160pp (se 0.373)  perm p 0.0006 | rank perm p 0.0016
+  S1_boom                n 22  beta  +0.652pp (se 0.321)  perm p 0.0569 | rank perm p 0.0162
+  S2_level               n 22  beta  +0.223pp (se 0.234)  perm p 0.3533 | rank perm p 0.0035
+  S2b_pretrend           n 22  beta  +0.276pp (se 0.399)  perm p 0.5003 | rank perm p 0.0360
+  S3_boom_plus_level     n 22  beta  +0.117pp (se 0.226)  perm p 0.6132 | rank perm p 0.0337
+  S4_full                n 22  beta  +0.146pp (se 0.286)  perm p 0.6190 | rank perm p 0.1053
+
+== euro-area subsample, experienced mortgage-rate conditioner (outcome d_share_pp)
+  S4_full_mir            n 15  beta  +0.278pp (se 0.429)  perm p 0.5361 | rank perm p 0.5370
+
+== SILC arrears substitution (outcome d_silc_pp)
+  S0_unconditional       n 28  beta  +0.351pp (se 0.327)  perm p 0.3049 | rank perm p 0.1262
+  S1_boom                n 27  beta  +0.374pp (se 0.306)  perm p 0.2327 | rank perm p 0.2231
+  S2_level               n 28  beta  +0.369pp (se 0.340)  perm p 0.2897 | rank perm p 0.1264
+  S3_boom_plus_level     n 27  beta  +0.453pp (se 0.295)  perm p 0.1397 | rank perm p 0.1333
+  S4_full                n 26  beta  +0.330pp (se 0.336)  perm p 0.3356 | rank perm p 0.5958
+
+== least favourable conditioned cut: eba.S3_boom_plus_level beta -0.020pp, worst perm p 0.9243
+wrote results/attack.json
+== 1. conditioned MDEs (80 pct power, alpha 0.05 two-sided)
+  eba            S3_boom_plus_level: se 0.208 -> MDE 0.58pp
+  eba_drop_thin  S3_boom_plus_level: se 0.226 -> MDE 0.63pp
+  silc           S3_boom_plus_level: se 0.295 -> MDE 0.83pp
+  cross-country outcome sd (EBA) 1.12pp: the conditional null excludes warned-control differences well inside the realised spread, so the null IS informative
+
+== 2. RQ2 indicator horse race (Spearman, permutation p)
+  outcome d_share_pp:
+    boom_hpi_15_21         rho +0.137  p 0.5249  (n 24)
+    d_hh_debt_15_21        rho +0.529  p 0.0084  (n 24)
+    hh_debt_gdp_2021       rho +0.343  p 0.1011  (n 24)
+    eba_t0_share_pct       rho -0.854  p 0.0000  (n 24)
+    d_pre_pp               rho +0.413  p 0.0448  (n 24)
+    hpi_21_24              rho -0.374  p 0.0717  (n 24)
+    d_policy_pp            rho -0.449  p 0.0323  (n 23)
+    d_mir_out_2112_2312    rho -0.341  p 0.2131  (n 15)
+    dsr_2021q4             rho +0.385  p 0.2145  (n 12)
+  outcome d_silc_pp:
+    boom_hpi_15_21         rho +0.041  p 0.8377  (n 27)
+    d_hh_debt_15_21        rho +0.286  p 0.1385  (n 28)
+    hh_debt_gdp_2021       rho +0.302  p 0.1175  (n 28)
+    eba_t0_share_pct       rho -0.360  p 0.0854  (n 24)
+    d_pre_pp               rho +0.564  p 0.0047  (n 24)
+    hpi_21_24              rho -0.407  p 0.0359  (n 27)
+    d_policy_pp            rho -0.408  p 0.0340  (n 27)
+    d_mir_out_2112_2312    rho +0.012  p 0.9602  (n 18)
+    dsr_2021q4             rho +0.733  p 0.0129  (n 11)
+  selection gradient (warned vs control, MWU):
+    boom_hpi_15_21         warned   +49.33 vs control   +46.88  p 0.521
+    d_hh_debt_15_21        warned    +1.55 vs control    -3.90  p 0.009
+    hh_debt_gdp_2021       warned   +64.25 vs control   +38.00  p 0.030
+    eba_t0_share_pct       warned    +0.88 vs control    +2.81  p 0.049
+    d_pre_pp               warned    -0.19 vs control    -0.64  p 0.002
+    hpi_21_24              warned   +11.08 vs control   +25.24  p 0.039
+    d_policy_pp            warned    +4.50 vs control    +4.50  p 0.377
+    d_mir_out_2112_2312    warned    +0.51 vs control    +2.47  p 0.045
+
+== 3. warning-intensity rank design
+  n_acts vs d_share_pp: rho +0.544 p 0.0067 (n 24); minimum detectable rho at this n about 0.61
+  n_acts vs d_silc_pp: rho +0.409 p 0.0321 (n 28); minimum detectable rho at this n about 0.56
+  conditioned intensity design: n_acts | t0+boom+debt, rank FL perm p 0.0851 (raw p 0.0067)
+  leverage indicator's own attack: d_hh_debt | t0, rank FL perm p 0.0213
+
+== 4. RQ3: post-warning borrower-based measures (ESRB database)
+  BoBM sheet: 200 measures, 28 countries; types: ['DTI', 'Debt-service-to-income (DSTI)', 'Flexibility quota', 'Loan amortisation', 'Loan maturity', 'Loan-to-income (LTI)'] ...
+  warned countries with a post-warning BBM active by end-2022: 11/18 (share 0.61, Wilson [0.39, 0.80])
+    acted: AT BE CZ FI FR GB IS LU NO SE SK
+    not:   BG DE DK HR HU LI NL
+  outcome medians, warned acted vs warned not: EBA +0.056 vs -0.036 pp; SILC +0.30 vs -0.20 pp (descriptive bound only; adoption is endogenous)
+
+== 5. IS/LI: documented exclusions (memo in results/g1_data.json)
+wrote results/support.json

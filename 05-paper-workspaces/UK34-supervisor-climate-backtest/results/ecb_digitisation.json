@@ -1,0 +1,78 @@
+{
+  "stage": "G1 digitisation",
+  "paper": "UK-34",
+  "seed": 0,
+  "chart14": {
+    "n_bars": 22,
+    "calibration_max_label_residual_bp": 0.134,
+    "values_bp": {
+      "Crop and animal production": 216.0,
+      "Forestry": 86.0,
+      "Mining": 343.0,
+      "Food, beverages and tobacco": 75.3,
+      "Textiles, wood and paper": 87.0,
+      "Refined petroleum products": 533.6,
+      "Chemicals": 92.8,
+      "Pharmaceutical and rubber": 92.8,
+      "Minerals": 272.7,
+      "Basic metals": 152.5,
+      "Electronics and machinery": 68.4,
+      "Motor vehicles": 59.6,
+      "Furniture": 97.7,
+      "Electricity and energy supply": 196.4,
+      "Water collection": 86.0,
+      "Constructions": 79.2,
+      "Wholesale and retail trade": 84.0,
+      "Land": 239.4,
+      "Water": 213.1,
+      "Air": 198.4,
+      "Storage and post": 109.5,
+      "Real estate": 45.0
+    },
+    "in_text_anchor_gt200": {
+      "Refined petroleum products": 533.6,
+      "Mining": 343.0,
+      "Minerals": 272.7,
+      "Land": 239.4
+    },
+    "in_text_anchor_pass": true,
+    "section_aggregate_unweighted_mean_bp": {
+      "A": 151.0,
+      "B": 343.0,
+      "C": 153.24,
+      "D": 196.4,
+      "E": 86.0,
+      "F": 79.2,
+      "G": 84.0,
+      "H": 190.1,
+      "L": 45.0
+    }
+  },
+  "certificate_stress_preregistered": {
+    "n_draws": 20000,
+    "bar_top_jitter_pt": 0.75,
+    "label_jitter_pt": 0.3,
+    "section_ranking_stability": 0.35835,
+    "threshold": 0.95,
+    "pass": false,
+    "per_sector_sd_bp_max": 3.823515199696062,
+    "consequence_if_fail": "full section-ranking statements are voided; 05 must propagate the stress draws into rho and may only report rank-correlation objects with that propagated interval"
+  },
+  "certificate_vector_precision_diagnostic": {
+    "n_draws": 20000,
+    "jitter_pt": 0.15,
+    "section_ranking_stability": 0.9783,
+    "note": "diagnostic only, not the pre-registered certificate"
+  },
+  "section_adjacent_gaps_bp": {
+    "L-F": 34.2,
+    "F-G": 4.8,
+    "G-E": 2.0,
+    "E-A": 65.0,
+    "A-C": 2.24,
+    "C-H": 36.86,
+    "H-D": 6.3,
+    "D-B": 146.6
+  },
+  "chart7_weights_recovered": false
+}

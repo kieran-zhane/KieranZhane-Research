@@ -1,0 +1,475 @@
+{
+  "paper": "UK38",
+  "gate": "G2-support",
+  "seed": 0,
+  "conditioned_mde": {
+    "eba": {
+      "spec": "S3_boom_plus_level",
+      "se_beta": 0.208,
+      "mde_pp": 0.583
+    },
+    "eba_drop_thin": {
+      "spec": "S3_boom_plus_level",
+      "se_beta": 0.226,
+      "mde_pp": 0.633
+    },
+    "silc": {
+      "spec": "S3_boom_plus_level",
+      "se_beta": 0.295,
+      "mde_pp": 0.826
+    },
+    "outcome_sd_eba_pp": 1.117
+  },
+  "rq2_horse_race": {
+    "eba": {
+      "boom_hpi_15_21": {
+        "rho": 0.137,
+        "perm_p": 0.52486,
+        "n": 24
+      },
+      "d_hh_debt_15_21": {
+        "rho": 0.529,
+        "perm_p": 0.00842,
+        "n": 24
+      },
+      "hh_debt_gdp_2021": {
+        "rho": 0.343,
+        "perm_p": 0.10114,
+        "n": 24
+      },
+      "eba_t0_share_pct": {
+        "rho": -0.854,
+        "perm_p": 1e-05,
+        "n": 24
+      },
+      "d_pre_pp": {
+        "rho": 0.413,
+        "perm_p": 0.04485,
+        "n": 24
+      },
+      "hpi_21_24": {
+        "rho": -0.374,
+        "perm_p": 0.07172,
+        "n": 24
+      },
+      "d_policy_pp": {
+        "rho": -0.449,
+        "perm_p": 0.03232,
+        "n": 23
+      },
+      "d_mir_out_2112_2312": {
+        "rho": -0.341,
+        "perm_p": 0.21312,
+        "n": 15
+      },
+      "dsr_2021q4": {
+        "rho": 0.385,
+        "perm_p": 0.21449,
+        "n": 12
+      }
+    },
+    "silc": {
+      "boom_hpi_15_21": {
+        "rho": 0.041,
+        "perm_p": 0.83769,
+        "n": 27
+      },
+      "d_hh_debt_15_21": {
+        "rho": 0.286,
+        "perm_p": 0.13855,
+        "n": 28
+      },
+      "hh_debt_gdp_2021": {
+        "rho": 0.302,
+        "perm_p": 0.11751,
+        "n": 28
+      },
+      "eba_t0_share_pct": {
+        "rho": -0.36,
+        "perm_p": 0.0854,
+        "n": 24
+      },
+      "d_pre_pp": {
+        "rho": 0.564,
+        "perm_p": 0.0047,
+        "n": 24
+      },
+      "hpi_21_24": {
+        "rho": -0.407,
+        "perm_p": 0.03589,
+        "n": 27
+      },
+      "d_policy_pp": {
+        "rho": -0.408,
+        "perm_p": 0.03396,
+        "n": 27
+      },
+      "d_mir_out_2112_2312": {
+        "rho": 0.012,
+        "perm_p": 0.96017,
+        "n": 18
+      },
+      "dsr_2021q4": {
+        "rho": 0.733,
+        "perm_p": 0.01286,
+        "n": 11
+      }
+    }
+  },
+  "rq2_selection_gradient": {
+    "boom_hpi_15_21": {
+      "warned_median": 49.33,
+      "control_median": 46.88,
+      "mwu_p": 0.5208,
+      "n": [
+        17,
+        12
+      ]
+    },
+    "d_hh_debt_15_21": {
+      "warned_median": 1.55,
+      "control_median": -3.9,
+      "mwu_p": 0.009,
+      "n": [
+        16,
+        13
+      ]
+    },
+    "hh_debt_gdp_2021": {
+      "warned_median": 64.25,
+      "control_median": 38.0,
+      "mwu_p": 0.03,
+      "n": [
+        16,
+        13
+      ]
+    },
+    "eba_t0_share_pct": {
+      "warned_median": 0.88,
+      "control_median": 2.81,
+      "mwu_p": 0.0489,
+      "n": [
+        15,
+        10
+      ]
+    },
+    "d_pre_pp": {
+      "warned_median": -0.19,
+      "control_median": -0.64,
+      "mwu_p": 0.0017,
+      "n": [
+        15,
+        10
+      ]
+    },
+    "hpi_21_24": {
+      "warned_median": 11.08,
+      "control_median": 25.24,
+      "mwu_p": 0.0395,
+      "n": [
+        17,
+        12
+      ]
+    },
+    "d_policy_pp": {
+      "warned_median": 4.5,
+      "control_median": 4.5,
+      "mwu_p": 0.3774,
+      "n": [
+        16,
+        13
+      ]
+    },
+    "d_mir_out_2112_2312": {
+      "warned_median": 0.51,
+      "control_median": 2.47,
+      "mwu_p": 0.0455,
+      "n": [
+        8,
+        10
+      ]
+    }
+  },
+  "rank_design": {
+    "eba": {
+      "rho": 0.544,
+      "perm_p": 0.0067,
+      "n": 24,
+      "min_detectable_rho": 0.611
+    },
+    "silc": {
+      "rho": 0.409,
+      "perm_p": 0.03214,
+      "n": 28,
+      "min_detectable_rho": 0.56
+    },
+    "eba_conditioned_perm_p": 0.08515
+  },
+  "rq2_debt_conditioned": {
+    "d_hh_debt_given_t0_rank_perm_p": 0.02133,
+    "n": 24
+  },
+  "rq3_bound": {
+    "per_country": {
+      "AT": {
+        "warned": true,
+        "n_bbm_total": 10,
+        "n_bbm_post_warning": 10,
+        "n_bbm_post_warning_active_by_2022": 6,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "BE": {
+        "warned": true,
+        "n_bbm_total": 1,
+        "n_bbm_post_warning": 1,
+        "n_bbm_post_warning_active_by_2022": 1,
+        "n_bbm_active_by_2022_any": 1
+      },
+      "BG": {
+        "warned": true,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 3,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 1
+      },
+      "CY": {
+        "warned": false,
+        "n_bbm_total": 5,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 5
+      },
+      "CZ": {
+        "warned": true,
+        "n_bbm_total": 14,
+        "n_bbm_post_warning": 7,
+        "n_bbm_post_warning_active_by_2022": 5,
+        "n_bbm_active_by_2022_any": 12
+      },
+      "DE": {
+        "warned": true,
+        "n_bbm_total": 0,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 0
+      },
+      "DK": {
+        "warned": true,
+        "n_bbm_total": 2,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 2
+      },
+      "EE": {
+        "warned": false,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 3
+      },
+      "ES": {
+        "warned": false,
+        "n_bbm_total": 0,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 0
+      },
+      "FI": {
+        "warned": true,
+        "n_bbm_total": 8,
+        "n_bbm_post_warning": 6,
+        "n_bbm_post_warning_active_by_2022": 3,
+        "n_bbm_active_by_2022_any": 5
+      },
+      "FR": {
+        "warned": true,
+        "n_bbm_total": 10,
+        "n_bbm_post_warning": 10,
+        "n_bbm_post_warning_active_by_2022": 6,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "GB": {
+        "warned": true,
+        "n_bbm_total": 3,
+        "n_bbm_post_warning": 1,
+        "n_bbm_post_warning_active_by_2022": 1,
+        "n_bbm_active_by_2022_any": 3
+      },
+      "GR": {
+        "warned": false,
+        "n_bbm_total": 2,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 0
+      },
+      "HR": {
+        "warned": true,
+        "n_bbm_total": 3,
+        "n_bbm_post_warning": 3,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 0
+      },
+      "HU": {
+        "warned": true,
+        "n_bbm_total": 12,
+        "n_bbm_post_warning": 6,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "IE": {
+        "warned": false,
+        "n_bbm_total": 8,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "IS": {
+        "warned": true,
+        "n_bbm_total": 5,
+        "n_bbm_post_warning": 4,
+        "n_bbm_post_warning_active_by_2022": 4,
+        "n_bbm_active_by_2022_any": 5
+      },
+      "IT": {
+        "warned": false,
+        "n_bbm_total": 0,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 0
+      },
+      "LI": {
+        "warned": true,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 2,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 2
+      },
+      "LT": {
+        "warned": false,
+        "n_bbm_total": 10,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 8
+      },
+      "LU": {
+        "warned": true,
+        "n_bbm_total": 1,
+        "n_bbm_post_warning": 1,
+        "n_bbm_post_warning_active_by_2022": 1,
+        "n_bbm_active_by_2022_any": 1
+      },
+      "LV": {
+        "warned": false,
+        "n_bbm_total": 13,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 10
+      },
+      "MT": {
+        "warned": false,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 3
+      },
+      "NL": {
+        "warned": true,
+        "n_bbm_total": 2,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 2
+      },
+      "NO": {
+        "warned": true,
+        "n_bbm_total": 25,
+        "n_bbm_post_warning": 11,
+        "n_bbm_post_warning_active_by_2022": 6,
+        "n_bbm_active_by_2022_any": 20
+      },
+      "PL": {
+        "warned": false,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 4
+      },
+      "PT": {
+        "warned": false,
+        "n_bbm_total": 8,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "RO": {
+        "warned": false,
+        "n_bbm_total": 6,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 6
+      },
+      "SE": {
+        "warned": true,
+        "n_bbm_total": 4,
+        "n_bbm_post_warning": 1,
+        "n_bbm_post_warning_active_by_2022": 1,
+        "n_bbm_active_by_2022_any": 4
+      },
+      "SI": {
+        "warned": false,
+        "n_bbm_total": 11,
+        "n_bbm_post_warning": 0,
+        "n_bbm_post_warning_active_by_2022": 0,
+        "n_bbm_active_by_2022_any": 8
+      },
+      "SK": {
+        "warned": true,
+        "n_bbm_total": 17,
+        "n_bbm_post_warning": 3,
+        "n_bbm_post_warning_active_by_2022": 2,
+        "n_bbm_active_by_2022_any": 16
+      }
+    },
+    "warned_acted_share": [
+      11,
+      18
+    ],
+    "warned_acted_wilson": [
+      0.386,
+      0.797
+    ],
+    "acted": [
+      "AT",
+      "BE",
+      "CZ",
+      "FI",
+      "FR",
+      "GB",
+      "IS",
+      "LU",
+      "NO",
+      "SE",
+      "SK"
+    ],
+    "not_acted": [
+      "BG",
+      "DE",
+      "DK",
+      "HR",
+      "HU",
+      "LI",
+      "NL"
+    ],
+    "outcome_medians_pp": {
+      "eba_acted": 0.056,
+      "eba_not_acted": -0.036,
+      "silc_acted": 0.3,
+      "silc_not_acted": -0.2
+    },
+    "coverage_note": "The ESRB database covers EEA members; GB has no post-2016 BBM rows in scope and its 2014 FPC affordability toolkit predates the warning; recorded, not imputed.",
+    "bound_statement": "If post-warning borrower-based measures prevented distress, the warned-control contrast understates the warnings' information value. The descriptive contrast among warned countries does not support a large such effect, but adoption is endogenous and this is a bound, not an estimate."
+  },
+  "is_li_exclusion": {
+    "IS": "No open, definition-comparable RRE distress series recovered at this gate. The EBA panel has no IS cell at both endpoints, Eurostat SILC delivery for IS stops before 2022, and the IMF FSI API endpoint attempted (api.imf.org sdmx 2.1, FSANL_PT) returned 404; a whole-book FSI NPL ratio would in any case not be definition-comparable with the IRB RRE defaulted share. IS is a documented exclusion from the outcome sample (warned set 17 of 18 in the union).",
+    "LI": "No comparable open register exists (recorded at Stage 0); documented exclusion, shrinking the warned outcome set to 16 of 18 in the union, 15 on the EBA leg."
+  }
+}

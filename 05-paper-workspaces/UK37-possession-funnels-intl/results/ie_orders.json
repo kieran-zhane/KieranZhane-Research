@@ -1,0 +1,336 @@
+{
+ "script": "02_ie_orders_transcribe.py",
+ "seed": 0,
+ "files": {
+  "2017": {
+   "file": "courts_ie_annual_report_2017.pdf",
+   "bytes": 4935884,
+   "sha256_16": "b9634f1d08bf3166",
+   "pages": 136
+  },
+  "2018": {
+   "file": "courts_ie_annual_report_2018.pdf",
+   "bytes": 5001386,
+   "sha256_16": "3dc88ad00dafc8d2",
+   "pages": 144
+  },
+  "2019": {
+   "file": "courts_ie_annual_report_2019.pdf",
+   "bytes": 4328197,
+   "sha256_16": "4b9a0f144e34ec53",
+   "pages": 144
+  },
+  "2020": {
+   "file": "courts_ie_annual_report_2020.pdf",
+   "bytes": 8348259,
+   "sha256_16": "75201d3b4b99500a",
+   "pages": 160
+  },
+  "2021": {
+   "file": "courts_ie_annual_report_2021.pdf",
+   "bytes": 10397778,
+   "sha256_16": "c3849101233ee65a",
+   "pages": 160
+  },
+  "2022": {
+   "file": "courts_ie_annual_report_2022.pdf",
+   "bytes": 7690084,
+   "sha256_16": "e64c4e30270df54d",
+   "pages": 165
+  },
+  "2023": {
+   "file": "courts_ie_annual_report_2023.pdf",
+   "bytes": 7005524,
+   "sha256_16": "9c88ec8c40a42192",
+   "pages": 172
+  },
+  "2024": {
+   "file": "courts_ie_annual_report_2024.pdf",
+   "bytes": 11042685,
+   "sha256_16": "ee7da0161a77293b",
+   "pages": 180
+  }
+ },
+ "extraction": {
+  "2016": {
+   "year": 2016,
+   "cc_orders_granted": 1088,
+   "cc_orders_not_granted": 1904,
+   "source_edition": 2017,
+   "pdf_page": 55,
+   "anchor": "table ORDERS GRANTED/NOT GRANTED",
+   "csv_incoming_all_courts": null,
+   "csv_resolved_all_courts": null
+  },
+  "2017": {
+   "year": 2017,
+   "cc_orders_granted": 878,
+   "cc_orders_not_granted": 1153,
+   "source_edition": 2017,
+   "pdf_page": 55,
+   "anchor": "table ORDERS GRANTED/NOT GRANTED",
+   "csv_incoming_all_courts": 3941,
+   "csv_resolved_all_courts": 2674
+  },
+  "2018": {
+   "year": 2018,
+   "cc_orders_granted": 700,
+   "cc_orders_not_granted": null,
+   "source_edition": 2018,
+   "pdf_page": 52,
+   "anchor": "narrative 'made N orders for possession'",
+   "csv_incoming_all_courts": 1607,
+   "csv_resolved_all_courts": 1992
+  },
+  "2019": {
+   "year": 2019,
+   "cc_orders_granted": 443,
+   "cc_orders_not_granted": 902,
+   "source_edition": 2020,
+   "pdf_page": 50,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 1217,
+   "csv_resolved_all_courts": 1451
+  },
+  "2020": {
+   "year": 2020,
+   "cc_orders_granted": 125,
+   "cc_orders_not_granted": 335,
+   "source_edition": 2021,
+   "pdf_page": 55,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 327,
+   "csv_resolved_all_courts": 502
+  },
+  "2021": {
+   "year": 2021,
+   "cc_orders_granted": 82,
+   "cc_orders_not_granted": 353,
+   "source_edition": 2022,
+   "pdf_page": 56,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 548,
+   "csv_resolved_all_courts": 452
+  },
+  "2022": {
+   "year": 2022,
+   "cc_orders_granted": 208,
+   "cc_orders_not_granted": 340,
+   "source_edition": 2023,
+   "pdf_page": 65,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 898,
+   "csv_resolved_all_courts": 618
+  },
+  "2023": {
+   "year": 2023,
+   "cc_orders_granted": 212,
+   "cc_orders_not_granted": 169,
+   "source_edition": 2024,
+   "pdf_page": 73,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 1091,
+   "csv_resolved_all_courts": 467
+  },
+  "2024": {
+   "year": 2024,
+   "cc_orders_granted": 141,
+   "cc_orders_not_granted": 158,
+   "source_edition": 2024,
+   "pdf_page": 73,
+   "anchor": "table Orders Granted/Not Granted",
+   "csv_incoming_all_courts": 1135,
+   "csv_resolved_all_courts": 431
+  }
+ },
+ "checks": {
+  "c1_cross_vintage": [
+   {
+    "year": 2017,
+    "editions": [
+     2018,
+     2017
+    ],
+    "granted": [
+     878,
+     878
+    ],
+    "agree": true
+   },
+   {
+    "year": 2018,
+    "editions": [
+     2019,
+     2018
+    ],
+    "granted": [
+     700,
+     700
+    ],
+    "agree": true
+   },
+   {
+    "year": 2019,
+    "editions": [
+     2019,
+     2020
+    ],
+    "granted": [
+     443,
+     443
+    ],
+    "agree": true
+   },
+   {
+    "year": 2020,
+    "editions": [
+     2020,
+     2021
+    ],
+    "granted": [
+     125,
+     125
+    ],
+    "agree": true
+   },
+   {
+    "year": 2021,
+    "editions": [
+     2021,
+     2022
+    ],
+    "granted": [
+     82,
+     82
+    ],
+    "agree": true
+   },
+   {
+    "year": 2022,
+    "editions": [
+     2022,
+     2023
+    ],
+    "granted": [
+     208,
+     208
+    ],
+    "agree": true
+   },
+   {
+    "year": 2023,
+    "editions": [
+     2023,
+     2024
+    ],
+    "granted": [
+     212,
+     212
+    ],
+    "agree": true
+   }
+  ],
+  "c2_identity": [
+   {
+    "year": 2016,
+    "granted_plus_not": 2992,
+    "cc_resolved_by_court": null,
+    "ok": null,
+    "diff": null
+   },
+   {
+    "year": 2017,
+    "granted_plus_not": 2031,
+    "cc_resolved_by_court": 2031,
+    "ok": true,
+    "diff": 0
+   },
+   {
+    "year": 2019,
+    "granted_plus_not": 1345,
+    "cc_resolved_by_court": null,
+    "ok": null,
+    "diff": null
+   },
+   {
+    "year": 2020,
+    "granted_plus_not": 460,
+    "cc_resolved_by_court": 480,
+    "ok": false,
+    "diff": -20
+   },
+   {
+    "year": 2021,
+    "granted_plus_not": 435,
+    "cc_resolved_by_court": 435,
+    "ok": true,
+    "diff": 0
+   },
+   {
+    "year": 2022,
+    "granted_plus_not": 548,
+    "cc_resolved_by_court": 548,
+    "ok": true,
+    "diff": 0
+   },
+   {
+    "year": 2023,
+    "granted_plus_not": 381,
+    "cc_resolved_by_court": 381,
+    "ok": true,
+    "diff": 0
+   },
+   {
+    "year": 2024,
+    "granted_plus_not": 299,
+    "cc_resolved_by_court": 299,
+    "ok": true,
+    "diff": 0
+   }
+  ],
+  "c3_open_csv": {
+   "2017": {
+    "incoming": 3941,
+    "resolved": 2674,
+    "pdf_cc_incoming": 3055
+   },
+   "2018": {
+    "incoming": 1607,
+    "resolved": 1992,
+    "pdf_cc_incoming": null
+   },
+   "2019": {
+    "incoming": 1217,
+    "resolved": 1451,
+    "pdf_cc_incoming": null
+   },
+   "2020": {
+    "incoming": 327,
+    "resolved": 502,
+    "pdf_cc_incoming": 272
+   },
+   "2021": {
+    "incoming": 548,
+    "resolved": 452,
+    "pdf_cc_incoming": 477
+   },
+   "2022": {
+    "incoming": 898,
+    "resolved": 618,
+    "pdf_cc_incoming": 837
+   },
+   "2023": {
+    "incoming": 1091,
+    "resolved": 467,
+    "pdf_cc_incoming": 1019
+   },
+   "2024": {
+    "incoming": 1135,
+    "resolved": 431,
+    "pdf_cc_incoming": 1064
+   }
+  }
+ },
+ "granularity": "orders granted/not granted are Circuit Court only; the High Court resolves possession without a published granted split. The Circuit Court carries 83 to 94 per cent of incoming possession cases across 2017-2024 (open CSV jurisdiction split; 94 per cent in 2024). Not-granted is unpublished for 2018 (neither the 2018 nor 2019 edition tabulates it).",
+ "pass": true
+}

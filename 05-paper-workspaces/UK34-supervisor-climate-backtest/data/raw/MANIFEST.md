@@ -23,3 +23,12 @@ Realisation registers touched at Stage-0 (no bulk downloads made in this workspa
 | OSB insolvency statistics (CA); ASIC insolvency statistics (AU); APRA quarterly ADI statistics (AU); FFIEC CDR public (US) | official portals, reachability GET only | all HTTP 200 on 2026-07-23 |
 
 Non-English source note: none of the Stage-0 inputs required translation; the ACPR report was used in its official English edition. The French edition remains the original; if the ACPR leg is ever activated, the original-language field names and translation mapping will be recorded here per programme rule.
+
+## G1/G2 additions (2026-07-24)
+
+| File | Source | Notes |
+|---|---|---|
+| eurostat_sts_rb_q_ea20_since2020.json | Eurostat dissemination API, sts_rb_q, geo=EA20, sinceTimePeriod=2020-Q1, s_adj=NSA, indic_bt=BKRT, retrieved 2026-07-24 by code/04_realisation_panels.py | cached live pull; unit I21 (index 2021=100) used; 9 activity groupings, quarters 2020-Q1 to 2026-Q2 |
+
+Derived data written to data/processed/ by the G1/G2 pipeline (all reproducible from the raw inputs above plus on-disk UK-19 EBA vintages and UK-8 processed CSVs):
+ecb_chart14_sectoral.csv (22 sectors digitised from the ECB report's vector layer, bp of REA, with per-sector stress sd), ecb_chart14_stress_draws.npy (20,000 seeded perturbation draws), eba_section_realisation.csv (19 NACE sections, fixed set of 76 EA19 banks, 2021-12 and 2024-12), eurostat_bkrt_grouping.csv (BKRT index change 2022-24 vs 2021 by grouping). Field-name note: EBA tr_cre dimension decodings (NACE_codes 1-19 = sections A-S; Perf_Status 0 total, 2 non-performing) taken from the TE2025 TR_Metadata.xlsx on disk in UK-19.

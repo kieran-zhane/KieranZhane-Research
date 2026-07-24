@@ -1,0 +1,24 @@
+15 year files
+  certificates-2012.csv: 1,098,515 rows (14s)
+  certificates-2013.csv: 2,011,837 rows (41s)
+  certificates-2014.csv: 2,201,229 rows (70s)
+  certificates-2015.csv: 1,777,922 rows (95s)
+  certificates-2016.csv: 1,490,825 rows (117s)
+  certificates-2017.csv: 1,204,963 rows (135s)
+  certificates-2018.csv: 1,383,786 rows (155s)
+  certificates-2019.csv: 1,585,204 rows (190s)
+  certificates-2020.csv: 1,498,904 rows (228s)
+  certificates-2021.csv: 1,638,765 rows (260s)
+  certificates-2022.csv: 1,744,255 rows (287s)
+  certificates-2023.csv: 1,643,681 rows (325s)
+  certificates-2024.csv: 1,646,559 rows (363s)
+  certificates-2025.csv: 1,744,897 rows (417s)
+  certificates-2026.csv: 896,921 rows (445s)
+
+rows 23,568,263; DONE in 444.9s -> results/epc_field_matrix.json
+mid-window births (>=1% threshold, full file):
+  glazed_area                                2014
+  glazed_type                                2014
+  mains_gas_flag                             2014
+  photo_supply                               2014
+  heat_loss_corridor                         2015

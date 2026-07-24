@@ -1,0 +1,224 @@
+{
+ "seed": 0,
+ "permutations": 9999,
+ "registers": {
+  "freddie": {
+   "series": "share of loan-months in active assistance (F/R/T), 27-vintage pool",
+   "global_battery": {
+    "event_month": "201401",
+    "event": "borrower_assistance population horizon 2014-01 (disclosed in Release 25, September 2020, backfilled to 2014-01)",
+    "n_months": 306,
+    "global_supF": 146.6,
+    "global_supF_break": "202004",
+    "global_perm_p": 0.0001,
+    "top3_breaks_binseg": [
+     [
+      1280.1,
+      "201402"
+     ],
+     [
+      257.3,
+      "202108"
+     ],
+     [
+      146.6,
+      "202004"
+     ]
+    ],
+    "cusum_stat": 4.03,
+    "cusum_argmax": "202003",
+    "birthday_in_top3_pm1": true,
+    "birthday_rank": 1
+   },
+   "local": {
+    "window": [
+     "201101",
+     "201612"
+    ],
+    "sup_F": 760.5,
+    "perm_p": 0.0001,
+    "break_month": "201402",
+    "local_jump_pp": 0.231,
+    "pre_mean_pp": 0.002,
+    "post_mean_pp": 0.233,
+    "resid_sd_pp": 0.036,
+    "mde80_jump_pp": 0.023
+   },
+   "pre_birth_zero": {
+    "loan_months_2000_01_to_2013_12": 308661711,
+    "assist_loan_months": 0,
+    "wilson95_upper_if_zero": 1.2445530807956305e-08
+   },
+   "witness_d90_local": {
+    "window": [
+     "201101",
+     "201612"
+    ],
+    "sup_F": 303.0,
+    "perm_p": 0.0001,
+    "break_month": "201310",
+    "local_jump_pp": -1.026,
+    "pre_mean_pp": 2.119,
+    "post_mean_pp": 1.093,
+    "resid_sd_pp": 0.249,
+    "mde80_jump_pp": 0.165
+   },
+   "witness_mod_local": {
+    "window": [
+     "201101",
+     "201612"
+    ],
+    "sup_F": 254.1,
+    "perm_p": 0.0001,
+    "break_month": "201303",
+    "local_jump_pp": 0.669,
+    "pre_mean_pp": 1.872,
+    "post_mean_pp": 2.54,
+    "resid_sd_pp": 0.171,
+    "mde80_jump_pp": 0.117
+   },
+   "witness_d90_peak": {
+    "peak_month": "202007",
+    "peak_share_pp": 3.1,
+    "share_at_201401_pp": 1.52
+   }
+  },
+  "epc": {
+   "series": "share of certificates with mains_gas_flag == 'Y', full file",
+   "global_battery": {
+    "event_month": "2014-12",
+    "event": "RdSAP 9.92 go-live 2014-12-08",
+    "n_months": 171,
+    "global_supF": 7405.9,
+    "global_supF_break": "2014-12",
+    "global_perm_p": 0.0001,
+    "top3_breaks_binseg": [
+     [
+      7405.9,
+      "2014-12"
+     ],
+     [
+      28.8,
+      "2016-09"
+     ],
+     [
+      21.4,
+      "2014-05"
+     ]
+    ],
+    "cusum_stat": 5.05,
+    "cusum_argmax": "2014-12",
+    "birthday_in_top3_pm1": true,
+    "birthday_rank": 1
+   },
+   "local": {
+    "window": [
+     "2012-04",
+     "2017-11"
+    ],
+    "sup_F": 4878.7,
+    "perm_p": 0.0001,
+    "break_month": "2014-12",
+    "local_jump_pp": 71.21,
+    "pre_mean_pp": 0.008,
+    "post_mean_pp": 71.217,
+    "resid_sd_pp": 4.196,
+    "mde80_jump_pp": 2.855
+   },
+   "witness_gas_local": {
+    "window": [
+     "2012-04",
+     "2017-11"
+    ],
+    "sup_F": 57.8,
+    "perm_p": 0.0001,
+    "break_month": "2016-07",
+    "local_jump_pp": -3.259,
+    "pre_mean_pp": 81.155,
+    "post_mean_pp": 77.896,
+    "resid_sd_pp": 1.531,
+    "mde80_jump_pp": 1.201
+   },
+   "witness_gas_level": {
+    "mean_2013_pp": 82.27,
+    "mean_2015_pp": 80.52
+   }
+  },
+  "dpe": {
+   "series": "share of certificates carrying surface_habitable_logement (exact-name pooling across generations)",
+   "global_battery": {
+    "event_month": "2021-07",
+    "event": "register re-versioning 2021-07-01",
+    "n_months": 158,
+    "global_supF": 148628.1,
+    "global_supF_break": "2021-07",
+    "global_perm_p": 0.0001,
+    "top3_breaks_binseg": [
+     [
+      148628.1,
+      "2021-07"
+     ],
+     [
+      4.5,
+      "2024-07"
+     ]
+    ],
+    "cusum_stat": 6.08,
+    "cusum_argmax": "2021-06",
+    "birthday_in_top3_pm1": true,
+    "birthday_rank": 1
+   },
+   "local": {
+    "window": [
+     "2018-07",
+     "2024-06"
+    ],
+    "sup_F": 35527.6,
+    "perm_p": 0.0001,
+    "break_month": "2021-07",
+    "local_jump_pp": 97.861,
+    "pre_mean_pp": 0.0,
+    "post_mean_pp": 97.861,
+    "resid_sd_pp": 2.203,
+    "mde80_jump_pp": 1.454
+   },
+   "witness_any_area_local": {
+    "window": [
+     "2018-07",
+     "2024-06"
+    ],
+    "sup_F": 119.6,
+    "perm_p": 0.0001,
+    "break_month": "2022-10",
+    "local_jump_pp": -1.785,
+    "pre_mean_pp": 99.76,
+    "post_mean_pp": 97.975,
+    "resid_sd_pp": 0.63,
+    "mde80_jump_pp": 0.457
+   }
+  },
+  "hmda": {
+   "series": "share of LAR records with applicant_age_above_62 == 'Yes', missing field coalesced to No (the naive pooled read)",
+   "two_point_discontinuity": true,
+   "value_2017": 0.0,
+   "value_2018": 0.1525,
+   "wilson_95_2018": [
+    0.1486,
+    0.1565
+   ],
+   "manufactured_jump_pp": 15.25,
+   "note": "two annual points cannot host a break battery; the discontinuity magnitude is the demonstration statistic for this register"
+  }
+ },
+ "headline": {
+  "statistic": "manufactured-break magnitude at the documented schema event, one clean upgrade-born field per register, true change zero",
+  "manufactured_jumps_pp": {
+   "freddie": 0.231,
+   "hmda": 15.25,
+   "epc": 71.21,
+   "dpe": 97.861
+  },
+  "least_favourable_register": "freddie",
+  "least_favourable_jump_pp": 0.231
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "attack1": "headline survives on the clean set; the census vocabulary is weakened (2 of 11 classified events phenomenon-linked, 1 undocumented, 1 lifecycle bundle)",
+ "attack2": "the four demonstration breaks survive (no retro-population); the GENERAL population-history reading is broken by backfill in three registers, so the audit tool must join population histories to release documentation, which becomes a design requirement, not a caveat",
+ "demo_pass": {
+  "freddie_assistance": {
+   "test": "first populated month identical across the 15 vintages originated before the horizon (cohort ages 0 to 15 years at 2014-01); post-horizon vintages start at their own origination, as a calendar event predicts",
+   "distinct_first_months_pre_horizon_vintages": [
+    "201401"
+   ],
+   "pass": true
+  },
+  "epc_mains_gas_flag": {
+   "test": "structural zeros pre-birth in the current release (backfill would erase them)",
+   "share_2012": 0.0,
+   "share_2013": 0.0,
+   "pass": true
+  },
+  "dpe_surface_habitable": {
+   "test": "field structurally absent from the frozen old-register schema (no retro-population possible)",
+   "in_old_schema": false,
+   "pass": true
+  },
+  "hmda_applicant_age": {
+   "test": "2018 fields structurally absent from the 2017 historic-file schema",
+   "in_2017_schema": false,
+   "pass": true
+  }
+ },
+ "outcome": "WEAKENED"
+}

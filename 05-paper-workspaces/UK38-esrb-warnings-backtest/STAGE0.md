@@ -9,6 +9,12 @@ and Eurostat ilc_mdes06 and prc_hpi_a downloaded open at this gate (about
 1.2 MB, see data/raw/MANIFEST.md); EBA transparency panel on disk from the
 UK-19 gate (referenced in place).
 
+Verification re-run, same day: all four raw-file sha256 checksums match the
+manifest, the script re-ran end to end in the shared venv, and the regenerated
+results/stage0.json is byte-identical to the committed one. Full printed
+output preserved in results/stage0_run.log. One prose sign slip in check 3
+(the 2021-2024 HPI conditioner) corrected against the computed value.
+
 ## Check 1: the ESRB RRE acts register (complete, parsed from the legal acts pages)
 
 26 country-specific residential real estate acts parsed from the ESRB's own
@@ -82,10 +88,14 @@ different starting levels. The G2 attack must recompute the differential
 conditional on the starting level (or on entry cohorts) before any headline
 is written; the p 0.007 first cut is an existence proof of measurable
 variation, not a result. Matching sketch: stratify or match on (i) 2015-2021
-HPI growth, (ii) starting defaulted-share level, (iii) 2021-2024 house-price
-correction as the shock-size conditioner (warned median -11.3 pct relative
-move vs control +25.2 pct on the same index scale; the two groups received
-different corrections, exactly as the pre-specified attack anticipated).
+HPI growth, (ii) starting defaulted-share level, (iii) the 2021-2024
+house-price path as the shock-size conditioner (warned median +11.3 pct
+nominal HPI change vs control +25.2 pct on the same index scale; the two
+groups received very different post-2021 price paths, exactly as the
+pre-specified attack anticipated; sign corrected at the verification re-run,
+which had earlier read -11.3 pct where the computed value is +11.3 pct
+nominal growth, so warned countries saw the weaker price path, not an
+absolute correction).
 
 ## Check 4: power, and whether an honest null is informative
 

@@ -1,0 +1,155 @@
+{
+  "stage": "G2 attacks",
+  "paper": "UK-34",
+  "attack_1": {
+    "T1": {
+      "G": {
+        "zero_set": [
+          "APRA",
+          "BOC_OSFI",
+          "FED"
+        ],
+        "flips_to_nonzero": []
+      },
+      "H": {
+        "zero_set": [
+          "BOC_OSFI",
+          "FED"
+        ],
+        "flips_to_nonzero": [
+          "APRA"
+        ]
+      },
+      "C": {
+        "zero_set": [
+          "APRA",
+          "BOC_OSFI",
+          "FED"
+        ],
+        "flips_to_nonzero": []
+      },
+      "R": {
+        "zero_set": [
+          "APRA",
+          "BOC_OSFI",
+          "FED"
+        ],
+        "flips_to_nonzero": []
+      }
+    },
+    "T2": {
+      "G": {
+        "nonzero_under_c_alone": [
+          "APRA",
+          "BOC_OSFI",
+          "CBES",
+          "ECB"
+        ],
+        "reproduces_partition": false
+      },
+      "H": {
+        "nonzero_under_c_alone": [
+          "CBES",
+          "ECB"
+        ],
+        "reproduces_partition": true
+      },
+      "C": {
+        "nonzero_under_c_alone": [
+          "APRA",
+          "CBES",
+          "ECB",
+          "FED"
+        ],
+        "reproduces_partition": false
+      },
+      "R": {
+        "nonzero_under_c_alone": [
+          "APRA",
+          "BOC_OSFI",
+          "CBES",
+          "ECB",
+          "FED"
+        ],
+        "reproduces_partition": false
+      }
+    },
+    "degenerate_on": [
+      "H"
+    ],
+    "T3": {
+      "graded": {
+        "zero_count": 3,
+        "indices": {
+          "CBES": 0.25,
+          "ECB": 0.25,
+          "FED": 0.0,
+          "BOC_OSFI": 0.0,
+          "APRA": 0.0
+        }
+      },
+      "strict_H": {
+        "zero_count": 4,
+        "indices": {
+          "CBES": 0.0,
+          "ECB": 0.25,
+          "FED": 0.0,
+          "BOC_OSFI": 0.0,
+          "APRA": 0.0
+        }
+      },
+      "strict_G_machine_readable": {
+        "zero_count": 5,
+        "indices": {
+          "CBES": 0.0,
+          "ECB": 0.0,
+          "FED": 0.0,
+          "BOC_OSFI": 0.0,
+          "APRA": 0.0
+        }
+      },
+      "strict_both": {
+        "zero_count": 5,
+        "indices": {
+          "CBES": 0.0,
+          "ECB": 0.0,
+          "FED": 0.0,
+          "BOC_OSFI": 0.0,
+          "APRA": 0.0
+        }
+      }
+    },
+    "T3b_chart_only_credit": {
+      "0.25": [
+        "APRA",
+        "BOC_OSFI",
+        "FED"
+      ],
+      "0.75": [
+        "APRA",
+        "BOC_OSFI",
+        "FED"
+      ]
+    },
+    "zero_count_range": [
+      3,
+      4,
+      5
+    ],
+    "T4_acpr_index": 0.0,
+    "T4_consistent": true,
+    "T5_passages_ok": true,
+    "nonzero_matches_computed_confrontations": true,
+    "outcome": "WEAKENED"
+  },
+  "attack_2": {
+    "stress_certificate_pass": false,
+    "vector_precision_stability": 0.9783,
+    "any_cut_reaches_mde": false,
+    "exact_critical_n9": 0.7,
+    "stage0_sampled_critical_n9": 0.667,
+    "outcome": "WEAKENED"
+  },
+  "overall_outcome": "WEAKENED",
+  "least_favourable_statement": "3 of 5 exercises score zero under the graded rubric (maximum index achieved 0.25 of 1.0); the zero/nonzero gate is carried entirely by the horizon criterion on this sample; under a strict horizon reading the count is 4 of 5, and requiring machine-readable publication makes it 5 of 5. The two nonzero legs' confrontations compute (7 and 9 cells) but sit below exact MDE floors of 0.786 and 0.700, so the index separates publication forms, not yet informativeness."
+}

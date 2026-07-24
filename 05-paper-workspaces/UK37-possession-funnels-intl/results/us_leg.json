@@ -1,0 +1,247 @@
+{
+ "script": "03_us_classification.py",
+ "seed": 0,
+ "classification_csv": "data/processed/us_state_classification.csv",
+ "baseline_source": "Ghent and Kudlyak (2011, RFS 24(9)) table 1; statutory anchors per state in the CSV",
+ "schemes": {
+  "S0_baseline": {
+   "judicial": {
+    "loans": 2099628,
+    "ever_d180": 79790,
+    "completions": 24628,
+    "p_completion_given_d180": 0.3087,
+    "p_completion_wilson95": [
+     0.3055,
+     0.3119
+    ],
+    "median_months_d180_to_completion": 21.0,
+    "median_months_boot95": [
+     20.0,
+     21.0
+    ],
+    "completions_per_1000_loanyears_postD180": 90.1,
+    "loanyears_postD180": 273192.0
+   },
+   "non_judicial": {
+    "loans": 2936154,
+    "ever_d180": 91685,
+    "completions": 33320,
+    "p_completion_given_d180": 0.3634,
+    "p_completion_wilson95": [
+     0.3603,
+     0.3665
+    ],
+    "median_months_d180_to_completion": 11.0,
+    "median_months_boot95": [
+     11.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 130.7,
+    "loanyears_postD180": 254887.0
+   },
+   "delay_ratio_median_months": 1.91,
+   "level_gap_p_completion": -0.0547,
+   "intensity_ratio_per_loanyear": 0.689
+  },
+  "S1_alt_practice": {
+   "judicial": {
+    "loans": 2215716,
+    "ever_d180": 83948,
+    "completions": 25647,
+    "p_completion_given_d180": 0.3055,
+    "p_completion_wilson95": [
+     0.3024,
+     0.3086
+    ],
+    "median_months_d180_to_completion": 21.0,
+    "median_months_boot95": [
+     21.0,
+     21.0
+    ],
+    "completions_per_1000_loanyears_postD180": 88.7,
+    "loanyears_postD180": 289138.0
+   },
+   "non_judicial": {
+    "loans": 3124962,
+    "ever_d180": 96665,
+    "completions": 34404,
+    "p_completion_given_d180": 0.3559,
+    "p_completion_wilson95": [
+     0.3529,
+     0.3589
+    ],
+    "median_months_d180_to_completion": 12.0,
+    "median_months_boot95": [
+     12.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 125.8,
+    "loanyears_postD180": 273388.0
+   },
+   "delay_ratio_median_months": 1.75,
+   "level_gap_p_completion": -0.0504,
+   "intensity_ratio_per_loanyear": 0.705
+  },
+  "S2_amb_judicial": {
+   "judicial": {
+    "loans": 2404524,
+    "ever_d180": 88928,
+    "completions": 26731,
+    "p_completion_given_d180": 0.3006,
+    "p_completion_wilson95": [
+     0.2976,
+     0.3036
+    ],
+    "median_months_d180_to_completion": 21.0,
+    "median_months_boot95": [
+     21.0,
+     21.0
+    ],
+    "completions_per_1000_loanyears_postD180": 86.9,
+    "loanyears_postD180": 307640.0
+   },
+   "non_judicial": {
+    "loans": 2936154,
+    "ever_d180": 91685,
+    "completions": 33320,
+    "p_completion_given_d180": 0.3634,
+    "p_completion_wilson95": [
+     0.3603,
+     0.3665
+    ],
+    "median_months_d180_to_completion": 11.0,
+    "median_months_boot95": [
+     11.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 130.7,
+    "loanyears_postD180": 254887.0
+   },
+   "delay_ratio_median_months": 1.91,
+   "level_gap_p_completion": -0.0628,
+   "intensity_ratio_per_loanyear": 0.665
+  },
+  "S3_amb_nonjudicial": {
+   "judicial": {
+    "loans": 2099628,
+    "ever_d180": 79790,
+    "completions": 24628,
+    "p_completion_given_d180": 0.3087,
+    "p_completion_wilson95": [
+     0.3055,
+     0.3119
+    ],
+    "median_months_d180_to_completion": 21.0,
+    "median_months_boot95": [
+     20.0,
+     21.0
+    ],
+    "completions_per_1000_loanyears_postD180": 90.1,
+    "loanyears_postD180": 273192.0
+   },
+   "non_judicial": {
+    "loans": 3241050,
+    "ever_d180": 100823,
+    "completions": 35423,
+    "p_completion_given_d180": 0.3513,
+    "p_completion_wilson95": [
+     0.3484,
+     0.3543
+    ],
+    "median_months_d180_to_completion": 12.0,
+    "median_months_boot95": [
+     12.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 122.4,
+    "loanyears_postD180": 289334.0
+   },
+   "delay_ratio_median_months": 1.75,
+   "level_gap_p_completion": -0.0426,
+   "intensity_ratio_per_loanyear": 0.736
+  },
+  "S4_ex_covid": {
+   "judicial": {
+    "loans": 2084394,
+    "ever_d180": 64558,
+    "completions": 24360,
+    "p_completion_given_d180": 0.3773,
+    "p_completion_wilson95": [
+     0.3736,
+     0.3811
+    ],
+    "median_months_d180_to_completion": 21.0,
+    "median_months_boot95": [
+     20.0,
+     21.0
+    ],
+    "completions_per_1000_loanyears_postD180": 109.8,
+    "loanyears_postD180": 221911.0
+   },
+   "non_judicial": {
+    "loans": 2916625,
+    "ever_d180": 72158,
+    "completions": 33002,
+    "p_completion_given_d180": 0.4574,
+    "p_completion_wilson95": [
+     0.4537,
+     0.461
+    ],
+    "median_months_d180_to_completion": 11.0,
+    "median_months_boot95": [
+     11.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 171.5,
+    "loanyears_postD180": 192416.0
+   },
+   "delay_ratio_median_months": 1.91,
+   "level_gap_p_completion": -0.0801,
+   "intensity_ratio_per_loanyear": 0.64
+  },
+  "S5_gfc_only": {
+   "judicial": {
+    "loans": 37461,
+    "ever_d180": 36833,
+    "completions": 16352,
+    "p_completion_given_d180": 0.4439,
+    "p_completion_wilson95": [
+     0.4389,
+     0.449
+    ],
+    "median_months_d180_to_completion": 24.0,
+    "median_months_boot95": [
+     24.0,
+     24.0
+    ],
+    "completions_per_1000_loanyears_postD180": 108.5,
+    "loanyears_postD180": 150672.0
+   },
+   "non_judicial": {
+    "loans": 45073,
+    "ever_d180": 43763,
+    "completions": 23690,
+    "p_completion_given_d180": 0.5413,
+    "p_completion_wilson95": [
+     0.5367,
+     0.546
+    ],
+    "median_months_d180_to_completion": 12.0,
+    "median_months_boot95": [
+     12.0,
+     12.0
+    ],
+    "completions_per_1000_loanyears_postD180": 179.3,
+    "loanyears_postD180": 132097.0
+   },
+   "delay_ratio_median_months": 2.0,
+   "level_gap_p_completion": -0.0974,
+   "intensity_ratio_per_loanyear": 0.605
+  }
+ },
+ "delay_ratio_range_across_classifications": [
+  1.75,
+  1.91
+ ],
+ "pass": true
+}

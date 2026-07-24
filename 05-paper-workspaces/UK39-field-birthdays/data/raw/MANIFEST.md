@@ -2,6 +2,19 @@
 
 Retrieval date for all Stage-0 acquisitions: 2026-07-23. No accounts were created; no walls bypassed.
 
+## G1 additions (2026-07-24)
+
+No new bulk data was downloaded at G1; the full-file matrices were computed on the on-disk Freddie and EPC files and via the ADEME aggregation API (no row-level storage). One documentation file was retrieved for the schema chronology:
+
+### Freddie Mac SFLLD Release Notes (documentation, not data)
+- Source URL: https://www.freddiemac.com/fmac-resources/research/pdf/release_notes.pdf
+- Retrieved: 2026-07-24 (January 2026 edition, 480.5 KB)
+- Used for: dating the schema events of the instrument fields (Release 21 October 2018, Release 24 April 2020, Release 25 September 2020, Release 28 July 2021); quotes recorded in results/schema_chronology.json
+- Not stored under data/raw (documentation; URL and retrieval date are the provenance)
+
+### ADEME data-fair API, G1 aggregation queries
+- Per-field by-year populated counts for all 22 dpe-france fields and 219 of 230 dpe03existant fields (11 description_* fields rejected by the _exists_ endpoint, recorded in results/dpe_field_matrix.json), plus monthly series for the demonstration fields. Retrieved 2026-07-24. No bulk rows stored.
+
 ## Downloaded this stage
 
 ### hmda/hmda_2017_dc_all-records_labels.zip

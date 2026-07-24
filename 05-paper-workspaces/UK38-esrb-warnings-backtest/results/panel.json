@@ -1,0 +1,35 @@
+{
+  "paper": "UK38",
+  "gate": "G2-panel",
+  "n_countries": 31,
+  "columns": {
+    "d_share_pp": "EBA IRB RRE defaulted-share change 2021Q4-2025Q2, pp",
+    "d_pre_pp": "same series pre-window change 2020Q1-2021Q4, pp",
+    "d_silc_pp": "EU-SILC mortgage/rent arrears change 2021-2025, pp",
+    "boom_hpi_15_21": "HPI growth 2015-2021, pct (boom conditioner)",
+    "hpi_21_24": "HPI change 2021-2024, pct (price-path conditioner)",
+    "d_hh_debt_15_21": "household debt-to-GDP change 2015-2021, pp (tipspd22, BIS WS_TC fill for GB and NO)",
+    "dsr_2021q4": "BIS household DSR level 2021Q4 (partial coverage)",
+    "d_policy_pp": "policy-rate rise 2021m12 to 2022-2023 peak, pp (euro members incl HR mapped to XM)",
+    "d_mir_out_2112_2312": "outstanding-amount mortgage rate change 2021m12-2023m12, pp (euro area only)"
+  },
+  "coverage": {
+    "d_share_pp": 24,
+    "d_silc_pp": 28,
+    "boom_hpi_15_21": 29,
+    "d_hh_debt_15_21": 29,
+    "dsr_2021q4": 12,
+    "d_policy_pp": 29,
+    "d_mir_out_2112_2312": 18,
+    "hpi_21_24": 29,
+    "d_pre_pp": 25
+  },
+  "hh_debt_bis_fill": [
+    "GB",
+    "NO"
+  ],
+  "hh_debt_missing": [
+    "IS",
+    "LI"
+  ]
+}

@@ -1,0 +1,135 @@
+== Check 1: ESRB RRE warnings/recommendations register
+RRE acts parsed: 26 (26 country-specific, 0 not country-specific)
+    ESRB/2016/05        Warning AT adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/06        Warning BE adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/07        Warning DK adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/08        Warning FI adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/09        Warning LU adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/10        Warning NL adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/11        Warning SE adopted 22 September 2016 published 2016-11-28
+    ESRB/2016/12        Warning GB adopted 22 September 2016 published 2016-11-28
+    ESRB/2019/04 Recommendation BE adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/05 Recommendation DK adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/06 Recommendation LU adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/07 Recommendation NL adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/08 Recommendation FI adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/09 Recommendation SE adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/10        Warning CZ adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/11        Warning DE adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/12        Warning FR adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/13        Warning IS adopted 27 June 2019      published 2019-09-23
+    ESRB/2019/14        Warning NO adopted 27 June 2019      published 2019-09-23
+    ESRB/2021/10 Recommendation DE adopted 2 December 2021   published 2022-02-11
+    ESRB/2021/11 Recommendation AT adopted 2 December 2021   published 2022-02-11
+    ESRB/2021/12        Warning BG adopted 2 December 2021   published 2021-12-02
+    ESRB/2021/13        Warning HR adopted 2 December 2021   published 2021-12-02
+    ESRB/2021/14        Warning LI adopted 2 December 2021   published 2021-12-02
+    ESRB/2021/15        Warning HU adopted 2 December 2021   published 2021-12-02
+    ESRB/2021/16        Warning SK adopted 2 December 2021   published 2021-12-02
+  2016: warnings (8): AT BE DK FI GB LU NL SE | recommendations (0): -
+  2019: warnings (5): CZ DE FR IS NO | recommendations (6): BE DK FI LU NL SE
+  2021: warnings (5): BG HR HU LI SK | recommendations (2): AT DE
+warned countries (union, pre-shock acts): 18: AT BE BG CZ DE DK FI FR GB HR HU IS LI LU NL NO SE SK
+non-warned controls (EEA+UK universe): 13: CY EE ES GR IE IT LT LV MT PL PT RO SI
+
+== Check 2a: EBA IRB retail-secured-by-real-estate defaulted share by country
+  TE2020A: rre rows 1,640, periods ['202003', '202006'], countries 26
+  TE2021: rre rows 2,860, periods ['202009', '202012', '202103', '202106'], countries 27
+  TE2022: rre rows 2,880, periods ['202109', '202112', '202203', '202206'], countries 26
+  TE2023: rre rows 3,012, periods ['202209', '202212', '202303', '202306'], countries 27
+  TE2024: rre rows 3,000, periods ['202309', '202312', '202403', '202406'], countries 26
+  TE2025: rre rows 2,992, periods ['202409', '202412', '202503', '202506'], countries 25
+  panel: 22 quarters 202003-202506, 26 counterparty countries, 544 country-quarter cells
+  countries with both 202112 and 202506 cells: 24/31 (missing: CY GR HR IS LI MT SI)
+  warned with EBA series: 15/18 | controls with EBA series: 9/13
+  thin cells (<EUR 1bn total at 202506): BG
+  per-country detail (defaulted share pct, change pp, banks, EUR bn):
+    LU W t0  0.64 t1  1.56 d +0.92pp banks 31 size    33.2
+    BG W t0  0.00 t1  0.58 d +0.58pp banks  2 size     0.0
+    DE W t0  0.52 t1  0.78 d +0.27pp banks 51 size   544.9
+    SE W t0  0.08 t1  0.24 d +0.16pp banks 18 size   358.4
+    NO W t0  0.17 t1  0.31 d +0.14pp banks  9 size   175.9
+    SK W t0  0.99 t1  1.09 d +0.10pp banks  4 size    29.5
+    FR W t0  0.94 t1  1.03 d +0.09pp banks 52 size  1341.6
+    EE . t0  0.30 t1  0.37 d +0.07pp banks  1 size     4.8
+    AT W t0  1.33 t1  1.35 d +0.02pp banks 12 size    59.6
+    BE W t0  1.06 t1  1.03 d -0.03pp banks 18 size   270.1
+    DK W t0  0.73 t1  0.69 d -0.04pp banks  9 size   266.1
+    LV . t0  0.55 t1  0.49 d -0.06pp banks  1 size     2.1
+    NL W t0  0.66 t1  0.57 d -0.09pp banks 33 size   602.2
+    GB W t0  1.51 t1  1.35 d -0.16pp banks 38 size   270.6
+    CZ W t0  0.88 t1  0.66 d -0.23pp banks  5 size    66.5
+    LT . t0  0.68 t1  0.39 d -0.29pp banks  2 size     9.0
+    PT . t0  1.39 t1  1.02 d -0.36pp banks  5 size    71.9
+    PL . t0  2.38 t1  1.89 d -0.49pp banks 10 size    12.7
+    FI W t0  2.02 t1  1.49 d -0.53pp banks  8 size    42.6
+    RO . t0  3.48 t1  2.30 d -1.19pp banks  4 size     5.5
+    ES . t0  4.26 t1  2.42 d -1.83pp banks 34 size   408.9
+    IT . t0  3.25 t1  1.37 d -1.88pp banks 22 size   293.8
+    HU W t0  4.44 t1  1.61 d -2.83pp banks  3 size     2.2
+    IE . t0  4.92 t1  0.93 d -3.98pp banks  8 size    51.4
+
+== Check 2b: EU-SILC arrears on mortgage or rent (ilc_mdes06)
+  countries with 2021 base and 2022+ endpoint: 28/31 (missing: GB IS LI)
+  latest survey year distribution: {2025.0: 28}
+  warned with SILC series: 15/18 | controls: 13/13
+    GR . 2021  8.5 -> 2025 10.6 d +2.1pp
+    SE W 2021  2.6 -> 2025  4.2 d +1.6pp
+    AT W 2021  3.0 -> 2025  4.5 d +1.5pp
+    FI W 2021  4.0 -> 2025  5.0 d +1.0pp
+    EE . 2021  1.3 -> 2025  2.1 d +0.8pp
+    CZ W 2021  1.6 -> 2025  2.0 d +0.4pp
+    NO W 2021  2.9 -> 2025  3.2 d +0.3pp
+    NL W 2021  1.7 -> 2025  2.0 d +0.3pp
+    PL . 2021  0.5 -> 2025  0.6 d +0.1pp
+    DE W 2021  2.2 -> 2025  2.2 d +0.0pp
+    DK W 2021  1.9 -> 2025  1.9 d +0.0pp
+    MT . 2021  1.8 -> 2025  1.8 d +0.0pp
+    BE W 2021  1.8 -> 2025  1.8 d +0.0pp
+    LV . 2021  1.6 -> 2025  1.6 d +0.0pp
+    LU W 2021  2.3 -> 2025  2.2 d -0.1pp
+    LT . 2021  0.9 -> 2025  0.8 d -0.1pp
+    BG W 2021  1.2 -> 2025  0.8 d -0.4pp
+    HR W 2021  0.7 -> 2025  0.3 d -0.4pp
+    RO . 2021  1.0 -> 2025  0.5 d -0.5pp
+    SK W 2021  2.6 -> 2025  2.1 d -0.5pp
+    IT . 2021  2.5 -> 2025  2.0 d -0.5pp
+    FR W 2021  5.4 -> 2025  4.9 d -0.5pp
+    PT . 2021  2.5 -> 2025  1.9 d -0.6pp
+    SI . 2021  1.8 -> 2025  1.2 d -0.6pp
+    CY . 2021  5.2 -> 2025  4.5 d -0.7pp
+    ES . 2021  6.5 -> 2025  5.2 d -1.3pp
+    HU W 2021  2.1 -> 2025  0.7 d -1.4pp
+    IE . 2021  7.0 -> 2025  5.3 d -1.7pp
+  union outcome coverage (EBA or SILC): 29/31; uncovered: IS LI
+  warned covered: 16/18
+
+== Check 3: warned x deterioration contingency, confounder, matching sketch
+  EBA defaulted-share change 2021Q4->2025Q2 (deteriorated means d > 0.0):
+    warned:   deteriorated  8 not  7  (share 0.53)
+    controls: deteriorated  1 not  8  (share 0.11)
+    Fisher exact: OR 9.14, p 0.080
+  EBA defaulted-share change, 25bp threshold (deteriorated means d > 0.25):
+    warned:   deteriorated  3 not 12  (share 0.20)
+    controls: deteriorated  0 not  9  (share 0.00)
+    Fisher exact: OR inf, p 0.266
+  SILC arrears change 2021->latest (deteriorated means d > 0.0):
+    warned:   deteriorated  6 not  9  (share 0.40)
+    controls: deteriorated  3 not 10  (share 0.23)
+    Fisher exact: OR 2.22, p 0.435
+  eba: warned median +0.02pp (n=15) vs control median -0.49pp (n=9); Mann-Whitney p 0.007
+  silc: warned median +0.00pp (n=15) vs control median -0.50pp (n=13); Mann-Whitney p 0.127
+  confounder (boom selection): HPI growth 2015-2021, warned median 50.2 pct (n=16) vs control median 46.9 pct (n=12); Mann-Whitney p 0.390
+  matching sketch: warned boom support [10.5, 108.0] pct; 11/12 controls inside common support (CY EE ES IE LT LV MT PL PT RO SI)
+  shock-size conditioner: HPI change 2021-2024, warned median +11.3 pct vs control median +25.2 pct
+
+== Check 4: power (MDE at realised group sizes)
+  eba: n_warned 15, n_control 9
+    binary (control deterioration share 0.11): MDE +0.46 i.e. detectable warned share only above 0.57
+    continuous (cross-country sd 1.12pp): MDE 1.32pp difference in mean change
+  silc: n_warned 15, n_control 13
+    binary (control deterioration share 0.23): MDE +0.47 i.e. detectable warned share only above 0.70
+    continuous (cross-country sd 0.87pp): MDE 0.92pp difference in mean change
+  rank design: n 29 countries -> minimum detectable Spearman rho 0.55 (Fisher z, 80 pct power, alpha 0.05 two-sided)
+
+wrote results/stage0.json

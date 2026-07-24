@@ -17,7 +17,30 @@ the US leg (Freddie SFLLD already on disk in the shared workspace).
 | ine_eh_7711.csv | https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/7711.csv?nocab=1 | 143,623 | 7e5678bde9675b1e | as above | Quarterly 2014T1-2026T1; viviendas con ejecucion hipotecaria iniciada by estado (nueva/usada) |
 | cgpj_series_crisis_tsj_2026T1.xlsx | https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Series%20-%20Efecto%20de%20la%20crisis%20en%20los%20organos%20judiciales%20por%20TSJ%201T-2026_revisado.xlsx | 971,666 | 6c72240817fc88e2 | CGPJ estadistica judicial, public reuse with attribution | Quarterly by TSJ region: ejecuciones hipotecarias presentadas 2007T1-2026T1 (77 quarters); lanzamientos practicados total and by originating procedure (ejecucion hipotecaria vs LAU vs otros) 2013T1-2026T1 (53 quarters) |
 | cgpj_lanzamientos_pjs_2013_2025.xlsx | https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/Crisis/Lanzamientos%20por%20PJs_2013_%202025.xlsx | 123,733 | 6d6023a2b5c738ae | as above | Lanzamientos by partido judicial 2013-2025 (kept for the G1 geography arm; not parsed at Stage-0) |
-| fhfa_fpr_1q2026.pdf | https://www.fhfa.gov/document/d/fprp/foreclosure-prevention-refi-fpm-report-1q2026 | 6,387,936 | 4bdd0fa9981d092a | US public domain (federal work) | FHFA Foreclosure Prevention, Refinance and FPM report, 2026Q1 edition, 46 pages; Enterprise foreclosure starts, third-party and foreclosure sales, home-retention actions. PDF-grade; table extraction scheduled at G1 |
+| fhfa_fpr_1q2026.pdf | https://www.fhfa.gov/document/d/fprp/foreclosure-prevention-refi-fpm-report-1q2026 | 6,387,936 | 4bdd0fa9981d092a | US public domain (federal work) | FHFA Foreclosure Prevention, Refinance and FPM report, 2026Q1 edition, 46 pages; Enterprise foreclosure starts, third-party and foreclosure sales, home-retention actions. Extracted to machine-readable form at G1 by code/01_fhfa_tables.py (tables 1(i) and 4, 17 quarters 2022Q1-2026Q1, identities verified) |
+
+## G1 additions, retrieved 2026-07-24 by direct open download (no registration, no login, no wall)
+
+Courts Service of Ireland annual report PDFs, for the orders-granted transcription
+(code/02_ie_orders_transcribe.py; open CSVs carry incoming and resolved only).
+Licence: Courts Service publications, Irish PSI; statistics transcribed with
+page-level provenance recorded in results/ie_orders.json.
+
+| File | Source URL | Bytes | sha256 (first 16) |
+|---|---|---|---|
+| courts_ie_annual_report_2017.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-annual-reports/courts-service-annual-report-2017.pdf | 4,935,884 | b9634f1d08bf3166 |
+| courts_ie_annual_report_2018.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-annual-reports/courts-service-annual-report-2018.pdf | 5,001,386 | 3dc88ad00dafc8d2 |
+| courts_ie_annual_report_2019.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-annual-reports/courts-service-annual-report-2019.pdf | 4,328,197 | 4b9a0f144e34ec53 |
+| courts_ie_annual_report_2020.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-annual-reports/courts_service_annual_report_2020.pdf | 8,348,259 | 75201d3b4b99500a |
+| courts_ie_annual_report_2021.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-annual-reports/courts_service_annual_report_2021.pdf | 10,397,778 | c3849101233ee65a |
+| courts_ie_annual_report_2022.pdf | https://www.courts.ie/docs/default-source/sept-15-files/the-courts-service-annual-report-2022-final.pdf | 7,690,084 | e64c4e30270df54d |
+| courts_ie_annual_report_2023.pdf | https://www.courts.ie/docs/default-source/sept-15-files/courts-service-annual-report-2023.pdf | 7,005,524 | 9c88ec8c40a42192 |
+| courts_ie_annual_report_2024.pdf | https://www.courts.ie/docs/default-source/courts-annual-reports/courts-service-annual-report-2024.pdf | 11,042,685 | ee7da0161a77293b |
+
+G1 downloads total about 58.7 MB; running workspace total about 69 MB, far
+under the 2 GB cap. The Spanish (INE, CGPJ), Irish CBI and courts CSVs and
+the FHFA PDF pulled 2026-07-23 are already their final current vintages
+(2026Q1/1T-2026 editions); no re-pull was needed at G1.
 
 ## On-disk inputs reused (not downloaded by this gate)
 
