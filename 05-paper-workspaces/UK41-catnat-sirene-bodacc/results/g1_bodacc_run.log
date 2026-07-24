@@ -1,0 +1,17 @@
+[download] bodacc_collective_2021-01-01_2021-12-31.csv: 65,952,834 bytes in 12s
+2021: 126,069 notices; parsable SIREN 91.11 per cent; famille populated 99.92 per cent
+[download] bodacc_collective_2022-01-01_2022-12-31.csv: 70,892,200 bytes in 10s
+2022: 122,673 notices; parsable SIREN 92.55 per cent; famille populated 100.00 per cent
+[download] bodacc_collective_2023-01-01_2023-12-31.csv: 87,588,408 bytes in 12s
+2023: 147,276 notices; parsable SIREN 94.26 per cent; famille populated 100.00 per cent
+[cache] bodacc_collective_2024-01-01_2024-12-31.csv (104,656,581 bytes)
+2024: 175,892 notices; parsable SIREN 93.82 per cent; famille populated 100.00 per cent
+[download] bodacc_collective_2025-01-01_2025-12-31.csv: 117,321,810 bytes in 16s
+2025: 197,602 notices; parsable SIREN 93.14 per cent; famille populated 100.00 per cent
+opening events (deduped, judgment-dated): 242120
+eclass
+open_liq      165515
+open_rj        68280
+open_sauv       6249
+open_other      2076
+written /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/results/g1_bodacc.json

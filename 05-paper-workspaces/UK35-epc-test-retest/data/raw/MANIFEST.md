@@ -25,6 +25,33 @@
   - complement_adresse_logement: dwelling-level address supplement (flat or floor identifier)
   - periode_construction: construction period band
 
+## fr_dpe/ (G1 BAN-key build download, one parquet per departement)
+
+- Source: ADEME data.ademe.fr, dataset dpe03existant (DPE Logements existants, depuis juillet 2021), lines API with select, one exhaustive query per code_departement_ban value, paginated by the API's next cursor at 10,000 rows per page.
+- Coverage: the 34 pre-registered G2-subset departements (BAN departement code up to and including "33", including Corsica 2A and 2B), fixed before any pair statistic was computed on the subset; 3,857,497 rows, about 136 MB. The script (code/01_fr_download.py) is idempotent and resumable to the full census; only the pre-registered subset was fetched for this gate.
+- API base: https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines
+- Retrieval date: 2026-07-24 (register is live; per-file byte counts and sha256 recorded in results/fr_download.json)
+- Licence: Licence Ouverte / Etalab 2.0 (redistribution and commercial use permitted, attribution required)
+- Files, per-file byte counts and sha256: results/fr_download.json (per_departement and sha256_per_departement)
+- Original-language field names and translation mapping (17 selected columns):
+  - numero_dpe: DPE certificate number (unique certificate id)
+  - date_etablissement_dpe: date the DPE was established (issue date)
+  - date_visite_diagnostiqueur: date of the assessor's site visit
+  - etiquette_dpe: energy label class A to G (the headline band)
+  - identifiant_ban: Base Adresse Nationale address identifier (stable address key)
+  - score_ban: BAN geocoding match confidence score
+  - type_batiment: building type (maison = house, appartement = flat, immeuble = whole building)
+  - code_departement_ban: departement code (BAN)
+  - version_dpe: DPE method version (2.x series within the post-July-2021 instrument)
+  - surface_habitable_logement: habitable floor area of the dwelling, square metres
+  - complement_adresse_logement: dwelling-level address supplement (flat or floor identifier)
+  - numero_etage_appartement: floor number of the flat
+  - complement_adresse_batiment: building-level address supplement
+  - periode_construction: construction period band
+  - annee_construction: construction year
+  - type_energie_principale_chauffage: main heating energy carrier
+  - type_generateur_chauffage_principal: main heating generator type (79 per cent missing in the open data)
+
 ## Registers used from disk (not duplicated here)
 
 - England and Wales EPC register: 02-datasets/data/raw/epc, certificates-2012.csv to certificates-2026.csv (23,568,263 domestic certificate rows read at Stage-0). Held under the existing programme manifest in that location.

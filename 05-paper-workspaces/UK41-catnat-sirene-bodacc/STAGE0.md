@@ -130,6 +130,22 @@ headline census design (RQ1, RQ3, RQ4).
    disproportionately natural persons; the estimand must be stated as
    registered-entity insolvency.
 
+## Verification pass (same day, independent re-computation)
+
+code/01_stage0_verify.py re-derived every load-bearing number above from the
+on-disk raw and processed data without network access: both raw-file sha256
+hashes, the 247,701-act CatNat parse, the 43,700,154-row establishment census
+with its 26,903,164 retained closures, the BODACC window (175,892 notices,
+124,999 unique SIRENs, 99.98 per cent match), the misplacement shares to six
+decimal places, and the SEED=0 draw reproducing the identical 25 communes.
+All 37 checks match; the printed log is the verification record. One method
+nuance recorded for G1: the misplacement shares count establishments whose
+SIREN has no siege row in the census as misplaced (string-cast missing values),
+which is conservative-in-reverse for the all-rows figure; the active-rows
+figure of 7.62 per cent is barely affected because active legal units almost
+always carry a siege row, but the G1 rebuild on the historic stock files must
+handle the no-siege case explicitly before any wedge is quoted.
+
 ## Byte and provenance accounting
 
 gaspar.zip 9,621,641 bytes (sha256 1a97380e...); BODACC 2024 export 104,656,581

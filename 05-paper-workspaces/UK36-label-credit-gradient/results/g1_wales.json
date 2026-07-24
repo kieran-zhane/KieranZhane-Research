@@ -1,0 +1,9 @@
+{
+  "paper": "UK36",
+  "step": "g1_wales_wimd",
+  "lsoas": 1909,
+  "welsh_las": 22,
+  "las_matched_to_W06_code": 22,
+  "unmatched_la_names": [],
+  "source": "gov.wales WIMD 2019 index and domain ranks by small area (ODS, OGL v3)"
+}

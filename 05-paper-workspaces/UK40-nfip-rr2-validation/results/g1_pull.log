@@ -1,0 +1,78 @@
+==============================================================================
+UK-40 G1 STEP 2  -  seeded multi-state pull (v3, phased, concurrent)
+==============================================================================
+  seeded extras (one per stratum, SEED=0): ['TX', 'MS', 'PR']
+  head-to-head states: ['SC', 'NC', 'TX', 'MS', 'PR', 'FL']; calibration states: ['FL', 'NC', 'SC']
+
+[PHASE HH] head-to-head 2021-2022, all six states
+  SC/HH: done (311,315p/1,786c) - skipped
+  NC/HH: done (250,275p/694c) - skipped
+  TX/HH: pol 2021-2022, clm [2022, 2023] ...
+    TX/HH pol windows 1-5/24: cum 226,947 rows
+    TX/HH pol windows 6-10/24: cum 688,129 rows
+    TX/HH pol windows 11-15/24: cum 876,509 rows
+    TX/HH pol windows 16-20/24: cum 1,259,678 rows
+    TX/HH pol windows 21-24/24: cum 1,465,969 rows
+    TX/HH clm windows 1-2/2: cum 1,255 rows
+  TX/HH DONE: 1,465,969p / 1,255c
+  MS/HH: pol 2021-2022, clm [2022, 2023] ...
+    MS/HH pol windows 1-5/24: cum 23,727 rows
+    MS/HH pol windows 6-10/24: cum 52,849 rows
+    MS/HH pol windows 11-15/24: cum 72,348 rows
+    MS/HH pol windows 16-20/24: cum 100,985 rows
+    MS/HH pol windows 21-24/24: cum 117,594 rows
+    MS/HH clm windows 1-2/2: cum 264 rows
+  MS/HH DONE: 117,594p / 264c
+  PR/HH: pol 2021-2022, clm [2022, 2023] ...
+    PR/HH pol windows 1-5/24: cum 1,433 rows
+    PR/HH pol windows 6-10/24: cum 3,075 rows
+    PR/HH pol windows 11-15/24: cum 4,408 rows
+    PR/HH pol windows 16-20/24: cum 6,075 rows
+    PR/HH pol windows 21-24/24: cum 7,703 rows
+    PR/HH clm windows 1-2/2: cum 195 rows
+  PR/HH DONE: 7,703p / 195c
+  FL/HH: pol 2021-2022, clm [2022, 2023] ...
+    FL/HH pol windows 1-5/24: cum 406,661 rows
+    FL/HH pol windows 6-10/24: cum 990,327 rows
+    FL/HH pol windows 11-15/24: cum 1,355,122 rows
+    FL/HH pol windows 16-20/24: cum 1,878,324 rows
+    FL/HH pol windows 21-24/24: cum 2,229,784 rows
+    FL/HH clm windows 1-2/2: cum 60,622 rows
+  FL/HH DONE: 2,229,784p / 60,622c
+
+[PHASE CAL] calibration leg 2023-2025, core states
+  FL/CAL: pol 2023-2025, clm [2024, 2025] ...
+    FL/CAL pol windows 1-5/36: cum 404,919 rows
+    FL/CAL pol windows 6-10/36: cum 964,828 rows
+    FL/CAL pol windows 11-15/36: cum 1,324,083 rows
+    FL/CAL pol windows 16-20/36: cum 1,877,656 rows
+    FL/CAL pol windows 21-25/36: cum 2,341,689 rows
+    FL/CAL pol windows 26-30/36: cum 2,817,853 rows
+    FL/CAL pol windows 31-35/36: cum 3,349,380 rows
+    FL/CAL pol windows 36-36/36: cum 3,420,819 rows
+    FL/CAL clm windows 1-2/2: cum 81,155 rows
+  FL/CAL DONE: 3,420,819p / 81,155c
+  NC/CAL: pol 2023-2025, clm [2024, 2025] ...
+    NC/CAL pol windows 1-5/36: cum 41,155 rows
+    NC/CAL pol windows 6-10/36: cum 102,598 rows
+    NC/CAL pol windows 11-15/36: cum 140,761 rows
+    NC/CAL pol windows 16-20/36: cum 196,046 rows
+    NC/CAL pol windows 21-25/36: cum 244,777 rows
+    NC/CAL pol windows 26-30/36: cum 290,528 rows
+    NC/CAL pol windows 31-35/36: cum 348,827 rows
+    NC/CAL pol windows 36-36/36: cum 356,172 rows
+    NC/CAL clm windows 1-2/2: cum 4,038 rows
+  NC/CAL DONE: 356,172p / 4,038c
+  SC/CAL: pol 2023-2025, clm [2024, 2025] ...
+    SC/CAL pol windows 1-5/36: cum 51,935 rows
+    SC/CAL pol windows 6-10/36: cum 124,913 rows
+    SC/CAL pol windows 11-15/36: cum 170,584 rows
+    SC/CAL pol windows 16-20/36: cum 237,327 rows
+    SC/CAL pol windows 21-25/36: cum 290,294 rows
+    SC/CAL pol windows 26-30/36: cum 345,441 rows
+    SC/CAL pol windows 31-35/36: cum 408,400 rows
+    SC/CAL pol windows 36-36/36: cum 416,771 rows
+    SC/CAL clm windows 1-2/2: cum 990 rows
+  SC/CAL DONE: 416,771p / 990c
+
+DONE in 1,360.5s. raw 1,062 MB (116 MB gzipped). results/g1_pull.json + MANIFEST.md

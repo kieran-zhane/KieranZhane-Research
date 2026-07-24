@@ -1,0 +1,73 @@
+{
+  "paper": "UK-42 IE leg",
+  "seed": 0,
+  "h_match_years": 3.1,
+  "window_close": "2021-09 (ECP-2.2, CRU/20/060)",
+  "status_snapshot": "2024-10 TSO publication",
+  "initial_list_rows_parsed": 84,
+  "initial_list_stated": 85,
+  "initial_list_mec_parsed": 2880.4,
+  "initial_list_mec_stated": 2897,
+  "tso_leg": {
+    "n": 28,
+    "status_tally": {
+      "Contracted": 19,
+      "Energised": 1,
+      "Removed": 2,
+      "Live": 2,
+      "Lapsed": 4
+    },
+    "attrition_loose_k": 6,
+    "attrition_loose_share": [
+      0.2143,
+      0.1021,
+      0.3954
+    ],
+    "attrition_strict_k": 2,
+    "attrition_strict_share": [
+      0.0714,
+      0.0198,
+      0.2265
+    ],
+    "connected_k": 1,
+    "connected_share": [
+      0.0357,
+      0.0063,
+      0.1771
+    ],
+    "mec_total_mw": 2226.3,
+    "attrition_loose_cap_share": 0.217
+  },
+  "contracted_total": 128,
+  "contracted_by_batch": {
+    "ECP-2.2": 18,
+    "Non GPA": 7,
+    "ECP-2.1": 22,
+    "ECP-2.3": 30,
+    "ECP-2.4": 24,
+    "ECP-1": 7,
+    "LCIS 2024": 3,
+    "T- 2027/28": 1,
+    "T-3 2024/25": 6,
+    "PCI": 2,
+    "ECP-2.5": 3,
+    "T-4 2026/27": 3,
+    "TEG2": 2
+  },
+  "contracted_ecp22": 18,
+  "linkage_initial_to_contracted": {
+    "initial_n": 84,
+    "matched_any": 21,
+    "matched_ecp22_tag": 11,
+    "progression_share_lower_bound": 0.25
+  },
+  "full_batch_attrition_bound": {
+    "explanation": "the initial 85-project list splits into a TSO transmission leg (28, explicit statuses) and a larger DSO distribution leg (not resolved to per-project status this gate); the contracted list gives progression, not attrition, so the only clean batch attrition is the TSO leg at 21.4pc",
+    "tso_leg_loose_attrition": [
+      0.2143,
+      0.1021,
+      0.3954
+    ],
+    "progression_lower_bound_full_batch": 0.25
+  }
+}

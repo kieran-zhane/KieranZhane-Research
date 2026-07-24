@@ -150,8 +150,13 @@ if not ds:  # fall back: keep highest version per name
 print("\n[META] dataset versions and sizes:")
 for k, m in ds.items():
     print(f"  {k} v{m['version']}: recordCount={m['recordCount']:,} lastRefresh={m['lastRefresh']}")
+    dep = m.get("depApiMessage")
+    if dep:
+        print(f"    DEPRECATION NOTICE: {dep}")
 out["checks"]["meta"] = {k: {"version": m["version"], "recordCount": m["recordCount"],
-                             "lastRefresh": m["lastRefresh"]} for k, m in ds.items()}
+                             "lastRefresh": m["lastRefresh"],
+                             "deprecation_notice": m.get("depApiMessage")}
+                         for k, m in ds.items()}
 
 # ---------------------------------------------------------------- CHECK 1: dictionary
 print("\n" + "-" * 78)

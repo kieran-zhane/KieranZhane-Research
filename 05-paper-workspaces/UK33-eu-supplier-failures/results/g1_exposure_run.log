@@ -1,0 +1,26 @@
+==============================================================================
+UK33 G1: exposure on a single EUR/MWh scale (six regimes)
+==============================================================================
+Regime coding (Stage-0, on disk):
+jurisdiction
+GB     6
+FR    12
+ES     0
+DE    12
+NL     6
+CZ    12
+
+ECB GBP/EUR monthly reference rate on disk: 37 months, Dec 2021 = 0.8487 GBP per EUR
+GB electricity day-ahead (owned Ofgem series) converted to EUR/MWh: 37 overlapping months, Dec 2021 = 309.30 EUR/MWh (GBP 262.52)
+
+Exposure (EUR/MWh), December 2021 spot vs trailing mean over each regime's reset lag:
+jurisdiction  spot_dec2021_eur  reset_lag_months  trailing_mean_over_lag  momentum_gap_lag  momentum_gap_12m                          price_source
+          FR            274.51                12                   89.99            184.52            184.52                 Ember monthly EUR/MWh
+          CZ            228.59                12                   85.62            142.97            142.97                 Ember monthly EUR/MWh
+          DE            220.96                12                   81.80            139.16            139.16                 Ember monthly EUR/MWh
+          GB            309.30                 6                  178.94            130.36            180.70 UK-2 Ofgem GBP/MWh via ECB monthly FX
+          NL            237.80                 6                  122.04            115.76            150.94                 Ember monthly EUR/MWh
+          ES            238.97                 0                  193.72             45.25            143.98                 Ember monthly EUR/MWh
+
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/data/processed/exposure_g1.csv
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/results/g1_exposure.json

@@ -1,0 +1,16 @@
+  certificates-2012.csv: 1,098,515 rows streamed
+  certificates-2013.csv: 2,011,837 rows streamed
+  certificates-2014.csv: 2,201,229 rows streamed
+  certificates-2015.csv: 1,777,922 rows streamed
+  certificates-2016.csv: 1,490,825 rows streamed
+  certificates-2017.csv: 1,204,963 rows streamed
+  certificates-2018.csv: 1,383,786 rows streamed
+  certificates-2019.csv: 1,585,204 rows streamed
+  certificates-2020.csv: 1,498,904 rows streamed
+  certificates-2021.csv: 1,638,765 rows streamed
+  certificates-2022.csv: 1,744,255 rows streamed
+  certificates-2023.csv: 1,643,681 rows streamed
+  certificates-2024.csv: 1,646,559 rows streamed
+  certificates-2025.csv: 1,744,897 rows streamed
+  certificates-2026.csv: 896,921 rows streamed
+-> ew_epc_la_year_band_fuel.csv: 140,634 rows, 23,568,263 certificates, 320 LAs

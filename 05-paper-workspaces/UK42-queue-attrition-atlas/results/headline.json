@@ -1,0 +1,56 @@
+{
+  "headline": {
+    "named_statistic": "cross-design queue-attrition ratio (US relative to Ireland), the compression of the three-design attrition gradient",
+    "naive_unmatched": {
+      "US_lifetime_withdrawn_cap": 0.7519,
+      "US_lifetime_withdrawn_count": 0.7087,
+      "IE_attrition_h3.1_loose": 0.2143,
+      "GB_attrition_h2.9_loose": 0.0864,
+      "US_over_IE_count": 3.307,
+      "US_over_IE_cap": 3.509,
+      "US_over_GB_count": 8.203,
+      "reading": "US lifetime (up to ~20y) vs Ireland 3.1y vs Britain 2.9y -- a ~3.3x (count) / 3.5x (capacity) apparent design gap, but the horizons and the register stages are not matched"
+    }
+  },
+  "attack1": {
+    "attack": "cohort-horizon matching: recompute US at the Irish horizon h~3.1y",
+    "US_allrequest_h3.1_iso_complete": 0.5035,
+    "US_allrequest_h3.1_all_regions": 0.33,
+    "US_allrequest_cap_h3.1_iso": 0.5488,
+    "IE_attrition_h3.1": 0.2143,
+    "US_over_IE_matched_horizon_iso": 2.35,
+    "US_over_IE_matched_horizon_allreg": 1.54,
+    "was": 3.307,
+    "outcome": "WEAKENED",
+    "reading": "matching horizon cuts the US number from 71pc (lifetime count) to 50pc (h~3.1y, date-complete ISO footprint) and the US/IE ratio from 3.3x to 2.35x; the ordering survives but a third of the apparent gap was pure horizon"
+  },
+  "attack2": {
+    "attack": "definitional / entry-stage crosswalk: match commitment stage (US withdrawal from signed interconnection agreement) and technology (solar), and apply the strictest common exit definition",
+    "US_committed_h3.1_from_IA_iso": 0.3563,
+    "US_committed_h3.1_from_IA_allreg": 0.2529,
+    "US_committed_h3.1_solar": 0.1209,
+    "IE_attrition_loose_h3.1": 0.2143,
+    "IE_attrition_strict_h3.1": 0.0714,
+    "US_over_IE_stage_matched_iso": 1.663,
+    "US_over_IE_stage_matched_allreg": 1.18,
+    "US_over_IE_stage_and_tech_matched_solar": 0.564,
+    "outcome": "OVERTURNED",
+    "reading": "at matched commitment stage the US number falls to 25-36pc and the US/IE ratio to 1.2-1.7x; matching technology as well (US committed solar 12pc vs Ireland's solar-heavy 21pc) reverses it to 0.6x. The apparent 3.3x design gap is an artifact of the registers observing different entry stages and defining exit differently, not a property of queue design. GB has no explicit exit status so the strict common definition is unavailable for it"
+  },
+  "combined": {
+    "naive_ratio": 3.307,
+    "matched_ratio_range": [
+      0.564,
+      2.35
+    ],
+    "stage_matched_point_allreg": 1.18,
+    "least_favourable_cut_for_overturn": 2.35,
+    "least_favourable_cut_description": "ISO-complete, all-technology, stage-matched (US committed 35.6pc / IE 21.4pc = 1.66x)",
+    "IE_wilson_dominates": [
+      0.1021,
+      0.3954
+    ],
+    "verdict": "OVERTURNED",
+    "abstract_number": "the matched-horizon, matched-stage US/IE attrition ratio is ~1.2x (0.6x tech-matched, 1.7x least favourable), down from a naive 3.3x, and is not distinguishable from parity given Ireland's n=28 (Wilson 10-40pc); the cross-design attrition gradient is a commitment-stage artifact"
+  }
+}

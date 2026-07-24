@@ -1,0 +1,75 @@
+{
+  "panel_version": "uk41-panel-1.0.0",
+  "sirene_vintage": "2026-07-01",
+  "gaspar_vintage": "2026-07-08",
+  "bodacc_window": "2021-01-01..2025-12-31",
+  "catnat_acts": 247701,
+  "certified_2021_2025_communes": 12271,
+  "cohort_flood2023": {
+    "communes": 1480,
+    "clean_communes": 845,
+    "post_contaminated_share": 0.35,
+    "t0_min": "2023-01-08 00:00:00",
+    "t0_max": "2023-12-31 00:00:00"
+  },
+  "cohort_flood2022": {
+    "communes": 749,
+    "clean_communes": 509,
+    "post_contaminated_share": 0.22963951935914553,
+    "t0_min": "2022-01-08 00:00:00",
+    "t0_max": "2022-12-31 00:00:00"
+  },
+  "cohort_drought2022": {
+    "communes": 6903,
+    "clean_communes": 4813,
+    "post_contaminated_share": 0.1592061422569897,
+    "t0_min": "2022-01-01 00:00:00",
+    "t0_max": "2022-12-31 00:00:00"
+  },
+  "census_rows": 43700154,
+  "sirens_with_siege_commune": 29417328,
+  "universe_exclusions": {
+    "no_commune": 367493,
+    "creation_missing": 3417249,
+    "closed_closure_missing": 1,
+    "closed_closure_after_vintage": 525,
+    "closed_before_2021_or_created_after_2025": 17620842
+  },
+  "universe_rows": 22294044,
+  "universe_siege_missing_share": 0.0016764567253926654,
+  "openings_per_siren_max": 5,
+  "openings_dropped_beyond_4": 2,
+  "universe_rows_with_any_opening": 328099,
+  "n_universe_communes": 35180,
+  "n_control_communes": 22910,
+  "refusals_pin": {
+    "gaspar_zip_sha256": "1a97380eae6842658c44a5ae07c569f3d06ea8086973501f210b788317ebfbe8",
+    "members_scanned": 8,
+    "members_with_decision_fields": {},
+    "answer": "REFUSALS NOT OBSERVABLE in the open register: the frozen gaspar.zip vintage carries certification grants only; no member file has a decision, refusal or non-recognition field. RQ2's refusal quasi-experiment stays cut, as pre-specified at Stage-0; the Legifrance JO-annex text-mining route remains unverified and is not promised."
+  },
+  "section_order": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "X"
+  ]
+}

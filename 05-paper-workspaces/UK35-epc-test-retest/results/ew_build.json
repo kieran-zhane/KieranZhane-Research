@@ -1,0 +1,151 @@
+{
+  "seed": 0,
+  "date": "2026-07-24",
+  "assessor_field_check": {
+    "n_columns": 93,
+    "assessor_like_columns": [],
+    "verdict": "absent: the published E&W bulk register carries no assessor, inspector or scheme identifier column"
+  },
+  "pass1": {
+    "n_certificate_rows": 23568263,
+    "n_usable_rows": 23263265,
+    "n_distinct_dwellings": 17926902,
+    "n_repeat_dwellings": 4260624
+  },
+  "register_band_property_counts": {
+    "A|": 1,
+    "A|Bungalow": 18088,
+    "A|Flat": 15995,
+    "A|House": 121612,
+    "A|Maisonette": 1670,
+    "A|Park home": 10,
+    "B|": 9,
+    "B|Bungalow": 102054,
+    "B|Flat": 1162507,
+    "B|House": 1625033,
+    "B|Maisonette": 31135,
+    "B|Park home": 36,
+    "C|": 50,
+    "C|Bungalow": 462519,
+    "C|Flat": 3018203,
+    "C|House": 4062927,
+    "C|Maisonette": 235563,
+    "C|Park home": 949,
+    "D|": 36,
+    "D|Bungalow": 996415,
+    "D|Flat": 1511592,
+    "D|House": 5908289,
+    "D|Maisonette": 189615,
+    "D|Park home": 4536,
+    "E|": 16,
+    "E|Bungalow": 335021,
+    "E|Flat": 482421,
+    "E|House": 2035406,
+    "E|Maisonette": 57013,
+    "E|Park home": 5071,
+    "F|": 3,
+    "F|Bungalow": 87277,
+    "F|Flat": 97602,
+    "F|House": 473275,
+    "F|Maisonette": 11805,
+    "F|Park home": 3411,
+    "G|": 1,
+    "G|Bungalow": 24245,
+    "G|Flat": 29742,
+    "G|House": 146206,
+    "G|Maisonette": 4415,
+    "G|Park home": 1491
+  },
+  "pass2": {
+    "n_repeat_rows": 9596987,
+    "n_after_full_dedup": 9544361,
+    "rows_by_era": {
+      "RdSAP2009": 2963679,
+      "RdSAP2012_v992": 1814501,
+      "RdSAP2012_v993_994": 3888467,
+      "RdSAP10": 877714
+    },
+    "null_rates": {
+      "built_form_missing_or_not_recorded": 0.0323,
+      "total_floor_area": 0.0,
+      "mainheat": 0.0,
+      "walls": 0.0,
+      "roof": 0.0,
+      "windows": 0.0,
+      "inspection_date": 0.0,
+      "score": 0.0
+    }
+  },
+  "pairs": {
+    "n_pairs": 5283737,
+    "n_same_day": 137915,
+    "n_le2y": 1763705,
+    "restriction_waterfall_le2y": {
+      "raw": 1763705,
+      "within_method(same_era_and_report_type)": 1441662,
+      "plus_core_strict": 526281,
+      "plus_fabric_strict": 207217
+    },
+    "pairs_by_era_pair": {
+      "RdSAP2009->RdSAP2009": 591605,
+      "RdSAP2009->RdSAP2012_v992": 405835,
+      "RdSAP2009->RdSAP2012_v993_994": 1434788,
+      "RdSAP2009->RdSAP10": 266173,
+      "RdSAP2012_v992->RdSAP2012_v992": 369375,
+      "RdSAP2012_v992->RdSAP2012_v993_994": 621075,
+      "RdSAP2012_v992->RdSAP10": 339190,
+      "RdSAP2012_v993_994->RdSAP2012_v993_994": 1001448,
+      "RdSAP2012_v993_994->RdSAP10": 209838,
+      "RdSAP10->RdSAP10": 44410
+    }
+  },
+  "vocab": {
+    "transaction_type": {
+      "__NULL__": 0,
+      "Assessment for Green Deal": 1,
+      "FiT application": 2,
+      "Following Green Deal": 3,
+      "Marketed sale": 4,
+      "New dwelling": 5,
+      "Non-marketed sale": 6,
+      "None of the above": 7,
+      "Rental": 8,
+      "marketed sale": 9,
+      "new dwelling": 10,
+      "non marketed sale": 11,
+      "not sale or rental": 12,
+      "rental (private)": 13,
+      "rental (social)": 14,
+      "ECO assessment": 15,
+      "RHI application": 16,
+      "Stock condition survey": 17,
+      "Grant scheme": 18,
+      "Non-grant scheme": 19,
+      "Re-mortgaging": 20
+    },
+    "built_form": {
+      "__NULL__": 0,
+      "Detached": 1,
+      "Enclosed End-Terrace": 2,
+      "Enclosed Mid-Terrace": 3,
+      "End-Terrace": 4,
+      "Mid-Terrace": 5,
+      "Semi-Detached": 6,
+      "Not Recorded": 7
+    },
+    "property_type": {
+      "__NULL__": 0,
+      "Bungalow": 1,
+      "Flat": 2,
+      "House": 3,
+      "Maisonette": 4,
+      "Park home": 5
+    }
+  },
+  "era_bounds": {
+    "2014-12-08": "RdSAP 2012 v9.92 in force",
+    "2017-11-19": "RdSAP 2012 v9.93 in force",
+    "2025-06-15": "RdSAP 10 in force"
+  },
+  "runtime_seconds": 57.7
+}

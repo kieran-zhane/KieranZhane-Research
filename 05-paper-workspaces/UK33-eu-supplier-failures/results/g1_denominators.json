@@ -1,0 +1,129 @@
+{
+  "run_date": "2026-07-24",
+  "es_ceses_2021": {
+    "ceses": 22,
+    "by_inhabilitacion": 4
+  },
+  "denominators": [
+    {
+      "jurisdiction": "NL",
+      "definition": "active",
+      "value": 19,
+      "asof": "2021-09-01",
+      "source": "ACM register (sources/acm_vergunninghouders.html)",
+      "note": "electricity supply licences in force (granted<=cut, not withdrawn)"
+    },
+    {
+      "jurisdiction": "NL",
+      "definition": "registered",
+      "value": 19,
+      "asof": "2021-09-01",
+      "source": "ACM register (same page)",
+      "note": "the ACM register lists licences only; registered=active by construction"
+    },
+    {
+      "jurisdiction": "DE",
+      "definition": "active",
+      "value": 1411,
+      "asof": "2021",
+      "source": "BNetzA Monitoringbericht 2022 (on disk)",
+      "note": "electricity suppliers (legal persons) in the monitoring population"
+    },
+    {
+      "jurisdiction": "DE",
+      "definition": "registered",
+      "value": 1411,
+      "asof": "2021",
+      "source": "BNetzA Monitoringbericht 2022",
+      "note": "no separate licence register in DE (notification regime); same figure"
+    },
+    {
+      "jurisdiction": "DE",
+      "definition": "custbase",
+      "value": 44900000,
+      "asof": "2021",
+      "source": "BNetzA Monitoringbericht 2022",
+      "note": "electricity Marktlokationen (metering locations)"
+    },
+    {
+      "jurisdiction": "CZ",
+      "definition": "active",
+      "value": 102,
+      "asof": "2021",
+      "source": "ERU souhrnna publikace 2021 (Tabulka 6)",
+      "note": "active electricity suppliers (OPM in more than one distribution area)"
+    },
+    {
+      "jurisdiction": "CZ",
+      "definition": "registered",
+      "value": 102,
+      "asof": "2021",
+      "source": "ERU souhrnna publikace 2021",
+      "note": "electricity register count not published in this source; active used, stated as a harmonisation gap (gas: 256 registered vs 121 active)"
+    },
+    {
+      "jurisdiction": "CZ",
+      "definition": "custbase",
+      "value": 8959449,
+      "asof": "2021",
+      "source": "ERU rocni zprava 2021 (electricity delivery-points series, cross-checked vs the 2022 report) + souhrnna publikace 2021 (gas OPM)",
+      "note": "electricity plus gas delivery points; matches the EC crisis total's electricity-plus-gas final-customer scope"
+    },
+    {
+      "jurisdiction": "ES",
+      "definition": "active",
+      "value": 397,
+      "asof": "2021",
+      "source": "CNMC IS/DE/027/22 informe minorista 2021 (on disk)",
+      "note": "comercializadores with at least one final customer in 2021"
+    },
+    {
+      "jurisdiction": "ES",
+      "definition": "registered",
+      "value": 496,
+      "asof": "2021-12-31",
+      "source": "CNMC IS/DE/027/22",
+      "note": "registered electricity comercializadores"
+    },
+    {
+      "jurisdiction": "ES",
+      "definition": "custbase",
+      "value": 29889828,
+      "asof": "2021",
+      "source": "CNMC IS/DE/027/22",
+      "note": "electricity customers"
+    },
+    {
+      "jurisdiction": "FR",
+      "definition": "active",
+      "value": 25,
+      "asof": "2021-12-31",
+      "source": "CRE Observatoire T4 2021, Tableau 3 (parsed list printed above)",
+      "note": "national active electricity suppliers; excludes the just-failed Hydroption (active count is post-failure)"
+    },
+    {
+      "jurisdiction": "FR",
+      "definition": "registered",
+      "value": 65,
+      "asof": "2021-12-31",
+      "source": "CRE Observatoire T4 2021 (Tableau 3 + 'pres de 40 fournisseurs non nationaux')",
+      "note": "national active plus non-national suppliers"
+    },
+    {
+      "jurisdiction": "GB",
+      "definition": "active",
+      "value": 49,
+      "asof": "2021-07-01",
+      "source": "UK-2 census panel (Ofgem data portal, owned)",
+      "note": "active domestic suppliers, start-of-quarter, look-ahead free"
+    },
+    {
+      "jurisdiction": "GB",
+      "definition": "registered",
+      "value": 49,
+      "asof": "2021-07-01",
+      "source": "UK-2 census panel",
+      "note": "licensed-but-inactive count not in the owned panel; active used, stated as a harmonisation gap"
+    }
+  ]
+}

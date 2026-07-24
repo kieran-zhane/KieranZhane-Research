@@ -1,0 +1,18 @@
+{
+  "alignment_rg0_creation": true,
+  "alignment_rg0_naf": true,
+  "rows": 43700154,
+  "bytes_fetched": 279488238,
+  "n_requests": 1060,
+  "creation_missing_share": 0.07841777857350342,
+  "period_start_missing_share": 0.011849752291490781,
+  "naf_rev2_share": 0.7826438780970886,
+  "section_X_share": 0.2173726207006044,
+  "columns": [
+    "dateCreationEtablissement",
+    "dateDebut",
+    "activitePrincipaleEtablissement",
+    "nomenclatureActivitePrincipaleEtablissement",
+    "trancheEffectifsEtablissement"
+  ]
+}

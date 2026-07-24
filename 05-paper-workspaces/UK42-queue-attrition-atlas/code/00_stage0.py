@@ -51,7 +51,7 @@ print("=" * 78)
 print("RAW FILE INVENTORY (for MANIFEST.md)")
 inv = []
 for p in sorted(RAW.glob("*")):
-    if p.name.startswith("."):
+    if p.name.startswith(".") or p.name == "MANIFEST.md":
         continue
     e = {"file": p.name, "bytes": p.stat().st_size, "sha256": sha256(p)}
     inv.append(e)

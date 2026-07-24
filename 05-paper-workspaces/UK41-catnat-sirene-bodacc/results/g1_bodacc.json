@@ -1,0 +1,72 @@
+{
+  "files": {
+    "bodacc_collective_2021-01-01_2021-12-31.csv": {
+      "bytes": 65952834,
+      "sha256": "457aa320e78297876f6d7cdf3c8f26dd13671f7ace7e77a2b71bfa91ed1ec2f2",
+      "notices": 126069,
+      "cached_from_stage0": false
+    },
+    "bodacc_collective_2022-01-01_2022-12-31.csv": {
+      "bytes": 70892200,
+      "sha256": "2fc92a1476cd986895bccaba62c973a009232ba72276288c99f62e826bc77f9a",
+      "notices": 122673,
+      "cached_from_stage0": false
+    },
+    "bodacc_collective_2023-01-01_2023-12-31.csv": {
+      "bytes": 87588408,
+      "sha256": "3d71039af5d65c7ec72d8f57dcdc18f7bc1f04c1dadcab8af487d24951d11a32",
+      "notices": 147276,
+      "cached_from_stage0": false
+    },
+    "bodacc_collective_2024-01-01_2024-12-31.csv": {
+      "bytes": 104656581,
+      "sha256": "aa536e6decebb345d6a1fa226027926b5c03da5c9627818c253ca8ffbf67f966",
+      "notices": 175892,
+      "cached_from_stage0": true
+    },
+    "bodacc_collective_2025-01-01_2025-12-31.csv": {
+      "bytes": 117321810,
+      "sha256": "15b06dc03253c3133e892c9e28e469510ce30db660494ee9f426695678d9fa2a",
+      "notices": 197602,
+      "cached_from_stage0": false
+    }
+  },
+  "bytes_new": 341755252,
+  "notices_total": 769512,
+  "typeavis_counts": {
+    "annonce": 765983,
+    "rectificatif": 2977,
+    "annulation": 552
+  },
+  "initial_share": 0.9954139766501368,
+  "eclass_counts_initial": {
+    "other": 510706,
+    "open_liq": 173021,
+    "open_rj": 73272,
+    "open_sauv": 6484,
+    "open_other": 2500
+  },
+  "siren_parse_rate_initial": 0.9313444293150109,
+  "jdate_fallback_share": 4.1197020631467934e-06,
+  "jdate_out_of_range_share": 4.1197020631467934e-05,
+  "opening_events_deduped": 242120,
+  "events_by_class": {
+    "open_liq": 165515,
+    "open_rj": 68280,
+    "open_sauv": 6249,
+    "open_other": 2076
+  },
+  "openings_by_judgment_year": {
+    "2016": 2,
+    "2017": 1,
+    "2018": 1,
+    "2019": 7,
+    "2020": 503,
+    "2021": 26054,
+    "2022": 39033,
+    "2023": 52974,
+    "2024": 62048,
+    "2025": 61495,
+    "2026": 2
+  }
+}

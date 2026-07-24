@@ -6,12 +6,14 @@
       "FimaNfipPolicies": {
         "version": 2,
         "recordCount": 73601802,
-        "lastRefresh": "2026-07-21T21:40:34.077Z"
+        "lastRefresh": "2026-07-21T21:40:34.077Z",
+        "deprecation_notice": "This dataset has been deprecated and will no longer be available by the date specified. It is recommended that the new endpoint be used. See the OpenFEMA documentation for additional information. NOTE: This dataset will not continue to be updated during the deprecation period. Data is frozen as of 06/01/2026."
       },
       "FimaNfipClaims": {
         "version": 2,
         "recordCount": 2721780,
-        "lastRefresh": "2026-07-21T21:40:34.077Z"
+        "lastRefresh": "2026-07-21T21:40:34.077Z",
+        "deprecation_notice": "This dataset has been deprecated and will no longer be available by the date specified. It is recommended that the new endpoint be used. See the OpenFEMA documentation for additional information. NOTE: This dataset will not continue to be updated during the deprecation period. Data is frozen as of 06/01/2026."
       }
     },
     "check1_dictionary": {

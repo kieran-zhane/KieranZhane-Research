@@ -1,0 +1,4 @@
+EPC aggregate: 1328715 certs, 34 LAs, 40 files
+AiB panel: 320 cells, ['2015-16', '2016-17', '2017-18', '2018-19', '2019-20', '2020-21', '2021-22', '2022-23', '2023-24', '2024-25']
+SIMD LA composite: 32 LAs
+Wrote results/g1_scotland.json

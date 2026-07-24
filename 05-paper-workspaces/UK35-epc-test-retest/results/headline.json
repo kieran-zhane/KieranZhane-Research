@@ -1,0 +1,1601 @@
+{
+  "seed": 0,
+  "date": "2026-07-24",
+  "named_statistic": "Short-interval (1-730 days) same-dwelling band-disagreement rate on within-method, characteristics-identical repeat pairs, per register (E&W, FR), with statutory-threshold flip shares on the same pairs. Named and computed BEFORE the pre-specified attacks in 05_attack.py were run.",
+  "england_wales": {
+    "HEADLINE_le2y_within_method_fabric_strict": {
+      "n_pairs": 207217,
+      "n_disagree": 65211,
+      "disagree_rate": 0.3147,
+      "wilson95": [
+        0.3127,
+        0.3167
+      ],
+      "share_towards_A": 0.27992,
+      "share_towards_G": 0.03478,
+      "share_2plus_classes": 0.03553,
+      "n_dwellings": 198119,
+      "share_dwellings_any_disagree": 0.32573,
+      "threshold_PRS_C_2030": {
+        "n_flip": 29678,
+        "flip_share": 0.14322,
+        "wilson95": [
+          0.14172,
+          0.14474
+        ],
+        "share_dwellings_flip": 0.14892
+      },
+      "threshold_MEES_E": {
+        "n_flip": 8117,
+        "flip_share": 0.03917,
+        "wilson95": [
+          0.03834,
+          0.04002
+        ],
+        "share_dwellings_flip": 0.04063
+      }
+    },
+    "le1y_within_method_fabric_strict": {
+      "n_pairs": 195242,
+      "n_disagree": 61244,
+      "disagree_rate": 0.31368,
+      "wilson95": [
+        0.31163,
+        0.31574
+      ],
+      "share_towards_A": 0.27939,
+      "share_towards_G": 0.0343,
+      "share_2plus_classes": 0.03538,
+      "n_dwellings": 186778,
+      "share_dwellings_any_disagree": 0.32447,
+      "threshold_PRS_C_2030": {
+        "n_flip": 27416,
+        "flip_share": 0.14042,
+        "wilson95": [
+          0.13889,
+          0.14197
+        ],
+        "share_dwellings_flip": 0.14591
+      },
+      "threshold_MEES_E": {
+        "n_flip": 7661,
+        "flip_share": 0.03924,
+        "wilson95": [
+          0.03839,
+          0.04011
+        ],
+        "share_dwellings_flip": 0.04066
+      }
+    },
+    "le2y_within_method_fabric_tolerant": {
+      "n_pairs": 265674,
+      "n_disagree": 84394,
+      "disagree_rate": 0.31766,
+      "wilson95": [
+        0.31589,
+        0.31943
+      ],
+      "share_towards_A": 0.26754,
+      "share_towards_G": 0.05012,
+      "share_2plus_classes": 0.03402,
+      "n_dwellings": 252715,
+      "share_dwellings_any_disagree": 0.32922,
+      "threshold_PRS_C_2030": {
+        "n_flip": 38123,
+        "flip_share": 0.1435,
+        "wilson95": [
+          0.14217,
+          0.14483
+        ],
+        "share_dwellings_flip": 0.14963
+      },
+      "threshold_MEES_E": {
+        "n_flip": 10577,
+        "flip_share": 0.03981,
+        "wilson95": [
+          0.03908,
+          0.04056
+        ],
+        "share_dwellings_flip": 0.04136
+      }
+    },
+    "le2y_within_method_core_strict": {
+      "n_pairs": 526281,
+      "n_disagree": 259671,
+      "disagree_rate": 0.49341,
+      "wilson95": [
+        0.49206,
+        0.49476
+      ],
+      "share_towards_A": 0.44105,
+      "share_towards_G": 0.05236,
+      "share_2plus_classes": 0.12037,
+      "n_dwellings": 486252,
+      "share_dwellings_any_disagree": 0.51827,
+      "threshold_PRS_C_2030": {
+        "n_flip": 129502,
+        "flip_share": 0.24607,
+        "wilson95": [
+          0.24491,
+          0.24724
+        ],
+        "share_dwellings_flip": 0.262
+      },
+      "threshold_MEES_E": {
+        "n_flip": 45163,
+        "flip_share": 0.08582,
+        "wilson95": [
+          0.08506,
+          0.08658
+        ],
+        "share_dwellings_flip": 0.09104
+      }
+    },
+    "le2y_within_method_unrestricted": {
+      "n_pairs": 1441662,
+      "n_disagree": 729263,
+      "disagree_rate": 0.50585,
+      "wilson95": [
+        0.50503,
+        0.50666
+      ],
+      "share_towards_A": 0.37997,
+      "share_towards_G": 0.12588,
+      "share_2plus_classes": 0.12759,
+      "n_dwellings": 1216994,
+      "share_dwellings_any_disagree": 0.54596,
+      "threshold_PRS_C_2030": {
+        "n_flip": 341528,
+        "flip_share": 0.2369,
+        "wilson95": [
+          0.23621,
+          0.23759
+        ],
+        "share_dwellings_flip": 0.2671
+      },
+      "threshold_MEES_E": {
+        "n_flip": 150415,
+        "flip_share": 0.10433,
+        "wilson95": [
+          0.10384,
+          0.10483
+        ],
+        "share_dwellings_flip": 0.11593
+      }
+    },
+    "le2y_raw": {
+      "n_pairs": 1763705,
+      "n_disagree": 907766,
+      "disagree_rate": 0.51469,
+      "wilson95": [
+        0.51396,
+        0.51543
+      ],
+      "share_towards_A": 0.37755,
+      "share_towards_G": 0.13714,
+      "share_2plus_classes": 0.13074,
+      "n_dwellings": 1451931,
+      "share_dwellings_any_disagree": 0.56102,
+      "threshold_PRS_C_2030": {
+        "n_flip": 422794,
+        "flip_share": 0.23972,
+        "wilson95": [
+          0.23909,
+          0.24035
+        ],
+        "share_dwellings_flip": 0.27499
+      },
+      "threshold_MEES_E": {
+        "n_flip": 188926,
+        "flip_share": 0.10712,
+        "wilson95": [
+          0.10666,
+          0.10758
+        ],
+        "share_dwellings_flip": 0.1203
+      }
+    },
+    "same_day_raw": {
+      "n_pairs": 137915,
+      "n_disagree": 43996,
+      "disagree_rate": 0.31901,
+      "wilson95": [
+        0.31655,
+        0.32147
+      ],
+      "share_towards_A": 0.03907,
+      "share_towards_G": 0.27993,
+      "share_2plus_classes": 0.03801,
+      "n_dwellings": 93569,
+      "share_dwellings_any_disagree": 0.43586,
+      "threshold_PRS_C_2030": {
+        "n_flip": 18533,
+        "flip_share": 0.13438,
+        "wilson95": [
+          0.13259,
+          0.13619
+        ],
+        "share_dwellings_flip": 0.18952
+      },
+      "threshold_MEES_E": {
+        "n_flip": 7249,
+        "flip_share": 0.05256,
+        "wilson95": [
+          0.0514,
+          0.05375
+        ],
+        "share_dwellings_flip": 0.07482
+      }
+    },
+    "same_day_fabric_strict": {
+      "n_pairs": 20085,
+      "n_disagree": 5731,
+      "disagree_rate": 0.28534,
+      "wilson95": [
+        0.27913,
+        0.29162
+      ],
+      "share_towards_A": 0.04043,
+      "share_towards_G": 0.24491,
+      "share_2plus_classes": 0.02255,
+      "n_dwellings": 19331,
+      "share_dwellings_any_disagree": 0.29429,
+      "threshold_PRS_C_2030": {
+        "n_flip": 2322,
+        "flip_share": 0.11561,
+        "wilson95": [
+          0.11126,
+          0.1201
+        ],
+        "share_dwellings_flip": 0.1196
+      },
+      "threshold_MEES_E": {
+        "n_flip": 673,
+        "flip_share": 0.03351,
+        "wilson95": [
+          0.03111,
+          0.03609
+        ],
+        "share_dwellings_flip": 0.03435
+      }
+    },
+    "cross_era_le2y_fabric_strict_SEPARATE": {
+      "n_pairs": 14812,
+      "n_disagree": 4657,
+      "disagree_rate": 0.31441,
+      "wilson95": [
+        0.30698,
+        0.32193
+      ],
+      "share_towards_A": 0.15953,
+      "share_towards_G": 0.15487,
+      "share_2plus_classes": 0.02336,
+      "n_dwellings": 14806,
+      "share_dwellings_any_disagree": 0.31433,
+      "threshold_PRS_C_2030": {
+        "n_flip": 2377,
+        "flip_share": 0.16048,
+        "wilson95": [
+          0.15466,
+          0.16648
+        ],
+        "share_dwellings_flip": 0.16054
+      },
+      "threshold_MEES_E": {
+        "n_flip": 617,
+        "flip_share": 0.04166,
+        "wilson95": [
+          0.03855,
+          0.04499
+        ],
+        "share_dwellings_flip": 0.04167
+      }
+    },
+    "cross_into_RdSAP10_le2y_fabric_strict_SEPARATE": {
+      "n_pairs": 1441,
+      "n_disagree": 729,
+      "disagree_rate": 0.5059,
+      "wilson95": [
+        0.4801,
+        0.53166
+      ],
+      "share_towards_A": 0.43373,
+      "share_towards_G": 0.07217,
+      "share_2plus_classes": 0.07634,
+      "n_dwellings": 1441,
+      "share_dwellings_any_disagree": 0.5059,
+      "threshold_PRS_C_2030": {
+        "n_flip": 479,
+        "flip_share": 0.33241,
+        "wilson95": [
+          0.30856,
+          0.35715
+        ],
+        "share_dwellings_flip": 0.33241
+      },
+      "threshold_MEES_E": {
+        "n_flip": 24,
+        "flip_share": 0.01666,
+        "wilson95": [
+          0.01122,
+          0.02466
+        ],
+        "share_dwellings_flip": 0.01666
+      }
+    }
+  },
+  "france": {
+    "HEADLINE_le2y_within_era_char_full_strict": {
+      "n_pairs": 117624,
+      "n_disagree": 20481,
+      "disagree_rate": 0.17412,
+      "wilson95": [
+        0.17197,
+        0.1763
+      ],
+      "share_towards_A": 0.14152,
+      "share_towards_G": 0.0326,
+      "share_2plus_classes": 0.03305,
+      "n_dwellings": 91136,
+      "share_dwellings_any_disagree": 0.21705,
+      "threshold_G_ban_2025": {
+        "n_flip": 1852,
+        "flip_share": 0.01575,
+        "wilson95": [
+          0.01505,
+          0.01647
+        ],
+        "share_dwellings_flip": 0.02011
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 5197,
+        "flip_share": 0.04418,
+        "wilson95": [
+          0.04302,
+          0.04537
+        ],
+        "share_dwellings_flip": 0.05633
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 7956,
+        "flip_share": 0.06764,
+        "wilson95": [
+          0.06622,
+          0.06909
+        ],
+        "share_dwellings_flip": 0.08623
+      },
+      "maison": {
+        "n_pairs": 31831,
+        "n_disagree": 7457,
+        "disagree_rate": 0.23427,
+        "wilson95": [
+          0.22965,
+          0.23895
+        ],
+        "share_towards_A": 0.18583,
+        "share_towards_G": 0.04844,
+        "share_2plus_classes": 0.03808,
+        "n_dwellings": 27486,
+        "share_dwellings_any_disagree": 0.26421,
+        "threshold_G_ban_2025": {
+          "n_flip": 958,
+          "flip_share": 0.0301,
+          "wilson95": [
+            0.02828,
+            0.03203
+          ],
+          "share_dwellings_flip": 0.03442
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2309,
+          "flip_share": 0.07254,
+          "wilson95": [
+            0.06974,
+            0.07544
+          ],
+          "share_dwellings_flip": 0.08295
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 2899,
+          "flip_share": 0.09107,
+          "wilson95": [
+            0.08796,
+            0.09428
+          ],
+          "share_dwellings_flip": 0.10383
+        }
+      },
+      "appart": {
+        "n_pairs": 85793,
+        "n_disagree": 13024,
+        "disagree_rate": 0.15181,
+        "wilson95": [
+          0.14942,
+          0.15422
+        ],
+        "share_towards_A": 0.12508,
+        "share_towards_G": 0.02673,
+        "share_2plus_classes": 0.03118,
+        "n_dwellings": 63650,
+        "share_dwellings_any_disagree": 0.19668,
+        "threshold_G_ban_2025": {
+          "n_flip": 894,
+          "flip_share": 0.01042,
+          "wilson95": [
+            0.00976,
+            0.01112
+          ],
+          "share_dwellings_flip": 0.01394
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2888,
+          "flip_share": 0.03366,
+          "wilson95": [
+            0.03248,
+            0.03489
+          ],
+          "share_dwellings_flip": 0.04484
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 5057,
+          "flip_share": 0.05894,
+          "wilson95": [
+            0.05739,
+            0.06054
+          ],
+          "share_dwellings_flip": 0.07863
+        }
+      }
+    },
+    "le1y_within_era_char_full_strict": {
+      "n_pairs": 113399,
+      "n_disagree": 18900,
+      "disagree_rate": 0.16667,
+      "wilson95": [
+        0.16451,
+        0.16885
+      ],
+      "share_towards_A": 0.13506,
+      "share_towards_G": 0.03161,
+      "share_2plus_classes": 0.03056,
+      "n_dwellings": 87439,
+      "share_dwellings_any_disagree": 0.20853,
+      "threshold_G_ban_2025": {
+        "n_flip": 1685,
+        "flip_share": 0.01486,
+        "wilson95": [
+          0.01417,
+          0.01558
+        ],
+        "share_dwellings_flip": 0.01905
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 4717,
+        "flip_share": 0.0416,
+        "wilson95": [
+          0.04045,
+          0.04277
+        ],
+        "share_dwellings_flip": 0.05327
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 7276,
+        "flip_share": 0.06416,
+        "wilson95": [
+          0.06275,
+          0.0656
+        ],
+        "share_dwellings_flip": 0.08216
+      },
+      "maison": {
+        "n_pairs": 29453,
+        "n_disagree": 6582,
+        "disagree_rate": 0.22347,
+        "wilson95": [
+          0.21875,
+          0.22827
+        ],
+        "share_towards_A": 0.17713,
+        "share_towards_G": 0.04635,
+        "share_2plus_classes": 0.03416,
+        "n_dwellings": 25452,
+        "share_dwellings_any_disagree": 0.25189,
+        "threshold_G_ban_2025": {
+          "n_flip": 863,
+          "flip_share": 0.0293,
+          "wilson95": [
+            0.02744,
+            0.03129
+          ],
+          "share_dwellings_flip": 0.03344
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2075,
+          "flip_share": 0.07045,
+          "wilson95": [
+            0.06758,
+            0.07343
+          ],
+          "share_dwellings_flip": 0.0805
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 2527,
+          "flip_share": 0.0858,
+          "wilson95": [
+            0.08265,
+            0.08905
+          ],
+          "share_dwellings_flip": 0.09763
+        }
+      },
+      "appart": {
+        "n_pairs": 83946,
+        "n_disagree": 12318,
+        "disagree_rate": 0.14674,
+        "wilson95": [
+          0.14436,
+          0.14915
+        ],
+        "share_towards_A": 0.1203,
+        "share_towards_G": 0.02643,
+        "share_2plus_classes": 0.02929,
+        "n_dwellings": 61987,
+        "share_dwellings_any_disagree": 0.19073,
+        "threshold_G_ban_2025": {
+          "n_flip": 822,
+          "flip_share": 0.00979,
+          "wilson95": [
+            0.00915,
+            0.01048
+          ],
+          "share_dwellings_flip": 0.01315
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2642,
+          "flip_share": 0.03147,
+          "wilson95": [
+            0.03031,
+            0.03268
+          ],
+          "share_dwellings_flip": 0.04209
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 4749,
+          "flip_share": 0.05657,
+          "wilson95": [
+            0.05503,
+            0.05816
+          ],
+          "share_dwellings_flip": 0.07581
+        }
+      }
+    },
+    "le2y_within_era_char_full_tolerant": {
+      "n_pairs": 142911,
+      "n_disagree": 30909,
+      "disagree_rate": 0.21628,
+      "wilson95": [
+        0.21415,
+        0.21842
+      ],
+      "share_towards_A": 0.16497,
+      "share_towards_G": 0.05131,
+      "share_2plus_classes": 0.04205,
+      "n_dwellings": 111870,
+      "share_dwellings_any_disagree": 0.26129,
+      "threshold_G_ban_2025": {
+        "n_flip": 3164,
+        "flip_share": 0.02214,
+        "wilson95": [
+          0.02139,
+          0.02292
+        ],
+        "share_dwellings_flip": 0.02788
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 7881,
+        "flip_share": 0.05515,
+        "wilson95": [
+          0.05397,
+          0.05634
+        ],
+        "share_dwellings_flip": 0.06924
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 11703,
+        "flip_share": 0.08189,
+        "wilson95": [
+          0.08048,
+          0.08332
+        ],
+        "share_dwellings_flip": 0.10185
+      },
+      "maison": {
+        "n_pairs": 47523,
+        "n_disagree": 14166,
+        "disagree_rate": 0.29809,
+        "wilson95": [
+          0.29399,
+          0.30222
+        ],
+        "share_towards_A": 0.21951,
+        "share_towards_G": 0.07857,
+        "share_2plus_classes": 0.05204,
+        "n_dwellings": 40283,
+        "share_dwellings_any_disagree": 0.33287,
+        "threshold_G_ban_2025": {
+          "n_flip": 2033,
+          "flip_share": 0.04278,
+          "wilson95": [
+            0.041,
+            0.04464
+          ],
+          "share_dwellings_flip": 0.0497
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 4299,
+          "flip_share": 0.09046,
+          "wilson95": [
+            0.08792,
+            0.09307
+          ],
+          "share_dwellings_flip": 0.10491
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 5125,
+          "flip_share": 0.10784,
+          "wilson95": [
+            0.10509,
+            0.11066
+          ],
+          "share_dwellings_flip": 0.1243
+        }
+      },
+      "appart": {
+        "n_pairs": 95388,
+        "n_disagree": 16743,
+        "disagree_rate": 0.17553,
+        "wilson95": [
+          0.17312,
+          0.17795
+        ],
+        "share_towards_A": 0.1378,
+        "share_towards_G": 0.03773,
+        "share_2plus_classes": 0.03707,
+        "n_dwellings": 71587,
+        "share_dwellings_any_disagree": 0.22102,
+        "threshold_G_ban_2025": {
+          "n_flip": 1131,
+          "flip_share": 0.01186,
+          "wilson95": [
+            0.01119,
+            0.01256
+          ],
+          "share_dwellings_flip": 0.0156
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 3582,
+          "flip_share": 0.03755,
+          "wilson95": [
+            0.03636,
+            0.03878
+          ],
+          "share_dwellings_flip": 0.04917
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 6578,
+          "flip_share": 0.06896,
+          "wilson95": [
+            0.06737,
+            0.07059
+          ],
+          "share_dwellings_flip": 0.08922
+        }
+      }
+    },
+    "le2y_within_era_surface_strict_only": {
+      "n_pairs": 131645,
+      "n_disagree": 27352,
+      "disagree_rate": 0.20777,
+      "wilson95": [
+        0.20559,
+        0.20997
+      ],
+      "share_towards_A": 0.16997,
+      "share_towards_G": 0.0378,
+      "share_2plus_classes": 0.04347,
+      "n_dwellings": 103279,
+      "share_dwellings_any_disagree": 0.25476,
+      "threshold_G_ban_2025": {
+        "n_flip": 2571,
+        "flip_share": 0.01953,
+        "wilson95": [
+          0.0188,
+          0.02029
+        ],
+        "share_dwellings_flip": 0.02456
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 7115,
+        "flip_share": 0.05405,
+        "wilson95": [
+          0.05284,
+          0.05528
+        ],
+        "share_dwellings_flip": 0.06789
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 10391,
+        "flip_share": 0.07893,
+        "wilson95": [
+          0.07749,
+          0.0804
+        ],
+        "share_dwellings_flip": 0.09917
+      },
+      "maison": {
+        "n_pairs": 37198,
+        "n_disagree": 10105,
+        "disagree_rate": 0.27165,
+        "wilson95": [
+          0.26716,
+          0.2762
+        ],
+        "share_towards_A": 0.2156,
+        "share_towards_G": 0.05605,
+        "share_2plus_classes": 0.05925,
+        "n_dwellings": 32253,
+        "share_dwellings_any_disagree": 0.30428,
+        "threshold_G_ban_2025": {
+          "n_flip": 1367,
+          "flip_share": 0.03675,
+          "wilson95": [
+            0.03488,
+            0.03871
+          ],
+          "share_dwellings_flip": 0.04176
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 3257,
+          "flip_share": 0.08756,
+          "wilson95": [
+            0.08473,
+            0.09047
+          ],
+          "share_dwellings_flip": 0.09937
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 4180,
+          "flip_share": 0.11237,
+          "wilson95": [
+            0.1092,
+            0.11562
+          ],
+          "share_dwellings_flip": 0.1274
+        }
+      },
+      "appart": {
+        "n_pairs": 94447,
+        "n_disagree": 17247,
+        "disagree_rate": 0.18261,
+        "wilson95": [
+          0.18016,
+          0.18509
+        ],
+        "share_towards_A": 0.152,
+        "share_towards_G": 0.03061,
+        "share_2plus_classes": 0.03725,
+        "n_dwellings": 71026,
+        "share_dwellings_any_disagree": 0.23227,
+        "threshold_G_ban_2025": {
+          "n_flip": 1204,
+          "flip_share": 0.01275,
+          "wilson95": [
+            0.01205,
+            0.01348
+          ],
+          "share_dwellings_flip": 0.01675
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 3858,
+          "flip_share": 0.04085,
+          "wilson95": [
+            0.0396,
+            0.04213
+          ],
+          "share_dwellings_flip": 0.0536
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 6211,
+          "flip_share": 0.06576,
+          "wilson95": [
+            0.0642,
+            0.06736
+          ],
+          "share_dwellings_flip": 0.08635
+        }
+      }
+    },
+    "le2y_within_era_same_version_char_full_strict": {
+      "n_pairs": 100415,
+      "n_disagree": 15139,
+      "disagree_rate": 0.15076,
+      "wilson95": [
+        0.14856,
+        0.15299
+      ],
+      "share_towards_A": 0.12053,
+      "share_towards_G": 0.03023,
+      "share_2plus_classes": 0.02646,
+      "n_dwellings": 76371,
+      "share_dwellings_any_disagree": 0.19129,
+      "threshold_G_ban_2025": {
+        "n_flip": 1265,
+        "flip_share": 0.0126,
+        "wilson95": [
+          0.01193,
+          0.01331
+        ],
+        "share_dwellings_flip": 0.01635
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 3555,
+        "flip_share": 0.0354,
+        "wilson95": [
+          0.03428,
+          0.03656
+        ],
+        "share_dwellings_flip": 0.04592
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 5482,
+        "flip_share": 0.05459,
+        "wilson95": [
+          0.05321,
+          0.05602
+        ],
+        "share_dwellings_flip": 0.07086
+      },
+      "maison": {
+        "n_pairs": 24599,
+        "n_disagree": 4986,
+        "disagree_rate": 0.20269,
+        "wilson95": [
+          0.19771,
+          0.20776
+        ],
+        "share_towards_A": 0.15797,
+        "share_towards_G": 0.04472,
+        "share_2plus_classes": 0.02809,
+        "n_dwellings": 21077,
+        "share_dwellings_any_disagree": 0.23044,
+        "threshold_G_ban_2025": {
+          "n_flip": 643,
+          "flip_share": 0.02614,
+          "wilson95": [
+            0.02422,
+            0.02821
+          ],
+          "share_dwellings_flip": 0.03003
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 1532,
+          "flip_share": 0.06228,
+          "wilson95": [
+            0.05933,
+            0.06537
+          ],
+          "share_dwellings_flip": 0.07169
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 1879,
+          "flip_share": 0.07639,
+          "wilson95": [
+            0.07313,
+            0.07977
+          ],
+          "share_dwellings_flip": 0.08768
+        }
+      },
+      "appart": {
+        "n_pairs": 75816,
+        "n_disagree": 10153,
+        "disagree_rate": 0.13392,
+        "wilson95": [
+          0.13151,
+          0.13636
+        ],
+        "share_towards_A": 0.10838,
+        "share_towards_G": 0.02554,
+        "share_2plus_classes": 0.02593,
+        "n_dwellings": 55294,
+        "share_dwellings_any_disagree": 0.17637,
+        "threshold_G_ban_2025": {
+          "n_flip": 622,
+          "flip_share": 0.0082,
+          "wilson95": [
+            0.00759,
+            0.00887
+          ],
+          "share_dwellings_flip": 0.01114
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2023,
+          "flip_share": 0.02668,
+          "wilson95": [
+            0.02556,
+            0.02785
+          ],
+          "share_dwellings_flip": 0.0361
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 3603,
+          "flip_share": 0.04752,
+          "wilson95": [
+            0.04603,
+            0.04906
+          ],
+          "share_dwellings_flip": 0.06446
+        }
+      }
+    },
+    "le2y_within_era_char_full_plus_generator_strict": {
+      "n_pairs": 5840,
+      "n_disagree": 1555,
+      "disagree_rate": 0.26627,
+      "wilson95": [
+        0.25509,
+        0.27775
+      ],
+      "share_towards_A": 0.22688,
+      "share_towards_G": 0.03938,
+      "share_2plus_classes": 0.03065,
+      "n_dwellings": 5466,
+      "share_dwellings_any_disagree": 0.27863,
+      "threshold_G_ban_2025": {
+        "n_flip": 154,
+        "flip_share": 0.02637,
+        "wilson95": [
+          0.02256,
+          0.0308
+        ],
+        "share_dwellings_flip": 0.02763
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 362,
+        "flip_share": 0.06199,
+        "wilson95": [
+          0.05609,
+          0.06846
+        ],
+        "share_dwellings_flip": 0.06495
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 591,
+        "flip_share": 0.1012,
+        "wilson95": [
+          0.09372,
+          0.1092
+        ],
+        "share_dwellings_flip": 0.10684
+      },
+      "maison": {
+        "n_pairs": 3194,
+        "n_disagree": 792,
+        "disagree_rate": 0.24796,
+        "wilson95": [
+          0.2333,
+          0.26324
+        ],
+        "share_towards_A": 0.20883,
+        "share_towards_G": 0.03914,
+        "share_2plus_classes": 0.02505,
+        "n_dwellings": 2931,
+        "share_dwellings_any_disagree": 0.26271,
+        "threshold_G_ban_2025": {
+          "n_flip": 103,
+          "flip_share": 0.03225,
+          "wilson95": [
+            0.02666,
+            0.03896
+          ],
+          "share_dwellings_flip": 0.03446
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 213,
+          "flip_share": 0.06669,
+          "wilson95": [
+            0.05855,
+            0.07587
+          ],
+          "share_dwellings_flip": 0.07097
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 358,
+          "flip_share": 0.11209,
+          "wilson95": [
+            0.10161,
+            0.1235
+          ],
+          "share_dwellings_flip": 0.11975
+        }
+      },
+      "appart": {
+        "n_pairs": 2646,
+        "n_disagree": 763,
+        "disagree_rate": 0.28836,
+        "wilson95": [
+          0.27142,
+          0.30592
+        ],
+        "share_towards_A": 0.24868,
+        "share_towards_G": 0.03968,
+        "share_2plus_classes": 0.03741,
+        "n_dwellings": 2535,
+        "share_dwellings_any_disagree": 0.29704,
+        "threshold_G_ban_2025": {
+          "n_flip": 51,
+          "flip_share": 0.01927,
+          "wilson95": [
+            0.01469,
+            0.02525
+          ],
+          "share_dwellings_flip": 0.01972
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 149,
+          "flip_share": 0.05631,
+          "wilson95": [
+            0.04815,
+            0.06576
+          ],
+          "share_dwellings_flip": 0.05799
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 233,
+          "flip_share": 0.08806,
+          "wilson95": [
+            0.07785,
+            0.09946
+          ],
+          "share_dwellings_flip": 0.09191
+        }
+      }
+    },
+    "le2y_within_era_unrestricted": {
+      "n_pairs": 252246,
+      "n_disagree": 94518,
+      "disagree_rate": 0.37471,
+      "wilson95": [
+        0.37282,
+        0.3766
+      ],
+      "share_towards_A": 0.24642,
+      "share_towards_G": 0.12829,
+      "share_2plus_classes": 0.11483,
+      "n_dwellings": 183610,
+      "share_dwellings_any_disagree": 0.41802,
+      "threshold_G_ban_2025": {
+        "n_flip": 11332,
+        "flip_share": 0.04492,
+        "wilson95": [
+          0.04412,
+          0.04574
+        ],
+        "share_dwellings_flip": 0.0548
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 24791,
+        "flip_share": 0.09828,
+        "wilson95": [
+          0.09713,
+          0.09945
+        ],
+        "share_dwellings_flip": 0.11979
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 37727,
+        "flip_share": 0.14956,
+        "wilson95": [
+          0.14818,
+          0.15096
+        ],
+        "share_dwellings_flip": 0.17884
+      },
+      "maison": {
+        "n_pairs": 119560,
+        "n_disagree": 59709,
+        "disagree_rate": 0.49941,
+        "wilson95": [
+          0.49657,
+          0.50224
+        ],
+        "share_towards_A": 0.31262,
+        "share_towards_G": 0.18678,
+        "share_2plus_classes": 0.17752,
+        "n_dwellings": 85679,
+        "share_dwellings_any_disagree": 0.54025,
+        "threshold_G_ban_2025": {
+          "n_flip": 9120,
+          "flip_share": 0.07628,
+          "wilson95": [
+            0.07479,
+            0.0778
+          ],
+          "share_dwellings_flip": 0.09323
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 18052,
+          "flip_share": 0.15099,
+          "wilson95": [
+            0.14897,
+            0.15303
+          ],
+          "share_dwellings_flip": 0.18332
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 24799,
+          "flip_share": 0.20742,
+          "wilson95": [
+            0.20513,
+            0.20973
+          ],
+          "share_dwellings_flip": 0.24654
+        }
+      },
+      "appart": {
+        "n_pairs": 132686,
+        "n_disagree": 34809,
+        "disagree_rate": 0.26234,
+        "wilson95": [
+          0.25998,
+          0.26472
+        ],
+        "share_towards_A": 0.18676,
+        "share_towards_G": 0.07558,
+        "share_2plus_classes": 0.05835,
+        "n_dwellings": 97931,
+        "share_dwellings_any_disagree": 0.31109,
+        "threshold_G_ban_2025": {
+          "n_flip": 2212,
+          "flip_share": 0.01667,
+          "wilson95": [
+            0.016,
+            0.01737
+          ],
+          "share_dwellings_flip": 0.02117
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 6739,
+          "flip_share": 0.05079,
+          "wilson95": [
+            0.04962,
+            0.05198
+          ],
+          "share_dwellings_flip": 0.0642
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 12928,
+          "flip_share": 0.09743,
+          "wilson95": [
+            0.09585,
+            0.09904
+          ],
+          "share_dwellings_flip": 0.1196
+        }
+      }
+    },
+    "le2y_raw": {
+      "n_pairs": 294539,
+      "n_disagree": 117490,
+      "disagree_rate": 0.39889,
+      "wilson95": [
+        0.39713,
+        0.40066
+      ],
+      "share_towards_A": 0.2637,
+      "share_towards_G": 0.13519,
+      "share_2plus_classes": 0.1266,
+      "n_dwellings": 210815,
+      "share_dwellings_any_disagree": 0.44558,
+      "threshold_G_ban_2025": {
+        "n_flip": 13686,
+        "flip_share": 0.04647,
+        "wilson95": [
+          0.04571,
+          0.04723
+        ],
+        "share_dwellings_flip": 0.05719
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 30351,
+        "flip_share": 0.10305,
+        "wilson95": [
+          0.10195,
+          0.10415
+        ],
+        "share_dwellings_flip": 0.12652
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 48191,
+        "flip_share": 0.16362,
+        "wilson95": [
+          0.16228,
+          0.16496
+        ],
+        "share_dwellings_flip": 0.19723
+      },
+      "maison": {
+        "n_pairs": 141278,
+        "n_disagree": 72998,
+        "disagree_rate": 0.5167,
+        "wilson95": [
+          0.51409,
+          0.5193
+        ],
+        "share_towards_A": 0.32919,
+        "share_towards_G": 0.18751,
+        "share_2plus_classes": 0.19082,
+        "n_dwellings": 99375,
+        "share_dwellings_any_disagree": 0.56021,
+        "threshold_G_ban_2025": {
+          "n_flip": 10813,
+          "flip_share": 0.07654,
+          "wilson95": [
+            0.07516,
+            0.07793
+          ],
+          "share_dwellings_flip": 0.09429
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 21940,
+          "flip_share": 0.1553,
+          "wilson95": [
+            0.15342,
+            0.15719
+          ],
+          "share_dwellings_flip": 0.18987
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 31247,
+          "flip_share": 0.22117,
+          "wilson95": [
+            0.21902,
+            0.22335
+          ],
+          "share_dwellings_flip": 0.26565
+        }
+      },
+      "appart": {
+        "n_pairs": 153261,
+        "n_disagree": 44492,
+        "disagree_rate": 0.2903,
+        "wilson95": [
+          0.28803,
+          0.29258
+        ],
+        "share_towards_A": 0.20333,
+        "share_towards_G": 0.08697,
+        "share_2plus_classes": 0.06741,
+        "n_dwellings": 111440,
+        "share_dwellings_any_disagree": 0.34337,
+        "threshold_G_ban_2025": {
+          "n_flip": 2873,
+          "flip_share": 0.01875,
+          "wilson95": [
+            0.01808,
+            0.01944
+          ],
+          "share_dwellings_flip": 0.0241
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 8411,
+          "flip_share": 0.05488,
+          "wilson95": [
+            0.05375,
+            0.05603
+          ],
+          "share_dwellings_flip": 0.07003
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 16944,
+          "flip_share": 0.11056,
+          "wilson95": [
+            0.109,
+            0.11214
+          ],
+          "share_dwellings_flip": 0.13621
+        }
+      }
+    },
+    "same_day_raw": {
+      "n_pairs": 218618,
+      "n_disagree": 32578,
+      "disagree_rate": 0.14902,
+      "wilson95": [
+        0.14753,
+        0.15052
+      ],
+      "share_towards_A": 0.00876,
+      "share_towards_G": 0.14026,
+      "share_2plus_classes": 0.02482,
+      "n_dwellings": 118785,
+      "share_dwellings_any_disagree": 0.23603,
+      "threshold_G_ban_2025": {
+        "n_flip": 3536,
+        "flip_share": 0.01617,
+        "wilson95": [
+          0.01565,
+          0.01671
+        ],
+        "share_dwellings_flip": 0.02872
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 6610,
+        "flip_share": 0.03024,
+        "wilson95": [
+          0.02953,
+          0.03096
+        ],
+        "share_dwellings_flip": 0.05264
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 10871,
+        "flip_share": 0.04973,
+        "wilson95": [
+          0.04882,
+          0.05065
+        ],
+        "share_dwellings_flip": 0.08523
+      },
+      "maison": {
+        "n_pairs": 108834,
+        "n_disagree": 16566,
+        "disagree_rate": 0.15221,
+        "wilson95": [
+          0.15009,
+          0.15436
+        ],
+        "share_towards_A": 0.00818,
+        "share_towards_G": 0.14404,
+        "share_2plus_classes": 0.03063,
+        "n_dwellings": 55980,
+        "share_dwellings_any_disagree": 0.25813,
+        "threshold_G_ban_2025": {
+          "n_flip": 2164,
+          "flip_share": 0.01988,
+          "wilson95": [
+            0.01907,
+            0.02073
+          ],
+          "share_dwellings_flip": 0.03728
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 3877,
+          "flip_share": 0.03562,
+          "wilson95": [
+            0.03454,
+            0.03674
+          ],
+          "share_dwellings_flip": 0.06595
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 5735,
+          "flip_share": 0.05269,
+          "wilson95": [
+            0.05138,
+            0.05404
+          ],
+          "share_dwellings_flip": 0.09494
+        }
+      },
+      "appart": {
+        "n_pairs": 109784,
+        "n_disagree": 16012,
+        "disagree_rate": 0.14585,
+        "wilson95": [
+          0.14377,
+          0.14795
+        ],
+        "share_towards_A": 0.00934,
+        "share_towards_G": 0.13651,
+        "share_2plus_classes": 0.01906,
+        "n_dwellings": 62805,
+        "share_dwellings_any_disagree": 0.21634,
+        "threshold_G_ban_2025": {
+          "n_flip": 1372,
+          "flip_share": 0.0125,
+          "wilson95": [
+            0.01186,
+            0.01317
+          ],
+          "share_dwellings_flip": 0.0211
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 2733,
+          "flip_share": 0.02489,
+          "wilson95": [
+            0.02399,
+            0.02583
+          ],
+          "share_dwellings_flip": 0.04078
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 5136,
+          "flip_share": 0.04678,
+          "wilson95": [
+            0.04555,
+            0.04805
+          ],
+          "share_dwellings_flip": 0.07657
+        }
+      }
+    },
+    "same_day_char_full_strict": {
+      "n_pairs": 128653,
+      "n_disagree": 9262,
+      "disagree_rate": 0.07199,
+      "wilson95": [
+        0.07059,
+        0.07342
+      ],
+      "share_towards_A": 0.00216,
+      "share_towards_G": 0.06983,
+      "share_2plus_classes": 0.00881,
+      "n_dwellings": 81365,
+      "share_dwellings_any_disagree": 0.10784,
+      "threshold_G_ban_2025": {
+        "n_flip": 1108,
+        "flip_share": 0.00861,
+        "wilson95": [
+          0.00812,
+          0.00913
+        ],
+        "share_dwellings_flip": 0.01351
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 2070,
+        "flip_share": 0.01609,
+        "wilson95": [
+          0.01542,
+          0.01679
+        ],
+        "share_dwellings_flip": 0.02496
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 3247,
+        "flip_share": 0.02524,
+        "wilson95": [
+          0.0244,
+          0.02611
+        ],
+        "share_dwellings_flip": 0.03859
+      },
+      "maison": {
+        "n_pairs": 66258,
+        "n_disagree": 3751,
+        "disagree_rate": 0.05661,
+        "wilson95": [
+          0.05488,
+          0.0584
+        ],
+        "share_towards_A": 0.0021,
+        "share_towards_G": 0.05451,
+        "share_2plus_classes": 0.00398,
+        "n_dwellings": 37862,
+        "share_dwellings_any_disagree": 0.09331,
+        "threshold_G_ban_2025": {
+          "n_flip": 390,
+          "flip_share": 0.00589,
+          "wilson95": [
+            0.00533,
+            0.0065
+          ],
+          "share_dwellings_flip": 0.01009
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 815,
+          "flip_share": 0.0123,
+          "wilson95": [
+            0.01149,
+            0.01317
+          ],
+          "share_dwellings_flip": 0.02113
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 1115,
+          "flip_share": 0.01683,
+          "wilson95": [
+            0.01588,
+            0.01784
+          ],
+          "share_dwellings_flip": 0.02794
+        }
+      },
+      "appart": {
+        "n_pairs": 62395,
+        "n_disagree": 5511,
+        "disagree_rate": 0.08832,
+        "wilson95": [
+          0.08612,
+          0.09058
+        ],
+        "share_towards_A": 0.00223,
+        "share_towards_G": 0.0861,
+        "share_2plus_classes": 0.01393,
+        "n_dwellings": 43503,
+        "share_dwellings_any_disagree": 0.12047,
+        "threshold_G_ban_2025": {
+          "n_flip": 718,
+          "flip_share": 0.01151,
+          "wilson95": [
+            0.0107,
+            0.01237
+          ],
+          "share_dwellings_flip": 0.01648
+        },
+        "threshold_F_ban_2028": {
+          "n_flip": 1255,
+          "flip_share": 0.02011,
+          "wilson95": [
+            0.01904,
+            0.02125
+          ],
+          "share_dwellings_flip": 0.0283
+        },
+        "threshold_E_ban_2034": {
+          "n_flip": 2132,
+          "flip_share": 0.03417,
+          "wilson95": [
+            0.03277,
+            0.03562
+          ],
+          "share_dwellings_flip": 0.04786
+        }
+      }
+    },
+    "cross_2024_adjustment_le2y_char_full_strict_SEPARATE": {
+      "n_pairs": 10274,
+      "n_disagree": 3579,
+      "disagree_rate": 0.34836,
+      "wilson95": [
+        0.3392,
+        0.35762
+      ],
+      "share_towards_A": 0.30202,
+      "share_towards_G": 0.04633,
+      "share_2plus_classes": 0.10785,
+      "n_dwellings": 10274,
+      "share_dwellings_any_disagree": 0.34836,
+      "threshold_G_ban_2025": {
+        "n_flip": 428,
+        "flip_share": 0.04166,
+        "wilson95": [
+          0.03796,
+          0.0457
+        ],
+        "share_dwellings_flip": 0.04166
+      },
+      "threshold_F_ban_2028": {
+        "n_flip": 918,
+        "flip_share": 0.08935,
+        "wilson95": [
+          0.08399,
+          0.09502
+        ],
+        "share_dwellings_flip": 0.08935
+      },
+      "threshold_E_ban_2034": {
+        "n_flip": 1735,
+        "flip_share": 0.16887,
+        "wilson95": [
+          0.16175,
+          0.17624
+        ],
+        "share_dwellings_flip": 0.16887
+      }
+    }
+  },
+  "runtime_seconds": 2.4
+}

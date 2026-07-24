@@ -4,6 +4,12 @@ Run date: 2026-07-23. Pipeline: code/00_stage0.py (shared venv, SEED=0), all num
 below computed from live OpenFEMA API responses cached under data/raw/api_cache
 (manifest in data/raw/MANIFEST.md; 63.4 MB total, well under the 2 GB cap).
 Machine-readable results: results/stage0.json.
+Verification: the full pipeline was independently re-run from the cached payloads
+later the same day and every number below reproduced exactly; the carrier counts
+were also cross-checked by hand against the raw cached API responses (quarterly
+RR2.0 2022 counts sum to 3,201,989; SC 149,509/123,959; claims 2024 102,016;
+Helene 58,071). The re-run also surfaced the v2 deprecation notice now recorded
+in the access log.
 
 ## VERDICT: MARGINAL
 
@@ -26,6 +32,14 @@ load shedding, not a block.
 
 Dataset state at retrieval: FimaNfipPolicies v2 recordCount 73,601,802;
 FimaNfipClaims v2 recordCount 2,721,780; both lastRefresh 2026-07-21.
+
+Deprecation notice (printed from the live metadata, recorded in stage0.json):
+both v2 datasets are deprecated, their data frozen as of 1 June 2026, and the v2
+endpoints will be removed by 15 October 2026, replaced by v3 successors (NFIP
+Redacted Policies v3 and NFIP Redacted Claims v3; the FIMA prefix is dropped).
+Consequences: the 2026 loss year in this gate is truncated at the freeze date,
+and the G1 build must target the v3 endpoints and re-confirm field semantics
+there. Neither changes the verdict; both are binding G1 items below.
 
 ## Check 1: rateMethod and premium field semantics (official dictionary). CONFIRMED
 
@@ -53,8 +67,10 @@ National claim counts by yearOfLoss (computed): 2020: 33,184; 2021: 46,697;
 2022: 60,209; 2023: 21,684; 2024: 102,016; 2025: 13,114; 2026: 2,078.
 Named events present in the floodEvent field (computed): Hurricane Ian 48,776;
 Hurricane Idalia 5,521; Hurricane Helene 58,071; Hurricane Milton 21,664.
-Coverage through the 2024-25 loss years is real and the register is current
-(refresh two days before retrieval).
+Coverage through the 2024-25 loss years is real. The register was refreshed two
+days before retrieval, but the v2 data content is frozen as of 1 June 2026 (see
+the deprecation notice above), so the 2026 loss-year count is truncated at the
+freeze and late-reported 2025 claims may still develop on the v3 register.
 
 ## Check 3: join keys and granularity. CONFIRMED (cell-level, as pre-specified)
 
@@ -136,11 +152,14 @@ as the spec anticipated.
    1,165 RR2.0). The build must pool nationally and construct in-force (not
    effective-year) cohorts to give the legacy arm claim mass, at extra pipeline cost
    (exposure day-count weighting is already prototyped in the gate code).
-4. G1 items surfaced: semantics of the residual 2023-25 legacy codes (3,919 to
-   13,768 policies per year); countyCode caveat in the dictionary (project-level
-   counties; use censusTract or state for aggregation); censusTract vintage
-   alignment across the two datasets (both dictionary entries reference decennial
-   updates; the concordance must be pinned before any tract join).
+4. G1 items surfaced: migrate the build to the v3 endpoints (v2 is deprecated,
+   frozen as of 1 June 2026 and removed by 15 October 2026) and re-confirm
+   rateMethod and premium field semantics on v3 before any pull; semantics of
+   the residual 2023-25 legacy codes (3,919 to 13,768 policies per year);
+   countyCode caveat in the dictionary (project-level counties; use censusTract
+   or state for aggregation); censusTract vintage alignment across the two
+   datasets (both dictionary entries reference decennial updates; the
+   concordance must be pinned before any tract join).
 
 ## Consequence for the paper
 

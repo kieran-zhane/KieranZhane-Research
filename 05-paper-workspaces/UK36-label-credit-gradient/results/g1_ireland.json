@@ -1,0 +1,48 @@
+{
+  "paper": "UK36",
+  "step": "g1_ireland",
+  "courts_audit": {
+    "dataset": "data.courts.ie annual-report-2024.csv (also 2017-2023 editions)",
+    "columns": [
+      "JURISDICTION",
+      "AREA_OF_LAW",
+      "YEAR",
+      "CATEGORY",
+      "ODP_CATEGORY",
+      "INCOMING",
+      "RESOLVED"
+    ],
+    "geographic_dimension": false,
+    "civil_possession_rows": [
+      {
+        "JURISDICTION": "Circuit Court",
+        "CATEGORY": "Property (Possession)",
+        "INCOMING": 1064,
+        "RESOLVED": 299.0
+      },
+      {
+        "JURISDICTION": "High Court",
+        "CATEGORY": "Property (Possession)",
+        "INCOMING": 71,
+        "RESOLVED": 132.0
+      }
+    ],
+    "verdict": "NO county or court-office grain in the machine-readable datasets; county possession outcome does not exist open; IE leg stays national-only"
+  },
+  "eba02": {
+    "years": "2009-2026",
+    "counties": 52,
+    "band_cells": 8324,
+    "audits_total_band_cube": 1350495,
+    "fuel_cells": 4313,
+    "e_or_worse_categories": [
+      "E",
+      "F-G"
+    ]
+  },
+  "cia02": {
+    "statistic": "Disposable Income per Person",
+    "year": "2019",
+    "regions": 37
+  }
+}

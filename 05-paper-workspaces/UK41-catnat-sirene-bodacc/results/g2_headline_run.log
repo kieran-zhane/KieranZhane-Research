@@ -1,0 +1,19 @@
+written /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/results/headline.json
+
+==== HEADLINE (flood-2023 clean, post 2023-2024, etab join) ====
+  S0_raw           excess  +0.179/1000  RR 1.021  p1   8.61  p0   8.43  cov 100.0%
+  S1_size          excess  -0.189/1000  RR 0.978  p1   8.61  p0   8.80  cov 100.0%
+  S2_sector_size   excess  -0.075/1000  RR 0.991  p1   8.61  p0   8.68  cov 100.0%
+  S3_full          excess  -0.040/1000  RR 0.995  p1   8.61  p0   8.65  cov 100.0%
+  S3 exposed n=367,048 covered=367,048 events=3,160
+  S3 excess 95% CI [-0.7034588236880305, 0.5760987762870063]  RR CI [0.9176950742056964, 1.066231578985023]
+  S3 MDE 0.428/1000
+
+==== SIEGE join (address artefact) ====
+  S0_raw           excess  -0.257/1000  RR 0.970
+  S1_size          excess  -0.498/1000  RR 0.943
+  S2_sector_size   excess  -0.380/1000  RR 0.956
+  S3_full          excess  -0.361/1000  RR 0.958
+
+  WEDGE (etab - siege) +0.321/1000; siege relative bias +794.6%
+  misplacement among exposed-by-etab: 12.40% siege differs (0.00% no siege row)

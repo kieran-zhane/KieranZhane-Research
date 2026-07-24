@@ -1,0 +1,12 @@
+[PASS] flood2023 etab S3 excess/1000: got -0.04034, recorded -0.04034
+[PASS] flood2023 etab S3 p1/1000: got 8.60923, recorded 8.60923
+[PASS] flood2023 etab S3 p0/1000: got 8.64957, recorded 8.64957
+[PASS] flood2023 siege S3 excess/1000: got -0.36090, recorded -0.36090
+[PASS] address wedge/1000: got 0.32056, recorded 0.32056
+[PASS] flood2023 etab S0 raw excess/1000: got 0.17906, recorded 0.17906
+[PASS] flood2023 pre excess/1000: got 0.08787, recorded 0.08787
+[PASS] flood2023 DiD/1000: got -0.12821, recorded -0.12821
+[PASS] drought2022 etab S3 excess/1000: got 0.43942, recorded 0.43942
+[PASS] misplacement share exposed-etab: got 124.04372, recorded 124.04372
+
+VERIFICATION PASS: all load-bearing numbers reproduce independently

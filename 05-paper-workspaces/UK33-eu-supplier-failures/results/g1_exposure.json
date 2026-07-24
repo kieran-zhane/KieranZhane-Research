@@ -1,0 +1,59 @@
+{
+  "run_date": "2026-07-24",
+  "exposure": [
+    {
+      "jurisdiction": "FR",
+      "spot_dec2021_eur": 274.51,
+      "reset_lag_months": 12,
+      "trailing_mean_over_lag": 89.99,
+      "momentum_gap_lag": 184.52,
+      "momentum_gap_12m": 184.52,
+      "price_source": "Ember monthly EUR/MWh"
+    },
+    {
+      "jurisdiction": "CZ",
+      "spot_dec2021_eur": 228.59,
+      "reset_lag_months": 12,
+      "trailing_mean_over_lag": 85.62,
+      "momentum_gap_lag": 142.97,
+      "momentum_gap_12m": 142.97,
+      "price_source": "Ember monthly EUR/MWh"
+    },
+    {
+      "jurisdiction": "DE",
+      "spot_dec2021_eur": 220.96,
+      "reset_lag_months": 12,
+      "trailing_mean_over_lag": 81.8,
+      "momentum_gap_lag": 139.16,
+      "momentum_gap_12m": 139.16,
+      "price_source": "Ember monthly EUR/MWh"
+    },
+    {
+      "jurisdiction": "GB",
+      "spot_dec2021_eur": 309.3,
+      "reset_lag_months": 6,
+      "trailing_mean_over_lag": 178.94,
+      "momentum_gap_lag": 130.36,
+      "momentum_gap_12m": 180.7,
+      "price_source": "UK-2 Ofgem GBP/MWh via ECB monthly FX"
+    },
+    {
+      "jurisdiction": "NL",
+      "spot_dec2021_eur": 237.8,
+      "reset_lag_months": 6,
+      "trailing_mean_over_lag": 122.04,
+      "momentum_gap_lag": 115.76,
+      "momentum_gap_12m": 150.94,
+      "price_source": "Ember monthly EUR/MWh"
+    },
+    {
+      "jurisdiction": "ES",
+      "spot_dec2021_eur": 238.97,
+      "reset_lag_months": 0,
+      "trailing_mean_over_lag": 193.72,
+      "momentum_gap_lag": 45.25,
+      "momentum_gap_12m": 143.98,
+      "price_source": "Ember monthly EUR/MWh"
+    }
+  ]
+}

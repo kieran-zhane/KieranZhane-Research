@@ -1,0 +1,58 @@
+==============================================================================
+UK33 G1: registry amendments (FR naming, BE third event, customers, DE list)
+==============================================================================
+Stage-0 first cut loaded: 177 events, 6 jurisdictions
+
+--- FR: naming the November-December 2021 event ---
+Arrete du 2 decembre 2021 (Wayback capture of Legifrance): names Hydroption SAS=True, Toulon court liquidation 2021-12-02=True, NOR TRER2136208A=True, JORF 0284 of 2021-12-07=True
+
+--- BE: the third event (EC answer + Test Achats) ---
+EC answer names for BE: ['Energiemaatschappij', 'Energy2Business', 'Watz']
+Test Achats (2021-12-21) corroborates Energy2Business failure in September 2021: True
+Energy2Business appended (professional-market supplier, Brussels and Wallonia; scope note: not Flanders-only, kept under the BE arm)
+
+--- Customer counts attached this pass ---
+  NL  Welkom Energie B.V.: 90,000 (regulator; sources/acm_welkom_intrekking.html)
+  NL  SEPA Green Energy B.V.: 20,000 (regulator; sources/acm_sepa_green_en.html)
+  BE-VL  Vlaamse Energieleverancier: 70,000 (press; sources/vrt_vel_faillissement.html)
+  BE-VL  Watz: 22,000 (press; sources/vrt_fr_watz.html)
+  CZ jurisdiction-level crisis total (EC answer): 946,399 final customers impacted
+  IT jurisdiction-level estimate (EC answer): 500,000
+
+--- DE: named-list assembly against the 38-supplier bound ---
+Insolvency list parsed (verbraucherhilfe-stromanbieter.de, press compilation): 13 of 13 expected names present
+   ['Otima Energie AG', 'Smiling Green Energy', 'lition', 'Fulminant Energie', 'Dreischtrom GmbH', 'Neckermann Strom', 'KEHAG', 'enyway', 'Stadtwerke Bad Belzig', 'enQu', 'HBL Nord-Energie', 'LWD LüchtWelle', 'Enerco Systems']
+Balancing-group termination / supply-stop list: ['Berla Energie', 'Envitra', 'gas.de / Grünwelt Energie', 'way2energy', 'Stromio', 'LCG Energy', 'Phoenix Corporate Services']
+Second press source (dealdoktor.de, 2021-12-21, quoting WirtschaftsWoche) corroborates: ['Otima', 'Smiling Green Energy', 'Lition', 'Fulminant', 'Dreischtrom'] + Neckermann Strom=True
+DE crisis-window named list appended: 13 suppliers (6 insolvencies, 7 supply stops)
+Recovered share against the BNetzA electricity bound: 13/38 = 34.2 per cent (the bound counts electricity suppliers whose customers were involuntarily switched in 2021; the named list is press-grade and includes gas-side and early-2022 events, so the share is indicative, not a completeness measure)
+
+--- EC E-000053/2022 name-level coverage check ---
+  NL: 4/6 EC names in registry; MISSING: ['Anode', 'EnergyXS']
+  CZ: 4/5 EC names in registry; MISSING: ['A-Plus']
+  BE-VL: 3/3 EC names in registry
+  FR: 1/1 EC names in registry
+
+G1 registry written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/data/processed/registry_g1.csv (191 rows)
+
+Customer-count attachment after G1 (all events):
+              sum  size  share_pct
+jurisdiction                      
+BE-VL           2     3       66.7
+CZ              1    21        4.8
+DE              0    13        0.0
+ES              0    69        0.0
+FR              0     1        0.0
+GB             51    56       91.1
+NL              2    28        7.1
+
+Customer-count attachment, crisis-window events (2021-09-01..2022-06-30, dated rows only; DE named rows are undated and counted out):
+              sum  size  share_pct
+jurisdiction                      
+BE-VL           2     3       66.7
+CZ              1    14        7.1
+ES              0     3        0.0
+FR              0     1        0.0
+GB             25    28       89.3
+NL              2     9       22.2
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/results/g1_registry.json

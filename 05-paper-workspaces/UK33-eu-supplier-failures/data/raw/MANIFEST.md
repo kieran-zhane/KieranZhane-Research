@@ -84,3 +84,48 @@ boe_inhabilitacion_200.html and boe_search2.html (empty-form probes). Hashes abo
 | BNetzA | Ersatzversorgung / Grundversorgung | substitute supply (last resort) / basic (default) supply |
 | BNetzA | Lieferantenwechsel | supplier switches |
 | BNetzA | Marktaustritte bzw. Insolvenzen von Lieferanten | market exits or insolvencies of suppliers |
+| BNetzA | Marktlokationen | metering locations (delivery points) |
+| ERU | Pocet odberných míst | number of delivery points (metering points) |
+| CNMC | comercializadores que suministraron | suppliers that supplied (active) |
+| CNMC | ceses (por inhabilitacion) | cessations (by disqualification) |
+| CRE | Fournisseurs alternatifs / historiques | alternative / incumbent suppliers |
+| VRT | klanten / foyers / gezinnen | customers / households |
+| Test Achats | faillite / faille en septembre | bankruptcy / went under in September |
+| verbraucherhilfe | Insolvente Stromanbieter; Bilanzkreis gekündigt | insolvent electricity suppliers; balancing group terminated |
+
+## G1 additions (fetched 2026-07-24)
+
+All retrieved 2026-07-24 by curl with a standard browser user agent; no account, no
+login, no wall bypassed. Where a live page was unreachable or renders client-side the
+Wayback snapshot of the same public page is recorded (marked wb). Load-bearing files
+parsed by `code/01_g1_registry.py` and `code/02_denominators.py`:
+
+| File | Source URL | Bytes | sha256 | Coverage |
+| --- | --- | --- | --- | --- |
+| sources/legifrance_jorf_hydroption_retrait_wb.html | web.archive.org/web/20221002133730/https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044441254 | 100878 | d197ce8e18d0cb280d31f07827cd070ce3742d97e742bf76c693571e83709e29 | FR: Arrete du 2 decembre 2021 (JORF n.0284, 2021-12-07, NOR TRER2136208A) naming Hydroption SAS and the Toulon commercial-court liquidation of 2 Dec 2021 (Wayback; legifrance.gouv.fr returns 403 to non-browser clients) |
+| sources/ec_E-000053-2022_asw_wb.html | web.archive.org/web/20220315025050/https://www.europarl.europa.eu/doceo/document/E-9-2022-000053-ASW_EN.html | 11797 | aef6f8e3bc2f763ad78e0cf7e9be4fc2724426d32427bedd32d47f1ce7761976 | EC answer E-000053/2022: named failures (6 NL, 5 CZ, 3 BE incl. Energy2Business), CZ crisis total 946,399 final customers, IT estimate 500,000 |
+| sources/testachats_crise_20211221.html | https://www.test-achats.be/maison-energie/gaz-electricite-mazout-pellets/presse/crise-energetique-21122021 | 328650 | 19be6287f0a8be94d404d8f53c76503d7eb7f8e86dd8d94889647cb507a8d42f | BE: Test Achats press release 2021-12-21 corroborating the Energy2Business failure of September 2021 |
+| sources/acm_welkom_intrekking.html | https://www.acm.nl/nl/publicaties/acm-trekt-leveringsvergunning-welkom-energie | 68505 | 8a5b4e672a9bcb24b729005f8afdd42034f9bedecc71c232f7f50e4e7b86ce5a | NL: ACM decision withdrawing Welkom Energie's supply licence, ~90,000 customers |
+| sources/acm_sepa_green_en.html | https://www.acm.nl/en/publications/sepa-green-energy-declared-bankrupt-acm-revokes-supply-licenses | 60914 | 79f362b5e0d15b5a02e2c40834dc63c1cc52492e82191d63353c953324e0a369 | NL: ACM news, SEPA Green Energy bankruptcy, ~20,000 customers (consumers and small business) |
+| sources/vrt_vel_faillissement.html | https://www.vrt.be/vrtnws/nl/2021/12/06/vlaamse-energieleverancier-legt-boeken-neer/ | 118892 | 7363b48daab43fbdf93fe3a23d345293b17129cd4623fd0ed3b8e244521f52ce | BE: VRT NWS 2021-12-06, Vlaamse Energieleverancier bankruptcy, ~70,000 customers (regulator-quoted press) |
+| sources/vrt_fr_watz.html | https://www.vrt.be/vrtnws/fr/2021/12/20/le-fournisseur-d-energie-watz-demande-a-la-justice-la-protection/ | 61794 | cf2d7d2fa151c1778cf690714f4cfac6da5b4063b32d05b7ba27cb6375b65cfe | BE: VRT NWS 2021-12-20, Watz, ~22,000 electricity households (plus ~12,000 gas), electricity figure recorded |
+| sources/verbraucherhilfe_pleite_liste.html | https://verbraucherhilfe-stromanbieter.de/problem/welcher-stromanbieter-ist-pleite/ | 261064 | b88a8e98522f844d30d965c96be36e64e19dd3ebe22f2d11be4bd007b2d71cdc | DE: press compilation of insolvent electricity suppliers and balancing-group terminations, 2021-22 crisis (press grade) |
+| sources/dealdoktor_de_insolvenz_timeline.html | https://www.dealdoktor.de/magazin/neckermann-stromanbieter-insolvenz/ | 268106 | 32bf2a0ce47975aaf23e15a35b70b6c179489fa213fc05cc2b6e773f82c6ae03 | DE: second press source (quoting WirtschaftsWoche) corroborating the crisis-window insolvency core plus Neckermann Strom |
+| eru_souhrnna_publikace_2021.pdf | https://eru.gov.cz (Souhrnna zprava o podnikani v energetice 2021) | 3204337 | be159fcc034039331f23bf40974e21a59130d022fa90aa2de9f64ea2c6f89ad3 | CZ denominators: active electricity suppliers (102), active/registered gas, gas OPM (2,820,013) |
+| cnmc_minorista_2021_informe.pdf | https://www.cnmc.es (Informe de supervision del mercado minorista de electricidad 2021, IS/DE/027/22) | 7601595 | a41acbd4462f9dea4ed964c8fd1a43040b182637b36ea05327f005088bdc17b9 | ES denominators: active (397) and registered (496) comercializadores, 22 cessations (4 by disqualification), 29.9m electricity customers |
+| ecb_gbp_eur_monthly.csv | https://data-api.ecb.europa.eu/service/data/EXR/M.GBP.EUR.SP00.A (SDMX CSV) | 8536 | fac4381706ee35fdb075f5e17dce67a8c3bbf12b9d2f844d2a5f5222475bb531 | ECB monthly GBP/EUR reference rate; used to put the owned UK-2 GBP/MWh series on the common EUR/MWh scale |
+
+Supporting and context files (not load-bearing; probes, cross-checks, alternative
+captures): bt_drs_20_10597_insolvenzen_evu.pdf (Bundestag Drucksache 20/10597 on EVU
+insolvencies, DE context; 96687480...), cnmc_minorista_2021_anexo_electricidad.xlsx
+(CNMC 2021 electricity annex, 611863a8...), cnmc_minorista_informe.pdf (earlier CNMC
+informe, 61ab6552...), sources/cnmc_expediente_isde02722.html,
+sources/cnmc_minorista_listado.html, sources/dgec_fournisseurs_secours.html (FR DGEC
+backup-supply list), sources/eru_souhrnna_2021.html, sources/eru_souhrnna_0.html,
+sources/eru_stitky_konec_dodavatele.html, sources/eru_zpravy_cinnost_listing.html
+(ERU navigation probes, list renders client-side), sources/nl_kamervragen_ah1105.html
+(NL parliamentary questions), sources/opera_energie_hydroption.html (FR trade-press on
+Hydroption), sources/testaankoop_vel.html (Dutch-language Test Aankoop),
+sources/ec_E-000053-2022_asw.html (0 bytes, empty live fetch; the wb capture is the
+load-bearing copy). Hashes for the probe HTML are recorded in
+`results/g1_registry_run.log` provenance where parsed.

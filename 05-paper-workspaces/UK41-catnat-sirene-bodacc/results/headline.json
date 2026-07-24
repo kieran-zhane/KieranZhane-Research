@@ -1,0 +1,256 @@
+{
+  "panel_rows": 22294044,
+  "reps": 400,
+  "control_definition": "no CatNat act of any peril, event start 2021-2025",
+  "window_post": [
+    19358,
+    20088
+  ],
+  "window_pre": [
+    18628,
+    19357
+  ],
+  "estimand": "establishment-level P(parent SIREN has a BODACC opening judgment in the window | establishment alive at window start); control rate direct-standardised to the exposed sector x age x commune-size distribution",
+  "flood2023_clean_communes": 845,
+  "control_communes": 22910,
+  "etab_post": {
+    "S0_raw": {
+      "n_exposed": 367048,
+      "n_exposed_covered": 367048,
+      "events_exposed_covered": 3160,
+      "n_control_matchedcells": 6406750,
+      "events_control_matchedcells": 54010,
+      "cells_used": 1,
+      "cells_exposed_total": 1,
+      "coverage_share": 1.0,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008430171303703125,
+      "excess_per_1000": 0.1790569171290276,
+      "rate_ratio": 1.021240009328206,
+      "p1_wilson95": [
+        0.008315446878152697,
+        0.008913295449999133
+      ],
+      "dims": [],
+      "mde_excess_per_1000": 0.4227876162101987
+    },
+    "S1_size": {
+      "n_exposed": 367048,
+      "n_exposed_covered": 367048,
+      "events_exposed_covered": 3160,
+      "n_control_matchedcells": 6406750,
+      "events_control_matchedcells": 54010,
+      "cells_used": 4,
+      "cells_exposed_total": 4,
+      "coverage_share": 1.0,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008798714100669774,
+      "excess_per_1000": -0.18948587983762083,
+      "rate_ratio": 0.9784643667620481,
+      "p1_wilson95": [
+        0.008315446878152697,
+        0.008913295449999133
+      ],
+      "dims": [
+        "size"
+      ],
+      "mde_excess_per_1000": 0.43185001381048127
+    },
+    "S2_sector_size": {
+      "n_exposed": 367048,
+      "n_exposed_covered": 367048,
+      "events_exposed_covered": 3160,
+      "n_control_matchedcells": 6406689,
+      "events_control_matchedcells": 54010,
+      "cells_used": 80,
+      "cells_exposed_total": 80,
+      "coverage_share": 1.0,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008684422083057497,
+      "excess_per_1000": -0.07519386222534438,
+      "rate_ratio": 0.9913415237644839,
+      "p1_wilson95": [
+        0.008315446878152697,
+        0.008913295449999133
+      ],
+      "dims": [
+        "sector",
+        "size"
+      ],
+      "mde_excess_per_1000": 0.4290607951323918
+    },
+    "S3_full": {
+      "n_exposed": 367048,
+      "n_exposed_covered": 367048,
+      "events_exposed_covered": 3160,
+      "n_control_matchedcells": 6406298,
+      "events_control_matchedcells": 54010,
+      "cells_used": 310,
+      "cells_exposed_total": 310,
+      "coverage_share": 1.0,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008649569252456198,
+      "excess_per_1000": -0.04034103162404469,
+      "rate_ratio": 0.9953360646702043,
+      "p1_wilson95": [
+        0.008315446878152697,
+        0.008913295449999133
+      ],
+      "dims": [
+        "sector",
+        "age",
+        "size"
+      ],
+      "mde_excess_per_1000": 0.42820649091433716,
+      "excess_per_1000_ci95": [
+        -0.7034588236880305,
+        0.5760987762870063
+      ],
+      "rate_ratio_ci95": [
+        0.9176950742056964,
+        1.066231578985023
+      ],
+      "excess_per_1000_se": 0.3356328688407973
+    }
+  },
+  "siege_post": {
+    "S0_raw": {
+      "n_exposed": 358338,
+      "n_exposed_covered": 358338,
+      "events_exposed_covered": 2968,
+      "n_control_matchedcells": 6462757,
+      "events_control_matchedcells": 55190,
+      "cells_used": 1,
+      "cells_exposed_total": 1,
+      "coverage_share": 1.0,
+      "p1": 0.008282682830177095,
+      "p0_matched": 0.008539699078891563,
+      "excess_per_1000": -0.25701624871446793,
+      "rate_ratio": 0.969903360020055,
+      "p1_wilson95": [
+        0.007991160163943075,
+        0.008584748397218928
+      ],
+      "dims": [],
+      "mde_excess_per_1000": 0.43064196938207555
+    },
+    "S1_size": {
+      "n_exposed": 358338,
+      "n_exposed_covered": 358338,
+      "events_exposed_covered": 2968,
+      "n_control_matchedcells": 6462757,
+      "events_control_matchedcells": 55190,
+      "cells_used": 4,
+      "cells_exposed_total": 4,
+      "coverage_share": 1.0,
+      "p1": 0.008282682830177095,
+      "p0_matched": 0.008780866756314882,
+      "excess_per_1000": -0.4981839261377873,
+      "rate_ratio": 0.9432648347864393,
+      "p1_wilson95": [
+        0.007991160163943075,
+        0.008584748397218928
+      ],
+      "dims": [
+        "size"
+      ],
+      "mde_excess_per_1000": 0.4366273502901748
+    },
+    "S2_sector_size": {
+      "n_exposed": 358338,
+      "n_exposed_covered": 358338,
+      "events_exposed_covered": 2968,
+      "n_control_matchedcells": 6462718,
+      "events_control_matchedcells": 55189,
+      "cells_used": 80,
+      "cells_exposed_total": 80,
+      "coverage_share": 1.0,
+      "p1": 0.008282682830177095,
+      "p0_matched": 0.008662486607283386,
+      "excess_per_1000": -0.37980377710629054,
+      "rate_ratio": 0.9561553403399259,
+      "p1_wilson95": [
+        0.007991160163943075,
+        0.008584748397218928
+      ],
+      "dims": [
+        "sector",
+        "size"
+      ],
+      "mde_excess_per_1000": 0.4337000408219248
+    },
+    "S3_full": {
+      "n_exposed": 358338,
+      "n_exposed_covered": 358338,
+      "events_exposed_covered": 2968,
+      "n_control_matchedcells": 6462308,
+      "events_control_matchedcells": 55189,
+      "cells_used": 311,
+      "cells_exposed_total": 311,
+      "coverage_share": 1.0,
+      "p1": 0.008282682830177095,
+      "p0_matched": 0.008643582574760555,
+      "excess_per_1000": -0.36089974458346047,
+      "rate_ratio": 0.958246509307692,
+      "p1_wilson95": [
+        0.007991160163943075,
+        0.008584748397218928
+      ],
+      "dims": [
+        "sector",
+        "age",
+        "size"
+      ],
+      "mde_excess_per_1000": 0.4332306839900353,
+      "excess_per_1000_ci95": [
+        -1.1545233728073305,
+        0.4011005247877049
+      ],
+      "rate_ratio_ci95": [
+        0.8674984173901723,
+        1.0477325766292298
+      ],
+      "excess_per_1000_se": 0.3734440789238209
+    }
+  },
+  "address_wedge_S3": {
+    "excess_etab_per_1000": -0.04034103162404469,
+    "excess_siege_per_1000": -0.36089974458346047,
+    "wedge_per_1000": 0.3205587129594158,
+    "rate_ratio_etab": 0.9953360646702043,
+    "rate_ratio_siege": 0.958246509307692,
+    "relative_bias_of_siege": 7.946220016058077,
+    "n_exposed_etab": 367048,
+    "n_exposed_siege": 358338
+  },
+  "misplacement_exposed_etab": {
+    "n": 367048,
+    "share_siege_differs": 0.12404372180205314,
+    "share_no_siege_row": 0.0,
+    "share_siege_in_control_set": 0.05226019485189948
+  },
+  "section_order": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "X"
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "seed": 0,
+  "date": "2026-07-24",
+  "g2_subset_rule": "code_departement_ban <= '33' (lexicographic), 34 departements, pre-registered before any pair statistic was computed on the subset",
+  "n_departement_files": 34,
+  "departements": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "2A",
+    "2B",
+    "30",
+    "31",
+    "32",
+    "33"
+  ],
+  "totals": {
+    "rows": 3857497,
+    "usable": 3857497,
+    "n_maison_with_ban": 1391715,
+    "n_appart_with_ban": 2369206,
+    "n_appart_with_complement": 1781862,
+    "dup_numero_dpe_dropped": 0
+  },
+  "register_band_by_type": {
+    "A|appartement": 39188,
+    "A|immeuble": 810,
+    "A|maison": 53923,
+    "B|appartement": 168761,
+    "B|immeuble": 3860,
+    "B|maison": 90986,
+    "C|appartement": 1059577,
+    "C|immeuble": 37572,
+    "C|maison": 375241,
+    "D|appartement": 696506,
+    "D|immeuble": 30483,
+    "D|maison": 415910,
+    "E|appartement": 283413,
+    "E|immeuble": 14984,
+    "E|maison": 244038,
+    "F|appartement": 85763,
+    "F|immeuble": 5122,
+    "F|maison": 128674,
+    "G|appartement": 37077,
+    "G|immeuble": 2117,
+    "G|maison": 83492
+  },
+  "pairs": {
+    "n_pairs": 555551,
+    "by_kind": {
+      "maison": 281435,
+      "appart": 274116
+    },
+    "n_same_day": 218618,
+    "n_le2y": 294539,
+    "n_over_2y": 42394,
+    "n_appart_key_conflicts": 10181,
+    "same_day_disagree_rate": 0.149,
+    "cross_era_pairs": 76184
+  },
+  "per_departement": {
+    "01": {
+      "rows": 117006,
+      "usable": 117006,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 44167,
+      "n_appart_with_ban": 70105,
+      "n_appart_with_complement": 41409,
+      "n_pairs": 14934
+    },
+    "02": {
+      "rows": 94305,
+      "usable": 94305,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 46245,
+      "n_appart_with_ban": 46262,
+      "n_appart_with_complement": 33381,
+      "n_pairs": 13259
+    },
+    "03": {
+      "rows": 70264,
+      "usable": 70264,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 32214,
+      "n_appart_with_ban": 35817,
+      "n_appart_with_complement": 26737,
+      "n_pairs": 9575
+    },
+    "04": {
+      "rows": 38373,
+      "usable": 38373,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 16297,
+      "n_appart_with_ban": 21150,
+      "n_appart_with_complement": 14843,
+      "n_pairs": 6287
+    },
+    "05": {
+      "rows": 39747,
+      "usable": 39747,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 8535,
+      "n_appart_with_ban": 29575,
+      "n_appart_with_complement": 21395,
+      "n_pairs": 7271
+    },
+    "06": {
+      "rows": 290931,
+      "usable": 290931,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 35174,
+      "n_appart_with_ban": 248678,
+      "n_appart_with_complement": 174969,
+      "n_pairs": 40189
+    },
+    "07": {
+      "rows": 56498,
+      "usable": 56498,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 26602,
+      "n_appart_with_ban": 28705,
+      "n_appart_with_complement": 20252,
+      "n_pairs": 8802
+    },
+    "08": {
+      "rows": 59438,
+      "usable": 59438,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 26858,
+      "n_appart_with_ban": 30871,
+      "n_appart_with_complement": 25341,
+      "n_pairs": 10039
+    },
+    "09": {
+      "rows": 30690,
+      "usable": 30690,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 17015,
+      "n_appart_with_ban": 12826,
+      "n_appart_with_complement": 7081,
+      "n_pairs": 5383
+    },
+    "10": {
+      "rows": 62550,
+      "usable": 62550,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 25550,
+      "n_appart_with_ban": 35343,
+      "n_appart_with_complement": 24820,
+      "n_pairs": 8141
+    },
+    "11": {
+      "rows": 80676,
+      "usable": 80676,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 41366,
+      "n_appart_with_ban": 37631,
+      "n_appart_with_complement": 26126,
+      "n_pairs": 11884
+    },
+    "12": {
+      "rows": 48490,
+      "usable": 48490,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 19359,
+      "n_appart_with_ban": 27569,
+      "n_appart_with_complement": 15026,
+      "n_pairs": 6750
+    },
+    "13": {
+      "rows": 470946,
+      "usable": 470946,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 80031,
+      "n_appart_with_ban": 377638,
+      "n_appart_with_complement": 325590,
+      "n_pairs": 78529
+    },
+    "14": {
+      "rows": 178827,
+      "usable": 178827,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 71124,
+      "n_appart_with_ban": 103133,
+      "n_appart_with_complement": 76951,
+      "n_pairs": 26820
+    },
+    "15": {
+      "rows": 23835,
+      "usable": 23835,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 10771,
+      "n_appart_with_ban": 12574,
+      "n_appart_with_complement": 7972,
+      "n_pairs": 3292
+    },
+    "16": {
+      "rows": 67710,
+      "usable": 67710,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 39718,
+      "n_appart_with_ban": 26532,
+      "n_appart_with_complement": 18504,
+      "n_pairs": 10312
+    },
+    "17": {
+      "rows": 148696,
+      "usable": 148696,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 82081,
+      "n_appart_with_ban": 63020,
+      "n_appart_with_complement": 45317,
+      "n_pairs": 19426
+    },
+    "18": {
+      "rows": 66656,
+      "usable": 66656,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 35334,
+      "n_appart_with_ban": 30027,
+      "n_appart_with_complement": 23378,
+      "n_pairs": 12246
+    },
+    "19": {
+      "rows": 42806,
+      "usable": 42806,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 22770,
+      "n_appart_with_ban": 18914,
+      "n_appart_with_complement": 13324,
+      "n_pairs": 5004
+    },
+    "21": {
+      "rows": 128113,
+      "usable": 128113,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 31249,
+      "n_appart_with_ban": 93064,
+      "n_appart_with_complement": 64673,
+      "n_pairs": 16044
+    },
+    "22": {
+      "rows": 105173,
+      "usable": 105173,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 63928,
+      "n_appart_with_ban": 39391,
+      "n_appart_with_complement": 27149,
+      "n_pairs": 14461
+    },
+    "23": {
+      "rows": 22242,
+      "usable": 22242,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 13565,
+      "n_appart_with_ban": 8172,
+      "n_appart_with_complement": 6565,
+      "n_pairs": 3398
+    },
+    "24": {
+      "rows": 73692,
+      "usable": 73692,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 47494,
+      "n_appart_with_ban": 24919,
+      "n_appart_with_complement": 15294,
+      "n_pairs": 11116
+    },
+    "25": {
+      "rows": 107508,
+      "usable": 107508,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 25574,
+      "n_appart_with_ban": 79549,
+      "n_appart_with_complement": 59614,
+      "n_pairs": 10560
+    },
+    "26": {
+      "rows": 93456,
+      "usable": 93456,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 36772,
+      "n_appart_with_ban": 53768,
+      "n_appart_with_complement": 42649,
+      "n_pairs": 12340
+    },
+    "27": {
+      "rows": 113324,
+      "usable": 113324,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 61355,
+      "n_appart_with_ban": 49102,
+      "n_appart_with_complement": 31711,
+      "n_pairs": 16594
+    },
+    "28": {
+      "rows": 87929,
+      "usable": 87929,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 40796,
+      "n_appart_with_ban": 45380,
+      "n_appart_with_complement": 34561,
+      "n_pairs": 10589
+    },
+    "29": {
+      "rows": 176063,
+      "usable": 176063,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 83701,
+      "n_appart_with_ban": 88477,
+      "n_appart_with_complement": 66123,
+      "n_pairs": 23796
+    },
+    "2A": {
+      "rows": 26328,
+      "usable": 26328,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 5910,
+      "n_appart_with_ban": 19832,
+      "n_appart_with_complement": 15262,
+      "n_pairs": 6048
+    },
+    "2B": {
+      "rows": 25597,
+      "usable": 25597,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 6331,
+      "n_appart_with_ban": 18772,
+      "n_appart_with_complement": 13676,
+      "n_pairs": 4642
+    },
+    "30": {
+      "rows": 154779,
+      "usable": 154779,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 57702,
+      "n_appart_with_ban": 92670,
+      "n_appart_with_complement": 72274,
+      "n_pairs": 21076
+    },
+    "31": {
+      "rows": 337746,
+      "usable": 337746,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 82240,
+      "n_appart_with_ban": 245963,
+      "n_appart_with_complement": 202260,
+      "n_pairs": 45541
+    },
+    "32": {
+      "rows": 32410,
+      "usable": 32410,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 19641,
+      "n_appart_with_ban": 11961,
+      "n_appart_with_complement": 5816,
+      "n_pairs": 5424
+    },
+    "33": {
+      "rows": 384693,
+      "usable": 384693,
+      "dup_numero_dpe_dropped": 0,
+      "n_maison_with_ban": 134246,
+      "n_appart_with_ban": 241816,
+      "n_appart_with_complement": 181819,
+      "n_pairs": 55779
+    }
+  },
+  "assessor_field_check": {
+    "verdict": "absent: the dpe03existant open schema (230 fields) carries no assessor identifier; only date_visite_diagnostiqueur (visit date) refers to the diagnostician"
+  },
+  "runtime_seconds": 9.8
+}

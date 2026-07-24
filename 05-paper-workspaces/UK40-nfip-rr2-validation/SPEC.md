@@ -51,6 +51,10 @@ severity better than the legacy rating it replaced, and for whom?
   rounded coordinates, and a floodEvent label for named events. Same access route.
 - Covariates at build stage: FEMA National Risk Index, CDC SVI, census tract shapefiles
   (all open, not required at Stage-0).
+- Version note (Stage-0 finding): both v2 datasets are deprecated, frozen as of 1 June
+  2026 and removed by 15 October 2026, superseded by NFIP Redacted Policies v3 and NFIP
+  Redacted Claims v3 (FIMA prefix dropped). The G1 build targets the v3 endpoints and
+  re-confirms rateMethod and premium semantics there before any pull.
 
 ## Nearest neighbours and the delta
 

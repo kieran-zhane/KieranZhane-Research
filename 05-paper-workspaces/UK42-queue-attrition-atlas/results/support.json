@@ -1,0 +1,125 @@
+{
+  "commitment_stage_gradient_h3.1_count": {
+    "US_request_stage_iso": 0.5035,
+    "US_committed_stage_iso": 0.3563,
+    "US_committed_stage_allreg": 0.2529,
+    "IE_batch_offer_stage": 0.2143,
+    "GB_transmission_agreement_stage": 0.0864,
+    "reading": "attrition falls monotonically as the register's commitment stage rises -- request 50pc > signed-IA 25-36pc ~ Irish offer 21pc > GB transmission agreement 9pc -- so the cross-design ordering is a stage ordering"
+  },
+  "us_precommitment_decomposition_2000_2020": {
+    "n_cohort": 22279,
+    "share_never_committed": 0.716,
+    "lifetime_withdrawn_count": 0.7087,
+    "withdrawn_among_never_committed": 0.906,
+    "withdrawn_among_committed": 0.211,
+    "reading": "most of the US cohort never reaches commitment; the 71pc lifetime withdrawal is dominated by pre-commitment speculative requests, which the Irish and British registers never admit"
+  },
+  "us_committed_by_technology_h3.1": {
+    "Solar": {
+      "A_wd_aj": 0.1209,
+      "N": 1096,
+      "A_wd_wilson": [
+        0.1122,
+        0.0949,
+        0.1323
+      ]
+    },
+    "Wind": {
+      "A_wd_aj": 0.4224,
+      "N": 1439,
+      "A_wd_wilson": [
+        0.4218,
+        0.3965,
+        0.4475
+      ]
+    },
+    "Battery": {
+      "A_wd_aj": 0.0437,
+      "N": 157,
+      "A_wd_wilson": [
+        0.0382,
+        0.0176,
+        0.0809
+      ]
+    },
+    "Gas": {
+      "A_wd_aj": 0.248,
+      "N": 392,
+      "A_wd_wilson": [
+        0.2474,
+        0.2073,
+        0.2925
+      ]
+    },
+    "Solar+Battery": {
+      "A_wd_aj": 0.0246,
+      "N": 237,
+      "A_wd_wilson": [
+        0.0211,
+        0.009,
+        0.0484
+      ]
+    }
+  },
+  "us_committed_tech_mix": {
+    "Wind": 0.37,
+    "Solar": 0.341,
+    "Gas": 0.105,
+    "Other": 0.057,
+    "Battery": 0.04,
+    "Hydro": 0.031,
+    "Coal": 0.029,
+    "Diesel": 0.008
+  },
+  "ie_capacity_basis": {
+    "tso_leg_attrition_cap_share": 0.217,
+    "tso_leg_mec_total_mw": 2226.3,
+    "connected_share": [
+      0.0357,
+      0.0063,
+      0.1771
+    ]
+  },
+  "ie_full_batch_bound": {
+    "explanation": "the initial 85-project list splits into a TSO transmission leg (28, explicit statuses) and a larger DSO distribution leg (not resolved to per-project status this gate); the contracted list gives progression, not attrition, so the only clean batch attrition is the TSO leg at 21.4pc",
+    "tso_leg_loose_attrition": [
+      0.2143,
+      0.1021,
+      0.3954
+    ],
+    "progression_lower_bound_full_batch": 0.25
+  },
+  "gb_stock_context": {
+    "cohort": "2023-02-14",
+    "h_years_upper": 3.42,
+    "n": 953,
+    "attrition_share": [
+      0.0567,
+      0.0437,
+      0.0732
+    ],
+    "built_share": [
+      0.3757,
+      0.3455,
+      0.4068
+    ],
+    "caveat": "first snapshot is an existing STOCK at mixed queue ages, not a clean entry cohort; reported as context only"
+  },
+  "us_competing_risks_lifetime_2000_2020": {
+    "withdrawn_cap": 0.7519,
+    "operational_cap": 0.1283,
+    "reading": "on the deep cohort the US connects ~13pc of capacity and withdraws ~75pc; connection is the rare event, exactly the motivating pattern, but its cross-design comparison must be stage- and horizon-matched"
+  },
+  "wd_date_coverage_by_region": {
+    "CAISO": 0.982,
+    "ERCOT": 0.487,
+    "ISO-NE": 0.988,
+    "MISO": 0.938,
+    "NYISO": 0.487,
+    "PJM": 0.983,
+    "SPP": 0.726,
+    "Southeast": 0.35,
+    "West": 0.121
+  }
+}

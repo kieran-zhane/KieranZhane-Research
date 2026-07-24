@@ -1,0 +1,141 @@
+{
+  "run_date": "2026-07-24",
+  "seed": 0,
+  "endpoints": "v3",
+  "checks": {
+    "meta": {
+      "FimaNfipPolicies": {
+        "name": "FimaNfipPolicies",
+        "version": 2,
+        "recordCount": 73601802,
+        "lastRefresh": "2026-07-21T21:40:34.077Z",
+        "depDate": "2026-10-15T00:00:00.000Z",
+        "depApiMessage": "This dataset has been deprecated and will no longer be available by the date specified. It is recommended that the new endpoint be used. See the OpenFEMA documentation for additional information. NOTE: This dataset will not continue to be updated during the deprecation period. Data is frozen as of 06/01/2026."
+      },
+      "FimaNfipClaims": {
+        "name": "FimaNfipClaims",
+        "version": 2,
+        "recordCount": 2721780,
+        "lastRefresh": "2026-07-21T21:40:34.077Z",
+        "depDate": "2026-10-15T00:00:00.000Z",
+        "depApiMessage": "This dataset has been deprecated and will no longer be available by the date specified. It is recommended that the new endpoint be used. See the OpenFEMA documentation for additional information. NOTE: This dataset will not continue to be updated during the deprecation period. Data is frozen as of 06/01/2026."
+      },
+      "NfipClaims": {
+        "name": "NfipClaims",
+        "version": 3,
+        "recordCount": 2724014,
+        "lastRefresh": "2026-07-21T03:00:12.078Z",
+        "depDate": null,
+        "depApiMessage": null
+      },
+      "NfipPolicies": {
+        "name": "NfipPolicies",
+        "version": 3,
+        "recordCount": 74163589,
+        "lastRefresh": "2026-07-21T03:00:12.078Z",
+        "depDate": null,
+        "depApiMessage": null
+      }
+    },
+    "dictionary": {
+      "policies_fields": 87,
+      "claims_fields": 84,
+      "rateMethod_description": "Indicates policy rating method: 1 - Manual; 2 - Specific; 3 - Alternative; 4 - V-Zone Risk Factor Rating Form; 5 - Underinsured Condominium Master Policy; 6 - Provisional; 7 - Preferred Risk Policy (PRPs issued for eligible properties located within a non-Special Flood Hazard Area [non-SFHA]); 8 - Tentative; 9 - MPPP Policy; A - Optional Post-1981 V Zone; B - Pre-FIRM policies with elevation rating - Flood Insurance Manual rate tables; E - FEMA Pre-FIRM Special Rates; F - Leased Federal Property; G - Group Flood Insurance Policy (GFIP); I - Incomplete Data Provisional - Risk Rated policy renewals to be Provisional rated when select fields are unknown at time of renewal; P - Preferred Risk Policy (A PRP renewal issued in the first year following a map revision for an eligible property that was newly mapped into the SFHA by the map revision, or new business written for an eligible property that was newly mapped into the SFHA by a map revision effective on or after October 1, 2008 - PRP Eligibility Extension); Q - Preferred Risk Policy (subsequent PRP renewals where the previous policy year was reported as a 'P' or 'Q'); R - Newly Mapped into SFHA; S - FEMA Special Rates; T - Severe Repetitive Loss Properties (formerly Target Group Full Risk). Effective October 1, 2013, code will no longer be valid; W - Pre-FIRM policies with elevation rating - Submit-for-Rate procedures; RatingEngine : Risk Rated policies where FEMA calculates the rates based on various risk factors.",
+      "premium_description": "Total Insurance Premium of the Policy in whole dollars. Negative values indicate a refund.",
+      "censusGeoid_policies": "Numeric code that uniquely identifies all administrative/legal and statistical geographic areas for which the Census Bureau tabulates data. In this instance, the Census GeoID is presented at the Census Block Group level. This is an address-based 12-character code that is the concatenation of fields consisting of the 2-character state FIPS code, the 3-character county FIPS code, the 6-character census tract code, and the 1-character block group code. Block numbers beginning with a zero are associated with water-only areas. Please see: https://www.census.gov/programs-surveys/geography/guidance/geo-identifiers.html",
+      "censusGeoid_claims": "The first digit of the census block number identifies the block group. Block numbers beginning with a zero (in Block Group 0) are associated with water-only areas. Typically, Block Groups have a population of 600 to 3,000 people.",
+      "has_cancellation_date": true,
+      "claims_has_rateMethod": true,
+      "claims_has_floodEvent": true
+    },
+    "marker": {
+      "counts": {
+        "RatingEngine": {
+          "policies_Q1_2023": 0,
+          "claims_all": 0
+        },
+        "RE": {
+          "policies_Q1_2023": 719119,
+          "claims_all": 524882
+        }
+      },
+      "adopted": "RE"
+    },
+    "icode_by_year": {
+      "2022": 494,
+      "2023": 40,
+      "2024": "shed_503",
+      "2025": "shed_503"
+    },
+    "first_appearance": {
+      "2021-08": "shed_503",
+      "2021-09": "shed_503",
+      "2021-10": 52302,
+      "2021-11": 38919,
+      "2022-04": 293515,
+      "2023-04": 292315
+    },
+    "regimes_by_year_v3": {
+      "2020": {
+        "total": "shed_503",
+        "rr2": 0,
+        "legacy": "shed_503",
+        "rr2_share": null
+      },
+      "2021": {
+        "total": 4090580,
+        "rr2": 132630,
+        "legacy": 3957950,
+        "rr2_share": 0.0324
+      },
+      "2022": {
+        "total": 3858074,
+        "rr2": 3202968,
+        "legacy": 655106,
+        "rr2_share": 0.8302
+      },
+      "2023": {
+        "total": 3738449,
+        "rr2": 3734530,
+        "legacy": 3919,
+        "rr2_share": 0.999
+      },
+      "2024": {
+        "total": 3702581,
+        "rr2": 3688812,
+        "legacy": 13769,
+        "rr2_share": 0.9963
+      },
+      "2025": {
+        "total": "shed_503",
+        "rr2": "shed_503",
+        "legacy": "shed_503",
+        "rr2_share": null
+      }
+    },
+    "claims_by_year_v3": {
+      "2020": 33185,
+      "2021": 46699,
+      "2022": 60261,
+      "2023": 21686,
+      "2024": 102040,
+      "2025": 13134,
+      "2026": 4211
+    },
+    "named_events_v3": {
+      "Hurricane Ian": 48824,
+      "Hurricane Nicole": 1625,
+      "Hurricane Idalia": 5521,
+      "Hurricane Helene": 58085,
+      "Hurricane Milton": 21671,
+      "Hurricane Debby": 2436
+    },
+    "claims_rr2_by_year_v3": {
+      "2021": 35251,
+      "2022": 57673,
+      "2023": 21570,
+      "2024": 100567,
+      "2025": 12885
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "run_date": "2026-07-24",
+  "amendments": {
+    "fr_named": true,
+    "be_third_event": true,
+    "cz_total_customers_ec": 946399,
+    "it_total_customers_ec": 500000,
+    "de_named": {
+      "named": 13,
+      "bound": 38,
+      "recovered_share_pct": 34.2,
+      "insolvencies": [
+        "Otima Energie AG",
+        "Smiling Green Energy",
+        "Lition Energie",
+        "Fulminant Energie",
+        "Dreischtrom GmbH",
+        "Neckermann Strom AG"
+      ],
+      "supply_stops": [
+        "Berla Energie",
+        "Envitra",
+        "gas.de / Gr\u00fcnwelt Energie",
+        "way2energy",
+        "Stromio",
+        "LCG Energy",
+        "Phoenix Corporate Services"
+      ]
+    },
+    "ec_name_coverage": {
+      "NL": {
+        "found": [
+          "Naked Energy",
+          "Fenor",
+          "SEPA Green",
+          "Welkom"
+        ],
+        "missing": [
+          "Anode",
+          "EnergyXS"
+        ]
+      },
+      "CZ": {
+        "found": [
+          "Bohemia Energy",
+          "Kolibrik",
+          "Ray Energy",
+          "Microenergy"
+        ],
+        "missing": [
+          "A-Plus"
+        ]
+      },
+      "BE-VL": {
+        "found": [
+          "Energiemaatschappij",
+          "Energy2Business",
+          "Watz"
+        ],
+        "missing": []
+      },
+      "FR": {
+        "found": [
+          "Hydroption"
+        ],
+        "missing": []
+      }
+    }
+  },
+  "attachment_all": {
+    "BE-VL": {
+      "with_customers": 2,
+      "events": 3,
+      "share_pct": 66.7
+    },
+    "CZ": {
+      "with_customers": 1,
+      "events": 21,
+      "share_pct": 4.8
+    },
+    "DE": {
+      "with_customers": 0,
+      "events": 13,
+      "share_pct": 0.0
+    },
+    "ES": {
+      "with_customers": 0,
+      "events": 69,
+      "share_pct": 0.0
+    },
+    "FR": {
+      "with_customers": 0,
+      "events": 1,
+      "share_pct": 0.0
+    },
+    "GB": {
+      "with_customers": 51,
+      "events": 56,
+      "share_pct": 91.1
+    },
+    "NL": {
+      "with_customers": 2,
+      "events": 28,
+      "share_pct": 7.1
+    }
+  },
+  "attachment_crisis": {
+    "BE-VL": {
+      "with_customers": 2,
+      "events": 3,
+      "share_pct": 66.7
+    },
+    "CZ": {
+      "with_customers": 1,
+      "events": 14,
+      "share_pct": 7.1
+    },
+    "ES": {
+      "with_customers": 0,
+      "events": 3,
+      "share_pct": 0.0
+    },
+    "FR": {
+      "with_customers": 0,
+      "events": 1,
+      "share_pct": 0.0
+    },
+    "GB": {
+      "with_customers": 25,
+      "events": 28,
+      "share_pct": 89.3
+    },
+    "NL": {
+      "with_customers": 2,
+      "events": 9,
+      "share_pct": 22.2
+    }
+  },
+  "registry_rows": 191
+}

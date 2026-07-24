@@ -1,0 +1,99 @@
+{
+  "seed": 0,
+  "core": [
+    "FL",
+    "NC",
+    "SC"
+  ],
+  "extras": [
+    "TX",
+    "MS",
+    "PR"
+  ],
+  "phases": {
+    "SC_HH": {
+      "state": "SC",
+      "phase": "HH",
+      "policy_rows": 311315,
+      "claim_rows": 1786,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "NC_HH": {
+      "state": "NC",
+      "phase": "HH",
+      "policy_rows": 250275,
+      "claim_rows": 694,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "TX_HH": {
+      "state": "TX",
+      "phase": "HH",
+      "policy_rows": 1465969,
+      "claim_rows": 1255,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "MS_HH": {
+      "state": "MS",
+      "phase": "HH",
+      "policy_rows": 117594,
+      "claim_rows": 264,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "PR_HH": {
+      "state": "PR",
+      "phase": "HH",
+      "policy_rows": 7703,
+      "claim_rows": 195,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "FL_HH": {
+      "state": "FL",
+      "phase": "HH",
+      "policy_rows": 2229784,
+      "claim_rows": 60622,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "FL_CAL": {
+      "state": "FL",
+      "phase": "CAL",
+      "policy_rows": 3420819,
+      "claim_rows": 81155,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "NC_CAL": {
+      "state": "NC",
+      "phase": "CAL",
+      "policy_rows": 356172,
+      "claim_rows": 4038,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    },
+    "SC_CAL": {
+      "state": "SC",
+      "phase": "CAL",
+      "policy_rows": 416771,
+      "claim_rows": 990,
+      "policy_windows_shed": [],
+      "claim_windows_shed": [],
+      "complete": true
+    }
+  },
+  "raw_bytes_total": 1061747324,
+  "gz_bytes_on_disk": 115985168,
+  "elapsed_s": 1360.5
+}

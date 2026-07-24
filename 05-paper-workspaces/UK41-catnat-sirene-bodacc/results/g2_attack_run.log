@@ -1,0 +1,33 @@
+DiD flood2023 clean: {
+"pre_excess_per_1000": 0.08786720011115697,
+"post_excess_per_1000": -0.04034103162404469,
+"did_excess_per_1000": -0.12820823173520166,
+"pre_p1": 0.005301562485742355,
+"pre_p0": 0.005213695285631198,
+"post_p1": 0.008609228220832153,
+"post_p0": 0.008649569252456198,
+"pre_ci95": [
+-0.48067454429885753,
+0.5402273400571129
+],
+"post_ci95": [
+-0.7034588236880305,
+0.5760987762870063
+],
+"did_ci95": [
+-0.6249322795757248,
+0.31505082089485786
+],
+"did_se": 0.23714491180454472
+}
+  grid flood2023_clean_ctlPrimary_post            excess  -0.040 CI [-0.703,+0.576] MDE 0.428 n 367,048
+  grid flood2023_all_ctlPrimary_post              excess  +0.481 CI [-0.111,+0.980] MDE 0.248 n 1,158,660
+  grid flood2023_clean_ctlNeverEver_post          excess  +3.017 CI [+1.152,+4.860] MDE 0.345 n 367,048
+  grid flood2023_clean_ctlPrimary_post1yr         excess  -0.011 CI [-0.381,+0.287] MDE 0.295 n 367,048
+  grid flood2023_clean_ctlPrimary_postext         excess  -0.229 CI [-1.220,+0.602] MDE 0.517 n 367,048
+  grid flood2022_clean_ctlPrimary_post            excess  +0.182 CI [-0.808,+1.094] MDE 0.427 n 419,484
+  grid drought2022_clean_ctlPrimary_post          excess  +0.439 CI [+0.077,+0.872] MDE 0.176 n 2,216,798
+  artefact flood2023: etab -0.040 siege -0.361 wedge +0.321
+  artefact flood2022: etab +0.182 siege -0.160 wedge +0.342
+  artefact drought2022: etab +0.439 siege +0.761 wedge -0.322
+written /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/results/attack.json

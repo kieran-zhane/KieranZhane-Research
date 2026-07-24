@@ -1,6 +1,21 @@
 # UK36 data/raw MANIFEST
 
-All files retrieved 2026-07-23 unless noted. No accounts, no walls. Downloads well under the 2 GB cap (total raw here ~38 MB; the large registers used by this paper sit on disk in other workspaces and are referenced, not copied).
+All files retrieved 2026-07-23 unless noted; G1 additions retrieved 2026-07-24. No accounts, no walls. Downloads well under the 2 GB cap (total raw here ~100 MB; the large registers used by this paper sit on disk in other workspaces and are referenced, not copied).
+
+## G1 additions (2026-07-24)
+
+| File | Source URL | Licence | Coverage |
+|---|---|---|---|
+| wales/wimd2019_index_domain_ranks_by_small_area.ods | https://www.gov.wales/sites/default/files/statistics-and-research/2022-02/welsh-index-multiple-deprivation-2019-index-and-domain-ranks-by-small-area.ods (sha256 2e7b65a3a276e31a) | OGL v3 | WIMD 2019 index and domain ranks, 1,909 Welsh LSOAs; LA composite built in code/03 |
+| france/SUREN-2023_DETTES_*.xlsx (13 regional files) | https://www.banque-france.fr/system/files/2024-02/SUREN-2023_DETTES_<region>.xlsx | Banque de France publication, freely downloadable | 2023 edition per-departement debt sheets (96 metro departements; no DOM annex in this edition) |
+| france/suren-2022_dettes_*.xlsx (13 regional files) | https://www.banque-france.fr/system/files/2023-02/suren-2022_dettes_<region>.xlsx (lowercase naming in this vintage) | Banque de France publication, freely downloadable | 2022 edition per-departement debt sheets (96 metro departements). Pre-2022 departement annexes were NOT found machine-readable on the BdF site this session; the SUREN panel is 2022-2024 |
+| france/indic-struct-distrib-revenu-2021-SUPRA_csv.zip (FILO2021_DISP_DEP.csv extracted) | https://www.insee.fr/fr/statistiques/fichier/7756855/indic-struct-distrib-revenu-2021-SUPRA_csv.zip | INSEE open | Filosofi 2021 disposable-income distribution per departement; NBPERS21 used as the population denominator |
+| france/base-cc-filosofi-2021-geo2025_csv.zip (DS_FILOSOFI_CC_data.csv extracted) | https://www.insee.fr/fr/statistiques/fichier/7756729/base-cc-filosofi-2021-geo2025_csv.zip | INSEE open | Filosofi 2021 main indicators, long format; MED_SL (mediane du niveau de vie) and PR_MD60 (taux de pauvrete au seuil de 60 pour cent) extracted at DEP grain |
+| france/ademe_label_fuel/label_{A..G}_fuel_{bucket}.json (42 files) | https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/values_agg?field=code_departement_ban&agg_size=120&size=0&qs=etiquette_dpe:"X" AND type_energie_principale_chauffage:(...) | Licence Ouverte / Etalab 2.0 | Label x fuel-bucket x departement three-way, 100 per cent closure against the per-label files |
+| ireland/courts_annual_report_2024.csv | https://data.courts.ie/files/annual-report/2024/annual-report-2024.csv | Courts Service open data | Machine-readable annual-report dataset; AUDITED at G1: no county or court-office dimension exists, so the county possession outcome named at Stage-0 does not exist open |
+| ireland/cso_CIA02_county_income.json | https://ws.cso.ie/public/api.restful/PxStat.Data.Cube_API.ReadDataset/CIA02/JSON-stat/2.0/en | CC BY 4.0 (CSO) | County incomes 2000-2019 (publication ends 2019); disposable income per person extracted |
+
+Additional translation mappings (French, G1 additions): mediane du niveau de vie = median equivalised disposable income (MED_SL); taux de pauvrete au seuil de 60 pour cent = poverty rate at 60 per cent of median (PR_MD60); type_energie_principale_chauffage buckets recorded in results/g1_france.json (fuel_bucket_map).
 
 ## On-disk registers referenced (not copied here)
 

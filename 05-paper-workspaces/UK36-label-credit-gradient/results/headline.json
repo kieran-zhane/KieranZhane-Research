@@ -1,0 +1,102 @@
+{
+  "paper": "UK36",
+  "step": "g2_headline",
+  "seed": 0,
+  "named_statistic": "Area-level distress rate ratio per +10pp share of EPC/DPE certificates rated E or worse; Poisson QMLE, year FE, log offset, cluster-robust by area; per country and IVW-pooled. Named and computed BEFORE the pre-specified attacks (fuel composition first, then deprivation conditioning).",
+  "scotland_join": {
+    "aib_las": 32,
+    "joined_las": 32
+  },
+  "france_join": {
+    "suren_cells": 293,
+    "joined_cells": 293,
+    "cells_with_pop": 290,
+    "cells_with_filosofi": 290
+  },
+  "gas_stratum_coverage": {
+    "england_wales_areas_without_gas_stock": 1,
+    "scotland_areas_without_gas_stock": [
+      "Orkney Islands"
+    ],
+    "france_deps_without_gas_stock": []
+  },
+  "S0_unconditional": {
+    "england_wales": {
+      "beta_per10pp": -0.05192401440883822,
+      "se": 0.04703637199605962,
+      "rate_ratio_per10pp": 0.9494010048987352,
+      "ci95": [
+        0.8657879139086886,
+        1.0410889937622665
+      ],
+      "p": 0.2696313227941871,
+      "mde_rr_80pct": 1.1407681389402788,
+      "n_obs": 3424,
+      "n_areas": 312,
+      "controls": [
+        "nation"
+      ]
+    },
+    "scotland": {
+      "beta_per10pp": -0.0937981689080004,
+      "se": 0.055282266723589504,
+      "rate_ratio_per10pp": 0.9104665041464894,
+      "ci95": [
+        0.8169712195870639,
+        1.014661514749222
+      ],
+      "p": 0.08975083690447615,
+      "mde_rr_80pct": 1.1674131835675825,
+      "n_obs": 320,
+      "n_areas": 32,
+      "controls": []
+    },
+    "france": {
+      "beta_per10pp": 0.03045286856100826,
+      "se": 0.04701246427571797,
+      "rate_ratio_per10pp": 1.0309213000993718,
+      "ci95": [
+        0.9401728276467963,
+        1.1304291038262708
+      ],
+      "p": 0.5171391625537755,
+      "mde_rr_80pct": 1.1406917766324223,
+      "n_obs": 290,
+      "n_areas": 98,
+      "controls": []
+    },
+    "pooled": {
+      "k": 3,
+      "Q": 3.1930194820280042,
+      "I2": 0.374,
+      "tau2": 0.0014680669669175767,
+      "fixed": {
+        "beta": -0.032787206012934375,
+        "se": 0.028494093342891682,
+        "RR": 0.9677444678840132,
+        "ci95": [
+          0.915178977540644,
+          1.023329182710078
+        ]
+      },
+      "random": {
+        "beta": -0.03473851348080904,
+        "se": 0.036164386865847116,
+        "RR": 0.9658579420713848,
+        "ci95": [
+          0.8997658539912191,
+          1.0368048088558321
+        ]
+      }
+    }
+  },
+  "descriptive_Q5_Q1_rate_ratio": {
+    "england_wales": 0.9490155459738072,
+    "scotland": 0.7849996024487768,
+    "france": 1.0806882505726136
+  },
+  "absent_legs": {
+    "ireland": "county-grain outcome does not exist machine-readable (data.courts.ie audited at G1); leg is national-only",
+    "netherlands": "label side blocked pending user-side EP-Online key"
+  }
+}

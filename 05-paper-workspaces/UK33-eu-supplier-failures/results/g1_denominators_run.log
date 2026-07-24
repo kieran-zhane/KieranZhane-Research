@@ -1,0 +1,53 @@
+==============================================================================
+UK33 G1: denominators
+==============================================================================
+
+--- NL: ACM licence register ---
+NL electricity: 27 holders on the register page, 19 active at 2021-09-01 (0 rows carry no Verleend date and are counted active if not withdrawn)
+NL gas: 27 holders on the register page, 18 active at 2021-09-01 (0 rows carry no Verleend date and are counted active if not withdrawn)
+  NL    active               19  (2021-09-01)  electricity supply licences in force (granted<=cut, not with
+  NL    registered           19  (2021-09-01)  the ACM register lists licences only; registered=active by c
+
+--- DE: BNetzA Monitoringbericht 2022 ---
+Electricity suppliers (juristische Personen) underlying the 2021 monitoring survey: 1411
+Prior year (2020): 1413
+Electricity Marktlokationen: 44,900,000
+  DE    active            1,411  (2021)  electricity suppliers (legal persons) in the monitoring popu
+  DE    registered        1,411  (2021)  no separate licence register in DE (notification regime); sa
+  DE    custbase     44,900,000  (2021)  electricity Marktlokationen (metering locations)
+
+--- CZ: ERU souhrnna publikace 2021 + rocni zprava 2021 ---
+Active electricity suppliers 2021: 102 (series 2016-2021: [61, 68, 79, 83, 119, 102])
+Gas: active 121, registered series [213, 227, 236, 243, 247, 256]
+CZ electricity delivery-points series (Pocet odberných míst): [5873189, 5899019, 5900906, 5926216, 5966605, 6004321, 6056004, 6097345, 6139436]
+Electricity delivery points (OM), total 2021: 6,139,436
+Gas delivery points (OPM), regional DS, end-2021: 2,820,013
+  CZ    active              102  (2021)  active electricity suppliers (OPM in more than one distribut
+  CZ    registered          102  (2021)  electricity register count not published in this source; act
+  CZ    custbase      8,959,449  (2021)  electricity plus gas delivery points; matches the EC crisis 
+
+--- ES: CNMC informe minorista 2021 ---
+Active electricity comercializadores (>=1 final customer, 2021): 397; gas: 126
+Registered electricity comercializadores at 2021-12-31: 496
+Electricity cessations 2021: 22 (4 by disqualification)
+Electricity customers: 29,889,828
+  ES    active              397  (2021)  comercializadores with at least one final customer in 2021
+  ES    registered          496  (2021-12-31)  registered electricity comercializadores
+  ES    custbase     29,889,828  (2021)  electricity customers
+
+--- FR: CRE observatoire T4 2021, Tableau 3 ---
+National ACTIVE electricity suppliers at 2021-12-31 (energie-info register x network operators): 20 alternative + 5 historic = 25
+  alternative: Alpiq Energie, Alterna, Antargaz, Axpo, Dyneff, EDSB l’agence, Edenkia, EkWateur, Elecocité, Electricité de, Enalp, Enercoop, Energem, Energie d’ici, Energies du, Engie, France, Provence, Santerre, Savoie
+  historic  : (ex EBM Energie), EDF, Gedia, Primeo Energie, Synelva
+Non-national suppliers active (local incumbents plus local alternatives): about 40
+FR residential sites total not matched in first regex pass (extracted below if a fallback hits)
+  FR    active               25  (2021-12-31)  national active electricity suppliers; excludes the just-fai
+  FR    registered           65  (2021-12-31)  national active plus non-national suppliers
+
+--- GB: UK-2 census panel (owned) ---
+Active domestic suppliers, start of 2021Q3 (Ofgem portal counting basis): 49
+  GB    active               49  (2021-07-01)  active domestic suppliers, start-of-quarter, look-ahead free
+  GB    registered           49  (2021-07-01)  licensed-but-inactive count not in the owned panel; active u
+
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/data/processed/denominators.csv (15 rows)
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/results/g1_denominators.json

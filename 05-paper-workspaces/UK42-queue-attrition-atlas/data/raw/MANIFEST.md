@@ -2,7 +2,8 @@
 
 All files retrieved 2026-07-23. All sources are in English; no translation
 mapping is required. sha256 values computed by code/00_stage0.py on the files
-as stored. Total stored: about 17.8 MB, far under the 2 GB cap.
+as stored and verified independently with shasum -a 256 on 2026-07-23. Total
+stored: about 17.8 MB, far under the 2 GB cap.
 
 ## United States
 
@@ -11,7 +12,7 @@ as stored. Total stored: about 17.8 MB, far under the 2 GB cap.
      (linked from https://emp.lbl.gov/queues, Queued Up 2026 edition; data file
      updated May 2026)
    - Bytes: 15,571,236
-   - sha256: 794582d3281c6a30a172d94a94dab29d84d02531a1e19e10b807bbe66db2c2c0
+   - sha256: 794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6
    - Licence: open publication of Lawrence Berkeley National Laboratory (public
      download, no registration); cite the Queued Up 2026 edition
    - Coverage: request-level interconnection queue records, about 38,200 rows,
@@ -27,51 +28,51 @@ as stored. Total stored: about 17.8 MB, far under the 2 GB cap.
 2. 2021-Batch-ECP-2.2-Results-Joint-SO-Publication_November-2021_Final.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2021-Batch-(ECP-2.2)-Results-Joint-SO-Publication_November-2021_Final.pdf
    - Bytes: 193,685
-   - sha256: 36406ffe7bda5076c34ba46f2ba46b3bf3735a53dbb0575587abd05340552d51
+   - sha256: 36406ffe7bda507667eabfeab7d795251d68c60e4fa4531b0176604e5101bf48
    - Coverage: initial Category A list, ECP-2.2 2021 batch (85 projects,
      stated total 2,897 MW), per-project facility, applicant, county,
      coordinates, generator type, MEC
 3. 2021-Batch-ECP-2.2-Results-TSO-Publication_May-2022_Final.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2021-Batch-(ECP-2.2)-Results-TSO-Publication_May-2022_Final.pdf
    - Bytes: 245,614
-   - sha256: 169a964c85e43608caff8f0273aa1a2ad04b7fc0c1c46e26ff0aa791f4d5e173
+   - sha256: 169a964c85e43608108a8cba9d4769b4bed723838f756fdc73d41f644fbcba70
    - Coverage: ECP-2.2 TSO Category A leg baseline (28 projects with offer
      quarter, coordinates, MEC, assumed node, planning reference)
 4. 2021-Batch-ECP-2.2-Results-TSO-Publication-October-2024.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2021-Batch-ECP-2.2-Results-TSO-Publication-October-2024.pdf
    - Bytes: 309,039
-   - sha256: 13038cbf933bc30ec9911db06012b710828621568371bb1bfcffff96361ec49e
+   - sha256: 13038cbf933bc30eedf8d5e2cb62ba04c6bc996128bc18d177db59dc27d4f84d
    - Coverage: same 28-project TSO leg restated with an explicit per-project
      Status column (Contracted, Energised, Live, Removed, Lapsed)
 5. 2022-Batch-ECP-2.3-Results-Joint-SO-Publication_June-2023_Final.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2022-Batch-(ECP-2.3)-Results-Joint-SO-Publication_June-2023_Final.pdf
    - Bytes: 328,017
-   - sha256: 72125952e6bb2092683a44d1a959d9e70489cc2f6ec755c67359012892a949b6
+   - sha256: 72125952e6bb2092ee1b05330be0729b26583718ad4dac8a2f666923998b8fc5
    - Coverage: ECP-2.3 2022 batch results (Category A summary 61 projects,
      2,499.8 MW, plus further category lists)
 6. 2024-Batch-ECP-2.5-Results-JSO-Publication-January-2025.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2024-Batch-ECP-2.5-Results-JSO-Publication-January-2025.pdf
    - Bytes: 272,384
-   - sha256: f88fe4d72aa097c7edc0455efbe282a97d9527377340dbe72b0dcb742d19551f
+   - sha256: f88fe4d72aa097c7d583fb356e3cf14939c9d874c8dcfbbadc9d36b4960c2d6f
    - Coverage: ECP-2.5 2024 initial batch (65 projects, 4,509 MW, eastings and
      northings format with planning references)
 7. 2024-Batch-ECP-2.5-ECP-2.5.1-Results-JSO-Publication-May-2025.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/2024-Batch-ECP-2.5-ECP-2.5.1-Results-JSO-Publication-May-2025.pdf
    - Bytes: 379,298
-   - sha256: f0bc6ba3e6416b50cbca80c37b6e8571893e51ee3021ffb61010c9d6d8fdea55
+   - sha256: f0bc6ba3e6416b5085253f09865210614de202de9489dc2973f6db9d8f42bd5b
    - Coverage: ECP-2.5 and 2.5.1 final batch restatement, May 2025 (held for
      G1; not parsed at Stage-0)
 8. TSO-Contracted-Non-Wind-Report-28-11-2025.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/TSO-Contracted-Non-Wind-Report-28-11-2025.pdf
    - Bytes: 320,055
-   - sha256: 70ba22607c03d887a2949e35a465d67994dbb87292e0247447c2892440bfc86e
+   - sha256: 70ba22607c03d8876bc02646cecfcce6f78486656f31d212cac3882a6f42a926
    - Coverage: 106 contracted non-wind TSO generators as of 28 Nov 2025, with
      TSO ref, node, processing batch (ECP-1 through ECP-2.5 and others), type,
      MEC and signed date
 9. TSO-Contracted-Wind-Report-28-11-2025.pdf
    - Source: https://cms.eirgrid.ie/sites/default/files/publications/TSO-Contracted-Wind-Report-28-11-2025.pdf
    - Bytes: 200,808
-   - sha256: dd10fd6f2e08ffce17b18edd9b18014f0ae94e26a20b1ac8551716e91838ca35
+   - sha256: dd10fd6f2e08ffce1675c77fe1cc9a178619ec865cdfa345505e8036f669913c
    - Coverage: 22 contracted wind TSO generators as of 28 Nov 2025, same
      fields
 
@@ -80,3 +81,13 @@ as stored. Total stored: about 17.8 MB, far under the 2 GB cap.
 No raw GB files are stored here. The GB leg is consumed from the UK-22
 workspace (05-paper-workspaces/UK22-zombie-queue/data/processed/), whose own
 MANIFEST.md documents the TEC register snapshots and REPD publications.
+
+## Processed artefacts (G1/G2 outputs, derived from the raw files above)
+
+Under data/processed/, all regenerated deterministically by code/ (SEED=0):
+us_events.parquet (LBNL request-level event panel), ie_ecp22_status.csv and
+ie_contracted.csv (parsed Irish statuses and contracted lists),
+institutional_coding_table.csv and attrition_crosswalk.csv (the two released
+atlas artefacts). Institutional citation dates were verified against the
+primary regulators (FERC, Ofgem/NESO, CRU) on 2026-07-24; see
+results/coding_crosswalk.json.

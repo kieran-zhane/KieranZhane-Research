@@ -119,6 +119,17 @@ G1 harmonisation job).
    used directly. No account, no wall and no challenge was bypassed anywhere;
    every file above is a plain public download.
 
+## Independent verification (same day, second gate pass)
+
+A second gate pass on 2026-07-23 re-ran code/00_stage0.py from scratch on the
+files on disk: every printed number above reproduced exactly (all five gate
+inputs true). All nine raw-file sha256 values were recomputed independently
+with shasum -a 256 and match results/stage0.json. The first-pass MANIFEST.md
+had transcribed the console-truncated 16-character hash prefixes with
+incorrect tails; MANIFEST.md now carries the full verified hashes. The script
+inventory was also fixed to exclude MANIFEST.md itself from the raw-file
+inventory. No computed number changed.
+
 ## Next step
 
 G1: full harmonised panel build (all LBNL vintages by region and technology;

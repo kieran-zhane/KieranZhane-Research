@@ -1,0 +1,157 @@
+{
+  "paper": "UK-42 GB leg",
+  "seed": 0,
+  "final_snapshot": "2026-07-17",
+  "snapshots": [
+    "2023-02-14",
+    "2023-12-08",
+    "2024-06-01",
+    "2024-10-02",
+    "2024-12-25",
+    "2025-07-24",
+    "2026-07-17"
+  ],
+  "note": "GB attrition is disappearance-based; TEC register has no explicit withdrawal status (loose definition only)",
+  "first_seen_cohorts": {
+    "2023-02-14": {
+      "n": 953,
+      "h_years_upper": 3.42,
+      "exited_not_built": 54,
+      "built": 358,
+      "still_queued": 541,
+      "attrition_share": [
+        0.0567,
+        0.0437,
+        0.0732
+      ],
+      "built_share": [
+        0.3757,
+        0.3455,
+        0.4068
+      ],
+      "attrition_cap_share": 0.0681
+    },
+    "2023-12-08": {
+      "n": 486,
+      "h_years_upper": 2.61,
+      "exited_not_built": 42,
+      "built": 12,
+      "still_queued": 432,
+      "attrition_share": [
+        0.0864,
+        0.0646,
+        0.1148
+      ],
+      "built_share": [
+        0.0247,
+        0.0142,
+        0.0427
+      ],
+      "attrition_cap_share": 0.1039
+    },
+    "2024-06-01": {
+      "n": 282,
+      "h_years_upper": 2.12,
+      "exited_not_built": 20,
+      "built": 0,
+      "still_queued": 262,
+      "attrition_share": [
+        0.0709,
+        0.0464,
+        0.107
+      ],
+      "built_share": [
+        0.0,
+        0.0,
+        0.0134
+      ],
+      "attrition_cap_share": 0.061
+    },
+    "2024-10-02": {
+      "n": 88,
+      "h_years_upper": 1.79,
+      "exited_not_built": 4,
+      "built": 6,
+      "still_queued": 78,
+      "attrition_share": [
+        0.0455,
+        0.0178,
+        0.1111
+      ],
+      "built_share": [
+        0.0682,
+        0.0316,
+        0.1409
+      ],
+      "attrition_cap_share": 0.0498
+    },
+    "2024-12-25": {
+      "n": 95,
+      "h_years_upper": 1.56,
+      "exited_not_built": 0,
+      "built": 0,
+      "still_queued": 95,
+      "attrition_share": [
+        0.0,
+        0.0,
+        0.0389
+      ],
+      "built_share": [
+        0.0,
+        0.0,
+        0.0389
+      ],
+      "attrition_cap_share": 0.0
+    },
+    "2025-07-24": {
+      "n": 278,
+      "h_years_upper": 0.98,
+      "exited_not_built": 1,
+      "built": 2,
+      "still_queued": 275,
+      "attrition_share": [
+        0.0036,
+        0.0006,
+        0.0201
+      ],
+      "built_share": [
+        0.0072,
+        0.002,
+        0.0258
+      ],
+      "attrition_cap_share": 0.0067
+    }
+  },
+  "gb_matched_cell": {
+    "cohort": "2023-12-08",
+    "h_years": 2.9,
+    "n": 486,
+    "attrition_share_loose": [
+      0.0864,
+      0.0646,
+      0.1148
+    ],
+    "built_share": [
+      0.0247,
+      0.0142,
+      0.0427
+    ],
+    "attrition_cap_share": 0.1039
+  },
+  "gb_stock_cohort_context": {
+    "cohort": "2023-02-14",
+    "h_years_upper": 3.42,
+    "n": 953,
+    "attrition_share": [
+      0.0567,
+      0.0437,
+      0.0732
+    ],
+    "built_share": [
+      0.3757,
+      0.3455,
+      0.4068
+    ],
+    "caveat": "first snapshot is an existing STOCK at mixed queue ages, not a clean entry cohort; reported as context only"
+  }
+}

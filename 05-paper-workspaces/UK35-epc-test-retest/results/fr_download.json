@@ -1,0 +1,278 @@
+{
+  "seed": 0,
+  "dataset": "dpe03existant",
+  "retrieval_date": "2026-07-24",
+  "columns": [
+    "numero_dpe",
+    "date_etablissement_dpe",
+    "date_visite_diagnostiqueur",
+    "etiquette_dpe",
+    "identifiant_ban",
+    "score_ban",
+    "type_batiment",
+    "code_departement_ban",
+    "version_dpe",
+    "surface_habitable_logement",
+    "complement_adresse_logement",
+    "numero_etage_appartement",
+    "complement_adresse_batiment",
+    "periode_construction",
+    "annee_construction",
+    "type_energie_principale_chauffage",
+    "type_generateur_chauffage_principal"
+  ],
+  "register_total_rows": 15280141,
+  "register_rows_with_ban_id": 14795919,
+  "n_departements": 104,
+  "rows_covered_by_departement_field": 14769494,
+  "g2_subset_rule": "code_departement_ban <= '33' (lexicographic)",
+  "g2_subset_codes": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "2A",
+    "2B",
+    "30",
+    "31",
+    "32",
+    "33"
+  ],
+  "download_order": "sequential, ascending row count",
+  "per_departement": {
+    "01": {
+      "rows": 117006,
+      "bytes": 3785521,
+      "cached": true
+    },
+    "02": {
+      "rows": 94305,
+      "bytes": 3005364,
+      "cached": true
+    },
+    "03": {
+      "rows": 70264,
+      "bytes": 2358472,
+      "cached": true
+    },
+    "04": {
+      "rows": 38373,
+      "bytes": 1360694,
+      "cached": true
+    },
+    "05": {
+      "rows": 39747,
+      "bytes": 1343022,
+      "cached": true
+    },
+    "06": {
+      "rows": 290931,
+      "bytes": 9759935,
+      "cached": false
+    },
+    "07": {
+      "rows": 56498,
+      "bytes": 2020639,
+      "cached": true
+    },
+    "08": {
+      "rows": 59438,
+      "bytes": 1864671,
+      "cached": true
+    },
+    "09": {
+      "rows": 30690,
+      "bytes": 1047080,
+      "cached": true
+    },
+    "10": {
+      "rows": 62550,
+      "bytes": 2013354,
+      "cached": true
+    },
+    "11": {
+      "rows": 80676,
+      "bytes": 2847488,
+      "cached": true
+    },
+    "12": {
+      "rows": 48490,
+      "bytes": 1592661,
+      "cached": true
+    },
+    "13": {
+      "rows": 470946,
+      "bytes": 18611764,
+      "cached": false
+    },
+    "14": {
+      "rows": 178827,
+      "bytes": 6002407,
+      "cached": false
+    },
+    "15": {
+      "rows": 23835,
+      "bytes": 812985,
+      "cached": true
+    },
+    "16": {
+      "rows": 67710,
+      "bytes": 2308797,
+      "cached": false
+    },
+    "17": {
+      "rows": 148696,
+      "bytes": 5104912,
+      "cached": false
+    },
+    "18": {
+      "rows": 66656,
+      "bytes": 2163180,
+      "cached": false
+    },
+    "19": {
+      "rows": 42806,
+      "bytes": 1604683,
+      "cached": false
+    },
+    "21": {
+      "rows": 128113,
+      "bytes": 3964081,
+      "cached": false
+    },
+    "22": {
+      "rows": 105173,
+      "bytes": 3654860,
+      "cached": false
+    },
+    "23": {
+      "rows": 22242,
+      "bytes": 789763,
+      "cached": false
+    },
+    "24": {
+      "rows": 73692,
+      "bytes": 2616917,
+      "cached": false
+    },
+    "25": {
+      "rows": 107508,
+      "bytes": 3490820,
+      "cached": false
+    },
+    "26": {
+      "rows": 93456,
+      "bytes": 3343047,
+      "cached": false
+    },
+    "27": {
+      "rows": 113324,
+      "bytes": 3573469,
+      "cached": false
+    },
+    "28": {
+      "rows": 87929,
+      "bytes": 2894717,
+      "cached": false
+    },
+    "29": {
+      "rows": 176063,
+      "bytes": 5968207,
+      "cached": false
+    },
+    "2A": {
+      "rows": 26328,
+      "bytes": 903891,
+      "cached": false
+    },
+    "2B": {
+      "rows": 25597,
+      "bytes": 903633,
+      "cached": false
+    },
+    "30": {
+      "rows": 154779,
+      "bytes": 5167804,
+      "cached": false
+    },
+    "31": {
+      "rows": 337746,
+      "bytes": 12829186,
+      "cached": false
+    },
+    "32": {
+      "rows": 32410,
+      "bytes": 1161211,
+      "cached": false
+    },
+    "33": {
+      "rows": 384693,
+      "bytes": 14732357,
+      "cached": false
+    }
+  },
+  "rows_downloaded": 3857497,
+  "bytes_downloaded": 135601592,
+  "sha256_per_departement": {
+    "01": "afab61663a3cfe3619f3c33887f71760640e10be8974d083711419500acf56db",
+    "02": "483eab2e1895e30928d0f1e4c34dfd0d029e2e43d7734a2fcdc73a6e80b614e1",
+    "03": "c917634788c3938865c2f880d102b557d26ec259e500e86ca4a75aa9fa85faba",
+    "04": "83edba3983876cb4235a9a537558a397e22d648b7ca614b8a101b2f3d4f41691",
+    "05": "7689cc7ae06577fdf36b5bf1f0720f26e13444596f4f2cc1a2cc57dfbf104a26",
+    "06": "3b935c0e2079db8d59adc6a34be054b0a75649b357c8836a98036d961d5c48cc",
+    "07": "2b9b23b794117a89bed34bed6f6e74b0df0aba8f22fe2cfc409406b4e418d198",
+    "08": "0955d01787458880aacc8af29a69e567d69d36e2f78a3e09f1c2581af0f604d3",
+    "09": "ab485c074e590f6ed374b8ea7034e87b47cb65343acc9ac1a28279876077f575",
+    "10": "3bd46beba32bdb473f38994d65688e99fe20f74cdc6786bb539cb461c6d228dd",
+    "11": "0bf40158ef4ecaa8b8f9ea54deae4051ccbebe59c99c1dc7b36e3738a6f942e7",
+    "12": "0c38f8319d6b16c1076faf8dfd963693dcac5b3b035bf82b3607e64281ae1cea",
+    "13": "ca3493675e85e37fc9c46a0f06105749084566da409d423ca830e18e98735f81",
+    "14": "f01e0990a48f80ef55b8c50c14c9c04bbda48e1ca7eabfc9a2df7b49836b0c74",
+    "15": "3a7b583aa527ea1032f526af06fe45f4483068b5d591c88846d7efb012263dd1",
+    "16": "f4c701b920c07be0de343091b38e5fb74344ac6157e5b989e76cbf94afd14e96",
+    "17": "c21e6bee2d40cb4d7c73a95cb46c06d226ec43b4f406d40f2020d3ba94074655",
+    "18": "ff57a1786be6ea79d18abcacf6399e47b180cc1ab844f7c158879077b2f49ad3",
+    "19": "ef5d5e727008f7a03f93e487beb624eaa3f83749b8bd8c67291bc7b663b74b32",
+    "21": "dfe6541579c1621c142a475a0f27ea289776b4b4aab7bdcd261ac50e3a8c2a64",
+    "22": "9edcf684973b58f17876365c7b108f9217f1201c398252997d9727730c4401ba",
+    "23": "219adf04f78e9e0897a48898cf763c04d4cb6578c4e6b492699261a8fe9d199a",
+    "24": "36caf2c580b7cedc7a8644e606cd923aae5d510141faa3351243ae12ee5ad81e",
+    "25": "2e2e336269d56e233a43021a1185097fc9cc201476ed79e373b084a9f622a611",
+    "26": "afa88927fda0ad2aa2b0ec552ed99ee547cf611ca456e0bdf45c5f42f5df293c",
+    "27": "3088a87459490e8ea122afa9a80436cc531dbe1196d8e9e93be1ede24a20c510",
+    "28": "9d69f48415d4e64de1ca8507fa20bad157c14bee4e8219173aad44f30710886f",
+    "29": "f03dcf4165dba25b7690bd04af9d5b62a3c9a43233ae63e61fbb69584c4c37f3",
+    "2A": "0fd396e4db7c19240d66a117466393d4f9aa95ad0f060cd742f133d98bc094a6",
+    "2B": "d97bc56e358e8bf4152a8d8402237167a2ff2463ef471cd054dc2923ffcaa32c",
+    "30": "a4522e95f97a9bdb5df1d67362bac2d29126a42ca172495e65c0adc56382911a",
+    "31": "4f711b0a367e7e76a8ae843156272a5d248debab24ec5ab748b1923da3beb215",
+    "32": "adafc5d7f83f853d36f54d6b872938cf666699228da329cacd0bc6ce3e4d4027",
+    "33": "c11290fa917a4e2704296a814aa61cb701baa7baf0c4a2e78dc2fa898b077f0f"
+  },
+  "sha256_of_concatenated_file_hashes": "8ec709e319a0662589a7c616e9fbc3006f85d2fbc0412728c6ba6eaf45d362a3",
+  "runtime_seconds": 2770.7
+}

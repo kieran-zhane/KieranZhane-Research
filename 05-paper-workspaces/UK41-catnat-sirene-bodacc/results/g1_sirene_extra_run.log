@@ -1,0 +1,13 @@
+remote parquet: rows 43,700,154, row groups 353
+alignment check on row group 0: creation True, naf True
+   rg 0/353, 3 MB, 0s
+   rg 40/353, 34 MB, 31s
+   rg 80/353, 66 MB, 59s
+   rg 120/353, 97 MB, 88s
+   rg 160/353, 128 MB, 123s
+   rg 200/353, 160 MB, 152s
+   rg 240/353, 191 MB, 184s
+   rg 280/353, 223 MB, 212s
+   rg 320/353, 254 MB, 251s
+done: 43,700,154 rows, 279,488,238 bytes via 1060 requests
+written /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/results/g1_sirene_extra.json

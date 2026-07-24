@@ -1,0 +1,70 @@
+==============================================================================
+UK33 G2: the incidence gradient, then the attack
+==============================================================================
+Crisis window: 2021-09-01 .. 2022-06-30
+
+--- Numerators (failure counts in window) ---
+GB: 25 domestic failures in window (types: {'SoLR': 24, 'special_administration': 1})
+NL: broad 9 (ACM withdrawals in window); narrow 4 (window withdrawals matching the EC-named bankruptcy cohort)
+CZ: narrow 7 (suppliers whose customers passed through DPI); broad 14 (all dated cessations in window)
+ES: narrow=broad 3 (BOE disqualification-and-transfer orders in window: Tameco Energía, Fusiona Soluciones Energéticas, Another Energy Option)
+DE: official bound 38 (BNetzA: electricity suppliers whose customers were involuntarily switched, calendar 2021 - window mismatch recorded); named press list 13 (sensitivity)
+FR: 1 (Hydroption SAS, liquidation 2021-12-02)
+
+Numerator table:
+    narrow  broad
+GB      25     25
+NL       4      9
+CZ       7     14
+ES       3      3
+DE      38     38
+FR       1      1
+
+==============================================================================
+THE HEADLINE (named before the attack): Kendall tau between exposure
+(momentum gap over regime lag, EUR/MWh) and crisis failure incidence
+per ACTIVE supplier, NARROW event definition, n=6, exact permutation p
+==============================================================================
+    exposure_eur_mwh  failures_narrow  active_suppliers  incidence_pct
+GB             130.4               25                49          51.02
+NL             115.8                4                19          21.05
+CZ             143.0                7               102           6.86
+ES              45.2                3               397           0.76
+DE             139.2               38              1411           2.69
+FR             184.5                1                25           4.00
+
+HEADLINE: Kendall tau = +0.067, exact one-sided p = 0.500 (720 permutations); Spearman rho = +0.086
+
+==============================================================================
+ATTACK 1: denominator integrity (and event definition)
+==============================================================================
+narrow x active    : tau +0.067, p 0.500   incidence order: GB > NL > CZ > FR > DE > ES
+narrow x registered: tau -0.067, p 0.640   incidence order: GB > NL > CZ > DE > FR > ES
+broad  x active    : tau +0.067, p 0.500   incidence order: GB > NL > CZ > FR > DE > ES
+broad  x registered: tau -0.067, p 0.640   incidence order: GB > NL > CZ > DE > FR > ES
+DE numerator = named press list (13): tau +0.067, p 0.500
+ES numerator = CNMC 22 cessations (calendar 2021, incl voluntary): tau -0.200, p 0.765
+
+Per-customer cut (customers affected / customer base):
+  CZ: 946,399 / 8,959,449 = 10.56 per cent
+  DE: 950,000 / 44,900,000 = 2.12 per cent
+  GB: 4,030,950 domestic customers affected in window (owned UK-2 sum, includes Bulb 1.7m) - no customer-base file on disk, so GB is EXCLUDED from this cut rather than scaled by an external number
+  NL: 110,000 known lower bound (Welkom 90k + SEPA 20k) - base not on disk, excluded; ES: no per-event counts exist in the fetched sources, excluded
+
+LEAST FAVOURABLE computable cut (standing rule - this is the abstract's number): tau -0.200, p 0.7653
+
+==============================================================================
+ATTACK 2: regime-N honesty (n=6)
+==============================================================================
+Exact null over 720 assignments: tau must reach 0.600 for one-sided p <= 0.05; the minimum attainable p at n=6 is 0.00139 (a uniquely extreme ordering)
+Observed headline tau +0.067 sits at the 50th percentile of its own null.
+Consequence (pre-specified): with six regime points the cross-regime arm supports ordinal, case-comparative statements only; regression-grade claims are unattainable at any observable tau below the 0.05 threshold, and the statistical weight of the paper's mechanism claim rests on the within-GB retailer-level arm (UK-2, owned): momentum-margin hazard 1.665-1.679 (p < 0.001) excluding the crisis window, cap-specific residual HR 0.90 (95% CI 0.51-1.57, p = 0.70).
+
+Post-hoc (labelled, not a headline): tau excluding FR = +0.200 on 5 regimes - FR is the single largest discordance (highest exposure, second-lowest incidence); its rigidity is borne by the state incumbent under the frozen TRV plus bouclier, with ex-post compensation, not by the competitive fringe.
+Lag-free check: tau against the common 12-month momentum gap (no regime-lag scaling) = +0.333 (p 0.235) - the regime-lag scaling does not rescue the gradient.
+Ordinal fact that survives every cut: ES (spot-indexed PVPC, near-zero lag) has the lowest incidence in every variant: True
+
+==============================================================================
+ATTACK OUTCOME on the named headline: OVERTURNED
+==============================================================================
+Written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK33-eu-supplier-failures/results/g2_headline.json

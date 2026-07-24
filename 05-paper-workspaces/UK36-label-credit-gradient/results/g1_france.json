@@ -1,0 +1,108 @@
+{
+  "paper": "UK36",
+  "step": "g1_france",
+  "code_audit": {
+    "ademe_codes_total": 104,
+    "departement_codes_joined": 101,
+    "corsica_2A_2B_join": true,
+    "non_departement_codes": [
+      {
+        "code": "975",
+        "n_dpe": 2,
+        "class": "Saint-Pierre-et-Miquelon"
+      },
+      {
+        "code": "978",
+        "n_dpe": 4,
+        "class": "Saint-Martin"
+      },
+      {
+        "code": "988",
+        "n_dpe": 21,
+        "class": "Nouvelle-Caledonie"
+      }
+    ],
+    "dpe_in_departements": 14769467,
+    "dpe_outside_departements": 27,
+    "share_outside": 2e-06
+  },
+  "fuel_bucket_map": {
+    "mains_gas": [
+      "Gaz naturel"
+    ],
+    "electricity": [
+      "Électricité",
+      "Électricité d'origine renouvelable utilisée dans le bâtiment"
+    ],
+    "community": [
+      "Réseau de Chauffage urbain",
+      "Réseau de Froid Urbain"
+    ],
+    "oil": [
+      "Fioul domestique"
+    ],
+    "solid_biomass": [
+      "Bois – Bûches",
+      "Bois – Granulés (pellets) ou briquettes",
+      "Bois – Plaquettes forestières",
+      "Charbon",
+      "Bois – Plaquettes d’industrie"
+    ],
+    "lpg": [
+      "GPL",
+      "Propane",
+      "Butane"
+    ],
+    "other": [
+      "Non affecté"
+    ]
+  },
+  "label_fuel_pull": {
+    "cells": 3863,
+    "total_bucketed": 14769467,
+    "per_label_bucketed": {
+      "A": 219742,
+      "B": 727613,
+      "C": 5370703,
+      "D": 4607535,
+      "E": 2377865,
+      "F": 933210,
+      "G": 532799
+    },
+    "per_label_direct": {
+      "A": 219742,
+      "B": 727613,
+      "C": 5370703,
+      "D": 4607535,
+      "E": 2377865,
+      "F": 933210,
+      "G": 532799
+    },
+    "coverage_of_labelled": 1.0
+  },
+  "filosofi": {
+    "departements": 98,
+    "median_of_medians_eur": 22230.0,
+    "poverty_rate_range_pct": [
+      9.1,
+      36.1
+    ],
+    "missing_poverty": 0
+  },
+  "suren_2022": {
+    "sheets": 96,
+    "matched": 96,
+    "national_implied": 102884
+  },
+  "suren_2023": {
+    "sheets": 96,
+    "matched": 96,
+    "national_implied": 101960
+  },
+  "suren_2024": {
+    "sheets": 101,
+    "matched": 101,
+    "national_implied": 112117
+  },
+  "suren_panel_cells": 293
+}

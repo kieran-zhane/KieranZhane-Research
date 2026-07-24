@@ -1,0 +1,225 @@
+{
+  "reps": 400,
+  "control_primary_n": 22910,
+  "control_never_ever_n": 501,
+  "attack1a_matching_ladder": {
+    "S0_raw": {
+      "excess_per_1000": 0.1790569171290276,
+      "rate_ratio": 1.021240009328206,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008430171303703125
+    },
+    "S1_size": {
+      "excess_per_1000": -0.18948587983762083,
+      "rate_ratio": 0.9784643667620481,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008798714100669774
+    },
+    "S2_sector_size": {
+      "excess_per_1000": -0.07519386222534438,
+      "rate_ratio": 0.9913415237644839,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008684422083057497
+    },
+    "S3_full": {
+      "excess_per_1000": -0.04034103162404469,
+      "rate_ratio": 0.9953360646702043,
+      "p1": 0.008609228220832153,
+      "p0_matched": 0.008649569252456198,
+      "excess_per_1000_ci95": [
+        -0.7034588236880305,
+        0.5760987762870063
+      ],
+      "mde_excess_per_1000": 0.42820649091433716
+    }
+  },
+  "attack1b_did_flood2023_clean": {
+    "pre_excess_per_1000": 0.08786720011115697,
+    "post_excess_per_1000": -0.04034103162404469,
+    "did_excess_per_1000": -0.12820823173520166,
+    "pre_p1": 0.005301562485742355,
+    "pre_p0": 0.005213695285631198,
+    "post_p1": 0.008609228220832153,
+    "post_p0": 0.008649569252456198,
+    "pre_ci95": [
+      -0.48067454429885753,
+      0.5402273400571129
+    ],
+    "post_ci95": [
+      -0.7034588236880305,
+      0.5760987762870063
+    ],
+    "did_ci95": [
+      -0.6249322795757248,
+      0.31505082089485786
+    ],
+    "did_se": 0.23714491180454472
+  },
+  "attack1_robustness_grid": {
+    "flood2023_clean_ctlPrimary_post": {
+      "excess_per_1000": -0.04034103162404469,
+      "excess_per_1000_ci95": [
+        -0.7034588236880305,
+        0.5760987762870063
+      ],
+      "rate_ratio": 0.9953360646702043,
+      "mde_excess_per_1000": 0.42820649091433716,
+      "n_exposed": 367048,
+      "coverage_share": 1.0,
+      "events_exposed_covered": 3160
+    },
+    "flood2023_all_ctlPrimary_post": {
+      "excess_per_1000": 0.4810778652557957,
+      "excess_per_1000_ci95": [
+        -0.11068713373285584,
+        0.9801413534561473
+      ],
+      "rate_ratio": 1.0523503866292714,
+      "mde_excess_per_1000": 0.24835268206829364,
+      "n_exposed": 1158660,
+      "coverage_share": 1.0,
+      "events_exposed_covered": 11205
+    },
+    "flood2023_clean_ctlNeverEver_post": {
+      "excess_per_1000": 3.016687287246797,
+      "excess_per_1000_ci95": [
+        1.1516128624236217,
+        4.859987231479583
+      ],
+      "rate_ratio": 1.5393560873826788,
+      "mde_excess_per_1000": 0.3448788881299503,
+      "n_exposed": 367048,
+      "coverage_share": 0.9999318890172403,
+      "events_exposed_covered": 3160
+    },
+    "flood2023_clean_ctlPrimary_post1yr": {
+      "excess_per_1000": -0.010526474548530097,
+      "excess_per_1000_ci95": [
+        -0.38106856878134976,
+        0.2869649801329394
+      ],
+      "rate_ratio": 0.9974325107482709,
+      "mde_excess_per_1000": 0.2954863663111652,
+      "n_exposed": 367048,
+      "coverage_share": 1.0,
+      "events_exposed_covered": 1501
+    },
+    "flood2023_clean_ctlPrimary_postext": {
+      "excess_per_1000": -0.22914261059883353,
+      "excess_per_1000_ci95": [
+        -1.2197990711660704,
+        0.6020774867370725
+      ],
+      "rate_ratio": 0.9819324563506199,
+      "mde_excess_per_1000": 0.517456901584962,
+      "n_exposed": 367048,
+      "coverage_share": 1.0,
+      "events_exposed_covered": 4571
+    },
+    "flood2022_clean_ctlPrimary_post": {
+      "excess_per_1000": 0.18191986638116733,
+      "excess_per_1000_ci95": [
+        -0.8084103452308764,
+        1.0944986297082342
+      ],
+      "rate_ratio": 1.018519354533256,
+      "mde_excess_per_1000": 0.4266086382536058,
+      "n_exposed": 419484,
+      "coverage_share": 1.0,
+      "events_exposed_covered": 4197
+    },
+    "drought2022_clean_ctlPrimary_post": {
+      "excess_per_1000": 0.4394238401467295,
+      "excess_per_1000_ci95": [
+        0.07662409095460164,
+        0.8719601720990788
+      ],
+      "rate_ratio": 1.0498398109450242,
+      "mde_excess_per_1000": 0.17590228137480446,
+      "n_exposed": 2216798,
+      "coverage_share": 0.9999995488989073,
+      "events_exposed_covered": 20519
+    }
+  },
+  "least_favourable_cut": {
+    "name": "flood2023_clean_ctlNeverEver_post",
+    "excess_per_1000": 3.016687287246797,
+    "excess_per_1000_ci95": [
+      1.1516128624236217,
+      4.859987231479583
+    ],
+    "rate_ratio": 1.5393560873826788,
+    "mde_excess_per_1000": 0.3448788881299503,
+    "n_exposed": 367048,
+    "coverage_share": 0.9999318890172403,
+    "events_exposed_covered": 3160
+  },
+  "attack2_address_artefact": {
+    "flood2023": {
+      "commune": {
+        "excess_per_1000": -0.04034103162404469,
+        "excess_per_1000_ci95": [
+          -0.7034588236880305,
+          0.5760987762870063
+        ],
+        "rate_ratio": 0.9953360646702043,
+        "n_exposed": 367048
+      },
+      "siege_commune": {
+        "excess_per_1000": -0.36089974458346047,
+        "excess_per_1000_ci95": [
+          -1.1545233728073305,
+          0.4011005247877049
+        ],
+        "rate_ratio": 0.958246509307692,
+        "n_exposed": 358338
+      },
+      "wedge_per_1000": 0.3205587129594158,
+      "mde_etab": 0.4269884122927453
+    },
+    "flood2022": {
+      "commune": {
+        "excess_per_1000": 0.18191986638116733,
+        "excess_per_1000_ci95": [
+          -0.8084103452308764,
+          1.0944986297082342
+        ],
+        "rate_ratio": 1.018519354533256,
+        "n_exposed": 419484
+      },
+      "siege_commune": {
+        "excess_per_1000": -0.16028980381302751,
+        "excess_per_1000_ci95": [
+          -1.2489249004502851,
+          0.8589617551271371
+        ],
+        "rate_ratio": 0.9839176274656449,
+        "n_exposed": 412685
+      },
+      "wedge_per_1000": 0.34220967019419485,
+      "mde_etab": 0.39941081468796846
+    },
+    "drought2022": {
+      "commune": {
+        "excess_per_1000": 0.4394238401467295,
+        "excess_per_1000_ci95": [
+          0.07662409095460164,
+          0.8719601720990788
+        ],
+        "rate_ratio": 1.0498398109450242,
+        "n_exposed": 2216798
+      },
+      "siege_commune": {
+        "excess_per_1000": 0.7609980591368869,
+        "excess_per_1000_ci95": [
+          -0.2826532546531312,
+          2.3441074591417492
+        ],
+        "rate_ratio": 1.0863941606099052,
+        "n_exposed": 2192084
+      },
+      "wedge_per_1000": -0.32157421899015737,
+      "mde_etab": 0.17374585786688662
+    }
+  }
+}

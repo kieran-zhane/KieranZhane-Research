@@ -1,0 +1,386 @@
+{
+  "seed": 0,
+  "states": [
+    "FL",
+    "NC",
+    "SC",
+    "TX",
+    "MS",
+    "PR"
+  ],
+  "diagnostics": {
+    "FL": {
+      "policies": {
+        "rows": 5650603,
+        "kept": 5611898,
+        "dropped": 38705,
+        "icode": 132,
+        "rateMethod_null": 1,
+        "censusGeoid_null": 38465,
+        "term3yr": 10862,
+        "residual_legacy_codes_2023plus": {
+          "G": 22907,
+          "6": 31,
+          "I": 6
+        }
+      },
+      "claims": {
+        "rows": 141777,
+        "rateMethod_null": 0,
+        "regime_drop": 10,
+        "paid_zero_share": 0.1688
+      }
+    },
+    "NC": {
+      "policies": {
+        "rows": 606447,
+        "kept": 603684,
+        "dropped": 2763,
+        "icode": 5,
+        "rateMethod_null": 0,
+        "censusGeoid_null": 2754,
+        "term3yr": 514,
+        "residual_legacy_codes_2023plus": {
+          "G": 928,
+          "6": 2
+        }
+      },
+      "claims": {
+        "rows": 4732,
+        "rateMethod_null": 0,
+        "regime_drop": 0,
+        "paid_zero_share": 0.1748
+      }
+    },
+    "SC": {
+      "policies": {
+        "rows": 728086,
+        "kept": 724540,
+        "dropped": 3546,
+        "icode": 15,
+        "rateMethod_null": 0,
+        "censusGeoid_null": 3513,
+        "term3yr": 39,
+        "residual_legacy_codes_2023plus": {
+          "G": 88,
+          "I": 1
+        }
+      },
+      "claims": {
+        "rows": 2776,
+        "rateMethod_null": 0,
+        "regime_drop": 0,
+        "paid_zero_share": 0.2053
+      }
+    },
+    "TX": {
+      "policies": {
+        "rows": 1465969,
+        "kept": 1453982,
+        "dropped": 11987,
+        "icode": 44,
+        "rateMethod_null": 0,
+        "censusGeoid_null": 11876,
+        "term3yr": 0,
+        "residual_legacy_codes_2023plus": {}
+      },
+      "claims": {
+        "rows": 1255,
+        "rateMethod_null": 0,
+        "regime_drop": 0,
+        "paid_zero_share": 0.4343
+      }
+    },
+    "MS": {
+      "policies": {
+        "rows": 117594,
+        "kept": 116974,
+        "dropped": 620,
+        "icode": 9,
+        "rateMethod_null": 0,
+        "censusGeoid_null": 609,
+        "term3yr": 27,
+        "residual_legacy_codes_2023plus": {}
+      },
+      "claims": {
+        "rows": 264,
+        "rateMethod_null": 0,
+        "regime_drop": 0,
+        "paid_zero_share": 0.2803
+      }
+    },
+    "PR": {
+      "policies": {
+        "rows": 7703,
+        "kept": 7066,
+        "dropped": 637,
+        "icode": 10,
+        "rateMethod_null": 0,
+        "censusGeoid_null": 627,
+        "term3yr": 352,
+        "residual_legacy_codes_2023plus": {}
+      },
+      "claims": {
+        "rows": 195,
+        "rateMethod_null": 0,
+        "regime_drop": 1,
+        "paid_zero_share": 0.1846
+      }
+    },
+    "join_w1": {
+      "claims": 52986,
+      "claim_tract_in_policy_tracts": 0.9976,
+      "claim_cell_in_policy_cells": 0.9976,
+      "claim_subcell_in_policy_subcells": 0.9969,
+      "cell_by_regime": {
+        "RR2": 0.9977,
+        "legacy": 0.9948
+      },
+      "subcell_by_regime": {
+        "RR2": 0.997,
+        "legacy": 0.9942
+      }
+    }
+  },
+  "monthly_validity": [
+    {
+      "month": "2022-01",
+      "expo_rr2": 5904.303901437372,
+      "expo_leg": 181855.2470910335,
+      "expo_rr2_share": 0.03144609086583368,
+      "clm_rr2": 150,
+      "clm_leg": 40,
+      "clm_rr2_share": 0.7894736842105263
+    },
+    {
+      "month": "2022-02",
+      "expo_rr2": 6567.340177960299,
+      "expo_leg": 162872.90622861055,
+      "expo_rr2_share": 0.03875903344829897,
+      "clm_rr2": 42,
+      "clm_leg": 12,
+      "clm_rr2_share": 0.7777777777777778
+    },
+    {
+      "month": "2022-03",
+      "expo_rr2": 8930.743326488708,
+      "expo_leg": 178416.48186173852,
+      "expo_rr2_share": 0.04766947211262945,
+      "clm_rr2": 34,
+      "clm_leg": 14,
+      "clm_rr2_share": 0.7083333333333334
+    },
+    {
+      "month": "2022-04",
+      "expo_rr2": 15723.529089664611,
+      "expo_leg": 164979.91238877474,
+      "expo_rr2_share": 0.08701289228927422,
+      "clm_rr2": 97,
+      "clm_leg": 24,
+      "clm_rr2_share": 0.8016528925619835
+    },
+    {
+      "month": "2022-05",
+      "expo_rr2": 30630.948665297743,
+      "expo_leg": 155021.71389459274,
+      "expo_rr2_share": 0.16499062412000892,
+      "clm_rr2": 117,
+      "clm_leg": 20,
+      "clm_rr2_share": 0.8540145985401459
+    },
+    {
+      "month": "2022-06",
+      "expo_rr2": 47148.240930869266,
+      "expo_leg": 131049.99041752223,
+      "expo_rr2_share": 0.26458310261615764,
+      "clm_rr2": 361,
+      "clm_leg": 57,
+      "clm_rr2_share": 0.8636363636363636
+    },
+    {
+      "month": "2022-07",
+      "expo_rr2": 71018.31348391512,
+      "expo_leg": 111076.70910335385,
+      "expo_rr2_share": 0.39000689022062435,
+      "clm_rr2": 147,
+      "clm_leg": 12,
+      "clm_rr2_share": 0.9245283018867925
+    },
+    {
+      "month": "2022-08",
+      "expo_rr2": 90301.36071184119,
+      "expo_leg": 90289.99041752223,
+      "expo_rr2_share": 0.5000314807277532,
+      "clm_rr2": 457,
+      "clm_leg": 35,
+      "clm_rr2_share": 0.9288617886178862
+    },
+    {
+      "month": "2022-09",
+      "expo_rr2": 103612.52566735112,
+      "expo_leg": 70197.16906228609,
+      "expo_rr2_share": 0.5961262737876704,
+      "clm_rr2": 47087,
+      "clm_leg": 1627,
+      "clm_rr2_share": 0.9666009771318307
+    },
+    {
+      "month": "2022-10",
+      "expo_rr2": 123440.36413415466,
+      "expo_leg": 54597.80424366871,
+      "expo_rr2_share": 0.6933365202465794,
+      "clm_rr2": 764,
+      "clm_leg": 23,
+      "clm_rr2_share": 0.9707750952986023
+    },
+    {
+      "month": "2022-11",
+      "expo_rr2": 131277.04859685147,
+      "expo_leg": 40208.03559206022,
+      "expo_rr2_share": 0.7655304204313993,
+      "clm_rr2": 1703,
+      "clm_leg": 41,
+      "clm_rr2_share": 0.9764908256880734
+    },
+    {
+      "month": "2022-12",
+      "expo_rr2": 145092.74469541406,
+      "expo_leg": 31569.779603011637,
+      "expo_rr2_share": 0.8212989442532664,
+      "clm_rr2": 121,
+      "clm_leg": 1,
+      "clm_rr2_share": 0.9918032786885246
+    },
+    {
+      "month": "2023-01",
+      "expo_rr2": 151710.7871321013,
+      "expo_leg": 23120.51471594798,
+      "expo_rr2_share": 0.8677552905483559,
+      "clm_rr2": 176,
+      "clm_leg": 2,
+      "clm_rr2_share": 0.9887640449438202
+    },
+    {
+      "month": "2023-02",
+      "expo_rr2": 141372.88980150578,
+      "expo_leg": 13765.497604380558,
+      "expo_rr2_share": 0.911269558524119,
+      "clm_rr2": 59,
+      "clm_leg": 1,
+      "clm_rr2_share": 0.9833333333333333
+    },
+    {
+      "month": "2023-03",
+      "expo_rr2": 162379.24982888432,
+      "expo_leg": 5557.051334702259,
+      "expo_rr2_share": 0.9669097669997557,
+      "clm_rr2": 88,
+      "clm_leg": 1,
+      "clm_rr2_share": 0.9887640449438202
+    },
+    {
+      "month": "2023-04",
+      "expo_rr2": 158545.18822724157,
+      "expo_leg": 5.875427789185489,
+      "expo_rr2_share": 0.9999629429935459,
+      "clm_rr2": 3689,
+      "clm_leg": 3,
+      "clm_rr2_share": 0.9991874322860238
+    },
+    {
+      "month": "2023-05",
+      "expo_rr2": 159326.14099931554,
+      "expo_leg": 6.108145106091717,
+      "expo_rr2_share": 0.999961664100401,
+      "clm_rr2": 181,
+      "clm_leg": 0,
+      "clm_rr2_share": 1.0
+    },
+    {
+      "month": "2023-06",
+      "expo_rr2": 147972.29021218338,
+      "expo_leg": 5.96851471594798,
+      "expo_rr2_share": 0.9999596662728206,
+      "clm_rr2": 306,
+      "clm_leg": 2,
+      "clm_rr2_share": 0.9935064935064936
+    }
+  ],
+  "top_events_core": [
+    {
+      "yol": 2024.0,
+      "event": "Hurricane Helene",
+      "n": 57068
+    },
+    {
+      "yol": 2022.0,
+      "event": "Hurricane Ian",
+      "n": 48800
+    },
+    {
+      "yol": 2024.0,
+      "event": "Hurricane Milton",
+      "n": 21662
+    },
+    {
+      "yol": 2023.0,
+      "event": "Hurricane Idalia",
+      "n": 5434
+    },
+    {
+      "yol": 2023.0,
+      "event": "April Florida Flooding",
+      "n": 3443
+    },
+    {
+      "yol": 2024.0,
+      "event": "Hurricane Debby",
+      "n": 1912
+    },
+    {
+      "yol": 2024.0,
+      "event": NaN,
+      "n": 1778
+    },
+    {
+      "yol": 2022.0,
+      "event": "Hurricane Nicole",
+      "n": 1553
+    },
+    {
+      "yol": 2024.0,
+      "event": "June South Florida Flooding",
+      "n": 1478
+    },
+    {
+      "yol": 2023.0,
+      "event": NaN,
+      "n": 1465
+    },
+    {
+      "yol": 2022.0,
+      "event": NaN,
+      "n": 1330
+    },
+    {
+      "yol": 2025.0,
+      "event": NaN,
+      "n": 1030
+    },
+    {
+      "yol": 2024.0,
+      "event": "Tropical Cyclone Eight",
+      "n": 738
+    },
+    {
+      "yol": 2023.0,
+      "event": "December Nor'easter",
+      "n": 692
+    },
+    {
+      "yol": 2025.0,
+      "event": "2025 July TS Chantal",
+      "n": 317
+    }
+  ]
+}

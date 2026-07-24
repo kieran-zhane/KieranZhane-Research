@@ -1,0 +1,157 @@
+{
+  "run_date": "2026-07-24",
+  "window": [
+    "2021-09-01",
+    "2022-06-30"
+  ],
+  "headline": {
+    "statistic": "Kendall tau between backward-priced-rigidity exposure (Dec 2021 momentum gap over regime reset lag, EUR/MWh) and crisis-window failure incidence per active supplier (narrow definition), six regimes, exact permutation p",
+    "tau": 0.067,
+    "p_exact": 0.5,
+    "spearman": 0.086,
+    "table": [
+      {
+        "jurisdiction": "GB",
+        "exposure_eur_mwh": 130.4,
+        "failures_narrow": 25,
+        "active_suppliers": 49,
+        "incidence_pct": 51.02
+      },
+      {
+        "jurisdiction": "NL",
+        "exposure_eur_mwh": 115.8,
+        "failures_narrow": 4,
+        "active_suppliers": 19,
+        "incidence_pct": 21.05
+      },
+      {
+        "jurisdiction": "CZ",
+        "exposure_eur_mwh": 143.0,
+        "failures_narrow": 7,
+        "active_suppliers": 102,
+        "incidence_pct": 6.86
+      },
+      {
+        "jurisdiction": "ES",
+        "exposure_eur_mwh": 45.2,
+        "failures_narrow": 3,
+        "active_suppliers": 397,
+        "incidence_pct": 0.76
+      },
+      {
+        "jurisdiction": "DE",
+        "exposure_eur_mwh": 139.2,
+        "failures_narrow": 38,
+        "active_suppliers": 1411,
+        "incidence_pct": 2.69
+      },
+      {
+        "jurisdiction": "FR",
+        "exposure_eur_mwh": 184.5,
+        "failures_narrow": 1,
+        "active_suppliers": 25,
+        "incidence_pct": 4.0
+      }
+    ]
+  },
+  "numerators": {
+    "narrow": {
+      "GB": 25,
+      "NL": 4,
+      "CZ": 7,
+      "ES": 3,
+      "DE": 38,
+      "FR": 1
+    },
+    "broad": {
+      "GB": 25,
+      "NL": 9,
+      "CZ": 14,
+      "ES": 3,
+      "DE": 38,
+      "FR": 1
+    }
+  },
+  "attack1_denominator_integrity": {
+    "narrow/active": {
+      "tau": 0.067,
+      "p_exact": 0.5,
+      "ordering": "GB > NL > CZ > FR > DE > ES",
+      "incidence_pct": {
+        "GB": 51.02,
+        "NL": 21.05,
+        "CZ": 6.86,
+        "ES": 0.76,
+        "DE": 2.69,
+        "FR": 4.0
+      }
+    },
+    "narrow/registered": {
+      "tau": -0.067,
+      "p_exact": 0.6403,
+      "ordering": "GB > NL > CZ > DE > FR > ES",
+      "incidence_pct": {
+        "GB": 51.02,
+        "NL": 21.05,
+        "CZ": 6.86,
+        "ES": 0.6,
+        "DE": 2.69,
+        "FR": 1.54
+      }
+    },
+    "broad/active": {
+      "tau": 0.067,
+      "p_exact": 0.5,
+      "ordering": "GB > NL > CZ > FR > DE > ES",
+      "incidence_pct": {
+        "GB": 51.02,
+        "NL": 47.37,
+        "CZ": 13.73,
+        "ES": 0.76,
+        "DE": 2.69,
+        "FR": 4.0
+      }
+    },
+    "broad/registered": {
+      "tau": -0.067,
+      "p_exact": 0.6403,
+      "ordering": "GB > NL > CZ > DE > FR > ES",
+      "incidence_pct": {
+        "GB": 51.02,
+        "NL": 47.37,
+        "CZ": 13.73,
+        "ES": 0.6,
+        "DE": 2.69,
+        "FR": 1.54
+      }
+    },
+    "narrow/active, DE=named13": {
+      "tau": 0.067,
+      "p_exact": 0.5
+    },
+    "broad/active, ES=22 ceses cal-2021": {
+      "tau": -0.2,
+      "p_exact": 0.7653
+    }
+  },
+  "least_favourable": {
+    "tau": -0.2,
+    "p_exact": 0.7653
+  },
+  "attack2_regime_N": {
+    "tau_for_p05": 0.6,
+    "min_attainable_p": 0.00139,
+    "per_customer_shares_pct": {
+      "CZ": 10.563,
+      "DE": 2.116
+    },
+    "gb_affected_window": 4030950,
+    "uk2_within_gb_arm": "momentum-margin hazard 1.665-1.679 (p<0.001) ex crisis; cap residual HR 0.90 (0.51-1.57, p=0.70) - owned, UK-2 RESULTS.md"
+  },
+  "posthoc": {
+    "tau_excluding_FR": 0.2,
+    "tau_lagfree_12m": 0.333,
+    "es_lowest_in_every_cut": true
+  },
+  "attack_outcome": "OVERTURNED"
+}

@@ -1,0 +1,26 @@
+==== code/01_us_panel.py ====
+A. 2000-2020 gen cohort n=22279, 3577.4 GW; lifetime withdrawn cap=0.7519 count=0.7087
+B. all-request US CIF from request, ISO-complete @3.1y: 0.5035 (AJ); all-regions @3.1y: 0.33
+C. committed US WD@3.1y from IA: all-regions 0.2529, ISO-complete 0.3563; solar 0.1209, wind 0.4224
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/us_panel.json
+==== code/02_ie_panel.py ====
+IE TSO leg n=28: {'Contracted': 19, 'Energised': 1, 'Removed': 2, 'Live': 2, 'Lapsed': 4}
+  loose attrition (Removed+Lapsed) = 6/28 = (0.2143, 0.1021, 0.3954)
+  strict attrition (Removed) = 2/28 = (0.0714, 0.0198, 0.2265)
+IE linkage: 21/84 initial-list names reach the 2025 contracted list (11 carrying the ECP-2.2 tag)
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/ie_panel.json
+==== code/03_gb_panel.py ====
+GB matched cell (2023-12-08, h~2.9y): n=486, attrition(loose)=(0.0864, 0.0646, 0.1148), built=(0.0247, 0.0142, 0.0427)
+GB stock context (2023-02-14, h<=3.42y): n=953, attrition=(0.0567, 0.0437, 0.0732)
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/gb_panel.json
+==== code/04_coding_crosswalk.py ====
+coding table rows: 5 ; crosswalk rows: 3
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/coding_crosswalk.json /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/data/processed/institutional_coding_table.csv /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/data/processed/attrition_crosswalk.csv
+==== code/05_headline_attacks.py ====
+==========================================================================
+HEADLINE (naive, unmatched): US/IE attrition ratio = 3.307 (count), 3.509 (capacity)
+ATTACK 1 (horizon):   US@3.1y ISO = 0.5035 -> US/IE = 2.35 -> WEAKENED
+ATTACK 2 (stage/def): US committed@3.1y ISO = 0.3563 allreg = 0.2529 solar = 0.1209
+                      US/IE stage-matched = 1.18 (allreg), 1.663 (iso), tech-matched 0.564 -> OVERTURNED
+COMBINED: naive 3.307 -> matched range [0.564, 2.35] -> OVERTURNED
+written: headline.json, attack.json, support.json

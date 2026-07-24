@@ -1,0 +1,48 @@
+{
+  "core": [
+    "FL",
+    "NC",
+    "SC"
+  ],
+  "extras": [
+    "TX",
+    "MS",
+    "PR"
+  ],
+  "all_head_to_head": [
+    "SC",
+    "NC",
+    "TX",
+    "MS",
+    "PR",
+    "FL"
+  ],
+  "candidate_frame": {
+    "A_large": [
+      "TX",
+      "LA",
+      "NJ",
+      "NY",
+      "CA"
+    ],
+    "B_mid": [
+      "VA",
+      "GA",
+      "AL",
+      "MS",
+      "PA",
+      "MD",
+      "MA"
+    ],
+    "C_small": [
+      "MO",
+      "KY",
+      "TN",
+      "WV",
+      "CT",
+      "RI",
+      "PR"
+    ]
+  },
+  "frame_note": "53-state inlinecount frame load-shed on 2026-07-24; extras drawn by seeded stratified sample from the pinned candidate ranking (numpy default_rng(0), one per stratum)."
+}

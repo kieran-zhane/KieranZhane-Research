@@ -1,0 +1,6 @@
+DiD flood2023  : pre +0.088 post -0.040 DiD -0.128 CI [-0.625,+0.315]
+DiD flood2022  : pre +0.470 post +0.182 DiD -0.288 CI [-0.921,+0.318]
+DiD drought2022: pre +0.175 post +0.439 DiD +0.265 CI [-0.020,+0.567]
+closure margin flood2023: excess -2.455/1000 CI [-7.172,+1.872] p1 146.64 p0 149.09
+RQ4 lag flood2023: median 33d, share>180d 7.5%, share>365d 0.9%
+written /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/results/support.json
