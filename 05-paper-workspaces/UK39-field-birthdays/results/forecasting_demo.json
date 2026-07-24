@@ -1,0 +1,192 @@
+{
+ "seed": 0,
+ "target_series": {
+  "name": "Freddie D90+ serious-delinquency share (percent of loan-months 90+ dpd)",
+  "definition": "loan-months with current_loan_delinquency_status >= 3 over all loan-months",
+  "why_genuine": "real, forecastable distress series; not the born assistance field",
+  "eval_span": "201402..201912 (pre-COVID; genuine 2020 break excluded)"
+ },
+ "monitored_predictor": {
+  "name": "naive borrower-assistance share (born field)",
+  "definition": "loan-months with borrower_assistance_status_code in {F,R,T} over all loan-months, per monthly_reporting_period; blank coalesced to no assistance (the naive pooled read)",
+  "artefact_break": "201402",
+  "artefact_provenance": "structural zero to 2013-12; Release 25 (Sept 2020) backfilled to a 2014-01 horizon -- nothing changed in 2014"
+ },
+ "setup": {
+  "model": "direct h-step OLS AR(p), intercept, p by AIC over {1..4} in real time",
+  "loop": "expanding-window pseudo-real-time, origins advance monthly",
+  "difference": "SCHEMA-NAIVE resets (discards pre-2014-02 history) on the detected 2014-02 break in the monitored predictor; SCHEMA-AWARE does not (the audit shows 2014-02 is a 2020 backfill artefact)",
+  "reset_date": "201402",
+  "headline_start": "201101",
+  "headline_h": 1
+ },
+ "realtime_break_detection": {
+  "note": "sup-F (max-Chow) argmax on the MONITORED PREDICTOR at each real-time origin",
+  "origins": {
+   "201406": {
+    "argmax_month": "201401",
+    "supF": 1563.1
+   },
+   "201412": {
+    "argmax_month": "201402",
+    "supF": 5160.2
+   },
+   "201506": {
+    "argmax_month": "201402",
+    "supF": 7525.5
+   },
+   "201606": {
+    "argmax_month": "201402",
+    "supF": 5249.0
+   },
+   "201812": {
+    "argmax_month": "201402",
+    "supF": 1542.8
+   },
+   "201912": {
+    "argmax_month": "201402",
+    "supF": 1292.5
+   }
+  },
+  "all_origins_pick_2014": true,
+  "interpretation": "at every origin 2014-2019 the predictor's largest break is the 2014 artefact; the genuine 2020 COVID surge is not yet observed, so a real-time analyst resets at 2014-02"
+ },
+ "headline": {
+  "start": "201101",
+  "h": 1,
+  "eval_lo": "201402",
+  "eval_hi": "201912",
+  "n_forecasts": 64,
+  "rmse_aware": 0.02638,
+  "rmse_naive": 0.03097,
+  "mafe_aware": 0.01923,
+  "mafe_naive": 0.02086,
+  "rmse_ratio": 1.1743,
+  "mafe_ratio": 1.0851,
+  "rmse_pct_increase": 17.43,
+  "mafe_pct_increase": 8.51,
+  "dm_stat": 1.577,
+  "p_aware_mode": 2,
+  "p_naive_mode": 1
+ },
+ "subperiods_headline": {
+  "2014-15_early_post_reset": {
+   "n": 16,
+   "rmse_aware": 0.0255,
+   "rmse_naive": 0.03259,
+   "rmse_ratio": 1.278
+  },
+  "2016-17": {
+   "n": 24,
+   "rmse_aware": 0.03245,
+   "rmse_naive": 0.03716,
+   "rmse_ratio": 1.1453
+  },
+  "2018-19": {
+   "n": 24,
+   "rmse_aware": 0.01921,
+   "rmse_naive": 0.02167,
+   "rmse_ratio": 1.128
+  }
+ },
+ "robustness": {
+  "longer_horizon_h3": {
+   "start": "201101",
+   "h": 3,
+   "eval_lo": "201402",
+   "eval_hi": "201912",
+   "n_forecasts": 60,
+   "rmse_aware": 0.07045,
+   "rmse_naive": 0.08082,
+   "mafe_aware": 0.04913,
+   "mafe_naive": 0.05345,
+   "rmse_ratio": 1.1472,
+   "mafe_ratio": 1.0878,
+   "rmse_pct_increase": 14.72,
+   "mafe_pct_increase": 8.78,
+   "dm_stat": 0.892,
+   "p_aware_mode": 1,
+   "p_naive_mode": 1
+  },
+  "alt_start_2012_h1": {
+   "start": "201201",
+   "h": 1,
+   "eval_lo": "201402",
+   "eval_hi": "201912",
+   "n_forecasts": 64,
+   "rmse_aware": 0.02635,
+   "rmse_naive": 0.03097,
+   "mafe_aware": 0.01926,
+   "mafe_naive": 0.02086,
+   "rmse_ratio": 1.1754,
+   "mafe_ratio": 1.0833,
+   "rmse_pct_increase": 17.54,
+   "mafe_pct_increase": 8.33,
+   "dm_stat": 1.56,
+   "p_aware_mode": 2,
+   "p_naive_mode": 1
+  },
+  "alt_start_2012_h3": {
+   "start": "201201",
+   "h": 3,
+   "eval_lo": "201402",
+   "eval_hi": "201912",
+   "n_forecasts": 60,
+   "rmse_aware": 0.06578,
+   "rmse_naive": 0.08082,
+   "mafe_aware": 0.04459,
+   "mafe_naive": 0.05345,
+   "rmse_ratio": 1.2286,
+   "mafe_ratio": 1.1985,
+   "rmse_pct_increase": 22.86,
+   "mafe_pct_increase": 19.85,
+   "dm_stat": 1.266,
+   "p_aware_mode": 4,
+   "p_naive_mode": 1
+  },
+  "crisis_inclusive_start_2008_h1": {
+   "start": "200801",
+   "h": 1,
+   "eval_lo": "201402",
+   "eval_hi": "201912",
+   "n_forecasts": 64,
+   "rmse_aware": 0.0298,
+   "rmse_naive": 0.03097,
+   "mafe_aware": 0.02302,
+   "mafe_naive": 0.02086,
+   "rmse_ratio": 1.0393,
+   "mafe_ratio": 0.9063,
+   "rmse_pct_increase": 3.93,
+   "mafe_pct_increase": -9.37,
+   "dm_stat": 0.269,
+   "p_aware_mode": 2,
+   "p_naive_mode": 1
+  },
+  "crisis_inclusive_start_2008_h6_confound": {
+   "start": "200801",
+   "h": 6,
+   "eval_lo": "201402",
+   "eval_hi": "201912",
+   "n_forecasts": 54,
+   "rmse_aware": 0.22416,
+   "rmse_naive": 0.10734,
+   "mafe_aware": 0.19284,
+   "mafe_naive": 0.08275,
+   "rmse_ratio": 0.4788,
+   "mafe_ratio": 0.4291,
+   "rmse_pct_increase": -52.12,
+   "mafe_pct_increase": -57.09,
+   "dm_stat": -3.428,
+   "p_aware_mode": 2,
+   "p_naive_mode": 1
+  }
+ },
+ "condition_artefact_is_dangerous": "A forecaster is at risk when a born administrative field is monitored for breaks in real time BEFORE any genuine later break enters the sample, so the artefact jump (from a structural zero -> in-sample sup-F dominating all genuine variation) is the single largest detected break and trips a textbook window-reset; and when the discarded pre-artefact history of the target is drawn from the same regime as the forecast period (no true break at the artefact date), making the reset pure information loss. Here that reset raises one-step D90+ RMSFE by 17.4% (MAFE 8.5%).",
+ "honesty_notes": [
+  "Effect is real but MODERATE and the monthly OOS sample is short (n=64): DM=1.58 (one-sided p~0.06).",
+  "The cost is largest immediately after the reset (2014-15 RMSE ratio 1.278) and decays as the naive window regrows, but never closes -- discarded 2011-13 information is not recovered.",
+  "For a plain AR(1) the reset is roughly neutral (persistence forgives data loss); the harm appears once the model is rich enough (AR(2)+, chosen by AIC on the full window) that the truncated sample can no longer support it.",
+  "Crisis-inclusive starts are reported as a disclosed confound: dropping 2008-10 data can genuinely help at long horizons, which is why the honest headline uses a post-crisis start where the discard is same-regime and the loss is unambiguous."
+ ],
+ "elapsed_s": 0.08
+}

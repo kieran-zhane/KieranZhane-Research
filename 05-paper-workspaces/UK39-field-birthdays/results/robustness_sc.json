@@ -1,0 +1,48 @@
+{
+ "test": "Newey-West (HAC) Wald on the shift dummy at the DOCUMENTED break date, for the persistent large-jump demonstration series; asymptotic sup-F at a known break (Andrews 1993 machinery) with a serial-correlation-robust variance",
+ "why": "the 06_headline_break permutation null permutes raw values, which is exchangeable only under i.i.d. errors and is anti-conservative for serially correlated share series; the HAC Wald does not assume i.i.d.",
+ "threshold": {
+  "chi2_1_95": 3.841459,
+  "normal_two_sided_5pct": 1.959964
+ },
+ "epc_mains_gas_flag": {
+  "break_month": "2014-12",
+  "n_months": 171,
+  "newey_west_lag": 4,
+  "jump_pp": 69.229,
+  "hac_se_pp": 0.6893,
+  "hac_t": 100.4,
+  "hac_wald_chi2_1": 10085.6,
+  "chi2_1_95_threshold": 3.841459,
+  "reject_no_break_at_5pct": true,
+  "full_sample_resid_sd_pp": 4.103,
+  "jump_in_full_sample_resid_sd": 16.9,
+  "local_test_resid_sd_pp": 4.196,
+  "local_test_jump_pp": 71.21,
+  "jump_in_local_resid_sd": 17.0
+ },
+ "dpe_surface_habitable_logement": {
+  "break_month": "2021-07",
+  "n_months": 158,
+  "newey_west_lag": 4,
+  "jump_pp": 97.319,
+  "hac_se_pp": 0.4306,
+  "hac_t": 226.0,
+  "hac_wald_chi2_1": 51090.1,
+  "chi2_1_95_threshold": 3.841459,
+  "reject_no_break_at_5pct": true,
+  "full_sample_resid_sd_pp": 1.54,
+  "jump_in_full_sample_resid_sd": 63.2,
+  "local_test_resid_sd_pp": 2.203,
+  "local_test_jump_pp": 97.861,
+  "jump_in_local_resid_sd": 44.4
+ },
+ "conclusion": "both HAC Wald statistics (EPC 10086, DPE 51090) exceed the chi2(1) 5% threshold of 3.841 by three to four orders of magnitude; the jumps are 17 and 44 residual standard deviations, so the break conclusion is p-INDEPENDENT and does not turn on the serial-correlation assumption",
+ "freddie_note": {
+  "warning": "the Freddie break-test permutation p is NOT serial-correlation-robust and the manufactured jump (+0.23pp) is small; a HAC Wald is NOT the warrant here",
+  "true_warrant": "structural zero: 0 active-assistance loan-months in 308,661,711 loan-months from 2000-01 to 2013-12, Wilson 95%% upper bound ~1.2e-8",
+  "assist_loan_months_pre_horizon": 0,
+  "loan_months_2000_01_to_2013_12": 308661711,
+  "wilson95_upper_if_zero": 1.2445530807956305e-08
+ }
+}

@@ -13,11 +13,12 @@ Scripts, all SEED=0 and deterministic, run in order:
 93-column matrix), `04_hmda_field_matrix.py` (0.6s), `05_dpe_field_matrix.py` (260s, 270+
 API aggregations), `06_headline_break.py` (4.6s, the named statistic and the battery),
 `07_attack_chronology.py` (instant, the two attacks and the chronology), `08_table1.py`
-(Table 1). Machine-readable outputs: `results/freddie_field_matrix.json`,
+(Table 1), `10_robustness_sc.py` (instant, the serial-correlation-robust HAC check).
+Machine-readable outputs: `results/freddie_field_matrix.json`,
 `results/freddie_monthly.json`, `results/epc_field_matrix.json`, `results/hmda_field_matrix.json`,
 `results/dpe_field_matrix.json`, `results/headline.json`, `results/attack.json`,
-`results/schema_chronology.json`; the refreshed cross-register table in
-`data/processed/table1_field_birthdays.csv` (12 rows).
+`results/schema_chronology.json`, `results/robustness_sc.json`; the refreshed cross-register
+table in `data/processed/table1_field_birthdays.csv` (12 rows).
 
 The Netherlands arm remains BLOCKED user-side (EP-Online API key, free and instant,
 named unblock per WAVE3-REPLICATION section 9); this is therefore a four-register,
@@ -34,24 +35,37 @@ chronology, the apparent structural change a naive analyst would report at the f
 birth date in the standard pooled series (missing coalesced to absent, which is what
 pandas and SQL pipelines do), against a documented true change of zero, witnessed
 within-register wherever a sibling field predates the birth. The battery is a global
-sup-F mean-shift test with binary segmentation (top three breaks), an OLS-CUSUM, and a
-local sup-F on the 72 months around the documented event, all with seeded permutation
-p-values (9,999 draws, floor 0.0001). The abstract carries the least favourable
-manufactured jump and, per the standing rule, the least favourable detector's ranking.
+single-shift sup-F mean-shift test (15 per cent trimming, Andrews) and an OLS-CUSUM, both
+on the full sample, giving the DOMINANT break; binary segmentation reported in DETECTION
+order (root split, then recursive children) with each F labelled by the subsample it was
+computed on, because cross-recursion-level F values sit on different residual scales and
+are not comparable; and a local sup-F on the 72 months around the documented event to
+locate and size the birthday break even when it is only a secondary break globally. All
+sup-F calls use 15 per cent trimming consistently and all p-values are seeded permutation
+p-values (9,999 draws, floor 0.0001); a serial-correlation-robust HAC check is in
+`code/10_robustness_sc.py`. The abstract carries the least favourable manufactured jump and
+reports, honestly, that in the least favourable register no standard detector ranks the
+birthday first.
 
 ## Finding 1 (headline) - every register manufactures its break on cue
 
 | register | demo field | documented event | detected break | manufactured jump | perm p |
 |---|---|---|---|---:|---:|
-| Freddie SFLLD | borrower_assistance_status_code | Release 25 backfill horizon 2014-01 | 2014-02 (local), rank 1 of 3 by binseg F | +0.23 pp from exact zero | 0.0001 |
+| Freddie SFLLD | borrower_assistance_status_code | Release 25 backfill horizon 2014-01 | 2014-02 (local sup-F 760.5); a strong SECONDARY break, dominant break is 2020 COVID | +0.23 pp from exact zero | 0.0001 |
 | HMDA LAR (DC) | applicant_age_above_62 | Reg C 2015 rule, effective 2018-01-01 | 2018 (two-point discontinuity) | +15.25 pp [Wilson 95: 14.86, 15.65] | n/a |
-| UK EPC | mains_gas_flag | RdSAP 9.92 go-live 2014-12-08 | 2014-12 exactly, rank 1 | +71.21 pp | 0.0001 |
-| France DPE | surface_habitable_logement | re-versioning 2021-07-01 | 2021-07 exactly, rank 1 | +97.86 pp | 0.0001 |
+| UK EPC | mains_gas_flag | RdSAP 9.92 go-live 2014-12-08 | 2014-12 exactly, dominant break (all detectors) | +71.21 pp | 0.0001 |
+| France DPE | surface_habitable_logement | re-versioning 2021-07-01 | 2021-07 exactly, dominant break (all detectors) | +97.86 pp | 0.0001 |
 
 In all four registers the naive series breaks at the documented schema event and nowhere
-nearby; in the three monthly registers the event break carries the largest F of any break
-in the series (EPC sup-F 7,406; DPE sup-F 148,628; Freddie binseg F 1,280). The true
-change at each event is zero by documentation and by witness:
+nearby. In two of the three monthly registers the event break is the DOMINANT break in the
+whole series by every standard detector (EPC: single-shift sup-F 7,406 at 2014-12, CUSUM
+peak 2014-12, binseg root split 2014-12; DPE: single-shift sup-F 148,628 at 2021-07, CUSUM
+peak 2021-06, binseg root split 2021-07). Freddie is the honest exception: there the
+birthday is a strong SECONDARY break (local sup-F 760.5 at 2014-02), not the dominant one -
+the dominant Freddie break under single-shift sup-F (2020-04, F = 146.6), OLS-CUSUM
+(2020-03) and the binseg ROOT split (2020-04) is the genuine 2020 COVID assistance surge
+(details in the least-favourable cut below). The true change at each event is zero by
+documentation and by witness:
 
 - Freddie: 0 of 308,661,711 loan-months from 2000-01 to 2013-12 carry an assistance code
   (a zero with Wilson 95 per cent upper bound 1.2e-8), then 0.23 per cent of loan-months
@@ -75,17 +89,27 @@ change at each event is zero by documentation and by witness:
   and 15.25 per cent in 2018; the field was.
 
 Least favourable cut, which is the abstract's number: the smallest clean manufactured
-jump is Freddie's +0.23 pp, and on the Freddie full window the least favourable detector
-does not rank the birthday first: single-shift sup-F picks the genuine COVID assistance
-surge (2020-04, F = 146.6) and CUSUM peaks at 2020-03, while binary segmentation ranks
-the birthday break first (F = 1,280 against 257 for the 2021-08 unwind and 147 for
-COVID). The honest abstract statement is therefore: in four of four cleared registers the
-naive series contains a statistically detected break at the documented schema event
-(permutation p = 0.0001 at the floor in all three testable registers), the manufactured
-jumps run from +0.23 pp to +97.9 pp against documented true changes of zero, and in one
-register (Freddie) the spurious break shares the window with a genuine one and outranks
-it under one detector of three, which is precisely why a schema chronology, not a break
-test, is the only way to tell them apart.
+jump is Freddie's +0.23 pp, and on the Freddie full window NO standard detector ranks the
+birthday first. Single-shift sup-F picks the genuine COVID assistance surge (2020-04,
+F = 146.6), OLS-CUSUM peaks at 2020-03, and the ROOT split of binary segmentation also
+picks 2020-04 (F = 146.6): all three agree the dominant break is the 2020 COVID surge, not
+the birthday. The F = 1,280 that a naive binseg reader quotes for the birthday (2014-02) is
+a CHILD-segment F, computed on the pre-COVID subsample 2000-01 to 2020-03, whose residual
+standard deviation (0.044 pp) is about 13 times smaller than the full-sample residual
+standard deviation the root split runs on (0.559 pp); F values from different recursion
+levels sit on different residual scales and are NOT comparable, so ranking them against
+each other is a residual-variance artefact, not a finding. Held to its own scale, the
+birthday is a well-detected but clearly SECONDARY break (local sup-F 760.5 at 2014-02). The
+honest abstract statement is therefore: in four of four cleared registers the naive series
+contains a statistically detected break at the documented schema event (permutation
+p = 0.0001 at the floor in all three testable registers), the manufactured jumps run from
++0.23 pp to +97.9 pp against documented true changes of zero, and in one register (Freddie)
+the spurious birthday break shares the window with a genuine COVID break that DOMINATES it
+under every standard detector, so only a schema chronology - not any F-ranking - surfaces
+the birthday and tells the two apart. This strengthens the thesis: even when the spurious
+break is not the loudest signal in the series, the population-history reading still
+manufactures it exactly on the schema date, and no amount of detector sophistication
+separates manufactured from genuine without the release documentation.
 
 ## The attack and its outcome: WEAKENED (the demonstrations survive, the census shrinks)
 
@@ -93,9 +117,14 @@ Attack 1, genuine-change contamination (a field born BECAUSE the phenomenon appe
 Every candidate event from the G1 matrices was classified from register documentation
 alone (`results/schema_chronology.json`, 12 classification rows) before the break tests:
 
-- reporting_only (clean, headline-eligible): Freddie borrower_assistance and
-  estimated_loan_to_value; the HMDA 2018 expansion; the five EPC RdSAP-9.92 births;
-  the DPE re-versioning. All four demonstrations sit in the clean set.
+- reporting_only (clean, headline-eligible): five documented events - Freddie
+  borrower_assistance and estimated_loan_to_value, the HMDA 2018 expansion, the EPC
+  RdSAP-9.92 go-live, and the DPE re-versioning - recorded as seven clean-set
+  classification rows (the EPC go-live spans three rows: mains_gas_flag; photo_supply;
+  the glazed_area/glazed_type/heat_loss_corridor bundle). All four demonstrations sit in
+  the clean set. A sixth reporting_only event, the NL EP-Online NTA-8800 switch, is
+  documented but data-blocked and so is NOT headline-eligible, which is why the clean set
+  is seven rows and not eight.
 - phenomenon_linked (EXCLUDED): Freddie payment_deferral_flag (the deferred payment
   plan is itself a servicing solution rolled out in the window it records: disaster
   relief 2017 onwards, COVID deferral 2020) and delinquency_due_to_disaster (material
@@ -121,7 +150,7 @@ the general method, in three registers:
 
 | exhibit | documented event | what population history shows |
 |---|---|---|
-| EPC uprn, uprn_source | added to the extract 2020-11 | 97 to 99 per cent populated in EVERY lodgement year back to 2012 |
+| EPC uprn, uprn_source | added to the extract 2021-11 | 97 to 99 per cent populated in EVERY lodgement year back to 2012 |
 | DPE old-register latitude, longitude, geo_adresse | publication-time geocoding | flat 0.82 share across 2014-2021 lodgement years |
 | Freddie zero_balance_removal_upb, delinquent_accrued_interest (Release 24, 2020-04), current_month_modification_cost (Release 28, 2021-07) | columns added 2020-2021, fully backfilled | population onsets 1999-2000: the schema events are invisible and a naive reading misdates them by two decades |
 
@@ -143,7 +172,8 @@ The register's own release notes (January 2026 edition, retrieved 2026-07-24) da
 schema event differently: Release 25 (September 2020) added the disclosure of delinquency
 due to disaster, of the borrower payment relief option (forbearance, repayment plan,
 trial modification), and of the deferred payment plan flag, all in one release, with
-values backfilled to fixed horizons (2014-01, 2014-04, 2016-11 respectively); Release 21
+values backfilled to fixed horizons (delinquency_due_to_disaster 2014-04,
+borrower_assistance_status_code 2014-01, payment_deferral_flag 2016-11); Release 21
 (October 2018) added Estimated LTV "calculated for cycles on or after April 2017". The
 population starts every user sees are therefore backfill horizons of disclosure events
 dated years later. No release documentation from 2014 dates the 2014 break, because
@@ -158,14 +188,17 @@ published file rather than cohort effects.
 The full-file census (23,568,263 certificates, all 93 columns, replacing the Stage-0
 sample) finds five fields born at the RdSAP 2012 (9.92) go-live, three of them invisible
 to the Stage-0 sampled subset: mains_gas_flag, photo_supply, glazed_area, glazed_type
-(all 0.0 per cent in 2012-2013, 3.2 per cent in 2014, 86 to 89 per cent from 2015) and
+(all 0.0 per cent in 2012-2013, 3.3 per cent in 2014, 86 to 89 per cent from 2015) and
 heat_loss_corridor (conditional on flats, plateau 19 per cent). The monthly series dates
 the event at 2014-12 exactly (population 0.11 per cent in November 2014, 58.0 per cent in
 December, 92.1 per cent in January 2015), agreeing with the documented go-live of
 8 December 2014; the December value is the within-month mixture the go-live date implies.
 Stage-0's sampled shares for the two known fields reproduce on the full file to 0.1 pp.
 The UPRN backfill is quantified on the full file: 98.7 per cent of 2012 lodgements carry
-a UPRN although the field entered the extract in November 2020.
+a UPRN although the field entered the extract in November 2021 (assessors began populating
+UPRNs from AddressBase in September 2020, an earlier and distinct fact; the backfill point
+is unchanged - the field entered the published extract years after the 2012 lodgements it
+now carries).
 
 ## Finding 4 - explicit versioning helps at the seam and fails inside the version (RQ3)
 
@@ -182,7 +215,7 @@ surface_totale_capteurs_pv (2024), nombre_module (2026). Explicit versioning at 
 time does not prevent silent mid-version births; register design mitigates but user
 practice still decides (RQ3's answer is both, and it is now computed rather than
 hypothesised). The volume series is separately contaminated at the seam by a real
-anticipation phenomenon (194,360 old-register lodgements in June 2021 against 95,413
+anticipation phenomenon (194,360 old-register lodgements in June 2021 against 104,714
 pooled in July): volume breaks at the seam are partly genuine, which is why the
 demonstration uses a field-presence share, and why seam-month volume series should never
 enter a break test at all.
@@ -201,6 +234,39 @@ The limitation is structural: with annual files and one pre-year on disk the DC 
 is two points, so the demonstration is a discontinuity with a Wilson interval, not a
 break test, and the 15.25 pp jump is a DC number, not a national one (the schema census
 is national by construction; the populated shares are not).
+
+## Finding 6 (forecasting) - the artefact corrupts a real-time forecast
+
+Computed by `code/09_forecasting_demo.py` (SEED=0), output in `results/forecasting_demo.json`,
+figure in `figures/fig_forecasting_demo.png`.
+
+Target: the Freddie D90+ serious-delinquency share (loan-months 90 or more days past due
+over all loan-months), a genuine forecastable distress series, not the degenerate born
+field. The model is a direct h-step OLS AR(p) with an intercept, lag order chosen by AIC
+over {1,2,3,4} at each origin in real time, expanding window, evaluated over target dates
+2014-02 to 2019-12 (pre-COVID, so the genuine 2020 break is excluded from the evaluation).
+The analyst monitors the naive borrower-assistance share (the born field) for breaks. A
+real-time sup-F on that predictor puts its largest break at 2014-01/02 at every origin from
+2014 to 2019 (F from 1,293 to 5,249; the genuine 2020 COVID surge is not yet observed), so
+a real-time analyst reacts to the 2014-02 artefact. Two pipelines differ in one thing: the
+schema-naive analyst applies a textbook Pesaran-Timmermann estimation-window reset,
+discarding pre-2014-02 history, while the schema-aware analyst, told by the field-birthday
+audit that 2014-02 is a 2020 backfill artefact, does not reset.
+
+With a post-crisis estimation start (2011-01), where the discarded history is the same calm
+regime as the forecast period, the spurious reset raises one-step RMSFE by 17.4 per cent
+(0.0264 aware to 0.0310 naive, n=64) and MAFE by 8.5 per cent (Diebold-Mariano 1.58,
+one-sided p about 0.06). The loss is largest immediately after the reset (2014-15 RMSE ratio
+1.28) and decays but never closes. It is robust to horizon (h=3: +14.7 per cent) and to
+start (2012-01, h=1: +17.5 per cent; 2012-01, h=3: +22.9 per cent). Reported honestly: a
+plain AR(1) reset is roughly neutral (persistence forgives the data loss), and a
+crisis-spanning estimation window can reverse the sign (dropping 2008-10 crisis data
+genuinely aids long-horizon forecasts, disclosed as a confound: 2008 start, h=6, RMSE ratio
+0.48), so the danger is specific to two conditions, both met here: an artefact break that
+dominates the monitored predictor in real time before any genuine later break, and a target
+whose discarded history is same-regime. This is the International-Journal-of-Forecasting
+anchor: the field-birthday artefact is not only a detection curiosity but a measured
+out-of-sample forecast cost.
 
 ## Table 1
 
@@ -226,11 +292,31 @@ demonstration. The chronology with full citations and quotes is
   RVO but nothing about it was computed here.
 - The permutation null treats the series as exchangeable under H0, which parallels the
   i.i.d. error assumption of the textbook battery but is not robust to strong serial
-  correlation; with jumps of 71 to 98 pp against residual standard deviations of 2 to 4
-  pp the conclusion cannot turn on this, and the p floor of 0.0001 (9,999 draws) is
-  reported as a floor, never as an exact p. Only four pre-named tests feed the headline,
-  so multiple-testing arithmetic is trivial (Bonferroni at 4 leaves all four at the
-  floor); the census battery around them reports F statistics, not p-based counts.
+  correlation. Because a permutation of raw values is exchangeable only under i.i.d.
+  errors and is anti-conservative for persistent share series, `code/10_robustness_sc.py`
+  adds a serial-correlation-robust check: a Newey-West (HAC, Bartlett kernel, automatic
+  lag 4) Wald test on the shift dummy at the documented break date for the two persistent
+  large-jump demonstrations - the same asymptotic sup-F-at-a-known-break machinery of
+  Andrews (1993) that the paper cites. The HAC Wald statistics are 10,086 (EPC
+  mains_gas_flag, 2014-12) and 51,090 (DPE surface_habitable_logement, 2021-07) against a
+  chi-square(1) 5 per cent threshold of 3.841 - three to four orders of magnitude above
+  it. With the jumps running 17 (EPC) and 44 (DPE) residual standard deviations, the break
+  conclusion is p-INDEPENDENT and does not turn on the serial-correlation assumption
+  (`results/robustness_sc.json`). Freddie is treated separately: its manufactured jump is
+  small (+0.23 pp) and its permutation p is NOT serial-correlation-robust, so the true
+  warrant for the Freddie birthday is not a break-test p at all but the structural zero
+  (0 active-assistance loan-months in 308,661,711 loan-months, 2000-01 to 2013-12, Wilson
+  95 per cent upper bound ~1.2e-8), already in `results/headline.json`. Only four pre-named
+  tests feed the headline, so multiple-testing arithmetic is trivial (Bonferroni at 4
+  leaves all four at the floor); the census battery around them reports F statistics, not
+  p-based counts.
+- Trimming is applied consistently at 15 per cent (Andrews) across the global, binary-
+  segmentation and local sup-F calls (`code/06_headline_break.py`); an earlier version used
+  no trimming inside the binseg and local calls. Re-running the local and witness sup-F
+  tests at 15 per cent moves none of the substantively used break locations (Freddie D90
+  witness 2013-10, Freddie modification witness 2013-03, EPC gas witness 2016-07, DPE area
+  witness 2022-10, and every demonstration break are all well interior to their windows),
+  so no reported break location changes.
 - Witness series are held to the same battery and their movements are reported, not
   hidden: at these sample sizes every wobble is statistically significant, so the
   comparison metric is magnitude (largest witness movement in any demonstration window:

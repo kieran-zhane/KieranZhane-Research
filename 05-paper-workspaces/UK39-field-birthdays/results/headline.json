@@ -8,27 +8,63 @@
     "event_month": "201401",
     "event": "borrower_assistance population horizon 2014-01 (disclosed in Release 25, September 2020, backfilled to 2014-01)",
     "n_months": 306,
-    "global_supF": 146.6,
-    "global_supF_break": "202004",
-    "global_perm_p": 0.0001,
-    "top3_breaks_binseg": [
-     [
-      1280.1,
-      "201402"
-     ],
-     [
-      257.3,
-      "202108"
-     ],
-     [
-      146.6,
-      "202004"
-     ]
-    ],
+    "detector_note": "single-shift sup-F and OLS-CUSUM are computed on the FULL sample and give the DOMINANT break; binary-segmentation F values are computed on different subsamples per recursion level and are NOT comparable across levels",
+    "dominant_break": "202004",
+    "dominant_break_detectors": "single-shift sup-F (15% trim) and the root split of binary segmentation",
+    "root_single_shift_supF": 146.6,
+    "root_single_shift_break": "202004",
+    "root_single_shift_perm_p": 0.0001,
     "cusum_stat": 4.03,
     "cusum_argmax": "202003",
-    "birthday_in_top3_pm1": true,
-    "birthday_rank": 1
+    "binseg_detection_order": [
+     {
+      "detection_order": 1,
+      "recursion_level": 0,
+      "break_month": "202004",
+      "F": 146.6,
+      "subsample": [
+       "200001",
+       "202506"
+      ],
+      "subsample_n_months": 306,
+      "subsample_resid_sd_pp": 0.559
+     },
+     {
+      "detection_order": 2,
+      "recursion_level": 1,
+      "break_month": "201402",
+      "F": 1280.1,
+      "subsample": [
+       "200001",
+       "202003"
+      ],
+      "subsample_n_months": 243,
+      "subsample_resid_sd_pp": 0.044
+     },
+     {
+      "detection_order": 3,
+      "recursion_level": 1,
+      "break_month": "202108",
+      "F": 257.3,
+      "subsample": [
+       "202004",
+       "202506"
+      ],
+      "subsample_n_months": 63,
+      "subsample_resid_sd_pp": 0.538
+     }
+    ],
+    "birthday_is_dominant_break": false,
+    "birthday_binseg_node": {
+     "recursion_level": 1,
+     "F_on_subsample": 1280.1,
+     "subsample": [
+      "200001",
+      "202003"
+     ],
+     "subsample_resid_sd_pp": 0.044,
+     "interpretation": "child split (level 1): this F is computed on the subsample above (smaller residual sd than the full sample) and is NOT comparable to the root single-shift F; the birthday is a SECONDARY break, not the dominant one"
+    }
    },
    "local": {
     "window": [
@@ -81,6 +117,26 @@
     "peak_month": "202007",
     "peak_share_pp": 3.1,
     "share_at_201401_pp": 1.52
+   },
+   "detector_reading": {
+    "dominant_break": "202004",
+    "dominant_break_supF": 146.6,
+    "dominant_break_detectors": "single-shift sup-F (2020-04), OLS-CUSUM (2020-03) and the binseg root split (2020-04) all pick the 2020 COVID assistance surge",
+    "cusum_argmax": "202003",
+    "birthday_break": "201402",
+    "birthday_local_supF": 760.5,
+    "birthday_is_dominant_break": false,
+    "birthday_binseg_node": {
+     "recursion_level": 1,
+     "F_on_subsample": 1280.1,
+     "subsample": [
+      "200001",
+      "202003"
+     ],
+     "subsample_resid_sd_pp": 0.044,
+     "interpretation": "child split (level 1): this F is computed on the subsample above (smaller residual sd than the full sample) and is NOT comparable to the root single-shift F; the birthday is a SECONDARY break, not the dominant one"
+    },
+    "reading": "no standard detector ranks the birthday first. Single-shift sup-F, OLS-CUSUM and the binseg ROOT split all name the 2020 COVID surge as the dominant Freddie break (root sup-F 146.6 at 202004, CUSUM peak 202003). The birthday (2014-02) is a strong SECONDARY break (local sup-F 760.5); the F=1280 seen for it in binary segmentation is a CHILD-segment F computed on the pre-COVID subsample (residual sd ~0.044pp, ~13x smaller than the full-sample ~0.559pp), and cross-recursion-level F values are not comparable. It is the schema chronology, not any F-ranking, that surfaces the birthday."
    }
   },
   "epc": {
@@ -89,27 +145,63 @@
     "event_month": "2014-12",
     "event": "RdSAP 9.92 go-live 2014-12-08",
     "n_months": 171,
-    "global_supF": 7405.9,
-    "global_supF_break": "2014-12",
-    "global_perm_p": 0.0001,
-    "top3_breaks_binseg": [
-     [
-      7405.9,
-      "2014-12"
-     ],
-     [
-      28.8,
-      "2016-09"
-     ],
-     [
-      21.4,
-      "2014-05"
-     ]
-    ],
+    "detector_note": "single-shift sup-F and OLS-CUSUM are computed on the FULL sample and give the DOMINANT break; binary-segmentation F values are computed on different subsamples per recursion level and are NOT comparable across levels",
+    "dominant_break": "2014-12",
+    "dominant_break_detectors": "single-shift sup-F (15% trim) and the root split of binary segmentation",
+    "root_single_shift_supF": 7405.9,
+    "root_single_shift_break": "2014-12",
+    "root_single_shift_perm_p": 0.0001,
     "cusum_stat": 5.05,
     "cusum_argmax": "2014-12",
-    "birthday_in_top3_pm1": true,
-    "birthday_rank": 1
+    "binseg_detection_order": [
+     {
+      "detection_order": 1,
+      "recursion_level": 0,
+      "break_month": "2014-12",
+      "F": 7405.9,
+      "subsample": [
+       "2012-04",
+       "2026-06"
+      ],
+      "subsample_n_months": 171,
+      "subsample_resid_sd_pp": 4.103
+     },
+     {
+      "detection_order": 2,
+      "recursion_level": 1,
+      "break_month": "2014-05",
+      "F": 21.4,
+      "subsample": [
+       "2012-04",
+       "2014-11"
+      ],
+      "subsample_n_months": 32,
+      "subsample_resid_sd_pp": 0.018
+     },
+     {
+      "detection_order": 3,
+      "recursion_level": 1,
+      "break_month": "2016-09",
+      "F": 28.8,
+      "subsample": [
+       "2014-12",
+       "2026-06"
+      ],
+      "subsample_n_months": 139,
+      "subsample_resid_sd_pp": 4.143
+     }
+    ],
+    "birthday_is_dominant_break": true,
+    "birthday_binseg_node": {
+     "recursion_level": 0,
+     "F_on_subsample": 7405.9,
+     "subsample": [
+      "2012-04",
+      "2026-06"
+     ],
+     "subsample_resid_sd_pp": 4.103,
+     "interpretation": "root split (level 0): the birthday IS the dominant break by binary segmentation"
+    }
    },
    "local": {
     "window": [
@@ -150,23 +242,51 @@
     "event_month": "2021-07",
     "event": "register re-versioning 2021-07-01",
     "n_months": 158,
-    "global_supF": 148628.1,
-    "global_supF_break": "2021-07",
-    "global_perm_p": 0.0001,
-    "top3_breaks_binseg": [
-     [
-      148628.1,
-      "2021-07"
-     ],
-     [
-      4.5,
-      "2024-07"
-     ]
-    ],
+    "detector_note": "single-shift sup-F and OLS-CUSUM are computed on the FULL sample and give the DOMINANT break; binary-segmentation F values are computed on different subsamples per recursion level and are NOT comparable across levels",
+    "dominant_break": "2021-07",
+    "dominant_break_detectors": "single-shift sup-F (15% trim) and the root split of binary segmentation",
+    "root_single_shift_supF": 148628.1,
+    "root_single_shift_break": "2021-07",
+    "root_single_shift_perm_p": 0.0001,
     "cusum_stat": 6.08,
     "cusum_argmax": "2021-06",
-    "birthday_in_top3_pm1": true,
-    "birthday_rank": 1
+    "binseg_detection_order": [
+     {
+      "detection_order": 1,
+      "recursion_level": 0,
+      "break_month": "2021-07",
+      "F": 148628.1,
+      "subsample": [
+       "2013-05",
+       "2026-06"
+      ],
+      "subsample_n_months": 158,
+      "subsample_resid_sd_pp": 1.54
+     },
+     {
+      "detection_order": 2,
+      "recursion_level": 1,
+      "break_month": "2024-07",
+      "F": 4.5,
+      "subsample": [
+       "2021-07",
+       "2026-06"
+      ],
+      "subsample_n_months": 60,
+      "subsample_resid_sd_pp": 2.434
+     }
+    ],
+    "birthday_is_dominant_break": true,
+    "birthday_binseg_node": {
+     "recursion_level": 0,
+     "F_on_subsample": 148628.1,
+     "subsample": [
+      "2013-05",
+      "2026-06"
+     ],
+     "subsample_resid_sd_pp": 1.54,
+     "interpretation": "root split (level 0): the birthday IS the dominant break by binary segmentation"
+    }
    },
    "local": {
     "window": [

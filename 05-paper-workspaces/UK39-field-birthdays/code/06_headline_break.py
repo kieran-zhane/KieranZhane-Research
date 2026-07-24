@@ -28,16 +28,24 @@ manufactured jump across the clean registers, and the honest global rank of
 the birthday break (if a genuine event outranks it, that is reported, not
 suppressed).
 
-Battery (all deterministic, SEED=0):
-  1. global sup-F single mean-shift test with 15 per cent trimming and its
-     top-3 breaks via binary segmentation (min segment 6);
-  2. permutation p for the global sup-F (9,999 seeded permutations; a
+Battery (all deterministic, SEED=0), 15 per cent trimming (Andrews) applied
+CONSISTENTLY to the global, binary-segmentation and local sup-F calls:
+  1. global (root) sup-F single mean-shift test and the OLS-CUSUM, both on the
+     FULL sample -> the DOMINANT break by a standard detector;
+  2. binary segmentation reported in DETECTION order (root split first, then
+     recursive child splits), with each F LABELLED by the subsample it was
+     computed on and that subsample's residual sd. Cross-recursion-level F
+     values are NOT comparable (a child F sits on a smaller residual sd than
+     the root), so the battery does NOT rank breaks by raw F across levels;
+  3. permutation p for the global sup-F (9,999 seeded permutations; a
      permutation null treats the series as exchangeable, which standard
-     break tests also assume under H0; serial correlation caveat recorded);
-  3. a local sup-F on the +/-36-month window centred on the documented event
+     break tests also assume under H0; serial correlation caveat recorded,
+     and a HAC/asymptotic robustness check is in 09_robustness_sc.py);
+  4. a local sup-F on the +/-36-month window centred on the documented event
      month, with its own permutation p and the local jump (post minus pre
-     segment means at the detected break);
-  4. the same local test on the witness series, with an MDE at 80 per cent
+     segment means at the detected break) -- this locates and SIZES the
+     birthday break even when it is a SECONDARY break globally;
+  5. the same local test on the witness series, with an MDE at 80 per cent
      power for the witness null (lesson 3f).
 
 Inputs: results/freddie_monthly.json, epc_field_matrix.json,
@@ -89,21 +97,43 @@ def perm_p(y: np.ndarray, obs_f: float, rng: np.random.Generator,
     return (1 + ge) / (1 + b)
 
 
-def binseg(y: np.ndarray, depth: int = 2, min_seg: int = 6, offset: int = 0,
-           out=None):
-    """Binary segmentation, returns [(F, break_index_global)] sorted by F."""
+def binseg(y: np.ndarray, months, min_seg: int = 6, trim: float = 0.15,
+           offset: int = 0, level: int = 0, max_level: int = 1, out=None):
+    """Binary segmentation in DETECTION order (root split first, then children).
+
+    Returns a list of dicts, each recording the split's F, break month, the
+    SUBSAMPLE it was computed on and that subsample's residual sd. F values are
+    deliberately NOT sorted across recursion levels: a child-segment F is
+    computed on a smaller residual sd than the root and is not comparable to
+    it. Trimming matches the global battery (15 per cent, Andrews) so that the
+    root split reproduces the global single-shift sup-F exactly.
+    """
     if out is None:
         out = []
-    if len(y) < 2 * min_seg + 2:
+    n = len(y)
+    if n < 2 * min_seg + 2:
         return out
-    f, k = supf(y, trim=0.0, min_seg=min_seg)
+    f, k = supf(y, trim=trim, min_seg=min_seg)
     if k is None or f <= 0:
         return out
-    out.append((f, offset + k))
-    if depth > 1:
-        binseg(y[:k], depth - 1, min_seg, offset, out)
-        binseg(y[k:], depth - 1, min_seg, offset + k, out)
-    return sorted(out, key=lambda t: -t[0])
+    gk = offset + k
+    rss1 = (((y[:k] - y[:k].mean()) ** 2).sum()
+            + ((y[k:] - y[k:].mean()) ** 2).sum())
+    resid_sd = float(np.sqrt(rss1 / max(1, n - 2)))
+    out.append({
+        "detection_order": len(out) + 1,
+        "recursion_level": level,          # 0 = root split on the full sample
+        "break_month": months[gk],
+        "F": round(float(f), 1),
+        "subsample": [months[offset], months[offset + n - 1]],
+        "subsample_n_months": n,
+        "subsample_resid_sd_pp": round(100 * resid_sd, 3),
+    })
+    if level < max_level:
+        binseg(y[:k], months, min_seg, trim, offset, level + 1, max_level, out)
+        binseg(y[k:], months, min_seg, trim, offset + k, level + 1, max_level,
+               out)
+    return out
 
 
 def cusum_stat(y: np.ndarray):
@@ -122,8 +152,9 @@ def local_test(months, values, event_month, rng, half=36):
     idx = months.index(event_month)
     lo, hi = max(0, idx - half), min(len(values), idx + half)
     y = np.asarray(values[lo:hi], dtype=float)
-    f, k = supf(y, trim=0.0, min_seg=6)
-    p = perm_p(y, f, rng, trim=0.0, min_seg=6)
+    # 15 per cent trimming (Andrews), consistent with the global battery
+    f, k = supf(y, trim=0.15, min_seg=6)
+    p = perm_p(y, f, rng, trim=0.15, min_seg=6)
     if k is None:
         return {"error": "no candidate break"}
     jump = float(y[k:].mean() - y[:k].mean())
@@ -146,24 +177,63 @@ def local_test(months, values, event_month, rng, half=36):
 
 
 def battery(months, values, event_month, rng, event_label):
+    """Honest single-break battery.
+
+    Reports the DOMINANT break (full-sample single-shift sup-F + OLS-CUSUM)
+    and the binary-segmentation splits in DETECTION order with per-subsample F
+    labels. It does NOT rank breaks by raw F across recursion levels, and it
+    does NOT claim the birthday "outranks" a genuine break: whether the
+    birthday is the dominant break is stated as a boolean, and where the
+    birthday only appears as a child split, that split's F is flagged as
+    computed on a subsample and therefore not comparable to the root F. The
+    birthday is located and SIZED separately by the local sup-F (see main()).
+    """
     y = np.asarray(values, dtype=float)
-    f, k = supf(y)
+    f, k = supf(y)                       # root single-shift sup-F, 15% trim
     p = perm_p(y, f, rng)
-    top3 = [(round(fv, 1), months[kk]) for fv, kk in binseg(y, depth=2)[:3]]
+    bs = binseg(y, months, trim=0.15)
     cu, ck = cusum_stat(y)
     ev_idx = months.index(event_month)
-    match = [m for _f, m in top3
-             if abs(months.index(m) - ev_idx) <= 1]
+    root_break = months[k]
+    birthday_is_dominant = abs(k - ev_idx) <= 1
+    bday_node = next(
+        (d for d in bs
+         if abs(months.index(d["break_month"]) - ev_idx) <= 1), None)
+    if bday_node is None:
+        bday_summary = None
+    else:
+        lvl = bday_node["recursion_level"]
+        bday_summary = {
+            "recursion_level": lvl,
+            "F_on_subsample": bday_node["F"],
+            "subsample": bday_node["subsample"],
+            "subsample_resid_sd_pp": bday_node["subsample_resid_sd_pp"],
+            "interpretation": (
+                "root split (level 0): the birthday IS the dominant break by "
+                "binary segmentation" if lvl == 0 else
+                "child split (level %d): this F is computed on the subsample "
+                "above (smaller residual sd than the full sample) and is NOT "
+                "comparable to the root single-shift F; the birthday is a "
+                "SECONDARY break, not the dominant one" % lvl),
+        }
     return {
         "event_month": event_month, "event": event_label,
         "n_months": len(y),
-        "global_supF": round(f, 1), "global_supF_break": months[k],
-        "global_perm_p": round(p, 6),
-        "top3_breaks_binseg": top3,
+        "detector_note": "single-shift sup-F and OLS-CUSUM are computed on the "
+                         "FULL sample and give the DOMINANT break; binary-"
+                         "segmentation F values are computed on different "
+                         "subsamples per recursion level and are NOT comparable "
+                         "across levels",
+        "dominant_break": root_break,
+        "dominant_break_detectors": "single-shift sup-F (15% trim) and the "
+                                    "root split of binary segmentation",
+        "root_single_shift_supF": round(f, 1),
+        "root_single_shift_break": root_break,
+        "root_single_shift_perm_p": round(p, 6),
         "cusum_stat": round(cu, 2), "cusum_argmax": months[ck],
-        "birthday_in_top3_pm1": bool(match),
-        "birthday_rank": next((i + 1 for i, (_f, m) in enumerate(top3)
-                               if abs(months.index(m) - ev_idx) <= 1), None),
+        "binseg_detection_order": bs,
+        "birthday_is_dominant_break": bool(birthday_is_dominant),
+        "birthday_binseg_node": bday_summary,
     }
 
 
@@ -213,6 +283,37 @@ def main():
             "peak_share_pp": round(100 * float((d90 / tot).max()), 2),
             "share_at_201401_pp": round(100 * float((d90 / tot)[pre_idx]), 2),
         },
+    }
+    # Honest detector reading for Freddie: the birthday is a well-detected
+    # SECONDARY break, not the dominant one under any standard detector. The
+    # F=1280 that a naive binseg reader would quote is a PRE-COVID CHILD-segment
+    # F (small subsample residual sd); the dominant break is the 2020 COVID
+    # surge. What surfaces the birthday is the schema chronology, not an F rank.
+    gb = reg["global_battery"]
+    reg["detector_reading"] = {
+        "dominant_break": gb["dominant_break"],
+        "dominant_break_supF": gb["root_single_shift_supF"],
+        "dominant_break_detectors": "single-shift sup-F (2020-04), OLS-CUSUM "
+                                    "(2020-03) and the binseg root split "
+                                    "(2020-04) all pick the 2020 COVID "
+                                    "assistance surge",
+        "cusum_argmax": gb["cusum_argmax"],
+        "birthday_break": reg["local"]["break_month"],
+        "birthday_local_supF": reg["local"]["sup_F"],
+        "birthday_is_dominant_break": gb["birthday_is_dominant_break"],
+        "birthday_binseg_node": gb["birthday_binseg_node"],
+        "reading": "no standard detector ranks the birthday first. Single-shift "
+                   "sup-F, OLS-CUSUM and the binseg ROOT split all name the "
+                   "2020 COVID surge as the dominant Freddie break (root sup-F "
+                   f"{gb['root_single_shift_supF']} at {gb['dominant_break']}, "
+                   f"CUSUM peak {gb['cusum_argmax']}). The birthday (2014-02) "
+                   f"is a strong SECONDARY break (local sup-F "
+                   f"{reg['local']['sup_F']}); the F=1280 seen for it in binary "
+                   "segmentation is a CHILD-segment F computed on the pre-COVID "
+                   "subsample (residual sd ~0.044pp, ~13x smaller than the "
+                   "full-sample ~0.559pp), and cross-recursion-level F values "
+                   "are not comparable. It is the schema chronology, not any "
+                   "F-ranking, that surfaces the birthday.",
     }
     out["registers"]["freddie"] = reg
     print("[freddie] done", flush=True)
@@ -305,10 +406,12 @@ def main():
     for r in ("freddie", "epc", "dpe"):
         g = out["registers"][r]["global_battery"]
         l = out["registers"][r]["local"]
-        print(f"{r}: top break {g['global_supF_break']} (F={g['global_supF']},"
-              f" p={g['global_perm_p']}), birthday rank {g['birthday_rank']}; "
-              f"local break {l['break_month']} jump {l['local_jump_pp']} pp "
-              f"(p={l['perm_p']})")
+        print(f"{r}: dominant break {g['dominant_break']} "
+              f"(root sup-F={g['root_single_shift_supF']}, "
+              f"p={g['root_single_shift_perm_p']}, CUSUM {g['cusum_argmax']}), "
+              f"birthday_is_dominant={g['birthday_is_dominant_break']}; "
+              f"local break {l['break_month']} local sup-F {l['sup_F']} "
+              f"jump {l['local_jump_pp']} pp (p={l['perm_p']})")
 
 
 if __name__ == "__main__":

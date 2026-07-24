@@ -73,7 +73,7 @@ ROWS = [
      "manufactured_jump_pp": jumps["epc"]},
     {"register": "UK EPC (E&W domestic)", "country": "UK",
      "field_or_event": "uprn, uprn_source",
-     "documented_schema_event": "added to published extract 2020-11",
+     "documented_schema_event": "added to published extract 2021-11",
      "population_birth_computed": "none (97 to 99 per cent in every "
                                   "lodgement year)",
      "classification": "release event, fully backfilled",

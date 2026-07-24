@@ -13,7 +13,7 @@ weakening, not hidden.
 Attack 2, backfill: registers that retro-populate break the birth-date
 reading of a population history. Each demonstration field is tested for
 retro-population, and the registers' documented backfill cases are quantified
-as exhibits (EPC UPRN November 2020 backfilled to 2012; DPE old-register
+as exhibits (EPC UPRN November 2021 backfilled to 2012; DPE old-register
 geocoding enrichment flat across lodgement years; Freddie Release 24/28
 columns fully backfilled so their schema events are invisible in population
 history; the Release 25 fields PARTIALLY backfilled so their population
@@ -126,13 +126,15 @@ CHRONOLOGY = {
                      "the go-live independently"},
             {"doc": "MHCLG EPC open data service (get-energy-performance-"
                     "data.communities.gov.uk), UPRN fields added to the "
-                    "published extract November 2020",
+                    "published extract November 2021",
              "url": "https://get-energy-performance-data.communities.gov.uk/guidance",
              "retrieved": RETRIEVED,
-             "note": "service guidance index retrieved; the November 2020 "
-                     "UPRN addition is recorded in the scout verification "
-                     "(WAVE3-REPLICATION, verified live 2026-07-23) and its "
-                     "backfill is COMPUTED on the full file here"},
+             "note": "service guidance index retrieved; the November 2021 "
+                     "UPRN addition to the extract is confirmed by three "
+                     "independent sources at reference verification (assessors "
+                     "began populating UPRNs from AddressBase in September "
+                     "2020, a DIFFERENT and earlier fact); its backfill is "
+                     "COMPUTED on the full file here"},
         ],
         "events": [
             {"event": "RdSAP 2012 (9.92) go-live for lodgements, "
@@ -140,7 +142,7 @@ CHRONOLOGY = {
              "fields": ["mains_gas_flag", "photo_supply"],
              "reading": "upgrade-born: methodology vintage, no gas or "
                         "photography phenomenon"},
-            {"event": "UPRN added to published extract November 2020, "
+            {"event": "UPRN added to published extract November 2021, "
                       "backfilled to all lodgement years",
              "fields": ["uprn", "uprn_source"],
              "reading": "fully backfilled release event, invisible in "
@@ -363,7 +365,7 @@ def main():
                  for y in sorted(tot) if tot[y] >= 100000}
     exhibits = {
         "epc_uprn": {
-            "documented_release": "November 2020",
+            "documented_release": "November 2021",
             "share_by_lodgement_year": uprn,
             "reading": "full-file: 97 to 99 per cent populated in every "
                        "lodgement year including 2012; the release event is "

@@ -16,7 +16,7 @@ produces:
    - populated share of mains_gas_flag (any nonblank, Y or N), monthly.
 3. The backfill exhibit (G2 attack 2): uprn and uprn_source populated counts by
    lodgement year on the full file. UPRN entered the published extract in
-   November 2020; full population back to 2012 proves publication-time
+   November 2021; full population back to 2012 proves publication-time
    backfill, which breaks any birth-date reading from population alone.
 
 Deterministic, full files. Output: results/epc_field_matrix.json
@@ -105,7 +105,7 @@ out = {
     "backfill_exhibit_uprn": {
         "uprn_share_by_year": share["uprn"],
         "uprn_source_share_by_year": share["uprn_source"],
-        "note": "UPRN entered the published extract November 2020; near-full "
+        "note": "UPRN entered the published extract November 2021; near-full "
                 "population in every lodgement year including 2012 is "
                 "publication-time backfill",
     },

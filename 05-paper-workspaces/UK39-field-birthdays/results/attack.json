@@ -70,7 +70,7 @@
   "all_demonstration_fields_pass": true,
   "exhibits_where_backfill_breaks_the_reading": {
    "epc_uprn": {
-    "documented_release": "November 2020",
+    "documented_release": "November 2021",
     "share_by_lodgement_year": {
      "2012": 0.9868,
      "2013": 0.9905,
