@@ -1,0 +1,64 @@
+vintages: 27 (1999Q3..2025Q3)
+[1999Q3] 9,893,499 rows  (14s)
+[2000Q3] 5,578,155 rows  (22s)
+[2001Q3] 20,251,354 rows  (52s)
+[2002Q3] 40,226,912 rows  (112s)
+[2003Q3] 112,197,571 rows  (281s)
+[2004Q3] 23,455,100 rows  (317s)
+[2005Q3] 40,446,057 rows  (378s)
+[2006Q3] 17,037,982 rows  (404s)
+[2007Q3] 15,785,583 rows  (428s)
+[2008Q3] 9,637,545 rows  (443s)
+[2009Q3] 28,992,227 rows  (487s)
+[2010Q3] 34,925,627 rows  (541s)
+[2011Q3] 25,209,317 rows  (580s)
+[2012Q3] 51,646,808 rows  (659s)
+[2013Q3] 29,123,187 rows  (704s)
+[2014Q3] 21,839,742 rows  (737s)
+[2015Q3] 23,822,667 rows  (774s)
+[2016Q3] 31,989,541 rows  (824s)
+[2017Q3] 21,313,357 rows  (857s)
+[2018Q3] 12,692,929 rows  (876s)
+[2019Q3] 21,058,115 rows  (909s)
+[2020Q3] 59,418,290 rows  (1000s)
+[2021Q3] 47,001,603 rows  (1072s)
+[2022Q3] 11,623,821 rows  (1090s)
+[2023Q3] 6,108,609 rows  (1099s)
+[2024Q3] 3,726,597 rows  (1104s)
+[2025Q3] 254,093 rows  (1104s)
+
+=== field birth summary (first year with any population) ===
+  loan_sequence_number                       1999
+  monthly_reporting_period                   1999
+  current_actual_upb                         1999
+  current_loan_delinquency_status            1999
+  loan_age                                   1999
+  remaining_months_to_legal_maturity         1999
+  defect_settlement_date                     1999
+  modification_flag                          2000   <-- MID-WINDOW BIRTH
+  zero_balance_code                          1999
+  zero_balance_effective_date                1999
+  current_interest_rate                      1999
+  current_non_interest_bearing_upb           1999
+  ddlpi                                      1999
+  mi_recoveries                              2000   <-- MID-WINDOW BIRTH
+  net_sale_proceeds                          2000   <-- MID-WINDOW BIRTH
+  non_mi_recoveries                          2000   <-- MID-WINDOW BIRTH
+  total_expenses                             2000   <-- MID-WINDOW BIRTH
+  legal_costs                                2000   <-- MID-WINDOW BIRTH
+  maintenance_preservation_costs             2000   <-- MID-WINDOW BIRTH
+  taxes_and_insurance                        2000   <-- MID-WINDOW BIRTH
+  miscellaneous_expenses                     2000   <-- MID-WINDOW BIRTH
+  actual_loss_calculation                    2000   <-- MID-WINDOW BIRTH
+  cumulative_modification_cost               2001   <-- MID-WINDOW BIRTH
+  interest_rate_step_indicator               2000   <-- MID-WINDOW BIRTH
+  payment_deferral_flag                      2016   <-- MID-WINDOW BIRTH
+  estimated_loan_to_value                    2017   <-- MID-WINDOW BIRTH
+  zero_balance_removal_upb                   1999
+  delinquent_accrued_interest                2000   <-- MID-WINDOW BIRTH
+  delinquency_due_to_disaster                2014   <-- MID-WINDOW BIRTH
+  borrower_assistance_status_code            2014   <-- MID-WINDOW BIRTH
+  current_month_modification_cost            2000   <-- MID-WINDOW BIRTH
+  interest_bearing_upb                       1999
+
+DONE in 1104.4s -> results/freddie_field_matrix.json

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-23 19:39:51",
+  "generated": "2026-07-23 20:26:00",
   "script": "05-paper-workspaces/UK39-field-birthdays/code/00_stage0.py",
   "retrieval_date": "2026-07-23",
   "checks": {
@@ -295,7 +295,7 @@
         "code_postal_ban": 14802426,
         "identifiant_ban": 14795919
       },
-      "elapsed_s": 11.7
+      "elapsed_s": 9.0
     },
     "eponline": {
       "probes": [
@@ -646,7 +646,7 @@
         "mains_gas_flag": 2014,
         "photo_supply": 2014
       },
-      "elapsed_s": 96.6
+      "elapsed_s": 97.2
     },
     "freddie": {
       "vintage": "2006Q3",
@@ -893,7 +893,7 @@
         "interest_rate_step_indicator": 2008,
         "current_non_interest_bearing_upb": 2006
       },
-      "elapsed_s": 25.0
+      "elapsed_s": 12.7
     }
   },
   "table1_rows": [
