@@ -5,6 +5,7 @@
  "cells_full": 186,
  "identity_share_exact_in_full_cells": 0.4247,
  "identity_max_abs_residual_full_cells": 260.0,
+ "mean_abs_residual_full_cells": 9.2903,
  "partial_cells": 58,
  "partial_classification": {
   "suppression_residual_reconstructs": 34,

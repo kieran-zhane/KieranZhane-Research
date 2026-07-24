@@ -115,6 +115,7 @@ out = {"script": "05_cbi_reconciliation.py", "seed": 0,
        "identity_share_exact_in_full_cells":
            round(float((res_full == 0).mean()), 4),
        "identity_max_abs_residual_full_cells": float(res_full.max()),
+       "mean_abs_residual_full_cells": round(float(res_full.mean()), 4),
        "partial_cells": int(len(partial)),
        "partial_classification": {k: int(v) for k, v in cls_counts.items()},
        "continuity_breaks": int(len(bad_cont)),

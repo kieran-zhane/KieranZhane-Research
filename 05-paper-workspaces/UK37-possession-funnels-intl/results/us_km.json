@@ -1,0 +1,272 @@
+{
+ "script": "09_us_km.py",
+ "seed": 0,
+ "n_boot": 2000,
+ "method": "Kaplan-Meier product-limit time from D180 entry (default_period) to completed forced sale (terminal_zb in {02,09}); right-censored at last_reporting for loans that never complete. Median = smallest t with S(t)<=0.5. Delay ratio bootstrapped directly by resampling loans within each regime.",
+ "sensitivity_note": "the completer-conditional median in results/us_leg.json (21 vs 11 months) is retained unchanged as a sensitivity; it is NOT censoring-aware and is not the headline",
+ "grid_T_months": 288,
+ "schemes": {
+  "S0_baseline": {
+   "km_median_judicial": 125,
+   "km_median_nonjudicial": 102,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.4412,
+   "S_min_nonjudicial": 0.4163,
+   "max_duration_judicial": 280,
+   "max_duration_nonjudicial": 280,
+   "delay_ratio_km": 1.2255,
+   "delay_ratio_km_boot95": [
+    1.125,
+    1.3163
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 61,
+   "fallback_quantile_month_nonjudicial": 31,
+   "fallback_quantile_ratio": 1.9677,
+   "fallback_quantile_ratio_boot95": [
+    1.8485,
+    2.0
+   ],
+   "rmst_horizon_months": 280,
+   "rmst_judicial": 152.188,
+   "rmst_nonjudicial": 142.867,
+   "rmst_ratio": 1.0652,
+   "rmst_ratio_boot95": [
+    1.0434,
+    1.0904
+   ],
+   "hazard_per_1000ly_judicial": 90.1,
+   "hazard_per_1000ly_nonjudicial": 130.7,
+   "hazard_ratio_jud_over_nonjud": 0.6896,
+   "n_judicial": 79790,
+   "n_nonjudicial": 91685,
+   "completions_judicial": 24628,
+   "completions_nonjudicial": 33320
+  },
+  "S1_alt_practice": {
+   "km_median_judicial": 125,
+   "km_median_nonjudicial": 117,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.4412,
+   "S_min_nonjudicial": 0.4285,
+   "max_duration_judicial": 280,
+   "max_duration_nonjudicial": 280,
+   "delay_ratio_km": 1.0684,
+   "delay_ratio_km_boot95": [
+    0.9766,
+    1.1468
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 61,
+   "fallback_quantile_month_nonjudicial": 38,
+   "fallback_quantile_ratio": 1.6053,
+   "fallback_quantile_ratio_boot95": [
+    1.5526,
+    1.6944
+   ],
+   "rmst_horizon_months": 280,
+   "rmst_judicial": 152.188,
+   "rmst_nonjudicial": 146.279,
+   "rmst_ratio": 1.0404,
+   "rmst_ratio_boot95": [
+    1.0207,
+    1.0629
+   ],
+   "hazard_per_1000ly_judicial": 90.1,
+   "hazard_per_1000ly_nonjudicial": 122.4,
+   "hazard_ratio_jud_over_nonjud": 0.7363,
+   "n_judicial": 79790,
+   "n_nonjudicial": 100823,
+   "completions_judicial": 24628,
+   "completions_nonjudicial": 35423
+  },
+  "S2_amb_judicial": {
+   "km_median_judicial": 138,
+   "km_median_nonjudicial": 102,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.4535,
+   "S_min_nonjudicial": 0.4163,
+   "max_duration_judicial": 280,
+   "max_duration_nonjudicial": 280,
+   "delay_ratio_km": 1.3529,
+   "delay_ratio_km_boot95": [
+    1.2407,
+    1.47
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 64,
+   "fallback_quantile_month_nonjudicial": 31,
+   "fallback_quantile_ratio": 2.0645,
+   "fallback_quantile_ratio_boot95": [
+    1.9688,
+    2.129
+   ],
+   "rmst_horizon_months": 280,
+   "rmst_judicial": 155.158,
+   "rmst_nonjudicial": 142.867,
+   "rmst_ratio": 1.086,
+   "rmst_ratio_boot95": [
+    1.0636,
+    1.1116
+   ],
+   "hazard_per_1000ly_judicial": 86.9,
+   "hazard_per_1000ly_nonjudicial": 130.7,
+   "hazard_ratio_jud_over_nonjud": 0.6647,
+   "n_judicial": 88928,
+   "n_nonjudicial": 91685,
+   "completions_judicial": 26731,
+   "completions_nonjudicial": 33320
+  },
+  "S3_amb_nonjudicial": {
+   "km_median_judicial": 125,
+   "km_median_nonjudicial": 117,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.4412,
+   "S_min_nonjudicial": 0.4285,
+   "max_duration_judicial": 280,
+   "max_duration_nonjudicial": 280,
+   "delay_ratio_km": 1.0684,
+   "delay_ratio_km_boot95": [
+    0.9756,
+    1.1455
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 61,
+   "fallback_quantile_month_nonjudicial": 38,
+   "fallback_quantile_ratio": 1.6053,
+   "fallback_quantile_ratio_boot95": [
+    1.5526,
+    1.6944
+   ],
+   "rmst_horizon_months": 280,
+   "rmst_judicial": 152.188,
+   "rmst_nonjudicial": 146.279,
+   "rmst_ratio": 1.0404,
+   "rmst_ratio_boot95": [
+    1.0195,
+    1.0624
+   ],
+   "hazard_per_1000ly_judicial": 90.1,
+   "hazard_per_1000ly_nonjudicial": 122.4,
+   "hazard_ratio_jud_over_nonjud": 0.7363,
+   "n_judicial": 79790,
+   "n_nonjudicial": 100823,
+   "completions_judicial": 24628,
+   "completions_nonjudicial": 35423
+  },
+  "S4_ex_covid": {
+   "km_median_judicial": 65,
+   "km_median_nonjudicial": 30,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.3761,
+   "S_min_nonjudicial": 0.3242,
+   "max_duration_judicial": 280,
+   "max_duration_nonjudicial": 280,
+   "delay_ratio_km": 2.1667,
+   "delay_ratio_km_boot95": [
+    2.0645,
+    2.2333
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 40,
+   "fallback_quantile_month_nonjudicial": 18,
+   "fallback_quantile_ratio": 2.2222,
+   "fallback_quantile_ratio_boot95": [
+    2.1053,
+    2.2778
+   ],
+   "rmst_horizon_months": 280,
+   "rmst_judicial": 133.339,
+   "rmst_nonjudicial": 114.76,
+   "rmst_ratio": 1.1619,
+   "rmst_ratio_boot95": [
+    1.1352,
+    1.1883
+   ],
+   "hazard_per_1000ly_judicial": 109.8,
+   "hazard_per_1000ly_nonjudicial": 171.5,
+   "hazard_ratio_jud_over_nonjud": 0.64,
+   "n_judicial": 64558,
+   "n_nonjudicial": 72158,
+   "completions_judicial": 24360,
+   "completions_nonjudicial": 33002
+  },
+  "S5_gfc_only": {
+   "km_median_judicial": 59,
+   "km_median_nonjudicial": 24,
+   "median_reached_judicial": true,
+   "median_reached_nonjudicial": true,
+   "S_min_judicial": 0.3654,
+   "S_min_nonjudicial": 0.3178,
+   "max_duration_judicial": 224,
+   "max_duration_nonjudicial": 224,
+   "delay_ratio_km": 2.4583,
+   "delay_ratio_km_boot95": [
+    2.375,
+    2.6087
+   ],
+   "delay_ratio_km_median_reached_frac_boot": 1.0,
+   "fallback_quantile_used": 0.4,
+   "fallback_quantile_month_judicial": 39,
+   "fallback_quantile_month_nonjudicial": 16,
+   "fallback_quantile_ratio": 2.4375,
+   "fallback_quantile_ratio_boot95": [
+    2.4375,
+    2.5
+   ],
+   "rmst_horizon_months": 224,
+   "rmst_judicial": 109.264,
+   "rmst_nonjudicial": 86.883,
+   "rmst_ratio": 1.2576,
+   "rmst_ratio_boot95": [
+    1.2361,
+    1.2777
+   ],
+   "hazard_per_1000ly_judicial": 108.5,
+   "hazard_per_1000ly_nonjudicial": 179.3,
+   "hazard_ratio_jud_over_nonjud": 0.6052,
+   "n_judicial": 36833,
+   "n_nonjudicial": 43763,
+   "completions_judicial": 16352,
+   "completions_nonjudicial": 23690
+  }
+ },
+ "summary_across_classifications": {
+  "km_median_ratio_range": [
+   1.0684,
+   1.3529
+  ],
+  "fallback_quantile_ratio_range": [
+   1.6053,
+   2.0645
+  ],
+  "rmst_ratio_range": [
+   1.0404,
+   1.086
+  ],
+  "hazard_ratio_range": [
+   0.6647,
+   0.7363
+  ],
+  "sign_judicial_slower_robust": true,
+  "note": "judicial-slower sign is robust iff every classification cut gives KM/fallback/RMST ratio > 1 and hazard ratio (jud/nonjud completion flow) < 1"
+ },
+ "least_favourable_defensible_delay": {
+  "km_median_ratio_S0": 1.2255,
+  "km_median_ratio_boot95_low_S0": 1.125,
+  "fallback_quantile_ratio_S0": 1.9677,
+  "rmst_ratio_S0": 1.0652,
+  "min_km_median_ratio_across_classifications": 1.0684,
+  "statement": "the censoring-aware KM median time-to-completion is longer in judicial states; the least-favourable defensible magnitude is the minimum KM-median delay ratio across the classification cuts, reported in km_median_ratio_range"
+ }
+}

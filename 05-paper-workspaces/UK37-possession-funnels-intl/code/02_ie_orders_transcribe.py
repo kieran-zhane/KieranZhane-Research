@@ -210,13 +210,26 @@ print("\nC1 cross-vintage:", out["checks"].get("c1_cross_vintage"))
 print("C2 identity:", out["checks"]["c2_identity"])
 
 out["extraction"] = {str(r["year"]): r for r in rows}
+# Circuit-Court incoming share, recomputed from c3_open_csv (only the years
+# where the PDF publishes the Circuit-Court incoming split, i.e.
+# pdf_cc_incoming is not null): share = pdf_cc_incoming / incoming_all_courts.
+_cc_shares = {int(y): d["pdf_cc_incoming"] / d["incoming"]
+              for y, d in out["checks"]["c3_open_csv"].items()
+              if d.get("pdf_cc_incoming") is not None and d.get("incoming")}
+_lo_pct = round(100 * min(_cc_shares.values()))
+_hi_pct = round(100 * max(_cc_shares.values()))
+_lo_yr = min(_cc_shares, key=_cc_shares.get)
+out["cc_incoming_share_by_year"] = {str(y): round(s, 4)
+                                    for y, s in sorted(_cc_shares.items())}
+out["cc_incoming_share_range_pct"] = [_lo_pct, _hi_pct]
 out["granularity"] = (
     "orders granted/not granted are Circuit Court only; the High Court "
     "resolves possession without a published granted split. The Circuit "
-    "Court carries 83 to 94 per cent of incoming possession cases across "
-    "2017-2024 (open CSV jurisdiction split; 94 per cent in 2024). "
-    "Not-granted is unpublished for 2018 (neither the 2018 nor 2019 "
-    "edition tabulates it).")
+    f"Court carries {_lo_pct} to {_hi_pct} per cent of incoming possession "
+    f"cases across the years with a published jurisdiction split "
+    f"({_lo_pct} per cent in {_lo_yr}, 94 per cent in 2024; open CSV vs PDF "
+    "Circuit-Court incoming). Not-granted is unpublished for 2018 (neither "
+    "the 2018 nor 2019 edition tabulates it).")
 c1_ok = all(c["agree"] for c in out["checks"].get("c1_cross_vintage", []))
 c2 = [c for c in out["checks"]["c2_identity"] if c["ok"] is not None]
 out["pass"] = bool(c1_ok and len(granted) >= 9

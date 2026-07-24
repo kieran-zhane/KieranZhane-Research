@@ -1,0 +1,40 @@
+freddie sample: 5,350,000 loans; D180 with default_period: 181,514
+
+S0_baseline: KM median jud=125 mo | nonjud=102 mo
+  delay_ratio_km=1.2255 (boot95 [1.125, 1.3163], median reached in both in 100% of draws)
+  fallback q40 ratio=1.9677 (jud 61 vs nonjud 31 mo, boot95 [1.8485, 2.0])
+  RMST(280mo) ratio=1.0652 (jud 152.2 vs nonjud 142.9 mo, boot95 [1.0434, 1.0904])
+  hazard/1000ly jud=90.1 nonjud=130.7 ratio=0.6896
+
+S1_alt_practice: KM median jud=125 mo | nonjud=117 mo
+  delay_ratio_km=1.0684 (boot95 [0.9766, 1.1468], median reached in both in 100% of draws)
+  fallback q40 ratio=1.6053 (jud 61 vs nonjud 38 mo, boot95 [1.5526, 1.6944])
+  RMST(280mo) ratio=1.0404 (jud 152.2 vs nonjud 146.3 mo, boot95 [1.0207, 1.0629])
+  hazard/1000ly jud=90.1 nonjud=122.4 ratio=0.7363
+
+S2_amb_judicial: KM median jud=138 mo | nonjud=102 mo
+  delay_ratio_km=1.3529 (boot95 [1.2407, 1.47], median reached in both in 100% of draws)
+  fallback q40 ratio=2.0645 (jud 64 vs nonjud 31 mo, boot95 [1.9688, 2.129])
+  RMST(280mo) ratio=1.086 (jud 155.2 vs nonjud 142.9 mo, boot95 [1.0636, 1.1116])
+  hazard/1000ly jud=86.9 nonjud=130.7 ratio=0.6647
+
+S3_amb_nonjudicial: KM median jud=125 mo | nonjud=117 mo
+  delay_ratio_km=1.0684 (boot95 [0.9756, 1.1455], median reached in both in 100% of draws)
+  fallback q40 ratio=1.6053 (jud 61 vs nonjud 38 mo, boot95 [1.5526, 1.6944])
+  RMST(280mo) ratio=1.0404 (jud 152.2 vs nonjud 146.3 mo, boot95 [1.0195, 1.0624])
+  hazard/1000ly jud=90.1 nonjud=122.4 ratio=0.7363
+
+S4_ex_covid: KM median jud=65 mo | nonjud=30 mo
+  delay_ratio_km=2.1667 (boot95 [2.0645, 2.2333], median reached in both in 100% of draws)
+  fallback q40 ratio=2.2222 (jud 40 vs nonjud 18 mo, boot95 [2.1053, 2.2778])
+  RMST(280mo) ratio=1.1619 (jud 133.3 vs nonjud 114.8 mo, boot95 [1.1352, 1.1883])
+  hazard/1000ly jud=109.8 nonjud=171.5 ratio=0.64
+
+S5_gfc_only: KM median jud=59 mo | nonjud=24 mo
+  delay_ratio_km=2.4583 (boot95 [2.375, 2.6087], median reached in both in 100% of draws)
+  fallback q40 ratio=2.4375 (jud 39 vs nonjud 16 mo, boot95 [2.4375, 2.5])
+  RMST(224mo) ratio=1.2576 (jud 109.3 vs nonjud 86.9 mo, boot95 [1.2361, 1.2777])
+  hazard/1000ly jud=108.5 nonjud=179.3 ratio=0.6052
+
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/results/us_km.json
+summary across classifications: {"km_median_ratio_range": [1.0684, 1.3529], "fallback_quantile_ratio_range": [1.6053, 2.0645], "rmst_ratio_range": [1.0404, 1.086], "hazard_ratio_range": [0.6647, 0.7363], "sign_judicial_slower_robust": true, "note": "judicial-slower sign is robust iff every classification cut gives KM/fallback/RMST ratio > 1 and hazard ratio (jud/nonjud completion flow) < 1"}

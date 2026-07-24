@@ -331,6 +331,18 @@
    }
   }
  },
- "granularity": "orders granted/not granted are Circuit Court only; the High Court resolves possession without a published granted split. The Circuit Court carries 83 to 94 per cent of incoming possession cases across 2017-2024 (open CSV jurisdiction split; 94 per cent in 2024). Not-granted is unpublished for 2018 (neither the 2018 nor 2019 edition tabulates it).",
+ "cc_incoming_share_by_year": {
+  "2017": 0.7752,
+  "2020": 0.8318,
+  "2021": 0.8704,
+  "2022": 0.9321,
+  "2023": 0.934,
+  "2024": 0.9374
+ },
+ "cc_incoming_share_range_pct": [
+  78,
+  94
+ ],
+ "granularity": "orders granted/not granted are Circuit Court only; the High Court resolves possession without a published granted split. The Circuit Court carries 78 to 94 per cent of incoming possession cases across the years with a published jurisdiction split (78 per cent in 2017, 94 per cent in 2024; open CSV vs PDF Circuit-Court incoming). Not-granted is unpublished for 2018 (neither the 2018 nor 2019 edition tabulates it).",
  "pass": true
 }

@@ -13,12 +13,14 @@ orders granted from eight annual report PDFs, page-level provenance),
 schemes), `04_severity_crosswalk.py` (the balance-to-days crosswalk with
 bounds), `05_cbi_reconciliation.py` (CBI repossession cell-omission
 reconciliation), `06_headline.py` (the named statistic), `07_attack.py` (the
-two pre-specified attacks), `08_support.py` (funnel matrices and panels).
-Machine-readable outputs: `results/fhfa_extract.json`, `results/ie_orders.json`,
-`results/us_leg.json`, `results/crosswalk.json`,
+two pre-specified attacks), `08_support.py` (funnel matrices and panels),
+`09_us_km.py` (censoring-aware Kaplan-Meier US delay signature, added at
+revision to replace the completer-conditional median as the headline US
+delay statistic). Machine-readable outputs: `results/fhfa_extract.json`,
+`results/ie_orders.json`, `results/us_leg.json`, `results/crosswalk.json`,
 `results/cbi_reconciliation.json`, `results/headline.json`,
-`results/attack.json`, `results/support.json`; processed tables under
-`data/processed/`.
+`results/attack.json`, `results/support.json`, `results/us_km.json`;
+processed tables under `data/processed/`.
 
 Scope carried from Stage 0 and binding on the abstract: the matched-severity
 funnel is a THREE-system claim (Ireland, England and Wales, United States).
@@ -39,10 +41,15 @@ two abstract-carrying compressions:
   non-regulated) over Irish completed repossessions including voluntary
   surrender per 1,000 accounts more than 90 days past due (Q4 stock,
   PDH+BTL, banks plus non-banks);
-- the US judicial over non-judicial delay ratio at matched D180 severity
-  (median months from D180 entry to completed forced sale), on the Freddie
-  loan-level panel, Ghent and Kudlyak (2011) classification with the five
-  ambiguous states held out.
+- the US judicial over non-judicial delay signature at matched D180
+  severity, on the Freddie loan-level panel (Ghent and Kudlyak 2011
+  classification, five ambiguous states held out), measured censoring-aware:
+  the Kaplan-Meier median time from D180 entry to completed forced sale over
+  ALL D180 loans, right-censoring the majority that never complete
+  (`results/us_km.json`), with the completion-flow hazard and the restricted-
+  mean survival time carried as censoring-robust magnitudes. The plain median
+  among completers only (21 vs 11 months, `results/us_leg.json`) is retained
+  as a completer-conditional sensitivity, not the headline.
 
 ## Finding 1 (headline) - the gap survives both attacks; matching on severity widens it
 
@@ -65,14 +72,31 @@ Under the standing least-favourable-cut rule the abstract quotes the gap as
 at least 11.6x (the 2025 year cut at the Q4 convention), with 13.4x as the
 2024 point and the matched-severity range above it.
 
-The US companion signature: judicial states delay dispossession relative to
-non-judicial states by 1.91x at matched severity (median 21 months from
-D180 to completed forced sale, bootstrap 95% 20 to 21, against 11 months,
-11 to 12) with only a modest level gap: P(forced sale | ever D180) = 0.309
-(Wilson 0.306 to 0.312, 24,628 of 79,790) judicial against 0.363 (0.360 to
-0.367, 33,320 of 91,685) non-judicial, a level difference of -5.5 points.
-Across every defensible classification of the five ambiguous states the
-delay ratio spans 1.75 to 1.91; the abstract quotes at least 1.75x.
+The US companion signature: at matched D180 severity judicial states resolve
+forced sales more slowly than non-judicial states, measured censoring-aware
+on the Freddie loan-level panel (`results/us_km.json`). The Kaplan-Meier
+median time from D180 entry to completed forced sale, computed over ALL D180
+loans with the majority that never complete right-censored, is 125 months in
+judicial states against 102 in non-judicial (delay ratio 1.23, direct
+bootstrap of the ratio 95% 1.13 to 1.32). Because under half of D180 loans
+ever complete a forced sale, the KM median sits deep in the sparse right tail
+and is fragile: across the four classification cuts it spans 1.07 to 1.35,
+and at the least-favourable cut its bootstrap interval touches 1 (0.98 to
+1.15), so the KM median alone does not separate the regimes at every
+classification. The judicial-slower SIGN is nonetheless robust, corroborated
+at every cut with intervals excluding the null by three censoring-robust
+magnitudes: the completion hazard (90 vs 131 completions per 1,000 post-D180
+loan-years, judicial/non-judicial 0.66 to 0.74, so non-judicial completes
+1.36x to 1.51x faster), the restricted mean survival time to a common
+horizon (judicial 4 to 9 per cent longer time-in-default, ratio 1.04 to
+1.09) and the 40th-percentile time-to-completion (judicial 1.6x to 2.1x
+longer). The level gap is modest: P(forced sale | ever D180) = 0.309 (Wilson
+0.306 to 0.312, 24,628 of 79,790) judicial against 0.363 (0.360 to 0.367,
+33,320 of 91,685) non-judicial, a level difference of -5.5 points. The
+new least-favourable defensible delay magnitude, replacing the old "at least
+1.75x" (which was the completer-conditional median ratio, not a censoring-
+aware statistic), is the completion-flow form: non-judicial states complete
+forced sales at least 1.36x as fast as judicial states (1.45x at baseline).
 Conduct-regulated Ireland shows level compression (dispossession rarely
 happens); the US judicial cell shows delay (it happens later): the paper's
 predicted two-signature contrast, computed.
@@ -160,30 +184,79 @@ stock remained the largest in Europe. P(order granted | case decided) =
 the Circuit Court resolved-by-court count exactly in every year except
 2020, where the published table itself is internally short by 20 cases
 (recorded, not smoothed). Not-granted is unpublished for 2018. Orders
-granted are Circuit Court only; the Circuit Court carries 83 to 94 per
-cent of incoming possession cases across 2017-2024 (94 per cent in 2024)
-and the High Court publishes no granted split. This is the
+granted are Circuit Court only; the Circuit Court carries 78 to 94 per
+cent of incoming possession cases across the years with a published
+jurisdiction split (78 per cent in 2017, 94 per cent in 2024; recomputed
+from `ie_orders.json` checks.c3_open_csv, min 3,055/3,941 = 77.5 per cent in
+2017) and the High Court publishes no granted split. This is the
 granularity limit the G1 gate demanded be pinned, and it is now a
 documented feature of the released panel rather than an open question.
 
-## Finding 3 - the US delay signature is robust to the classification, the COVID window and the era
+## Finding 3 - the US delay signature (sign robust; magnitude modest under censoring)
 
-`results/us_leg.json`, 5,350,000 loans, six schemes:
+The delay statistic is now censoring-aware. For every D180 loan the pipeline
+builds a (duration, event) pair -- months from D180 entry to completed forced
+sale if it completes (terminal_zb in {02,09}), else right-censored at the
+last observed performance month -- and estimates the Kaplan-Meier survival
+S(t) by hand per regime, reading off the KM median time-to-completion
+(smallest t with S(t) <= 0.5). The delay ratio is bootstrapped DIRECTLY
+(resample loans within each regime, SEED=0, 2,000 draws), giving a real
+interval on the ratio rather than the degenerate integer-month component CIs
+of the completer-only statistic (`code/09_us_km.py`, `results/us_km.json`;
+grid is whole months, the granularity floor on every median below).
 
-| scheme | P(compl D180) jud | non-jud | delay ratio | per-1,000 loan-years jud/non-jud |
-|---|---:|---:|---:|---|
-| S0 baseline (ambiguous out) | 0.309 | 0.363 | 1.91 | 90 / 131 |
-| S1 practice convention (MD judicial, rest non-judicial) | 0.305 | 0.356 | 1.75 | 89 / 126 |
-| S2 all five ambiguous to judicial | 0.301 | 0.363 | 1.91 | 87 / 131 |
-| S3 all five to non-judicial | 0.309 | 0.351 | 1.75 | 90 / 122 |
-| S4 excluding COVID-era D180 entries (2020Q2-2021Q4) | 0.377 | 0.457 | 1.91 | 110 / 172 |
-| S5 GFC-era entries only (2007-2012) | 0.444 | 0.541 | 2.00 | 108 / 179 |
+Primary (KM median, direct-bootstrap 95% CI on the ratio):
 
-The post-D180 completion intensity, the same flow-over-stock unit as the
-Irish and E&W legs, is 90 (judicial) and 131 (non-judicial) per 1,000
-loan-years of post-D180 exposure: 27 to 40 times Ireland's 3.3 per 1,000
-deep-arrears cases and about twice England and Wales. The classification
-table with a statutory anchor per state ships as
+| scheme | KM median jud (mo) | non-jud | KM delay ratio | boot95 | completions/1,000 loan-yr jud/non-jud (ratio) |
+|---|---:|---:|---:|---|---|
+| S0 baseline (ambiguous out) | 125 | 102 | 1.23 | 1.13 to 1.32 | 90 / 131 (0.69) |
+| S1 practice convention (MD judicial, rest non-judicial) | 125 | 117 | 1.07 | 0.98 to 1.15 | 90 / 122 (0.74) |
+| S2 all five ambiguous to judicial | 138 | 102 | 1.35 | 1.24 to 1.47 | 87 / 131 (0.66) |
+| S3 all five to non-judicial | 125 | 117 | 1.07 | 0.98 to 1.15 | 90 / 122 (0.74) |
+| S4 excluding COVID-era D180 entries (2020Q2-2021Q4) | 65 | 30 | 2.17 | 2.06 to 2.23 | 110 / 172 (0.64) |
+| S5 GFC-era entries only (2007-2012) | 59 | 24 | 2.46 | 2.38 to 2.61 | 109 / 179 (0.61) |
+
+The KM median is reached in both arms at every scheme (S(t) does dip below
+0.5), but at the baseline and the two symmetric ambiguous cuts it sits deep
+in the sparse right tail -- only about 56 to 58 per cent of D180 loans ever
+complete under KM, so the curve barely crosses one-half -- which is why the
+median ratio is modest (1.23 at baseline) and, at the least-favourable
+classification cut (S1/S3), its 95 per cent interval touches 1. The COVID-
+excluded and GFC-only windows have far higher completion probability, so
+their medians are reached early and the ratio is larger (2.17, 2.46).
+
+The judicial-slower SIGN is robust; three censoring-robust magnitudes agree
+at every classification cut with intervals excluding the null:
+- completion hazard (the same flow-over-stock unit as the Irish and E&W
+  legs): 90 (judicial) vs 131 (non-judicial) completions per 1,000 post-D180
+  loan-years at baseline, ratio 0.66 to 0.74 across cuts, i.e. non-judicial
+  states complete forced sales 1.36x to 1.51x faster;
+- restricted mean survival time to a common ~23-year horizon (280 months at
+  baseline): judicial 152.2 vs non-judicial 142.9 months in the unresolved
+  post-D180 state, ratio 1.04 to 1.09 (bootstrap 95% excludes 1 at every
+  cut);
+- 40th-percentile time-to-completion (a lower quantile reached in both arms
+  and not tail-fragile): judicial 61 vs non-judicial 31 months at baseline,
+  ratio 1.6x to 2.1x.
+
+Least-favourable defensible magnitude: the old "at least 1.75x" was the
+completer-conditional median ratio and is dropped as the headline. The new
+least-favourable magnitude is the completion-flow form -- non-judicial states
+complete forced sales at least 1.36x as fast as judicial states (1.45x at
+baseline, 1/0.69) -- with the KM median delay ratio 1.23 (1.13 to 1.32) at
+baseline as the direct time-ratio, understood to be tail-fragile.
+
+Completer-conditional sensitivity (NOT censoring-aware, retained from
+`results/us_leg.json`): among loans that completed, the plain median D180-to-
+completion was 21 months judicial vs 11 non-judicial (ratio 1.91), spanning
+1.75 to 2.00 across the six schemes. This conditions on completion and so
+overstates the ratio relative to the censoring-aware KM median; it is a
+sensitivity, not the headline.
+
+The post-D180 completion intensity of 90 (judicial) and 131 (non-judicial)
+per 1,000 loan-years of post-D180 exposure is 27 to 40 times Ireland's 3.3
+per 1,000 deep-arrears cases and about twice England and Wales. The
+classification table with a statutory anchor per state ships as
 `data/processed/us_state_classification.csv` (21 judicial states per Ghent
 and Kudlyak 2011 table 1; ambiguous set {HI, MA, MD, NE, RI} with the
 contested statutes named per state).
@@ -273,12 +346,21 @@ flows are used and the upper bounds are carried in
   mixing the two scopes are labelled where used (Finding 2).
 - The US leg is the Freddie 30-year fixed conventional book, 50k per
   origination quarter; counts are sample-scaled and only probabilities,
-  medians and per-exposure intensities travel. Severity matching for the
-  US is at D180 (ever 180+ days delinquent); a >720dpd US cut would need
-  the monthly performance strings, which are on disk but out of this
-  gate's scope, and is recorded as a G3 extension.
-- The Irish orders-granted stage is Circuit Court only (83 to 94 per cent
-  of incoming possession cases); not-granted is unpublished for 2018; the
+  survival medians and per-exposure intensities travel. The delay statistic
+  is a censoring-aware Kaplan-Meier median time-to-completion over ALL D180
+  loans (`code/09_us_km.py`), not the completer-only median of `03`
+  (`results/us_leg.json`), which is retained as a completer-conditional
+  sensitivity; the KM median is on a whole-month grid (the granularity floor)
+  and, because under half of D180 loans ever complete, sits in the sparse
+  right tail and is tail-fragile, so the completion hazard, the restricted-
+  mean survival time and a lower-quantile time-to-completion are carried as
+  censoring-robust magnitudes and the judicial-slower sign rests on those.
+  Severity matching for the US is at D180 (ever 180+ days delinquent); a
+  >720dpd US cut would need the monthly performance strings, which are on
+  disk but out of this gate's scope, and is recorded as a G3 extension.
+- The Irish orders-granted stage is Circuit Court only (78 to 94 per cent
+  of incoming possession cases, recomputed from `ie_orders.json`
+  checks.c3_open_csv); not-granted is unpublished for 2018; the
   2020 published table is internally short by 20 cases. Orders granted in
   year Y do not resolve to repossessions in year Y (pipeline lag), so
   stage ratios are same-year cross-sections, not cohort probabilities:
@@ -291,7 +373,8 @@ flows are used and the upper bounds are carried in
   smaller than 82 (the 2021 orders trough, reported descriptively).
 - 2026Q1 exists in both CBI (partial vintage) and MLAR; no 2026 figure is
   used in any headline or attack cell.
-- Determinism: SEED=0; the bootstrap in 03 is the only resampling; a
-  second end-to-end run reproduced every results file byte-identically
-  (checksummed). Measured runtimes: 01 1.2s, 02 2.6s, 03 12.5s, 04 0.7s,
-  05 0.8s, 06 1.0s, 07 0.9s, 08 1.0s.
+- Determinism: SEED=0; the resampling is the completer-median bootstrap in
+  03 and the direct delay-ratio bootstrap in 09 (both `np.random.default_rng(0)`);
+  a second run of each reproduced its results file byte-identically
+  (checksummed, including `results/us_km.json`). Measured runtimes: 01 1.2s,
+  02 2.6s, 03 12.5s, 04 0.7s, 05 0.8s, 06 1.0s, 07 0.9s, 08 1.0s, 09 15s.
