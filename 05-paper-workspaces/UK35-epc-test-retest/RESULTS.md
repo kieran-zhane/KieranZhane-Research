@@ -34,6 +34,19 @@ basis). Machine-readable outputs: `results/ew_build.json`,
 `results/nl_totaalbestand_duplicates.json`, `results/nl_mutation_pairs.json`,
 `results/matched_inflow.json`.
 
+Outside that order, `code/nl_build_pairs.py` rebuilds the Dutch panel for any date
+range from the checksummed daily capture in
+`_shared-infrastructure/data/snapshots/ep_online/mutations/` rather than from the
+paper's own one-off pull, so the Dutch leg does not depend on a retrieval that
+cannot be repeated. Run over the published window it reproduces every published
+Dutch figure exactly (34 checked figures: 41,288 supersession pairs, 129,908
+mutation records, the baseline high-water mark, zero sequence gaps, and all six
+ladder rungs on pair count, dwelling count, rate and both Wilson bounds), and its
+outputs are `results/nl_build_pairs.json` and
+`data/processed/nl_repeat_pairs_2026-07-01_2026-07-29.csv`. The window, what is
+permanently unrecoverable, the growth rate of the archive and the file-by-file
+provenance of the published figures are set out in `REPLICATION.md`.
+
 Scope, binding on the abstract: this is a THREE-register audit. England and
 Wales at census scale and France at scale on the BAN address key are stock
 samples of repeat pairs; the Netherlands is a one-month inflow sample
@@ -643,7 +656,14 @@ rather than taken.
 - Determinism. SEED=0 throughout; the England and Wales build reproduced its
   results JSON identically on a second full run; the analysis scripts are pure
   functions of the processed panels. The Dutch replay is a pure function of the
-  complete file and the 30 mutation files and reproduces identically.
+  complete file and the 30 mutation files and reproduces identically, and it also
+  reproduces identically from the independent daily capture archive, whose 29
+  replayed files are byte-identical to the original pull (`code/nl_build_pairs.py
+  --verify`; sha256 per file in `results/nl_build_pairs.json` and in the capture
+  manifest). Rebuilding the range 2026-06-30 to 2026-07-29, so that the anchor day
+  is included and the high-water-mark filter has 8,906 records to drop, returns the
+  same six rungs to the digit, and `--replay-all` reproduces the superseded
+  pre-correction ladder exactly as well.
 
 ## What the abstract can carry
 

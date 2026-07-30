@@ -11,10 +11,16 @@ Scripts, SEED=0 and deterministic, run in order: `01_g1_ew_epc_fuel.py` (streams
 `04_g1_france.py` (departement-code audit, ADEME label x fuel x departement pull,
 Filosofi conditioners, SUREN 2022-2024 panel), `05_g1_ireland.py` (data.courts.ie
 audit, EBA02 county panels, CIA02 incomes), `06_g2_panels_headline.py` (panel
-assembly and the named statistic), `07_g2_attack.py` (the pre-specified attack).
-Machine outputs: `results/g1_scotland.json`, `results/g1_wales.json`,
+assembly and the named statistic), `07_g2_attack.py` (the pre-specified attack),
+`08_nl_ep_online_labels.py` (the Dutch label side and the WSNP join audit),
+`09_nl_cbs_covariates.py` (the CBS offset, income, WOZ and heating-installation
+fetch), `10_nl_gemeente_vintage.py` (the gemeente-vintage reassignment),
+`11_nl_g2_leg.py` (the Dutch leg run through the same estimator and the four-country
+re-pooling). Machine outputs: `results/g1_scotland.json`, `results/g1_wales.json`,
 `results/g1_france.json`, `results/g1_ireland.json`, `results/headline.json`,
-`results/attack.json`. Estimator shared by every rung: `code/g2_common.py`.
+`results/attack.json`, `results/nl_ep_online_labels.json`,
+`results/nl_cbs_fetch.json`, `results/nl_gemeente_vintage.json`,
+`results/nl_g2_leg.json`. Estimator shared by every rung: `code/g2_common.py`.
 
 Analysis samples, fixed in `06` before any attack rung ran: England and Wales 3,424
 LA-years on 312 local authorities 2015-2025 (185,403 mortgage possession claims;
@@ -24,6 +30,13 @@ certificates); France 290 departement-years on 98 departements over the 2022, 20
 and 2024 SUREN editions (316,210 implied dossiers; 14,769,467 post-2021 DPE behind
 the exposure). The rare-event rule is not triggered anywhere (smallest outcome cell
 37 dossiers), so no Wilson intervals are needed.
+
+The Netherlands was added after those three were fixed and is reported as a fourth
+leg with its own sample: 1,388 gemeente-years on 286 municipalities 2015 to 2024
+(43,515 WSNP statutory debt-relief entries; 5,112,661 dwelling certificates behind
+the exposure). It is estimated by the same `poisson_gradient` function on the same
+rung definitions, and the three deviations it forces are set out in Finding 7 rather
+than absorbed silently.
 
 ---
 
@@ -51,27 +64,33 @@ filings; if anything they have slightly fewer.
 
 The attack was then run, fuel first, exactly as pre-specified:
 
-| rung (same rows per country throughout) | E&W | Scotland | France | pooled FE | pooled RE | I2 |
-|---|---:|---:|---:|---:|---:|---:|
-| S0 year FE only | 0.949 [0.87, 1.04] | 0.910 [0.82, 1.01] | 1.031 [0.94, 1.13] | 0.968 [0.92, 1.02] | 0.966 | 0.37 |
-| A1 + off-gas share (fuel attack) | 1.198 [1.09, 1.32] | 0.984 [0.78, 1.24] | 1.020 [0.93, 1.12] | 1.093 [1.03, 1.16] | 1.080 [0.95, 1.23] | 0.70 |
-| A2 + deprivation only | 0.964 [0.90, 1.04] | 0.958 [0.82, 1.12] | 1.066 [1.01, 1.13] | 1.020 [0.98, 1.06] | 1.006 [0.93, 1.09] | 0.62 |
-| S3 both confounds (the conditional gradient) | 1.114 [1.04, 1.19] | 1.118 [0.81, 1.54] | 1.052 [0.99, 1.11] | 1.078 [1.03, 1.13] | 1.078 [1.03, 1.13] | 0.00 |
-| within-mains-gas exposure (gas subsample) | 1.481 [1.37, 1.60] | 0.604 [0.43, 0.84] | 1.044 [0.93, 1.18] | 1.298 [1.22, 1.38] | 1.014 [0.70, 1.47] | 0.95 |
-| within-gas + both confounds | 1.211 [1.13, 1.30] | 0.674 [0.45, 1.01] | 1.076 [1.01, 1.14] | 1.122 [1.07, 1.18] | 1.081 [0.93, 1.25] | 0.83 |
+| rung (same rows per country throughout) | E&W | Scotland | France | Netherlands | pooled FE | pooled RE | I2 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| S0 year FE only | 0.949 [0.87, 1.04] | 0.910 [0.82, 1.01] | 1.031 [0.94, 1.13] | 1.209 [0.91, 1.61] | 0.976 [0.92, 1.03] | 0.980 [0.91, 1.06] | 0.45 |
+| A1 + off-gas share (fuel attack) | 1.198 [1.09, 1.32] | 0.984 [0.78, 1.24] | 1.020 [0.93, 1.12] | 1.222 [0.95, 1.58] | 1.100 [1.03, 1.17] | 1.100 [0.98, 1.23] | 0.59 |
+| A2 + deprivation only | 0.964 [0.90, 1.04] | 0.958 [0.82, 1.12] | 1.066 [1.01, 1.13] | 1.104 [0.86, 1.42] | 1.023 [0.98, 1.07] | 1.014 [0.95, 1.09] | 0.47 |
+| S3 both confounds (the conditional gradient) | 1.114 [1.04, 1.19] | 1.118 [0.81, 1.54] | 1.052 [0.99, 1.11] | 1.107 [0.88, 1.39] | 1.079 [1.03, 1.13] | 1.079 [1.03, 1.13] | 0.00 |
+| within-mains-gas exposure (gas subsample) | 1.481 [1.37, 1.60] | 0.604 [0.43, 0.84] | 1.044 [0.93, 1.18] | not identified | 1.298 [1.22, 1.38] | 1.014 [0.70, 1.47] | 0.95 |
+| within-gas + both confounds | 1.211 [1.13, 1.30] | 0.674 [0.45, 1.01] | 1.076 [1.01, 1.14] | not identified | 1.122 [1.07, 1.18] | 1.081 [0.93, 1.25] | 0.83 |
+
+The two within-gas rungs are three-country pools throughout, because they require
+heating fuel AT CERTIFICATE LEVEL and EP-Online publishes no fuel field of any kind.
+The first four rungs are four-country pools. That distinction is carried in every
+table in this file rather than assumed away.
 
 Attack outcome: WEAKENED, drastically, in the specific sense that matters for the
 paper. The pre-specified fuel attack did not merely dent the headline, it reversed
 its sign: holding off-grid composition fixed turns a null-to-negative unconditional
-association into a positive conditional one (pooled S3 1.078, 1.032 to 1.125). But
-the conditional gradient is statistically positive in only ONE of three countries
+association into a positive conditional one (pooled S3 1.079, 1.034 to 1.125). But
+the conditional gradient is statistically positive in only ONE of four countries
 (England and Wales, 1.114, 1.041 to 1.192). Scotland is null with an MDE of 1.575
 (the design cannot rule out even a large Scottish gradient, and its point estimate
 is sign-unstable across rungs). France is null at 1.052 (0.994 to 1.113) with an MDE
 of 1.084, tight enough to rule out a French conditional gradient above about 8 per
-cent per 10pp. As a replication of the green-credit-risk consensus, the matrix reads
-one of three, and France, one of the two countries with no published label-credit
-result at all, supplies a null rather than a first confirmation.
+cent per 10pp. The Netherlands is null at 1.107 (0.882 to 1.389) with an MDE of
+1.383. As a replication of the green-credit-risk consensus, the matrix reads one of
+four, and the three countries with no published label-credit result of their own
+supply nulls rather than first confirmations.
 
 Least favourable cuts (the standing rule; these are the abstract's numbers):
 
@@ -80,14 +99,16 @@ Least favourable cuts (the standing rule; these are the abstract's numbers):
 | England and Wales | 2022-2025 crisis window, S3 | 1.024 | [0.944, 1.110] | 1.123 |
 | Scotland | within-gas + both confounds | 0.674 | [0.449, 1.013] | 1.789 |
 | France | 2024 edition only, S3 | 1.047 | [0.982, 1.117] | 1.096 |
+| Netherlands | 2022-2024 window, S3 | 0.941 | [0.611, 1.450] | 1.853 |
 
-No country's conditional gradient survives its least favourable cut. The pooled
-within-gas conditional rung under random effects, the pooling that respects the
-heterogeneity, is 1.081 (0.934 to 1.251), also null. The one-sentence headline the
-data supports: on fully open registers at census scale, the energy-label x credit
-distress gradient that underwrites green mortgage pricing is invisible
-unconditionally, appears only once heating-fuel composition is held fixed, and then
-replicates in one of three countries, in one period only.
+No country's conditional gradient survives its least favourable cut, and that now
+reads four of four rather than three of three. The pooled within-gas conditional rung
+under random effects, the pooling that respects the heterogeneity, is 1.081 (0.934 to
+1.251), also null. The one-sentence headline the data supports: on open registers at
+census scale, the energy-label x credit distress gradient that underwrites green
+mortgage pricing is invisible unconditionally, appears only once heating-fuel
+composition is held fixed, and then replicates in one of four countries, in one period
+only.
 
 ## Finding 2 - the whole of the action is fuel composition; deprivation alone does nothing
 

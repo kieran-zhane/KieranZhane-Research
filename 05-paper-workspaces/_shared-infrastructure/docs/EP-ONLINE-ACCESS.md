@@ -164,16 +164,30 @@ already covered by the repository's data/raw and data/processed ignore rules.
 
 UK-35 test-retest. The complete file cannot serve this design and the reason is
 now settled on evidence; see section 8. The mutation feed can, by replay against
-the complete file, and does: 45,837 same-dwelling supersession pairs were
-reconstructed for the 29-day window 1 to 29 July 2026, of which 458 survive the
+the complete file, and does: 41,288 same-dwelling supersession pairs were
+reconstructed for the 29-day window 1 to 29 July 2026, of which 443 survive the
 paper's short-interval, within-method, characteristics-identical restriction, at
-a band-disagreement rate of 27.73 per cent (Wilson 95 per cent interval 23.83 to
-32.00). That sits between the England and Wales figure of 24.8 to 31.5 per cent
+a band-disagreement rate of 27.54 per cent (Wilson 95 per cent interval 23.59 to
+31.88). That sits between the England and Wales figure of 24.8 to 31.5 per cent
 and the French figure of 17.4 to 23.4 per cent, and it is an independent third
 register rather than a restatement of either. Code:
-UK35-epc-test-retest/code/09_nl_mutation_pairs.py; results in
-results/nl_mutation_pairs.json and the pair panel in
-data/processed/nl_repeat_pairs_202607.csv.
+UK35-epc-test-retest/code/09_nl_mutation_pairs.py, with an archive-based rebuild
+route at code/nl_build_pairs.py; results in results/nl_mutation_pairs.json and
+the pair panel in data/processed/nl_repeat_pairs_202607.csv.
+
+CORRECTION, recorded because these figures circulated before the paper was
+finalised. An earlier pass of this document quoted 45,837 pairs and a
+characteristics-identical rate of 27.73 per cent (interval 23.83 to 32.00). Those
+are the PRE-CORRECTION ladder and are retracted. They came from replaying the
+2026-06-30 anchor file over a baseline that had already absorbed it, which
+manufactures 4,549 spurious self-pairs that are agreements by construction. The
+paper retracts them explicitly in RESULTS.md Finding 7 and manuscript section
+5.8, and retains them only as a labelled contamination diagnostic under
+anchor_contamination_diagnostic in results/nl_mutation_pairs.json. Both ladders
+reproduce exactly from the archive, the corrected one by default and the
+superseded one under the --replay-all flag, so the discrepancy is one of
+construction rather than of data. Anyone citing a Dutch figure should take it
+from the paper, not from an earlier draft of this document.
 
 UK-36 label and credit gradient. The complete file gives the area label
 distribution at the finest geography the register supports. Certificates carry a
