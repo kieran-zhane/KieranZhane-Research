@@ -1,0 +1,48 @@
+name: Capture EP-Online mutations
+
+# The EP-Online mutation feed retains roughly one month and then discards. Any
+# day not captured is permanently unrecoverable, so this runs daily and commits
+# what it finds. The lookback in the script is 40 days, so a fortnight of failed
+# runs still backfills once service resumes.
+
+on:
+  schedule:
+    - cron: "30 6 * * *"      # 06:30 UTC daily; the feed is generated ~03:30 CET
+  workflow_dispatch: {}        # allows a manual run from the Actions tab
+
+permissions:
+  contents: write              # needed to commit the captured files back
+
+concurrency:
+  group: capture-ep-online     # never let two runs fight over the same commit
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture retained mutation files
+        env:
+          EP_ONLINE_KEY: ${{ secrets.EP_ONLINE_KEY }}
+        run: |
+          python "05-paper-workspaces/_shared-infrastructure/code/capture_ep_online.py"
+
+      - name: Commit anything new
+        run: |
+          git config user.name "ep-online-capture"
+          git config user.email "actions@github.com"
+          git add "05-paper-workspaces/_shared-infrastructure/data/snapshots/ep_online"
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+          else
+            git commit -m "EP-Online capture $(date -u +%Y-%m-%d)"
+            git push
+          fi
