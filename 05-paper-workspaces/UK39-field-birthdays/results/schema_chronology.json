@@ -163,7 +163,7 @@
    "events": [
     {
      "event": "NTA 8800 methodology switch 2021-01-01",
-     "reading": "documented upgrade-born event; data check BLOCKED user-side (free instant API key, named unblock)"
+     "reading": "documented upgrade-born event, computed on the complete file: ten fields born and two retired at 2021-01, dominant break located at 2021-01 exactly (see results/nl_break_battery.json)"
     }
    ]
   }
@@ -259,11 +259,11 @@
   },
   {
    "register": "NL EP-Online",
-   "field": "NTA 8800 switch",
+   "field": "Energiebehoefte (NTA 8800 switch)",
    "population_birth": "2021-01",
    "class": "reporting_only",
-   "in_clean_set": false,
-   "reason": "documented upgrade-born event but the data check is blocked user-side (API key); cannot enter a computed headline"
+   "in_clean_set": true,
+   "reason": "a determination-method replacement mandated for all certificates registered from 2021-01-01; the BENG indicators it introduces describe physical quantities every dwelling already possessed, so no phenomenon came into existence. Adjudicated from documentation as elsewhere AND tested on the data: the born fields' populated share equals the month's NTA 8800 share in all 120 months to a maximum absolute deviation of 0.0000 pp, so the population is a function of the method and not of the calendar or the dwelling"
   }
  ]
 }

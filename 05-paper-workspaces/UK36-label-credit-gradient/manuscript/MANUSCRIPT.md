@@ -369,9 +369,9 @@ This is not a refutation of the loan-level literature, and it is not the first n
 
 [21] Office for National Statistics (2022). Census 2021, table TS054 (tenure), households by lower-tier local authority, England and Wales. Open Government Licence v3.
 
-[22] Scottish Government. Domestic Energy Performance Certificates, quarterly register extracts, 2016Q2 to 2026Q1. Open Government Licence v3. https://www.gov.scot/collections/energy-performance-certificates/
+[22] Scottish Government. Domestic Energy Performance Certificates, quarterly register extracts, 2016Q2 to 2026Q1. Open Government Licence v3. https://statistics.gov.scot/data/domestic-energy-performance-certificates
 
-[23] Accountant in Bankruptcy (2025). Scottish Statutory Debt Solution Statistics 2024-25, annual tables by local authority. Open Government Licence v3. https://aib.gov.uk/about-aib/statistics
+[23] Accountant in Bankruptcy (2025). Scottish Statutory Debt Solution Statistics 2024-25, annual tables by local authority. Open Government Licence v3. https://aib.gov.uk/statistics-and-reporting
 
 [24] Scottish Government (2020). Scottish Index of Multiple Deprivation 2020 version 2, datazone ranks. Open Government Licence v3. https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/
 
@@ -391,7 +391,7 @@ This is not a refutation of the loan-level literature, and it is not the first n
 
 [32] Statistics Netherlands (CBS) (2025). Schuldenproblematiek in beeld: households with registered problematic debts, 1 January 2025 (interactive dashboard).
 
-[33] Zhane, K. (2026). Reliable to a Band, Decisive at the Boundary: Repeat-Certificate Test-Retest Error in National Energy Registers. Companion working paper (UK35), PhD-by-publication programme.
+[33] Zhane, K. (2026). Reliable to a Band, Decisive at the Boundary: Repeat-Certificate Test-Retest Error in the England and Wales, French and Dutch Energy Registers. Companion working paper (UK35), PhD-by-publication programme.
 
 [34] Crawley, J., Biddulph, P., Northrop, P. J., Wingfield, J., Oreszczyn, T., and Elwell, C. (2019). Quantifying the Measurement Error on England and Wales EPC Ratings. Energies, 12(18), 3523. https://doi.org/10.3390/en12183523
 

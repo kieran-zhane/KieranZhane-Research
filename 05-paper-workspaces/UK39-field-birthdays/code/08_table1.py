@@ -104,11 +104,20 @@ ROWS = [
      "classification": "undocumented", "in_clean_set": "no",
      "backfill_test": "not run", "manufactured_jump_pp": ""},
     {"register": "EP-Online", "country": "NL",
-     "field_or_event": "NTA 8800 methodology switch",
+     "field_or_event": "Energiebehoefte (NTA 8800 methodology switch)",
      "documented_schema_event": "RVO: labels from 2021-01-01 under NTA 8800",
-     "population_birth_computed": "BLOCKED user-side (free instant API key)",
-     "classification": "reporting_only (documented)", "in_clean_set": "no",
-     "backfill_test": "pending the named unblock", "manufactured_jump_pp": ""},
+     "population_birth_computed": "2021-01",
+     "classification": "reporting_only (documented and tested)",
+     "in_clean_set": "yes",
+     "backfill_test": "pass (exact structural zeros, 54 months, 2,695,634 "
+                      "certificates)", "manufactured_jump_pp": "+77.73"},
+    {"register": "EP-Online", "country": "NL",
+     "field_or_event": "EnergieIndex (retired by the same event)",
+     "documented_schema_event": "RVO: EI not issued under NTA 8800",
+     "population_birth_computed": "death at 2021-01, largest fall 2021-02",
+     "classification": "reporting_only (documented and tested)",
+     "in_clean_set": "yes (reported as the paper's only field death)",
+     "backfill_test": "pass", "manufactured_jump_pp": "-49.09"},
 ]
 
 out = WS / "data/processed/table1_field_birthdays.csv"

@@ -393,9 +393,9 @@ Ireland's funnel is saturated rather than empty. It holds 141 of every 1,000 dee
 
 [22] Kenna, P., Nasarre-Aznar, S., Sparkes, P., and Schmid, C. U. (eds.) (2018). Loss of Homes and Evictions across Europe: A Comparative Legal and Policy Examination. Edward Elgar, Cheltenham. ISBN 9781788116985.
 
-[23] Gerlach-Kristen, P., and Lyons, S. (2018). Determinants of mortgage arrears in Europe: evidence from household microdata. International Journal of Housing Policy, 18(4), 545-567.
+[23] Gerlach-Kristen, P., and Lyons, S. (2018). Determinants of mortgage arrears in Europe: evidence from household microdata. International Journal of Housing Policy, 18(4), 545-567. DOI 10.1080/19491247.2017.1357398.
 
-[24] Scanlon, K., Lunde, J., and Whitehead, C. (2011). Responding to the housing and financial crises: mortgage lending, mortgage products and government policies. International Journal of Housing Policy, 11(1), 23-49.
+[24] Scanlon, K., Lunde, J., and Whitehead, C. (2011). Responding to the housing and financial crises: mortgage lending, mortgage products and government policies. International Journal of Housing Policy, 11(1), 23-49. DOI 10.1080/14616718.2011.548585.
 
 [25] Montebruno, P., Silva, O., and Szumilo, N. (2025). Judge Dread: Court severity, repossession risk and demand in mortgage and housing markets. The Economic Journal, 135(669), 1677-1710. DOI 10.1093/ej/ueaf006.
 
@@ -423,9 +423,9 @@ Ireland's funnel is saturated rather than empty. It holds 141 of every 1,000 dee
 
 [37] Gerardi, K., Lambie-Hanson, L., and Willen, P. S. (2013). Do borrower rights improve borrower outcomes? Evidence from the foreclosure process. Journal of Urban Economics, 73(1), 1-17. DOI 10.1016/j.jue.2012.06.003.
 
-[38] Cordell, L., Geng, L., Goodman, L. S., and Yang, L. (2015). The Cost of Foreclosure Delay. Real Estate Economics, 43(4), 916-956.
+[38] Cordell, L., Geng, L., Goodman, L. S., and Yang, L. (2015). The Cost of Foreclosure Delay. Real Estate Economics, 43(4), 916-956. DOI 10.1111/1540-6229.12107.
 
-[39] Demiroglu, C., Dudley, E., and James, C. M. (2014). State Foreclosure Laws and the Incidence of Mortgage Default. Journal of Law and Economics, 57(1). DOI 10.1086/674868.
+[39] Demiroglu, C., Dudley, E., and James, C. M. (2014). State Foreclosure Laws and the Incidence of Mortgage Default. Journal of Law and Economics, 57(1), 225-280. DOI 10.1086/674868.
 
 [40] Ghent, A. C., and Kudlyak, M. (2011). Recourse and Residential Mortgage Default: Evidence from US States. The Review of Financial Studies, 24(9), 3139-3186. DOI 10.1093/rfs/hhr055.
 

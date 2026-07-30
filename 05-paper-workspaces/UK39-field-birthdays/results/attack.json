@@ -8,7 +8,8 @@
    "UK EPC: mains_gas_flag",
    "UK EPC: photo_supply",
    "UK EPC: glazed_area, glazed_type, heat_loss_corridor",
-   "FR DPE: register re-versioning (230-field schema incl. surface_habitable_logement)"
+   "FR DPE: register re-versioning (230-field schema incl. surface_habitable_logement)",
+   "NL EP-Online: Energiebehoefte (NTA 8800 switch)"
   ],
   "removed_events": [
    {
@@ -30,15 +31,10 @@
     "event": "UK EPC: tenure",
     "class": "undocumented",
     "reason": "ramp, not a step; no release document found dating it; measured but not classified (programme rule: undocumented, never inferred)"
-   },
-   {
-    "event": "NL EP-Online: NTA 8800 switch",
-    "class": "reporting_only",
-    "reason": "documented upgrade-born event but the data check is blocked user-side (API key); cannot enter a computed headline"
    }
   ],
-  "effect_on_headline": "all four demonstration fields survive (each was pre-named from the clean set), but the Freddie clean set shrinks from four candidate instrument births to two: payment_deferral (the UK-M4 exemplar) and delinquency_due_to_disaster are EXCLUDED as phenomenon-linked",
-  "verdict": "headline survives on the clean set; the census vocabulary is weakened (2 of 11 classified events phenomenon-linked, 1 undocumented, 1 lifecycle bundle)"
+  "effect_on_headline": "all five demonstration fields survive (each was pre-named from the clean set), but the Freddie clean set shrinks from four candidate instrument births to two: payment_deferral (the UK-M4 exemplar) and delinquency_due_to_disaster are EXCLUDED as phenomenon-linked",
+  "verdict": "headline survives on the clean set; the census vocabulary is weakened (2 of 12 classified events phenomenon-linked, 1 undocumented, 1 lifecycle bundle)"
  },
  "attack2_backfill": {
   "rule": "test each field for retro-population before claiming a break; population history alone cannot date schema events",
@@ -123,7 +119,7 @@
     "reading": "documented 2020/2021 schema events appear as 1999-2000 lifecycle onsets: fully backfilled columns misdate their own birth by two decades in a population-history-only reading"
    }
   },
-  "verdict": "the four demonstration breaks survive (no retro-population); the GENERAL population-history reading is broken by backfill in three registers, so the audit tool must join population histories to release documentation, which becomes a design requirement, not a caveat"
+  "verdict": "the five demonstration breaks survive (no retro-population); the GENERAL population-history reading is broken by backfill in three of the five registers, so the audit tool must join population histories to release documentation, which becomes a design requirement, not a caveat"
  },
  "census_summary": {
   "freddie_fields_total": 32,

@@ -66,7 +66,18 @@ From the ADEME data-fair API (data.ademe.fr), full-register aggregations, no sam
 
 This is the explicit-versioning end of the disclosure-design gradient (RQ3), computed from the register itself.
 
-## Check 4. Netherlands EP-Online: the NTA 8800 switch. BLOCKED (user-side)
+## Check 4. Netherlands EP-Online: the NTA 8800 switch. RESOLVED 2026-07-30
+
+RESOLUTION NOTE, added 2026-07-30. The block recorded below was lifted. The EP-Online key
+was obtained, the complete file (6,185,693 certificates, 42 columns, 120 registration
+months) was retrieved, and the NTA 8800 event is now computed: ten fields born and two
+retired at 2021-01, dominant break located at 2021-01 exactly, classification tested rather
+than merely documented. See `code/11_nl_ep_online_field_matrix.py`,
+`code/12_nl_break_battery.py` and `results/nl_break_battery.json`. The paper is a
+five-register, four-country study. The original Stage-0 record is left below unaltered
+because it is a dated gate record.
+
+## Check 4 (original Stage-0 record). Netherlands EP-Online: the NTA 8800 switch. BLOCKED (user-side)
 
 Probed without a key on 2026-07-23: https://public.ep-online.nl/api/v5/Mutatiebestand/DownloadInfo returns HTTP 401, "Valid API key required to access this resource"; the per-dwelling label endpoint likewise 401. The key is free, instant and self-service (epbdwebservices.rvo.nl), but creating it is an account action the programme reserves to the user. No open mirror carries field-level population history, so the check proceeds on no open subset. The NTA 8800 event itself (labels registered from 2021-01-01 calculated under NTA 8800 in kWh/m2/yr, earlier labels under EI/EPC methodologies) is documented by RVO and is verifiable the moment the key exists.
 

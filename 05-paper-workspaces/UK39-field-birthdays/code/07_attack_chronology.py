@@ -186,8 +186,10 @@ CHRONOLOGY = {
         ],
         "events": [
             {"event": "NTA 8800 methodology switch 2021-01-01",
-             "reading": "documented upgrade-born event; data check BLOCKED "
-                        "user-side (free instant API key, named unblock)"},
+             "reading": "documented upgrade-born event, computed on the "
+                        "complete file: ten fields born and two retired at "
+                        "2021-01, dominant break located at 2021-01 exactly "
+                        "(see results/nl_break_battery.json)"},
         ],
     },
 }
@@ -277,11 +279,18 @@ CLASSIFICATION = [
                "2021-03-31, applicable 2021-07-01); volume series at the "
                "boundary carry a real anticipation rush and are NOT used; "
                "the field-presence share is"},
-    {"register": "NL EP-Online", "field": "NTA 8800 switch",
+    {"register": "NL EP-Online", "field": "Energiebehoefte (NTA 8800 switch)",
      "population_birth": "2021-01",
-     "class": "reporting_only", "in_clean_set": False,
-     "reason": "documented upgrade-born event but the data check is blocked "
-               "user-side (API key); cannot enter a computed headline"},
+     "class": "reporting_only", "in_clean_set": True,
+     "reason": "a determination-method replacement mandated for all "
+               "certificates registered from 2021-01-01; the BENG indicators "
+               "it introduces describe physical quantities every dwelling "
+               "already possessed, so no phenomenon came into existence. "
+               "Adjudicated from documentation as elsewhere AND tested on the "
+               "data: the born fields' populated share equals the month's NTA "
+               "8800 share in all 120 months to a maximum absolute deviation "
+               "of 0.0000 pp, so the population is a function of the method "
+               "and not of the calendar or the dwelling"},
 ]
 
 
@@ -304,14 +313,14 @@ def main():
         "removed_events": [
             {"event": f"{c['register']}: {c['field']}",
              "class": c["class"], "reason": c["reason"]} for c in removed],
-        "effect_on_headline": "all four demonstration fields survive (each "
+        "effect_on_headline": "all five demonstration fields survive (each "
                               "was pre-named from the clean set), but the "
                               "Freddie clean set shrinks from four candidate "
                               "instrument births to two: payment_deferral "
                               "(the UK-M4 exemplar) and delinquency_due_to_"
                               "disaster are EXCLUDED as phenomenon-linked",
         "verdict": "headline survives on the clean set; the census "
-                   "vocabulary is weakened (2 of 11 classified events "
+                   "vocabulary is weakened (2 of 12 classified events "
                    "phenomenon-linked, 1 undocumented, 1 lifecycle bundle)",
     }
 
@@ -404,9 +413,10 @@ def main():
         "all_demonstration_fields_pass": all(
             t["pass"] for t in demo_tests.values()),
         "exhibits_where_backfill_breaks_the_reading": exhibits,
-        "verdict": "the four demonstration breaks survive (no "
+        "verdict": "the five demonstration breaks survive (no "
                    "retro-population); the GENERAL population-history "
-                   "reading is broken by backfill in three registers, so "
+                   "reading is broken by backfill in three of the five "
+                   "registers, so "
                    "the audit tool must join population histories to "
                    "release documentation, which becomes a design "
                    "requirement, not a caveat",

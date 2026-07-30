@@ -9,6 +9,17 @@ stuurcode 2 removes one. When a dwelling is re-certified, the new certificate
 arrives as a stuurcode-1 record carrying its full payload, while the certificate
 it replaces is still held, in full, in the 1 July complete file.
 
+Baseline alignment (load-bearing). The complete file's second metadata line
+carries LaatstVerwerkteMutatievolgnummer, the last mutation sequence number
+already folded into it. The retained mutation set begins with the previous
+month's last file (d20260630), whose records are therefore ALREADY in the 1 July
+state; replaying them re-adds certificates the baseline already holds and
+manufactures spurious self-pairs. Every event with a sequence number at or below
+the header value is dropped before replay, so the replayed window is exactly the
+29 days 2026-07-01 to 2026-07-29 that the design claims. The unfiltered replay is
+still computed and written as a diagnostic so the size of the contamination is on
+the record rather than merely asserted.
+
 So each add whose BAG addressable-object key is already present in the 1 July
 state is an observed supersession, and the (old, new) pair is a genuine
 same-dwelling repeat pair with both labels, both observation dates and both sets
@@ -142,16 +153,15 @@ def main() -> int:
         print(f"[mut] {fn} {mdate} adds={n_add:,} deletes={n_del:,}")
 
     events.sort(key=lambda e: e[0])
-    adds = [e for e in events if e[1] == 1]
-    dels = [e for e in events if e[1] == 2]
-    print(f"[mut] {len(events):,} records, {len(adds):,} adds, {len(dels):,} deletes, "
-          f"volgnummer {events[0][0]:,} to {events[-1][0]:,}, {time.time() - t0:.0f}s")
+    all_events = events
+    print(f"[mut] {len(all_events):,} records read, volgnummer "
+          f"{all_events[0][0]:,} to {all_events[-1][0]:,}, {time.time() - t0:.0f}s")
 
-    touched = {e[2] for e in events if e[2]}
+    touched = {e[2] for e in all_events if e[2]}
     print(f"[mut] {len(touched):,} distinct BAG addressable-object keys touched")
 
     # ---------- 2. load the 1 July state for the touched keys only ----------
-    state = {}
+    state0 = {}
     z = zipfile.ZipFile(TOTAL_ZIP)
     member = z.infolist()[0].filename
     total_rows = 0
@@ -172,53 +182,72 @@ def main() -> int:
             # a key can carry more than one certificate in the complete file
             # (mixed dwelling/utility, multiple new-build completions); keep the
             # most recently observed one as the incumbent
-            prev = state.get(k)
+            prev = state0.get(k)
             if prev is None or (rec["Opnamedatum"] or "") > (prev["Opnamedatum"] or ""):
-                state[k] = rec
-    print(f"[total] {total_rows:,} rows read, {len(state):,} touched keys resolved "
+                state0[k] = rec
+    print(f"[total] {total_rows:,} rows read, {len(state0):,} touched keys resolved "
           f"({pub}; {seq}), {time.time() - t0:.0f}s")
 
-    # ---------- 3. replay ----------------------------------------------------
-    pairs = []
-    unmatched_adds = 0
-    delete_then_add = 0
-    tombstone = {}
-    for vol, code, key, payload, mdate in events:
-        if not key:
-            continue
-        if code == 2:
-            rec = state.pop(key, None)
-            if rec is not None:
-                tombstone[key] = rec
-            continue
-        prev = state.get(key) or tombstone.pop(key, None)
-        if prev is None:
-            unmatched_adds += 1
-        else:
-            if key not in state:
-                delete_then_add += 1
-            d1, d2 = to_date(prev["Opnamedatum"]), to_date(payload["Opnamedatum"])
-            pairs.append({
-                "key": key,
-                "days": (d2 - d1).days if (d1 and d2) else None,
-                "opnamedatum_1": prev["Opnamedatum"], "opnamedatum_2": payload["Opnamedatum"],
-                "registratiedatum_2": payload["Registratiedatum"],
-                "band_1": prev["Energieklasse"], "band_2": payload["Energieklasse"],
-                "berek_1": prev["Berekeningstype"], "berek_2": payload["Berekeningstype"],
-                "klasse_1": prev["Gebouwklasse"], "klasse_2": payload["Gebouwklasse"],
-                "type_1": prev["Gebouwtype"], "type_2": payload["Gebouwtype"],
-                "subtype_1": prev["Gebouwsubtype"], "subtype_2": payload["Gebouwsubtype"],
-                "bouwjaar_1": prev["Bouwjaar"], "bouwjaar_2": payload["Bouwjaar"],
-                "area_1": prev["GebruiksoppervlakteThermischeZone"],
-                "area_2": payload["GebruiksoppervlakteThermischeZone"],
-                "status_1": prev["Status"], "status_2": payload["Status"],
-                "soort_1": prev["SoortOpname"], "soort_2": payload["SoortOpname"],
-                "pc4": (prev["Postcode"] or payload["Postcode"] or "")[:4],
-            })
-        state[key] = payload
+    # the baseline's own high-water mark: every event at or below it is already
+    # folded into the complete file and must not be replayed over it
+    anchor_vol = int(seq.split(";")[1])
+    events = [e for e in all_events if e[0] > anchor_vol]
+    dropped = [e for e in all_events if e[0] <= anchor_vol]
+    print(f"[anchor] LaatstVerwerkteMutatievolgnummer {anchor_vol:,}; "
+          f"{len(dropped):,} already-incorporated records dropped, "
+          f"{len(events):,} replayed")
 
+    # ---------- 3. replay ----------------------------------------------------
+    def replay(evs):
+        state = dict(state0)
+        pairs = []
+        unmatched_adds = 0
+        delete_then_add = 0
+        tombstone = {}
+        for vol, code, key, payload, mdate in evs:
+            if not key:
+                continue
+            if code == 2:
+                rec = state.pop(key, None)
+                if rec is not None:
+                    tombstone[key] = rec
+                continue
+            prev = state.get(key) or tombstone.pop(key, None)
+            if prev is None:
+                unmatched_adds += 1
+            else:
+                if key not in state:
+                    delete_then_add += 1
+                d1, d2 = to_date(prev["Opnamedatum"]), to_date(payload["Opnamedatum"])
+                pairs.append({
+                    "key": key,
+                    "days": (d2 - d1).days if (d1 and d2) else None,
+                    "opnamedatum_1": prev["Opnamedatum"], "opnamedatum_2": payload["Opnamedatum"],
+                    "registratiedatum_2": payload["Registratiedatum"],
+                    "mutatiedatum_2": mdate,
+                    "band_1": prev["Energieklasse"], "band_2": payload["Energieklasse"],
+                    "berek_1": prev["Berekeningstype"], "berek_2": payload["Berekeningstype"],
+                    "klasse_1": prev["Gebouwklasse"], "klasse_2": payload["Gebouwklasse"],
+                    "type_1": prev["Gebouwtype"], "type_2": payload["Gebouwtype"],
+                    "subtype_1": prev["Gebouwsubtype"], "subtype_2": payload["Gebouwsubtype"],
+                    "bouwjaar_1": prev["Bouwjaar"], "bouwjaar_2": payload["Bouwjaar"],
+                    "area_1": prev["GebruiksoppervlakteThermischeZone"],
+                    "area_2": payload["GebruiksoppervlakteThermischeZone"],
+                    "status_1": prev["Status"], "status_2": payload["Status"],
+                    "soort_1": prev["SoortOpname"], "soort_2": payload["SoortOpname"],
+                    "pc4": (prev["Postcode"] or payload["Postcode"] or "")[:4],
+                })
+            state[key] = payload
+        return pairs, unmatched_adds, delete_then_add
+
+    pairs, unmatched_adds, delete_then_add = replay(events)
     print(f"[replay] {len(pairs):,} supersession pairs, {unmatched_adds:,} adds with no "
           f"incumbent (first-ever certificate for that object), {time.time() - t0:.0f}s")
+    contaminated_pairs, _, _ = replay(all_events)
+    print(f"[replay] unfiltered diagnostic: {len(contaminated_pairs):,} pairs")
+
+    adds = [e for e in events if e[1] == 1]
+    dels = [e for e in events if e[1] == 2]
 
     # ---------- 4. the estimand ---------------------------------------------
     def rate(sel, label):
@@ -239,27 +268,33 @@ def main() -> int:
             "symmetric_noise_floor_2x_towards_G": round(2 * dn / n, 6) if n else None,
         }
 
-    banded = [p for p in pairs if p["band_1"] in RANK and p["band_2"] in RANK
-              and p["days"] is not None]
-    ladder = []
-    r0 = banded
-    ladder.append(rate(r0, "all pairs with two valid bands and two valid dates"))
-    r1 = [p for p in r0 if 1 <= p["days"] <= 730]
-    ladder.append(rate(r1, "short interval, 1 to 730 days"))
-    r2 = [p for p in r1 if p["klasse_1"] == p["klasse_2"]]
-    ladder.append(rate(r2, "+ same building class (W/U)"))
-    r3 = [p for p in r2 if p["berek_1"] == p["berek_2"]]
-    ladder.append(rate(r3, "+ within method (identical Berekeningstype)"))
-    r4 = [p for p in r3 if p["type_1"] == p["type_2"] and p["subtype_1"] == p["subtype_2"]
-          and p["bouwjaar_1"] == p["bouwjaar_2"] and p["area_1"] == p["area_2"]]
-    ladder.append(rate(r4, "+ characteristics identical (type, subtype, build year, area)"))
-    r5 = [p for p in r4 if p["status_1"] == "Bestaand" and p["status_2"] == "Bestaand"]
-    ladder.append(rate(r5, "+ both certificates existing-stock (Status Bestaand)"))
+    def build_ladder(src):
+        banded = [p for p in src if p["band_1"] in RANK and p["band_2"] in RANK
+                  and p["days"] is not None]
+        lad = []
+        r0 = banded
+        lad.append(rate(r0, "all pairs with two valid bands and two valid dates"))
+        r1 = [p for p in r0 if 1 <= p["days"] <= 730]
+        lad.append(rate(r1, "short interval, 1 to 730 days"))
+        r2 = [p for p in r1 if p["klasse_1"] == p["klasse_2"]]
+        lad.append(rate(r2, "+ same building class (W/U)"))
+        r3 = [p for p in r2 if p["berek_1"] == p["berek_2"]]
+        lad.append(rate(r3, "+ within method (identical Berekeningstype)"))
+        r4 = [p for p in r3 if p["type_1"] == p["type_2"] and p["subtype_1"] == p["subtype_2"]
+              and p["bouwjaar_1"] == p["bouwjaar_2"] and p["area_1"] == p["area_2"]]
+        lad.append(rate(r4, "+ characteristics identical (type, subtype, build year, area)"))
+        r5 = [p for p in r4 if p["status_1"] == "Bestaand" and p["status_2"] == "Bestaand"]
+        lad.append(rate(r5, "+ both certificates existing-stock (Status Bestaand)"))
+        # same-method-family variant: both NTA 8800 but any release year
+        r3b = [p for p in r2 if p["berek_1"].startswith("NTA 8800")
+               and p["berek_2"].startswith("NTA 8800")]
+        r4b = [p for p in r3b if p["type_1"] == p["type_2"]
+               and p["subtype_1"] == p["subtype_2"]
+               and p["bouwjaar_1"] == p["bouwjaar_2"] and p["area_1"] == p["area_2"]]
+        return banded, lad, r4, r4b, r5
 
-    # same-method-family variant: both NTA 8800 but any release year
-    r3b = [p for p in r2 if p["berek_1"].startswith("NTA 8800") and p["berek_2"].startswith("NTA 8800")]
-    r4b = [p for p in r3b if p["type_1"] == p["type_2"] and p["subtype_1"] == p["subtype_2"]
-           and p["bouwjaar_1"] == p["bouwjaar_2"] and p["area_1"] == p["area_2"]]
+    banded, ladder, r4, r4b, r5 = build_ladder(pairs)
+    c_banded, c_ladder, _, _, _ = build_ladder(contaminated_pairs)
 
     bands_hist = Counter(
         "negative" if p["days"] < 0 else
@@ -288,10 +323,14 @@ def main() -> int:
         "design": (
             "EP-Online daily mutation feed d20260701-d20260729 replayed against the "
             "v20260701 complete file; each stuurcode-1 add on a BAG addressable-object "
-            "key already carrying a certificate is an observed supersession"
+            "key already carrying a certificate is an observed supersession. Events at "
+            "or below the complete file's LaatstVerwerkteMutatievolgnummer are already "
+            "in the baseline and are dropped before replay."
         ),
         "window": {"from": "2026-07-01", "to": "2026-07-29", "days": 29},
         "mutation_files": per_file,
+        "baseline_last_processed_volgnummer": anchor_vol,
+        "records_dropped_as_already_in_baseline": len(dropped),
         "mutation_records": len(events),
         "mutation_adds": len(adds),
         "mutation_deletes": len(dels),
@@ -312,6 +351,19 @@ def main() -> int:
         ),
         "threshold_flip_E_or_worse": flips(r4, {"E", "F", "G"}),
         "threshold_flip_C_or_better": flips(r4, {"D", "E", "F", "G"}),
+        "least_favourable_cut_existing_stock_only": rate(
+            r5, "+ both certificates existing-stock (Status Bestaand)"
+        ),
+        "anchor_contamination_diagnostic": {
+            "note": (
+                "replaying the retained d20260630 file, whose records the v20260701 "
+                "complete file has already absorbed, re-adds certificates the baseline "
+                "already holds and manufactures self-pairs; these are the figures that "
+                "unfiltered replay produces and they are NOT used anywhere"
+            ),
+            "supersession_pairs": len(contaminated_pairs),
+            "restriction_ladder": c_ladder,
+        },
         "runtime_s": round(time.time() - t0, 1),
     }
     dest = os.path.join(PAPER, "results", "nl_mutation_pairs.json")

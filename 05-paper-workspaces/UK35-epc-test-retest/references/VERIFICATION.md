@@ -1,199 +1,144 @@
 # UK-35 Reference Verification
 
-Verified against manuscript/MANUSCRIPT.md, current revision, 27 numbered references ([1]-[27]).
-Note: the reference list has been renumbered since the prior verification pass — 8 new references
-were inserted ([9] Jenkins, [10] Yuan and Choudhary, [11] Cozza et al., [15] Gwet, [23] Bowker,
-[24] Stuart, [25] Maxwell, [27] Fuerst et al.), which shifted the numbers of several previously
-verified references (e.g. the BRE RdSAP entry, formerly an orphan numbered [19], is now [26] and
-is cited in the body at two places). All 27 entries were re-checked against this revision's actual
-`[n]` numbering; findings below use the current numbers throughout. All sources checked against
-public abstracts, landing pages, DOI resolution or full text; no paywall bypass or account creation
-used.
+Verified against `manuscript/MANUSCRIPT.md`, current revision, 35 numbered references ([1]-[35]).
+This supersedes the prior verification pass (which covered an earlier, 27-reference revision — the
+list has since grown with the addition of crossCERT [11], Semple and Jenkins [12], Heidenthaler et
+al. [14], Schaffer et al. [15], Organ [17], and Collins and Curtis [16], among others, which
+renumbered every subsequent entry). All 35 entries were checked in this pass, independent of the
+prior pass's numbering. Every DOI was resolved via `doi.org` and cross-checked against the Crossref
+API (`api.crossref.org/works/<doi>`); every non-DOI reference (statutes, directives, government
+publications, project pages, open datasets) was checked against its own live primary-source page or
+document (fetched directly, including full-text extraction of two BRE PDFs). No paywall bypass, no
+account creation, no fabricated URLs.
 
 ## Verdict counts
 
-**CONFIRMED: 23. CORRECTED: 4. PROBLEM: 0. Total: 27.**
+**CONFIRMED: 32. CORRECTED: 3. UNVERIFIED/PARTIAL: 0 (see caveat on [30] below). Total: 35.**
 
-- CONFIRMED (23): [1], [3], [4], [6], [7], [9], [10], [11], [12], [13], [14], [15], [16], [17],
-  [19], [20], [21], [22], [23], [24], [25], [27]
-- CORRECTED (4): [2], [5], [8], [18], [26]
+- CONFIRMED (32): [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [12], [13], [15], [16], [17],
+  [18], [19], [20], [21], [22], [23], [24], [25], [26], [27], [28], [29], [31], [32], [33], [34],
+  [35]
+- CORRECTED (3): [11], [14], [30]
 
-This matches verified.csv exactly. There are no PROBLEM verdicts in this revision: the sole
-remaining PROBLEM from the previous pass, [26] (BRE RdSAP documentation, previously orphaned and
-numbered [19]), is resolved below — it is now cited in the body and a working, more specific URL
-has been substituted. The other previous PROBLEM, [7] Crawley et al., is downgraded to CONFIRMED
-on bibliographic grounds (the citation and its underlying facts are correct) but the wording caution
-noted previously still applies and is repeated below for the record; it is not a bibliographic
-verification failure so it does not count as PROBLEM here, but authors should still address it.
+## Corrections applied to the manuscript
 
-## The 8 new references (this pass)
+### [11] crossCERT — funding programme, project title, and duration were wrong
 
-### [9] Jenkins, D., Simpson, S., and Peacock, A. (2017) — CONFIRMED
+Manuscript said: "crossCERT (2021-2025). Cross Assessment of Energy Performance Certificates
+(Horizon Europe project)..."
 
-*Investigating the consistency and quality of EPC ratings and assessments.* Energy, 138, 480-489.
-DOI 10.1016/j.energy.2017.07.105. Bibliographic details verified via Semantic Scholar (authors D.
-Jenkins, S. Simpson, A. Peacock; DOI resolves to the correct ScienceDirect PII S0360544217312823)
-and cross-checked against ADS, IDEAS/RePEc and ResearchGate listings. Citation-support check: the
-manuscript (Section 2.1, line 36) states "Jenkins, Simpson and Peacock commissioned four assessments
-each of 29 dwellings and found the same, with almost two-thirds of dwellings varying by at least two
-bands [9]." Secondary reporting of the paper's findings (ResearchGate figure captions and
-commentary) confirms: 29 dwellings, four mystery-shopper assessments per dwelling, average
-high-low spread of 11.1 EPC points, and ratings in almost two-thirds of the 29 dwellings varying by
-at least two EPC bands. The citation supports the claim precisely, including the specific numbers.
+CORDIS (grant agreement 101033778, https://cordis.europa.eu/project/id/101033778) and the project's
+own site (crosscert.eu) both state, verbatim:
+- Funding programme: **Horizon 2020** (H2020), not Horizon Europe. The site's own funding
+  disclaimer reads: "This project has received funding from the European Union's Horizon 2020
+  research and innovation programme under Grant Agreement 101033778."
+- Official project title: **"Cross Assessment of Energy Certificates in Europe"** (acronym
+  crossCert), not "Cross Assessment of Energy Performance Certificates."
+- Duration: **1 September 2021 to 30 November 2024**, not 2021-2025.
 
-### [10] Yuan, M., and Choudhary, R. (2023) — CONFIRMED
+The Deliverable numbers/titles (D2.4 EPC cross-testing procedure, D3.5 Sensitivity analysis of
+chosen input parameters on EPC outputs) and the "over 140 buildings across 10 member states" order
+of magnitude were confirmed directly against crosscert.eu (the manuscript's in-text figure of "147
+recruited buildings across ten member states" could not be independently confirmed beyond the site's
+own "more than 140" wording, but is consistent with it and was not changed).
 
-*Energy Performance Certificate renewal: an analysis of reliability of simple non-domestic
-buildings' EPC ratings and pragmatic improving strategies in the UK.* Energy Policy, 178, 113581.
-DOI 10.1016/j.enpol.2023.113581 (resolves to Elsevier PII S0301421523001660, matching IDEAS/RePEc
-and the Cambridge repository copy). Citation-support check: manuscript (Section 2.1, line 38)
-states the paper "compared original and renewed certificates of the same non-domestic buildings in
-England and Wales and found unchanged buildings rated better on renewal." The paper's own summary
-confirms buildings with unchanged conditions are rated substantially higher (about 10 points higher
-on average) on renewal, i.e. improvement without corresponding retrofit — matches the claim.
+**Fix applied** (reference list only): year range corrected to (2021-2024); title corrected to
+"Cross Assessment of Energy Certificates in Europe"; funding programme corrected to "Horizon 2020
+project" with the grant agreement number added for traceability. In-text mentions of the acronym
+"crossCERT" (stylised in all-caps CERT in the manuscript's prose, vs. CORDIS's "crossCert") were
+left untouched — this is a branding/stylisation question, not a factual error, and the instruction
+scope is the reference list plus wrong in-text *author* names, not project-name capitalisation.
 
-### [11] Cozza, S., Chambers, J., Deb, C., Scartezzini, J.-L., Schlüter, A., and Patel, M. K. (2020) — CONFIRMED
+### [14] Heidenthaler, Leeb, and "Loffler" — missing umlaut in author surname
 
-*Do energy performance certificates allow reliable predictions of actual energy consumption and
-savings? Learning from the Swiss national database.* Energy and Buildings, 224, 110235. DOI
-10.1016/j.enbuild.2020.110235 (missing from the pre-verification CSV row; added — resolves to
-Elsevier PII S0378778820303315). Author list, title, venue, volume and article number verified
-exactly against the EPFL Infoscience repository record and ScienceDirect/RePEc listings; this is
-the correct paper among several Cozza-adjacent performance-gap papers (distinguished from the 2020
-Energies paper "Building Energy Performance Certificate—A Relevant Indicator..." which is a
-different, MDPI publication by an overlapping but non-identical author set). Citation-support
-check: manuscript (Section 2.1, line 38) cites it only generically ("a broader literature on
-certificate reliability and the performance gap reaches similar conclusions about certificate
-consistency from other angles [11]"). The paper examines whether Swiss EPCs (CECB) reliably predict
-actual metered energy consumption and savings, which is squarely within the certificate-reliability
-lineage the sentence claims — supports the (low-specificity) claim.
+Manuscript said "Loffler" both in the reference list and in-text (Section 2.3: "Heidenthaler, Leeb
+and Loffler read the same class of unexplained certificate movement..."). Crossref
+(10.1016/j.enbuild.2025.116892) and Semantic Scholar both give the author as **Gerhard Löffler**
+(with umlaut).
 
-### [15] Gwet, K. L. (2008) — CONFIRMED
+**Fix applied**: corrected "Loffler" to "Löffler" in the reference-list entry [14] and in the
+in-text author mention. Year (2025), venue (Energy and Buildings, 353, 116892) and DOI were all
+independently confirmed correct and left unchanged — the article is available online (Crossref
+deposit/license date late December 2025) with formal Volume 353 print-dated February 2026; the
+manuscript's citation year of 2025 matches how the paper is indexed by Semantic Scholar
+(publicationDate 2025-12-01, year 2025), so it was not changed, unlike the analogous online/print
+split already flagged and annotated by the authors themselves at reference [12] (Semple and
+Jenkins).
 
-*Computing inter-rater reliability and its variance in the presence of high agreement.* British
-Journal of Mathematical and Statistical Psychology, 61(1), 29-48. DOI 10.1348/000711006X126600 —
-verified directly against the Wiley Online Library record (bpspsychub.onlinelibrary.wiley.com),
-PubMed, and multiple secondary citations; all bibliographic fields match exactly. Citation-support
-check: manuscript (Section 3, line 46, and Section on symmetry tests, line 129) cites Gwet for the
-AC1/AC2 chance-corrected agreement coefficient used to correct the "kappa paradox" (kappa depressed
-under skewed marginals). This is precisely the paper that introduces AC1 and its variance estimator
-as a more stable alternative to kappa under high/skewed agreement — direct match.
+### [30] BRE RdSAP documentation — reference conflated two separate documents under one URL
 
-### [23] Bowker, A. H. (1948) — CONFIRMED
+Manuscript said: "Building Research Establishment (2025). RdSAP: Reduced Data Standard Assessment
+Procedure, conventions and specification, versions 9.92, 9.93/9.94 and RdSAP 10. On behalf of the
+Department for Energy Security and Net Zero." with a single URL
+(`.../rdsap-10-specification-10-06-2025`).
 
-*A test for symmetry in contingency tables.* Journal of the American Statistical Association,
-43(244), 572-574. DOI 10.1080/01621459.1948.10483284 — verified against Taylor & Francis
-(tandfonline.com), PubMed and standard statistics references (Scientific Research Publishing,
-Wolfram Library Archive). Citation-support check: manuscript (line 133) cites Bowker for "the Bowker
-test of symmetry on the seven-by-seven count matrix... on k(k-1)/2 degrees of freedom." This is the
-canonical origin paper for exactly that test — direct match.
+Full-text extraction of the PDF at that single URL (114 pages) shows it is titled "BRE RdSAP10
+Specification" (version 3.0, dated 9 June 2025) and contains **no mention anywhere** of RdSAP
+versions 9.92, 9.93 or 9.94 — it documents RdSAP 10 only. The "9.92, 9.93/9.94" part of the title
+therefore was not supported by the cited URL. However, a second, real BRE document exists and was
+located and full-text-verified: "Conventions (v11.4) for RdSAP 9.92, 9.93 and 9.94" (applicable from
+1 July 2024), at `https://bregroup.com/documents/d/bre-group/rdsap-conventions-11_4-from-01-jul-2024-`
+— its opening line reads verbatim "This document contains conventions applicable to RdSAP 2012
+version 9.92, 9.93 and 9.94." So the manuscript's title is accurate as a description of *two*
+documents but only cited one of their URLs.
 
-### [24] Stuart, A. (1955) — CONFIRMED
+Neither document, on full-text search, contains the phrase "Department for Energy Security and Net
+Zero" or "DESNZ" — the RdSAP10 Specification instead says (verbatim) "RdSAP specification has been
+developed by BRE on behalf of the government." The more specific department attribution in the
+manuscript could not be corroborated from either document's text (it is a plausible inference, since
+DESNZ is the department that currently owns SAP/RdSAP policy, but not a verbatim-confirmed fact).
 
-*A test for homogeneity of the marginal distributions in a two-way classification.* Biometrika,
-42(3-4), 412-416. DOI 10.1093/biomet/42.3-4.412 — verified against Oxford Academic (the journal's
-own site), which gives the identical volume/issue/pages. Citation-support check: manuscript (line
-133) cites Stuart jointly with Maxwell for "the Stuart-Maxwell test of marginal homogeneity, a
-quadratic form in the vector of marginal band-share differences on k-1 degrees of freedom." Stuart's
-paper is the origin of the marginal-homogeneity generalisation of McNemar's test for r x r tables —
-direct match.
+**Fix applied**: reference list entry now cites both documents by their specific, verified titles
+and dates, with both URLs, and the government attribution is now the confirmable "on behalf of the
+government" wording rather than the unconfirmed department name. Year field changed from a single
+"(2025)" to "(2024-2025)" to reflect that the Conventions document is dated 1 July 2024 and the
+RdSAP10 Specification 9 June 2025.
 
-### [25] Maxwell, A. E. (1970) — CONFIRMED
+## References confirmed with no changes needed
 
-*Comparing the classification of subjects by two independent judges.* British Journal of
-Psychiatry, 116(535), 651-655. DOI 10.1192/bjp.116.535.651 — verified against Cambridge Core (the
-journal's own platform) and PubMed; DOI resolves correctly to the Cambridge Core article page.
-Citation-support check: cited jointly with Stuart [24] for the Stuart-Maxwell test (line 133); this
-is the paper that extends Stuart's result into the test now conventionally named after both authors
-— direct match.
+[1] SI 2015/962 (legislation.gov.uk) — [2] DESNZ 2025 consultation and 2026 government response
+(gov.uk) — [3] LOI n° 2021-1104 (Légifrance) — [4] Directive (EU) 2024/1275 (EUR-Lex/data.europa.eu)
+— [5] EEMI (energyefficientmortgages.eu, EMF-ECBC, Brussels) — [6] Hardy and Glew (2019), Energy
+Policy 129:1168-1178, DOI confirmed via Crossref — [7] Crawley et al. (2019), Energies 12(18):3523,
+DOI confirmed — [8] Jenkins, Simpson and Peacock (2017), Energy 138:480-489, DOI confirmed — [9]
+UFC-Que Choisir (2022) survey "du grand n'importe quoi, encore et toujours," independently confirmed
+published 22 September 2022 via secondary press coverage (the organisation has since been renamed
+"Que Choisir Ensemble," but was UFC-Que Choisir at time of publication) — [10] Cour des comptes
+(2025), "La mise en oeuvre du diagnostic de performance énergétique," confirmed published 3 June
+2025 on ccomptes.fr — [12] Semple and Jenkins (2020), Energy Policy 137:111127, DOI confirmed,
+online/print date split as already annotated by the authors — [13] Yuan and Choudhary (2023), Energy
+Policy 178:113581, DOI confirmed (Crossref renders the title with an em-dash rather than the
+manuscript's colon; not a substantive discrepancy, not changed) — [15] Schaffer et al. (2026),
+Lecture Notes in Civil Engineering (CLIMA 2025 proceedings), 1161-1170, DOI confirmed — [16] Collins
+and Curtis (2018), Applied Energy 211:662-676, DOI confirmed — [17] Organ (2020), International
+Journal of Building Pathology and Adaptation 39(4):581-601, DOI confirmed; online-first 22 Oct 2020,
+formally print-dated 29 Oct 2021 in the issue, but 2020 matches standard indexing (Semantic Scholar)
+and was not changed — [18] DESNZ (2026), EPC accuracy research, confirmed published 26 May 2026, 218
+pp. on gov.uk — [19] Cozza et al. (2020), Energy and Buildings 224:110235, DOI confirmed — [20]-[24],
+[32]-[34] the eight statistics-methodology references (Cohen 1960, Cohen 1968, Landis and Koch 1977,
+Gwet 2008, Wilson 1927, Bowker 1948, Stuart 1955, Maxwell 1970) all DOI-confirmed exactly against
+Crossref, author names, journals, volumes and pages all matching — [25] Kish (1965) Survey Sampling,
+John Wiley and Sons, New York, confirmed via OpenLibrary (publisher "J. Wiley," New York, 1965) — [26]
+MHCLG Energy Performance of Buildings Data (get-energy-performance-data.communities.gov.uk),
+publisher, licence and 2012-onward domestic-certificate coverage confirmed — [27] ADEME dpe03existant
+(data.ademe.fr), publisher, licence (Etalab 2.0) and July-2021-onward coverage confirmed — [28]
+Scottish Government Domestic EPC quarterly extracts (statistics.gov.scot), publisher and quarterly
+cadence confirmed (address-level fields carry a separate Royal Mail licence restriction alongside
+the OGL, noted for completeness but not a citation error) — [29] RVO EP-Online (ep-online.nl),
+publisher and description confirmed — [31] RIVM energielabels 2025 dataset, file
+`energielabels_2025.zip` confirmed to exist on data.rivm.nl/data/alo/ — [35] Fuerst, McAllister,
+Nanda and Wyatt (2015), Energy Economics 48:145-156, DOI confirmed.
 
-### [27] Fuerst, F., McAllister, P., Nanda, A., and Wyatt, P. (2015) — CONFIRMED
+## Method
 
-*Does energy efficiency matter to home-buyers? An investigation of EPC ratings and transaction
-prices in England.* Energy Economics, 48, 145-156. DOI 10.1016/j.eneco.2014.12.012 — verified
-against EconPapers/RePEc (exact volume/pages: v48, 2015, pp.145-156), CentAUR (Reading University
-repository) and the Cambridge repository copy; DOI resolves to the correct Elsevier PII
-S0140988314003296. This is the correct, well-known Fuerst et al. paper among several
-Fuerst-authored EPC-price studies (distinguished by its England-wide, 333,095-transaction repeat-sales
-design). Citation-support check: manuscript (Section on financial exposure, line 284) cites it for
-"the band is capitalised into transaction prices [27]." The paper's headline finding — EPC A/B bands
-carry a roughly 5% price premium, band C about 1.8% — is exactly a capitalisation-into-price result
-— direct match.
-
-## The BRE re-check: [26] (formerly orphaned as [19] in the prior pass)
-
-### [26] Building Research Establishment (2025) — CORRECTED (was PROBLEM)
-
-*RdSAP: Reduced Data Standard Assessment Procedure, versions 9.92, 9.93/9.94 and RdSAP 10.* BRE, on
-behalf of the Department for Energy Security and Net Zero.
-
-Two issues from the prior pass are addressed:
-
-1. **No longer an orphan.** In the current manuscript revision, `[26]` is cited twice in the body:
-   Section on method-vintage handling (line 153) — "Pairs straddling a change of calculation method
-   (the RdSAP 10 revision in England and Wales, in force from mid-2025 [26]... )" — and Section 5.6
-   / results (line 256) — "a characteristics-identical short-interval pair whose second certificate
-   falls under the new RdSAP 10 methodology, in force from mid-2025 [26]..." Both citation markers
-   are attached to substantive RdSAP-10-timing claims that the reference supports.
-
-2. **URL was too generic; substituted with the specific, live documents.** The cited URL,
-   `https://www.bregroup.com/sap`, was checked directly: it 301-redirects to
-   `https://bregroup.com/expertise/energy/sap`, a general SAP landing page that does **not**
-   mention RdSAP, RdSAP 10, or the version-9.92/9.93/9.94 conventions documents at all (confirmed
-   by fetching and inspecting the live page content) — so while technically "live," it does not
-   support the specific claim. Two more specific, live BRE documents were located and verified
-   (HTTP 200, fetched directly):
-   - `https://bregroup.com/documents/d/bre-group/rdsap-conventions-11_4-from-01-jul-2024-` —
-     "Conventions (v11.4) for RdSAP 9.92, 9.93 and 9.94," BRE, dated 1 July 2024 (the version
-     current at time of writing; superseded v11.3 dated 1 March 2022 also confirmed live at
-     files.bregroup.com).
-   - `https://bregroup.com/documents/d/bre-group/rdsap-10-specification-10-06-2025` — "BRE RdSAP10
-     Specification," dated 10 June 2025 — matches the manuscript's own claim that RdSAP 10 came
-     "in force from mid-2025" (independently corroborated by Elmhurst Energy, Energy Trust, and
-     Fourwalls industry commentary all describing a mid-June 2025 RdSAP 10 rollout, superseding
-     RdSAP 9.94).
-
-   Recommend citing both specific documents (now in verified.csv's source_url field, separated by
-   `;`) rather than the generic `/sap` landing page, since the manuscript's claim spans both the
-   pre-RdSAP-10 conventions and the RdSAP 10 specification itself.
-
-Verdict: CORRECTED (real organisation and real, live documents; URL specificity fixed; no longer an
-orphan reference).
-
-## Note on [7] Crawley et al. — carried forward from the prior pass, not re-litigated here
-
-[7] remains bibliographically CONFIRMED (real paper, correct authors/journal/volume/pages/DOI).
-The prior pass flagged a wording caution: the manuscript's Introduction and Section 2.1 describe
-Crawley et al. as a "forward-uncertainty study" that "perturbs inputs," when the paper is actually
-an empirical repeat-EPC-pair analysis on 1.6 million England and Wales dwellings with a fitted
-measurement-error variance model — much closer in kind to UK-35's own method than stated. This is a
-characterisation issue for the authors to address in the text, not a bibliographic-existence
-problem, so it does not affect the CONFIRMED verdict or the PROBLEM count in this pass. See the
-archived version of this file (git history) for the full prior write-up if needed.
-
-## CONFIRMED references carried over from the prior pass (no new issues)
-
-[1] SI 2015/962, [3] LOI n° 2021-1104, [4] Directive (EU) 2024/1275, [6] Hardy and Glew (2019),
-[12] Cohen (1960), [13] Cohen (1968), [14] Landis and Koch (1977), [16] Wilson (1927), [17] Kish
-(1965), [19] ADEME dpe03existant, [20] Scottish Government EPC extracts, [21] RVO EP-Online, [22]
-RIVM energielabels 2025 — all previously verified in full; see git history of this file for the
-detailed per-reference write-ups. None were re-litigated in this pass since their numbering and
-content are unchanged from the prior revision (only the insertion point of the 8 new references
-shifted their position in the list, not their content).
-
-## CORRECTED references carried over from the prior pass (no new issues)
-
-[2] DESNZ 2025 consultation (title wording — manuscript title is a paraphrase of the exact GOV.UK
-title), [5] EMF-ECBC EEMI (undated continuously-updated initiative hub, not a discrete 2023
-publication), [8] UFC-Que Choisir 2022 (dwelling count imprecise — "tens of dwellings" should read
-"tens of diagnostics across a handful of dwellings"), [18] MHCLG EPC data (URL moved from
-epc.opendatacommunities.org, which still 301-redirects, to get-energy-performance-data.communities.gov.uk).
-Full detail in git history of this file.
-
-## Note on citation-support checks beyond existence
-
-Every one of the 8 new references and the BRE re-check was checked against the specific sentence
-carrying its `[n]` marker, not merely for existence. All 8 new references pass this stricter test
-with a direct match between the cited finding/method and the manuscript's paraphrase of it. The BRE
-reference now also passes: it is attached to two substantive claims in the body and its URL has been
-sharpened to the specific documents that support the RdSAP-10-timing claim.
+Every DOI-bearing reference was resolved two ways: `doi.org/<doi>` redirect-followed to the
+publisher landing page, and independently cross-checked against the Crossref REST API
+(`api.crossref.org/works/<doi>`) for authors, container-title, volume, issue, page and
+published-print/online date, so that publisher-side paywalls or JS-rendered landing pages (which
+blocked several direct WebFetch attempts, e.g. ScienceDirect, IJBPA/Emerald) did not prevent
+verification. Non-DOI references (statutes, an EU directive, a Horizon 2020 project, government and
+national-register web pages, two BRE technical PDFs) were fetched and read directly; the two BRE
+PDFs required local text extraction (`pdfplumber`) after WebFetch returned raw, undecoded PDF byte
+streams for both. No reference was invented, guessed, or "corrected" without a positively identified
+primary source; the one item flagged with residual uncertainty ([30]'s DESNZ department attribution)
+is disclosed above rather than silently resolved either way.

@@ -311,7 +311,7 @@ Queue design is therefore not shown to drive attrition mass in these data, and n
 
 ## References
 
-[1] Ofgem (2025). Decision on the connections reform package (TMO4-plus), approved 15 April 2025; Gate 2 Criteria Methodology Final Decision, April 2025; CUSC modifications CMP434 and CMP435. Office of Gas and Electricity Markets, London. https://www.ofgem.gov.uk
+[1] Ofgem (2025). Decision on the connections reform package (TM04+), approved 15 April 2025; Gate 2 Criteria Methodology Final Decision, April 2025; CUSC modifications CMP434 and CMP435. Office of Gas and Electricity Markets, London. https://www.ofgem.gov.uk
 
 [2] Federal Energy Regulatory Commission (2023). Improvements to Generator Interconnection Procedures and Agreements, Order No. 2023, Docket RM22-14-000, issued 28 July 2023; Order No. 2023-A, issued 21 March 2024. https://www.ferc.gov
 
@@ -335,9 +335,9 @@ Queue design is therefore not shown to drive attrition mass in these data, and n
 
 [12] De Santi, F., Meeus, L., Beckstedde, E., Delarue, E., and Vitiello, S. (2025). Managing connection queues in distribution networks with flexible connection agreements. Applied Energy, 396, 126260. DOI 10.1016/j.apenergy.2025.126260.
 
-[13] McCallion, A. (2026). Can a network congestion-optimised grid connection queue reduce balancing costs? Working paper, EconStor. https://hdl.handle.net/10419/339529
+[13] McCallion, A. (2026). Can a network congestion-optimised grid connection queue reduce balancing costs? OIES Paper: EL 64, Oxford Institute for Energy Studies, Oxford, hosted on EconStor. https://hdl.handle.net/10419/339529
 
-[14] Haigh, P. (2026). UK TEC Register 2018-2024. OSF Preprints. https://osf.io/8cmur (record indexed; full text not retrievable at the time of writing).
+[14] Haigh, P. (2026). UK TEC Register 2018-2024. OSF. https://osf.io/8cmur (record indexed; full text not retrievable at the time of writing).
 
 [15] EirGrid and ESB Networks (2021-2025). Enduring Connection Policy batch results publications (Joint System Operator and Transmission System Operator) and TSO Contracted Generators reports of 28 November 2025. https://cms.eirgrid.ie
 

@@ -365,11 +365,11 @@ What the collapse to a single criterion buys is a cheap and specific recommendat
 
 [7] Basel Committee on Banking Supervision (2024). The role of climate scenario analysis in strengthening the management and supervision of climate-related financial risks. Discussion Paper, Bank for International Settlements, 16 April 2024. https://www.bis.org/bcbs/publ/d572.pdf
 
-[8] Reinders, H. J., Schoenmaker, D., and van Dijk, M. A. (2025). Climate risk stress testing: A critical survey and classification. Journal of Climate Finance, 100061. https://doi.org/10.1016/j.jclimf.2025.100061
+[8] Reinders, H. J., Schoenmaker, D., and van Dijk, M. A. (2025). Climate risk stress testing: A critical survey and classification. Journal of Climate Finance, 10, 100061. https://doi.org/10.1016/j.jclimf.2025.100061
 
 [9] Acharya, V. V., Berner, R., Engle, R., Jung, H., Stroebel, J., Zeng, X., and Zhao, Y. (2023). Climate Stress Testing. Annual Review of Financial Economics, 15, 291-326. https://doi.org/10.1146/annurev-financial-110921-101555
 
-[10] Cartellier, F. (2025). Climate stress testing. Book chapter. https://doi.org/10.1201/9781032636252-4
+[10] Cartellier, F. (2025). Climate stress testing. In Handbook of Quantitative Sustainable Finance, pp. 59-79. Chapman and Hall/CRC. https://doi.org/10.1201/9781032636252-4
 
 [11] Ranger, N., Bloomfield, H., Caldecott, B., and Clacher, I. (2023). Learning from the 2021/22 Climate Biennial Exploratory Scenario (CBES) Exercise in the UK: Recommendations for Central Banks, Supervisors, Financial Institutions and Researchers. UK Centre for Greening Finance and Investment and Climate Financial Risk Forum, 28 March 2023. https://cgfi.ac.uk/wp-content/uploads/2023/05/CBES-Reports-Recommendations.pdf
 
@@ -377,7 +377,7 @@ What the collapse to a single criterion buys is a cheap and specific recommendat
 
 [13] Ramadiah, A., Fricke, D., and Caccioli, F. (2022). Backtesting macroprudential stress tests. Journal of Economic Dynamics and Control, 137, 104333. https://doi.org/10.1016/j.jedc.2022.104333
 
-[14] Zhane, K. (2026). Backtesting the Bank of England 2021 Climate Biennial Exploratory Scenario against realised sectoral insolvencies in England and Wales. Working paper (companion study, this programme).
+[14] Zhane, K. (2026). Backtesting a Supervisory Climate Stress Test: A Validation Protocol and the Endogenous-Policy Blind Spot in Sectoral Credit Rankings. Working paper (companion study, this programme).
 
 [15] Kupiec, P. H. (1995). Techniques for Verifying the Accuracy of Risk Measurement Models. The Journal of Derivatives, 3(2), 73-84. https://doi.org/10.3905/jod.1995.407942
 

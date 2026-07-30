@@ -251,7 +251,7 @@ d.text(0.0, 0.545,
        f"     leave the clean set (including the UK-M4 exemplar, payment_deferral).\n"
        f"(ii)  population history alone fails in {N_BACKFILL} of 5 registers under backfill,\n"
        f"     so the audit must join population history to release documentation.\n"
-       f"(iii) NL EP-Online blocked user-side: three verified countries, not four.",
+       f"(iii) NL EP-Online now computed: four verified countries, five registers.",
        transform=d.transAxes, ha="left", va="top", fontsize=7.3, color=INK)
 
 # HAC magnitude warrant, log-scale inset

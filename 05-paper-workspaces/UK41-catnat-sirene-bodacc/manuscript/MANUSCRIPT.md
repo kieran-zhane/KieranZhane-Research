@@ -354,15 +354,15 @@ The finding that survives is the measurement one. Because SIRENE carries both ad
 
 ## References
 
-[1] Republique francaise (1982). Loi n. 82-600 du 13 juillet 1982 relative a l'indemnisation des victimes de catastrophes naturelles. Journal Officiel de la Republique francaise, 14 July 1982. https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068592/
+[1] Republique francaise (1982). Loi n. 82-600 du 13 juillet 1982 relative a l'indemnisation des victimes de catastrophes naturelles. Journal Officiel de la Republique francaise, 14 July 1982. https://www.legifrance.gouv.fr/loda/id/LEGITEXT000006068755/
 
 [2] Ministere de la Transition ecologique (2026). Base GASPAR: arretes de catastrophe naturelle, via Georisques. Bulk export gaspar.zip, vintage 2026-07-08. Licence Ouverte (Etalab). https://files.georisques.fr/GASPAR/gaspar.zip
 
-[3] Republique francaise. Code des assurances, articles L125-1 et seq. (regime d'assurance des catastrophes naturelles). https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073984/
+[3] Republique francaise. Code des assurances, articles L125-1 et seq. (regime d'assurance des catastrophes naturelles). https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006073984/
 
-[4] Caisse Centrale de Reassurance (2025). Les catastrophes naturelles en France: bilan 1982-2025, 11th annual edition. CCR, Paris. https://www.ccr.fr/
+[4] Caisse Centrale de Reassurance (2025). Les catastrophes naturelles en France: bilan 1982-2025, 11th annual edition. CCR, Paris. https://www.ccr.fr/les-catastrophes-naturelles-en-france-bilan-1982-2025/
 
-[5] Cour des comptes (2026). L'assurance des catastrophes naturelles: un enjeu de soutenabilite financiere. Cour des comptes, Paris. https://www.ccomptes.fr/
+[5] Cour des comptes (2026). L'assurance des catastrophes naturelles: un enjeu de soutenabilite financiere. Cour des comptes, Paris. https://www.ccomptes.fr/fr/publications/lassurance-des-catastrophes-naturelles-un-enjeu-de-soutenabilite-financiere
 
 [6] de l'Estoile, E., Kerdelhue, L., and Verdier, T. (2025). Container or Content: from Flood Hazards on Firms' Physical Assets to Credit Risks. Banque de France Working Paper No. 1022. (Title, authors, abstract, keywords and JEL codes verified via IDEAS/RePEc and EconPapers.)
 
@@ -378,13 +378,13 @@ The finding that survives is the measurement one. Because SIRENE carries both ad
 
 [12] Zhane, K. (2026). The registered-address artefact in firm-level exposure attribution. Working paper, this programme.
 
-[13] Ai, L., and Gao, L. S. (2023). Firm-level risk of climate change: Evidence from climate disasters. Global Finance Journal, 55. Publisher item S1044028322001077. (DOI not verified at the time of writing.)
+[13] Ai, L., and Gao, L. S. (2023). Firm-level risk of climate change: Evidence from climate disasters. Global Finance Journal, 55 (Issue C), article 100805. DOI 10.1016/j.gfj.2022.100805.
 
 [14] Cole, M. A., Elliott, R. J. R., Okubo, T., and Strobl, E. (2019). Natural disasters and spatial heterogeneity in damages: the birth, life and death of manufacturing plants. Journal of Economic Geography, 19(2), 373-408. DOI 10.1093/jeg/lbx037.
 
 [15] Basker, E., and Miranda, J. (2018). Taken by storm: business financing and survival in the aftermath of Hurricane Katrina. Journal of Economic Geography, 18(6), 1285-1313. DOI 10.1093/jeg/lbx023.
 
-[16] Poontirakul, P., Brown, C., Noy, I., Seville, E., and Vargo, J. The role of commercial insurance in post-disaster recovery: quantitative evidence from the 2011 Christchurch earthquake. (Authors and title confirmed; journal, year, volume and DOI pending verification, see Section 6.5.)
+[16] Poontirakul, P., Brown, C., Seville, E., Vargo, J., and Noy, I. (2017). Insurance as a Double-Edged Sword: Quantitative Evidence from the 2011 Christchurch Earthquake. The Geneva Papers on Risk and Insurance - Issues and Practice, 42(4), 609-632. DOI 10.1057/s41288-017-0067-y. (Published version of the 2016 Victoria University of Wellington working paper "The role of commercial insurance in post-disaster recovery: quantitative evidence from the 2011 Christchurch earthquake"; title, author order, journal, volume/issue, pages and DOI confirmed via Crossref.)
 
 [17] Rehse, D., Riordan, R., Rottke, N., and Zietz, J. (2019). The effects of uncertainty on market liquidity: Evidence from Hurricane Sandy. Journal of Financial Economics, 134(2), 318-332. DOI 10.1016/j.jfineco.2019.04.006.
 
