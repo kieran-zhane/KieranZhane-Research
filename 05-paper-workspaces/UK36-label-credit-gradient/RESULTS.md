@@ -174,10 +174,92 @@ resolved, national only). The county possession outcome named at Stage-0 as a G1
 check therefore does not exist open, and the Irish leg enters the matrix as a
 county-grain label census (1,350,427 BER audits, 52 counties, 2009-2026, fuel
 dimension in the same cube) with a national-only outcome caveat (CBI PDH over-90-day
-arrears 3.13 per cent at 2025Q4). Netherlands: the label side stays blocked pending
-the user-side EP-Online key (free, instant); the WSNP outcome panel is in hand from
-Stage-0. Neither leg contributes a gradient row, and the matrix says so rather than
-padding.
+arrears 3.13 per cent at 2025Q4). The Irish leg therefore contributes no gradient
+row, and the matrix says so rather than padding. The Netherlands, the other leg
+audited as absent at Stage-0, is no longer absent: the EP-Online key was obtained and
+the Dutch gradient row is computed in Finding 7a below.
+
+## Finding 7a - the Netherlands agrees with the null, and its fuel attack does almost nothing
+
+The Dutch leg was built after the other three were fixed and was run through the same
+`poisson_gradient` function on the same rung definitions, so it is a replication and
+not a re-specification. The panel is 1,388 gemeente-years on 286 municipalities from
+2015 to 2024, carrying 43,515 WSNP statutory debt-relief entries against 5,112,661
+dwelling certificates. Exposure spread is real: the gemeente share of dwelling
+certificates rated E or worse runs from 0.07 to 24.23 per cent with a median of 10.64,
+against a national figure of 10.40.
+
+The result is a null on every rung. S0 1.209 (0.909 to 1.609), A1 1.222 (0.947 to
+1.577), A2 1.104 (0.858 to 1.421), S3 1.107 (0.882 to 1.389), and the least favourable
+cut, the 2022-2024 window under S3, is 0.941 (0.611 to 1.450). The Netherlands
+therefore AGREES with the cross-country null, and the count of countries whose
+conditional gradient survives its least favourable cut stays at zero, now out of four
+rather than three. Adding a fourth country moves the pooled fixed-effect S3 from 1.078
+to 1.079 (1.034 to 1.125) and leaves the heterogeneity statistic at I-squared 0.00, so
+the Dutch point estimate of 1.107 is not in tension with the English 1.114 or the
+French 1.052; it simply cannot resolve them.
+
+That last point is the honest reading and it must not be overstated in either
+direction. The Dutch MDE at 80 per cent power is 1.383 on the S3 rung and 1.853 on the
+least favourable cut, so this leg is an informative null only against gradients above
+roughly 38 per cent per 10 percentage points, and it cannot rule out a gradient of the
+size England and Wales reports. The positive controls fire hard on the same rows, mean
+standardised household income at a rate ratio of 0.604 per standard deviation
+(p 3.7e-13) and mean WOZ property value at 0.704 (p 1.5e-06), so the outcome, the
+offset and the clustering are all working and the failure to detect a label gradient is
+specific to the label exposure. But a positive control on the deprivation variable does
+not transfer power to the exposure variable, and we do not claim that it does.
+
+The genuinely new finding in the Dutch leg is about the fuel attack rather than the
+gradient. In England and Wales, holding off-gas composition fixed moves the estimate
+from 0.949 to 1.198 and reverses its sign, which is the paper's central result. In the
+Netherlands the same control moves it from 1.209 to 1.222, which is nothing. The reason
+is visible in the data: the median Dutch gemeente has only 2.97 per cent of its
+dwellings off gas altogether, against median off-gas shares of 16.1 per cent in England
+and Wales, 18.7 in Scotland and 62.9 in France. A confounder cannot confound where it
+does not vary. This is a heterogeneity finding about the confounder and not about the
+gradient, and it sharpens the paper's claim rather than complicating it: the fuel
+correction is essential where off-grid heating is common and irrelevant where a country
+has near-universal gas connection, so the size of the correction is a property of the
+national heating stock and is predictable in advance from it.
+
+Three deviations from the harmonised construction were forced by the data and are
+reported rather than smoothed over.
+
+1. The fuel variable is external. In the other three legs the fuel shares are built
+   from the certificate register itself, which is what makes the within-mains-gas
+   exposure possible. EP-Online carries no heating-fuel field among its 42 columns, so
+   the off-gas control comes from a separate CBS dwelling-stock table (84948NED, 2022
+   vintage, share of dwellings with no gas consumption at all). The A1 control is
+   therefore available, but `share_efg_gas` requires fuel at certificate level and
+   cannot be constructed for the Netherlands from open data at any price. The two
+   within-gas rungs are NOT IDENTIFIED for this country, are not estimated, and their
+   pooled figures remain three-country. That is a gap in the replication matrix and it
+   is left visible.
+2. The exposure is a single cross-section. EP-Online publishes the current label of
+   each building and purges superseded ones, so there is no label history to vary by
+   year and the year fixed effects carry all time variation. The French leg already
+   holds its Filosofi conditioners fixed for a related reason.
+3. The outcome is suppressed and rounded. CBS suppresses WSNP counts below ten and
+   rounds the rest to multiples of five, so coverage falls from 266 gemeenten in 2015
+   to 67 in 2023 and the missingness is correlated with municipality size. The panel is
+   what survives that, the MDE is computed on it, and no null is asserted without one.
+
+The gemeente vintage problem is solved and measured. The BAG object identifier carries
+the municipality of FIRST registration, so 121 pre-merger codes carried 503,140
+certificates, 8.78 per cent of the total, under municipalities that no longer exist. No
+CBS reclassification crosswalk exists in machine-readable open form: the OData catalogue
+returns one hit for "herindeling" (a 2000-2002 election table) and none for "Gemeentelijke
+indeling", and the "Gebieden in Nederland" series lists each year's live codes and notes
+amalgamation dates in free text without any old-code to new-code mapping. A
+register-internal rule is used instead, in `10_nl_gemeente_vintage.py`: a certificate
+already on a live 2026 code is never moved, and a certificate on a defunct code is
+assigned to the modal live code among the certificates sharing its four-digit postcode
+district. The rule is then audited on the population it does not touch, which is the
+point of it: applied to the 5,228,989 certificates whose gemeente is already known, it
+reproduces that gemeente for 99.9977 per cent of them. It resolves 484,315 of the
+503,140 defunct-code certificates and leaves 18,825, or 0.33 per cent of all
+certificates, unresolved.
 
 ## Finding 7 - G1 assets built and banked for the manuscript
 
@@ -252,8 +334,11 @@ drop from the 2024 cross-section only).
   driven by dwelling fabric from one driven by unobserved within-LA sorting of
   financially fragile households into old housing; no open register carries the
   joint distribution. It cannot say anything about arrears short of court or
-  statutory action. It cannot yet add the Dutch or Irish gradient rows; both
-  absences are audited and documented, not assumed. G3 must still clear the two
+  statutory action. It cannot add the Irish gradient row, because no sub-national
+  Irish outcome exists in machine-readable form, and that absence is audited and
+  documented rather than assumed. The Dutch row is now computed, but on a weaker
+  footing than the other three: an external fuel control, a fixed-vintage exposure, a
+  suppressed outcome and no within-gas rung. G3 must still clear the two
   central-bank in-house checks named in the SPEC (CBI BER x arrears, BdF DPE x
   surendettement) before any first-claim language.
 - Determinism. SEED=0 throughout; nothing stochastic beyond it. Full G2 re-run

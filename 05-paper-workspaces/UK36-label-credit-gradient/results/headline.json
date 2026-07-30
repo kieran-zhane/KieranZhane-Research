@@ -97,6 +97,6 @@
   },
   "absent_legs": {
     "ireland": "county-grain outcome does not exist machine-readable (data.courts.ie audited at G1); leg is national-only",
-    "netherlands": "label side blocked pending user-side EP-Online key"
+    "netherlands": "no longer absent: computed as a fourth leg in 11_nl_g2_leg.py, results/nl_g2_leg.json"
   }
 }

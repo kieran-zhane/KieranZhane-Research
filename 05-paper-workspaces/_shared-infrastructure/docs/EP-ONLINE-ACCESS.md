@@ -168,9 +168,17 @@ the complete file, and does: 41,288 same-dwelling supersession pairs were
 reconstructed for the 29-day window 1 to 29 July 2026, of which 443 survive the
 paper's short-interval, within-method, characteristics-identical restriction, at
 a band-disagreement rate of 27.54 per cent (Wilson 95 per cent interval 23.59 to
-31.88). That sits between the England and Wales figure of 24.8 to 31.5 per cent
-and the French figure of 17.4 to 23.4 per cent, and it is an independent third
-register rather than a restatement of either. Code:
+31.88). On the STOCK basis that sits between the England and Wales figure of 24.8
+to 31.5 per cent and the French figure of 17.4 to 23.4 per cent, but that
+comparison is not like for like and should not be quoted: the Dutch figure comes
+from a single 29-day inflow window, and on the matched one-month-inflow basis the
+ordering is England and Wales 44.67 per cent, France 28.90 per cent, Netherlands
+27.43 per cent, so the Netherlands is the LOWEST of the three rather than the
+middle. See UK-35 section 5 for the design-effect calculation that governs this:
+a one-month window carries a design effect of 63.5 in England and Wales and 35.8
+in France, inflating the interval roughly eightfold and sixfold respectively, so
+the Dutch Wilson interval materially understates uncertainty about the Dutch
+register. Code:
 UK35-epc-test-retest/code/09_nl_mutation_pairs.py, with an archive-based rebuild
 route at code/nl_build_pairs.py; results in results/nl_mutation_pairs.json and
 the pair panel in data/processed/nl_repeat_pairs_202607.csv.
@@ -238,10 +246,10 @@ register that retained supersessions would show millions.
 The consequence for the design is that the Dutch leg rests on the mutation feed,
 not the complete file, and the mutation feed retains one month. Everything before
 2026-06-30 is unrecoverable from this API. What is recoverable is the flow: each
-monthly cycle yields on the order of 45,000 supersession pairs, so a daily cron
-started now accumulates a Dutch repeat-pair panel at roughly half a million pairs
-a year, and the panel already computed for July 2026 is a real, publishable third
-register rather than a placeholder.
+monthly cycle yields on the order of 41,000 supersession pairs, about 1,424 per
+captured day, so a daily cron started now accumulates a Dutch repeat-pair panel
+at roughly half a million pairs a year, and the panel already computed for July
+2026 is a real, publishable third register rather than a placeholder.
 
 ## 9. Remaining limitations
 
@@ -254,18 +262,30 @@ register rather than a placeholder.
    one-month-inflow design as a like-for-like check.
 3. Within-method is stricter in the Netherlands than elsewhere. NTA 8800 is
    re-released annually, so requiring an identical Berekeningstype cuts the
-   short-interval sample from 3,441 pairs to 703. The looser variant, both
-   certificates under any NTA 8800 release, leaves 1,120 characteristics-identical
-   pairs but disagrees at 53.75 per cent, which is itself a finding: crossing an
-   NTA 8800 release boundary moves the letter far more often than staying inside
-   one.
+   short-interval, same-class sample from 3,401 pairs to 676. The looser variant,
+   both certificates under any NTA 8800 release, leaves 1,108
+   characteristics-identical pairs but disagrees at 54.24 per cent (Wilson 95 per
+   cent interval 51.30 to 57.16), which is itself a finding: crossing an NTA 8800
+   release boundary moves the letter far more often than staying inside one.
 4. Deletion records are contentless. A stuurcode-2 record carries only the
    address, so the superseded label must come from the standing state. Replay
    without a complete-file baseline recovers nothing.
 5. Gemeente vintage. The BAG prefix is the municipality of first registration,
-   so 121 pre-merger codes carry 8.78 per cent of certificates. Aligning both
-   sides of the UK-36 panel on one vintage needs the CBS gemeente reclassification
-   table, which is open and small.
+   so 121 pre-merger codes carry 8.78 per cent of certificates. RESOLVED
+   2026-07-30, but not by the route this document previously assumed. There is no
+   CBS gemeente reclassification table in machine-readable open form: the OData
+   catalogue returns one hit for "herindeling" (a 2000-2002 election table) and
+   none for "Gemeentelijke indeling", and the "Gebieden in Nederland" series lists
+   each year's live codes with amalgamation dates in free text but carries no
+   old-code to new-code mapping. The earlier claim that the table "is open and
+   small" was wrong and is withdrawn. UK-36 uses a register-internal rule instead
+   (UK36-label-credit-gradient/code/10_nl_gemeente_vintage.py): a certificate on a
+   live 2026 code is never moved, and one on a defunct code is assigned to the
+   modal live code among the certificates sharing its four-digit postcode
+   district. Audited against the 5,228,989 certificates whose gemeente is already
+   known, the rule reproduces it for 99.9977 per cent of them; it resolves 484,315
+   of the 503,140 defunct-code certificates and leaves 18,825, or 0.33 per cent of
+   all certificates, unassigned.
 6. Private records are excluded from the public files entirely, so the register
    is not a complete census of registered labels. RVO does not publish the
    suppressed count.
@@ -283,11 +303,32 @@ register rather than a placeholder.
     python _shared-infrastructure/code/ep_online_totaalbestand_scan.py
     python UK35-epc-test-retest/code/08_nl_totaalbestand_duplicates.py
     python UK35-epc-test-retest/code/09_nl_mutation_pairs.py
+    python UK35-epc-test-retest/code/10_matched_inflow.py
     python UK36-label-credit-gradient/code/08_nl_ep_online_labels.py
+    python UK36-label-credit-gradient/code/09_nl_cbs_covariates.py
+    python UK36-label-credit-gradient/code/10_nl_gemeente_vintage.py
+    python UK36-label-credit-gradient/code/11_nl_g2_leg.py
     python UK39-field-birthdays/code/11_nl_ep_online_field_matrix.py
+    python UK39-field-birthdays/code/12_nl_break_battery.py
 
 All six run on the shared venv, are SEED=0 and deterministic, and pace themselves
 at 1.5 seconds between API calls with an identifying User-Agent. The fetch script
 is idempotent: files already on disk are checksummed rather than re-downloaded.
 The complete file is stored once and hard-linked into the three workspaces, so
 the 228 MB retrieved occupies 228 MB rather than 686 MB.
+
+There is also an offline rebuild route that does not touch the API at all.
+UK35-epc-test-retest/code/nl_build_pairs.py rebuilds the Dutch panel from the
+shared capture archive at
+_shared-infrastructure/data/snapshots/ep_online/mutations/, for any date range
+via --from and --to, replaying against the complete-file baseline given by
+--baseline. It checksums every archive file against the capture manifest before
+use and reports any requested day the archive does not hold. --verify checks the
+rebuild against the published figures and exits non-zero on any mismatch, which
+is what makes the Dutch leg reproducible from the archive rather than from a live
+pull inside the one-month retention window:
+
+    python UK35-epc-test-retest/code/nl_build_pairs.py --verify
+
+The --replay-all flag reproduces the superseded pre-correction ladder described
+in section 7 and is a diagnostic only; nothing in the paper uses it.

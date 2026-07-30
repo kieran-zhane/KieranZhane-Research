@@ -9,7 +9,7 @@
 # per-country log rate ratios (fixed effect and DerSimonian-Laird random
 # effects; the cross-country comparison is a replication table, never a
 # pooled regression). Ireland (no sub-national outcome) and the Netherlands
-# (label side blocked pending the user-side EP-Online key) enter the matrix
+# (Ireland: no sub-national outcome) enters the matrix here as an audited
 # as honestly absent. SEED=0; deterministic.
 
 import json
@@ -206,7 +206,7 @@ out["descriptive_Q5_Q1_rate_ratio"] = {
 out["absent_legs"] = {
     "ireland": "county-grain outcome does not exist machine-readable "
                "(data.courts.ie audited at G1); leg is national-only",
-    "netherlands": "label side blocked pending user-side EP-Online key",
+    "netherlands": "no longer absent: computed as a fourth leg in 11_nl_g2_leg.py, results/nl_g2_leg.json",
 }
 
 for k, v in out["S0_unconditional"].items():
