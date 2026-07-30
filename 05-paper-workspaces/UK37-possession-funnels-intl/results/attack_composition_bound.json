@@ -1,0 +1,2354 @@
+{
+ "script": "11_attack_composition_bound.py",
+ "seed": 0,
+ "bound_by_year": {
+  "regulated": {
+   "2bin": [
+    {
+     "year": 2010,
+     "w_ie": [
+      0.2959,
+      0.7041
+     ],
+     "w_ew": [
+      0.3196,
+      0.6804
+     ],
+     "bound_low": 0.966,
+     "bound_high": 1.08,
+     "theta_observed": 17.333,
+     "theta_ci95": [
+      15.626,
+      19.226
+     ],
+     "residual_theta_over_U": 16.05,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2011,
+     "w_ie": [
+      0.2649,
+      0.7351
+     ],
+     "w_ew": [
+      0.3274,
+      0.6726
+     ],
+     "bound_low": 0.915,
+     "bound_high": 1.236,
+     "theta_observed": 17.368,
+     "theta_ci95": [
+      16.027,
+      18.821
+     ],
+     "residual_theta_over_U": 14.055,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2012,
+     "w_ie": [
+      0.2006,
+      0.7994
+     ],
+     "w_ew": [
+      0.3391,
+      0.6609
+     ],
+     "bound_low": 0.827,
+     "bound_high": 1.691,
+     "theta_observed": 21.071,
+     "theta_ci95": [
+      19.435,
+      22.844
+     ],
+     "residual_theta_over_U": 12.462,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1583,
+      0.8417
+     ],
+     "w_ew": [
+      0.3384,
+      0.6616
+     ],
+     "bound_low": 0.786,
+     "bound_high": 2.137,
+     "theta_observed": 16.122,
+     "theta_ci95": [
+      15.0,
+      17.328
+     ],
+     "residual_theta_over_U": 7.543,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1149,
+      0.8851
+     ],
+     "w_ew": [
+      0.3396,
+      0.6604
+     ],
+     "bound_low": 0.746,
+     "bound_high": 2.957,
+     "theta_observed": 6.506,
+     "theta_ci95": [
+      6.148,
+      6.885
+     ],
+     "residual_theta_over_U": 2.2,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.1026,
+      0.8974
+     ],
+     "w_ew": [
+      0.3217,
+      0.6783
+     ],
+     "bound_low": 0.756,
+     "bound_high": 3.136,
+     "theta_observed": 2.415,
+     "theta_ci95": [
+      2.285,
+      2.552
+     ],
+     "residual_theta_over_U": 0.77,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1093,
+      0.8907
+     ],
+     "w_ew": [
+      0.2574,
+      0.7426
+     ],
+     "bound_low": 0.834,
+     "bound_high": 2.355,
+     "theta_observed": 1.295,
+     "theta_ci95": [
+      1.226,
+      1.367
+     ],
+     "residual_theta_over_U": 0.55,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1139,
+      0.8861
+     ],
+     "w_ew": [
+      0.2526,
+      0.7474
+     ],
+     "bound_low": 0.843,
+     "bound_high": 2.217,
+     "theta_observed": 1.336,
+     "theta_ci95": [
+      1.259,
+      1.417
+     ],
+     "residual_theta_over_U": 0.602,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.1087,
+      0.8913
+     ],
+     "w_ew": [
+      0.2393,
+      0.7607
+     ],
+     "bound_low": 0.853,
+     "bound_high": 2.201,
+     "theta_observed": 1.778,
+     "theta_ci95": [
+      1.654,
+      1.911
+     ],
+     "residual_theta_over_U": 0.808,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1157,
+      0.8843
+     ],
+     "w_ew": [
+      0.2391,
+      0.7609
+     ],
+     "bound_low": 0.86,
+     "bound_high": 2.067,
+     "theta_observed": 3.289,
+     "theta_ci95": [
+      3.009,
+      3.595
+     ],
+     "residual_theta_over_U": 1.591,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.1104,
+      0.8896
+     ],
+     "w_ew": [
+      0.2139,
+      0.7861
+     ],
+     "bound_low": 0.884,
+     "bound_high": 1.938,
+     "theta_observed": 2.778,
+     "theta_ci95": [
+      2.358,
+      3.273
+     ],
+     "residual_theta_over_U": 1.434,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.1058,
+      0.8942
+     ],
+     "w_ew": [
+      0.1929,
+      0.8071
+     ],
+     "bound_low": 0.903,
+     "bound_high": 1.822,
+     "theta_observed": 3.634,
+     "theta_ci95": [
+      2.977,
+      4.436
+     ],
+     "residual_theta_over_U": 1.994,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1196,
+      0.8804
+     ],
+     "w_ew": [
+      0.2093,
+      0.7907
+     ],
+     "bound_low": 0.898,
+     "bound_high": 1.75,
+     "theta_observed": 9.985,
+     "theta_ci95": [
+      8.012,
+      12.443
+     ],
+     "residual_theta_over_U": 5.706,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1476,
+      0.8524
+     ],
+     "w_ew": [
+      0.2103,
+      0.7897
+     ],
+     "bound_low": 0.926,
+     "bound_high": 1.425,
+     "theta_observed": 6.376,
+     "theta_ci95": [
+      5.195,
+      7.827
+     ],
+     "residual_theta_over_U": 4.476,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1389,
+      0.8611
+     ],
+     "w_ew": [
+      0.2001,
+      0.7999
+     ],
+     "bound_low": 0.929,
+     "bound_high": 1.441,
+     "theta_observed": 7.645,
+     "theta_ci95": [
+      6.232,
+      9.378
+     ],
+     "residual_theta_over_U": 5.305,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1298,
+      0.8702
+     ],
+     "w_ew": [
+      0.2032,
+      0.7968
+     ],
+     "bound_low": 0.916,
+     "bound_high": 1.566,
+     "theta_observed": 7.958,
+     "theta_ci95": [
+      6.567,
+      9.643
+     ],
+     "residual_theta_over_U": 5.083,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ],
+   "3bin_loose": [
+    {
+     "year": 2012,
+     "w_ie": [
+      0.2006,
+      0.5485,
+      0.2509
+     ],
+     "w_ew": [
+      0.3391,
+      0.567,
+      0.0939
+     ],
+     "bound_low": 0.374,
+     "bound_high": 1.691,
+     "theta_observed": 21.071,
+     "theta_ci95": [
+      19.435,
+      22.844
+     ],
+     "residual_theta_over_U": 12.462,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1583,
+      0.4935,
+      0.3482
+     ],
+     "w_ew": [
+      0.3384,
+      0.5628,
+      0.0988
+     ],
+     "bound_low": 0.284,
+     "bound_high": 2.137,
+     "theta_observed": 16.122,
+     "theta_ci95": [
+      15.0,
+      17.328
+     ],
+     "residual_theta_over_U": 7.543,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1149,
+      0.4051,
+      0.48
+     ],
+     "w_ew": [
+      0.3396,
+      0.5505,
+      0.1098
+     ],
+     "bound_low": 0.229,
+     "bound_high": 2.957,
+     "theta_observed": 6.506,
+     "theta_ci95": [
+      6.148,
+      6.885
+     ],
+     "residual_theta_over_U": 2.2,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.1026,
+      0.3104,
+      0.587
+     ],
+     "w_ew": [
+      0.3217,
+      0.5494,
+      0.1288
+     ],
+     "bound_low": 0.22,
+     "bound_high": 3.136,
+     "theta_observed": 2.415,
+     "theta_ci95": [
+      2.285,
+      2.552
+     ],
+     "residual_theta_over_U": 0.77,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1093,
+      0.2739,
+      0.6169
+     ],
+     "w_ew": [
+      0.2574,
+      0.482,
+      0.2607
+     ],
+     "bound_low": 0.423,
+     "bound_high": 2.355,
+     "theta_observed": 1.295,
+     "theta_ci95": [
+      1.226,
+      1.367
+     ],
+     "residual_theta_over_U": 0.55,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1139,
+      0.2841,
+      0.602
+     ],
+     "w_ew": [
+      0.2526,
+      0.4713,
+      0.276
+     ],
+     "bound_low": 0.459,
+     "bound_high": 2.217,
+     "theta_observed": 1.336,
+     "theta_ci95": [
+      1.259,
+      1.417
+     ],
+     "residual_theta_over_U": 0.602,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.1087,
+      0.2696,
+      0.6217
+     ],
+     "w_ew": [
+      0.2393,
+      0.4466,
+      0.314
+     ],
+     "bound_low": 0.505,
+     "bound_high": 2.201,
+     "theta_observed": 1.778,
+     "theta_ci95": [
+      1.654,
+      1.911
+     ],
+     "residual_theta_over_U": 0.808,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1157,
+      0.2405,
+      0.6439
+     ],
+     "w_ew": [
+      0.2391,
+      0.4411,
+      0.3199
+     ],
+     "bound_low": 0.497,
+     "bound_high": 2.067,
+     "theta_observed": 3.289,
+     "theta_ci95": [
+      3.009,
+      3.595
+     ],
+     "residual_theta_over_U": 1.591,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.1104,
+      0.2455,
+      0.6441
+     ],
+     "w_ew": [
+      0.2139,
+      0.4473,
+      0.3387
+     ],
+     "bound_low": 0.526,
+     "bound_high": 1.938,
+     "theta_observed": 2.778,
+     "theta_ci95": [
+      2.358,
+      3.273
+     ],
+     "residual_theta_over_U": 1.434,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.1058,
+      0.2343,
+      0.6598
+     ],
+     "w_ew": [
+      0.1929,
+      0.4373,
+      0.3698
+     ],
+     "bound_low": 0.56,
+     "bound_high": 1.866,
+     "theta_observed": 3.634,
+     "theta_ci95": [
+      2.977,
+      4.436
+     ],
+     "residual_theta_over_U": 1.947,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1196,
+      0.2363,
+      0.6441
+     ],
+     "w_ew": [
+      0.2093,
+      0.4338,
+      0.3569
+     ],
+     "bound_low": 0.554,
+     "bound_high": 1.836,
+     "theta_observed": 9.985,
+     "theta_ci95": [
+      8.012,
+      12.443
+     ],
+     "residual_theta_over_U": 5.438,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1476,
+      0.2823,
+      0.5701
+     ],
+     "w_ew": [
+      0.2103,
+      0.4793,
+      0.3104
+     ],
+     "bound_low": 0.544,
+     "bound_high": 1.698,
+     "theta_observed": 6.376,
+     "theta_ci95": [
+      5.195,
+      7.827
+     ],
+     "residual_theta_over_U": 3.755,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1389,
+      0.3075,
+      0.5536
+     ],
+     "w_ew": [
+      0.2001,
+      0.4636,
+      0.3362
+     ],
+     "bound_low": 0.607,
+     "bound_high": 1.508,
+     "theta_observed": 7.645,
+     "theta_ci95": [
+      6.232,
+      9.378
+     ],
+     "residual_theta_over_U": 5.071,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1298,
+      0.2728,
+      0.5974
+     ],
+     "w_ew": [
+      0.2032,
+      0.4514,
+      0.3454
+     ],
+     "bound_low": 0.578,
+     "bound_high": 1.655,
+     "theta_observed": 7.958,
+     "theta_ci95": [
+      6.567,
+      9.643
+     ],
+     "residual_theta_over_U": 4.809,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ],
+   "3bin_tight": [
+    {
+     "year": 2012,
+     "w_ie": [
+      0.2006,
+      0.5485,
+      0.2509
+     ],
+     "w_ew": [
+      0.6978,
+      0.2084,
+      0.0939
+     ],
+     "bound_low": 0.374,
+     "bound_high": 3.479,
+     "theta_observed": 21.071,
+     "theta_ci95": [
+      19.435,
+      22.844
+     ],
+     "residual_theta_over_U": 6.056,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1583,
+      0.4935,
+      0.3482
+     ],
+     "w_ew": [
+      0.6963,
+      0.2049,
+      0.0988
+     ],
+     "bound_low": 0.284,
+     "bound_high": 4.398,
+     "theta_observed": 16.122,
+     "theta_ci95": [
+      15.0,
+      17.328
+     ],
+     "residual_theta_over_U": 3.666,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1149,
+      0.4051,
+      0.48
+     ],
+     "w_ew": [
+      0.6916,
+      0.1985,
+      0.1098
+     ],
+     "bound_low": 0.229,
+     "bound_high": 6.022,
+     "theta_observed": 6.506,
+     "theta_ci95": [
+      6.148,
+      6.885
+     ],
+     "residual_theta_over_U": 1.08,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.1026,
+      0.3104,
+      0.587
+     ],
+     "w_ew": [
+      0.6621,
+      0.2091,
+      0.1288
+     ],
+     "bound_low": 0.22,
+     "bound_high": 6.453,
+     "theta_observed": 2.415,
+     "theta_ci95": [
+      2.285,
+      2.552
+     ],
+     "residual_theta_over_U": 0.374,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1093,
+      0.2739,
+      0.6169
+     ],
+     "w_ew": [
+      0.5421,
+      0.1972,
+      0.2607
+     ],
+     "bound_low": 0.423,
+     "bound_high": 4.961,
+     "theta_observed": 1.295,
+     "theta_ci95": [
+      1.226,
+      1.367
+     ],
+     "residual_theta_over_U": 0.261,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1139,
+      0.2841,
+      0.602
+     ],
+     "w_ew": [
+      0.5309,
+      0.1931,
+      0.276
+     ],
+     "bound_low": 0.459,
+     "bound_high": 4.659,
+     "theta_observed": 1.336,
+     "theta_ci95": [
+      1.259,
+      1.417
+     ],
+     "residual_theta_over_U": 0.287,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.1087,
+      0.2696,
+      0.6217
+     ],
+     "w_ew": [
+      0.5023,
+      0.1837,
+      0.314
+     ],
+     "bound_low": 0.505,
+     "bound_high": 4.62,
+     "theta_observed": 1.778,
+     "theta_ci95": [
+      1.654,
+      1.911
+     ],
+     "residual_theta_over_U": 0.385,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1157,
+      0.2405,
+      0.6439
+     ],
+     "w_ew": [
+      0.4996,
+      0.1805,
+      0.3199
+     ],
+     "bound_low": 0.497,
+     "bound_high": 4.32,
+     "theta_observed": 3.289,
+     "theta_ci95": [
+      3.009,
+      3.595
+     ],
+     "residual_theta_over_U": 0.761,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.1104,
+      0.2455,
+      0.6441
+     ],
+     "w_ew": [
+      0.4635,
+      0.1977,
+      0.3387
+     ],
+     "bound_low": 0.526,
+     "bound_high": 4.199,
+     "theta_observed": 2.778,
+     "theta_ci95": [
+      2.358,
+      3.273
+     ],
+     "residual_theta_over_U": 0.662,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.1058,
+      0.2343,
+      0.6598
+     ],
+     "w_ew": [
+      0.4267,
+      0.2036,
+      0.3698
+     ],
+     "bound_low": 0.56,
+     "bound_high": 4.031,
+     "theta_observed": 3.634,
+     "theta_ci95": [
+      2.977,
+      4.436
+     ],
+     "residual_theta_over_U": 0.902,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1196,
+      0.2363,
+      0.6441
+     ],
+     "w_ew": [
+      0.4517,
+      0.1914,
+      0.3569
+     ],
+     "bound_low": 0.554,
+     "bound_high": 3.777,
+     "theta_observed": 9.985,
+     "theta_ci95": [
+      8.012,
+      12.443
+     ],
+     "residual_theta_over_U": 2.644,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1476,
+      0.2823,
+      0.5701
+     ],
+     "w_ew": [
+      0.4808,
+      0.2088,
+      0.3104
+     ],
+     "bound_low": 0.544,
+     "bound_high": 3.257,
+     "theta_observed": 6.376,
+     "theta_ci95": [
+      5.195,
+      7.827
+     ],
+     "residual_theta_over_U": 1.958,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1389,
+      0.3075,
+      0.5536
+     ],
+     "w_ew": [
+      0.4491,
+      0.2147,
+      0.3362
+     ],
+     "bound_low": 0.607,
+     "bound_high": 3.233,
+     "theta_observed": 7.645,
+     "theta_ci95": [
+      6.232,
+      9.378
+     ],
+     "residual_theta_over_U": 2.365,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1298,
+      0.2728,
+      0.5974
+     ],
+     "w_ew": [
+      0.4506,
+      0.204,
+      0.3454
+     ],
+     "bound_low": 0.578,
+     "bound_high": 3.471,
+     "theta_observed": 7.958,
+     "theta_ci95": [
+      6.567,
+      9.643
+     ],
+     "residual_theta_over_U": 2.292,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ]
+  },
+  "pooled": {
+   "2bin": [
+    {
+     "year": 2010,
+     "w_ie": [
+      0.2959,
+      0.7041
+     ],
+     "w_ew": [
+      0.2798,
+      0.7202
+     ],
+     "bound_low": 0.946,
+     "bound_high": 1.023,
+     "theta_observed": 14.175,
+     "theta_ci95": [
+      12.782,
+      15.72
+     ],
+     "residual_theta_over_U": 13.859,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2011,
+     "w_ie": [
+      0.2649,
+      0.7351
+     ],
+     "w_ew": [
+      0.2874,
+      0.7126
+     ],
+     "bound_low": 0.969,
+     "bound_high": 1.085,
+     "theta_observed": 14.453,
+     "theta_ci95": [
+      13.341,
+      15.659
+     ],
+     "residual_theta_over_U": 13.321,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2012,
+     "w_ie": [
+      0.1928,
+      0.8072
+     ],
+     "w_ew": [
+      0.2957,
+      0.7043
+     ],
+     "bound_low": 0.873,
+     "bound_high": 1.534,
+     "theta_observed": 19.169,
+     "theta_ci95": [
+      17.844,
+      20.593
+     ],
+     "residual_theta_over_U": 12.499,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1544,
+      0.8456
+     ],
+     "w_ew": [
+      0.2953,
+      0.7047
+     ],
+     "bound_low": 0.833,
+     "bound_high": 1.912,
+     "theta_observed": 14.005,
+     "theta_ci95": [
+      13.169,
+      14.894
+     ],
+     "residual_theta_over_U": 7.323,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1079,
+      0.8921
+     ],
+     "w_ew": [
+      0.2962,
+      0.7038
+     ],
+     "bound_low": 0.789,
+     "bound_high": 2.746,
+     "theta_observed": 6.278,
+     "theta_ci95": [
+      5.981,
+      6.589
+     ],
+     "residual_theta_over_U": 2.286,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.0946,
+      0.9054
+     ],
+     "w_ew": [
+      0.2804,
+      0.7196
+     ],
+     "bound_low": 0.795,
+     "bound_high": 2.965,
+     "theta_observed": 2.109,
+     "theta_ci95": [
+      2.018,
+      2.205
+     ],
+     "residual_theta_over_U": 0.711,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1,
+      0.9
+     ],
+     "w_ew": [
+      0.245,
+      0.755
+     ],
+     "bound_low": 0.839,
+     "bound_high": 2.449,
+     "theta_observed": 1.198,
+     "theta_ci95": [
+      1.148,
+      1.249
+     ],
+     "residual_theta_over_U": 0.489,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1043,
+      0.8957
+     ],
+     "w_ew": [
+      0.2383,
+      0.7617
+     ],
+     "bound_low": 0.85,
+     "bound_high": 2.286,
+     "theta_observed": 0.924,
+     "theta_ci95": [
+      0.888,
+      0.961
+     ],
+     "residual_theta_over_U": 0.404,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.0983,
+      0.9017
+     ],
+     "w_ew": [
+      0.2295,
+      0.7705
+     ],
+     "bound_low": 0.854,
+     "bound_high": 2.335,
+     "theta_observed": 2.002,
+     "theta_ci95": [
+      1.888,
+      2.123
+     ],
+     "residual_theta_over_U": 0.857,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1018,
+      0.8982
+     ],
+     "w_ew": [
+      0.2286,
+      0.7714
+     ],
+     "bound_low": 0.859,
+     "bound_high": 2.245,
+     "theta_observed": 4.139,
+     "theta_ci95": [
+      3.836,
+      4.466
+     ],
+     "residual_theta_over_U": 1.844,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.0991,
+      0.9009
+     ],
+     "w_ew": [
+      0.2063,
+      0.7937
+     ],
+     "bound_low": 0.881,
+     "bound_high": 2.083,
+     "theta_observed": 3.625,
+     "theta_ci95": [
+      3.176,
+      4.137
+     ],
+     "residual_theta_over_U": 1.74,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.0938,
+      0.9062
+     ],
+     "w_ew": [
+      0.1868,
+      0.8132
+     ],
+     "bound_low": 0.897,
+     "bound_high": 1.992,
+     "theta_observed": 3.451,
+     "theta_ci95": [
+      3.012,
+      3.955
+     ],
+     "residual_theta_over_U": 1.733,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1071,
+      0.8929
+     ],
+     "w_ew": [
+      0.2094,
+      0.7906
+     ],
+     "bound_low": 0.885,
+     "bound_high": 1.955,
+     "theta_observed": 10.82,
+     "theta_ci95": [
+      9.083,
+      12.89
+     ],
+     "residual_theta_over_U": 5.533,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1355,
+      0.8645
+     ],
+     "w_ew": [
+      0.2155,
+      0.7845
+     ],
+     "bound_low": 0.907,
+     "bound_high": 1.59,
+     "theta_observed": 10.245,
+     "theta_ci95": [
+      8.507,
+      12.338
+     ],
+     "residual_theta_over_U": 6.442,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1276,
+      0.8724
+     ],
+     "w_ew": [
+      0.1983,
+      0.8017
+     ],
+     "bound_low": 0.919,
+     "bound_high": 1.554,
+     "theta_observed": 13.954,
+     "theta_ci95": [
+      11.555,
+      16.852
+     ],
+     "residual_theta_over_U": 8.98,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1187,
+      0.8813
+     ],
+     "w_ew": [
+      0.2023,
+      0.7977
+     ],
+     "bound_low": 0.905,
+     "bound_high": 1.705,
+     "theta_observed": 12.246,
+     "theta_ci95": [
+      10.282,
+      14.587
+     ],
+     "residual_theta_over_U": 7.184,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ],
+   "3bin_loose": [
+    {
+     "year": 2012,
+     "w_ie": [
+      0.1928,
+      0.5512,
+      0.256
+     ],
+     "w_ew": [
+      0.2957,
+      0.5251,
+      0.1792
+     ],
+     "bound_low": 0.7,
+     "bound_high": 1.534,
+     "theta_observed": 19.169,
+     "theta_ci95": [
+      17.844,
+      20.593
+     ],
+     "residual_theta_over_U": 12.499,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1544,
+      0.4854,
+      0.3602
+     ],
+     "w_ew": [
+      0.2953,
+      0.5217,
+      0.183
+     ],
+     "bound_low": 0.508,
+     "bound_high": 1.912,
+     "theta_observed": 14.005,
+     "theta_ci95": [
+      13.169,
+      14.894
+     ],
+     "residual_theta_over_U": 7.323,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1079,
+      0.3995,
+      0.4926
+     ],
+     "w_ew": [
+      0.2962,
+      0.5073,
+      0.1964
+     ],
+     "bound_low": 0.399,
+     "bound_high": 2.746,
+     "theta_observed": 6.278,
+     "theta_ci95": [
+      5.981,
+      6.589
+     ],
+     "residual_theta_over_U": 2.286,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.0946,
+      0.3025,
+      0.6029
+     ],
+     "w_ew": [
+      0.2804,
+      0.5045,
+      0.215
+     ],
+     "bound_low": 0.357,
+     "bound_high": 2.965,
+     "theta_observed": 2.109,
+     "theta_ci95": [
+      2.018,
+      2.205
+     ],
+     "residual_theta_over_U": 0.711,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1,
+      0.2635,
+      0.6364
+     ],
+     "w_ew": [
+      0.245,
+      0.4665,
+      0.2885
+     ],
+     "bound_low": 0.453,
+     "bound_high": 2.449,
+     "theta_observed": 1.198,
+     "theta_ci95": [
+      1.148,
+      1.249
+     ],
+     "residual_theta_over_U": 0.489,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1043,
+      0.2595,
+      0.6362
+     ],
+     "w_ew": [
+      0.2383,
+      0.4563,
+      0.3054
+     ],
+     "bound_low": 0.48,
+     "bound_high": 2.286,
+     "theta_observed": 0.924,
+     "theta_ci95": [
+      0.888,
+      0.961
+     ],
+     "residual_theta_over_U": 0.404,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.0983,
+      0.2538,
+      0.648
+     ],
+     "w_ew": [
+      0.2295,
+      0.4374,
+      0.3331
+     ],
+     "bound_low": 0.514,
+     "bound_high": 2.335,
+     "theta_observed": 2.002,
+     "theta_ci95": [
+      1.888,
+      2.123
+     ],
+     "residual_theta_over_U": 0.857,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1018,
+      0.229,
+      0.6692
+     ],
+     "w_ew": [
+      0.2286,
+      0.4338,
+      0.3376
+     ],
+     "bound_low": 0.505,
+     "bound_high": 2.245,
+     "theta_observed": 4.139,
+     "theta_ci95": [
+      3.836,
+      4.466
+     ],
+     "residual_theta_over_U": 1.844,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.0991,
+      0.2309,
+      0.67
+     ],
+     "w_ew": [
+      0.2063,
+      0.4365,
+      0.3571
+     ],
+     "bound_low": 0.533,
+     "bound_high": 2.083,
+     "theta_observed": 3.625,
+     "theta_ci95": [
+      3.176,
+      4.137
+     ],
+     "residual_theta_over_U": 1.74,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.0938,
+      0.2246,
+      0.6816
+     ],
+     "w_ew": [
+      0.1868,
+      0.4254,
+      0.3877
+     ],
+     "bound_low": 0.569,
+     "bound_high": 1.992,
+     "theta_observed": 3.451,
+     "theta_ci95": [
+      3.012,
+      3.955
+     ],
+     "residual_theta_over_U": 1.733,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1071,
+      0.2263,
+      0.6666
+     ],
+     "w_ew": [
+      0.2094,
+      0.4242,
+      0.3663
+     ],
+     "bound_low": 0.549,
+     "bound_high": 1.955,
+     "theta_observed": 10.82,
+     "theta_ci95": [
+      9.083,
+      12.89
+     ],
+     "residual_theta_over_U": 5.533,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1355,
+      0.2728,
+      0.5917
+     ],
+     "w_ew": [
+      0.2155,
+      0.485,
+      0.2995
+     ],
+     "bound_low": 0.506,
+     "bound_high": 1.778,
+     "theta_observed": 10.245,
+     "theta_ci95": [
+      8.507,
+      12.338
+     ],
+     "residual_theta_over_U": 5.762,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1276,
+      0.2938,
+      0.5786
+     ],
+     "w_ew": [
+      0.1983,
+      0.465,
+      0.3367
+     ],
+     "bound_low": 0.582,
+     "bound_high": 1.583,
+     "theta_observed": 13.954,
+     "theta_ci95": [
+      11.555,
+      16.852
+     ],
+     "residual_theta_over_U": 8.816,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1187,
+      0.2538,
+      0.6275
+     ],
+     "w_ew": [
+      0.2023,
+      0.4535,
+      0.3442
+     ],
+     "bound_low": 0.548,
+     "bound_high": 1.787,
+     "theta_observed": 12.246,
+     "theta_ci95": [
+      10.282,
+      14.587
+     ],
+     "residual_theta_over_U": 6.853,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ],
+   "3bin_tight": [
+    {
+     "year": 2012,
+     "w_ie": [
+      0.1928,
+      0.5512,
+      0.256
+     ],
+     "w_ew": [
+      0.6155,
+      0.2053,
+      0.1792
+     ],
+     "bound_low": 0.373,
+     "bound_high": 3.192,
+     "theta_observed": 19.169,
+     "theta_ci95": [
+      17.844,
+      20.593
+     ],
+     "residual_theta_over_U": 6.005,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2013,
+     "w_ie": [
+      0.1544,
+      0.4854,
+      0.3602
+     ],
+     "w_ew": [
+      0.6156,
+      0.2014,
+      0.183
+     ],
+     "bound_low": 0.415,
+     "bound_high": 3.987,
+     "theta_observed": 14.005,
+     "theta_ci95": [
+      13.169,
+      14.894
+     ],
+     "residual_theta_over_U": 3.513,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2014,
+     "w_ie": [
+      0.1079,
+      0.3995,
+      0.4926
+     ],
+     "w_ew": [
+      0.6097,
+      0.1939,
+      0.1964
+     ],
+     "bound_low": 0.399,
+     "bound_high": 5.652,
+     "theta_observed": 6.278,
+     "theta_ci95": [
+      5.981,
+      6.589
+     ],
+     "residual_theta_over_U": 1.111,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2015,
+     "w_ie": [
+      0.0946,
+      0.3025,
+      0.6029
+     ],
+     "w_ew": [
+      0.5846,
+      0.2004,
+      0.215
+     ],
+     "bound_low": 0.357,
+     "bound_high": 6.181,
+     "theta_observed": 2.109,
+     "theta_ci95": [
+      2.018,
+      2.205
+     ],
+     "residual_theta_over_U": 0.341,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2016,
+     "w_ie": [
+      0.1,
+      0.2635,
+      0.6364
+     ],
+     "w_ew": [
+      0.5179,
+      0.1936,
+      0.2885
+     ],
+     "bound_low": 0.453,
+     "bound_high": 5.177,
+     "theta_observed": 1.198,
+     "theta_ci95": [
+      1.148,
+      1.249
+     ],
+     "residual_theta_over_U": 0.231,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2017,
+     "w_ie": [
+      0.1043,
+      0.2595,
+      0.6362
+     ],
+     "w_ew": [
+      0.5058,
+      0.1888,
+      0.3054
+     ],
+     "bound_low": 0.48,
+     "bound_high": 4.852,
+     "theta_observed": 0.924,
+     "theta_ci95": [
+      0.888,
+      0.961
+     ],
+     "residual_theta_over_U": 0.19,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2018,
+     "w_ie": [
+      0.0983,
+      0.2538,
+      0.648
+     ],
+     "w_ew": [
+      0.4844,
+      0.1826,
+      0.3331
+     ],
+     "bound_low": 0.514,
+     "bound_high": 4.929,
+     "theta_observed": 2.002,
+     "theta_ci95": [
+      1.888,
+      2.123
+     ],
+     "residual_theta_over_U": 0.406,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2019,
+     "w_ie": [
+      0.1018,
+      0.229,
+      0.6692
+     ],
+     "w_ew": [
+      0.4822,
+      0.1801,
+      0.3376
+     ],
+     "bound_low": 0.505,
+     "bound_high": 4.736,
+     "theta_observed": 4.139,
+     "theta_ci95": [
+      3.836,
+      4.466
+     ],
+     "residual_theta_over_U": 0.874,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2020,
+     "w_ie": [
+      0.0991,
+      0.2309,
+      0.67
+     ],
+     "w_ew": [
+      0.4468,
+      0.196,
+      0.3571
+     ],
+     "bound_low": 0.533,
+     "bound_high": 4.51,
+     "theta_observed": 3.625,
+     "theta_ci95": [
+      3.176,
+      4.137
+     ],
+     "residual_theta_over_U": 0.804,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2021,
+     "w_ie": [
+      0.0938,
+      0.2246,
+      0.6816
+     ],
+     "w_ew": [
+      0.4132,
+      0.1991,
+      0.3877
+     ],
+     "bound_low": 0.569,
+     "bound_high": 4.405,
+     "theta_observed": 3.451,
+     "theta_ci95": [
+      3.012,
+      3.955
+     ],
+     "residual_theta_over_U": 0.784,
+     "composition_null_rejected": false,
+     "composition_null_survives": true
+    },
+    {
+     "year": 2022,
+     "w_ie": [
+      0.1071,
+      0.2263,
+      0.6666
+     ],
+     "w_ew": [
+      0.4447,
+      0.1889,
+      0.3663
+     ],
+     "bound_low": 0.549,
+     "bound_high": 4.152,
+     "theta_observed": 10.82,
+     "theta_ci95": [
+      9.083,
+      12.89
+     ],
+     "residual_theta_over_U": 2.606,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2023,
+     "w_ie": [
+      0.1355,
+      0.2728,
+      0.5917
+     ],
+     "w_ew": [
+      0.4906,
+      0.2099,
+      0.2995
+     ],
+     "bound_low": 0.506,
+     "bound_high": 3.62,
+     "theta_observed": 10.245,
+     "theta_ci95": [
+      8.507,
+      12.338
+     ],
+     "residual_theta_over_U": 2.83,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2024,
+     "w_ie": [
+      0.1276,
+      0.2938,
+      0.5786
+     ],
+     "w_ew": [
+      0.4458,
+      0.2175,
+      0.3367
+     ],
+     "bound_low": 0.582,
+     "bound_high": 3.493,
+     "theta_observed": 13.954,
+     "theta_ci95": [
+      11.555,
+      16.852
+     ],
+     "residual_theta_over_U": 3.994,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    },
+    {
+     "year": 2025,
+     "w_ie": [
+      0.1187,
+      0.2538,
+      0.6275
+     ],
+     "w_ew": [
+      0.4504,
+      0.2054,
+      0.3442
+     ],
+     "bound_low": 0.548,
+     "bound_high": 3.795,
+     "theta_observed": 12.246,
+     "theta_ci95": [
+      10.282,
+      14.587
+     ],
+     "residual_theta_over_U": 3.227,
+     "composition_null_rejected": true,
+     "composition_null_survives": false
+    }
+   ]
+  }
+ },
+ "summary": {
+  "regulated|2bin": {
+   "years": [
+    2010,
+    2025
+   ],
+   "n": 16,
+   "n_rejected": 12,
+   "years_rejected": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 4,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "max_bound_high": 3.136,
+   "min_bound_high": 1.08,
+   "theta_range": [
+    1.295,
+    21.071
+   ],
+   "residual_range": [
+    0.55,
+    16.05
+   ]
+  },
+  "regulated|3bin_loose": {
+   "years": [
+    2012,
+    2025
+   ],
+   "n": 14,
+   "n_rejected": 10,
+   "years_rejected": [
+    2012,
+    2013,
+    2014,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 4,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "max_bound_high": 3.136,
+   "min_bound_high": 1.508,
+   "theta_range": [
+    1.295,
+    21.071
+   ],
+   "residual_range": [
+    0.55,
+    12.462
+   ]
+  },
+  "regulated|3bin_tight": {
+   "years": [
+    2012,
+    2025
+   ],
+   "n": 14,
+   "n_rejected": 7,
+   "years_rejected": [
+    2012,
+    2013,
+    2014,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 7,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "max_bound_high": 6.453,
+   "min_bound_high": 3.233,
+   "theta_range": [
+    1.295,
+    21.071
+   ],
+   "residual_range": [
+    0.261,
+    6.056
+   ]
+  },
+  "pooled|2bin": {
+   "years": [
+    2010,
+    2025
+   ],
+   "n": 16,
+   "n_rejected": 12,
+   "years_rejected": [
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 4,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "max_bound_high": 2.965,
+   "min_bound_high": 1.023,
+   "theta_range": [
+    0.924,
+    19.169
+   ],
+   "residual_range": [
+    0.404,
+    13.859
+   ]
+  },
+  "pooled|3bin_loose": {
+   "years": [
+    2012,
+    2025
+   ],
+   "n": 14,
+   "n_rejected": 10,
+   "years_rejected": [
+    2012,
+    2013,
+    2014,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 4,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018
+   ],
+   "max_bound_high": 2.965,
+   "min_bound_high": 1.534,
+   "theta_range": [
+    0.924,
+    19.169
+   ],
+   "residual_range": [
+    0.404,
+    12.499
+   ]
+  },
+  "pooled|3bin_tight": {
+   "years": [
+    2012,
+    2025
+   ],
+   "n": 14,
+   "n_rejected": 7,
+   "years_rejected": [
+    2012,
+    2013,
+    2014,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "n_null_survives": 7,
+   "years_null_survives": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "max_bound_high": 6.181,
+   "min_bound_high": 3.192,
+   "theta_range": [
+    0.924,
+    19.169
+   ],
+   "residual_range": [
+    0.19,
+    6.005
+   ]
+  }
+ },
+ "panel_movement_test": {
+  "regulated": {
+   "observed_theta_movement_factor": 16.27,
+   "max_movement_admissible_under_H_comp": 14.25,
+   "unexplained_factor": 1.14,
+   "verdict": "composition cannot generate the observed time variation"
+  },
+  "pooled": {
+   "observed_theta_movement_factor": 20.75,
+   "max_movement_admissible_under_H_comp": 8.31,
+   "unexplained_factor": 2.5,
+   "verdict": "composition cannot generate the observed time variation"
+  }
+ },
+ "round1_identity_diagnostic": {
+  "pooled": {
+   "cells": {
+    "gt90|loose_ge1.5": {
+     "actual": 13.954322,
+     "predicted_from_stocks_only": 13.954322
+    },
+    "gt90|tight_ge2.5": {
+     "actual": 17.405658,
+     "predicted_from_stocks_only": 17.405658
+    },
+    "gt90|gridmax_ge5.0": {
+     "actual": 25.178841,
+     "predicted_from_stocks_only": 25.178841
+    },
+    "gt180|loose_ge2.5": {
+     "actual": 15.184565,
+     "predicted_from_stocks_only": 15.184565
+    },
+    "gt180|tight_ge5.0": {
+     "actual": 21.965832,
+     "predicted_from_stocks_only": 21.965832
+    },
+    "gt180|gridmax_ge7.5": {
+     "actual": 28.733083,
+     "predicted_from_stocks_only": 28.733083
+    },
+    "gt720|only_ge10": {
+     "actual": 23.981481,
+     "predicted_from_stocks_only": 23.981481
+    }
+   },
+   "max_abs_deviation": 3.552713678800501e-15,
+   "identity_holds": true
+  },
+  "regulated": {
+   "cells": {
+    "gt90|loose_ge1.5": {
+     "actual": 7.645139,
+     "predicted_from_stocks_only": 7.645139
+    },
+    "gt90|tight_ge2.5": {
+     "actual": 9.558163,
+     "predicted_from_stocks_only": 9.558163
+    },
+    "gt90|gridmax_ge5.0": {
+     "actual": 13.876382,
+     "predicted_from_stocks_only": 13.876382
+    },
+    "gt180|loose_ge2.5": {
+     "actual": 8.23063,
+     "predicted_from_stocks_only": 8.23063
+    },
+    "gt180|tight_ge5.0": {
+     "actual": 11.949092,
+     "predicted_from_stocks_only": 11.949092
+    },
+    "gt180|gridmax_ge7.5": {
+     "actual": 15.622561,
+     "predicted_from_stocks_only": 15.622561
+    },
+    "gt720|only_ge10": {
+     "actual": 12.587719,
+     "predicted_from_stocks_only": 12.587719
+    }
+   },
+   "max_abs_deviation": 3.552713678800501e-15,
+   "identity_holds": true
+  }
+ },
+ "side_decomposition_2024": {
+  "pooled": {
+   "ie_only_gt90": 13.954,
+   "ie_only_gt180": 12.174,
+   "ie_only_gt720": 8.074,
+   "ew_only_ge1.5": 13.954,
+   "ew_only_ge2.5": 17.406,
+   "ew_only_ge5.0": 25.179,
+   "ew_only_ge7.5": 32.936,
+   "ew_only_ge10": 41.449
+  },
+  "regulated": {
+   "ie_only_gt90": 7.645,
+   "ie_only_gt180": 6.583,
+   "ie_only_gt720": 4.233,
+   "ew_only_ge1.5": 7.645,
+   "ew_only_ge2.5": 9.558,
+   "ew_only_ge5.0": 13.876,
+   "ew_only_ge7.5": 18.142,
+   "ew_only_ge10": 22.737
+  }
+ },
+ "verdict": {
+  "attack": "composition-null admissibility bound",
+  "can_it_fail": "yes: the null survives whenever the observed ratio lies inside the admissible band, and it does so in several years of the panel",
+  "conduct_regulated_2022_2025": {
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "theta": [
+    9.985,
+    6.376,
+    7.645,
+    7.958
+   ],
+   "bound_high": [
+    1.836,
+    1.698,
+    1.508,
+    1.655
+   ],
+   "all_rejected": true
+  },
+  "years_the_null_survives_regulated": [
+   2015,
+   2016,
+   2017,
+   2018
+  ],
+  "years_the_null_survives_pooled": [
+   2015,
+   2016,
+   2017,
+   2018
+  ]
+ },
+ "pass": true
+}

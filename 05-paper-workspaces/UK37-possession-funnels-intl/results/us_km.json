@@ -46,43 +46,43 @@
    "completions_nonjudicial": 33320
   },
   "S1_alt_practice": {
-   "km_median_judicial": 125,
-   "km_median_nonjudicial": 117,
+   "km_median_judicial": 128,
+   "km_median_nonjudicial": 113,
    "median_reached_judicial": true,
    "median_reached_nonjudicial": true,
-   "S_min_judicial": 0.4412,
-   "S_min_nonjudicial": 0.4285,
+   "S_min_judicial": 0.4456,
+   "S_min_nonjudicial": 0.4257,
    "max_duration_judicial": 280,
    "max_duration_nonjudicial": 280,
-   "delay_ratio_km": 1.0684,
+   "delay_ratio_km": 1.1327,
    "delay_ratio_km_boot95": [
-    0.9766,
-    1.1468
+    1.0517,
+    1.2477
    ],
    "delay_ratio_km_median_reached_frac_boot": 1.0,
    "fallback_quantile_used": 0.4,
-   "fallback_quantile_month_judicial": 61,
-   "fallback_quantile_month_nonjudicial": 38,
-   "fallback_quantile_ratio": 1.6053,
+   "fallback_quantile_month_judicial": 62,
+   "fallback_quantile_month_nonjudicial": 35,
+   "fallback_quantile_ratio": 1.7714,
    "fallback_quantile_ratio_boot95": [
-    1.5526,
-    1.6944
+    1.6944,
+    1.8529
    ],
    "rmst_horizon_months": 280,
-   "rmst_judicial": 152.188,
-   "rmst_nonjudicial": 146.279,
-   "rmst_ratio": 1.0404,
+   "rmst_judicial": 153.33,
+   "rmst_nonjudicial": 145.168,
+   "rmst_ratio": 1.0562,
    "rmst_ratio_boot95": [
-    1.0207,
-    1.0629
+    1.035,
+    1.0787
    ],
-   "hazard_per_1000ly_judicial": 90.1,
-   "hazard_per_1000ly_nonjudicial": 122.4,
-   "hazard_ratio_jud_over_nonjud": 0.7363,
-   "n_judicial": 79790,
-   "n_nonjudicial": 100823,
-   "completions_judicial": 24628,
-   "completions_nonjudicial": 35423
+   "hazard_per_1000ly_judicial": 88.7,
+   "hazard_per_1000ly_nonjudicial": 125.8,
+   "hazard_ratio_jud_over_nonjud": 0.7049,
+   "n_judicial": 83948,
+   "n_nonjudicial": 96665,
+   "completions_judicial": 25647,
+   "completions_nonjudicial": 34404
   },
   "S2_amb_judicial": {
    "km_median_judicial": 138,
@@ -95,8 +95,8 @@
    "max_duration_nonjudicial": 280,
    "delay_ratio_km": 1.3529,
    "delay_ratio_km_boot95": [
-    1.2407,
-    1.47
+    1.2404,
+    1.4707
    ],
    "delay_ratio_km_median_reached_frac_boot": 1.0,
    "fallback_quantile_used": 0.4,
@@ -112,8 +112,8 @@
    "rmst_nonjudicial": 142.867,
    "rmst_ratio": 1.086,
    "rmst_ratio_boot95": [
-    1.0636,
-    1.1116
+    1.0635,
+    1.1114
    ],
    "hazard_per_1000ly_judicial": 86.9,
    "hazard_per_1000ly_nonjudicial": 130.7,
@@ -134,8 +134,8 @@
    "max_duration_nonjudicial": 280,
    "delay_ratio_km": 1.0684,
    "delay_ratio_km_boot95": [
-    0.9756,
-    1.1455
+    0.9758,
+    1.1466
    ],
    "delay_ratio_km_median_reached_frac_boot": 1.0,
    "fallback_quantile_used": 0.4,
@@ -151,8 +151,8 @@
    "rmst_nonjudicial": 146.279,
    "rmst_ratio": 1.0404,
    "rmst_ratio_boot95": [
-    1.0195,
-    1.0624
+    1.019,
+    1.0616
    ],
    "hazard_per_1000ly_judicial": 90.1,
    "hazard_per_1000ly_nonjudicial": 122.4,
@@ -190,8 +190,8 @@
    "rmst_nonjudicial": 114.76,
    "rmst_ratio": 1.1619,
    "rmst_ratio_boot95": [
-    1.1352,
-    1.1883
+    1.1356,
+    1.1888
    ],
    "hazard_per_1000ly_judicial": 109.8,
    "hazard_per_1000ly_nonjudicial": 171.5,
@@ -229,7 +229,7 @@
    "rmst_nonjudicial": 86.883,
    "rmst_ratio": 1.2576,
    "rmst_ratio_boot95": [
-    1.2361,
+    1.2368,
     1.2777
    ],
    "hazard_per_1000ly_judicial": 108.5,

@@ -53,8 +53,17 @@ FALLBACK_Q_CANDIDATES = [0.40, 0.25]  # highest CDF quantile reached in both arm
 
 
 def classify(fr: pd.DataFrame, scheme: str) -> pd.Series:
-    """Regime label per loan, matching 03_us_classification.py exactly."""
+    """Regime label per loan, matching 03_us_classification.py exactly.
+
+    Red-team fix (F5). The S1 practice convention assigns Maryland to the
+    judicial set and the remaining four ambiguous states to non-judicial.
+    The union line below was present in 03_us_classification.py and absent
+    here, so Maryland fell through to the default and S1 was computed as a
+    byte-identical copy of S3. Restored, and every S1 figure recomputed.
+    """
     jud = set(JUDICIAL)
+    if scheme == "S1_alt_practice":
+        jud = jud | {s for s, a in ALT_ASSIGN.items() if a == "judicial"}
     if scheme == "S2_amb_judicial":
         jud = jud | AMBIGUOUS
 
