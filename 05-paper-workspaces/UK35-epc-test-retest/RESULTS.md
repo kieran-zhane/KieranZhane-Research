@@ -19,9 +19,12 @@ and RdSAP-revision dating), `03_fr_build.py` (the France BAN-key build with
 appartement disambiguation and same-day-pair handling), `04_headline.py` (the
 named statistic, fixed before the attack), `05_attack.py` (the two
 pre-specified attacks), `06_reliability.py` (kappa and the transition
-matrices). Machine-readable outputs: `results/ew_build.json`,
-`results/fr_build.json`, `results/fr_download.json`, `results/headline.json`,
-`results/attack.json`, `results/reliability.json`.
+matrices), `07_reliability_extra.py` (the measurement-reliability referee
+follow-ups: boundary-specific noise floors, Bowker and Stuart-Maxwell symmetry
+tests, and Gwet AC1/AC2, all recomputed from the released matrices).
+Machine-readable outputs: `results/ew_build.json`, `results/fr_build.json`,
+`results/fr_download.json`, `results/headline.json`, `results/attack.json`,
+`results/reliability.json`, `results/reliability_extra.json`.
 
 Scope carried from Stage 0 and binding on the abstract: this is a TWO-register
 audit (England and Wales at census scale, France at scale on the BAN address
@@ -191,6 +194,90 @@ that any weighted agreement statistic forgives is precisely the wobble that
 flips a dwelling across the proposed PRS EPC C line. The full 7 by 7 count
 matrices for both registers are in `results/reliability.json`.
 
+## Finding 4a (measurement-reliability referee follow-ups) - the boundary-specific noise floor, marginal-symmetry tests and prevalence-adjusted agreement
+
+All numbers here are recomputed deterministically from the released 7 by 7
+count matrices in `results/reliability.json` (rows = first certificate band,
+columns = second; band order A..G, lower index = better) by
+`code/07_reliability_extra.py`, and written to `results/reliability_extra.json`.
+No number is invented and a re-run reproduces the JSON identically (ex-runtime).
+
+Boundary-specific noise floor. The overall renovation-proof floor phi = 2 s_G is
+a whole-scale quantity; its mandate-relevant twin is the same construction
+applied at each statutory line, because renovation cannot cause a downward
+(worsening) crossing, so twice the downward-crossing share bounds the
+symmetric-noise component of the flip from below at that boundary. On the
+headline (characteristics-identical, within-method, 1 to 730 day) populations:
+
+| register / threshold | raw flip share | upward % of crossings | noise-attributable floor 2 x down | floor 95% CI |
+|---|---:|---:|---:|---|
+| E&W, proposed PRS EPC C (2030) | 14.32% | 91.9% | 2.32% (down 2,406 / 207,217) | 2.23 to 2.42 |
+| E&W, MEES E (in force) | 3.92% | 88.4% | 0.91% (down 941) | 0.85 to 0.97 |
+| France, G ban (2025) | 1.57% | 86.2% | 0.43% (down 255) | 0.38 to 0.49 |
+| France, F ban (2028) | 4.42% | 89.2% | 0.95% (down 559) | 0.87 to 1.03 |
+| France, E ban (2034) | 6.76% | 86.6% | 1.82% (down 1,070) | 1.71 to 1.93 |
+
+The distinction the referees asked to be explicit: the raw flip share (for
+example 14.3 per cent at the England and Wales band-C line, 12.4 per cent once
+register-reweighted) is the share of no-recorded-change repeats whose legal
+mandate STATUS differs between the two certificates regardless of cause, while
+about 2.3 per cent is the renovation-proof, noise-attributable floor at that
+same boundary. The gap between them is the (mostly upward, renovation-like)
+directional component: roughly 86 to 92 per cent of all boundary crossings are
+improvements. On the raw 1-to-730-day E&W population before the
+characteristics-identical restriction the band-C raw flip is 23.97 per cent with
+a 10.38 per cent boundary noise floor, so the restriction removes crossings
+asymmetrically here too.
+
+Marginal-symmetry tests (implemented by hand with numpy; the D-dominated drift
+the paper states by eyeball, for example 21,971 D->C against 2,281 C->D in
+England and Wales, is formalised). Both the Bowker test of symmetry and the
+Stuart-Maxwell test of marginal homogeneity reject overwhelmingly on both
+headline matrices:
+
+| register | Bowker chi-square (df) | Stuart-Maxwell chi-square (df) | p |
+|---|---:|---:|---|
+| England and Wales | 39,938.0 (20) | 38,048.9 (6) | < 1e-300 |
+| France, pooled | 8,469.2 (20) | 7,773.9 (6) | < 1e-300 |
+
+(Bowker df is 20 not 21 because the A<->G off-diagonal pair is empty in both
+headline matrices and contributes nothing.) The transition process is not
+symmetric and the marginals are not homogeneous: the second certificate is
+systematically better-banded than the first, at overwhelming significance.
+
+Gwet's AC1 and AC2 (quadratic-weighted) beside Cohen and weighted kappa, the
+kappa-paradox check on the D-heavy marginals:
+
+| register | Cohen kappa | quad kappa | Gwet AC1 | Gwet AC2 (quad) |
+|---|---:|---:|---:|---:|
+| England and Wales | 0.574 | 0.822 | 0.641 | 0.963 |
+| France, pooled | 0.757 | 0.891 | 0.802 | 0.975 |
+
+The moderate unweighted Cohen kappa is partly a prevalence artefact: Gwet's AC1,
+which is stable under the skewed D-dominated marginals, is materially higher
+(0.641 against 0.574 in England and Wales), and the quadratic-weighted AC2
+(0.963) exceeds the quadratic kappa (0.822) for the same reason. The
+substantive reading is unchanged and if anything strengthened: chance-corrected
+agreement is high on the ordered scale precisely because almost all
+disagreement is a single band, which is exactly the wobble that crosses a
+statutory line.
+
+Caveat on phi as a lower bound. phi = 2 s_G bounds symmetric noise from below
+only if the short-interval disagreement is not itself net-worsening. The
+same-day pairs (a genuinely zero-elapsed-time control, excluded from the
+headline) are net-worsening in both registers: in France 14.03 per cent
+move towards G against only 0.88 per cent towards A (n 218,618), and in
+England and Wales 27.99 per cent towards G against 3.91 per cent towards A
+(n 137,915), a directional correction process rather than symmetric noise.
+If any of that same-day net-worsening leaks into the
+1-to-730-day pairs, s_G is inflated by that leakage and phi = 2 s_G then
+overstates, not understates, the symmetric-noise component. The floor is
+therefore conservative as a symmetric-noise bound only under the assumption
+that the short-interval downward moves are symmetric assessor noise and not a
+directional correction; where they are directional, phi should be read
+as a bound on total non-improving instability rather than on symmetric noise
+specifically.
+
 ## Finding 5 (RQ2, France leg) - maison and appartement, same-day pairs, and the 2024 method break
 
 France yields 555,551 consecutive same-key pairs, 281,435 maison and 274,116
@@ -258,7 +345,13 @@ as a documented data limitation rather than attempted.
   certificate level, so the residual disagreement reflects those unpublished
   inputs plus genuine unrecorded change plus assessor discretion, and it is
   reported as a bounded quantity, never a point measurement of a single
-  mechanism. The downward share and the symmetric-noise floor are the
+  mechanism. (The French main-heating generator-type field
+  `type_generateur_chauffage_principal` is null or empty for 77.6 per cent of
+  the 3,857,497 open-data rows - recomputed in
+  `results/reliability_extra.json`, not the 79 per cent stated in the
+  manuscript - which is why the headline restriction uses it as a
+  non-contradiction filter rather than an equality filter.) The downward share
+  and the symmetric-noise floor are the
   renovation-proof lower bounds; the full restricted rate is the upper bound on
   assessor-and-input instability. The within-register attack logic (a large raw
   rate falling under the restriction, with a directional residual) is the robust
@@ -313,5 +406,12 @@ no-recorded-change repeats flip the proposed English EPC C mandate and 1.6 to
 6.8 per cent flip a French rental-ban line. The energy label, on which three
 European statutory regimes and every green-mortgage product condition, is not a
 clean property of the dwelling: it carries a measurable, directional,
-mandate-relevant test-retest error, and this is the first census-scale,
-cross-register measurement of it.
+mandate-relevant test-retest error. The census-scale England and Wales
+repeat-pair measurement has a prior (Crawley et al. 2019, 1.6M dwellings, whose
+monotonicity identification and D-to-C threshold translation this design tests
+rather than originates), so no "first census-scale" claim is made; what is new
+is the first register-scale test-retest measurement of the French DPE, the first
+such measurement built from the repeat certificates the national registers
+themselves publish in more than one country, the per-dwelling
+characteristics-identical restriction that the prior study stated could not be
+built, and the selection reweighting of the pair population to the register.

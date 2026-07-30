@@ -1,0 +1,303 @@
+{
+ "seed": 0,
+ "generated": "2026-07-30",
+ "design": "EP-Online daily mutation feed d20260701-d20260729 replayed against the v20260701 complete file; each stuurcode-1 add on a BAG addressable-object key already carrying a certificate is an observed supersession",
+ "window": {
+  "from": "2026-07-01",
+  "to": "2026-07-29",
+  "days": 29
+ },
+ "mutation_files": {
+  "d20260630_v4.zip": {
+   "mutatiedatum": "20260630",
+   "adds": 5949,
+   "deletes": 2957
+  },
+  "d20260701_v4.zip": {
+   "mutatiedatum": "20260701",
+   "adds": 4544,
+   "deletes": 2154
+  },
+  "d20260702_v4.zip": {
+   "mutatiedatum": "20260702",
+   "adds": 3798,
+   "deletes": 1587
+  },
+  "d20260703_v4.zip": {
+   "mutatiedatum": "20260703",
+   "adds": 4215,
+   "deletes": 2196
+  },
+  "d20260704_v4.zip": {
+   "mutatiedatum": "20260704",
+   "adds": 294,
+   "deletes": 96
+  },
+  "d20260705_v4.zip": {
+   "mutatiedatum": "20260705",
+   "adds": 467,
+   "deletes": 144
+  },
+  "d20260706_v4.zip": {
+   "mutatiedatum": "20260706",
+   "adds": 4470,
+   "deletes": 2336
+  },
+  "d20260707_v4.zip": {
+   "mutatiedatum": "20260707",
+   "adds": 4264,
+   "deletes": 2030
+  },
+  "d20260708_v4.zip": {
+   "mutatiedatum": "20260708",
+   "adds": 3532,
+   "deletes": 1880
+  },
+  "d20260709_v4.zip": {
+   "mutatiedatum": "20260709",
+   "adds": 5041,
+   "deletes": 2334
+  },
+  "d20260710_v4.zip": {
+   "mutatiedatum": "20260710",
+   "adds": 3111,
+   "deletes": 1169
+  },
+  "d20260711_v4.zip": {
+   "mutatiedatum": "20260711",
+   "adds": 414,
+   "deletes": 151
+  },
+  "d20260712_v4.zip": {
+   "mutatiedatum": "20260712",
+   "adds": 285,
+   "deletes": 95
+  },
+  "d20260713_v4.zip": {
+   "mutatiedatum": "20260713",
+   "adds": 3438,
+   "deletes": 1817
+  },
+  "d20260714_v4.zip": {
+   "mutatiedatum": "20260714",
+   "adds": 4543,
+   "deletes": 1948
+  },
+  "d20260715_v4.zip": {
+   "mutatiedatum": "20260715",
+   "adds": 3908,
+   "deletes": 1674
+  },
+  "d20260716_v4.zip": {
+   "mutatiedatum": "20260716",
+   "adds": 4528,
+   "deletes": 2217
+  },
+  "d20260717_v4.zip": {
+   "mutatiedatum": "20260717",
+   "adds": 4097,
+   "deletes": 1937
+  },
+  "d20260718_v4.zip": {
+   "mutatiedatum": "20260718",
+   "adds": 375,
+   "deletes": 175
+  },
+  "d20260719_v4.zip": {
+   "mutatiedatum": "20260719",
+   "adds": 518,
+   "deletes": 297
+  },
+  "d20260720_v4.zip": {
+   "mutatiedatum": "20260720",
+   "adds": 3418,
+   "deletes": 1553
+  },
+  "d20260721_v4.zip": {
+   "mutatiedatum": "20260721",
+   "adds": 4692,
+   "deletes": 2687
+  },
+  "d20260722_v4.zip": {
+   "mutatiedatum": "20260722",
+   "adds": 4151,
+   "deletes": 2042
+  },
+  "d20260723_v4.zip": {
+   "mutatiedatum": "20260723",
+   "adds": 4056,
+   "deletes": 1645
+  },
+  "d20260724_v4.zip": {
+   "mutatiedatum": "20260724",
+   "adds": 3983,
+   "deletes": 1623
+  },
+  "d20260725_v4.zip": {
+   "mutatiedatum": "20260725",
+   "adds": 272,
+   "deletes": 141
+  },
+  "d20260726_v4.zip": {
+   "mutatiedatum": "20260726",
+   "adds": 342,
+   "deletes": 108
+  },
+  "d20260727_v4.zip": {
+   "mutatiedatum": "20260727",
+   "adds": 3228,
+   "deletes": 1845
+  },
+  "d20260728_v4.zip": {
+   "mutatiedatum": "20260728",
+   "adds": 3913,
+   "deletes": 2123
+  },
+  "d20260729_v4.zip": {
+   "mutatiedatum": "20260729",
+   "adds": 3980,
+   "deletes": 2027
+  }
+ },
+ "mutation_records": 138814,
+ "mutation_adds": 93826,
+ "mutation_deletes": 44988,
+ "volgnummer_first": 19734348,
+ "volgnummer_last": 19873161,
+ "volgnummer_gaps": 0,
+ "totaalbestand_rows": 6185693,
+ "distinct_keys_touched": 70397,
+ "supersession_pairs": 45837,
+ "adds_with_no_incumbent": 35567,
+ "pairs_arriving_as_delete_then_add": 40785,
+ "interval_band_histogram": {
+  "same day": 9284,
+  "negative": 3440,
+  "1826-3650": 22417,
+  "366-730": 1513,
+  "731-1825": 5412,
+  "1-365": 1945,
+  ">10y": 117
+ },
+ "restriction_ladder": [
+  {
+   "restriction": "all pairs with two valid bands and two valid dates",
+   "pairs": 44128,
+   "dwellings": 36979,
+   "disagree": 27884,
+   "rate": 0.631889,
+   "wilson95_lo": 0.627378,
+   "wilson95_hi": 0.636377,
+   "towards_A": 0.518514,
+   "towards_G": 0.113375,
+   "two_or_more_bands": 0.343727,
+   "symmetric_noise_floor_2x_towards_G": 0.226749
+  },
+  {
+   "restriction": "short interval, 1 to 730 days",
+   "pairs": 3458,
+   "dwellings": 3140,
+   "disagree": 2326,
+   "rate": 0.672643,
+   "wilson95_lo": 0.656819,
+   "wilson95_hi": 0.688084,
+   "towards_A": 0.594853,
+   "towards_G": 0.077791,
+   "two_or_more_bands": 0.409485,
+   "symmetric_noise_floor_2x_towards_G": 0.155581
+  },
+  {
+   "restriction": "+ same building class (W/U)",
+   "pairs": 3441,
+   "dwellings": 3123,
+   "disagree": 2310,
+   "rate": 0.671316,
+   "wilson95_lo": 0.655438,
+   "wilson95_hi": 0.686813,
+   "towards_A": 0.594304,
+   "towards_G": 0.077012,
+   "two_or_more_bands": 0.408021,
+   "symmetric_noise_floor_2x_towards_G": 0.154025
+  },
+  {
+   "restriction": "+ within method (identical Berekeningstype)",
+   "pairs": 703,
+   "dwellings": 608,
+   "disagree": 273,
+   "rate": 0.388336,
+   "wilson95_lo": 0.353008,
+   "wilson95_hi": 0.424877,
+   "towards_A": 0.334282,
+   "towards_G": 0.054054,
+   "two_or_more_bands": 0.197724,
+   "symmetric_noise_floor_2x_towards_G": 0.108108
+  },
+  {
+   "restriction": "+ characteristics identical (type, subtype, build year, area)",
+   "pairs": 458,
+   "dwellings": 411,
+   "disagree": 127,
+   "rate": 0.277293,
+   "wilson95_lo": 0.238276,
+   "wilson95_hi": 0.320014,
+   "towards_A": 0.255459,
+   "towards_G": 0.021834,
+   "two_or_more_bands": 0.117904,
+   "symmetric_noise_floor_2x_towards_G": 0.043668
+  },
+  {
+   "restriction": "+ both certificates existing-stock (Status Bestaand)",
+   "pairs": 361,
+   "dwellings": 343,
+   "disagree": 97,
+   "rate": 0.268698,
+   "wilson95_lo": 0.225582,
+   "wilson95_hi": 0.316685,
+   "towards_A": 0.246537,
+   "towards_G": 0.022161,
+   "two_or_more_bands": 0.119114,
+   "symmetric_noise_floor_2x_towards_G": 0.044321
+  }
+ ],
+ "headline_short_within_method_characteristics_identical": {
+  "restriction": "+ characteristics identical (type, subtype, build year, area)",
+  "pairs": 458,
+  "dwellings": 411,
+  "disagree": 127,
+  "rate": 0.277293,
+  "wilson95_lo": 0.238276,
+  "wilson95_hi": 0.320014,
+  "towards_A": 0.255459,
+  "towards_G": 0.021834,
+  "two_or_more_bands": 0.117904,
+  "symmetric_noise_floor_2x_towards_G": 0.043668
+ },
+ "variant_any_nta8800_release_characteristics_identical": {
+  "restriction": "short interval, same class, both NTA 8800 (any release), characteristics identical",
+  "pairs": 1120,
+  "dwellings": 1076,
+  "disagree": 602,
+  "rate": 0.5375,
+  "wilson95_lo": 0.508221,
+  "wilson95_hi": 0.566522,
+  "towards_A": 0.514286,
+  "towards_G": 0.023214,
+  "two_or_more_bands": 0.263393,
+  "symmetric_noise_floor_2x_towards_G": 0.046429
+ },
+ "threshold_flip_E_or_worse": {
+  "pairs": 458,
+  "flips": 30,
+  "share": 0.065502,
+  "wilson95_lo": 0.046264,
+  "wilson95_hi": 0.091968
+ },
+ "threshold_flip_C_or_better": {
+  "pairs": 458,
+  "flips": 36,
+  "share": 0.078603,
+  "wilson95_lo": 0.057315,
+  "wilson95_hi": 0.106901
+ },
+ "runtime_s": 22.3
+}

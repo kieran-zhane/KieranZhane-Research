@@ -1,0 +1,114 @@
+{
+ "seed": 0,
+ "label_source": "EP-Online totaalbestand v20260701_v4_csv.zip",
+ "certificates_total": 5732129,
+ "certificates_dwellings_W": 5477682,
+ "national_share_e_or_worse_dwellings": 0.104016,
+ "geography": {
+  "bag_gemeente_prefixes_with_certificates": 463,
+  "pc4_districts_with_certificates": 4067
+ },
+ "join_to_wsnp_84924NED": {
+  "wsnp_gemeente_codes": 465,
+  "wsnp_last_year": 2024,
+  "matched_codes": 414,
+  "match_rate_label_side": 0.894168,
+  "certificates_matched_share": 0.979993,
+  "label_codes_without_wsnp": 49,
+  "wsnp_codes_without_labels": 51
+ },
+ "gemeente_vintage_alignment_cbs_86247NED_2026": {
+  "live_gemeenten_1_jan_2026": 342,
+  "label_prefixes_that_are_live_2026_codes": 342,
+  "label_prefixes_no_longer_live_merged_away": 121,
+  "certificates_under_non_live_codes": 503140,
+  "certificates_under_non_live_codes_share": 0.087775,
+  "note": "the BAG object-ID prefix is the gemeente of first registration, so certificates on objects registered before a municipal merger sit under the pre-merger code; aligning both sides on one vintage needs the CBS gemeente reclassification table, a named open step"
+ },
+ "wsnp_coverage_by_year": {
+  "2015": {
+   "gemeente_codes_with_a_value": 266,
+   "codes_matched_to_labels": 265,
+   "entries_total": 11210,
+   "entries_in_matched_codes": 11050
+  },
+  "2016": {
+   "gemeente_codes_with_a_value": 255,
+   "codes_matched_to_labels": 254,
+   "entries_total": 9290,
+   "entries_in_matched_codes": 9195
+  },
+  "2017": {
+   "gemeente_codes_with_a_value": 230,
+   "codes_matched_to_labels": 229,
+   "entries_total": 7800,
+   "entries_in_matched_codes": 7760
+  },
+  "2018": {
+   "gemeente_codes_with_a_value": 182,
+   "codes_matched_to_labels": 181,
+   "entries_total": 5310,
+   "entries_in_matched_codes": 5285
+  },
+  "2019": {
+   "gemeente_codes_with_a_value": 153,
+   "codes_matched_to_labels": 152,
+   "entries_total": 4025,
+   "entries_in_matched_codes": 3995
+  },
+  "2020": {
+   "gemeente_codes_with_a_value": 104,
+   "codes_matched_to_labels": 103,
+   "entries_total": 2320,
+   "entries_in_matched_codes": 2310
+  },
+  "2021": {
+   "gemeente_codes_with_a_value": 86,
+   "codes_matched_to_labels": 85,
+   "entries_total": 1635,
+   "entries_in_matched_codes": 1620
+  },
+  "2022": {
+   "gemeente_codes_with_a_value": 73,
+   "codes_matched_to_labels": 72,
+   "entries_total": 1280,
+   "entries_in_matched_codes": 1270
+  },
+  "2023": {
+   "gemeente_codes_with_a_value": 67,
+   "codes_matched_to_labels": 66,
+   "entries_total": 1225,
+   "entries_in_matched_codes": 1205
+  },
+  "2024": {
+   "gemeente_codes_with_a_value": 90,
+   "codes_matched_to_labels": 89,
+   "entries_total": 1800,
+   "entries_in_matched_codes": 1780
+  }
+ },
+ "panel": {
+  "rows": 1496,
+  "gemeenten": 330,
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ]
+ },
+ "exposure_spread_dwellings_ge500_certs": {
+  "areas": 408,
+  "min": 0.000747,
+  "p10": 0.049912,
+  "median": 0.104074,
+  "p90": 0.175316,
+  "max": 0.289106
+ }
+}

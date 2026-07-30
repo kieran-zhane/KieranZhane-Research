@@ -73,3 +73,82 @@ EP-Online (RVO) bulk label file: BLOCKED without a free instantly-issued persona
 | cbi_moa_open_data.csv | https://opendata.centralbank.ie/dataset/residential-mortgage-arrears-and-repossession-statistics (resource moa-open-data.csv) | 2367862 | 67b8ac6b677928f8 | CBI open data | National quarterly PDH/BTL arrears, restructures, legal proceedings, repossessions 2009Q3-2026Q1; latin-1 encoded |
 
 SEAI BER Research Tool microdata: registration-gated, documented user-side unblock, not used. Sub-national machine-readable distress outcome: none found (ISI and Courts Service publish PDF-grade statistics; data.courts.ie hosts machine-readable annual-report datasets but a county-grain possession table was not confirmed this session).
+
+
+## EP-Online (Netherlands national energy-label register), retrieved 2026-07-30
+
+Source: EP-Online Public REST API, base https://public.ep-online.nl/api/v5,
+operated by RVO for the Ministry of the Interior. Authentication is the raw API
+key in the Authorization header; the key is held in .secrets/ep_online_key
+(gitignored) and read at runtime by _shared-infrastructure/code/ep_online_client.py.
+Full endpoint, schema and limitation notes in
+_shared-infrastructure/docs/EP-ONLINE-ACCESS.md.
+
+Licence: data.overheid.nl records this webservice as "Geen open licentie" (no open
+licence). Freely downloadable to any holder of a free key, but not released under
+an open licence. Analyse and publish aggregates; never commit or redistribute rows.
+
+| File | Source | Bytes | sha256 | Coverage |
+|---|---|---:|---|---|
+| ep-online/v20260701_v4_csv.zip | GET /Mutatiebestand/DownloadInfo?fileType=csv&xmlVersion=4 | 231152689 | 0b6bccd8f2bee37a | Complete file (totaalbestand) published 2026-07-01, last processed mutation sequence 19743253. 6,185,693 certificate rows, 42 columns, semicolon-delimited, 1,576,946,838 bytes uncompressed. Most recent certificate per building only; superseded certificates purged. Registration years 2016 to 2026 (earlier certificates have passed their ten-year validity). Stored once and hard-linked into the three consuming workspaces. |
+
+### Dutch field names and the English reading used in this paper
+
+Registratiedatum = certificate registration date; Opnamedatum = survey date;
+GeldigTot = valid until (survey date plus ten years); Certificaathouder =
+certificate holder, the registering assessor firm; SoortOpname = survey type
+(Basisopname basic, Detailopname detailed); Status = registration trigger
+(Vergunningsaanvraag permit application, Oplevering completion, Bestaand existing
+stock); Berekeningstype = calculation method and release; OpBasisVanReferentiegebouw
+= derived from a reference building; Gebouwklasse = building class (W dwelling,
+U non-residential); Gebouwtype = building type; Gebouwsubtype = position within
+the block; SBICode = industrial classification code, non-NTA 8800 surveys only;
+Postcode = six-character postcode; Huisnummer = house number; Huisletter = house
+letter; Huisnummertoevoeging = house-number suffix; Detailaanduiding = additional
+identifying detail; BAGVerblijfsobjectID = BAG addressable-object identifier for a
+dwelling unit; BAGLigplaatsID = BAG mooring identifier; BAGStandplaatsID = BAG
+pitch identifier; BAGPandIDs = BAG building identifiers; Projectnaam = project
+name; Projectobject = project object description; Bouwjaar = construction year;
+GebruiksoppervlakteThermischeZone = usable floor area of the thermal zone, square
+metres; Compactheid = compactness; Energieklasse = energy label class (A+++++ to
+G); EnergieIndex = energy index, the pre-NTA 8800 performance index;
+EnergieIndexEMGForfaitair = energy index using EMG default values; Energiebehoefte
+= energy demand indicator EP1 and BENG1, kWh per square metre per year;
+PrimaireFossieleEnergie = primary fossil energy use EP2 and BENG2;
+PrimaireFossieleEnergieEMGForfaitair = the same on EMG default values;
+AandeelHernieuwbareEnergie = share of renewable energy EP3 and BENG3;
+AandeelHernieuwbareEnergieEMGForfaitair = the same on EMG default values;
+Temperatuuroverschrijding = risk of summer overheating, the July
+temperature-exceedance indicator; Warmtebehoefte = heat demand;
+EisEnergiebehoefte, EisPrimaireFossieleEnergie, EisAandeelHernieuwbareEnergie and
+EisTemperatuuroverschrijding = the BENG1, BENG2, BENG3 and overheating
+requirements; BerekendeCO2Emissie = calculated carbon dioxide emissions;
+BerekendeEnergieverbruik = calculated energy use. In the mutation XML,
+Mutatiedatum = file date, Mutatievolgnummer = mutation sequence number, Stuurcode
+= control code, Pandcertificaat = building certificate; Soort_opname and
+Gebruiksoppervlakte_thermische_zone are the XML spellings of two CSV columns, and
+the XML writes decimals with a point where the CSV uses a comma.
+
+### cbs_86247NED_gebieden_2026_regios.json
+
+| Source | Bytes | sha256 (first 16) | Licence | Coverage |
+|---|---:|---|---|---|
+| https://opendata.cbs.nl/ODataApi/odata/86247NED/RegioS | 44389 | 677e757429a199a7 | CC BY 4.0 (CBS open data) | Gebieden in Nederland 2026, the live regional classification at 1 January 2026; 342 gemeente codes used to date the label geography against municipal mergers |
+
+### What this serves in UK-36
+
+The Dutch label side, previously the one thin leg of the replication matrix. The
+complete file gives the area label distribution at PC6, at PC4 (4,067 districts)
+and at gemeente. The gemeente key is the first four digits of the BAG addressable-
+object identifier, which is the CBS gemeente code of first registration, so it
+joins CBS RegioS codes directly. 463 prefixes carry certificates and include all
+342 municipalities live at 1 January 2026; the remaining 121 are pre-merger codes
+carrying 8.78 per cent of certificates and need the CBS reclassification table
+before the panel is aligned on one vintage. Against the open WSNP outcome (CBS
+84924NED) 414 of 463 codes match, covering 98.0 per cent of certificates and 98.5
+to 99.0 per cent of WSNP entries in every year 2015 to 2024. National share of
+dwelling certificates rated E or worse 10.40 per cent, gemeente interdecile range
+4.99 to 17.53 per cent. Built by code/08_nl_ep_online_labels.py into
+data/processed/nl_labels_by_gemeente_bagprefix.csv,
+data/processed/nl_labels_by_pc4.csv and
+data/processed/nl_gemeente_label_wsnp_panel.csv.

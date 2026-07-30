@@ -1,0 +1,871 @@
+{
+ "seed": 0,
+ "register": "EP-Online (Netherlands national energy-label register)",
+ "source_file": "v20260701_v4_csv.zip",
+ "file_metadata": {
+  "PublicatieDatum": "01-07-2026",
+  "LaatstVerwerkteMutatievolgnummer": "19743253"
+ },
+ "documented_event": {
+  "event": "NTA 8800 becomes the mandatory calculation method",
+  "date": "2021-01-01",
+  "effect": "energy index (EI) replaced by kWh/m2/yr indicators; new BENG fields"
+ },
+ "rows": 6185693,
+ "columns": 42,
+ "registration_months": {
+  "n": 120,
+  "first": "2016-07",
+  "last": "2026-06"
+ },
+ "rows_by_month": {
+  "2016-07": 20463,
+  "2016-08": 21880,
+  "2016-09": 25384,
+  "2016-10": 29479,
+  "2016-11": 27964,
+  "2016-12": 27739,
+  "2017-01": 29941,
+  "2017-02": 27088,
+  "2017-03": 32896,
+  "2017-04": 28254,
+  "2017-05": 34505,
+  "2017-06": 32349,
+  "2017-07": 30496,
+  "2017-08": 27731,
+  "2017-09": 33019,
+  "2017-10": 36388,
+  "2017-11": 42873,
+  "2017-12": 46798,
+  "2018-01": 32031,
+  "2018-02": 34886,
+  "2018-03": 37873,
+  "2018-04": 34227,
+  "2018-05": 37013,
+  "2018-06": 41301,
+  "2018-07": 36916,
+  "2018-08": 35545,
+  "2018-09": 41095,
+  "2018-10": 48012,
+  "2018-11": 50900,
+  "2018-12": 47218,
+  "2019-01": 44065,
+  "2019-02": 39971,
+  "2019-03": 46874,
+  "2019-04": 50434,
+  "2019-05": 43824,
+  "2019-06": 42788,
+  "2019-07": 51942,
+  "2019-08": 39543,
+  "2019-09": 44716,
+  "2019-10": 53153,
+  "2019-11": 51692,
+  "2019-12": 59234,
+  "2020-01": 43311,
+  "2020-02": 46083,
+  "2020-03": 51128,
+  "2020-04": 39375,
+  "2020-05": 34600,
+  "2020-06": 73171,
+  "2020-07": 64261,
+  "2020-08": 48776,
+  "2020-09": 70929,
+  "2020-10": 96413,
+  "2020-11": 133259,
+  "2020-12": 393828,
+  "2021-01": 4782,
+  "2021-02": 8382,
+  "2021-03": 16381,
+  "2021-04": 18440,
+  "2021-05": 23400,
+  "2021-06": 34096,
+  "2021-07": 34795,
+  "2021-08": 20954,
+  "2021-09": 35480,
+  "2021-10": 37531,
+  "2021-11": 43271,
+  "2021-12": 54642,
+  "2022-01": 41042,
+  "2022-02": 40859,
+  "2022-03": 49434,
+  "2022-04": 42596,
+  "2022-05": 41822,
+  "2022-06": 44391,
+  "2022-07": 52782,
+  "2022-08": 37548,
+  "2022-09": 44236,
+  "2022-10": 49345,
+  "2022-11": 58486,
+  "2022-12": 64002,
+  "2023-01": 38564,
+  "2023-02": 43318,
+  "2023-03": 50328,
+  "2023-04": 39226,
+  "2023-05": 47190,
+  "2023-06": 54285,
+  "2023-07": 51926,
+  "2023-08": 38277,
+  "2023-09": 52339,
+  "2023-10": 56294,
+  "2023-11": 59740,
+  "2023-12": 77350,
+  "2024-01": 50396,
+  "2024-02": 50972,
+  "2024-03": 57031,
+  "2024-04": 54946,
+  "2024-05": 52309,
+  "2024-06": 63852,
+  "2024-07": 57288,
+  "2024-08": 45995,
+  "2024-09": 53666,
+  "2024-10": 68410,
+  "2024-11": 70113,
+  "2024-12": 69876,
+  "2025-01": 56622,
+  "2025-02": 67684,
+  "2025-03": 69459,
+  "2025-04": 71631,
+  "2025-05": 61877,
+  "2025-06": 65751,
+  "2025-07": 76360,
+  "2025-08": 54231,
+  "2025-09": 74057,
+  "2025-10": 80595,
+  "2025-11": 75695,
+  "2025-12": 88225,
+  "2026-01": 60164,
+  "2026-02": 66408,
+  "2026-03": 81472,
+  "2026-04": 76078,
+  "2026-05": 78234,
+  "2026-06": 83128
+ },
+ "method_family_by_month": {
+  "2016-07": {
+   "pre-NTA 8800": 20463
+  },
+  "2016-08": {
+   "pre-NTA 8800": 21880
+  },
+  "2016-09": {
+   "pre-NTA 8800": 25384
+  },
+  "2016-10": {
+   "pre-NTA 8800": 29479
+  },
+  "2016-11": {
+   "pre-NTA 8800": 27964
+  },
+  "2016-12": {
+   "pre-NTA 8800": 27739
+  },
+  "2017-01": {
+   "pre-NTA 8800": 29941
+  },
+  "2017-02": {
+   "pre-NTA 8800": 27088
+  },
+  "2017-03": {
+   "pre-NTA 8800": 32896
+  },
+  "2017-04": {
+   "pre-NTA 8800": 28254
+  },
+  "2017-05": {
+   "pre-NTA 8800": 34505
+  },
+  "2017-06": {
+   "pre-NTA 8800": 32349
+  },
+  "2017-07": {
+   "pre-NTA 8800": 30496
+  },
+  "2017-08": {
+   "pre-NTA 8800": 27731
+  },
+  "2017-09": {
+   "pre-NTA 8800": 33019
+  },
+  "2017-10": {
+   "pre-NTA 8800": 36388
+  },
+  "2017-11": {
+   "pre-NTA 8800": 42873
+  },
+  "2017-12": {
+   "pre-NTA 8800": 46798
+  },
+  "2018-01": {
+   "pre-NTA 8800": 32031
+  },
+  "2018-02": {
+   "pre-NTA 8800": 34886
+  },
+  "2018-03": {
+   "pre-NTA 8800": 37873
+  },
+  "2018-04": {
+   "pre-NTA 8800": 34227
+  },
+  "2018-05": {
+   "pre-NTA 8800": 37013
+  },
+  "2018-06": {
+   "pre-NTA 8800": 41301
+  },
+  "2018-07": {
+   "pre-NTA 8800": 36916
+  },
+  "2018-08": {
+   "pre-NTA 8800": 35545
+  },
+  "2018-09": {
+   "pre-NTA 8800": 41095
+  },
+  "2018-10": {
+   "pre-NTA 8800": 48012
+  },
+  "2018-11": {
+   "pre-NTA 8800": 50900
+  },
+  "2018-12": {
+   "pre-NTA 8800": 47218
+  },
+  "2019-01": {
+   "pre-NTA 8800": 44065
+  },
+  "2019-02": {
+   "pre-NTA 8800": 39971
+  },
+  "2019-03": {
+   "pre-NTA 8800": 46874
+  },
+  "2019-04": {
+   "pre-NTA 8800": 50434
+  },
+  "2019-05": {
+   "pre-NTA 8800": 43824
+  },
+  "2019-06": {
+   "pre-NTA 8800": 42788
+  },
+  "2019-07": {
+   "pre-NTA 8800": 51942
+  },
+  "2019-08": {
+   "pre-NTA 8800": 39543
+  },
+  "2019-09": {
+   "pre-NTA 8800": 44716
+  },
+  "2019-10": {
+   "pre-NTA 8800": 53153
+  },
+  "2019-11": {
+   "pre-NTA 8800": 51692
+  },
+  "2019-12": {
+   "pre-NTA 8800": 59234
+  },
+  "2020-01": {
+   "pre-NTA 8800": 43311
+  },
+  "2020-02": {
+   "pre-NTA 8800": 46083
+  },
+  "2020-03": {
+   "pre-NTA 8800": 51128
+  },
+  "2020-04": {
+   "pre-NTA 8800": 39375
+  },
+  "2020-05": {
+   "pre-NTA 8800": 34600
+  },
+  "2020-06": {
+   "pre-NTA 8800": 73171
+  },
+  "2020-07": {
+   "pre-NTA 8800": 64261
+  },
+  "2020-08": {
+   "pre-NTA 8800": 48776
+  },
+  "2020-09": {
+   "pre-NTA 8800": 70929
+  },
+  "2020-10": {
+   "pre-NTA 8800": 96413
+  },
+  "2020-11": {
+   "pre-NTA 8800": 133259
+  },
+  "2020-12": {
+   "pre-NTA 8800": 393828
+  },
+  "2021-01": {
+   "NTA 8800": 3717,
+   "pre-NTA 8800": 1065
+  },
+  "2021-02": {
+   "NTA 8800": 8357,
+   "pre-NTA 8800": 25
+  },
+  "2021-03": {
+   "NTA 8800": 16296,
+   "pre-NTA 8800": 85
+  },
+  "2021-04": {
+   "NTA 8800": 18434,
+   "pre-NTA 8800": 6
+  },
+  "2021-05": {
+   "NTA 8800": 23392,
+   "pre-NTA 8800": 8
+  },
+  "2021-06": {
+   "NTA 8800": 34093,
+   "pre-NTA 8800": 3
+  },
+  "2021-07": {
+   "NTA 8800": 34735,
+   "pre-NTA 8800": 60
+  },
+  "2021-08": {
+   "NTA 8800": 20948,
+   "pre-NTA 8800": 6
+  },
+  "2021-09": {
+   "NTA 8800": 35472,
+   "pre-NTA 8800": 8
+  },
+  "2021-10": {
+   "NTA 8800": 37529,
+   "pre-NTA 8800": 2
+  },
+  "2021-11": {
+   "NTA 8800": 43255,
+   "pre-NTA 8800": 16
+  },
+  "2021-12": {
+   "NTA 8800": 54633,
+   "pre-NTA 8800": 9
+  },
+  "2022-01": {
+   "NTA 8800": 41040,
+   "pre-NTA 8800": 2
+  },
+  "2022-02": {
+   "NTA 8800": 40850,
+   "pre-NTA 8800": 9
+  },
+  "2022-03": {
+   "NTA 8800": 49433,
+   "pre-NTA 8800": 1
+  },
+  "2022-04": {
+   "NTA 8800": 42596
+  },
+  "2022-05": {
+   "NTA 8800": 41822
+  },
+  "2022-06": {
+   "NTA 8800": 44391
+  },
+  "2022-07": {
+   "NTA 8800": 52780,
+   "pre-NTA 8800": 2
+  },
+  "2022-08": {
+   "NTA 8800": 37413,
+   "pre-NTA 8800": 135
+  },
+  "2022-09": {
+   "NTA 8800": 44236
+  },
+  "2022-10": {
+   "NTA 8800": 49345
+  },
+  "2022-11": {
+   "NTA 8800": 58486
+  },
+  "2022-12": {
+   "NTA 8800": 63996,
+   "pre-NTA 8800": 6
+  },
+  "2023-01": {
+   "NTA 8800": 38564
+  },
+  "2023-02": {
+   "NTA 8800": 43318
+  },
+  "2023-03": {
+   "NTA 8800": 50328
+  },
+  "2023-04": {
+   "NTA 8800": 39226
+  },
+  "2023-05": {
+   "NTA 8800": 47190
+  },
+  "2023-06": {
+   "NTA 8800": 54285
+  },
+  "2023-07": {
+   "NTA 8800": 51926
+  },
+  "2023-08": {
+   "NTA 8800": 38277
+  },
+  "2023-09": {
+   "NTA 8800": 52339
+  },
+  "2023-10": {
+   "NTA 8800": 56294
+  },
+  "2023-11": {
+   "NTA 8800": 59740
+  },
+  "2023-12": {
+   "NTA 8800": 77350
+  },
+  "2024-01": {
+   "NTA 8800": 50396
+  },
+  "2024-02": {
+   "NTA 8800": 50972
+  },
+  "2024-03": {
+   "NTA 8800": 57031
+  },
+  "2024-04": {
+   "NTA 8800": 54946
+  },
+  "2024-05": {
+   "NTA 8800": 52309
+  },
+  "2024-06": {
+   "NTA 8800": 63852
+  },
+  "2024-07": {
+   "NTA 8800": 57288
+  },
+  "2024-08": {
+   "NTA 8800": 45995
+  },
+  "2024-09": {
+   "NTA 8800": 53666
+  },
+  "2024-10": {
+   "NTA 8800": 68410
+  },
+  "2024-11": {
+   "NTA 8800": 70113
+  },
+  "2024-12": {
+   "NTA 8800": 69876
+  },
+  "2025-01": {
+   "NTA 8800": 56622
+  },
+  "2025-02": {
+   "NTA 8800": 67684
+  },
+  "2025-03": {
+   "NTA 8800": 69459
+  },
+  "2025-04": {
+   "NTA 8800": 71631
+  },
+  "2025-05": {
+   "NTA 8800": 61877
+  },
+  "2025-06": {
+   "NTA 8800": 65751
+  },
+  "2025-07": {
+   "NTA 8800": 76360
+  },
+  "2025-08": {
+   "NTA 8800": 54231
+  },
+  "2025-09": {
+   "NTA 8800": 74057
+  },
+  "2025-10": {
+   "NTA 8800": 80595
+  },
+  "2025-11": {
+   "NTA 8800": 75695
+  },
+  "2025-12": {
+   "NTA 8800": 88225
+  },
+  "2026-01": {
+   "NTA 8800": 60164
+  },
+  "2026-02": {
+   "NTA 8800": 66408
+  },
+  "2026-03": {
+   "NTA 8800": 81472
+  },
+  "2026-04": {
+   "NTA 8800": 76078
+  },
+  "2026-05": {
+   "NTA 8800": 78234
+  },
+  "2026-06": {
+   "NTA 8800": 83128
+  }
+ },
+ "fields_born_at_event": [
+  {
+   "field": "SoortOpname",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "Status",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "BAGPandIDs",
+   "share_pre_2021": 0.000387,
+   "share_post_2021": 0.868347,
+   "change_pp": 86.796
+  },
+  {
+   "field": "GebruiksoppervlakteThermischeZone",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "Compactheid",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "Energiebehoefte",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "PrimaireFossieleEnergie",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "AandeelHernieuwbareEnergie",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  },
+  {
+   "field": "Temperatuuroverschrijding",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.973482,
+   "change_pp": 97.3482
+  },
+  {
+   "field": "Warmtebehoefte",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.999585,
+   "change_pp": 99.9585
+  }
+ ],
+ "fields_died_at_event": [
+  {
+   "field": "EnergieIndex",
+   "share_pre_2021": 0.491307,
+   "share_post_2021": 0.000415,
+   "change_pp": -49.0893
+  },
+  {
+   "field": "EnergieIndexEMGForfaitair",
+   "share_pre_2021": 0.491307,
+   "share_post_2021": 0.000415,
+   "change_pp": -49.0893
+  }
+ ],
+ "fields_stable": [
+  {
+   "field": "Registratiedatum",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Opnamedatum",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "GeldigTot",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Certificaathouder",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Berekeningstype",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "OpBasisVanReferentiegebouw",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Gebouwklasse",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Gebouwtype",
+   "share_pre_2021": 0.962779,
+   "share_post_2021": 0.951631,
+   "change_pp": -1.1148
+  },
+  {
+   "field": "Gebouwsubtype",
+   "share_pre_2021": 0.605497,
+   "share_post_2021": 0.453587,
+   "change_pp": -15.191
+  },
+  {
+   "field": "SBICode",
+   "share_pre_2021": 0.037221,
+   "share_post_2021": 2.9e-05,
+   "change_pp": -3.7193
+  },
+  {
+   "field": "Postcode",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 0.870041,
+   "change_pp": -12.9959
+  },
+  {
+   "field": "Huisnummer",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Huisletter",
+   "share_pre_2021": 0.094272,
+   "share_post_2021": 0.108651,
+   "change_pp": 1.4379
+  },
+  {
+   "field": "Huisnummertoevoeging",
+   "share_pre_2021": 0.050944,
+   "share_post_2021": 0.068829,
+   "change_pp": 1.7885
+  },
+  {
+   "field": "Detailaanduiding",
+   "share_pre_2021": 4.5e-05,
+   "share_post_2021": 0.004211,
+   "change_pp": 0.4166
+  },
+  {
+   "field": "BAGVerblijfsobjectID",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 0.86894,
+   "change_pp": -13.106
+  },
+  {
+   "field": "BAGLigplaatsID",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.000442,
+   "change_pp": 0.0442
+  },
+  {
+   "field": "BAGStandplaatsID",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.000659,
+   "change_pp": 0.0659
+  },
+  {
+   "field": "Projectnaam",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.129957,
+   "change_pp": 12.9957
+  },
+  {
+   "field": "Projectobject",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.129863,
+   "change_pp": 12.9863
+  },
+  {
+   "field": "Bouwjaar",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "Energieklasse",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 0.983057,
+   "change_pp": -1.6943
+  },
+  {
+   "field": "PrimaireFossieleEnergieEMGForfaitair",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.463548,
+   "change_pp": 46.3548
+  },
+  {
+   "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.154227,
+   "change_pp": 15.4227
+  },
+  {
+   "field": "EisEnergiebehoefte",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.106717,
+   "change_pp": 10.6717
+  },
+  {
+   "field": "EisPrimaireFossieleEnergie",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.106816,
+   "change_pp": 10.6816
+  },
+  {
+   "field": "EisAandeelHernieuwbareEnergie",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.106816,
+   "change_pp": 10.6816
+  },
+  {
+   "field": "EisTemperatuuroverschrijding",
+   "share_pre_2021": 0.0,
+   "share_post_2021": 0.218581,
+   "change_pp": 21.8581
+  },
+  {
+   "field": "BerekendeCO2Emissie",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  },
+  {
+   "field": "BerekendeEnergieverbruik",
+   "share_pre_2021": 1.0,
+   "share_post_2021": 1.0,
+   "change_pp": 0.0
+  }
+ ],
+ "break_location": [
+  {
+   "field": "SoortOpname",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "Status",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "BAGPandIDs",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 76.9699,
+   "share_2020_12": 0.000272,
+   "share_2021_01": 0.769971
+  },
+  {
+   "field": "GebruiksoppervlakteThermischeZone",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "Compactheid",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "Energiebehoefte",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "PrimaireFossieleEnergie",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "AandeelHernieuwbareEnergie",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "Temperatuuroverschrijding",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "Warmtebehoefte",
+   "largest_month_on_month_jump_at": "2021-01",
+   "jump_pp": 77.729,
+   "share_2020_12": 0.0,
+   "share_2021_01": 0.77729
+  },
+  {
+   "field": "EnergieIndex",
+   "largest_month_on_month_jump_at": "2021-02",
+   "jump_pp": 21.9728,
+   "share_2020_12": 0.254131,
+   "share_2021_01": 0.22271
+  },
+  {
+   "field": "EnergieIndexEMGForfaitair",
+   "largest_month_on_month_jump_at": "2021-02",
+   "jump_pp": 21.9728,
+   "share_2020_12": 0.254131,
+   "share_2021_01": 0.22271
+  }
+ ],
+ "born_or_dead_fields_whose_largest_jump_is_at_the_event": 10,
+ "born_or_dead_fields_total": 12,
+ "snapshot_caveat": "current-label snapshot: superseded certificates are purged, so monthly counts are survivors and pre-2021 months are attenuated; population shares within a month are the measurement used",
+ "runtime_s": 38.8
+}

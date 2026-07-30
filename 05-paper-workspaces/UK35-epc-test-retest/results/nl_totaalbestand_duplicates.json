@@ -1,0 +1,84 @@
+{
+ "seed": 0,
+ "source_zip": "v20260701_v4_csv.zip",
+ "classification": {
+  "groups": 58835,
+  "n_rows": 122450,
+  "mixed_W_and_U": 4723,
+  "multiple_distinct_addresses_on_one_bag_object": 5200,
+  "groups_same_class_same_address": 49731
+ },
+ "status_combinations_top20": {
+  "Oplevering": 46263,
+  "Bestaand": 7867,
+  " + Bestaand": 1815,
+  "Bestaand + Oplevering": 1186,
+  "Vergunningsaanvraag/melding WKB": 813,
+  "Oplevering + Vergunningsaanvraag": 300,
+  "": 282,
+  "Bestaand + Vergunningsaanvraag": 162,
+  "Oplevering + Vergunningsaanvraag/melding WKB": 80,
+  "Vergunningsaanvraag": 34,
+  " + Oplevering": 15,
+  "Bestaand + Vergunningsaanvraag/melding WKB": 7,
+  " + Bestaand + Vergunningsaanvraag": 7,
+  " + Bestaand + Oplevering": 4
+ },
+ "gebouwklasse_combinations": {
+  "W": 52115,
+  "U + W": 4723,
+  "U": 1997
+ },
+ "berekeningstype_combinations_top15": {
+  "NTA 8800:2024 (detailopname woningbouw)": 24513,
+  "NTA 8800:2023 (detailopname woningbouw)": 9963,
+  "NTA 8800:2022 (detailopname woningbouw)": 7679,
+  "NTA 8800:2020 (detailopname woningbouw)": 3334,
+  "NTA 8800:2025 (detailopname woningbouw)": 1528,
+  "NTA 8800:2024 (basisopname utiliteitsbouw) + NTA 8800:2024 (basisopname woningbouw)": 1267,
+  "NTA 8800:2020 (basisopname woningbouw)": 754,
+  "NTA 8800:2023 (detailopname woningbouw) + NTA 8800:2024 (detailopname woningbouw)": 686,
+  "NTA 8800:2023 (basisopname utiliteitsbouw) + NTA 8800:2023 (basisopname woningbouw)": 640,
+  "NTA 8800:2022 (basisopname utiliteitsbouw) + NTA 8800:2022 (basisopname woningbouw)": 606,
+  "NTA 8800:2022 (detailopname woningbouw) + NTA 8800:2024 (detailopname woningbouw)": 501,
+  "NTA 8800:2022 (basisopname utiliteitsbouw) + NTA 8800:2024 (basisopname woningbouw)": 443,
+  "NTA 8800:2020 (basisopname utiliteitsbouw) + NTA 8800:2020 (basisopname woningbouw)": 438,
+  "NTA 8800:2024 (basisopname woningbouw)": 378,
+  "NTA 8800:2024 (detailopname woningbouw) + NTA 8800:2025 (detailopname woningbouw)": 248
+ },
+ "candidate_pairs_total": 98,
+ "interval_bands": {
+  "731-1825": 1,
+  "same day": 96,
+  "1-365": 1
+ },
+ "disagreement_all_pairs": {
+  "pairs": 98,
+  "disagree": 2,
+  "rate": 0.020408,
+  "towards_A": 0.020408,
+  "towards_G": 0.0
+ },
+ "disagreement_short_1_730": {
+  "pairs": 1,
+  "disagree": 1,
+  "rate": 1.0,
+  "towards_A": 1.0,
+  "towards_G": 0.0
+ },
+ "disagreement_short_within_method": {
+  "pairs": 0,
+  "disagree": 0,
+  "rate": null,
+  "towards_A": null,
+  "towards_G": null
+ },
+ "disagreement_short_within_method_characteristics_identical": {
+  "pairs": 0,
+  "disagree": 0,
+  "rate": null,
+  "towards_A": null,
+  "towards_G": null
+ },
+ "runtime_s": 38.0
+}
