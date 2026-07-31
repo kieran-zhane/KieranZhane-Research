@@ -40,7 +40,10 @@ CONSISTENTLY to the global, binary-segmentation and local sup-F calls:
   3. permutation p for the global sup-F (9,999 seeded permutations; a
      permutation null treats the series as exchangeable, which standard
      break tests also assume under H0; serial correlation caveat recorded,
-     and a HAC/asymptotic robustness check is in 09_robustness_sc.py);
+     and a HAC/asymptotic robustness check is in 10_robustness_sc.py;
+     NOTE: the permutation p is degenerate for the EPC, DPE and NL series,
+     which attain the permutation supremum exactly. See
+     9x_redteam_fixes.py, fix5_minor_corrections.permutation_p_degeneracy);
   4. a local sup-F on the +/-36-month window centred on the documented event
      month, with its own permutation p and the local jump (post minus pre
      segment means at the detected break) -- this locates and SIZES the

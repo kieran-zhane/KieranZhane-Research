@@ -34,6 +34,14 @@ basis). Machine-readable outputs: `results/ew_build.json`,
 `results/nl_totaalbestand_duplicates.json`, `results/nl_mutation_pairs.json`,
 `results/matched_inflow.json`.
 
+After the red team returned CLAIM_FAILS, `code/9x_redteam_fixes.py` recomputes
+every contested quantity and writes `results/redteam_fixes.json`. It supersedes
+`results/matched_inflow.json` wherever the two disagree, and the section
+"Red-team corrections" below is the authority for all three registers on the
+matched basis, for the Dutch selection attack, for the least-favourable-cut rule
+and for the directional reading of attack one. Where a claim could not be
+rescued it is withdrawn there by name rather than softened.
+
 Outside that order, `code/nl_build_pairs.py` rebuilds the Dutch panel for any date
 range from the checksummed daily capture in
 `_shared-infrastructure/data/snapshots/ep_online/mutations/` rather than from the
@@ -78,9 +86,11 @@ second certificate is lodged inside one calendar month, which have the same
 structure rung for rung. Pooling every month back together reproduces the stock
 exactly, so the whole difference between the two bases is which month, and that
 is measured rather than assumed: the ladder is computed for every calendar month
-in each register (144 months in England and Wales, 59 in France), and the
-matched figure is the newest complete month, which is the position the Dutch
-window occupies in its own register.
+in each register (171 months in England and Wales and 61 in France, of which 144
+and 59 carry enough pairs to enter the variance decomposition at the minimum-pair
+filters of 500 and 200 respectively, both filters now stated), and the matched
+figure is the newest complete month, which is the position the Dutch window
+occupies in its own register.
 
 | register | basis | window | pairs | disagree | 95% CI |
 |---|---|---|---:|---:|---|
@@ -94,17 +104,20 @@ window occupies in its own register.
 The recomputation moves the England and Wales figure a great deal: 31.47 per
 cent on the stock against 49.88 per cent on the matched month, a difference of
 18.41 percentage points, and France moves 13.96 points the same way (17.41 to
-31.38 per cent). That is a finding about how these rates are constructed, and
-the correct reading of it is not that the stock figure is biased. Across the 144
-England and Wales months with at least 500 headline pairs the monthly rate has a
-median of 31.49 per cent, which is the stock figure of 31.47 per cent to within
-0.02 of a percentage point. What the monthly series shows instead is that a
-single month is a very poor estimate of the quantity: the England and Wales
-monthly rate runs from 6.34 to 65.23 per cent with an interquartile range of
-25.30 to 42.48 per cent, and the newest month happens to sit high in that
-distribution. France behaves the same way with a real level shift as well: its
-monthly median is 22.68 per cent against a stock rate of 17.41 per cent, because
-the French stock is dominated by high-volume very-short-gap early months.
+31.38 per cent). An earlier draft of this section read that difference as
+evidence that the stock figure is unbiased and that only the single-window design
+is noisy. That reading was refuted by the paper's own monthly series and is
+WITHDRAWN; see the correction at C1 below. The England and Wales monthly series
+carries a secular trend of +0.1537 percentage points per month (r 0.533,
+p 6.0e-12), a fitted rise of 21.98 points across 144 months, so 13.73 of the
+18.41-point basis effect is trend and only 4.68 points is which month. The stock
+rate is the pair-weighted mean of the monthly rates by construction, so a
+fourteen-year average over a series that has roughly doubled is a biased estimate
+of the current register, and the correct statement is the opposite of the one this
+section used to make. France shows no significant trend (slope +0.063 points per
+month, p 0.30) but a real level shift: its monthly median is 22.68 per cent
+against a stock rate of 17.41 per cent, because the French stock is dominated by
+high-volume very-short-gap early months.
 
 The variance decomposition puts a number on it. Splitting the variance of the
 monthly rate into the binomial part that a single window's Wilson interval
@@ -115,14 +128,18 @@ already carries and the between-month part that it does not:
 | England and Wales | 144 | 34.22% | 12.02 pp | 1.51 pp | 11.93 pp | 63.5 | 7.97x |
 | France | 59 | 22.41% | 7.87 pp | 1.32 pp | 7.76 pp | 35.8 | 5.98x |
 
-A one-month-inflow estimate is therefore exposed to roughly sixty-four times the
-variance its own Wilson interval reports in England and Wales and thirty-six
-times in France. The Dutch interval of 23.59 to 31.88 per cent is a
-within-window binomial interval and is quoted as such throughout; the honest
-statement of what one Dutch month establishes about the Dutch register in
-general is much weaker than that interval alone suggests, and no Dutch claim in
-this paper rests on the width of it. This is a limitation of the one-month
-design, not of the Dutch register.
+A one-month-inflow estimate is therefore exposed to 63.5 times the variance its
+own Wilson interval reports in England and Wales and 35.8 times in France. Three qualifications, all added after the red team. The 63.5 is
+the design effect, total over within; the ratio of the between-month component
+alone to the binomial component is 62.5. Roughly three tenths of the England and
+Wales between-month component is the secular trend of C1 rather than exchangeable
+noise: detrending the series takes the design effect to 45.6 and the inflation
+factor to 6.75x. And the number is sensitive to the undisclosed minimum-pairs
+filter, running 46.9 at no filter, 49.6 at 200 pairs, 63.5 at the 500 used here
+and 100.3 at 1,000, so it is quoted with its filter. The Dutch interval of 23.59
+to 31.88 per cent is a within-window binomial interval that also ignores hard
+within-window clustering on postcode; the cluster bootstrap interval of 17.21 to
+44.02 per cent at C6 is the one the paper carries.
 
 Two further compositional differences are measured rather than assumed. The
 England and Wales matched month is affected by the RdSAP 10 go-live: because the
@@ -131,12 +148,15 @@ within-method population collapses from 8,782 pairs in 2025-06 to 1,020 in
 2025-07 and has recovered only to 4,920 by 2026-06, so the matched month is
 carried disproportionately by pairs short enough to sit entirely inside the new
 era. The last complete month before that go-live, 2025-06, gives 43.25 per cent
-on 689 pairs (least favourable cut 38.90 per cent), so the matched-basis level is
-high with or without the RdSAP 10 transition, but less so without it. And the
-gap composition differs: 95.56 per cent of the Dutch headline pairs are within
-ninety days with a median gap of 15 days, against 61.90 per cent and 69 days in
-the England and Wales matched month and 70.33 per cent and 43 days in the
-England and Wales stock. The Dutch panel is the shortest-interval of the three.
+on 689 pairs, and its least favourable specification cut is 34.23 per cent, so the
+matched-basis level is high with or without the RdSAP 10 transition, but less so
+without it; that window sensitivity is reported at C3 rather than folded into the
+cross-register table, because comparability requires one window per register. And
+the gap composition differs: 93.68 per cent of the Dutch headline pairs are within
+ninety days with a median gap of 7 days (corrected from 95.56 per cent and 15 days
+at C2), against 61.90 per cent and 69 days in the England and Wales matched month
+and 70.33 per cent and 43 days in the England and Wales stock. The Dutch panel is
+the shortest-interval of the three.
 
 Every rate in this file is labelled with its basis. Where a number is quoted
 without qualification it is the stock basis for England and Wales and France and
@@ -228,19 +248,25 @@ against 3.26 in France), and renovation cannot make a dwelling worse, so the
 downward share bounds the symmetric assessor-and-input-noise component from
 below at 2 x 3.48 = 6.96 per cent (France 6.52 per cent). The finding is not
 overturned: a fifth to a third of characteristics-identical short-interval
-repeats change letter, a renovation-proof floor of at least 6.5 to 7.0 per cent
+repeats change letter, a renovation-proof floor of at least 6.0 to 6.9 per cent
 do so for reasons that are not renovation, and one in seven English pairs flip
 the mandate boundary their landlords are legally bound by.
 
-Under the standing least-favourable-cut rule the abstract carries, for England
-and Wales, a disagreement rate of at least 24.8 per cent (register-reweighted,
-retrofit-programme recertifications removed), a renovation-proof symmetric-noise
-floor of at least 7.0 per cent, and a proposed-EPC-C mandate flip of at least
-12.4 per cent (reweighted; 14.3 per cent unweighted); for France, a pooled
-disagreement rate of 17.4 per cent (register-reweighted 17.8 per cent), a clean
-maison-key rate of 23.4 per cent, a symmetric-noise floor of at least 6.5 per
-cent, and a G-ban mandate flip of at least 1.4 per cent (reweighted; 1.6 per
-cent unweighted). All of those are stock-basis numbers.
+Under the least-favourable-cut rule as restated at C3 the abstract carries, for
+England and Wales, a disagreement rate of at least 25.6 per cent (one-year
+interval, strict fabric, reweighted by band and property type) with a lowest
+subpopulation cut of 22.9 per cent on rental second certificates, a
+renovation-proof symmetric-noise floor of at least 6.9 per cent, and a
+proposed-EPC-C mandate flip of at least 13.0 per cent (14.3 per cent on the
+headline cut unweighted); for France, a disagreement rate of at least 15.1 per
+cent (one-year interval, identical calculation release) with a lowest
+subpopulation cut of 13.4 per cent on the appartement key, a clean maison-key
+rate of 23.4 per cent, a symmetric-noise floor of at least 6.0 per cent, and a
+G-ban mandate flip of at least 1.3 per cent. All of those are stock-basis
+numbers. The earlier version of this paragraph quoted 24.8 per cent for England
+and Wales, which is a subpopulation cut rather than a specification cut, and
+quoted the French headline unchanged because the identical-release cut had never
+been brought into the candidate set.
 
 On the matched one-month-inflow basis, which is the basis on which the three
 registers are comparable, the least favourable cut is taken as the lowest rate
@@ -253,14 +279,24 @@ explicit minimum over a named candidate set in `code/10_matched_inflow.py`:
 | France | 31.38% | register-reweighted 28.90%; maison-only 33.52% | 28.90% | register-reweighted |
 | Netherlands | 27.54% | existing-stock-only 27.43%; register-reweighted 51.34% | 27.43% | both certificates existing stock |
 
-The matched basis therefore gives HIGHER numbers than the stock basis for the
-two registers that have both, and the Netherlands is the lowest of the three
-rather than sitting between England and Wales and France as a stock-against-
-inflow comparison would have suggested. Because the stock basis is the more
-conservative one where it exists, the single most conservative statement the
-paper can make remains the stock-basis England and Wales figure of at least 24.8
-per cent, and it is quoted as such alongside the matched-basis comparison rather
-than being replaced by it.
+That table is SUPERSEDED by C3 below. The candidate sets above were hand-picked,
+structurally different across the three registers, and excluded lower values the
+same pipeline computes. Under the mechanical full-factorial rule at C3 the
+matched-basis least favourable specification cuts are 44.12, 28.24 and 24.15 per
+cent, with subpopulation minima of 31.51, 20.61 and 23.43, and the stock-basis
+specification cuts are 25.60 and 15.06 per cent with subpopulation minima of 22.86
+and 13.39.
+
+The matched basis therefore gives HIGHER numbers than the stock basis for the two
+registers that have both. It does not order the three registers: on the published
+twelve-band scale the Netherlands and France differ at z -1.50, p 0.134, and on
+the commensurable seven-band scale the nominal separation does not survive either
+the Dutch within-window clustering or the between-month component (C6). The claim
+that the Netherlands is the lowest of the three is WITHDRAWN. Because the stock
+basis is the more conservative one where it exists, the most conservative
+statement the paper can make is the stock-basis England and Wales specification
+cut of 25.6 per cent, with a subpopulation minimum of 22.9 per cent on rental
+second certificates, and both are quoted rather than one of them.
 
 ## Finding 2 (attack 1, renovation) - the restriction ladder, direction and interval gradient
 
@@ -273,14 +309,17 @@ The restriction ladder, short-interval pairs (rate, n):
 | + coarse geometry (built form, type, floor area / surface) | 526,281 | 49.34% | 131,645 | 20.78% |
 | + full fabric / characteristics (headline) | 207,217 | 31.47% | 117,624 | 17.41% |
 
-In England and Wales matching on the coarse geometry barely moves the rate; it
-is matching on the recorded fabric and heating descriptions that removes the
-renovation signal, and it removes it asymmetrically (the towards-A share falls
-from 44.1 to 28.0 per cent while towards-G barely changes, 5.2 to 3.5 per cent).
-In France the surface match does most of the work, which is consistent with
-French renovations that change the recorded habitable surface. The restriction
-therefore strips upward renovation moves rather than symmetric noise, as
-designed.
+In England and Wales matching on the coarse geometry barely moves the rate; it is
+matching on the recorded fabric and heating descriptions that takes it down. An
+earlier draft added that the restriction removes disagreement asymmetrically, the
+towards-A share falling from 44.1 to 28.0 per cent while towards-G barely changes
+from 5.2 to 3.5, and read that as corroborating the prior study's monotonicity
+identification. That comparison is between percentage-point movements on very
+different bases, and it does not survive a ratio test: in counts the fabric rung
+retains 24.99 per cent of the upward mass and 26.15 per cent of the downward mass,
+and the A to G odds move only 8.42 to 8.05. The claim is WITHDRAWN; see C7. What
+replaces it is a zero-elapsed-time placebo that can fail and does fail in France,
+also at C7.
 
 Three further renovation probes on the England and Wales headline population:
 - transaction type: 31.9 per cent of headline second certificates are lodged
@@ -409,21 +448,21 @@ agreement is high on the ordered scale precisely because almost all
 disagreement is a single band, which is exactly the wobble that crosses a
 statutory line.
 
-Caveat on phi as a lower bound. phi = 2 s_G bounds symmetric noise from below
-only if the short-interval disagreement is not itself net-worsening. The
-same-day pairs (a genuinely zero-elapsed-time control, excluded from the
-headline) are net-worsening in both registers: in France 14.03 per cent
-move towards G against only 0.88 per cent towards A (n 218,618), and in
-England and Wales 27.99 per cent towards G against 3.91 per cent towards A
-(n 137,915), a directional correction process rather than symmetric noise.
-If any of that same-day net-worsening leaks into the
-1-to-730-day pairs, s_G is inflated by that leakage and phi = 2 s_G then
-overstates, not understates, the symmetric-noise component. The floor is
-therefore conservative as a symmetric-noise bound only under the assumption
-that the short-interval downward moves are symmetric assessor noise and not a
-directional correction; where they are directional, phi should be read
-as a bound on total non-improving instability rather than on symmetric noise
-specifically.
+Caveat on phi as a lower bound, WITHDRAWN. An earlier draft argued that phi = 2
+s_G may overstate rather than understate symmetric noise, on the ground that the
+same-day pairs are net-worsening in both registers (France 14.03 per cent towards
+G against 0.88 towards A; England and Wales 27.99 against 3.91). That direction is
+an artefact of the pair builders' sort keys, which use band ascending as the
+tiebreak when the lodgement day and the survey day both tie, so the better band is
+always placed first. Among the 121,331 England and Wales same-day pairs with an
+identical inspection date the share towards A is exactly 0.000000, and among the
+208,537 French same-day pairs with an identical visit date it is exactly 0.000000,
+which is impossible in data. Same-day pairs whose survey dates genuinely differ
+run the other way. The caveat and the direction it rests on are withdrawn; see C8.
+The headline is unaffected, because it requires a lodgement gap of at least one
+day, so band never breaks a tie inside it. phi is therefore reported as what it
+is, twice the observed towards-G share under an assumption of symmetric noise,
+with no directional correction argued either way.
 
 ## Finding 5 (RQ2, France leg) - maison and appartement, same-day pairs, and the 2024 method break
 
@@ -438,7 +477,13 @@ excluded as key conflicts; the residual appartement rate remains a lower bound
 depressed by any same-address over-merging, so the maison-only rate is the clean
 French leg and the pooled rate is a floor. Same-day pairs (218,618, disagreement
 14.90 per cent) are counted and characterised but never enter the headline band,
-which requires a gap of at least one day. The July 2024 small-dwelling
+which requires a gap of at least one day. That gap is the ESTABLISHMENT gap, not
+the diagnostician visit gap: 97,810 of the 117,624 French headline pairs (83.16
+per cent) share a visit date and 1,441 have a negative visit gap, so the exclusion
+of single-survey pairs is not performed on the survey clock and the earlier
+wording overstated it. On the 18,373 genuine repeat-survey French pairs the rate
+is 31.30 per cent with a towards-G share of 6.70, so the survey clock raises the
+French figure rather than lowering it (C8). The July 2024 small-dwelling
 adjustment is dated and held out of the headline: pairs straddling it disagree
 at 34.84 per cent (n 10,274, 30.2 per cent towards A), the instrument-change
 measurement reported separately.
@@ -523,9 +568,12 @@ the same annual release, and it cuts the short-interval sample from 3,401 pairs
 to 676, an 80 per cent loss that neither of the other registers suffers. The
 looser variant, both certificates under any NTA 8800 release with characteristics
 identical, retains 1,108 pairs and disagrees at 54.24 per cent (Wilson 51.30 to
-57.16) against 27.54 per cent within a single release. Crossing an annual NTA
-8800 release boundary therefore roughly doubles the probability that the letter
-moves on an unchanged dwelling. That is the same phenomenon this paper reports
+57.16). That 54.24 is the POOLED any-release rate and was misdescribed as the
+cross-release rate; corrected at C8, the 1,108 pairs split into 738 cross-release
+at 68.29 per cent (Wilson 64.85 to 71.55) and 370 within a single release at 26.22
+per cent (21.99 to 30.93). Crossing an annual NTA 8800 release boundary therefore
+multiplies the probability that the letter moves on an unchanged dwelling by 2.6,
+not by 2. That is the same phenomenon this paper reports
 for RdSAP 10 in England and Wales (50.59 per cent across the era boundary against
 31.47 per cent within method) and for the July 2024 French adjustment (34.84
 against 17.41 per cent), but the Dutch case is the sharpest because the
@@ -533,23 +581,28 @@ Netherlands re-releases every year rather than every several years, so a Dutch
 dwelling re-certified two calendar years running is routinely measured on two
 different instruments.
 
-The renovation-proof floor and the threshold flip. On the headline population
-2.26 per cent of pairs move towards G, which no renovation can produce, so the
-symmetric-noise floor is 2 x 2.26 = 4.51 per cent, below the England and Wales
-6.96 and French 6.52 per cent. 6.55 per cent of the headline pairs flip the
+The renovation-proof floor and the threshold flip. On the headline population 2.26
+per cent of pairs move towards G on the twelve-band Dutch scale and 1.58 per cent
+on the seven-band scale the Methods specify, so the symmetric-noise floor is 4.51
+per cent natively and 3.16 per cent on the comparable scale, below the England and
+Wales 6.86 and French 6.05 per cent. 6.55 per cent of the headline pairs flip the
 E-or-worse boundary (Wilson 4.60 to 9.24) and 7.22 per cent flip the C-or-better
-boundary (5.16 to 10.02).
+boundary (5.16 to 10.02); neither boundary falls inside the A family, so both are
+unchanged by the scale (C5).
 
-The selection attack on the Dutch leg is available but thin. Reweighting the 443
-headline pairs to the register's own dwelling band distribution retains 98.19 per
-cent of register mass but only a Kish effective n of 51, and moves the rate
-upwards to 51.34 per cent; the band-by-building-type reweight retains only 26.65
-per cent of register mass at an effective n of 23 and is reported but not used.
-Both move the rate up rather than down, so neither is the least favourable cut,
-and the Dutch least favourable cut is the existing-stock-only rung at 27.43 per
-cent. The Dutch pair population over-represents the worst bands relative to the
-register (F 8.89 against 2.68 per cent, G 13.33 against 2.67 per cent), which is
-what the selection attack predicts, and under-represents the best.
+The selection attack on the Dutch leg. An earlier draft called it available but
+thin and set it aside, reporting a band-only reweight of 51.34 per cent at a Kish
+effective n of 51 and a band-by-building-type reweight retaining only 26.65 per
+cent of register mass. All of those figures were computed on 90 pairs rather than
+443 because of a NaN-handling defect in `10_matched_inflow.py`, and they are
+SUPERSEDED by C2. Corrected on the true 443 pairs the band-only reweight is 29.18
+per cent at a Kish effective n of 356 with complete register coverage, and the
+band-by-building-type reweight is 36.92 per cent at an effective n of 118 covering
+90.6 per cent of register mass. Both still move the rate up rather than down, so
+the direction of the attack is unchanged. The claim that the pair population
+over-represents the worst bands is withdrawn for band F, which sits at 2.71
+against a register 2.68 per cent, and restated for band G alone, at 5.19 against
+2.67 per cent.
 
 The hard limitation, stated as a limitation and not as a choice. Only 29 days of
 Dutch repeat-pair history exists anywhere. Probing the mutation endpoint day by
@@ -631,11 +684,14 @@ rather than taken.
   England and Wales and France are stock samples of repeat pairs; the Netherlands
   is a one-month inflow and no Dutch stock exists. Cross-register comparison is
   made on a matched one-month-inflow basis and every number is labelled with the
-  basis it uses. A one-month-inflow estimate carries a between-month variance
-  component roughly sixty-four times the binomial variance in England and Wales
-  and thirty-six times in France, so the Dutch Wilson interval, and the matched
-  England and Wales and France intervals, understate the uncertainty about their
-  registers in general by around eight-fold and six-fold respectively.
+  basis it uses. A one-month-inflow estimate carries total variance 63.5 times the
+  binomial variance in England and Wales and 35.8 times in France, of which the
+  between-month component alone is 62.5 and 34.8 times, so the Dutch Wilson
+  interval, and the matched England and Wales and France intervals, understate the
+  uncertainty about their registers in general by around eight-fold and six-fold
+  respectively. About three tenths of the England and Wales between-month
+  component is the secular trend of C1 rather than exchangeable noise, and the
+  ratio is sensitive to the minimum-pair filter; both are reported at C1 and C8.
 - Inference. Wilson 95 per cent intervals on every rate; reweighted rates carry
   Kish effective-n Wilson intervals. On the stock basis n is in the hundreds of
   thousands, so the intervals are tight and the load-bearing uncertainty is
@@ -665,34 +721,296 @@ rather than taken.
   same six rungs to the digit, and `--replay-all` reproduces the superseded
   pre-correction ladder exactly as well.
 
+## Red-team corrections (`code/9x_redteam_fixes.py`, `results/redteam_fixes.json`)
+
+The paper returned CLAIM_FAILS on seven material items. Every one of them is
+reproduced below on the artefacts, and the claims that cannot be rescued are
+withdrawn by name rather than softened. Nothing in this section is a literal:
+every figure is recomputed by `code/9x_redteam_fixes.py` from
+`data/processed/ew_pairs.parquet`, `data/processed/fr_pairs.parquet`,
+`data/processed/nl_repeat_pairs_202607.csv` and the frozen results files.
+
+### C1. The England and Wales monthly series trends. Finding 0's unbiasedness claim is withdrawn
+
+Finding 0 and Section 5.9 read the 18.41-point basis effect as evidence that the
+stock figure is unbiased and that the single-window design is what is noisy. That
+is a claim about stationarity, and it is refuted by the paper's own monthly
+series. Across the 144 qualifying England and Wales months the ordinary least
+squares slope on month index is +0.1537 percentage points per month (Pearson r
+0.533, t 7.51 on 142 degrees of freedom, p 6.0e-12; Spearman rho 0.520,
+p 2.4e-11), a fitted rise of 21.98 points across the series. The fitted value at
+the matched month is 45.20 per cent against a stock rate of 31.47, so 13.73 of the
+18.41-point basis effect is trend and only 4.68 points is which month. The mean of
+the last twelve qualifying months is 49.58 per cent against the matched month's
+49.88, so the newest month is not a high draw from a stable distribution; it is
+the current level. By year of second certificate the headline runs 19.62 per cent
+(2020), 51.76 (2022), 27.46 (2024) and 56.91 (2026).
+
+The two supporting arguments do not survive either. The stock rate is the
+pair-weighted mean of the monthly rates by construction, so the fact that it
+recomputes to 31.55 per cent over the qualifying months is an identity and not a
+check. The median month equals the stock to 0.023 points in England and Wales but
+misses by 5.27 points in France (median 22.68 against stock 17.41), so the
+coincidence was never an argument. Detrending the series cuts the design effect
+from 63.52 to 45.55 and the interval inflation from 7.97x to 6.75x, so roughly
+three tenths of the between-month variance is secular movement rather than
+exchangeable noise. Lag-1 autocorrelation is 0.712 in England and Wales and 0.536
+in France, which is a further reason not to read the months as exchangeable draws.
+
+WITHDRAWN: that the stock figure is unbiased; that the stock is the median month;
+that the newest month sits high in the distribution. REPLACEMENT, which is a
+stronger and more policy-relevant finding: the England and Wales disagreement rate
+is non-stationary and has roughly doubled over fourteen years, so no single pooled
+figure describes the register, and any register-wide reliability estimate has to
+be dated. The identical test on France returns a slope of +0.063 points per month
+at p 0.30, not significant, which is the demonstration that this test can fail;
+the trend claim is therefore made for England and Wales only, and the French basis
+effect is attributed to level shift and composition rather than to trend.
+
+### C2. A computational defect put every Dutch quantity in Section 5.8 on 90 pairs
+
+`code/10_matched_inflow.py` line 421 reads the Dutch pair panel with
+`pd.read_csv(..., dtype=str)` and never fills NA, so blank Gebouwtype,
+Gebouwsubtype and Gebruiksoppervlakte fields become NaN; the equality filter at
+lines 429 to 430 then drops them because NaN does not equal NaN. The Dutch
+headline inside that script is 90 pairs at 55.56 per cent, not the 443 pairs at
+27.54 per cent that `09_nl_mutation_pairs.py` builds on in-memory strings and that
+the manuscript reports. Recomputed on the true 443:
+
+| quantity | published (90 pairs) | corrected (443 pairs) |
+|---|---:|---:|
+| band-only reweight | 51.34% at Kish n 51, 98.19% of register mass | 29.18% at Kish n 356, 100.0% of mass |
+| band-by-building-type reweight | 48.37% at Kish n 23, 26.65% of mass | 36.92% at Kish n 118, 90.61% of mass |
+| pair share in band F, against register 2.68% | 8.89% | 2.71% |
+| pair share in band G, against register 2.67% | 13.33% | 5.19% |
+| gap mix within 90 days | 95.56% | 93.68% |
+| median gap | 15 days | 7 days |
+
+WITHDRAWN: that the Dutch pair population over-represents band F. On the true
+population F sits at the register share. The claim survives for band G alone, at
+5.19 against 2.67 per cent, and is restated at that scope. WITHDRAWN: that the
+band-by-building-type reweight is set aside because it retains only a quarter of
+register mass; it retains 90.6 per cent, and the stated reason was an artefact of
+the defect. Both corrected reweights still move the Dutch rate up, so the Dutch
+least-favourable cut is unaffected in direction.
+
+### C3. The least-favourable-cut rule, re-verified end to end
+
+The published minima were taken over hand-picked candidate sets of two or three
+elements, structurally different across the three registers, and they excluded
+lower values the same pipeline computes. The rule is now applied as a mechanical
+minimum over the full factorial of every dimension the pipeline varies, in two
+tiers, with a stated defensibility floor of Kish effective n at least 200 and at
+least 90 per cent of register mass covered.
+
+Tier 1 holds the target population fixed and varies only how the same estimand is
+measured: interval window, characteristics restriction, calculation-release
+equality, selection reweighting, outcome scale and, on the matched basis,
+observation window. Tier 2 restricts the population to a subgroup (transaction
+type, tenure, dwelling kind, certificate status) and therefore measures a
+different quantity, so it does not set the abstract number; its minimum is
+computed under the same floors and printed beside the tier-1 number so that no
+lower value is hidden. Dimensions a register cannot offer are recorded as such:
+England and Wales publishes no calculation release and no assessor or scheme
+identifier; France carries no transaction type on the open extract; the
+Netherlands has one 29-day window in existence, no fabric or heating field, and no
+transaction type.
+
+| basis and register | published | tier 1 minimum | winning tier 1 cut | tier 2 minimum |
+|---|---:|---:|---|---:|
+| matched, England and Wales, 2026-06 | 44.67% | 44.12% | 1 to 365 days, tolerant fabric, band reweight | 31.51% |
+| matched, France, 2026-06 | 28.90% | 28.24% | 1 to 365 days, strict, band reweight | 20.61% |
+| matched, Netherlands | 27.43% | 24.15% | seven-category scale, unweighted | 23.43% |
+| stock, England and Wales | 24.82% | 25.60% | 1 to 365 days, strict, band by property type | 22.86% |
+| stock, France | 17.41% | 15.06% | 1 to 365 days, identical calculation release | 13.39% |
+
+Two consequences. First, the published England and Wales stock figure of 24.82 per
+cent was itself a tier-2 number, since it removes retrofit-programme
+recertifications; under the restated rule the tier-1 figure is 25.60 per cent and
+the tier-2 minimum is 22.86 per cent, and both are now reported. Second, the
+window dimension is reported as a separate sensitivity rather than folded into the
+cross-register table, because comparability requires one window per register:
+moving England and Wales to 2025-06, the last complete month before the RdSAP 10
+go-live, takes the tier-1 minimum to 34.23 per cent, and moving France to 2024-06,
+the last complete month before the July 2024 adjustment, takes it to 17.13 per
+cent. The Netherlands has no alternative window at any price, which is a property
+of the register and not a choice.
+
+Floors and flip shares under the same rule, tier 1: the assumption-free
+towards-G share is 3.43 per cent in England and Wales, 3.02 in France and 1.58 in
+the Netherlands on the seven-category scale, so the symmetric-noise floor is 6.86,
+6.05 and 3.16 per cent, not the 7.0, 6.5 and 4.5 the abstract carried. The
+proposed England and Wales band-C flip runs from a tier-1 minimum of 13.01 per
+cent to a headline 14.32 (tier-2 minimum 10.72), and the French rental-ban range
+runs 1.26 per cent at the G line to 5.45 per cent at the E line, not 1.4 to 6.8.
+
+### C4. The French identical-calculation-release cut, and what Section 3.3 got wrong
+
+`code/04_headline.py` computes `le2y_within_era_same_version_char_full_strict`,
+the exact French analogue of the Dutch identical-release restriction: 100,415
+pairs, 15.076 per cent disagreement (Wilson 14.86 to 15.30), towards A 12.05 per
+cent, towards G 3.02, G-ban flip 1.260, F-ban 3.540, E-ban 5.459. It is 2.34
+points below the headline and appears nowhere in the manuscript. It is now the
+winning tier-1 cut on the French stock basis. Section 3.3's claim that only the
+Netherlands publishes the calculation method and release is corrected: ADEME
+publishes `version_dpe`, STAGE0.md records its range as 1.0 to 2.6 in the analysed
+subset, and `03_fr_build.py` carries it. Two of the three registers publish a
+calculation release; only England and Wales does not.
+
+### C5. The Dutch scale is twelve categories and the Methods specify seven
+
+`09_nl_mutation_pairs.py` and `10_matched_inflow.py` compute disagreement on the
+twelve-category EP-Online scale A+++++ to G, while Methods 4.1 define a
+seven-category A to G scale and a seven-by-seven matrix. Of the Dutch first
+certificates 9.93 per cent carry an A-plus grade, and 15 of the 122 headline
+disagreements are moves inside the A family that cannot exist on an A to G scale.
+On the scale the Methods specify the Dutch headline is 24.15 per cent (Wilson
+20.40 to 28.35) rather than 27.54, the existing-stock rung is 23.43 rather than
+27.43, the towards-G share is 1.58 rather than 2.26 and the symmetric-noise floor
+is 3.16 rather than 4.51. The E-or-worse flip is unchanged at 6.55 per cent and
+the C-or-better flip at 7.22, because neither boundary falls inside the A family.
+The seven-category figure is the one that belongs in the cross-register table; the
+twelve-category figure is the native Dutch measurement and is kept as such.
+
+### C6. No ordering is identified on the matched basis
+
+On the published twelve-category scale the Netherlands and France differ by 3.84
+points on 443 and 1,192 pairs: two-proportion z -1.50, p 0.134, with Wilson
+intervals overlapping across 28.81 to 31.88. On the commensurable seven-category
+scale the Netherlands does sit nominally below France (24.15 against 31.38,
+z -2.85, p 0.0044), but that separation survives neither of the two uncertainty
+sources the paper itself establishes. Carrying the England and Wales between-month
+component of 11.93 points takes the Netherlands against France to z -0.27 and
+England and Wales against the Netherlands to z 1.31. And within the Dutch window
+the 443 pairs cluster hard on postcode: 169 pc4 clusters, intra-cluster
+correlation 0.776, with postcode 3076 supplying 78 pairs on one survey date at
+zero disagreement and postcode 6651 a further 61 at 1.64 per cent, so 31.4 per
+cent of the Dutch headline is two bulk re-certification events. Dropping those two
+postcodes takes the Dutch rate to 39.80 per cent, the unweighted mean of the 169
+cluster rates is 44.80, pairs in clusters of two or fewer disagree at 46.75, and a
+seeded postcode cluster bootstrap (4,000 replicates, seed 0) gives 17.21 to 44.02
+per cent against the published Wilson 23.59 to 31.88.
+
+WITHDRAWN: that the Netherlands is the lowest of the three registers on the
+matched basis, and the register-design reading built on the inversion. The three
+matched rates are reported as three single-window observations that the design
+cannot rank. The test has power at these sample sizes, since it separates England
+and Wales from both others at p below 1e-13 on the nominal interval, so the null
+result is informative rather than merely underpowered.
+
+### C7. The directional evidence for attack one, tested as a ratio
+
+Section 5.2 states the asymmetry in percentage points, the towards-A share falling
+from 44.11 to 27.99 while the towards-G share falls only from 5.24 to 3.48. In
+counts the fabric rung retains 24.99 per cent of the upward mass and 26.15 per
+cent of the downward mass, so the downward mass is retained slightly more, and the
+A to G odds move only from 8.42 to 8.05. France is worse for the claim: at its
+characteristics rung towards A is retained at 74.39 per cent and towards G at
+77.07, odds 4.50 to 4.34. The one rung with a real directional effect is the
+coarse-geometry rung, and it runs the other way, retaining 42.37 per cent of the
+upward mass against 15.18 per cent of the downward mass and moving the odds from
+3.02 to 8.42, which is evidence that the geometry match strips renovation-proof
+downward mass rather than renovation.
+
+WITHDRAWN: that the restriction removes disagreement asymmetrically, and that the
+prior study's monotonicity identification survives directionally. The prior
+identification is untested here, not confirmed. REPLACEMENT, and a test that can
+fail: apply the identical restriction to zero-elapsed-time pairs, where
+accumulated renovation is impossible by construction, and require the relative
+reduction there to be materially smaller than on the short-interval pairs. England
+and Wales gives 10.45 per cent relative reduction on same-day pairs against 37.79
+on short-interval pairs, a ratio of 0.277, which passes. France gives 50.90 per
+cent against 53.53, a ratio of 0.951, which fails: essentially the whole French
+restriction effect reproduces where renovation cannot have occurred. The French
+restricted rate is therefore reported as a lower bound of unknown construction,
+and the renovation reading of the French surface match is withdrawn.
+
+### C8. Referee corrections that are mechanically checkable
+
+The interval restriction is applied to the lodgement gap in England and Wales and
+to the establishment gap in France, not to the survey gap. On the headline
+populations 96,860 of 207,217 England and Wales pairs (46.74 per cent) share an
+inspection date and 3,635 have a negative survey gap; in France 97,810 of 117,624
+(83.16 per cent) share a diagnostician visit date and 1,441 have a negative visit
+gap. Section 5.5's statement that same-survey pairs never enter the headline is
+false as written and is corrected. The direction is conservative: on the genuine
+repeat-survey subsets the rate is 40.39 per cent in England and Wales (towards G
+3.03) and 31.30 per cent in France (towards G 6.70), so the survey clock raises
+both headlines and the reported figures remain the least favourable ones. The
+estimand is now disclosed as a lodgement-clock quantity with the survey-clock
+strata reported beside it.
+
+The directional signature of the same-day pairs is a sorting artefact. The pair
+builders sort by (uprn, day, insp_day, band, ...) and (key, day, vday, band), so
+where the lodgement day and the survey day both tie, band ascending breaks the tie
+and the better band is always placed first. Among the 121,331 England and Wales
+same-day pairs with an identical inspection date the share moving towards A is
+exactly 0.000000, and among the 208,537 French same-day pairs with an identical
+visit date it is exactly 0.000000. Same-day pairs whose survey dates genuinely
+differ run the other way: England and Wales 32.50 per cent towards A against 7.26
+towards G, France 19.00 against 11.27. WITHDRAWN: that same-day pairs are
+directionally net-worsening, and the caveat on phi in Sections 4.1 and 5.5 that
+rests on that direction. The headline is unaffected, because it requires a
+lodgement gap of at least one day, so band never breaks a tie inside it.
+
+The Dutch release-boundary statistic was mislabelled. The 54.24 per cent figure is
+computed on `r4b`, every pair with both certificates under any NTA 8800 release,
+which is the pooled set. Partitioned: 738 cross-release pairs disagree at 68.29
+per cent (Wilson 64.85 to 71.55) against 370 within a single release at 26.22
+(21.99 to 30.93), a ratio of 2.61 rather than "roughly doubles". On the
+seven-category scale it is 59.35 against 22.16 per cent. WITHDRAWN: the 54.2
+against 27.5 formulation. The corrected contrast is sharper and strengthens the
+register-design recommendation.
+
+Methods 4.6 states 144 England and Wales months and 59 French months without
+disclosing that the pipeline computes 171 and 61 and that two different
+minimum-pair filters produce the difference, 500 pairs in England and Wales and
+200 in France. Both filters are now stated, and the design effect is reported
+across the filter: 46.88 at no filter, 49.56 at 200, 63.52 at 500 and 100.25 at
+1,000 in England and Wales.
+
+Three arithmetic corrections. The Dutch E-or-worse flip is 6.55 per cent, which is
+6.5 at one decimal place; the published 6.6 came from double rounding. The 63.52
+figure is the design effect, total over within; the ratio of the between-month
+component to the binomial component is 62.52, and the abstract attributed the
+first to the second. Table 3 and Table 6 printed 1.58 and 1.57 for the same French
+G-ban flip of 0.01575; both now print 1.57.
+
 ## What the abstract can carry
 
 On a matched one-month-inflow basis, the only basis on which all three registers
-are comparable, the letter band changes with no recorded change to the dwelling
-on 49.9 per cent of 832 England and Wales pairs, 31.4 per cent of 1,192 French
-pairs and 27.5 per cent of 443 Dutch pairs, and the least favourable
-pre-specified cut in each register leaves 44.7, 28.9 and 27.4 per cent. On the
-stock basis, which exists only in England and Wales and France and which is the
-more conservative of the two, the rate is 31.5 per cent on 207,217 England and
-Wales pairs and 17.4 per cent on 117,624 French pairs, falling to a
-register-reweighted, retrofit-stripped 24.8 per cent in England and Wales, the
-single most conservative number the paper reports. The pre-specified renovation
-and selection attacks weaken the measurement from a raw 51.5 per cent (France
-39.9 per cent) but do not overturn it, leaving a renovation-proof symmetric-noise
-floor of at least 7.0 per cent in England and Wales, 6.5 in France and 4.5 in the
-Netherlands that no renovation can explain. Weighted agreement is substantial
-(quadratic kappa 0.82 in England and Wales, 0.89 in France) because most
-disagreements are a single band, but the statutory thresholds sit exactly between
-adjacent bands, so 12.4 to 14.3 per cent of these no-recorded-change English
-repeats flip the proposed EPC C mandate, 1.6 to 6.8 per cent flip a French
-rental-ban line and 6.6 per cent of Dutch pairs cross the E-or-worse boundary.
-Two design facts constrain every one of those numbers and are reported as
-findings rather than caveats: a single one-month window carries between-month
-variance roughly sixty-four times its own binomial variance, so no single window
-pins its register down; and crossing an instrument-release boundary roughly
-doubles the disagreement rate, most sharply in the Netherlands, where the annual
-NTA 8800 re-release means 54.2 per cent of pairs that cross a release boundary
-change letter against 27.5 per cent that do not.
+are comparable, the letter band changes with no recorded change to the dwelling on
+49.9 per cent of 832 England and Wales pairs, 31.4 per cent of 1,192 French pairs
+and 24.2 per cent of 443 Dutch pairs on the seven-band scale the Methods specify
+(27.5 per cent on the twelve-band scale the Dutch register publishes). The least
+favourable specification cut in each register leaves 44.1, 28.2 and 24.2 per cent,
+and the lowest subpopulation cut leaves 31.5, 20.6 and 23.4 per cent. Those three
+rates are three single-window observations and the design cannot rank them: the
+Netherlands and France are not distinguishable on the published scale (z -1.50,
+p 0.13), and carrying the paper's own between-month component leaves nothing
+distinguishable from anything. On the stock basis, which exists only in England
+and Wales and France, the rate is 31.5 per cent on 207,217 England and Wales pairs
+and 17.4 per cent on 117,624 French pairs, with least favourable specification
+cuts of 25.6 and 15.1 per cent and lowest subpopulation cuts of 22.9 and 13.4 per
+cent. The pre-specified renovation and selection attacks weaken the measurement
+from a raw 51.5 per cent in England and Wales and 39.9 in France but do not
+overturn it, leaving a renovation-proof symmetric-noise floor of at least 6.9 per
+cent in England and Wales, 6.0 in France and 3.2 in the Netherlands. Weighted
+agreement is substantial (quadratic kappa 0.82 in England and Wales, 0.89 in
+France) because most disagreements are a single band, but the statutory thresholds
+sit exactly between adjacent bands, so 13.0 to 14.3 per cent of these
+no-recorded-change English repeats flip the proposed EPC C mandate, 1.3 to 5.5 per
+cent flip a French rental-ban line and 6.5 per cent of Dutch pairs cross the
+E-or-worse boundary. Two design facts constrain every one of those numbers and are
+reported as findings rather than caveats. The England and Wales rate is
+non-stationary, trending at +0.15 points a month over fourteen years, p 6.0e-12,
+so no single pooled figure describes the register and a single one-month window
+carries total variance 63.5 times its own binomial variance, of which the
+between-month component alone is 62.5 times.
+And crossing an instrument-release boundary is the single largest disruptor
+measured anywhere in the paper: in the Netherlands, where NTA 8800 is re-released
+annually, 68.3 per cent of the 738 pairs that cross a release boundary change
+letter against 26.2 per cent of the 370 that do not.
 
 The energy label, on which three European statutory regimes and every
 green-mortgage product condition, is not a clean property of the dwelling: it

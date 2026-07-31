@@ -1,0 +1,2431 @@
+{
+ "seed": 0,
+ "purpose": "red-team corrections to UK-39: three material failures plus a mechanical re-run of the least-favourable-cut rule",
+ "fix1_dutch_method_identity": {
+  "what_the_paper_claimed": "the born fields' populated share equals the month's new-method share in all 120 months to a maximum absolute deviation of 0.0000 percentage points, for every one of the ten born fields",
+  "what_is_true": "the identity holds exactly for 8 of the 10 born fields, including the demonstration field Energiebehoefte; it fails for 2",
+  "per_born_field": {
+   "SoortOpname": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "Status": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "BAGPandIDs": {
+    "max_abs_dev_pp": 31.0614,
+    "max_abs_dev_month": "2023-12",
+    "mean_abs_dev_pp": 7.2972,
+    "identity_holds_exactly": false
+   },
+   "GebruiksoppervlakteThermischeZone": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "Compactheid": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "Energiebehoefte": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "PrimaireFossieleEnergie": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "AandeelHernieuwbareEnergie": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   },
+   "Temperatuuroverschrijding": {
+    "max_abs_dev_pp": 6.3883,
+    "max_abs_dev_month": "2025-09",
+    "mean_abs_dev_pp": 1.1032,
+    "identity_holds_exactly": false
+   },
+   "Warmtebehoefte": {
+    "max_abs_dev_pp": 0.0,
+    "max_abs_dev_month": "2021-09",
+    "mean_abs_dev_pp": 0.0,
+    "identity_holds_exactly": true
+   }
+  },
+  "independent_population_patterns_among_the_born_fields": {
+   "note": "fields sharing an identical monthly populated-share series carry one population pattern, so they are not independent confirmations of the identity",
+   "n_distinct_patterns": 3,
+   "patterns": [
+    [
+     "SoortOpname",
+     "Status",
+     "GebruiksoppervlakteThermischeZone",
+     "Compactheid",
+     "Energiebehoefte",
+     "PrimaireFossieleEnergie",
+     "AandeelHernieuwbareEnergie",
+     "Warmtebehoefte"
+    ],
+    [
+     "BAGPandIDs"
+    ],
+    [
+     "Temperatuuroverschrijding"
+    ]
+   ]
+  },
+  "fields_identity_exact": [
+   "SoortOpname",
+   "Status",
+   "GebruiksoppervlakteThermischeZone",
+   "Compactheid",
+   "Energiebehoefte",
+   "PrimaireFossieleEnergie",
+   "AandeelHernieuwbareEnergie",
+   "Warmtebehoefte"
+  ],
+  "fields_identity_fails": {
+   "BAGPandIDs": {
+    "max_abs_dev_pp": 31.0614,
+    "max_abs_dev_month": "2023-12",
+    "mean_abs_dev_pp": 7.2972,
+    "identity_holds_exactly": false
+   },
+   "Temperatuuroverschrijding": {
+    "max_abs_dev_pp": 6.3883,
+    "max_abs_dev_month": "2025-09",
+    "mean_abs_dev_pp": 1.1032,
+    "identity_holds_exactly": false
+   }
+  },
+  "structural_zero_screen": {
+   "SoortOpname": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "Status": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "BAGPandIDs": {
+    "pre_event_months_with_population": 53,
+    "passes_structural_zero_screen": false
+   },
+   "GebruiksoppervlakteThermischeZone": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "Compactheid": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "Energiebehoefte": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "PrimaireFossieleEnergie": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "AandeelHernieuwbareEnergie": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "Temperatuuroverschrijding": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   },
+   "Warmtebehoefte": {
+    "pre_event_months_with_population": 0,
+    "passes_structural_zero_screen": true
+   }
+  },
+  "screened_field_set": {
+   "note": "BAGPandIDs already failed the pre-declared structural-zero screen and was excluded from the demonstration on that ground; applying the same screen to the identity set is the consistent treatment and was not done",
+   "fields_passing_screen": 9,
+   "of_which_identity_exact": 8,
+   "still_failing_after_screen": [
+    "Temperatuuroverschrijding"
+   ]
+  },
+  "months_in_which_the_identity_can_bind": {
+   "note": "in a month whose certificates are all one method family the identity reduces to the field being wholly populated or wholly empty; the within-month contrast against a phenomenon explanation can only bind where the month carries both families",
+   "months_all_old_method": 54,
+   "months_all_new_method": 48,
+   "months_carrying_both_families": 18,
+   "months_with_minority_family_at_least_1pc": 1,
+   "materially_mixed_months": [
+    {
+     "month": "2021-01",
+     "minority_method_share_pp": 22.271,
+     "certificates": 4782
+    }
+   ]
+  },
+  "diagnosis_temperatuuroverschrijding": {
+   "populated_share_within_new_method_by_building_class_and_survey_type_pp": {
+    "U|basisopname": {
+     "rows": 141492,
+     "populated": 91796,
+     "populated_share_pp": 64.877
+    },
+    "U|detailopname": {
+     "rows": 27219,
+     "populated": 15613,
+     "populated_share_pp": 57.361
+    },
+    "W|basisopname": {
+     "rows": 2488006,
+     "populated": 2488006,
+     "populated_share_pp": 100.0
+    },
+    "W|detailopname": {
+     "rows": 831894,
+     "populated": 802096,
+     "populated_share_pp": 96.418
+    }
+   },
+   "populated_share_within_new_method_by_release_pp": {
+    "NTA 8800:2020": 100.0,
+    "NTA 8800:2022": 100.0,
+    "NTA 8800:2023": 100.0,
+    "NTA 8800:2024": 94.464,
+    "NTA 8800:2025": 93.947
+   },
+   "reading": "the field is populated conditionally within the new method rather than as a function of it, so its share tracks the composition of building class and survey type and departs from the method share"
+  },
+  "diagnosis_bagpandids": {
+   "populated_share_within_new_method_by_building_class_pp": {
+    "U": {
+     "rows": 168711,
+     "populated": 153576,
+     "populated_share_pp": 91.029
+    },
+    "W": {
+     "rows": 3319900,
+     "populated": 2877004,
+     "populated_share_pp": 86.659
+    }
+   },
+   "pre_event_certificates_carrying_the_field": 1042,
+   "pre_event_months_carrying_the_field": 53,
+   "pre_event_carriers_by_calculation_method": {
+    "Rekenmethodiek Definitief Energielabel, versie 1.2, 16 september 2014": 138,
+    "Nader Voorschrift, versie 1.0, 1 februari 2014 met erratalijst, addendum 1 juli 2018": 210,
+    "ISSO75.3, versie 3.0, oktober 2011": 532,
+    "NEN 7120+C2:2012/C3:2013/C4,C5:2015, addendum 1 juli 2018": 9,
+    "NEN 7120+C2:2012/C3:2013/C4,C5:2015": 4,
+    "Nader Voorschrift, versie 1.0, 1 februari 2014 met erratalijst dd 03-11-2014": 149
+   },
+   "reading": "a building-register identifier, present on a trace of old-method certificates and conditional on the object having a building reference, so it is neither a clean structural zero nor a function of the method"
+  },
+  "what_would_have_overturned_this_test": "any born field whose populated share departed from the month's new-method share, which is a substantive claim about which certificates carry the field and not an algebraic identity: the numerators are different columns over the same monthly denominator. Two of the ten fields produced exactly that result",
+  "test_can_fail_demonstrated_by": [
+   "BAGPandIDs",
+   "Temperatuuroverschrijding"
+  ]
+ },
+ "fix2_uniform_manufactured_jump": {
+  "what_the_paper_did": "four rows were computed under the Section 4.1 definition and the Dutch row under a single month-on-month step, with no disclosure",
+  "rows": {
+   "freddie": {
+    "register": "Freddie SFLLD (US)",
+    "demonstration_field": "borrower_assistance_status_code",
+    "event_month_used_for_d1": "201401",
+    "d1_section_4_1_local_segment_means": {
+     "window": [
+      "201101",
+      "201612"
+     ],
+     "half_width_months": 36,
+     "sup_F": 760.5,
+     "break_month": "201402",
+     "pre_mean_pp": 0.0024,
+     "post_mean_pp": 0.2333,
+     "jump_pp": 0.2309
+    },
+    "d2_month_on_month_step_at_detected_break_201402": 0.0753,
+    "d2_month_on_month_step_at_horizon_201401": 0.0897
+   },
+   "epc_y_share": {
+    "register": "UK EPC (England and Wales), naive Y-share column",
+    "demonstration_field": "mains_gas_flag == 'Y'",
+    "d1_section_4_1_local_segment_means": {
+     "window": [
+      "2012-04",
+      "2017-11"
+     ],
+     "half_width_months": 36,
+     "sup_F": 4878.7,
+     "break_month": "2014-12",
+     "pre_mean_pp": 0.0078,
+     "post_mean_pp": 71.2174,
+     "jump_pp": 71.2096
+    },
+    "d2_month_on_month_step_at_event": 48.3641
+   },
+   "epc_populated_share": {
+    "register": "UK EPC (England and Wales), populated-share column",
+    "demonstration_field": "mains_gas_flag populated",
+    "d1_section_4_1_local_segment_means": {
+     "window": [
+      "2012-04",
+      "2017-11"
+     ],
+     "half_width_months": 36,
+     "sup_F": 6341.9,
+     "break_month": "2014-12",
+     "pre_mean_pp": 0.008,
+     "post_mean_pp": 84.3991,
+     "jump_pp": 84.3911
+    },
+    "d2_month_on_month_step_at_event": 57.8715
+   },
+   "dpe": {
+    "register": "France DPE",
+    "demonstration_field": "surface_habitable_logement",
+    "d1_section_4_1_local_segment_means": {
+     "window": [
+      "2018-07",
+      "2024-06"
+     ],
+     "half_width_months": 36,
+     "sup_F": 35527.6,
+     "break_month": "2021-07",
+     "pre_mean_pp": 0.0,
+     "post_mean_pp": 97.8606,
+     "jump_pp": 97.8606
+    },
+    "d2_month_on_month_step_at_event": 80.5508
+   },
+   "nl": {
+    "register": "NL EP-Online",
+    "demonstration_field": "Energiebehoefte",
+    "d1_section_4_1_local_segment_means": {
+     "window": [
+      "2018-01",
+      "2023-12"
+     ],
+     "half_width_months": 36,
+     "sup_F": 25864.4,
+     "break_month": "2021-01",
+     "pre_mean_pp": 0.0,
+     "post_mean_pp": 99.3376,
+     "jump_pp": 99.3376
+    },
+    "d2_month_on_month_step_at_event": 77.729
+   },
+   "hmda": {
+    "register": "HMDA LAR (US, District of Columbia)",
+    "demonstration_field": "applicant_age_above_62",
+    "note": "two annual points; the pre window is the single 2017 point and the post window the single 2018 point, so the two definitions coincide",
+    "d1_section_4_1_local_segment_means": {
+     "pre_mean_pp": 0.0,
+     "post_mean_pp": 15.25,
+     "jump_pp": 15.25
+    },
+    "d2_month_on_month_step_at_event": 15.25
+   }
+  },
+  "range_under_d1_section_4_1": {
+   "values_pp": {
+    "freddie": 0.2309,
+    "epc_y_share": 71.2096,
+    "dpe": 97.8606,
+    "nl": 99.3376,
+    "hmda": 15.25
+   },
+   "min_register": "freddie",
+   "min_pp": 0.2309,
+   "max_register": "nl",
+   "max_pp": 99.3376
+  },
+  "range_under_d2_month_on_month": {
+   "values_pp": {
+    "freddie": 0.0753,
+    "epc_y_share": 48.3641,
+    "dpe": 80.5508,
+    "nl": 77.729,
+    "hmda": 15.25
+   },
+   "min_register": "freddie",
+   "min_pp": 0.0753,
+   "max_register": "dpe",
+   "max_pp": 80.5508
+  },
+  "correction": "under the paper's own Section 4.1 definition the Netherlands, not France, is the largest jump, and the previously reported Dutch value of 77.73 is the month-on-month estimator"
+ },
+ "fix3_dutch_backward_test": {
+  "what_the_paper_did": "the Dutch backward leg of Attack 2 wrote its result as two literals, documented_events_in_this_register 1 and documented_events_contradicted_by_population_history 0; no population history was read and no comparison was performed",
+  "test_as_implemented_here": "the field set attributed to the documented event is derived from the register's own certificate-level method stamp: a field is attributed to the event when it is populated on no old-method certificate and on at least one new-method certificate. Each such field is then dated from population history alone by two naive rules, the month of its largest month-on-month move and the first month at or above a 1 per cent populated share, and those dates are compared with the documented event month",
+  "old_method_certificates_in_the_file": 2697082,
+  "new_method_exclusive_fields": 19,
+  "fields_below_the_1pc_screening_threshold": [
+   "BAGLigplaatsID",
+   "BAGStandplaatsID"
+  ],
+  "testable_fields": 17,
+  "dated_correctly_by_the_largest_move_rule": 10,
+  "dated_correctly_by_the_first_1pc_rule": 11,
+  "dated_correctly_by_both_rules": 10,
+  "misdated_by_at_least_one_rule": 7,
+  "fields_dated_correctly_by_both_rules": [
+   "SoortOpname",
+   "Status",
+   "GebruiksoppervlakteThermischeZone",
+   "Compactheid",
+   "Energiebehoefte",
+   "PrimaireFossieleEnergie",
+   "PrimaireFossieleEnergieEMGForfaitair",
+   "AandeelHernieuwbareEnergie",
+   "Temperatuuroverschrijding",
+   "Warmtebehoefte"
+  ],
+  "fields_misdated": {
+   "Projectnaam": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 20.0825,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "Projectnaam",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 453556,
+    "peak_monthly_populated_share_pp": 30.5456,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "Projectobject": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 20.0825,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "Projectobject",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 453228,
+    "peak_monthly_populated_share_pp": 30.5456,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "AandeelHernieuwbareEnergieEMGForfaitair": {
+    "largest_month_on_month_move_at": "2022-06",
+    "largest_move_pp": 73.1716,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 538261,
+    "peak_monthly_populated_share_pp": 81.0537,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "EisEnergiebehoefte": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisEnergiebehoefte",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372448,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisPrimaireFossieleEnergie": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisPrimaireFossieleEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372793,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisAandeelHernieuwbareEnergie": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisAandeelHernieuwbareEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372793,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisTemperatuuroverschrijding": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 16.2355,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisTemperatuuroverschrijding",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 762861,
+    "peak_monthly_populated_share_pp": 38.8028,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   }
+  },
+  "all_new_method_exclusive_fields": {
+   "SoortOpname": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "SoortOpname",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "Status": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "Status",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "BAGLigplaatsID": {
+    "largest_month_on_month_move_at": "2021-02",
+    "largest_move_pp": 0.0745,
+    "first_month_at_or_above_1pc": null,
+    "first_month_with_any_population": "2021-01",
+    "field": "BAGLigplaatsID",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 1542,
+    "peak_monthly_populated_share_pp": 0.0954,
+    "testable": false,
+    "note": "never reaches the 1 per cent populated-share threshold used for the certificate and French censuses, so it is below the screening threshold and is not put to the dating test"
+   },
+   "BAGStandplaatsID": {
+    "largest_month_on_month_move_at": "2024-02",
+    "largest_move_pp": 0.3475,
+    "first_month_at_or_above_1pc": null,
+    "first_month_with_any_population": "2021-05",
+    "field": "BAGStandplaatsID",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 2300,
+    "peak_monthly_populated_share_pp": 0.5437,
+    "testable": false,
+    "note": "never reaches the 1 per cent populated-share threshold used for the certificate and French censuses, so it is below the screening threshold and is not put to the dating test"
+   },
+   "Projectnaam": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 20.0825,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "Projectnaam",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 453556,
+    "peak_monthly_populated_share_pp": 30.5456,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "Projectobject": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 20.0825,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "Projectobject",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 453228,
+    "peak_monthly_populated_share_pp": 30.5456,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "GebruiksoppervlakteThermischeZone": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "GebruiksoppervlakteThermischeZone",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "Compactheid": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "Compactheid",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "Energiebehoefte": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "Energiebehoefte",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "PrimaireFossieleEnergie": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "PrimaireFossieleEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "PrimaireFossieleEnergieEMGForfaitair": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 72.9611,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "PrimaireFossieleEnergieEMGForfaitair",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 1617809,
+    "peak_monthly_populated_share_pp": 85.921,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "AandeelHernieuwbareEnergie": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "AandeelHernieuwbareEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "AandeelHernieuwbareEnergieEMGForfaitair": {
+    "largest_month_on_month_move_at": "2022-06",
+    "largest_move_pp": 73.1716,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 538261,
+    "peak_monthly_populated_share_pp": 81.0537,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "Temperatuuroverschrijding": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "Temperatuuroverschrijding",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3397511,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "Warmtebehoefte": {
+    "largest_month_on_month_move_at": "2021-01",
+    "largest_move_pp": 77.729,
+    "first_month_at_or_above_1pc": "2021-01",
+    "first_month_with_any_population": "2021-01",
+    "field": "Warmtebehoefte",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 3488611,
+    "peak_monthly_populated_share_pp": 100.0,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": true,
+    "dated_correctly_by_first_1pc_rule": true
+   },
+   "EisEnergiebehoefte": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisEnergiebehoefte",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372448,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisPrimaireFossieleEnergie": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisPrimaireFossieleEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372793,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisAandeelHernieuwbareEnergie": {
+    "largest_month_on_month_move_at": "2022-08",
+    "largest_move_pp": 9.143,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisAandeelHernieuwbareEnergie",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 372793,
+    "peak_monthly_populated_share_pp": 15.9392,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   },
+   "EisTemperatuuroverschrijding": {
+    "largest_month_on_month_move_at": "2024-01",
+    "largest_move_pp": 16.2355,
+    "first_month_at_or_above_1pc": "2021-02",
+    "first_month_with_any_population": "2021-01",
+    "field": "EisTemperatuuroverschrijding",
+    "populated_on_old_method_certificates": 0,
+    "populated_on_new_method_certificates": 762861,
+    "peak_monthly_populated_share_pp": 38.8028,
+    "testable": true,
+    "dated_correctly_by_largest_move_rule": false,
+    "dated_correctly_by_first_1pc_rule": false
+   }
+  },
+  "false_event_census": {
+   "rule": "the paper's own single-shift sup-F, at 15 per cent trimming, run on each of the register's 42 columns; a candidate event is a dominant break whose segment-mean jump is at least 5 percentage points, classified by its position relative to the documented event month",
+   "n_movements": 27,
+   "n_at_the_documented_event": 13,
+   "n_within_one_month_of_the_event": 10,
+   "n_at_months_with_no_documented_event": 4,
+   "detail": [
+    {
+     "field": "SoortOpname",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "Status",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "GebruiksoppervlakteThermischeZone",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "Compactheid",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "Energiebehoefte",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "PrimaireFossieleEnergie",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "AandeelHernieuwbareEnergie",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "Warmtebehoefte",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 71311.6,
+     "move_pp": 99.6387,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "Temperatuuroverschrijding",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 38642.6,
+     "move_pp": 97.6328,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "BAGPandIDs",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 21571.4,
+     "move_pp": 86.3641,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+     "level": "post-event subsample",
+     "month": "2022-06",
+     "sup_F": 4079.2,
+     "move_pp": -71.3535,
+     "direction": "death",
+     "position": "at a month with no documented schema event"
+    },
+    {
+     "field": "PrimaireFossieleEnergieEMGForfaitair",
+     "level": "post-event subsample",
+     "month": "2024-07",
+     "sup_F": 7419.6,
+     "move_pp": -68.6143,
+     "direction": "death",
+     "position": "at a month with no documented schema event"
+    },
+    {
+     "field": "PrimaireFossieleEnergieEMGForfaitair",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 140.9,
+     "move_pp": 54.0065,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "EnergieIndex",
+     "level": "full sample",
+     "month": "2020-12",
+     "sup_F": 1036.7,
+     "move_pp": -53.1556,
+     "direction": "death",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "EnergieIndexEMGForfaitair",
+     "level": "full sample",
+     "month": "2020-12",
+     "sup_F": 1036.7,
+     "move_pp": -53.1556,
+     "direction": "death",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 26.5,
+     "move_pp": 22.2097,
+     "direction": "birth",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "EisTemperatuuroverschrijding",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 978.6,
+     "move_pp": 22.0726,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "Gebouwsubtype",
+     "level": "full sample",
+     "month": "2021-01",
+     "sup_F": 910.1,
+     "move_pp": -16.3442,
+     "direction": "death",
+     "position": "at the documented event month"
+    },
+    {
+     "field": "BAGVerblijfsobjectID",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 566.5,
+     "move_pp": -13.3942,
+     "direction": "death",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "Postcode",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 562.4,
+     "move_pp": -13.2901,
+     "direction": "death",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "Projectnaam",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 562.5,
+     "move_pp": 13.2897,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "Projectobject",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 565.7,
+     "move_pp": 13.2696,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "EisPrimaireFossieleEnergie",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 1264.7,
+     "move_pp": 10.9118,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "EisAandeelHernieuwbareEnergie",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 1264.7,
+     "move_pp": 10.9118,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "EisEnergiebehoefte",
+     "level": "full sample",
+     "month": "2021-02",
+     "sup_F": 1258.1,
+     "move_pp": 10.9049,
+     "direction": "birth",
+     "position": "within one month of the documented event"
+    },
+    {
+     "field": "EisTemperatuuroverschrijding",
+     "level": "post-event subsample",
+     "month": "2024-08",
+     "sup_F": 24.1,
+     "move_pp": -6.3393,
+     "direction": "death",
+     "position": "at a month with no documented schema event"
+    },
+    {
+     "field": "BAGPandIDs",
+     "level": "post-event subsample",
+     "month": "2024-01",
+     "sup_F": 33.7,
+     "move_pp": 5.0525,
+     "direction": "birth",
+     "position": "at a month with no documented schema event"
+    }
+   ]
+  },
+  "instrument_stamp_join": {
+   "logic": "the register stamps the calculation method and its release on every certificate, so the join the paper recommends can be run inside the data. A movement is explained when a new release takes a majority of the month's certificates in the same month",
+   "release_first_majority_month": {
+    "NTA 8800:2020": "2021-01",
+    "NTA 8800:2022": "2022-06",
+    "NTA 8800:2023": "2023-07",
+    "NTA 8800:2024": "2024-07",
+    "NTA 8800:2025": "2026-06"
+   },
+   "movements_explained_by_the_stamp": 3,
+   "movements_left_undocumented": 1,
+   "detail": [
+    {
+     "field": "AandeelHernieuwbareEnergieEMGForfaitair",
+     "naive_event_month": "2022-06",
+     "move_pp": -71.3535,
+     "direction": "death",
+     "populated_share_by_new_method_release_pp": {
+      "NTA 8800:2020": 74.921,
+      "NTA 8800:2022": 0.0,
+      "NTA 8800:2023": 0.0,
+      "NTA 8800:2024": 7.801,
+      "NTA 8800:2025": 7.502
+     },
+     "release_taking_a_majority_within_one_month": [
+      "NTA 8800:2022"
+     ],
+     "explained_by_the_instrument_stamp": true
+    },
+    {
+     "field": "PrimaireFossieleEnergieEMGForfaitair",
+     "naive_event_month": "2024-07",
+     "move_pp": -68.6143,
+     "direction": "death",
+     "populated_share_by_new_method_release_pp": {
+      "NTA 8800:2020": 79.114,
+      "NTA 8800:2022": 79.377,
+      "NTA 8800:2023": 77.768,
+      "NTA 8800:2024": 9.893,
+      "NTA 8800:2025": 8.553
+     },
+     "release_taking_a_majority_within_one_month": [
+      "NTA 8800:2024"
+     ],
+     "explained_by_the_instrument_stamp": true
+    },
+    {
+     "field": "EisTemperatuuroverschrijding",
+     "naive_event_month": "2024-08",
+     "move_pp": -6.3393,
+     "direction": "death",
+     "populated_share_by_new_method_release_pp": {
+      "NTA 8800:2020": 23.965,
+      "NTA 8800:2022": 25.667,
+      "NTA 8800:2023": 27.304,
+      "NTA 8800:2024": 17.359,
+      "NTA 8800:2025": 19.489
+     },
+     "release_taking_a_majority_within_one_month": [
+      "NTA 8800:2024"
+     ],
+     "explained_by_the_instrument_stamp": true
+    },
+    {
+     "field": "BAGPandIDs",
+     "naive_event_month": "2024-01",
+     "move_pp": 5.0525,
+     "direction": "birth",
+     "populated_share_by_new_method_release_pp": {
+      "NTA 8800:2020": 83.441,
+      "NTA 8800:2022": 85.181,
+      "NTA 8800:2023": 83.753,
+      "NTA 8800:2024": 90.032,
+      "NTA 8800:2025": 88.45
+     },
+     "release_taking_a_majority_within_one_month": [],
+     "explained_by_the_instrument_stamp": false
+    }
+   ]
+  },
+  "verdict": "population history alone does NOT date the Dutch schema chronology correctly: of 17 testable fields attributed to the documented event, 10 are dated to 2021-01 by both naive rules and 7 are misdated, while 4 movements of at least 5 percentage points fall at months carrying no documented schema event",
+  "what_would_have_confirmed_the_previous_claim": "every new-method-exclusive field dated to 2021-01 by both naive rules and no column moving materially at any other month. That outcome was available to the test and the data did not produce it"
+ },
+ "fix4_least_favourable_magnitude": {
+  "dimensions_varied": [
+   "register",
+   "jump definition D1 or D2",
+   "local-window half-width 24, 36 or 48 months",
+   "naive column in the certificate register",
+   "demonstration field inside the Dutch clean set"
+  ],
+  "grid": [
+   {
+    "register": "Freddie SFLLD",
+    "field": "borrower_assistance_status_code",
+    "definition": "D1",
+    "window_half_months": 24,
+    "jump_pp": 0.2547,
+    "note": "break 201402"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag Y-share",
+    "definition": "D1",
+    "window_half_months": 24,
+    "jump_pp": 73.0749,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag populated-share",
+    "definition": "D1",
+    "window_half_months": 24,
+    "jump_pp": 85.8979,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "France DPE",
+    "field": "surface_habitable_logement",
+    "definition": "D1",
+    "window_half_months": 24,
+    "jump_pp": 97.9848,
+    "note": "break 2021-07"
+   },
+   {
+    "register": "NL EP-Online",
+    "field": "Energiebehoefte",
+    "definition": "D1",
+    "window_half_months": 24,
+    "jump_pp": 99.0064,
+    "note": "break 2021-01"
+   },
+   {
+    "register": "Freddie SFLLD",
+    "field": "borrower_assistance_status_code",
+    "definition": "D1",
+    "window_half_months": 36,
+    "jump_pp": 0.2309,
+    "note": "break 201402"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag Y-share",
+    "definition": "D1",
+    "window_half_months": 36,
+    "jump_pp": 71.2096,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag populated-share",
+    "definition": "D1",
+    "window_half_months": 36,
+    "jump_pp": 84.3911,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "France DPE",
+    "field": "surface_habitable_logement",
+    "definition": "D1",
+    "window_half_months": 36,
+    "jump_pp": 97.8606,
+    "note": "break 2021-07"
+   },
+   {
+    "register": "NL EP-Online",
+    "field": "Energiebehoefte",
+    "definition": "D1",
+    "window_half_months": 36,
+    "jump_pp": 99.3376,
+    "note": "break 2021-01"
+   },
+   {
+    "register": "Freddie SFLLD",
+    "field": "borrower_assistance_status_code",
+    "definition": "D1",
+    "window_half_months": 48,
+    "jump_pp": 0.2337,
+    "note": "break 201402"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag Y-share",
+    "definition": "D1",
+    "window_half_months": 48,
+    "jump_pp": 69.6201,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag populated-share",
+    "definition": "D1",
+    "window_half_months": 48,
+    "jump_pp": 83.6055,
+    "note": "break 2014-12"
+   },
+   {
+    "register": "France DPE",
+    "field": "surface_habitable_logement",
+    "definition": "D1",
+    "window_half_months": 48,
+    "jump_pp": 97.5886,
+    "note": "break 2021-07"
+   },
+   {
+    "register": "NL EP-Online",
+    "field": "Energiebehoefte",
+    "definition": "D1",
+    "window_half_months": 48,
+    "jump_pp": 99.5032,
+    "note": "break 2021-01"
+   },
+   {
+    "register": "Freddie SFLLD",
+    "field": "borrower_assistance_status_code",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 0.0753,
+    "note": "at 2014-02"
+   },
+   {
+    "register": "Freddie SFLLD",
+    "field": "borrower_assistance_status_code",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 0.0897,
+    "note": "at 2014-01"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag Y-share",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 48.3641,
+    "note": "at 2014-12"
+   },
+   {
+    "register": "UK EPC",
+    "field": "mains_gas_flag populated-share",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 57.8715,
+    "note": "at 2014-12"
+   },
+   {
+    "register": "France DPE",
+    "field": "surface_habitable_logement",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 80.5508,
+    "note": "at 2021-07"
+   },
+   {
+    "register": "NL EP-Online",
+    "field": "Energiebehoefte",
+    "definition": "D2",
+    "window_half_months": null,
+    "jump_pp": 77.729,
+    "note": "at 2021-01"
+   },
+   {
+    "register": "HMDA LAR (DC)",
+    "field": "applicant_age_above_62",
+    "definition": "two-point",
+    "window_half_months": null,
+    "jump_pp": 15.25,
+    "note": "two annual points; both definitions coincide"
+   }
+  ],
+  "dutch_clean_set_field_sweep": {
+   "SoortOpname": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "Status": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "BAGPandIDs": {
+    "d1_jump_pp": 84.0673,
+    "break_month": "2021-01",
+    "d2_step_pp": 76.9699
+   },
+   "GebruiksoppervlakteThermischeZone": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "Compactheid": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "Energiebehoefte": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "PrimaireFossieleEnergie": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "AandeelHernieuwbareEnergie": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "Temperatuuroverschrijding": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   },
+   "Warmtebehoefte": {
+    "d1_jump_pp": 99.3376,
+    "break_month": "2021-01",
+    "d2_step_pp": 77.729
+   }
+  },
+  "n_cells": 22,
+  "least_favourable_cell": {
+   "register": "Freddie SFLLD",
+   "field": "borrower_assistance_status_code",
+   "definition": "D2",
+   "window_half_months": null,
+   "jump_pp": 0.0753,
+   "note": "at 2014-02"
+  },
+  "most_favourable_cell": {
+   "register": "NL EP-Online",
+   "field": "Energiebehoefte",
+   "definition": "D1",
+   "window_half_months": 48,
+   "jump_pp": 99.5032,
+   "note": "break 2021-01"
+  }
+ },
+ "fix4_least_favourable_forecasting": {
+  "real_time_monitor": {
+   "issue": "Section 4.2 states 15 per cent trimming throughout; the real-time monitor in 09_forecasting_demo.py used a fixed five-observation edge instead, and the paper described the scan as run at every origin when six origins were evaluated",
+   "origins_scanned": 71,
+   "edge5_origins_picking_2014": 67,
+   "edge5_first_origin_picking_2014": "201406",
+   "trim15_origins_picking_2014": 43,
+   "trim15_first_origin_picking_2014": "201606",
+   "scan_edge5": {
+    "201402": {
+     "argmax": "201309",
+     "F": 71.6
+    },
+    "201403": {
+     "argmax": "201310",
+     "F": 135.2
+    },
+    "201404": {
+     "argmax": "201311",
+     "F": 246.7
+    },
+    "201405": {
+     "argmax": "201312",
+     "F": 495.2
+    },
+    "201406": {
+     "argmax": "201401",
+     "F": 1563.1
+    },
+    "201407": {
+     "argmax": "201402",
+     "F": 2909.9
+    },
+    "201408": {
+     "argmax": "201402",
+     "F": 3360.9
+    },
+    "201409": {
+     "argmax": "201402",
+     "F": 3790.5
+    },
+    "201410": {
+     "argmax": "201402",
+     "F": 4275.2
+    },
+    "201411": {
+     "argmax": "201402",
+     "F": 4705.6
+    },
+    "201412": {
+     "argmax": "201402",
+     "F": 5160.2
+    },
+    "201501": {
+     "argmax": "201402",
+     "F": 5441.5
+    },
+    "201502": {
+     "argmax": "201402",
+     "F": 5835.0
+    },
+    "201503": {
+     "argmax": "201402",
+     "F": 6238.0
+    },
+    "201504": {
+     "argmax": "201402",
+     "F": 6692.4
+    },
+    "201505": {
+     "argmax": "201402",
+     "F": 7146.6
+    },
+    "201506": {
+     "argmax": "201402",
+     "F": 7525.5
+    },
+    "201507": {
+     "argmax": "201402",
+     "F": 7815.3
+    },
+    "201508": {
+     "argmax": "201402",
+     "F": 7698.9
+    },
+    "201509": {
+     "argmax": "201402",
+     "F": 7263.8
+    },
+    "201510": {
+     "argmax": "201402",
+     "F": 6767.9
+    },
+    "201511": {
+     "argmax": "201402",
+     "F": 6450.4
+    },
+    "201512": {
+     "argmax": "201402",
+     "F": 6182.7
+    },
+    "201601": {
+     "argmax": "201402",
+     "F": 6151.2
+    },
+    "201602": {
+     "argmax": "201402",
+     "F": 6108.6
+    },
+    "201603": {
+     "argmax": "201402",
+     "F": 6009.5
+    },
+    "201604": {
+     "argmax": "201402",
+     "F": 5782.7
+    },
+    "201605": {
+     "argmax": "201402",
+     "F": 5530.9
+    },
+    "201606": {
+     "argmax": "201402",
+     "F": 5249.0
+    },
+    "201607": {
+     "argmax": "201402",
+     "F": 4906.8
+    },
+    "201608": {
+     "argmax": "201402",
+     "F": 4479.2
+    },
+    "201609": {
+     "argmax": "201402",
+     "F": 4144.2
+    },
+    "201610": {
+     "argmax": "201402",
+     "F": 3891.0
+    },
+    "201611": {
+     "argmax": "201402",
+     "F": 3731.5
+    },
+    "201612": {
+     "argmax": "201402",
+     "F": 3589.1
+    },
+    "201701": {
+     "argmax": "201402",
+     "F": 3502.7
+    },
+    "201702": {
+     "argmax": "201402",
+     "F": 3449.8
+    },
+    "201703": {
+     "argmax": "201402",
+     "F": 3396.8
+    },
+    "201704": {
+     "argmax": "201402",
+     "F": 3329.8
+    },
+    "201705": {
+     "argmax": "201402",
+     "F": 3208.3
+    },
+    "201706": {
+     "argmax": "201402",
+     "F": 3096.0
+    },
+    "201707": {
+     "argmax": "201402",
+     "F": 2965.6
+    },
+    "201708": {
+     "argmax": "201402",
+     "F": 2876.7
+    },
+    "201709": {
+     "argmax": "201402",
+     "F": 2936.2
+    },
+    "201710": {
+     "argmax": "201402",
+     "F": 2466.7
+    },
+    "201711": {
+     "argmax": "201402",
+     "F": 1649.7
+    },
+    "201712": {
+     "argmax": "201402",
+     "F": 1563.1
+    },
+    "201801": {
+     "argmax": "201402",
+     "F": 1505.7
+    },
+    "201802": {
+     "argmax": "201402",
+     "F": 1498.2
+    },
+    "201803": {
+     "argmax": "201402",
+     "F": 1500.4
+    },
+    "201804": {
+     "argmax": "201402",
+     "F": 1523.1
+    },
+    "201805": {
+     "argmax": "201402",
+     "F": 1555.4
+    },
+    "201806": {
+     "argmax": "201402",
+     "F": 1586.1
+    },
+    "201807": {
+     "argmax": "201402",
+     "F": 1605.9
+    },
+    "201808": {
+     "argmax": "201402",
+     "F": 1598.7
+    },
+    "201809": {
+     "argmax": "201402",
+     "F": 1583.7
+    },
+    "201810": {
+     "argmax": "201402",
+     "F": 1568.3
+    },
+    "201811": {
+     "argmax": "201402",
+     "F": 1554.6
+    },
+    "201812": {
+     "argmax": "201402",
+     "F": 1542.8
+    },
+    "201901": {
+     "argmax": "201402",
+     "F": 1538.0
+    },
+    "201902": {
+     "argmax": "201402",
+     "F": 1534.3
+    },
+    "201903": {
+     "argmax": "201402",
+     "F": 1522.2
+    },
+    "201904": {
+     "argmax": "201402",
+     "F": 1507.0
+    },
+    "201905": {
+     "argmax": "201402",
+     "F": 1475.6
+    },
+    "201906": {
+     "argmax": "201402",
+     "F": 1438.9
+    },
+    "201907": {
+     "argmax": "201402",
+     "F": 1414.0
+    },
+    "201908": {
+     "argmax": "201402",
+     "F": 1385.5
+    },
+    "201909": {
+     "argmax": "201402",
+     "F": 1359.9
+    },
+    "201910": {
+     "argmax": "201402",
+     "F": 1332.0
+    },
+    "201911": {
+     "argmax": "201402",
+     "F": 1311.2
+    },
+    "201912": {
+     "argmax": "201402",
+     "F": 1292.5
+    }
+   },
+   "scan_trim15": {
+    "201402": {
+     "argmax": "201201",
+     "F": 10.8
+    },
+    "201403": {
+     "argmax": "201202",
+     "F": 16.7
+    },
+    "201404": {
+     "argmax": "201203",
+     "F": 23.2
+    },
+    "201405": {
+     "argmax": "201204",
+     "F": 30.4
+    },
+    "201406": {
+     "argmax": "201204",
+     "F": 36.5
+    },
+    "201407": {
+     "argmax": "201205",
+     "F": 45.3
+    },
+    "201408": {
+     "argmax": "201206",
+     "F": 55.2
+    },
+    "201409": {
+     "argmax": "201207",
+     "F": 66.4
+    },
+    "201410": {
+     "argmax": "201208",
+     "F": 79.0
+    },
+    "201411": {
+     "argmax": "201209",
+     "F": 93.1
+    },
+    "201412": {
+     "argmax": "201209",
+     "F": 102.1
+    },
+    "201501": {
+     "argmax": "201210",
+     "F": 118.6
+    },
+    "201502": {
+     "argmax": "201211",
+     "F": 137.7
+    },
+    "201503": {
+     "argmax": "201212",
+     "F": 159.7
+    },
+    "201504": {
+     "argmax": "201301",
+     "F": 185.5
+    },
+    "201505": {
+     "argmax": "201302",
+     "F": 215.9
+    },
+    "201506": {
+     "argmax": "201303",
+     "F": 252.1
+    },
+    "201507": {
+     "argmax": "201303",
+     "F": 266.5
+    },
+    "201508": {
+     "argmax": "201304",
+     "F": 310.9
+    },
+    "201509": {
+     "argmax": "201305",
+     "F": 364.4
+    },
+    "201510": {
+     "argmax": "201306",
+     "F": 430.4
+    },
+    "201511": {
+     "argmax": "201307",
+     "F": 515.6
+    },
+    "201512": {
+     "argmax": "201308",
+     "F": 628.6
+    },
+    "201601": {
+     "argmax": "201309",
+     "F": 789.0
+    },
+    "201602": {
+     "argmax": "201309",
+     "F": 816.5
+    },
+    "201603": {
+     "argmax": "201310",
+     "F": 1059.1
+    },
+    "201604": {
+     "argmax": "201311",
+     "F": 1447.6
+    },
+    "201605": {
+     "argmax": "201312",
+     "F": 2178.5
+    },
+    "201606": {
+     "argmax": "201401",
+     "F": 4046.4
+    },
+    "201607": {
+     "argmax": "201402",
+     "F": 4906.8
+    },
+    "201608": {
+     "argmax": "201402",
+     "F": 4479.2
+    },
+    "201609": {
+     "argmax": "201402",
+     "F": 4144.2
+    },
+    "201610": {
+     "argmax": "201402",
+     "F": 3891.0
+    },
+    "201611": {
+     "argmax": "201402",
+     "F": 3731.5
+    },
+    "201612": {
+     "argmax": "201402",
+     "F": 3589.1
+    },
+    "201701": {
+     "argmax": "201402",
+     "F": 3502.7
+    },
+    "201702": {
+     "argmax": "201402",
+     "F": 3449.8
+    },
+    "201703": {
+     "argmax": "201402",
+     "F": 3396.8
+    },
+    "201704": {
+     "argmax": "201402",
+     "F": 3329.8
+    },
+    "201705": {
+     "argmax": "201402",
+     "F": 3208.3
+    },
+    "201706": {
+     "argmax": "201402",
+     "F": 3096.0
+    },
+    "201707": {
+     "argmax": "201402",
+     "F": 2965.6
+    },
+    "201708": {
+     "argmax": "201402",
+     "F": 2876.7
+    },
+    "201709": {
+     "argmax": "201402",
+     "F": 2936.2
+    },
+    "201710": {
+     "argmax": "201402",
+     "F": 2466.7
+    },
+    "201711": {
+     "argmax": "201402",
+     "F": 1649.7
+    },
+    "201712": {
+     "argmax": "201402",
+     "F": 1563.1
+    },
+    "201801": {
+     "argmax": "201402",
+     "F": 1505.7
+    },
+    "201802": {
+     "argmax": "201402",
+     "F": 1498.2
+    },
+    "201803": {
+     "argmax": "201402",
+     "F": 1500.4
+    },
+    "201804": {
+     "argmax": "201402",
+     "F": 1523.1
+    },
+    "201805": {
+     "argmax": "201402",
+     "F": 1555.4
+    },
+    "201806": {
+     "argmax": "201402",
+     "F": 1586.1
+    },
+    "201807": {
+     "argmax": "201402",
+     "F": 1605.9
+    },
+    "201808": {
+     "argmax": "201402",
+     "F": 1598.7
+    },
+    "201809": {
+     "argmax": "201402",
+     "F": 1583.7
+    },
+    "201810": {
+     "argmax": "201402",
+     "F": 1568.3
+    },
+    "201811": {
+     "argmax": "201402",
+     "F": 1554.6
+    },
+    "201812": {
+     "argmax": "201402",
+     "F": 1542.8
+    },
+    "201901": {
+     "argmax": "201402",
+     "F": 1538.0
+    },
+    "201902": {
+     "argmax": "201402",
+     "F": 1534.3
+    },
+    "201903": {
+     "argmax": "201402",
+     "F": 1522.2
+    },
+    "201904": {
+     "argmax": "201402",
+     "F": 1507.0
+    },
+    "201905": {
+     "argmax": "201402",
+     "F": 1475.6
+    },
+    "201906": {
+     "argmax": "201402",
+     "F": 1438.9
+    },
+    "201907": {
+     "argmax": "201402",
+     "F": 1414.0
+    },
+    "201908": {
+     "argmax": "201402",
+     "F": 1385.5
+    },
+    "201909": {
+     "argmax": "201402",
+     "F": 1359.9
+    },
+    "201910": {
+     "argmax": "201402",
+     "F": 1332.0
+    },
+    "201911": {
+     "argmax": "201402",
+     "F": 1311.2
+    },
+    "201912": {
+     "argmax": "201402",
+     "F": 1292.5
+    }
+   }
+  },
+  "cuts": {
+   "headline_as_published": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.02638,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 17.43,
+    "mafe_pct_increase": 8.51,
+    "dm_stat": 1.577,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_200801_h1": {
+    "start": "200801",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.0298,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 3.93,
+    "mafe_pct_increase": -9.37,
+    "dm_stat": 0.269,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_200801_h3": {
+    "start": "200801",
+    "h": 3,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 60,
+    "rmse_aware": 0.09941,
+    "rmse_naive": 0.08082,
+    "rmsfe_pct_increase": -18.7,
+    "mafe_pct_increase": -35.4,
+    "dm_stat": -1.298,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_200801_h6": {
+    "start": "200801",
+    "h": 6,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 54,
+    "rmse_aware": 0.22416,
+    "rmse_naive": 0.10734,
+    "rmsfe_pct_increase": -52.12,
+    "mafe_pct_increase": -57.09,
+    "dm_stat": -3.428,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201101_h1": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.02638,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 17.43,
+    "mafe_pct_increase": 8.51,
+    "dm_stat": 1.577,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201101_h3": {
+    "start": "201101",
+    "h": 3,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 60,
+    "rmse_aware": 0.07045,
+    "rmse_naive": 0.08082,
+    "rmsfe_pct_increase": 14.72,
+    "mafe_pct_increase": 8.78,
+    "dm_stat": 0.892,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "start_201101_h6": {
+    "start": "201101",
+    "h": 6,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 54,
+    "rmse_aware": 0.11457,
+    "rmse_naive": 0.10734,
+    "rmsfe_pct_increase": -6.31,
+    "mafe_pct_increase": -6.46,
+    "dm_stat": -0.427,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "start_201201_h1": {
+    "start": "201201",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.02635,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 17.54,
+    "mafe_pct_increase": 8.33,
+    "dm_stat": 1.56,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201201_h3": {
+    "start": "201201",
+    "h": 3,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 60,
+    "rmse_aware": 0.06578,
+    "rmse_naive": 0.08082,
+    "rmsfe_pct_increase": 22.86,
+    "mafe_pct_increase": 19.85,
+    "dm_stat": 1.266,
+    "p_aware_mode": 4,
+    "p_naive_mode": 1
+   },
+   "start_201201_h6": {
+    "start": "201201",
+    "h": 6,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 54,
+    "rmse_aware": 0.09909,
+    "rmse_naive": 0.10734,
+    "rmsfe_pct_increase": 8.33,
+    "mafe_pct_increase": 20.67,
+    "dm_stat": 0.64,
+    "p_aware_mode": 4,
+    "p_naive_mode": 1
+   },
+   "start_201301_h1": {
+    "start": "201301",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.02717,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 13.99,
+    "mafe_pct_increase": 3.2,
+    "dm_stat": 1.445,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201301_h3": {
+    "start": "201301",
+    "h": 3,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 60,
+    "rmse_aware": 0.06477,
+    "rmse_naive": 0.08082,
+    "rmsfe_pct_increase": 24.77,
+    "mafe_pct_increase": 23.43,
+    "dm_stat": 1.333,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "start_201301_h6": {
+    "start": "201301",
+    "h": 6,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 54,
+    "rmse_aware": 0.10173,
+    "rmse_naive": 0.10734,
+    "rmsfe_pct_increase": 5.52,
+    "mafe_pct_increase": 10.26,
+    "dm_stat": 1.597,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201307_h1": {
+    "start": "201307",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.03226,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": -4.0,
+    "mafe_pct_increase": -8.5,
+    "dm_stat": -0.801,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "start_201307_h3": {
+    "start": "201307",
+    "h": 3,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 60,
+    "rmse_aware": 0.07164,
+    "rmse_naive": 0.08082,
+    "rmsfe_pct_increase": 12.81,
+    "mafe_pct_increase": 4.99,
+    "dm_stat": 0.711,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "start_201307_h6": {
+    "start": "201307",
+    "h": 6,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 54,
+    "rmse_aware": 0.10386,
+    "rmse_naive": 0.10734,
+    "rmsfe_pct_increase": 3.35,
+    "mafe_pct_increase": 3.95,
+    "dm_stat": 1.741,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "fixed_ar1": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "1",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.03025,
+    "rmse_naive": 0.03045,
+    "rmsfe_pct_increase": 0.66,
+    "mafe_pct_increase": -3.09,
+    "dm_stat": 0.115,
+    "p_aware_mode": 1,
+    "p_naive_mode": 1
+   },
+   "fixed_ar2": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "2",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 64,
+    "rmse_aware": 0.02638,
+    "rmse_naive": 0.03097,
+    "rmsfe_pct_increase": 17.41,
+    "mafe_pct_increase": 11.99,
+    "dm_stat": 1.766,
+    "p_aware_mode": 2,
+    "p_naive_mode": 2
+   },
+   "min_window_36": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 36,
+    "reset_acted_from": "201402",
+    "n_forecasts": 33,
+    "rmse_aware": 0.02794,
+    "rmse_naive": 0.03321,
+    "rmsfe_pct_increase": 18.85,
+    "mafe_pct_increase": 10.51,
+    "dm_stat": 1.138,
+    "p_aware_mode": 2,
+    "p_naive_mode": 2
+   },
+   "min_window_60": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 60,
+    "reset_acted_from": "201402",
+    "n_forecasts": 9,
+    "rmse_aware": 0.01472,
+    "rmse_naive": 0.01419,
+    "rmsfe_pct_increase": -3.54,
+    "mafe_pct_increase": -0.53,
+    "dm_stat": -0.352,
+    "p_aware_mode": 2,
+    "p_naive_mode": 2
+   },
+   "reset_deferred_to_first_admissible_origin_under_15pc_trim": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201606",
+    "n_forecasts": 70,
+    "rmse_aware": 0.02604,
+    "rmse_naive": 0.02877,
+    "rmsfe_pct_increase": 10.48,
+    "mafe_pct_increase": 4.32,
+    "dm_stat": 1.098,
+    "p_aware_mode": 2,
+    "p_naive_mode": 2
+   },
+   "reset_deferred_and_min_window_36": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 36,
+    "reset_acted_from": "201606",
+    "n_forecasts": 61,
+    "rmse_aware": 0.02634,
+    "rmse_naive": 0.02946,
+    "rmsfe_pct_increase": 11.85,
+    "mafe_pct_increase": 5.46,
+    "dm_stat": 1.128,
+    "p_aware_mode": 2,
+    "p_naive_mode": 2
+   },
+   "drop_largest_loss_month": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 63,
+    "rmse_aware": 0.0248,
+    "rmse_naive": 0.0271,
+    "rmsfe_pct_increase": 9.28,
+    "mafe_pct_increase": 5.0,
+    "dm_stat": 1.358,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   },
+   "drop_three_largest_loss_months": {
+    "start": "201101",
+    "h": 1,
+    "lag_rule": "aic",
+    "min_post_reset_window": 5,
+    "reset_acted_from": "201402",
+    "n_forecasts": 61,
+    "rmse_aware": 0.02354,
+    "rmse_naive": 0.02393,
+    "rmsfe_pct_increase": 1.66,
+    "mafe_pct_increase": 0.61,
+    "dm_stat": 0.419,
+    "p_aware_mode": 2,
+    "p_naive_mode": 1
+   }
+  },
+  "dimensions_varied": [
+   "estimation start",
+   "horizon",
+   "lag rule",
+   "minimum post-reset window",
+   "the origin at which the reset is acted on",
+   "the monitor's trimming rule"
+  ],
+  "least_favourable_cut_overall": {
+   "cut": "start_200801_h6",
+   "start": "200801",
+   "h": 6,
+   "lag_rule": "aic",
+   "min_post_reset_window": 5,
+   "reset_acted_from": "201402",
+   "n_forecasts": 54,
+   "rmse_aware": 0.22416,
+   "rmse_naive": 0.10734,
+   "rmsfe_pct_increase": -52.12,
+   "mafe_pct_increase": -57.09,
+   "dm_stat": -3.428,
+   "p_aware_mode": 2,
+   "p_naive_mode": 1
+  },
+  "least_favourable_cut_within_the_papers_stated_scope": {
+   "scope_condition": "a post-crisis estimation start, so that the discarded history is drawn from the same regime as the forecast period",
+   "cut": "start_201101_h6",
+   "start": "201101",
+   "h": 6,
+   "lag_rule": "aic",
+   "min_post_reset_window": 5,
+   "reset_acted_from": "201402",
+   "n_forecasts": 54,
+   "rmse_aware": 0.11457,
+   "rmse_naive": 0.10734,
+   "rmsfe_pct_increase": -6.31,
+   "mafe_pct_increase": -6.46,
+   "dm_stat": -0.427,
+   "p_aware_mode": 1,
+   "p_naive_mode": 1
+  },
+  "loss_concentration": {
+   "note": "share of the summed squared-error loss differential contributed by the three largest months of the 64",
+   "top3_months": [
+    {
+     "month": "201712",
+     "loss_differential": 0.00934966
+    },
+    {
+     "month": "201411",
+     "loss_differential": 0.00457828
+    },
+    {
+     "month": "201409",
+     "loss_differential": 0.00181071
+    }
+   ],
+   "top3_share_of_total_pc": 93.28
+  }
+ },
+ "fix5_minor_corrections": {
+  "permutation_p_degeneracy": {
+   "logic": "the supremum of the permutation distribution of a single-shift sup-F is attained by the sorted arrangement; where the observed series attains it, the reported permutation p of 1/(1+B) is forced and carries no information about a break",
+   "by_register": {
+    "freddie": {
+     "observed_supF": 146.6,
+     "supF_of_the_sorted_series": 228.7,
+     "observed_attains_the_permutation_supremum": false
+    },
+    "epc_y_share": {
+     "observed_supF": 7405.9,
+     "supF_of_the_sorted_series": 7405.9,
+     "observed_attains_the_permutation_supremum": true
+    },
+    "epc_populated_share": {
+     "observed_supF": 15372.5,
+     "supF_of_the_sorted_series": 15372.5,
+     "observed_attains_the_permutation_supremum": true
+    },
+    "dpe": {
+     "observed_supF": 148628.1,
+     "supF_of_the_sorted_series": 148628.1,
+     "observed_attains_the_permutation_supremum": true
+    },
+    "nl": {
+     "observed_supF": 71311.6,
+     "supF_of_the_sorted_series": 71311.6,
+     "observed_attains_the_permutation_supremum": true
+    }
+   }
+  },
+  "field_death_uniqueness": {
+   "claim_in_the_paper": "the Dutch register supplies the paper's only field death",
+   "counter_evidence_certificate_register": {
+    "glazed_area": {
+     "2012": 0.0,
+     "2013": 0.0,
+     "2014": 0.0328,
+     "2015": 0.8865,
+     "2016": 0.8537,
+     "2017": 0.8123,
+     "2018": 0.8178,
+     "2019": 0.8338,
+     "2020": 0.8538,
+     "2021": 0.8493,
+     "2022": 0.8538,
+     "2023": 0.8591,
+     "2024": 0.8675,
+     "2025": 0.4638,
+     "2026": 0.0
+    },
+    "glazed_type": {
+     "2012": 0.0,
+     "2013": 0.0,
+     "2014": 0.0328,
+     "2015": 0.8865,
+     "2016": 0.8537,
+     "2017": 0.8123,
+     "2018": 0.8178,
+     "2019": 0.8338,
+     "2020": 0.8538,
+     "2021": 0.8493,
+     "2022": 0.8538,
+     "2023": 0.8591,
+     "2024": 0.8675,
+     "2025": 0.4638,
+     "2026": 0.0
+    }
+   },
+   "counter_evidence_mortgage_application_register": {
+    "field_names_in_2017_absent_from_2018": 35,
+    "note": "the paper itself nets these to five deaths after thirty renames"
+   },
+   "corrected_claim": "the Dutch event is the only documented field death in the paper; the certificate register carries an undocumented one and the mortgage-application rule carries counted ones"
+  },
+  "hmda_birth_arithmetic": {
+   "fields_2017": 46,
+   "fields_2018": 99,
+   "names_shared": 11,
+   "names_in_2017_absent_from_2018": 35,
+   "names_in_2018_absent_from_2017": 88,
+   "with_30_renames_counted_as_continuations": {
+    "births": 58,
+    "deaths": 5
+   },
+   "note": "the published figure of 59 births does not follow from these counts and no rename map exists in the pipeline, so the rename-adjusted figures are a documentary judgement and not a computed one"
+  },
+  "classification_row_count": {
+   "rows": 12,
+   "by_class": {
+    "reporting_only": 8,
+    "phenomenon_linked": 2,
+    "lifecycle_mechanical": 1,
+    "undocumented": 1
+   },
+   "note": "the narrative described two undocumented classifications; the file carries one, the certificate register's tenure ramp. The six silent French births are a census item and not a classification row"
+  }
+ },
+ "elapsed_s": 46.9
+}

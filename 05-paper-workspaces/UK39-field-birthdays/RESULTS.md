@@ -17,14 +17,25 @@ API aggregations), `06_headline_break.py` (4.6s, the named statistic and the bat
 `11_nl_ep_online_field_matrix.py` (38.8s, the EP-Online field-population matrix by
 registration month), `12_nl_break_battery.py` (the Netherlands detector battery,
 classification test and backfill test, importing the battery from `06_headline_break.py`
-so the fifth register is computed under identical rules).
+so the fifth register is computed under identical rules), and
+`9x_redteam_fixes.py` (46s, the red-team corrections: the Dutch classification
+identity recomputed field by field and diagnosed against the raw register, the
+manufactured jump recomputed under both estimators for all five registers, the
+Dutch backward test implemented rather than asserted, and the least-favourable-cut
+rule re-run across every dimension the pipeline varies).
 Machine-readable outputs: `results/freddie_field_matrix.json`,
 `results/freddie_monthly.json`, `results/epc_field_matrix.json`, `results/hmda_field_matrix.json`,
 `results/dpe_field_matrix.json`, `results/headline.json`, `results/attack.json`,
 `results/schema_chronology.json`, `results/robustness_sc.json`,
 `results/nl_ep_online_field_matrix.json`, `results/nl_ep_online_field_matrix_monthly.json`,
-`results/nl_break_battery.json`; the refreshed cross-register table in
-`data/processed/table1_field_birthdays.csv` (13 rows).
+`results/nl_break_battery.json`, `results/redteam_fixes.json`; the refreshed
+cross-register table in `data/processed/table1_field_birthdays.csv` (13 data rows).
+
+Where `results/nl_break_battery.json` and `results/redteam_fixes.json` disagree,
+`redteam_fixes.json` is the source of truth: it supersedes the Dutch
+manufactured-jump estimator, the Dutch classification identity and the Dutch
+backward test. The red-team corrections section at the foot of this file records
+each correction and the claims withdrawn.
 
 The Netherlands arm is now computed. EP-Online was retrieved on 2026-07-30 against a free
 personal API key, read at run time from `.secrets/ep_online_key`, which is gitignored and
@@ -59,16 +70,35 @@ birthday first.
 
 ## Finding 1 (headline) - every register manufactures its break on cue
 
-| register | demo field | documented event | detected break | manufactured jump | perm p |
-|---|---|---|---|---:|---:|
-| Freddie SFLLD | borrower_assistance_status_code | Release 25 backfill horizon 2014-01 | 2014-02 (local sup-F 760.5); a strong SECONDARY break, dominant break is 2020 COVID | +0.23 pp from exact zero | 0.0001 |
-| HMDA LAR (DC) | applicant_age_above_62 | Reg C 2015 rule, effective 2018-01-01 | 2018 (two-point discontinuity) | +15.25 pp [Wilson 95: 14.86, 15.65] | n/a |
-| UK EPC | mains_gas_flag | RdSAP 9.92 go-live 2014-12-08 | 2014-12 exactly, dominant break (all detectors) | +71.21 pp | 0.0001 |
-| France DPE | surface_habitable_logement | re-versioning 2021-07-01 | 2021-07 exactly, dominant break (all detectors) | +97.86 pp | 0.0001 |
-| NL EP-Online | Energiebehoefte | NTA 8800 mandatory from 2021-01-01 | 2021-01 exactly, dominant break (all detectors) | +77.73 pp | 0.0001 |
+Both estimators are now reported for every row (`results/redteam_fixes.json`,
+`fix2_uniform_manufactured_jump`). D1 is the Section 4.1 statistic, the post minus
+pre segment means at the detected break inside the local evaluation window. D2 is
+the single month-on-month step at the event month, which is what the Dutch row
+silently used in the first submission. D1 is the paper's statistic and carries the
+headline; D2 is reported because it is the least favourable of the two.
 
-In all five registers the naive series breaks at the documented schema event and nowhere
-nearby. In three of the four monthly registers the event break is the DOMINANT break in the
+| register | demo field | documented event | detected break | D1 jump | D2 step | perm p |
+|---|---|---|---|---:|---:|---:|
+| Freddie SFLLD | borrower_assistance_status_code | Release 25 (Sept 2020), backfill horizon 2014-01 | 2014-02 (local sup-F 760.5); a strong SECONDARY break, dominant break is 2020 COVID | +0.23 pp | +0.08 pp | 0.0001 |
+| HMDA LAR (DC) | applicant_age_above_62 | Reg C 2015 rule, effective 2018-01-01 | 2018 (two-point discontinuity) | +15.25 pp [Wilson 95: 14.86, 15.65] | +15.25 pp | n/a |
+| UK EPC | mains_gas_flag | RdSAP 9.92 go-live 2014-12-08 | 2014-12 exactly, dominant break (all detectors) | +71.21 pp | +48.36 pp | 0.0001 |
+| France DPE | surface_habitable_logement | re-versioning 2021-07-01 | 2021-07 exactly, dominant break (all detectors) | +97.86 pp | +80.55 pp | 0.0001 |
+| NL EP-Online | Energiebehoefte | NTA 8800 mandatory from 2021-01-01 | 2021-01 exactly, dominant break (all detectors) | +99.34 pp | +77.73 pp | 0.0001 |
+
+The published range of +0.23 to +97.86 pp mixed the two estimators. Under D1 the
+range is +0.23 (Freddie) to +99.34 (EP-Online), so the Netherlands and not France
+is the ceiling; under D2 it is +0.08 (Freddie) to +80.55 (DPE). The floor is
+Freddie under both, at +0.23 pp under the paper's own statistic and +0.08 pp under
+the event-month step.
+
+In four of the five registers the naive series breaks at the documented schema event
+and nowhere nearby. Freddie is the exception in a second sense, now stated rather
+than glossed: its detected break sits at the 2014-01 backfill horizon that the
+September 2020 disclosure chose, seventy-nine months before the documented schema
+event, and the schema event itself leaves no signature in the series at all. That
+is the paper's own thesis in its sharpest form, and the earlier topic sentence
+claiming all five break at the documented event is withdrawn.
+In three of the four monthly registers the event break is the DOMINANT break in the
 whole series by every standard detector (EPC: single-shift sup-F 7,406 at 2014-12, CUSUM
 peak 2014-12, binseg root split 2014-12; DPE: single-shift sup-F 148,628 at 2021-07, CUSUM
 peak 2021-06, binseg root split 2021-07; EP-Online: single-shift sup-F 71,311.6 at 2021-01,
@@ -103,8 +133,16 @@ documentation and by witness:
   cent before the event and 98.4 per cent after) shows the register measured dwelling
   performance continuously across the switch: dwellings did not acquire an energy demand
   in January 2021, the method that reports it did. The retired sibling EnergieIndex is the
-  other half of the same event and is the paper's only field DEATH, falling from 49.13 per
-  cent before to 0.04 per cent after.
+  other half of the same event and is the paper's only DOCUMENTED field death, falling
+  from 49.13 per cent before to 0.04 per cent after. The uniqueness claim is withdrawn:
+  the E&W certificate register carries an undocumented death of the same kind
+  (glazed_area and glazed_type run at 86.75 per cent of 2024 lodgements, 46.38 per cent
+  of 2025 and 0.00 per cent of 2026), and the HMDA rule change carries counted ones.
+  On the birth's own basis the Dutch death is smaller than the pooled figure suggests:
+  within-month, EnergieIndex is 25.41 per cent in 2020-12 and 22.27 per cent in 2021-01,
+  and 22.27 is exactly the month's old-method share, so the pooled 49.13 to 0.04 pp
+  contrast spans a pre-existing multi-year decline and is labelled as a pooled pre/post
+  mean throughout.
 - HMDA: no within-register witness exists pre-2018, which is exactly the pathology; the
   truth rests on the rule's 2015 adoption date. The 62+ applicant share was not 0 in 2017
   and 15.25 per cent in 2018; the field was.
@@ -149,17 +187,51 @@ alone (`results/schema_chronology.json`, 12 classification rows) before the brea
   documentation alone, because this register permits a stronger test and it was run.
   EP-Online stamps every certificate with the calculation method and release used, and the
   transition month contains both method families at once: 2021-01 holds 4,782 certificates,
-  3,717 of them under NTA 8800 and 1,065 under the older methods. If the born fields were
-  recording a phenomenon that appeared on 1 January 2021, both families would carry it. If
-  the birth is reporting-only, the field's populated share must equal that month's NTA 8800
-  share exactly. It does, to an absolute difference of 0.000016 of a percentage point in
-  the event month, and the identity holds in all 120 months with a maximum absolute
-  deviation of 0.0000 percentage points across every one of the ten born fields. The
-  population of these fields is a deterministic function of the calculation method, not of
-  the calendar and not of the dwelling, which is what reporting_only means. That is a
-  stronger warrant than any of the other four rows carry, and it is worth saying plainly
-  that the other four rest on documentation because their registers do not stamp the
-  instrument on the record.
+  3,717 of them under NTA 8800 and 1,065 under the older methods. If the birth is
+  reporting-only in the narrow sense of being determined by the instrument, the field's
+  populated share must equal that month's NTA 8800 share. The test discriminates and it
+  is NOT unanimous, and the earlier claim that it held at 0.0000 pp across all 120 months
+  for every one of the ten born fields is WITHDRAWN. The corrected reading
+  (`results/redteam_fixes.json`, `fix1_dutch_method_identity`):
+
+  - the ten born fields carry three distinct monthly population patterns, not ten;
+  - one pattern, carried by eight fields including the demonstration field
+    Energiebehoefte, matches the month's NTA 8800 share exactly in all 120 months
+    (maximum absolute deviation 0.0000 pp; 0.000016 pp in the event month);
+  - the other two patterns fail: BAGPandIDs by up to 31.0614 pp (mean 7.2972, worst
+    month 2023-12) and Temperatuuroverschrijding by up to 6.3883 pp (mean 1.1032,
+    worst month 2025-09). Temperatuuroverschrijding was disclosed nowhere in the
+    first submission;
+  - both failures are diagnosed rather than asserted, on the raw file. Within NTA
+    8800 certificates, Temperatuuroverschrijding is carried by 100.000 per cent of
+    residential basic assessments, 96.418 per cent of residential detailed
+    assessments, 64.877 per cent of non-residential basic and 57.361 per cent of
+    non-residential detailed ones, and by 100 per cent of certificates under the
+    2020, 2022 and 2023 releases against 94.464 per cent under 2024 and 93.947 per
+    cent under 2025. BAGPandIDs is a building-register identifier carried by 86.659
+    per cent of residential and 91.029 per cent of non-residential NTA certificates,
+    and by 1,042 pre-event certificates in 53 of the 54 pre-event months, all of
+    them under the older calculation methods;
+  - BAGPandIDs had already failed the pre-declared structural-zero screen and was
+    excluded from the demonstration on that ground. Applying the same screen to the
+    identity population is the consistent treatment and was not done. Nine fields
+    pass the screen; eight of those nine satisfy the identity exactly and
+    Temperatuuroverschrijding still fails, so the exclusion does not rescue the
+    unanimity claim;
+  - the identity can bind materially in ONE of the 120 months. Fifty-four months
+    carry only old-method certificates, 48 only new-method ones, and of the 18
+    mixed months only 2021-01 has a minority family above 1 per cent (22.271 per
+    cent of 4,782 certificates). In a single-family month the identity reduces to
+    the field being wholly populated or wholly empty.
+
+  What the test can and cannot do is now stated: it discriminates population
+  determined by the instrument version from population conditional on the dwelling,
+  and two of the three patterns show it discriminating. It cannot on its own
+  falsify phenomenon-linkage for a field that only the new method computes, because
+  a genuinely new phenomenon observable only under the new method would satisfy the
+  identity exactly. The reporting_only classification therefore rests on the
+  documentary reading and on the Energieklasse witness, with the identity as
+  corroboration for one of the three population patterns.
 - phenomenon_linked (EXCLUDED): Freddie payment_deferral_flag (the deferred payment
   plan is itself a servicing solution rolled out in the window it records: disaster
   relief 2017 onwards, COVID deferral 2020) and delinquency_due_to_disaster (material
@@ -171,8 +243,14 @@ alone (`results/schema_chronology.json`, 12 classification rows) before the brea
   seasoning after the 1999 window start, not schema events. A field-birthday audit that
   reads population histories without a lifecycle model would report 18 of 32 Freddie
   fields as mid-window births; the documented schema events number 4 releases.
-- undocumented (measured, not classified): EPC tenure (a 26 to 100 per cent ramp,
-  2012-2015) and six silent births inside the NEW DPE register (below).
+- undocumented (measured, not classified): ONE classification row, EPC tenure (a 26 to
+  100 per cent ramp, 2012-2015). `results/schema_chronology.json` carries 12
+  classification rows in total, 8 reporting_only, 2 phenomenon_linked, 1
+  lifecycle_mechanical and 1 undocumented. The six silent births inside the NEW DPE
+  register (below), and the four undocumented Dutch movements found by the rebuilt
+  backward test, are census items rather than classification rows; the earlier
+  narrative that counted them as a second undocumented classification row
+  double-counted them and is corrected.
 
 Attack 2, backfill (retro-population breaks the birth-date reading). Each demonstration
 field passes: Freddie assistance shows the identical first populated month (2014-01) in
@@ -198,19 +276,62 @@ precisely why. But the attack lands hard on the general method, in three registe
 | EPC uprn, uprn_source | added to the extract 2021-11 | 97 to 99 per cent populated in EVERY lodgement year back to 2012 |
 | DPE old-register latitude, longitude, geo_adresse | publication-time geocoding | flat 0.82 share across 2014-2021 lodgement years |
 | Freddie zero_balance_removal_upb, delinquent_accrued_interest (Release 24, 2020-04), current_month_modification_cost (Release 28, 2021-07) | columns added 2020-2021, fully backfilled | population onsets 1999-2000: the schema events are invisible and a naive reading misdates them by two decades |
+| NL EP-Online, 42 columns | NTA 8800 mandatory 2021-01, five documented releases (2020, 2022, 2023, 2024, 2025) | 7 of 17 testable event-linked fields are misdated; 4 candidate events of at least 5 pp sit at months with no documented event, two of them at -71.35 pp and -68.61 pp |
 
-Verdict on the named statistic: SURVIVES both attacks unchanged (all five pre-named
-demonstrations are clean and unbackfilled). Verdict on the paper's census around it:
-WEAKENED, in two specific ways that the abstract must carry: (i) two of the four
-Freddie instrument births, including the UK-M4 exemplar, are phenomenon-linked and leave
-the clean set; (ii) population history alone cannot date schema events in three of five
-registers (backfill in both directions: partial backfill manufactures false birthdays,
-full backfill erases true ones), so the audit tool is redefined as a join of population
-histories to release documentation. The third weakening carried by earlier versions of
-this file, that the NL register was data-unverified so the cross-country claim was three
-countries and not four, is retired: the Dutch arm is computed and the reach is four
-countries across five registers. Overall G2 outcome recorded in `results/attack.json`:
-WEAKENED, on the two surviving grounds.
+The Dutch row of this table is new and replaces a hard-coded pass. The first
+submission wrote the Dutch backward test as two literals in
+`code/12_nl_break_battery.py` lines 264 to 276, `documented_events_in_this_register`
+1 and `documented_events_contradicted_by_population_history` 0, with no population
+history read and no comparison performed. That is an attack that could not fail and
+it is WITHDRAWN together with the claim it supported, that the Netherlands joins the
+mortgage-application register as one of two registers in which population history
+dates the schema event correctly on its own. The test is now implemented in
+`code/9x_redteam_fixes.py` (`fix3_dutch_backward_test`) and it fails:
+
+- the field set attributed to the event is derived from the register's own
+  certificate-level method stamp rather than from a list: 19 of the 42 columns are
+  populated on no old-method certificate and on at least one new-method certificate.
+  Two never reach the 1 per cent populated-share threshold used for the certificate
+  and French censuses and are not put to the dating test, leaving 17;
+- of those 17, population history alone dates 10 to 2021-01 under both naive rules
+  (the month of the largest month-on-month move, and the first month at or above a
+  1 per cent share). Seven are misdated: Projectnaam, Projectobject, the four Eis
+  fields and AandeelHernieuwbareEnergieEMGForfaitair, whose largest movements fall
+  in 2021-02, 2022-06, 2022-08 and 2024-01;
+- running the paper's own single-shift sup-F at 15 per cent trimming on each of the
+  42 columns finds 27 candidate events with a segment-mean jump of at least 5 pp:
+  13 at the documented event month, 10 within one month of it, and 4 at months
+  carrying no documented schema event. Two of those four are of headline magnitude,
+  AandeelHernieuwbareEnergieEMGForfaitair at -71.35 pp in 2022-06 and
+  PrimaireFossieleEnergieEMGForfaitair at -68.61 pp in 2024-07;
+- the join the paper recommends is then run inside the data, because this register
+  stamps the release on every certificate. Three of the four undocumented movements
+  coincide with a new NTA 8800 release taking a majority of the month's
+  certificates (2022-06 for the 2022 release, 2024-07 and 2024-08 for the 2024
+  release). One, BAGPandIDs at +5.05 pp in 2024-01, is left unexplained.
+
+That result is worse for the withdrawn claim and better for the paper's method
+claim. What would have confirmed the original claim was every event-linked field
+dating to 2021-01 under both rules with no column moving materially at any other
+month. That outcome was available to the test and the data did not produce it.
+
+Verdict on the named statistic: SURVIVES both attacks, with its Dutch value
+corrected from +77.73 pp to +99.34 pp under the paper's own Section 4.1 estimator
+and both estimators now reported for all five rows. Verdict on the paper's census
+around it: WEAKENED, in three specific ways that the abstract must carry: (i) two
+of the four Freddie instrument births, including the UK-M4 exemplar, are
+phenomenon-linked and leave the clean set; (ii) population history alone cannot
+date documented schema events in FOUR of the five registers, not three, once the
+Dutch backward test is actually run, so the audit tool is redefined as a join of
+population histories to release documentation and to any instrument stamp the
+register carries; the one register that passes, HMDA, passes because it has two
+annual points and no pre-event history in which a contradiction could appear, so
+the backward test has no power there; (iii) the Dutch classification identity holds
+for one of the three population patterns among the born fields and fails for two.
+The weakening carried by earlier versions of this file, that the NL register was
+data-unverified so the cross-country claim was three countries and not four, remains
+retired: the Dutch arm is computed and the reach is four countries across five
+registers. Overall G2 outcome: WEAKENED, on the three surviving grounds.
 
 ## Finding 2 - the Freddie births are backfill horizons of one 2020 disclosure, and that reframes the anchor
 
@@ -269,9 +390,15 @@ enter a break test at all.
 
 ## Finding 5 - HMDA is the cleanest natural experiment and the least testable
 
-59 fields born at a stroke on 2018-01-01 under a rule adopted in October 2015 (46 code
-fields in 2017, 99 in 2018, 5 deaths, 30 renames conservatively classified as
-continuations so 59 is a floor). The full-field matrix shows the partial-exemption
+Fields born at a stroke on 2018-01-01 under a rule adopted in October 2015. The
+computed schema counts are 46 field names in 2017 and 99 in 2018, of which 11 names
+are shared, 35 of the 2017 names are absent from 2018 and 88 of the 2018 names are
+absent from 2017. The published figure of 59 births is WITHDRAWN: it is a literal in
+`code/07_attack_chronology.py` that no script reproduces, and it does not follow from
+the counts, since 88 new names less 30 renames is 58 and not 59. No rename map exists
+in the pipeline, so the rename-adjusted split of 58 births and 5 deaths is a
+documentary judgement and is labelled as one; the computed statement is 88 new names
+and 35 disappearing names. The full-field matrix shows the partial-exemption
 regime stamped into the birth cohort: 2.11 per cent Exempt tokens in most new financial
 fields, 0 in applicant_age. Populated shares of the new fields at birth run from zero
 (the fourth and fifth repeat-ethnicity slots, structurally rare) through 20 to 66 per
@@ -297,29 +424,40 @@ old-method registrations, 1,065 of the month's 4,782 certificates, so the larges
 month-on-month fall lands in February even though the event is January. That is a general
 warning about dating a death from its largest fall, and the method series says so directly.
 
-The second is the strongest classification warrant in the paper, set out in the attack
-section above: because EP-Online stamps the calculation method on every certificate and the
-transition month carries both method families, the reporting-only classification is tested
-rather than adjudicated. The born fields' populated share equals the month's NTA 8800 share
-in all 120 months, maximum absolute deviation 0.0000 percentage points.
+The second is a classification test rather than a classification adjudication, which
+no other register in the set permits, and which is now reported at its true and
+non-unanimous value: of the three population patterns carried by the ten born fields,
+one matches the month's NTA 8800 share exactly in all 120 months and two do not. The
+corrected statement, the diagnosis of the two failures and the informative-month
+count are in the attack section above. The test is worth more, not less, for having
+failed twice: it is the one place in the paper where a classification could have been
+contradicted by data, and in two of three patterns it was.
 
-The third is a register-design observation that generalises. NTA 8800 is re-released
-annually, and the register records the release on every certificate. That is good practice:
-the instrument change is visible in the data rather than having to be reconstructed from
-release notes, which is exactly what breaks population-history dating in the EPC, DPE and
-Freddie registers. The lesson for register operators is narrow and cheap: stamp the
-instrument version on the record, and a field-birthday audit becomes a join rather than an
-inference.
+The third is a register-design observation that generalises, and it is now demonstrated
+rather than asserted. NTA 8800 is re-released annually and the register records the
+release on every certificate: the file carries the 2020, 2022, 2023, 2024 and 2025
+releases, first taking a majority of the month's certificates in 2021-01, 2022-06,
+2023-07, 2024-07 and 2026-06 respectively. Three of the four population movements that
+population history alone would date to an undocumented month are resolved by joining to
+that stamp. This is the paper's proposed audit method working inside a single register,
+and it is the reason the Dutch arm belongs in the paper even though it fails the
+population-history-alone test.
 
-Two limits on the Dutch arm, stated as limits. The register carries one documented schema
-event and not a sequence, so it supplies a demonstration and a classification test but no
-chronology of its own and no independent forecasting exhibit. And the complete file is a
-current-label snapshot: superseded certificates are purged, so a pre-event month contains
-only the certificates still current at 1 July 2026, 393,828 in 2020-12 against 4,782 in
-2021-01. That attenuates counts and is a genuine threat to any count-based series, which is
-why no count-based series is used here; a within-month populated share cannot be
-manufactured by survivorship, because survivorship cannot populate a field belonging to a
-method that did not yet exist.
+Two limits on the Dutch arm, stated as limits, with one earlier limit corrected. The
+register carries one documented methodology switch, but it does carry a sequence of
+five documented method releases stamped on the record, so the earlier statement that it
+supplies no chronology of its own is withdrawn; what it supplies no chronology of is
+schema additions with dated release notes. And the complete file is a current-label
+snapshot: superseded certificates are purged, so a pre-event month contains only the
+certificates still current at 1 July 2026, 393,828 in 2020-12 against 4,782 in 2021-01.
+That attenuates counts and is a genuine threat to any count-based series, which is why
+no count-based series is used for the birth; a within-month populated share cannot be
+manufactured by survivorship for a field belonging to a method that did not yet exist.
+The defence is narrower than it was stated, and the narrower form is the correct one:
+it protects the birth from an exact structural zero and it does NOT protect the death
+series or the Energieklasse witness, both of which are exposed to survivorship
+reweighting because survival can correlate with method. Those two are reported subject
+to that exposure.
 
 ## Finding 6 (forecasting) - the artefact corrupts a real-time forecast
 
@@ -331,36 +469,76 @@ over all loan-months), a genuine forecastable distress series, not the degenerat
 field. The model is a direct h-step OLS AR(p) with an intercept, lag order chosen by AIC
 over {1,2,3,4} at each origin in real time, expanding window, evaluated over target dates
 2014-02 to 2019-12 (pre-COVID, so the genuine 2020 break is excluded from the evaluation).
-The analyst monitors the naive borrower-assistance share (the born field) for breaks. A
-real-time sup-F on that predictor puts its largest break at 2014-01/02 at every origin from
-2014 to 2019 (F from 1,293 to 5,249; the genuine 2020 COVID surge is not yet observed), so
-a real-time analyst reacts to the 2014-02 artefact. Two pipelines differ in one thing: the
-schema-naive analyst applies a textbook Pesaran-Timmermann estimation-window reset,
-discarding pre-2014-02 history, while the schema-aware analyst, told by the field-birthday
-audit that 2014-02 is a 2020 backfill artefact, does not reset.
+The analyst monitors the naive borrower-assistance share (the born field) for breaks.
 
-With a post-crisis estimation start (2011-01), where the discarded history is the same calm
-regime as the forecast period, the spurious reset raises one-step RMSFE by 17.4 per cent
-(0.0264 aware to 0.0310 naive, n=64) and MAFE by 8.5 per cent (Diebold-Mariano 1.58,
-one-sided p about 0.06). The loss is largest immediately after the reset (2014-15 RMSE ratio
-1.28) and decays but never closes. It is robust to horizon (h=3: +14.7 per cent) and to
-start (2012-01, h=1: +17.5 per cent; 2012-01, h=3: +22.9 per cent). Reported honestly: a
-plain AR(1) reset is roughly neutral (persistence forgives the data loss), and a
-crisis-spanning estimation window can reverse the sign (dropping 2008-10 crisis data
-genuinely aids long-horizon forecasts, disclosed as a confound: 2008 start, h=6, RMSE ratio
-0.48), so the danger is specific to two conditions, both met here: an artefact break that
-dominates the monitored predictor in real time before any genuine later break, and a target
-whose discarded history is same-regime. This is the International-Journal-of-Forecasting
-anchor: the field-birthday artefact is not only a detection curiosity but a measured
-out-of-sample forecast cost.
+The real-time monitor has been rebuilt because it did not obey the paper's own
+trimming rule. `code/09_forecasting_demo.py` scans with a fixed five-observation edge,
+not the 15 per cent trimming Section 4.2 states is applied throughout, and it
+evaluated six hand-picked origins while the text said every origin. Both are now
+corrected in `results/redteam_fixes.json` (`fix4_least_favourable_forecasting`). The
+scan now runs at all 71 origins from 2014-02 to 2019-12 under both rules. Under the
+five-observation edge the argmax is 2014-01 or 2014-02 at 67 of the 71 origins, first
+at 2014-06, with F from 1,292.5 (2019-12 origin) to 7,525.5 (2015-06 origin); the
+earlier statement of that range as 1,293 to 5,249 was wrong. Under the paper's own 15
+per cent trimming the 2014 break is inside the end-trim region and is invisible until
+the 2016-06 origin, after which it is the argmax at all 43 remaining origins.
+
+That changes the headline. Two pipelines differ in one thing: the schema-naive analyst
+resets its estimation window when its monitor fires, discarding pre-2014-02 history,
+while the schema-aware analyst, told by the field-birthday audit that 2014-02 is a 2020
+backfill artefact, does not reset. With a post-crisis estimation start (2011-01) and
+the reset acted on at the first origin the paper's own trimming rule admits (2016-06),
+the spurious reset raises one-step RMSFE by 10.5 per cent (n=70, Diebold-Mariano 1.098,
+one-sided p about 0.14) and MAFE by 4.3 per cent. The 17.4 per cent previously reported
+(0.02638 aware to 0.03097 naive, n=64, DM 1.577, one-sided p about 0.06) is what the
+unregistered five-observation edge rule gives, and it is now labelled as such rather
+than as the headline.
+
+The full grid is reported because the result is conditional and fragile, and the
+fragility is the finding rather than a footnote:
+
+| cut | RMSFE increase | MAFE | DM |
+|---|---:|---:|---:|
+| headline, reset deferred to the first origin the 15 per cent rule admits (2011-01, h=1) | +10.5 pc | +4.3 pc | 1.10 |
+| the same with a 36-month minimum post-reset window | +11.85 pc | +5.5 pc | 1.13 |
+| five-observation edge rule as first submitted (2011-01, h=1) | +17.4 pc | +8.5 pc | 1.58 |
+| 2011-01, h=3 | +14.7 pc | +8.8 pc | 0.89 |
+| 2011-01, h=6 | -6.3 pc | -6.5 pc | -0.43 |
+| 2012-01, h=1 / h=3 / h=6 | +17.5 / +22.9 / +8.3 pc | +8.3 / +19.9 / +20.7 pc | 1.56 / 1.27 / 0.64 |
+| 2013-01, h=1 | +14.0 pc | +3.2 pc | 1.45 |
+| 2013-07, h=1 | -4.0 pc | -8.5 pc | -0.80 |
+| 2008-01, h=1 / h=3 / h=6 | +3.9 / -18.7 / -52.1 pc | -9.4 / -35.4 / -57.1 pc | 0.27 / -1.30 / -3.43 |
+| lag order fixed at 1 for both pipelines | +0.7 pc | -3.1 pc | 0.12 |
+| lag order fixed at 2 for both pipelines | +17.4 pc | +12.0 pc | 1.77 |
+| 60-month minimum post-reset window | -3.5 pc | -0.5 pc | -0.35 |
+| dropping the single largest loss month (2017-12) | +9.3 pc | +5.0 pc | 1.36 |
+| dropping the three largest loss months | +1.7 pc | +0.6 pc | 0.42 |
+
+Four disclosures follow, and all four go against the result. The mechanism is a lag
+order effect: with the lag order fixed at one for both pipelines the cost is +0.7 per
+cent, and with it fixed at two it is +17.4 per cent, so what the reset costs is the
+model the criterion can no longer support on a truncated sample. The loss is
+concentrated: 93.3 per cent of the summed squared-error loss differential comes from
+three of the 64 evaluated months (2017-12, 2014-11 and 2014-09), and dropping 2017-12
+alone halves the headline. The sign reverses not only under a crisis-spanning window
+but at a six-month horizon with the paper's own post-crisis start (-6.3 per cent) and
+at a mid-2013 start (-4.0 per cent), so the estimation start is a free parameter that
+was not pre-specified and must be listed as one. And the least favourable cut in the
+grid is -52.1 per cent, which the abstract must carry alongside the headline rather
+than in prose. The danger remains specific to the two stated conditions, an artefact
+break that dominates the monitored predictor in real time before any genuine later
+break, and a target whose discarded history is same-regime; what is now stated is that
+those conditions are necessary and that within them the effect is moderate,
+concentrated and not significant at conventional levels.
 
 ## Table 1
 
-`data/processed/table1_field_birthdays.csv` now carries 12 rows: register, documented
+`data/processed/table1_field_birthdays.csv` carries 13 data rows: register, documented
 schema event with citation anchor, computed population birth, attack-1 classification,
 attack-2 backfill verdict, and the manufactured jump where the row is a clean
-demonstration. The chronology with full citations and quotes is
-`results/schema_chronology.json`.
+demonstration. The header of this file previously gave 13 and this section 12; 13 is
+correct. The chronology with full citations and quotes is
+`results/schema_chronology.json`, which carries 12 classification rows.
 
 ---
 
@@ -442,3 +620,129 @@ demonstration. The chronology with full citations and quotes is
   classification machinery it needs. The census rate requires the downstream-literature
   series inventory and is the next gate's work, with the multiple-testing arithmetic
   specified in the SPEC.
+- Extent language corrected: the Freddie leg is a full read of 27 origination-year
+  vintages, one third-quarter file per year, and not of the register's roughly 107
+  quarterly files. The blanket phrase "computed at full file or full register" is
+  withdrawn for that register, because the omitted quarters affect cohort composition
+  even though they add nothing to calendar coverage, and the demonstration statistic is
+  a composition-weighted share.
+
+---
+
+## Red-team corrections
+
+The red team returned CLAIM_FAILS over 96 checked claims with three material failures,
+two referees at major revision and one at reject. Everything below is recomputed in
+`code/9x_redteam_fixes.py` and frozen in `results/redteam_fixes.json` (46s, SEED=0,
+deterministic, one pass over the 6,185,693-certificate Dutch file for the diagnoses and
+the instrument-stamp join). Where this section and an older results file disagree, this
+section and `redteam_fixes.json` govern.
+
+### The three material failures
+
+M1, the Dutch classification identity. Claimed at 0.0000 pp across all 120 months for
+every one of the ten born fields; true for 8 of the 10, which carry ONE population
+pattern between them, while BAGPandIDs (31.0614 pp, worst month 2023-12) and
+Temperatuuroverschrijding (6.3883 pp, worst month 2025-09) each carry their own pattern
+and fail. Restated, diagnosed on the raw file and bounded to the one month in which it
+can bind materially. Detail in the attack section above.
+
+M2, the Netherlands manufactured jump. Computed as a month-on-month step while the other
+four rows used the Section 4.1 segment-mean difference. All five rows are now reported
+under both estimators. Under the paper's own statistic the Dutch value is +99.34 pp and
+not +77.73, so the range top is the Netherlands and not France, and the abstract's range
+of +0.23 to +97.86 is replaced.
+
+M3, the Dutch backward test. Written as two literals with no data read. Implemented,
+run, and it fails; the "two of five" count is withdrawn. Detail in the attack section
+above.
+
+### Claims withdrawn
+
+1. That the born fields' populated share equals the month's new-method share in all 120
+   months at 0.0000 pp for every one of the ten born fields. Restated to the eight
+   fields, one pattern, for which it holds.
+2. That the Netherlands joins the mortgage-application register as one of two registers
+   in which population history dates the schema event correctly on its own, and the
+   "two of five" count that depended on it. Population history alone is defeated in
+   four of the five registers; the fifth has no pre-event history in which the test
+   could fail.
+3. That the manufactured jumps run from +0.23 to +97.86 pp as one statistic across five
+   registers.
+4. That in all five cleared registers the naive series breaks at the documented schema
+   event. In the mortgage-performance register it breaks at a backfill horizon
+   seventy-nine months before the documented event, which leaves no signature at all.
+5. That the Dutch event supplies the paper's only field death. It supplies the only
+   documented one.
+6. That 59 mortgage-application fields are born at a stroke and that 59 is a floor. The
+   computed counts are 88 new names and 35 disappearing names against 46 and 99 field
+   schemas; the rename adjustment is a documentary judgement and is not implemented.
+7. That two events are classified undocumented. One classification row is.
+8. That the five registers are computed at full file or full register. Four are; the
+   mortgage-performance leg is a full read of 27 origination-year vintages.
+9. That the forecasting headline is +17.4 per cent. Under the paper's own trimming rule
+   the monitor cannot fire until the 2016-06 origin and the headline is +10.5 per cent;
+   +17.4 per cent is what the unregistered five-observation edge rule gives.
+10. That the Dutch register carries one documented schema event and no chronology of its
+    own. It carries five stamped method releases.
+11. That the within-month share defence covers every Dutch measurement. It covers the
+    birth from a structural zero; the death series and the Energieklasse witness are
+    exposed to survivorship reweighting.
+
+### The least-favourable-cut rule, re-run end to end
+
+The rule was applied to the manufactured jump and not to the paper's other two
+abstract-carrying numbers. It is now applied mechanically over every dimension the
+pipeline varies (`fix4_least_favourable_magnitude`, `fix4_least_favourable_forecasting`).
+
+Magnitude, 22 cells over five registers, two estimators, three local-window half-widths
+(24, 36, 48 months), two naive column definitions in the certificate register and all
+ten fields in the Dutch clean set. The least favourable cell is Freddie under the
+event-month step at +0.0753 pp; under the Section 4.1 statistic the floor is Freddie at
++0.2309 pp and the ceiling EP-Online at +99.3376 pp. The window half-width moves nothing
+material (Freddie +0.2309 to +0.2547; EP-Online +99.01 to +99.50). The certificate
+register's populated-share column gives +84.39 pp against the Y-share column's +71.21
+pp, and which column carries the jump and which carries the dating is now stated. Nine
+of the ten Dutch clean-set fields give an identical +99.3376 pp and BAGPandIDs +84.07 pp,
+so the choice of demonstration field inside that set does not move the ceiling.
+
+Forecasting, 24 cuts over estimation start, horizon, lag rule, minimum post-reset
+window, the origin at which the reset is acted on and the monitor's trimming rule. The
+least favourable cut overall is -52.1 per cent (2008-01 start, h=6, DM -3.43); the least
+favourable within the paper's own stated scope condition of a post-crisis same-regime
+start is -6.3 per cent (2011-01, h=6). Both are now in the abstract rather than in
+prose.
+
+### Attacks retained, and what would overturn each
+
+- The Dutch within-month method identity. Overturned by any born field whose populated
+  share departs from the month's new-method share. Two of the three population patterns
+  did exactly that, so the test demonstrably fails when the data warrant it.
+- The Dutch backward test, as rebuilt. Overturned by any field attributed to the event
+  whose population history dates it elsewhere, or by any column moving materially at an
+  undocumented month. Seven fields and four movements did, so the test fails and the
+  claim it was written to support is withdrawn.
+- The forward structural-zero screen. Overturned by any pre-event population in a
+  demonstration field. BAGPandIDs failed it, which is why it is excluded.
+- The Freddie cross-vintage identity. Overturned by more than one distinct first
+  populated month across the 15 pre-horizon vintages. There is one.
+- The witness batteries. Overturned by a witness moving as much as the manufactured
+  jump. In the mortgage register the witness moves 1.03 pp against 0.23 pp, which is
+  reported as a limitation of that leg rather than suppressed.
+- The forecasting grid. Overturned by cuts in which the naive reset does no harm. Six
+  of the 24 cuts are negative or within one percentage point of zero, five of them
+  negative, and all are reported.
+
+Two things are NOT falsifiable by the pipeline and are labelled as such rather than
+presented as evidence. The four-register reporting_only classification is a hand-coded
+list of documentary judgements; the discipline bit, since it removed two Freddie fields
+including the antecedent's exemplar, but it cannot be contradicted by the data. And the
+permutation p is degenerate for three of the four monthly demonstration series: the
+supremum of the permutation distribution is attained by the sorted arrangement, and
+the observed series attains it exactly for the certificate register (7,405.9 on the
+Y-share column, 15,372.5 on the populated-share column), the French register
+(148,628.1) and the Dutch register (71,311.6), so p = 1/(1+B) is forced. The mortgage
+register is the exception, where the observed 146.6 sits below the sorted series' 228.7.
+The permutation p is therefore retained only as a labelled floor for one register and
+carries no weight of evidence anywhere; the evidence is the documented chronology, the
+structural zero and the magnitude in residual standard deviations.
