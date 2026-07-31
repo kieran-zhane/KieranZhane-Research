@@ -1,0 +1,90 @@
+==============================================================================
+A3 POSITIVE CONTROL 1: synthetic panel, no institutional signal, definitional spread a factor of 5
+==============================================================================
+
+--- A3 statistics, SYNTHETIC CONTROL ---
+central cell (read from the pipeline): {"D1": [0.04, 20, 1.5], "IE": {"D2": 1, "D6": 2, "D7": "spliced", "D8": "arrears_cases"}, "EW": {"D3": "mlar_new_possessions_item29", "D4": "1.7", "D10": "A", "D8": "arrears_cases"}, "US": {"D5": "02+09", "D8": "arrears_cases"}}
+  year       Db       Dw        T  within-regime log spreads
+  2010   0.9234   1.6088   0.5739  IE=1.5864 EW=1.7122 US_JUD=1.6035 US_NONJUD=1.6141
+  2011   0.8950   1.6248   0.5509  IE=1.5763 EW=1.6285 US_JUD=1.621 US_NONJUD=1.6316
+  2012   0.7965   1.6280   0.4892  IE=1.6242 EW=1.6144 US_JUD=1.6744 US_NONJUD=1.6318
+  2013   0.8976   1.6139   0.5561  IE=1.6045 EW=1.6234 US_JUD=1.5975 US_NONJUD=1.6728
+  2014   0.8639   1.6123   0.5358  IE=1.5369 EW=1.5865 US_JUD=1.6654 US_NONJUD=1.6381
+  2015   0.8513   1.6200   0.5255  IE=1.5688 EW=1.6328 US_JUD=1.6072 US_NONJUD=1.6936
+  2016   0.8165   1.5699   0.5201  IE=1.6322 EW=1.5466 US_JUD=1.5932 US_NONJUD=1.5395
+  2017   0.7794   1.6229   0.4803  IE=1.6177 EW=1.628 US_JUD=1.4891 US_NONJUD=1.6296
+  2018   0.7655   1.5946   0.4801  IE=1.6164 EW=1.5612 US_JUD=1.5818 US_NONJUD=1.6075
+  2019   0.7731   1.5894   0.4864  IE=1.5435 EW=1.6053 US_JUD=1.5767 US_NONJUD=1.6022
+  2020   0.8256   1.6036   0.5149  IE=1.5888 EW=1.635 US_JUD=1.6035 US_NONJUD=1.6036
+  2021   0.8445   1.6068   0.5256  IE=1.5762 EW=1.6335 US_JUD=1.5866 US_NONJUD=1.627
+  2022   0.8177   1.5973   0.5119  IE=1.5576 EW=1.6511 US_JUD=1.5801 US_NONJUD=1.6146
+  2023   0.8518   1.6150   0.5275  IE=1.5703 EW=1.7094 US_JUD=1.6205 US_NONJUD=1.6094
+  2024   0.8026   1.5791   0.5083  IE=1.5558 EW=1.584 US_JUD=1.5957 US_NONJUD=1.5741
+  2025   0.8514   1.6023   0.5314  IE=1.5668 EW=1.6112 US_JUD=1.5934 US_NONJUD=1.661
+years excluded on the 20-event floor: []
+T < 1.0 in 16/16 covered years (100.0%)
+T in [1,2) in 0/16; T >= 2.0 in 0/16
+pooled T = 0.5046 (Db 0.8124 / Dw 1.6100)
+control verdict: OVERTURNED  ['T below 1.0 in more than 50 per cent of covered years']
+
+A3 POSITIVE CONTROL 2: permutation null on the synthetic grid
+permutation null on T (median over years), 1000 draws: mean 1.1938, median 1.1929, 95th percentile 1.3479
+
+A3 ADMISSIBLE (returns OVERTURNED on the control): True
+
+==============================================================================
+A3 ON THE REAL DATA
+==============================================================================
+
+--- A3 statistics, REAL ---
+central cell (read from the pipeline): {"D1": [0.04, 20, 1.5], "IE": {"D2": 1, "D6": 2, "D7": "spliced", "D8": "arrears_cases"}, "EW": {"D3": "mlar_new_possessions_item29", "D4": "1.7", "D10": "A", "D8": "arrears_cases"}, "US": {"D5": "02+09", "D8": "arrears_cases"}}
+  year       Db       Dw        T  within-regime log spreads
+  2010   3.3625   4.5483   0.7393  IE=5.369 EW=7.8977 US_JUD=3.6466 US_NONJUD=3.7276
+  2011   3.3570   4.2168   0.7961  IE=4.8291 EW=8.018 US_JUD=3.4445 US_NONJUD=3.6045
+  2012   3.6501   4.1440   0.8808  IE=4.6284 EW=7.9871 US_JUD=3.3569 US_NONJUD=3.6595
+  2013   3.1414   4.4284   0.7094  IE=5.1823 EW=8.0544 US_JUD=3.2819 US_NONJUD=3.6744
+  2014   2.3819   4.4845   0.5311  IE=5.2641 EW=8.2038 US_JUD=3.2901 US_NONJUD=3.705
+  2015   1.6971   4.4173   0.3842  IE=4.8177 EW=8.2048 US_JUD=3.6949 US_NONJUD=4.0169
+  2016   1.1193   4.8842   0.2292  IE=5.5381 EW=6.8169 US_JUD=4.0225 US_NONJUD=4.2303
+  2017   0.9777   5.1796   0.1888  IE=5.6134 EW=6.7317 US_JUD=4.1774 US_NONJUD=4.7459
+  2018   1.2734   5.6587   0.2250  IE=5.8799 EW=6.4861 US_JUD=4.7505 US_NONJUD=5.4376
+  2019   1.6469   6.2312   0.2643  IE=6.9796 EW=6.5316 US_JUD=5.3555 US_NONJUD=5.9308
+  2020   1.9816   6.3531   0.3119  IE=7.3333 EW=6.7051 US_JUD=5.4075 US_NONJUD=6.001
+  2021   1.3143   5.9558   0.2207  IE=7.2596 EW=6.3831 US_JUD=5.1143 US_NONJUD=5.5286
+  2022   2.3478   5.8790   0.3993  IE=8.4497 EW=6.9771 US_JUD=4.6306 US_NONJUD=4.7809
+  2023   1.9143   5.5214   0.3467  IE=7.3959 EW=6.6057 US_JUD=4.3965 US_NONJUD=4.4372
+  2024   2.0274   5.8319   0.3476  IE=8.9736 EW=6.7418 US_JUD=4.7864 US_NONJUD=4.922
+years excluded on the 20-event floor: []
+T < 1.0 in 15/15 covered years (100.0%)
+T in [1,2) in 0/15; T >= 2.0 in 0/15
+pooled T = 0.5163 (Db 2.4323 / Dw 4.7108)
+
+A3 verdict: OVERTURNED  ['T below 1.0 in more than 50 per cent of covered years']
+permutation null on T (median over years), 1000 draws: mean 0.6054, median 0.6055, 95th percentile 0.7261
+observed median T = 0.3476; permutation p-value = 1.0000; null centred below 1.0: True
+
+A3 diagnostic: D8 pinned to the pipeline's arrears-case denominator
+
+--- A3 statistics, REAL, D8 pinned to arrears_cases ---
+central cell (read from the pipeline): {"D1": [0.04, 20, 1.5], "IE": {"D2": 1, "D6": 2, "D7": "spliced", "D8": "arrears_cases"}, "EW": {"D3": "mlar_new_possessions_item29", "D4": "1.7", "D10": "A", "D8": "arrears_cases"}, "US": {"D5": "02+09", "D8": "arrears_cases"}}
+  year       Db       Dw        T  within-regime log spreads
+  2010   3.3625   1.3027   2.5813  IE=2.2299 EW=3.3616 US_JUD=0.3754 US_NONJUD=0.2384
+  2011   3.3570   1.2645   2.6547  IE=2.1533 EW=3.3637 US_JUD=0.3758 US_NONJUD=0.2316
+  2012   3.6501   1.3665   2.6711  IE=2.3302 EW=3.4342 US_JUD=0.4029 US_NONJUD=0.301
+  2013   3.1414   1.6776   1.8726  IE=3.0067 EW=3.6085 US_JUD=0.3485 US_NONJUD=0.2934
+  2014   2.3819   1.5786   1.5089  IE=2.9332 EW=3.6611 US_JUD=0.224 US_NONJUD=0.1709
+  2015   1.6971   1.3476   1.2594  IE=2.2293 EW=3.5677 US_JUD=0.466 US_NONJUD=0.3233
+  2016   1.1193   1.5885   0.7046  IE=2.8187 EW=2.5353 US_JUD=0.6416 US_NONJUD=0.3997
+  2017   0.9777   1.5706   0.6225  IE=2.8018 EW=2.3732 US_JUD=0.672 US_NONJUD=0.768
+  2018   1.2734   1.7099   0.7448  IE=2.8966 EW=2.1594 US_JUD=1.1105 US_NONJUD=1.2604
+  2019   1.6469   1.8468   0.8918  IE=3.7282 EW=2.1914 US_JUD=1.4737 US_NONJUD=1.5021
+  2020   1.9816   2.1327   0.9292  IE=4.0572 EW=2.2718 US_JUD=1.7604 US_NONJUD=1.9936
+  2021   1.3143   2.0888   0.6292  IE=4.1996 EW=1.9359 US_JUD=1.9769 US_NONJUD=2.2007
+  2022   2.3478   1.9153   1.2258  IE=4.2509 EW=2.4676 US_JUD=1.3631 US_NONJUD=1.3117
+  2023   1.9143   1.7476   1.0954  IE=3.0803 EW=2.5128 US_JUD=0.9824 US_NONJUD=0.832
+  2024   2.0274   1.9027   1.0656  IE=4.5863 EW=2.5677 US_JUD=1.2377 US_NONJUD=1.2119
+years excluded on the 20-event floor: []
+T < 1.0 in 6/15 covered years (40.0%)
+T in [1,2) in 6/15; T >= 2.0 in 3/15
+pooled T = 1.4045 (Db 2.4323 / Dw 1.7318)
+  diagnostic verdict: WEAKENED

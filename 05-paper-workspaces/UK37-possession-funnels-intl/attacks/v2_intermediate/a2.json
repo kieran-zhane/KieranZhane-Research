@@ -1,0 +1,2807 @@
+{
+ "attack": "A2",
+ "seed": 0,
+ "positive_control_synthetic": {
+  "label": "SYNTHETIC CONTROL",
+  "per_year": [
+   {
+    "year": 2010,
+    "min_P": 0.21269,
+    "min_G": 1.02286,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.595,
+     "EW_rate": 6.72,
+     "IE_events": 6319.0,
+     "EW_events": 1344.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.095,
+       "events": 2419.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.03,
+       "events": 2406.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.305,
+       "events": 2461.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.08,
+       "events": 2416.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2011,
+    "min_P": 0.21759,
+    "min_G": 1.02474,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 30.7,
+     "EW_rate": 6.68,
+     "IE_events": 6140.0,
+     "EW_events": 1336.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.135,
+       "events": 2427.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.99,
+       "events": 2398.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.925,
+       "events": 2385.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.22,
+       "events": 2444.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2012,
+    "min_P": 0.20918,
+    "min_G": 1.05111,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.145,
+     "EW_rate": 6.515,
+     "IE_events": 6229.0,
+     "EW_events": 1303.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.325,
+       "events": 2465.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.935,
+       "events": 2387.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.09,
+       "events": 2418.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.545,
+       "events": 2509.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2013,
+    "min_P": 0.21797,
+    "min_G": 1.04633,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.105,
+     "EW_rate": 6.78,
+     "IE_events": 6221.0,
+     "EW_events": 1356.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.195,
+       "events": 2439.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.655,
+       "events": 2331.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.825,
+       "events": 2365.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.16,
+       "events": 2432.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2014,
+    "min_P": 0.20806,
+    "min_G": 1.06853,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.65,
+     "EW_rate": 6.585,
+     "IE_events": 6330.0,
+     "EW_events": 1317.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.195,
+       "events": 2439.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.82,
+       "events": 2364.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.245,
+       "events": 2449.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.63,
+       "events": 2526.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2015,
+    "min_P": 0.2129,
+    "min_G": 1.03974,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.095,
+     "EW_rate": 6.62,
+     "IE_events": 6219.0,
+     "EW_events": 1324.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.035,
+       "events": 2407.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.575,
+       "events": 2315.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.915,
+       "events": 2383.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.83,
+       "events": 2366.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2016,
+    "min_P": 0.21286,
+    "min_G": 1.04319,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.735,
+     "EW_rate": 6.755,
+     "IE_events": 6347.0,
+     "EW_events": 1351.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.335,
+       "events": 2467.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.44,
+       "events": 2488.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.925,
+       "events": 2385.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.015,
+       "events": 2403.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2017,
+    "min_P": 0.22886,
+    "min_G": 1.06664,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.285,
+     "EW_rate": 7.16,
+     "IE_events": 6257.0,
+     "EW_events": 1432.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.87,
+       "events": 2374.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.0,
+       "events": 2400.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.325,
+       "events": 2465.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.555,
+       "events": 2311.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2018,
+    "min_P": 0.21592,
+    "min_G": 1.03357,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.4,
+     "EW_rate": 6.78,
+     "IE_events": 6280.0,
+     "EW_events": 1356.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.315,
+       "events": 2463.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.005,
+       "events": 2401.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.245,
+       "events": 2449.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.915,
+       "events": 2383.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2019,
+    "min_P": 0.21752,
+    "min_G": 1.02002,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.445,
+     "EW_rate": 6.84,
+     "IE_events": 6289.0,
+     "EW_events": 1368.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.99,
+       "events": 2398.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.23,
+       "events": 2446.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.18,
+       "events": 2436.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.0,
+       "events": 2400.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2020,
+    "min_P": 0.21657,
+    "min_G": 1.04025,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 30.96,
+     "EW_rate": 6.705,
+     "IE_events": 6192.0,
+     "EW_events": 1341.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.405,
+       "events": 2481.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.925,
+       "events": 2385.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.13,
+       "events": 2426.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.02,
+       "events": 2404.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2021,
+    "min_P": 0.21693,
+    "min_G": 1.02343,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.3,
+     "EW_rate": 6.79,
+     "IE_events": 6260.0,
+     "EW_events": 1358.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.735,
+       "events": 2347.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.755,
+       "events": 2351.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.74,
+       "events": 2348.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.01,
+       "events": 2402.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2022,
+    "min_P": 0.21986,
+    "min_G": 1.03028,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 30.86,
+     "EW_rate": 6.785,
+     "IE_events": 6172.0,
+     "EW_events": 1357.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.725,
+       "events": 2345.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.08,
+       "events": 2416.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.06,
+       "events": 2412.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.885,
+       "events": 2377.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2023,
+    "min_P": 0.22014,
+    "min_G": 1.02716,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 30.48,
+     "EW_rate": 6.71,
+     "IE_events": 6096.0,
+     "EW_events": 1342.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.255,
+       "events": 2451.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.965,
+       "events": 2393.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.015,
+       "events": 2403.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.29,
+       "events": 2458.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2024,
+    "min_P": 0.21397,
+    "min_G": 1.03636,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.64,
+     "EW_rate": 6.77,
+     "IE_events": 6328.0,
+     "EW_events": 1354.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.925,
+       "events": 2385.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.255,
+       "events": 2451.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.825,
+       "events": 2365.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.095,
+       "events": 2419.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2025,
+    "min_P": 0.21608,
+    "min_G": 1.03176,
+    "min_P_cell": {
+     "D1": [
+      0.0,
+      0,
+      1.0
+     ],
+     "D8": "arrears_cases",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "arrears_cases"
+     },
+     "EW": {
+      "D1edge": 1.0,
+      "D3": "x",
+      "D4": "x",
+      "D10": "A",
+      "D8": "arrears_cases"
+     },
+     "IE_rate": 31.285,
+     "EW_rate": 6.76,
+     "IE_events": 6257.0,
+     "EW_events": 1352.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.0,
+      0,
+      2.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 0,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.02,
+       "events": 2404.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.0,
+        "D3": "x",
+        "D4": "x",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.65,
+       "events": 2330.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 11.975,
+       "events": 2395.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 12.02,
+       "events": 2404.0
+      }
+     }
+    }
+   }
+  ],
+  "n_covered": 16,
+  "frac_P_below_2": 1.0,
+  "n_P_below_2": 16,
+  "n_P_in_1_2": 0,
+  "frac_G_below_2": 1.0,
+  "n_G_below_2": 16,
+  "n_G_covered": 16,
+  "order_reversal_years": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "event_floor_exclusions": []
+ },
+ "positive_control_synthetic_verdict": "OVERTURNED",
+ "positive_control_permutation": {
+  "n_exceed": 0,
+  "n_perm": 500,
+  "frac_exceed": 0.0,
+  "passes": true
+ },
+ "admissible": true,
+ "grid": {
+  "size_excluding_year": 583200,
+  "levels": {
+   "D1": 100,
+   "D2": 3,
+   "D3": 3,
+   "D4": 3,
+   "D5": 3,
+   "D6": 4,
+   "D7": 2,
+   "D8": 3,
+   "D10_perimeter": 3
+  },
+  "provenance": {
+   "D1": "all 100 rows of data/processed/severity_crosswalk.csv (5 rates x 4 remaining terms x 5 band edges)",
+   "D2": "Ireland numerator, from the distinct CBI 'Repossessions: properties ...' Row labels: ['Repossessions: properties disposed', 'Repossessions: properties repossessed on foot of an order', 'Repossessions: properties voluntarily surrendered/abandoned']",
+   "D3": "England and Wales numerator: MLAR items 29 and 30 read off the workbook item labels, plus MoJ mortgage-type Repossessions from the UK-16 court CSV",
+   "D4": "England and Wales instrument, from the MLAR workbook sheet list ['Contents', '1.11', '1.21', '1.22', '1.31', '1.32', '1.33', '1.4', '1.5', '1.6', '1.7', '2.1', '2.2', 'Notes']: arrears-in-detail sheets ['1.4', '1.6', '1.7'] (1.4 unsecuritised, 1.6 securitised, 1.7 both)",
+   "D5": "United States forced-sale zero-balance sets; the sample's observed terminal_zb value set is ['01', '02', '03', '09', '15', '16', '96']",
+   "D6": "Ireland entity and format scope, from the CBI Entity Group ['Banks', 'Non-Banks'] and Format ['BTL', 'PDH'] value sets",
+   "D7": "Ireland over-720 splice handling; the two published bucket regimes are visible in the CBI Row labels ('over 720 days (2 YRS)' and the 2-5 / 5-10 / over-10 buckets)",
+   "D8": "denominator base; MLAR item 27 is the sum of items 21 to 26 INCLUDING the in-possession line and item 35 is the loan book account count, so all three bases are published",
+   "D10_perimeter": "DISCOVERED pipeline dimension: MLAR sub-table (regulatory perimeter) varied by code/10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; added, never removed"
+  }
+ },
+ "us_thresholds_available": [
+  180
+ ],
+ "result": {
+  "label": "REAL",
+  "per_year": [
+   {
+    "year": 2010,
+    "min_P": 2.18185,
+    "min_G": 12.23778,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "mlar_possession_sales_item30",
+      "D4": "1.4",
+      "D10": "B",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.6781229303783228,
+     "EW_rate": 1.479561993929113,
+     "IE_events": 535.0,
+     "EW_events": 7488.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 0.6781229303783228,
+       "events": 535.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.4",
+        "D10": "B",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 1.479561993929113,
+       "events": 7488.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 4.587280711144234,
+       "events": 1982.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 8.298720957570108,
+       "events": 4527.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2011,
+    "min_P": 1.45443,
+    "min_G": 8.65823,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 1.1630736994801951,
+     "EW_rate": 1.6916060584781631,
+     "IE_events": 902.0,
+     "EW_events": 25463.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 1.1630736994801951,
+       "events": 902.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "moj_court_repossessions",
+        "D4": "1.7",
+        "D10": "C",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 1.6916060584781631,
+       "events": 25463.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 5.3337068162759085,
+       "events": 2304.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 10.070162684806547,
+       "events": 5534.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2012,
+    "min_P": 0.83063,
+    "min_G": 5.92024,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 1.602067038005466,
+     "EW_rate": 1.3307262933856199,
+     "IE_events": 1423.0,
+     "EW_events": 19728.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 1.602067038005466,
+       "events": 1423.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_new_possessions_item29",
+        "D4": "1.4",
+        "D10": "A",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 1.9485364899336994,
+       "events": 17623.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 6.456929105384528,
+       "events": 2723.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 9.48461911553462,
+       "events": 5099.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2013,
+    "min_P": 0.55451,
+    "min_G": 3.48242,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 2.031371219188008,
+     "EW_rate": 1.1264241724942177,
+     "IE_events": 1863.0,
+     "EW_events": 15692.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 2.031371219188008,
+       "events": 1863.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.4",
+        "D10": "B",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 2.0922690391287584,
+       "events": 8206.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 7.074086736025098,
+       "events": 2840.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 6.20466395966284,
+       "events": 3173.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2014,
+    "min_P": 0.28468,
+    "min_G": 2.44347,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 3.1193011040567775,
+     "EW_rate": 0.8880148964943784,
+     "IE_events": 2821.0,
+     "EW_events": 11976.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 3.1193011040567775,
+       "events": 2821.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "moj_court_repossessions",
+        "D4": "1.4",
+        "D10": "B",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 3.37103510706752,
+       "events": 11976.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 7.6219267264336485,
+       "events": 3202.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 4.662272215481149,
+       "events": 2559.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2015,
+    "min_P": 0.08312,
+    "min_G": 1.17861,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 5.068325772790472,
+     "EW_rate": 0.4212684757669208,
+     "IE_events": 4511.0,
+     "EW_events": 5592.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      20,
+      10.0
+     ],
+     "D8": "arrears_cases_excl_in_possession",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt720",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 104.43419466429059,
+       "events": 3985.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 10.0,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.6",
+        "D10": "B",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 121.2340378836382,
+       "events": 959.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 123.087502148874,
+       "events": 2148.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 121.93424648233956,
+       "events": 1796.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2016,
+    "min_P": 0.05396,
+    "min_G": 1.0507,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 6.627636111706853,
+     "EW_rate": 0.3576316143488439,
+     "IE_events": 5802.0,
+     "EW_events": 4754.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      2.5
+     ],
+     "D8": "arrears_cases_excl_in_possession",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 88.99259112570978,
+       "events": 5168.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.6",
+        "D10": "B",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 85.66959433691899,
+       "events": 533.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 89.85792384976375,
+       "events": 1393.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 85.5219353406821,
+       "events": 1156.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2017,
+    "min_P": 0.04948,
+    "min_G": 1.02222,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 6.603610509204372,
+     "EW_rate": 0.3267402779635268,
+     "IE_events": 5673.0,
+     "EW_events": 4386.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      20,
+      5.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt365",
+        "D2": 2,
+        "D6": 2,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 72.54145583888582,
+       "events": 2896.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 5.0,
+        "D3": "mlar_new_possessions_item29",
+        "D4": "1.6",
+        "D10": "C",
+        "D8": "arrears_cases"
+       },
+       "rate": 73.02154007884977,
+       "events": 1671.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases"
+       },
+       "rate": 72.84462886122637,
+       "events": 1027.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases"
+       },
+       "rate": 71.43443632482142,
+       "events": 870.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2018,
+    "min_P": 0.08676,
+    "min_G": 1.08522,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 3.526669562739685,
+     "EW_rate": 0.30596188156917065,
+     "IE_events": 3020.0,
+     "EW_events": 4126.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "arrears_cases_excl_in_possession",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 62.19639853683208,
+       "events": 2644.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.4",
+        "D10": "B",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 61.72369376742335,
+       "events": 2481.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 66.71181193769952,
+       "events": 862.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 61.472886573525926,
+       "events": 649.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2019,
+    "min_P": 0.13057,
+    "min_G": 1.0207,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 2.804347207518467,
+     "EW_rate": 0.3661595887513011,
+     "IE_events": 2390.0,
+     "EW_events": 4929.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      10.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt365",
+        "D2": 2,
+        "D6": 3,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 63.80501015572106,
+       "events": 1178.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 10.0,
+        "D3": "mlar_new_possessions_item29",
+        "D4": "1.6",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 63.229976827435515,
+       "events": 1203.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases"
+       },
+       "rate": 63.06074164304622,
+       "events": 673.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases"
+       },
+       "rate": 62.510832514876654,
+       "events": 541.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2020,
+    "min_P": 0.08094,
+    "min_G": 1.42153,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 1.0641666739069149,
+     "EW_rate": 0.08613726445841344,
+     "IE_events": 888.0,
+     "EW_events": 1157.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 26.640239549034025,
+       "events": 625.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.7",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 22.515669239248258,
+       "events": 2912.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases"
+       },
+       "rate": 28.50596139655909,
+       "events": 367.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases"
+       },
+       "rate": 20.052962461339426,
+       "events": 248.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2021,
+    "min_P": 0.06544,
+    "min_G": 1.6506,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.8570680530931104,
+     "EW_rate": 0.0560892037917198,
+     "IE_events": 703.0,
+     "EW_events": 751.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 1,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 8.186906518893933,
+       "events": 147.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.6",
+        "D10": "A",
+        "D8": "arrears_cases"
+       },
+       "rate": 7.680323984529889,
+       "events": 294.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases"
+       },
+       "rate": 10.910695423123721,
+       "events": 204.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "arrears_cases"
+       },
+       "rate": 6.6101241828476995,
+       "events": 136.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2022,
+    "min_P": 0.25206,
+    "min_G": 1.26586,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "mlar_possession_sales_item30",
+      "D4": "1.4",
+      "D10": "A",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.608947842694625,
+     "EW_rate": 0.15349218659399655,
+     "IE_events": 495.0,
+     "EW_events": 1491.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      20,
+      10.0
+     ],
+     "D8": "arrears_cases",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt720",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases"
+       },
+       "rate": 43.134552235780596,
+       "events": 266.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 10.0,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.6",
+        "D10": "C",
+        "D8": "arrears_cases"
+       },
+       "rate": 43.436733186419254,
+       "events": 891.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 44.24589210856461,
+       "events": 723.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03+15+16",
+        "D8": "arrears_cases"
+       },
+       "rate": 34.953207802458,
+       "events": 620.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2023,
+    "min_P": 0.43023,
+    "min_G": 1.16391,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "moj_court_repossessions",
+      "D4": "1.7",
+      "D10": "C",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.46806198294779666,
+     "EW_rate": 0.20137456401282378,
+     "IE_events": 365.0,
+     "EW_events": 2619.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      2.5
+     ],
+     "D8": "arrears_cases_excl_in_possession",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 1,
+        "D7": "spliced",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 12.820838950929765,
+       "events": 126.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 2.5,
+        "D3": "mlar_possession_sales_item30",
+        "D4": "1.6",
+        "D10": "A",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 14.641132458971745,
+       "events": 517.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 14.922279792746114,
+       "events": 234.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "arrears_cases_excl_in_possession"
+       },
+       "rate": 13.69643455581297,
+       "events": 235.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2024,
+    "min_P": 0.55901,
+    "min_G": 1.18558,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "mlar_possession_sales_item30",
+      "D4": "1.4",
+      "D10": "A",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.37969051268106985,
+     "EW_rate": 0.21225198964428146,
+     "IE_events": 288.0,
+     "EW_events": 2007.0
+    },
+    "min_G_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "picks": {
+      "IE": {
+       "cell": {
+        "D1cut": "gt90",
+        "D2": 2,
+        "D6": 0,
+        "D7": "spliced",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 0.37969051268106985,
+       "events": 288.0
+      },
+      "EW": {
+       "cell": {
+        "D1edge": 1.5,
+        "D3": "moj_court_repossessions",
+        "D4": "1.7",
+        "D10": "A",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 0.33867056479956803,
+       "events": 3481.0
+      },
+      "US_JUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 0.3985246995171209,
+       "events": 210.0
+      },
+      "US_NONJUD": {
+       "cell": {
+        "D1dpd": 180,
+        "D5": "02+09+03",
+        "D8": "total_accounts_outstanding"
+       },
+       "rate": 0.3361422126813617,
+       "events": 233.0
+      }
+     }
+    }
+   },
+   {
+    "year": 2025,
+    "min_P": 0.77734,
+    "min_G": Infinity,
+    "min_P_cell": {
+     "D1": [
+      0.02,
+      10,
+      1.5
+     ],
+     "D8": "total_accounts_outstanding",
+     "IE": {
+      "D1cut": "gt90",
+      "D2": 2,
+      "D6": 0,
+      "D7": "spliced",
+      "D8": "total_accounts_outstanding"
+     },
+     "EW": {
+      "D1edge": 1.5,
+      "D3": "mlar_possession_sales_item30",
+      "D4": "1.4",
+      "D10": "A",
+      "D8": "total_accounts_outstanding"
+     },
+     "IE_rate": 0.33295858777420195,
+     "EW_rate": 0.2588235181756667,
+     "IE_events": 249.0,
+     "EW_events": 2439.0
+    },
+    "min_G_cell": null
+   }
+  ],
+  "n_covered": 16,
+  "frac_P_below_2": 0.9375,
+  "n_P_below_2": 15,
+  "n_P_in_1_2": 1,
+  "frac_G_below_2": 0.6666666666666666,
+  "n_G_below_2": 10,
+  "n_G_covered": 15,
+  "order_reversal_years": [
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "event_floor_exclusions": []
+ },
+ "verdict": {
+  "verdict": "OVERTURNED",
+  "reasons": [
+   "min-over-grid P below 2.0 in more than 50 per cent of covered years",
+   "order reversal (min-over-grid P below 1.0 at numerators above 30) in [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]",
+   "min-over-grid G below 2.0 in more than 50 per cent of covered years"
+  ]
+ },
+ "diagnostics": {
+  "D10 pinned to the pipeline perimeter A": {
+   "frac_P_below_2": 0.9375,
+   "n_P_below_2": 15,
+   "n_covered": 16,
+   "order_reversal_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "frac_G_below_2": 0.6666666666666666,
+   "min_P_by_year": {
+    "2010": 2.18185,
+    "2011": 1.45443,
+    "2012": 0.83063,
+    "2013": 0.55451,
+    "2014": 0.28468,
+    "2015": 0.08312,
+    "2016": 0.05396,
+    "2017": 0.04948,
+    "2018": 0.08676,
+    "2019": 0.13057,
+    "2020": 0.08094,
+    "2021": 0.06544,
+    "2022": 0.25206,
+    "2023": 0.43023,
+    "2024": 0.55901,
+    "2025": 0.77734
+   },
+   "verdict": "OVERTURNED"
+  },
+  "D8 pinned to arrears_cases": {
+   "frac_P_below_2": 0.6875,
+   "n_P_below_2": 11,
+   "n_covered": 16,
+   "order_reversal_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "frac_G_below_2": 0.6666666666666666,
+   "min_P_by_year": {
+    "2010": 4.16325,
+    "2011": 4.58695,
+    "2012": 4.74127,
+    "2013": 3.79061,
+    "2014": 2.12684,
+    "2015": 0.50937,
+    "2016": 0.26619,
+    "2017": 0.22281,
+    "2018": 0.38275,
+    "2019": 0.42714,
+    "2020": 0.25374,
+    "2021": 0.19262,
+    "2022": 0.59929,
+    "2023": 0.85509,
+    "2024": 1.22808,
+    "2025": 1.89958
+   },
+   "verdict": "OVERTURNED"
+  },
+  "D8 pinned to arrears_cases_excl_in_possession": {
+   "frac_P_below_2": 0.6875,
+   "n_P_below_2": 11,
+   "n_covered": 16,
+   "order_reversal_years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "frac_G_below_2": 0.6666666666666666,
+   "min_P_by_year": {
+    "2010": 4.27364,
+    "2011": 4.73151,
+    "2012": 4.9296,
+    "2013": 3.90515,
+    "2014": 2.17656,
+    "2015": 0.50844,
+    "2016": 0.26286,
+    "2017": 0.21749,
+    "2018": 0.36548,
+    "2019": 0.41377,
+    "2020": 0.24742,
+    "2021": 0.18836,
+    "2022": 0.58695,
+    "2023": 0.86063,
+    "2024": 1.26457,
+    "2025": 1.96971
+   },
+   "verdict": "OVERTURNED"
+  },
+  "D8 pinned to total_accounts_outstanding": {
+   "frac_P_below_2": 0.9375,
+   "n_P_below_2": 15,
+   "n_covered": 16,
+   "order_reversal_years": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "frac_G_below_2": 0.6,
+   "min_P_by_year": {
+    "2010": 2.18185,
+    "2011": 1.45443,
+    "2012": 0.83063,
+    "2013": 0.55451,
+    "2014": 0.28468,
+    "2015": 0.08312,
+    "2016": 0.05396,
+    "2017": 0.04948,
+    "2018": 0.08676,
+    "2019": 0.13057,
+    "2020": 0.08094,
+    "2021": 0.06544,
+    "2022": 0.25206,
+    "2023": 0.43023,
+    "2024": 0.55901,
+    "2025": 0.77734
+   },
+   "verdict": "OVERTURNED"
+  }
+ }
+}

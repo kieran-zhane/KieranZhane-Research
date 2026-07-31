@@ -1,0 +1,243 @@
+==============================================================================
+A4 POSITIVE CONTROL 1: simulated censoring and portfolio-exit confound
+==============================================================================
+synthetic A4 panel: 300,000 severity entrants, group J truncated 18 months early, 25 per cent of J's pending cases converted to note sales; true forced-sale probability 0.35 and true timing identical in both groups
+
+--- A4 SYNTHETIC CONTROL ---
+panel end 202001; 300,000 severity entrants, 227,312 with at least 60 months of follow-up
+uncorrected lifetime estimator (no follow-up equalisation): KM median 48.0 vs 48.0 months, ratio 1.000; lifetime P(forced) 0.3007 vs 0.3245, gap -2.38 points
+
+scheme amb_judicial: 16 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  2000    7,564    7,599     15.0     15.0   1.000    1.130     -1.73     -1.60 False
+  2001    7,605    7,603     15.0     14.0   1.071    0.936      0.60      0.66 False
+  2002    7,515    7,605     15.0     15.0   1.000    0.904      0.42      0.51 False
+  2003    7,465    7,472     15.0     15.0   1.000    0.979      0.51      0.65 False
+  2004    7,416    7,467     14.0     15.0   0.933    1.021      0.37      0.48 False
+  2005    7,400    7,550     15.0     15.0   1.000    1.000     -0.57     -0.41 False
+  2006    7,447    7,485     15.0     15.0   1.000    0.942      0.17      0.47 False
+  2007    7,658    7,697     14.0     15.0   0.933    1.209     -1.62     -1.32 False
+  2008    7,684    7,546     15.0     15.0   1.000    0.943      0.46      0.76 False
+  2009    7,543    7,518     15.0     15.0   1.000    0.940      0.86      1.51 False
+  2010    7,492    7,596     15.0     15.0   1.000    0.979      0.50      1.13 False
+  2011    7,606    7,611     14.0     15.0   0.933    0.943      1.30      2.26 False
+  2012    7,496    7,511     15.0     15.0   1.000    0.979      1.22      2.60 False
+  2013    7,659    7,417     15.0     15.0   1.000    1.000      0.27      5.14 False
+  2014    7,446    7,414     15.0     15.0   1.000    0.978      0.30     12.65 False
+  2015      629      596     14.0     13.0   1.077      nan     -1.27     17.02  True
+  duration ratio < 1.25 in 16/16 years (100.0%); KM form 15/16
+  level sign flips between competing-risk extremes in 1/16 years (6.2%)
+  |level difference| above 10 points under the central treatment in 0/16 years (0.0%)
+
+scheme amb_non_judicial: 16 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  2000    7,564    7,599     15.0     15.0   1.000    1.130     -1.73     -1.60 False
+  2001    7,605    7,603     15.0     14.0   1.071    0.936      0.60      0.66 False
+  2002    7,515    7,605     15.0     15.0   1.000    0.904      0.42      0.51 False
+  2003    7,465    7,472     15.0     15.0   1.000    0.979      0.51      0.65 False
+  2004    7,416    7,467     14.0     15.0   0.933    1.021      0.37      0.48 False
+  2005    7,400    7,550     15.0     15.0   1.000    1.000     -0.57     -0.41 False
+  2006    7,447    7,485     15.0     15.0   1.000    0.942      0.17      0.47 False
+  2007    7,658    7,697     14.0     15.0   0.933    1.209     -1.62     -1.32 False
+  2008    7,684    7,546     15.0     15.0   1.000    0.943      0.46      0.76 False
+  2009    7,543    7,518     15.0     15.0   1.000    0.940      0.86      1.51 False
+  2010    7,492    7,596     15.0     15.0   1.000    0.979      0.50      1.13 False
+  2011    7,606    7,611     14.0     15.0   0.933    0.943      1.30      2.26 False
+  2012    7,496    7,511     15.0     15.0   1.000    0.979      1.22      2.60 False
+  2013    7,659    7,417     15.0     15.0   1.000    1.000      0.27      5.14 False
+  2014    7,446    7,414     15.0     15.0   1.000    0.978      0.30     12.65 False
+  2015      629      596     14.0     13.0   1.077      nan     -1.27     17.02  True
+  duration ratio < 1.25 in 16/16 years (100.0%); KM form 15/16
+  level sign flips between competing-risk extremes in 1/16 years (6.2%)
+  |level difference| above 10 points under the central treatment in 0/16 years (0.0%)
+
+scheme amb_excluded: 16 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  2000    7,564    7,599     15.0     15.0   1.000    1.130     -1.73     -1.60 False
+  2001    7,605    7,603     15.0     14.0   1.071    0.936      0.60      0.66 False
+  2002    7,515    7,605     15.0     15.0   1.000    0.904      0.42      0.51 False
+  2003    7,465    7,472     15.0     15.0   1.000    0.979      0.51      0.65 False
+  2004    7,416    7,467     14.0     15.0   0.933    1.021      0.37      0.48 False
+  2005    7,400    7,550     15.0     15.0   1.000    1.000     -0.57     -0.41 False
+  2006    7,447    7,485     15.0     15.0   1.000    0.942      0.17      0.47 False
+  2007    7,658    7,697     14.0     15.0   0.933    1.209     -1.62     -1.32 False
+  2008    7,684    7,546     15.0     15.0   1.000    0.943      0.46      0.76 False
+  2009    7,543    7,518     15.0     15.0   1.000    0.940      0.86      1.51 False
+  2010    7,492    7,596     15.0     15.0   1.000    0.979      0.50      1.13 False
+  2011    7,606    7,611     14.0     15.0   0.933    0.943      1.30      2.26 False
+  2012    7,496    7,511     15.0     15.0   1.000    0.979      1.22      2.60 False
+  2013    7,659    7,417     15.0     15.0   1.000    1.000      0.27      5.14 False
+  2014    7,446    7,414     15.0     15.0   1.000    0.978      0.30     12.65 False
+  2015      629      596     14.0     13.0   1.077      nan     -1.27     17.02  True
+  duration ratio < 1.25 in 16/16 years (100.0%); KM form 15/16
+  level sign flips between competing-risk extremes in 1/16 years (6.2%)
+  |level difference| above 10 points under the central treatment in 0/16 years (0.0%)
+
+scheme amb_alt_assignment: 16 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  2000    7,564    7,599     15.0     15.0   1.000    1.130     -1.73     -1.60 False
+  2001    7,605    7,603     15.0     14.0   1.071    0.936      0.60      0.66 False
+  2002    7,515    7,605     15.0     15.0   1.000    0.904      0.42      0.51 False
+  2003    7,465    7,472     15.0     15.0   1.000    0.979      0.51      0.65 False
+  2004    7,416    7,467     14.0     15.0   0.933    1.021      0.37      0.48 False
+  2005    7,400    7,550     15.0     15.0   1.000    1.000     -0.57     -0.41 False
+  2006    7,447    7,485     15.0     15.0   1.000    0.942      0.17      0.47 False
+  2007    7,658    7,697     14.0     15.0   0.933    1.209     -1.62     -1.32 False
+  2008    7,684    7,546     15.0     15.0   1.000    0.943      0.46      0.76 False
+  2009    7,543    7,518     15.0     15.0   1.000    0.940      0.86      1.51 False
+  2010    7,492    7,596     15.0     15.0   1.000    0.979      0.50      1.13 False
+  2011    7,606    7,611     14.0     15.0   0.933    0.943      1.30      2.26 False
+  2012    7,496    7,511     15.0     15.0   1.000    0.979      1.22      2.60 False
+  2013    7,659    7,417     15.0     15.0   1.000    1.000      0.27      5.14 False
+  2014    7,446    7,414     15.0     15.0   1.000    0.978      0.30     12.65 False
+  2015      629      596     14.0     13.0   1.077      nan     -1.27     17.02  True
+  duration ratio < 1.25 in 16/16 years (100.0%); KM form 15/16
+  level sign flips between competing-risk extremes in 1/16 years (6.2%)
+  |level difference| above 10 points under the central treatment in 0/16 years (0.0%)
+
+leave-one-state-out, states above 5 per cent of entries in either class: []; baseline pooled duration ratio 1.0000
+control verdict: OVERTURNED  ['duration ratio below 1.25 in more than 50 per cent of severity-entry years under amb_judicial', 'duration ratio below 1.25 in more than 50 per cent of severity-entry years under amb_non_judicial', 'duration ratio below 1.25 in more than 50 per cent of severity-entry years under amb_excluded', 'duration ratio below 1.25 in more than 50 per cent of severity-entry years under amb_alt_assignment']
+control precondition check: uncorrected spurious level gap -2.38 points (register expects at least 5), uncorrected KM duration ratio 1.000 (register expects above 1.5)
+
+A4 ADMISSIBLE (returns OVERTURNED on the control): True
+
+==============================================================================
+A4 ON THE REAL DATA
+==============================================================================
+severity-entry field confirmed against the shared builder (_shared-credit-data/code/gse_freddie.py, compute_default_labels): default_period is the yyyymm of the FIRST credit-event month, the earliest of the first month at CLDS >= 6 (180 days past due, with 'RA' REO acquisition mapped to the sentinel 999) and the first month carrying a zero-balance code in {02, 03, 09}; ever_d180 is max(CLDS) >= 6. The sample is restricted here to ever_d180 loans, so default_period is at or before the D180 month.
+
+--- A4 REAL ---
+panel end 202509; 181,514 severity entrants, 145,112 with at least 60 months of follow-up
+uncorrected lifetime estimator (no follow-up equalisation): KM median 125.0 vs 102.0 months, ratio 1.225; lifetime P(forced) 0.3087 vs 0.3634, gap -5.48 points
+
+scheme amb_judicial: 22 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  1999        9        6     27.5      2.0  13.750      nan      5.56      0.00  True
+  2000      132      127     12.0      9.0   1.333    1.643     -6.54     -2.20 False
+  2001      561      649     14.0      9.0   1.556    1.333     -6.00      0.11  True
+  2002      906    1,087     12.0      8.0   1.500    1.692    -11.73     -4.13 False
+  2003    1,100    1,198     12.0      8.0   1.500    1.545    -10.86     -1.56 False
+  2004      905      919     11.0      7.0   1.571    1.455    -11.34     -5.99 False
+  2005      883      777     12.0      8.0   1.500    1.231     -4.92     -3.19 False
+  2006    1,085      905     12.0      8.0   1.500    2.733    -15.19     -9.51 False
+  2007    1,484    1,246     12.0      9.0   1.333    1.750    -13.17     -4.70 False
+  2008    3,930    3,435     17.0     10.0   1.700    2.071    -16.19     -5.44 False
+  2009   10,362   11,229     22.0     13.0   1.692      nan    -16.48     -4.76 False
+  2010   10,919   12,275     26.0     12.0   2.167      nan    -14.65     -2.98 False
+  2011    7,827    8,610     24.0     11.0   2.182      nan    -13.25     -3.70 False
+  2012    6,371    6,968     22.0     11.0   2.000      nan     -9.87     -3.95 False
+  2013    4,438    4,183     19.0     11.0   1.727      nan     -8.73     -1.37 False
+  2014    3,241    2,634     16.0     10.0   1.600      nan     -8.45      0.11  True
+  2015    2,431    1,954     17.0      9.0   1.889      nan     -9.74      1.91  True
+  2016    2,016    1,755     15.0      9.0   1.667      nan     -2.18      4.66  True
+  2017    1,829    1,447     15.0      9.0   1.667      nan     -3.93      4.36  True
+  2018    2,273    1,526     15.0      9.0   1.667      nan     -4.34     -1.37 False
+  2019    1,660    1,402     18.0      8.0   2.250      nan      2.05      6.80 False
+  2020    7,532    8,076     30.5     28.0   1.089      nan      0.22      2.38 False
+  duration ratio < 1.25 in 1/22 years (4.5%); KM form 1/22
+  level sign flips between competing-risk extremes in 6/22 years (27.3%)
+  |level difference| above 10 points under the central treatment in 9/22 years (40.9%)
+
+scheme amb_non_judicial: 22 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  1999        9        6     27.5      2.0  13.750      nan      5.56      0.00  True
+  2000      122      137     12.0      9.0   1.333    1.714     -8.20     -5.79 False
+  2001      518      692     14.0      9.0   1.556    1.333     -4.92      1.83  True
+  2002      853    1,140     13.0      8.0   1.625    1.769    -11.98     -3.58 False
+  2003    1,050    1,248     12.0      8.0   1.500    1.545     -9.65     -0.55 False
+  2004      867      957     12.0      7.0   1.714    1.455     -9.27     -4.59 False
+  2005      840      820     12.0      8.0   1.500    1.231     -4.32     -2.38 False
+  2006    1,031      959     12.0      9.0   1.333    2.688    -14.59     -9.11 False
+  2007    1,361    1,369     12.0      9.0   1.333    1.750    -11.37     -3.44 False
+  2008    3,594    3,771     17.0     11.0   1.545    1.933    -14.61     -4.48 False
+  2009    9,408   12,183     22.0     14.0   1.571    2.222    -13.92     -3.68 False
+  2010    9,727   13,467     26.0     13.0   2.000      nan    -11.43     -1.06 False
+  2011    7,034    9,403     24.0     12.0   2.000    2.200    -10.06     -2.23 False
+  2012    5,709    7,630     22.0     12.0   1.833      nan     -7.24     -3.02 False
+  2013    3,954    4,667     19.0     12.0   1.583      nan     -5.78     -0.01 False
+  2014    2,899    2,976     16.0     10.0   1.600      nan     -5.82      1.09  True
+  2015    2,156    2,229     16.0     10.0   1.600      nan     -7.37      3.07  True
+  2016    1,799    1,972     15.0      9.0   1.667      nan      0.48      4.18 False
+  2017    1,631    1,645     15.0      9.0   1.667      nan     -0.79      5.86  True
+  2018    2,057    1,742     15.0     10.0   1.500      nan     -3.21     -3.19 False
+  2019    1,469    1,593     17.0      8.0   2.125      nan      3.82      6.80 False
+  2020    6,686    8,922     30.0     29.0   1.034      nan      0.31      2.05 False
+  duration ratio < 1.25 in 1/22 years (4.5%); KM form 1/22
+  level sign flips between competing-risk extremes in 5/22 years (22.7%)
+  |level difference| above 10 points under the central treatment in 7/22 years (31.8%)
+
+scheme amb_excluded: 22 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  1999        9        6     27.5      2.0  13.750      nan      5.56      0.00  True
+  2000      122      127     12.0      9.0   1.333    1.714     -7.67     -4.18 False
+  2001      518      649     14.0      9.0   1.556    1.333     -5.60      1.09  True
+  2002      853    1,087     13.0      8.0   1.625    1.769    -12.18     -3.93 False
+  2003    1,050    1,198     12.0      8.0   1.500    1.545    -10.44     -1.05 False
+  2004      867      919     12.0      7.0   1.714    1.455    -10.49     -5.38 False
+  2005      840      777     12.0      8.0   1.500    1.231     -4.75     -2.87 False
+  2006    1,031      905     12.0      8.0   1.500    2.867    -15.31     -9.57 False
+  2007    1,361    1,246     12.0      9.0   1.333    1.750    -12.86     -4.28 False
+  2008    3,594    3,435     17.0     10.0   1.700    2.071    -16.12     -5.20 False
+  2009    9,408   11,229     22.0     13.0   1.692    2.400    -15.76     -4.36 False
+  2010    9,727   12,275     26.0     12.0   2.167      nan    -13.53     -2.02 False
+  2011    7,034    8,610     24.0     11.0   2.182    2.619    -12.06     -3.04 False
+  2012    5,709    6,968     22.0     11.0   2.000      nan     -8.86     -3.61 False
+  2013    3,954    4,183     19.0     11.0   1.727      nan     -7.62     -0.71 False
+  2014    2,899    2,634     16.0     10.0   1.600      nan     -7.61      0.61  True
+  2015    2,156    1,954     16.0      9.0   1.778      nan     -9.14      2.62  True
+  2016    1,799    1,755     15.0      9.0   1.667      nan     -0.92      4.68  True
+  2017    1,631    1,447     15.0      9.0   1.667      nan     -2.59      5.38  True
+  2018    2,057    1,526     15.0      9.0   1.667      nan     -4.07     -2.28 False
+  2019    1,469    1,402     17.0      8.0   2.125      nan      3.10      7.22 False
+  2020    6,686    8,076     30.0     28.0   1.071      nan      0.28      2.32 False
+  duration ratio < 1.25 in 1/22 years (4.5%); KM form 1/22
+  level sign flips between competing-risk extremes in 6/22 years (27.3%)
+  |level difference| above 10 points under the central treatment in 9/22 years (40.9%)
+
+scheme amb_alt_assignment: 22 severity-entry years
+  year    n jud    n non  med jud  med non   ratio  kmratio  lvl(b)pp  lvl(a)pp  flip
+  1999        9        6     27.5      2.0  13.750      nan      5.56      0.00  True
+  2000      132      127     12.0      9.0   1.333    1.643     -6.54     -2.20 False
+  2001      534      676     14.0      9.0   1.556    1.333     -5.10      1.96  True
+  2002      883    1,110     12.0      8.0   1.500    1.769    -11.36     -3.54 False
+  2003    1,074    1,224     12.0      8.0   1.500    1.545     -9.99     -0.67 False
+  2004      882      942     12.0      7.0   1.714    1.455    -10.16     -5.25 False
+  2005      853      807     12.0      8.0   1.500    1.231     -4.58     -2.68 False
+  2006    1,042      948     12.0      9.0   1.333    2.688    -14.84     -8.85 False
+  2007    1,391    1,339     12.0      9.0   1.333    1.750    -11.84     -3.41 False
+  2008    3,724    3,641     17.0     11.0   1.545    2.071    -15.37     -5.02 False
+  2009    9,828   11,763     22.0     14.0   1.571      nan    -15.35     -4.33 False
+  2010   10,249   12,945     26.0     12.0   2.167      nan    -12.96     -1.73 False
+  2011    7,397    9,040     24.0     11.0   2.182    2.478    -11.34     -2.51 False
+  2012    6,036    7,303     22.0     11.0   2.000      nan     -8.02     -2.89 False
+  2013    4,174    4,447     19.0     12.0   1.583      nan     -7.04     -0.55 False
+  2014    3,068    2,807     16.0     10.0   1.600      nan     -6.34      1.31  True
+  2015    2,299    2,086     16.0     10.0   1.600      nan     -8.02      3.58  True
+  2016    1,920    1,851     15.0      9.0   1.667      nan     -0.06      5.65  True
+  2017    1,733    1,543     15.0      9.0   1.667      nan     -2.02      6.27  True
+  2018    2,160    1,639     15.0      9.0   1.667      nan     -2.51     -0.83 False
+  2019    1,565    1,497     17.0      8.0   2.125      nan      3.76      8.31 False
+  2020    7,079    8,529     31.0     27.0   1.148      nan      0.31      2.30 False
+  duration ratio < 1.25 in 1/22 years (4.5%); KM form 1/22
+  level sign flips between competing-risk extremes in 6/22 years (27.3%)
+  |level difference| above 10 points under the central treatment in 8/22 years (36.4%)
+
+leave-one-state-out, states above 5 per cent of entries in either class: ['AZ', 'CA', 'FL', 'GA', 'IL', 'IN', 'MI', 'NC', 'NJ', 'NY', 'OH', 'PA', 'TX']; baseline pooled duration ratio 1.7273
+  drop AZ: ratio 1.5833 (+8.33%)
+  drop CA: ratio 1.7273 (+0.00%)
+  drop FL: ratio 1.5455 (+10.53%)
+  drop GA: ratio 1.7273 (+0.00%)
+  drop IL: ratio 1.7273 (+0.00%)
+  drop IN: ratio 1.8182 (+5.26%)
+  drop MI: ratio 1.7273 (+0.00%)
+  drop NC: ratio 1.7273 (+0.00%)
+  drop NJ: ratio 1.7273 (+0.00%)
+  drop NY: ratio 1.7273 (+0.00%)
+  drop OH: ratio 1.8182 (+5.26%)
+  drop PA: ratio 1.7273 (+0.00%)
+  drop TX: ratio 1.7273 (+0.00%)
+
+permutation control (1000 draws, SEED=0): observed pooled duration ratio 1.7273 against null mean 1.0157 [0.7500, 1.4167], p=0.0000
+observed pooled level difference -9.657 points against null mean -0.007 [-10.448, +11.619], p=0.0830
+
+A4 verdict: WEAKENED  ['duration ratio below 1.25 in 1 of 22 years under amb_judicial', 'duration ratio below 1.25 in 1 of 22 years under amb_non_judicial', 'duration ratio below 1.25 in 1 of 22 years under amb_excluded', 'duration ratio below 1.25 in 1 of 22 years under amb_alt_assignment', 'level sign flips in 6 of 22 years', 'absolute level difference above 10 points in 9 of 22 years']
