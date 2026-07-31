@@ -1,0 +1,425 @@
+{
+ "attack": "R2-A2",
+ "seed": 0,
+ "control_false": {
+  "base": 2009,
+  "term": 2025,
+  "depths": {
+   "ge1.5": {
+    "denominator": "depth1.5",
+    "C_regulated": 3.0,
+    "C_non_regulated": 1.0,
+    "rho": 3.0,
+    "rho_ci95": [
+     2.7295,
+     3.2871
+    ],
+    "min_possession_cell": 2000.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     },
+     "regulated_term": {
+      "P": 2000.0,
+      "A": 300000.0,
+      "per_1000": 6.67
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     }
+    }
+   },
+   "ge5": {
+    "denominator": "depth5",
+    "C_regulated": 1.0,
+    "C_non_regulated": 1.0,
+    "rho": 1.0,
+    "rho_ci95": [
+     0.9097,
+     1.0971
+    ],
+    "min_possession_cell": 2000.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     },
+     "regulated_term": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     }
+    }
+   },
+   "ge7.5": {
+    "denominator": "depth7.5",
+    "C_regulated": 1.0,
+    "C_non_regulated": 1.0,
+    "rho": 1.0,
+    "rho_ci95": [
+     0.9087,
+     1.1
+    ],
+    "min_possession_cell": 2000.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     }
+    }
+   }
+  },
+  "rho_by_depth": {
+   "ge1.5": 3.0,
+   "ge5": 1.0,
+   "ge7.5": 1.0
+  },
+  "min_rho_over_depths": 1.0,
+  "min_rho_depth": "ge5",
+  "deep_share_regulated": {
+   "2009": 0.4,
+   "2025": 0.13333,
+   "D": 0.3333
+  },
+  "deep_share_non_regulated": {
+   "2009": 0.4,
+   "2025": 0.4,
+   "D": 1.0
+  },
+  "log_D_ratio": -1.0986,
+  "mix_drift_caveat_triggered": true,
+  "rate_mechanism": {
+   "status": "not run"
+  },
+  "verdict": "OVERTURNED",
+  "fires": true
+ },
+ "control_true": {
+  "base": 2009,
+  "term": 2025,
+  "depths": {
+   "ge1.5": {
+    "denominator": "depth1.5",
+    "C_regulated": 9.0,
+    "C_non_regulated": 1.0,
+    "rho": 9.0,
+    "rho_ci95": [
+     8.0891,
+     10.0311
+    ],
+    "min_possession_cell": 666.7,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     },
+     "regulated_term": {
+      "P": 666.7,
+      "A": 300000.0,
+      "per_1000": 2.22
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 100000.0,
+      "per_1000": 20.0
+     }
+    }
+   },
+   "ge5": {
+    "denominator": "depth5",
+    "C_regulated": 3.0,
+    "C_non_regulated": 1.0,
+    "rho": 3.0,
+    "rho_ci95": [
+     2.6938,
+     3.346
+    ],
+    "min_possession_cell": 666.7,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     },
+     "regulated_term": {
+      "P": 666.7,
+      "A": 60000.0,
+      "per_1000": 11.11
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 60000.0,
+      "per_1000": 33.33
+     }
+    }
+   },
+   "ge7.5": {
+    "denominator": "depth7.5",
+    "C_regulated": 3.0,
+    "C_non_regulated": 1.0,
+    "rho": 3.0,
+    "rho_ci95": [
+     2.6981,
+     3.3489
+    ],
+    "min_possession_cell": 666.7,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 666.7,
+      "A": 40000.0,
+      "per_1000": 16.67
+     },
+     "non_regulated_base": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 2000.0,
+      "A": 40000.0,
+      "per_1000": 50.0
+     }
+    }
+   }
+  },
+  "rho_by_depth": {
+   "ge1.5": 9.0,
+   "ge5": 3.0,
+   "ge7.5": 3.0
+  },
+  "min_rho_over_depths": 3.0,
+  "min_rho_depth": "ge5",
+  "deep_share_regulated": {
+   "2009": 0.4,
+   "2025": 0.13333,
+   "D": 0.3333
+  },
+  "deep_share_non_regulated": {
+   "2009": 0.4,
+   "2025": 0.4,
+   "D": 1.0
+  },
+  "log_D_ratio": -1.0986,
+  "mix_drift_caveat_triggered": true,
+  "rate_mechanism": {
+   "status": "not run"
+  },
+  "verdict": "SURVIVES",
+  "fires": true
+ },
+ "admissible": true,
+ "rate_source": "MLAR table 1.22 item 16, weighted average interest rate on balances outstanding, all loans, by book",
+ "real": {
+  "base": 2009,
+  "term": 2025,
+  "depths": {
+   "ge1.5": {
+    "denominator": "depth1.5",
+    "C_regulated": 4.8666,
+    "C_non_regulated": 0.765,
+    "rho": 6.3614,
+    "rho_ci95": [
+     6.0723,
+     6.6601
+    ],
+    "min_possession_cell": 4478.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 36978.0,
+      "A": 202182.4,
+      "per_1000": 182.89
+     },
+     "regulated_term": {
+      "P": 4940.0,
+      "A": 131447.4,
+      "per_1000": 37.58
+     },
+     "non_regulated_base": {
+      "P": 15985.0,
+      "A": 161806.9,
+      "per_1000": 98.79
+     },
+     "non_regulated_term": {
+      "P": 4478.0,
+      "A": 34676.9,
+      "per_1000": 129.13
+     }
+    }
+   },
+   "ge5": {
+    "denominator": "depth5",
+    "C_regulated": 10.3851,
+    "C_non_regulated": 0.9464,
+    "rho": 10.9727,
+    "rho_ci95": [
+     10.453,
+     11.4946
+    ],
+    "min_possession_cell": 4478.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 36978.0,
+      "A": 52422.6,
+      "per_1000": 705.38
+     },
+     "regulated_term": {
+      "P": 4940.0,
+      "A": 72729.7,
+      "per_1000": 67.92
+     },
+     "non_regulated_base": {
+      "P": 15985.0,
+      "A": 71915.4,
+      "per_1000": 222.27
+     },
+     "non_regulated_term": {
+      "P": 4478.0,
+      "A": 19067.3,
+      "per_1000": 234.85
+     }
+    }
+   },
+   "ge7.5": {
+    "denominator": "depth7.5",
+    "C_regulated": 19.3409,
+    "C_non_regulated": 1.0813,
+    "rho": 17.886,
+    "rho_ci95": [
+     17.0177,
+     18.8074
+    ],
+    "min_possession_cell": 4478.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 36978.0,
+      "A": 21732.0,
+      "per_1000": 1701.55
+     },
+     "regulated_term": {
+      "P": 4940.0,
+      "A": 56151.2,
+      "per_1000": 87.98
+     },
+     "non_regulated_base": {
+      "P": 15985.0,
+      "A": 48024.0,
+      "per_1000": 332.85
+     },
+     "non_regulated_term": {
+      "P": 4478.0,
+      "A": 14547.7,
+      "per_1000": 307.82
+     }
+    }
+   }
+  },
+  "rho_by_depth": {
+   "ge1.5": 6.3614,
+   "ge5": 10.9727,
+   "ge7.5": 17.886
+  },
+  "min_rho_over_depths": 6.3614,
+  "min_rho_depth": "ge1.5",
+  "deep_share_regulated": {
+   "2009": 0.10749,
+   "2025": 0.42718,
+   "D": 3.9742
+  },
+  "deep_share_non_regulated": {
+   "2009": 0.2968,
+   "2025": 0.41952,
+   "D": 1.4135
+  },
+  "log_D_ratio": 1.0338,
+  "mix_drift_caveat_triggered": true,
+  "rate_mechanism": {
+   "status": "run",
+   "n_obs": 152,
+   "slope_regulated": -0.0758,
+   "se_regulated": 0.2825,
+   "interaction_non_regulated": 0.0852,
+   "se_interaction": 0.1946,
+   "interaction_ci95": [
+    -0.2962,
+    0.4666
+   ],
+   "interaction_excludes_zero": false
+  },
+  "verdict": "SURVIVES"
+ },
+ "real_bank_rate_fallback": {
+  "status": "run",
+  "n_obs": 152,
+  "slope_regulated": -0.0687,
+  "se_regulated": 0.0521,
+  "interaction_non_regulated": 0.0631,
+  "se_interaction": 0.0386,
+  "interaction_ci95": [
+   -0.0125,
+   0.1387
+  ],
+  "interaction_excludes_zero": false
+ },
+ "verdict": "SURVIVES"
+}

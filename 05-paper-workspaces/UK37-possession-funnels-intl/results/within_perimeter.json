@@ -1,0 +1,1903 @@
+{
+ "script": "12_within_perimeter.py",
+ "seed": 0,
+ "bootstrap_draws": 2000,
+ "base_year": 2009,
+ "candidate_space": {
+  "dimensions": {
+   "D_sheet": [
+    "1.4",
+    "1.6",
+    "1.7"
+   ],
+   "D_perimeter": [
+    "('A', 'B')"
+   ],
+   "D_schedule": [
+    "none",
+    "fitted_nnls",
+    "geometric_1_2_4_8_16",
+    "band_midpoint"
+   ],
+   "D_standard": [
+    "reg2009",
+    "non2009"
+   ],
+   "D_geo": [
+    "0.0",
+    "0.05",
+    "0.1",
+    "0.15"
+   ],
+   "D_btl": [
+    "none",
+    "k=1",
+    "k=3"
+   ],
+   "D_conv": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "mean4Q",
+    "prevQ4"
+   ],
+   "D_num": [
+    "29",
+    "30"
+   ],
+   "D_base": [
+    "arrears_cases_item5",
+    "arrears_cases_excl_in_possession",
+    "total_accounts_item35",
+    "deepest_band_only"
+   ],
+   "D_year": [
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ]
+  },
+  "provenance": {
+   "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+   "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+   "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+   "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+   "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+   "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+   "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+   "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+   "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+   "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+  },
+  "n_non_year_cells": 6720,
+  "n_cells_with_year": 107520,
+  "guard_min_non_year_cells": 24
+ },
+ "btl_share_of_balances_mlar_1_33": {
+  "non_regulated_2009": 0.3841,
+  "non_regulated_2016": 0.7584,
+  "non_regulated_2023": 0.9379,
+  "non_regulated_2024": 0.9471,
+  "non_regulated_2025": 0.9547,
+  "regulated_2009": 0.0032,
+  "regulated_2016": 0.0025,
+  "regulated_2023": 0.0017,
+  "regulated_2024": 0.0014,
+  "regulated_2025": 0.0013
+ },
+ "part1_level_panel_1_7": [
+  {
+   "year": 2007,
+   "reg_poss": 14502.0,
+   "reg_arrears": 99643.5,
+   "reg_per_1000": 145.54,
+   "non_poss": 13407.0,
+   "non_arrears": 172345.5,
+   "non_per_1000": 77.79,
+   "spread_non_over_reg": 0.535,
+   "spread_ci95": [
+    0.522,
+    0.548
+   ],
+   "non_share_of_possessions": 0.4804,
+   "non_share_of_arrears": 0.6336
+  },
+  {
+   "year": 2008,
+   "reg_poss": 30803.0,
+   "reg_arrears": 161088.2,
+   "reg_per_1000": 191.22,
+   "non_poss": 16143.0,
+   "non_arrears": 170809.2,
+   "non_per_1000": 94.51,
+   "spread_non_over_reg": 0.494,
+   "spread_ci95": [
+    0.484,
+    0.505
+   ],
+   "non_share_of_possessions": 0.3439,
+   "non_share_of_arrears": 0.5146
+  },
+  {
+   "year": 2009,
+   "reg_poss": 36978.0,
+   "reg_arrears": 217796.5,
+   "reg_per_1000": 169.78,
+   "non_poss": 15985.0,
+   "non_arrears": 170320.0,
+   "non_per_1000": 93.85,
+   "spread_non_over_reg": 0.553,
+   "spread_ci95": [
+    0.542,
+    0.563
+   ],
+   "non_share_of_possessions": 0.3018,
+   "non_share_of_arrears": 0.4388
+  },
+  {
+   "year": 2010,
+   "reg_poss": 27163.0,
+   "reg_arrears": 206442.8,
+   "reg_per_1000": 131.58,
+   "non_poss": 10654.0,
+   "non_arrears": 143937.8,
+   "non_per_1000": 74.02,
+   "spread_non_over_reg": 0.563,
+   "spread_ci95": [
+    0.55,
+    0.575
+   ],
+   "non_share_of_possessions": 0.2817,
+   "non_share_of_arrears": 0.4108
+  },
+  {
+   "year": 2011,
+   "reg_poss": 27098.0,
+   "reg_arrears": 194019.2,
+   "reg_per_1000": 139.67,
+   "non_poss": 10625.0,
+   "non_arrears": 132790.5,
+   "non_per_1000": 80.01,
+   "spread_non_over_reg": 0.573,
+   "spread_ci95": [
+    0.56,
+    0.586
+   ],
+   "non_share_of_possessions": 0.2817,
+   "non_share_of_arrears": 0.4063
+  },
+  {
+   "year": 2012,
+   "reg_poss": 23709.0,
+   "reg_arrears": 181074.0,
+   "reg_per_1000": 130.94,
+   "non_poss": 10830.0,
+   "non_arrears": 118974.8,
+   "non_per_1000": 91.03,
+   "spread_non_over_reg": 0.695,
+   "spread_ci95": [
+    0.679,
+    0.711
+   ],
+   "non_share_of_possessions": 0.3136,
+   "non_share_of_arrears": 0.3965
+  },
+  {
+   "year": 2013,
+   "reg_poss": 20173.0,
+   "reg_arrears": 174783.2,
+   "reg_per_1000": 115.42,
+   "non_poss": 9142.0,
+   "non_arrears": 108630.2,
+   "non_per_1000": 84.16,
+   "spread_non_over_reg": 0.729,
+   "spread_ci95": [
+    0.711,
+    0.748
+   ],
+   "non_share_of_possessions": 0.3119,
+   "non_share_of_arrears": 0.3833
+  },
+  {
+   "year": 2014,
+   "reg_poss": 14254.0,
+   "reg_arrears": 146760.2,
+   "reg_per_1000": 97.12,
+   "non_poss": 7399.0,
+   "non_arrears": 88140.0,
+   "non_per_1000": 83.95,
+   "spread_non_over_reg": 0.864,
+   "spread_ci95": [
+    0.84,
+    0.89
+   ],
+   "non_share_of_possessions": 0.3417,
+   "non_share_of_arrears": 0.3752
+  },
+  {
+   "year": 2015,
+   "reg_poss": 7077.0,
+   "reg_arrears": 125754.0,
+   "reg_per_1000": 56.28,
+   "non_poss": 4050.0,
+   "non_arrears": 77150.8,
+   "non_per_1000": 52.49,
+   "spread_non_over_reg": 0.933,
+   "spread_ci95": [
+    0.896,
+    0.969
+   ],
+   "non_share_of_possessions": 0.364,
+   "non_share_of_arrears": 0.3802
+  },
+  {
+   "year": 2016,
+   "reg_poss": 5874.0,
+   "reg_arrears": 147695.2,
+   "reg_per_1000": 39.77,
+   "non_poss": 3291.0,
+   "non_arrears": 59703.2,
+   "non_per_1000": 55.12,
+   "spread_non_over_reg": 1.386,
+   "spread_ci95": [
+    1.326,
+    1.447
+   ],
+   "non_share_of_possessions": 0.3591,
+   "non_share_of_arrears": 0.2879
+  },
+  {
+   "year": 2017,
+   "reg_poss": 5156.0,
+   "reg_arrears": 141417.5,
+   "reg_per_1000": 36.46,
+   "non_poss": 3297.0,
+   "non_arrears": 53115.8,
+   "non_per_1000": 62.07,
+   "spread_non_over_reg": 1.702,
+   "spread_ci95": [
+    1.627,
+    1.782
+   ],
+   "non_share_of_possessions": 0.39,
+   "non_share_of_arrears": 0.273
+  },
+  {
+   "year": 2018,
+   "reg_poss": 4620.0,
+   "reg_arrears": 137601.0,
+   "reg_per_1000": 33.58,
+   "non_poss": 2973.0,
+   "non_arrears": 47367.5,
+   "non_per_1000": 62.76,
+   "spread_non_over_reg": 1.869,
+   "spread_ci95": [
+    1.78,
+    1.957
+   ],
+   "non_share_of_possessions": 0.3915,
+   "non_share_of_arrears": 0.2561
+  },
+  {
+   "year": 2019,
+   "reg_poss": 5271.0,
+   "reg_arrears": 132964.0,
+   "reg_per_1000": 39.64,
+   "non_poss": 3555.0,
+   "non_arrears": 44072.5,
+   "non_per_1000": 80.66,
+   "spread_non_over_reg": 2.035,
+   "spread_ci95": [
+    1.947,
+    2.126
+   ],
+   "non_share_of_possessions": 0.4028,
+   "non_share_of_arrears": 0.2489
+  },
+  {
+   "year": 2020,
+   "reg_poss": 1459.0,
+   "reg_arrears": 129331.2,
+   "reg_per_1000": 11.28,
+   "non_poss": 1376.0,
+   "non_arrears": 41793.2,
+   "non_per_1000": 32.92,
+   "spread_non_over_reg": 2.919,
+   "spread_ci95": [
+    2.706,
+    3.139
+   ],
+   "non_share_of_possessions": 0.4854,
+   "non_share_of_arrears": 0.2442
+  },
+  {
+   "year": 2021,
+   "reg_poss": 1309.0,
+   "reg_arrears": 124259.5,
+   "reg_per_1000": 10.53,
+   "non_poss": 1321.0,
+   "non_arrears": 37703.0,
+   "non_per_1000": 35.04,
+   "spread_non_over_reg": 3.326,
+   "spread_ci95": [
+    3.076,
+    3.585
+   ],
+   "non_share_of_possessions": 0.5023,
+   "non_share_of_arrears": 0.2328
+  },
+  {
+   "year": 2022,
+   "reg_poss": 3168.0,
+   "reg_arrears": 117524.8,
+   "reg_per_1000": 26.96,
+   "non_poss": 2224.0,
+   "non_arrears": 33073.5,
+   "non_per_1000": 67.24,
+   "spread_non_over_reg": 2.495,
+   "spread_ci95": [
+    2.357,
+    2.628
+   ],
+   "non_share_of_possessions": 0.4125,
+   "non_share_of_arrears": 0.2196
+  },
+  {
+   "year": 2023,
+   "reg_poss": 2946.0,
+   "reg_arrears": 135139.2,
+   "reg_per_1000": 21.8,
+   "non_poss": 2901.0,
+   "non_arrears": 37302.0,
+   "non_per_1000": 77.77,
+   "spread_non_over_reg": 3.568,
+   "spread_ci95": [
+    3.387,
+    3.749
+   ],
+   "non_share_of_possessions": 0.4962,
+   "non_share_of_arrears": 0.2163
+  },
+  {
+   "year": 2024,
+   "reg_poss": 3758.0,
+   "reg_arrears": 146895.2,
+   "reg_per_1000": 25.58,
+   "non_poss": 4451.0,
+   "non_arrears": 41012.2,
+   "non_per_1000": 108.53,
+   "spread_non_over_reg": 4.242,
+   "spread_ci95": [
+    4.069,
+    4.427
+   ],
+   "non_share_of_possessions": 0.5422,
+   "non_share_of_arrears": 0.2183
+  },
+  {
+   "year": 2025,
+   "reg_poss": 4940.0,
+   "reg_arrears": 135745.8,
+   "reg_per_1000": 36.39,
+   "non_poss": 4478.0,
+   "non_arrears": 39076.8,
+   "non_per_1000": 114.59,
+   "spread_non_over_reg": 3.149,
+   "spread_ci95": [
+    3.026,
+    3.281
+   ],
+   "non_share_of_possessions": 0.4755,
+   "non_share_of_arrears": 0.2235
+  }
+ ],
+ "part1_summary": {
+  "years": [
+   2007,
+   2025
+  ],
+  "n_years": 19,
+  "spread_min": 0.494,
+  "spread_min_year": 2008,
+  "spread_max": 4.242,
+  "spread_max_year": 2024,
+  "spread_2009": 0.553,
+  "n_years_spread_above_1": 10,
+  "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q"
+ },
+ "part2_Q_panel_base_spec": [
+  {
+   "year": 2010,
+   "Q": 1.018,
+   "ci95": [
+    0.985,
+    1.049
+   ],
+   "CF_regulated": 1.29,
+   "CF_non_regulated": 1.268,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2010"
+  },
+  {
+   "year": 2011,
+   "Q": 1.036,
+   "ci95": [
+    1.005,
+    1.069
+   ],
+   "CF_regulated": 1.216,
+   "CF_non_regulated": 1.173,
+   "excludes_1": true,
+   "at_or_above_1p5": false,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2011"
+  },
+  {
+   "year": 2012,
+   "Q": 1.258,
+   "ci95": [
+    1.219,
+    1.297
+   ],
+   "CF_regulated": 1.297,
+   "CF_non_regulated": 1.031,
+   "excludes_1": true,
+   "at_or_above_1p5": false,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2012"
+  },
+  {
+   "year": 2013,
+   "Q": 1.319,
+   "ci95": [
+    1.276,
+    1.363
+   ],
+   "CF_regulated": 1.471,
+   "CF_non_regulated": 1.115,
+   "excludes_1": true,
+   "at_or_above_1p5": false,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2013"
+  },
+  {
+   "year": 2014,
+   "Q": 1.564,
+   "ci95": [
+    1.511,
+    1.621
+   ],
+   "CF_regulated": 1.748,
+   "CF_non_regulated": 1.118,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2014"
+  },
+  {
+   "year": 2015,
+   "Q": 1.687,
+   "ci95": [
+    1.614,
+    1.763
+   ],
+   "CF_regulated": 3.017,
+   "CF_non_regulated": 1.788,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2015"
+  },
+  {
+   "year": 2016,
+   "Q": 2.507,
+   "ci95": [
+    2.387,
+    2.63
+   ],
+   "CF_regulated": 4.269,
+   "CF_non_regulated": 1.703,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2016"
+  },
+  {
+   "year": 2017,
+   "Q": 3.08,
+   "ci95": [
+    2.935,
+    3.232
+   ],
+   "CF_regulated": 4.657,
+   "CF_non_regulated": 1.512,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2017"
+  },
+  {
+   "year": 2018,
+   "Q": 3.382,
+   "ci95": [
+    3.215,
+    3.559
+   ],
+   "CF_regulated": 5.057,
+   "CF_non_regulated": 1.495,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2018"
+  },
+  {
+   "year": 2019,
+   "Q": 3.681,
+   "ci95": [
+    3.511,
+    3.862
+   ],
+   "CF_regulated": 4.283,
+   "CF_non_regulated": 1.164,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2019"
+  },
+  {
+   "year": 2020,
+   "Q": 5.28,
+   "ci95": [
+    4.884,
+    5.741
+   ],
+   "CF_regulated": 15.05,
+   "CF_non_regulated": 2.851,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2020"
+  },
+  {
+   "year": 2021,
+   "Q": 6.017,
+   "ci95": [
+    5.547,
+    6.529
+   ],
+   "CF_regulated": 16.117,
+   "CF_non_regulated": 2.679,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2021"
+  },
+  {
+   "year": 2022,
+   "Q": 4.513,
+   "ci95": [
+    4.24,
+    4.788
+   ],
+   "CF_regulated": 6.298,
+   "CF_non_regulated": 1.396,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2022"
+  },
+  {
+   "year": 2023,
+   "Q": 6.454,
+   "ci95": [
+    6.118,
+    6.828
+   ],
+   "CF_regulated": 7.788,
+   "CF_non_regulated": 1.207,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+  },
+  {
+   "year": 2024,
+   "Q": 7.674,
+   "ci95": [
+    7.313,
+    8.059
+   ],
+   "CF_regulated": 6.637,
+   "CF_non_regulated": 0.865,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+  },
+  {
+   "year": 2025,
+   "Q": 5.697,
+   "ci95": [
+    5.445,
+    5.968
+   ],
+   "CF_regulated": 4.665,
+   "CF_non_regulated": 0.819,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+  }
+ ],
+ "part2_summary": {
+  "n_years": 16,
+  "min": 1.018,
+  "min_year": 2010,
+  "max": 7.674,
+  "max_year": 2024,
+  "median": 3.231,
+  "n_excluding_1": 15,
+  "n_at_or_above_1p5": 12
+ },
+ "part3_least_favourable_by_year": {
+  "2010": {
+   "min_Q": 0.633,
+   "ci95": [
+    0.601,
+    0.667
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2010",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.122,
+   "share_of_cells_at_or_above_1p5": 0.0234,
+   "share_of_cells_above_1": 0.8119
+  },
+  "2011": {
+   "min_Q": 0.576,
+   "ci95": [
+    0.544,
+    0.611
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | arrears_cases_excl_in_possession | Q3 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2011",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.197,
+   "share_of_cells_at_or_above_1p5": 0.117,
+   "share_of_cells_above_1": 0.8006
+  },
+  "2012": {
+   "min_Q": 0.693,
+   "ci95": [
+    0.639,
+    0.75
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | Q4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2012",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.407,
+   "share_of_cells_at_or_above_1p5": 0.397,
+   "share_of_cells_above_1": 0.8999
+  },
+  "2013": {
+   "min_Q": 0.591,
+   "ci95": [
+    0.542,
+    0.645
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | Q3 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2013",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.53,
+   "share_of_cells_at_or_above_1p5": 0.5317,
+   "share_of_cells_above_1": 0.8936
+  },
+  "2014": {
+   "min_Q": 0.63,
+   "ci95": [
+    0.573,
+    0.694
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | Q1 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2014",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.745,
+   "share_of_cells_at_or_above_1p5": 0.7134,
+   "share_of_cells_above_1": 0.9543
+  },
+  "2015": {
+   "min_Q": 0.401,
+   "ci95": [
+    0.36,
+    0.448
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | Q4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2015",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 1.928,
+   "share_of_cells_at_or_above_1p5": 0.7423,
+   "share_of_cells_above_1": 0.8929
+  },
+  "2016": {
+   "min_Q": 0.297,
+   "ci95": [
+    0.262,
+    0.339
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl none | 2016",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 2.988,
+   "share_of_cells_at_or_above_1p5": 0.9298,
+   "share_of_cells_above_1": 0.9743
+  },
+  "2017": {
+   "min_Q": 0.694,
+   "ci95": [
+    0.617,
+    0.774
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.00 | btl none | 2017",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 3.912,
+   "share_of_cells_at_or_above_1p5": 0.972,
+   "share_of_cells_above_1": 0.9914
+  },
+  "2018": {
+   "min_Q": 0.576,
+   "ci95": [
+    0.513,
+    0.647
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q2 | schedule fitted_nnls | standard reg2009 | f=0.00 | btl none | 2018",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 4.34,
+   "share_of_cells_at_or_above_1p5": 0.978,
+   "share_of_cells_above_1": 0.9875
+  },
+  "2019": {
+   "min_Q": 0.973,
+   "ci95": [
+    0.888,
+    1.066
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl none | 2019",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 4.741,
+   "share_of_cells_at_or_above_1p5": 0.9856,
+   "share_of_cells_above_1": 0.9988
+  },
+  "2020": {
+   "min_Q": 1.046,
+   "ci95": [
+    0.889,
+    1.239
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q2 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl none | 2020",
+   "n_cells_evaluated": 6720,
+   "excludes_1": false,
+   "at_or_above_1p5": false,
+   "median_over_cells": 6.37,
+   "share_of_cells_at_or_above_1p5": 0.9896,
+   "share_of_cells_above_1": 1.0
+  },
+  "2021": {
+   "min_Q": 1.224,
+   "ci95": [
+    1.051,
+    1.422
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl none | 2021",
+   "n_cells_evaluated": 6720,
+   "excludes_1": true,
+   "at_or_above_1p5": false,
+   "median_over_cells": 8.076,
+   "share_of_cells_at_or_above_1p5": 0.9935,
+   "share_of_cells_above_1": 1.0
+  },
+  "2022": {
+   "min_Q": 1.392,
+   "ci95": [
+    1.239,
+    1.573
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | total_accounts_item35 | Q2 | schedule fitted_nnls | standard non2009 | f=0.15 | btl none | 2022",
+   "n_cells_evaluated": 6720,
+   "excludes_1": true,
+   "at_or_above_1p5": false,
+   "median_over_cells": 5.973,
+   "share_of_cells_at_or_above_1p5": 0.9964,
+   "share_of_cells_above_1": 1.0
+  },
+  "2023": {
+   "min_Q": 1.65,
+   "ci95": [
+    1.544,
+    1.76
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl k=3 | 2023",
+   "n_cells_evaluated": 6720,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "median_over_cells": 8.149,
+   "share_of_cells_at_or_above_1p5": 1.0,
+   "share_of_cells_above_1": 1.0
+  },
+  "2024": {
+   "min_Q": 2.512,
+   "ci95": [
+    2.363,
+    2.661
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl k=3 | 2024",
+   "n_cells_evaluated": 6720,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "median_over_cells": 10.09,
+   "share_of_cells_at_or_above_1p5": 1.0,
+   "share_of_cells_above_1": 1.0
+  },
+  "2025": {
+   "min_Q": 1.647,
+   "ci95": [
+    1.526,
+    1.797
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | arrears_cases_item5 | Q2 | schedule fitted_nnls | standard non2009 | f=0.15 | btl none | 2025",
+   "n_cells_evaluated": 6720,
+   "excludes_1": true,
+   "at_or_above_1p5": true,
+   "median_over_cells": 8.699,
+   "share_of_cells_at_or_above_1p5": 1.0,
+   "share_of_cells_above_1": 1.0
+  }
+ },
+ "part3b_least_favourable_level_spread": {
+  "2010": {
+   "min_spread_non_over_reg": 0.034,
+   "ci95": [
+    0.033,
+    0.035
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2010",
+   "above_1": false
+  },
+  "2011": {
+   "min_spread_non_over_reg": 0.039,
+   "ci95": [
+    0.038,
+    0.04
+   ],
+   "winning_cut": "sheet 1.7 | item 29 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2011",
+   "above_1": false
+  },
+  "2012": {
+   "min_spread_non_over_reg": 0.048,
+   "ci95": [
+    0.047,
+    0.05
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | Q2 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2012",
+   "above_1": false
+  },
+  "2013": {
+   "min_spread_non_over_reg": 0.05,
+   "ci95": [
+    0.049,
+    0.052
+   ],
+   "winning_cut": "sheet 1.7 | item 29 | deepest_band_only | Q1 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2013",
+   "above_1": false
+  },
+  "2014": {
+   "min_spread_non_over_reg": 0.058,
+   "ci95": [
+    0.056,
+    0.06
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | Q1 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2014",
+   "above_1": false
+  },
+  "2015": {
+   "min_spread_non_over_reg": 0.048,
+   "ci95": [
+    0.044,
+    0.053
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | Q4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl none | 2015",
+   "above_1": false
+  },
+  "2016": {
+   "min_spread_non_over_reg": 0.038,
+   "ci95": [
+    0.034,
+    0.042
+   ],
+   "winning_cut": "sheet 1.6 | item 29 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2016",
+   "above_1": false
+  },
+  "2017": {
+   "min_spread_non_over_reg": 0.354,
+   "ci95": [
+    0.339,
+    0.371
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2017",
+   "above_1": false
+  },
+  "2018": {
+   "min_spread_non_over_reg": 0.351,
+   "ci95": [
+    0.334,
+    0.368
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2018",
+   "above_1": false
+  },
+  "2019": {
+   "min_spread_non_over_reg": 0.473,
+   "ci95": [
+    0.452,
+    0.495
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2019",
+   "above_1": false
+  },
+  "2020": {
+   "min_spread_non_over_reg": 0.602,
+   "ci95": [
+    0.569,
+    0.635
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | Q1 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2020",
+   "above_1": false
+  },
+  "2021": {
+   "min_spread_non_over_reg": 0.818,
+   "ci95": [
+    0.755,
+    0.882
+   ],
+   "winning_cut": "sheet 1.7 | item 29 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2021",
+   "above_1": false
+  },
+  "2022": {
+   "min_spread_non_over_reg": 0.602,
+   "ci95": [
+    0.561,
+    0.645
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2022",
+   "above_1": false
+  },
+  "2023": {
+   "min_spread_non_over_reg": 0.744,
+   "ci95": [
+    0.699,
+    0.789
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2023",
+   "above_1": false
+  },
+  "2024": {
+   "min_spread_non_over_reg": 0.961,
+   "ci95": [
+    0.91,
+    1.015
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | prevQ4 | schedule fitted_nnls | standard reg2009 | f=0.00 | btl k=3 | 2024",
+   "above_1": false
+  },
+  "2025": {
+   "min_spread_non_over_reg": 0.954,
+   "ci95": [
+    0.905,
+    1.003
+   ],
+   "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | Q1 | schedule fitted_nnls | standard reg2009 | f=0.00 | btl k=3 | 2025",
+   "above_1": false
+  }
+ },
+ "part3_summary": {
+  "n_years": 16,
+  "least_favourable_over_everything": 0.297,
+  "least_favourable_year": 2016,
+  "least_favourable_cut": "sheet 1.6 | item 29 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl none | 2016",
+  "n_years_min_at_or_above_1p5": 3,
+  "n_years_min_excludes_1": 5,
+  "registered_comparison_years": {
+   "2023": {
+    "min_Q": 1.65,
+    "ci95": [
+     1.544,
+     1.76
+    ],
+    "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl k=3 | 2023",
+    "n_cells_evaluated": 6720,
+    "excludes_1": true,
+    "at_or_above_1p5": true,
+    "median_over_cells": 8.149,
+    "share_of_cells_at_or_above_1p5": 1.0,
+    "share_of_cells_above_1": 1.0
+   },
+   "2024": {
+    "min_Q": 2.512,
+    "ci95": [
+     2.363,
+     2.661
+    ],
+    "winning_cut": "sheet 1.7 | item 30 | arrears_cases_item5 | Q4 | schedule fitted_nnls | standard reg2009 | f=0.15 | btl k=3 | 2024",
+    "n_cells_evaluated": 6720,
+    "excludes_1": true,
+    "at_or_above_1p5": true,
+    "median_over_cells": 10.09,
+    "share_of_cells_at_or_above_1p5": 1.0,
+    "share_of_cells_above_1": 1.0
+   },
+   "2025": {
+    "min_Q": 1.647,
+    "ci95": [
+     1.526,
+     1.797
+    ],
+    "winning_cut": "sheet 1.6 | item 29 | arrears_cases_item5 | Q2 | schedule fitted_nnls | standard non2009 | f=0.15 | btl none | 2025",
+    "n_cells_evaluated": 6720,
+    "excludes_1": true,
+    "at_or_above_1p5": true,
+    "median_over_cells": 8.699,
+    "share_of_cells_at_or_above_1p5": 1.0,
+    "share_of_cells_above_1": 1.0
+   }
+  },
+  "registered_window_min": 1.647,
+  "registered_window_min_year": 2025,
+  "n_years_min_level_spread_above_1": 0
+ },
+ "part4_specifications": {
+  "base": {
+   "2023": {
+    "Q": 6.454,
+    "ci95": [
+     6.118,
+     6.828
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.674,
+    "ci95": [
+     7.313,
+     8.059
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.697,
+    "ci95": [
+     5.445,
+     5.968
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "severity_fitted_reg2009": {
+   "2023": {
+    "Q": 4.281,
+    "ci95": [
+     4.058,
+     4.529
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 5.6,
+    "ci95": [
+     5.336,
+     5.88
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 4.148,
+    "ci95": [
+     3.965,
+     4.346
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "severity_fitted_non2009": {
+   "2023": {
+    "Q": 4.281,
+    "ci95": [
+     4.058,
+     4.529
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard non2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 5.6,
+    "ci95": [
+     5.336,
+     5.88
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard non2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 4.148,
+    "ci95": [
+     3.965,
+     4.346
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule fitted_nnls | standard non2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "severity_geometric_1_2_4_8_16": {
+   "2023": {
+    "Q": 12.96,
+    "ci95": [
+     12.286,
+     13.711
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 14.654,
+    "ci95": [
+     13.963,
+     15.388
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 10.836,
+    "ci95": [
+     10.358,
+     11.352
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "severity_band_midpoint": {
+   "2023": {
+    "Q": 10.226,
+    "ci95": [
+     9.695,
+     10.818
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule band_midpoint | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 11.672,
+    "ci95": [
+     11.122,
+     12.257
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule band_midpoint | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 8.648,
+    "ci95": [
+     8.266,
+     9.06
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule band_midpoint | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "product_mix_k=1": {
+   "2023": {
+    "Q": 6.454,
+    "ci95": [
+     6.118,
+     6.828
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=1 | 2023"
+   },
+   "2024": {
+    "Q": 7.674,
+    "ci95": [
+     7.313,
+     8.059
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=1 | 2024"
+   },
+   "2025": {
+    "Q": 5.697,
+    "ci95": [
+     5.445,
+     5.968
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=1 | 2025"
+   }
+  },
+  "product_mix_k=3": {
+   "2023": {
+    "Q": 3.957,
+    "ci95": [
+     3.751,
+     4.186
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=3 | 2023"
+   },
+   "2024": {
+    "Q": 4.673,
+    "ci95": [
+     4.453,
+     4.907
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=3 | 2024"
+   },
+   "2025": {
+    "Q": 3.45,
+    "ci95": [
+     3.298,
+     3.614
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl k=3 | 2025"
+   }
+  },
+  "geographic_f0.00": {
+   "2023": {
+    "Q": 6.454,
+    "ci95": [
+     6.118,
+     6.828
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.674,
+    "ci95": [
+     7.313,
+     8.059
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.697,
+    "ci95": [
+     5.445,
+     5.968
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "geographic_f0.05": {
+   "2023": {
+    "Q": 6.078,
+    "ci95": [
+     5.751,
+     6.451
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.05 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.169,
+    "ci95": [
+     6.836,
+     7.551
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.05 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.388,
+    "ci95": [
+     5.143,
+     5.659
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.05 | btl none | 2025"
+   }
+  },
+  "geographic_f0.10": {
+   "2023": {
+    "Q": 5.774,
+    "ci95": [
+     5.462,
+     6.1
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.10 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 6.759,
+    "ci95": [
+     6.441,
+     7.107
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.10 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.137,
+    "ci95": [
+     4.917,
+     5.371
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.10 | btl none | 2025"
+   }
+  },
+  "geographic_f0.15": {
+   "2023": {
+    "Q": 5.521,
+    "ci95": [
+     5.212,
+     5.859
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.15 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 6.419,
+    "ci95": [
+     6.117,
+     6.743
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.15 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 4.929,
+    "ci95": [
+     4.707,
+     5.165
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.15 | btl none | 2025"
+   }
+  },
+  "deepest_band_only": {
+   "2023": {
+    "Q": 34.168,
+    "ci95": [
+     32.177,
+     36.459
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | deepest_band_only | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 39.44,
+    "ci95": [
+     37.27,
+     41.76
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | deepest_band_only | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 29.524,
+    "ci95": [
+     28.052,
+     31.099
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | deepest_band_only | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "total_accounts_denominator": {
+   "2023": {
+    "Q": 6.249,
+    "ci95": [
+     5.93,
+     6.603
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | total_accounts_item35 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 8.028,
+    "ci95": [
+     7.669,
+     8.432
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | total_accounts_item35 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 6.603,
+    "ci95": [
+     6.313,
+     6.901
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | total_accounts_item35 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "excl_in_possession_denominator": {
+   "2023": {
+    "Q": 6.831,
+    "ci95": [
+     6.47,
+     7.228
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_excl_in_possession | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 8.34,
+    "ci95": [
+     7.948,
+     8.769
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_excl_in_possession | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 6.361,
+    "ci95": [
+     6.072,
+     6.66
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_excl_in_possession | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "possession_sales_numerator": {
+   "2023": {
+    "Q": 5.06,
+    "ci95": [
+     4.731,
+     5.39
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 30 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 6.613,
+    "ci95": [
+     6.229,
+     7.038
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 30 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.872,
+    "ci95": [
+     5.551,
+     6.211
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 30 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "instrument_1.4": {
+   "2023": {
+    "Q": 5.737,
+    "ci95": [
+     5.326,
+     6.168
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.4 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 6.432,
+    "ci95": [
+     6.043,
+     6.849
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.4 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 6.879,
+    "ci95": [
+     6.495,
+     7.293
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.4 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "instrument_1.6": {
+   "2023": {
+    "Q": 8.147,
+    "ci95": [
+     7.356,
+     9.02
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.6 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 9.759,
+    "ci95": [
+     8.996,
+     10.635
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.6 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 3.994,
+    "ci95": [
+     3.683,
+     4.328
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.6 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_Q1": {
+   "2023": {
+    "Q": 7.471,
+    "ci95": [
+     7.082,
+     7.895
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q1 | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 8.249,
+    "ci95": [
+     7.865,
+     8.673
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q1 | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 6.076,
+    "ci95": [
+     5.797,
+     6.359
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q1 | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_Q2": {
+   "2023": {
+    "Q": 7.064,
+    "ci95": [
+     6.694,
+     7.472
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q2 | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.825,
+    "ci95": [
+     7.462,
+     8.219
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q2 | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.769,
+    "ci95": [
+     5.515,
+     6.037
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q2 | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_Q3": {
+   "2023": {
+    "Q": 5.987,
+    "ci95": [
+     5.678,
+     6.34
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q3 | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.347,
+    "ci95": [
+     7.017,
+     7.732
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q3 | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.508,
+    "ci95": [
+     5.26,
+     5.77
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q3 | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_Q4": {
+   "2023": {
+    "Q": 5.561,
+    "ci95": [
+     5.272,
+     5.891
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q4 | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.267,
+    "ci95": [
+     6.919,
+     7.642
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q4 | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.428,
+    "ci95": [
+     5.185,
+     5.679
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | Q4 | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_mean4Q": {
+   "2023": {
+    "Q": 6.454,
+    "ci95": [
+     6.118,
+     6.828
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 7.674,
+    "ci95": [
+     7.313,
+     8.059
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 5.697,
+    "ci95": [
+     5.445,
+     5.968
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "convention_prevQ4": {
+   "2023": {
+    "Q": 7.892,
+    "ci95": [
+     7.473,
+     8.341
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | prevQ4 | schedule none | standard reg2009 | f=0.00 | btl none | 2023"
+   },
+   "2024": {
+    "Q": 8.696,
+    "ci95": [
+     8.288,
+     9.143
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | prevQ4 | schedule none | standard reg2009 | f=0.00 | btl none | 2024"
+   },
+   "2025": {
+    "Q": 7.231,
+    "ci95": [
+     6.901,
+     7.569
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | prevQ4 | schedule none | standard reg2009 | f=0.00 | btl none | 2025"
+   }
+  },
+  "pre_boundary_2014_2015": {
+   "2014": {
+    "Q": 1.564,
+    "ci95": [
+     1.511,
+     1.621
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2014"
+   },
+   "2015": {
+    "Q": 1.687,
+    "ci95": [
+     1.614,
+     1.763
+    ],
+    "includes_1": false,
+    "below_1p5": false,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q | schedule none | standard reg2009 | f=0.00 | btl none | 2015"
+   }
+  }
+ },
+ "part4_fitted_schedule_1_7": {
+  "book_years": 38,
+  "per_1000_by_band": {
+   "1.5-2.5": 326.3,
+   "2.5-5.0": 47.19,
+   "5.0-7.5": 0.0,
+   "7.5-10.0": 0.0,
+   "10.0-15.0": 0.0
+  },
+  "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | mean4Q"
+ },
+ "part4_boundary_break_2016Q2": {
+  "1.4": {
+   "regulated": {
+    "break": -0.978,
+    "ci95": [
+     -1.4672,
+     -0.4888
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.4 | item 29 | arrears_cases_item5 | quarterly"
+   },
+   "non_regulated": {
+    "break": -0.5933,
+    "ci95": [
+     -0.9287,
+     -0.258
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.4 | item 29 | arrears_cases_item5 | quarterly"
+   }
+  },
+  "1.6": {
+   "regulated": {
+    "break": -1.0837,
+    "ci95": [
+     -1.5264,
+     -0.6411
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.6 | item 29 | arrears_cases_item5 | quarterly"
+   },
+   "non_regulated": {
+    "break": -0.1306,
+    "ci95": [
+     -0.5861,
+     0.3249
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.6 | item 29 | arrears_cases_item5 | quarterly"
+   }
+  },
+  "1.7": {
+   "regulated": {
+    "break": -0.9778,
+    "ci95": [
+     -1.4473,
+     -0.5084
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | quarterly"
+   },
+   "non_regulated": {
+    "break": -0.487,
+    "ci95": [
+     -0.8356,
+     -0.1384
+    ],
+    "n_quarters": 77,
+    "cut": "sheet 1.7 | item 29 | arrears_cases_item5 | quarterly"
+   }
+  }
+ },
+ "pass": true
+}

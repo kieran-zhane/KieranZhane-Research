@@ -1,608 +1,536 @@
-# UK-37 RESULTS - matched-severity dispossession intensity in three enforcement systems (G1+G2, rebuilt)
+# UK-37 RESULTS - the conduct-regulation perimeter and mortgage possession compression inside one country
 
-All numbers below are computed by the pipeline in `code/` on real downloaded
-data (provenance in `data/raw/MANIFEST.md`). Nothing is estimated, assumed or
-carried over without recomputation. SEED=0, deterministic; the only stochastic
-elements are the seeded bootstraps on the US statistics.
+All numbers below are computed by `code/12_within_perimeter.py` on the open FCA
+and Bank of England Mortgage Lenders and Administrators Return, and by
+`code/v2/a4_us_censoring.py` on the shared Freddie Mac loan-level sample.
+SEED=0, deterministic; the only stochastic elements are the seeded Poisson
+bootstraps. A second end-to-end run reproduced the results file byte-identically.
 
-This file was rebuilt after the round-1 red team returned CLAIM_FAILS on 54
-claims with five material failures, all independently confirmed by the
-verifier and by at least one of three referees, all three of whom returned
-major revision. The rebuild is not a patch. The round-1 framing, a single
-2024 cross-section of a pooled regulated-plus-non-regulated English book,
-with a severity attack that could not fail, did not survive, and it is
-withdrawn. The claims list at the end of this file records every withdrawal.
+This file was rebuilt after adversarial protocol v2 certification
+(`00-strategy/ADVERSARIAL-PROTOCOL-V2.md`). The certification is recorded in
+`attacks/ATTACK-REGISTER.md` (written blind by the ADVERSARY before any result
+was seen) and `attacks/V2-RUN.md` (the ANALYST run and the ADJUDICATOR's
+verdicts). The paper's subject changed as a result. What follows is the
+surviving claim, the evidence for it, the evidence against it, and the record
+of what was withdrawn.
 
-Scripts, run in order: `01_fhfa_tables.py`, `02_ie_orders_transcribe.py`,
-`03_us_classification.py`, `04_severity_crosswalk.py`,
-`05_cbi_reconciliation.py`, `06_headline.py`, `07_attack.py` (round-1
-attacks, Attack 1 retained only as the withdrawn diagnostic), `08_support.py`,
-`09_us_km.py` (censoring-aware US delay signature; the S1 classification bug
-is fixed at rebuild), `10_perimeter_panel.py` (new: the regulatory perimeter
-as a first-class scope dimension, and the full year panel),
-`11_attack_composition_bound.py` (new: the replacement severity attack).
-Machine-readable outputs: `results/fhfa_extract.json`, `results/ie_orders.json`,
-`results/us_leg.json`, `results/crosswalk.json`,
-`results/cbi_reconciliation.json`, `results/headline.json`,
-`results/attack.json`, `results/support.json`, `results/us_km.json`,
-`results/perimeter_panel.json`, `results/attack_composition_bound.json`.
-
-Scope carried from Stage 0 and binding: the matched-severity funnel is a
-THREE-system claim (Ireland, England and Wales, United States). Spain has no
-public account-level arrears stock and enters as a flows-and-events panel only.
+Scripts, run in order: `12_within_perimeter.py` (the paper's pipeline),
+`13_withdrawal_sweep.py` (the repository-wide withdrawal sweep),
+`14_methods_code_check.py` (the Methods-versus-code map),
+`9v_visual_abstract.py` (the figure). Machine-readable outputs:
+`results/within_perimeter.json`, `results/withdrawal_sweep.json`,
+`results/methods_code_map.json`. Scripts `01` to `11` are the withdrawn arm's
+pipeline and are retained unaltered as the audit trail; nothing in this file is
+computed by them.
 
 ---
 
-## What the rebuild changed
+## What certification changed
 
-Five material failures, each verified against the artefacts before any code
-was written:
+Five attacks were registered blind against this project. All five fired
+OVERTURNED on their constructed cases before any real number was produced, so
+all five results are admissible under protocol v2 section 2. The adjudicated
+verdicts were:
 
-- F1 PERIMETER. The England and Wales leg used MLAR table 1.7 section C,
-  which pools the FCA-regulated and the non-regulated residential book. The
-  non-regulated book is 21.4 per cent of the 2024 arrears stock and supplies
-  54.2 per cent of the possessions, and it sits outside MCOB and outside the
-  Mortgage Charter, while the Irish comparator is entirely conduct-regulated.
-  The perimeter is now a scope dimension of the grid and the conduct-regulated
-  comparison is the paper's like-for-like headline.
-- F2 CALENDAR. Both series cover sixteen common years. The identical
-  construction gives a ratio from 0.91 to 18.32 on the pooled perimeter and
-  1.27 to 20.11 on the conduct-regulated perimeter. The round-1 abstract
-  quoted a floor of 11.6 from two hand-picked years. The panel is now the
-  paper's spine.
-- F3 THE ATTACK COULD NOT FAIL. Round-1 Attack 1 held both numerators fixed
-  and shrank both denominators, making the matched ratio an algebraic
-  identity in the two stock distributions. Verified to 3.55e-15 in all seven
-  cells on both perimeters. Withdrawn and replaced.
-- F4 UNITS. The abstract and conclusion stated the England and Wales figure
-  as dispossessions per 1,000 accounts more than 90 days past due. The
-  denominator is MLAR item 5, all arrears cases at or above 1.5 per cent of
-  the outstanding balance, which the paper's own crosswalk maps to about 75
-  days past due centrally and 41 days at the grid minimum. Corrected
-  everywhere.
-- F5 CODE BUG. `09_us_km.py` did not implement classification scheme S1: its
-  `classify()` omitted the ALT_ASSIGN union line that `03_us_classification.py`
-  carries, so Maryland fell through to non-judicial and S1 was byte-for-byte
-  S3. Fixed and re-run.
+| attack | subject | verdict |
+|---|---|---|
+| A1 stock saturation and duration composition | the cross-country comparison | OVERTURNED |
+| A2 definitional degrees of freedom | the cross-country comparison | OVERTURNED |
+| A3 measurement variance against institutional variance | the cross-country comparison | OVERTURNED |
+| A4 censoring, portfolio exit and classification | the United States contrast | WEAKENED |
+| A5 product mix, moving boundary, geographic scope | the within-country contrast | SURVIVES |
 
-## The statistic, restated
+Consequences, in order of size:
 
-Fixed in `code/06_headline.py` and now qualified by perimeter and by year:
-completed dispossessions per 1,000 deep-arrears cases, with the two
-abstract-carrying compressions.
+- W1 THE CROSS-COUNTRY ARM IS WITHDRAWN IN FULL. A1, A2 and A3 overturned it
+  three independent ways. It is not retained as a weakened claim, an
+  illustration or a motivating example, and none of its numbers is restated
+  anywhere in this file, in the manuscript, in the response to reviewers or in
+  the figure. `13_withdrawal_sweep.py` checks that assertion mechanically.
+- W2 THE PAPER'S SUBJECT IS NOW THE WITHIN-COUNTRY CONTRAST. What changes when
+  the same legal system, the same market and the same period are split by
+  regulatory perimeter. The sixteen-year panel, the severity schedules and the
+  geographic bound now carry this claim, which is what they were always
+  measuring.
+- W3 THE UNITED STATES ARM IS RETAINED AS A SECONDARY AND EXPLICITLY WEAKER
+  CONTRAST, restricted to the timing statistic that survived A4. Its level
+  contrast is dropped, because A4 could not distinguish it from a random
+  relabelling of states.
+- W4 THREE MECHANICAL FAILURES ARE FIXED. The least-favourable cut is now
+  computed over a candidate space derived by parsing the pipeline sources; the
+  withdrawal is executed and checked repository-wide; and the two statistics
+  described in Methods differently from the way the code computes them are
+  corrected with script and line named.
 
-- The England and Wales over Ireland intensity ratio. England and Wales:
-  MLAR new lender possessions in the calendar year per 1,000 MLAR arrears
-  cases at the Q4 stock, where an arrears case is an account whose arrears
-  balance is at least 1.5 per cent of the outstanding balance, about 75 days
-  past due under the central annuity case and 41 days at the grid minimum.
-  Ireland: completed repossessions including voluntary surrender per 1,000
-  accounts more than 90 days past due at the Q4 stock. The two severity units
-  are not the same, which is why the crosswalk and the matched cells exist,
-  and the ratio is now reported at the conduct-regulated perimeter as the
-  like-for-like cut with the pooled perimeter beside it.
-- The US judicial over non-judicial delay signature at matched D180 severity
-  on the Freddie loan-level panel, measured censoring-aware.
+## The statistic
 
-## Finding 1 (rebuilt headline) - the like-for-like conduct-regulated comparison
+For book b in {regulated, non-regulated} and year Y, with F the possession
+flow in the calendar year and N the arrears stock:
 
-Conduct-regulated perimeter: MLAR section A (FCA-regulated residential
-lending, MCOB and the Mortgage Charter apply) against CBI PDH (primary
-dwelling house, CCMA applies). Q4 convention, counts beside rates.
+    R(b, Y)  = 1000 * F(b, Y) / N(b, Y)
+    CF(b, Y) = R(b, 2009) / R(b, Y)
+    Q(Y)     = CF(regulated, Y) / CF(non-regulated, Y)
 
-| year | system | dispossessions | deep-arrears stock | per 1,000 | 95% CI |
-|---|---|---:|---:|---:|---|
-| 2024 | Ireland PDH, more than 90 days past due | 94 | 26,899 | 3.49 | 2.82 to 4.28 (Poisson) |
-| 2024 | England and Wales regulated, arrears cases at or above 1.5 per cent of balance | 3,758 | 144,309 | 26.04 | 25.22 to 26.89 (Poisson) |
-| 2025 | Ireland PDH, more than 90 days past due | 106 | 21,833 | 4.86 | 3.97 to 5.87 (Poisson) |
-| 2025 | England and Wales regulated | 4,940 | 132,424 | 37.30 | 36.27 to 38.36 (Poisson) |
+The regulated book is return table 1.7 sub-table A (FCA-regulated residential
+lending, to which MCOB and the Mortgage Charter apply). The non-regulated book
+is sub-table B (outside both). A plus B reconciles to C exactly for items 5, 29
+and 35 in all 77 quarters, at a maximum absolute difference of 0.0.
 
-Conduct-regulated ratio: 7.45 (6.07 to 9.14) in 2024 and 7.68 (6.34 to 9.31)
-in 2025.
+Registered convention: numerator is item 29 summed over the four quarters of
+the calendar year (`12_within_perimeter.py:352`); denominator is item 5
+averaged over the four quarter-end stocks (`12_within_perimeter.py:356`); base
+year 2009, fixed by the ADVERSARY before any result was seen. Intervals are a
+Poisson bootstrap redrawing all eight counts at their observed values, 2,000
+draws, SEED=0 (`a5_ew_perimeter.py:111`).
 
-Pooled perimeter, reported alongside and clearly labelled, since the
-non-regulated book is a real part of the English enforcement landscape:
-44.70 against 3.33 per 1,000, ratio 13.41 (11.10 to 16.19) in 2024; 55.59
-against 4.80, ratio 11.58 (9.72 to 13.79) in 2025.
+Q is a ratio of ratios, so anything scaling both books equally in a year, and
+anything fixed within a book across the window, cancels.
 
-The mixed pairing that English regulated book against the whole Irish book
-gives 7.81 (6.46 to 9.45) in 2024 and 7.77 (6.52 to 9.26) in 2025. It is
-reported because the red team quoted it, but it is not the like-for-like cut:
-it compares a conduct-regulated English book with a blended Irish book.
+## Finding 1 - the two-book level panel, 2007 to 2025
 
-The round-1 abstract's floor of 11.6 is outside the entire 2024 and 2025
-conduct-regulated interval, and the "order of magnitude" claim fails: 7.45
-and 7.68 are both below 10. Both are withdrawn.
-
-## Finding 2 - the perimeter decomposition is itself a result
-
-The full three-by-three crossing of MLAR sections A, B and C with CBI PDH,
-BTL and PDH+BTL is in `results/perimeter_panel.json`. The like-for-like
-diagonal, 2024 and 2025:
-
-| pairing | 2024 E&W per 1,000 | 2024 IE per 1,000 | 2024 ratio | 2025 ratio |
-|---|---:|---:|---:|---:|
-| conduct-regulated (A vs PDH) | 26.04 | 3.49 | 7.45 [6.07, 9.14] | 7.68 [6.34, 9.31] |
-| outside the conduct perimeter (B vs BTL) | 113.12 | 2.59 | 43.70 [26.46, 72.17] | 26.60 [17.38, 40.71] |
-| pooled (C vs PDH+BTL) | 44.70 | 3.33 | 13.41 [11.10, 16.19] | 11.58 [9.72, 13.79] |
-
-Inside England and Wales the perimeter spread is 4.34-fold in 2024 (113.12
-against 26.04 per 1,000) and 3.24-fold in 2025 (121.02 against 37.30). The
-non-regulated book is 21.4 per cent of the arrears stock and 54.2 per cent of
-the possessions in 2024, and 21.8 per cent and 47.5 per cent in 2025.
-
-Inside Ireland the spread runs the other way and is small: BTL 2.59 against
-PDH 3.49 per 1,000 in 2024 (0.74x) and 4.55 against 4.86 in 2025 (0.94x).
-Pooling therefore raises the English numerator relative to Ireland's and does
-not raise Ireland's, which is why the pooled ratio is roughly 1.8 times the
-conduct-regulated ratio in 2024.
-
-A 4.3-fold spread inside one national book, under one legal system, one
-housing market and one calendar year, separated only by whether conduct
-regulation applies, is direct evidence for the paper's own proposition that
-enforcement institutions rather than arrears depth set the outcome. It is
-stronger evidence than the cross-country ratio, because everything except the
-perimeter is held fixed.
-
-## Finding 3 (the spine) - the sixteen-year panel
-
-Both series cover 2010 to 2025 on both perimeters. Identical construction to
-Finding 1, Q4 convention, every year.
-
-Conduct-regulated perimeter (MLAR section A over CBI PDH):
-
-| year | IE per 1,000 (n / stock) | E&W per 1,000 (n / stock) | ratio |
+| year | regulated per 1,000 (n / stock) | non-regulated per 1,000 (n / stock) | spread |
 |---|---|---|---:|
-| 2010 | 8.13 (362 / 44,508) | 133.90 (27,163 / 202,864) | 16.46 |
-| 2011 | 8.77 (608 / 69,354) | 144.06 (27,098 / 188,103) | 16.43 |
-| 2012 | 6.53 (603 / 92,349) | 131.30 (23,709 / 180,565) | 20.11 |
-| 2013 | 7.94 (766 / 96,467) | 123.06 (20,173 / 163,932) | 15.50 |
-| 2014 | 16.66 (1,311 / 78,699) | 104.69 (14,254 / 136,159) | 6.28 |
-| 2015 | 24.79 (1,535 / 61,931) | 58.57 (7,077 / 120,836) | 2.36 |
-| 2016 | 30.79 (1,693 / 54,977) | 39.27 (5,874 / 149,586) | 1.27 |
-| 2017 | 28.69 (1,417 / 49,384) | 37.76 (5,156 / 136,541) | 1.32 |
-| 2018 | 19.11 (878 / 45,946) | 33.48 (4,620 / 138,005) | 1.75 |
-| 2019 | 12.72 (535 / 42,065) | 41.08 (5,271 / 128,301) | 3.23 |
-| 2020 | 4.07 (158 / 38,785) | 11.23 (1,459 / 129,940) | 2.76 |
-| 2021 | 3.05 (104 / 34,096) | 10.98 (1,309 / 119,166) | 3.60 |
-| 2022 | 2.71 (81 / 29,841) | 26.68 (3,168 / 118,757) | 9.83 |
-| 2023 | 3.24 (94 / 29,034) | 20.21 (2,946 / 145,751) | 6.24 |
-| 2024 | 3.49 (94 / 26,899) | 26.04 (3,758 / 144,309) | 7.45 |
-| 2025 | 4.86 (106 / 21,833) | 37.30 (4,940 / 132,424) | 7.68 |
+| 2007 | 145.54 (14,502 / 99,644) | 77.79 (13,407 / 172,346) | 0.535 |
+| 2008 | 191.22 (30,803 / 161,088) | 94.51 (16,143 / 170,809) | 0.494 |
+| 2009 | 169.78 (36,978 / 217,797) | 93.85 (15,985 / 170,320) | 0.553 |
+| 2010 | 131.58 (27,163 / 206,443) | 74.02 (10,654 / 143,938) | 0.563 |
+| 2011 | 139.67 (27,098 / 194,019) | 80.01 (10,625 / 132,791) | 0.573 |
+| 2012 | 130.94 (23,709 / 181,074) | 91.03 (10,830 / 118,975) | 0.695 |
+| 2013 | 115.42 (20,173 / 174,783) | 84.16 (9,142 / 108,630) | 0.729 |
+| 2014 | 97.12 (14,254 / 146,760) | 83.95 (7,399 / 88,140) | 0.864 |
+| 2015 | 56.28 (7,077 / 125,754) | 52.49 (4,050 / 77,151) | 0.933 |
+| 2016 | 39.77 (5,874 / 147,695) | 55.12 (3,291 / 59,703) | 1.386 |
+| 2017 | 36.46 (5,156 / 141,418) | 62.07 (3,297 / 53,116) | 1.702 |
+| 2018 | 33.58 (4,620 / 137,601) | 62.76 (2,973 / 47,368) | 1.869 |
+| 2019 | 39.64 (5,271 / 132,964) | 80.66 (3,555 / 44,073) | 2.035 |
+| 2020 | 11.28 (1,459 / 129,331) | 32.92 (1,376 / 41,793) | 2.919 |
+| 2021 | 10.53 (1,309 / 124,260) | 35.04 (1,321 / 37,703) | 3.326 |
+| 2022 | 26.96 (3,168 / 117,525) | 67.24 (2,224 / 33,074) | 2.495 |
+| 2023 | 21.80 (2,946 / 135,139) | 77.77 (2,901 / 37,302) | 3.568 |
+| 2024 | 25.58 (3,758 / 146,895) | 108.53 (4,451 / 41,012) | 4.242 |
+| 2025 | 36.39 (4,940 / 135,746) | 114.59 (4,478 / 39,077) | 3.149 |
 
-Range 1.27 (2016) to 20.11 (2012), a factor of 15.8; median 6.26. Twelve of
-sixteen years fall below the round-1 abstract floor of 11.6.
+Cut: sheet 1.7, item 29, item 5 denominator, four-quarter mean.
 
-Pooled perimeter (MLAR section C over CBI PDH+BTL):
+The ordering REVERSES in 2016. From 2007 to 2015 the regulated book converted
+arrears into possession faster than the non-regulated book; from 2016 it
+converts more slowly, and the gap reaches 4.242 in 2024 (bootstrap 4.069 to
+4.427). This is a divergence in trajectory, not a standing gap, and reporting
+the 2024 level gap alone would misdescribe it.
 
-| year | IE per 1,000 | E&W per 1,000 | ratio |
-|---|---:|---:|---:|
-| 2010 | 8.13 | 110.11 | 13.54 |
-| 2011 | 8.77 | 120.43 | 13.74 |
-| 2012 | 6.34 | 116.07 | 18.32 |
-| 2013 | 8.25 | 111.18 | 13.48 |
-| 2014 | 16.41 | 99.33 | 6.05 |
-| 2015 | 27.86 | 57.42 | 2.06 |
-| 2016 | 37.43 | 43.98 | 1.18 |
-| 2017 | 49.90 | 45.19 | 0.91 |
-| 2018 | 20.94 | 41.18 | 1.97 |
-| 2019 | 12.83 | 51.77 | 4.04 |
-| 2020 | 4.63 | 16.60 | 3.59 |
-| 2021 | 5.00 | 17.03 | 3.40 |
-| 2022 | 3.37 | 35.71 | 10.59 |
-| 2023 | 3.11 | 30.95 | 9.96 |
-| 2024 | 3.33 | 44.70 | 13.41 |
-| 2025 | 4.80 | 55.59 | 11.58 |
+Composition of the two books over the same window: the non-regulated share of
+combined arrears cases fell from 0.439 (2009) to 0.218 (2024) while its share
+of combined possessions rose from 0.302 to 0.542. Between 2009 and 2024 its
+arrears stock fell 76 per cent against the regulated book's 33 per cent.
 
-Range 0.91 (2017) to 18.32 (2012), a factor of 20.2; median 8.01. Eleven of
-sixteen years fall below 11.6. In 2017 the sign reverses: Ireland dispossessed
-more per deep-arrears case than England and Wales, 49.90 against 45.19 per
-1,000.
+## Finding 2 (the headline) - the compression ratio, sixteen years
 
-Two measured facts govern how the panel is read.
+| year | CF regulated | CF non-regulated | Q(Y) | 95% CI |
+|---|---:|---:|---:|---|
+| 2010 | 1.290 | 1.268 | 1.018 | 0.985 to 1.049 |
+| 2011 | 1.216 | 1.173 | 1.036 | 1.005 to 1.069 |
+| 2012 | 1.297 | 1.031 | 1.258 | 1.219 to 1.297 |
+| 2013 | 1.471 | 1.115 | 1.319 | 1.276 to 1.363 |
+| 2014 | 1.748 | 1.118 | 1.564 | 1.511 to 1.621 |
+| 2015 | 3.017 | 1.788 | 1.687 | 1.614 to 1.763 |
+| 2016 | 4.269 | 1.703 | 2.507 | 2.387 to 2.630 |
+| 2017 | 4.657 | 1.512 | 3.080 | 2.935 to 3.232 |
+| 2018 | 5.057 | 1.495 | 3.382 | 3.215 to 3.559 |
+| 2019 | 4.283 | 1.164 | 3.681 | 3.511 to 3.862 |
+| 2020 | 15.050 | 2.851 | 5.280 | 4.884 to 5.741 |
+| 2021 | 16.117 | 2.679 | 6.017 | 5.547 to 6.529 |
+| 2022 | 6.298 | 1.396 | 4.513 | 4.240 to 4.788 |
+| 2023 | 7.788 | 1.207 | 6.454 | 6.118 to 6.828 |
+| 2024 | 6.637 | 0.865 | 7.674 | 7.313 to 8.059 |
+| 2025 | 4.665 | 0.819 | 5.697 | 5.445 to 5.968 |
 
-- The sign reversal is a POOLED-PERIMETER artefact. On the like-for-like
-  conduct-regulated pairing the ratio never falls below 1 in any of the
-  sixteen years; its minimum is 1.27 in 2016. The 2017 pooled reversal is
-  driven by Irish BTL: 2017Q4 records 1,364 voluntary surrenders against 350
-  to 502 in adjacent quarters, of which 1,191 are BTL and 173 PDH, and the
-  BTL segment sits outside the CCMA. So the one year in which the paper's
-  directional claim inverts is a year in which the inversion comes from the
-  segment the perimeter cut removes.
-- The Irish pooled series is PDH-only in 2010 and 2011, because the CBI
-  publishes no BTL cells before 2012Q2. Those two rows are marked in the
-  JSON and are not used for any perimeter statement.
+Cut printed beside every row in `results/within_perimeter.json`: sheet 1.7,
+item 29, item 5 denominator, four-quarter mean, no schedule, f=0.00, no
+product-mix adjustment.
 
-The movements track identifiable institutional events rather than noise. The
-2014 to 2018 collapse of the ratio is Ireland's own post-Dunne repossession
-surge: the 2011 Dunne judgment opened a lacuna in the statutory basis for
-possession orders, the 2013 Land and Conveyancing Law Reform Act closed it,
-and Irish completions rose from 362 in 2010 to 3,413 in 2017 before falling
-back to 109 in 2024. The 2020 to 2021 trough is the COVID possession
-moratorium in both systems, with English possessions falling to 1,309
-(regulated book) in 2021. The 2022 to 2025 recovery is the post-moratorium
-English restart under the 2023 Mortgage Charter. That the ratio moves by a
-factor of sixteen to twenty under an unchanged CCMA and an unchanged MCOB is
-the paper's central finding at rebuild: the wedge is not a regime constant,
-and a single cross-section can be made to yield almost any answer.
+Range 1.018 (2010) to 7.674 (2024), median 3.231. The interval excludes 1 in
+15 of 16 years (the exception is 2010) and Q is at or above the ADVERSARY's
+substantiality floor of 1.5 in 12 of 16. Q rises in 13 of the 15 year-on-year
+steps; the two falls are 2022 and 2025.
 
-## Replacement attack - the composition-null admissibility bound
+The decomposition matters more than the ratio. By 2024 the regulated book's
+possession rate per arrears case had fallen 6.637-fold since 2009. The
+non-regulated book's had NOT fallen: CF is 0.865 in 2024 and 0.819 in 2025,
+that is its 2025 rate is 22 per cent ABOVE its 2009 rate. The compression is a
+trend in one book and its absence in the other, not a shared trend of which one
+book got more.
 
-Round-1 Attack 1 is withdrawn as uninformative (see the next section). Its
-replacement is a test of the same confound that is capable of overturning the
-claim.
+## Finding 3 - the least favourable cut over a DERIVED candidate space
 
-The null. H_comp: there is no enforcement-regime difference. Both systems
-apply the same dispossession-intensity schedule, which depends only on arrears
-depth, and the entire observed difference is the composition of the two
-arrears books.
+Protocol v2: candidate sets are derived, not listed. The space is enumerated by
+parsing the pipeline sources with `ast` (`12_within_perimeter.py:135`): module
+constants, literal for-loop iterables, keyword arguments at call sites and
+function-argument defaults. Eight dimensions discovered:
 
-The test. Under H_comp there exist non-negative bin intensities lambda_b,
-COMMON to both systems, with aggregate intensity lambda_c = sum_b w_cb
-lambda_b, where w_cb is system c's share of its deep-arrears stock in depth
-bin b. The observed ratio is then a ratio of two weighted averages of the same
-numbers, so for every admissible schedule
+| dimension | levels | discovered from |
+|---|---:|---|
+| instrument | 3 | `book_panel(sheet=)` default plus the step-6 loop: 1.7, 1.4, 1.6 |
+| possession numerator | 2 | items whose verified label names a possession flow: 29, 30 |
+| denominator base | 4 | item 5; sum of bands 21 to 25; item 35; deepest band alone (`deep_only`) |
+| denominator convention | 6 | `QUARTER_CONV` in `10_perimeter_panel.py` |
+| severity schedule | 4 | none; NNLS-fitted; the two `FIXED_SCHEDULES` entries |
+| reference distribution | 2 | the two `standard=` arguments at the compression call sites |
+| geographic reallocation | 4 | the literal `for f in [0.0, 0.05, 0.10, 0.15]` |
+| product-mix multiplier | 3 | the `btl_rate_mult=` literals 1.0 and 3.0, plus unadjusted |
 
-    min_b (w_EW,b / w_IE,b) <= theta <= max_b (w_EW,b / w_IE,b).
+Naive product excluding the year: 13,824. Admissible non-year cells: 6,720
+(the product-mix dimension varies on the pooled instrument only, as the
+pipeline varies it, and the reference distribution is inert without a
+schedule). With 16 comparison years: 107,520 cells. Anti-truncation guard (at
+least 24 non-year cells) passes.
 
-The upper bound U is sharp, attained by concentrating all intensity in one
-bin, so no schedule whatever can beat it. It requires no assumption about how
-either dispossession numerator is distributed over severity, which is exactly
-the unpublished quantity round-1 had to assume. If the observed theta exceeds
-U, composition cannot generate the gap. If theta lies at or below U, H_comp
-survives and that year's gap is fully attributable to composition.
+| year | min Q | 95% CI | median over cells | winning cut |
+|---|---:|---|---:|---|
+| 2010 | 0.633 | 0.601 to 0.667 | 1.122 | 1.6 / 29 / item 35 / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2011 | 0.576 | 0.544 to 0.611 | 1.197 | 1.6 / 29 / bands / Q3 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2012 | 0.693 | 0.639 to 0.750 | 1.407 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2013 | 0.591 | 0.542 to 0.645 | 1.530 | 1.6 / 29 / deepest band / Q3 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2014 | 0.630 | 0.573 to 0.694 | 1.745 | 1.6 / 29 / deepest band / Q1 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2015 | 0.401 | 0.360 to 0.448 | 1.928 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
+| 2016 | 0.297 | 0.262 to 0.339 | 2.988 | 1.6 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / none |
+| 2017 | 0.694 | 0.617 to 0.774 | 3.912 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.00 / none |
+| 2018 | 0.576 | 0.513 to 0.647 | 4.340 | 1.6 / 29 / item 35 / Q2 / fitted / reg2009 / f=0.00 / none |
+| 2019 | 0.973 | 0.888 to 1.066 | 4.741 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.15 / none |
+| 2020 | 1.046 | 0.889 to 1.239 | 6.370 | 1.6 / 29 / item 35 / Q2 / fitted / reg2009 / f=0.15 / none |
+| 2021 | 1.224 | 1.051 to 1.422 | 8.076 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.15 / none |
+| 2022 | 1.392 | 1.239 to 1.573 | 5.973 | 1.6 / 29 / item 35 / Q2 / fitted / non2009 / f=0.15 / none |
+| 2023 | 1.650 | 1.544 to 1.760 | 8.149 | 1.7 / 30 / item 5 / Q4 / fitted / reg2009 / f=0.15 / k=3 |
+| 2024 | 2.512 | 2.363 to 2.661 | 10.090 | 1.7 / 30 / item 5 / Q4 / fitted / reg2009 / f=0.15 / k=3 |
+| 2025 | 1.647 | 1.526 to 1.797 | 8.699 | 1.6 / 29 / item 5 / Q2 / fitted / non2009 / f=0.15 / none |
 
-Bins are the paper's own loose crosswalk used as a partition: 91 to 180 days
-against 1.5 to 2.5 per cent of balance; 181 to 720 days against 2.5 to 10 per
-cent; more than 720 days against 10 per cent or more. The Irish over-720-day
-bucket begins 2012Q3, so the three-bin form runs 2012 to 2025 and a two-bin
-form runs the whole panel. Both intensities are taken on the stock the bins
-partition, that is the England and Wales arrears stock excluding cases already
-in possession, so the theta in this table is the excluding-in-possession cell
-(13.95 pooled in 2024, not 13.41).
+The claim is stated at this boundary and not at a flattering scope:
 
-Conduct-regulated perimeter, three-bin loose crosswalk:
+- In the three comparison years the ADVERSARY registered, 2023 to 2025, the
+  least-favourable cell of 6,720 gives 1.650, 2.512 and 1.647, every interval
+  excludes 1, and 100 per cent of cells in each of those years are at or above
+  1.5.
+- Over the whole sixteen-year panel it does NOT hold: min Q falls below 1.5 in
+  13 of 16 years and below 1.0 in 10, and the least favourable cell over
+  everything is 0.297 (2016).
+- The pre-2019 winning cells all use the securitised instrument together with
+  either the deepest-band or the loan-book denominator. No cell is excluded.
+  They are published definitions applied to published data.
 
-| year | theta observed | 95% CI | admissible band under H_comp | theta / U | verdict |
-|---|---:|---|---|---:|---|
-| 2012 | 21.07 | 19.43 to 22.84 | 0.374 to 1.691 | 12.46 | REJECTED |
-| 2013 | 16.12 | 15.00 to 17.33 | 0.284 to 2.137 | 7.54 | REJECTED |
-| 2014 | 6.51 | 6.15 to 6.88 | 0.229 to 2.957 | 2.20 | REJECTED |
-| 2015 | 2.42 | 2.29 to 2.55 | 0.220 to 3.136 | 0.77 | NULL SURVIVES |
-| 2016 | 1.29 | 1.23 to 1.37 | 0.423 to 2.355 | 0.55 | NULL SURVIVES |
-| 2017 | 1.34 | 1.26 to 1.42 | 0.459 to 2.217 | 0.60 | NULL SURVIVES |
-| 2018 | 1.78 | 1.65 to 1.91 | 0.505 to 2.201 | 0.81 | NULL SURVIVES |
-| 2019 | 3.29 | 3.01 to 3.60 | 0.497 to 2.067 | 1.59 | REJECTED |
-| 2020 | 2.78 | 2.36 to 3.27 | 0.526 to 1.938 | 1.43 | REJECTED |
-| 2021 | 3.63 | 2.98 to 4.44 | 0.560 to 1.866 | 1.95 | REJECTED |
-| 2022 | 9.98 | 8.01 to 12.44 | 0.554 to 1.836 | 5.44 | REJECTED |
-| 2023 | 6.38 | 5.20 to 7.83 | 0.544 to 1.698 | 3.75 | REJECTED |
-| 2024 | 7.64 | 6.23 to 9.38 | 0.607 to 1.508 | 5.07 | REJECTED |
-| 2025 | 7.96 | 6.57 to 9.64 | 0.578 to 1.655 | 4.81 | REJECTED |
+## Finding 4 - the registered specification battery
 
-Pooled perimeter, three-bin loose: rejected in the same ten years, null
-survives in the same four; 2024 theta 13.95 against U 1.583, theta/U 8.82.
-
-Outcome. The attack CAN fail and it DOES fail, in 2015 to 2018 on both
-perimeters, where the observed ratio lies inside the admissible band and
-composition alone accounts for the whole gap. Under the tight band-edge
-variant of the crosswalk (middle bin opening at 5.0 per cent rather than 2.5)
-the null also survives 2019 to 2021, so seven of fourteen years. In 2024, on
-the conduct-regulated perimeter, the observed ratio of 7.64 is 5.07 times the
-largest ratio any common depth schedule can produce, and the 95 per cent lower
-bound of 6.23 is more than four times U. The composition confound is therefore
-rejected in the years the paper's headline is drawn from and NOT rejected in
-the mid-decade parity years, which is exactly the discrimination the round-1
-attack was incapable of.
-
-Second form, on the panel. Under H_comp with a schedule stable over time, all
-movement in theta must come from movement in the two depth profiles. The
-largest multiplicative movement any fixed admissible schedule can produce
-across the panel is max_t U_t / min_t L_t. Observed movement is 16.27 against
-an admissible 14.25 on the conduct-regulated perimeter and 20.75 against 8.31
-on the pooled perimeter. Composition cannot generate the observed time
-variation on either perimeter, but the margin on the conduct-regulated
-perimeter is narrow (1.14x) and this form of the test is reported as
-suggestive rather than decisive. The per-year form above is the binding one.
-
-## Withdrawn - round-1 Attack 1 was an algebraic identity
-
-Verified, not asserted. With both numerators held fixed at every cut,
-
-    theta_s = theta_base x (N_IE,s / N_IE,90) / (N_EW,s / N_EW,all),
-
-and the maximum absolute deviation between the predicted and the actual value
-across all seven cells is 3.55e-15 on the pooled perimeter and 3.55e-15 on the
-conduct-regulated perimeter. No dispossession count enters the comparison of
-one cell with another, so the table carries no information about dispossession
-propensity conditional on depth, and the widening is guaranteed whenever
-Ireland's stock is the deeper of the two, which is the confound's own premise.
-
-The decomposition by side shows where the widening came from. On the pooled
-perimeter in 2024, deepening the IRISH cut alone NARROWS the ratio, 13.95 to
-12.17 at more than 180 days to 8.07 at more than 720 days; deepening the
-ENGLISH band edge alone WIDENS it, 13.95 to 17.41 to 25.18 to 32.94 to 41.45.
-On the conduct-regulated perimeter the same pattern holds, 7.65 to 6.58 to
-4.23 on the Irish side and 7.65 to 9.56 to 13.88 to 18.14 to 22.74 on the
-English side. All of the reported widening came from raising the English band
-edge.
-
-Two further round-1 statements about that table fail. The first row of round-1
-Table 4, more than 90 days matched to at least 1.5 per cent, applies no
-severity restriction to England and Wales at all: bands at or above 1.5 per
-cent is every published band, and 176,451 is item 5 (183,658) minus the
-in-possession band. It is numerically the same cell as the convention grid's
-Q4 excluding-in-possession cell, 13.95. The "widens from 14.0 at the loosest
-90-day match" claim therefore attributed a scope change to severity matching.
-The second is the claim that the loosest matched cell is not statistically
-distinguishable from the unmatched headline while the deeper cells are: every
-cell shares the identical numerators, so the difference between any two of
-them has zero sampling variance and no such test is defined.
-
-For completeness the matched cells are recomputed on each perimeter, and they
-move with the perimeter exactly as the unmatched cells do. Conduct-regulated,
-2024: 7.65, 9.56, 13.88 at the 90-day match; 8.23, 11.95, 15.62 at 180 days;
-12.59 at more than 720 days. Pooled, 2024: 13.95, 17.41, 25.18; 15.18, 21.97,
-28.73; 23.98. They are reported as a description of the two books' relative
-depth, which is what they are, and not as evidence.
-
-## Attack 2 (retained) - stock-flow consistency, now run inside each perimeter
-
-The round-1 convention grid varied the denominator quarter, the England and
-Wales in-possession scope and the Irish numerator scope. It is retained and
-re-run inside each perimeter, so the perimeter enters the grid rather than
-sitting outside it. Like-for-like cells (Irish numerator including voluntary
-surrender, matching MLAR voluntary possession):
-
-| year | conduct-regulated | pooled | outside the perimeter |
+| specification | 2023 | 2024 | 2025 |
 |---|---|---|---|
-| 2024 | 7.45 to 8.13 | 13.41 to 14.91 | 43.70 to 53.32 |
-| 2025 | 7.68 to 8.91 | 11.58 to 13.74 | 26.24 to 34.53 |
+| base | 6.454 [6.118, 6.828] | 7.674 [7.313, 8.059] | 5.697 [5.445, 5.968] |
+| severity standardised, fitted, reg2009 standard | 4.281 [4.058, 4.529] | 5.600 [5.336, 5.880] | 4.148 [3.965, 4.346] |
+| severity standardised, fitted, non2009 standard | 4.281 [4.058, 4.529] | 5.600 [5.336, 5.880] | 4.148 [3.965, 4.346] |
+| severity standardised, geometric 1:2:4:8:16 | 12.960 [12.286, 13.711] | 14.654 [13.963, 15.388] | 10.836 [10.358, 11.352] |
+| severity standardised, band midpoints | 10.226 [9.695, 10.818] | 11.672 [11.122, 12.257] | 8.648 [8.266, 9.060] |
+| product mix, BTL rate = owner-occupier | 6.454 [6.118, 6.828] | 7.674 [7.313, 8.059] | 5.697 [5.445, 5.968] |
+| product mix, BTL rate = 3x owner-occupier | 3.957 [3.751, 4.186] | 4.673 [4.453, 4.907] | 3.450 [3.298, 3.614] |
+| geographic bound f = 0.05 | 6.078 [5.751, 6.451] | 7.169 [6.836, 7.551] | 5.388 [5.143, 5.659] |
+| geographic bound f = 0.10 | 5.774 [5.462, 6.100] | 6.759 [6.441, 7.107] | 5.137 [4.917, 5.371] |
+| geographic bound f = 0.15 | 5.521 [5.212, 5.859] | 6.419 [6.117, 6.743] | 4.929 [4.707, 5.165] |
+| numerator item 30 (possession sales) | 5.060 [4.731, 5.390] | 6.613 [6.229, 7.038] | 5.872 [5.551, 6.211] |
+| denominator item 35 (whole loan book) | 6.249 [5.930, 6.603] | 8.028 [7.669, 8.432] | 6.603 [6.313, 6.901] |
+| denominator excluding in-possession | 6.831 [6.470, 7.228] | 8.340 [7.948, 8.769] | 6.361 [6.072, 6.660] |
+| denominator deepest band only | 34.168 [32.177, 36.459] | 39.440 [37.270, 41.760] | 29.524 [28.052, 31.099] |
+| instrument 1.4 (unsecuritised) | 5.737 [5.326, 6.168] | 6.432 [6.043, 6.849] | 6.879 [6.495, 7.293] |
+| instrument 1.6 (securitised) | 8.147 [7.356, 9.020] | 9.759 [8.996, 10.635] | 3.994 [3.683, 4.328] |
+| convention Q4 | 5.561 [5.272, 5.891] | 7.267 [6.919, 7.642] | 5.428 [5.185, 5.679] |
+| convention Q1 | 7.471 [7.082, 7.895] | 8.249 [7.865, 8.673] | 6.076 [5.797, 6.359] |
+| convention Q2 | 7.064 [6.694, 7.472] | 7.825 [7.462, 8.219] | 5.769 [5.515, 6.037] |
+| convention Q3 | 5.987 [5.678, 6.340] | 7.347 [7.017, 7.732] | 5.508 [5.260, 5.770] |
+| convention prevQ4 | 7.892 [7.473, 8.341] | 8.696 [8.288, 9.143] | 7.231 [6.901, 7.569] |
 
-The least favourable like-for-like cell on each perimeter remains the named Q4
-convention itself. The convention grid moves the ratio by at most 9 per cent
-in 2024; the perimeter moves it by 80 per cent and the calendar by a factor of
-sixteen. Attack 2 outcome: SURVIVES, but it is no longer the paper's primary
-uncertainty object, because it varies the two things that barely matter.
+Pre-boundary basis (2009 against 2014 and 2015, no quarter from 2016Q2 on):
+1.564 [1.511, 1.621] and 1.687 [1.614, 1.763]. Both above 1.5, both excluding
+1: the divergence was already open before the perimeter moved.
 
-## The least favourable defensible cut
+2016Q2 level break in log possessions per arrears case against a linear trend:
 
-Over the enlarged space of 164 candidate cuts (perimeter pairing x convention
-x matched severity x year):
+| instrument | regulated | non-regulated |
+|---|---|---|
+| 1.7 | -0.978 [-1.447, -0.508] | -0.487 [-0.836, -0.138] |
+| 1.4 | -0.978 [-1.467, -0.489] | -0.593 [-0.929, -0.258] |
+| 1.6 | -1.084 [-1.526, -0.641] | -0.131 [-0.586, +0.325] |
 
-- over everything: 0.91, the 2017 pooled-perimeter Q4 cell, in which Ireland
-  dispossessed more per deep-arrears case than England and Wales;
-- over everything on the conduct-regulated perimeter: 1.27, the 2016 cell;
-- over 2024 and 2025, all perimeters and conventions: 7.45, the 2024
-  conduct-regulated Q4 cell including in-possession cases;
-- over 2022 to 2025 on the conduct-regulated perimeter: 6.24, the 2023 cell.
+Registered falsification clauses, read mechanically:
 
-The paper quotes 7.45 (6.07 to 9.14) as the 2024 like-for-like figure, 6.24 as
-the least favourable cut in the post-moratorium window it is willing to
-defend, and 0.91 as the least favourable cut over the whole panel, and it
-states plainly that there is no single defensible floor because the quantity is
-not a constant.
+- Interval covers 1.0 in 0 of 3 comparison years under severity
+  standardisation (either standard), under the product-mix equal-rate
+  specification, and at f = 0.10. NOT TRIGGERED.
+- Q below 1.5 in 0 of 3 comparison years under severity standardisation
+  (minimum 4.148). NOT TRIGGERED.
+- The 2016Q2 clause required the non-regulated break above 0.35 in absolute
+  value WHILE the regulated break was below 0.15. The regulated break is
+  -0.978 and the non-regulated -0.487: the break is TWICE AS LARGE in the
+  regulated book, the opposite of the pattern the attack was written to catch.
+  NOT TRIGGERED.
+- WEAKENED clause on the securitised instrument: 1.6 differs from 1.7 by
+  factors of 1.262, 1.272 and 1.426, inside the registered factor of 2. NOT
+  TRIGGERED.
 
-## Finding 4 - the US delay signature, with the S1 bug fixed
+Verdict SURVIVES.
 
-`09_us_km.py`'s `classify()` omitted the line that assigns Maryland to the
-judicial set under scheme S1, so S1 was byte-for-byte identical to S3 in the
-round-1 `us_km.json`. Fixed; every S1 figure is recomputed.
+Two properties of the estimator, reported rather than repaired:
 
-| scheme | n judicial / non-judicial | KM median (months) | KM delay ratio (95% CI) | hazard per 1,000 loan-years (ratio) | q40 ratio | RMST ratio | P(completion) |
-|---|---|---|---|---|---:|---:|---|
-| S0 baseline | 79,790 / 91,685 | 125 / 102 | 1.226 (1.125 to 1.316) | 90.1 / 130.7 (0.690) | 1.968 | 1.065 | 0.309 / 0.363 |
-| S1 practice, Maryland judicial | 83,948 / 96,665 | 128 / 113 | 1.133 (1.052 to 1.248) | 88.7 / 125.8 (0.705) | 1.771 | 1.056 | 0.305 / 0.356 |
-| S2 ambiguous to judicial | 88,928 / 91,685 | 138 / 102 | 1.353 (1.240 to 1.471) | 86.9 / 130.7 (0.665) | 2.065 | 1.086 | 0.301 / 0.363 |
-| S3 ambiguous to non-judicial | 79,790 / 100,823 | 125 / 117 | 1.068 (0.976 to 1.147) | 90.1 / 122.4 (0.736) | 1.605 | 1.040 | 0.309 / 0.351 |
-| S4 excluding COVID entries | 64,558 / 72,158 | 65 / 30 | 2.167 (2.065 to 2.233) | 109.8 / 171.5 (0.640) | 2.222 | 1.162 | 0.377 / 0.457 |
-| S5 GFC-era entries only | 36,833 / 43,763 | 59 / 24 | 2.458 (2.375 to 2.609) | 108.5 / 179.3 (0.605) | 2.438 | 1.258 | 0.444 / 0.541 |
+- The reference distribution cancels EXACTLY, because the standardisation
+  enters Q as a ratio of ratios, so the 2009 regulated and 2009 non-regulated
+  standards give identical Q by construction. Only the assumed band schedule
+  matters, which is why three are reported.
+- The NNLS-fitted common schedule is economically perverse: on 38 book-years it
+  loads 326.30 per 1,000 on the 1.5 to 2.5 per cent band, 47.19 on the 2.5 to
+  5.0 per cent band and ZERO on the three deepest bands. That is evidence
+  against the common-schedule null the standardisation assumes.
 
-Round-1 reported S1 as KM medians 125/117, delay ratio 1.07 (0.98 to 1.15),
-hazard 90/122 = 0.74. Every one of those was S3. The corrected S1 gives
-medians 128/113, delay ratio 1.133 (1.052 to 1.248) and hazard ratio 0.705.
+Positive control (required before the result is admissible). Synthetic two-book
+quarterly panel 2007Q1 to 2025Q4, true Q = 1 by construction, non-regulated
+deepest-band share falling 0.40 to 0.12 and 20 per cent of its accounts
+reclassified into the regulated book at 2016Q2. A5 run unchanged returns
+OVERTURNED on both criteria: severity-standardised Q covers 1.0 in 3 of 3 years
+(1.053, 1.001, 0.938) and the 2016Q2 break is -0.711 non-regulated against
++0.143 regulated. Unstandardised Q on the control is 0.148 to 0.189.
 
-Consequences. The round-1 statement that the KM delay interval touches 1 at
-"schemes S1 and S3" is false: only S3 touches 1. The judicial-slower sign is
-robust at every classification cut on all four magnitudes. The hazard-ratio
-range across the four classification cuts is 0.665 to 0.736, so non-judicial
-states complete forced sales 1.36 to 1.50 times as fast; the round-1 abstract
-floor of "at least 1.36 times" survives the fix, at 1.358 exactly.
+Registered SECOND control FAILED, and is reported as a failed prediction.
+Restricting both books to the deepest published band was predicted to move Q
+toward 1 by at least 25 per cent of the log distance. It moves Q AWAY from 1
+by 0.894, 0.803 and 0.946 of that distance. The severity standardisation closes
+only 0.220, 0.155 and 0.182 of it. The prediction about the direction of
+the composition confound was wrong; the primary control fires, so A5 is
+admissible.
 
-Correction carried from round 1: the manuscript asserted both that under half
-of D180 loans ever complete and that 56 to 58 per cent do. The raw completion
-share is 0.309 and 0.363; 1 - S_min is 0.441 and 0.416, so the Kaplan-Meier
-curve implies 55.9 and 58.4 per cent eventual completion under an
-independent-censoring assumption that non-foreclosure terminations violate.
-The two are different estimators and only the raw share is assumption-free.
-The manuscript now reports the raw shares and states that the KM quantities
-are cause-specific under an independent-censoring assumption that competing
-exits (prepayment, cure, modification, short sale) do not satisfy, and no
-longer describes the estimator as an unqualified improvement over the
-literature.
+## Finding 5 - what does NOT survive: the level contrast
 
-## Finding 5 - the Irish funnel is saturated, not empty (unchanged)
+Applying the same least-favourable rule to the LEVEL spread (non-regulated rate
+over regulated rate in the same year) over the same 6,720 cells:
 
-Per 1,000 accounts more than 90 days past due, 2024: 141 in legal proceedings
-(stock), 35 new possession proceedings lodged in the year, 4.3 possession
-orders granted, 3.3 completed dispossessions of which 1.6 on foot of an order.
-The probability that a decided Circuit Court possession case ends in a granted
-order is 0.472 (Wilson 0.416 to 0.528) in 2024. Orders granted fell 87 per
-cent from 2016 to 2024, from 1,088 to 141.
+| year | min spread | 95% CI | winning cut |
+|---|---:|---|---|
+| 2010 | 0.034 | 0.033 to 0.035 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2010 |
+| 2011 | 0.039 | 0.038 to 0.040 | 1.7 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2011 |
+| 2012 | 0.048 | 0.047 to 0.050 | 1.7 / 30 / deepest band / Q2 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2012 |
+| 2013 | 0.050 | 0.049 to 0.052 | 1.7 / 29 / deepest band / Q1 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2013 |
+| 2014 | 0.058 | 0.056 to 0.060 | 1.7 / 30 / deepest band / Q1 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2014 |
+| 2015 | 0.048 | 0.044 to 0.053 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / non2009 / f=0.00 / none / 2015 |
+| 2016 | 0.038 | 0.034 to 0.042 | 1.6 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / none / 2016 |
+| 2017 | 0.354 | 0.339 to 0.371 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2017 |
+| 2018 | 0.351 | 0.334 to 0.368 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2018 |
+| 2019 | 0.473 | 0.452 to 0.495 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2019 |
+| 2020 | 0.602 | 0.569 to 0.635 | 1.7 / 30 / deepest band / Q1 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2020 |
+| 2021 | 0.818 | 0.755 to 0.882 | 1.7 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2021 |
+| 2022 | 0.602 | 0.561 to 0.645 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2022 |
+| 2023 | 0.744 | 0.699 to 0.789 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2023 |
+| 2024 | 0.961 | 0.910 to 1.015 | 1.7 / 30 / item 5 / prevQ4 / fitted / reg2009 / f=0.00 / k=3 / 2024 |
+| 2025 | 0.954 | 0.905 to 1.003 | 1.7 / 30 / item 5 / Q1 / fitted / reg2009 / f=0.00 / k=3 / 2025 |
 
-Corrections carried from round 1. The measured 2017 Circuit Court share of
-incoming possession cases is 77.5 per cent (3,055 / 3,941), not 78; the range
-is 77.5 to 94 per cent. The granted-plus-not-granted identity is checkable in
-six of the nine years in the orders table, holds in five, fails in one (2020,
-where the published table is internally short by 20 cases) and is untestable
-in three (2016 and 2019 have no published Circuit Court resolved-by-court
-count; 2018 has no published not-granted figure). The round-1 phrasing
-"exactly in every year except 2020" overstated the coverage of the check.
+The minimum is below 1.0 in ALL 16 years. The 4.242 level spread of Finding 1
+can be driven to 0.961 in 2024 and to 0.034 in 2010. The paper therefore does
+NOT claim that the non-regulated book dispossesses more per arrears case; it
+claims that its conversion of arrears into possession did not fall while the
+regulated book's fell six to seven-fold, which is what survives.
 
-## Finding 6 - the whole-Enterprise US book (unchanged)
+The asymmetry is structural. The level spread compares two books at one date,
+so any reweighting between them moves it directly. Q is a ratio of ratios, so
+only an adjustment that changes DIFFERENTLY in the two books over time can
+move it.
 
-On the combined Fannie Mae and Freddie Mac book of 30.9 million loans, the
-Enterprises completed 12,059 forced sales in 2024 against a mean 60-plus-day
-stock of 230,250, or 52.4 per 1,000, ranging 46.9 to 62.7 across 2022 to 2025,
-with 343 foreclosure starts per 1,000. The severity grain (60 days) is
-shallower than the Irish cut (90 days), so the comparison is reported
-qualitatively and the round-1 "about 16 times Ireland's deep-arrears
-intensity" multiple is dropped.
+## Finding 6 (secondary, WEAKENED) - procedural friction without conduct regulation
 
-## Finding 7 - Spain as a flows panel (unchanged, one correction)
+Purpose: to separate "any friction between arrears and sale compresses the
+level" from "a conduct perimeter compresses the level". Judicial foreclosure is
+procedural friction with no conduct-regulation content.
 
-Mortgage evictions carried out per same-year foreclosure filing: 0.31 in 2013,
-peak 0.82 in 2019, 0.36 in 2021, 0.27 in 2023, 0.22 in 2024, 0.14 in 2025,
-with 23,164 filings and 5,073 mortgage evictions in 2024. The round-1 text
-gave 0.34 for 2021; the measured value is 0.362 (27,874 filings, 10,103
-evictions) and the round-1 appendix table already printed 0.36. Corrected.
+Freddie loan-level sample, panel end 202509. 181,514 severity entrants;
+145,112 with at least 60 months of follow-up. A4 verdict: WEAKENED.
 
-## Finding 8 - Ireland's shadow stock inside the courts (one correction)
+WHAT SURVIVED, and is used:
 
-Of in-court possession cases past their first hearing at 2024Q4, on a base of
-4,615, 39.7 per cent had been past that hearing for more than two years and
-23.6 per cent for more than five. At 2025Q4, on a base of 5,039, the figures
-are 38.0 and 18.5 per cent. Both shares FELL between the two observations, and
-the count above five years fell from 1,088 to 933 while the under-one-year
-count rose from 1,842 to 2,067. The round-1 claim that the in-court stock is
-ageing is therefore not supported by the two available observations and is
-withdrawn; the stock is getting younger on this window.
+- Follow-up-equalised judicial over non-judicial median months from severity
+  entry to forced sale within 60 months: 1.33 to 2.25 in every entry year 2000
+  to 2019; below the registered 1.25 threshold only in the 2020 cohort, 1 of 22
+  years, under all four assignments of the five contested states.
+- Pooled duration ratio 1.727. Leave-one-state-out over the 13 states above 5
+  per cent of severity entries: largest movement 10.5 per cent (Florida),
+  inside the registered 25 per cent.
+- Permutation control, 1,000 draws, SEED=0: observed 1.727 outside the null
+  interval [0.750, 1.417], p = 0.000.
 
-## Finding 9 - the CBI repossession-series reconciliation
+WHAT DID NOT SURVIVE, and is DROPPED:
 
-The published possession-stock identity balances exactly in 42.5 per cent of
-the 186 fully populated cells, maximum residual 260, mean absolute residual
-9.3. Of the 58 partially populated cells, 24 are zero-consistent and 34 carry
-a residual the absent cell would absorb. Reconstructing them bounds the annual
-flows: the largest understatement is 78 properties in 2018; in the named years
-the bound is a single property, 109 against 110 in 2024 and 127 against 128 in
-2025.
+- The level difference in P(forced sale within 60 months of entry). Its sign
+  flips between the two competing-risk extremes in 5 to 6 of 22 entry years
+  depending on classification; its absolute value exceeds 10 percentage points
+  in 7 to 9 of them; and the pooled difference of -9.66 points lies INSIDE the
+  permutation null interval [-10.45, +11.62] with p = 0.083. A contrast a
+  random relabelling of states reproduces is not evidence. No level statement
+  is made from this arm.
 
-Correction. The round-1 claim that the headline is "unaffected at two decimal
-places" is false. On the pooled perimeter the upper bound moves the 2024 Irish
-rate from 3.3339 to 3.3645 (3.33 to 3.36) and the ratio from 13.4067 to
-13.2848; in 2025 the ratio moves from 11.5767 to 11.4862. Under the round-1
-least-favourable-cut rule the abstract should have read 11.5, not 11.6. The
-claim is withdrawn; the reconciliation bound is now reported as moving the
-ratio by about 1 per cent, which is an order of magnitude smaller than the
-perimeter and two orders smaller than the calendar, and it is not the binding
-uncertainty.
+Limits stated rather than buried: different estimand from the main arm (cohort
+duration against period rate, so no number crosses between them); inference at
+loan level while judicial status varies at state level; and the arm is
+WEAKENED by its own adjudication.
 
-## Claims withdrawn at rebuild
+## Finding 7 - what could not be identified
 
-1. That a stock-flow convention grid never takes the like-for-like ratio below
-   13.4 in 2024 or 11.6 in 2025, and that "at least 11.6" is the
-   least-favourable defensible cut. Withdrawn: the conduct-regulated perimeter
-   gives 7.45 and 7.68, outside the entire quoted interval, and the calendar
-   gives 0.91.
-2. That no convention brings the two systems within an order of magnitude of
-   one another. Withdrawn: 7.45 and 7.68 are below 10, and eleven of sixteen
-   panel years are below 11.6.
-3. That the comparison is between two conduct-regulated European systems.
-   Withdrawn as a description of the pooled measure; retained only for the
-   section-A against PDH cut, which the paper now leads with.
-4. That severity matching strengthens the result and that the matched cells
-   are stronger than the named statistic. Withdrawn: the matched cells are an
-   algebraic identity in the two stock distributions, verified to 3.55e-15.
-5. That 13.4 is a floor with respect to the matching operation. Withdrawn for
-   the same reason; deepening the Irish cut alone narrows the ratio to 8.07
-   pooled and 4.23 conduct-regulated.
-6. That the ratio widens from 14.0 at the loosest 90-day match. Withdrawn:
-   that cell applies no severity restriction to England and Wales and is the
-   in-possession scope toggle, not matching.
-7. That the loosest matched cell is not statistically distinguishable from the
-   unmatched headline while the deeper cells are. Withdrawn: the cells share
-   numerators, so no such test is defined.
-8. That England and Wales completed 44.70 dispossessions per 1,000 accounts
-   more than 90 days past due. Withdrawn as a units error: the denominator is
-   arrears cases at or above 1.5 per cent of balance, about 75 days past due
-   centrally and 41 at the grid minimum.
-9. That the KM delay interval touches 1 at schemes S1 and S3. Withdrawn: only
-   S3, after the S1 code bug is fixed.
-10. That the S1 practice convention assigns Maryland to judicial in the
-    delivered results. Withdrawn as a Methods-versus-code mismatch, now fixed.
-11. That 56 to 58 per cent of D180 loans ever complete a forced sale.
-    Withdrawn as an estimator confusion; the raw completion shares are 0.309
-    and 0.363, and the KM figure rests on an independent-censoring assumption
-    that competing exits violate.
-12. That the censoring-aware estimator is a methodological improvement over
-    the published literature. Weakened: it corrects completer-conditioning but
-    treats competing risks as independent censoring, so it substitutes one
-    bias for another. Now stated as such.
-13. That the ratio intervals are exact Clopper-Pearson. Withdrawn:
-    `common37.poisson_rate_ratio_ci` inverts a Wilson score interval. Text
-    corrected to "Wilson score" and "exact" deleted from every ratio interval.
-    The Poisson intervals on counts are genuinely exact (Garwood) and keep the
-    label.
-14. That the reconciliation leaves the headline unaffected at two decimal
-    places. Withdrawn: it moves the 2024 Irish rate from 3.33 to 3.36.
-15. That the Irish in-court stock is ageing. Withdrawn: both duration shares
-    fell between the two available observations.
-16. That the Spanish evictions-per-filing ratio was 0.34 in 2021. Corrected to
-    0.36.
-17. That the Circuit Court carries 78 to 94 per cent of incoming possession
-    cases. Corrected to 77.5 to 94 per cent.
-18. That granted plus not-granted equals the Circuit Court resolved count in
-    every year except 2020. Corrected: checkable in six of nine years.
-19. That the US whole-Enterprise book completes at about 16 times Ireland's
-    deep-arrears intensity. Withdrawn as a units mismatch (60-day against
-    90-day denominators); the qualitative statement is kept.
-20. That two attacks were pre-specified. Corrected: SPEC.md pre-specified
-    four. Attack 2 of the four (least-favourable scope cut) and the feasible
-    half of Attack 3 (BTL against PDH, regulated against non-regulated) were
-    not run in round 1 and are the two cuts that broke the headline. Both are
-    run now.
+The cross-country comparison is withdrawn. The reason, without restating any of
+its numbers:
+
+- A1 replaced the stock denominator with an identically constructed entry-flow
+  denominator and recomputed on entry cohorts. The registered cohort statistic
+  fell below the registered threshold in 9 of 12 covered entry years (75.0 per
+  cent, above the registered 50 per cent ceiling), and the flow-matched ratio
+  inverted relative to the stock-based one in 6 of 16 years. OVERTURNED.
+- A2 enumerated the published definitional choices on both sides (583,200
+  non-year cells, derived programmatically). The min-over-grid ratio fell below
+  the registered substantiality threshold in 15 of 16 years (93.8 per cent) and
+  reversed the ordering of the two countries, at counts above 30 events on both
+  sides, in 14 years. OVERTURNED.
+- A3 compared between-country dispersion with the dispersion produced inside
+  each country by defensible measurement choices alone. The statistic was below
+  1.0 in 15 of 15 covered years, pooled 0.516, and the permutation p-value
+  against random reassignment of country labels was 1.000, meaning the observed
+  between-country signal is SMALLER than under random relabelling. OVERTURNED.
+
+Reading: on published aggregates with incompatible severity units bridged by a
+crosswalk, the comparison is not identified. Instrument noise exceeds
+institutional signal. That is a result about the design, and it is why this
+paper is a within-country paper.
+
+## Mechanical fixes recorded
+
+(a) THE LEAST-FAVOURABLE CUT NOW USES A DERIVED CANDIDATE SPACE. The previous
+draft's space of 164 cuts was hand-written and omitted dimensions the pipeline
+varies, including the possession-sales numerator, the loan-book denominator and
+the severity schedule. The new space is parsed out of the sources
+(`12_within_perimeter.py:135`) and has 6,720 non-year cells. Those omitted
+dimensions are exactly the ones that produce the least-favourable value in the
+pre-2019 years, so the omission was not harmless. The winning cut is printed
+beside every reported number, in the tables above and in
+`results/within_perimeter.json`.
+
+(b) WITHDRAWAL IS EXECUTED REPOSITORY-WIDE AND CHECKED.
+`13_withdrawal_sweep.py` harvests the withdrawn claims' distinctive numbers
+from the artefacts that computed them, rather than from a typed list, adds a
+register of distinctive phrases, and greps every markdown, Python, text, CSV,
+JSON and Word file in the workspace. Surfaces are classified. CLAIM-BEARING
+surfaces (this file, `manuscript/MANUSCRIPT.md`,
+`manuscript/response-to-reviewers.md`, `code/9v_visual_abstract.py`,
+`references/VERIFICATION.md`) must carry no withdrawn number and no hard
+phrase, and the sweep exits non-zero if they do. AUDIT-TRAIL surfaces (the
+attack register, the run logs, the withdrawn pipeline's scripts and JSON) are
+expected to carry them and are counted, not cleaned, because they are the
+record. `figures/visual_abstract.png` was regenerated from
+`code/9v_visual_abstract.py`, which was rewritten to read only
+`results/within_perimeter.json`; the figure previously carried four withdrawn
+claims (the cross-country point estimate, the quoted floor, the Irish funnel
+stages and the withdrawn severity-matching cells) and now carries none.
+
+ONE ARTEFACT IS KNOWINGLY STALE. `manuscript/UK37.docx` was NOT regenerated at
+this revision, by instruction. It still contains the withdrawn cross-country
+claim. The sweep reports it under `stale_by_instruction`. It should not be
+circulated, and it must be regenerated from the current
+`manuscript/MANUSCRIPT.md` before any submission.
+
+(c) METHODS NOW MATCH THE CODE. `14_methods_code_check.py` resolves each of 17
+statistics named in the manuscript's Method section to exactly one line of
+source by regular expression, so the map cannot go stale silently. Two carried
+corrections, both in the United States arm:
+
+1. SEVERITY ENTRY (window). Methods said the duration runs from the month the
+   loan reaches 180 days past due. The code runs it from `default_period`,
+   which the shared builder defines as the FIRST CREDIT-EVENT month, the
+   earlier of the first month at CLDS >= 6 and the first month carrying a
+   zero-balance code in {02, 03, 09}
+   (`_shared-credit-data/code/gse_freddie.py:495`). On the ever-D180
+   restriction used here it is at or before the D180 month, so the window opens
+   at or before the stated point. Methods corrected.
+2. THE LOWER COMPLETION QUANTILE (estimator). Methods named the 40th percentile
+   of time to completion as the estimand. The code applies a data-adaptive rule
+   that takes the HIGHEST candidate quantile reached in both arms from
+   `FALLBACK_Q_CANDIDATES = [0.40, 0.25]` (`code/09_us_km.py:52`). This draft
+   does not report that quantile at all, and Methods records the selection rule
+   rather than the realised value.
+
+## Claims withdrawn at this rebuild
+
+1. The entire England and Wales against Ireland matched-severity comparison, at
+   every perimeter pairing, in every year, at every convention and at every
+   matched-severity cell. Withdrawn: A1, A2 and A3 all returned OVERTURNED.
+2. The least-favourable-cut statements attached to that comparison, at every
+   scope. Withdrawn with it, and in any case computed over a hand-written
+   candidate space.
+3. The composition-null bound that tested it, and its per-year verdicts.
+   Withdrawn: it bounded the withdrawn ratio, so with the ratio withdrawn it
+   has no claim to bound.
+4. The Irish funnel-stage description (proceedings, orders and completions per
+   1,000 accounts). Withdrawn: it existed to interpret the withdrawn gap.
+   Ireland now appears only as a comparison that could not be identified.
+5. The Irish court-list, orders-granted and repossession-reconciliation
+   findings, and the Spanish flows panel. Withdrawn: all were support for the
+   withdrawn arm and none bears on the within-country claim.
+6. The whole-Enterprise FHFA benchmark. Withdrawn: it existed to locate the
+   withdrawn cross-country comparison against a United States population.
+7. The United States LEVEL contrast (the difference in eventual probability of
+   forced sale). Withdrawn: A4 found the sign flips between competing-risk
+   extremes in a quarter of entry years and the pooled difference is inside the
+   permutation null (p = 0.083).
+8. The 40th-percentile time-to-completion statistic. Withdrawn as a
+   Methods-versus-code mismatch: the code selects the quantile adaptively.
+9. The description of the United States duration as running from 180-day entry.
+   Corrected to the first credit-event month, per the shared builder.
+10. The claim that the previous draft's least-favourable cut was computed over
+    the space the pipeline varies. Withdrawn: it was hand-written and omitted
+    at least three dimensions the pipeline varies.
 
 ## What survives
 
-- The wedge exists and is large at the dates the paper measures. On the
-  like-for-like conduct-regulated perimeter, England and Wales completed 7.45
-  dispossessions per Irish one per deep-arrears case in 2024 and 7.68 in 2025,
-  with intervals excluding 1 by a wide margin.
-- The composition confound is rejected in those years by a test that could
-  have failed and does fail elsewhere: the observed ratio is five times the
-  largest ratio any common depth schedule can produce.
-- The perimeter decomposition inside England and Wales, a 4.3-fold spread
-  under one legal system and one calendar year separated only by whether
-  conduct regulation applies, is direct within-country evidence for the
-  enforcement-institution reading.
-- The US two-signature contrast survives the S1 fix: non-judicial states
-  complete forced sales at least 1.36 times as fast, with a level gap of 5.5
-  points.
-- What does not survive is the claim that the wedge is a property of the two
-  regimes rather than of the date. It moves by a factor of sixteen to twenty
-  across sixteen years under unchanged codes on both sides, and in four of
-  those years composition alone accounts for all of it.
+- Between 2009 and 2024 the FCA-regulated book's possession rate per arrears
+  case fell 6.637-fold, from 169.78 to 25.58 per 1,000, while the non-regulated
+  book's did not fall, moving from 93.85 to 108.53 per 1,000. Q(2024) = 7.674
+  [7.313, 8.059].
+- Run on every year the return covers, Q rises from 1.018 (2010) to 7.674
+  (2024), excludes 1 in 15 of 16 years and reaches 1.5 in 12.
+- It survives severity standardisation under three schedules, a product-mix
+  bound at three times the buy-to-let possession rate, a geographic
+  reallocation of up to 15 per cent, both securitisation instruments, all six
+  denominator conventions, both possession numerators and all four denominator
+  bases.
+- The 2016 regulatory-boundary move does not explain it: the estimated break is
+  twice as large in the regulated book, and the pre-boundary basis already
+  gives 1.564 and 1.687 with intervals excluding 1.
+- Over 6,720 derived definitional cells the least-favourable cell in the
+  registered comparison window is 1.647.
+- What does NOT survive is the level contrast between the two books, which can
+  be pushed below 1 in every year of the panel, and the cross-country
+  comparison, which three registered attacks overturned.
 
 ## Provenance, caveats and known limits
 
-- The perimeter split is read from MLAR table 1.7 sections A, B and C through
-  the UK-16 loader. A plus B equals C exactly for items 5, 29 and 35 in all 77
-  quarters (maximum absolute difference 0.0).
-- England and Wales band denominators are not published counts: MLAR items 21
-  to 26 are percentages of the loan book and `mlar.band_counts` reconstructs
-  counts as percentage times item 35, which is why the panel carries values
-  such as 59,404.19.
-- The Irish pooled series is PDH-only before 2012Q2 because the CBI publishes
-  no BTL cells before then; 2010 and 2011 pooled rows are marked.
-- Numerator and denominator units differ within each system: Ireland's count
-  is properties repossessed against a denominator of accounts in arrears;
-  MLAR's is properties taken into possession against a denominator of loan
-  accounts. The mismatch is present on both sides and largely cancels in the
-  ratio.
-- Ratio intervals are Wilson score, inverted through the conditional binomial;
-  they are not exact. Count intervals are exact Poisson (Garwood).
-- The comparison is descriptive. No causal identification of any institution's
-  effect is claimed, and the institutional events named against the panel are
-  a reading of the timing, not an estimate.
-- MLAR is a United Kingdom-basis return; the England and Wales label carries a
-  Scotland and Northern Ireland wedge, marked on every affected table.
-- The severity crosswalk is annuity arithmetic with no loan-level anchor, and
-  its grid spans fully amortising repayment loans only. Interest-only and
-  reduced-payment products, which are common in the non-regulated book and in
-  restructured Irish arrears, sit outside it. The composition-bound attack is
-  reported at both the loose and the tight middle band edge for that reason,
-  and the tight variant lets the null survive three more years.
-- The US arm is inferred at the loan level while judicial status varies at the
-  state level. That remains an open weakness flagged by the round-1 referees
-  and is stated as a limit rather than corrected here.
+- The return is a United Kingdom book. A common jurisdictional scope error
+  cancels in Q; a differential one does not, and the f-bound is a one-sided
+  adversarial stand-in for it, not an elimination.
+- Band counts are reconstructed, not published: the band rows are percentages
+  of the loan book and the counts are percentage times item 35
+  (`v2common.py:240`), which is why denominators carry fractional values.
+- The severity standardisation is NOT a direct standardisation. The return does
+  not publish possessions by band, so band-specific intensities are not
+  identified; the adjustment is multiplicative under an assumed common
+  schedule, and the fitted schedule is perverse.
+- The buy-to-let share used in the product-mix bound is a share of BALANCES
+  (table 1.33, regulated item 16, non-regulated item 13, component rows are
+  percentages of the book), not of arrears cases, which the return does not
+  publish.
+- The base year 2009 was fixed by the ADVERSARY before any result was seen. No
+  base-year sensitivity is reported, and adding one would be a post-hoc
+  dimension the register does not contain.
+- 2020 and 2021 carry the least information in the panel, because a moratorium
+  applied to both books.
+- The comparison is descriptive. No causal identification of conduct
+  regulation's effect is claimed, and the dates named against the panel are a
+  reading of the timing.
+- The United States arm is a sample, is inferred at loan level while judicial
+  status varies at state level, and is WEAKENED by its own adjudication.
+- Five of the manuscript's 25 references are marked UNVERIFIED in
+  `references/verified.csv`, and the March 2016 boundary instrument is stated
+  from the return's structure and the conduct sourcebook rather than from an
+  independently verified citation.

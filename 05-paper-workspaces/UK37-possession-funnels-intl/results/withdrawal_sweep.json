@@ -1,0 +1,2031 @@
+{
+ "script": "13_withdrawal_sweep.py",
+ "register": {
+  "W1 the England and Wales over Ireland dispossession-intensity ratio, at any perimeter, in any year": {
+   "artefact": "perimeter_panel.json",
+   "why": "A2 min-over-grid below 2.0 in 15 of 16 years and below 1.0 with both numerators above 30 events in 14 years; A3 between-regime dispersion below within-regime dispersion in 15 of 15 years",
+   "numbers": [
+    0.91,
+    1.18,
+    1.27,
+    1.32,
+    1.75,
+    1.97,
+    2.06,
+    2.36,
+    2.76,
+    3.23,
+    3.4,
+    3.59,
+    3.6,
+    4.04,
+    6.05,
+    6.24,
+    6.28,
+    7.45,
+    7.57,
+    7.59,
+    7.61,
+    7.65,
+    7.68,
+    7.74,
+    7.77,
+    7.79,
+    7.81,
+    7.91,
+    7.96,
+    8.13,
+    8.2,
+    8.23,
+    8.25,
+    8.32,
+    8.34,
+    8.52,
+    8.59,
+    8.62,
+    8.64,
+    8.69,
+    8.85,
+    8.91,
+    9.56,
+    9.83,
+    9.96,
+    9.99,
+    10.06,
+    10.44,
+    10.59,
+    10.81,
+    11.21,
+    11.31,
+    11.33,
+    11.45,
+    11.57,
+    11.58,
+    11.67,
+    11.71,
+    11.74,
+    11.81,
+    11.95,
+    12.03,
+    12.11,
+    12.22,
+    12.25,
+    12.31,
+    12.54,
+    12.59,
+    12.6,
+    12.78,
+    12.79,
+    12.94,
+    12.95,
+    13.2,
+    13.24,
+    13.35,
+    13.41,
+    13.48,
+    13.53,
+    13.54,
+    13.74,
+    13.75,
+    13.76,
+    13.78,
+    13.79,
+    13.88,
+    13.95,
+    14.14,
+    14.26,
+    14.27,
+    14.28,
+    14.3,
+    14.48,
+    14.5,
+    14.52,
+    14.57,
+    14.6,
+    14.61,
+    14.67,
+    14.84,
+    14.85,
+    14.91,
+    14.95,
+    15.17,
+    15.18,
+    15.28,
+    15.35,
+    15.5,
+    15.6,
+    15.62,
+    16.3,
+    16.43,
+    16.46,
+    17.27,
+    17.41,
+    18.32,
+    18.61,
+    19.64,
+    19.69,
+    19.79,
+    20.11,
+    20.16,
+    20.55,
+    20.8,
+    20.82,
+    21.22,
+    21.29,
+    21.45,
+    21.97,
+    22.09,
+    22.28,
+    22.33,
+    23.98,
+    24.93,
+    25.18,
+    25.2,
+    25.45,
+    26.24,
+    26.6,
+    27.31,
+    27.57,
+    27.63,
+    28.28,
+    28.33,
+    28.35,
+    28.7,
+    28.73,
+    28.79,
+    29.09,
+    29.33,
+    29.35,
+    29.36,
+    29.55,
+    29.82,
+    30.04,
+    30.37,
+    30.55,
+    30.67,
+    30.78,
+    31.4,
+    32.37,
+    32.73,
+    33.93,
+    34.53,
+    35.38,
+    37.89,
+    43.7,
+    45.94,
+    46.8,
+    47.71,
+    48.05,
+    49.63,
+    50.19,
+    50.46,
+    50.86,
+    51.44,
+    51.62,
+    53.3,
+    53.32,
+    54.92,
+    55.08,
+    59.39,
+    67.48,
+    68.88,
+    78.02,
+    84.37,
+    98.36,
+    101.99,
+    163.88,
+    172.27,
+    175.5,
+    178.9,
+    180.19,
+    186.12,
+    188.23,
+    189.22,
+    190.72,
+    193.59,
+    199.88,
+    199.93,
+    551.01,
+    558.63,
+    573.55,
+    580.25,
+    604.58,
+    620.63,
+    637.67,
+    641.55,
+    646.32,
+    659.48,
+    687.39,
+    725.15
+   ],
+   "tokens": [
+    "1.18",
+    "1.27",
+    "1.32",
+    "1.75",
+    "1.97",
+    "10.06",
+    "10.1",
+    "10.4",
+    "10.44",
+    "10.59",
+    "10.6",
+    "10.8",
+    "10.81",
+    "101.99",
+    "102.0",
+    "11.2",
+    "11.21",
+    "11.3",
+    "11.31",
+    "11.33",
+    "11.4",
+    "11.45",
+    "11.57",
+    "11.58",
+    "11.6",
+    "11.67",
+    "11.7",
+    "11.71",
+    "11.74",
+    "11.8",
+    "11.81",
+    "11.9",
+    "11.95",
+    "12.0",
+    "12.03",
+    "12.1",
+    "12.11",
+    "12.2",
+    "12.22",
+    "12.25",
+    "12.3",
+    "12.31",
+    "12.5",
+    "12.54",
+    "12.59",
+    "12.6",
+    "12.60",
+    "12.78",
+    "12.79",
+    "12.8",
+    "12.9",
+    "12.94",
+    "12.95",
+    "13.2",
+    "13.20",
+    "13.24",
+    "13.3",
+    "13.35",
+    "13.4",
+    "13.41",
+    "13.48",
+    "13.5",
+    "13.53",
+    "13.54",
+    "13.7",
+    "13.74",
+    "13.75",
+    "13.76",
+    "13.78",
+    "13.79",
+    "13.8",
+    "13.88",
+    "13.9",
+    "13.95",
+    "14.1",
+    "14.14",
+    "14.26",
+    "14.27",
+    "14.28",
+    "14.3",
+    "14.30",
+    "14.48",
+    "14.5",
+    "14.50",
+    "14.52",
+    "14.57",
+    "14.6",
+    "14.60",
+    "14.61",
+    "14.67",
+    "14.7",
+    "14.8",
+    "14.84",
+    "14.85",
+    "14.9",
+    "14.91",
+    "14.95",
+    "15.17",
+    "15.18",
+    "15.2",
+    "15.28",
+    "15.3",
+    "15.35",
+    "15.5",
+    "15.50",
+    "15.6",
+    "15.60",
+    "15.62",
+    "16.3",
+    "16.30",
+    "16.4",
+    "16.43",
+    "16.46",
+    "16.5",
+    "163.88",
+    "163.9",
+    "17.27",
+    "17.3",
+    "17.4",
+    "17.41",
+    "172.27",
+    "172.3",
+    "175.5",
+    "175.50",
+    "178.9",
+    "178.90",
+    "18.3",
+    "18.32",
+    "18.6",
+    "18.61",
+    "180.19",
+    "180.2",
+    "186.1",
+    "186.12",
+    "188.2",
+    "188.23",
+    "189.2",
+    "189.22",
+    "19.6",
+    "19.64",
+    "19.69",
+    "19.7",
+    "19.79",
+    "19.8",
+    "190.7",
+    "190.72",
+    "193.59",
+    "193.6",
+    "199.88",
+    "199.9",
+    "199.93",
+    "2.06",
+    "2.36",
+    "2.76",
+    "20.1",
+    "20.11",
+    "20.16",
+    "20.2",
+    "20.55",
+    "20.6",
+    "20.8",
+    "20.80",
+    "20.82",
+    "21.2",
+    "21.22",
+    "21.29",
+    "21.3",
+    "21.4",
+    "21.45",
+    "21.97",
+    "22.0",
+    "22.09",
+    "22.1",
+    "22.28",
+    "22.3",
+    "22.33",
+    "23.98",
+    "24.0",
+    "24.9",
+    "24.93",
+    "25.18",
+    "25.2",
+    "25.20",
+    "25.4",
+    "25.45",
+    "26.2",
+    "26.24",
+    "26.6",
+    "26.60",
+    "27.3",
+    "27.31",
+    "27.57",
+    "27.6",
+    "27.63",
+    "28.28",
+    "28.3",
+    "28.33",
+    "28.35",
+    "28.4",
+    "28.7",
+    "28.70",
+    "28.73",
+    "28.79",
+    "28.8",
+    "29.09",
+    "29.1",
+    "29.3",
+    "29.33",
+    "29.35",
+    "29.36",
+    "29.4",
+    "29.55",
+    "29.6",
+    "29.8",
+    "29.82",
+    "3.23",
+    "3.40",
+    "3.59",
+    "3.60",
+    "30.0",
+    "30.04",
+    "30.37",
+    "30.4",
+    "30.55",
+    "30.6",
+    "30.67",
+    "30.7",
+    "30.78",
+    "30.8",
+    "31.4",
+    "31.40",
+    "32.37",
+    "32.4",
+    "32.7",
+    "32.73",
+    "33.9",
+    "33.93",
+    "34.5",
+    "34.53",
+    "35.38",
+    "35.4",
+    "37.89",
+    "37.9",
+    "4.04",
+    "43.7",
+    "43.70",
+    "45.9",
+    "45.94",
+    "46.8",
+    "46.80",
+    "47.7",
+    "47.71",
+    "48.0",
+    "48.05",
+    "49.6",
+    "49.63",
+    "50.19",
+    "50.2",
+    "50.46",
+    "50.5",
+    "50.86",
+    "50.9",
+    "51.4",
+    "51.44",
+    "51.6",
+    "51.62",
+    "53.3",
+    "53.30",
+    "53.32",
+    "54.9",
+    "54.92",
+    "55.08",
+    "55.1",
+    "551.0",
+    "551.01",
+    "558.6",
+    "558.63",
+    "573.5",
+    "573.55",
+    "580.2",
+    "580.25",
+    "59.39",
+    "59.4",
+    "6.05",
+    "6.24",
+    "6.28",
+    "604.58",
+    "604.6",
+    "620.6",
+    "620.63",
+    "637.67",
+    "637.7",
+    "641.5",
+    "641.55",
+    "646.3",
+    "646.32",
+    "659.48",
+    "659.5",
+    "67.48",
+    "67.5",
+    "68.88",
+    "68.9",
+    "687.39",
+    "687.4",
+    "7.45",
+    "7.57",
+    "7.59",
+    "7.61",
+    "7.65",
+    "7.68",
+    "7.74",
+    "7.77",
+    "7.79",
+    "7.81",
+    "7.91",
+    "7.96",
+    "725.1",
+    "725.15",
+    "78.0",
+    "78.02",
+    "8.13",
+    "8.20",
+    "8.23",
+    "8.25",
+    "8.32",
+    "8.34",
+    "8.52",
+    "8.59",
+    "8.62",
+    "8.64",
+    "8.69",
+    "8.85",
+    "8.91",
+    "84.37",
+    "84.4",
+    "9.56",
+    "9.83",
+    "9.96",
+    "9.99",
+    "98.36",
+    "98.4"
+   ]
+  },
+  "W2 the same ratio as reported in the round-1 headline": {
+   "artefact": "headline.json",
+   "why": "same three attacks; the round-1 cell is one cell of the overturned surface",
+   "numbers": [
+    3.33,
+    4.8,
+    11.58,
+    13.41,
+    44.7,
+    55.59
+   ],
+   "tokens": [
+    "11.58",
+    "11.6",
+    "13.4",
+    "13.41",
+    "3.33",
+    "4.80",
+    "44.7",
+    "44.70",
+    "55.59",
+    "55.6"
+   ]
+  },
+  "W3 the matched-severity cells and their widening": {
+   "artefact": "attack.json",
+   "why": "an algebraic identity in the two stock distributions, and in any case a cell of the withdrawn cross-country surface",
+   "numbers": [
+    12.25,
+    13.53,
+    13.95,
+    15.18,
+    15.35,
+    17.41,
+    19.64,
+    21.97,
+    22.28,
+    22.33,
+    23.98,
+    25.18,
+    25.45,
+    28.73
+   ],
+   "tokens": [
+    "12.2",
+    "12.25",
+    "13.5",
+    "13.53",
+    "13.9",
+    "13.95",
+    "15.18",
+    "15.2",
+    "15.3",
+    "15.35",
+    "17.4",
+    "17.41",
+    "19.6",
+    "19.64",
+    "21.97",
+    "22.0",
+    "22.28",
+    "22.3",
+    "22.33",
+    "23.98",
+    "24.0",
+    "25.18",
+    "25.2",
+    "25.4",
+    "25.45",
+    "28.7",
+    "28.73"
+   ]
+  },
+  "W4 the composition-null admissibility bound and its verdicts": {
+   "artefact": "attack_composition_bound.json",
+   "why": "it tests the composition confound on the withdrawn cross-country ratio; with the ratio withdrawn the bound has no claim to bound",
+   "numbers": [],
+   "tokens": []
+  },
+  "W5 the Irish funnel stages per 1,000 deep-arrears accounts": {
+   "artefact": "support.json",
+   "why": "retained in the round-2 draft only to interpret the cross-country gap; Ireland now appears solely as a comparison that could not be identified",
+   "numbers": [
+    3.3,
+    4.3,
+    34.7,
+    141.2
+   ],
+   "tokens": [
+    "141.2",
+    "141.20",
+    "3.30",
+    "34.7",
+    "34.70",
+    "4.30"
+   ]
+  }
+ },
+ "phrases_hard": [
+  "three mortgage enforcement systems",
+  "three enforcement systems",
+  "matched-severity dispossession wedge",
+  "England and Wales over Ireland",
+  "E&W/Ireland",
+  "EW/Ireland",
+  "dispossession intensity ratio",
+  "order of magnitude",
+  "at least 11.6",
+  "least favourable defensible cut",
+  "conduct-regulated perimeter",
+  "post-Dunne",
+  "reservoir",
+  "saturated, not empty",
+  "composition-null admissibility bound",
+  "cross-country ratio",
+  "the wedge",
+  "in legal proceedings",
+  "orders granted",
+  "evictions per filing",
+  "deep-arrears cases",
+  "per 1,000 accounts more than 90 days past due"
+ ],
+ "phrases_soft": [
+  "Ireland",
+  "Irish",
+  "Spain",
+  "Spanish",
+  "Circuit Court",
+  "Dunne",
+  "Central Bank of Ireland"
+ ],
+ "n_files_scanned": 64,
+ "hits": {
+  "claim_bearing": {
+   "RESULTS.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      456,
+      467
+     ],
+     "Irish": [
+      425,
+      465,
+      468
+     ],
+     "Spanish": [
+      469
+     ]
+    }
+   },
+   "manuscript/MANUSCRIPT.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      24,
+      44,
+      73,
+      324,
+      328
+     ],
+     "Irish": [
+      73,
+      158,
+      290,
+      372
+     ]
+    }
+   },
+   "manuscript/response-to-reviewers.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Spanish": [
+      205,
+      278
+     ]
+    }
+   },
+   "references/VERIFICATION.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      22,
+      97,
+      194,
+      220,
+      230,
+      231
+     ],
+     "Irish": [
+      183,
+      192,
+      201
+     ],
+     "Spanish": [
+      18,
+      268
+     ],
+     "Dunne": [
+      105
+     ],
+     "Central Bank of Ireland": [
+      22,
+      97,
+      194,
+      220
+     ]
+    }
+   }
+  },
+  "stale_by_instruction": {
+   "manuscript/UK37.docx": {
+    "numbers": [
+     "1.27",
+     "1.32",
+     "1.75",
+     "11.58",
+     "11.6",
+     "13.41",
+     "13.74",
+     "13.79",
+     "13.8",
+     "13.95",
+     "14.91",
+     "18.32",
+     "2.06",
+     "2.36",
+     "20.11",
+     "20.2",
+     "21.4",
+     "26.24",
+     "26.60",
+     "3.33",
+     "3.60",
+     "34.53",
+     "4.80",
+     "43.70",
+     "44.70",
+     "53.32",
+     "55.59",
+     "6.24",
+     "7.45",
+     "7.68",
+     "8.13",
+     "8.91"
+    ],
+    "n_numbers": 32,
+    "hard_phrases": [
+     "England and Wales over Ireland",
+     "at least 11.6",
+     "composition-null admissibility bound",
+     "conduct-regulated perimeter",
+     "cross-country ratio",
+     "deep-arrears cases",
+     "evictions per filing",
+     "in legal proceedings",
+     "least favourable defensible cut",
+     "matched-severity dispossession wedge",
+     "order of magnitude",
+     "orders granted",
+     "per 1,000 accounts more than 90 days past due",
+     "post-Dunne",
+     "saturated, not empty",
+     "the wedge",
+     "three enforcement systems",
+     "three mortgage enforcement systems"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      2
+     ],
+     "Irish": [
+      2
+     ],
+     "Spain": [
+      2
+     ],
+     "Spanish": [
+      2
+     ],
+     "Circuit Court": [
+      2
+     ],
+     "Dunne": [
+      2
+     ],
+     "Central Bank of Ireland": [
+      2
+     ]
+    }
+   }
+  },
+  "audit_trail": {
+   "SPEC.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      19,
+      29,
+      46,
+      51,
+      61,
+      66,
+      91,
+      126,
+      177
+     ],
+     "Irish": [
+      56,
+      93,
+      98,
+      145,
+      163,
+      187
+     ],
+     "Spain": [
+      19,
+      31,
+      46,
+      51,
+      70,
+      74,
+      117,
+      141,
+      162,
+      179
+     ],
+     "Circuit Court": [
+      67
+     ],
+     "Dunne": [
+      31,
+      91,
+      140
+     ],
+     "Central Bank of Ireland": [
+      61
+     ]
+    }
+   },
+   "STAGE0.md": {
+    "numbers": [
+     "44.7"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [
+     "deep-arrears cases",
+     "order of magnitude",
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      15,
+      40,
+      94,
+      120,
+      143
+     ],
+     "Irish": [
+      26,
+      48,
+      127,
+      141
+     ],
+     "Spain": [
+      51,
+      125,
+      135,
+      138
+     ],
+     "Spanish": [
+      75,
+      129,
+      135,
+      155
+     ]
+    }
+   },
+   "attacks/ATTACK-REGISTER.md": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      18,
+      48,
+      67,
+      81,
+      102,
+      111,
+      135,
+      149,
+      165,
+      173,
+      175,
+      214,
+      217,
+      239,
+      262,
+      359,
+      386
+     ],
+     "Irish": [
+      69,
+      130,
+      138,
+      192,
+      202,
+      432
+     ],
+     "Spain": [
+      23
+     ],
+     "Spanish": [
+      24
+     ]
+    }
+   },
+   "attacks/V2-RUN.md": {
+    "numbers": [
+     "1.27",
+     "13.75",
+     "15.5",
+     "22.0",
+     "27.3",
+     "3.59",
+     "7.59",
+     "8.25"
+    ],
+    "n_numbers": 8,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      84,
+      85,
+      244,
+      504
+     ],
+     "Irish": [
+      60,
+      62,
+      158,
+      162,
+      163,
+      174,
+      208,
+      236,
+      510
+     ]
+    }
+   },
+   "attacks/v2_intermediate/a1.json": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Irish": [
+      668
+     ]
+    }
+   },
+   "attacks/v2_intermediate/a1_log.txt": {
+    "numbers": [
+     "12.5"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      66
+     ],
+     "Irish": [
+      51
+     ]
+    }
+   },
+   "attacks/v2_intermediate/a2.json": {
+    "numbers": [
+     "1.32",
+     "11.74",
+     "12.0",
+     "12.03",
+     "12.22",
+     "30.7",
+     "31.4"
+    ],
+    "n_numbers": 7,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      1354,
+      1358,
+      1359
+     ]
+    }
+   },
+   "attacks/v2_intermediate/a2_log.txt": {
+    "numbers": [
+     "1.32",
+     "11.57",
+     "11.74",
+     "12.03",
+     "12.22",
+     "12.31",
+     "12.54",
+     "14.61",
+     "16.30",
+     "21.29",
+     "3.40",
+     "31.40",
+     "7.68"
+    ],
+    "n_numbers": 13,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      56,
+      60,
+      61
+     ],
+     "Irish": [
+      66
+     ]
+    }
+   },
+   "attacks/v2_intermediate/a3.json": {
+    "numbers": [
+     "11.7"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "attacks/v2_intermediate/a4.json": {
+    "numbers": [
+     "1.75",
+     "102.0",
+     "12.0",
+     "13.75",
+     "14.5",
+     "15.5",
+     "16.5",
+     "22.0",
+     "24.0",
+     "30.0"
+    ],
+    "n_numbers": 10,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "attacks/v2_intermediate/a4_log.txt": {
+    "numbers": [
+     "1.27",
+     "1.32",
+     "10.06",
+     "10.44",
+     "102.0",
+     "12.0",
+     "13.53",
+     "14.61",
+     "14.84",
+     "15.35",
+     "22.0",
+     "24.0",
+     "27.3",
+     "30.0",
+     "48.0",
+     "7.61",
+     "8.20",
+     "8.85",
+     "9.99"
+    ],
+    "n_numbers": 19,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "attacks/v2_intermediate/a5_log.txt": {
+    "numbers": [
+     "15.5",
+     "22.0"
+    ],
+    "n_numbers": 2,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "attacks/v2_intermediate/run_all_log.txt": {
+    "numbers": [
+     "1.27",
+     "1.32",
+     "10.06",
+     "10.44",
+     "102.0",
+     "11.57",
+     "11.74",
+     "12.0",
+     "12.03",
+     "12.22",
+     "12.31",
+     "12.5",
+     "12.54",
+     "13.53",
+     "14.61",
+     "14.84",
+     "15.35",
+     "15.5",
+     "16.30",
+     "21.29",
+     "22.0",
+     "24.0",
+     "27.3",
+     "3.40",
+     "30.0",
+     "31.40",
+     "48.0",
+     "7.61",
+     "7.68",
+     "8.20",
+     "8.85",
+     "9.99"
+    ],
+    "n_numbers": 32,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      74,
+      217,
+      221,
+      222
+     ],
+     "Irish": [
+      59,
+      227
+     ]
+    }
+   },
+   "attacks/v2_results.json": {
+    "numbers": [
+     "1.32",
+     "1.75",
+     "102.0",
+     "11.7",
+     "11.74",
+     "12.0",
+     "12.03",
+     "12.22",
+     "13.75",
+     "14.5",
+     "15.5",
+     "16.5",
+     "22.0",
+     "24.0",
+     "30.0",
+     "30.7",
+     "31.4"
+    ],
+    "n_numbers": 17,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      3170,
+      3174,
+      3175
+     ],
+     "Irish": [
+      720
+     ]
+    }
+   },
+   "code/00_stage0.py": {
+    "numbers": [
+     "11.4"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [
+     "deep-arrears cases",
+     "evictions per filing",
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      5,
+      68,
+      70,
+      190,
+      202,
+      223,
+      246,
+      641,
+      713
+     ],
+     "Spain": [
+      9,
+      259,
+      261,
+      292,
+      399,
+      432,
+      657,
+      719
+     ]
+    }
+   },
+   "code/01_fhfa_tables.py": {
+    "numbers": [
+     "30.6"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "code/02_ie_orders_transcribe.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Irish": [
+      1
+     ],
+     "Circuit Court": [
+      9,
+      19,
+      65,
+      74,
+      75,
+      105,
+      140,
+      146,
+      155,
+      161,
+      226
+     ]
+    }
+   },
+   "code/03_us_classification.py": {
+    "numbers": [
+     "12.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Irish": [
+      17
+     ]
+    }
+   },
+   "code/04_severity_crosswalk.py": {
+    "numbers": [
+     "12.0",
+     "14.3"
+    ],
+    "n_numbers": 2,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Irish": [
+      17,
+      83,
+      99
+     ]
+    }
+   },
+   "code/06_headline.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [
+     "deep-arrears cases"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      7,
+      18,
+      37,
+      70,
+      75,
+      77
+     ],
+     "Spain": [
+      151,
+      154,
+      157,
+      161,
+      162
+     ]
+    }
+   },
+   "code/07_attack.py": {
+    "numbers": [
+     "13.4"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [
+     "least favourable defensible cut"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      4,
+      6,
+      14,
+      21
+     ]
+    }
+   },
+   "code/08_support.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      100,
+      138
+     ],
+     "Irish": [
+      5,
+      7,
+      120
+     ],
+     "Spain": [
+      10,
+      140,
+      141,
+      148,
+      149
+     ]
+    }
+   },
+   "code/09_us_km.py": {
+    "numbers": [
+     "12.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "code/10_perimeter_panel.py": {
+    "numbers": [
+     "11.6"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [
+     "conduct-regulated perimeter",
+     "least favourable defensible cut"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      10,
+      323,
+      333,
+      340,
+      341
+     ],
+     "Irish": [
+      6,
+      27,
+      64,
+      98,
+      278
+     ]
+    }
+   },
+   "code/11_attack_composition_bound.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [
+     "composition-null admissibility bound"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      4,
+      13,
+      136,
+      319
+     ],
+     "Irish": [
+      53,
+      83
+     ]
+    }
+   },
+   "code/12_within_perimeter.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      4
+     ]
+    }
+   },
+   "code/common37.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      40
+     ]
+    }
+   },
+   "code/v2/a1_flow_matched.py": {
+    "numbers": [
+     "12.0",
+     "12.3"
+    ],
+    "n_numbers": 2,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      44,
+      303,
+      305,
+      319,
+      350,
+      537
+     ],
+     "Irish": [
+      7,
+      441,
+      442,
+      473,
+      514,
+      515
+     ]
+    }
+   },
+   "code/v2/a2_grid.py": {
+    "numbers": [
+     "12.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Irish": [
+      127
+     ]
+    }
+   },
+   "code/v2/a3_measurement_variance.py": {
+    "numbers": [
+     "12.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Irish": [
+      26,
+      27
+     ]
+    }
+   },
+   "code/v2/a5_ew_perimeter.py": {
+    "numbers": [
+     "12.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "code/v2/gridcore.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      51,
+      84,
+      88,
+      151
+     ],
+     "Irish": [
+      135,
+      145,
+      294,
+      324
+     ]
+    }
+   },
+   "code/v2/v2common.py": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      44
+     ]
+    }
+   },
+   "references/verified.csv": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      3,
+      4,
+      27,
+      31,
+      32,
+      35,
+      36,
+      42,
+      43
+     ],
+     "Irish": [
+      31,
+      32,
+      33,
+      35
+     ],
+     "Spain": [
+      6,
+      8,
+      22
+     ],
+     "Dunne": [
+      4
+     ],
+     "Central Bank of Ireland": [
+      3,
+      31,
+      32,
+      35,
+      36,
+      42
+     ]
+    }
+   },
+   "results/attack.json": {
+    "numbers": [
+     "1.75",
+     "11.2",
+     "11.58",
+     "11.71",
+     "11.81",
+     "12.25",
+     "12.31",
+     "12.54",
+     "12.78",
+     "12.94",
+     "12.95",
+     "13.2",
+     "13.24",
+     "13.35",
+     "13.4",
+     "13.41",
+     "13.53",
+     "13.74",
+     "13.75",
+     "13.78",
+     "13.79",
+     "13.95",
+     "14.14",
+     "14.26",
+     "14.27",
+     "14.28",
+     "14.5",
+     "14.61",
+     "14.91",
+     "15.18",
+     "15.35",
+     "17.41",
+     "18.61",
+     "19.64",
+     "19.69",
+     "19.79",
+     "20.16",
+     "20.55",
+     "20.8",
+     "20.82"
+    ],
+    "n_numbers": 70,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "results/attack_composition_bound.json": {
+    "numbers": [
+     "1.75"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [
+     "composition-null admissibility bound"
+    ],
+    "soft_phrases": {}
+   },
+   "results/cbi_reconciliation.json": {
+    "numbers": [
+     "78.0"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "results/crosswalk.json": {
+    "numbers": [
+     "14.3"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "results/fhfa_extract.json": {
+    "numbers": [
+     "30.6"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "results/headline.json": {
+    "numbers": [
+     "1.75",
+     "11.58",
+     "12.0",
+     "13.41",
+     "13.79",
+     "3.33",
+     "44.7",
+     "55.59",
+     "7.65"
+    ],
+    "n_numbers": 9,
+    "hard_phrases": [
+     "deep-arrears cases"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      4
+     ],
+     "Spain": [
+      128,
+      132
+     ]
+    }
+   },
+   "results/ie_orders.json": {
+    "numbers": [],
+    "n_numbers": 0,
+    "hard_phrases": [
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Circuit Court": [
+      346
+     ]
+    }
+   },
+   "results/perimeter_panel.json": {
+    "numbers": [
+     "10.06",
+     "10.1",
+     "10.4",
+     "10.44",
+     "10.8",
+     "10.81",
+     "101.99",
+     "11.2",
+     "11.21",
+     "11.31",
+     "11.33",
+     "11.45",
+     "11.57",
+     "11.58",
+     "11.67",
+     "11.71",
+     "11.74",
+     "11.81",
+     "11.95",
+     "12.03",
+     "12.1",
+     "12.11",
+     "12.22",
+     "12.25",
+     "12.31",
+     "12.54",
+     "12.59",
+     "12.6",
+     "12.78",
+     "12.79",
+     "12.94",
+     "12.95",
+     "13.2",
+     "13.24",
+     "13.35",
+     "13.41",
+     "13.53",
+     "13.74",
+     "13.75",
+     "13.76"
+    ],
+    "n_numbers": 198,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      2980,
+      2990
+     ]
+    }
+   },
+   "results/stage0.json": {
+    "numbers": [
+     "3.33",
+     "44.7"
+    ],
+    "n_numbers": 2,
+    "hard_phrases": [
+     "orders granted"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      6,
+      117,
+      359,
+      360
+     ],
+     "Spain": [
+      161,
+      259,
+      361
+     ]
+    }
+   },
+   "results/support.json": {
+    "numbers": [
+     "141.2",
+     "34.7",
+     "44.7"
+    ],
+    "n_numbers": 3,
+    "hard_phrases": [],
+    "soft_phrases": {
+     "Ireland": [
+      6,
+      51
+     ],
+     "Spain": [
+      75
+     ]
+    }
+   },
+   "results/us_leg.json": {
+    "numbers": [
+     "1.75",
+     "12.0",
+     "24.0"
+    ],
+    "n_numbers": 3,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   },
+   "results/withdrawal_sweep.json": {
+    "numbers": [
+     "1.18",
+     "1.27",
+     "1.32",
+     "1.75",
+     "1.97",
+     "10.06",
+     "10.1",
+     "10.4",
+     "10.44",
+     "10.59",
+     "10.6",
+     "10.8",
+     "10.81",
+     "101.99",
+     "102.0",
+     "11.2",
+     "11.21",
+     "11.3",
+     "11.31",
+     "11.33",
+     "11.4",
+     "11.45",
+     "11.57",
+     "11.58",
+     "11.6",
+     "11.67",
+     "11.7",
+     "11.71",
+     "11.74",
+     "11.8",
+     "11.81",
+     "11.9",
+     "11.95",
+     "12.0",
+     "12.03",
+     "12.1",
+     "12.11",
+     "12.2",
+     "12.22",
+     "12.25"
+    ],
+    "n_numbers": 353,
+    "hard_phrases": [
+     "E&W/Ireland",
+     "EW/Ireland",
+     "England and Wales over Ireland",
+     "at least 11.6",
+     "composition-null admissibility bound",
+     "conduct-regulated perimeter",
+     "cross-country ratio",
+     "deep-arrears cases",
+     "dispossession intensity ratio",
+     "evictions per filing",
+     "in legal proceedings",
+     "least favourable defensible cut",
+     "matched-severity dispossession wedge",
+     "order of magnitude",
+     "orders granted",
+     "per 1,000 accounts more than 90 days past due",
+     "post-Dunne",
+     "reservoir",
+     "saturated, not empty",
+     "the wedge",
+     "three enforcement systems",
+     "three mortgage enforcement systems"
+    ],
+    "soft_phrases": {
+     "Ireland": [
+      4,
+      646,
+      667,
+      668,
+      669,
+      688,
+      694,
+      704,
+      723,
+      754,
+      774,
+      821,
+      841,
+      859,
+      871,
+      910,
+      926,
+      958,
+      1007,
+      1043,
+      1064,
+      1090,
+      1198,
+      1233,
+      1254,
+      1344,
+      1370,
+      1385,
+      1421,
+      1444
+     ],
+     "Irish": [
+      644,
+      689,
+      708,
+      730,
+      762,
+      844,
+      882,
+      933,
+      977,
+      1013,
+      1031,
+      1046,
+      1095,
+      1204,
+      1238,
+      1292,
+      1317,
+      1330,
+      1389,
+      1428,
+      1450,
+      1492,
+      1509,
+      1521,
+      1546,
+      1580,
+      1927
+     ],
+     "Spain": [
+      690,
+      847,
+      890,
+      939,
+      985,
+      1265,
+      1352,
+      1394,
+      1586,
+      1705,
+      1791,
+      1811,
+      1956
+     ],
+     "Spanish": [
+      691,
+      713,
+      743,
+      767,
+      850,
+      945,
+      988,
+      1971
+     ],
+     "Circuit Court": [
+      692,
+      853,
+      902,
+      1295,
+      1718,
+      1981
+     ],
+     "Dunne": [
+      675,
+      693,
+      771,
+      834,
+      856,
+      905,
+      1591,
+      1887,
+      1989
+     ],
+     "Central Bank of Ireland": [
+      694,
+      774,
+      859,
+      910,
+      1594,
+      2000
+     ]
+    }
+   },
+   "results/within_perimeter.json": {
+    "numbers": [
+     "8.34"
+    ],
+    "n_numbers": 1,
+    "hard_phrases": [],
+    "soft_phrases": {}
+   }
+  }
+ },
+ "claim_bearing_clean": true,
+ "claim_bearing_surfaces": [
+  "RESULTS.md",
+  "manuscript/MANUSCRIPT.md",
+  "manuscript/response-to-reviewers.md",
+  "code/9v_visual_abstract.py",
+  "references/VERIFICATION.md"
+ ],
+ "stale_by_instruction": [
+  "manuscript/UK37.docx"
+ ]
+}

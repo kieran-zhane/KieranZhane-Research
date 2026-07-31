@@ -1,0 +1,118 @@
+==============================================================================
+R2-A3  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A3 on A3 control 1 literal (claim FALSE, second charge N -> R as MLAR documents): base 2009, term 2024
+    headline rho 0.6781 [0.6449, 0.7140]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation +0.000)
+      regulated      gamma +0.1105 [+0.1083, +0.1127]   trend/quarter -0.00017
+      non_regulated  gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      difference R - N +0.3982 [+0.3960, +0.4004] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [+0.3960, +0.4004]; residual correlation +0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 213995 (1.070x)   balances 1.070x   possessions 1.198x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 102628 (0.859x)   balances 0.859x   possessions 0.644x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 1.0000 [0.9564, 1.0452]   minimum detectable rho (80% power) 1.0677 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.0091 [0.9505, 1.0681]   minimum detectable rho (80% power) 1.0849 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 0.6451
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 0.6451
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.0
+    R2-A3 verdict on A3 control 1 literal (claim FALSE, second charge N -> R as MLAR documents): OVERTURNED  (pre-MCD sub-window rho below 1.50; maximal second-charge reallocation rho below 1.50; differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+--- R2-A3 on A3 control 1 mirror (claim FALSE, relabelling in the direction that manufactures an apparent confirmation): base 2009, term 2024
+    headline rho 1.7981 [1.7164, 1.8822]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation -0.000)
+      regulated      gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      non_regulated  gamma +0.2776 [+0.2731, +0.2822]   trend/quarter +0.00037
+      difference R - N -0.5653 [-0.5698, -0.5607] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-0.5698, -0.5607]; residual correlation -0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 176000 (0.880x)   balances 0.880x   possessions 0.660x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 140623 (1.177x)   balances 1.177x   possessions 1.546x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 1.0000 [0.9564, 1.0452]   minimum detectable rho (80% power) 1.0677 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.0200 [0.9720, 1.0713]   minimum detectable rho (80% power) 1.0721 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 1.7347
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 1.7347
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.08
+    R2-A3 verdict on A3 control 1 mirror (claim FALSE, relabelling in the direction that manufactures an apparent confirmation): OVERTURNED  (pre-MCD sub-window rho below 1.50; maximal reallocation rho in [1.50, 2.20); differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+--- R2-A3 on A3 control 2 (claim TRUE: genuine threefold regulated compression in both sub-windows, same relabelling): base 2009, term 2024
+    headline rho 2.7939 [2.6263, 2.9759]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation +0.000)
+      regulated      gamma +0.5910 [+0.4686, +0.7134]   trend/quarter -0.03062
+      non_regulated  gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      difference R - N +0.8787 [+0.7563, +1.0010] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [+0.7563, +1.0010]; residual correlation +0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 213995 (1.070x)   balances 1.070x   possessions 1.595x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 102628 (0.859x)   balances 0.859x   possessions 0.644x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 3.0000 [2.8416, 3.1659]   minimum detectable rho (80% power) 1.0807 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.8312 [1.7016, 1.9666]   minimum detectable rho (80% power) 1.1046 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 2.6576
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 2.6576
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.21
+    R2-A3 verdict on A3 control 2 (claim TRUE: genuine threefold regulated compression in both sub-windows, same relabelling): OVERTURNED  (differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+  control 1 literal returns OVERTURNED
+  control 1 mirror  returns OVERTURNED
+  control 2 (TRUE)  returns OVERTURNED -> two-sided control FAILS
+  admissible: True
+
+==============================================================================
+R2-A3  step 1: documentation
+==============================================================================
+    2004-10-31 (2004Q4): Mortgage Day: first-charge owner-occupier lending entered MCOB; contracts entered before this date were never regulated mortgage contracts and run off across the window
+    2014-04-01 (2014Q2): FCA took over consumer credit regulation from the OFT
+    2016-03-21 (2016Q1): Mortgage Credit Directive: second-charge mortgages brought inside MCOB; consumer buy-to-let regime created
+  MLAR reporting-instruction changes recorded in the workbook notes:
+    [1.11] 2019Q4,2020Q1      (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 202
+    [1.11] 2024Q3             (b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions t
+    [1.21] 2019Q4             (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 20
+    [1.32] 2020Q2             (b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regu
+    [1.33] 2015Q1             (b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since
+    [1.6] 2025Q2             (a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This
+    [1.7] 2025Q2             (b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This
+    [Notes] 2015Q4             most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015.
+    [Notes] 2016Q1             From Q1 2016  2nd charge lending is included in the regulated section.
+
+==============================================================================
+R2-A3  REAL DATA
+==============================================================================
+
+--- R2-A3 on MLAR 1.7 real panel: base 2009, term 2025
+    headline rho 5.6965 [5.4454, 5.9680]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 77 quarters, residual correlation +0.922)
+      regulated      gamma -0.7689 [-1.2641, -0.2738]   trend/quarter +0.01616
+      non_regulated  gamma -0.3003 [-0.6389, +0.0383]   trend/quarter +0.02830
+      difference R - N -0.4687 [-0.7014, -0.2359] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-1.0685, +0.1312]; residual correlation +0.922)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 128274 -> 148688 (1.159x)   balances 1.022x   possessions 0.911x
+    raw jump at 2016Q2, non_regulated  arrears 71857 -> 62108 (0.864x)   balances 1.023x   possessions 0.814x
+    raw jump at 2016Q1, regulated      arrears 125754 -> 141585 (1.126x)   balances 1.022x   possessions 0.917x
+    raw jump at 2016Q1, non_regulated  arrears 77151 -> 57578 (0.746x)   balances 1.020x   possessions 0.940x
+    sub-window pre_MCD   2009->2015  rho 1.6875 [1.6141, 1.7626]   minimum detectable rho (80% power) 1.0653 -> arm informative
+    sub-window post_MCD  2017->2025  rho 1.8496 [1.7370, 1.9666]   minimum detectable rho (80% power) 1.0918 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 20,749, prev4_mean 15,831, linear_extrapolation 24,537, non_regulated_drop_prev4_mean 19,573, non_regulated_drop_last_quarter 15,379
+      maximal implied share of the regulated arrears book 0.1733; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.1733, zero possessions moved): 2.9396
+      rho under DOCUMENTED reallocation (share 0.1733, possession share 0.0000): 2.9396
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.39
+    R2-A3 verdict on MLAR 1.7 real panel: OVERTURNED  (pre-MCD sub-window rho in [1.50, 2.20); differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+  supplementary: the same level-shift test with the break placed at 2016Q1, the quarter MLAR's own notes date the reclassification to (reported, never substituted for the registered 2016Q2 test)
+    level shift at 2016Q1 (breaks ['2014Q2', '2016Q1', '2020Q1'], Newey-West 4 lags, n = 77 quarters, residual correlation +0.927)
+      regulated      gamma -0.8034 [-1.2932, -0.3137]   trend/quarter +0.01589
+      non_regulated  gamma -0.2852 [-0.6570, +0.0865]   trend/quarter +0.02783
+      difference R - N -0.5182 [-0.6899, -0.3466] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-1.1331, +0.0966]; residual correlation +0.927)
+      |difference| > 0.35: True; interval excludes zero: True
+
+R2-A3 FINAL: OVERTURNED

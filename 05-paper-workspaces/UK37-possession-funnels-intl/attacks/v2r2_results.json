@@ -1,0 +1,7474 @@
+{
+ "run": "UK-37 adversarial protocol v2, round two",
+ "register": "attacks/ATTACK-REGISTER-R2.md",
+ "date": "2026-07-31",
+ "seed": 0,
+ "python": "shared venv 05-paper-workspaces/_shared-credit-data/.venv",
+ "code": "code/v2r2/",
+ "shared_estimand": {
+  "definition": "I_b,y = P_b,y / A_b,y with P the four-quarter sum of MLAR item 29 new possessions and A the four-quarter mean of MLAR item 5 arrears cases, C_b = I_b,base / I_b,term, rho = C_R / C_N",
+  "base_year": 2009,
+  "terminal_year": 2025,
+  "terminal_year_rule": "latest complete calendar year in the panel; 2025Q4 is present and complete for both books on every item used, so term = 2025",
+  "rho_headline": 5.6965,
+  "rho_headline_ci95": [
+   5.4454,
+   5.968
+  ],
+  "verdict_scale": {
+   "SURVIVES": ">= 2.20",
+   "WEAKENED": "1.50 to 2.20",
+   "OVERTURNED": "< 1.50"
+  }
+ },
+ "attacks": {
+  "R2-A1": {
+   "title": "R2-A1  Composition inside the non-regulated book",
+   "verdict": "SURVIVES",
+   "admissible": true,
+   "controls": {
+    "control_false": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "SURVIVES",
+     "fires": true
+    }
+   },
+   "adjudicating_statistic": "rho_adj",
+   "adjudicating_value": 3.4497,
+   "detail": {
+    "attack": "R2-A1",
+    "seed": 0,
+    "control_false": {
+     "verdict": "OVERTURNED",
+     "rho_headline": 5.5714,
+     "rho_headline_ci95": [
+      5.2875,
+      5.8659
+     ],
+     "k_adjudicated": 3.0,
+     "C_regulated": 3.0,
+     "C_non_regulated": 0.5385,
+     "C_regulated_within": 1.0,
+     "C_non_regulated_within": 1.0,
+     "rho_adj": 1.0,
+     "rho_adj_ci95": [
+      0.949,
+      1.0529
+     ],
+     "share_path": {
+      "regulated_base": 1.0,
+      "regulated_term": 0.0,
+      "non_regulated_base": 0.2,
+      "non_regulated_term": 0.8
+     },
+     "k_curve": [
+      {
+       "k": 1.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 3.0,
+       "between_regulated_logpts": 0.0,
+       "within_regulated_logpts": -1.0986,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.5385,
+       "between_non_regulated_logpts": 0.0,
+       "within_non_regulated_logpts": 0.619,
+       "rho_adj": 5.5714
+      },
+      {
+       "k": 1.5,
+       "C_regulated": 3.0,
+       "C_regulated_within": 2.0,
+       "between_regulated_logpts": -0.4055,
+       "within_regulated_logpts": -0.6931,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.6853,
+       "between_non_regulated_logpts": 0.2412,
+       "within_non_regulated_logpts": 0.3779,
+       "rho_adj": 2.9184
+      },
+      {
+       "k": 2.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 1.5,
+       "between_regulated_logpts": -0.6931,
+       "within_regulated_logpts": -0.4055,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.8077,
+       "between_non_regulated_logpts": 0.4055,
+       "within_non_regulated_logpts": 0.2136,
+       "rho_adj": 1.8571
+      },
+      {
+       "k": 3.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 1.0,
+       "between_regulated_logpts": -1.0986,
+       "within_regulated_logpts": -0.0,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.0,
+       "between_non_regulated_logpts": 0.619,
+       "within_non_regulated_logpts": 0.0,
+       "rho_adj": 1.0
+      },
+      {
+       "k": 4.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 0.75,
+       "between_regulated_logpts": -1.3863,
+       "within_regulated_logpts": 0.2877,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.1442,
+       "between_non_regulated_logpts": 0.7538,
+       "within_non_regulated_logpts": -0.1347,
+       "rho_adj": 0.6555
+      },
+      {
+       "k": 5.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 0.6,
+       "between_regulated_logpts": -1.6094,
+       "within_regulated_logpts": 0.5108,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.2564,
+       "between_non_regulated_logpts": 0.8473,
+       "within_non_regulated_logpts": -0.2283,
+       "rho_adj": 0.4776
+      },
+      {
+       "k": 8.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 0.375,
+       "between_regulated_logpts": -2.0794,
+       "within_regulated_logpts": 0.9808,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.4808,
+       "between_non_regulated_logpts": 1.0116,
+       "within_non_regulated_logpts": -0.3926,
+       "rho_adj": 0.2532
+      },
+      {
+       "k": 12.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 0.25,
+       "between_regulated_logpts": -2.4849,
+       "within_regulated_logpts": 1.3863,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.649,
+       "between_non_regulated_logpts": 1.1192,
+       "within_non_regulated_logpts": -0.5002,
+       "rho_adj": 0.1516
+      },
+      {
+       "k": 20.0,
+       "C_regulated": 3.0,
+       "C_regulated_within": 0.15,
+       "between_regulated_logpts": -2.9957,
+       "within_regulated_logpts": 1.8971,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.8173,
+       "between_non_regulated_logpts": 1.2164,
+       "within_non_regulated_logpts": -0.5974,
+       "rho_adj": 0.0825
+      }
+     ],
+     "crossing_k_for_C_N_within_1p80": 18.825,
+     "crossing_k_for_rho_adj_1p50": 2.296,
+     "C_N_within_k_to_infinity": 2.1538,
+     "counts": {
+      "regulated_base": {
+       "P": 12000.0,
+       "A": 200000.0
+      },
+      "regulated_term": {
+       "P": 4000.0,
+       "A": 200000.0
+      },
+      "non_regulated_base": {
+       "P": 4760.0,
+       "A": 170000.0
+      },
+      "non_regulated_term": {
+       "P": 8840.0,
+       "A": 170000.0
+      }
+     },
+     "min_possession_cell": 4000.0,
+     "poisson_rule_in_force": false,
+     "base": 2009,
+     "term": 2025,
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "SURVIVES",
+     "rho_headline": 16.7143,
+     "rho_headline_ci95": [
+      15.6332,
+      17.934
+     ],
+     "k_adjudicated": 3.0,
+     "C_regulated": 9.0,
+     "C_non_regulated": 0.5385,
+     "C_regulated_within": 3.0,
+     "C_non_regulated_within": 1.0,
+     "rho_adj": 3.0,
+     "rho_adj_ci95": [
+      2.806,
+      3.2189
+     ],
+     "share_path": {
+      "regulated_base": 1.0,
+      "regulated_term": 0.0,
+      "non_regulated_base": 0.2,
+      "non_regulated_term": 0.8
+     },
+     "k_curve": [
+      {
+       "k": 1.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 9.0,
+       "between_regulated_logpts": 0.0,
+       "within_regulated_logpts": -2.1972,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.5385,
+       "between_non_regulated_logpts": 0.0,
+       "within_non_regulated_logpts": 0.619,
+       "rho_adj": 16.7143
+      },
+      {
+       "k": 1.5,
+       "C_regulated": 9.0,
+       "C_regulated_within": 6.0,
+       "between_regulated_logpts": -0.4055,
+       "within_regulated_logpts": -1.7918,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.6853,
+       "between_non_regulated_logpts": 0.2412,
+       "within_non_regulated_logpts": 0.3779,
+       "rho_adj": 8.7551
+      },
+      {
+       "k": 2.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 4.5,
+       "between_regulated_logpts": -0.6931,
+       "within_regulated_logpts": -1.5041,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 0.8077,
+       "between_non_regulated_logpts": 0.4055,
+       "within_non_regulated_logpts": 0.2136,
+       "rho_adj": 5.5714
+      },
+      {
+       "k": 3.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 3.0,
+       "between_regulated_logpts": -1.0986,
+       "within_regulated_logpts": -1.0986,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.0,
+       "between_non_regulated_logpts": 0.619,
+       "within_non_regulated_logpts": 0.0,
+       "rho_adj": 3.0
+      },
+      {
+       "k": 4.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 2.25,
+       "between_regulated_logpts": -1.3863,
+       "within_regulated_logpts": -0.8109,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.1442,
+       "between_non_regulated_logpts": 0.7538,
+       "within_non_regulated_logpts": -0.1347,
+       "rho_adj": 1.9664
+      },
+      {
+       "k": 5.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 1.8,
+       "between_regulated_logpts": -1.6094,
+       "within_regulated_logpts": -0.5878,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.2564,
+       "between_non_regulated_logpts": 0.8473,
+       "within_non_regulated_logpts": -0.2283,
+       "rho_adj": 1.4327
+      },
+      {
+       "k": 8.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 1.125,
+       "between_regulated_logpts": -2.0794,
+       "within_regulated_logpts": -0.1178,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.4808,
+       "between_non_regulated_logpts": 1.0116,
+       "within_non_regulated_logpts": -0.3926,
+       "rho_adj": 0.7597
+      },
+      {
+       "k": 12.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 0.75,
+       "between_regulated_logpts": -2.4849,
+       "within_regulated_logpts": 0.2877,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.649,
+       "between_non_regulated_logpts": 1.1192,
+       "within_non_regulated_logpts": -0.5002,
+       "rho_adj": 0.4548
+      },
+      {
+       "k": 20.0,
+       "C_regulated": 9.0,
+       "C_regulated_within": 0.45,
+       "between_regulated_logpts": -2.9957,
+       "within_regulated_logpts": 0.7985,
+       "C_non_regulated": 0.5385,
+       "C_non_regulated_within": 1.8173,
+       "between_non_regulated_logpts": 1.2164,
+       "within_non_regulated_logpts": -0.5974,
+       "rho_adj": 0.2476
+      }
+     ],
+     "crossing_k_for_C_N_within_1p80": 18.825,
+     "crossing_k_for_rho_adj_1p50": 4.837,
+     "C_N_within_k_to_infinity": 2.1538,
+     "counts": {
+      "regulated_base": {
+       "P": 12000.0,
+       "A": 200000.0
+      },
+      "regulated_term": {
+       "P": 1333.3,
+       "A": 200000.0
+      },
+      "non_regulated_base": {
+       "P": 4760.0,
+       "A": 170000.0
+      },
+      "non_regulated_term": {
+       "P": 8840.0,
+       "A": 170000.0
+      }
+     },
+     "min_possession_cell": 1333.3,
+     "poisson_rule_in_force": false,
+     "base": 2009,
+     "term": 2025,
+     "fires": true
+    },
+    "admissible": true,
+    "primary_source_probe": {
+     "product_labelled_rows": [
+      {
+       "sheet": "1.32",
+       "row": 15,
+       "label": "with impaired credit history",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.32",
+       "row": 50,
+       "label": "with impaired credit history",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.32",
+       "row": 84,
+       "label": "with impaired credit history",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 21,
+       "label": "4 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 40,
+       "label": "16 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 75,
+       "label": "4 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 90,
+       "label": "13 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 117,
+       "label": "4 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 132,
+       "label": "13 | buy to let | per cent",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "1.33",
+       "row": 152,
+       "label": "note that buy to let (btl) covers house purchase, remortgage, and further advance",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "2.2",
+       "row": 51,
+       "label": "with impaired credit history (regulated only):",
+       "is_data_row": false,
+       "arrears_or_possession_context": false
+      },
+      {
+       "sheet": "Notes",
+       "row": 20,
+       "label": "most 2nd charge loans go into a separate reporting category (non-regulated) up to q4 2015.",
+       "is_data_row": false,
+       "arrears_or_possession_context": true
+      },
+      {
+       "sheet": "Notes",
+       "row": 21,
+       "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+       "is_data_row": false,
+       "arrears_or_possession_context": true
+      },
+      {
+       "sheet": "Notes",
+       "row": 44,
+       "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+       "is_data_row": false,
+       "arrears_or_possession_context": true
+      },
+      {
+       "sheet": "Notes",
+       "row": 55,
+       "label": "in practice however, where a borrower has 1st and 2nd charge loans with separate lenders, it will not always be the case ",
+       "is_data_row": false,
+       "arrears_or_possession_context": true
+      },
+      {
+       "sheet": "Notes",
+       "row": 58,
+       "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+       "is_data_row": false,
+       "arrears_or_possession_context": true
+      }
+     ],
+     "n_at_arrears_or_possession_grain": 0,
+     "primary_source_exists": false
+    },
+    "fallback_share_source": "MLAR table 1.33, 'Buy to let' per cent of balances outstanding, section A item 16 (regulated) and section B item 13 (non-regulated)",
+    "real": {
+     "verdict": "SURVIVES",
+     "rho_headline": 5.6965,
+     "rho_headline_ci95": [
+      5.4454,
+      5.968
+     ],
+     "k_adjudicated": 3.0,
+     "C_regulated": 4.6654,
+     "C_non_regulated": 0.819,
+     "C_regulated_within": 4.6486,
+     "C_non_regulated_within": 1.3475,
+     "rho_adj": 3.4497,
+     "rho_adj_ci95": [
+      3.2976,
+      3.6141
+     ],
+     "share_path": {
+      "regulated_base": 0.00316,
+      "regulated_term": 0.00135,
+      "non_regulated_base": 0.3841,
+      "non_regulated_term": 0.95466
+     },
+     "k_curve": [
+      {
+       "k": 1.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.6654,
+       "between_regulated_logpts": 0.0,
+       "within_regulated_logpts": -1.5402,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 0.819,
+       "between_non_regulated_logpts": 0.0,
+       "within_non_regulated_logpts": 0.1997,
+       "rho_adj": 5.6965
+      },
+      {
+       "k": 1.5,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.6612,
+       "between_regulated_logpts": -0.0009,
+       "within_regulated_logpts": -1.5393,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.015,
+       "between_non_regulated_logpts": 0.2146,
+       "within_non_regulated_logpts": -0.0149,
+       "rho_adj": 4.5923
+      },
+      {
+       "k": 2.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.657,
+       "between_regulated_logpts": -0.0018,
+       "within_regulated_logpts": -1.5384,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.1566,
+       "between_non_regulated_logpts": 0.3452,
+       "within_non_regulated_logpts": -0.1455,
+       "rho_adj": 4.0264
+      },
+      {
+       "k": 3.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.6486,
+       "between_regulated_logpts": -0.0036,
+       "within_regulated_logpts": -1.5366,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.3475,
+       "between_non_regulated_logpts": 0.498,
+       "within_non_regulated_logpts": -0.2983,
+       "rho_adj": 3.4497
+      },
+      {
+       "k": 4.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.6403,
+       "between_regulated_logpts": -0.0054,
+       "within_regulated_logpts": -1.5348,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.4703,
+       "between_non_regulated_logpts": 0.5852,
+       "within_non_regulated_logpts": -0.3855,
+       "rho_adj": 3.156
+      },
+      {
+       "k": 5.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.632,
+       "between_regulated_logpts": -0.0072,
+       "within_regulated_logpts": -1.533,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.5559,
+       "between_non_regulated_logpts": 0.6417,
+       "within_non_regulated_logpts": -0.4421,
+       "rho_adj": 2.977
+      },
+      {
+       "k": 8.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.6075,
+       "between_regulated_logpts": -0.0125,
+       "within_regulated_logpts": -1.5277,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.7058,
+       "between_non_regulated_logpts": 0.7337,
+       "within_non_regulated_logpts": -0.534,
+       "rho_adj": 2.7012
+      },
+      {
+       "k": 12.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.5755,
+       "between_regulated_logpts": -0.0195,
+       "within_regulated_logpts": -1.5207,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.8027,
+       "between_non_regulated_logpts": 0.789,
+       "within_non_regulated_logpts": -0.5893,
+       "rho_adj": 2.5381
+      },
+      {
+       "k": 20.0,
+       "C_regulated": 4.6654,
+       "C_regulated_within": 4.5139,
+       "between_regulated_logpts": -0.033,
+       "within_regulated_logpts": -1.5072,
+       "C_non_regulated": 0.819,
+       "C_non_regulated_within": 1.889,
+       "between_non_regulated_logpts": 0.8357,
+       "within_non_regulated_logpts": -0.636,
+       "rho_adj": 2.3896
+      }
+     ],
+     "crossing_k_for_C_N_within_1p80": 11.842,
+     "crossing_k_for_rho_adj_1p50": 487.099,
+     "C_N_within_k_to_infinity": 2.0356,
+     "counts": {
+      "regulated_base": {
+       "P": 36978.0,
+       "A": 217796.5
+      },
+      "regulated_term": {
+       "P": 4940.0,
+       "A": 135745.8
+      },
+      "non_regulated_base": {
+       "P": 15985.0,
+       "A": 170320.0
+      },
+      "non_regulated_term": {
+       "P": 4478.0,
+       "A": 39076.8
+      }
+     },
+     "min_possession_cell": 4478.0,
+     "poisson_rule_in_force": false,
+     "base": 2009,
+     "term": 2025,
+     "share_path_full": {
+      "non_regulated_2009": 0.3841,
+      "non_regulated_2012": 0.55397,
+      "non_regulated_2016": 0.75843,
+      "non_regulated_2020": 0.88423,
+      "non_regulated_2024": 0.9471,
+      "non_regulated_2025": 0.95466,
+      "regulated_2009": 0.00316,
+      "regulated_2012": 0.00336,
+      "regulated_2016": 0.00249,
+      "regulated_2020": 0.00241,
+      "regulated_2024": 0.00144,
+      "regulated_2025": 0.00135
+     }
+    },
+    "verdict": "SURVIVES"
+   }
+  },
+  "R2-A2": {
+   "title": "R2-A2  The balance-based arrears denominator and its drift",
+   "verdict": "SURVIVES",
+   "admissible": true,
+   "controls": {
+    "control_false": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "SURVIVES",
+     "fires": true
+    }
+   },
+   "adjudicating_statistic": "minimum rho over the three denominator depths",
+   "adjudicating_value": 6.3614,
+   "detail": {
+    "attack": "R2-A2",
+    "seed": 0,
+    "control_false": {
+     "base": 2009,
+     "term": 2025,
+     "depths": {
+      "ge1.5": {
+       "denominator": "depth1.5",
+       "C_regulated": 3.0,
+       "C_non_regulated": 1.0,
+       "rho": 3.0,
+       "rho_ci95": [
+        2.7295,
+        3.2871
+       ],
+       "min_possession_cell": 2000.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        },
+        "regulated_term": {
+         "P": 2000.0,
+         "A": 300000.0,
+         "per_1000": 6.67
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        }
+       }
+      },
+      "ge5": {
+       "denominator": "depth5",
+       "C_regulated": 1.0,
+       "C_non_regulated": 1.0,
+       "rho": 1.0,
+       "rho_ci95": [
+        0.9097,
+        1.0971
+       ],
+       "min_possession_cell": 2000.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        },
+        "regulated_term": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        }
+       }
+      },
+      "ge7.5": {
+       "denominator": "depth7.5",
+       "C_regulated": 1.0,
+       "C_non_regulated": 1.0,
+       "rho": 1.0,
+       "rho_ci95": [
+        0.9087,
+        1.1
+       ],
+       "min_possession_cell": 2000.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        }
+       }
+      }
+     },
+     "rho_by_depth": {
+      "ge1.5": 3.0,
+      "ge5": 1.0,
+      "ge7.5": 1.0
+     },
+     "min_rho_over_depths": 1.0,
+     "min_rho_depth": "ge5",
+     "deep_share_regulated": {
+      "2009": 0.4,
+      "2025": 0.13333,
+      "D": 0.3333
+     },
+     "deep_share_non_regulated": {
+      "2009": 0.4,
+      "2025": 0.4,
+      "D": 1.0
+     },
+     "log_D_ratio": -1.0986,
+     "mix_drift_caveat_triggered": true,
+     "rate_mechanism": {
+      "status": "not run"
+     },
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "base": 2009,
+     "term": 2025,
+     "depths": {
+      "ge1.5": {
+       "denominator": "depth1.5",
+       "C_regulated": 9.0,
+       "C_non_regulated": 1.0,
+       "rho": 9.0,
+       "rho_ci95": [
+        8.0891,
+        10.0311
+       ],
+       "min_possession_cell": 666.7,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        },
+        "regulated_term": {
+         "P": 666.7,
+         "A": 300000.0,
+         "per_1000": 2.22
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 100000.0,
+         "per_1000": 20.0
+        }
+       }
+      },
+      "ge5": {
+       "denominator": "depth5",
+       "C_regulated": 3.0,
+       "C_non_regulated": 1.0,
+       "rho": 3.0,
+       "rho_ci95": [
+        2.6938,
+        3.346
+       ],
+       "min_possession_cell": 666.7,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        },
+        "regulated_term": {
+         "P": 666.7,
+         "A": 60000.0,
+         "per_1000": 11.11
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 60000.0,
+         "per_1000": 33.33
+        }
+       }
+      },
+      "ge7.5": {
+       "denominator": "depth7.5",
+       "C_regulated": 3.0,
+       "C_non_regulated": 1.0,
+       "rho": 3.0,
+       "rho_ci95": [
+        2.6981,
+        3.3489
+       ],
+       "min_possession_cell": 666.7,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 666.7,
+         "A": 40000.0,
+         "per_1000": 16.67
+        },
+        "non_regulated_base": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 2000.0,
+         "A": 40000.0,
+         "per_1000": 50.0
+        }
+       }
+      }
+     },
+     "rho_by_depth": {
+      "ge1.5": 9.0,
+      "ge5": 3.0,
+      "ge7.5": 3.0
+     },
+     "min_rho_over_depths": 3.0,
+     "min_rho_depth": "ge5",
+     "deep_share_regulated": {
+      "2009": 0.4,
+      "2025": 0.13333,
+      "D": 0.3333
+     },
+     "deep_share_non_regulated": {
+      "2009": 0.4,
+      "2025": 0.4,
+      "D": 1.0
+     },
+     "log_D_ratio": -1.0986,
+     "mix_drift_caveat_triggered": true,
+     "rate_mechanism": {
+      "status": "not run"
+     },
+     "verdict": "SURVIVES",
+     "fires": true
+    },
+    "admissible": true,
+    "rate_source": "MLAR table 1.22 item 16, weighted average interest rate on balances outstanding, all loans, by book",
+    "real": {
+     "base": 2009,
+     "term": 2025,
+     "depths": {
+      "ge1.5": {
+       "denominator": "depth1.5",
+       "C_regulated": 4.8666,
+       "C_non_regulated": 0.765,
+       "rho": 6.3614,
+       "rho_ci95": [
+        6.0723,
+        6.6601
+       ],
+       "min_possession_cell": 4478.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 36978.0,
+         "A": 202182.4,
+         "per_1000": 182.89
+        },
+        "regulated_term": {
+         "P": 4940.0,
+         "A": 131447.4,
+         "per_1000": 37.58
+        },
+        "non_regulated_base": {
+         "P": 15985.0,
+         "A": 161806.9,
+         "per_1000": 98.79
+        },
+        "non_regulated_term": {
+         "P": 4478.0,
+         "A": 34676.9,
+         "per_1000": 129.13
+        }
+       }
+      },
+      "ge5": {
+       "denominator": "depth5",
+       "C_regulated": 10.3851,
+       "C_non_regulated": 0.9464,
+       "rho": 10.9727,
+       "rho_ci95": [
+        10.453,
+        11.4946
+       ],
+       "min_possession_cell": 4478.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 36978.0,
+         "A": 52422.6,
+         "per_1000": 705.38
+        },
+        "regulated_term": {
+         "P": 4940.0,
+         "A": 72729.7,
+         "per_1000": 67.92
+        },
+        "non_regulated_base": {
+         "P": 15985.0,
+         "A": 71915.4,
+         "per_1000": 222.27
+        },
+        "non_regulated_term": {
+         "P": 4478.0,
+         "A": 19067.3,
+         "per_1000": 234.85
+        }
+       }
+      },
+      "ge7.5": {
+       "denominator": "depth7.5",
+       "C_regulated": 19.3409,
+       "C_non_regulated": 1.0813,
+       "rho": 17.886,
+       "rho_ci95": [
+        17.0177,
+        18.8074
+       ],
+       "min_possession_cell": 4478.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 36978.0,
+         "A": 21732.0,
+         "per_1000": 1701.55
+        },
+        "regulated_term": {
+         "P": 4940.0,
+         "A": 56151.2,
+         "per_1000": 87.98
+        },
+        "non_regulated_base": {
+         "P": 15985.0,
+         "A": 48024.0,
+         "per_1000": 332.85
+        },
+        "non_regulated_term": {
+         "P": 4478.0,
+         "A": 14547.7,
+         "per_1000": 307.82
+        }
+       }
+      }
+     },
+     "rho_by_depth": {
+      "ge1.5": 6.3614,
+      "ge5": 10.9727,
+      "ge7.5": 17.886
+     },
+     "min_rho_over_depths": 6.3614,
+     "min_rho_depth": "ge1.5",
+     "deep_share_regulated": {
+      "2009": 0.10749,
+      "2025": 0.42718,
+      "D": 3.9742
+     },
+     "deep_share_non_regulated": {
+      "2009": 0.2968,
+      "2025": 0.41952,
+      "D": 1.4135
+     },
+     "log_D_ratio": 1.0338,
+     "mix_drift_caveat_triggered": true,
+     "rate_mechanism": {
+      "status": "run",
+      "n_obs": 152,
+      "slope_regulated": -0.0758,
+      "se_regulated": 0.2825,
+      "interaction_non_regulated": 0.0852,
+      "se_interaction": 0.1946,
+      "interaction_ci95": [
+       -0.2962,
+       0.4666
+      ],
+      "interaction_excludes_zero": false
+     },
+     "verdict": "SURVIVES"
+    },
+    "real_bank_rate_fallback": {
+     "status": "run",
+     "n_obs": 152,
+     "slope_regulated": -0.0687,
+     "se_regulated": 0.0521,
+     "interaction_non_regulated": 0.0631,
+     "se_interaction": 0.0386,
+     "interaction_ci95": [
+      -0.0125,
+      0.1387
+     ],
+     "interaction_excludes_zero": false
+    },
+    "verdict": "SURVIVES"
+   }
+  },
+  "R2-A3": {
+   "title": "R2-A3  The perimeter moved, so the same loan changes book",
+   "verdict": "OVERTURNED",
+   "admissible": true,
+   "controls": {
+    "control_false_literal": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_false_mirror": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "OVERTURNED",
+     "fires": false
+    }
+   },
+   "adjudicating_statistic": "pre-MCD sub-window rho / differential level shift at 2016Q2",
+   "adjudicating_value": [
+    1.6875,
+    -0.46868
+   ],
+   "detail": {
+    "attack": "R2-A3",
+    "seed": 0,
+    "control_false_literal": {
+     "base": 2009,
+     "term": 2024,
+     "breaks_used": [
+      "2014Q2",
+      "2016Q2",
+      "2020Q1"
+     ],
+     "rho_headline": 0.6781,
+     "rho_headline_ci95": [
+      0.6449,
+      0.714
+     ],
+     "level_shift": {
+      "per_book": {
+       "regulated": {
+        "gamma_at_target": 0.1105,
+        "se": 0.0011,
+        "trend_per_quarter": -0.00017,
+        "gammas": {
+         "2014Q2": 0.0025,
+         "2016Q2": 0.1105,
+         "2020Q1": -0.00334
+        }
+       },
+       "non_regulated": {
+        "gamma_at_target": -0.28768,
+        "se": 0.0,
+        "trend_per_quarter": 0.0,
+        "gammas": {
+         "2014Q2": -0.0,
+         "2016Q2": -0.28768,
+         "2020Q1": -0.0
+        }
+       }
+      },
+      "difference": 0.39819,
+      "difference_ci95": [
+       0.39598,
+       0.40039
+      ],
+      "difference_ci95_independent": [
+       0.39598,
+       0.40039
+      ],
+      "residual_correlation": 0.0001,
+      "n_quarters": 64,
+      "target_break": "2016Q2",
+      "differential_exceeds_0p35": true,
+      "difference_ci_excludes_zero": true
+     },
+     "raw_jump_2016Q2": {
+      "regulated": {
+       "arrears5": {
+        "value": 213994.8,
+        "prev4_mean": 200000.0,
+        "ratio": 1.07
+       },
+       "balances36": {
+        "value": 2139947.5,
+        "prev4_mean": 2000000.0,
+        "ratio": 1.07
+       },
+       "accounts35": {
+        "value": 21399475.2,
+        "prev4_mean": 20000000.0,
+        "ratio": 1.07
+       },
+       "poss29": {
+        "value": 2696.1,
+        "prev4_mean": 2250.0,
+        "ratio": 1.1983
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 102628.2,
+        "prev4_mean": 119450.3,
+        "ratio": 0.8592
+       },
+       "balances36": {
+        "value": 1026281.8,
+        "prev4_mean": 1194503.2,
+        "ratio": 0.8592
+       },
+       "accounts35": {
+        "value": 10262818.4,
+        "prev4_mean": 11945032.0,
+        "ratio": 0.8592
+       },
+       "poss29": {
+        "value": 865.9,
+        "prev4_mean": 1343.8,
+        "ratio": 0.6444
+       }
+      }
+     },
+     "raw_jump_2016Q1": {
+      "regulated": {
+       "arrears5": {
+        "value": 200000.0,
+        "prev4_mean": 200000.0,
+        "ratio": 1.0
+       },
+       "balances36": {
+        "value": 2000000.0,
+        "prev4_mean": 2000000.0,
+        "ratio": 1.0
+       },
+       "accounts35": {
+        "value": 20000000.0,
+        "prev4_mean": 20000000.0,
+        "ratio": 1.0
+       },
+       "poss29": {
+        "value": 2250.0,
+        "prev4_mean": 2250.0,
+        "ratio": 1.0
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 117684.0,
+        "prev4_mean": 120691.8,
+        "ratio": 0.9751
+       },
+       "balances36": {
+        "value": 1176839.8,
+        "prev4_mean": 1206918.3,
+        "ratio": 0.9751
+       },
+       "accounts35": {
+        "value": 11768397.5,
+        "prev4_mean": 12069183.0,
+        "ratio": 0.9751
+       },
+       "poss29": {
+        "value": 1323.9,
+        "prev4_mean": 1357.8,
+        "ratio": 0.9751
+       }
+      }
+     },
+     "sub_windows": {
+      "pre_MCD": {
+       "base": 2009,
+       "term": 2015,
+       "rho": 1.0,
+       "rho_ci95": [
+        0.9564,
+        1.0452
+       ],
+       "mde_rho_80pc_power": 1.0677,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 9000.0,
+         "A": 200000.0
+        },
+        "regulated_term": {
+         "P": 9000.0,
+         "A": 200000.0
+        },
+        "non_regulated_base": {
+         "P": 8611.0,
+         "A": 191354.6
+        },
+        "non_regulated_term": {
+         "P": 5431.1,
+         "A": 120691.8
+        }
+       }
+      },
+      "post_MCD": {
+       "base": 2017,
+       "term": 2024,
+       "rho": 1.0091,
+       "rho_ci95": [
+        0.9505,
+        1.0681
+       ],
+       "mde_rho_80pc_power": 1.0849,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10723.0,
+         "A": 213513.6
+        },
+        "regulated_term": {
+         "P": 10564.1,
+         "A": 212267.7
+        },
+        "non_regulated_base": {
+         "P": 3344.6,
+         "A": 99099.5
+        },
+        "non_regulated_term": {
+         "P": 3036.2,
+         "A": 89962.8
+        }
+       }
+      }
+     },
+     "reallocation": {
+      "status": "run",
+      "break_quarter": "2016Q1",
+      "estimators": {
+       "last_quarter": 0.0,
+       "prev4_mean": 0.0,
+       "linear_extrapolation": 0.0,
+       "non_regulated_drop_prev4_mean": 3007.9,
+       "non_regulated_drop_last_quarter": 1128.8
+      },
+      "maximal_share_of_regulated_arrears": 0.01504,
+      "implied_possession_share": 0.0,
+      "rho_maximal": 0.6451,
+      "rho_documented": 0.6451,
+      "crossing_fraction_rho_1p50": 0.0,
+      "sweep": [
+       {
+        "f": 0.0,
+        "rho_p0": 0.6781
+       },
+       {
+        "f": 0.01,
+        "rho_p0": 0.6559
+       },
+       {
+        "f": 0.02,
+        "rho_p0": 0.6346
+       },
+       {
+        "f": 0.03,
+        "rho_p0": 0.6143
+       },
+       {
+        "f": 0.04,
+        "rho_p0": 0.5949
+       },
+       {
+        "f": 0.05,
+        "rho_p0": 0.5763
+       },
+       {
+        "f": 0.06,
+        "rho_p0": 0.5584
+       },
+       {
+        "f": 0.07,
+        "rho_p0": 0.5413
+       },
+       {
+        "f": 0.08,
+        "rho_p0": 0.5248
+       },
+       {
+        "f": 0.09,
+        "rho_p0": 0.509
+       },
+       {
+        "f": 0.1,
+        "rho_p0": 0.4938
+       },
+       {
+        "f": 0.11,
+        "rho_p0": 0.4792
+       },
+       {
+        "f": 0.12,
+        "rho_p0": 0.4651
+       },
+       {
+        "f": 0.13,
+        "rho_p0": 0.4515
+       },
+       {
+        "f": 0.14,
+        "rho_p0": 0.4384
+       },
+       {
+        "f": 0.15,
+        "rho_p0": 0.4257
+       },
+       {
+        "f": 0.16,
+        "rho_p0": 0.4135
+       },
+       {
+        "f": 0.17,
+        "rho_p0": 0.4017
+       },
+       {
+        "f": 0.18,
+        "rho_p0": 0.3903
+       },
+       {
+        "f": 0.19,
+        "rho_p0": 0.3793
+       },
+       {
+        "f": 0.2,
+        "rho_p0": 0.3686
+       },
+       {
+        "f": 0.21,
+        "rho_p0": 0.3582
+       },
+       {
+        "f": 0.22,
+        "rho_p0": 0.3482
+       },
+       {
+        "f": 0.23,
+        "rho_p0": 0.3385
+       },
+       {
+        "f": 0.24,
+        "rho_p0": 0.3291
+       },
+       {
+        "f": 0.25,
+        "rho_p0": 0.3199
+       },
+       {
+        "f": 0.26,
+        "rho_p0": 0.311
+       },
+       {
+        "f": 0.27,
+        "rho_p0": 0.3024
+       },
+       {
+        "f": 0.28,
+        "rho_p0": 0.294
+       },
+       {
+        "f": 0.29,
+        "rho_p0": 0.2859
+       },
+       {
+        "f": 0.3,
+        "rho_p0": 0.278
+       },
+       {
+        "f": 0.31,
+        "rho_p0": 0.2702
+       },
+       {
+        "f": 0.32,
+        "rho_p0": 0.2628
+       },
+       {
+        "f": 0.33,
+        "rho_p0": 0.2555
+       },
+       {
+        "f": 0.34,
+        "rho_p0": 0.2483
+       },
+       {
+        "f": 0.35,
+        "rho_p0": 0.2414
+       },
+       {
+        "f": 0.36,
+        "rho_p0": 0.2347
+       },
+       {
+        "f": 0.37,
+        "rho_p0": 0.2281
+       },
+       {
+        "f": 0.38,
+        "rho_p0": 0.2217
+       },
+       {
+        "f": 0.39,
+        "rho_p0": 0.2154
+       },
+       {
+        "f": 0.4,
+        "rho_p0": 0.2093
+       },
+       {
+        "f": 0.41,
+        "rho_p0": 0.2034
+       },
+       {
+        "f": 0.42,
+        "rho_p0": 0.1976
+       },
+       {
+        "f": 0.43,
+        "rho_p0": 0.1919
+       },
+       {
+        "f": 0.44,
+        "rho_p0": 0.1863
+       },
+       {
+        "f": 0.45,
+        "rho_p0": 0.1809
+       },
+       {
+        "f": 0.46,
+        "rho_p0": 0.1756
+       },
+       {
+        "f": 0.47,
+        "rho_p0": 0.1704
+       },
+       {
+        "f": 0.48,
+        "rho_p0": 0.1654
+       },
+       {
+        "f": 0.49,
+        "rho_p0": 0.1604
+       },
+       {
+        "f": 0.5,
+        "rho_p0": 0.1556
+       },
+       {
+        "f": 0.51,
+        "rho_p0": 0.1508
+       },
+       {
+        "f": 0.52,
+        "rho_p0": 0.1462
+       },
+       {
+        "f": 0.53,
+        "rho_p0": 0.1416
+       },
+       {
+        "f": 0.54,
+        "rho_p0": 0.1372
+       },
+       {
+        "f": 0.55,
+        "rho_p0": 0.1328
+       },
+       {
+        "f": 0.56,
+        "rho_p0": 0.1285
+       },
+       {
+        "f": 0.57,
+        "rho_p0": 0.1244
+       },
+       {
+        "f": 0.58,
+        "rho_p0": 0.1203
+       },
+       {
+        "f": 0.59,
+        "rho_p0": 0.1162
+       },
+       {
+        "f": 0.6,
+        "rho_p0": 0.1123
+       },
+       {
+        "f": 0.61,
+        "rho_p0": 0.1084
+       },
+       {
+        "f": 0.62,
+        "rho_p0": 0.1046
+       },
+       {
+        "f": 0.63,
+        "rho_p0": 0.1009
+       },
+       {
+        "f": 0.64,
+        "rho_p0": 0.0973
+       },
+       {
+        "f": 0.65,
+        "rho_p0": 0.0937
+       },
+       {
+        "f": 0.66,
+        "rho_p0": 0.0902
+       },
+       {
+        "f": 0.67,
+        "rho_p0": 0.0867
+       },
+       {
+        "f": 0.68,
+        "rho_p0": 0.0833
+       },
+       {
+        "f": 0.69,
+        "rho_p0": 0.08
+       },
+       {
+        "f": 0.7,
+        "rho_p0": 0.0767
+       },
+       {
+        "f": 0.71,
+        "rho_p0": 0.0735
+       },
+       {
+        "f": 0.72,
+        "rho_p0": 0.0704
+       },
+       {
+        "f": 0.73,
+        "rho_p0": 0.0673
+       },
+       {
+        "f": 0.74,
+        "rho_p0": 0.0642
+       },
+       {
+        "f": 0.75,
+        "rho_p0": 0.0612
+       },
+       {
+        "f": 0.76,
+        "rho_p0": 0.0583
+       },
+       {
+        "f": 0.77,
+        "rho_p0": 0.0554
+       },
+       {
+        "f": 0.78,
+        "rho_p0": 0.0525
+       },
+       {
+        "f": 0.79,
+        "rho_p0": 0.0497
+       },
+       {
+        "f": 0.8,
+        "rho_p0": 0.047
+       },
+       {
+        "f": 0.81,
+        "rho_p0": 0.0443
+       },
+       {
+        "f": 0.82,
+        "rho_p0": 0.0416
+       },
+       {
+        "f": 0.83,
+        "rho_p0": 0.039
+       },
+       {
+        "f": 0.84,
+        "rho_p0": 0.0364
+       },
+       {
+        "f": 0.85,
+        "rho_p0": 0.0338
+       },
+       {
+        "f": 0.86,
+        "rho_p0": 0.0313
+       },
+       {
+        "f": 0.87,
+        "rho_p0": 0.0289
+       },
+       {
+        "f": 0.88,
+        "rho_p0": 0.0265
+       },
+       {
+        "f": 0.89,
+        "rho_p0": 0.0241
+       },
+       {
+        "f": 0.9,
+        "rho_p0": 0.0217
+       },
+       {
+        "f": 0.91,
+        "rho_p0": 0.0194
+       },
+       {
+        "f": 0.92,
+        "rho_p0": 0.0171
+       },
+       {
+        "f": 0.93,
+        "rho_p0": 0.0149
+       },
+       {
+        "f": 0.94,
+        "rho_p0": 0.0126
+       },
+       {
+        "f": 0.95,
+        "rho_p0": 0.0105
+       }
+      ],
+      "source_note": "MLAR carries no second-charge rows; the FLA second-charge arrears and repossessions series is not available offline, so the population is sized from the MLAR-documented Q1 2016 discontinuity"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "pre-MCD sub-window rho below 1.50",
+      "maximal second-charge reallocation rho below 1.50",
+      "differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero",
+      "post-MCD sub-window rho below 2.20"
+     ],
+     "fires": true
+    },
+    "control_false_mirror": {
+     "base": 2009,
+     "term": 2024,
+     "breaks_used": [
+      "2014Q2",
+      "2016Q2",
+      "2020Q1"
+     ],
+     "rho_headline": 1.7981,
+     "rho_headline_ci95": [
+      1.7164,
+      1.8822
+     ],
+     "level_shift": {
+      "per_book": {
+       "regulated": {
+        "gamma_at_target": -0.28768,
+        "se": 0.0,
+        "trend_per_quarter": 0.0,
+        "gammas": {
+         "2014Q2": -0.0,
+         "2016Q2": -0.28768,
+         "2020Q1": -0.0
+        }
+       },
+       "non_regulated": {
+        "gamma_at_target": 0.27761,
+        "se": 0.00227,
+        "trend_per_quarter": 0.00037,
+        "gammas": {
+         "2014Q2": -0.00542,
+         "2016Q2": 0.27761,
+         "2020Q1": 0.00727
+        }
+       }
+      },
+      "difference": -0.56529,
+      "difference_ci95": [
+       -0.56984,
+       -0.56074
+      ],
+      "difference_ci95_independent": [
+       -0.56984,
+       -0.56074
+      ],
+      "residual_correlation": -0.0001,
+      "n_quarters": 64,
+      "target_break": "2016Q2",
+      "differential_exceeds_0p35": true,
+      "difference_ci_excludes_zero": true
+     },
+     "raw_jump_2016Q2": {
+      "regulated": {
+       "arrears5": {
+        "value": 176000.0,
+        "prev4_mean": 200000.0,
+        "ratio": 0.88
+       },
+       "balances36": {
+        "value": 1760000.0,
+        "prev4_mean": 2000000.0,
+        "ratio": 0.88
+       },
+       "accounts35": {
+        "value": 17600000.0,
+        "prev4_mean": 20000000.0,
+        "ratio": 0.88
+       },
+       "poss29": {
+        "value": 1485.0,
+        "prev4_mean": 2250.0,
+        "ratio": 0.66
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 140622.9,
+        "prev4_mean": 119450.3,
+        "ratio": 1.1773
+       },
+       "balances36": {
+        "value": 1406229.4,
+        "prev4_mean": 1194503.2,
+        "ratio": 1.1773
+       },
+       "accounts35": {
+        "value": 14062293.7,
+        "prev4_mean": 11945032.0,
+        "ratio": 1.1773
+       },
+       "poss29": {
+        "value": 2077.0,
+        "prev4_mean": 1343.8,
+        "ratio": 1.5456
+       }
+      }
+     },
+     "raw_jump_2016Q1": {
+      "regulated": {
+       "arrears5": {
+        "value": 200000.0,
+        "prev4_mean": 200000.0,
+        "ratio": 1.0
+       },
+       "balances36": {
+        "value": 2000000.0,
+        "prev4_mean": 2000000.0,
+        "ratio": 1.0
+       },
+       "accounts35": {
+        "value": 20000000.0,
+        "prev4_mean": 20000000.0,
+        "ratio": 1.0
+       },
+       "poss29": {
+        "value": 2250.0,
+        "prev4_mean": 2250.0,
+        "ratio": 1.0
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 117684.0,
+        "prev4_mean": 120691.8,
+        "ratio": 0.9751
+       },
+       "balances36": {
+        "value": 1176839.8,
+        "prev4_mean": 1206918.3,
+        "ratio": 0.9751
+       },
+       "accounts35": {
+        "value": 11768397.5,
+        "prev4_mean": 12069183.0,
+        "ratio": 0.9751
+       },
+       "poss29": {
+        "value": 1323.9,
+        "prev4_mean": 1357.8,
+        "ratio": 0.9751
+       }
+      }
+     },
+     "sub_windows": {
+      "pre_MCD": {
+       "base": 2009,
+       "term": 2015,
+       "rho": 1.0,
+       "rho_ci95": [
+        0.9564,
+        1.0452
+       ],
+       "mde_rho_80pc_power": 1.0677,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 9000.0,
+         "A": 200000.0
+        },
+        "regulated_term": {
+         "P": 9000.0,
+         "A": 200000.0
+        },
+        "non_regulated_base": {
+         "P": 8611.0,
+         "A": 191354.6
+        },
+        "non_regulated_term": {
+         "P": 5431.1,
+         "A": 120691.8
+        }
+       }
+      },
+      "post_MCD": {
+       "base": 2017,
+       "term": 2024,
+       "rho": 1.02,
+       "rho_ci95": [
+        0.972,
+        1.0713
+       ],
+       "mde_rho_80pc_power": 1.0721,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 5940.0,
+         "A": 176000.0
+        },
+        "regulated_term": {
+         "P": 5940.0,
+         "A": 176000.0
+        },
+        "non_regulated_base": {
+         "P": 8127.6,
+         "A": 136613.1
+        },
+        "non_regulated_term": {
+         "P": 7660.4,
+         "A": 126230.5
+        }
+       }
+      }
+     },
+     "reallocation": {
+      "status": "run",
+      "break_quarter": "2016Q1",
+      "estimators": {
+       "last_quarter": 0.0,
+       "prev4_mean": 0.0,
+       "linear_extrapolation": 0.0,
+       "non_regulated_drop_prev4_mean": 3007.9,
+       "non_regulated_drop_last_quarter": 1128.8
+      },
+      "maximal_share_of_regulated_arrears": 0.01504,
+      "implied_possession_share": 0.0,
+      "rho_maximal": 1.7347,
+      "rho_documented": 1.7347,
+      "crossing_fraction_rho_1p50": 0.08,
+      "sweep": [
+       {
+        "f": 0.0,
+        "rho_p0": 1.7981
+       },
+       {
+        "f": 0.01,
+        "rho_p0": 1.7556
+       },
+       {
+        "f": 0.02,
+        "rho_p0": 1.7143
+       },
+       {
+        "f": 0.03,
+        "rho_p0": 1.6741
+       },
+       {
+        "f": 0.04,
+        "rho_p0": 1.635
+       },
+       {
+        "f": 0.05,
+        "rho_p0": 1.5969
+       },
+       {
+        "f": 0.06,
+        "rho_p0": 1.5597
+       },
+       {
+        "f": 0.07,
+        "rho_p0": 1.5235
+       },
+       {
+        "f": 0.08,
+        "rho_p0": 1.4882
+       },
+       {
+        "f": 0.09,
+        "rho_p0": 1.4538
+       },
+       {
+        "f": 0.1,
+        "rho_p0": 1.4203
+       },
+       {
+        "f": 0.11,
+        "rho_p0": 1.3875
+       },
+       {
+        "f": 0.12,
+        "rho_p0": 1.3555
+       },
+       {
+        "f": 0.13,
+        "rho_p0": 1.3243
+       },
+       {
+        "f": 0.14,
+        "rho_p0": 1.2938
+       },
+       {
+        "f": 0.15,
+        "rho_p0": 1.264
+       },
+       {
+        "f": 0.16,
+        "rho_p0": 1.2349
+       },
+       {
+        "f": 0.17,
+        "rho_p0": 1.2065
+       },
+       {
+        "f": 0.18,
+        "rho_p0": 1.1786
+       },
+       {
+        "f": 0.19,
+        "rho_p0": 1.1514
+       },
+       {
+        "f": 0.2,
+        "rho_p0": 1.1248
+       },
+       {
+        "f": 0.21,
+        "rho_p0": 1.0988
+       },
+       {
+        "f": 0.22,
+        "rho_p0": 1.0733
+       },
+       {
+        "f": 0.23,
+        "rho_p0": 1.0483
+       },
+       {
+        "f": 0.24,
+        "rho_p0": 1.0239
+       },
+       {
+        "f": 0.25,
+        "rho_p0": 1.0
+       },
+       {
+        "f": 0.26,
+        "rho_p0": 0.9766
+       },
+       {
+        "f": 0.27,
+        "rho_p0": 0.9536
+       },
+       {
+        "f": 0.28,
+        "rho_p0": 0.9311
+       },
+       {
+        "f": 0.29,
+        "rho_p0": 0.9091
+       },
+       {
+        "f": 0.3,
+        "rho_p0": 0.8875
+       },
+       {
+        "f": 0.31,
+        "rho_p0": 0.8663
+       },
+       {
+        "f": 0.32,
+        "rho_p0": 0.8455
+       },
+       {
+        "f": 0.33,
+        "rho_p0": 0.8251
+       },
+       {
+        "f": 0.34,
+        "rho_p0": 0.8051
+       },
+       {
+        "f": 0.35,
+        "rho_p0": 0.7855
+       },
+       {
+        "f": 0.36,
+        "rho_p0": 0.7662
+       },
+       {
+        "f": 0.37,
+        "rho_p0": 0.7473
+       },
+       {
+        "f": 0.38,
+        "rho_p0": 0.7287
+       },
+       {
+        "f": 0.39,
+        "rho_p0": 0.7105
+       },
+       {
+        "f": 0.4,
+        "rho_p0": 0.6926
+       },
+       {
+        "f": 0.41,
+        "rho_p0": 0.675
+       },
+       {
+        "f": 0.42,
+        "rho_p0": 0.6577
+       },
+       {
+        "f": 0.43,
+        "rho_p0": 0.6408
+       },
+       {
+        "f": 0.44,
+        "rho_p0": 0.6241
+       },
+       {
+        "f": 0.45,
+        "rho_p0": 0.6077
+       },
+       {
+        "f": 0.46,
+        "rho_p0": 0.5916
+       },
+       {
+        "f": 0.47,
+        "rho_p0": 0.5757
+       },
+       {
+        "f": 0.48,
+        "rho_p0": 0.5601
+       },
+       {
+        "f": 0.49,
+        "rho_p0": 0.5448
+       },
+       {
+        "f": 0.5,
+        "rho_p0": 0.5297
+       },
+       {
+        "f": 0.51,
+        "rho_p0": 0.5149
+       },
+       {
+        "f": 0.52,
+        "rho_p0": 0.5003
+       },
+       {
+        "f": 0.53,
+        "rho_p0": 0.486
+       },
+       {
+        "f": 0.54,
+        "rho_p0": 0.4719
+       },
+       {
+        "f": 0.55,
+        "rho_p0": 0.458
+       },
+       {
+        "f": 0.56,
+        "rho_p0": 0.4443
+       },
+       {
+        "f": 0.57,
+        "rho_p0": 0.4308
+       },
+       {
+        "f": 0.58,
+        "rho_p0": 0.4175
+       },
+       {
+        "f": 0.59,
+        "rho_p0": 0.4045
+       },
+       {
+        "f": 0.6,
+        "rho_p0": 0.3916
+       },
+       {
+        "f": 0.61,
+        "rho_p0": 0.379
+       },
+       {
+        "f": 0.62,
+        "rho_p0": 0.3665
+       },
+       {
+        "f": 0.63,
+        "rho_p0": 0.3542
+       },
+       {
+        "f": 0.64,
+        "rho_p0": 0.3421
+       },
+       {
+        "f": 0.65,
+        "rho_p0": 0.3301
+       },
+       {
+        "f": 0.66,
+        "rho_p0": 0.3184
+       },
+       {
+        "f": 0.67,
+        "rho_p0": 0.3068
+       },
+       {
+        "f": 0.68,
+        "rho_p0": 0.2954
+       },
+       {
+        "f": 0.69,
+        "rho_p0": 0.2841
+       },
+       {
+        "f": 0.7,
+        "rho_p0": 0.273
+       },
+       {
+        "f": 0.71,
+        "rho_p0": 0.262
+       },
+       {
+        "f": 0.72,
+        "rho_p0": 0.2512
+       },
+       {
+        "f": 0.73,
+        "rho_p0": 0.2406
+       },
+       {
+        "f": 0.74,
+        "rho_p0": 0.2301
+       },
+       {
+        "f": 0.75,
+        "rho_p0": 0.2197
+       },
+       {
+        "f": 0.76,
+        "rho_p0": 0.2095
+       },
+       {
+        "f": 0.77,
+        "rho_p0": 0.1994
+       },
+       {
+        "f": 0.78,
+        "rho_p0": 0.1895
+       },
+       {
+        "f": 0.79,
+        "rho_p0": 0.1797
+       },
+       {
+        "f": 0.8,
+        "rho_p0": 0.17
+       },
+       {
+        "f": 0.81,
+        "rho_p0": 0.1604
+       },
+       {
+        "f": 0.82,
+        "rho_p0": 0.151
+       },
+       {
+        "f": 0.83,
+        "rho_p0": 0.1417
+       },
+       {
+        "f": 0.84,
+        "rho_p0": 0.1325
+       },
+       {
+        "f": 0.85,
+        "rho_p0": 0.1234
+       },
+       {
+        "f": 0.86,
+        "rho_p0": 0.1145
+       },
+       {
+        "f": 0.87,
+        "rho_p0": 0.1056
+       },
+       {
+        "f": 0.88,
+        "rho_p0": 0.0969
+       },
+       {
+        "f": 0.89,
+        "rho_p0": 0.0883
+       },
+       {
+        "f": 0.9,
+        "rho_p0": 0.0797
+       },
+       {
+        "f": 0.91,
+        "rho_p0": 0.0713
+       },
+       {
+        "f": 0.92,
+        "rho_p0": 0.063
+       },
+       {
+        "f": 0.93,
+        "rho_p0": 0.0548
+       },
+       {
+        "f": 0.94,
+        "rho_p0": 0.0467
+       },
+       {
+        "f": 0.95,
+        "rho_p0": 0.0387
+       }
+      ],
+      "source_note": "MLAR carries no second-charge rows; the FLA second-charge arrears and repossessions series is not available offline, so the population is sized from the MLAR-documented Q1 2016 discontinuity"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "pre-MCD sub-window rho below 1.50",
+      "maximal reallocation rho in [1.50, 2.20)",
+      "differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero",
+      "post-MCD sub-window rho below 2.20"
+     ],
+     "fires": true
+    },
+    "control_true": {
+     "base": 2009,
+     "term": 2024,
+     "breaks_used": [
+      "2014Q2",
+      "2016Q2",
+      "2020Q1"
+     ],
+     "rho_headline": 2.7939,
+     "rho_headline_ci95": [
+      2.6263,
+      2.9759
+     ],
+     "level_shift": {
+      "per_book": {
+       "regulated": {
+        "gamma_at_target": 0.59099,
+        "se": 0.06115,
+        "trend_per_quarter": -0.03062,
+        "gammas": {
+         "2014Q2": -0.19359,
+         "2016Q2": 0.59099,
+         "2020Q1": 0.15922
+        }
+       },
+       "non_regulated": {
+        "gamma_at_target": -0.28768,
+        "se": 0.0,
+        "trend_per_quarter": 0.0,
+        "gammas": {
+         "2014Q2": -0.0,
+         "2016Q2": -0.28768,
+         "2020Q1": -0.0
+        }
+       }
+      },
+      "difference": 0.87867,
+      "difference_ci95": [
+       0.75631,
+       1.00104
+      ],
+      "difference_ci95_independent": [
+       0.75631,
+       1.00104
+      ],
+      "residual_correlation": 0.0002,
+      "n_quarters": 64,
+      "target_break": "2016Q2",
+      "differential_exceeds_0p35": true,
+      "difference_ci_excludes_zero": true
+     },
+     "raw_jump_2016Q2": {
+      "regulated": {
+       "arrears5": {
+        "value": 213994.8,
+        "prev4_mean": 200000.0,
+        "ratio": 1.07
+       },
+       "balances36": {
+        "value": 2139947.5,
+        "prev4_mean": 2000000.0,
+        "ratio": 1.07
+       },
+       "accounts35": {
+        "value": 21399475.2,
+        "prev4_mean": 20000000.0,
+        "ratio": 1.07
+       },
+       "poss29": {
+        "value": 1196.1,
+        "prev4_mean": 750.0,
+        "ratio": 1.5948
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 102628.2,
+        "prev4_mean": 119450.3,
+        "ratio": 0.8592
+       },
+       "balances36": {
+        "value": 1026281.8,
+        "prev4_mean": 1194503.2,
+        "ratio": 0.8592
+       },
+       "accounts35": {
+        "value": 10262818.4,
+        "prev4_mean": 11945032.0,
+        "ratio": 0.8592
+       },
+       "poss29": {
+        "value": 865.9,
+        "prev4_mean": 1343.8,
+        "ratio": 0.6444
+       }
+      }
+     },
+     "raw_jump_2016Q1": {
+      "regulated": {
+       "arrears5": {
+        "value": 200000.0,
+        "prev4_mean": 200000.0,
+        "ratio": 1.0
+       },
+       "balances36": {
+        "value": 2000000.0,
+        "prev4_mean": 2000000.0,
+        "ratio": 1.0
+       },
+       "accounts35": {
+        "value": 20000000.0,
+        "prev4_mean": 20000000.0,
+        "ratio": 1.0
+       },
+       "poss29": {
+        "value": 750.0,
+        "prev4_mean": 750.0,
+        "ratio": 1.0
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 117684.0,
+        "prev4_mean": 120691.8,
+        "ratio": 0.9751
+       },
+       "balances36": {
+        "value": 1176839.8,
+        "prev4_mean": 1206918.3,
+        "ratio": 0.9751
+       },
+       "accounts35": {
+        "value": 11768397.5,
+        "prev4_mean": 12069183.0,
+        "ratio": 0.9751
+       },
+       "poss29": {
+        "value": 1323.9,
+        "prev4_mean": 1357.8,
+        "ratio": 0.9751
+       }
+      }
+     },
+     "sub_windows": {
+      "pre_MCD": {
+       "base": 2009,
+       "term": 2015,
+       "rho": 3.0,
+       "rho_ci95": [
+        2.8416,
+        3.1659
+       ],
+       "mde_rho_80pc_power": 1.0807,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 9000.0,
+         "A": 200000.0
+        },
+        "regulated_term": {
+         "P": 3000.0,
+         "A": 200000.0
+        },
+        "non_regulated_base": {
+         "P": 8611.0,
+         "A": 191354.6
+        },
+        "non_regulated_term": {
+         "P": 5431.1,
+         "A": 120691.8
+        }
+       }
+      },
+      "post_MCD": {
+       "base": 2017,
+       "term": 2024,
+       "rho": 1.8312,
+       "rho_ci95": [
+        1.7016,
+        1.9666
+       ],
+       "mde_rho_80pc_power": 1.1046,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 4723.0,
+         "A": 213513.6
+        },
+        "regulated_term": {
+         "P": 2564.1,
+         "A": 212267.7
+        },
+        "non_regulated_base": {
+         "P": 3344.6,
+         "A": 99099.5
+        },
+        "non_regulated_term": {
+         "P": 3036.2,
+         "A": 89962.8
+        }
+       }
+      }
+     },
+     "reallocation": {
+      "status": "run",
+      "break_quarter": "2016Q1",
+      "estimators": {
+       "last_quarter": 0.0,
+       "prev4_mean": 0.0,
+       "linear_extrapolation": 0.0,
+       "non_regulated_drop_prev4_mean": 3007.9,
+       "non_regulated_drop_last_quarter": 1128.8
+      },
+      "maximal_share_of_regulated_arrears": 0.01504,
+      "implied_possession_share": 0.0,
+      "rho_maximal": 2.6576,
+      "rho_documented": 2.6576,
+      "crossing_fraction_rho_1p50": 0.21,
+      "sweep": [
+       {
+        "f": 0.0,
+        "rho_p0": 2.7939
+       },
+       {
+        "f": 0.01,
+        "rho_p0": 2.7022
+       },
+       {
+        "f": 0.02,
+        "rho_p0": 2.6147
+       },
+       {
+        "f": 0.03,
+        "rho_p0": 2.531
+       },
+       {
+        "f": 0.04,
+        "rho_p0": 2.4509
+       },
+       {
+        "f": 0.05,
+        "rho_p0": 2.3742
+       },
+       {
+        "f": 0.06,
+        "rho_p0": 2.3006
+       },
+       {
+        "f": 0.07,
+        "rho_p0": 2.23
+       },
+       {
+        "f": 0.08,
+        "rho_p0": 2.1623
+       },
+       {
+        "f": 0.09,
+        "rho_p0": 2.0972
+       },
+       {
+        "f": 0.1,
+        "rho_p0": 2.0345
+       },
+       {
+        "f": 0.11,
+        "rho_p0": 1.9742
+       },
+       {
+        "f": 0.12,
+        "rho_p0": 1.9161
+       },
+       {
+        "f": 0.13,
+        "rho_p0": 1.8602
+       },
+       {
+        "f": 0.14,
+        "rho_p0": 1.8062
+       },
+       {
+        "f": 0.15,
+        "rho_p0": 1.7541
+       },
+       {
+        "f": 0.16,
+        "rho_p0": 1.7037
+       },
+       {
+        "f": 0.17,
+        "rho_p0": 1.6551
+       },
+       {
+        "f": 0.18,
+        "rho_p0": 1.6081
+       },
+       {
+        "f": 0.19,
+        "rho_p0": 1.5626
+       },
+       {
+        "f": 0.2,
+        "rho_p0": 1.5186
+       },
+       {
+        "f": 0.21,
+        "rho_p0": 1.4759
+       },
+       {
+        "f": 0.22,
+        "rho_p0": 1.4346
+       },
+       {
+        "f": 0.23,
+        "rho_p0": 1.3945
+       },
+       {
+        "f": 0.24,
+        "rho_p0": 1.3557
+       },
+       {
+        "f": 0.25,
+        "rho_p0": 1.318
+       },
+       {
+        "f": 0.26,
+        "rho_p0": 1.2814
+       },
+       {
+        "f": 0.27,
+        "rho_p0": 1.2459
+       },
+       {
+        "f": 0.28,
+        "rho_p0": 1.2113
+       },
+       {
+        "f": 0.29,
+        "rho_p0": 1.1778
+       },
+       {
+        "f": 0.3,
+        "rho_p0": 1.1452
+       },
+       {
+        "f": 0.31,
+        "rho_p0": 1.1134
+       },
+       {
+        "f": 0.32,
+        "rho_p0": 1.0825
+       },
+       {
+        "f": 0.33,
+        "rho_p0": 1.0525
+       },
+       {
+        "f": 0.34,
+        "rho_p0": 1.0232
+       },
+       {
+        "f": 0.35,
+        "rho_p0": 0.9947
+       },
+       {
+        "f": 0.36,
+        "rho_p0": 0.9669
+       },
+       {
+        "f": 0.37,
+        "rho_p0": 0.9398
+       },
+       {
+        "f": 0.38,
+        "rho_p0": 0.9133
+       },
+       {
+        "f": 0.39,
+        "rho_p0": 0.8876
+       },
+       {
+        "f": 0.4,
+        "rho_p0": 0.8624
+       },
+       {
+        "f": 0.41,
+        "rho_p0": 0.8379
+       },
+       {
+        "f": 0.42,
+        "rho_p0": 0.8139
+       },
+       {
+        "f": 0.43,
+        "rho_p0": 0.7905
+       },
+       {
+        "f": 0.44,
+        "rho_p0": 0.7677
+       },
+       {
+        "f": 0.45,
+        "rho_p0": 0.7453
+       },
+       {
+        "f": 0.46,
+        "rho_p0": 0.7235
+       },
+       {
+        "f": 0.47,
+        "rho_p0": 0.7021
+       },
+       {
+        "f": 0.48,
+        "rho_p0": 0.6813
+       },
+       {
+        "f": 0.49,
+        "rho_p0": 0.6609
+       },
+       {
+        "f": 0.5,
+        "rho_p0": 0.6409
+       },
+       {
+        "f": 0.51,
+        "rho_p0": 0.6213
+       },
+       {
+        "f": 0.52,
+        "rho_p0": 0.6022
+       },
+       {
+        "f": 0.53,
+        "rho_p0": 0.5835
+       },
+       {
+        "f": 0.54,
+        "rho_p0": 0.5651
+       },
+       {
+        "f": 0.55,
+        "rho_p0": 0.5472
+       },
+       {
+        "f": 0.56,
+        "rho_p0": 0.5296
+       },
+       {
+        "f": 0.57,
+        "rho_p0": 0.5123
+       },
+       {
+        "f": 0.58,
+        "rho_p0": 0.4954
+       },
+       {
+        "f": 0.59,
+        "rho_p0": 0.4789
+       },
+       {
+        "f": 0.6,
+        "rho_p0": 0.4626
+       },
+       {
+        "f": 0.61,
+        "rho_p0": 0.4467
+       },
+       {
+        "f": 0.62,
+        "rho_p0": 0.4311
+       },
+       {
+        "f": 0.63,
+        "rho_p0": 0.4158
+       },
+       {
+        "f": 0.64,
+        "rho_p0": 0.4007
+       },
+       {
+        "f": 0.65,
+        "rho_p0": 0.386
+       },
+       {
+        "f": 0.66,
+        "rho_p0": 0.3715
+       },
+       {
+        "f": 0.67,
+        "rho_p0": 0.3572
+       },
+       {
+        "f": 0.68,
+        "rho_p0": 0.3433
+       },
+       {
+        "f": 0.69,
+        "rho_p0": 0.3296
+       },
+       {
+        "f": 0.7,
+        "rho_p0": 0.3161
+       },
+       {
+        "f": 0.71,
+        "rho_p0": 0.3029
+       },
+       {
+        "f": 0.72,
+        "rho_p0": 0.2899
+       },
+       {
+        "f": 0.73,
+        "rho_p0": 0.2771
+       },
+       {
+        "f": 0.74,
+        "rho_p0": 0.2645
+       },
+       {
+        "f": 0.75,
+        "rho_p0": 0.2522
+       },
+       {
+        "f": 0.76,
+        "rho_p0": 0.2401
+       },
+       {
+        "f": 0.77,
+        "rho_p0": 0.2281
+       },
+       {
+        "f": 0.78,
+        "rho_p0": 0.2164
+       },
+       {
+        "f": 0.79,
+        "rho_p0": 0.2049
+       },
+       {
+        "f": 0.8,
+        "rho_p0": 0.1935
+       },
+       {
+        "f": 0.81,
+        "rho_p0": 0.1823
+       },
+       {
+        "f": 0.82,
+        "rho_p0": 0.1714
+       },
+       {
+        "f": 0.83,
+        "rho_p0": 0.1606
+       },
+       {
+        "f": 0.84,
+        "rho_p0": 0.1499
+       },
+       {
+        "f": 0.85,
+        "rho_p0": 0.1394
+       },
+       {
+        "f": 0.86,
+        "rho_p0": 0.1291
+       },
+       {
+        "f": 0.87,
+        "rho_p0": 0.119
+       },
+       {
+        "f": 0.88,
+        "rho_p0": 0.109
+       },
+       {
+        "f": 0.89,
+        "rho_p0": 0.0991
+       },
+       {
+        "f": 0.9,
+        "rho_p0": 0.0894
+       },
+       {
+        "f": 0.91,
+        "rho_p0": 0.0799
+       },
+       {
+        "f": 0.92,
+        "rho_p0": 0.0705
+       },
+       {
+        "f": 0.93,
+        "rho_p0": 0.0612
+       },
+       {
+        "f": 0.94,
+        "rho_p0": 0.0521
+       },
+       {
+        "f": 0.95,
+        "rho_p0": 0.0431
+       }
+      ],
+      "source_note": "MLAR carries no second-charge rows; the FLA second-charge arrears and repossessions series is not available offline, so the population is sized from the MLAR-documented Q1 2016 discontinuity"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero",
+      "post-MCD sub-window rho below 2.20"
+     ],
+     "fires": false
+    },
+    "admissible": true,
+    "statutory_dates": [
+     {
+      "date": "2004-10-31",
+      "quarter": "2004Q4",
+      "event": "Mortgage Day: first-charge owner-occupier lending entered MCOB; contracts entered before this date were never regulated mortgage contracts and run off across the window",
+      "source": "documentation (FSMA 2000 (Regulated Activities) Order)"
+     },
+     {
+      "date": "2014-04-01",
+      "quarter": "2014Q2",
+      "event": "FCA took over consumer credit regulation from the OFT",
+      "source": "documentation"
+     },
+     {
+      "date": "2016-03-21",
+      "quarter": "2016Q1",
+      "event": "Mortgage Credit Directive: second-charge mortgages brought inside MCOB; consumer buy-to-let regime created",
+      "source": "documentation"
+     }
+    ],
+    "mlar_note_changes": [
+     {
+      "sheet": "1.11",
+      "row": 35,
+      "quarters": [
+       "2019Q4",
+       "2020Q1"
+      ],
+      "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 2020 Q1 and 2019 Q4."
+     },
+     {
+      "sheet": "1.11",
+      "row": 36,
+      "quarters": [
+       "2024Q3"
+      ],
+      "text": "(b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions to a number of series that include unsecuritised balances from 2024 Q3 onwards, including a decrease in the total regulated unsecuritised balances by a"
+     },
+     {
+      "sheet": "1.21",
+      "row": 63,
+      "quarters": [
+       "2019Q4"
+      ],
+      "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 2019 Q4."
+     },
+     {
+      "sheet": "1.32",
+      "row": 119,
+      "quarters": [
+       "2020Q2"
+      ],
+      "text": "(b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regulated loans in 2020 Q2."
+     },
+     {
+      "sheet": "1.33",
+      "row": 154,
+      "quarters": [
+       "2015Q1"
+      ],
+      "text": "(b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since 2015 Q1."
+     },
+     {
+      "sheet": "1.6",
+      "row": 209,
+      "quarters": [
+       "2025Q2"
+      ],
+      "text": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to reporting."
+     },
+     {
+      "sheet": "1.7",
+      "row": 203,
+      "quarters": [
+       "2025Q2"
+      ],
+      "text": "(b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to reporting."
+     },
+     {
+      "sheet": "Notes",
+      "row": 20,
+      "quarters": [
+       "2015Q4"
+      ],
+      "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+     },
+     {
+      "sheet": "Notes",
+      "row": 21,
+      "quarters": [
+       "2016Q1"
+      ],
+      "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+     }
+    ],
+    "real": {
+     "base": 2009,
+     "term": 2025,
+     "breaks_used": [
+      "2014Q2",
+      "2016Q2",
+      "2020Q1"
+     ],
+     "rho_headline": 5.6965,
+     "rho_headline_ci95": [
+      5.4454,
+      5.968
+     ],
+     "level_shift": {
+      "per_book": {
+       "regulated": {
+        "gamma_at_target": -0.76895,
+        "se": 0.24839,
+        "trend_per_quarter": 0.01616,
+        "gammas": {
+         "2014Q2": -1.0726,
+         "2016Q2": -0.76895,
+         "2020Q1": -0.99272
+        }
+       },
+       "non_regulated": {
+        "gamma_at_target": -0.30027,
+        "se": 0.16985,
+        "trend_per_quarter": 0.0283,
+        "gammas": {
+         "2014Q2": -0.82736,
+         "2016Q2": -0.30027,
+         "2020Q1": -0.57055
+        }
+       }
+      },
+      "difference": -0.46868,
+      "difference_ci95": [
+       -0.70141,
+       -0.23594
+      ],
+      "difference_ci95_independent": [
+       -1.06854,
+       0.13118
+      ],
+      "residual_correlation": 0.9217,
+      "n_quarters": 77,
+      "target_break": "2016Q2",
+      "differential_exceeds_0p35": true,
+      "difference_ci_excludes_zero": true
+     },
+     "raw_jump_2016Q2": {
+      "regulated": {
+       "arrears5": {
+        "value": 148688.0,
+        "prev4_mean": 128273.5,
+        "ratio": 1.1591
+       },
+       "balances36": {
+        "value": 1040923.4,
+        "prev4_mean": 1018405.4,
+        "ratio": 1.0221
+       },
+       "accounts35": {
+        "value": 9784836.0,
+        "prev4_mean": 9629049.0,
+        "ratio": 1.0162
+       },
+       "poss29": {
+        "value": 1511.0,
+        "prev4_mean": 1658.8,
+        "ratio": 0.9109
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 62108.0,
+        "prev4_mean": 71856.8,
+        "ratio": 0.8643
+       },
+       "balances36": {
+        "value": 275411.9,
+        "prev4_mean": 269111.0,
+        "ratio": 1.0234
+       },
+       "accounts35": {
+        "value": 3484740.0,
+        "prev4_mean": 3616510.0,
+        "ratio": 0.9636
+       },
+       "poss29": {
+        "value": 796.0,
+        "prev4_mean": 977.5,
+        "ratio": 0.8143
+       }
+      }
+     },
+     "raw_jump_2016Q1": {
+      "regulated": {
+       "arrears5": {
+        "value": 141585.0,
+        "prev4_mean": 125754.0,
+        "ratio": 1.1259
+       },
+       "balances36": {
+        "value": 1032273.6,
+        "prev4_mean": 1009549.5,
+        "ratio": 1.0225
+       },
+       "accounts35": {
+        "value": 9726333.0,
+        "prev4_mean": 9593662.2,
+        "ratio": 1.0138
+       },
+       "poss29": {
+        "value": 1623.0,
+        "prev4_mean": 1769.2,
+        "ratio": 0.9173
+       }
+      },
+      "non_regulated": {
+       "arrears5": {
+        "value": 57578.0,
+        "prev4_mean": 77150.8,
+        "ratio": 0.7463
+       },
+       "balances36": {
+        "value": 272473.4,
+        "prev4_mean": 267178.3,
+        "ratio": 1.0198
+       },
+       "accounts35": {
+        "value": 3492794.0,
+        "prev4_mean": 3680533.0,
+        "ratio": 0.949
+       },
+       "poss29": {
+        "value": 952.0,
+        "prev4_mean": 1012.5,
+        "ratio": 0.9402
+       }
+      }
+     },
+     "sub_windows": {
+      "pre_MCD": {
+       "base": 2009,
+       "term": 2015,
+       "rho": 1.6875,
+       "rho_ci95": [
+        1.6141,
+        1.7626
+       ],
+       "mde_rho_80pc_power": 1.0653,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 36978.0,
+         "A": 217796.5
+        },
+        "regulated_term": {
+         "P": 7077.0,
+         "A": 125754.0
+        },
+        "non_regulated_base": {
+         "P": 15985.0,
+         "A": 170320.0
+        },
+        "non_regulated_term": {
+         "P": 4050.0,
+         "A": 77150.8
+        }
+       }
+      },
+      "post_MCD": {
+       "base": 2017,
+       "term": 2025,
+       "rho": 1.8496,
+       "rho_ci95": [
+        1.737,
+        1.9666
+       ],
+       "mde_rho_80pc_power": 1.0918,
+       "arm_uninformative": false,
+       "counts": {
+        "regulated_base": {
+         "P": 5156.0,
+         "A": 141417.5
+        },
+        "regulated_term": {
+         "P": 4940.0,
+         "A": 135745.8
+        },
+        "non_regulated_base": {
+         "P": 3297.0,
+         "A": 53115.8
+        },
+        "non_regulated_term": {
+         "P": 4478.0,
+         "A": 39076.8
+        }
+       }
+      }
+     },
+     "reallocation": {
+      "status": "run",
+      "break_quarter": "2016Q1",
+      "estimators": {
+       "last_quarter": 20749.0,
+       "prev4_mean": 15831.0,
+       "linear_extrapolation": 24536.5,
+       "non_regulated_drop_prev4_mean": 19572.8,
+       "non_regulated_drop_last_quarter": 15379.0
+      },
+      "maximal_share_of_regulated_arrears": 0.1733,
+      "implied_possession_share": 0.0,
+      "rho_maximal": 2.9396,
+      "rho_documented": 2.9396,
+      "crossing_fraction_rho_1p50": 0.39,
+      "sweep": [
+       {
+        "f": 0.0,
+        "rho_p0": 5.6965
+       },
+       {
+        "f": 0.01,
+        "rho_p0": 5.4502
+       },
+       {
+        "f": 0.02,
+        "rho_p0": 5.2199
+       },
+       {
+        "f": 0.03,
+        "rho_p0": 5.0041
+       },
+       {
+        "f": 0.04,
+        "rho_p0": 4.8015
+       },
+       {
+        "f": 0.05,
+        "rho_p0": 4.6108
+       },
+       {
+        "f": 0.06,
+        "rho_p0": 4.4312
+       },
+       {
+        "f": 0.07,
+        "rho_p0": 4.2615
+       },
+       {
+        "f": 0.08,
+        "rho_p0": 4.1011
+       },
+       {
+        "f": 0.09,
+        "rho_p0": 3.9492
+       },
+       {
+        "f": 0.1,
+        "rho_p0": 3.8051
+       },
+       {
+        "f": 0.11,
+        "rho_p0": 3.6682
+       },
+       {
+        "f": 0.12,
+        "rho_p0": 3.5381
+       },
+       {
+        "f": 0.13,
+        "rho_p0": 3.4142
+       },
+       {
+        "f": 0.14,
+        "rho_p0": 3.296
+       },
+       {
+        "f": 0.15,
+        "rho_p0": 3.1833
+       },
+       {
+        "f": 0.16,
+        "rho_p0": 3.0756
+       },
+       {
+        "f": 0.17,
+        "rho_p0": 2.9726
+       },
+       {
+        "f": 0.18,
+        "rho_p0": 2.874
+       },
+       {
+        "f": 0.19,
+        "rho_p0": 2.7796
+       },
+       {
+        "f": 0.2,
+        "rho_p0": 2.689
+       },
+       {
+        "f": 0.21,
+        "rho_p0": 2.6021
+       },
+       {
+        "f": 0.22,
+        "rho_p0": 2.5185
+       },
+       {
+        "f": 0.23,
+        "rho_p0": 2.4382
+       },
+       {
+        "f": 0.24,
+        "rho_p0": 2.361
+       },
+       {
+        "f": 0.25,
+        "rho_p0": 2.2866
+       },
+       {
+        "f": 0.26,
+        "rho_p0": 2.2149
+       },
+       {
+        "f": 0.27,
+        "rho_p0": 2.1458
+       },
+       {
+        "f": 0.28,
+        "rho_p0": 2.0792
+       },
+       {
+        "f": 0.29,
+        "rho_p0": 2.0148
+       },
+       {
+        "f": 0.3,
+        "rho_p0": 1.9526
+       },
+       {
+        "f": 0.31,
+        "rho_p0": 1.8925
+       },
+       {
+        "f": 0.32,
+        "rho_p0": 1.8344
+       },
+       {
+        "f": 0.33,
+        "rho_p0": 1.7782
+       },
+       {
+        "f": 0.34,
+        "rho_p0": 1.7238
+       },
+       {
+        "f": 0.35,
+        "rho_p0": 1.671
+       },
+       {
+        "f": 0.36,
+        "rho_p0": 1.6199
+       },
+       {
+        "f": 0.37,
+        "rho_p0": 1.5704
+       },
+       {
+        "f": 0.38,
+        "rho_p0": 1.5223
+       },
+       {
+        "f": 0.39,
+        "rho_p0": 1.4757
+       },
+       {
+        "f": 0.4,
+        "rho_p0": 1.4304
+       },
+       {
+        "f": 0.41,
+        "rho_p0": 1.3864
+       },
+       {
+        "f": 0.42,
+        "rho_p0": 1.3436
+       },
+       {
+        "f": 0.43,
+        "rho_p0": 1.3021
+       },
+       {
+        "f": 0.44,
+        "rho_p0": 1.2616
+       },
+       {
+        "f": 0.45,
+        "rho_p0": 1.2223
+       },
+       {
+        "f": 0.46,
+        "rho_p0": 1.1841
+       },
+       {
+        "f": 0.47,
+        "rho_p0": 1.1468
+       },
+       {
+        "f": 0.48,
+        "rho_p0": 1.1105
+       },
+       {
+        "f": 0.49,
+        "rho_p0": 1.0751
+       },
+       {
+        "f": 0.5,
+        "rho_p0": 1.0407
+       },
+       {
+        "f": 0.51,
+        "rho_p0": 1.0071
+       },
+       {
+        "f": 0.52,
+        "rho_p0": 0.9743
+       },
+       {
+        "f": 0.53,
+        "rho_p0": 0.9424
+       },
+       {
+        "f": 0.54,
+        "rho_p0": 0.9112
+       },
+       {
+        "f": 0.55,
+        "rho_p0": 0.8807
+       },
+       {
+        "f": 0.56,
+        "rho_p0": 0.851
+       },
+       {
+        "f": 0.57,
+        "rho_p0": 0.822
+       },
+       {
+        "f": 0.58,
+        "rho_p0": 0.7936
+       },
+       {
+        "f": 0.59,
+        "rho_p0": 0.7659
+       },
+       {
+        "f": 0.6,
+        "rho_p0": 0.7388
+       },
+       {
+        "f": 0.61,
+        "rho_p0": 0.7123
+       },
+       {
+        "f": 0.62,
+        "rho_p0": 0.6864
+       },
+       {
+        "f": 0.63,
+        "rho_p0": 0.661
+       },
+       {
+        "f": 0.64,
+        "rho_p0": 0.6362
+       },
+       {
+        "f": 0.65,
+        "rho_p0": 0.612
+       },
+       {
+        "f": 0.66,
+        "rho_p0": 0.5882
+       },
+       {
+        "f": 0.67,
+        "rho_p0": 0.565
+       },
+       {
+        "f": 0.68,
+        "rho_p0": 0.5422
+       },
+       {
+        "f": 0.69,
+        "rho_p0": 0.5199
+       },
+       {
+        "f": 0.7,
+        "rho_p0": 0.498
+       },
+       {
+        "f": 0.71,
+        "rho_p0": 0.4766
+       },
+       {
+        "f": 0.72,
+        "rho_p0": 0.4556
+       },
+       {
+        "f": 0.73,
+        "rho_p0": 0.435
+       },
+       {
+        "f": 0.74,
+        "rho_p0": 0.4148
+       },
+       {
+        "f": 0.75,
+        "rho_p0": 0.395
+       },
+       {
+        "f": 0.76,
+        "rho_p0": 0.3756
+       },
+       {
+        "f": 0.77,
+        "rho_p0": 0.3565
+       },
+       {
+        "f": 0.78,
+        "rho_p0": 0.3378
+       },
+       {
+        "f": 0.79,
+        "rho_p0": 0.3195
+       },
+       {
+        "f": 0.8,
+        "rho_p0": 0.3015
+       },
+       {
+        "f": 0.81,
+        "rho_p0": 0.2838
+       },
+       {
+        "f": 0.82,
+        "rho_p0": 0.2664
+       },
+       {
+        "f": 0.83,
+        "rho_p0": 0.2494
+       },
+       {
+        "f": 0.84,
+        "rho_p0": 0.2326
+       },
+       {
+        "f": 0.85,
+        "rho_p0": 0.2162
+       },
+       {
+        "f": 0.86,
+        "rho_p0": 0.2
+       },
+       {
+        "f": 0.87,
+        "rho_p0": 0.1841
+       },
+       {
+        "f": 0.88,
+        "rho_p0": 0.1685
+       },
+       {
+        "f": 0.89,
+        "rho_p0": 0.1531
+       },
+       {
+        "f": 0.9,
+        "rho_p0": 0.138
+       },
+       {
+        "f": 0.91,
+        "rho_p0": 0.1232
+       },
+       {
+        "f": 0.92,
+        "rho_p0": 0.1086
+       },
+       {
+        "f": 0.93,
+        "rho_p0": 0.0943
+       },
+       {
+        "f": 0.94,
+        "rho_p0": 0.0801
+       },
+       {
+        "f": 0.95,
+        "rho_p0": 0.0662
+       }
+      ],
+      "source_note": "MLAR carries no second-charge rows; the FLA second-charge arrears and repossessions series is not available offline, so the population is sized from the MLAR-documented Q1 2016 discontinuity"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "pre-MCD sub-window rho in [1.50, 2.20)",
+      "differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero",
+      "post-MCD sub-window rho below 2.20"
+     ]
+    },
+    "real_level_shift_2016Q1_supplementary": {
+     "per_book": {
+      "regulated": {
+       "gamma_at_target": -0.80345,
+       "se": 0.24567,
+       "trend_per_quarter": 0.01589,
+       "gammas": {
+        "2014Q2": -1.00832,
+        "2016Q1": -0.80345,
+        "2020Q1": -1.00933
+       }
+      },
+      "non_regulated": {
+       "gamma_at_target": -0.28523,
+       "se": 0.18649,
+       "trend_per_quarter": 0.02783,
+       "gammas": {
+        "2014Q2": -0.81254,
+        "2016Q1": -0.28523,
+        "2020Q1": -0.57689
+       }
+      }
+     },
+     "difference": -0.51822,
+     "difference_ci95": [
+      -0.68986,
+      -0.34657
+     ],
+     "difference_ci95_independent": [
+      -1.13307,
+      0.09664
+     ],
+     "residual_correlation": 0.9272,
+     "n_quarters": 77,
+     "target_break": "2016Q1",
+     "differential_exceeds_0p35": true,
+     "difference_ci_excludes_zero": true
+    },
+    "verdict": "OVERTURNED"
+   }
+  },
+  "R2-A4": {
+   "title": "R2-A4  A few quarters and a few lenders",
+   "verdict": "OVERTURNED",
+   "admissible": true,
+   "controls": {
+    "control_false_literal": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_false_calibrated": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "SURVIVES",
+     "fires": true
+    }
+   },
+   "adjudicating_statistic": "calibrated minimum of rho over the derived cut set",
+   "adjudicating_value": 1.3505,
+   "detail": {
+    "attack": "R2-A4",
+    "seed": 0,
+    "control_false_literal": {
+     "base": 2009,
+     "term": 2025,
+     "rho_headline": 1.55,
+     "rho_headline_ci95": [
+      1.4917,
+      1.6117
+     ],
+     "leave_one_quarter_out": {
+      "n_quarters": 76,
+      "min_rho": 1.0,
+      "min_quarter": "2009Q3",
+      "max_rel_swing": 0.3548,
+      "max_swing_quarter": "2009Q3",
+      "swing_exceeds_0p40": false,
+      "all": [
+       {
+        "quarter": "2007Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q1",
+        "rho": 1.7333,
+        "rel_swing": 0.1183
+       },
+       {
+        "quarter": "2009Q2",
+        "rho": 1.7333,
+        "rel_swing": 0.1183
+       },
+       {
+        "quarter": "2009Q3",
+        "rho": 1.0,
+        "rel_swing": 0.3548
+       },
+       {
+        "quarter": "2009Q4",
+        "rho": 1.7333,
+        "rel_swing": 0.1183
+       },
+       {
+        "quarter": "2010Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q1",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q2",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q3",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q4",
+        "rho": 1.55,
+        "rel_swing": 0.0
+       }
+      ]
+     },
+     "anchor_matrix": {
+      "2008": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2009": {
+       "2021": 1.55,
+       "2022": 1.55,
+       "2023": 1.55,
+       "2024": 1.55,
+       "2025": 1.55
+      },
+      "2010": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2011": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2012": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      }
+     },
+     "anchor_matrix_min": {
+      "rho": 1.0,
+      "base": 2008,
+      "term": 2021
+     },
+     "moratorium_excluded": {
+      "quarters_removed": [
+       "2020Q1",
+       "2020Q2",
+       "2020Q3",
+       "2020Q4",
+       "2021Q1",
+       "2021Q2"
+      ],
+      "rho_registered_anchors": 1.55,
+      "identical_to_headline": true,
+      "anchor_matrix_min": 1.0,
+      "anchor_matrix": {
+       "2008": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2009": {
+        "2021": 1.55,
+        "2022": 1.55,
+        "2023": 1.55,
+        "2024": 1.55,
+        "2025": 1.55
+       },
+       "2010": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2011": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2012": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       }
+      },
+      "below_1p50": false
+     },
+     "entity_bound": {
+      "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+      "dispersion_regulated": {
+       "mean_quarterly_possessions": 2572.4,
+       "variance": 398026.3,
+       "nb_alpha_raw": 0.05976,
+       "nb_alpha_detrended_by_trailing_4q_median": 0.06209
+      },
+      "dispersion_non_regulated": {
+       "mean_quarterly_possessions": 2500.0,
+       "variance": 0.0,
+       "nb_alpha_raw": -0.0004,
+       "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+      },
+      "one_lender_bound": {
+       "largest_excess_base": {
+        "quarter": "2009Q1",
+        "excess_possessions": 0.0
+       },
+       "largest_excess_term": {
+        "quarter": "2025Q1",
+        "excess_possessions": 0.0
+       },
+       "rho_after_removal": 1.55,
+       "change_vs_headline": 0.0
+      }
+     },
+     "candidate_space": {
+      "pipeline_dimensions": {
+       "D_sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "D_perimeter": [
+        "('A', 'B')"
+       ],
+       "D_schedule": [
+        "none",
+        "fitted_nnls",
+        "geometric_1_2_4_8_16",
+        "band_midpoint"
+       ],
+       "D_standard": [
+        "reg2009",
+        "non2009"
+       ],
+       "D_geo": [
+        "0.0",
+        "0.05",
+        "0.1",
+        "0.15"
+       ],
+       "D_btl": [
+        "none",
+        "k=1",
+        "k=3"
+       ],
+       "D_conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "D_num": [
+        "29",
+        "30"
+       ],
+       "D_base": [
+        "arrears_cases_item5",
+        "arrears_cases_excl_in_possession",
+        "total_accounts_item35",
+        "deepest_band_only"
+       ],
+       "D_year": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ]
+      },
+      "pipeline_provenance": {
+       "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+       "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+       "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+       "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+       "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+       "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+       "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+       "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+       "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+       "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+      },
+      "pipeline_non_year_cells": 6720,
+      "derived_dimensions": {
+       "sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "num": [
+        "poss29",
+        "poss30"
+       ],
+       "depth": [
+        "item5",
+        "accounts35",
+        "ge1.5",
+        "ge2.5",
+        "ge5",
+        "ge7.5",
+        "ge10"
+       ],
+       "conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "base_year": [
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012"
+       ],
+       "term_year": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ],
+       "drop_quarter": [
+        "none",
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
+        "2008Q1",
+        "2008Q2",
+        "2008Q3",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2009Q3",
+        "2009Q4",
+        "2010Q1",
+        "2010Q2",
+        "2010Q3",
+        "2010Q4",
+        "2011Q1",
+        "2011Q2",
+        "2011Q3",
+        "2011Q4",
+        "2012Q1",
+        "2012Q2",
+        "2012Q3",
+        "2012Q4",
+        "2013Q1",
+        "2013Q2",
+        "2013Q3",
+        "2013Q4",
+        "2014Q1",
+        "2014Q2",
+        "2014Q3",
+        "2014Q4",
+        "2015Q1",
+        "2015Q2",
+        "2015Q3",
+        "2015Q4",
+        "2016Q1",
+        "2016Q2",
+        "2016Q3",
+        "2016Q4",
+        "2017Q1",
+        "2017Q2",
+        "2017Q3",
+        "2017Q4",
+        "2018Q1",
+        "2018Q2",
+        "2018Q3",
+        "2018Q4",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+       ]
+      },
+      "n_derived_cells": 485100
+     },
+     "observed_min_over_cutset": 1.0,
+     "observed_min_winning_cut": {
+      "sheet": "1.4",
+      "num": "poss29",
+      "depth": "item5",
+      "conv": "Q1",
+      "drop_quarter": "none",
+      "base_year": 2008,
+      "term_year": 2021,
+      "rho": 1.0
+     },
+     "bootstrap_calibration": {
+      "draws": 400,
+      "seed": 0,
+      "bootstrap_min_p5": 0.8938,
+      "bootstrap_min_median": 0.9126,
+      "bootstrap_min_p95": 0.9278,
+      "observed_min": 1.0,
+      "bias_corrected_min": 1.6374,
+      "calibrated_minimum_used": 0.8938,
+      "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "calibrated minimum below 1.50"
+     ],
+     "fires": true
+    },
+    "control_false_calibrated": {
+     "base": 2009,
+     "term": 2025,
+     "rho_headline": 3.2,
+     "rho_headline_ci95": [
+      3.086,
+      3.3204
+     ],
+     "leave_one_quarter_out": {
+      "n_quarters": 76,
+      "min_rho": 1.0,
+      "min_quarter": "2009Q3",
+      "max_rel_swing": 0.6875,
+      "max_swing_quarter": "2009Q3",
+      "swing_exceeds_0p40": true,
+      "all": [
+       {
+        "quarter": "2007Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q1",
+        "rho": 3.9333,
+        "rel_swing": 0.2292
+       },
+       {
+        "quarter": "2009Q2",
+        "rho": 3.9333,
+        "rel_swing": 0.2292
+       },
+       {
+        "quarter": "2009Q3",
+        "rho": 1.0,
+        "rel_swing": 0.6875
+       },
+       {
+        "quarter": "2009Q4",
+        "rho": 3.9333,
+        "rel_swing": 0.2292
+       },
+       {
+        "quarter": "2010Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q1",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q2",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q3",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q4",
+        "rho": 3.2,
+        "rel_swing": 0.0
+       }
+      ]
+     },
+     "anchor_matrix": {
+      "2008": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2009": {
+       "2021": 3.2,
+       "2022": 3.2,
+       "2023": 3.2,
+       "2024": 3.2,
+       "2025": 3.2
+      },
+      "2010": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2011": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      },
+      "2012": {
+       "2021": 1.0,
+       "2022": 1.0,
+       "2023": 1.0,
+       "2024": 1.0,
+       "2025": 1.0
+      }
+     },
+     "anchor_matrix_min": {
+      "rho": 1.0,
+      "base": 2008,
+      "term": 2021
+     },
+     "moratorium_excluded": {
+      "quarters_removed": [
+       "2020Q1",
+       "2020Q2",
+       "2020Q3",
+       "2020Q4",
+       "2021Q1",
+       "2021Q2"
+      ],
+      "rho_registered_anchors": 3.2,
+      "identical_to_headline": true,
+      "anchor_matrix_min": 1.0,
+      "anchor_matrix": {
+       "2008": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2009": {
+        "2021": 3.2,
+        "2022": 3.2,
+        "2023": 3.2,
+        "2024": 3.2,
+        "2025": 3.2
+       },
+       "2010": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2011": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       },
+       "2012": {
+        "2021": 1.0,
+        "2022": 1.0,
+        "2023": 1.0,
+        "2024": 1.0,
+        "2025": 1.0
+       }
+      },
+      "below_1p50": false
+     },
+     "entity_bound": {
+      "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+      "dispersion_regulated": {
+       "mean_quarterly_possessions": 2789.5,
+       "variance": 6368421.1,
+       "nb_alpha_raw": 0.81808,
+       "nb_alpha_detrended_by_trailing_4q_median": 0.8445
+      },
+      "dispersion_non_regulated": {
+       "mean_quarterly_possessions": 2500.0,
+       "variance": 0.0,
+       "nb_alpha_raw": -0.0004,
+       "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+      },
+      "one_lender_bound": {
+       "largest_excess_base": {
+        "quarter": "2009Q1",
+        "excess_possessions": 0.0
+       },
+       "largest_excess_term": {
+        "quarter": "2025Q1",
+        "excess_possessions": 0.0
+       },
+       "rho_after_removal": 3.2,
+       "change_vs_headline": 0.0
+      }
+     },
+     "candidate_space": {
+      "pipeline_dimensions": {
+       "D_sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "D_perimeter": [
+        "('A', 'B')"
+       ],
+       "D_schedule": [
+        "none",
+        "fitted_nnls",
+        "geometric_1_2_4_8_16",
+        "band_midpoint"
+       ],
+       "D_standard": [
+        "reg2009",
+        "non2009"
+       ],
+       "D_geo": [
+        "0.0",
+        "0.05",
+        "0.1",
+        "0.15"
+       ],
+       "D_btl": [
+        "none",
+        "k=1",
+        "k=3"
+       ],
+       "D_conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "D_num": [
+        "29",
+        "30"
+       ],
+       "D_base": [
+        "arrears_cases_item5",
+        "arrears_cases_excl_in_possession",
+        "total_accounts_item35",
+        "deepest_band_only"
+       ],
+       "D_year": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ]
+      },
+      "pipeline_provenance": {
+       "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+       "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+       "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+       "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+       "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+       "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+       "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+       "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+       "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+       "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+      },
+      "pipeline_non_year_cells": 6720,
+      "derived_dimensions": {
+       "sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "num": [
+        "poss29",
+        "poss30"
+       ],
+       "depth": [
+        "item5",
+        "accounts35",
+        "ge1.5",
+        "ge2.5",
+        "ge5",
+        "ge7.5",
+        "ge10"
+       ],
+       "conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "base_year": [
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012"
+       ],
+       "term_year": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ],
+       "drop_quarter": [
+        "none",
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
+        "2008Q1",
+        "2008Q2",
+        "2008Q3",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2009Q3",
+        "2009Q4",
+        "2010Q1",
+        "2010Q2",
+        "2010Q3",
+        "2010Q4",
+        "2011Q1",
+        "2011Q2",
+        "2011Q3",
+        "2011Q4",
+        "2012Q1",
+        "2012Q2",
+        "2012Q3",
+        "2012Q4",
+        "2013Q1",
+        "2013Q2",
+        "2013Q3",
+        "2013Q4",
+        "2014Q1",
+        "2014Q2",
+        "2014Q3",
+        "2014Q4",
+        "2015Q1",
+        "2015Q2",
+        "2015Q3",
+        "2015Q4",
+        "2016Q1",
+        "2016Q2",
+        "2016Q3",
+        "2016Q4",
+        "2017Q1",
+        "2017Q2",
+        "2017Q3",
+        "2017Q4",
+        "2018Q1",
+        "2018Q2",
+        "2018Q3",
+        "2018Q4",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+       ]
+      },
+      "n_derived_cells": 485100
+     },
+     "observed_min_over_cutset": 1.0,
+     "observed_min_winning_cut": {
+      "sheet": "1.4",
+      "num": "poss29",
+      "depth": "item5",
+      "conv": "Q1",
+      "drop_quarter": "none",
+      "base_year": 2008,
+      "term_year": 2021,
+      "rho": 1.0
+     },
+     "bootstrap_calibration": {
+      "draws": 400,
+      "seed": 0,
+      "bootstrap_min_p5": 0.8956,
+      "bootstrap_min_median": 0.9121,
+      "bootstrap_min_p95": 0.9273,
+      "observed_min": 1.0,
+      "bias_corrected_min": 3.2879,
+      "calibrated_minimum_used": 0.8956,
+      "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "calibrated minimum below 1.50",
+      "a single quarter moves rho by more than 40 per cent"
+     ],
+     "fires": true
+    },
+    "control_true": {
+     "base": 2009,
+     "term": 2025,
+     "rho_headline": 3.0,
+     "rho_headline_ci95": [
+      2.8625,
+      3.1524
+     ],
+     "leave_one_quarter_out": {
+      "n_quarters": 76,
+      "min_rho": 3.0,
+      "min_quarter": "2007Q1",
+      "max_rel_swing": 0.0,
+      "max_swing_quarter": "2007Q1",
+      "swing_exceeds_0p40": false,
+      "all": [
+       {
+        "quarter": "2007Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q1",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q2",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q3",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q4",
+        "rho": 3.0,
+        "rel_swing": 0.0
+       }
+      ]
+     },
+     "anchor_matrix": {
+      "2008": {
+       "2021": 3.0,
+       "2022": 3.0,
+       "2023": 3.0,
+       "2024": 3.0,
+       "2025": 3.0
+      },
+      "2009": {
+       "2021": 3.0,
+       "2022": 3.0,
+       "2023": 3.0,
+       "2024": 3.0,
+       "2025": 3.0
+      },
+      "2010": {
+       "2021": 3.0,
+       "2022": 3.0,
+       "2023": 3.0,
+       "2024": 3.0,
+       "2025": 3.0
+      },
+      "2011": {
+       "2021": 3.0,
+       "2022": 3.0,
+       "2023": 3.0,
+       "2024": 3.0,
+       "2025": 3.0
+      },
+      "2012": {
+       "2021": 3.0,
+       "2022": 3.0,
+       "2023": 3.0,
+       "2024": 3.0,
+       "2025": 3.0
+      }
+     },
+     "anchor_matrix_min": {
+      "rho": 3.0,
+      "base": 2008,
+      "term": 2021
+     },
+     "moratorium_excluded": {
+      "quarters_removed": [
+       "2020Q1",
+       "2020Q2",
+       "2020Q3",
+       "2020Q4",
+       "2021Q1",
+       "2021Q2"
+      ],
+      "rho_registered_anchors": 3.0,
+      "identical_to_headline": true,
+      "anchor_matrix_min": 3.0,
+      "anchor_matrix": {
+       "2008": {
+        "2021": 3.0,
+        "2022": 3.0,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.0
+       },
+       "2009": {
+        "2021": 3.0,
+        "2022": 3.0,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.0
+       },
+       "2010": {
+        "2021": 3.0,
+        "2022": 3.0,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.0
+       },
+       "2011": {
+        "2021": 3.0,
+        "2022": 3.0,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.0
+       },
+       "2012": {
+        "2021": 3.0,
+        "2022": 3.0,
+        "2023": 3.0,
+        "2024": 3.0,
+        "2025": 3.0
+       }
+      },
+      "below_1p50": false
+     },
+     "entity_bound": {
+      "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+      "dispersion_regulated": {
+       "mean_quarterly_possessions": 1640.6,
+       "variance": 492369.3,
+       "nb_alpha_raw": 0.18233,
+       "nb_alpha_detrended_by_trailing_4q_median": 0.0012
+      },
+      "dispersion_non_regulated": {
+       "mean_quarterly_possessions": 2500.0,
+       "variance": 0.0,
+       "nb_alpha_raw": -0.0004,
+       "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+      },
+      "one_lender_bound": {
+       "largest_excess_base": {
+        "quarter": "2009Q1",
+        "excess_possessions": 0.0
+       },
+       "largest_excess_term": {
+        "quarter": "2025Q1",
+        "excess_possessions": 0.0
+       },
+       "rho_after_removal": 3.0,
+       "change_vs_headline": 0.0
+      }
+     },
+     "candidate_space": {
+      "pipeline_dimensions": {
+       "D_sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "D_perimeter": [
+        "('A', 'B')"
+       ],
+       "D_schedule": [
+        "none",
+        "fitted_nnls",
+        "geometric_1_2_4_8_16",
+        "band_midpoint"
+       ],
+       "D_standard": [
+        "reg2009",
+        "non2009"
+       ],
+       "D_geo": [
+        "0.0",
+        "0.05",
+        "0.1",
+        "0.15"
+       ],
+       "D_btl": [
+        "none",
+        "k=1",
+        "k=3"
+       ],
+       "D_conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "D_num": [
+        "29",
+        "30"
+       ],
+       "D_base": [
+        "arrears_cases_item5",
+        "arrears_cases_excl_in_possession",
+        "total_accounts_item35",
+        "deepest_band_only"
+       ],
+       "D_year": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ]
+      },
+      "pipeline_provenance": {
+       "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+       "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+       "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+       "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+       "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+       "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+       "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+       "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+       "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+       "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+      },
+      "pipeline_non_year_cells": 6720,
+      "derived_dimensions": {
+       "sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "num": [
+        "poss29",
+        "poss30"
+       ],
+       "depth": [
+        "item5",
+        "accounts35",
+        "ge1.5",
+        "ge2.5",
+        "ge5",
+        "ge7.5",
+        "ge10"
+       ],
+       "conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "base_year": [
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012"
+       ],
+       "term_year": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ],
+       "drop_quarter": [
+        "none",
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
+        "2008Q1",
+        "2008Q2",
+        "2008Q3",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2009Q3",
+        "2009Q4",
+        "2010Q1",
+        "2010Q2",
+        "2010Q3",
+        "2010Q4",
+        "2011Q1",
+        "2011Q2",
+        "2011Q3",
+        "2011Q4",
+        "2012Q1",
+        "2012Q2",
+        "2012Q3",
+        "2012Q4",
+        "2013Q1",
+        "2013Q2",
+        "2013Q3",
+        "2013Q4",
+        "2014Q1",
+        "2014Q2",
+        "2014Q3",
+        "2014Q4",
+        "2015Q1",
+        "2015Q2",
+        "2015Q3",
+        "2015Q4",
+        "2016Q1",
+        "2016Q2",
+        "2016Q3",
+        "2016Q4",
+        "2017Q1",
+        "2017Q2",
+        "2017Q3",
+        "2017Q4",
+        "2018Q1",
+        "2018Q2",
+        "2018Q3",
+        "2018Q4",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4"
+       ]
+      },
+      "n_derived_cells": 485100
+     },
+     "observed_min_over_cutset": 3.0,
+     "observed_min_winning_cut": {
+      "sheet": "1.4",
+      "num": "poss29",
+      "depth": "item5",
+      "conv": "Q1",
+      "drop_quarter": "none",
+      "base_year": 2008,
+      "term_year": 2021,
+      "rho": 3.0000000000000036
+     },
+     "bootstrap_calibration": {
+      "draws": 400,
+      "seed": 0,
+      "bootstrap_min_p5": 2.6291,
+      "bootstrap_min_median": 2.6993,
+      "bootstrap_min_p95": 2.7501,
+      "observed_min": 3.0,
+      "bias_corrected_min": 3.3007,
+      "calibrated_minimum_used": 2.6291,
+      "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+     },
+     "verdict": "SURVIVES",
+     "reasons": [],
+     "fires": true
+    },
+    "admissible": true,
+    "real": {
+     "base": 2009,
+     "term": 2025,
+     "rho_headline": 5.6965,
+     "rho_headline_ci95": [
+      5.4454,
+      5.968
+     ],
+     "leave_one_quarter_out": {
+      "n_quarters": 77,
+      "min_rho": 5.5429,
+      "min_quarter": "2025Q1",
+      "max_rel_swing": 0.0314,
+      "max_swing_quarter": "2009Q3",
+      "swing_exceeds_0p40": false,
+      "all": [
+       {
+        "quarter": "2007Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2007Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2008Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2009Q1",
+        "rho": 5.5904,
+        "rel_swing": 0.0186
+       },
+       {
+        "quarter": "2009Q2",
+        "rho": 5.7699,
+        "rel_swing": 0.0129
+       },
+       {
+        "quarter": "2009Q3",
+        "rho": 5.8756,
+        "rel_swing": 0.0314
+       },
+       {
+        "quarter": "2009Q4",
+        "rho": 5.5695,
+        "rel_swing": 0.0223
+       },
+       {
+        "quarter": "2010Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2010Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2011Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2012Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2013Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2014Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2015Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2016Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2017Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2018Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2019Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2020Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2021Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2022Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2023Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q2",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q3",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2024Q4",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       },
+       {
+        "quarter": "2025Q1",
+        "rho": 5.5429,
+        "rel_swing": 0.027
+       },
+       {
+        "quarter": "2025Q2",
+        "rho": 5.689,
+        "rel_swing": 0.0013
+       },
+       {
+        "quarter": "2025Q3",
+        "rho": 5.7705,
+        "rel_swing": 0.013
+       },
+       {
+        "quarter": "2025Q4",
+        "rho": 5.7871,
+        "rel_swing": 0.0159
+       },
+       {
+        "quarter": "2026Q1",
+        "rho": 5.6965,
+        "rel_swing": 0.0
+       }
+      ]
+     },
+     "anchor_matrix": {
+      "2008": {
+       "2021": 6.7294,
+       "2022": 5.0473,
+       "2023": 7.2181,
+       "2024": 8.5832,
+       "2025": 6.3712
+      },
+      "2009": {
+       "2021": 6.0168,
+       "2022": 4.5128,
+       "2023": 6.4537,
+       "2024": 7.6743,
+       "2025": 5.6965
+      },
+      "2010": {
+       "2021": 5.9123,
+       "2022": 4.4344,
+       "2023": 6.3417,
+       "2024": 7.5411,
+       "2025": 5.5976
+      },
+      "2011": {
+       "2021": 5.8056,
+       "2022": 4.3544,
+       "2023": 6.2272,
+       "2024": 7.405,
+       "2025": 5.4966
+      },
+      "2012": {
+       "2021": 4.7841,
+       "2022": 3.5882,
+       "2023": 5.1315,
+       "2024": 6.1021,
+       "2025": 4.5295
+      }
+     },
+     "anchor_matrix_min": {
+      "rho": 3.5882,
+      "base": 2012,
+      "term": 2022
+     },
+     "moratorium_excluded": {
+      "quarters_removed": [
+       "2020Q1",
+       "2020Q2",
+       "2020Q3",
+       "2020Q4",
+       "2021Q1",
+       "2021Q2"
+      ],
+      "rho_registered_anchors": 5.6965,
+      "identical_to_headline": true,
+      "anchor_matrix_min": 3.5882,
+      "anchor_matrix": {
+       "2008": {
+        "2021": 6.3102,
+        "2022": 5.0473,
+        "2023": 7.2181,
+        "2024": 8.5832,
+        "2025": 6.3712
+       },
+       "2009": {
+        "2021": 5.642,
+        "2022": 4.5128,
+        "2023": 6.4537,
+        "2024": 7.6743,
+        "2025": 5.6965
+       },
+       "2010": {
+        "2021": 5.5441,
+        "2022": 4.4344,
+        "2023": 6.3417,
+        "2024": 7.5411,
+        "2025": 5.5976
+       },
+       "2011": {
+        "2021": 5.444,
+        "2022": 4.3544,
+        "2023": 6.2272,
+        "2024": 7.405,
+        "2025": 5.4966
+       },
+       "2012": {
+        "2021": 4.4861,
+        "2022": 3.5882,
+        "2023": 5.1315,
+        "2024": 6.1021,
+        "2025": 4.5295
+       }
+      },
+      "below_1p50": false
+     },
+     "entity_bound": {
+      "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+      "dispersion_regulated": {
+       "mean_quarterly_possessions": 3136.0,
+       "variance": 8016478.9,
+       "nb_alpha_raw": 0.81482,
+       "nb_alpha_detrended_by_trailing_4q_median": 0.03952
+      },
+      "dispersion_non_regulated": {
+       "mean_quarterly_possessions": 1676.7,
+       "variance": 1469564.6,
+       "nb_alpha_raw": 0.52215,
+       "nb_alpha_detrended_by_trailing_4q_median": 0.02621
+      },
+      "one_lender_bound": {
+       "largest_excess_base": {
+        "quarter": "2009Q1",
+        "excess_possessions": 467.5
+       },
+       "largest_excess_term": {
+        "quarter": "2025Q2",
+        "excess_possessions": 87.5
+       },
+       "rho_after_removal": 5.7535,
+       "change_vs_headline": 0.057
+      }
+     },
+     "candidate_space": {
+      "pipeline_dimensions": {
+       "D_sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "D_perimeter": [
+        "('A', 'B')"
+       ],
+       "D_schedule": [
+        "none",
+        "fitted_nnls",
+        "geometric_1_2_4_8_16",
+        "band_midpoint"
+       ],
+       "D_standard": [
+        "reg2009",
+        "non2009"
+       ],
+       "D_geo": [
+        "0.0",
+        "0.05",
+        "0.1",
+        "0.15"
+       ],
+       "D_btl": [
+        "none",
+        "k=1",
+        "k=3"
+       ],
+       "D_conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "D_num": [
+        "29",
+        "30"
+       ],
+       "D_base": [
+        "arrears_cases_item5",
+        "arrears_cases_excl_in_possession",
+        "total_accounts_item35",
+        "deepest_band_only"
+       ],
+       "D_year": [
+        "2010",
+        "2011",
+        "2012",
+        "2013",
+        "2014",
+        "2015",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ]
+      },
+      "pipeline_provenance": {
+       "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+       "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+       "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+       "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+       "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+       "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+       "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+       "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+       "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+       "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+      },
+      "pipeline_non_year_cells": 6720,
+      "derived_dimensions": {
+       "sheet": [
+        "1.4",
+        "1.6",
+        "1.7"
+       ],
+       "num": [
+        "poss29",
+        "poss30"
+       ],
+       "depth": [
+        "item5",
+        "accounts35",
+        "ge1.5",
+        "ge2.5",
+        "ge5",
+        "ge7.5",
+        "ge10"
+       ],
+       "conv": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "mean4Q",
+        "prevQ4"
+       ],
+       "base_year": [
+        "2008",
+        "2009",
+        "2010",
+        "2011",
+        "2012"
+       ],
+       "term_year": [
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025"
+       ],
+       "drop_quarter": [
+        "none",
+        "2007Q1",
+        "2007Q2",
+        "2007Q3",
+        "2007Q4",
+        "2008Q1",
+        "2008Q2",
+        "2008Q3",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2009Q3",
+        "2009Q4",
+        "2010Q1",
+        "2010Q2",
+        "2010Q3",
+        "2010Q4",
+        "2011Q1",
+        "2011Q2",
+        "2011Q3",
+        "2011Q4",
+        "2012Q1",
+        "2012Q2",
+        "2012Q3",
+        "2012Q4",
+        "2013Q1",
+        "2013Q2",
+        "2013Q3",
+        "2013Q4",
+        "2014Q1",
+        "2014Q2",
+        "2014Q3",
+        "2014Q4",
+        "2015Q1",
+        "2015Q2",
+        "2015Q3",
+        "2015Q4",
+        "2016Q1",
+        "2016Q2",
+        "2016Q3",
+        "2016Q4",
+        "2017Q1",
+        "2017Q2",
+        "2017Q3",
+        "2017Q4",
+        "2018Q1",
+        "2018Q2",
+        "2018Q3",
+        "2018Q4",
+        "2019Q1",
+        "2019Q2",
+        "2019Q3",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2020Q3",
+        "2020Q4",
+        "2021Q1",
+        "2021Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q3",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2023Q4",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2024Q4",
+        "2025Q1",
+        "2025Q2",
+        "2025Q3",
+        "2025Q4",
+        "2026Q1"
+       ]
+      },
+      "n_derived_cells": 491400
+     },
+     "observed_min_over_cutset": 1.5546,
+     "observed_min_winning_cut": {
+      "sheet": "1.6",
+      "num": "poss30",
+      "depth": "accounts35",
+      "conv": "Q2",
+      "drop_quarter": "2022Q1",
+      "base_year": 2012,
+      "term_year": 2022,
+      "rho": 1.5546410148835097
+     },
+     "bootstrap_calibration": {
+      "draws": 2000,
+      "seed": 0,
+      "bootstrap_min_p5": 1.3505,
+      "bootstrap_min_median": 1.5308,
+      "bootstrap_min_p95": 1.6944,
+      "observed_min": 1.5546,
+      "bias_corrected_min": 5.7204,
+      "calibrated_minimum_used": 1.3505,
+      "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "calibrated minimum below 1.50"
+     ]
+    },
+    "verdict": "OVERTURNED"
+   }
+  },
+  "R2-A5": {
+   "title": "R2-A5  Securitisation, portfolio sales and servicing",
+   "verdict": "SURVIVES",
+   "admissible": true,
+   "controls": {
+    "control_false": {
+     "verdict": "OVERTURNED",
+     "fires": true
+    },
+    "control_true": {
+     "verdict": "WEAKENED",
+     "fires": false
+    }
+   },
+   "adjudicating_statistic": "rho_bound at the 90th percentile",
+   "adjudicating_value": 2.5251,
+   "detail": {
+    "attack": "R2-A5",
+    "seed": 0,
+    "control_false": {
+     "base": 2009,
+     "term": 2025,
+     "perimeters": {
+      "unsecuritised_only": {
+       "sheet": "1.4",
+       "rho": 2.6316,
+       "rho_ci95": [
+        2.4761,
+        2.8043
+       ],
+       "C_regulated": 2.6316,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 1710.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 1710.0,
+         "A": 90000.0,
+         "per_1000": 19.0
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      },
+      "unsecuritised_plus_securitised": {
+       "sheet": "1.7",
+       "rho": 2.6316,
+       "rho_ci95": [
+        2.4761,
+        2.8043
+       ],
+       "C_regulated": 2.6316,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 1710.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 1710.0,
+         "A": 90000.0,
+         "per_1000": 19.0
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      },
+      "securitised_only": {
+       "sheet": "1.6",
+       "rho": 2.6316,
+       "rho_ci95": [
+        2.4761,
+        2.8043
+       ],
+       "C_regulated": 2.6316,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 1710.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 1710.0,
+         "A": 90000.0,
+         "per_1000": 19.0
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      }
+     },
+     "account_attrition": {
+      "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+      "common_cure_and_redemption_rate_per_quarter": 0.3,
+      "cumulative_unexplained_exit_regulated": 110000.0,
+      "arrears_cases_regulated": {
+       "2009": 200000.0,
+       "2025": 90000.0
+      },
+      "cumulative_unexplained_exit_non_regulated": 0.0,
+      "arrears_cases_non_regulated": {
+       "2009": 170000.0,
+       "2025": 170000.0
+      },
+      "X_unexplained_exit_ratio": null
+     },
+     "attrition_bound": {
+      "status": "run",
+      "exited_arrears_cases_cumulative": 110000.0,
+      "exited_arrears_cases_terminal_year_flow": 0.0,
+      "n_book_quarters_in_intensity_distribution": 152,
+      "intensity_p50": 0.05,
+      "intensity_p90": 0.05,
+      "intensity_p99": 0.05,
+      "percentile_curve": [
+       {
+        "percentile": 50,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 60,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 70,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 75,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 80,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 85,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 90,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 95,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 97.5,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       },
+       {
+        "percentile": 99,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.387,
+        "rho_bound_terminal_year_flow_only": 2.6316
+       }
+      ],
+      "rho_bound_at_p90": 1.387,
+      "max_observed_intensity": 0.05,
+      "rho_bound_at_max_observed_intensity": 1.387,
+      "crossing_percentile_rho_1p50": 24.5
+     },
+     "moj_cross_check": {
+      "status": "not run"
+     },
+     "verdict": "OVERTURNED",
+     "reasons": [
+      "rho_bound at the 90th percentile below 1.50"
+     ],
+     "fires": true
+    },
+    "control_true": {
+     "base": 2009,
+     "term": 2025,
+     "perimeters": {
+      "unsecuritised_only": {
+       "sheet": "1.4",
+       "rho": 7.8947,
+       "rho_ci95": [
+        7.2235,
+        8.661
+       ],
+       "C_regulated": 7.8947,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 570.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 570.0,
+         "A": 90000.0,
+         "per_1000": 6.33
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      },
+      "unsecuritised_plus_securitised": {
+       "sheet": "1.7",
+       "rho": 7.8947,
+       "rho_ci95": [
+        7.2235,
+        8.661
+       ],
+       "C_regulated": 7.8947,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 570.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 570.0,
+         "A": 90000.0,
+         "per_1000": 6.33
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      },
+      "securitised_only": {
+       "sheet": "1.6",
+       "rho": 7.8947,
+       "rho_ci95": [
+        7.2235,
+        8.661
+       ],
+       "C_regulated": 7.8947,
+       "C_non_regulated": 1.0,
+       "min_possession_cell": 570.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 10000.0,
+         "A": 200000.0,
+         "per_1000": 50.0
+        },
+        "regulated_term": {
+         "P": 570.0,
+         "A": 90000.0,
+         "per_1000": 6.33
+        },
+        "non_regulated_base": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        },
+        "non_regulated_term": {
+         "P": 8500.0,
+         "A": 170000.0,
+         "per_1000": 50.0
+        }
+       }
+      }
+     },
+     "account_attrition": {
+      "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+      "common_cure_and_redemption_rate_per_quarter": 0.3,
+      "cumulative_unexplained_exit_regulated": 110000.0,
+      "arrears_cases_regulated": {
+       "2009": 200000.0,
+       "2025": 90000.0
+      },
+      "cumulative_unexplained_exit_non_regulated": 0.0,
+      "arrears_cases_non_regulated": {
+       "2009": 170000.0,
+       "2025": 170000.0
+      },
+      "X_unexplained_exit_ratio": null
+     },
+     "attrition_bound": {
+      "status": "run",
+      "exited_arrears_cases_cumulative": 110000.0,
+      "exited_arrears_cases_terminal_year_flow": 0.0,
+      "n_book_quarters_in_intensity_distribution": 152,
+      "intensity_p50": 0.05,
+      "intensity_p90": 0.05,
+      "intensity_p99": 0.05,
+      "percentile_curve": [
+       {
+        "percentile": 50,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 60,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 70,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 75,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 80,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 85,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 90,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 95,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 97.5,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       },
+       {
+        "percentile": 99,
+        "assumed_intensity_per_year": 0.05,
+        "rho_bound_cumulative": 1.6474,
+        "rho_bound_terminal_year_flow_only": 7.8947
+       }
+      ],
+      "rho_bound_at_p90": 1.6474,
+      "max_observed_intensity": 0.05,
+      "rho_bound_at_max_observed_intensity": 1.6474,
+      "crossing_percentile_rho_1p50": null
+     },
+     "moj_cross_check": {
+      "status": "not run"
+     },
+     "verdict": "WEAKENED",
+     "reasons": [
+      "rho_bound at the 90th percentile in [1.50, 2.20)"
+     ],
+     "fires": false
+    },
+    "admissible": true,
+    "mlar_splits": {
+     "administered_securitised_accounts_regulated": {
+      "2009": 1227028.0,
+      "2016": 674478.5,
+      "2025": 841924.5
+     },
+     "administered_securitised_accounts_non_regulated": {
+      "2009": 878445.2,
+      "2016": 277958.2,
+      "2025": 335115.2
+     },
+     "balances_regulated": {
+      "2009": {
+       "unsecuritised_GBPm": 734630.2,
+       "securitised_GBPm": 134322.6,
+       "securitised_share": 0.15458
+      },
+      "2016": {
+       "unsecuritised_GBPm": 990875.1,
+       "securitised_GBPm": 55947.9,
+       "securitised_share": 0.05345
+      },
+      "2025": {
+       "unsecuritised_GBPm": 1372785.4,
+       "securitised_GBPm": 75419.0,
+       "securitised_share": 0.05208
+      }
+     },
+     "balances_non_regulated": {
+      "2009": {
+       "unsecuritised_GBPm": 268854.3,
+       "securitised_GBPm": 64696.9,
+       "securitised_share": 0.19396
+      },
+      "2016": {
+       "unsecuritised_GBPm": 253030.6,
+       "securitised_GBPm": 22584.4,
+       "securitised_share": 0.08194
+      },
+      "2025": {
+       "unsecuritised_GBPm": 235771.5,
+       "securitised_GBPm": 32325.8,
+       "securitised_share": 0.12057
+      }
+     }
+    },
+    "real": {
+     "base": 2009,
+     "term": 2025,
+     "perimeters": {
+      "unsecuritised_only": {
+       "sheet": "1.4",
+       "rho": 6.8793,
+       "rho_ci95": [
+        6.4951,
+        7.2927
+       ],
+       "C_regulated": 3.9281,
+       "C_non_regulated": 0.571,
+       "min_possession_cell": 2833.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 22875.0,
+         "A": 143987.5,
+         "per_1000": 158.87
+        },
+        "regulated_term": {
+         "P": 3522.0,
+         "A": 87084.5,
+         "per_1000": 40.44
+        },
+        "non_regulated_base": {
+         "P": 9046.0,
+         "A": 129349.5,
+         "per_1000": 69.93
+        },
+        "non_regulated_term": {
+         "P": 2833.0,
+         "A": 23131.2,
+         "per_1000": 122.48
+        }
+       }
+      },
+      "unsecuritised_plus_securitised": {
+       "sheet": "1.7",
+       "rho": 5.6965,
+       "rho_ci95": [
+        5.4454,
+        5.968
+       ],
+       "C_regulated": 4.6654,
+       "C_non_regulated": 0.819,
+       "min_possession_cell": 4478.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 36978.0,
+         "A": 217796.5,
+         "per_1000": 169.78
+        },
+        "regulated_term": {
+         "P": 4940.0,
+         "A": 135745.8,
+         "per_1000": 36.39
+        },
+        "non_regulated_base": {
+         "P": 15985.0,
+         "A": 170320.0,
+         "per_1000": 93.85
+        },
+        "non_regulated_term": {
+         "P": 4478.0,
+         "A": 39076.8,
+         "per_1000": 114.59
+        }
+       }
+      },
+      "securitised_only": {
+       "sheet": "1.6",
+       "rho": 3.994,
+       "rho_ci95": [
+        3.6828,
+        4.3284
+       ],
+       "C_regulated": 6.5571,
+       "C_non_regulated": 1.6417,
+       "min_possession_cell": 1418.0,
+       "poisson_rule_in_force": false,
+       "counts": {
+        "regulated_base": {
+         "P": 14103.0,
+         "A": 73809.0,
+         "per_1000": 191.07
+        },
+        "regulated_term": {
+         "P": 1418.0,
+         "A": 48661.2,
+         "per_1000": 29.14
+        },
+        "non_regulated_base": {
+         "P": 6939.0,
+         "A": 40970.5,
+         "per_1000": 169.37
+        },
+        "non_regulated_term": {
+         "P": 1645.0,
+         "A": 15945.5,
+         "per_1000": 103.16
+        }
+       }
+      }
+     },
+     "account_attrition": {
+      "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+      "common_cure_and_redemption_rate_per_quarter": 0.09402,
+      "cumulative_unexplained_exit_regulated": 110225.2,
+      "arrears_cases_regulated": {
+       "2009": 215539.0,
+       "2025": 132424.0
+      },
+      "cumulative_unexplained_exit_non_regulated": 63690.8,
+      "arrears_cases_non_regulated": {
+       "2009": 183826.0,
+       "2025": 37002.0
+      },
+      "X_unexplained_exit_ratio": 1.7306,
+      "account_decomposition": {
+       "regulated": {
+        "log_change_accounts": 0.1502,
+        "new_lending_accounts_est": 30032915.5,
+        "implied_total_exits": 28600551.5
+       },
+       "non_regulated": {
+        "log_change_accounts": -1.10693,
+        "new_lending_accounts_est": 5864142.5,
+        "implied_total_exits": 10208501.5
+       }
+      }
+     },
+     "attrition_bound": {
+      "status": "run",
+      "exited_arrears_cases_cumulative": 110225.2,
+      "exited_arrears_cases_terminal_year_flow": 1653.6,
+      "n_book_quarters_in_intensity_distribution": 154,
+      "intensity_p50": 0.07293,
+      "intensity_p90": 0.13839,
+      "intensity_p99": 0.19501,
+      "percentile_curve": [
+       {
+        "percentile": 50,
+        "assumed_intensity_per_year": 0.07293,
+        "rho_bound_cumulative": 3.9289,
+        "rho_bound_terminal_year_flow_only": 5.6285
+       },
+       {
+        "percentile": 60,
+        "assumed_intensity_per_year": 0.08206,
+        "rho_bound_cumulative": 3.646,
+        "rho_bound_terminal_year_flow_only": 5.6118
+       },
+       {
+        "percentile": 70,
+        "assumed_intensity_per_year": 0.09388,
+        "rho_bound_cumulative": 3.3354,
+        "rho_bound_terminal_year_flow_only": 5.5903
+       },
+       {
+        "percentile": 75,
+        "assumed_intensity_per_year": 0.1009,
+        "rho_bound_cumulative": 3.1747,
+        "rho_bound_terminal_year_flow_only": 5.5775
+       },
+       {
+        "percentile": 80,
+        "assumed_intensity_per_year": 0.11312,
+        "rho_bound_cumulative": 2.9291,
+        "rho_bound_terminal_year_flow_only": 5.5556
+       },
+       {
+        "percentile": 85,
+        "assumed_intensity_per_year": 0.12164,
+        "rho_bound_cumulative": 2.7792,
+        "rho_bound_terminal_year_flow_only": 5.5403
+       },
+       {
+        "percentile": 90,
+        "assumed_intensity_per_year": 0.13839,
+        "rho_bound_cumulative": 2.5251,
+        "rho_bound_terminal_year_flow_only": 5.5106
+       },
+       {
+        "percentile": 95,
+        "assumed_intensity_per_year": 0.15691,
+        "rho_bound_cumulative": 2.2933,
+        "rho_bound_terminal_year_flow_only": 5.4782
+       },
+       {
+        "percentile": 97.5,
+        "assumed_intensity_per_year": 0.17225,
+        "rho_bound_cumulative": 2.1312,
+        "rho_bound_terminal_year_flow_only": 5.4516
+       },
+       {
+        "percentile": 99,
+        "assumed_intensity_per_year": 0.19501,
+        "rho_bound_cumulative": 1.9289,
+        "rho_bound_terminal_year_flow_only": 5.4126
+       }
+      ],
+      "rho_bound_at_p90": 2.5251,
+      "max_observed_intensity": 0.21321,
+      "rho_bound_at_max_observed_intensity": 1.7928,
+      "crossing_percentile_rho_1p50": null
+     },
+     "moj_cross_check": {
+      "status": "run",
+      "claims": {
+       "2009": 93533.0,
+       "2025": 23946.0
+      },
+      "orders": {
+       "2009": 82895.0,
+       "2025": 17588.0
+      },
+      "repossessions": {
+       "2009": 32457.0,
+       "2025": 4646.0
+      },
+      "repossessions_per_claim": {
+       "2009": 0.34701,
+       "2025": 0.19402
+      },
+      "repossessions_per_claim_compression": 1.7885,
+      "claims_per_mlar_regulated_arrears_case_compression": 2.4345,
+      "mlar_regulated_compression": 4.6654,
+      "triggers_weakened": false
+     },
+     "verdict": "SURVIVES",
+     "reasons": []
+    },
+    "verdict": "SURVIVES"
+   }
+  }
+ },
+ "tally": {
+  "SURVIVES": 3,
+  "OVERTURNED": 2
+ },
+ "controls_all_fired": true
+}

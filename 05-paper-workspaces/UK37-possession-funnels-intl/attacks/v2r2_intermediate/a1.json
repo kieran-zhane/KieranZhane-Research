@@ -1,0 +1,618 @@
+{
+ "attack": "R2-A1",
+ "seed": 0,
+ "control_false": {
+  "verdict": "OVERTURNED",
+  "rho_headline": 5.5714,
+  "rho_headline_ci95": [
+   5.2875,
+   5.8659
+  ],
+  "k_adjudicated": 3.0,
+  "C_regulated": 3.0,
+  "C_non_regulated": 0.5385,
+  "C_regulated_within": 1.0,
+  "C_non_regulated_within": 1.0,
+  "rho_adj": 1.0,
+  "rho_adj_ci95": [
+   0.949,
+   1.0529
+  ],
+  "share_path": {
+   "regulated_base": 1.0,
+   "regulated_term": 0.0,
+   "non_regulated_base": 0.2,
+   "non_regulated_term": 0.8
+  },
+  "k_curve": [
+   {
+    "k": 1.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 3.0,
+    "between_regulated_logpts": 0.0,
+    "within_regulated_logpts": -1.0986,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.5385,
+    "between_non_regulated_logpts": 0.0,
+    "within_non_regulated_logpts": 0.619,
+    "rho_adj": 5.5714
+   },
+   {
+    "k": 1.5,
+    "C_regulated": 3.0,
+    "C_regulated_within": 2.0,
+    "between_regulated_logpts": -0.4055,
+    "within_regulated_logpts": -0.6931,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.6853,
+    "between_non_regulated_logpts": 0.2412,
+    "within_non_regulated_logpts": 0.3779,
+    "rho_adj": 2.9184
+   },
+   {
+    "k": 2.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 1.5,
+    "between_regulated_logpts": -0.6931,
+    "within_regulated_logpts": -0.4055,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.8077,
+    "between_non_regulated_logpts": 0.4055,
+    "within_non_regulated_logpts": 0.2136,
+    "rho_adj": 1.8571
+   },
+   {
+    "k": 3.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 1.0,
+    "between_regulated_logpts": -1.0986,
+    "within_regulated_logpts": -0.0,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.0,
+    "between_non_regulated_logpts": 0.619,
+    "within_non_regulated_logpts": 0.0,
+    "rho_adj": 1.0
+   },
+   {
+    "k": 4.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 0.75,
+    "between_regulated_logpts": -1.3863,
+    "within_regulated_logpts": 0.2877,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.1442,
+    "between_non_regulated_logpts": 0.7538,
+    "within_non_regulated_logpts": -0.1347,
+    "rho_adj": 0.6555
+   },
+   {
+    "k": 5.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 0.6,
+    "between_regulated_logpts": -1.6094,
+    "within_regulated_logpts": 0.5108,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.2564,
+    "between_non_regulated_logpts": 0.8473,
+    "within_non_regulated_logpts": -0.2283,
+    "rho_adj": 0.4776
+   },
+   {
+    "k": 8.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 0.375,
+    "between_regulated_logpts": -2.0794,
+    "within_regulated_logpts": 0.9808,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.4808,
+    "between_non_regulated_logpts": 1.0116,
+    "within_non_regulated_logpts": -0.3926,
+    "rho_adj": 0.2532
+   },
+   {
+    "k": 12.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 0.25,
+    "between_regulated_logpts": -2.4849,
+    "within_regulated_logpts": 1.3863,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.649,
+    "between_non_regulated_logpts": 1.1192,
+    "within_non_regulated_logpts": -0.5002,
+    "rho_adj": 0.1516
+   },
+   {
+    "k": 20.0,
+    "C_regulated": 3.0,
+    "C_regulated_within": 0.15,
+    "between_regulated_logpts": -2.9957,
+    "within_regulated_logpts": 1.8971,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.8173,
+    "between_non_regulated_logpts": 1.2164,
+    "within_non_regulated_logpts": -0.5974,
+    "rho_adj": 0.0825
+   }
+  ],
+  "crossing_k_for_C_N_within_1p80": 18.825,
+  "crossing_k_for_rho_adj_1p50": 2.296,
+  "C_N_within_k_to_infinity": 2.1538,
+  "counts": {
+   "regulated_base": {
+    "P": 12000.0,
+    "A": 200000.0
+   },
+   "regulated_term": {
+    "P": 4000.0,
+    "A": 200000.0
+   },
+   "non_regulated_base": {
+    "P": 4760.0,
+    "A": 170000.0
+   },
+   "non_regulated_term": {
+    "P": 8840.0,
+    "A": 170000.0
+   }
+  },
+  "min_possession_cell": 4000.0,
+  "poisson_rule_in_force": false,
+  "base": 2009,
+  "term": 2025,
+  "fires": true
+ },
+ "control_true": {
+  "verdict": "SURVIVES",
+  "rho_headline": 16.7143,
+  "rho_headline_ci95": [
+   15.6332,
+   17.934
+  ],
+  "k_adjudicated": 3.0,
+  "C_regulated": 9.0,
+  "C_non_regulated": 0.5385,
+  "C_regulated_within": 3.0,
+  "C_non_regulated_within": 1.0,
+  "rho_adj": 3.0,
+  "rho_adj_ci95": [
+   2.806,
+   3.2189
+  ],
+  "share_path": {
+   "regulated_base": 1.0,
+   "regulated_term": 0.0,
+   "non_regulated_base": 0.2,
+   "non_regulated_term": 0.8
+  },
+  "k_curve": [
+   {
+    "k": 1.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 9.0,
+    "between_regulated_logpts": 0.0,
+    "within_regulated_logpts": -2.1972,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.5385,
+    "between_non_regulated_logpts": 0.0,
+    "within_non_regulated_logpts": 0.619,
+    "rho_adj": 16.7143
+   },
+   {
+    "k": 1.5,
+    "C_regulated": 9.0,
+    "C_regulated_within": 6.0,
+    "between_regulated_logpts": -0.4055,
+    "within_regulated_logpts": -1.7918,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.6853,
+    "between_non_regulated_logpts": 0.2412,
+    "within_non_regulated_logpts": 0.3779,
+    "rho_adj": 8.7551
+   },
+   {
+    "k": 2.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 4.5,
+    "between_regulated_logpts": -0.6931,
+    "within_regulated_logpts": -1.5041,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 0.8077,
+    "between_non_regulated_logpts": 0.4055,
+    "within_non_regulated_logpts": 0.2136,
+    "rho_adj": 5.5714
+   },
+   {
+    "k": 3.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 3.0,
+    "between_regulated_logpts": -1.0986,
+    "within_regulated_logpts": -1.0986,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.0,
+    "between_non_regulated_logpts": 0.619,
+    "within_non_regulated_logpts": 0.0,
+    "rho_adj": 3.0
+   },
+   {
+    "k": 4.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 2.25,
+    "between_regulated_logpts": -1.3863,
+    "within_regulated_logpts": -0.8109,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.1442,
+    "between_non_regulated_logpts": 0.7538,
+    "within_non_regulated_logpts": -0.1347,
+    "rho_adj": 1.9664
+   },
+   {
+    "k": 5.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 1.8,
+    "between_regulated_logpts": -1.6094,
+    "within_regulated_logpts": -0.5878,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.2564,
+    "between_non_regulated_logpts": 0.8473,
+    "within_non_regulated_logpts": -0.2283,
+    "rho_adj": 1.4327
+   },
+   {
+    "k": 8.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 1.125,
+    "between_regulated_logpts": -2.0794,
+    "within_regulated_logpts": -0.1178,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.4808,
+    "between_non_regulated_logpts": 1.0116,
+    "within_non_regulated_logpts": -0.3926,
+    "rho_adj": 0.7597
+   },
+   {
+    "k": 12.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 0.75,
+    "between_regulated_logpts": -2.4849,
+    "within_regulated_logpts": 0.2877,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.649,
+    "between_non_regulated_logpts": 1.1192,
+    "within_non_regulated_logpts": -0.5002,
+    "rho_adj": 0.4548
+   },
+   {
+    "k": 20.0,
+    "C_regulated": 9.0,
+    "C_regulated_within": 0.45,
+    "between_regulated_logpts": -2.9957,
+    "within_regulated_logpts": 0.7985,
+    "C_non_regulated": 0.5385,
+    "C_non_regulated_within": 1.8173,
+    "between_non_regulated_logpts": 1.2164,
+    "within_non_regulated_logpts": -0.5974,
+    "rho_adj": 0.2476
+   }
+  ],
+  "crossing_k_for_C_N_within_1p80": 18.825,
+  "crossing_k_for_rho_adj_1p50": 4.837,
+  "C_N_within_k_to_infinity": 2.1538,
+  "counts": {
+   "regulated_base": {
+    "P": 12000.0,
+    "A": 200000.0
+   },
+   "regulated_term": {
+    "P": 1333.3,
+    "A": 200000.0
+   },
+   "non_regulated_base": {
+    "P": 4760.0,
+    "A": 170000.0
+   },
+   "non_regulated_term": {
+    "P": 8840.0,
+    "A": 170000.0
+   }
+  },
+  "min_possession_cell": 1333.3,
+  "poisson_rule_in_force": false,
+  "base": 2009,
+  "term": 2025,
+  "fires": true
+ },
+ "admissible": true,
+ "primary_source_probe": {
+  "product_labelled_rows": [
+   {
+    "sheet": "1.32",
+    "row": 15,
+    "label": "with impaired credit history",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.32",
+    "row": 50,
+    "label": "with impaired credit history",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.32",
+    "row": 84,
+    "label": "with impaired credit history",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 21,
+    "label": "4 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 40,
+    "label": "16 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 75,
+    "label": "4 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 90,
+    "label": "13 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 117,
+    "label": "4 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 132,
+    "label": "13 | buy to let | per cent",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "1.33",
+    "row": 152,
+    "label": "note that buy to let (btl) covers house purchase, remortgage, and further advance",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "2.2",
+    "row": 51,
+    "label": "with impaired credit history (regulated only):",
+    "is_data_row": false,
+    "arrears_or_possession_context": false
+   },
+   {
+    "sheet": "Notes",
+    "row": 20,
+    "label": "most 2nd charge loans go into a separate reporting category (non-regulated) up to q4 2015.",
+    "is_data_row": false,
+    "arrears_or_possession_context": true
+   },
+   {
+    "sheet": "Notes",
+    "row": 21,
+    "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+    "is_data_row": false,
+    "arrears_or_possession_context": true
+   },
+   {
+    "sheet": "Notes",
+    "row": 44,
+    "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+    "is_data_row": false,
+    "arrears_or_possession_context": true
+   },
+   {
+    "sheet": "Notes",
+    "row": 55,
+    "label": "in practice however, where a borrower has 1st and 2nd charge loans with separate lenders, it will not always be the case ",
+    "is_data_row": false,
+    "arrears_or_possession_context": true
+   },
+   {
+    "sheet": "Notes",
+    "row": 58,
+    "label": "from q1 2016  2nd charge lending is included in the regulated section. ",
+    "is_data_row": false,
+    "arrears_or_possession_context": true
+   }
+  ],
+  "n_at_arrears_or_possession_grain": 0,
+  "primary_source_exists": false
+ },
+ "fallback_share_source": "MLAR table 1.33, 'Buy to let' per cent of balances outstanding, section A item 16 (regulated) and section B item 13 (non-regulated)",
+ "real": {
+  "verdict": "SURVIVES",
+  "rho_headline": 5.6965,
+  "rho_headline_ci95": [
+   5.4454,
+   5.968
+  ],
+  "k_adjudicated": 3.0,
+  "C_regulated": 4.6654,
+  "C_non_regulated": 0.819,
+  "C_regulated_within": 4.6486,
+  "C_non_regulated_within": 1.3475,
+  "rho_adj": 3.4497,
+  "rho_adj_ci95": [
+   3.2976,
+   3.6141
+  ],
+  "share_path": {
+   "regulated_base": 0.00316,
+   "regulated_term": 0.00135,
+   "non_regulated_base": 0.3841,
+   "non_regulated_term": 0.95466
+  },
+  "k_curve": [
+   {
+    "k": 1.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.6654,
+    "between_regulated_logpts": 0.0,
+    "within_regulated_logpts": -1.5402,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 0.819,
+    "between_non_regulated_logpts": 0.0,
+    "within_non_regulated_logpts": 0.1997,
+    "rho_adj": 5.6965
+   },
+   {
+    "k": 1.5,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.6612,
+    "between_regulated_logpts": -0.0009,
+    "within_regulated_logpts": -1.5393,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.015,
+    "between_non_regulated_logpts": 0.2146,
+    "within_non_regulated_logpts": -0.0149,
+    "rho_adj": 4.5923
+   },
+   {
+    "k": 2.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.657,
+    "between_regulated_logpts": -0.0018,
+    "within_regulated_logpts": -1.5384,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.1566,
+    "between_non_regulated_logpts": 0.3452,
+    "within_non_regulated_logpts": -0.1455,
+    "rho_adj": 4.0264
+   },
+   {
+    "k": 3.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.6486,
+    "between_regulated_logpts": -0.0036,
+    "within_regulated_logpts": -1.5366,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.3475,
+    "between_non_regulated_logpts": 0.498,
+    "within_non_regulated_logpts": -0.2983,
+    "rho_adj": 3.4497
+   },
+   {
+    "k": 4.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.6403,
+    "between_regulated_logpts": -0.0054,
+    "within_regulated_logpts": -1.5348,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.4703,
+    "between_non_regulated_logpts": 0.5852,
+    "within_non_regulated_logpts": -0.3855,
+    "rho_adj": 3.156
+   },
+   {
+    "k": 5.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.632,
+    "between_regulated_logpts": -0.0072,
+    "within_regulated_logpts": -1.533,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.5559,
+    "between_non_regulated_logpts": 0.6417,
+    "within_non_regulated_logpts": -0.4421,
+    "rho_adj": 2.977
+   },
+   {
+    "k": 8.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.6075,
+    "between_regulated_logpts": -0.0125,
+    "within_regulated_logpts": -1.5277,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.7058,
+    "between_non_regulated_logpts": 0.7337,
+    "within_non_regulated_logpts": -0.534,
+    "rho_adj": 2.7012
+   },
+   {
+    "k": 12.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.5755,
+    "between_regulated_logpts": -0.0195,
+    "within_regulated_logpts": -1.5207,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.8027,
+    "between_non_regulated_logpts": 0.789,
+    "within_non_regulated_logpts": -0.5893,
+    "rho_adj": 2.5381
+   },
+   {
+    "k": 20.0,
+    "C_regulated": 4.6654,
+    "C_regulated_within": 4.5139,
+    "between_regulated_logpts": -0.033,
+    "within_regulated_logpts": -1.5072,
+    "C_non_regulated": 0.819,
+    "C_non_regulated_within": 1.889,
+    "between_non_regulated_logpts": 0.8357,
+    "within_non_regulated_logpts": -0.636,
+    "rho_adj": 2.3896
+   }
+  ],
+  "crossing_k_for_C_N_within_1p80": 11.842,
+  "crossing_k_for_rho_adj_1p50": 487.099,
+  "C_N_within_k_to_infinity": 2.0356,
+  "counts": {
+   "regulated_base": {
+    "P": 36978.0,
+    "A": 217796.5
+   },
+   "regulated_term": {
+    "P": 4940.0,
+    "A": 135745.8
+   },
+   "non_regulated_base": {
+    "P": 15985.0,
+    "A": 170320.0
+   },
+   "non_regulated_term": {
+    "P": 4478.0,
+    "A": 39076.8
+   }
+  },
+  "min_possession_cell": 4478.0,
+  "poisson_rule_in_force": false,
+  "base": 2009,
+  "term": 2025,
+  "share_path_full": {
+   "non_regulated_2009": 0.3841,
+   "non_regulated_2012": 0.55397,
+   "non_regulated_2016": 0.75843,
+   "non_regulated_2020": 0.88423,
+   "non_regulated_2024": 0.9471,
+   "non_regulated_2025": 0.95466,
+   "regulated_2009": 0.00316,
+   "regulated_2012": 0.00336,
+   "regulated_2016": 0.00249,
+   "regulated_2020": 0.00241,
+   "regulated_2024": 0.00144,
+   "regulated_2025": 0.00135
+  }
+ },
+ "verdict": "SURVIVES"
+}

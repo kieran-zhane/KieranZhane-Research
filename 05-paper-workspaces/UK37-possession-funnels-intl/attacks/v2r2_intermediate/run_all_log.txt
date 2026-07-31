@@ -1,0 +1,579 @@
+
+##############################################################################
+# A1
+##############################################################################
+==============================================================================
+R2-A1  POSITIVE CONTROLS FIRST (protocol v2 section 2)
+==============================================================================
+
+--- R2-A1 on A1 control 1 (claim FALSE): base 2009, term 2025
+    regulated      I_2009    60.00 per 1,000 (P 12000 / A 200000.0)   I_2025    20.00 per 1,000 (P 4000 / A 200000.0)   C = 3.0000
+    non_regulated  I_2009    28.00 per 1,000 (P 4760 / A 170000.0)   I_2025    52.00 per 1,000 (P 8840 / A 170000.0)   C = 0.5385
+    headline rho = 5.5714 [5.2875, 5.8659]
+    regulated      BTL share of balances: 2009 1.0000 -> 2025 0.0000
+    non_regulated  BTL share of balances: 2009 0.2000 -> 2025 0.8000
+      k=  1.0  C_R_within   3.0000  C_N_within   0.5385  rho_adj   5.5714   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   2.0000  C_N_within   0.6853  rho_adj   2.9184   between_R -0.4055  between_N +0.2412
+      k=  2.0  C_R_within   1.5000  C_N_within   0.8077  rho_adj   1.8571   between_R -0.6931  between_N +0.4055
+      k=  3.0  C_R_within   1.0000  C_N_within   1.0000  rho_adj   1.0000   between_R -1.0986  between_N +0.6190
+      k=  4.0  C_R_within   0.7500  C_N_within   1.1442  rho_adj   0.6555   between_R -1.3863  between_N +0.7538
+      k=  5.0  C_R_within   0.6000  C_N_within   1.2564  rho_adj   0.4776   between_R -1.6094  between_N +0.8473
+      k=  8.0  C_R_within   0.3750  C_N_within   1.4808  rho_adj   0.2532   between_R -2.0794  between_N +1.0116
+      k= 12.0  C_R_within   0.2500  C_N_within   1.6490  rho_adj   0.1516   between_R -2.4849  between_N +1.1192
+      k= 20.0  C_R_within   0.1500  C_N_within   1.8173  rho_adj   0.0825   between_R -2.9957  between_N +1.2164
+    ADJUDICATION at k = 3: C_R_within 1.0000, C_N_within 1.0000, rho_adj 1.0000 [0.9490, 1.0529]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 18.82486492369322; for rho_adj = 1.50: 2.2956676967333105; k -> inf limit of C_N_within: 2.1538
+    smallest possession cell 4000 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on A1 control 1 (claim FALSE): OVERTURNED
+
+--- R2-A1 on A1 control 2 (claim TRUE): base 2009, term 2025
+    regulated      I_2009    60.00 per 1,000 (P 12000 / A 200000.0)   I_2025     6.67 per 1,000 (P 1333 / A 200000.0)   C = 9.0000
+    non_regulated  I_2009    28.00 per 1,000 (P 4760 / A 170000.0)   I_2025    52.00 per 1,000 (P 8840 / A 170000.0)   C = 0.5385
+    headline rho = 16.7143 [15.6332, 17.9340]
+    regulated      BTL share of balances: 2009 1.0000 -> 2025 0.0000
+    non_regulated  BTL share of balances: 2009 0.2000 -> 2025 0.8000
+      k=  1.0  C_R_within   9.0000  C_N_within   0.5385  rho_adj  16.7143   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   6.0000  C_N_within   0.6853  rho_adj   8.7551   between_R -0.4055  between_N +0.2412
+      k=  2.0  C_R_within   4.5000  C_N_within   0.8077  rho_adj   5.5714   between_R -0.6931  between_N +0.4055
+      k=  3.0  C_R_within   3.0000  C_N_within   1.0000  rho_adj   3.0000   between_R -1.0986  between_N +0.6190
+      k=  4.0  C_R_within   2.2500  C_N_within   1.1442  rho_adj   1.9664   between_R -1.3863  between_N +0.7538
+      k=  5.0  C_R_within   1.8000  C_N_within   1.2564  rho_adj   1.4327   between_R -1.6094  between_N +0.8473
+      k=  8.0  C_R_within   1.1250  C_N_within   1.4808  rho_adj   0.7597   between_R -2.0794  between_N +1.0116
+      k= 12.0  C_R_within   0.7500  C_N_within   1.6490  rho_adj   0.4548   between_R -2.4849  between_N +1.1192
+      k= 20.0  C_R_within   0.4500  C_N_within   1.8173  rho_adj   0.2476   between_R -2.9957  between_N +1.2164
+    ADJUDICATION at k = 3: C_R_within 3.0000, C_N_within 1.0000, rho_adj 3.0000 [2.8060, 3.2189]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 18.82486492369322; for rho_adj = 1.50: 4.837456979930482; k -> inf limit of C_N_within: 2.1538
+    smallest possession cell 1333 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on A1 control 2 (claim TRUE): SURVIVES
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns SURVIVES  -> two-sided control passes
+
+==============================================================================
+R2-A1  field probes
+==============================================================================
+  MLAR sheets carrying product-labelled rows: 1.32, 1.33, 2.2, Notes
+  of which are DATA rows inside an arrears-in-detail sheet (1.4, 1.6, 1.7): 0
+  the arrears-in-detail sheets carry no product breakdown at all: the register's PRIMARY source for steps 2 and 3 does not exist, and the fallback is in force
+  MLAR 1.33 section A item 16 'Buy to let' -> regulated: 2007-2025
+  MLAR 1.33 section B item 13 'Buy to let' -> non_regulated: 2007-2025
+
+==============================================================================
+R2-A1  REAL DATA
+==============================================================================
+
+--- R2-A1 on MLAR 1.7 real panel: base 2009, term 2025
+    regulated      I_2009   169.78 per 1,000 (P 36978 / A 217796.5)   I_2025    36.39 per 1,000 (P 4940 / A 135745.8)   C = 4.6654
+    non_regulated  I_2009    93.85 per 1,000 (P 15985 / A 170320.0)   I_2025   114.59 per 1,000 (P 4478 / A 39076.8)   C = 0.8190
+    headline rho = 5.6965 [5.4454, 5.9680]
+    regulated      BTL share of balances: 2009 0.0032 -> 2025 0.0013
+    non_regulated  BTL share of balances: 2009 0.3841 -> 2025 0.9547
+      k=  1.0  C_R_within   4.6654  C_N_within   0.8190  rho_adj   5.6965   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   4.6612  C_N_within   1.0150  rho_adj   4.5923   between_R -0.0009  between_N +0.2146
+      k=  2.0  C_R_within   4.6570  C_N_within   1.1566  rho_adj   4.0264   between_R -0.0018  between_N +0.3452
+      k=  3.0  C_R_within   4.6486  C_N_within   1.3475  rho_adj   3.4497   between_R -0.0036  between_N +0.4980
+      k=  4.0  C_R_within   4.6403  C_N_within   1.4703  rho_adj   3.1560   between_R -0.0054  between_N +0.5852
+      k=  5.0  C_R_within   4.6320  C_N_within   1.5559  rho_adj   2.9770   between_R -0.0072  between_N +0.6417
+      k=  8.0  C_R_within   4.6075  C_N_within   1.7058  rho_adj   2.7012   between_R -0.0125  between_N +0.7337
+      k= 12.0  C_R_within   4.5755  C_N_within   1.8027  rho_adj   2.5381   between_R -0.0195  between_N +0.7890
+      k= 20.0  C_R_within   4.5139  C_N_within   1.8890  rho_adj   2.3896   between_R -0.0330  between_N +0.8357
+    ADJUDICATION at k = 3: C_R_within 4.6486, C_N_within 1.3475, rho_adj 3.4497 [3.2976, 3.6141]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 11.842048516146653; for rho_adj = 1.50: 487.0989469385147; k -> inf limit of C_N_within: 2.0356
+    smallest possession cell 4478 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on MLAR 1.7 real panel: SURVIVES
+
+R2-A1 FINAL: SURVIVES
+# a1 written, 1.1s elapsed
+
+##############################################################################
+# A2
+##############################################################################
+==============================================================================
+R2-A2  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A2 on A2 control 1 (claim FALSE): base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.7295, 3.2871]
+        regulated_base         P    2000.0  A    100000.0      20.00 per 1,000
+        regulated_term         P    2000.0  A    300000.0       6.67 per 1,000
+        non_regulated_base     P    2000.0  A    100000.0      20.00 per 1,000
+        non_regulated_term     P    2000.0  A    100000.0      20.00 per 1,000
+    depth ge5    (depth5   )  C_R  1.0000  C_N  1.0000  rho  1.0000 [0.9097, 1.0971]
+        regulated_base         P    2000.0  A     60000.0      33.33 per 1,000
+        regulated_term         P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_base     P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_term     P    2000.0  A     60000.0      33.33 per 1,000
+    depth ge7.5  (depth7.5 )  C_R  1.0000  C_N  1.0000  rho  1.0000 [0.9087, 1.1000]
+        regulated_base         P    2000.0  A     40000.0      50.00 per 1,000
+        regulated_term         P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_base     P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_term     P    2000.0  A     40000.0      50.00 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.4000 -> 0.1333   D = 0.3333
+    deep share (>=7.5% among >=1.5%) non_regulated  0.4000 -> 0.4000   D = 1.0000
+    log(D_R / D_N) = -1.0986; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: no rate series supplied, arm skipped
+    minimum rho over the three depths: 1.0000 at ge5
+    R2-A2 verdict on A2 control 1 (claim FALSE): OVERTURNED
+
+--- R2-A2 on A2 control 2 (claim TRUE): base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  9.0000  C_N  1.0000  rho  9.0000 [8.0891, 10.0311]
+        regulated_base         P    2000.0  A    100000.0      20.00 per 1,000
+        regulated_term         P     666.7  A    300000.0       2.22 per 1,000
+        non_regulated_base     P    2000.0  A    100000.0      20.00 per 1,000
+        non_regulated_term     P    2000.0  A    100000.0      20.00 per 1,000
+    depth ge5    (depth5   )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.6938, 3.3460]
+        regulated_base         P    2000.0  A     60000.0      33.33 per 1,000
+        regulated_term         P     666.7  A     60000.0      11.11 per 1,000
+        non_regulated_base     P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_term     P    2000.0  A     60000.0      33.33 per 1,000
+    depth ge7.5  (depth7.5 )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.6981, 3.3489]
+        regulated_base         P    2000.0  A     40000.0      50.00 per 1,000
+        regulated_term         P     666.7  A     40000.0      16.67 per 1,000
+        non_regulated_base     P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_term     P    2000.0  A     40000.0      50.00 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.4000 -> 0.1333   D = 0.3333
+    deep share (>=7.5% among >=1.5%) non_regulated  0.4000 -> 0.4000   D = 1.0000
+    log(D_R / D_N) = -1.0986; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: no rate series supplied, arm skipped
+    minimum rho over the three depths: 3.0000 at ge5
+    R2-A2 verdict on A2 control 2 (claim TRUE): SURVIVES
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns SURVIVES  -> two-sided control passes
+
+==============================================================================
+R2-A2  REAL DATA
+==============================================================================
+  MLAR 1.22 section A item 16 'All loans' -> regulated: 5.43 to 4.05 per cent
+  MLAR 1.22 section B item 16 'All loans' -> non_regulated: 6.20 to 4.25 per cent
+  Bank Rate fallback (IUMABEDR + 1pp): 166 quarters
+
+--- R2-A2 on MLAR 1.7 real panel: base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  4.8666  C_N  0.7650  rho  6.3614 [6.0723, 6.6601]
+        regulated_base         P   36978.0  A    202182.4     182.89 per 1,000
+        regulated_term         P    4940.0  A    131447.4      37.58 per 1,000
+        non_regulated_base     P   15985.0  A    161806.9      98.79 per 1,000
+        non_regulated_term     P    4478.0  A     34676.9     129.13 per 1,000
+    depth ge5    (depth5   )  C_R 10.3851  C_N  0.9464  rho 10.9727 [10.4530, 11.4946]
+        regulated_base         P   36978.0  A     52422.6     705.38 per 1,000
+        regulated_term         P    4940.0  A     72729.7      67.92 per 1,000
+        non_regulated_base     P   15985.0  A     71915.4     222.27 per 1,000
+        non_regulated_term     P    4478.0  A     19067.3     234.85 per 1,000
+    depth ge7.5  (depth7.5 )  C_R 19.3409  C_N  1.0813  rho 17.8860 [17.0177, 18.8074]
+        regulated_base         P   36978.0  A     21732.0    1701.55 per 1,000
+        regulated_term         P    4940.0  A     56151.2      87.98 per 1,000
+        non_regulated_base     P   15985.0  A     48024.0     332.85 per 1,000
+        non_regulated_term     P    4478.0  A     14547.7     307.82 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.1075 -> 0.4272   D = 3.9742
+    deep share (>=7.5% among >=1.5%) non_regulated  0.2968 -> 0.4195   D = 1.4135
+    log(D_R / D_N) = +1.0338; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: dlog A on dlog pi, book fixed effects, Newey-West(4), n = 152
+      regulated slope   -0.0758 (se 0.2825)
+      interaction       +0.0852 (se 0.1946)  95% [-0.2962, +0.4666]  includes zero
+    minimum rho over the three depths: 6.3614 at ge1.5
+    R2-A2 verdict on MLAR 1.7 real panel: SURVIVES
+    rate mechanism: dlog A on dlog pi, book fixed effects, Newey-West(4), n = 152
+      regulated slope   -0.0687 (se 0.0521)
+      interaction       +0.0631 (se 0.0386)  95% [-0.0125, +0.1387]  includes zero
+
+R2-A2 FINAL: SURVIVES
+# a2 written, 1.2s elapsed
+
+##############################################################################
+# A3
+##############################################################################
+==============================================================================
+R2-A3  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A3 on A3 control 1 literal (claim FALSE, second charge N -> R as MLAR documents): base 2009, term 2024
+    headline rho 0.6781 [0.6449, 0.7140]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation +0.000)
+      regulated      gamma +0.1105 [+0.1083, +0.1127]   trend/quarter -0.00017
+      non_regulated  gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      difference R - N +0.3982 [+0.3960, +0.4004] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [+0.3960, +0.4004]; residual correlation +0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 213995 (1.070x)   balances 1.070x   possessions 1.198x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 102628 (0.859x)   balances 0.859x   possessions 0.644x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 1.0000 [0.9564, 1.0452]   minimum detectable rho (80% power) 1.0677 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.0091 [0.9505, 1.0681]   minimum detectable rho (80% power) 1.0849 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 0.6451
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 0.6451
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.0
+    R2-A3 verdict on A3 control 1 literal (claim FALSE, second charge N -> R as MLAR documents): OVERTURNED  (pre-MCD sub-window rho below 1.50; maximal second-charge reallocation rho below 1.50; differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+--- R2-A3 on A3 control 1 mirror (claim FALSE, relabelling in the direction that manufactures an apparent confirmation): base 2009, term 2024
+    headline rho 1.7981 [1.7164, 1.8822]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation -0.000)
+      regulated      gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      non_regulated  gamma +0.2776 [+0.2731, +0.2822]   trend/quarter +0.00037
+      difference R - N -0.5653 [-0.5698, -0.5607] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-0.5698, -0.5607]; residual correlation -0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 176000 (0.880x)   balances 0.880x   possessions 0.660x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 140623 (1.177x)   balances 1.177x   possessions 1.546x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 1.0000 [0.9564, 1.0452]   minimum detectable rho (80% power) 1.0677 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.0200 [0.9720, 1.0713]   minimum detectable rho (80% power) 1.0721 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 1.7347
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 1.7347
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.08
+    R2-A3 verdict on A3 control 1 mirror (claim FALSE, relabelling in the direction that manufactures an apparent confirmation): OVERTURNED  (pre-MCD sub-window rho below 1.50; maximal reallocation rho in [1.50, 2.20); differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+--- R2-A3 on A3 control 2 (claim TRUE: genuine threefold regulated compression in both sub-windows, same relabelling): base 2009, term 2024
+    headline rho 2.7939 [2.6263, 2.9759]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 64 quarters, residual correlation +0.000)
+      regulated      gamma +0.5910 [+0.4686, +0.7134]   trend/quarter -0.03062
+      non_regulated  gamma -0.2877 [-0.2877, -0.2877]   trend/quarter +0.00000
+      difference R - N +0.8787 [+0.7563, +1.0010] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [+0.7563, +1.0010]; residual correlation +0.000)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 200000 -> 213995 (1.070x)   balances 1.070x   possessions 1.595x
+    raw jump at 2016Q2, non_regulated  arrears 119450 -> 102628 (0.859x)   balances 0.859x   possessions 0.644x
+    raw jump at 2016Q1, regulated      arrears 200000 -> 200000 (1.000x)   balances 1.000x   possessions 1.000x
+    raw jump at 2016Q1, non_regulated  arrears 120692 -> 117684 (0.975x)   balances 0.975x   possessions 0.975x
+    sub-window pre_MCD   2009->2015  rho 3.0000 [2.8416, 3.1659]   minimum detectable rho (80% power) 1.0807 -> arm informative
+    sub-window post_MCD  2017->2024  rho 1.8312 [1.7016, 1.9666]   minimum detectable rho (80% power) 1.1046 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 0, prev4_mean 0, linear_extrapolation 0, non_regulated_drop_prev4_mean 3,008, non_regulated_drop_last_quarter 1,129
+      maximal implied share of the regulated arrears book 0.0150; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.0150, zero possessions moved): 2.6576
+      rho under DOCUMENTED reallocation (share 0.0150, possession share 0.0000): 2.6576
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.21
+    R2-A3 verdict on A3 control 2 (claim TRUE: genuine threefold regulated compression in both sub-windows, same relabelling): OVERTURNED  (differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+  control 1 literal returns OVERTURNED
+  control 1 mirror  returns OVERTURNED
+  control 2 (TRUE)  returns OVERTURNED -> two-sided control FAILS
+  admissible: True
+
+==============================================================================
+R2-A3  step 1: documentation
+==============================================================================
+    2004-10-31 (2004Q4): Mortgage Day: first-charge owner-occupier lending entered MCOB; contracts entered before this date were never regulated mortgage contracts and run off across the window
+    2014-04-01 (2014Q2): FCA took over consumer credit regulation from the OFT
+    2016-03-21 (2016Q1): Mortgage Credit Directive: second-charge mortgages brought inside MCOB; consumer buy-to-let regime created
+  MLAR reporting-instruction changes recorded in the workbook notes:
+    [1.11] 2019Q4,2020Q1      (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 202
+    [1.11] 2024Q3             (b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions t
+    [1.21] 2019Q4             (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 20
+    [1.32] 2020Q2             (b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regu
+    [1.33] 2015Q1             (b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since
+    [1.6] 2025Q2             (a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This
+    [1.7] 2025Q2             (b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This
+    [Notes] 2015Q4             most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015.
+    [Notes] 2016Q1             From Q1 2016  2nd charge lending is included in the regulated section.
+
+==============================================================================
+R2-A3  REAL DATA
+==============================================================================
+
+--- R2-A3 on MLAR 1.7 real panel: base 2009, term 2025
+    headline rho 5.6965 [5.4454, 5.9680]
+    level shift at 2016Q2 (breaks ['2014Q2', '2016Q2', '2020Q1'], Newey-West 4 lags, n = 77 quarters, residual correlation +0.922)
+      regulated      gamma -0.7689 [-1.2641, -0.2738]   trend/quarter +0.01616
+      non_regulated  gamma -0.3003 [-0.6389, +0.0383]   trend/quarter +0.02830
+      difference R - N -0.4687 [-0.7014, -0.2359] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-1.0685, +0.1312]; residual correlation +0.922)
+      |difference| > 0.35: True; interval excludes zero: True
+    raw jump at 2016Q2, regulated      arrears 128274 -> 148688 (1.159x)   balances 1.022x   possessions 0.911x
+    raw jump at 2016Q2, non_regulated  arrears 71857 -> 62108 (0.864x)   balances 1.023x   possessions 0.814x
+    raw jump at 2016Q1, regulated      arrears 125754 -> 141585 (1.126x)   balances 1.022x   possessions 0.917x
+    raw jump at 2016Q1, non_regulated  arrears 77151 -> 57578 (0.746x)   balances 1.020x   possessions 0.940x
+    sub-window pre_MCD   2009->2015  rho 1.6875 [1.6141, 1.7626]   minimum detectable rho (80% power) 1.0653 -> arm informative
+    sub-window post_MCD  2017->2025  rho 1.8496 [1.7370, 1.9666]   minimum detectable rho (80% power) 1.0918 -> arm informative
+    second-charge population sized from the documented 2016Q1 reclassification: estimators last_quarter 20,749, prev4_mean 15,831, linear_extrapolation 24,537, non_regulated_drop_prev4_mean 19,573, non_regulated_drop_last_quarter 15,379
+      maximal implied share of the regulated arrears book 0.1733; implied possession share 0.0000
+      rho under MAXIMAL reallocation (share 0.1733, zero possessions moved): 2.9396
+      rho under DOCUMENTED reallocation (share 0.1733, possession share 0.0000): 2.9396
+      reallocated fraction of the regulated arrears book at which rho first falls below 1.50: 0.39
+    R2-A3 verdict on MLAR 1.7 real panel: OVERTURNED  (pre-MCD sub-window rho in [1.50, 2.20); differential level shift at 2016Q2 exceeds 0.35 log points with an interval excluding zero; post-MCD sub-window rho below 2.20)
+
+  supplementary: the same level-shift test with the break placed at 2016Q1, the quarter MLAR's own notes date the reclassification to (reported, never substituted for the registered 2016Q2 test)
+    level shift at 2016Q1 (breaks ['2014Q2', '2016Q1', '2020Q1'], Newey-West 4 lags, n = 77 quarters, residual correlation +0.927)
+      regulated      gamma -0.8034 [-1.2932, -0.3137]   trend/quarter +0.01589
+      non_regulated  gamma -0.2852 [-0.6570, +0.0865]   trend/quarter +0.02783
+      difference R - N -0.5182 [-0.6899, -0.3466] (Newey-West on the differenced series; the interval that would follow from combining the two marginal standard errors as if independent is [-1.1331, +0.0966]; residual correlation +0.927)
+      |difference| > 0.35: True; interval excludes zero: True
+
+R2-A3 FINAL: OVERTURNED
+# a3 written, 1.9s elapsed
+
+##############################################################################
+# A4
+##############################################################################
+==============================================================================
+R2-A4  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A4 on A4 control 1 literal (claim FALSE, one base-year quarter at 3.2x the normal possession count, exactly as registered): base 2009, term 2025
+    headline rho 1.5500 [1.4917, 1.6117] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 1.0000 at 2009Q3; largest relative swing 0.3548 at 2009Q3 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2009  2021:  1.550  2022:  1.550  2023:  1.550  2024:  1.550  2025:  1.550
+      base 2010  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2011  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2012  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+    anchor-matrix minimum 1.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 1.5500 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 1.0000
+    quarterly possessions regulated      mean   2572.4 var     398026.3 NB alpha raw 0.0598, detrended 0.0621
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 1.5500 (headline 1.5500)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 1.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 1.0}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 0.8938, median 0.9126, p95 0.9278
+      calibrated minimum (p5) 0.8938; bias-corrected minimum 1.6374
+    R2-A4 verdict on A4 control 1 literal (claim FALSE, one base-year quarter at 3.2x the normal possession count, exactly as registered): OVERTURNED (calibrated minimum below 1.50)
+
+--- R2-A4 on A4 control 1 calibrated (claim FALSE, artefact quarter scaled to 9.8x so that the HEADLINE is the 3.2 the register states and the swing is the 69 per cent it states): base 2009, term 2025
+    headline rho 3.2000 [3.0860, 3.3204] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 1.0000 at 2009Q3; largest relative swing 0.6875 at 2009Q3 (EXCEEDS 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2009  2021:  3.200  2022:  3.200  2023:  3.200  2024:  3.200  2025:  3.200
+      base 2010  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2011  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2012  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+    anchor-matrix minimum 1.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 3.2000 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 1.0000
+    quarterly possessions regulated      mean   2789.5 var    6368421.1 NB alpha raw 0.8181, detrended 0.8445
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 3.2000 (headline 3.2000)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 1.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 1.0}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 0.8956, median 0.9121, p95 0.9273
+      calibrated minimum (p5) 0.8956; bias-corrected minimum 3.2879
+    R2-A4 verdict on A4 control 1 calibrated (claim FALSE, artefact quarter scaled to 9.8x so that the HEADLINE is the 3.2 the register states and the swing is the 69 per cent it states): OVERTURNED (calibrated minimum below 1.50; a single quarter moves rho by more than 40 per cent)
+
+--- R2-A4 on A4 control 2 (claim TRUE, genuine threefold regulated compression present at both anchor blocks): base 2009, term 2025
+    headline rho 3.0000 [2.8625, 3.1524] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 3.0000 at 2007Q1; largest relative swing 0.0000 at 2007Q1 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2009  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2010  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2011  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2012  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+    anchor-matrix minimum 3.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 3.0000 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 3.0000
+    quarterly possessions regulated      mean   1640.6 var     492369.3 NB alpha raw 0.1823, detrended 0.0012
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 3.0000 (headline 3.0000)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 3.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 3.0000000000000036}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 2.6291, median 2.6993, p95 2.7501
+      calibrated minimum (p5) 2.6291; bias-corrected minimum 3.3007
+    R2-A4 verdict on A4 control 2 (claim TRUE, genuine threefold regulated compression present at both anchor blocks): SURVIVES (no clause fired)
+
+  control 1 literal    returns OVERTURNED
+  control 1 calibrated returns OVERTURNED
+  control 2 (TRUE)     returns SURVIVES -> two-sided control passes
+  admissible: True
+
+==============================================================================
+R2-A4  REAL DATA
+==============================================================================
+
+--- R2-A4 on MLAR real panels 1.4, 1.6, 1.7: base 2009, term 2025
+    headline rho 5.6965 [5.4454, 5.9680] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 77 quarters: min rho 5.5429 at 2025Q1; largest relative swing 0.0314 at 2009Q3 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  6.729  2022:  5.047  2023:  7.218  2024:  8.583  2025:  6.371
+      base 2009  2021:  6.017  2022:  4.513  2023:  6.454  2024:  7.674  2025:  5.697
+      base 2010  2021:  5.912  2022:  4.434  2023:  6.342  2024:  7.541  2025:  5.598
+      base 2011  2021:  5.806  2022:  4.354  2023:  6.227  2024:  7.405  2025:  5.497
+      base 2012  2021:  4.784  2022:  3.588  2023:  5.131  2024:  6.102  2025:  4.529
+    anchor-matrix minimum 3.5882 at base 2012, term 2022
+    moratorium excluded (6 quarters): rho at the registered anchors 5.6965 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 3.5882
+    quarterly possessions regulated      mean   3136.0 var    8016478.9 NB alpha raw 0.8148, detrended 0.0395
+    quarterly possessions non_regulated  mean   1676.7 var    1469564.6 NB alpha raw 0.5221, detrended 0.0262
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 468 and 2025Q2 88, removed -> rho 5.7535 (headline 5.6965)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 78 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 491,400
+    observed minimum of rho over 491,400 derived cells: 1.5546
+      winning cut: {'sheet': '1.6', 'num': 'poss30', 'depth': 'accounts35', 'conv': 'Q2', 'drop_quarter': '2022Q1', 'base_year': 2012, 'term_year': 2022, 'rho': 1.5546410148835097}
+    bootstrap calibration (2000 draws, SEED=0): minimum distribution p5 1.3505, median 1.5308, p95 1.6944
+      calibrated minimum (p5) 1.3505; bias-corrected minimum 5.7204
+    R2-A4 verdict on MLAR real panels 1.4, 1.6, 1.7: OVERTURNED (calibrated minimum below 1.50)
+
+R2-A4 FINAL: OVERTURNED
+# a4 written, 23.2s elapsed
+
+##############################################################################
+# A5
+##############################################################################
+==============================================================================
+R2-A5  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A5 on A5 control 1 (claim FALSE: selective portfolio sale off the reported perimeter, no conduct change): base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.3000
+      cumulative unexplained exit: regulated 110,000, non-regulated 0; X = None
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,000 (terminal-year flow only 0)
+    observed book-quarter intensity distribution: p50 0.0500, p90 0.0500, p99 0.0500 per arrears case per year (152 book-quarters)
+      p50    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p60    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p70    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p75    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p80    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p85    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p90    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p95    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p97.5  intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p99    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.0500): 1.3870
+    crossing percentile at which rho_bound first falls to 1.50: 24.5
+    rho_bound at the HIGHEST intensity any book-quarter in the panel records (0.0500): 1.3870
+    MoJ cross-check: not supplied for this panel
+    R2-A5 verdict on A5 control 1 (claim FALSE: selective portfolio sale off the reported perimeter, no conduct change): OVERTURNED (rho_bound at the 90th percentile below 1.50)
+
+--- R2-A5 on A5 control 2 (claim TRUE: the same selective sale with a genuine threefold regulated conduct compression laid on top): base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.3000
+      cumulative unexplained exit: regulated 110,000, non-regulated 0; X = None
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,000 (terminal-year flow only 0)
+    observed book-quarter intensity distribution: p50 0.0500, p90 0.0500, p99 0.0500 per arrears case per year (152 book-quarters)
+      p50    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p60    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p70    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p75    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p80    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p85    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p90    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p95    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p97.5  intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p99    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.0500): 1.6474
+    crossing percentile at which rho_bound first falls to 1.50: None
+    rho_bound at the HIGHEST intensity any book-quarter in the panel records (0.0500): 1.6474
+    MoJ cross-check: not supplied for this panel
+    R2-A5 verdict on A5 control 2 (claim TRUE: the same selective sale with a genuine threefold regulated conduct compression laid on top): WEAKENED (rho_bound at the 90th percentile in [1.50, 2.20))
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns WEAKENED -> two-sided control FAILS
+
+==============================================================================
+R2-A5  REAL DATA
+==============================================================================
+  MLAR 1.21 section A item 1 'Gross advances' -> regulated
+  MLAR 1.21 section B item 1 'Gross advances' -> non_regulated
+  MoJ mortgage possession series, England and Wales: 2000 to 2026, 27 years
+  MLAR 1.11 regulated      2009: unsecuritised 734,630m, securitised 134,323m, securitised share 0.1546
+  MLAR 1.11 regulated      2016: unsecuritised 990,875m, securitised 55,948m, securitised share 0.0534
+  MLAR 1.11 regulated      2025: unsecuritised 1,372,785m, securitised 75,419m, securitised share 0.0521
+  MLAR 1.11 non_regulated  2009: unsecuritised 268,854m, securitised 64,697m, securitised share 0.1940
+  MLAR 1.11 non_regulated  2016: unsecuritised 253,031m, securitised 22,584m, securitised share 0.0819
+  MLAR 1.11 non_regulated  2025: unsecuritised 235,772m, securitised 32,326m, securitised share 0.1206
+  MLAR 1.5 administered-for-others counts loaded by book
+
+--- R2-A5 on MLAR real panels 1.4, 1.6, 1.7: base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   6.8793 [ 6.4951,  7.2927]  smallest possession cell 2833
+        regulated_base         P   22875.0  A    143987.5     158.87 per 1,000
+        regulated_term         P    3522.0  A     87084.5      40.44 per 1,000
+        non_regulated_base     P    9046.0  A    129349.5      69.93 per 1,000
+        non_regulated_term     P    2833.0  A     23131.2     122.48 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   5.6965 [ 5.4454,  5.9680]  smallest possession cell 4478
+        regulated_base         P   36978.0  A    217796.5     169.78 per 1,000
+        regulated_term         P    4940.0  A    135745.8      36.39 per 1,000
+        non_regulated_base     P   15985.0  A    170320.0      93.85 per 1,000
+        non_regulated_term     P    4478.0  A     39076.8     114.59 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   3.9940 [ 3.6828,  4.3284]  smallest possession cell 1418
+        regulated_base         P   14103.0  A     73809.0     191.07 per 1,000
+        regulated_term         P    1418.0  A     48661.2      29.14 per 1,000
+        non_regulated_base     P    6939.0  A     40970.5     169.37 per 1,000
+        non_regulated_term     P    1645.0  A     15945.5     103.16 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.0940
+      cumulative unexplained exit: regulated 110,225, non-regulated 63,691; X = 1.7306
+      accounts regulated      log change +0.1502; estimated new-lending accounts 30,032,916; implied exits 28,600,552
+      accounts non_regulated  log change -1.1069; estimated new-lending accounts 5,864,142; implied exits 10,208,502
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,225 (terminal-year flow only 1,654)
+    observed book-quarter intensity distribution: p50 0.0729, p90 0.1384, p99 0.1950 per arrears case per year (154 book-quarters)
+      p50    intensity 0.0729  rho_bound   3.9289  (terminal-flow variant   5.6285)
+      p60    intensity 0.0821  rho_bound   3.6460  (terminal-flow variant   5.6118)
+      p70    intensity 0.0939  rho_bound   3.3354  (terminal-flow variant   5.5903)
+      p75    intensity 0.1009  rho_bound   3.1747  (terminal-flow variant   5.5775)
+      p80    intensity 0.1131  rho_bound   2.9291  (terminal-flow variant   5.5556)
+      p85    intensity 0.1216  rho_bound   2.7792  (terminal-flow variant   5.5403)
+      p90    intensity 0.1384  rho_bound   2.5251  (terminal-flow variant   5.5106)
+      p95    intensity 0.1569  rho_bound   2.2933  (terminal-flow variant   5.4782)
+      p97.5  intensity 0.1722  rho_bound   2.1312  (terminal-flow variant   5.4516)
+      p99    intensity 0.1950  rho_bound   1.9289  (terminal-flow variant   5.4126)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.1384): 2.5251
+    crossing percentile at which rho_bound first falls to 1.50: None
+    rho_bound at the HIGHEST intensity any book-quarter in the panel records (0.2132): 1.7928
+    MoJ England and Wales: claims 93,533 (2009) -> 23,946 (2025); repossessions 32,457 -> 4,646
+      repossessions per claim 0.3470 -> 0.1940, compression 1.7885
+      claims per MLAR regulated arrears case 0.4295 -> 0.1764, compression 2.4345
+      MLAR regulated-book compression 4.6654
+      registered WEAKENED trigger (MoJ below 1.30 while MLAR above 2.20): False
+    R2-A5 verdict on MLAR real panels 1.4, 1.6, 1.7: SURVIVES (no clause fired)
+
+R2-A5 FINAL: SURVIVES
+# a5 written, 23.6s elapsed

@@ -1,0 +1,133 @@
+==============================================================================
+R2-A5  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A5 on A5 control 1 (claim FALSE: selective portfolio sale off the reported perimeter, no conduct change): base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   2.6316 [ 2.4761,  2.8043]  smallest possession cell 1710
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P    1710.0  A     90000.0      19.00 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.3000
+      cumulative unexplained exit: regulated 110,000, non-regulated 0; X = None
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,000 (terminal-year flow only 0)
+    observed book-quarter intensity distribution: p50 0.0500, p90 0.0500, p99 0.0500 per arrears case per year (152 book-quarters)
+      p50    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p60    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p70    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p75    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p80    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p85    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p90    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p95    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p97.5  intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+      p99    intensity 0.0500  rho_bound   1.3870  (terminal-flow variant   2.6316)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.0500): 1.3870
+    crossing percentile at which rho_bound first falls to 1.50: 24.5
+    MoJ cross-check: not supplied for this panel
+    R2-A5 verdict on A5 control 1 (claim FALSE: selective portfolio sale off the reported perimeter, no conduct change): OVERTURNED (rho_bound at the 90th percentile below 1.50)
+
+--- R2-A5 on A5 control 2 (claim TRUE: the same selective sale with a genuine threefold regulated conduct compression laid on top): base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   7.8947 [ 7.2235,  8.6610]  smallest possession cell 570
+        regulated_base         P   10000.0  A    200000.0      50.00 per 1,000
+        regulated_term         P     570.0  A     90000.0       6.33 per 1,000
+        non_regulated_base     P    8500.0  A    170000.0      50.00 per 1,000
+        non_regulated_term     P    8500.0  A    170000.0      50.00 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.3000
+      cumulative unexplained exit: regulated 110,000, non-regulated 0; X = None
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,000 (terminal-year flow only 0)
+    observed book-quarter intensity distribution: p50 0.0500, p90 0.0500, p99 0.0500 per arrears case per year (152 book-quarters)
+      p50    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p60    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p70    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p75    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p80    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p85    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p90    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p95    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p97.5  intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+      p99    intensity 0.0500  rho_bound   1.6474  (terminal-flow variant   7.8947)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.0500): 1.6474
+    crossing percentile at which rho_bound first falls to 1.50: None
+    MoJ cross-check: not supplied for this panel
+    R2-A5 verdict on A5 control 2 (claim TRUE: the same selective sale with a genuine threefold regulated conduct compression laid on top): WEAKENED (rho_bound at the 90th percentile in [1.50, 2.20))
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns WEAKENED -> two-sided control FAILS
+
+==============================================================================
+R2-A5  REAL DATA
+==============================================================================
+  MLAR 1.21 section A item 1 'Gross advances' -> regulated
+  MLAR 1.21 section B item 1 'Gross advances' -> non_regulated
+  MoJ mortgage possession series, England and Wales: 2000 to 2026, 27 years
+  MLAR 1.11 regulated      2009: unsecuritised 734,630m, securitised 134,323m, securitised share 0.1546
+  MLAR 1.11 regulated      2016: unsecuritised 990,875m, securitised 55,948m, securitised share 0.0534
+  MLAR 1.11 regulated      2025: unsecuritised 1,372,785m, securitised 75,419m, securitised share 0.0521
+  MLAR 1.11 non_regulated  2009: unsecuritised 268,854m, securitised 64,697m, securitised share 0.1940
+  MLAR 1.11 non_regulated  2016: unsecuritised 253,031m, securitised 22,584m, securitised share 0.0819
+  MLAR 1.11 non_regulated  2025: unsecuritised 235,772m, securitised 32,326m, securitised share 0.1206
+  MLAR 1.5 administered-for-others counts loaded by book
+
+--- R2-A5 on MLAR real panels 1.4, 1.6, 1.7: base 2009, term 2025
+    perimeter unsecuritised_only               (table 1.4)  rho   6.8793 [ 6.4951,  7.2927]  smallest possession cell 2833
+        regulated_base         P   22875.0  A    143987.5     158.87 per 1,000
+        regulated_term         P    3522.0  A     87084.5      40.44 per 1,000
+        non_regulated_base     P    9046.0  A    129349.5      69.93 per 1,000
+        non_regulated_term     P    2833.0  A     23131.2     122.48 per 1,000
+    perimeter unsecuritised_plus_securitised   (table 1.7)  rho   5.6965 [ 5.4454,  5.9680]  smallest possession cell 4478
+        regulated_base         P   36978.0  A    217796.5     169.78 per 1,000
+        regulated_term         P    4940.0  A    135745.8      36.39 per 1,000
+        non_regulated_base     P   15985.0  A    170320.0      93.85 per 1,000
+        non_regulated_term     P    4478.0  A     39076.8     114.59 per 1,000
+    perimeter securitised_only                 (table 1.6)  rho   3.9940 [ 3.6828,  4.3284]  smallest possession cell 1418
+        regulated_base         P   14103.0  A     73809.0     191.07 per 1,000
+        regulated_term         P    1418.0  A     48661.2      29.14 per 1,000
+        non_regulated_base     P    6939.0  A     40970.5     169.37 per 1,000
+        non_regulated_term     P    1645.0  A     15945.5     103.16 per 1,000
+    arrears-case attrition, common quarterly cure and redemption rate 0.0940
+      cumulative unexplained exit: regulated 110,225, non-regulated 63,691; X = 1.7306
+      accounts regulated      log change +0.1502; estimated new-lending accounts 30,032,916; implied exits 28,600,552
+      accounts non_regulated  log change -1.1069; estimated new-lending accounts 5,864,142; implied exits 10,208,502
+    arrears cases that left the reported regulated book, cumulative 2009-2025: 110,225 (terminal-year flow only 1,654)
+    observed book-quarter intensity distribution: p50 0.0729, p90 0.1384, p99 0.1950 per arrears case per year (154 book-quarters)
+      p50    intensity 0.0729  rho_bound   3.9289  (terminal-flow variant   5.6285)
+      p60    intensity 0.0821  rho_bound   3.6460  (terminal-flow variant   5.6118)
+      p70    intensity 0.0939  rho_bound   3.3354  (terminal-flow variant   5.5903)
+      p75    intensity 0.1009  rho_bound   3.1747  (terminal-flow variant   5.5775)
+      p80    intensity 0.1131  rho_bound   2.9291  (terminal-flow variant   5.5556)
+      p85    intensity 0.1216  rho_bound   2.7792  (terminal-flow variant   5.5403)
+      p90    intensity 0.1384  rho_bound   2.5251  (terminal-flow variant   5.5106)
+      p95    intensity 0.1569  rho_bound   2.2933  (terminal-flow variant   5.4782)
+      p97.5  intensity 0.1722  rho_bound   2.1312  (terminal-flow variant   5.4516)
+      p99    intensity 0.1950  rho_bound   1.9289  (terminal-flow variant   5.4126)
+    ADJUDICATING rho_bound at the 90th percentile (intensity 0.1384): 2.5251
+    crossing percentile at which rho_bound first falls to 1.50: None
+    MoJ England and Wales: claims 93,533 (2009) -> 23,946 (2025); repossessions 32,457 -> 4,646
+      repossessions per claim 0.3470 -> 0.1940, compression 1.7885
+      claims per MLAR regulated arrears case 0.4295 -> 0.1764, compression 2.4345
+      MLAR regulated-book compression 4.6654
+      registered WEAKENED trigger (MoJ below 1.30 while MLAR above 2.20): False
+    R2-A5 verdict on MLAR real panels 1.4, 1.6, 1.7: SURVIVES (no clause fired)
+
+R2-A5 FINAL: SURVIVES

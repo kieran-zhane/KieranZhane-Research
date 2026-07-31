@@ -1,0 +1,80 @@
+==============================================================================
+R2-A1  POSITIVE CONTROLS FIRST (protocol v2 section 2)
+==============================================================================
+
+--- R2-A1 on A1 control 1 (claim FALSE): base 2009, term 2025
+    regulated      I_2009    60.00 per 1,000 (P 12000 / A 200000.0)   I_2025    20.00 per 1,000 (P 4000 / A 200000.0)   C = 3.0000
+    non_regulated  I_2009    28.00 per 1,000 (P 4760 / A 170000.0)   I_2025    52.00 per 1,000 (P 8840 / A 170000.0)   C = 0.5385
+    headline rho = 5.5714 [5.2875, 5.8659]
+    regulated      BTL share of balances: 2009 1.0000 -> 2025 0.0000
+    non_regulated  BTL share of balances: 2009 0.2000 -> 2025 0.8000
+      k=  1.0  C_R_within   3.0000  C_N_within   0.5385  rho_adj   5.5714   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   2.0000  C_N_within   0.6853  rho_adj   2.9184   between_R -0.4055  between_N +0.2412
+      k=  2.0  C_R_within   1.5000  C_N_within   0.8077  rho_adj   1.8571   between_R -0.6931  between_N +0.4055
+      k=  3.0  C_R_within   1.0000  C_N_within   1.0000  rho_adj   1.0000   between_R -1.0986  between_N +0.6190
+      k=  4.0  C_R_within   0.7500  C_N_within   1.1442  rho_adj   0.6555   between_R -1.3863  between_N +0.7538
+      k=  5.0  C_R_within   0.6000  C_N_within   1.2564  rho_adj   0.4776   between_R -1.6094  between_N +0.8473
+      k=  8.0  C_R_within   0.3750  C_N_within   1.4808  rho_adj   0.2532   between_R -2.0794  between_N +1.0116
+      k= 12.0  C_R_within   0.2500  C_N_within   1.6490  rho_adj   0.1516   between_R -2.4849  between_N +1.1192
+      k= 20.0  C_R_within   0.1500  C_N_within   1.8173  rho_adj   0.0825   between_R -2.9957  between_N +1.2164
+    ADJUDICATION at k = 3: C_R_within 1.0000, C_N_within 1.0000, rho_adj 1.0000 [0.9490, 1.0529]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 18.82486492369322; for rho_adj = 1.50: 2.2956676967333105; k -> inf limit of C_N_within: 2.1538
+    smallest possession cell 4000 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on A1 control 1 (claim FALSE): OVERTURNED
+
+--- R2-A1 on A1 control 2 (claim TRUE): base 2009, term 2025
+    regulated      I_2009    60.00 per 1,000 (P 12000 / A 200000.0)   I_2025     6.67 per 1,000 (P 1333 / A 200000.0)   C = 9.0000
+    non_regulated  I_2009    28.00 per 1,000 (P 4760 / A 170000.0)   I_2025    52.00 per 1,000 (P 8840 / A 170000.0)   C = 0.5385
+    headline rho = 16.7143 [15.6332, 17.9340]
+    regulated      BTL share of balances: 2009 1.0000 -> 2025 0.0000
+    non_regulated  BTL share of balances: 2009 0.2000 -> 2025 0.8000
+      k=  1.0  C_R_within   9.0000  C_N_within   0.5385  rho_adj  16.7143   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   6.0000  C_N_within   0.6853  rho_adj   8.7551   between_R -0.4055  between_N +0.2412
+      k=  2.0  C_R_within   4.5000  C_N_within   0.8077  rho_adj   5.5714   between_R -0.6931  between_N +0.4055
+      k=  3.0  C_R_within   3.0000  C_N_within   1.0000  rho_adj   3.0000   between_R -1.0986  between_N +0.6190
+      k=  4.0  C_R_within   2.2500  C_N_within   1.1442  rho_adj   1.9664   between_R -1.3863  between_N +0.7538
+      k=  5.0  C_R_within   1.8000  C_N_within   1.2564  rho_adj   1.4327   between_R -1.6094  between_N +0.8473
+      k=  8.0  C_R_within   1.1250  C_N_within   1.4808  rho_adj   0.7597   between_R -2.0794  between_N +1.0116
+      k= 12.0  C_R_within   0.7500  C_N_within   1.6490  rho_adj   0.4548   between_R -2.4849  between_N +1.1192
+      k= 20.0  C_R_within   0.4500  C_N_within   1.8173  rho_adj   0.2476   between_R -2.9957  between_N +1.2164
+    ADJUDICATION at k = 3: C_R_within 3.0000, C_N_within 1.0000, rho_adj 3.0000 [2.8060, 3.2189]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 18.82486492369322; for rho_adj = 1.50: 4.837456979930482; k -> inf limit of C_N_within: 2.1538
+    smallest possession cell 1333 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on A1 control 2 (claim TRUE): SURVIVES
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns SURVIVES  -> two-sided control passes
+
+==============================================================================
+R2-A1  field probes
+==============================================================================
+  MLAR sheets carrying product-labelled rows: 1.32, 1.33, 2.2, Notes
+  of which at the arrears or possession grain: 5
+  MLAR 1.33 section A item 16 'Buy to let' -> regulated: 2007-2025
+  MLAR 1.33 section B item 13 'Buy to let' -> non_regulated: 2007-2025
+
+==============================================================================
+R2-A1  REAL DATA
+==============================================================================
+
+--- R2-A1 on MLAR 1.7 real panel: base 2009, term 2025
+    regulated      I_2009   169.78 per 1,000 (P 36978 / A 217796.5)   I_2025    36.39 per 1,000 (P 4940 / A 135745.8)   C = 4.6654
+    non_regulated  I_2009    93.85 per 1,000 (P 15985 / A 170320.0)   I_2025   114.59 per 1,000 (P 4478 / A 39076.8)   C = 0.8190
+    headline rho = 5.6965 [5.4454, 5.9680]
+    regulated      BTL share of balances: 2009 0.0032 -> 2025 0.0013
+    non_regulated  BTL share of balances: 2009 0.3841 -> 2025 0.9547
+      k=  1.0  C_R_within   4.6654  C_N_within   0.8190  rho_adj   5.6965   between_R +0.0000  between_N +0.0000
+      k=  1.5  C_R_within   4.6612  C_N_within   1.0150  rho_adj   4.5923   between_R -0.0009  between_N +0.2146
+      k=  2.0  C_R_within   4.6570  C_N_within   1.1566  rho_adj   4.0264   between_R -0.0018  between_N +0.3452
+      k=  3.0  C_R_within   4.6486  C_N_within   1.3475  rho_adj   3.4497   between_R -0.0036  between_N +0.4980
+      k=  4.0  C_R_within   4.6403  C_N_within   1.4703  rho_adj   3.1560   between_R -0.0054  between_N +0.5852
+      k=  5.0  C_R_within   4.6320  C_N_within   1.5559  rho_adj   2.9770   between_R -0.0072  between_N +0.6417
+      k=  8.0  C_R_within   4.6075  C_N_within   1.7058  rho_adj   2.7012   between_R -0.0125  between_N +0.7337
+      k= 12.0  C_R_within   4.5755  C_N_within   1.8027  rho_adj   2.5381   between_R -0.0195  between_N +0.7890
+      k= 20.0  C_R_within   4.5139  C_N_within   1.8890  rho_adj   2.3896   between_R -0.0330  between_N +0.8357
+    ADJUDICATION at k = 3: C_R_within 4.6486, C_N_within 1.3475, rho_adj 3.4497 [3.2976, 3.6141]
+    C_N_within >= 1.80 clause: does not fire; crossing k for C_N_within = 1.80: 11.842048516146653; for rho_adj = 1.50: 487.0989469385147; k -> inf limit of C_N_within: 2.0356
+    smallest possession cell 4478 (at or over 50, Poisson rule not in force)
+    R2-A1 verdict on MLAR 1.7 real panel: SURVIVES
+
+R2-A1 FINAL: SURVIVES

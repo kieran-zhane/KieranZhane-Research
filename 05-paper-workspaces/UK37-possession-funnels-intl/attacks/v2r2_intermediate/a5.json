@@ -1,0 +1,699 @@
+{
+ "attack": "R2-A5",
+ "seed": 0,
+ "control_false": {
+  "base": 2009,
+  "term": 2025,
+  "perimeters": {
+   "unsecuritised_only": {
+    "sheet": "1.4",
+    "rho": 2.6316,
+    "rho_ci95": [
+     2.4761,
+     2.8043
+    ],
+    "C_regulated": 2.6316,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 1710.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 1710.0,
+      "A": 90000.0,
+      "per_1000": 19.0
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   },
+   "unsecuritised_plus_securitised": {
+    "sheet": "1.7",
+    "rho": 2.6316,
+    "rho_ci95": [
+     2.4761,
+     2.8043
+    ],
+    "C_regulated": 2.6316,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 1710.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 1710.0,
+      "A": 90000.0,
+      "per_1000": 19.0
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   },
+   "securitised_only": {
+    "sheet": "1.6",
+    "rho": 2.6316,
+    "rho_ci95": [
+     2.4761,
+     2.8043
+    ],
+    "C_regulated": 2.6316,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 1710.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 1710.0,
+      "A": 90000.0,
+      "per_1000": 19.0
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   }
+  },
+  "account_attrition": {
+   "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+   "common_cure_and_redemption_rate_per_quarter": 0.3,
+   "cumulative_unexplained_exit_regulated": 110000.0,
+   "arrears_cases_regulated": {
+    "2009": 200000.0,
+    "2025": 90000.0
+   },
+   "cumulative_unexplained_exit_non_regulated": 0.0,
+   "arrears_cases_non_regulated": {
+    "2009": 170000.0,
+    "2025": 170000.0
+   },
+   "X_unexplained_exit_ratio": null
+  },
+  "attrition_bound": {
+   "status": "run",
+   "exited_arrears_cases_cumulative": 110000.0,
+   "exited_arrears_cases_terminal_year_flow": 0.0,
+   "n_book_quarters_in_intensity_distribution": 152,
+   "intensity_p50": 0.05,
+   "intensity_p90": 0.05,
+   "intensity_p99": 0.05,
+   "percentile_curve": [
+    {
+     "percentile": 50,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 60,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 70,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 75,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 80,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 85,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 90,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 95,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 97.5,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    },
+    {
+     "percentile": 99,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.387,
+     "rho_bound_terminal_year_flow_only": 2.6316
+    }
+   ],
+   "rho_bound_at_p90": 1.387,
+   "max_observed_intensity": 0.05,
+   "rho_bound_at_max_observed_intensity": 1.387,
+   "crossing_percentile_rho_1p50": 24.5
+  },
+  "moj_cross_check": {
+   "status": "not run"
+  },
+  "verdict": "OVERTURNED",
+  "reasons": [
+   "rho_bound at the 90th percentile below 1.50"
+  ],
+  "fires": true
+ },
+ "control_true": {
+  "base": 2009,
+  "term": 2025,
+  "perimeters": {
+   "unsecuritised_only": {
+    "sheet": "1.4",
+    "rho": 7.8947,
+    "rho_ci95": [
+     7.2235,
+     8.661
+    ],
+    "C_regulated": 7.8947,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 570.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 570.0,
+      "A": 90000.0,
+      "per_1000": 6.33
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   },
+   "unsecuritised_plus_securitised": {
+    "sheet": "1.7",
+    "rho": 7.8947,
+    "rho_ci95": [
+     7.2235,
+     8.661
+    ],
+    "C_regulated": 7.8947,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 570.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 570.0,
+      "A": 90000.0,
+      "per_1000": 6.33
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   },
+   "securitised_only": {
+    "sheet": "1.6",
+    "rho": 7.8947,
+    "rho_ci95": [
+     7.2235,
+     8.661
+    ],
+    "C_regulated": 7.8947,
+    "C_non_regulated": 1.0,
+    "min_possession_cell": 570.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 10000.0,
+      "A": 200000.0,
+      "per_1000": 50.0
+     },
+     "regulated_term": {
+      "P": 570.0,
+      "A": 90000.0,
+      "per_1000": 6.33
+     },
+     "non_regulated_base": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     },
+     "non_regulated_term": {
+      "P": 8500.0,
+      "A": 170000.0,
+      "per_1000": 50.0
+     }
+    }
+   }
+  },
+  "account_attrition": {
+   "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+   "common_cure_and_redemption_rate_per_quarter": 0.3,
+   "cumulative_unexplained_exit_regulated": 110000.0,
+   "arrears_cases_regulated": {
+    "2009": 200000.0,
+    "2025": 90000.0
+   },
+   "cumulative_unexplained_exit_non_regulated": 0.0,
+   "arrears_cases_non_regulated": {
+    "2009": 170000.0,
+    "2025": 170000.0
+   },
+   "X_unexplained_exit_ratio": null
+  },
+  "attrition_bound": {
+   "status": "run",
+   "exited_arrears_cases_cumulative": 110000.0,
+   "exited_arrears_cases_terminal_year_flow": 0.0,
+   "n_book_quarters_in_intensity_distribution": 152,
+   "intensity_p50": 0.05,
+   "intensity_p90": 0.05,
+   "intensity_p99": 0.05,
+   "percentile_curve": [
+    {
+     "percentile": 50,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 60,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 70,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 75,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 80,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 85,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 90,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 95,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 97.5,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    },
+    {
+     "percentile": 99,
+     "assumed_intensity_per_year": 0.05,
+     "rho_bound_cumulative": 1.6474,
+     "rho_bound_terminal_year_flow_only": 7.8947
+    }
+   ],
+   "rho_bound_at_p90": 1.6474,
+   "max_observed_intensity": 0.05,
+   "rho_bound_at_max_observed_intensity": 1.6474,
+   "crossing_percentile_rho_1p50": null
+  },
+  "moj_cross_check": {
+   "status": "not run"
+  },
+  "verdict": "WEAKENED",
+  "reasons": [
+   "rho_bound at the 90th percentile in [1.50, 2.20)"
+  ],
+  "fires": false
+ },
+ "admissible": true,
+ "mlar_splits": {
+  "administered_securitised_accounts_regulated": {
+   "2009": 1227028.0,
+   "2016": 674478.5,
+   "2025": 841924.5
+  },
+  "administered_securitised_accounts_non_regulated": {
+   "2009": 878445.2,
+   "2016": 277958.2,
+   "2025": 335115.2
+  },
+  "balances_regulated": {
+   "2009": {
+    "unsecuritised_GBPm": 734630.2,
+    "securitised_GBPm": 134322.6,
+    "securitised_share": 0.15458
+   },
+   "2016": {
+    "unsecuritised_GBPm": 990875.1,
+    "securitised_GBPm": 55947.9,
+    "securitised_share": 0.05345
+   },
+   "2025": {
+    "unsecuritised_GBPm": 1372785.4,
+    "securitised_GBPm": 75419.0,
+    "securitised_share": 0.05208
+   }
+  },
+  "balances_non_regulated": {
+   "2009": {
+    "unsecuritised_GBPm": 268854.3,
+    "securitised_GBPm": 64696.9,
+    "securitised_share": 0.19396
+   },
+   "2016": {
+    "unsecuritised_GBPm": 253030.6,
+    "securitised_GBPm": 22584.4,
+    "securitised_share": 0.08194
+   },
+   "2025": {
+    "unsecuritised_GBPm": 235771.5,
+    "securitised_GBPm": 32325.8,
+    "securitised_share": 0.12057
+   }
+  }
+ },
+ "real": {
+  "base": 2009,
+  "term": 2025,
+  "perimeters": {
+   "unsecuritised_only": {
+    "sheet": "1.4",
+    "rho": 6.8793,
+    "rho_ci95": [
+     6.4951,
+     7.2927
+    ],
+    "C_regulated": 3.9281,
+    "C_non_regulated": 0.571,
+    "min_possession_cell": 2833.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 22875.0,
+      "A": 143987.5,
+      "per_1000": 158.87
+     },
+     "regulated_term": {
+      "P": 3522.0,
+      "A": 87084.5,
+      "per_1000": 40.44
+     },
+     "non_regulated_base": {
+      "P": 9046.0,
+      "A": 129349.5,
+      "per_1000": 69.93
+     },
+     "non_regulated_term": {
+      "P": 2833.0,
+      "A": 23131.2,
+      "per_1000": 122.48
+     }
+    }
+   },
+   "unsecuritised_plus_securitised": {
+    "sheet": "1.7",
+    "rho": 5.6965,
+    "rho_ci95": [
+     5.4454,
+     5.968
+    ],
+    "C_regulated": 4.6654,
+    "C_non_regulated": 0.819,
+    "min_possession_cell": 4478.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 36978.0,
+      "A": 217796.5,
+      "per_1000": 169.78
+     },
+     "regulated_term": {
+      "P": 4940.0,
+      "A": 135745.8,
+      "per_1000": 36.39
+     },
+     "non_regulated_base": {
+      "P": 15985.0,
+      "A": 170320.0,
+      "per_1000": 93.85
+     },
+     "non_regulated_term": {
+      "P": 4478.0,
+      "A": 39076.8,
+      "per_1000": 114.59
+     }
+    }
+   },
+   "securitised_only": {
+    "sheet": "1.6",
+    "rho": 3.994,
+    "rho_ci95": [
+     3.6828,
+     4.3284
+    ],
+    "C_regulated": 6.5571,
+    "C_non_regulated": 1.6417,
+    "min_possession_cell": 1418.0,
+    "poisson_rule_in_force": false,
+    "counts": {
+     "regulated_base": {
+      "P": 14103.0,
+      "A": 73809.0,
+      "per_1000": 191.07
+     },
+     "regulated_term": {
+      "P": 1418.0,
+      "A": 48661.2,
+      "per_1000": 29.14
+     },
+     "non_regulated_base": {
+      "P": 6939.0,
+      "A": 40970.5,
+      "per_1000": 169.37
+     },
+     "non_regulated_term": {
+      "P": 1645.0,
+      "A": 15945.5,
+      "per_1000": 103.16
+     }
+    }
+   }
+  },
+  "account_attrition": {
+   "method": "arrears-case flow identity X_t = A_{t-1} + New_t - A_t - Poss_t, with a cure and redemption rate assumed COMMON across the two books, which the register names as the assumption most favourable to the claim",
+   "common_cure_and_redemption_rate_per_quarter": 0.09402,
+   "cumulative_unexplained_exit_regulated": 110225.2,
+   "arrears_cases_regulated": {
+    "2009": 215539.0,
+    "2025": 132424.0
+   },
+   "cumulative_unexplained_exit_non_regulated": 63690.8,
+   "arrears_cases_non_regulated": {
+    "2009": 183826.0,
+    "2025": 37002.0
+   },
+   "X_unexplained_exit_ratio": 1.7306,
+   "account_decomposition": {
+    "regulated": {
+     "log_change_accounts": 0.1502,
+     "new_lending_accounts_est": 30032915.5,
+     "implied_total_exits": 28600551.5
+    },
+    "non_regulated": {
+     "log_change_accounts": -1.10693,
+     "new_lending_accounts_est": 5864142.5,
+     "implied_total_exits": 10208501.5
+    }
+   }
+  },
+  "attrition_bound": {
+   "status": "run",
+   "exited_arrears_cases_cumulative": 110225.2,
+   "exited_arrears_cases_terminal_year_flow": 1653.6,
+   "n_book_quarters_in_intensity_distribution": 154,
+   "intensity_p50": 0.07293,
+   "intensity_p90": 0.13839,
+   "intensity_p99": 0.19501,
+   "percentile_curve": [
+    {
+     "percentile": 50,
+     "assumed_intensity_per_year": 0.07293,
+     "rho_bound_cumulative": 3.9289,
+     "rho_bound_terminal_year_flow_only": 5.6285
+    },
+    {
+     "percentile": 60,
+     "assumed_intensity_per_year": 0.08206,
+     "rho_bound_cumulative": 3.646,
+     "rho_bound_terminal_year_flow_only": 5.6118
+    },
+    {
+     "percentile": 70,
+     "assumed_intensity_per_year": 0.09388,
+     "rho_bound_cumulative": 3.3354,
+     "rho_bound_terminal_year_flow_only": 5.5903
+    },
+    {
+     "percentile": 75,
+     "assumed_intensity_per_year": 0.1009,
+     "rho_bound_cumulative": 3.1747,
+     "rho_bound_terminal_year_flow_only": 5.5775
+    },
+    {
+     "percentile": 80,
+     "assumed_intensity_per_year": 0.11312,
+     "rho_bound_cumulative": 2.9291,
+     "rho_bound_terminal_year_flow_only": 5.5556
+    },
+    {
+     "percentile": 85,
+     "assumed_intensity_per_year": 0.12164,
+     "rho_bound_cumulative": 2.7792,
+     "rho_bound_terminal_year_flow_only": 5.5403
+    },
+    {
+     "percentile": 90,
+     "assumed_intensity_per_year": 0.13839,
+     "rho_bound_cumulative": 2.5251,
+     "rho_bound_terminal_year_flow_only": 5.5106
+    },
+    {
+     "percentile": 95,
+     "assumed_intensity_per_year": 0.15691,
+     "rho_bound_cumulative": 2.2933,
+     "rho_bound_terminal_year_flow_only": 5.4782
+    },
+    {
+     "percentile": 97.5,
+     "assumed_intensity_per_year": 0.17225,
+     "rho_bound_cumulative": 2.1312,
+     "rho_bound_terminal_year_flow_only": 5.4516
+    },
+    {
+     "percentile": 99,
+     "assumed_intensity_per_year": 0.19501,
+     "rho_bound_cumulative": 1.9289,
+     "rho_bound_terminal_year_flow_only": 5.4126
+    }
+   ],
+   "rho_bound_at_p90": 2.5251,
+   "max_observed_intensity": 0.21321,
+   "rho_bound_at_max_observed_intensity": 1.7928,
+   "crossing_percentile_rho_1p50": null
+  },
+  "moj_cross_check": {
+   "status": "run",
+   "claims": {
+    "2009": 93533.0,
+    "2025": 23946.0
+   },
+   "orders": {
+    "2009": 82895.0,
+    "2025": 17588.0
+   },
+   "repossessions": {
+    "2009": 32457.0,
+    "2025": 4646.0
+   },
+   "repossessions_per_claim": {
+    "2009": 0.34701,
+    "2025": 0.19402
+   },
+   "repossessions_per_claim_compression": 1.7885,
+   "claims_per_mlar_regulated_arrears_case_compression": 2.4345,
+   "mlar_regulated_compression": 4.6654,
+   "triggers_weakened": false
+  },
+  "verdict": "SURVIVES",
+  "reasons": []
+ },
+ "verdict": "SURVIVES"
+}

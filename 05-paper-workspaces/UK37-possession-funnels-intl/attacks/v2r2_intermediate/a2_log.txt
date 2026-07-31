@@ -1,0 +1,89 @@
+==============================================================================
+R2-A2  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A2 on A2 control 1 (claim FALSE): base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.7295, 3.2871]
+        regulated_base         P    2000.0  A    100000.0      20.00 per 1,000
+        regulated_term         P    2000.0  A    300000.0       6.67 per 1,000
+        non_regulated_base     P    2000.0  A    100000.0      20.00 per 1,000
+        non_regulated_term     P    2000.0  A    100000.0      20.00 per 1,000
+    depth ge5    (depth5   )  C_R  1.0000  C_N  1.0000  rho  1.0000 [0.9097, 1.0971]
+        regulated_base         P    2000.0  A     60000.0      33.33 per 1,000
+        regulated_term         P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_base     P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_term     P    2000.0  A     60000.0      33.33 per 1,000
+    depth ge7.5  (depth7.5 )  C_R  1.0000  C_N  1.0000  rho  1.0000 [0.9087, 1.1000]
+        regulated_base         P    2000.0  A     40000.0      50.00 per 1,000
+        regulated_term         P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_base     P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_term     P    2000.0  A     40000.0      50.00 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.4000 -> 0.1333   D = 0.3333
+    deep share (>=7.5% among >=1.5%) non_regulated  0.4000 -> 0.4000   D = 1.0000
+    log(D_R / D_N) = -1.0986; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: no rate series supplied, arm skipped
+    minimum rho over the three depths: 1.0000 at ge5
+    R2-A2 verdict on A2 control 1 (claim FALSE): OVERTURNED
+
+--- R2-A2 on A2 control 2 (claim TRUE): base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  9.0000  C_N  1.0000  rho  9.0000 [8.0891, 10.0311]
+        regulated_base         P    2000.0  A    100000.0      20.00 per 1,000
+        regulated_term         P     666.7  A    300000.0       2.22 per 1,000
+        non_regulated_base     P    2000.0  A    100000.0      20.00 per 1,000
+        non_regulated_term     P    2000.0  A    100000.0      20.00 per 1,000
+    depth ge5    (depth5   )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.6938, 3.3460]
+        regulated_base         P    2000.0  A     60000.0      33.33 per 1,000
+        regulated_term         P     666.7  A     60000.0      11.11 per 1,000
+        non_regulated_base     P    2000.0  A     60000.0      33.33 per 1,000
+        non_regulated_term     P    2000.0  A     60000.0      33.33 per 1,000
+    depth ge7.5  (depth7.5 )  C_R  3.0000  C_N  1.0000  rho  3.0000 [2.6981, 3.3489]
+        regulated_base         P    2000.0  A     40000.0      50.00 per 1,000
+        regulated_term         P     666.7  A     40000.0      16.67 per 1,000
+        non_regulated_base     P    2000.0  A     40000.0      50.00 per 1,000
+        non_regulated_term     P    2000.0  A     40000.0      50.00 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.4000 -> 0.1333   D = 0.3333
+    deep share (>=7.5% among >=1.5%) non_regulated  0.4000 -> 0.4000   D = 1.0000
+    log(D_R / D_N) = -1.0986; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: no rate series supplied, arm skipped
+    minimum rho over the three depths: 3.0000 at ge5
+    R2-A2 verdict on A2 control 2 (claim TRUE): SURVIVES
+
+  control 1 (claim FALSE) returns OVERTURNED  -> ADMISSIBLE
+  control 2 (claim TRUE)  returns SURVIVES  -> two-sided control passes
+
+==============================================================================
+R2-A2  REAL DATA
+==============================================================================
+  MLAR 1.22 section A item 16 'All loans' -> regulated: 5.43 to 4.05 per cent
+  MLAR 1.22 section B item 16 'All loans' -> non_regulated: 6.20 to 4.25 per cent
+  Bank Rate fallback (IUMABEDR + 1pp): 166 quarters
+
+--- R2-A2 on MLAR 1.7 real panel: base 2009, term 2025
+    depth ge1.5  (depth1.5 )  C_R  4.8666  C_N  0.7650  rho  6.3614 [6.0723, 6.6601]
+        regulated_base         P   36978.0  A    202182.4     182.89 per 1,000
+        regulated_term         P    4940.0  A    131447.4      37.58 per 1,000
+        non_regulated_base     P   15985.0  A    161806.9      98.79 per 1,000
+        non_regulated_term     P    4478.0  A     34676.9     129.13 per 1,000
+    depth ge5    (depth5   )  C_R 10.3851  C_N  0.9464  rho 10.9727 [10.4530, 11.4946]
+        regulated_base         P   36978.0  A     52422.6     705.38 per 1,000
+        regulated_term         P    4940.0  A     72729.7      67.92 per 1,000
+        non_regulated_base     P   15985.0  A     71915.4     222.27 per 1,000
+        non_regulated_term     P    4478.0  A     19067.3     234.85 per 1,000
+    depth ge7.5  (depth7.5 )  C_R 19.3409  C_N  1.0813  rho 17.8860 [17.0177, 18.8074]
+        regulated_base         P   36978.0  A     21732.0    1701.55 per 1,000
+        regulated_term         P    4940.0  A     56151.2      87.98 per 1,000
+        non_regulated_base     P   15985.0  A     48024.0     332.85 per 1,000
+        non_regulated_term     P    4478.0  A     14547.7     307.82 per 1,000
+    deep share (>=7.5% among >=1.5%) regulated      0.1075 -> 0.4272   D = 3.9742
+    deep share (>=7.5% among >=1.5%) non_regulated  0.2968 -> 0.4195   D = 1.4135
+    log(D_R / D_N) = +1.0338; mandatory abstract caveat TRIGGERED (threshold 0.22)
+    rate mechanism: dlog A on dlog pi, book fixed effects, Newey-West(4), n = 152
+      regulated slope   -0.0758 (se 0.2825)
+      interaction       +0.0852 (se 0.1946)  95% [-0.2962, +0.4666]  includes zero
+    minimum rho over the three depths: 6.3614 at ge1.5
+    R2-A2 verdict on MLAR 1.7 real panel: SURVIVES
+    rate mechanism: dlog A on dlog pi, book fixed effects, Newey-West(4), n = 152
+      regulated slope   -0.0687 (se 0.0521)
+      interaction       +0.0631 (se 0.0386)  95% [-0.0125, +0.1387]  includes zero
+
+R2-A2 FINAL: SURVIVES

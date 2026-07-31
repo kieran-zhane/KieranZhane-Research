@@ -1,24 +1,21 @@
-"""UK-37 visual abstract: the position AFTER adversarial verification.
+"""UK-37 visual abstract: the position after adversarial protocol v2.
 
-Four panels, each number read from this project's own results/*.json:
-  A  the headline gap SURVIVES   E&W/Ireland dispossession intensity ratio, 2024
-                                 point 13.4x and 2025 least-favourable floor 11.6x
-  B  reservoir vs queue funnel   per 1,000 deep-arrears cases, IE saturated /
-                                 non-converting vs E&W converting pipeline
-  C  the US delay CORRECTED       completer-only 1.91x (accent, censoring-inflated,
-                                 withdrawn as headline) vs the censoring-robust
-                                 completion-hazard / KM-median / RMST magnitudes
-  D  Attack 1 REFRAMED            matched-severity cells shown as UPPER BOUNDS; the
-                                 survival rests on the convention floor, not the
-                                 matched widening (accent caption).
+The paper's subject is the WITHIN-ENGLAND-AND-WALES regulatory perimeter. The
+cross-country arm was overturned three ways and is withdrawn; nothing on this
+figure refers to it, and code/13_withdrawal_sweep.py checks that assertion
+against the withdrawn claims' own numbers.
 
-This paper SURVIVED its attacks. The red team corrected the US delay magnitude by
-replacing the completer-conditional median with a censoring-aware Kaplan-Meier
-statistic; the accent colour marks ONLY what was corrected/withdrawn (the US
-completer-only ratio, and the reliance on the Attack-1 matched widening), and each
-is shown MARKED rather than silently dropped.
+Four panels, every number read from results/within_perimeter.json:
+  A  the two books' possession rates per 1,000 arrears cases, 2007 to 2025,
+     and the year the ordering reverses
+  B  the compression ratio Q(Y) with its Poisson bootstrap interval, every
+     year the return covers against the 2009 base
+  C  the LEAST-FAVOURABLE cut: the minimum of Q over 6,720 definitional cells
+     per year, showing where the claim holds and where it does not
+  D  the registered specification battery for 2024, with the falsification
+     thresholds the adversary set
 
-Deterministic, SEED=0, no randomness: every number is read from results/*.json.
+Deterministic, SEED=0, no randomness: every number is read from JSON.
 """
 import json
 from pathlib import Path
@@ -26,8 +23,8 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+import matplotlib.pyplot as plt                                  # noqa: E402
+import numpy as np                                               # noqa: E402
 
 SEED = 0
 np.random.seed(SEED)
@@ -37,229 +34,189 @@ RES = ROOT / "results"
 FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
 
-hl = json.loads((RES / "headline.json").read_text())
-atk = json.loads((RES / "attack.json").read_text())
-km = json.loads((RES / "us_km.json").read_text())
-leg = json.loads((RES / "us_leg.json").read_text())
-sup = json.loads((RES / "support.json").read_text())
-cw = json.loads((RES / "crosswalk.json").read_text())
+W = json.loads((RES / "within_perimeter.json").read_text())
 
 INK, MID, LITE, ACC = "#111111", "#6b6b6b", "#c9c9c9", "#8c1d1d"
-plt.rcParams.update(
-    {
-        "font.family": "serif",
-        "font.size": 9,
-        "axes.edgecolor": INK,
-        "axes.labelcolor": INK,
-        "axes.titlesize": 9.5,
-        "text.color": INK,
-        "xtick.color": INK,
-        "ytick.color": INK,
-        "xtick.labelsize": 8,
-        "ytick.labelsize": 8,
-        "axes.linewidth": 0.8,
-    }
-)
+plt.rcParams.update({
+    "font.family": "serif", "font.size": 9, "axes.edgecolor": INK,
+    "axes.labelcolor": INK, "axes.titlesize": 9.5, "text.color": INK,
+    "xtick.color": INK, "ytick.color": INK, "xtick.labelsize": 8,
+    "ytick.labelsize": 8, "axes.linewidth": 0.8,
+})
 
-# ------------------------------------------------------------- verified inputs
-# Panel A: the surviving gap (headline.json + attack.json)
-G24 = hl["named_gap_ew_over_ie"]["2024"]["ew_over_ie_ratio"]         # 13.41
-G24_CI = hl["named_gap_ew_over_ie"]["2024"]["ci95"]                  # [11.1, 16.19]
-G25 = hl["named_gap_ew_over_ie"]["2025"]["ew_over_ie_ratio"]        # 11.58
-G25_CI = hl["named_gap_ew_over_ie"]["2025"]["ci95"]                 # [9.72, 13.79]
-IE24 = hl["ireland"]["2024"]["per_1000_gt90"]                       # 3.33
-EW24 = hl["england_wales"]["2024"]["per_1000_arrears"]             # 44.70
-VERDICT = atk["abstract_number"]["verdict"]                        # SURVIVES
-LFC = atk["abstract_number"]["least_favourable_cut"]              # convention|Q4|incl_in_possession
+lvl = W["part1_level_panel_1_7"]
+qp = W["part2_Q_panel_base_spec"]
+lf = W["part3_least_favourable_by_year"]
+s1, s2, s3 = W["part1_summary"], W["part2_summary"], W["part3_summary"]
+specs = W["part4_specifications"]
+brk = W["part4_boundary_break_2016Q2"]["1.7"]
 
-# Panel B: the funnel per 1,000 deep-arrears cases (support.json, 2024)
-IEF = sup["s1_funnel_stage_matrix"]["2024"]["ireland"]["per_1000_gt90"]
-EWF = sup["s1_funnel_stage_matrix"]["2024"]["england_wales"]["per_1000_arrears"]
-IE_LEGAL = IEF["in_legal_proceedings"]   # 141.2
-IE_ORD = IEF["orders_granted"]           # 4.3
-IE_DIS = IEF["dispossessions"]           # 3.3
-EW_CLAIM = EWF["claims"]                 # 126.0
-EW_ORD = EWF["orders"]                   # 79.5
-EW_DIS = EWF["dispossessions"]           # 44.7
+fig, ax = plt.subplots(2, 2, figsize=(12.4, 8.2))
+fig.suptitle("One country, one legal system, one market: what the conduct-"
+             "regulation perimeter does to a possession funnel",
+             fontsize=13, y=0.978)
 
-# Panel C: the US delay, corrected by censoring
-S0 = km["schemes"]["S0_baseline"]
-COMPLETER = leg["schemes"]["S0_baseline"]["delay_ratio_median_months"]   # 1.91 (withdrawn as headline)
-MED_J = leg["schemes"]["S0_baseline"]["judicial"]["median_months_d180_to_completion"]      # 21
-MED_N = leg["schemes"]["S0_baseline"]["non_judicial"]["median_months_d180_to_completion"]  # 11
-KM_MED = S0["delay_ratio_km"]                    # 1.2255
-KM_MED_CI = S0["delay_ratio_km_boot95"]          # [1.125, 1.3163]
-RMST = S0["rmst_ratio"]                           # 1.0652
-RMST_CI = S0["rmst_ratio_boot95"]                 # [1.0434, 1.0904]
-HR = S0["hazard_ratio_jud_over_nonjud"]           # 0.6896
-HAZ_FAST = 1.0 / HR                                # 1.450 -> non-judicial completes 1.45x faster
-KM_MED_RANGE = km["summary_across_classifications"]["km_median_ratio_range"]  # [1.0684, 1.3529]
-
-# Panel D: Attack 1 reframed to upper bounds (attack.json + headline.json)
-C_LOOSE = atk["attack1_severity_matching"]["cells"]["2024"]["gt90|loose_ge1.5"]["ew_over_ie"]     # 13.95
-C_LOOSE_CI = atk["attack1_severity_matching"]["cells"]["2024"]["gt90|loose_ge1.5"]["ci95"]
-C_MAX = atk["attack1_severity_matching"]["cells"]["2024"]["gt180|gridmax_ge7.5"]["ew_over_ie"]    # 28.73
-C_MAX_CI = atk["attack1_severity_matching"]["cells"]["2024"]["gt180|gridmax_ge7.5"]["ci95"]
-RANGE24 = atk["attack1_severity_matching"]["range_2024"]                                          # min/max
-SHARE720 = hl["ireland"]["2024"]["share_gt720_of_gt90"]                                           # 0.579
-
-fig, ax = plt.subplots(2, 2, figsize=(12.4, 8.0))
-fig.suptitle(
-    "Do enforcement systems dispossess at the same rate? The position after adversarial verification",
-    fontsize=13, y=0.978,
-)
-
-# ---- A: the surviving headline gap ------------------------------------------
+# ---- A: the two books' levels ----------------------------------------------
 a = ax[0, 0]
-rows = [(1, "2024 named point", G24, G24_CI, INK),
-        (0, "2025 least-favourable cut", G25, G25_CI, ACC)]
-for y, lab, pt, ci, col in rows:
-    a.errorbar(pt, y, xerr=[[pt - ci[0]], [ci[1] - pt]], fmt="o",
-               color=INK, ecolor=MID, elinewidth=1.5, capsize=4, ms=6)
-    a.text(pt, y + 0.20, f"{pt:.1f}x", ha="center", fontsize=10, color=col)
-    a.text(ci[0] - 0.15, y, f"{ci[0]:.1f}", ha="right", va="center", fontsize=7.5, color=MID)
-    a.text(ci[1] + 0.15, y, f"{ci[1]:.1f}", ha="left", va="center", fontsize=7.5, color=MID)
-a.axvline(1.0, color=MID, lw=0.8, ls=":")
-a.text(1.0, 1.62, "parity", ha="center", fontsize=7, color=MID)
-a.set_yticks([0, 1])
-a.set_yticklabels(["2025 floor\n(Q4 convention)", "2024 point"])
-a.get_yticklabels()[0].set_color(ACC)
-a.set_ylim(-1.35, 1.85)
-a.set_xlim(0, 18)
-a.set_xlabel("England & Wales / Ireland dispossession intensity, per 1,000 deep-arrears cases")
-a.text(0.02, 0.30,
-       f"Underlying 2024 rates: Ireland {IE24:.2f}, England & Wales {EW24:.1f}\n"
-       f"per 1,000 (>90dpd stock). Survival floor is the 2025 year cut at\n"
-       f"the least-favourable convention ({LFC.split('|',1)[1].replace('|',', ')}):\n"
-       f"the gap is AT LEAST {G25:.1f}x.",
-       transform=a.transAxes, fontsize=7.2, va="top", color=INK)
-a.text(0.98, 0.055, f"Attack outcome: {VERDICT}", transform=a.transAxes,
-       ha="right", va="center", fontsize=9, color=INK,
-       bbox=dict(boxstyle="round,pad=0.3", fc="white", ec=INK, lw=0.9))
-a.set_title("A. The headline gap survives both attacks", loc="left")
+yrs = [r["year"] for r in lvl]
+reg = [r["reg_per_1000"] for r in lvl]
+non = [r["non_per_1000"] for r in lvl]
+a.plot(yrs, reg, color=INK, lw=1.6, marker="o", ms=3, label="FCA-regulated book")
+a.plot(yrs, non, color=ACC, lw=1.6, marker="s", ms=3,
+       label="non-regulated book")
+cross = next(r["year"] for r in lvl if r["spread_non_over_reg"] > 1.0)
+a.axvline(cross, color=MID, lw=0.8, ls=":")
+a.text(cross + 0.25, 24, f"ordering reverses\nin {cross}", fontsize=7,
+       color=MID, va="top")
+a.set_yscale("log")
+a.set_xticks(list(range(2007, 2026, 3)))
+a.set_ylim(8, 300)
+a.set_ylabel("possessions per 1,000 arrears cases (log)")
+a.set_xlabel("calendar year")
+a.legend(loc="lower left", fontsize=7.4, frameon=False)
+r09 = next(r for r in lvl if r["year"] == 2009)
+r24 = next(r for r in lvl if r["year"] == 2024)
+a.text(0.985, 0.965,
+       f"per 1,000 arrears cases\n"
+       f"2009  regulated {r09['reg_per_1000']:.0f}, non-regulated "
+       f"{r09['non_per_1000']:.0f}\n"
+       f"2024  regulated {r24['reg_per_1000']:.1f}, non-regulated "
+       f"{r24['non_per_1000']:.1f}\n"
+       f"a {r09['reg_per_1000'] / r24['reg_per_1000']:.1f}-fold fall against a "
+       f"{r09['non_per_1000'] / r24['non_per_1000']:.2f}-fold one",
+       transform=a.transAxes, fontsize=7.0, va="top", ha="right", color=MID)
+a.set_title("A. Two books inside one regulatory return", loc="left")
 
-# ---- B: reservoir vs queue funnel -------------------------------------------
+# ---- B: the compression ratio Q --------------------------------------------
 b = ax[0, 1]
-stages = ["in pipeline\n(IE proceedings /\nE&W claims)", "orders\ngranted", "dispossessions"]
-xs = np.arange(3)
-ie_vals = [IE_LEGAL, IE_ORD, IE_DIS]
-ew_vals = [EW_CLAIM, EW_ORD, EW_DIS]
-w = 0.36
-b.bar(xs - w / 2, ie_vals, width=w, color=ACC, label="Ireland")
-b.bar(xs + w / 2, ew_vals, width=w, color=INK, label="England & Wales")
-b.set_yscale("log")
-b.set_ylim(1, 3000)
-# stagger the tall (entry) group so the two labels do not collide
-b.text(xs[0] - w / 2, IE_LEGAL * 1.55, f"{IE_LEGAL:.1f}", ha="center", fontsize=7.4, color=ACC)
-b.text(xs[0] + w / 2, EW_CLAIM * 1.12, f"{EW_CLAIM:.1f}", ha="center", fontsize=7.4, color=INK)
-for x, v in zip(xs[1:] - w / 2, ie_vals[1:]):
-    b.text(x, v * 1.16, f"{v:.1f}", ha="center", fontsize=7.4, color=ACC)
-for x, v in zip(xs[1:] + w / 2, ew_vals[1:]):
-    b.text(x, v * 1.16, f"{v:.1f}", ha="center", fontsize=7.4, color=INK)
-b.set_xticks(xs)
-b.set_xticklabels(stages, fontsize=7.4)
-b.set_ylabel("per 1,000 deep-arrears cases (log)")
-b.legend(loc="upper left", bbox_to_anchor=(0.005, 0.995), fontsize=7.0, frameon=False)
-b.text(0.98, 0.985,
-       f"Ireland is saturated but non-converting:\n"
-       f"{IE_LEGAL:.0f} in proceedings, yet only {IE_ORD:.1f} orders and\n"
-       f"{IE_DIS:.1f} dispossessions. E&W converts {EW_CLAIM:.0f} claims\n"
-       f"to {EW_DIS:.0f} dispossessions.",
-       transform=b.transAxes, fontsize=7.0, va="top", ha="right", color=MID)
-b.set_title("B. Reservoir vs converting queue, 2024", loc="left")
+qy = [r["year"] for r in qp]
+qv = [r["Q"] for r in qp]
+qlo = [r["ci95"][0] for r in qp]
+qhi = [r["ci95"][1] for r in qp]
+b.fill_between(qy, qlo, qhi, color=LITE, alpha=0.75, lw=0)
+b.plot(qy, qv, color=INK, lw=1.7, marker="o", ms=3.4)
+b.axhline(1.0, color=INK, lw=0.9)
+b.text(2025.4, 0.86, "no perimeter difference", fontsize=6.8, color=INK,
+       ha="right", va="top")
+b.axhline(1.5, color=ACC, lw=0.9, ls="--")
+b.text(qy[0] + 0.2, 1.62, "adversary's substantiality floor, 1.5",
+       fontsize=6.8, color=ACC)
+for yy in (2023, 2024, 2025):
+    r = next(x for x in qp if x["year"] == yy)
+    off = {2023: (-12, 2), 2024: (0, 8), 2025: (-13, 2)}[yy]
+    b.annotate(f"{r['Q']:.2f}", (yy, r["Q"]), textcoords="offset points",
+               xytext=off, ha="center", fontsize=7.6, color=INK)
+b.set_ylim(0, 9)
+b.set_ylabel("compression ratio Q(Y), regulated over non-regulated")
+b.set_xlabel("comparison year Y against the 2009 base")
+b.text(0.03, 0.955,
+       f"Q runs {s2['min']:.2f} ({s2['min_year']}) to {s2['max']:.2f} "
+       f"({s2['max_year']}), median {s2['median']:.2f};\n"
+       f"the interval excludes 1 in {s2['n_excluding_1']} of {s2['n_years']} "
+       f"years and Q is at or above 1.5\nin {s2['n_at_or_above_1p5']}. "
+       f"Both books face the same courts, the same\nmarket and the same "
+       f"sixteen years.",
+       transform=b.transAxes, fontsize=7.0, va="top", color=MID)
+b.set_title("B. The compression ratio, every year the return covers",
+            loc="left")
 
-# ---- C: the US delay, corrected by censoring --------------------------------
+# ---- C: the least-favourable cut -------------------------------------------
 c = ax[1, 0]
-crows = [
-    (3, "completer-only median (21 vs 11 mo)", COMPLETER, None, ACC,
-     "completer-only, censoring-inflated"),
-    (2, "completion hazard (non-jud completes faster)", HAZ_FAST, None, INK,
-     "censoring-robust"),
-    (1, "KM median time-to-completion", KM_MED, KM_MED_CI, MID,
-     "tail-fragile"),
-    (0, "RMST (time-in-default) ratio", RMST, RMST_CI, MID,
-     "censoring-robust"),
-]
-for y, lab, v, ci, col, tag in crows:
-    hatch = "////" if col == ACC else None
-    fc = "white" if col == ACC else col
-    ec = ACC if col == ACC else col
-    c.barh(y, v, height=0.55, color=fc, edgecolor=ec, linewidth=1.3, hatch=hatch)
-    if ci is not None:
-        c.errorbar(v, y, xerr=[[v - ci[0]], [ci[1] - v]], fmt="none",
-                   ecolor=INK, elinewidth=1.1, capsize=3)
-    c.text(v + 0.03, y, f"{v:.2f}x", va="center", fontsize=8.5,
-           color=ACC if col == ACC else INK)
-    c.text(0.03, y - 0.30, tag, va="center", fontsize=6.6,
-           color=ACC if col == ACC else MID, style="italic")
-c.axvline(1.0, color=INK, lw=0.9)
-c.text(1.0, 3.62, "no delay", ha="center", fontsize=7, color=INK)
-c.set_yticks([r[0] for r in crows])
-c.set_yticklabels([r[1] for r in crows], fontsize=7.2)
-c.get_yticklabels()[0].set_color(ACC)
-c.set_ylim(-0.75, 3.9)
-c.set_xlim(0, 2.7)
-c.set_xlabel("judicial / non-judicial delay ratio at matched D180 (S0 baseline)")
-c.text(0.985, 0.34,
-       f"CORRECTED: {COMPLETER:.2f}x is the completer-only\n"
-       f"ratio and is WITHDRAWN as the headline\n"
-       f"(under half of D180 loans ever complete).\n"
-       f"Censoring-aware KM median {KM_MED:.2f}x ({KM_MED_CI[0]:.2f}-{KM_MED_CI[1]:.2f})\n"
-       f"is tail-fragile, {KM_MED_RANGE[0]:.2f}-{KM_MED_RANGE[1]:.2f} across cuts; the\n"
-       f"judicial-slower sign rests on the hazard\n"
-       f"and RMST magnitudes.",
-       transform=c.transAxes, fontsize=6.7, va="center", ha="right", color=ACC)
-c.set_title("C. The US delay, corrected by censoring", loc="left")
+ly = sorted(int(k) for k in lf)
+lv = [lf[str(y)]["min_Q"] for y in ly]
+base_v = {r["year"]: r["Q"] for r in qp}
+c.plot(ly, [base_v[y] for y in ly], color=LITE, lw=1.3, ls="--",
+       label="base specification")
+inwin = [y in (2023, 2024, 2025) for y in ly]
+c.plot(ly, lv, color=INK, lw=1.6, marker="o", ms=3, label="least-favourable "
+       "cell of 6,720")
+c.scatter([y for y, k in zip(ly, inwin) if k],
+          [v for v, k in zip(lv, inwin) if k], s=52, facecolor="white",
+          edgecolor=ACC, lw=1.6, zorder=5)
+c.axhline(1.0, color=INK, lw=0.9)
+c.axhline(1.5, color=ACC, lw=0.9, ls="--")
+c.set_yscale("log")
+c.set_ylim(0.13, 14)
+c.set_yticks([0.25, 0.5, 1, 1.5, 3, 6, 12])
+c.set_yticklabels(["0.25", "0.5", "1", "1.5", "3", "6", "12"])
+c.set_ylabel("compression ratio Q(Y), log scale")
+c.set_xlabel("comparison year Y")
+c.legend(loc="upper left", fontsize=7.2, frameon=False)
+w23 = lf["2025"]
+c.text(0.985, 0.02,
+       f"Registered window 2023 to 2025 (ringed): the least-favourable cell "
+       f"gives {s3['registered_window_min']:.2f}\n"
+       f"in {s3['registered_window_min_year']}, and every interval excludes 1. "
+       f"Over the whole panel it does not:\n"
+       f"the minimum reaches {s3['least_favourable_over_everything']:.2f} in "
+       f"{s3['least_favourable_year']} and clears 1.5 in only "
+       f"{s3['n_years_min_at_or_above_1p5']} of {s3['n_years']} years.",
+       transform=c.transAxes, fontsize=6.9, va="bottom", ha="right", color=ACC)
+c.set_title("C. The least-favourable cut, derived from the code not listed",
+            loc="left")
 
-# ---- D: Attack 1 reframed to upper bounds -----------------------------------
+# ---- D: the 2024 specification battery -------------------------------------
 d = ax[1, 1]
-drows = [
-    (3, "matched >180dpd, grid-max (upper bound)", C_MAX, C_MAX_CI, MID, True),
-    (2, "matched >90dpd, loose (upper bound)", C_LOOSE, C_LOOSE_CI, MID, True),
-    (1, "2024 named, unmatched", G24, G24_CI, INK, False),
-    (0, "2025 convention floor (relied on)", G25, G25_CI, INK, False),
-]
-for y, lab, v, ci, col, ub in drows:
-    hatch = "\\\\\\\\" if ub else None
-    fc = "white" if ub else col
-    d.barh(y, v, height=0.55, color=fc, edgecolor=col, linewidth=1.2, hatch=hatch)
-    d.errorbar(v, y, xerr=[[v - ci[0]], [ci[1] - v]], fmt="none",
-               ecolor=MID, elinewidth=1.0, capsize=3)
-    d.text(v + 0.35, y, f"{v:.1f}x", va="center", fontsize=8.5, color=INK)
-d.axvline(G25, color=INK, lw=0.8, ls=":")
-d.set_yticks([r[0] for r in drows])
-d.set_yticklabels([r[1] for r in drows], fontsize=7.2)
-d.set_ylim(-0.75, 3.9)
-d.set_xlim(0, 37)
-d.set_xlabel("E&W / Ireland ratio at matched arrears depth (2024)")
-d.text(0.975, 0.30,
-       f"REFRAMED: {SHARE720*100:.0f}% of Ireland's >90dpd\n"
-       f"stock is >720dpd, so matching depth\n"
-       f"WIDENS the gap ({RANGE24['min']:.1f}x-{RANGE24['max']:.1f}x). But the\n"
-       f"numerator is not depth-split, so these\n"
-       f"are UPPER BOUNDS. Survival rests on\n"
-       f"the floor {G25:.1f}x, not the widening.",
-       transform=d.transAxes, fontsize=6.7, va="center", ha="right", color=ACC)
-d.set_title("D. Attack 1 reframed: cells are upper bounds", loc="left")
+order = [("base", "base specification"),
+         ("severity_fitted_reg2009", "severity standardised, fitted schedule"),
+         ("severity_band_midpoint", "severity standardised, band midpoints"),
+         ("severity_geometric_1_2_4_8_16", "severity standardised, 1:2:4:8:16"),
+         ("product_mix_k=3", "buy-to-let rate three times owner-occupier"),
+         ("geographic_f0.15", "geographic bound, 15 per cent reallocated"),
+         ("possession_sales_numerator", "possession sales as numerator"),
+         ("total_accounts_denominator", "whole loan book as denominator"),
+         ("deepest_band_only", "deepest arrears band only"),
+         ("instrument_1.4", "unsecuritised instrument"),
+         ("instrument_1.6", "securitised instrument"),
+         ("convention_Q4", "fourth-quarter denominator")]
+ys = np.arange(len(order))[::-1]
+for y, (key, lab) in zip(ys, order):
+    r = specs[key]["2024"]
+    v, lo, hi = r["Q"], r["ci95"][0], r["ci95"][1]
+    col = INK if key == "base" else MID
+    d.errorbar(v, y, xerr=[[v - lo], [hi - v]], fmt="o", color=col,
+               ecolor=col, elinewidth=1.1, capsize=3, ms=4.5)
+    d.text(v * 1.10, y, f"{v:.2f}", va="center", fontsize=7.4, color=INK)
+d.axvline(1.0, color=INK, lw=0.9)
+d.axvline(1.5, color=ACC, lw=0.9, ls="--")
+d.set_xscale("log")
+d.set_xlim(0.8, 90)
+d.set_xticks([1, 1.5, 3, 6, 12, 25, 50])
+d.set_xticklabels(["1", "1.5", "3", "6", "12", "25", "50"])
+d.set_yticks(ys)
+d.set_yticklabels([lab for _, lab in order], fontsize=7.0)
+d.set_xlabel("compression ratio Q, 2024, log scale")
+d.text(0.02, 0.13,
+       "Every registered specification clears\nboth of the adversary's "
+       "thresholds.",
+       transform=d.transAxes, fontsize=6.9, va="bottom", ha="left",
+       color=MID)
+d.set_title("D. The registered specification battery, 2024", loc="left")
 
-fig.tight_layout(rect=[0, 0.052, 1, 0.945])
-fig.text(
-    0.5, 0.038,
-    "Ireland CBI arrears/repossessions and Courts Service (2017-2024); England & Wales MLAR + MoJ; "
-    "United States Freddie SFLLD loan-level panel with Ghent-Kudlyak (2011) judicial classification.",
-    ha="center", fontsize=7.2, color=MID,
-)
-fig.text(
-    0.5, 0.014,
-    "All values recomputed at seed 0. The gap SURVIVED both pre-specified attacks; the US delay magnitude "
-    "was corrected from the completer-only 1.91x to a censoring-aware statistic.",
-    ha="center", fontsize=7.2, color=MID,
-)
+fig.tight_layout(rect=[0, 0.055, 1, 0.945])
+fig.text(0.5, 0.038,
+         "FCA and Bank of England Mortgage Lenders and Administrators Return, "
+         "tables 1.4, 1.6, 1.7 and 1.33, sub-tables A (FCA-regulated) and B "
+         "(non-regulated), quarterly 2007Q1 to 2025Q4, United Kingdom basis.",
+         ha="center", fontsize=7.2, color=MID)
+fig.text(0.5, 0.014,
+         "All values recomputed at seed 0 from results/within_perimeter.json. "
+         "The 2016Q2 regulatory-boundary move is the wrong sign for the rival "
+         f"story: the break is {brk['regulated']['break']:+.2f} in the "
+         f"regulated book against {brk['non_regulated']['break']:+.2f} in the "
+         "non-regulated one.",
+         ha="center", fontsize=7.2, color=MID)
 out = FIG / "visual_abstract.png"
 fig.savefig(out, dpi=300, metadata={"Software": "UK37 9v_visual_abstract"})
 print("wrote", out)
-print(f"A: 2024 {G24:.2f}x [{G24_CI[0]}-{G24_CI[1]}] | 2025 floor {G25:.2f}x [{G25_CI[0]}-{G25_CI[1]}] | {VERDICT}")
-print(f"B: IE {IE_LEGAL}/{IE_ORD}/{IE_DIS}  EW {EW_CLAIM}/{EW_ORD}/{EW_DIS} per 1,000")
-print(f"C: completer-only {COMPLETER}x (withdrawn) | hazard {HAZ_FAST:.3f}x | KM med {KM_MED:.3f} "
-      f"[{KM_MED_CI[0]}-{KM_MED_CI[1]}] | RMST {RMST:.3f}")
-print(f"D: loose {C_LOOSE}x upper-bound | gridmax {C_MAX}x upper-bound | floor {G25:.2f}x | share720 {SHARE720}")
+print(f"A: 2009 {r09['reg_per_1000']} vs {r09['non_per_1000']}; "
+      f"2024 {r24['reg_per_1000']} vs {r24['non_per_1000']} per 1,000; "
+      f"ordering reverses {cross}")
+print(f"B: Q {s2['min']}-{s2['max']}, median {s2['median']}, excludes 1 in "
+      f"{s2['n_excluding_1']}/{s2['n_years']}")
+print(f"C: registered-window min {s3['registered_window_min']} "
+      f"({s3['registered_window_min_year']}); whole-panel min "
+      f"{s3['least_favourable_over_everything']} "
+      f"({s3['least_favourable_year']})")
+print(f"D: 2024 battery {min(specs[k]['2024']['Q'] for k, _ in order):.3f} to "
+      f"{max(specs[k]['2024']['Q'] for k, _ in order):.3f}")

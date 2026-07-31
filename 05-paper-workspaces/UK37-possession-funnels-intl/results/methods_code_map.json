@@ -1,0 +1,144 @@
+{
+ "script": "14_methods_code_check.py",
+ "n": 17,
+ "all_anchors_resolved": true,
+ "failures": [],
+ "map": [
+  {
+   "statistic": "Possession flow numerator: the four quarter-end values of the chosen possession item summed over the calendar year",
+   "script": "code/12_within_perimeter.py",
+   "line": 352,
+   "source": "return {\"poss\": float(flow.sum()),",
+   "computes": "sum over the four quarters of the calendar year of MLAR item 29 (new possessions in quarter), or of item 30 (possession sales in quarter) when the numerator dimension is varied",
+   "correction": null
+  },
+  {
+   "statistic": "Arrears denominator: the MEAN of the four quarter-end arrears stocks, not the fourth-quarter stock",
+   "script": "code/12_within_perimeter.py",
+   "line": 356,
+   "source": "\"den\": float(den.mean()),",
+   "computes": "mean over the quarters selected by the convention dimension of the denominator base; at the registered convention that is the mean of the four quarter-end values of MLAR item 5",
+   "correction": null
+  },
+  {
+   "statistic": "Severity band shares: the mean over the year's quarters of the quarterly band shares, not the shares of the annual totals",
+   "script": "code/12_within_perimeter.py",
+   "line": 347,
+   "source": "w = np.array([float(d.loc[dq, f\"w{it}\"].mean()) for it in BAND_ITEMS])",
+   "computes": "each band's count divided by the sum of the five band counts in the quarter, then averaged over the quarters",
+   "correction": null
+  },
+  {
+   "statistic": "Band counts are reconstructed, not published: each band is a percentage of the loan book multiplied by the loan-book count",
+   "script": "code/v2/v2common.py",
+   "line": 240,
+   "source": "return self.item(section, band_item) / 100.0 * self.item(section, 35)",
+   "computes": "MLAR items 21 to 25 are percentages of item 35, so a band count is item/100 times item 35 and is fractional",
+   "correction": null
+  },
+  {
+   "statistic": "The compression ratio Q(Y) = CF_reg(Y) / CF_nonreg(Y)",
+   "script": "code/v2/a5_ew_perimeter.py",
+   "line": 104,
+   "source": "v = (R_r09 / R_rY) / (R_n09 / R_nY)",
+   "computes": "the regulated book's 2009 rate divided by its year-Y rate, divided by the same ratio for the non-regulated book",
+   "correction": null
+  },
+  {
+   "statistic": "Intervals: a Poisson bootstrap redrawing BOTH the possession counts and the arrears stocks, 2,000 draws, seed 0",
+   "script": "code/v2/a5_ew_perimeter.py",
+   "line": 111,
+   "source": "draws.append(rng.poisson(max(v, 0), boot).astype(float))",
+   "computes": "all eight inputs are redrawn Poisson at their observed values and the 2.5th and 97.5th percentiles of the resulting Q are reported",
+   "correction": null
+  },
+  {
+   "statistic": "Severity standardisation is a multiplicative composition adjustment under a common band schedule, not a textbook direct standardisation",
+   "script": "code/12_within_perimeter.py",
+   "line": 411,
+   "source": "adj[i] = den / own",
+   "computes": "each book-year's rate is multiplied by (reference band distribution dotted with the schedule) divided by (its own band distribution dotted with the schedule); MLAR does not publish possessions by band, so a direct standardisation is not computable",
+   "correction": null
+  },
+  {
+   "statistic": "The common band schedule is identified by non-negative least squares on the pooled two-book panel, weighted by the square root of the possession count",
+   "script": "code/12_within_perimeter.py",
+   "line": 372,
+   "source": "s, _ = nnls(X * wts[:, None], y * wts)",
+   "computes": "regression of the aggregate possession rate on the five band shares across both books and all covered years, constrained non-negative",
+   "correction": null
+  },
+  {
+   "statistic": "Geographic bound: a fraction f of the regulated book's possessions is moved into the non-regulated numerator in every year including the 2009 base year",
+   "script": "code/12_within_perimeter.py",
+   "line": 431,
+   "source": "m = f * reg[\"poss\"]",
+   "computes": "the same absolute count is subtracted from the regulated numerator and added to the non-regulated one; the denominators are untouched",
+   "correction": null
+  },
+  {
+   "statistic": "Product-mix bound: each book-year is reweighted to the 2009 regulated buy-to-let share under an assumed buy-to-let rate multiplier k",
+   "script": "code/12_within_perimeter.py",
+   "line": 422,
+   "source": "adj[i] *= (1 + (k - 1) * star) / (1 + (k - 1) * w)",
+   "computes": "the buy-to-let share is the share of BALANCES from MLAR table 1.33 (item 16 regulated, item 13 non-regulated), not of arrears cases, which MLAR does not publish",
+   "correction": null
+  },
+  {
+   "statistic": "The 2016Q2 regulatory-boundary break: a level dummy from 2016Q2 onward in log possessions per arrears case against a linear quarterly trend",
+   "script": "code/12_within_perimeter.py",
+   "line": 753,
+   "source": "bk = np.array([1.0 if (int(q[:4]) > 2016 or",
+   "computes": "ordinary least squares on the quarterly series per book, with a homoscedastic t interval on the break coefficient",
+   "correction": null
+  },
+  {
+   "statistic": "The least-favourable cut is the minimum of Q over the enumerated candidate space, and the winning cut is printed beside it",
+   "script": "code/12_within_perimeter.py",
+   "line": 605,
+   "source": "if best is None or v < best[0]:",
+   "computes": "a running minimum over every admissible cell for the year, the cell recorded and relabelled by cut_label",
+   "correction": null
+  },
+  {
+   "statistic": "The candidate space is derived by parsing the pipeline sources rather than listed",
+   "script": "code/12_within_perimeter.py",
+   "line": 135,
+   "source": "def discover_candidate_space():",
+   "computes": "dimension levels are read out of the source with `ast`: module constants, literal for-loop iterables, keyword arguments and function-argument defaults",
+   "correction": null
+  },
+  {
+   "statistic": "United States severity entry is the first credit-event month, which is the earlier of the first month at 180 days past due and the first month carrying a credit-event zero-balance code",
+   "script": "../_shared-credit-data/code/gse_freddie.py",
+   "line": 495,
+   "source": "default_period     : Int64 YYYYMM of the FIRST credit-event month (NA if",
+   "computes": "the shared builder's default_period; on the ever-180-day restriction used here it is at or before the 180-day month, so the duration window opens at or before 180-day entry",
+   "correction": "The round-2 Methods said the duration runs from the month the loan reaches 180 days past due. The code runs it from default_period, which is the earlier of that month and the first credit-event zero-balance month. The window is corrected in Methods."
+  },
+  {
+   "statistic": "United States delay: the median months from severity entry to forced sale among loans completing a forced sale within 60 months, on the follow-up-equalised frame",
+   "script": "code/v2/a4_us_censoring.py",
+   "line": 141,
+   "source": "r[f\"med_{tag}\"] = float(np.median(f)) if len(f) else np.nan",
+   "computes": "f is the months-to-termination of loans with forced_60 true; the ratio is the judicial median over the non-judicial median, entry year by entry year",
+   "correction": null
+  },
+  {
+   "statistic": "United States follow-up equalisation: only loans whose severity entry is at least 60 months before the panel end enter the frame",
+   "script": "code/v2/a4_us_censoring.py",
+   "line": 86,
+   "source": "eq = df[df[\"entry_idx\"] <= pe_idx - H_MONTHS].copy()",
+   "computes": "panel end 202509; the restriction removes the differential right censoring that a fixed data cut imposes on the slower group",
+   "correction": null
+  },
+  {
+   "statistic": "The lower completion quantile reported in the round-2 draft is SELECTED, not fixed: the code takes the highest candidate quantile reached in both arms",
+   "script": "code/09_us_km.py",
+   "line": 52,
+   "source": "FALLBACK_Q_CANDIDATES = [0.40, 0.25]  # highest CDF quantile reached in both arms",
+   "computes": "candidates 0.40 then 0.25; the first reached in both arms at the point estimate is used, which on this panel is 0.40",
+   "correction": "The round-2 Methods named the 40th percentile as the estimand. The code applies a data-adaptive selection rule over a candidate set. This draft does not report that quantile at all, and Methods records the rule rather than the realised value."
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+==============================================================================
+R2-A4  POSITIVE CONTROLS FIRST
+==============================================================================
+
+--- R2-A4 on A4 control 1 literal (claim FALSE, one base-year quarter at 3.2x the normal possession count, exactly as registered): base 2009, term 2025
+    headline rho 1.5500 [1.4917, 1.6117] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 1.0000 at 2009Q3; largest relative swing 0.3548 at 2009Q3 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2009  2021:  1.550  2022:  1.550  2023:  1.550  2024:  1.550  2025:  1.550
+      base 2010  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2011  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2012  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+    anchor-matrix minimum 1.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 1.5500 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 1.0000
+    quarterly possessions regulated      mean   2572.4 var     398026.3 NB alpha raw 0.0598, detrended 0.0621
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 1.5500 (headline 1.5500)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 1.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 1.0}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 0.8938, median 0.9126, p95 0.9278
+      calibrated minimum (p5) 0.8938; bias-corrected minimum 1.6374
+    R2-A4 verdict on A4 control 1 literal (claim FALSE, one base-year quarter at 3.2x the normal possession count, exactly as registered): OVERTURNED (calibrated minimum below 1.50)
+
+--- R2-A4 on A4 control 1 calibrated (claim FALSE, artefact quarter scaled to 9.8x so that the HEADLINE is the 3.2 the register states and the swing is the 69 per cent it states): base 2009, term 2025
+    headline rho 3.2000 [3.0860, 3.3204] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 1.0000 at 2009Q3; largest relative swing 0.6875 at 2009Q3 (EXCEEDS 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2009  2021:  3.200  2022:  3.200  2023:  3.200  2024:  3.200  2025:  3.200
+      base 2010  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2011  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+      base 2012  2021:  1.000  2022:  1.000  2023:  1.000  2024:  1.000  2025:  1.000
+    anchor-matrix minimum 1.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 3.2000 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 1.0000
+    quarterly possessions regulated      mean   2789.5 var    6368421.1 NB alpha raw 0.8181, detrended 0.8445
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 3.2000 (headline 3.2000)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 1.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 1.0}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 0.8956, median 0.9121, p95 0.9273
+      calibrated minimum (p5) 0.8956; bias-corrected minimum 3.2879
+    R2-A4 verdict on A4 control 1 calibrated (claim FALSE, artefact quarter scaled to 9.8x so that the HEADLINE is the 3.2 the register states and the swing is the 69 per cent it states): OVERTURNED (calibrated minimum below 1.50; a single quarter moves rho by more than 40 per cent)
+
+--- R2-A4 on A4 control 2 (claim TRUE, genuine threefold regulated compression present at both anchor blocks): base 2009, term 2025
+    headline rho 3.0000 [2.8625, 3.1524] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 76 quarters: min rho 3.0000 at 2007Q1; largest relative swing 0.0000 at 2007Q1 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2009  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2010  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2011  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+      base 2012  2021:  3.000  2022:  3.000  2023:  3.000  2024:  3.000  2025:  3.000
+    anchor-matrix minimum 3.0000 at base 2008, term 2021
+    moratorium excluded (6 quarters): rho at the registered anchors 3.0000 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 3.0000
+    quarterly possessions regulated      mean   1640.6 var     492369.3 NB alpha raw 0.1823, detrended 0.0012
+    quarterly possessions non_regulated  mean   2500.0 var          0.0 NB alpha raw -0.0004, detrended -0.0004
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 0 and 2025Q1 0, removed -> rho 3.0000 (headline 3.0000)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 77 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 485,100
+    observed minimum of rho over 485,100 derived cells: 3.0000
+      winning cut: {'sheet': '1.4', 'num': 'poss29', 'depth': 'item5', 'conv': 'Q1', 'drop_quarter': 'none', 'base_year': 2008, 'term_year': 2021, 'rho': 3.0000000000000036}
+    bootstrap calibration (400 draws, SEED=0): minimum distribution p5 2.6291, median 2.6993, p95 2.7501
+      calibrated minimum (p5) 2.6291; bias-corrected minimum 3.3007
+    R2-A4 verdict on A4 control 2 (claim TRUE, genuine threefold regulated compression present at both anchor blocks): SURVIVES (no clause fired)
+
+  control 1 literal    returns OVERTURNED
+  control 1 calibrated returns OVERTURNED
+  control 2 (TRUE)     returns SURVIVES -> two-sided control passes
+  admissible: True
+
+==============================================================================
+R2-A4  REAL DATA
+==============================================================================
+
+--- R2-A4 on MLAR real panels 1.4, 1.6, 1.7: base 2009, term 2025
+    headline rho 5.6965 [5.4454, 5.9680] (cut: sheet 1.7 | poss29 | item5 | mean4Q | 2009->2025)
+    leave-one-quarter-out over 77 quarters: min rho 5.5429 at 2025Q1; largest relative swing 0.0314 at 2009Q3 (does not exceed 0.40)
+    anchor matrix (base rows 2008-2012, terminal columns 2021-2025):
+      base 2008  2021:  6.729  2022:  5.047  2023:  7.218  2024:  8.583  2025:  6.371
+      base 2009  2021:  6.017  2022:  4.513  2023:  6.454  2024:  7.674  2025:  5.697
+      base 2010  2021:  5.912  2022:  4.434  2023:  6.342  2024:  7.541  2025:  5.598
+      base 2011  2021:  5.806  2022:  4.354  2023:  6.227  2024:  7.405  2025:  5.497
+      base 2012  2021:  4.784  2022:  3.588  2023:  5.131  2024:  6.102  2025:  4.529
+    anchor-matrix minimum 3.5882 at base 2012, term 2022
+    moratorium excluded (6 quarters): rho at the registered anchors 5.6965 (unchanged: neither anchor year overlaps the moratorium); anchor-matrix minimum with those quarters removed 3.5882
+    quarterly possessions regulated      mean   3136.0 var    8016478.9 NB alpha raw 0.8148, detrended 0.0395
+    quarterly possessions non_regulated  mean   1676.7 var    1469564.6 NB alpha raw 0.5221, detrended 0.0262
+    one-lender bound: largest non-regulated single-quarter excess over its trailing four-quarter median, 2009Q1 468 and 2025Q2 88, removed -> rho 5.7535 (headline 5.6965)
+  pipeline discovery: 6720 non-year cells over 10 dimensions
+    D_sheet: 3 levels  ['1.4', '1.6', '1.7']
+    D_num: 2 levels  ['poss29', 'poss30']
+    D_depth: 7 levels  ['item5', 'accounts35', 'ge1.5', 'ge2.5', 'ge5', 'ge7.5', 'ge10']
+    D_conv: 6 levels  ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']
+    D_base_year: 5 levels  [2008, 2009, 2010, 2011, 2012]
+    D_term_year: 5 levels  [2021, 2022, 2023, 2024, 2025]
+    D_drop_quarter: 78 levels  ['none', '2007Q1', '2007Q2', '2007Q3', '2007Q4', '2008Q1'] ...
+    derived candidate cells: 491,400
+    observed minimum of rho over 491,400 derived cells: 1.5546
+      winning cut: {'sheet': '1.6', 'num': 'poss30', 'depth': 'accounts35', 'conv': 'Q2', 'drop_quarter': '2022Q1', 'base_year': 2012, 'term_year': 2022, 'rho': 1.5546410148835097}
+    bootstrap calibration (2000 draws, SEED=0): minimum distribution p5 1.3505, median 1.5308, p95 1.6944
+      calibrated minimum (p5) 1.3505; bias-corrected minimum 5.7204
+    R2-A4 verdict on MLAR real panels 1.4, 1.6, 1.7: OVERTURNED (calibrated minimum below 1.50)
+
+R2-A4 FINAL: OVERTURNED

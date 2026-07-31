@@ -1,0 +1,3010 @@
+{
+ "attack": "R2-A4",
+ "seed": 0,
+ "control_false_literal": {
+  "base": 2009,
+  "term": 2025,
+  "rho_headline": 1.55,
+  "rho_headline_ci95": [
+   1.4917,
+   1.6117
+  ],
+  "leave_one_quarter_out": {
+   "n_quarters": 76,
+   "min_rho": 1.0,
+   "min_quarter": "2009Q3",
+   "max_rel_swing": 0.3548,
+   "max_swing_quarter": "2009Q3",
+   "swing_exceeds_0p40": false,
+   "all": [
+    {
+     "quarter": "2007Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q1",
+     "rho": 1.7333,
+     "rel_swing": 0.1183
+    },
+    {
+     "quarter": "2009Q2",
+     "rho": 1.7333,
+     "rel_swing": 0.1183
+    },
+    {
+     "quarter": "2009Q3",
+     "rho": 1.0,
+     "rel_swing": 0.3548
+    },
+    {
+     "quarter": "2009Q4",
+     "rho": 1.7333,
+     "rel_swing": 0.1183
+    },
+    {
+     "quarter": "2010Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q1",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q2",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q3",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q4",
+     "rho": 1.55,
+     "rel_swing": 0.0
+    }
+   ]
+  },
+  "anchor_matrix": {
+   "2008": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2009": {
+    "2021": 1.55,
+    "2022": 1.55,
+    "2023": 1.55,
+    "2024": 1.55,
+    "2025": 1.55
+   },
+   "2010": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2011": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2012": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   }
+  },
+  "anchor_matrix_min": {
+   "rho": 1.0,
+   "base": 2008,
+   "term": 2021
+  },
+  "moratorium_excluded": {
+   "quarters_removed": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2"
+   ],
+   "rho_registered_anchors": 1.55,
+   "identical_to_headline": true,
+   "anchor_matrix_min": 1.0,
+   "anchor_matrix": {
+    "2008": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2009": {
+     "2021": 1.55,
+     "2022": 1.55,
+     "2023": 1.55,
+     "2024": 1.55,
+     "2025": 1.55
+    },
+    "2010": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2011": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2012": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    }
+   },
+   "below_1p50": false
+  },
+  "entity_bound": {
+   "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+   "dispersion_regulated": {
+    "mean_quarterly_possessions": 2572.4,
+    "variance": 398026.3,
+    "nb_alpha_raw": 0.05976,
+    "nb_alpha_detrended_by_trailing_4q_median": 0.06209
+   },
+   "dispersion_non_regulated": {
+    "mean_quarterly_possessions": 2500.0,
+    "variance": 0.0,
+    "nb_alpha_raw": -0.0004,
+    "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+   },
+   "one_lender_bound": {
+    "largest_excess_base": {
+     "quarter": "2009Q1",
+     "excess_possessions": 0.0
+    },
+    "largest_excess_term": {
+     "quarter": "2025Q1",
+     "excess_possessions": 0.0
+    },
+    "rho_after_removal": 1.55,
+    "change_vs_headline": 0.0
+   }
+  },
+  "candidate_space": {
+   "pipeline_dimensions": {
+    "D_sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "D_perimeter": [
+     "('A', 'B')"
+    ],
+    "D_schedule": [
+     "none",
+     "fitted_nnls",
+     "geometric_1_2_4_8_16",
+     "band_midpoint"
+    ],
+    "D_standard": [
+     "reg2009",
+     "non2009"
+    ],
+    "D_geo": [
+     "0.0",
+     "0.05",
+     "0.1",
+     "0.15"
+    ],
+    "D_btl": [
+     "none",
+     "k=1",
+     "k=3"
+    ],
+    "D_conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "D_num": [
+     "29",
+     "30"
+    ],
+    "D_base": [
+     "arrears_cases_item5",
+     "arrears_cases_excl_in_possession",
+     "total_accounts_item35",
+     "deepest_band_only"
+    ],
+    "D_year": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ]
+   },
+   "pipeline_provenance": {
+    "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+    "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+    "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+    "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+    "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+    "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+    "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+    "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+    "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+    "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+   },
+   "pipeline_non_year_cells": 6720,
+   "derived_dimensions": {
+    "sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "num": [
+     "poss29",
+     "poss30"
+    ],
+    "depth": [
+     "item5",
+     "accounts35",
+     "ge1.5",
+     "ge2.5",
+     "ge5",
+     "ge7.5",
+     "ge10"
+    ],
+    "conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "base_year": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012"
+    ],
+    "term_year": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "drop_quarter": [
+     "none",
+     "2007Q1",
+     "2007Q2",
+     "2007Q3",
+     "2007Q4",
+     "2008Q1",
+     "2008Q2",
+     "2008Q3",
+     "2008Q4",
+     "2009Q1",
+     "2009Q2",
+     "2009Q3",
+     "2009Q4",
+     "2010Q1",
+     "2010Q2",
+     "2010Q3",
+     "2010Q4",
+     "2011Q1",
+     "2011Q2",
+     "2011Q3",
+     "2011Q4",
+     "2012Q1",
+     "2012Q2",
+     "2012Q3",
+     "2012Q4",
+     "2013Q1",
+     "2013Q2",
+     "2013Q3",
+     "2013Q4",
+     "2014Q1",
+     "2014Q2",
+     "2014Q3",
+     "2014Q4",
+     "2015Q1",
+     "2015Q2",
+     "2015Q3",
+     "2015Q4",
+     "2016Q1",
+     "2016Q2",
+     "2016Q3",
+     "2016Q4",
+     "2017Q1",
+     "2017Q2",
+     "2017Q3",
+     "2017Q4",
+     "2018Q1",
+     "2018Q2",
+     "2018Q3",
+     "2018Q4",
+     "2019Q1",
+     "2019Q2",
+     "2019Q3",
+     "2019Q4",
+     "2020Q1",
+     "2020Q2",
+     "2020Q3",
+     "2020Q4",
+     "2021Q1",
+     "2021Q2",
+     "2021Q3",
+     "2021Q4",
+     "2022Q1",
+     "2022Q2",
+     "2022Q3",
+     "2022Q4",
+     "2023Q1",
+     "2023Q2",
+     "2023Q3",
+     "2023Q4",
+     "2024Q1",
+     "2024Q2",
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4"
+    ]
+   },
+   "n_derived_cells": 485100
+  },
+  "observed_min_over_cutset": 1.0,
+  "observed_min_winning_cut": {
+   "sheet": "1.4",
+   "num": "poss29",
+   "depth": "item5",
+   "conv": "Q1",
+   "drop_quarter": "none",
+   "base_year": 2008,
+   "term_year": 2021,
+   "rho": 1.0
+  },
+  "bootstrap_calibration": {
+   "draws": 400,
+   "seed": 0,
+   "bootstrap_min_p5": 0.8938,
+   "bootstrap_min_median": 0.9126,
+   "bootstrap_min_p95": 0.9278,
+   "observed_min": 1.0,
+   "bias_corrected_min": 1.6374,
+   "calibrated_minimum_used": 0.8938,
+   "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+  },
+  "verdict": "OVERTURNED",
+  "reasons": [
+   "calibrated minimum below 1.50"
+  ],
+  "fires": true
+ },
+ "control_false_calibrated": {
+  "base": 2009,
+  "term": 2025,
+  "rho_headline": 3.2,
+  "rho_headline_ci95": [
+   3.086,
+   3.3204
+  ],
+  "leave_one_quarter_out": {
+   "n_quarters": 76,
+   "min_rho": 1.0,
+   "min_quarter": "2009Q3",
+   "max_rel_swing": 0.6875,
+   "max_swing_quarter": "2009Q3",
+   "swing_exceeds_0p40": true,
+   "all": [
+    {
+     "quarter": "2007Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q1",
+     "rho": 3.9333,
+     "rel_swing": 0.2292
+    },
+    {
+     "quarter": "2009Q2",
+     "rho": 3.9333,
+     "rel_swing": 0.2292
+    },
+    {
+     "quarter": "2009Q3",
+     "rho": 1.0,
+     "rel_swing": 0.6875
+    },
+    {
+     "quarter": "2009Q4",
+     "rho": 3.9333,
+     "rel_swing": 0.2292
+    },
+    {
+     "quarter": "2010Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q1",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q2",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q3",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q4",
+     "rho": 3.2,
+     "rel_swing": 0.0
+    }
+   ]
+  },
+  "anchor_matrix": {
+   "2008": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2009": {
+    "2021": 3.2,
+    "2022": 3.2,
+    "2023": 3.2,
+    "2024": 3.2,
+    "2025": 3.2
+   },
+   "2010": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2011": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   },
+   "2012": {
+    "2021": 1.0,
+    "2022": 1.0,
+    "2023": 1.0,
+    "2024": 1.0,
+    "2025": 1.0
+   }
+  },
+  "anchor_matrix_min": {
+   "rho": 1.0,
+   "base": 2008,
+   "term": 2021
+  },
+  "moratorium_excluded": {
+   "quarters_removed": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2"
+   ],
+   "rho_registered_anchors": 3.2,
+   "identical_to_headline": true,
+   "anchor_matrix_min": 1.0,
+   "anchor_matrix": {
+    "2008": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2009": {
+     "2021": 3.2,
+     "2022": 3.2,
+     "2023": 3.2,
+     "2024": 3.2,
+     "2025": 3.2
+    },
+    "2010": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2011": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    },
+    "2012": {
+     "2021": 1.0,
+     "2022": 1.0,
+     "2023": 1.0,
+     "2024": 1.0,
+     "2025": 1.0
+    }
+   },
+   "below_1p50": false
+  },
+  "entity_bound": {
+   "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+   "dispersion_regulated": {
+    "mean_quarterly_possessions": 2789.5,
+    "variance": 6368421.1,
+    "nb_alpha_raw": 0.81808,
+    "nb_alpha_detrended_by_trailing_4q_median": 0.8445
+   },
+   "dispersion_non_regulated": {
+    "mean_quarterly_possessions": 2500.0,
+    "variance": 0.0,
+    "nb_alpha_raw": -0.0004,
+    "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+   },
+   "one_lender_bound": {
+    "largest_excess_base": {
+     "quarter": "2009Q1",
+     "excess_possessions": 0.0
+    },
+    "largest_excess_term": {
+     "quarter": "2025Q1",
+     "excess_possessions": 0.0
+    },
+    "rho_after_removal": 3.2,
+    "change_vs_headline": 0.0
+   }
+  },
+  "candidate_space": {
+   "pipeline_dimensions": {
+    "D_sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "D_perimeter": [
+     "('A', 'B')"
+    ],
+    "D_schedule": [
+     "none",
+     "fitted_nnls",
+     "geometric_1_2_4_8_16",
+     "band_midpoint"
+    ],
+    "D_standard": [
+     "reg2009",
+     "non2009"
+    ],
+    "D_geo": [
+     "0.0",
+     "0.05",
+     "0.1",
+     "0.15"
+    ],
+    "D_btl": [
+     "none",
+     "k=1",
+     "k=3"
+    ],
+    "D_conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "D_num": [
+     "29",
+     "30"
+    ],
+    "D_base": [
+     "arrears_cases_item5",
+     "arrears_cases_excl_in_possession",
+     "total_accounts_item35",
+     "deepest_band_only"
+    ],
+    "D_year": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ]
+   },
+   "pipeline_provenance": {
+    "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+    "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+    "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+    "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+    "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+    "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+    "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+    "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+    "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+    "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+   },
+   "pipeline_non_year_cells": 6720,
+   "derived_dimensions": {
+    "sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "num": [
+     "poss29",
+     "poss30"
+    ],
+    "depth": [
+     "item5",
+     "accounts35",
+     "ge1.5",
+     "ge2.5",
+     "ge5",
+     "ge7.5",
+     "ge10"
+    ],
+    "conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "base_year": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012"
+    ],
+    "term_year": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "drop_quarter": [
+     "none",
+     "2007Q1",
+     "2007Q2",
+     "2007Q3",
+     "2007Q4",
+     "2008Q1",
+     "2008Q2",
+     "2008Q3",
+     "2008Q4",
+     "2009Q1",
+     "2009Q2",
+     "2009Q3",
+     "2009Q4",
+     "2010Q1",
+     "2010Q2",
+     "2010Q3",
+     "2010Q4",
+     "2011Q1",
+     "2011Q2",
+     "2011Q3",
+     "2011Q4",
+     "2012Q1",
+     "2012Q2",
+     "2012Q3",
+     "2012Q4",
+     "2013Q1",
+     "2013Q2",
+     "2013Q3",
+     "2013Q4",
+     "2014Q1",
+     "2014Q2",
+     "2014Q3",
+     "2014Q4",
+     "2015Q1",
+     "2015Q2",
+     "2015Q3",
+     "2015Q4",
+     "2016Q1",
+     "2016Q2",
+     "2016Q3",
+     "2016Q4",
+     "2017Q1",
+     "2017Q2",
+     "2017Q3",
+     "2017Q4",
+     "2018Q1",
+     "2018Q2",
+     "2018Q3",
+     "2018Q4",
+     "2019Q1",
+     "2019Q2",
+     "2019Q3",
+     "2019Q4",
+     "2020Q1",
+     "2020Q2",
+     "2020Q3",
+     "2020Q4",
+     "2021Q1",
+     "2021Q2",
+     "2021Q3",
+     "2021Q4",
+     "2022Q1",
+     "2022Q2",
+     "2022Q3",
+     "2022Q4",
+     "2023Q1",
+     "2023Q2",
+     "2023Q3",
+     "2023Q4",
+     "2024Q1",
+     "2024Q2",
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4"
+    ]
+   },
+   "n_derived_cells": 485100
+  },
+  "observed_min_over_cutset": 1.0,
+  "observed_min_winning_cut": {
+   "sheet": "1.4",
+   "num": "poss29",
+   "depth": "item5",
+   "conv": "Q1",
+   "drop_quarter": "none",
+   "base_year": 2008,
+   "term_year": 2021,
+   "rho": 1.0
+  },
+  "bootstrap_calibration": {
+   "draws": 400,
+   "seed": 0,
+   "bootstrap_min_p5": 0.8956,
+   "bootstrap_min_median": 0.9121,
+   "bootstrap_min_p95": 0.9273,
+   "observed_min": 1.0,
+   "bias_corrected_min": 3.2879,
+   "calibrated_minimum_used": 0.8956,
+   "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+  },
+  "verdict": "OVERTURNED",
+  "reasons": [
+   "calibrated minimum below 1.50",
+   "a single quarter moves rho by more than 40 per cent"
+  ],
+  "fires": true
+ },
+ "control_true": {
+  "base": 2009,
+  "term": 2025,
+  "rho_headline": 3.0,
+  "rho_headline_ci95": [
+   2.8625,
+   3.1524
+  ],
+  "leave_one_quarter_out": {
+   "n_quarters": 76,
+   "min_rho": 3.0,
+   "min_quarter": "2007Q1",
+   "max_rel_swing": 0.0,
+   "max_swing_quarter": "2007Q1",
+   "swing_exceeds_0p40": false,
+   "all": [
+    {
+     "quarter": "2007Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q1",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q2",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q3",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q4",
+     "rho": 3.0,
+     "rel_swing": 0.0
+    }
+   ]
+  },
+  "anchor_matrix": {
+   "2008": {
+    "2021": 3.0,
+    "2022": 3.0,
+    "2023": 3.0,
+    "2024": 3.0,
+    "2025": 3.0
+   },
+   "2009": {
+    "2021": 3.0,
+    "2022": 3.0,
+    "2023": 3.0,
+    "2024": 3.0,
+    "2025": 3.0
+   },
+   "2010": {
+    "2021": 3.0,
+    "2022": 3.0,
+    "2023": 3.0,
+    "2024": 3.0,
+    "2025": 3.0
+   },
+   "2011": {
+    "2021": 3.0,
+    "2022": 3.0,
+    "2023": 3.0,
+    "2024": 3.0,
+    "2025": 3.0
+   },
+   "2012": {
+    "2021": 3.0,
+    "2022": 3.0,
+    "2023": 3.0,
+    "2024": 3.0,
+    "2025": 3.0
+   }
+  },
+  "anchor_matrix_min": {
+   "rho": 3.0,
+   "base": 2008,
+   "term": 2021
+  },
+  "moratorium_excluded": {
+   "quarters_removed": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2"
+   ],
+   "rho_registered_anchors": 3.0,
+   "identical_to_headline": true,
+   "anchor_matrix_min": 3.0,
+   "anchor_matrix": {
+    "2008": {
+     "2021": 3.0,
+     "2022": 3.0,
+     "2023": 3.0,
+     "2024": 3.0,
+     "2025": 3.0
+    },
+    "2009": {
+     "2021": 3.0,
+     "2022": 3.0,
+     "2023": 3.0,
+     "2024": 3.0,
+     "2025": 3.0
+    },
+    "2010": {
+     "2021": 3.0,
+     "2022": 3.0,
+     "2023": 3.0,
+     "2024": 3.0,
+     "2025": 3.0
+    },
+    "2011": {
+     "2021": 3.0,
+     "2022": 3.0,
+     "2023": 3.0,
+     "2024": 3.0,
+     "2025": 3.0
+    },
+    "2012": {
+     "2021": 3.0,
+     "2022": 3.0,
+     "2023": 3.0,
+     "2024": 3.0,
+     "2025": 3.0
+    }
+   },
+   "below_1p50": false
+  },
+  "entity_bound": {
+   "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+   "dispersion_regulated": {
+    "mean_quarterly_possessions": 1640.6,
+    "variance": 492369.3,
+    "nb_alpha_raw": 0.18233,
+    "nb_alpha_detrended_by_trailing_4q_median": 0.0012
+   },
+   "dispersion_non_regulated": {
+    "mean_quarterly_possessions": 2500.0,
+    "variance": 0.0,
+    "nb_alpha_raw": -0.0004,
+    "nb_alpha_detrended_by_trailing_4q_median": -0.0004
+   },
+   "one_lender_bound": {
+    "largest_excess_base": {
+     "quarter": "2009Q1",
+     "excess_possessions": 0.0
+    },
+    "largest_excess_term": {
+     "quarter": "2025Q1",
+     "excess_possessions": 0.0
+    },
+    "rho_after_removal": 3.0,
+    "change_vs_headline": 0.0
+   }
+  },
+  "candidate_space": {
+   "pipeline_dimensions": {
+    "D_sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "D_perimeter": [
+     "('A', 'B')"
+    ],
+    "D_schedule": [
+     "none",
+     "fitted_nnls",
+     "geometric_1_2_4_8_16",
+     "band_midpoint"
+    ],
+    "D_standard": [
+     "reg2009",
+     "non2009"
+    ],
+    "D_geo": [
+     "0.0",
+     "0.05",
+     "0.1",
+     "0.15"
+    ],
+    "D_btl": [
+     "none",
+     "k=1",
+     "k=3"
+    ],
+    "D_conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "D_num": [
+     "29",
+     "30"
+    ],
+    "D_base": [
+     "arrears_cases_item5",
+     "arrears_cases_excl_in_possession",
+     "total_accounts_item35",
+     "deepest_band_only"
+    ],
+    "D_year": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ]
+   },
+   "pipeline_provenance": {
+    "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+    "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+    "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+    "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+    "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+    "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+    "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+    "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+    "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+    "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+   },
+   "pipeline_non_year_cells": 6720,
+   "derived_dimensions": {
+    "sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "num": [
+     "poss29",
+     "poss30"
+    ],
+    "depth": [
+     "item5",
+     "accounts35",
+     "ge1.5",
+     "ge2.5",
+     "ge5",
+     "ge7.5",
+     "ge10"
+    ],
+    "conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "base_year": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012"
+    ],
+    "term_year": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "drop_quarter": [
+     "none",
+     "2007Q1",
+     "2007Q2",
+     "2007Q3",
+     "2007Q4",
+     "2008Q1",
+     "2008Q2",
+     "2008Q3",
+     "2008Q4",
+     "2009Q1",
+     "2009Q2",
+     "2009Q3",
+     "2009Q4",
+     "2010Q1",
+     "2010Q2",
+     "2010Q3",
+     "2010Q4",
+     "2011Q1",
+     "2011Q2",
+     "2011Q3",
+     "2011Q4",
+     "2012Q1",
+     "2012Q2",
+     "2012Q3",
+     "2012Q4",
+     "2013Q1",
+     "2013Q2",
+     "2013Q3",
+     "2013Q4",
+     "2014Q1",
+     "2014Q2",
+     "2014Q3",
+     "2014Q4",
+     "2015Q1",
+     "2015Q2",
+     "2015Q3",
+     "2015Q4",
+     "2016Q1",
+     "2016Q2",
+     "2016Q3",
+     "2016Q4",
+     "2017Q1",
+     "2017Q2",
+     "2017Q3",
+     "2017Q4",
+     "2018Q1",
+     "2018Q2",
+     "2018Q3",
+     "2018Q4",
+     "2019Q1",
+     "2019Q2",
+     "2019Q3",
+     "2019Q4",
+     "2020Q1",
+     "2020Q2",
+     "2020Q3",
+     "2020Q4",
+     "2021Q1",
+     "2021Q2",
+     "2021Q3",
+     "2021Q4",
+     "2022Q1",
+     "2022Q2",
+     "2022Q3",
+     "2022Q4",
+     "2023Q1",
+     "2023Q2",
+     "2023Q3",
+     "2023Q4",
+     "2024Q1",
+     "2024Q2",
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4"
+    ]
+   },
+   "n_derived_cells": 485100
+  },
+  "observed_min_over_cutset": 3.0,
+  "observed_min_winning_cut": {
+   "sheet": "1.4",
+   "num": "poss29",
+   "depth": "item5",
+   "conv": "Q1",
+   "drop_quarter": "none",
+   "base_year": 2008,
+   "term_year": 2021,
+   "rho": 3.0000000000000036
+  },
+  "bootstrap_calibration": {
+   "draws": 400,
+   "seed": 0,
+   "bootstrap_min_p5": 2.6291,
+   "bootstrap_min_median": 2.6993,
+   "bootstrap_min_p95": 2.7501,
+   "observed_min": 3.0,
+   "bias_corrected_min": 3.3007,
+   "calibrated_minimum_used": 2.6291,
+   "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+  },
+  "verdict": "SURVIVES",
+  "reasons": [],
+  "fires": true
+ },
+ "admissible": true,
+ "real": {
+  "base": 2009,
+  "term": 2025,
+  "rho_headline": 5.6965,
+  "rho_headline_ci95": [
+   5.4454,
+   5.968
+  ],
+  "leave_one_quarter_out": {
+   "n_quarters": 77,
+   "min_rho": 5.5429,
+   "min_quarter": "2025Q1",
+   "max_rel_swing": 0.0314,
+   "max_swing_quarter": "2009Q3",
+   "swing_exceeds_0p40": false,
+   "all": [
+    {
+     "quarter": "2007Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2007Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2008Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2009Q1",
+     "rho": 5.5904,
+     "rel_swing": 0.0186
+    },
+    {
+     "quarter": "2009Q2",
+     "rho": 5.7699,
+     "rel_swing": 0.0129
+    },
+    {
+     "quarter": "2009Q3",
+     "rho": 5.8756,
+     "rel_swing": 0.0314
+    },
+    {
+     "quarter": "2009Q4",
+     "rho": 5.5695,
+     "rel_swing": 0.0223
+    },
+    {
+     "quarter": "2010Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2010Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2011Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2012Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2013Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2014Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2015Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2016Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2017Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2018Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2019Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2020Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2021Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2022Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2023Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q2",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q3",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2024Q4",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    },
+    {
+     "quarter": "2025Q1",
+     "rho": 5.5429,
+     "rel_swing": 0.027
+    },
+    {
+     "quarter": "2025Q2",
+     "rho": 5.689,
+     "rel_swing": 0.0013
+    },
+    {
+     "quarter": "2025Q3",
+     "rho": 5.7705,
+     "rel_swing": 0.013
+    },
+    {
+     "quarter": "2025Q4",
+     "rho": 5.7871,
+     "rel_swing": 0.0159
+    },
+    {
+     "quarter": "2026Q1",
+     "rho": 5.6965,
+     "rel_swing": 0.0
+    }
+   ]
+  },
+  "anchor_matrix": {
+   "2008": {
+    "2021": 6.7294,
+    "2022": 5.0473,
+    "2023": 7.2181,
+    "2024": 8.5832,
+    "2025": 6.3712
+   },
+   "2009": {
+    "2021": 6.0168,
+    "2022": 4.5128,
+    "2023": 6.4537,
+    "2024": 7.6743,
+    "2025": 5.6965
+   },
+   "2010": {
+    "2021": 5.9123,
+    "2022": 4.4344,
+    "2023": 6.3417,
+    "2024": 7.5411,
+    "2025": 5.5976
+   },
+   "2011": {
+    "2021": 5.8056,
+    "2022": 4.3544,
+    "2023": 6.2272,
+    "2024": 7.405,
+    "2025": 5.4966
+   },
+   "2012": {
+    "2021": 4.7841,
+    "2022": 3.5882,
+    "2023": 5.1315,
+    "2024": 6.1021,
+    "2025": 4.5295
+   }
+  },
+  "anchor_matrix_min": {
+   "rho": 3.5882,
+   "base": 2012,
+   "term": 2022
+  },
+  "moratorium_excluded": {
+   "quarters_removed": [
+    "2020Q1",
+    "2020Q2",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q2"
+   ],
+   "rho_registered_anchors": 5.6965,
+   "identical_to_headline": true,
+   "anchor_matrix_min": 3.5882,
+   "anchor_matrix": {
+    "2008": {
+     "2021": 6.3102,
+     "2022": 5.0473,
+     "2023": 7.2181,
+     "2024": 8.5832,
+     "2025": 6.3712
+    },
+    "2009": {
+     "2021": 5.642,
+     "2022": 4.5128,
+     "2023": 6.4537,
+     "2024": 7.6743,
+     "2025": 5.6965
+    },
+    "2010": {
+     "2021": 5.5441,
+     "2022": 4.4344,
+     "2023": 6.3417,
+     "2024": 7.5411,
+     "2025": 5.5976
+    },
+    "2011": {
+     "2021": 5.444,
+     "2022": 4.3544,
+     "2023": 6.2272,
+     "2024": 7.405,
+     "2025": 5.4966
+    },
+    "2012": {
+     "2021": 4.4861,
+     "2022": 3.5882,
+     "2023": 5.1315,
+     "2024": 6.1021,
+     "2025": 4.5295
+    }
+   },
+   "below_1p50": false
+  },
+  "entity_bound": {
+   "untestable_limitation": "MLAR is firm-aggregated. Concentration of the non-regulated book in a few specialist, closed-book or inactive lenders cannot be tested from these data at all; what follows bounds it, and the confound remains open.",
+   "dispersion_regulated": {
+    "mean_quarterly_possessions": 3136.0,
+    "variance": 8016478.9,
+    "nb_alpha_raw": 0.81482,
+    "nb_alpha_detrended_by_trailing_4q_median": 0.03952
+   },
+   "dispersion_non_regulated": {
+    "mean_quarterly_possessions": 1676.7,
+    "variance": 1469564.6,
+    "nb_alpha_raw": 0.52215,
+    "nb_alpha_detrended_by_trailing_4q_median": 0.02621
+   },
+   "one_lender_bound": {
+    "largest_excess_base": {
+     "quarter": "2009Q1",
+     "excess_possessions": 467.5
+    },
+    "largest_excess_term": {
+     "quarter": "2025Q2",
+     "excess_possessions": 87.5
+    },
+    "rho_after_removal": 5.7535,
+    "change_vs_headline": 0.057
+   }
+  },
+  "candidate_space": {
+   "pipeline_dimensions": {
+    "D_sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "D_perimeter": [
+     "('A', 'B')"
+    ],
+    "D_schedule": [
+     "none",
+     "fitted_nnls",
+     "geometric_1_2_4_8_16",
+     "band_midpoint"
+    ],
+    "D_standard": [
+     "reg2009",
+     "non2009"
+    ],
+    "D_geo": [
+     "0.0",
+     "0.05",
+     "0.1",
+     "0.15"
+    ],
+    "D_btl": [
+     "none",
+     "k=1",
+     "k=3"
+    ],
+    "D_conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "D_num": [
+     "29",
+     "30"
+    ],
+    "D_base": [
+     "arrears_cases_item5",
+     "arrears_cases_excl_in_possession",
+     "total_accounts_item35",
+     "deepest_band_only"
+    ],
+    "D_year": [
+     "2010",
+     "2011",
+     "2012",
+     "2013",
+     "2014",
+     "2015",
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ]
+   },
+   "pipeline_provenance": {
+    "D_sheet": "MLAR instrument: book_panel(sheet=) default '1.7' plus the sheets looped over in a5_ew_perimeter.py step 6 ['1.4', '1.6']; all present in the workbook sheet list ['1.4', '1.6', '1.7']",
+    "D_perimeter": "regulated against non-regulated sub-tables, from 10_perimeter_panel.py EW_PERIM = {'regulated': 'A', 'non_regulated': 'B', 'pooled': 'C'}; the contrast itself, so it carries one level",
+    "D_schedule": "severity schedule: the base specification (none), the schedule fitted by non-negative least squares in a5_ew_perimeter.py fit_schedule(), and the fixed schedules in FIXED_SCHEDULES ['geometric_1_2_4_8_16', 'band_midpoint']",
+    "D_standard": "reference band distribution: the standards passed to compute_Q(standard=) in a5_ew_perimeter.py, ['non09', 'reg09'], that is the 2009 regulated and 2009 non-regulated band distributions (3 call sites)",
+    "D_geo": "geographic reallocation fraction f, from the literal loop `for f in [0.0, 0.05, 0.1, 0.15]` in a5_ew_perimeter.py step 5",
+    "D_btl": "product-mix multiplier: btl_rate_mult= literals in a5_ew_perimeter.py step 3 [1.0, 3.0], plus the unadjusted level; varied on the pooled instrument only, as the pipeline does, because MLAR 1.33 publishes the purpose split for the whole book",
+    "D_conv": "denominator convention, from 10_perimeter_panel.py QUARTER_CONV = ['Q1', 'Q2', 'Q3', 'Q4', 'mean4Q', 'prevQ4']",
+    "D_num": "possession numerator: MLAR items whose verified label in v2common.py MLAR_EXPECT names a possession flow, {29: 'new possessions in quarter', 30: 'possession sales in quarter'}",
+    "D_base": "denominator base: item 5 (number of loan accounts), the sum of the severity bands [21, 22, 23, 24, 25] which excludes the in-possession line, item 35 (loan book: number of loan accounts), and the deepest band alone, which a5_ew_perimeter.py varies through compute_Q(deep_only=True)",
+    "D_year": "comparison year Y against the 2009 base fixed by the register; a5_ew_perimeter.py COMPARE_YEARS = [2023, 2024, 2025] is the registered subset, and the panel runs every year the return covers"
+   },
+   "pipeline_non_year_cells": 6720,
+   "derived_dimensions": {
+    "sheet": [
+     "1.4",
+     "1.6",
+     "1.7"
+    ],
+    "num": [
+     "poss29",
+     "poss30"
+    ],
+    "depth": [
+     "item5",
+     "accounts35",
+     "ge1.5",
+     "ge2.5",
+     "ge5",
+     "ge7.5",
+     "ge10"
+    ],
+    "conv": [
+     "Q1",
+     "Q2",
+     "Q3",
+     "Q4",
+     "mean4Q",
+     "prevQ4"
+    ],
+    "base_year": [
+     "2008",
+     "2009",
+     "2010",
+     "2011",
+     "2012"
+    ],
+    "term_year": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "drop_quarter": [
+     "none",
+     "2007Q1",
+     "2007Q2",
+     "2007Q3",
+     "2007Q4",
+     "2008Q1",
+     "2008Q2",
+     "2008Q3",
+     "2008Q4",
+     "2009Q1",
+     "2009Q2",
+     "2009Q3",
+     "2009Q4",
+     "2010Q1",
+     "2010Q2",
+     "2010Q3",
+     "2010Q4",
+     "2011Q1",
+     "2011Q2",
+     "2011Q3",
+     "2011Q4",
+     "2012Q1",
+     "2012Q2",
+     "2012Q3",
+     "2012Q4",
+     "2013Q1",
+     "2013Q2",
+     "2013Q3",
+     "2013Q4",
+     "2014Q1",
+     "2014Q2",
+     "2014Q3",
+     "2014Q4",
+     "2015Q1",
+     "2015Q2",
+     "2015Q3",
+     "2015Q4",
+     "2016Q1",
+     "2016Q2",
+     "2016Q3",
+     "2016Q4",
+     "2017Q1",
+     "2017Q2",
+     "2017Q3",
+     "2017Q4",
+     "2018Q1",
+     "2018Q2",
+     "2018Q3",
+     "2018Q4",
+     "2019Q1",
+     "2019Q2",
+     "2019Q3",
+     "2019Q4",
+     "2020Q1",
+     "2020Q2",
+     "2020Q3",
+     "2020Q4",
+     "2021Q1",
+     "2021Q2",
+     "2021Q3",
+     "2021Q4",
+     "2022Q1",
+     "2022Q2",
+     "2022Q3",
+     "2022Q4",
+     "2023Q1",
+     "2023Q2",
+     "2023Q3",
+     "2023Q4",
+     "2024Q1",
+     "2024Q2",
+     "2024Q3",
+     "2024Q4",
+     "2025Q1",
+     "2025Q2",
+     "2025Q3",
+     "2025Q4",
+     "2026Q1"
+    ]
+   },
+   "n_derived_cells": 491400
+  },
+  "observed_min_over_cutset": 1.5546,
+  "observed_min_winning_cut": {
+   "sheet": "1.6",
+   "num": "poss30",
+   "depth": "accounts35",
+   "conv": "Q2",
+   "drop_quarter": "2022Q1",
+   "base_year": 2012,
+   "term_year": 2022,
+   "rho": 1.5546410148835097
+  },
+  "bootstrap_calibration": {
+   "draws": 2000,
+   "seed": 0,
+   "bootstrap_min_p5": 1.3505,
+   "bootstrap_min_median": 1.5308,
+   "bootstrap_min_p95": 1.6944,
+   "observed_min": 1.5546,
+   "bias_corrected_min": 5.7204,
+   "calibrated_minimum_used": 1.3505,
+   "definition": "calibrated minimum = 5th percentile of the bootstrap distribution of the minimum over the derived cut set, the quantity the register names; the observed minimum and a bias-corrected minimum are reported beside it"
+  },
+  "verdict": "OVERTURNED",
+  "reasons": [
+   "calibrated minimum below 1.50"
+  ]
+ },
+ "verdict": "OVERTURNED"
+}
