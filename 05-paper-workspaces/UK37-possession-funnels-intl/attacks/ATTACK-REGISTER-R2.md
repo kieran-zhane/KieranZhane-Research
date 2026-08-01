@@ -532,3 +532,39 @@ carries the perimeter contrast as a headline, these five attacks bind it. If the
 perimeter contrast is demoted to a supporting panel, that demotion must be
 recorded and the register re-pointed at whatever statistic the abstract then
 carries, by the ADVERSARY and not by the ANALYST.
+
+## APPENDED 2026-08-01: admissibility defect in R2-A3 and R2-A5
+
+Appended, not overwritten, per protocol v2 section 1. Found by the ADJUDICATOR of
+the restriction test (a different agent from either round-two role) while checking
+attacks/v2r2_results.json at source, and confirmed there.
+
+v2r2_results.json records R2-A3 with controls.control_true = {"verdict":
+"OVERTURNED", "fires": false}: the two-sided control required to show the attack
+can return SURVIVES on a case where the claim is TRUE did not do so. V2-RUN-R2.md
+line 65 states this openly. R2-A5's claim-true control is recorded as failing in
+the same way at line 111. Both attacks are nonetheless recorded "admissible": true
+and both verdicts stand in the round-two tally.
+
+Protocol v2 section 2 says an attack must be shown capable of failing before its
+result is admissible. An attack that returns OVERTURNED on a case built so the
+claim is true is not discriminating; it is returning its verdict regardless. That
+is the wave-3 defect class, one level further in. R2-A3's OVERTURNED verdict, which
+is what closed the interpretive reading of the perimeter contrast in round two,
+therefore rests on an inadmissible attack and does not stand on its own.
+
+This does NOT reinstate the interpretive claim, for two reasons recorded here so
+the point cannot later be argued the other way. First, the restriction test is
+independently admissible (all four of its controls fire, under both dispersion
+specifications) and returns UNDERPOWERED, which is terminal and may not be read as
+a survival. Second, the reclassification R2-A3 was pointed at is established here
+by an admissible route: the differential level shift is -0.46868 at 2016Q2 and
+-0.5182 at 2016Q1, 13.7 per cent of the regulated arrears denominator arrives in
+the single quarter of the move, and the MLAR workbook's own Notes sheet dates the
+second-charge move to 2016Q1. The confound is real; the attack that named it was
+not admissible evidence for it.
+
+A separate documented reporting change was found in the same pass and is not in any
+register above: sheet 1.7 carries a 2025Q2 note that some arrears cases were
+reclassified as possessions. It sits inside the terminal endpoint year of every
+window in this paper and damages any T = 2025 endpoint comparison on this series.

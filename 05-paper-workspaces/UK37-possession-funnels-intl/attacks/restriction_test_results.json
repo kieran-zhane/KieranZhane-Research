@@ -1,0 +1,5624 @@
+{
+ "script": "code/v2r3/run_restriction.py",
+ "register": "attacks/RESTRICTION-TEST-REGISTER.md",
+ "seed": 0,
+ "monte_carlo_draws": 2000,
+ "run_order": [
+  "positive controls",
+  "power check",
+  "real verdict"
+ ],
+ "deviations": [
+  {
+   "item": "phi regression, level break between the two blocks of the union",
+   "registered": "quasi-Poisson fit of log P_b,q on trend plus quarter seasonals over the union of the adjudicating windows",
+   "implemented": "the same fit plus ONE indicator for the post-bridge block. Both specifications are computed, both are printed, and the ladder is re-run under the literal one as a downgrade-only sensitivity.",
+   "why": "the union is 2009Q1-2015Q4 joined to 2018Q1-TQ4 with the bridge excised, so a single trend across the gap charges the excised relabelling step to dispersion. On the registered controls the literal fit returns phi of 2.2 (A), 2.3 (B), 10.3 (C1) and 13.8 (C2), against the register's own statement that on the controls 'estimated phi is near 1 and the power floor is exercised by cell size rather than by dispersion'. The segment indicator absorbs exactly that step and nothing else.",
+   "effect_on_the_verdict": "none. On the real panel phi is 280.05 with the indicator and 292.77 without it; both are far above the 18.13 the width floor allows at these counts, and both give UNDERPOWERED."
+  },
+  {
+   "item": "the bridge window in the non-primary variants",
+   "registered": "BRIDGE, excised: 2015 to 2018 (or 2013 to 2018 under the fallback). No bridge is stated for V3.",
+   "implemented": "each variant's bridge is the gap between its own pre end and its own post base: V1 and V4 2015-2018, V2 2013-2018, V3 2015-2019.",
+   "why": "that is the only definition under which the register's required tiling identity rho_full = rho_pre x rho_bridge x rho_post holds for every variant. It reproduces the registered bridge exactly for V1, V2 and V4.",
+   "effect_on_the_verdict": "none; the reclassification finding is read off the primary variant, whose bridge is the registered 2015-2018."
+  },
+  {
+   "item": "the break set for the R2-A3 step 2 estimator at 2015Q2",
+   "registered": "run the R2-A3 step 2 level-shift estimator unchanged at 2014Q2 and 2015Q2, with the break set at the tested date",
+   "implemented": "at 2014Q2, R2-A3's registered break set exactly, ['2014Q2','2016Q2','2020Q1'], target 2014Q2. At 2015Q2, the same set with the tested pre-window date substituted for the other pre-window candidate, ['2015Q2','2016Q2','2020Q1'], target 2015Q2. Four further specifications (single-break and joint) are computed and printed as supplementary.",
+   "why": "2015Q2 is not in R2-A3's break set, and 2014Q2 and 2015Q2 are four quarters apart, so carrying both dummies alongside a linear trend is near-collinear. Substitution keeps exactly one pre-window break dummy in the model, as R2-A3 had.",
+   "effect_on_the_verdict": "none. The integrity branch does not fire under the primary specification (|gamma_R - gamma_N| = 0.245 at 2014Q2 and 0.277 at 2015Q2, both below 0.35), nor under three of the four supplementary ones; and because step 3(c) makes the worse informative variant govern regardless, the branch can only change which variant is allowed to be BETTER."
+  },
+  {
+   "item": "width floor read on the governing interval as well as on SE",
+   "registered": "SE(ln rho_stable) <= 0.20, equivalently the ratio of upper to lower 95 per cent bound is at or below 2.20",
+   "implemented": "the floor fails if the analytic SE exceeds 0.20 OR if the governing (wider of analytic and Monte Carlo) interval ratio exceeds 2.20.",
+   "why": "the register gives the two as equivalent; they separate only when register rule 2 makes a Monte Carlo interval govern. Taking both is the conservative reading.",
+   "effect_on_the_verdict": "none on the real panel, where no cell is below 50 possessions and no Monte Carlo interval is computed."
+  },
+  {
+   "item": "control arrears stocks are not redrawn",
+   "registered": "all control counts are Poisson draws about the stated means with SEED = 0",
+   "implemented": "quarterly POSSESSION counts are Poisson draws with SEED = 0; arrears stocks are the construction's exact means.",
+   "why": "the register's inference section fixes arrears stocks as fixed administrative counts, and its control section says 'quarterly possession counts are generated as Poisson draws'. Redrawing the denominator would contradict the stated variance model.",
+   "effect_on_the_verdict": "none; all four controls return their required verdicts."
+  }
+ ],
+ "panel": {
+  "path": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/data/raw/mlar-statistics-detailed-long-run.xlsx",
+  "sha256": "b0afc4d91697632cb05ebf8458e303d828dc5214679cf7c5358270de036e7a6d",
+  "sheet": "1.7 (arrears in detail, unsecuritised and securitised)",
+  "loader": "code/v2r2/r2common.py mlar_panel() -- the headline's own assembly; no re-derivation of books, arrears or possessions",
+  "sub_tables": {
+   "regulated": "section A",
+   "non_regulated": "section B"
+  },
+  "items": {
+   "possessions": "item 29, new possessions in quarter",
+   "arrears_cases": "item 5, accounts in arrears >= 1.5 per cent of balance"
+  }
+ },
+ "perimeter_dates": [
+  {
+   "date": "2004-10-31",
+   "quarter": "2004Q4",
+   "event": "Mortgage Day. First-charge owner-occupier loans originated before this date are not regulated mortgage contracts and sit in the non-regulated book for their whole life. Continuous runoff, not a dated break.",
+   "used_to_move_a_window": false,
+   "source": "FSMA 2000 (Regulated Activities) Order 2001, art. 61; commencement 31 October 2004"
+  },
+  {
+   "date": "2014-04-01",
+   "quarter": "2014Q2",
+   "event": "Consumer credit regulation transfers from the OFT to the FCA. Candidate perimeter and reporting-population date.",
+   "used_to_move_a_window": "only via the mechanical integrity branch",
+   "source": "Financial Services Act 2012; FCA CONC"
+  },
+  {
+   "date": "2015-03-21",
+   "quarter": "2015Q2",
+   "event": "Opening of the MCD early-adoption period. Candidate smearing date.",
+   "used_to_move_a_window": "only via the mechanical integrity branch",
+   "source": "Mortgage Credit Directive Order 2015 (SI 2015/910)"
+  },
+  {
+   "date": "2016-03-21",
+   "quarter": "2016Q2",
+   "event": "MCD implementation. Second charge into MCOB; consumer buy-to-let regime begins. Break treated as smeared across 2016Q1 to 2016Q3.",
+   "used_to_move_a_window": true,
+   "source": "Directive 2014/17/EU; SI 2015/910"
+  },
+  {
+   "date": "2016-04-01",
+   "quarter": "2016Q2",
+   "event": "SDLT surcharge on additional properties. Not a perimeter move but a genuine buy-to-let shock on the same date, so 2016 may not be treated as clean.",
+   "used_to_move_a_window": true,
+   "source": "Finance Act 2016, s.128 and Sch.11"
+  },
+  {
+   "date": "2017-04-06",
+   "quarter": "2017Q2",
+   "event": "Section 24 phase-in: restriction of buy-to-let finance cost relief. A real non-regulated-book shock inside the early post window. Reported as a limitation, not used to move a window.",
+   "used_to_move_a_window": false,
+   "source": "Finance (No. 2) Act 2015, s.24"
+  },
+  {
+   "date": "2020-03-26",
+   "quarter": "2020Q1",
+   "event": "COVID stay on possession proceedings begins in England and Wales; FCA payment deferrals suppress recorded arrears asymmetrically.",
+   "used_to_move_a_window": "no endpoint may be 2020 or 2021",
+   "source": "CPR PD 51Z; FCA mortgage payment deferral guidance"
+  },
+  {
+   "date": "2021-05-31",
+   "quarter": "2021Q2",
+   "event": "End of the COVID stay on possession proceedings in England and Wales.",
+   "used_to_move_a_window": "no endpoint may be 2020 or 2021",
+   "source": "CPR 55.29 as amended"
+  },
+  {
+   "date": "2023-06-26",
+   "quarter": "2023Q2",
+   "event": "Mortgage Charter. A conduct event INSIDE the claimed mechanism; it must NOT be excluded by any window.",
+   "used_to_move_a_window": false,
+   "source": "HM Treasury Mortgage Charter, June 2023"
+  }
+ ],
+ "mlar_note_changes": [
+  {
+   "sheet": "1.11",
+   "row": 35,
+   "quarters": [
+    "2019Q4",
+    "2020Q1"
+   ],
+   "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 2020 Q1 and 2019 Q4."
+  },
+  {
+   "sheet": "1.11",
+   "row": 36,
+   "quarters": [
+    "2024Q3"
+   ],
+   "text": "(b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions to a number of series that include unsecuritised balances from 2024 Q3 onwards, including a decrease in the total regulated unsecuritised balances by a"
+  },
+  {
+   "sheet": "1.21",
+   "row": 63,
+   "quarters": [
+    "2019Q4"
+   ],
+   "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 2019 Q4."
+  },
+  {
+   "sheet": "1.32",
+   "row": 119,
+   "quarters": [
+    "2020Q2"
+   ],
+   "text": "(b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regulated loans in 2020 Q2."
+  },
+  {
+   "sheet": "1.33",
+   "row": 154,
+   "quarters": [
+    "2015Q1"
+   ],
+   "text": "(b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since 2015 Q1."
+  },
+  {
+   "sheet": "1.6",
+   "row": 209,
+   "quarters": [
+    "2025Q2"
+   ],
+   "text": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to reporting."
+  },
+  {
+   "sheet": "1.7",
+   "row": 203,
+   "quarters": [
+    "2025Q2"
+   ],
+   "text": "(b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to reporting."
+  },
+  {
+   "sheet": "Notes",
+   "row": 20,
+   "quarters": [
+    "2015Q4"
+   ],
+   "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+  },
+  {
+   "sheet": "Notes",
+   "row": 21,
+   "quarters": [
+    "2016Q1"
+   ],
+   "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+  }
+ ],
+ "control_construction_audit_noiseless": {
+  "control_A": {
+   "computed": {
+    "rho_pre": 1.0,
+    "rho_post": 1.0,
+    "rho_bridge": 2.99043,
+    "rho_full": 2.99043,
+    "rho_stable": 1.0
+   },
+   "register_states": {
+    "rho_pre": 1.0,
+    "rho_post": 1.0,
+    "rho_bridge": 2.9904,
+    "rho_full": 2.9904,
+    "rho_stable": 1.0
+   },
+   "max_abs_rel_diff_pct": 0.001
+  },
+  "control_B": {
+   "computed": {
+    "rho_pre": 1.5098,
+    "rho_post": 1.51559,
+    "rho_bridge": 3.48525,
+    "rho_full": 7.9751,
+    "rho_stable": 2.7699
+   },
+   "register_states": {
+    "rho_pre": 1.5098,
+    "rho_post": 1.5177,
+    "rho_bridge": 3.4947,
+    "rho_full": 8.0079,
+    "rho_stable": 2.7747
+   },
+   "max_abs_rel_diff_pct": 0.4096
+  }
+ },
+ "controls": {
+  "control_A": {
+   "required": "COLLAPSES",
+   "verdict": "COLLAPSES",
+   "pass": true,
+   "description": "compression FALSE by construction; only the relabelling moves the reported series",
+   "construction": {
+    "kind": "A",
+    "seed": 0,
+    "decay_per_quarter": 0.985,
+    "r_core_arrears_2009Q1": 200000,
+    "n_core_arrears_2009Q1": 40000,
+    "sc_arrears_2009Q1": 80000,
+    "intensities": {
+     "r_core_2009": 0.05,
+     "n_core": 0.05,
+     "sc": 0.008
+    },
+    "r_core_intensity_fall_2009_to_T": 1.0,
+    "relabelling_quarter": "2016Q2",
+    "true_rho_pre": 1.0,
+    "true_compression_everywhere": "1.000 in both books over every window",
+    "poisson_draws": "quarterly possession counts only; arrears stocks are fixed administrative counts"
+   },
+   "result": {
+    "label": "control_A",
+    "T": 2025,
+    "S": 16,
+    "years_complete": [
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "headline_arrears_convention": "mean4Q",
+    "other_arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "phi": {
+     "used": 1.28079,
+     "spec_used": "segment_dummy",
+     "detail": {
+      "quarters_used": 60,
+      "window": [
+       "2009Q1",
+       "2015Q4",
+       "2018Q1",
+       "2025Q4"
+      ],
+      "literal": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.69004,
+         "n": 60,
+         "df": 55
+        },
+        "non_regulated": {
+         "phi": 2.18153,
+         "n": 60,
+         "df": 55
+        }
+       },
+       "phi": 2.18153
+      },
+      "segment_dummy": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.28079,
+         "n": 60,
+         "df": 54
+        },
+        "non_regulated": {
+         "phi": 1.05437,
+         "n": 60,
+         "df": 54
+        }
+       },
+       "phi": 1.28079
+      }
+     }
+    },
+    "level_shifts": {
+     "2016Q2": {
+      "status": "run",
+      "target_break": "2016Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.27008,
+        "se": 0.01007,
+        "trend_per_quarter": 0.000563
+       },
+       "non_regulated": {
+        "gamma": 0.82361,
+        "se": 0.02384,
+        "trend_per_quarter": 0.000671
+       }
+      },
+      "difference_R_minus_N": -1.09368,
+      "difference_se": 0.02204,
+      "difference_ci95": [
+       -1.13772,
+       -1.04965
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.01697,
+        "se": 0.01071,
+        "trend_per_quarter": 0.000563
+       },
+       "non_regulated": {
+        "gamma": -0.02935,
+        "se": 0.03082,
+        "trend_per_quarter": 0.000671
+       }
+      },
+      "difference_R_minus_N": 0.01238,
+      "difference_se": 0.02767,
+      "difference_ci95": [
+       -0.04291,
+       0.06767
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.00415,
+        "se": 0.01369,
+        "trend_per_quarter": 0.000211
+       },
+       "non_regulated": {
+        "gamma": 0.0324,
+        "se": 0.02704,
+        "trend_per_quarter": -0.00051
+       }
+      },
+      "difference_R_minus_N": -0.03655,
+      "difference_se": 0.02059,
+      "difference_ci95": [
+       -0.07769,
+       0.0046
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "level_shifts_supplementary": {
+     "2014Q2_single_break": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.08563,
+        "se": 0.07861,
+        "trend_per_quarter": -0.004113
+       },
+       "non_regulated": {
+        "gamma": 0.19325,
+        "se": 0.23689,
+        "trend_per_quarter": 0.014131
+       }
+      },
+      "difference_R_minus_N": -0.27888,
+      "difference_se": 0.31447,
+      "difference_ci95": [
+       -0.90691,
+       0.34916
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_single_break": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.15924,
+        "se": 0.07237,
+        "trend_per_quarter": -0.002458
+       },
+       "non_regulated": {
+        "gamma": 0.48333,
+        "se": 0.20884,
+        "trend_per_quarter": 0.007855
+       }
+      },
+      "difference_R_minus_N": -0.64256,
+      "difference_se": 0.27961,
+      "difference_ci95": [
+       -1.20099,
+       -0.08414
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2_joint": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.02089,
+        "se": 0.00983,
+        "trend_per_quarter": 0.000532
+       },
+       "non_regulated": {
+        "gamma": -0.06066,
+        "se": 0.0265,
+        "trend_per_quarter": 0.000422
+       }
+      },
+      "difference_R_minus_N": 0.03977,
+      "difference_se": 0.02231,
+      "difference_ci95": [
+       -0.00482,
+       0.08436
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_joint": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": 0.00874,
+        "se": 0.01001,
+        "trend_per_quarter": 0.000532
+       },
+       "non_regulated": {
+        "gamma": 0.06984,
+        "se": 0.02631,
+        "trend_per_quarter": 0.000422
+       }
+      },
+      "difference_R_minus_N": -0.0611,
+      "difference_se": 0.02168,
+      "difference_ci95": [
+       -0.10444,
+       -0.01776
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": true,
+      "fires": false
+     }
+    },
+    "integrity_branch": {
+     "fires": false,
+     "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+     "at_2014Q2": false,
+     "at_2015Q2": false,
+     "supplementary_specs_fire": {
+      "2014Q2_single_break": false,
+      "2015Q2_single_break": true,
+      "2014Q2_joint": false,
+      "2015Q2_joint": false
+     },
+     "primary_variant": "V1"
+    },
+    "variants": {
+     "V1": {
+      "name": "V1",
+      "primary": true,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9734.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 6871.0,
+        "A": 136055.428
+       },
+       "regulated|2018": {
+        "P": 6150.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 3936.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2624.0,
+        "A": 117326.899
+       },
+       "non_regulated|2015": {
+        "P": 1856.0,
+        "A": 81633.257
+       },
+       "non_regulated|2018": {
+        "P": 1121.0,
+        "A": 22697.636
+       },
+       "non_regulated|2025": {
+        "P": 752.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.002041,
+      "rho_bridge": 2.834143,
+      "rho_post": 1.048171,
+      "rho_full": 2.976731,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 1.062276,
+      "ln_rho_stable": 0.060414,
+      "se_ln_rho_stable": 0.085939,
+      "phi_used": 1.28079,
+      "sum_inverse_P_8cells": 0.003806677,
+      "ci95_analytic": [
+       0.897604,
+       1.257158
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       0.897604,
+       1.257158
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.40057,
+      "LB": 0.897604,
+      "MDE80": 1.272267,
+      "min_cell_P": 752.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 1.002041,
+      "rho_bridge_se": 0.047194,
+      "rho_bridge_ci95": [
+       2.583743,
+       3.10881
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "COLLAPSES"
+     },
+     "V2": {
+      "name": "V2",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2013
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2013,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 4,
+      "L_post": 7,
+      "k": 1.454545,
+      "cells": {
+       "regulated|2009": {
+        "P": 9734.0,
+        "A": 195544.831
+       },
+       "regulated|2013": {
+        "P": 7771.0,
+        "A": 153541.588
+       },
+       "regulated|2018": {
+        "P": 6150.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 3936.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2624.0,
+        "A": 117326.899
+       },
+       "non_regulated|2013": {
+        "P": 2091.0,
+        "A": 92124.953
+       },
+       "non_regulated|2018": {
+        "P": 1121.0,
+        "A": 22697.636
+       },
+       "non_regulated|2025": {
+        "P": 752.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 0.99817,
+      "rho_bridge": 2.845134,
+      "rho_post": 1.048171,
+      "rho_full": 2.976731,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 1.067979,
+      "ln_rho_stable": 0.065768,
+      "se_ln_rho_stable": 0.100526,
+      "phi_used": 1.28079,
+      "sum_inverse_P_8cells": 0.003729268,
+      "ci95_analytic": [
+       0.876987,
+       1.300565
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       0.876987,
+       1.300565
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.48299,
+      "LB": 0.876987,
+      "MDE80": 1.325346,
+      "min_cell_P": 752.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 0.99817,
+      "rho_bridge_se": 0.046132,
+      "rho_bridge_ci95": [
+       2.599169,
+       3.114375
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "COLLAPSES"
+     },
+     "V3": {
+      "name": "V3",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2019,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2019
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 6,
+      "k": 1.333333,
+      "cells": {
+       "regulated|2009": {
+        "P": 9734.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 6871.0,
+        "A": 136055.428
+       },
+       "regulated|2019": {
+        "P": 5775.0,
+        "A": 149562.803
+       },
+       "regulated|2025": {
+        "P": 3936.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2624.0,
+        "A": 117326.899
+       },
+       "non_regulated|2015": {
+        "P": 1856.0,
+        "A": 81633.257
+       },
+       "non_regulated|2019": {
+        "P": 1114.0,
+        "A": 21366.115
+       },
+       "non_regulated|2025": {
+        "P": 752.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.002041,
+      "rho_bridge": 2.999332,
+      "rho_post": 0.990443,
+      "rho_full": 2.976731,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 0.989966,
+      "ln_rho_stable": -0.010085,
+      "se_ln_rho_stable": 0.093298,
+      "phi_used": 1.28079,
+      "sum_inverse_P_8cells": 0.003822841,
+      "ci95_analytic": [
+       0.824524,
+       1.188603
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       0.824524,
+       1.188603
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.44156,
+      "LB": 0.824524,
+      "MDE80": 1.298773,
+      "min_cell_P": 752.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 0.990443,
+      "rho_bridge_se": 0.047413,
+      "rho_bridge_ci95": [
+       2.733164,
+       3.291419
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "COLLAPSES"
+     },
+     "V4": {
+      "name": "V4",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "Q4",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9734.0,
+        "A": 191134.325
+       },
+       "regulated|2015": {
+        "P": 6871.0,
+        "A": 132986.703
+       },
+       "regulated|2018": {
+        "P": 6150.0,
+        "A": 155299.844
+       },
+       "regulated|2025": {
+        "P": 3936.0,
+        "A": 101715.11
+       },
+       "non_regulated|2009": {
+        "P": 2624.0,
+        "A": 114680.595
+       },
+       "non_regulated|2015": {
+        "P": 1856.0,
+        "A": 79792.022
+       },
+       "non_regulated|2018": {
+        "P": 1121.0,
+        "A": 22185.692
+       },
+       "non_regulated|2025": {
+        "P": 752.0,
+        "A": 14530.73
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.002041,
+      "rho_bridge": 2.834143,
+      "rho_post": 1.048171,
+      "rho_full": 2.976731,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 1.062276,
+      "ln_rho_stable": 0.060414,
+      "se_ln_rho_stable": 0.085939,
+      "phi_used": 1.28079,
+      "sum_inverse_P_8cells": 0.003806677,
+      "ci95_analytic": [
+       0.897604,
+       1.257158
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       0.897604,
+       1.257158
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.40057,
+      "LB": 0.897604,
+      "MDE80": 1.272267,
+      "min_cell_P": 752.0,
+      "min_cell_A": 14530.73,
+      "min_segment_rho": 1.002041,
+      "rho_bridge_se": 0.047194,
+      "rho_bridge_ci95": [
+       2.583743,
+       3.10881
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "COLLAPSES"
+     }
+    },
+    "undocumented_break_scan": {
+     "any_fires": false,
+     "note": "not run"
+    },
+    "perimeter_jump_2016Q2": {
+     "status": "run",
+     "quarter": "2016Q2",
+     "preceding_quarters": [
+      "2015Q2",
+      "2015Q3",
+      "2015Q4",
+      "2016Q1"
+     ],
+     "regulated": {
+      "A_at_break": 180637.833,
+      "mean_prev_4Q": 134014.597,
+      "change": 46623.237,
+      "change_pct": 34.7897
+     },
+     "non_regulated": {
+      "A_at_break": 25805.405,
+      "mean_prev_4Q": 80408.758,
+      "change": -54603.353,
+      "change_pct": -67.9072
+     },
+     "implied_share_of_regulated_arrears_denominator": 0.258103,
+     "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+    },
+    "decision": {
+     "verdict": "COLLAPSES",
+     "step": "2",
+     "primary_variant": "V1",
+     "LB": 0.897604,
+     "downgrades_applied": [],
+     "reason": "LB = 0.8976 read against 2.20 / 1.50",
+     "notes": []
+    },
+    "reclassification_finding": {
+     "label": "SUBSTANTIALLY_RECLASSIFICATION",
+     "condition_i_verdict_COLLAPSES": true,
+     "condition_ii_rho_full_ge_2.20": true,
+     "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": true,
+     "rho_full": 2.976731,
+     "rho_bridge": 2.834143,
+     "rho_bridge_ci95": [
+      2.583743,
+      3.10881
+     ],
+     "bridge_below_1": false
+    }
+   }
+  },
+  "control_B": {
+   "required": "SURVIVES",
+   "verdict": "SURVIVES",
+   "pass": true,
+   "description": "compression TRUE by construction; the same relabelling laid underneath",
+   "construction": {
+    "kind": "B",
+    "seed": 0,
+    "decay_per_quarter": 0.985,
+    "r_core_arrears_2009Q1": 200000,
+    "n_core_arrears_2009Q1": 40000,
+    "sc_arrears_2009Q1": 80000,
+    "intensities": {
+     "r_core_2009": 0.05,
+     "n_core": 0.05,
+     "sc": 0.008
+    },
+    "r_core_intensity_fall_2009_to_T": 3.0,
+    "relabelling_quarter": "2016Q2",
+    "true_rho_pre": 1.509803648477105,
+    "true_compression_everywhere": "R core falls by a factor of 3.00 from 2009 to T",
+    "poisson_draws": "quarterly possession counts only; arrears stocks are fixed administrative counts"
+   },
+   "result": {
+    "label": "control_B",
+    "T": 2025,
+    "S": 16,
+    "years_complete": [
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "headline_arrears_convention": "mean4Q",
+    "other_arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "phi": {
+     "used": 1.26367,
+     "spec_used": "segment_dummy",
+     "detail": {
+      "quarters_used": 60,
+      "window": [
+       "2009Q1",
+       "2015Q4",
+       "2018Q1",
+       "2025Q4"
+      ],
+      "literal": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.94432,
+         "n": 60,
+         "df": 55
+        },
+        "non_regulated": {
+         "phi": 2.32127,
+         "n": 60,
+         "df": 55
+        }
+       },
+       "phi": 2.32127
+      },
+      "segment_dummy": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.26367,
+         "n": 60,
+         "df": 54
+        },
+        "non_regulated": {
+         "phi": 1.07805,
+         "n": 60,
+         "df": 54
+        }
+       },
+       "phi": 1.26367
+      }
+     }
+    },
+    "level_shifts": {
+     "2016Q2": {
+      "status": "run",
+      "target_break": "2016Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.23528,
+        "se": 0.01362,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": 0.82463,
+        "se": 0.0221,
+        "trend_per_quarter": 0.000404
+       }
+      },
+      "difference_R_minus_N": -1.05991,
+      "difference_se": 0.02205,
+      "difference_ci95": [
+       -1.10397,
+       -1.01585
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04663,
+        "se": 0.01618,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": -0.01437,
+        "se": 0.02382,
+        "trend_per_quarter": 0.000404
+       }
+      },
+      "difference_R_minus_N": -0.03226,
+      "difference_se": 0.0276,
+      "difference_ci95": [
+       -0.08742,
+       0.0229
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04358,
+        "se": 0.01638,
+        "trend_per_quarter": -0.015425
+       },
+       "non_regulated": {
+        "gamma": 0.00541,
+        "se": 0.02184,
+        "trend_per_quarter": -2.2e-05
+       }
+      },
+      "difference_R_minus_N": -0.04899,
+      "difference_se": 0.02028,
+      "difference_ci95": [
+       -0.08952,
+       -0.00846
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": true,
+      "fires": false
+     }
+    },
+    "level_shifts_supplementary": {
+     "2014Q2_single_break": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.11263,
+        "se": 0.07132,
+        "trend_per_quarter": -0.018622
+       },
+       "non_regulated": {
+        "gamma": 0.21089,
+        "se": 0.23126,
+        "trend_per_quarter": 0.013738
+       }
+      },
+      "difference_R_minus_N": -0.32352,
+      "difference_se": 0.3013,
+      "difference_ci95": [
+       -0.92525,
+       0.27821
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_single_break": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.17667,
+        "se": 0.05876,
+        "trend_per_quarter": -0.017119
+       },
+       "non_regulated": {
+        "gamma": 0.4752,
+        "se": 0.21764,
+        "trend_per_quarter": 0.00796
+       }
+      },
+      "difference_R_minus_N": -0.65187,
+      "difference_se": 0.27334,
+      "difference_ci95": [
+       -1.19776,
+       -0.10597
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2_joint": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.03745,
+        "se": 0.01587,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": -0.02322,
+        "se": 0.03412,
+        "trend_per_quarter": 0.000334
+       }
+      },
+      "difference_R_minus_N": -0.01424,
+      "difference_se": 0.02843,
+      "difference_ci95": [
+       -0.07108,
+       0.0426
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_joint": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.02046,
+        "se": 0.01378,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": 0.01974,
+        "se": 0.03492,
+        "trend_per_quarter": 0.000334
+       }
+      },
+      "difference_R_minus_N": -0.0402,
+      "difference_se": 0.02483,
+      "difference_ci95": [
+       -0.08984,
+       0.00944
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "integrity_branch": {
+     "fires": false,
+     "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+     "at_2014Q2": false,
+     "at_2015Q2": false,
+     "supplementary_specs_fire": {
+      "2014Q2_single_break": false,
+      "2015Q2_single_break": true,
+      "2014Q2_joint": false,
+      "2015Q2_joint": false
+     },
+     "primary_variant": "V1"
+    },
+    "variants": {
+     "V1": {
+      "name": "V1",
+      "primary": true,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2575.0,
+        "A": 117326.899
+       },
+       "non_regulated|2015": {
+        "P": 1855.0,
+        "A": 81633.257
+       },
+       "non_regulated|2018": {
+        "P": 1104.0,
+        "A": 22697.636
+       },
+       "non_regulated|2025": {
+        "P": 754.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.55745,
+      "rho_bridge": 3.245591,
+      "rho_post": 1.579429,
+      "rho_full": 7.98377,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 3.027786,
+      "ln_rho_stable": 1.107832,
+      "se_ln_rho_stable": 0.092526,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.004472409,
+      "ci95_analytic": [
+       2.525605,
+       3.629819
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       2.525605,
+       3.629819
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.43721,
+      "LB": 2.525605,
+      "MDE80": 1.295968,
+      "min_cell_P": 754.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 1.55745,
+      "rho_bridge_se": 0.049874,
+      "rho_bridge_ci95": [
+       2.943336,
+       3.578885
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "SURVIVES"
+     },
+     "V2": {
+      "name": "V2",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2013
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2013,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 4,
+      "L_post": 7,
+      "k": 1.454545,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2013": {
+        "P": 5777.0,
+        "A": 153541.588
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2575.0,
+        "A": 117326.899
+       },
+       "non_regulated|2013": {
+        "P": 2103.0,
+        "A": 92124.953
+       },
+       "non_regulated|2018": {
+        "P": 1104.0,
+        "A": 22697.636
+       },
+       "non_regulated|2025": {
+        "P": 754.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.34175,
+      "rho_bridge": 3.767353,
+      "rho_post": 1.579429,
+      "rho_full": 7.98377,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.981478,
+      "ln_rho_stable": 1.092419,
+      "se_ln_rho_stable": 0.107894,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.004354146,
+      "ci95_analytic": [
+       2.413186,
+       3.6836
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       2.413186,
+       3.6836
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.52645,
+      "LB": 2.413186,
+      "MDE80": 1.352991,
+      "min_cell_P": 754.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 1.34175,
+      "rho_bridge_se": 0.048353,
+      "rho_bridge_ci95": [
+       3.42671,
+       4.141858
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "SURVIVES"
+     },
+     "V3": {
+      "name": "V3",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2019,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2019
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 6,
+      "k": 1.333333,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2019": {
+        "P": 3011.0,
+        "A": 149562.803
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 2575.0,
+        "A": 117326.899
+       },
+       "non_regulated|2015": {
+        "P": 1855.0,
+        "A": 81633.257
+       },
+       "non_regulated|2019": {
+        "P": 1131.0,
+        "A": 21366.115
+       },
+       "non_regulated|2025": {
+        "P": 754.0,
+        "A": 14866.033
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.55745,
+      "rho_bridge": 3.733548,
+      "rho_post": 1.373005,
+      "rho_full": 7.98377,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.754958,
+      "ln_rho_stable": 1.013402,
+      "se_ln_rho_stable": 0.100401,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.00448713,
+      "ci95_analytic": [
+       2.262828,
+       3.354119
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       2.262828,
+       3.354119
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.48227,
+      "LB": 2.262828,
+      "MDE80": 1.324884,
+      "min_cell_P": 754.0,
+      "min_cell_A": 14866.033,
+      "min_segment_rho": 1.373005,
+      "rho_bridge_se": 0.050061,
+      "rho_bridge_ci95": [
+       3.384615,
+       4.118454
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "SURVIVES"
+     },
+     "V4": {
+      "name": "V4",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "Q4",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 191134.325
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 132986.703
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 155299.844
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 101715.11
+       },
+       "non_regulated|2009": {
+        "P": 2575.0,
+        "A": 114680.595
+       },
+       "non_regulated|2015": {
+        "P": 1855.0,
+        "A": 79792.022
+       },
+       "non_regulated|2018": {
+        "P": 1104.0,
+        "A": 22185.692
+       },
+       "non_regulated|2025": {
+        "P": 754.0,
+        "A": 14530.73
+       }
+      },
+      "status": "computed",
+      "rho_pre": 1.55745,
+      "rho_bridge": 3.245591,
+      "rho_post": 1.579429,
+      "rho_full": 7.98377,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 3.027786,
+      "ln_rho_stable": 1.107832,
+      "se_ln_rho_stable": 0.092526,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.004472409,
+      "ci95_analytic": [
+       2.525605,
+       3.629819
+      ],
+      "ci95_monte_carlo": null,
+      "ci95_governing": [
+       2.525605,
+       3.629819
+      ],
+      "governing_interval": "analytic",
+      "interval_ratio_hi_over_lo": 1.43721,
+      "LB": 2.525605,
+      "MDE80": 1.295968,
+      "min_cell_P": 754.0,
+      "min_cell_A": 14530.73,
+      "min_segment_rho": 1.55745,
+      "rho_bridge_se": 0.049874,
+      "rho_bridge_ci95": [
+       2.943336,
+       3.578885
+      ],
+      "informative": true,
+      "failing_floors": [],
+      "band": "SURVIVES"
+     }
+    },
+    "undocumented_break_scan": {
+     "any_fires": false,
+     "note": "not run"
+    },
+    "perimeter_jump_2016Q2": {
+     "status": "run",
+     "quarter": "2016Q2",
+     "preceding_quarters": [
+      "2015Q2",
+      "2015Q3",
+      "2015Q4",
+      "2016Q1"
+     ],
+     "regulated": {
+      "A_at_break": 180637.833,
+      "mean_prev_4Q": 134014.597,
+      "change": 46623.237,
+      "change_pct": 34.7897
+     },
+     "non_regulated": {
+      "A_at_break": 25805.405,
+      "mean_prev_4Q": 80408.758,
+      "change": -54603.353,
+      "change_pct": -67.9072
+     },
+     "implied_share_of_regulated_arrears_denominator": 0.258103,
+     "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+    },
+    "decision": {
+     "verdict": "SURVIVES",
+     "step": "2",
+     "primary_variant": "V1",
+     "LB": 2.525605,
+     "downgrades_applied": [],
+     "reason": "LB = 2.5256 read against 2.20 / 1.50",
+     "notes": []
+    },
+    "reclassification_finding": {
+     "label": "NONE_OF_THE_THREE_REGISTERED_LABELS",
+     "condition_i_verdict_COLLAPSES": false,
+     "condition_ii_rho_full_ge_2.20": true,
+     "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": true,
+     "rho_full": 7.98377,
+     "rho_bridge": 3.245591,
+     "rho_bridge_ci95": [
+      2.943336,
+      3.578885
+     ],
+     "bridge_below_1": false
+    }
+   }
+  },
+  "control_C1": {
+   "required": "UNDERPOWERED",
+   "verdict": "UNDERPOWERED",
+   "pass": true,
+   "description": "control B with the non-regulated core thinned so only the width floor can bite",
+   "construction": {
+    "kind": "C1",
+    "seed": 0,
+    "decay_per_quarter": 0.985,
+    "r_core_arrears_2009Q1": 200000,
+    "n_core_arrears_2009Q1": 2400,
+    "sc_arrears_2009Q1": 80000,
+    "intensities": {
+     "r_core_2009": 0.05,
+     "n_core": 0.05,
+     "sc": 0.008
+    },
+    "r_core_intensity_fall_2009_to_T": 3.0,
+    "relabelling_quarter": "2016Q2",
+    "true_rho_pre": 1.509803648477105,
+    "true_compression_everywhere": "R core falls by a factor of 3.00 from 2009 to T",
+    "poisson_draws": "quarterly possession counts only; arrears stocks are fixed administrative counts"
+   },
+   "result": {
+    "label": "control_C1",
+    "T": 2025,
+    "S": 16,
+    "years_complete": [
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "headline_arrears_convention": "mean4Q",
+    "other_arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "phi": {
+     "used": 1.26367,
+     "spec_used": "segment_dummy",
+     "detail": {
+      "quarters_used": 60,
+      "window": [
+       "2009Q1",
+       "2015Q4",
+       "2018Q1",
+       "2025Q4"
+      ],
+      "literal": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.94432,
+         "n": 60,
+         "df": 55
+        },
+        "non_regulated": {
+         "phi": 10.32324,
+         "n": 60,
+         "df": 55
+        }
+       },
+       "phi": 10.32324
+      },
+      "segment_dummy": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.26367,
+         "n": 60,
+         "df": 54
+        },
+        "non_regulated": {
+         "phi": 1.00297,
+         "n": 60,
+         "df": 54
+        }
+       },
+       "phi": 1.26367
+      }
+     }
+    },
+    "level_shifts": {
+     "2016Q2": {
+      "status": "run",
+      "target_break": "2016Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.23528,
+        "se": 0.01362,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": 1.7255,
+        "se": 0.07611,
+        "trend_per_quarter": 0.000793
+       }
+      },
+      "difference_R_minus_N": -1.96078,
+      "difference_se": 0.07528,
+      "difference_ci95": [
+       -2.11122,
+       -1.81035
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04663,
+        "se": 0.01618,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": -0.03103,
+        "se": 0.0686,
+        "trend_per_quarter": 0.000793
+       }
+      },
+      "difference_R_minus_N": -0.01559,
+      "difference_se": 0.07238,
+      "difference_ci95": [
+       -0.16024,
+       0.12906
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04358,
+        "se": 0.01638,
+        "trend_per_quarter": -0.015425
+       },
+       "non_regulated": {
+        "gamma": 0.00822,
+        "se": 0.05872,
+        "trend_per_quarter": -7.9e-05
+       }
+      },
+      "difference_R_minus_N": -0.0518,
+      "difference_se": 0.05793,
+      "difference_ci95": [
+       -0.16756,
+       0.06396
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "level_shifts_supplementary": {
+     "2014Q2_single_break": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.11263,
+        "se": 0.07132,
+        "trend_per_quarter": -0.018622
+       },
+       "non_regulated": {
+        "gamma": 0.44528,
+        "se": 0.48408,
+        "trend_per_quarter": 0.028392
+       }
+      },
+      "difference_R_minus_N": -0.55791,
+      "difference_se": 0.55405,
+      "difference_ci95": [
+       -1.66443,
+       0.54861
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_single_break": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.17667,
+        "se": 0.05876,
+        "trend_per_quarter": -0.017119
+       },
+       "non_regulated": {
+        "gamma": 0.99657,
+        "se": 0.4533,
+        "trend_per_quarter": 0.016333
+       }
+      },
+      "difference_R_minus_N": -1.17324,
+      "difference_se": 0.50864,
+      "difference_ci95": [
+       -2.18906,
+       -0.15743
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2_joint": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.03745,
+        "se": 0.01587,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": -0.048,
+        "se": 0.079,
+        "trend_per_quarter": 0.000658
+       }
+      },
+      "difference_R_minus_N": 0.01055,
+      "difference_se": 0.07503,
+      "difference_ci95": [
+       -0.13944,
+       0.16053
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_joint": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.02046,
+        "se": 0.01378,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": 0.03785,
+        "se": 0.06775,
+        "trend_per_quarter": 0.000658
+       }
+      },
+      "difference_R_minus_N": -0.05831,
+      "difference_se": 0.05749,
+      "difference_ci95": [
+       -0.17324,
+       0.05662
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "integrity_branch": {
+     "fires": false,
+     "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+     "at_2014Q2": false,
+     "at_2015Q2": false,
+     "supplementary_specs_fire": {
+      "2014Q2_single_break": false,
+      "2015Q2_single_break": true,
+      "2014Q2_joint": false,
+      "2015Q2_joint": false
+     },
+     "primary_variant": "V1"
+    },
+    "variants": {
+     "V1": {
+      "name": "V1",
+      "primary": true,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 740.0,
+        "A": 80564.47
+       },
+       "non_regulated|2015": {
+        "P": 549.0,
+        "A": 56054.836
+       },
+       "non_regulated|2018": {
+        "P": 74.0,
+        "A": 1361.858
+       },
+       "non_regulated|2025": {
+        "P": 46.0,
+        "A": 891.962
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        687.637,
+        795.294
+       ],
+       "non_regulated|2015": [
+        504.031,
+        596.905
+       ],
+       "non_regulated|2018": [
+        58.106,
+        92.9
+       ],
+       "non_regulated|2025": [
+        33.678,
+        61.358
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60394,
+      "rho_bridge": 8.412455,
+      "rho_post": 1.437553,
+      "rho_full": 19.397007,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.796004,
+      "ln_rho_stable": 1.028191,
+      "se_ln_rho_stable": 0.275803,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.039738407,
+      "ci95_analytic": [
+       1.628432,
+       4.800715
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.545683,
+       "hi": 4.695073,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.545683,
+       4.695073
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 3.03754,
+      "LB": 1.545683,
+      "MDE80": 2.165821,
+      "min_cell_P": 46.0,
+      "min_cell_A": 891.962,
+      "min_segment_rho": 1.437553,
+      "rho_bridge_se": 0.141563,
+      "rho_bridge_ci95": [
+       6.374148,
+       11.102565
+      ],
+      "informative": false,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2758 > 0.2"
+      ],
+      "band": "WEAKENED"
+     },
+     "V2": {
+      "name": "V2",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2013
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2013,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 4,
+      "L_post": 7,
+      "k": 1.454545,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2013": {
+        "P": 5777.0,
+        "A": 153541.588
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 740.0,
+        "A": 80564.47
+       },
+       "non_regulated|2013": {
+        "P": 625.0,
+        "A": 63259.134
+       },
+       "non_regulated|2018": {
+        "P": 74.0,
+        "A": 1361.858
+       },
+       "non_regulated|2025": {
+        "P": 46.0,
+        "A": 891.962
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2013": [
+        5628.979,
+        5927.928
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        687.637,
+        795.294
+       ],
+       "non_regulated|2013": [
+        576.955,
+        675.978
+       ],
+       "non_regulated|2018": [
+        58.106,
+        92.9
+       ],
+       "non_regulated|2025": [
+        33.678,
+        61.358
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.38758,
+      "rho_bridge": 9.724178,
+      "rho_post": 1.437553,
+      "rho_full": 19.397007,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.730183,
+      "ln_rho_stable": 1.004369,
+      "se_ln_rho_stable": 0.324814,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.039462224,
+      "ci95_analytic": [
+       1.444456,
+       5.160349
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.320012,
+       "hi": 5.166048,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.320012,
+       5.166048
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 3.91364,
+      "LB": 1.320012,
+      "MDE80": 2.484643,
+      "min_cell_P": 46.0,
+      "min_cell_A": 891.962,
+      "min_segment_rho": 1.38758,
+      "rho_bridge_se": 0.140325,
+      "rho_bridge_ci95": [
+       7.385947,
+       12.802642
+      ],
+      "informative": false,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3248 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     },
+     "V3": {
+      "name": "V3",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2019,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2019
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 6,
+      "k": 1.333333,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2019": {
+        "P": 3011.0,
+        "A": 149562.803
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 740.0,
+        "A": 80564.47
+       },
+       "non_regulated|2015": {
+        "P": 549.0,
+        "A": 56054.836
+       },
+       "non_regulated|2019": {
+        "P": 70.0,
+        "A": 1281.967
+       },
+       "non_regulated|2025": {
+        "P": 46.0,
+        "A": 891.962
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2019": [
+        2904.402,
+        3120.51
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        687.637,
+        795.294
+       ],
+       "non_regulated|2015": [
+        504.031,
+        596.905
+       ],
+       "non_regulated|2019": [
+        54.568,
+        88.441
+       ],
+       "non_regulated|2025": [
+        33.678,
+        61.358
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60394,
+      "rho_bridge": 8.935595,
+      "rho_post": 1.353391,
+      "rho_full": 19.397007,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.810703,
+      "ln_rho_stable": 1.033435,
+      "se_ln_rho_stable": 0.301811,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.040546953,
+      "ci95_analytic": [
+       1.555638,
+       5.078337
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.469371,
+       "hi": 4.946466,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.469371,
+       4.946466
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 3.36638,
+      "LB": 1.469371,
+      "MDE80": 2.329547,
+      "min_cell_P": 46.0,
+      "min_cell_A": 891.962,
+      "min_segment_rho": 1.353391,
+      "rho_bridge_se": 0.145127,
+      "rho_bridge_ci95": [
+       6.723404,
+       11.875659
+      ],
+      "informative": false,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3018 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     },
+     "V4": {
+      "name": "V4",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "Q4",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 191134.325
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 132986.703
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 155299.844
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 101715.11
+       },
+       "non_regulated|2009": {
+        "P": 740.0,
+        "A": 78747.342
+       },
+       "non_regulated|2015": {
+        "P": 549.0,
+        "A": 54790.522
+       },
+       "non_regulated|2018": {
+        "P": 74.0,
+        "A": 1331.142
+       },
+       "non_regulated|2025": {
+        "P": 46.0,
+        "A": 871.844
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        687.637,
+        795.294
+       ],
+       "non_regulated|2015": [
+        504.031,
+        596.905
+       ],
+       "non_regulated|2018": [
+        58.106,
+        92.9
+       ],
+       "non_regulated|2025": [
+        33.678,
+        61.358
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60394,
+      "rho_bridge": 8.412455,
+      "rho_post": 1.437553,
+      "rho_full": 19.397007,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.796004,
+      "ln_rho_stable": 1.028191,
+      "se_ln_rho_stable": 0.275803,
+      "phi_used": 1.26367,
+      "sum_inverse_P_8cells": 0.039738407,
+      "ci95_analytic": [
+       1.628432,
+       4.800715
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.545683,
+       "hi": 4.695073,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.545683,
+       4.695073
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 3.03754,
+      "LB": 1.545683,
+      "MDE80": 2.165821,
+      "min_cell_P": 46.0,
+      "min_cell_A": 871.844,
+      "min_segment_rho": 1.437553,
+      "rho_bridge_se": 0.141563,
+      "rho_bridge_ci95": [
+       6.374148,
+       11.102565
+      ],
+      "informative": false,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2758 > 0.2"
+      ],
+      "band": "WEAKENED"
+     }
+    },
+    "undocumented_break_scan": {
+     "any_fires": false,
+     "note": "not run"
+    },
+    "perimeter_jump_2016Q2": {
+     "status": "run",
+     "quarter": "2016Q2",
+     "preceding_quarters": [
+      "2015Q2",
+      "2015Q3",
+      "2015Q4",
+      "2016Q1"
+     ],
+     "regulated": {
+      "A_at_break": 180637.833,
+      "mean_prev_4Q": 134014.597,
+      "change": 46623.237,
+      "change_pct": 34.7897
+     },
+     "non_regulated": {
+      "A_at_break": 1548.324,
+      "mean_prev_4Q": 55214.014,
+      "change": -53665.69,
+      "change_pct": -97.1958
+     },
+     "implied_share_of_regulated_arrears_denominator": 0.258103,
+     "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+    },
+    "decision": {
+     "verdict": "UNDERPOWERED",
+     "step": "1",
+     "primary_variant": "V1",
+     "reason": "width floor: SE(ln rho_stable) = 0.2758 > 0.2",
+     "failing_floors": [
+      "width floor: SE(ln rho_stable) = 0.2758 > 0.2"
+     ],
+     "downgrades_applied": [],
+     "LB": 1.545683,
+     "notes": []
+    },
+    "reclassification_finding": {
+     "label": "NONE_OF_THE_THREE_REGISTERED_LABELS",
+     "condition_i_verdict_COLLAPSES": false,
+     "condition_ii_rho_full_ge_2.20": true,
+     "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": true,
+     "rho_full": 19.397007,
+     "rho_bridge": 8.412455,
+     "rho_bridge_ci95": [
+      6.374148,
+      11.102565
+     ],
+     "bridge_below_1": false
+    }
+   }
+  },
+  "control_C2": {
+   "required": "UNDERPOWERED",
+   "verdict": "UNDERPOWERED",
+   "pass": true,
+   "description": "control B with the non-regulated core thinned until the terminal cell falls below the 25-possession event floor",
+   "construction": {
+    "kind": "C2",
+    "seed": 0,
+    "decay_per_quarter": 0.985,
+    "r_core_arrears_2009Q1": 200000,
+    "n_core_arrears_2009Q1": 1200,
+    "sc_arrears_2009Q1": 80000,
+    "intensities": {
+     "r_core_2009": 0.05,
+     "n_core": 0.05,
+     "sc": 0.008
+    },
+    "r_core_intensity_fall_2009_to_T": 3.0,
+    "relabelling_quarter": "2016Q2",
+    "true_rho_pre": 1.509803648477105,
+    "true_compression_everywhere": "R core falls by a factor of 3.00 from 2009 to T",
+    "poisson_draws": "quarterly possession counts only; arrears stocks are fixed administrative counts"
+   },
+   "result": {
+    "label": "control_C2",
+    "T": 2025,
+    "S": 16,
+    "years_complete": [
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "headline_arrears_convention": "mean4Q",
+    "other_arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "phi": {
+     "used": 1.37738,
+     "spec_used": "segment_dummy",
+     "detail": {
+      "quarters_used": 60,
+      "window": [
+       "2009Q1",
+       "2015Q4",
+       "2018Q1",
+       "2025Q4"
+      ],
+      "literal": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.94432,
+         "n": 60,
+         "df": 55
+        },
+        "non_regulated": {
+         "phi": 13.83339,
+         "n": 60,
+         "df": 55
+        }
+       },
+       "phi": 13.83339
+      },
+      "segment_dummy": {
+       "per_book": {
+        "regulated": {
+         "phi": 1.26367,
+         "n": 60,
+         "df": 54
+        },
+        "non_regulated": {
+         "phi": 1.37738,
+         "n": 60,
+         "df": 54
+        }
+       },
+       "phi": 1.37738
+      }
+     }
+    },
+    "level_shifts": {
+     "2016Q2": {
+      "status": "run",
+      "target_break": "2016Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.23528,
+        "se": 0.01362,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": 1.89276,
+        "se": 0.14069,
+        "trend_per_quarter": -0.005851
+       }
+      },
+      "difference_R_minus_N": -2.12805,
+      "difference_se": 0.14214,
+      "difference_ci95": [
+       -2.41209,
+       -1.84401
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04663,
+        "se": 0.01618,
+        "trend_per_quarter": -0.014923
+       },
+       "non_regulated": {
+        "gamma": 0.06397,
+        "se": 0.10896,
+        "trend_per_quarter": -0.005851
+       }
+      },
+      "difference_R_minus_N": -0.1106,
+      "difference_se": 0.1091,
+      "difference_ci95": [
+       -0.32862,
+       0.10743
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.04358,
+        "se": 0.01638,
+        "trend_per_quarter": -0.015425
+       },
+       "non_regulated": {
+        "gamma": 0.0864,
+        "se": 0.08222,
+        "trend_per_quarter": -0.005547
+       }
+      },
+      "difference_R_minus_N": -0.12998,
+      "difference_se": 0.0808,
+      "difference_ci95": [
+       -0.29145,
+       0.03148
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "level_shifts_supplementary": {
+     "2014Q2_single_break": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.11263,
+        "se": 0.07132,
+        "trend_per_quarter": -0.018622
+       },
+       "non_regulated": {
+        "gamma": 0.55081,
+        "se": 0.55766,
+        "trend_per_quarter": 0.026574
+       }
+      },
+      "difference_R_minus_N": -0.66344,
+      "difference_se": 0.6271,
+      "difference_ci95": [
+       -1.91585,
+       0.58897
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_single_break": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2015Q2"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.17667,
+        "se": 0.05876,
+        "trend_per_quarter": -0.017119
+       },
+       "non_regulated": {
+        "gamma": 1.13661,
+        "se": 0.51879,
+        "trend_per_quarter": 0.01363
+       }
+      },
+      "difference_R_minus_N": -1.31328,
+      "difference_se": 0.5742,
+      "difference_ci95": [
+       -2.46004,
+       -0.16652
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": true,
+      "ci_excludes_zero": true,
+      "fires": true
+     },
+     "2014Q2_joint": {
+      "status": "run",
+      "target_break": "2014Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.03745,
+        "se": 0.01587,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": 0.0349,
+        "se": 0.11231,
+        "trend_per_quarter": -0.006083
+       }
+      },
+      "difference_R_minus_N": -0.07235,
+      "difference_se": 0.1062,
+      "difference_ci95": [
+       -0.28464,
+       0.13993
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     },
+     "2015Q2_joint": {
+      "status": "run",
+      "target_break": "2015Q2",
+      "breaks_used": [
+       "2014Q2",
+       "2015Q2",
+       "2016Q2",
+       "2020Q1"
+      ],
+      "per_book": {
+       "regulated": {
+        "gamma": -0.02046,
+        "se": 0.01378,
+        "trend_per_quarter": -0.01485
+       },
+       "non_regulated": {
+        "gamma": 0.06485,
+        "se": 0.07595,
+        "trend_per_quarter": -0.006083
+       }
+      },
+      "difference_R_minus_N": -0.08532,
+      "difference_se": 0.06556,
+      "difference_ci95": [
+       -0.21637,
+       0.04574
+      ],
+      "n_quarters": 68,
+      "abs_difference_exceeds_0p35": false,
+      "ci_excludes_zero": false,
+      "fires": false
+     }
+    },
+    "integrity_branch": {
+     "fires": false,
+     "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+     "at_2014Q2": false,
+     "at_2015Q2": false,
+     "supplementary_specs_fire": {
+      "2014Q2_single_break": false,
+      "2015Q2_single_break": true,
+      "2014Q2_joint": false,
+      "2015Q2_joint": false
+     },
+     "primary_variant": "V1"
+    },
+    "variants": {
+     "V1": {
+      "name": "V1",
+      "primary": true,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 681.0,
+        "A": 79391.201
+       },
+       "non_regulated|2015": {
+        "P": 506.0,
+        "A": 55238.504
+       },
+       "non_regulated|2018": {
+        "P": 35.0,
+        "A": 680.929
+       },
+       "non_regulated|2025": {
+        "P": 20.0,
+        "A": 445.981
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        630.806,
+        734.125
+       ],
+       "non_regulated|2015": [
+        462.866,
+        552.071
+       ],
+       "non_regulated|2018": [
+        24.379,
+        48.677
+       ],
+       "non_regulated|2025": [
+        12.217,
+        30.888
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60639,
+      "rho_bridge": 8.508239,
+      "rho_post": 1.321477,
+      "rho_full": 18.061354,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.525524,
+      "ln_rho_stable": 0.926449,
+      "se_ln_rho_stable": 0.416967,
+      "phi_used": 1.37738,
+      "sum_inverse_P_8cells": 0.08332906,
+      "ci95_analytic": [
+       1.115378,
+       5.718486
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.021832,
+       "hi": 5.594389,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.021832,
+       5.594389
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 5.47486,
+      "LB": 1.021832,
+      "MDE80": 3.216654,
+      "min_cell_P": 20.0,
+      "min_cell_A": 445.981,
+      "min_segment_rho": 1.321477,
+      "rho_bridge_se": 0.206874,
+      "rho_bridge_ci95": [
+       5.672112,
+       12.762466
+      ],
+      "informative": false,
+      "failing_floors": [
+       "event floor: min cell P = 20.0 < 25",
+       "denominator floor: min cell A = 446.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4170 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     },
+     "V2": {
+      "name": "V2",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2013
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2013,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 4,
+      "L_post": 7,
+      "k": 1.454545,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2013": {
+        "P": 5777.0,
+        "A": 153541.588
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 158883.455
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 681.0,
+        "A": 79391.201
+       },
+       "non_regulated|2013": {
+        "P": 576.0,
+        "A": 62337.885
+       },
+       "non_regulated|2018": {
+        "P": 35.0,
+        "A": 680.929
+       },
+       "non_regulated|2025": {
+        "P": 20.0,
+        "A": 445.981
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2013": [
+        5628.979,
+        5927.928
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        630.806,
+        734.125
+       ],
+       "non_regulated|2013": [
+        529.915,
+        625.02
+       ],
+       "non_regulated|2018": [
+        24.379,
+        48.677
+       ],
+       "non_regulated|2025": [
+        12.217,
+        30.888
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.389585,
+      "rho_bridge": 9.835707,
+      "rho_post": 1.321477,
+      "rho_full": 18.061354,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.420581,
+      "ln_rho_stable": 0.884008,
+      "se_ln_rho_stable": 0.491907,
+      "phi_used": 1.37738,
+      "sum_inverse_P_8cells": 0.083034197,
+      "ci95_analytic": [
+       0.922997,
+       6.34803
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 0.819607,
+       "hi": 6.084806,
+       "seed": 0
+      },
+      "ci95_governing": [
+       0.819607,
+       6.084806
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 7.42405,
+      "LB": 0.819607,
+      "MDE80": 3.968239,
+      "min_cell_P": 20.0,
+      "min_cell_A": 445.981,
+      "min_segment_rho": 1.321477,
+      "rho_bridge_se": 0.20589,
+      "rho_bridge_ci95": [
+       6.569741,
+       14.725259
+      ],
+      "informative": false,
+      "failing_floors": [
+       "event floor: min cell P = 20.0 < 25",
+       "denominator floor: min cell A = 446.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4919 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     },
+     "V3": {
+      "name": "V3",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2019,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2019
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "mean4Q",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 6,
+      "k": 1.333333,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 195544.831
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 136055.428
+       },
+       "regulated|2019": {
+        "P": 3011.0,
+        "A": 149562.803
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 104062.23
+       },
+       "non_regulated|2009": {
+        "P": 681.0,
+        "A": 79391.201
+       },
+       "non_regulated|2015": {
+        "P": 506.0,
+        "A": 55238.504
+       },
+       "non_regulated|2019": {
+        "P": 29.0,
+        "A": 640.983
+       },
+       "non_regulated|2025": {
+        "P": 20.0,
+        "A": 445.981
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2019": [
+        2904.402,
+        3120.51
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        630.806,
+        734.125
+       ],
+       "non_regulated|2015": [
+        462.866,
+        552.071
+       ],
+       "non_regulated|2019": [
+        19.422,
+        41.649
+       ],
+       "non_regulated|2025": [
+        12.217,
+        30.888
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60639,
+      "rho_bridge": 7.915969,
+      "rho_post": 1.42035,
+      "rho_full": 18.061354,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 3.003735,
+      "ln_rho_stable": 1.099857,
+      "se_ln_rho_stable": 0.467557,
+      "phi_used": 1.37738,
+      "sum_inverse_P_8cells": 0.089276735,
+      "ci95_analytic": [
+       1.201348,
+       7.51025
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.102855,
+       "hi": 7.485461,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.102855,
+       7.485461
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 6.78735,
+      "LB": 1.102855,
+      "MDE80": 3.706527,
+      "min_cell_P": 20.0,
+      "min_cell_A": 445.981,
+      "min_segment_rho": 1.42035,
+      "rho_bridge_se": 0.225808,
+      "rho_bridge_ci95": [
+       5.085019,
+       12.322974
+      ],
+      "informative": false,
+      "failing_floors": [
+       "event floor: min cell P = 20.0 < 25",
+       "denominator floor: min cell A = 446.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4676 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     },
+     "V4": {
+      "name": "V4",
+      "primary": false,
+      "pre_window": [
+       2009,
+       2015
+      ],
+      "post_window": [
+       2018,
+       2025
+      ],
+      "bridge_window": [
+       2015,
+       2018
+      ],
+      "full_window": [
+       2009,
+       2025
+      ],
+      "arrears_convention": "Q4",
+      "numerator_item": "poss29",
+      "denominator_basis": "item5",
+      "T": 2025,
+      "S": 16,
+      "L_pre": 6,
+      "L_post": 7,
+      "k": 1.230769,
+      "cells": {
+       "regulated|2009": {
+        "P": 9491.0,
+        "A": 191134.325
+       },
+       "regulated|2015": {
+        "P": 4390.0,
+        "A": 132986.703
+       },
+       "regulated|2018": {
+        "P": 3381.0,
+        "A": 155299.844
+       },
+       "regulated|2025": {
+        "P": 1462.0,
+        "A": 101715.11
+       },
+       "non_regulated|2009": {
+        "P": 681.0,
+        "A": 77600.536
+       },
+       "non_regulated|2015": {
+        "P": 506.0,
+        "A": 53992.601
+       },
+       "non_regulated|2018": {
+        "P": 35.0,
+        "A": 665.571
+       },
+       "non_regulated|2025": {
+        "P": 20.0,
+        "A": 435.922
+       }
+      },
+      "exact_poisson_cell_ci95": {
+       "regulated|2009": [
+        9301.006,
+        9683.899
+       ],
+       "regulated|2015": [
+        4261.088,
+        4521.821
+       ],
+       "regulated|2018": [
+        3267.985,
+        3496.926
+       ],
+       "regulated|2025": [
+        1388.01,
+        1538.91
+       ],
+       "non_regulated|2009": [
+        630.806,
+        734.125
+       ],
+       "non_regulated|2015": [
+        462.866,
+        552.071
+       ],
+       "non_regulated|2018": [
+        24.379,
+        48.677
+       ],
+       "non_regulated|2025": [
+        12.217,
+        30.888
+       ]
+      },
+      "status": "computed",
+      "rho_pre": 1.60639,
+      "rho_bridge": 8.508239,
+      "rho_post": 1.321477,
+      "rho_full": 18.061354,
+      "tiling_identity_log_residual": 0.0,
+      "tiling_identity_ok": true,
+      "rho_stable": 2.525524,
+      "ln_rho_stable": 0.926449,
+      "se_ln_rho_stable": 0.416967,
+      "phi_used": 1.37738,
+      "sum_inverse_P_8cells": 0.08332906,
+      "ci95_analytic": [
+       1.115378,
+       5.718486
+      ],
+      "ci95_monte_carlo": {
+       "n_draws_used": 2000,
+       "lo": 1.021832,
+       "hi": 5.594389,
+       "seed": 0
+      },
+      "ci95_governing": [
+       1.021832,
+       5.594389
+      ],
+      "governing_interval": "monte_carlo_negative_binomial",
+      "interval_ratio_hi_over_lo": 5.47486,
+      "LB": 1.021832,
+      "MDE80": 3.216654,
+      "min_cell_P": 20.0,
+      "min_cell_A": 435.922,
+      "min_segment_rho": 1.321477,
+      "rho_bridge_se": 0.206874,
+      "rho_bridge_ci95": [
+       5.672112,
+       12.762466
+      ],
+      "informative": false,
+      "failing_floors": [
+       "event floor: min cell P = 20.0 < 25",
+       "denominator floor: min cell A = 435.9 < 500",
+       "width floor: SE(ln rho_stable) = 0.4170 > 0.2"
+      ],
+      "band": "COLLAPSES"
+     }
+    },
+    "undocumented_break_scan": {
+     "any_fires": false,
+     "note": "not run"
+    },
+    "perimeter_jump_2016Q2": {
+     "status": "run",
+     "quarter": "2016Q2",
+     "preceding_quarters": [
+      "2015Q2",
+      "2015Q3",
+      "2015Q4",
+      "2016Q1"
+     ],
+     "regulated": {
+      "A_at_break": 180637.833,
+      "mean_prev_4Q": 134014.597,
+      "change": 46623.237,
+      "change_pct": 34.7897
+     },
+     "non_regulated": {
+      "A_at_break": 774.162,
+      "mean_prev_4Q": 54409.926,
+      "change": -53635.764,
+      "change_pct": -98.5772
+     },
+     "implied_share_of_regulated_arrears_denominator": 0.258103,
+     "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+    },
+    "decision": {
+     "verdict": "UNDERPOWERED",
+     "step": "1",
+     "primary_variant": "V1",
+     "reason": "event floor: min cell P = 20.0 < 25; denominator floor: min cell A = 446.0 < 500; width floor: SE(ln rho_stable) = 0.4170 > 0.2",
+     "failing_floors": [
+      "event floor: min cell P = 20.0 < 25",
+      "denominator floor: min cell A = 446.0 < 500",
+      "width floor: SE(ln rho_stable) = 0.4170 > 0.2"
+     ],
+     "downgrades_applied": [],
+     "LB": 1.021832,
+     "notes": []
+    },
+    "reclassification_finding": {
+     "label": "NONE_OF_THE_THREE_REGISTERED_LABELS",
+     "condition_i_verdict_COLLAPSES": false,
+     "condition_ii_rho_full_ge_2.20": true,
+     "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": true,
+     "rho_full": 18.061354,
+     "rho_bridge": 8.508239,
+     "rho_bridge_ci95": [
+      5.672112,
+      12.762466
+     ],
+     "bridge_below_1": false
+    }
+   },
+   "event_floor_named": true
+  }
+ },
+ "admissibility": {
+  "control_A_returns_COLLAPSES": true,
+  "control_B_returns_SURVIVES": true,
+  "control_B_not_COLLAPSES": true,
+  "control_C1_UNDERPOWERED": true,
+  "control_C2_UNDERPOWERED_with_event_floor_named": true,
+  "test_admissible": true,
+  "rule": "register: control A must return COLLAPSES or the test is deleted; a test returning COLLAPSES on control B is broken the other way and equally inadmissible; C1 and C2 must return UNDERPOWERED or the power floor is not implemented as registered and the run is void"
+ },
+ "real": {
+  "label": "real_MLAR_1.7",
+  "T": 2025,
+  "S": 16,
+  "years_complete": [
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "headline_arrears_convention": "mean4Q",
+  "other_arrears_convention": "Q4",
+  "numerator_item": "poss29",
+  "denominator_basis": "item5",
+  "phi": {
+   "used": 280.05281,
+   "spec_used": "segment_dummy",
+   "detail": {
+    "quarters_used": 60,
+    "window": [
+     "2009Q1",
+     "2015Q4",
+     "2018Q1",
+     "2025Q4"
+    ],
+    "literal": {
+     "per_book": {
+      "regulated": {
+       "phi": 292.76921,
+       "n": 60,
+       "df": 55
+      },
+      "non_regulated": {
+       "phi": 207.78666,
+       "n": 60,
+       "df": 55
+      }
+     },
+     "phi": 292.76921
+    },
+    "segment_dummy": {
+     "per_book": {
+      "regulated": {
+       "phi": 280.05281,
+       "n": 60,
+       "df": 54
+      },
+      "non_regulated": {
+       "phi": 196.58312,
+       "n": 60,
+       "df": 54
+      }
+     },
+     "phi": 280.05281
+    }
+   }
+  },
+  "level_shifts": {
+   "2016Q2": {
+    "status": "run",
+    "target_break": "2016Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.76895,
+      "se": 0.24839,
+      "trend_per_quarter": 0.016156
+     },
+     "non_regulated": {
+      "gamma": -0.30027,
+      "se": 0.16985,
+      "trend_per_quarter": 0.028297
+     }
+    },
+    "difference_R_minus_N": -0.46868,
+    "difference_se": 0.11675,
+    "difference_ci95": [
+     -0.70141,
+     -0.23594
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": true,
+    "ci_excludes_zero": true,
+    "fires": true
+   },
+   "2014Q2": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.0726,
+      "se": 0.39334,
+      "trend_per_quarter": 0.016156
+     },
+     "non_regulated": {
+      "gamma": -0.82736,
+      "se": 0.29607,
+      "trend_per_quarter": 0.028297
+     }
+    },
+    "difference_R_minus_N": -0.24524,
+    "difference_se": 0.12001,
+    "difference_ci95": [
+     -0.48447,
+     -0.00601
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   },
+   "2015Q2": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.07979,
+      "se": 0.32638,
+      "trend_per_quarter": 0.006988
+     },
+     "non_regulated": {
+      "gamma": -0.80235,
+      "se": 0.22602,
+      "trend_per_quarter": 0.020877
+     }
+    },
+    "difference_R_minus_N": -0.27744,
+    "difference_se": 0.12238,
+    "difference_ci95": [
+     -0.5214,
+     -0.03348
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   }
+  },
+  "level_shifts_supplementary": {
+   "2014Q2_single_break": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.83167,
+      "se": 0.3167,
+      "trend_per_quarter": -0.020175
+     },
+     "non_regulated": {
+      "gamma": -0.64846,
+      "se": 0.18185,
+      "trend_per_quarter": 0.009432
+     }
+    },
+    "difference_R_minus_N": -0.18321,
+    "difference_se": 0.17914,
+    "difference_ci95": [
+     -0.54015,
+     0.17373
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": false,
+    "fires": false
+   },
+   "2015Q2_single_break": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2015Q2"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.05244,
+      "se": 0.30297,
+      "trend_per_quarter": -0.015306
+     },
+     "non_regulated": {
+      "gamma": -0.68382,
+      "se": 0.18846,
+      "trend_per_quarter": 0.010618
+     }
+    },
+    "difference_R_minus_N": -0.36862,
+    "difference_se": 0.1517,
+    "difference_ci95": [
+     -0.6709,
+     -0.06634
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": true,
+    "ci_excludes_zero": true,
+    "fires": true
+   },
+   "2014Q2_joint": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.81892,
+      "se": 0.32809,
+      "trend_per_quarter": 0.017366
+     },
+     "non_regulated": {
+      "gamma": -0.65163,
+      "se": 0.26371,
+      "trend_per_quarter": 0.029134
+     }
+    },
+    "difference_R_minus_N": -0.16729,
+    "difference_se": 0.08923,
+    "difference_ci95": [
+     -0.34522,
+     0.01063
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": false,
+    "fires": false
+   },
+   "2015Q2_joint": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.55212,
+      "se": 0.11599,
+      "trend_per_quarter": 0.017366
+     },
+     "non_regulated": {
+      "gamma": -0.38248,
+      "se": 0.09556,
+      "trend_per_quarter": 0.029134
+     }
+    },
+    "difference_R_minus_N": -0.16964,
+    "difference_se": 0.07292,
+    "difference_ci95": [
+     -0.31504,
+     -0.02424
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   }
+  },
+  "integrity_branch": {
+   "fires": false,
+   "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+   "at_2014Q2": false,
+   "at_2015Q2": false,
+   "supplementary_specs_fire": {
+    "2014Q2_single_break": false,
+    "2015Q2_single_break": true,
+    "2014Q2_joint": false,
+    "2015Q2_joint": false
+   },
+   "primary_variant": "V1"
+  },
+  "variants": {
+   "V1": {
+    "name": "V1",
+    "primary": true,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 7,
+    "k": 1.230769,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 125754.0
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 137601.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 77150.75
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 47367.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.687458,
+    "rho_bridge": 2.004041,
+    "rho_post": 1.684499,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.617469,
+    "ln_rho_stable": 1.285775,
+    "se_ln_rho_stable": 0.786019,
+    "phi_used": 280.05281,
+    "sum_inverse_P_8cells": 0.001456372,
+    "ci95_analytic": [
+     0.775055,
+     16.884074
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.775055,
+     16.884074
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 21.78437,
+    "LB": 0.775055,
+    "MDE80": 9.046915,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.684499,
+    "rho_bridge_se": 0.513359,
+    "rho_bridge_ci95": [
+     0.732701,
+     5.481336
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V2": {
+    "name": "V2",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2013
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2013,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 4,
+    "L_post": 7,
+    "k": 1.454545,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2013": {
+      "P": 20173.0,
+      "A": 174783.25
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 137601.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2013": {
+      "P": 9142.0,
+      "A": 108630.25
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 47367.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.319062,
+    "rho_bridge": 2.563742,
+    "rho_post": 1.684499,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.194063,
+    "ln_rho_stable": 1.161294,
+    "se_ln_rho_stable": 0.852687,
+    "phi_used": 280.05281,
+    "sum_inverse_P_8cells": 0.001227112,
+    "ci95_analytic": [
+     0.600513,
+     16.988887
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.600513,
+     16.988887
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 28.29064,
+    "LB": 0.600513,
+    "MDE80": 10.905068,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.319062,
+    "rho_bridge_se": 0.446467,
+    "rho_bridge_ci95": [
+     1.068647,
+     6.150555
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8527 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V3": {
+    "name": "V3",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2019,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2019
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 6,
+    "k": 1.333333,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 125754.0
+     },
+     "regulated|2019": {
+      "P": 5271.0,
+      "A": 132964.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 77150.75
+     },
+     "non_regulated|2019": {
+      "P": 3555.0,
+      "A": 44072.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.687458,
+    "rho_bridge": 2.181351,
+    "rho_post": 1.547576,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.596223,
+    "ln_rho_stable": 1.279884,
+    "se_ln_rho_stable": 0.827261,
+    "phi_used": 280.05281,
+    "sum_inverse_P_8cells": 0.001374573,
+    "ci95_analytic": [
+     0.71067,
+     18.198073
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.71067,
+     18.198073
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 25.60693,
+    "LB": 0.71067,
+    "MDE80": 10.155194,
+    "min_cell_P": 3555.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.547576,
+    "rho_bridge_se": 0.49054,
+    "rho_bridge_ci95": [
+     0.834007,
+     5.705336
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8273 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V4": {
+    "name": "V4",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 7,
+    "k": 1.230769,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 215084.0
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 120836.0
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 138005.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 132424.0
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 155555.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 72957.0
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 46368.0
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 37002.0
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.585776,
+    "rho_bridge": 2.020664,
+    "rho_post": 1.693828,
+    "rho_full": 5.427568,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.373935,
+    "ln_rho_stable": 1.21608,
+    "se_ln_rho_stable": 0.786019,
+    "phi_used": 280.05281,
+    "sum_inverse_P_8cells": 0.001456372,
+    "ci95_analytic": [
+     0.722877,
+     15.747412
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.722877,
+     15.747412
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 21.78437,
+    "LB": 0.722877,
+    "MDE80": 9.046915,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 37002.0,
+    "min_segment_rho": 1.585776,
+    "rho_bridge_se": 0.513359,
+    "rho_bridge_ci95": [
+     0.738779,
+     5.526804
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   }
+  },
+  "undocumented_break_scan": {
+   "n_candidates": 45,
+   "candidates_scanned": [
+    "2010Q1",
+    "2010Q2",
+    "2010Q3",
+    "2010Q4",
+    "2011Q1",
+    "2011Q2",
+    "2011Q3",
+    "2011Q4",
+    "2012Q1",
+    "2012Q2",
+    "2012Q3",
+    "2012Q4",
+    "2013Q1",
+    "2013Q2",
+    "2013Q3",
+    "2013Q4",
+    "2014Q1",
+    "2014Q3",
+    "2014Q4",
+    "2015Q1",
+    "2015Q3",
+    "2015Q4",
+    "2019Q1",
+    "2019Q2",
+    "2019Q3",
+    "2019Q4",
+    "2020Q3",
+    "2020Q4",
+    "2021Q1",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4"
+   ],
+   "max_abs_difference": {
+    "quarter": "2015Q4",
+    "difference_R_minus_N": -0.41044,
+    "ci95": [
+     -0.59881,
+     -0.22206
+    ],
+    "fires": true
+   },
+   "firing_quarters": [
+    {
+     "quarter": "2015Q4",
+     "difference_R_minus_N": -0.41044,
+     "ci95": [
+      -0.59881,
+      -0.22206
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2021Q1",
+     "difference_R_minus_N": 0.38781,
+     "ci95": [
+      0.10845,
+      0.66718
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2021Q3",
+     "difference_R_minus_N": 0.41013,
+     "ci95": [
+      0.19098,
+      0.62929
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2021Q4",
+     "difference_R_minus_N": 0.37077,
+     "ci95": [
+      0.15396,
+      0.58757
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2022Q1",
+     "difference_R_minus_N": 0.35627,
+     "ci95": [
+      0.13213,
+      0.58042
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2025Q1",
+     "difference_R_minus_N": 0.35833,
+     "ci95": [
+      0.17472,
+      0.54194
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2025Q2",
+     "difference_R_minus_N": 0.37638,
+     "ci95": [
+      0.20971,
+      0.54305
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2025Q3",
+     "difference_R_minus_N": 0.37619,
+     "ci95": [
+      0.21462,
+      0.53776
+     ],
+     "fires": true
+    },
+    {
+     "quarter": "2025Q4",
+     "difference_R_minus_N": 0.36533,
+     "ci95": [
+      0.19996,
+      0.5307
+     ],
+     "fires": true
+    }
+   ],
+   "any_fires": true
+  },
+  "perimeter_jump_2016Q2": {
+   "status": "run",
+   "quarter": "2016Q2",
+   "preceding_quarters": [
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1"
+   ],
+   "regulated": {
+    "A_at_break": 148688.0,
+    "mean_prev_4Q": 128273.5,
+    "change": 20414.5,
+    "change_pct": 15.9148
+   },
+   "non_regulated": {
+    "A_at_break": 62108.0,
+    "mean_prev_4Q": 71856.75,
+    "change": -9748.75,
+    "change_pct": -13.5669
+   },
+   "implied_share_of_regulated_arrears_denominator": 0.137298,
+   "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+  },
+  "decision": {
+   "verdict": "UNDERPOWERED",
+   "step": "1",
+   "primary_variant": "V1",
+   "reason": "width floor: SE(ln rho_stable) = 0.7860 > 0.2",
+   "failing_floors": [
+    "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
+   ],
+   "downgrades_applied": [],
+   "LB": 0.775055,
+   "notes": []
+  },
+  "reclassification_finding": {
+   "label": "NONE_OF_THE_THREE_REGISTERED_LABELS",
+   "condition_i_verdict_COLLAPSES": false,
+   "condition_ii_rho_full_ge_2.20": true,
+   "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": false,
+   "rho_full": 5.696531,
+   "rho_bridge": 2.004041,
+   "rho_bridge_ci95": [
+    0.732701,
+    5.481336
+   ],
+   "bridge_below_1": false
+  }
+ },
+ "mlar_note_landing": {
+  "notes": [
+   {
+    "sheet": "1.11",
+    "quarter": "2019Q4",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 2020 Q1 and 2019 Q4."
+   },
+   {
+    "sheet": "1.11",
+    "quarter": "2020Q1",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 2020 Q1 and 2019 Q4."
+   },
+   {
+    "sheet": "1.11",
+    "quarter": "2024Q3",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions to a number of series that include unsecuritised balances from 2024 Q3 "
+   },
+   {
+    "sheet": "1.21",
+    "quarter": "2019Q4",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 2019 Q4."
+   },
+   {
+    "sheet": "1.32",
+    "quarter": "2020Q2",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regulated loans in 2020 Q2."
+   },
+   {
+    "sheet": "1.33",
+    "quarter": "2015Q1",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since 2015 Q1."
+   },
+   {
+    "sheet": "1.6",
+    "quarter": "2025Q2",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": false,
+    "text": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it i"
+   },
+   {
+    "sheet": "1.7",
+    "quarter": "2025Q2",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": true,
+    "text": "(b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it i"
+   },
+   {
+    "sheet": "Notes",
+    "quarter": "2015Q4",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": true,
+    "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+   },
+   {
+    "sheet": "Notes",
+    "quarter": "2016Q1",
+    "inside_an_adjudicating_window": false,
+    "is_an_endpoint_year": false,
+    "on_the_headline_sheet_1.7": true,
+    "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+   }
+  ],
+  "material": [
+   {
+    "sheet": "1.7",
+    "quarter": "2025Q2",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": true,
+    "text": "(b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it i"
+   },
+   {
+    "sheet": "Notes",
+    "quarter": "2015Q4",
+    "inside_an_adjudicating_window": true,
+    "is_an_endpoint_year": true,
+    "on_the_headline_sheet_1.7": true,
+    "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+   }
+  ],
+  "reading": "the workbook's own Notes sheet dates the second-charge move to 2016Q1 ('most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015'; 'From Q1 2016 2nd charge lending is included in the regulated section'), one quarter earlier than the 2016Q2 the register assumed. Both registered segments sit further from the documented date than the register supposed, so no window moves and the buffers are if anything larger. The sheet 1.7 note at 2025Q2, arrears cases reclassified as possessions, lands inside the terminal endpoint year and is a documented contamination of the T endpoint."
+ },
+ "level_shift_at_2016Q1_workbook_date": {
+  "status": "run",
+  "target_break": "2016Q1",
+  "breaks_used": [
+   "2014Q2",
+   "2016Q1",
+   "2020Q1"
+  ],
+  "per_book": {
+   "regulated": {
+    "gamma": -0.80345,
+    "se": 0.24567,
+    "trend_per_quarter": 0.015893
+   },
+   "non_regulated": {
+    "gamma": -0.28523,
+    "se": 0.18649,
+    "trend_per_quarter": 0.027826
+   }
+  },
+  "difference_R_minus_N": -0.51822,
+  "difference_se": 0.0861,
+  "difference_ci95": [
+   -0.68986,
+   -0.34657
+  ],
+  "n_quarters": 77,
+  "abs_difference_exceeds_0p35": true,
+  "ci_excludes_zero": true,
+  "fires": true
+ },
+ "power_check": {
+  "event_floor": {
+   "threshold": 25,
+   "cell_P": {
+    "regulated|2009": 36978.0,
+    "regulated|2015": 7077.0,
+    "regulated|2018": 4620.0,
+    "regulated|2025": 4940.0,
+    "non_regulated|2009": 15985.0,
+    "non_regulated|2015": 4050.0,
+    "non_regulated|2018": 2973.0,
+    "non_regulated|2025": 4478.0
+   },
+   "min": 2973.0,
+   "passes": true
+  },
+  "denominator_floor": {
+   "threshold": 500,
+   "cell_A": {
+    "regulated|2009": 217796.5,
+    "regulated|2015": 125754.0,
+    "regulated|2018": 137601.0,
+    "regulated|2025": 135745.75,
+    "non_regulated|2009": 170320.0,
+    "non_regulated|2015": 77150.75,
+    "non_regulated|2018": 47367.5,
+    "non_regulated|2025": 39076.75
+   },
+   "min": 39076.75,
+   "passes": true
+  },
+  "width_floor": {
+   "threshold_SE": 0.2,
+   "threshold_interval_ratio": 2.2,
+   "k": 1.230769,
+   "sum_inverse_P_8cells": 0.001456372,
+   "phi_times_sum_inverse_P": 0.407861,
+   "allowed_by_register": 0.026406,
+   "SE": 0.786019,
+   "interval_ratio": 21.78437,
+   "MDE80": 9.046915,
+   "MDE80_implied_by_the_floor": 1.7514,
+   "max_phi_the_floor_allows_at_these_counts": 18.132,
+   "passes": false
+  },
+  "phi_subwindow_diagnostics": {
+   "pre_2009_2015": {
+    "per_book": {
+     "regulated": {
+      "phi": 152.7853,
+      "n": 28,
+      "df": 23
+     },
+     "non_regulated": {
+      "phi": 78.3463,
+      "n": 28,
+      "df": 23
+     }
+    },
+    "n_quarters": 28,
+    "span": [
+     "2009Q1",
+     "2015Q4"
+    ],
+    "phi": 152.7853
+   },
+   "post_2018_T": {
+    "per_book": {
+     "regulated": {
+      "phi": 206.931,
+      "n": 32,
+      "df": 27
+     },
+     "non_regulated": {
+      "phi": 121.5248,
+      "n": 32,
+      "df": 27
+     }
+    },
+    "n_quarters": 32,
+    "span": [
+     "2018Q1",
+     "2025Q4"
+    ],
+    "phi": 206.931
+   },
+   "post_2018_T_excluding_2020_2021": {
+    "per_book": {
+     "regulated": {
+      "phi": 60.8009,
+      "n": 24,
+      "df": 19
+     },
+     "non_regulated": {
+      "phi": 49.9365,
+      "n": 24,
+      "df": 19
+     }
+    },
+    "n_quarters": 24,
+    "span": [
+     "2018Q1",
+     "2025Q4"
+    ],
+    "phi": 60.8009
+   }
+  },
+  "reading": "the event and denominator floors pass by one to three orders of magnitude; the width floor fails only because the estimated quasi-Poisson dispersion exceeds the largest phi these counts can carry. The sub-window fits show the excess is not a COVID artefact: it is already far above the allowance in the 2009-2015 pre segment, which contains no COVID quarter."
+ },
+ "cross_checks": {
+  "headline_Q_at_T": 5.697,
+  "rho_full_recomputed": 5.696531,
+  "rho_full_matches_headline": true,
+  "headline_Q_2015": 1.687,
+  "rho_pre_recomputed": 1.687458,
+  "R2A3_adjudicating_value": [
+   1.6875,
+   -0.46868
+  ],
+  "R2A3_2016Q2_difference": -0.46868,
+  "my_2016Q2_difference": -0.46868,
+  "estimator_run_unchanged": true,
+  "R2A3_control_verdicts": {
+   "control_false_literal": {
+    "verdict": "OVERTURNED",
+    "fires": true
+   },
+   "control_false_mirror": {
+    "verdict": "OVERTURNED",
+    "fires": true
+   },
+   "control_true": {
+    "verdict": "OVERTURNED",
+    "fires": false
+   }
+  },
+  "R2A3_control_false_literal_rho_headline": 0.6781,
+  "R2A3_control_false_mirror_rho_headline": 1.7981,
+  "R2A3_control_true_rho_headline": 2.7939,
+  "adversary_note_2_direction_error_confirmed": true,
+  "adversary_note_2_reading": "R2-A3's register claims its literal false-by-construction control makes the straddling window 'return rho above 2.2, an apparent confirmation'. As actually run it returns 0.6781, below 1.00, because the relabelled segment in that construction is HIGH intensity. The ADVERSARY's note (2) is confirmed. The controls in this register use the opposite and documentarily correct direction (a LOW-intensity second-charge segment) and control A does manufacture an apparent confirmation of 2.98."
+ },
+ "real_literal_phi_sensitivity": {
+  "label": "real_MLAR_1.7_literal_phi",
+  "T": 2025,
+  "S": 16,
+  "years_complete": [
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "headline_arrears_convention": "mean4Q",
+  "other_arrears_convention": "Q4",
+  "numerator_item": "poss29",
+  "denominator_basis": "item5",
+  "phi": {
+   "used": 292.76921,
+   "spec_used": "literal",
+   "detail": {
+    "quarters_used": 60,
+    "window": [
+     "2009Q1",
+     "2015Q4",
+     "2018Q1",
+     "2025Q4"
+    ],
+    "literal": {
+     "per_book": {
+      "regulated": {
+       "phi": 292.76921,
+       "n": 60,
+       "df": 55
+      },
+      "non_regulated": {
+       "phi": 207.78666,
+       "n": 60,
+       "df": 55
+      }
+     },
+     "phi": 292.76921
+    },
+    "segment_dummy": {
+     "per_book": {
+      "regulated": {
+       "phi": 280.05281,
+       "n": 60,
+       "df": 54
+      },
+      "non_regulated": {
+       "phi": 196.58312,
+       "n": 60,
+       "df": 54
+      }
+     },
+     "phi": 280.05281
+    }
+   }
+  },
+  "level_shifts": {
+   "2016Q2": {
+    "status": "run",
+    "target_break": "2016Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.76895,
+      "se": 0.24839,
+      "trend_per_quarter": 0.016156
+     },
+     "non_regulated": {
+      "gamma": -0.30027,
+      "se": 0.16985,
+      "trend_per_quarter": 0.028297
+     }
+    },
+    "difference_R_minus_N": -0.46868,
+    "difference_se": 0.11675,
+    "difference_ci95": [
+     -0.70141,
+     -0.23594
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": true,
+    "ci_excludes_zero": true,
+    "fires": true
+   },
+   "2014Q2": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.0726,
+      "se": 0.39334,
+      "trend_per_quarter": 0.016156
+     },
+     "non_regulated": {
+      "gamma": -0.82736,
+      "se": 0.29607,
+      "trend_per_quarter": 0.028297
+     }
+    },
+    "difference_R_minus_N": -0.24524,
+    "difference_se": 0.12001,
+    "difference_ci95": [
+     -0.48447,
+     -0.00601
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   },
+   "2015Q2": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.07979,
+      "se": 0.32638,
+      "trend_per_quarter": 0.006988
+     },
+     "non_regulated": {
+      "gamma": -0.80235,
+      "se": 0.22602,
+      "trend_per_quarter": 0.020877
+     }
+    },
+    "difference_R_minus_N": -0.27744,
+    "difference_se": 0.12238,
+    "difference_ci95": [
+     -0.5214,
+     -0.03348
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   }
+  },
+  "level_shifts_supplementary": {
+   "2014Q2_single_break": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.83167,
+      "se": 0.3167,
+      "trend_per_quarter": -0.020175
+     },
+     "non_regulated": {
+      "gamma": -0.64846,
+      "se": 0.18185,
+      "trend_per_quarter": 0.009432
+     }
+    },
+    "difference_R_minus_N": -0.18321,
+    "difference_se": 0.17914,
+    "difference_ci95": [
+     -0.54015,
+     0.17373
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": false,
+    "fires": false
+   },
+   "2015Q2_single_break": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2015Q2"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -1.05244,
+      "se": 0.30297,
+      "trend_per_quarter": -0.015306
+     },
+     "non_regulated": {
+      "gamma": -0.68382,
+      "se": 0.18846,
+      "trend_per_quarter": 0.010618
+     }
+    },
+    "difference_R_minus_N": -0.36862,
+    "difference_se": 0.1517,
+    "difference_ci95": [
+     -0.6709,
+     -0.06634
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": true,
+    "ci_excludes_zero": true,
+    "fires": true
+   },
+   "2014Q2_joint": {
+    "status": "run",
+    "target_break": "2014Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.81892,
+      "se": 0.32809,
+      "trend_per_quarter": 0.017366
+     },
+     "non_regulated": {
+      "gamma": -0.65163,
+      "se": 0.26371,
+      "trend_per_quarter": 0.029134
+     }
+    },
+    "difference_R_minus_N": -0.16729,
+    "difference_se": 0.08923,
+    "difference_ci95": [
+     -0.34522,
+     0.01063
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": false,
+    "fires": false
+   },
+   "2015Q2_joint": {
+    "status": "run",
+    "target_break": "2015Q2",
+    "breaks_used": [
+     "2014Q2",
+     "2015Q2",
+     "2016Q2",
+     "2020Q1"
+    ],
+    "per_book": {
+     "regulated": {
+      "gamma": -0.55212,
+      "se": 0.11599,
+      "trend_per_quarter": 0.017366
+     },
+     "non_regulated": {
+      "gamma": -0.38248,
+      "se": 0.09556,
+      "trend_per_quarter": 0.029134
+     }
+    },
+    "difference_R_minus_N": -0.16964,
+    "difference_se": 0.07292,
+    "difference_ci95": [
+     -0.31504,
+     -0.02424
+    ],
+    "n_quarters": 77,
+    "abs_difference_exceeds_0p35": false,
+    "ci_excludes_zero": true,
+    "fires": false
+   }
+  },
+  "integrity_branch": {
+   "fires": false,
+   "rule": "|gamma_R - gamma_N| > 0.35 with 95% interval excluding zero at 2014Q2 or 2015Q2 -> the 2009-2013 fallback pre segment becomes the adjudicating pre segment and V2 becomes PRIMARY",
+   "at_2014Q2": false,
+   "at_2015Q2": false,
+   "supplementary_specs_fire": {
+    "2014Q2_single_break": false,
+    "2015Q2_single_break": true,
+    "2014Q2_joint": false,
+    "2015Q2_joint": false
+   },
+   "primary_variant": "V1"
+  },
+  "variants": {
+   "V1": {
+    "name": "V1",
+    "primary": true,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 7,
+    "k": 1.230769,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 125754.0
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 137601.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 77150.75
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 47367.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.687458,
+    "rho_bridge": 2.004041,
+    "rho_post": 1.684499,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.617469,
+    "ln_rho_stable": 1.285775,
+    "se_ln_rho_stable": 0.803666,
+    "phi_used": 292.76921,
+    "sum_inverse_P_8cells": 0.001456372,
+    "ci95_analytic": [
+     0.748705,
+     17.478291
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.748705,
+     17.478291
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 23.3447,
+    "LB": 0.748705,
+    "MDE80": 9.50551,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.684499,
+    "rho_bridge_se": 0.524885,
+    "rho_bridge_ci95": [
+     0.716334,
+     5.606571
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8037 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V2": {
+    "name": "V2",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2013
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2013,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 4,
+    "L_post": 7,
+    "k": 1.454545,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2013": {
+      "P": 20173.0,
+      "A": 174783.25
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 137601.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2013": {
+      "P": 9142.0,
+      "A": 108630.25
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 47367.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.319062,
+    "rho_bridge": 2.563742,
+    "rho_post": 1.684499,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.194063,
+    "ln_rho_stable": 1.161294,
+    "se_ln_rho_stable": 0.871831,
+    "phi_used": 292.76921,
+    "sum_inverse_P_8cells": 0.001227112,
+    "ci95_analytic": [
+     0.578397,
+     17.638463
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.578397,
+     17.638463
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 30.49541,
+    "LB": 0.578397,
+    "MDE80": 11.506009,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.319062,
+    "rho_bridge_se": 0.45649,
+    "rho_bridge_ci95": [
+     1.047856,
+     6.272589
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8718 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V3": {
+    "name": "V3",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2019,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2019
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "mean4Q",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 6,
+    "k": 1.333333,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 217796.5
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 125754.0
+     },
+     "regulated|2019": {
+      "P": 5271.0,
+      "A": 132964.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 135745.75
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 170320.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 77150.75
+     },
+     "non_regulated|2019": {
+      "P": 3555.0,
+      "A": 44072.5
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 39076.75
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.687458,
+    "rho_bridge": 2.181351,
+    "rho_post": 1.547576,
+    "rho_full": 5.696531,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.596223,
+    "ln_rho_stable": 1.279884,
+    "se_ln_rho_stable": 0.845834,
+    "phi_used": 292.76921,
+    "sum_inverse_P_8cells": 0.001374573,
+    "ci95_analytic": [
+     0.685264,
+     18.872755
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.685264,
+     18.872755
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 27.54085,
+    "LB": 0.685264,
+    "MDE80": 10.697687,
+    "min_cell_P": 3555.0,
+    "min_cell_A": 39076.75,
+    "min_segment_rho": 1.547576,
+    "rho_bridge_se": 0.501553,
+    "rho_bridge_ci95": [
+     0.816197,
+     5.829832
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8458 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   },
+   "V4": {
+    "name": "V4",
+    "primary": false,
+    "pre_window": [
+     2009,
+     2015
+    ],
+    "post_window": [
+     2018,
+     2025
+    ],
+    "bridge_window": [
+     2015,
+     2018
+    ],
+    "full_window": [
+     2009,
+     2025
+    ],
+    "arrears_convention": "Q4",
+    "numerator_item": "poss29",
+    "denominator_basis": "item5",
+    "T": 2025,
+    "S": 16,
+    "L_pre": 6,
+    "L_post": 7,
+    "k": 1.230769,
+    "cells": {
+     "regulated|2009": {
+      "P": 36978.0,
+      "A": 215084.0
+     },
+     "regulated|2015": {
+      "P": 7077.0,
+      "A": 120836.0
+     },
+     "regulated|2018": {
+      "P": 4620.0,
+      "A": 138005.0
+     },
+     "regulated|2025": {
+      "P": 4940.0,
+      "A": 132424.0
+     },
+     "non_regulated|2009": {
+      "P": 15985.0,
+      "A": 155555.0
+     },
+     "non_regulated|2015": {
+      "P": 4050.0,
+      "A": 72957.0
+     },
+     "non_regulated|2018": {
+      "P": 2973.0,
+      "A": 46368.0
+     },
+     "non_regulated|2025": {
+      "P": 4478.0,
+      "A": 37002.0
+     }
+    },
+    "status": "computed",
+    "rho_pre": 1.585776,
+    "rho_bridge": 2.020664,
+    "rho_post": 1.693828,
+    "rho_full": 5.427568,
+    "tiling_identity_log_residual": 0.0,
+    "tiling_identity_ok": true,
+    "rho_stable": 3.373935,
+    "ln_rho_stable": 1.21608,
+    "se_ln_rho_stable": 0.803666,
+    "phi_used": 292.76921,
+    "sum_inverse_P_8cells": 0.001456372,
+    "ci95_analytic": [
+     0.698301,
+     16.301625
+    ],
+    "ci95_monte_carlo": null,
+    "ci95_governing": [
+     0.698301,
+     16.301625
+    ],
+    "governing_interval": "analytic",
+    "interval_ratio_hi_over_lo": 23.3447,
+    "LB": 0.698301,
+    "MDE80": 9.50551,
+    "min_cell_P": 2973.0,
+    "min_cell_A": 37002.0,
+    "min_segment_rho": 1.585776,
+    "rho_bridge_se": 0.524885,
+    "rho_bridge_ci95": [
+     0.722276,
+     5.653077
+    ],
+    "informative": false,
+    "failing_floors": [
+     "width floor: SE(ln rho_stable) = 0.8037 > 0.2"
+    ],
+    "band": "COLLAPSES"
+   }
+  },
+  "undocumented_break_scan": {
+   "any_fires": false,
+   "note": "not run"
+  },
+  "perimeter_jump_2016Q2": {
+   "status": "run",
+   "quarter": "2016Q2",
+   "preceding_quarters": [
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1"
+   ],
+   "regulated": {
+    "A_at_break": 148688.0,
+    "mean_prev_4Q": 128273.5,
+    "change": 20414.5,
+    "change_pct": 15.9148
+   },
+   "non_regulated": {
+    "A_at_break": 62108.0,
+    "mean_prev_4Q": 71856.75,
+    "change": -9748.75,
+    "change_pct": -13.5669
+   },
+   "implied_share_of_regulated_arrears_denominator": 0.137298,
+   "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
+  },
+  "decision": {
+   "verdict": "UNDERPOWERED",
+   "step": "1",
+   "primary_variant": "V1",
+   "reason": "width floor: SE(ln rho_stable) = 0.8037 > 0.2",
+   "failing_floors": [
+    "width floor: SE(ln rho_stable) = 0.8037 > 0.2"
+   ],
+   "downgrades_applied": [],
+   "LB": 0.748705,
+   "notes": []
+  },
+  "reclassification_finding": {
+   "label": "NONE_OF_THE_THREE_REGISTERED_LABELS",
+   "condition_i_verdict_COLLAPSES": false,
+   "condition_ii_rho_full_ge_2.20": true,
+   "condition_iii_rho_bridge_ge_1.80_and_LB_gt_1.00": false,
+   "rho_full": 5.696531,
+   "rho_bridge": 2.004041,
+   "rho_bridge_ci95": [
+    0.716334,
+    5.606571
+   ],
+   "bridge_below_1": false
+  }
+ },
+ "final_verdict": {
+  "verdict": "UNDERPOWERED",
+  "governing_specification": "primary phi specification (segment_dummy)",
+  "verdict_segment_dummy_phi": "UNDERPOWERED",
+  "verdict_literal_phi": "UNDERPOWERED",
+  "step": "1",
+  "primary_variant": "V1",
+  "LB": 0.775055,
+  "downgrades_applied": [],
+  "reason": "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
+ }
+}

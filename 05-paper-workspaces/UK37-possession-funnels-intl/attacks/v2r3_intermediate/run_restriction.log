@@ -1,0 +1,165 @@
+==============================================================================
+UK-37 RESTRICTION TEST  (adversarial protocol v2, round three)
+==============================================================================
+panel  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/data/raw/mlar-statistics-detailed-long-run.xlsx
+sha256 b0afc4d91697632cb05ebf8458e303d828dc5214679cf7c5358270de036e7a6d
+
+PERIMETER AND REPORTING-BASIS DATES, from documentation not data
+  2004-10-31  2004Q4  Mortgage Day. First-charge owner-occupier loans originated before this date are not regulated mortgage contrac
+  2014-04-01  2014Q2  Consumer credit regulation transfers from the OFT to the FCA. Candidate perimeter and reporting-population dat
+  2015-03-21  2015Q2  Opening of the MCD early-adoption period. Candidate smearing date.
+  2016-03-21  2016Q2  MCD implementation. Second charge into MCOB; consumer buy-to-let regime begins. Break treated as smeared acros
+  2016-04-01  2016Q2  SDLT surcharge on additional properties. Not a perimeter move but a genuine buy-to-let shock on the same date,
+  2017-04-06  2017Q2  Section 24 phase-in: restriction of buy-to-let finance cost relief. A real non-regulated-book shock inside the
+  2020-03-26  2020Q1  COVID stay on possession proceedings begins in England and Wales; FCA payment deferrals suppress recorded arre
+  2021-05-31  2021Q2  End of the COVID stay on possession proceedings in England and Wales.
+  2023-06-26  2023Q2  Mortgage Charter. A conduct event INSIDE the claimed mechanism; it must NOT be excluded by any window.
+  MLAR reporting-instruction changes recorded in the workbook notes (9 distinct):
+    [1.11] 2019Q4,2020Q1      (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loa
+    [1.11] 2024Q3             (b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been r
+    [1.21] 2019Q4             (a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loa
+    [1.32] 2020Q2             (b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulat
+    [1.33] 2015Q1             (b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of se
+    [1.6] 2025Q2             (a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the s
+    [1.7] 2025Q2             (b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the s
+    [Notes] 2015Q4             most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015.
+    [Notes] 2016Q1             From Q1 2016  2nd charge lending is included in the regulated section.
+
+==============================================================================
+STEP 0  POSITIVE CONTROLS, run through the same code path unchanged
+==============================================================================
+
+--- control_A: compression FALSE by construction; only the relabelling moves the reported series
+    required verdict: COLLAPSES
+  phi (segment_dummy) = 1.2808   [literal spec would give 2.1815]
+  level shift 2016Q2: gamma_R - gamma_N = -1.0937 [-1.1377, -1.0496]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = +0.0124 [-0.0429, +0.0677]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.0365 [-0.0777, +0.0046]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.0020 rho_bridge=2.8341 rho_post=1.0482 rho_full=2.9767
+      rho_stable=1.0623 SE=0.0859 CI [0.8976, 1.2572] (analytic) MDE80=1.2723 informative=True band=COLLAPSES minP=752 minA=14866 identity_resid=0.00e+00
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=0.9982 rho_bridge=2.8451 rho_post=1.0482 rho_full=2.9767
+      rho_stable=1.0680 SE=0.1005 CI [0.8770, 1.3006] (analytic) MDE80=1.3253 informative=True band=COLLAPSES minP=752 minA=14866 identity_resid=0.00e+00
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.0020 rho_bridge=2.9993 rho_post=0.9904 rho_full=2.9767
+      rho_stable=0.9900 SE=0.0933 CI [0.8245, 1.1886] (analytic) MDE80=1.2988 informative=True band=COLLAPSES minP=752 minA=14866 identity_resid=0.00e+00
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.0020 rho_bridge=2.8341 rho_post=1.0482 rho_full=2.9767
+      rho_stable=1.0623 SE=0.0859 CI [0.8976, 1.2572] (analytic) MDE80=1.2723 informative=True band=COLLAPSES minP=752 minA=14531 identity_resid=0.00e+00
+  VERDICT COLLAPSES  (step 2)
+    RESULT COLLAPSES   required COLLAPSES   PASS
+
+--- control_B: compression TRUE by construction; the same relabelling laid underneath
+    required verdict: SURVIVES
+  phi (segment_dummy) = 1.2637   [literal spec would give 2.3213]
+  level shift 2016Q2: gamma_R - gamma_N = -1.0599 [-1.1040, -1.0158]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = -0.0323 [-0.0874, +0.0229]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.0490 [-0.0895, -0.0085]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.5575 rho_bridge=3.2456 rho_post=1.5794 rho_full=7.9838
+      rho_stable=3.0278 SE=0.0925 CI [2.5256, 3.6298] (analytic) MDE80=1.2960 informative=True band=SURVIVES minP=754 minA=14866 identity_resid=0.00e+00
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=1.3417 rho_bridge=3.7674 rho_post=1.5794 rho_full=7.9838
+      rho_stable=2.9815 SE=0.1079 CI [2.4132, 3.6836] (analytic) MDE80=1.3530 informative=True band=SURVIVES minP=754 minA=14866 identity_resid=0.00e+00
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.5575 rho_bridge=3.7335 rho_post=1.3730 rho_full=7.9838
+      rho_stable=2.7550 SE=0.1004 CI [2.2628, 3.3541] (analytic) MDE80=1.3249 informative=True band=SURVIVES minP=754 minA=14866 identity_resid=0.00e+00
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.5575 rho_bridge=3.2456 rho_post=1.5794 rho_full=7.9838
+      rho_stable=3.0278 SE=0.0925 CI [2.5256, 3.6298] (analytic) MDE80=1.2960 informative=True band=SURVIVES minP=754 minA=14531 identity_resid=0.00e+00
+  VERDICT SURVIVES  (step 2)
+    RESULT SURVIVES   required SURVIVES   PASS
+
+--- control_C1: control B with the non-regulated core thinned so only the width floor can bite
+    required verdict: UNDERPOWERED
+  phi (segment_dummy) = 1.2637   [literal spec would give 10.3232]
+  level shift 2016Q2: gamma_R - gamma_N = -1.9608 [-2.1112, -1.8103]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = -0.0156 [-0.1602, +0.1291]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.0518 [-0.1676, +0.0640]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.6039 rho_bridge=8.4125 rho_post=1.4376 rho_full=19.3970
+      rho_stable=2.7960 SE=0.2758 CI [1.5457, 4.6951] (monte_carlo_negative_binomial) MDE80=2.1658 informative=False band=WEAKENED minP=46 minA=892 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.2758 > 0.2
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=1.3876 rho_bridge=9.7242 rho_post=1.4376 rho_full=19.3970
+      rho_stable=2.7302 SE=0.3248 CI [1.3200, 5.1660] (monte_carlo_negative_binomial) MDE80=2.4846 informative=False band=COLLAPSES minP=46 minA=892 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.3248 > 0.2
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.6039 rho_bridge=8.9356 rho_post=1.3534 rho_full=19.3970
+      rho_stable=2.8107 SE=0.3018 CI [1.4694, 4.9465] (monte_carlo_negative_binomial) MDE80=2.3295 informative=False band=COLLAPSES minP=46 minA=892 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.3018 > 0.2
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.6039 rho_bridge=8.4125 rho_post=1.4376 rho_full=19.3970
+      rho_stable=2.7960 SE=0.2758 CI [1.5457, 4.6951] (monte_carlo_negative_binomial) MDE80=2.1658 informative=False band=WEAKENED minP=46 minA=872 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.2758 > 0.2
+  VERDICT UNDERPOWERED  (step 1)
+    RESULT UNDERPOWERED   required UNDERPOWERED   PASS
+
+--- control_C2: control B with the non-regulated core thinned until the terminal cell falls below the 25-possession event floor
+    required verdict: UNDERPOWERED
+  phi (segment_dummy) = 1.3774   [literal spec would give 13.8334]
+  level shift 2016Q2: gamma_R - gamma_N = -2.1280 [-2.4121, -1.8440]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = -0.1106 [-0.3286, +0.1074]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.1300 [-0.2914, +0.0315]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.6064 rho_bridge=8.5082 rho_post=1.3215 rho_full=18.0614
+      rho_stable=2.5255 SE=0.4170 CI [1.0218, 5.5944] (monte_carlo_negative_binomial) MDE80=3.2167 informative=False band=COLLAPSES minP=20 minA=446 identity_resid=0.00e+00
+      FLOOR FAILED  event floor: min cell P = 20.0 < 25
+      FLOOR FAILED  denominator floor: min cell A = 446.0 < 500
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.4170 > 0.2
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=1.3896 rho_bridge=9.8357 rho_post=1.3215 rho_full=18.0614
+      rho_stable=2.4206 SE=0.4919 CI [0.8196, 6.0848] (monte_carlo_negative_binomial) MDE80=3.9682 informative=False band=COLLAPSES minP=20 minA=446 identity_resid=0.00e+00
+      FLOOR FAILED  event floor: min cell P = 20.0 < 25
+      FLOOR FAILED  denominator floor: min cell A = 446.0 < 500
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.4919 > 0.2
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.6064 rho_bridge=7.9160 rho_post=1.4204 rho_full=18.0614
+      rho_stable=3.0037 SE=0.4676 CI [1.1029, 7.4855] (monte_carlo_negative_binomial) MDE80=3.7065 informative=False band=COLLAPSES minP=20 minA=446 identity_resid=0.00e+00
+      FLOOR FAILED  event floor: min cell P = 20.0 < 25
+      FLOOR FAILED  denominator floor: min cell A = 446.0 < 500
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.4676 > 0.2
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.6064 rho_bridge=8.5082 rho_post=1.3215 rho_full=18.0614
+      rho_stable=2.5255 SE=0.4170 CI [1.0218, 5.5944] (monte_carlo_negative_binomial) MDE80=3.2167 informative=False band=COLLAPSES minP=20 minA=436 identity_resid=0.00e+00
+      FLOOR FAILED  event floor: min cell P = 20.0 < 25
+      FLOOR FAILED  denominator floor: min cell A = 435.9 < 500
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.4170 > 0.2
+  VERDICT UNDERPOWERED  (step 1)
+    RESULT UNDERPOWERED   required UNDERPOWERED   PASS
+    event floor named as a failing floor: True
+
+  noiseless audit of the registered control arithmetic:
+    control_A: max |rel diff| vs the register's own figures 0.001 per cent
+    control_B: max |rel diff| vs the register's own figures 0.410 per cent
+
+  ADMISSIBLE: True
+
+==============================================================================
+STEP 1-4  THE REAL PANEL
+==============================================================================
+  phi (segment_dummy) = 280.0528   [literal spec would give 292.7692]
+  level shift 2016Q2: gamma_R - gamma_N = -0.4687 [-0.7014, -0.2359]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = -0.2452 [-0.4845, -0.0060]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.2774 [-0.5214, -0.0335]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.6875 rho_bridge=2.0040 rho_post=1.6845 rho_full=5.6965
+      rho_stable=3.6175 SE=0.7860 CI [0.7751, 16.8841] (analytic) MDE80=9.0469 informative=False band=COLLAPSES minP=2973 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.7860 > 0.2
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=1.3191 rho_bridge=2.5637 rho_post=1.6845 rho_full=5.6965
+      rho_stable=3.1941 SE=0.8527 CI [0.6005, 16.9889] (analytic) MDE80=10.9051 informative=False band=COLLAPSES minP=2973 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8527 > 0.2
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.6875 rho_bridge=2.1814 rho_post=1.5476 rho_full=5.6965
+      rho_stable=3.5962 SE=0.8273 CI [0.7107, 18.1981] (analytic) MDE80=10.1552 informative=False band=COLLAPSES minP=3555 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8273 > 0.2
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.5858 rho_bridge=2.0207 rho_post=1.6938 rho_full=5.4276
+      rho_stable=3.3739 SE=0.7860 CI [0.7229, 15.7474] (analytic) MDE80=9.0469 informative=False band=COLLAPSES minP=2973 minA=37002 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.7860 > 0.2
+  VERDICT UNDERPOWERED  (step 1)
+
+  sensitivity: the LITERAL phi specification gives phi = 292.7692
+  phi (literal) = 292.7692   [literal spec would give 292.7692]
+  level shift 2016Q2: gamma_R - gamma_N = -0.4687 [-0.7014, -0.2359]  fires=True
+  level shift 2014Q2: gamma_R - gamma_N = -0.2452 [-0.4845, -0.0060]  fires=False
+  level shift 2015Q2: gamma_R - gamma_N = -0.2774 [-0.5214, -0.0335]  fires=False
+  V1* pre [2009, 2015] post [2018, 2025] conv mean4Q  k=1.230769  rho_pre=1.6875 rho_bridge=2.0040 rho_post=1.6845 rho_full=5.6965
+      rho_stable=3.6175 SE=0.8037 CI [0.7487, 17.4783] (analytic) MDE80=9.5055 informative=False band=COLLAPSES minP=2973 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8037 > 0.2
+  V2  pre [2009, 2013] post [2018, 2025] conv mean4Q  k=1.454545  rho_pre=1.3191 rho_bridge=2.5637 rho_post=1.6845 rho_full=5.6965
+      rho_stable=3.1941 SE=0.8718 CI [0.5784, 17.6385] (analytic) MDE80=11.5060 informative=False band=COLLAPSES minP=2973 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8718 > 0.2
+  V3  pre [2009, 2015] post [2019, 2025] conv mean4Q  k=1.333333  rho_pre=1.6875 rho_bridge=2.1814 rho_post=1.5476 rho_full=5.6965
+      rho_stable=3.5962 SE=0.8458 CI [0.6853, 18.8728] (analytic) MDE80=10.6977 informative=False band=COLLAPSES minP=3555 minA=39077 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8458 > 0.2
+  V4  pre [2009, 2015] post [2018, 2025] conv Q4      k=1.230769  rho_pre=1.5858 rho_bridge=2.0207 rho_post=1.6938 rho_full=5.4276
+      rho_stable=3.3739 SE=0.8037 CI [0.6983, 16.3016] (analytic) MDE80=9.5055 informative=False band=COLLAPSES minP=2973 minA=37002 identity_resid=0.00e+00
+      FLOOR FAILED  width floor: SE(ln rho_stable) = 0.8037 > 0.2
+  VERDICT UNDERPOWERED  (step 1)
+
+FINAL VERDICT UNDERPOWERED   (primary phi specification (segment_dummy))
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/attacks/v2r3_restriction.json
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/attacks/restriction_test_results.json
