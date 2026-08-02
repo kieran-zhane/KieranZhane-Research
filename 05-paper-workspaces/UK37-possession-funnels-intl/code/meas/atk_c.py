@@ -146,6 +146,10 @@ def m29(case):
                n_failing_any_floor=len(fail_any),
                n_width_floor_sole_failure=len(sole_width),
                finer_grain_run=bool(case.get("finer_grain_run", True)),
+               table_carries=("the width_floor column and every "
+                              "H_screen_at_phi_screen value below are "
+                              "evaluated at phi_screen; this table does NOT "
+                              "carry H_screen_at_phi_min_grid"),
                series=rows[:400])
 
 

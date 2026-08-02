@@ -1761,3 +1761,841 @@ hard-coded four-quarter stand-in on the synthetic controls that includes 2015Q2,
 a quarter no M6 enumeration returns. Every break set is now printed with its
 provenance string beside its membership, and the synthetic stand-in is labelled
 as constructed rather than enumerated.
+
+**A6. 2026-08-02. Section 2.5, the name `H_screen`.** No change to section 2.5,
+which stands as written and governs: `H_screen = phi_max_screen / phi_screen`.
+Recorded here because a second statistic of the same form, `phi_max_screen`
+divided by `phi_min_grid`, is what M35 ranks on, and both were emitted under the
+name `H_screen` in every run up to and including the run adjudicated on
+2026-08-02. For the primary regulated book they are 0.041911 and 0.293119, so the
+collision is not cosmetic. Section 2.5's quantity is now emitted as
+`H_screen_at_phi_screen` and M35's as `H_screen_at_phi_min_grid`, and every table
+that carries either records which it carries. No formula, threshold or
+falsification condition is altered; the two computations are exactly the ones
+section 2.5 and the M35 entry already specify.
+
+
+---
+
+# ROUND 4 AMENDMENTS. 2026-08-02. Repair round for the Journal of Official Statistics.
+
+Written by an ADVERSARY who has computed no statistic on the Irish panel, has not
+opened `results/measurement.json`, and has read only `SPEC-MEASUREMENT.md`, this
+register, `attacks/CERTIFICATION-MEASUREMENT.md`, the chronology at
+`data/processed/cbi_chronology.json`, and the column and label dictionary of
+`data/raw/moa-open-data.csv`. Appended, never overwriting. Every falsification
+threshold above stands unless an entry below says in terms that it is restated,
+and no threshold is lowered anywhere in this round.
+
+This round repairs three things the certification of 2026-08-02 recorded:
+nine attacks inadmissible on their own two-sided controls (R4.2); one
+reconciliation rule that was vacuous as registered and was substituted at run time
+without an amendment (R4.3); and a second full application deleted for a collection
+gap rather than for a property of the data (R4.4).
+
+## R4.0 Standing of this round
+
+Nothing here licenses a number. R4.2 re-registers attacks so that they can be run;
+R4.3 amends a tolerance; R4.4 registers, before any Irish number exists, whether the
+second application is admissible at all. Three general rules are added first, because
+each of the nine failures below is an instance of one of them.
+
+## R4.1 Three general rules, added to section 1
+
+**R4.1.1 Verdict precedence, and the firing condition must be printed.** Where a
+registered OVERTURNED condition and a registered WEAKENED condition both hold, the
+verdict is OVERTURNED. Every attack, on the real panel and on both controls, must
+print the identifier of every condition that fired and the value that fired it. A
+control whose verdict cannot be traced to a named condition is not a control.
+
+**R4.1.2 A control that returns the right verdict for the wrong reason is not a
+control.** Where an attack carries more than one OVERTURNED condition, its
+CONTROL-FALSE is admissible only if the condition that fires is the one the claim
+is about. The M23 CONTROL-FALSE below is repaired under this rule: as registered it
+would have fired on the segment-floor condition rather than on the three-part
+reclassification condition, and would have looked like a passing control while
+testing nothing.
+
+**R4.1.3 Falsification conditions stated against the real panel's absolute values
+cannot be transported to a synthetic control.** Any condition of the form "differs
+from `<real panel value>` by more than x per cent" is restated as "differs from the
+construction's own registered target by more than x per cent", where the target is
+an input supplied to the attack alongside the panel. On the real panel the target
+is the value already registered above and nothing changes. On a control the target
+is the value the construction was built to carry, and for a claim-FALSE control
+built to lack the feature the target is the value the claim asserts, so that the
+measured value differs from it and the attack overturns. M10 below is the instance.
+
+---
+
+## R4.2 Task one: the nine inadmissible attacks
+
+### M9 REPAIRED. Target C9 restated.
+
+**Diagnosis.** The CONTROL-FALSE was SYN-B with a genuine 0.50 log point shift
+planted at 2014Q2, and it returned WEAKENED. It could not have returned anything
+else. C9's attack overturns on a POWER statement, `MDS80 > 0.35`, while the control
+was built to make a CONTAMINATION statement false. On SYN-B the cells are fat, the
+standard error is small, `MDS80` is far below 0.35, and the planted 0.50 shift puts
+0.35 inside the interval on the absolute difference, which is precisely the
+registered WEAKENED condition. The control and the falsification condition were
+pointed at two different propositions.
+
+**C9 RESTATED.** *At the registered pre-segment dates the integrity branch has the
+power to detect a differential shift of 0.35 log points, so its failure to fire is
+informative about the segment rather than about the branch.* The DESIGNER must
+adopt this restatement or drop C9. The manuscript may not say "the pre segment is
+not contaminated"; it may say only what the restatement says.
+
+**COMPUTATION.** Unchanged, steps 1 to 4 as registered above.
+
+**FALSIFICATION.** Unchanged. OVERTURNED if `MDS80 > 0.35` at either 2014Q2 or
+2015Q2. WEAKENED if the 95 per cent interval on the absolute difference contains
+0.35 at either date. Under R4.1.1 OVERTURNED governs when both fire.
+
+**CONTROL-FALSE, repaired.** SYN-B with no shift planted anywhere and with both
+books' arrears stocks and possession counts scaled down by a common factor `s` until
+the analytic `se_difference` at 2014Q2 exceeds 0.1250, which puts
+`MDS80 = 2.802 x se_difference` above 0.3503 and therefore above 0.35. The claim is
+false on this construction by definition: the branch cannot separate 0.00 from 0.35.
+`s` is found by bisection on a pre-specified bracket, and the ANALYST must print `s`,
+the realised `se_difference` and the realised `MDS80`, and must ABORT if the realised
+`MDS80` falls outside [0.45, 0.75]. Required: OVERTURNED, and under R4.1.1 the firing
+condition must be the `MDS80` condition.
+
+**CONTROL-TRUE, unchanged.** SYN-B with no shift at 2014Q2 and arrears stocks scaled
+up until `se_difference < 0.10` and `MDS80 < 0.28`. Required: SURVIVES.
+
+**Why each control can now return its required verdict.** `MDS80` is a monotone
+increasing function of `se_difference` and `se_difference` is a monotone decreasing
+function of the common scale `s`, so the two controls are the two ends of one
+one-dimensional family and both ends are reachable. The claim-TRUE control carries no
+planted shift, so with `MDS80 < 0.28` the 95 per cent interval on the difference has
+half-width below 0.25 about a true zero and cannot contain 0.35, which is what the
+old control-false could not avoid.
+
+### M10 REPAIRED. Target C10 unchanged.
+
+**Diagnosis, two defects.** First, the CONTROL-TRUE was SYN-A, whose move occurs at
+2016Q2 only, while the registered WEAKENED condition reads the implied share across
+all twelve cells including the four at 2016Q1, where SYN-A has no move and the share
+is near zero, outside 10 to 18 per cent by construction. Second, two of the three
+OVERTURNED conditions are written against the real panel's absolute values, +20,415
+and 5,000 cases, which no synthetic panel reproduces, so SYN-A would have overturned
+on those as well. The control was unreachable three times over.
+
+**COMPUTATION.** Unchanged: twelve numbers, printed with counts.
+
+**FALSIFICATION, restated under R4.1.3 and R4.1.1.** The attack takes two inputs
+beside the panel: `target_gain`, and `documented_date`. On the real panel
+`target_gain = 20414.5`, `documented_date = 2016Q1` and `realised_date = 2016Q2`, so
+every threshold below is numerically identical to the one registered above.
+- OVERTURNED if the recomputed gain at `realised_date` under the registered baseline
+  and convention differs from `target_gain` by more than 1 per cent.
+- OVERTURNED if the gain at `documented_date` under the registered baseline is below
+  5,000 cases, or below `0.245 x target_gain` where `target_gain` is not the real
+  panel's, the coefficient being 5000/20414.5 held fixed.
+- OVERTURNED if the non-regulated change is not of opposite sign to the regulated
+  change at the date where the regulated change is largest.
+- WEAKENED if the implied share lies outside 10 to 18 per cent **in any of the four
+  cells at `realised_date`**, the two baselines crossed with the two conventions. The
+  eight cells at other dates are printed and are not read for this condition.
+
+**CONTROL-TRUE, repaired.** SYN-A-13.7: SYN-A with the moved segment sized so that at
+the transfer date the moved population equals 13.7 per cent of the receiving book's
+four-quarter-mean arrears denominator, and with `documented_date` and `realised_date`
+both set to the transfer date. The ANALYST verifies before running the attack that the
+constructed share is 13.7 per cent to within 0.1 percentage points and prints it, and
+ABORTS otherwise. `target_gain` is the constructed moved population. Required:
+SURVIVES.
+
+**CONTROL-FALSE, repaired.** SYN-A0, in which no population moves at any date, run
+with `target_gain` set to SYN-A-13.7's constructed moved population and with the same
+two dates. The measured gain is then near zero against a non-zero target, so the first
+condition fires, and the opposite-sign condition fires as well because there is no
+transfer to have signs. Required: OVERTURNED, firing on the first condition.
+
+**Why each control can now return its required verdict.** The four cells the WEAKENED
+condition reads all sit at the date where SYN-A-13.7 puts a move of exactly the
+registered share, and the two absolute conditions are now evaluated against the
+construction's own target rather than against the FCA workbook's. Supplying the
+claim-FALSE control a non-zero target is what makes it fail: it is the deliberate
+mismatch between what the claim asserts and what the panel contains.
+
+### M11 REPAIRED. Target C11 unchanged.
+
+**Diagnosis.** Both controls returned OVERTURNED, so under section 1 the attack as
+registered is deleted. The reason is visible in the falsification condition: it
+overturns if the interval excludes 1.00 **under `phi_bridge` or under `phi_span`**,
+and the computation also produces the interval under the registered `phi`. That is a
+three-way disjunction of tests of the same null, one of them estimated on a window
+with three residual degrees of freedom. Its size is far above 5 per cent, so it
+cannot return SURVIVES on a construction whose bridge contrast is truly 1.000. An
+attack whose size approaches one is not an attack.
+
+**COMPUTATION, repaired to a single pre-specified test.** Steps 1 to 3 above are
+retained as REPORTING and all three intervals are printed. The VERDICT is read from
+exactly one of them, selected by a rule fixed here and evaluated before any interval
+is inspected:
+1. Fit the quasi-Poisson dispersion on the bridge quarters alone and print the
+   residual degrees of freedom.
+2. If the residual degrees of freedom are 4 or more, the governing dispersion is
+   `phi_bridge`. Otherwise the governing dispersion is `phi_span`, estimated over
+   2009Q1 to 2025Q4 with the bridge included. No third option exists and the
+   registered `phi` is never governing for this attack.
+3. Compute one 95 per cent interval on `rho_bridge` at the governing dispersion.
+The MLAR bridge spans 2016Q1 to 2017Q4, eight quarters, and the registered
+quasi-Poisson mean model carries a constant, a trend and three seasonal terms, so the
+residual degrees of freedom are 3 and the rule selects `phi_span` deterministically.
+The ANALYST prints the selection and the degrees of freedom beside the verdict.
+
+**FALSIFICATION, restated.**
+- OVERTURNED if the single governing 95 per cent interval on `rho_bridge` excludes
+  1.00.
+- WEAKENED if the governing interval includes 1.00 and its lower bound exceeds 0.90.
+The two non-governing intervals are printed and are not read for the verdict.
+
+**CONTROL-FALSE, unchanged in substance.** A synthetic bridge with a true contrast of
+3.00 and eight possession cells of 5,000 each drawn Poisson, evaluated under the same
+selection rule. Required: OVERTURNED at 21 of 21 seeds, and the per-seed verdicts
+printed.
+
+**CONTROL-TRUE, repaired.** SYN-A's bridge at a true contrast of 1.000 with dispersion
+SYN-NB(280), evaluated under the same selection rule, at seeds 0 to 20. Required:
+SURVIVES as the modal verdict AND coverage of 1.00 by the governing interval at 18 or
+more of the 21 seeds, printed. If coverage falls below 18 of 21 the test is
+mis-sized rather than the claim false, and the ANALYST returns here rather than
+recording a verdict.
+
+**Why each control can now return its required verdict.** A single correctly sized
+95 per cent interval covers a true 1.000 at about 95 per cent of seeds, which is what
+the 18-of-21 coverage requirement checks directly; the disjunction that destroyed the
+old control is gone. The claim-FALSE control's bridge carries 40,000 possessions
+across eight cells at a true contrast of 3.00, so its interval is narrow enough to
+exclude 1.00 whatever dispersion the rule selects. **The ADJUDICATOR is reminded of
+the coupling at section 6: if M11 returns OVERTURNED, M23 must return OVERTURNED on
+the same run, and the paper's "neither reading is licensed" framing, already withdrawn
+at C24, may not return.**
+
+### M19 REPAIRED. Target C19 restated.
+
+**Diagnosis, and it is a reliability finding, not a construction error.** The
+CONTROL-TRUE was SYN-B, which is also the attack's own subject, so the attack was its
+own control. It returned SURVIVES at 15 of 21 seeds, a per-seed detection rate of
+0.714. The registered threshold of 19 of 21 is passed with 90 per cent reliability
+only when the per-seed rate is at least 0.947, and is passed with probability 0.036
+at a rate of 0.714. SYN-B's true `rho_stable` is 2.775 against a SURVIVES threshold of
+2.20, that is 26.1 per cent above it. No honest test has 95 per cent power at an
+alternative 26 per cent above its own decision threshold; power there is governed by
+the width floor the procedure exists to enforce. **The threshold of 19 of 21 was not
+wrong as a threshold. The construction was wrong as a place to apply it.** The
+threshold is therefore retained unchanged and the construction is replaced, and the
+15-of-21 result is retained and reported as a power property rather than discarded.
+
+**C19 RESTATED.** *On a panel whose true `rho_stable` is at least twice the SURVIVES
+threshold and whose cells are fat enough that the width floor passes at every seed,
+the procedure returns SURVIVES at 19 or more of 21 seeds.* Separately and not as part
+of the claim, the procedure's detection rate at a near-threshold alternative is
+reported as a number.
+
+**SYN-B-FAR, new construction.** SYN-B with the genuine compression raised so that the
+noiseless `rho_stable` is 5.00 or more, and with arrears stocks and possession counts
+scaled so that at seed 0 `SE(ln rho_stable) <= 0.15` and every adjudicating possession
+cell exceeds 1,000. The ANALYST verifies and prints the noiseless `rho_stable`, the
+seed-0 SE and the minimum cell, and ABORTS if `rho_stable < 4.40` or `SE > 0.15`.
+
+**COMPUTATION.** Run the procedure unchanged at seeds 0 to 20 on SYN-B-FAR and record
+the verdict, `rho_stable`, the interval and the minimum segment contrast at every
+seed. Report the proportion of seeds at which the lower bound clears 2.20. Report the
+same proportion on SYN-B, at `rho_stable` 2.775, as the near-threshold detection rate,
+labelled as a power statement and not read for any verdict.
+
+**FALSIFICATION.**
+- OVERTURNED if SURVIVES is returned in fewer than 19 of 21 seeds on SYN-B-FAR.
+- OVERTURNED if the noiseless audit's `rho_stable` on SYN-B-FAR differs from the
+  construction's printed target by more than 1 per cent.
+- WEAKENED if SURVIVES is returned in 19 or 20 of 21 on SYN-B-FAR.
+
+**CONTROL-FALSE, repaired and now genuinely distinct from the subject.** SYN-B-FAR-THIN:
+SYN-B-FAR with all possession and arrears counts scaled down by a common factor until
+the seed-0 `SE(ln rho_stable)` exceeds 0.30, so the contrast remains true at 5.00 by
+construction while the width floor fails and the procedure returns UNDERPOWERED rather
+than SURVIVES. This is a construction on which the restated claim is FALSE: the
+contrast is true and the procedure does not return SURVIVES. Required: OVERTURNED at
+21 of 21 seeds.
+
+**CONTROL-TRUE.** SYN-B-FAR itself at the 21 seeds, with the pre-run verification above
+discharged. Required: SURVIVES.
+
+**Why each control can now return its required verdict.** With `rho_stable` at 5.00 and
+`SE <= 0.15`, the lower bound is `5.00 x exp(-1.96 x 0.15) = 3.73`, clear of 2.20 by
+70 per cent, so per-seed detection is far above the 0.947 the 19-of-21 threshold needs.
+The claim-FALSE control holds the truth fixed and moves only the precision, which
+isolates exactly the failure mode the restated claim denies.
+
+### M20 REPAIRED. Target C20 unchanged.
+
+**Diagnosis, arithmetic.** The CONTROL-TRUE failed because SYN-C2's event floor was
+shown at 16 of 21 seeds against a required 19. SYN-C2 places a single adjudicating
+possession cell at a mean of 20 against an event floor of 25, and
+`P(Poisson(20) >= 25) = 0.1568`, so the event floor fails at a per-seed rate of
+0.8432, giving an expected 17.7 of 21 and a probability of only 0.339 of reaching 19.
+The observed 16 is within one standard deviation of the expectation. The threshold and
+the construction were mutually inconsistent at registration, and the construction is
+what moves.
+
+**SYN-C2 REPARAMETERISED.** The single thin adjudicating cell's mean moves from 20 to
+10. `P(Poisson(10) >= 25) = 4.695e-05`, so the event floor fails at 21 of 21 seeds
+with probability 0.9990 and the 19-of-21 threshold is reached with probability
+0.9999999999. The ANALYST prints the noiseless minimum cell, which must be 10, the
+realised minimum cell at every seed, and ABORTS if any realised minimum reaches 25.
+
+**SYN-C1 REPARAMETERISED.** SYN-C1 must fail the width floor and only the width floor.
+It is rebuilt as SYN-B-FAR with dispersion SYN-NB(60) applied to the quarterly
+possession counts and with no thinning, so every adjudicating possession cell exceeds
+1,000 and every adjudicating arrears cell exceeds 500, while `SE(ln rho_stable)` is
+driven above 0.20 by dispersion alone. SYN-NB is required rather than any other noise
+model because its dispersion is equal at every grain by construction, which is what
+prevents `phi_min_grid` from collapsing at annual grain and rescuing the width floor.
+The ANALYST prints, at every seed, the minimum possession cell, the minimum arrears
+cell, the SE and `failing_floors`, and ABORTS if any minimum possession cell falls
+below 500.
+
+**COMPUTATION and FALSIFICATION.** Unchanged, all four conditions as registered above,
+now evaluated on the reparameterised constructions.
+
+**CONTROL-FALSE, repaired.** SYN-B-FAR unthinned and undispersed, which must NOT return
+UNDERPOWERED. SYN-B was the registered choice and is replaced because SYN-B returns
+SURVIVES at only 15 of 21 seeds, so its non-UNDERPOWERED status was itself uncertain;
+SYN-B-FAR returns SURVIVES deterministically under the M19 verification. Required:
+OVERTURNED.
+
+**CONTROL-TRUE.** SYN-C1 and SYN-C2 as reparameterised, at the 21 seeds. Required:
+SURVIVES.
+
+**Why each control can now return its required verdict.** The event-floor condition is
+a Bernoulli count whose per-seed rate is now 0.99995 instead of 0.8432, and the
+width-floor isolation condition is guaranteed by a floor on the minimum cell rather
+than by hope. Neither threshold moved.
+
+### M22 REPAIRED. Target C22, restatement narrowed.
+
+**Diagnosis.** The CONTROL-TRUE was SYN-C1, whose interval fails the width floor, and
+it returned WEAKENED. The registered WEAKENED condition fires when the interval
+ceases to contain 1.50 while the bound ratio stays above 2.20. SYN-C1's truth is far
+above 1.50, so an interval wide enough to fail the width floor can still sit entirely
+above 1.50, and the WEAKENED condition fires by construction. The restated C22 has
+two limbs, a bound-ratio limb and a contains-both-thresholds limb, and only the first
+is a property of the interval's width; the second is a property of where the interval
+sits, which the claim is not about.
+
+**C22 RESTATED AGAIN, narrowed to one limb.** *The governing 95 per cent interval on
+`rho_stable` has an upper-to-lower bound ratio above 2.20 under every dispersion
+choice the register enumerates, so it does not separate the ladder's own thresholds of
+1.50 and 2.20.* Whether the interval contains 1.50 or 2.20 is printed as a diagnostic
+and is read for no verdict.
+
+**COMPUTATION.** Unchanged: the bound ratio under the registered `phi`, under
+`phi_annual`, under the block-bootstrap variance and under `phi_min_grid`.
+
+**FALSIFICATION, now binary.**
+- OVERTURNED if the bound ratio is at or below 2.20 under any of the four.
+- SURVIVES otherwise. No WEAKENED band is registered, because any band keyed to the
+  same quantity would be a free parameter and this register does not admit one.
+
+**CONTROL-FALSE, repaired.** SYN-B-FAR, whose seed-0 `SE(ln rho_stable)` is verified at
+or below 0.15, giving a bound ratio of `exp(3.92 x 0.15) = 1.800`, below 2.20 under
+the registered dispersion; the three other dispersion choices are computed and the
+control is admissible only if at least one of the four is at or below 2.20, which the
+registered one is by the M19 verification. Required: OVERTURNED.
+
+**CONTROL-TRUE, repaired.** SYN-C1 as reparameterised at M20, built on SYN-NB(60) so
+that dispersion is grain-invariant. The ANALYST verifies and prints that
+`SE(ln rho_stable) > 0.25` under all four dispersion choices at all 21 seeds, and
+ABORTS otherwise. A bound ratio at `SE = 0.25` is `exp(3.92 x 0.25) = 2.664`, above
+2.20 under every one of the four. Required: SURVIVES.
+
+**Why each control can now return its required verdict.** Bound ratio is
+`exp(3.92 x SE)`, a strictly increasing function of SE alone, and the two controls are
+built at SE values on opposite sides of the value `ln(2.20)/3.92 = 0.2011` that the
+threshold corresponds to. Removing the location limb removes the only condition SYN-C1
+could not satisfy.
+
+### M23 REPAIRED. Target C23 unchanged.
+
+**Diagnosis.** The CONTROL-TRUE was SYN-A, on which the true contrast is 1.000
+everywhere, so `min(rho_pre, rho_post) = 1.000`, below the 1.20 segment floor, and the
+second OVERTURNED condition fires deterministically. The control could never have
+returned SURVIVES. Separately, and under R4.1.2, the registered CONTROL-FALSE has
+`rho_pre = rho_post = 1.000` as well, so it would have overturned on the same
+segment-floor condition rather than on the three-part reclassification condition the
+claim is about: a control returning the right verdict for the wrong reason.
+
+**COMPUTATION and FALSIFICATION.** Unchanged, with R4.1.1 applied: the run prints which
+OVERTURNED condition fired.
+
+**CONTROL-TRUE, repaired.** SYN-WITHHOLD, built new: `rho_pre = rho_post = 1.60`, above
+the 1.20 segment floor; `rho_full` about 5.70, so condition (ii) holds; a bridge whose
+true contrast is 2.20, so condition (iii)'s point-estimate limb holds; and bridge
+possession cells dispersed at SYN-NB(280) so that the bridge 95 per cent lower bound
+falls below 1.00 and condition (iii) fails. Conditions (i) and (ii) hold, (iii) fails,
+and the segment floor is cleared, so the claim is true on this construction. The
+ANALYST verifies and prints at seed 0 that `min(rho_pre, rho_post) >= 1.55`, that
+`rho_full >= 5.00` and that the bridge lower bound is below 0.95, and ABORTS otherwise.
+Required: SURVIVES as the modal verdict over seeds 0 to 20.
+
+**CONTROL-FALSE, repaired under R4.1.2.** `rho_pre = rho_post = 1.30`, above the 1.20
+segment floor so that the segment condition cannot fire; the remainder of the contrast
+placed inside the bridge so that `rho_full = 5.70` and `rho_bridge` is large; bridge
+cells fat enough that the bridge 95 per cent lower bound exceeds 1.00. All three
+conditions then fire and withdrawal is licensed, so the claim is false. Required:
+OVERTURNED, **and admissible only if the firing condition printed is the three-part
+condition and not the segment-floor condition.**
+
+**Why each control can now return its required verdict.** The two controls now differ
+in exactly the quantity the claim is about, the bridge lower bound relative to 1.00,
+and agree in the quantity that used to decide both of them, the segment contrasts,
+which are held above 1.20 in each.
+
+### M25 REPAIRED, with a registered drop condition. Target C25 unchanged.
+
+**Diagnosis.** The CONTROL-TRUE planted nine differential shifts of 0.5 log points and
+required the observed firing count to clear the scan's own null 95th percentile. The
+null is built by moving-block bootstrap of the residuals of the fitted mean model **of
+the same series**, and the planted shifts are not in that mean model, so they enter the
+residuals and inflate the null they are supposed to clear. The control was
+self-defeating: the larger the planted signal, the larger the null it must beat.
+
+**COMPUTATION, repaired.** Steps 1 to 3 unchanged on the real panel. Two additions,
+both required on the controls and printed on the real panel:
+4. The null is computed twice, once with the mean model as registered and once with the
+   candidate break dates included in the mean model, and both nulls are printed. The
+   verdict is read from the registered null only; the second is a contamination
+   diagnostic.
+5. **Detection floor.** On the CONTROL-TRUE the planted shift size `S` is searched over
+   the fixed ladder {0.5, 1.0, 1.5, 2.0, 3.0} log points in that order, and the search
+   stops at the first `S` whose seed-0 firing count exceeds the registered null's 99th
+   percentile. `S` is printed and is reportable: it is the smallest differential shift
+   the scan can resolve in this series, planted nine times.
+
+**FALSIFICATION.** Unchanged, both OVERTURNED conditions and the WEAKENED condition as
+registered above.
+
+**CONTROL-FALSE, unchanged.** SYN-A0 with SYN-NB(280) and no breaks planted anywhere.
+Required: OVERTURNED. This side of the control already returned as required.
+
+**CONTROL-TRUE, repaired.** SYN-A0 with nine differential shifts of size `S` planted at
+nine of the 45 candidate quarters, `S` selected by the ladder at step 5. Required:
+SURVIVES.
+
+**DROP CONDITION, registered now.** If no `S` in the ladder clears the registered
+null's 99th percentile, C25 is UNTESTABLE on this series and is dropped, and the
+manuscript reports that the scan cannot resolve a threefold per-quarter differential
+shift planted nine times in its own series. **Further, and whatever the outcome: if the
+selected `S` exceeds the observed maximum absolute difference of 0.41044, the
+manuscript must state that the scan's detection floor lies above the break it
+selected, and the 2015Q4 break may not be used, at M28 or anywhere else.**
+
+**Why the claim-TRUE control can now return SURVIVES.** The failure was a magnitude
+mis-specification inside a self-contaminated null, not a structural impossibility, so a
+ladder search on the control's planted signal is the correct repair; the falsification
+threshold, the scan's own null 95th percentile, is untouched. Searching a control's
+construction until it is a valid control is what protocol v2 section 2 requires;
+searching a falsification threshold until it passes is what it forbids, and no threshold
+is searched here.
+
+### M29a DROPPED AS UNTESTABLE. C29's event-floor limb.
+
+**The cell the CONTROL-FALSE had to occupy is empty by arithmetic, not by evidence, and
+no construction can occupy it.** The width floor, in the register's own variance-budget
+form at section 2.2, is
+
+    phi x sum over the 8 adjudicating cells of 1/P_cell  <=  (0.20 / k)^2
+
+Since the sum is at least `1/P_min`, a necessary condition for the width floor to pass
+is `phi / P_min <= (0.20/k)^2`, that is
+
+    P_min  >=  25 x phi x k^2
+
+because `1 / 0.20^2 = 25`. The event floor is `P_min >= 25`. **The event floor is
+therefore implied by the width floor whenever `phi x k^2 >= 1`, and the event-floor
+constant 25 is exactly the width floor's own necessary condition evaluated at
+`phi x k^2 = 1`, because the register set the event floor at 25 and the width floor at
+0.20 and 25 is `1/0.20^2`.** The two floors are not independent and never were.
+
+`k = S / (L_pre + L_post)` where the two segments are disjoint subsets of the span, so
+`k >= 1` on every panel the procedure can be applied to. Hence `phi x k^2 >= 1` holds
+for every panel with `phi >= 1`, and at MLAR's `k = 16/13`, `k^2 = 1.514793`, it holds
+for every panel with `phi >= 0.660156`. The cell {event floor fails, width floor
+passes} is reachable only by a count series dispersed at less than two thirds of
+Poisson, which is not a property any published administrative count series in this
+workspace's screening panel has, and the previous ANALYST's SYN-THIN failed the width
+floor for exactly this reason rather than by error.
+
+**C29's event-floor limb is therefore not a claim about published administrative
+statistics. It is an arithmetic consequence of two constants this register chose.** It
+is dropped, and the drop is reportable in the terms protocol v2 section 2 gives for a
+confound that is not testable. Two things follow for the manuscript and both are
+positive results rather than losses:
+- The cross-tabulation of {event floor} against {width floor} has one structurally
+  empty cell, and the paper must label it structurally empty rather than empirically
+  empty. Reporting it as evidence would be the defect class this register exists to
+  catch.
+- The procedure's three floors are not independent, and the event floor is redundant
+  against the width floor on any series with `phi x k^2 >= 1`. That is a design finding
+  about the procedure, it is stated here before any panel is recomputed, and it belongs
+  in the methods section rather than in the results.
+
+**Sweep targets for the withdrawal script:** any sentence asserting that the width
+floor binds before the event floor as an empirical finding; "binding constraint" applied
+to the event floor comparison; and any reported count for the cell {event floor fails,
+width floor passes}.
+
+### M29b REPAIRED. C29's denominator-floor limb, which survives as a claim.
+
+**Why this limb is not vacuous.** The width floor's variance budget is a function of the
+possession counts only; the arrears denominators enter no floor except their own. So the
+cell {denominator floor fails, width floor passes} is not closed by any identity. It
+requires `A_min < 500` and `P_min >= 25 x phi x k^2`, and since a possession must first
+be an arrears case, `P_min <= A_min`, so the cell is reachable exactly when
+`25 x phi x k^2 < 500`, that is `phi x k^2 < 20`, at an implied possession-per-arrears
+intensity of at least `phi x k^2 / 20`, which at `phi = 1` and `k = 16/13` is 0.0757.
+
+**C29 RESTATED.** *The width floor, and not the denominator floor, is the binding
+constraint across the demonstration and screening sets at a common decision width of
+0.20.*
+
+**COMPUTATION.** As registered above, with the cross-tabulation now taken of
+{denominator floor passes, fails} against {width floor passes, fails}, and with the
+finer-grain extension unchanged and still required: MoJ England and Wales at court
+grain, CGPJ at TSJ grain, CBI by `Format` as well as by `Entity Group`.
+
+**FALSIFICATION, restated to the surviving limb.**
+- OVERTURNED if the cell {denominator floor fails, width floor passes} has a count of 1
+  or more.
+- OVERTURNED if the count of series where the width floor is the sole failing floor is
+  below half the count of series failing any floor, counting the event floor as a
+  failing floor wherever it fails.
+- WEAKENED if the finer-grain extension is not run.
+
+**CONTROL-FALSE, repaired and buildable.** SYN-DENOM: a synthetic panel with eight
+adjudicating arrears cells drawn about a mean of 460, below the 500 denominator floor,
+and eight adjudicating possession cells drawn about a mean of 400, above
+`25 x phi x k^2 = 37.87` at `phi` near 1, so `sum(1/P_cell) = 0.0200` against the
+budget of 0.0264 and the width floor passes while the denominator floor fails. The
+implied intensity of 0.87 is not realistic for a possession series and is not required
+to be: the construction's only job is to occupy the cell. The ANALYST prints the
+realised minimum arrears cell, the realised minimum possession cell, `sum(1/P_cell)`,
+`phi` and the two floor outcomes, and ABORTS if the width floor does not pass or the
+denominator floor does not fail. Added to the screening set, this makes the claim false.
+Required: OVERTURNED.
+
+**CONTROL-TRUE, unchanged.** A screening set of fat, highly dispersed series only, in
+which the denominator floor passes everywhere and the width floor fails everywhere.
+Required: SURVIVES.
+
+**Why each control can now return its required verdict.** The arithmetic above shows the
+target cell is non-empty for `phi x k^2 < 20`, and SYN-DENOM is a point inside it with a
+margin of 24 per cent on the variance budget and 8 per cent on the denominator floor.
+The construction that failed before, SYN-THIN, was aimed at the event-floor cell, which
+R4.2's M29a shows is empty.
+
+---
+
+## R4.3 Task two: M30's reconciliation rule. AMENDMENT A7.
+
+**A7. 2026-08-02. M30 step 2, the reconciliation identity and its tolerance.** The rule
+registered above, "the sum over `Entity Group` and `Format` equals the published total
+where a total row exists, to 0.5 per cent", was VACUOUS on this file: the CBI open data
+CSV publishes no total row over `Entity Group` and `Format`, so the condition had no
+referent and could neither pass nor fail. The previous ANALYST substituted the
+publisher's stock-flow identity at the same 0.5 per cent relative tolerance and recorded
+79 of 186 cells failing. That substitution was the right instinct and the wrong
+tolerance, and it was made at run time without an amendment, which is the defect this
+entry repairs. Nothing above is overwritten; step 2 is superseded by A7.1 to A7.4 below.
+
+### A7.1 The identity, stated in the file's own row labels
+
+The `Repossessions` category publishes five rows per `Entity Group` by `Format` cell:
+`Residential properties in possession at beginning of quarter`;
+`properties repossessed on foot of an order`; `properties voluntarily
+surrendered/abandoned`; `properties disposed`; and `Residential properties in
+possession at end of quarter`. Two residuals are registered, and both are computed and
+printed at every cell:
+
+    R1(t) = end(t) - begin(t) - repossessed(t) - surrendered(t) + disposed(t)
+    R2(t) = begin(t) - end(t-1)
+
+`R1` is the within-quarter flow identity and isolates a missing or mis-scoped flow. `R2`
+is the across-quarter continuity check and isolates restatement of an opening stock.
+Registering both is what makes ordinary revision separable from a failure of the
+estimand, and neither alone can do it.
+
+### A7.2 The tolerance, justified in absolute and relative terms
+
+    a cell reconciles  <=>  |R| <= max( 5 , 0.005 x (begin(t) + repossessed(t) + surrendered(t)) )
+
+applied to `R1` and to `R2` separately.
+
+*The absolute arm, 5 accounts.* These are integer counts of accounts and the identity
+contains five integer terms, so a one-account difference in the quarter-end cut-off of
+each term is the smallest discrepancy the identity can produce without any error at all.
+Five is that bound. It is also, deliberately, strictly below the smallest reclassification
+the publisher itself names anywhere in the chronology, the 9 PDH accounts of the 2015Q3
+release, so the tolerance can never absorb a documented event whole. It is fixed here at
+5 and not chosen after seeing the residual distribution: the ADVERSARY writing this entry
+has seen five example residuals reported in the commissioning brief and no distribution.
+
+*The relative arm, 0.5 per cent.* Retained at the value registered above, because this is
+an amendment and not a renegotiation, and because a relative arm is needed for the large
+cells where a half-per-cent estimation adjustment to cover a sold loan book is exactly
+what the publisher says it applies. Its base is changed from the closing stock to the
+opening stock plus the two inflows, which is the quantity the identity's error can
+actually scale with.
+
+*Why the registered rule was impossible rather than strict.* At a closing stock of 126 a
+0.5 per cent relative tolerance demands agreement within 0.63 of a unit on data that moves
+in units of one. Every cell below a stock of 200 was required to reconcile exactly, and
+a single account differing in cut-off between two of the five rows breaks it. That is not
+a strict test; it is a test no integer series can pass, and a failure rate computed under
+it measures the tolerance and not the file.
+
+### A7.3 What residual pattern means the series does not admit the estimand, as
+against ordinary rounding and revision
+
+The failure rate alone cannot distinguish these and must not be asked to. Four
+discriminators are registered, all computed at cell grain and all printed:
+
+- **D1, sign balance.** Under rounding and revision the non-zero `R1` residuals are
+  sign-balanced. Report the share positive. A share outside [0.35, 0.65] indicates a
+  systematically signed discrepancy, which is what a missing flow term produces.
+- **D2, scale.** Regress `|R1|` on the opening stock across cells. Under rounding the
+  slope is indistinguishable from zero; under a missing proportional flow it is positive.
+  Report the slope, its 95 per cent interval and the fitted `|R1|` at the median opening
+  stock.
+- **D3, reconstruction.** Test whether `R1` is explained by `R2`, that is whether the
+  within-quarter residual is the opening-stock restatement carried through. Report the
+  share of failing `R1` cells at which `|R1 - R2| <= max(5, 0.005 x base)`. A high share
+  means the failure is restatement, which is ordinary revision.
+- **D4, concentration on documented quarters.** Report the failing-cell rate separately
+  for reporting dates inside the twenty chronology entries' quarters and the quarter
+  following each, and for all other reporting dates. Documented revision concentrates;
+  a structural failure does not.
+
+**FALSIFICATION for M30 step 2, restated. The 5 per cent trigger registered above is
+retained unchanged and is now evaluated under the A7.2 tolerance.**
+- OVERTURNED if the failing-cell rate **on reporting dates the chronology does not
+  document** exceeds 5 per cent under the A7.2 tolerance, on `R1` or on `R2`.
+- OVERTURNED, independently of the failing rate, if D1's positive share lies outside
+  [0.35, 0.65] **and** the mean `|R1|` exceeds the A7.2 tolerance at the median cell,
+  since the identity is then missing a term and the published rows do not close.
+- OVERTURNED, independently, if D2's slope is positive with a 95 per cent interval
+  excluding zero **and** the fitted `|R1|` at the median opening stock exceeds the A7.2
+  tolerance.
+- WEAKENED if the failing-cell rate exceeds 5 per cent overall but the excess is
+  attributable to documented quarters under D4, or if D3 attributes 90 per cent or more
+  of failing `R1` cells to opening-stock restatement.
+The failing-cell rate under the old 0.5 per cent relative-only rule is printed beside the
+new one so the amendment's effect is visible and not hidden.
+
+### A7.4 Standing of A7 given R4.4
+
+The M30 and M31 coupling at section 6 fires on M31 regardless of M30, so under R4.4 the
+second application is deleted and no Irish estimand is formed. A7 nonetheless stands and
+the repaired M30 step 2 **is still to be run and reported**, because SPEC section 3.3
+requires the paper to report the deletion together with its reason, and a reconciliation
+result is part of that reason. Its output is a data-quality statement about the published
+file and is not a ratio, a rate or a verdict on any contrast.
+
+---
+
+## R4.4 Task three: the second full application, registered against the chronology now
+on disk. AMENDMENT A8.
+
+**A8. 2026-08-02. Admissibility of the second full application, decided before any Irish
+number exists.**
+
+### A8.1 What the retrieval changed, and what it did not
+
+The collector retrieved five Central Bank of Ireland documents and wrote twenty
+chronology entries, nineteen of which carry the publisher's own words against a dated
+quarter, all machine-verified verbatim against a sha256-recorded source. Three of the
+four SEGMENTATION-CRITICAL entries are now filled from source: the first arrears duration
+bucket regime at 2012Q3, the second at 2019Q3, and a bank to non-bank reclassification at
+2014Q2. Sixteen further dated changes were found that no register had contemplated.
+
+**The fourth segmentation-critical entry is still undated, and it is the one the estimand
+splits on.** The non-bank reporting population phase-in carries an empty quotation and a
+null date, after a full-text search of the Explanatory Notes, two accompanying workbooks,
+the open data portal dataset page and 53 quarterly statistical releases for 2012Q1 to
+2025Q4. The publisher nowhere dates the entry of non-bank entities into the reporting
+population or the start of the `Banks` against `Non-Banks` split. A second entry, the
+2019Q2 change in the non-bank book's composition wording from "unregulated loan owners"
+to "credit servicing firms", is also undated by the publisher and is visible only by
+comparing consecutive releases. **Both undated items are on the book-defining dimension
+and on no other.**
+
+This changes the reason for the deletion and not the deletion. Certification defect 4
+recorded that section 3.3 had fired on a collection gap: no publisher documentation was
+on disk and no download had been made. That is now repaired. Section 3.3 now fires on
+the branch the SPEC actually registered, "the dates of the second series' reclassification
+events cannot be established from the publisher's own published documentation to a
+quarter", and it fires on a documented search rather than on an absence of effort. **The
+paper may now say that the publisher does not date the change that defines its own
+segments. It may not say, and never could, that the second application was not attempted.**
+
+### A8.2 The admissibility condition, stated as a condition and not as an outcome
+
+**CONDITION A, documentary, decisive, and NOT SATISFIED.** A second full application on
+`Entity Group` is admissible only if the publisher's own published documentation dates
+the completion of the non-bank reporting population phase-in to a quarter. It does not.
+Therefore M31 returns OVERTURNED on its registered condition, "OVERTURNED if any
+SEGMENTATION-CRITICAL entry fails the quoted-token check", an entry with an empty
+quotation failing that check trivially; by the coupling at section 6, SPEC section 3.3
+fires, the second full application is deleted, M32 is void, and M33 is OVERTURNED by
+cardinality 1. **C30, C31, C32 and C33 remain withdrawn and the withdrawal sweep targets
+recorded in the certification stand unchanged.**
+
+**A second application resting on a guessed phase-in date is not admissible under any
+condition.** Three specific guesses are named here so that none can be made later:
+- The SPEC's own section 3.4 asserts the population "phases in over 2009Q3 to 2012Q1".
+  The collector found no publisher basis for that window anywhere. **The SPEC's window is
+  itself undocumented and may not be used as a date, in this paper or in any successor.**
+- The first appearance of a section headed "Residential Mortgages issued by Non-Bank
+  Lenders" in the Q4 2013 release is an observation about the release archive, not a
+  publisher date, and using it would be exactly the date laundering M31 was written to
+  catch.
+- The first reporting date at which `Entity Group = Non-Banks` cells are non-empty in
+  `moa-open-data.csv` is a property of the data and using it would be a break search on
+  the segmentation dimension, which the procedure's first rule forbids.
+
+**CONDITION B, the conditional route, registered now and currently unreachable.** If a
+future round retrieves a publisher statement dating the phase-in completion to a quarter
+`Q*`, the application becomes conditionally admissible subject to all of the following,
+each of which is checked and printed before any contrast is computed:
+- **B1, phase-in buffer, 12 quarters.** The pre segment's first endpoint year must begin
+  no earlier than the fourth complete calendar year after `Q*`. Twelve quarters is twice
+  the longest back-revision reach the publisher documents anywhere in the chronology,
+  which is the 2018Q3 release's revision "back to Q1 2017", six quarters. A buffer shorter
+  than the longest documented reach would admit a segment the publisher has already told
+  us it rewrote.
+- **B2, segment buffer, 2 quarters each side of every documented date.** No segment may
+  contain a quarter within two quarters of any date in the chronology, and no segment may
+  contain a quarter that any documented revision reaches back into. The candidate set of
+  such quarters is enumerated programmatically from `cbi_chronology.json` and never
+  hand-listed.
+- **B3, floors.** The eight adjudicating cells must clear the event floor of 25
+  possessions and the denominator floor of 500 arrears cases, printed before any ratio is
+  formed.
+- **B4, bridge.** The excised bridge must contain every estimand-relevant documented date
+  lying between the pre and post segments, enumerated from the chronology and printed with
+  its membership and provenance, under amendment A5's rule.
+- **B5, mandatory disclosure, not a gate.** `S`, `L_pre`, `L_post` and
+  `k = S / (L_pre + L_post)` must be printed beside the verdict, and the manuscript must
+  state the Irish span against the primary application's 16 years. This is registered as
+  disclosure and not as a pass or fail threshold, because the ADVERSARY derived the
+  achievable spans from the chronology before writing this entry, as A8.3 records, and a
+  threshold set with that knowledge would be tuned.
+
+**CONDITION C, the contamination test, and what result would show the undated phase-in
+had contaminated the comparison.** Registered now so that a future application cannot be
+run without it. All three tests can only DELETE; none of them licenses anything, and the
+non-firing of all three is not evidence that the phase-in is absent. They are one-sided
+by construction and that is what keeps them compatible with documentation-first
+segmentation: they never choose a date.
+- **C-i, share trajectory.** Compute the `Non-Banks` share of the arrears denominator by
+  quarter across the full span. A reporting-population phase-in appears as a rise from
+  near zero concentrated in an early window. **Delete the application if the `Non-Banks`
+  share of the denominator rises by more than 5 percentage points across the pre segment,
+  or if its quarterly first difference is positive in more than 75 per cent of the pre
+  segment's quarters.**
+- **C-ii, cell entry.** Report the first reporting date at which each
+  `Non-Banks x Format x Category x Row` cell used by the estimand is non-empty. **Delete
+  the application if any such cell first becomes non-empty in or after the pre segment's
+  first endpoint year.**
+- **C-iii, zero numerator.** **If the `Non-Banks` possession numerator is zero at any
+  adjudicating endpoint year the contrast is undefined and the procedure returns
+  UNDECIDABLE.** That is a terminal state and a result, not a failure, and it is the fifth
+  state the SPEC hoped a second series would exercise; it is reportable as such and may
+  not be engineered around by moving an endpoint.
+
+### A8.3 The documented changes are dense, and this is registered as a finding in its own
+right
+
+Derived programmatically from `cbi_chronology.json` by
+`code/00b_cbi_segmentation_windows.py`, not hand-listed. Complete calendar years in the
+published span are 2010 to 2025; 2009 carries two quarters and 2026 one. A year is
+contaminated if a chronology entry is dated in it or if a publisher-stated revision
+reaches back into it. Two readings are computed and neither is privileged.
+
+- **Reading A, every dated entry contaminates its year.** Contaminated: 2011, 2012, 2013,
+  2014, 2015, 2017, 2018, 2019, 2020, 2023. Maximal label-stable runs of complete calendar
+  years: {2010}, {2016}, {2021, 2022}, {2024, 2025}. Longest run 2 years. Best admissible
+  segment pair: pre 2021 to 2022, post 2024 to 2025, `L_pre = 1`, `L_post = 1`, `S = 4`,
+  `k = 2.000000`, a width-floor allowance penalty of 2.640625 against the primary
+  application's `k = 16/13`.
+- **Reading B, estimand-relevant entries only**, excluding the arrears-values revision the
+  publisher states does not affect account numbers, the legal-proceedings definitions, the
+  withdrawn-cases entries and the borrower-engagement section. Contaminated: 2011, 2012,
+  2013, 2014, 2015, 2017, 2018, 2019, 2023. Runs: {2010}, {2016}, {2020, 2021, 2022},
+  {2024, 2025}. Longest run 3 years. Best pair: pre 2020 to 2022, post 2024 to 2025,
+  `L_pre = 2`, `L_post = 1`, `S = 5`, `k = 1.666667`, penalty 1.833767.
+
+**The finding to register, and it is the same answer the primary series gave.** Against
+the primary application's pre segment of 7 years and post segment of 8 years across a
+16-year span, the Central Bank of Ireland documentation admits a longest label-stable run
+of 2 or 3 complete calendar years and a span of 4 or 5 years. Neither admissible window
+contains 2014Q2, the only quarter at which the publisher's own words name a
+reclassification on the `Entity Group` dimension. **A second application built inside
+these windows would not be the long-run analogue of the primary contrast that SPEC section
+3.1 registered; it would be a five-year contrast excising a bridge at 2023.** This is a
+statement about the publisher's documentation and it is derived before any Irish value is
+computed. It is a second, independent reason the second full application is not available,
+and it stands even if CONDITION A is ever satisfied.
+
+### A8.4 What the paper may now say, and what it may not
+
+MAY: that a second publisher's documentation was retrieved in full, five documents and 53
+statistical releases searched; that nineteen of twenty chronology entries carry the
+publisher's own words against a dated quarter; that the two arrears duration bucket
+regimes are dated by the publisher to 2012Q3 and to 2019Q3, each in two independent
+documents; that a bank to non-bank reclassification is dated by the publisher to 2014Q2;
+that the publisher publishes no consolidated transfer chronology and never states that a
+stock of accounts moved from the `Banks` segment to the `Non-Banks` segment on a named
+date; that the change defining the two books, the entry of non-bank entities into the
+reporting population, is nowhere dated by the publisher; and that section 3.3's
+documentation branch therefore fires on evidence.
+
+MAY NOT: any Irish contrast, verdict, segment, bridge, dispersion, floor outcome or
+terminal state; any statement that the demonstration set contains more than one real
+series; UNDECIDABLE as an exercised state; and any date for the non-bank phase-in from any
+source other than the publisher.
+
+**The distinction certification defect 4 asked for, stated in one sentence for the
+manuscript.** On this series the segmentation dimension that CAN be documented, the
+arrears duration buckets, is not the dimension the estimand splits on, and the dimension
+the estimand splits on, `Banks` against `Non-Banks`, is the one the publisher never dates.
+
+---
+
+## R4.5 Round 4 summary
+
+| attack | round 3 status | round 4 disposition |
+|---|---|---|
+| M9 | inadmissible, CONTROL-FALSE returned WEAKENED | re-registered; C9 restated to a power claim; CONTROL-FALSE rebuilt by scaling to `MDS80` in [0.45, 0.75] |
+| M10 | inadmissible, CONTROL-TRUE returned WEAKENED | re-registered; WEAKENED condition confined to the four cells at the transfer date; absolute conditions made target-relative under R4.1.3 |
+| M11 | inadmissible, both controls OVERTURNED | re-registered as a single pre-specified test at a rule-selected dispersion; CONTROL-TRUE adds an 18-of-21 coverage requirement |
+| M19 | inadmissible, CONTROL-TRUE returned OVERTURNED at 15 of 21 | re-registered; threshold of 19 of 21 RETAINED; construction replaced by SYN-B-FAR; 15 of 21 reported as a near-threshold power rate |
+| M20 | inadmissible, CONTROL-TRUE returned OVERTURNED at 16 of 21 | re-registered; thresholds RETAINED; SYN-C2's thin cell moved from mean 20 to mean 10; SYN-C1 rebuilt on SYN-NB(60) |
+| M22 | inadmissible, CONTROL-TRUE returned WEAKENED | re-registered; restatement narrowed to the bound-ratio limb; attack made binary |
+| M23 | inadmissible, CONTROL-TRUE returned OVERTURNED | re-registered; both controls rebuilt with segment contrasts above 1.20 under R4.1.2 |
+| M25 | inadmissible, CONTROL-TRUE returned OVERTURNED | re-registered with a planted-shift ladder and a registered drop condition; thresholds untouched |
+| M29 event limb | inadmissible, CONTROL-FALSE returned SURVIVES | **DROPPED AS UNTESTABLE.** The cell is empty by arithmetic: `P_min >= 25 phi k^2` and `k >= 1` always |
+| M29 denominator limb | not separately adjudicated | re-registered as M29b with SYN-DENOM as CONTROL-FALSE |
+| M30 step 2 | vacuous as registered, substituted without amendment | amended at A7: two residuals, tolerance `max(5, 0.5 per cent of opening stock plus inflows)`, four pattern discriminators, 5 per cent trigger retained |
+| M30 to M33 | second application deleted on a collection gap | amended at A8: deleted on the documentation branch, on evidence; CONDITION A not satisfied; CONDITIONS B and C registered for any future round |
+
+Eight attacks re-registered with both controls buildable, one attack split with its
+event limb dropped as untestable and its denominator limb re-registered, one
+reconciliation rule amended, and the second application's admissibility decided before any
+Irish number exists. No falsification threshold was lowered in this round.

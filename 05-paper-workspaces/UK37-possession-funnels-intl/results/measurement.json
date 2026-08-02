@@ -17924,6 +17924,7 @@
     "n_failing_any_floor": 246,
     "n_width_floor_sole_failure": 145,
     "finer_grain_run": true,
+    "table_carries": "the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
     "series": [
      {
       "name": "EW possessions, regulated book",
@@ -20241,6 +20242,7 @@
     "n_failing_any_floor": 10,
     "n_width_floor_sole_failure": 10,
     "finer_grain_run": true,
+    "table_carries": "the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
     "series": [
      {
       "name": "fat dispersed 0",
@@ -20346,6 +20348,7 @@
     "n_failing_any_floor": 245,
     "n_width_floor_sole_failure": 145,
     "finer_grain_run": true,
+    "table_carries": "the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
     "series": [
      {
       "name": "EW possessions, regulated book",
@@ -22560,7 +22563,7 @@
    "attack_admissible": false,
    "real_verdict": "SURVIVES",
    "reportable_verdict": null,
-   "seconds": 0.13
+   "seconds": 0.6
   },
   "M30": {
    "attack": "M30",
@@ -28823,7 +28826,17 @@
   "  3464 figures moved, listed at repair_round.figures_moved",
   "  the figures that moved are the level-shift standard errors and their intervals, the firing flags and break-scan count that read those intervals, M9's MDS80, M26's executable-line count and the meascore.py sha256. Everything else that moved is a field rename.",
   "  1 verdict rows moved; admissibility is unchanged on all 37 attacks",
-  "  VERDICT ROW MOVED M9: {'control_false': 'WEAKENED', 'control_true': 'SURVIVES', 'admissible': False, 'real': 'WEAKENED', 'reportable': None} -> {'control_false': 'WEAKENED', 'control_true': 'SURVIVES', 'admissible': False, 'real': 'OVERTURNED', 'reportable': None}"
+  "  VERDICT ROW MOVED M9: {'control_false': 'WEAKENED', 'control_true': 'SURVIVES', 'admissible': False, 'real': 'WEAKENED', 'reportable': None} -> {'control_false': 'WEAKENED', 'control_true': 'SURVIVES', 'admissible': False, 'real': 'OVERTURNED', 'reportable': None}",
+  "",
+  "=============================================================",
+  "REPAIR ROUND 2026-08-02 PASS B: finishing pass",
+  "=============================================================",
+  "  pass A verified: every block it touched rebuilt read-only from the current modules, 0 mismatches leaf by leaf",
+  "  M29 re-run so its floor table names the statistic it carries: SURVIVES / SURVIVES / admissible=False / REAL=SURVIVES, all unchanged",
+  "  4 figures moved in pass B, listed at repair_round.pass_b.figures_moved; none is a number, all are field additions and one restated repair-record sentence",
+  "  MEASUREMENT-RUN.md, the scribe transcription of this object, was still on the pre-repair values and is brought into agreement in this pass",
+  "  amendment A6 appended to the attack register (section 2.5's H_screen renamed apart from M35's ranking statistic; no formula, threshold or falsification condition altered)",
+  "  attacks/MEASUREMENT-RUN.md updated to transcribe the repaired object"
  ],
  "seconds_total": 13370.3,
  "repair_round": {
@@ -28831,7 +28844,7 @@
   "scope": "mechanical repairs only; no verdict re-adjudicated and no claim status touched",
   "defects_repaired": [
    "1. level-shift standard error: the register's section 2.3 quantity sqrt(se_R^2 + se_N^2) is now the primary difference_se; the HAC error of the differenced regression is printed beside it as difference_se_hac_differenced, with its own interval and firing flag, for every level shift the pipeline reports. The registered formula is primary because it is what was registered.",
-   "2. B3 break-set provenance: every break set is printed with a provenance string beside its membership. On the real panel B3 is the registered three plus every M6 union quarter inside the span; on the synthetic controls B3 is a constructed stand-in carrying 2015Q2, which no M6 enumeration returns, and is now labelled as such.",
+   "2. B3 break-set provenance: every break set M8 reports is printed with a provenance string beside its membership, and every other level shift the pipeline reports prints its break set as breaks_used with no provenance string. On the real panel B3 is the registered three plus every M6 union quarter inside the span, ten distinct quarters; on the synthetic controls B3 is a constructed stand-in carrying 2015Q2, which no M6 enumeration returns, and is labelled as constructed.",
    "3. panel denominator: M34 now reports n_series_computed as the denominator, names the series that was not computed and records its status. The share 0.9959 is removed.",
    "4. two statistics sharing one name: H_screen is now H_screen_at_phi_screen everywhere, the M35 ranking statistic is H_screen_at_phi_min_grid, and every table records which it carries.",
    "5. control substitutions: amendments A1 to A5 appended to the attack register, and M27's deviation note corrected to the direction the control was actually built.",
@@ -32344,6 +32357,25 @@
     }
    }
   ],
-  "seconds": 37.5
+  "seconds": 37.5,
+  "pass_b": {
+   "date": "2026-08-02",
+   "scope": "mechanical only; no verdict re-adjudicated, no claim status touched",
+   "what": [
+    "defect 4 completion: atk_c.m29 now emits table_carries, so every table in the results object that carries either screening statistic names which one it carries; M29 re-run, verdict SURVIVES and admissible False both unchanged",
+    "defect 2: the pass A repair record overstated the provenance fix and is restated to what the code does",
+    "defect 5 completion: amendment A6 appended to the attack register, recording that section 2.5's H_screen is now emitted as H_screen_at_phi_screen and M35's ranking statistic as H_screen_at_phi_min_grid, with no formula or threshold altered"
+   ],
+   "verification_of_pass_a": "every block pass A touched was rebuilt read-only from the current modules and compared leaf by leaf: 0 mismatches",
+   "n_figures_moved": 4,
+   "figures_moved": [
+    "attacks/M29/control_false/table_carries: <absent> -> the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
+    "attacks/M29/control_true/table_carries: <absent> -> the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
+    "attacks/M29/real/table_carries: <absent> -> the width_floor column and every H_screen_at_phi_screen value below are evaluated at phi_screen; this table does NOT carry H_screen_at_phi_min_grid",
+    "repair_round/defects_repaired[1]: 2. B3 break-set provenance: every break set is printed with ... -> 2. B3 break-set provenance: every break set M8 reports is pr..."
+   ],
+   "seconds": 7.6,
+   "run_report": "attacks/MEASUREMENT-RUN.md, the scribe transcription of this object, was still on the pre-repair values and is now the transcription of the repaired object: level shifts print both standard errors, the M8 break sets print their provenance, the panel is stated at 245 of 245 computed with 0.9959 removed, both screening statistics are named apart in every table, the M27 deviation note is corrected, the deviation count is thirteen, and a section 8 records the round"
+  }
  }
 }

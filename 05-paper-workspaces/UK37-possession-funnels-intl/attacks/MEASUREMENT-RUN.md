@@ -4,6 +4,14 @@ Scribe transcription of `results/measurement.json`. No recomputation, no
 adjudication. Values are copied from the JSON and shown to at most five decimal
 places.
 
+**Revised 2026-08-02 for the repair round.** Six mechanical defects recorded by
+the adjudication were repaired in `code/meas`, the register and the SPEC, and the
+blocks they touch were re-run into `results/measurement.json`. This report is the
+transcription of the repaired object. No verdict was re-adjudicated and no claim
+status was touched. Section 8 lists what moved. The one field that changes the
+attack table is M9's real verdict, and M9 was inadmissible before the repair and
+is inadmissible after it, so C9 is untested either way.
+
 ## 1. Run provenance
 
 | field | value |
@@ -15,6 +23,8 @@ places.
 | run_order | 1. both controls for every attack; 2. real case |
 | generated | 2026-08-01T05:06:35 |
 | seconds_total | 13370.3 |
+| repair round, pass A | `code/meas/repair_2026_08_02.py`, 2026-08-02, 3464 figures moved |
+| repair round, pass B | `code/meas/repair_2026_08_02b.py`, 2026-08-02, 4 fields moved, no number |
 
 Inputs, with sha256 as recorded:
 
@@ -22,7 +32,15 @@ Inputs, with sha256 as recorded:
 |---|---|---|
 | primary_workbook | `/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/data/raw/mlar-statistics-detailed-long-run.xlsx` | `b0afc4d91697632cb05ebf8458e303d828dc5214679cf7c5358270de036e7a6d` |
 | second_series_csv | `/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/data/raw/moa-open-data.csv` | `67b8ac6b677928f8a73d90a5a3bfee77c7e0a4bd707add7833bd7533ce1540ee` |
-| procedure_module | `/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py` | `690099dee935b430d4c62e87556d61a04d2b142515d788412ce6f30c61d8235e` |
+| procedure_module | `/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py` | `ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013` |
+
+The procedure module's sha256 moved from
+`690099dee935b430d4c62e87556d61a04d2b142515d788412ce6f30c61d8235e` because
+`level_shift()` was repaired, and its executable-line count moved from 661 to 690
+for the same reason. Both values are recorded at M26. Neither is a claim; M26's
+certified property is that the hash is identical before and after every run,
+which it is, and that a grep of the executable lines for series-specific tokens
+returns zero matches, which it does.
 
 Recorded totals: `n_attacks` 37, `n_admissible` 28, `n_inadmissible` 9.
 Among the admissible, SURVIVES M1, M2, M3, M6, M7, M12, M13, M14, M17, M18, M26,
@@ -45,7 +63,7 @@ required OVERTURNED; CT is the CONTROL-TRUE verdict, required SURVIVES.
 | M6 | C6: nine dated reporting-instruction statements, two material | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
 | M7 | C7: a second documented change sits inside the terminal endpoint year | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
 | M8 | C8: a material differential level shift at the documented date | OVERTURNED | SURVIVES | yes | OVERTURNED | OVERTURNED |
-| M9 | C9: the pre segment is not contaminated, so the integrity branch does not fire | WEAKENED | SURVIVES | no | WEAKENED | not reportable |
+| M9 | C9: the pre segment is not contaminated, so the integrity branch does not fire | WEAKENED | SURVIVES | no | OVERTURNED | not reportable |
 | M10 | C10: 13.7 per cent of the regulated arrears denominator arrives in the move quarter | OVERTURNED | WEAKENED | no | WEAKENED | not reportable |
 | M11 | C11: the excised bridge is itself undecided, interval spanning 1.00 | OVERTURNED | OVERTURNED | no | OVERTURNED | not reportable |
 | M12 | C12: the width floor fails, SE = 0.7860 against 0.20 | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
@@ -63,7 +81,7 @@ required OVERTURNED; CT is the CONTROL-TRUE verdict, required SURVIVES.
 | M24 | C24 restated: the conjunction of C17, C22 and C23 holds and entails the quoted sentence | OVERTURNED | SURVIVES | yes | OVERTURNED | OVERTURNED |
 | M25 | C25: the undocumented break scan fires in 9 of 45 candidate quarters | OVERTURNED | OVERTURNED | no | OVERTURNED | not reportable |
 | M26 | C26 restated: one module, no series-specific branch, all five states reachable, controls passing on both panels | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
-| M27 | C27 restated: H_screen agrees with the realised width-floor outcome | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
+| M27 | C27 restated: H_screen_at_phi_screen agrees with the realised width-floor outcome | OVERTURNED | SURVIVES | yes | SURVIVES | SURVIVES |
 | M28 | C28 second clause: the two segmentation rules produce different verdicts | OVERTURNED | SURVIVES | yes | OVERTURNED | OVERTURNED |
 | M29 | C29: the width floor, not the event or denominator floor, is the binding constraint | SURVIVES | SURVIVES | no | SURVIVES | not reportable |
 | M30 | C30: the CBI series admits the same estimand | OVERTURNED | SURVIVES | yes | OVERTURNED | OVERTURNED |
@@ -79,7 +97,15 @@ M32 carries the recorded void reason: the second full application is DELETED
 rather than weakened; M32 is void and M33 is OVERTURNED by cardinality 1, per
 section 6 of the register.
 
-## 3. The twelve recorded deviations
+M9's real verdict moved from WEAKENED to OVERTURNED in the repair round, because
+its MDS80 is now computed on the register's own difference standard error rather
+than on the standard error of the differenced regression. M9's two controls did
+not move and M9 was inadmissible before the repair and is inadmissible after it,
+so nothing the attack returns is reportable and C9 is untested either way. The
+totals above are unchanged: 13 SURVIVES, 3 WEAKENED, 11 OVERTURNED, 1 VOID among
+the 28 admissible, 9 inadmissible.
+
+## 3. The thirteen recorded deviations
 
 **D1. Controls involving random draws.** Registered: the control verdict is the
 modal verdict over seeds 0 to 20 and the per-seed verdicts are printed.
@@ -117,8 +143,16 @@ are large at the start and end of the record but tiny in the four adjudicating
 endpoint years. Implemented: a series whose published record extends well beyond
 the adjudicating window at both ends, so the first and last complete published
 years are not adjudicating years, with the terminal years excluded as endpoints by
-the chronology. Effect recorded: the required property, H_screen at or above 1
-while the realised width floor fails, is met on both books.
+the chronology. Effect recorded, corrected in the repair round: the substitute
+delivers the two disagreements the falsification condition counts, but in the
+MIRROR of the registered direction. The recorded control carries
+`H_screen_at_phi_screen` of 0.435209 and 0.550265, both predicting failure,
+against realised width-floor passes on both books. It is NOT the registered
+construction of `H_screen` at or above 1 against a realised failure, and the
+earlier wording of this note, which said the registered property was met on both
+books, was wrong. The control still discharges its function, which is to make the
+attack return OVERTURNED when the screening statistic and the realised outcome
+part company. Registered as amendment A2 in the attack register.
 
 **D7. M28 CONTROL-FALSE construction.** Registered: a constructed panel where the
 documented date and the largest data-driven break fall in the same quarter.
@@ -154,9 +188,29 @@ the same module and record eight verdicts. Implemented: the four controls are ru
 through the same module under the two call configurations the two panels require,
 giving eight verdicts. Effect recorded: recorded against M26.
 
+**D13. M4, M27 and M28 control substitutions, register amendment.** Registered:
+the register requires every replaced control construction to be appended to its
+amendment log, and the log recorded None. Implemented: amendments A1 (M4), A2
+(M27) and A3 (M28) appended to `attacks/ATTACK-REGISTER-MEASUREMENT.md`,
+append-only, with the reason for each substitution and what the substitute
+actually built; A4 and A5 record the two code repairs that touch a registered
+quantity. Effect recorded: no number moves. M4 and M28 returned OVERTURNED, so
+nothing is certified on a substituted control, and M27's substitution is now
+described in the direction it was actually built.
+
 ## 4. Adjudicated values taken unchanged from the restriction test
 
-Source recorded in the JSON: `attacks/v2r3_restriction.json`.
+Source recorded in the JSON: `attacks/v2r3_restriction.json`. These are the
+restriction test's own outputs, carried across without recomputation, and the
+repair round did not touch them. Two consequences follow and both are stated here
+rather than left to be inferred. The C8 level shifts in this section are the
+restriction test's, computed under its own break set and under the standard error
+that section 2.3 of the register had not yet been enforced against; the level
+shifts this pipeline computes are in section 5, they name their break set, and
+they carry both standard errors. The C25 break-scan line in this section is
+likewise the restriction test's; the scan this pipeline runs is in section 5 and,
+on the register's own difference standard error, fires in none of its 45
+candidate quarters.
 
 | item | value |
 |---|---|
@@ -226,31 +280,45 @@ years excluded 2016, 2017, 2020, 2021, complete years 2009 to 2025 inclusive
 Phi used 280.05281 under segment_dummy (n 120, df 108); the literal
 specification gives 292.76921 (n 120, df 110).
 
-Level shifts:
+Level shifts. Two difference standard errors are printed for every level shift.
+`se registered` is `sqrt(se_R^2 + se_N^2)`, which is what section 2.3 of the
+register fixes and is therefore the primary quantity; `se HAC differenced` is the
+Newey-West standard error of the differenced regression, which earlier runs
+reported under the primary name. The books' residuals correlate at about 0.92,
+which is why the two differ by a factor of two to five. `fires` reads the
+registered interval; `fires (HAC)` reads the other one and is printed only so the
+change is auditable.
 
-| target | breaks used | regulated gamma (se) | non-regulated gamma (se) | difference (se) | 95 per cent interval | fires |
-|---|---|---|---|---|---|---|
-| 2016Q1 | 2014Q2, 2016Q1, 2016Q2, 2020Q1 | -0.53895 (0.1826) | -0.10936 (0.15729) | -0.4296 (0.04404) | [-0.5176, -0.34159] | true |
-| 2016Q2 | 2014Q2, 2016Q2, 2020Q1 | -0.93995 (0.30489) | -0.46661 (0.20167) | -0.47333 (0.13446) | [-0.74196, -0.20471] | true |
-| 2016Q3 | 2014Q2, 2016Q2, 2016Q3, 2020Q1 | -0.35016 (0.16659) | -0.08109 (0.11522) | -0.26907 (0.06301) | [-0.39499, -0.14314] | false |
+| target | breaks used | regulated gamma (se) | non-regulated gamma (se) | difference | se registered | 95 per cent interval, registered | fires | se HAC differenced | 95 per cent interval, HAC | fires (HAC) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2016Q1 | 2014Q2, 2016Q1, 2016Q2, 2020Q1 | -0.53895 (0.1826) | -0.10936 (0.15729) | -0.4296 | 0.241 | [-0.9112, 0.05201] | false | 0.04404 | [-0.5176, -0.34159] | true |
+| 2016Q2 | 2014Q2, 2016Q2, 2020Q1 | -0.93995 (0.30489) | -0.46661 (0.20167) | -0.47333 | 0.36555 | [-1.20361, 0.25694] | false | 0.13446 | [-0.74196, -0.20471] | true |
+| 2016Q3 | 2014Q2, 2016Q2, 2016Q3, 2020Q1 | -0.35016 (0.16659) | -0.08109 (0.11522) | -0.26907 | 0.20255 | [-0.67384, 0.1357] | false | 0.06301 | [-0.39499, -0.14314] | false |
 
 Residual correlation 0.91812, 0.91334 and 0.91516 respectively, `corr_corrected`
-false in all three, 69 quarters in all three.
+false in all three, 69 quarters in all three. The differences themselves did not
+move; only which standard error stands beside them did.
 
-Integrity tests: 2014Q2 difference -0.24449 (se 0.12915), interval [-0.5025,
-0.01352], exceeds trigger false, excludes zero false, fires false. 2015Q2
-difference -0.27698 (se 0.13109), interval [-0.53886, -0.01509], exceeds trigger
-false, excludes zero true, fires false. Integrity branch fires false, primary
-variant V1.
+Integrity tests, on the same two standard errors. 2014Q2 difference -0.24449,
+registered se 0.49403, registered interval [-1.23143, 0.74244], exceeds trigger
+false, excludes zero false, fires false; HAC differenced se 0.12915, interval
+[-0.5025, 0.01352]. 2015Q2 difference -0.27698, registered se 0.42627, registered
+interval [-1.12856, 0.5746], exceeds trigger false, excludes zero false, fires
+false; HAC differenced se 0.13109, interval [-0.53886, -0.01509]. Integrity branch
+fires false, primary variant V1. The branch's non-firing is unchanged, but the
+route to it is: under the registered standard error neither interval excludes
+zero, whereas under the differenced-regression one the 2015Q2 interval did.
 
 Undocumented break scan: 45 candidates, maximum absolute difference at 2021Q3,
-difference 0.45407, interval [0.24305, 0.66509], fires true; 11 firing quarters,
-2015Q4 (-0.40961, [-0.61891, -0.20031]), 2021Q1 (0.41824, [0.14886, 0.68762]),
-2021Q3 (0.45407, [0.24305, 0.66509]), 2021Q4 (0.41584, [0.19847, 0.63321]),
-2022Q1 (0.40385, [0.17643, 0.63128]), 2022Q2 (0.36741, [0.11713, 0.6177]),
-2024Q4 (0.35178, [0.13224, 0.57132]), 2025Q1 (0.39235, [0.20892, 0.57578]),
-2025Q2 (0.40607, [0.23959, 0.57255]), 2025Q3 (0.39984, [0.23282, 0.56685]),
-2025Q4 (0.38239, [0.20357, 0.56121]).
+difference 0.45407, registered se 0.34253, registered interval [-0.23021,
+1.13835], fires false; on the registered standard error the scan fires in 0 of 45
+candidate quarters. The same maximum carries a differenced-regression se of
+0.10563 and interval [0.24305, 0.66509], on which it fires, and on that standard
+error 11 quarters fire: 2015Q4, 2021Q1, 2021Q3, 2021Q4, 2022Q1, 2022Q2, 2024Q4,
+2025Q1, 2025Q2, 2025Q3, 2025Q4. Both counts are recorded, `n_firing` 0 and
+`n_firing_hac_differenced` 11. No claim rests on either: C25 is untested, its
+attack M25 having been inadmissible, and the register forbids the manuscript the
+2015Q4 break.
 
 Variants:
 
@@ -290,23 +358,41 @@ Transferred controls through the primary configuration:
 
 Screening statistic on the two primary books:
 
-| book | n quarters | df | phi_screen | first, last complete year | P_first | P_last | sum inverse | k_screen | phi_max_screen | H_screen | predicted width floor | event floor | min endpoint year total |
+This table carries `H_screen_at_phi_screen`, the screening headroom evaluated at
+`phi_screen`. It is not `H_screen_at_phi_min_grid`, the headroom at the most
+favourable defensible dispersion, which is the field M35 ranks on and which for
+the regulated book is 0.293119 against the 0.041911 below. The two are separate
+statistics under separate registered computations and shared one name until the
+repair round.
+
+| book | n quarters | df | phi_screen | first, last complete year | P_first | P_last | sum inverse | k_screen | phi_max_screen | H_screen_at_phi_screen | predicted width floor | event floor | min endpoint year total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | EW possessions, regulated book | 77 | 72 | 580.40188 | 2007, 2025 | 14502.0 | 4940.0 | 0.00109 | 1.23077 | 24.32545 | 0.04191 | fail | pass | 4940.0 |
 | EW possessions, non-regulated book | 77 | 72 | 212.77442 | 2007, 2025 | 13407.0 | 4478.0 | 0.00119 | 1.23077 | 22.1602 | 0.10415 | fail | pass | 4478.0 |
 
-M27's agreement table over these two books records H_screen 0.04191 and 0.10415,
-predicted fail and realised fail in both rows, zero disagreements, signature
-["counts"], no disallowed arguments, comparability H_a 6.29112 and H_b 6.69933,
-H_seasonal 7.96535 and H_flat 6.78531, relative gap 0.06489.
+M27's agreement table over these two books carries `H_screen_at_phi_screen` and
+records 0.04191 and 0.10415, predicted fail and realised fail in both rows, zero
+disagreements, signature ["counts"], no disallowed arguments, comparability H_a
+6.29112 and H_b 6.69933, H_seasonal 7.96535 and H_flat 6.78531, relative gap
+0.06489.
 
-## 6. The 246-series screening panel
+## 6. The screening panel: 245 computed series
 
-245 rows are computed and 1 is not. Every computed row records
-`predicted_width_floor` fail, and `H_screen` below 1 in all 245 (M34 records
-`n_H_screen_below_one` 245, `share_H_screen_below_one` 0.9959).
+246 rows were assembled, 245 are computed and 1 is not, and every count below is
+over the 245 computed. The share the earlier version of this report gave, 0.9959,
+was a computed numerator over an uncomputed denominator and has been removed. The
+statement is that `H_screen_at_phi_min_grid` is below 1 in 245 of 245 computed
+series, which M34 records as `n_H_screen_at_phi_min_grid_below_one` 245,
+`width_floor_statement` "245 of 245 computed series",
+`share_over_computed_series` 1.0, `n_series_assembled` 246, `n_series_computed`
+245, `n_series_not_computed` 1, `denominator` "computed series only". Every
+computed row also records `predicted_width_floor` fail.
 
-| publisher | grain | rows | computed | H_screen min (series) | H_screen max (series) | event floor passes |
+The per-publisher table below carries `H_screen_at_phi_screen`; the panel-wide
+width-floor count in the paragraph above carries `H_screen_at_phi_min_grid`. Both
+columns exist on every computed row and they are not interchangeable.
+
+| publisher | grain | rows | computed | H_screen_at_phi_screen min (series) | H_screen_at_phi_screen max (series) | event floor passes |
 |---|---|---|---|---|---|---|
 | Ministry of Justice | court | 210 | 209 | 0.00289 (EW mortgage repossessions, Woolwich County Court) | 0.08342 (EW mortgage repossessions, Wellingborough County Court) | 114 of 209 |
 | Ministry of Justice | national | 4 | 4 | 0.01420 (EW mortgage repossessions) | 0.03083 (EW mortgage claims) | 4 of 4 |
@@ -326,15 +412,19 @@ format 4. Across all computed rows the event floor passes in 145 and fails in
 The single non-computed row is EW mortgage repossessions, Mayors and City of
 London Court, Ministry of Justice, court grain, status "fewer than two complete
 calendar years"; it records `phi_screen` 0.27732 and null for `n_quarters`,
-`H_screen`, `predicted_width_floor`, `event_floor_pass`,
+`H_screen_at_phi_screen`, `predicted_width_floor`, `event_floor_pass`,
 `min_endpoint_year_total`, `phi_min_grid`, `phi_max_grid` and
-`H_screen_at_phi_min`.
+`H_screen_at_phi_min_grid`. M34 names it and its status in
+`series_not_computed`, and it is excluded from every denominator.
 
 Panel-wide dispersion recorded at M34: `phi_min_grid` median 1.59591, q1 1.23592,
 q3 2.51042; `phi_max_grid` median 28.52714.
 
-M35 ranks the primary regulated book within the 13-series national subset on the
-field it names `H_screen`, value 0.29312, rank 6 of 13; panel median 0.34786, q1
+M35 ranks the primary regulated book within the 13-series national subset on
+`H_screen_at_phi_min_grid`, and it records `ranked_on` as
+"H_screen_at_phi_min_grid, NOT H_screen_at_phi_screen"; value 0.29312, which is
+the headroom at the most favourable defensible dispersion and not the 0.04191 the
+tables above carry. Rank 6 of 13; panel median 0.34786, q1
 0.04192, q3 0.40266, IQR 0.36074, Tukey fence [-0.49918, 0.94377], panel extremum
 false, outside fence false. Leave-one-publisher-out ranks: Central Bank of Ireland
 2, Consejo General del Poder Judicial 6, Instituto Nacional de Estadistica 5,
@@ -342,7 +432,9 @@ Ministry of Justice 6; ranks moving more than two, Central Bank of Ireland.
 
 ### Synthetic control rows beside the panel
 
-| construction | where recorded | n | phi_screen range | H_screen range | predicted width floor | event floor | H_screen below 1 |
+All three columns below carry `H_screen_at_phi_screen`.
+
+| construction | where recorded | n | phi_screen range | H_screen_at_phi_screen range | predicted width floor | event floor | H_screen_at_phi_screen below 1 |
 |---|---|---|---|---|---|---|---|
 | pure Poisson 0 to 9 | M34 CONTROL-FALSE | 10 | 0.73194 to 1.19615 | 18.03129 to 29.42231 | pass, all 10 | pass, all 10 | 0 of 10, share 0.0 |
 | NB(100) 0 to 9 | M34 CONTROL-TRUE | 10 | 71.59531 to 112.98783 | 0.14644 to 0.27965 | fail, all 10 | pass, all 10 | 10 of 10, share 1.0 |
@@ -376,3 +468,66 @@ register.
 Deviation D8 records the downstream effect on the four coupled attacks: M27's
 demonstration set becomes the two books of the primary series, M28 runs on the
 primary panel only, M32 is void and M33 is decided on a demonstration set of one.
+
+## 8. The repair round of 2026-08-02
+
+Six mechanical defects were recorded by the adjudication of 2026-08-02 and all six
+are repaired. Nothing below re-adjudicates anything: every verdict in this report
+is whatever the unchanged falsification conditions return on the repaired code,
+and no claim status was touched. `results/measurement.json` records the whole of
+it at `repair_round`, including the 3464 individual figures pass A moved and the 4
+fields pass B moved.
+
+| defect | where it was | what was done |
+|---|---|---|
+| 1. level-shift standard error | `meascore.py level_shift()` reported the HAC error of the differenced regression under the name the register fixes at section 2.3 | the registered `sqrt(se_R^2 + se_N^2)` is now the primary `difference_se` and drives `ci_excludes_zero` and `fires`; the differenced-regression value is printed beside it as `difference_se_hac_differenced` with its own interval and flag, for every level shift the pipeline reports |
+| 2. B3 break-set provenance | the JSON printed B3 as five quarters including 2015Q2, which no M6 enumeration returns | the computation was right and the field was wrong: B3 on the real panel is now printed as the registered three plus every M6 union quarter inside the span, ten distinct quarters, with its provenance string; the synthetic controls' B3 is labelled as a constructed stand-in |
+| 3. panel denominator | M34 reported 245 of 246 with a share of 0.9959, a computed numerator over an uncomputed denominator | restated as 245 of 245 computed, with the uncomputed series named and its status recorded, and 0.9959 removed |
+| 4. two statistics sharing one name | the panel column and M35's ranking statistic were both called `H_screen` | they are `H_screen_at_phi_screen` and `H_screen_at_phi_min_grid` everywhere, and every table that carries either says which |
+| 5. control substitutions | M4, M27 and M28 had their claim-FALSE constructions replaced and the amendment log said None | amendments A1 to A5 appended to the attack register, append-only; M27's deviation note corrected to the mirror direction the control was actually built in |
+| 6. SPEC wording | the SPEC said the width floor fails by a factor of about four on MDE | corrected to 5.166, which is MDE80 9.046915 against the 1.7514 the floor implies |
+
+Figures that moved and are worth naming. Every level-shift standard error and
+interval in section 5, and the firing flags that read them. M9's MDS80, from
+0.336268 and 0.342909 to 1.379453 and 1.112394 at 2014Q2 and 2015Q2, which moves
+M9's real verdict from WEAKENED to OVERTURNED; M9 was and remains inadmissible.
+The undocumented break scan's firing count on the primary panel, from 11 to 0 on
+the registered standard error, with 11 retained beside it as the
+differenced-regression count. `meascore.py`'s sha256 and its executable-line
+count, 661 to 690, both recorded at M26. Everything else that moved is a field
+rename or a field addition.
+
+### M8's break sets, their provenance and both standard errors
+
+B1 is the single tested break alone, no other break in the design. B2 is the
+registered set {2014Q2, 2016Q2, 2020Q1}. B3 is that registered set plus every
+quarter the M6 union enumeration returns inside 2009 to 2025, which is eight
+quarters (2015Q1, 2015Q4, 2016Q1, 2019Q4, 2020Q1, 2020Q2, 2024Q3, 2025Q2), giving
+ten distinct quarters: 2014Q2, 2015Q1, 2015Q4, 2016Q1, 2016Q2, 2019Q4, 2020Q1,
+2020Q2, 2024Q3, 2025Q2. The tested date is added to the design where it is not
+already in the set, and the `breaks` field beside each row is the membership
+actually fitted. The M8 falsification conditions read `ci95_corr`, the correlation
+correction M8 registers explicitly, and that column did not move.
+
+| row | breaks fitted | difference | se registered | 95 per cent interval, registered | se HAC differenced | 95 per cent interval, HAC | se corr | 95 per cent interval, corr |
+|---|---|---|---|---|---|---|---|---|
+| B1 at 2016Q1 | 2016Q1 | -0.51418 | 0.44106 | [-1.393, 0.36465] | 0.13194 | [-0.77706, -0.25129] | 0.13713 | [-0.78742, -0.24094] |
+| B1 at 2016Q2 | 2016Q2 | -0.49086 | 0.45841 | [-1.40426, 0.42254] | 0.14709 | [-0.78394, -0.19777] | 0.15026 | [-0.79026, -0.19146] |
+| B2 at 2016Q1 | 2014Q2, 2016Q1, 2016Q2, 2020Q1 | -0.4271 | 0.21361 | [-0.85303, -0.00117] | 0.03816 | [-0.5032, -0.351] | 0.06121 | [-0.54915, -0.30505] |
+| B2 at 2016Q2 | 2014Q2, 2016Q2, 2020Q1 | -0.46868 | 0.30091 | [-1.06853, 0.13118] | 0.11675 | [-0.70141, -0.23594] | 0.11304 | [-0.69402, -0.24334] |
+| B3 at 2016Q1 | the ten quarters above | -0.26491 | 0.01937 | [-0.3036, -0.22623] | 0.00409 | [-0.27308, -0.25675] | 0.00622 | [-0.27733, -0.25249] |
+| B3 at 2016Q2 | the ten quarters above | -0.07387 | 0.14801 | [-0.36946, 0.22173] | 0.05298 | [-0.17968, 0.03195] | 0.04861 | [-0.17095, 0.02321] |
+
+The two B3 differences, -0.26491 and -0.07387, are the values that overturn M8:
+both are below the registered materiality trigger of 0.35 once the publisher's
+other documented quarters are modelled as breaks. They are unchanged by the
+repair; only the set beside them is now named correctly.
+
+Figures that did NOT move, and were checked: rho_full 5.69653, rho_pre 1.68746,
+rho_post 1.68450, rho_stable 3.61747, SE(ln rho_stable) 0.78602, MDE80 9.04692,
+the eight adjudicating cells, phi 280.05281 and 292.76921, the procedure's
+terminal state UNDERPOWERED at step 1 on the width floor, M27's 0.041911 and
+0.104149 and its 6.49 per cent comparability gap, and M35's 0.293119 at rank 6 of
+13 inside a Tukey fence of [-0.499184, 0.943765]. Every block the repair touched
+was rebuilt read-only from the current modules and compared leaf by leaf against
+the stored object: zero mismatches.

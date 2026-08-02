@@ -1,0 +1,6743 @@
+{
+ "script": "code/meas/run_rereg.py",
+ "register": "attacks/ATTACK-REGISTER-MEASUREMENT.md section R4",
+ "scope": "the nine re-registered attacks, primary series only",
+ "seed": 0,
+ "run_order": [
+  "both controls",
+  "then the real case"
+ ],
+ "generated": "2026-08-02T07:00:59",
+ "constructions": {
+  "SYN_B_FAR_r_fall": 6.20682962,
+  "SYN_B_FAR_noiseless": {
+   "rho_pre": 1.983015842648824,
+   "rho_post": 1.8646054301587032,
+   "rho_stable": 5.000000000000001,
+   "rho_full": 13.965091250257107,
+   "rho_bridge": 3.7768579346081967,
+   "min_P": 1486.6032860036719,
+   "min_A": 29732.065720073428,
+   "sum_inv": 0.0026225450277539393
+  },
+  "SYN_B_FAR_stock_scale": 2.0,
+  "SYN_B_FAR_min_scale_for_1000": 1.34534884,
+  "SYN_C2_n_core_a0": 538.13953429,
+  "SYN_C2_noiseless_min_cell": 10.0,
+  "SYN_A_137_sc_a0": 40708.05476148,
+  "SYN_A_137_share": 0.137,
+  "SYN_A_137_moved_population": 21274.62309602,
+  "M9_control_false_scale": 0.01407031,
+  "M9_control_false_se": 0.18678,
+  "M9_control_false_MDS80": 0.52335756,
+  "M23_amplitude": 0.44895142,
+  "M23_phi_at_amplitude": 279.99033,
+  "M23_cell_count": 5000.0
+ },
+ "M10_weakened_condition_reachability": {
+  "n_sizes_swept": 400,
+  "n_with_all_four_inside": 0,
+  "sizes_with_all_four_inside": [],
+  "smallest_size_with_every_share_at_least_0p10": 104890.4,
+  "largest_size_with_every_share_at_most_0p18": 47105.28,
+  "n_sizes_with_every_share_at_least_0p10": 123,
+  "n_sizes_with_every_share_at_most_0p18": 222,
+  "the_two_size_sets_are_disjoint": true,
+  "reading": "no moved-segment size satisfies the WEAKENED condition's band at all four cells: every size large enough to lift the four-quarter-mean cells to 0.10 is already too large for the quarter-stock cells to stay below 0.18",
+  "sweep": [
+   {
+    "sc_a0": 2000.0,
+    "shares": {
+     "stock|mean_prev_4Q": -0.028372,
+     "stock|prev_Q": -0.005177,
+     "mean4Q_stock|mean_prev_4Q": -0.012754,
+     "mean4Q_stock|prev_Q": 0.010089
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 2661.93,
+    "shares": {
+     "stock|mean_prev_4Q": -0.025013,
+     "stock|prev_Q": -0.001894,
+     "mean4Q_stock|mean_prev_4Q": -0.011937,
+     "mean4Q_stock|prev_Q": 0.010887
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 3542.93,
+    "shares": {
+     "stock|mean_prev_4Q": -0.020576,
+     "stock|prev_Q": 0.002443,
+     "mean4Q_stock|mean_prev_4Q": -0.010853,
+     "mean4Q_stock|prev_Q": 0.011947
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 4715.52,
+    "shares": {
+     "stock|mean_prev_4Q": -0.01473,
+     "stock|prev_Q": 0.008157,
+     "mean4Q_stock|mean_prev_4Q": -0.009413,
+     "mean4Q_stock|prev_Q": 0.013355
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 6276.19,
+    "shares": {
+     "stock|mean_prev_4Q": -0.007053,
+     "stock|prev_Q": 0.015661,
+     "mean4Q_stock|mean_prev_4Q": -0.007503,
+     "mean4Q_stock|prev_Q": 0.015222
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 8353.38,
+    "shares": {
+     "stock|mean_prev_4Q": 0.002987,
+     "stock|prev_Q": 0.025474,
+     "mean4Q_stock|mean_prev_4Q": -0.004971,
+     "mean4Q_stock|prev_Q": 0.017696
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 11118.06,
+    "shares": {
+     "stock|mean_prev_4Q": 0.016043,
+     "stock|prev_Q": 0.038236,
+     "mean4Q_stock|mean_prev_4Q": -0.001622,
+     "mean4Q_stock|prev_Q": 0.020969
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 14797.74,
+    "shares": {
+     "stock|mean_prev_4Q": 0.032899,
+     "stock|prev_Q": 0.054712,
+     "mean4Q_stock|mean_prev_4Q": 0.002801,
+     "mean4Q_stock|prev_Q": 0.025293
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 19695.26,
+    "shares": {
+     "stock|mean_prev_4Q": 0.054458,
+     "stock|prev_Q": 0.075785,
+     "mean4Q_stock|mean_prev_4Q": 0.008628,
+     "mean4Q_stock|prev_Q": 0.030988
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 26213.7,
+    "shares": {
+     "stock|mean_prev_4Q": 0.081704,
+     "stock|prev_Q": 0.102416,
+     "mean4Q_stock|mean_prev_4Q": 0.016278,
+     "mean4Q_stock|prev_Q": 0.038466
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 34889.5,
+    "shares": {
+     "stock|mean_prev_4Q": 0.115622,
+     "stock|prev_Q": 0.135569,
+     "mean4Q_stock|mean_prev_4Q": 0.02628,
+     "mean4Q_stock|prev_Q": 0.048242
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 46436.69,
+    "shares": {
+     "stock|mean_prev_4Q": 0.157061,
+     "stock|prev_Q": 0.176074,
+     "mean4Q_stock|mean_prev_4Q": 0.03928,
+     "mean4Q_stock|prev_Q": 0.060949
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 61805.59,
+    "shares": {
+     "stock|mean_prev_4Q": 0.206545,
+     "stock|prev_Q": 0.224441,
+     "mean4Q_stock|mean_prev_4Q": 0.056053,
+     "mean4Q_stock|prev_Q": 0.077344
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 82261.04,
+    "shares": {
+     "stock|mean_prev_4Q": 0.264046,
+     "stock|prev_Q": 0.280646,
+     "mean4Q_stock|mean_prev_4Q": 0.07749,
+     "mean4Q_stock|prev_Q": 0.098297
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 109486.53,
+    "shares": {
+     "stock|mean_prev_4Q": 0.328788,
+     "stock|prev_Q": 0.343927,
+     "mean4Q_stock|mean_prev_4Q": 0.104556,
+     "mean4Q_stock|prev_Q": 0.124753
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 145722.69,
+    "shares": {
+     "stock|mean_prev_4Q": 0.39914,
+     "stock|prev_Q": 0.412692,
+     "mean4Q_stock|mean_prev_4Q": 0.138209,
+     "mean4Q_stock|prev_Q": 0.157647
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 193951.73,
+    "shares": {
+     "stock|mean_prev_4Q": 0.472699,
+     "stock|prev_Q": 0.484592,
+     "mean4Q_stock|mean_prev_4Q": 0.179263,
+     "mean4Q_stock|prev_Q": 0.197775
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 258142.87,
+    "shares": {
+     "stock|mean_prev_4Q": 0.54658,
+     "stock|prev_Q": 0.556807,
+     "mean4Q_stock|mean_prev_4Q": 0.228198,
+     "mean4Q_stock|prev_Q": 0.245606
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 343579.0,
+    "shares": {
+     "stock|mean_prev_4Q": 0.617846,
+     "stock|prev_Q": 0.626465,
+     "mean4Q_stock|mean_prev_4Q": 0.284943,
+     "mean4Q_stock|prev_Q": 0.301071
+    },
+    "all_four_inside": false
+   },
+   {
+    "sc_a0": 457291.46,
+    "shares": {
+     "stock|mean_prev_4Q": 0.683959,
+     "stock|prev_Q": 0.691087,
+     "mean4Q_stock|mean_prev_4Q": 0.348679,
+     "mean4Q_stock|prev_Q": 0.363369
+    },
+    "all_four_inside": false
+   }
+  ]
+ },
+ "M25_detection_floor_ladder": {
+  "selected_S": null,
+  "ladder": [
+   {
+    "S": 0.5,
+    "seed0_firing_count": 14,
+    "seed0_max_abs_difference": 0.51454,
+    "registered_null_p99": 21.0,
+    "registered_null_p95": 14.0,
+    "clears_p99": false
+   },
+   {
+    "S": 1.0,
+    "seed0_firing_count": 16,
+    "seed0_max_abs_difference": 1.04636,
+    "registered_null_p99": 28.00999999999999,
+    "registered_null_p95": 23.0,
+    "clears_p99": false
+   },
+   {
+    "S": 1.5,
+    "seed0_firing_count": 16,
+    "seed0_max_abs_difference": 1.5635,
+    "registered_null_p99": 29.0,
+    "registered_null_p95": 23.0,
+    "clears_p99": false
+   },
+   {
+    "S": 2.0,
+    "seed0_firing_count": 16,
+    "seed0_max_abs_difference": 2.08047,
+    "registered_null_p99": 29.0,
+    "registered_null_p95": 23.0,
+    "clears_p99": false
+   },
+   {
+    "S": 3.0,
+    "seed0_firing_count": 16,
+    "seed0_max_abs_difference": 3.11413,
+    "registered_null_p99": 29.0,
+    "registered_null_p95": 23.0,
+    "clears_p99": false
+   }
+  ],
+  "dropped": true
+ },
+ "M29b_series_counts": {
+  "screening_rows_in_measurement_json": 246,
+  "screening_rows_with_a_computed_H_screen": 245,
+  "demonstration_rows_added": 1,
+  "total_rows_read": 246,
+  "denominator_evaluable": 3
+ },
+ "verifications": {
+  "M9": {
+   "registered": "ABORT if the realised MDS80 falls outside [0.45, 0.75]",
+   "scale_s": 0.01407031,
+   "se_difference": 0.18678,
+   "MDS80": 0.523358,
+   "passes": true
+  },
+  "M10": {
+   "registered": "constructed share 13.7 per cent to within 0.1 percentage points",
+   "constructed_share": 0.137,
+   "target_gain": 21274.6231,
+   "passes": true
+  },
+  "M19": {
+   "registered": "ABORT if rho_stable < 4.40 or seed-0 SE > 0.15",
+   "noiseless_rho_stable": 5.0,
+   "seed0_SE": 0.096002,
+   "min_adjudicating_cell_seed0": 1498.0,
+   "passes": true,
+   "SYN_B_FAR_THIN_scale_down": 0.04710129,
+   "SYN_B_FAR_THIN_seed0_SE": 0.303867,
+   "SYN_B_FAR_THIN_seed0_min_cell": 80.0
+  },
+  "M20": {
+   "registered": "ABORT if any realised SYN-C2 minimum reaches 25, or any SYN-C1 minimum possession cell falls below 500",
+   "C2_realised_minima": [
+    10.0,
+    10.0,
+    10.0,
+    3.0,
+    10.0,
+    7.0,
+    7.0,
+    12.0,
+    14.0,
+    8.0,
+    9.0,
+    6.0,
+    13.0,
+    7.0,
+    9.0,
+    16.0,
+    12.0,
+    9.0,
+    13.0,
+    12.0,
+    5.0
+   ],
+   "C1_realised_min_possession": 1039.0,
+   "C1_realised_min_arrears": 29732.066,
+   "passes": true
+  },
+  "M22": {
+   "registered": "CONTROL-TRUE ABORTS unless SE > 0.25 under all four dispersion choices at all 21 seeds; CONTROL-FALSE seed-0 SE at or below 0.15",
+   "control_true_min_SE_over_seeds_and_choices": 0.262482,
+   "control_false_seed0_registered_SE": 0.096002,
+   "passes": true
+  },
+  "M23": {
+   "registered": "ABORT unless min(rho_pre, rho_post) >= 1.55, rho_full >= 5.00 and the bridge lower bound is below 0.95 at seed 0",
+   "min_segment_rho": 1.561143,
+   "rho_full": 5.471031,
+   "bridge_lower_bound": 0.868823,
+   "phi": 279.99033,
+   "passes": true
+  },
+  "M29b": {
+   "registered": "ABORT if the width floor does not pass or the denominator floor does not fail",
+   "SYN_DENOM_seed0": {
+    "name": "SYN-DENOM",
+    "publisher": "synthetic",
+    "grain": "national",
+    "event_floor": true,
+    "width_floor": true,
+    "denominator_floor": false,
+    "min_arrears_cell": 460.0,
+    "min_possession_cell": 381.0,
+    "sum_inverse_P_8cells": 0.019633267,
+    "phi": 1.0,
+    "SE": 0.172454,
+    "interval_ratio": 1.96604,
+    "H_screen_at_phi_screen": null,
+    "min_endpoint_year_total": 381.0
+   },
+   "seeds_occupying_the_target_cell": 16,
+   "per_seed_phi": [
+    1.0,
+    1.0,
+    1.1193,
+    1.03632,
+    1.12156,
+    1.00346,
+    1.45134,
+    1.37552,
+    1.33418,
+    1.0,
+    1.0666,
+    1.29165,
+    1.06385,
+    1.09503,
+    1.19679,
+    1.0,
+    1.0,
+    1.0,
+    1.13037,
+    1.0,
+    1.33177
+   ],
+   "per_seed_SE": [
+    0.172454,
+    0.175638,
+    0.183872,
+    0.179565,
+    0.182278,
+    0.175978,
+    0.207421,
+    0.205317,
+    0.203819,
+    0.17279,
+    0.180058,
+    0.201152,
+    0.18044,
+    0.182154,
+    0.189894,
+    0.17268,
+    0.17493,
+    0.173876,
+    0.185011,
+    0.17506,
+    0.201203
+   ],
+   "dispersion_the_width_floor_tolerates_here": 1.34497,
+   "passes": true
+  }
+ },
+ "attacks": {
+  "M9": {
+   "attack": "M9",
+   "claim": "C9 restated: the integrity branch can detect 0.35 log points at the registered dates",
+   "note": null,
+   "control_false": {
+    "per_date": {
+     "2014Q2": {
+      "difference": 0.02887,
+      "se_registered": 0.18678,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.18908,
+      "ci95_registered": [
+       -0.34449,
+       0.40223
+      ],
+      "ci95_hac_differenced": [
+       -0.3491,
+       0.40685
+      ],
+      "MDS80": 0.523358,
+      "MDS80_hac_differenced": 0.529802,
+      "abs_ci95": [
+       0.0,
+       0.394959
+      ],
+      "abs_interval_contains_trigger": true,
+      "fires": false,
+      "fires_hac_differenced": false
+     },
+     "2015Q2": {
+      "difference": -0.23532,
+      "se_registered": 0.20525,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.14496,
+      "ci95_registered": [
+       -0.6456,
+       0.17496
+      ],
+      "ci95_hac_differenced": [
+       -0.52508,
+       0.05444
+      ],
+      "MDS80": 0.57511,
+      "MDS80_hac_differenced": 0.406178,
+      "abs_ci95": [
+       0.0,
+       0.63761
+      ],
+      "abs_interval_contains_trigger": true,
+      "fires": false,
+      "fires_hac_differenced": false
+     }
+    },
+    "trigger": 0.35,
+    "MDS80_computed_on": "se_registered = sqrt(se_R^2 + se_N^2), register section 2.3; the HAC error of the differenced regression is printed beside it as se_hac_differenced",
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: MDS80 > 0.35",
+      "date": "2014Q2",
+      "value": 0.523358
+     },
+     {
+      "condition": "OVERTURNED: MDS80 > 0.35",
+      "date": "2015Q2",
+      "value": 0.57511
+     },
+     {
+      "condition": "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+      "date": "2014Q2",
+      "value": [
+       0.0,
+       0.394959
+      ]
+     },
+     {
+      "condition": "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+      "date": "2015Q2",
+      "value": [
+       0.0,
+       0.63761
+      ]
+     }
+    ],
+    "verdict_precedence": "R4.1.1: OVERTURNED governs",
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: MDS80 > 0.35",
+       "OVERTURNED: MDS80 > 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+       "WEAKENED: 95 per cent interval on the absolute difference contains 0.35"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "per_date": {
+     "2014Q2": {
+      "difference": -0.02361,
+      "se_registered": 0.0076,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.00756,
+      "ci95_registered": [
+       -0.03879,
+       -0.00842
+      ],
+      "ci95_hac_differenced": [
+       -0.03871,
+       -0.0085
+      ],
+      "MDS80": 0.021295,
+      "MDS80_hac_differenced": 0.021183,
+      "abs_ci95": [
+       0.008714,
+       0.038506
+      ],
+      "abs_interval_contains_trigger": false,
+      "fires": false,
+      "fires_hac_differenced": false
+     },
+     "2015Q2": {
+      "difference": -0.02025,
+      "se_registered": 0.00769,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.00833,
+      "ci95_registered": [
+       -0.03562,
+       -0.00487
+      ],
+      "ci95_hac_differenced": [
+       -0.03689,
+       -0.0036
+      ],
+      "MDS80": 0.021547,
+      "MDS80_hac_differenced": 0.023341,
+      "abs_ci95": [
+       0.005178,
+       0.035322
+      ],
+      "abs_interval_contains_trigger": false,
+      "fires": false,
+      "fires_hac_differenced": false
+     }
+    },
+    "trigger": 0.35,
+    "MDS80_computed_on": "se_registered = sqrt(se_R^2 + se_N^2), register section 2.3; the HAC error of the differenced regression is printed beside it as se_hac_differenced",
+    "verdict": "SURVIVES",
+    "fired": [],
+    "verdict_precedence": "R4.1.1: OVERTURNED governs",
+    "verdict_at_seed_0": "SURVIVES",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "fired": []
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "real": {
+    "per_date": {
+     "2014Q2": {
+      "difference": -0.24524,
+      "se_registered": 0.49231,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.12001,
+      "ci95_registered": [
+       -1.22665,
+       0.73617
+      ],
+      "ci95_hac_differenced": [
+       -0.48447,
+       -0.00601
+      ],
+      "MDS80": 1.379453,
+      "MDS80_hac_differenced": 0.336268,
+      "abs_ci95": [
+       0.0,
+       1.210168
+      ],
+      "abs_interval_contains_trigger": true,
+      "fires": false,
+      "fires_hac_differenced": false
+     },
+     "2015Q2": {
+      "difference": -0.27744,
+      "se_registered": 0.397,
+      "se_registered_formula": "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3",
+      "se_hac_differenced": 0.12238,
+      "ci95_registered": [
+       -1.06884,
+       0.51397
+      ],
+      "ci95_hac_differenced": [
+       -0.5214,
+       -0.03348
+      ],
+      "MDS80": 1.112394,
+      "MDS80_hac_differenced": 0.342909,
+      "abs_ci95": [
+       0.0,
+       1.05556
+      ],
+      "abs_interval_contains_trigger": true,
+      "fires": false,
+      "fires_hac_differenced": false
+     }
+    },
+    "trigger": 0.35,
+    "MDS80_computed_on": "se_registered = sqrt(se_R^2 + se_N^2), register section 2.3; the HAC error of the differenced regression is printed beside it as se_hac_differenced",
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: MDS80 > 0.35",
+      "date": "2014Q2",
+      "value": 1.379453
+     },
+     {
+      "condition": "OVERTURNED: MDS80 > 0.35",
+      "date": "2015Q2",
+      "value": 1.112394
+     },
+     {
+      "condition": "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+      "date": "2014Q2",
+      "value": [
+       0.0,
+       1.210168
+      ]
+     },
+     {
+      "condition": "WEAKENED: 95 per cent interval on the absolute difference contains 0.35",
+      "date": "2015Q2",
+      "value": [
+       0.0,
+       1.05556
+      ]
+     }
+    ],
+    "verdict_precedence": "R4.1.1: OVERTURNED governs"
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "OVERTURNED",
+   "reportable_verdict": "OVERTURNED",
+   "seconds": 0.72
+  },
+  "M10": {
+   "attack": "M10",
+   "claim": "C10: 13.7 per cent of the regulated arrears denominator arrives in the move quarter",
+   "note": null,
+   "control_false": {
+    "cells": {
+     "2016Q1|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 130991.902,
+       "baseline": 136055.428,
+       "change": -5063.526,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      },
+      "non_regulated": {
+       "level": 78595.141,
+       "baseline": 81633.257,
+       "change": -3038.115,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      }
+     },
+     "2016Q1|stock|prev_Q": {
+      "regulated": {
+       "level": 130991.902,
+       "baseline": 132986.703,
+       "change": -1994.801,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 78595.141,
+       "baseline": 79792.022,
+       "change": -1196.88,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q1|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 134014.597,
+       "baseline": 136055.428,
+       "change": -2040.831,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 80408.758,
+       "baseline": 81633.257,
+       "change": -1224.499,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q1|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 134014.597,
+       "baseline": 132986.703,
+       "change": 1027.894,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      },
+      "non_regulated": {
+       "level": 80408.758,
+       "baseline": 79792.022,
+       "change": 616.736,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      }
+     },
+     "2016Q2|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 129027.024,
+       "baseline": 134014.597,
+       "change": -4987.573,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      },
+      "non_regulated": {
+       "level": 77416.214,
+       "baseline": 80408.758,
+       "change": -2992.544,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      }
+     },
+     "2016Q2|stock|prev_Q": {
+      "regulated": {
+       "level": 129027.024,
+       "baseline": 130991.902,
+       "change": -1964.879,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 77416.214,
+       "baseline": 78595.141,
+       "change": -1178.927,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q2|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 132004.378,
+       "baseline": 134014.597,
+       "change": -2010.219,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 79202.627,
+       "baseline": 80408.758,
+       "change": -1206.131,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q2|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 132004.378,
+       "baseline": 130991.902,
+       "change": 1012.475,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      },
+      "non_regulated": {
+       "level": 79202.627,
+       "baseline": 78595.141,
+       "change": 607.485,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      }
+     }
+    },
+    "registered_cell": "2016Q2|stock|mean_prev_4Q",
+    "target_gain": 21274.6231,
+    "registered_gain": -4987.573,
+    "relative_difference": 1.23443767,
+    "gain_at_documented_date": -4987.573,
+    "documented_date_floor": 5210.6647,
+    "largest_cell": "2016Q1|stock|mean_prev_4Q",
+    "opposite_signs_at_largest": false,
+    "four_cells_at_realised_date": {
+     "2016Q2|stock|mean_prev_4Q": -0.038655,
+     "2016Q2|stock|prev_Q": -0.015228,
+     "2016Q2|mean4Q_stock|mean_prev_4Q": -0.015228,
+     "2016Q2|mean4Q_stock|prev_Q": 0.00767
+    },
+    "cells_at_other_dates_not_read": {
+     "2016Q1|stock|mean_prev_4Q": -0.038655,
+     "2016Q1|stock|prev_Q": -0.015228,
+     "2016Q1|mean4Q_stock|mean_prev_4Q": -0.015228,
+     "2016Q1|mean4Q_stock|prev_Q": 0.00767
+    },
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+      "value": 1.23443767
+     },
+     {
+      "condition": "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+      "value": -4987.573,
+      "threshold": 5210.6647
+     },
+     {
+      "condition": "OVERTURNED: changes not of opposite sign at the largest cell",
+      "value": "2016Q1|stock|mean_prev_4Q"
+     },
+     {
+      "condition": "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date",
+      "value": {
+       "2016Q2|stock|mean_prev_4Q": -0.038655,
+       "2016Q2|stock|prev_Q": -0.015228,
+       "2016Q2|mean4Q_stock|mean_prev_4Q": -0.015228,
+       "2016Q2|mean4Q_stock|prev_Q": 0.00767
+      }
+     }
+    ],
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: gain at the realised date differs from target_gain by > 1 per cent",
+       "OVERTURNED: gain at the documented date below 0.244923 x target_gain",
+       "OVERTURNED: changes not of opposite sign at the largest cell",
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "cells": {
+     "2016Q1|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 130991.902,
+       "baseline": 136055.428,
+       "change": -5063.526,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      },
+      "non_regulated": {
+       "level": 52860.508,
+       "baseline": 54903.845,
+       "change": -2043.336,
+       "pct": -3.7217,
+       "share_of_level": -0.038655
+      }
+     },
+     "2016Q1|stock|prev_Q": {
+      "regulated": {
+       "level": 130991.902,
+       "baseline": 132986.703,
+       "change": -1994.801,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 52860.508,
+       "baseline": 53665.491,
+       "change": -804.982,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q1|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 134014.597,
+       "baseline": 136055.428,
+       "change": -2040.831,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      },
+      "non_regulated": {
+       "level": 54080.287,
+       "baseline": 54903.845,
+       "change": -823.558,
+       "pct": -1.5,
+       "share_of_level": -0.015228
+      }
+     },
+     "2016Q1|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 134014.597,
+       "baseline": 132986.703,
+       "change": 1027.894,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      },
+      "non_regulated": {
+       "level": 54080.287,
+       "baseline": 53665.491,
+       "change": 414.796,
+       "pct": 0.7729,
+       "share_of_level": 0.00767
+      }
+     },
+     "2016Q2|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 155289.22,
+       "baseline": 134014.597,
+       "change": 21274.623,
+       "pct": 15.8749,
+       "share_of_level": 0.137
+      },
+      "non_regulated": {
+       "level": 25805.405,
+       "baseline": 54080.287,
+       "change": -28274.882,
+       "pct": -52.2832,
+       "share_of_level": -1.095696
+      }
+     },
+     "2016Q2|stock|prev_Q": {
+      "regulated": {
+       "level": 155289.22,
+       "baseline": 130991.902,
+       "change": 24297.317,
+       "pct": 18.5487,
+       "share_of_level": 0.156465
+      },
+      "non_regulated": {
+       "level": 25805.405,
+       "baseline": 52860.508,
+       "change": -27055.103,
+       "pct": -51.1821,
+       "share_of_level": -1.048428
+      }
+     },
+     "2016Q2|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 138569.927,
+       "baseline": 134014.597,
+       "change": 4555.33,
+       "pct": 3.3991,
+       "share_of_level": 0.032874
+      },
+      "non_regulated": {
+       "level": 46703.534,
+       "baseline": 54080.287,
+       "change": -7376.753,
+       "pct": -13.6404,
+       "share_of_level": -0.157949
+      }
+     },
+     "2016Q2|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 138569.927,
+       "baseline": 130991.902,
+       "change": 7578.024,
+       "pct": 5.7851,
+       "share_of_level": 0.054687
+      },
+      "non_regulated": {
+       "level": 46703.534,
+       "baseline": 52860.508,
+       "change": -6156.974,
+       "pct": -11.6476,
+       "share_of_level": -0.131831
+      }
+     }
+    },
+    "registered_cell": "2016Q2|stock|mean_prev_4Q",
+    "target_gain": 21274.6231,
+    "registered_gain": 21274.623,
+    "relative_difference": 0.0,
+    "gain_at_documented_date": 21274.623,
+    "documented_date_floor": 5210.6647,
+    "largest_cell": "2016Q2|stock|mean_prev_4Q",
+    "opposite_signs_at_largest": true,
+    "four_cells_at_realised_date": {
+     "2016Q2|stock|mean_prev_4Q": 0.137,
+     "2016Q2|stock|prev_Q": 0.156465,
+     "2016Q2|mean4Q_stock|mean_prev_4Q": 0.032874,
+     "2016Q2|mean4Q_stock|prev_Q": 0.054687
+    },
+    "cells_at_other_dates_not_read": {
+     "2016Q1|stock|mean_prev_4Q": -0.038655,
+     "2016Q1|stock|prev_Q": -0.015228,
+     "2016Q1|mean4Q_stock|mean_prev_4Q": -0.015228,
+     "2016Q1|mean4Q_stock|prev_Q": 0.00767
+    },
+    "verdict": "WEAKENED",
+    "fired": [
+     {
+      "condition": "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date",
+      "value": {
+       "2016Q2|mean4Q_stock|mean_prev_4Q": 0.032874,
+       "2016Q2|mean4Q_stock|prev_Q": 0.054687
+      }
+     }
+    ],
+    "verdict_at_seed_0": "WEAKENED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "WEAKENED",
+      "fired": [
+       "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "real": {
+    "cells": {
+     "2016Q1|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 141585.0,
+       "baseline": 125754.0,
+       "change": 15831.0,
+       "pct": 12.5889,
+       "share_of_level": 0.111813
+      },
+      "non_regulated": {
+       "level": 57578.0,
+       "baseline": 77150.75,
+       "change": -19572.75,
+       "pct": -25.3695,
+       "share_of_level": -0.339935
+      }
+     },
+     "2016Q1|stock|prev_Q": {
+      "regulated": {
+       "level": 141585.0,
+       "baseline": 120836.0,
+       "change": 20749.0,
+       "pct": 17.1712,
+       "share_of_level": 0.146548
+      },
+      "non_regulated": {
+       "level": 57578.0,
+       "baseline": 72957.0,
+       "change": -15379.0,
+       "pct": -21.0795,
+       "share_of_level": -0.267099
+      }
+     },
+     "2016Q1|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 128273.5,
+       "baseline": 125754.0,
+       "change": 2519.5,
+       "pct": 2.0035,
+       "share_of_level": 0.019642
+      },
+      "non_regulated": {
+       "level": 71856.75,
+       "baseline": 77150.75,
+       "change": -5294.0,
+       "pct": -6.8619,
+       "share_of_level": -0.073674
+      }
+     },
+     "2016Q1|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 128273.5,
+       "baseline": 120836.0,
+       "change": 7437.5,
+       "pct": 6.155,
+       "share_of_level": 0.057982
+      },
+      "non_regulated": {
+       "level": 71856.75,
+       "baseline": 72957.0,
+       "change": -1100.25,
+       "pct": -1.5081,
+       "share_of_level": -0.015312
+      }
+     },
+     "2016Q2|stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 148688.0,
+       "baseline": 128273.5,
+       "change": 20414.5,
+       "pct": 15.9148,
+       "share_of_level": 0.137298
+      },
+      "non_regulated": {
+       "level": 62108.0,
+       "baseline": 71856.75,
+       "change": -9748.75,
+       "pct": -13.5669,
+       "share_of_level": -0.156964
+      }
+     },
+     "2016Q2|stock|prev_Q": {
+      "regulated": {
+       "level": 148688.0,
+       "baseline": 141585.0,
+       "change": 7103.0,
+       "pct": 5.0168,
+       "share_of_level": 0.047771
+      },
+      "non_regulated": {
+       "level": 62108.0,
+       "baseline": 57578.0,
+       "change": 4530.0,
+       "pct": 7.8676,
+       "share_of_level": 0.072937
+      }
+     },
+     "2016Q2|mean4Q_stock|mean_prev_4Q": {
+      "regulated": {
+       "level": 133760.25,
+       "baseline": 128273.5,
+       "change": 5486.75,
+       "pct": 4.2774,
+       "share_of_level": 0.041019
+      },
+      "non_regulated": {
+       "level": 66644.25,
+       "baseline": 71856.75,
+       "change": -5212.5,
+       "pct": -7.254,
+       "share_of_level": -0.078214
+      }
+     },
+     "2016Q2|mean4Q_stock|prev_Q": {
+      "regulated": {
+       "level": 133760.25,
+       "baseline": 141585.0,
+       "change": -7824.75,
+       "pct": -5.5265,
+       "share_of_level": -0.058498
+      },
+      "non_regulated": {
+       "level": 66644.25,
+       "baseline": 57578.0,
+       "change": 9066.25,
+       "pct": 15.746,
+       "share_of_level": 0.136039
+      }
+     }
+    },
+    "registered_cell": "2016Q2|stock|mean_prev_4Q",
+    "target_gain": 20414.5,
+    "registered_gain": 20414.5,
+    "relative_difference": 0.0,
+    "gain_at_documented_date": 15831.0,
+    "documented_date_floor": 5000.0,
+    "largest_cell": "2016Q2|stock|mean_prev_4Q",
+    "opposite_signs_at_largest": true,
+    "four_cells_at_realised_date": {
+     "2016Q2|stock|mean_prev_4Q": 0.137298,
+     "2016Q2|stock|prev_Q": 0.047771,
+     "2016Q2|mean4Q_stock|mean_prev_4Q": 0.041019,
+     "2016Q2|mean4Q_stock|prev_Q": -0.058498
+    },
+    "cells_at_other_dates_not_read": {
+     "2016Q1|stock|mean_prev_4Q": 0.111813,
+     "2016Q1|stock|prev_Q": 0.146548,
+     "2016Q1|mean4Q_stock|mean_prev_4Q": 0.019642,
+     "2016Q1|mean4Q_stock|prev_Q": 0.057982
+    },
+    "verdict": "WEAKENED",
+    "fired": [
+     {
+      "condition": "WEAKENED: implied share outside 10 to 18 per cent in a cell at the realised date",
+      "value": {
+       "2016Q2|stock|prev_Q": 0.047771,
+       "2016Q2|mean4Q_stock|mean_prev_4Q": 0.041019,
+       "2016Q2|mean4Q_stock|prev_Q": -0.058498
+      }
+     }
+    ]
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "WEAKENED",
+   "control_true_extra_requirement": null,
+   "attack_admissible": false,
+   "real_verdict": "WEAKENED",
+   "reportable_verdict": null,
+   "seconds": 0.37
+  },
+  "M11": {
+   "attack": "M11",
+   "claim": "C11: the excised bridge is undecided, interval spanning 1.00",
+   "note": null,
+   "control_false": {
+    "rho_bridge": 2.980427,
+    "bridge_quarters": 8,
+    "bridge_residual_df_per_book": 3,
+    "selection_rule": "df per book >= 4 selects phi_bridge, else phi_span",
+    "governing_dispersion": "phi_span",
+    "sum_inverse_P_bridge": 0.001205636,
+    "by_dispersion": {
+     "registered": {
+      "phi": 1.0,
+      "se": 0.034722,
+      "ci95": [
+       2.78434,
+       3.190323
+      ],
+      "excludes_one": true,
+      "lower_bound": 2.78434
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "phi": 44.92606,
+      "se": 0.232733,
+      "ci95": [
+       1.888741,
+       4.703103
+      ],
+      "excludes_one": true,
+      "lower_bound": 1.888741
+     }
+    },
+    "covers_one": false,
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: the governing interval excludes 1.00",
+      "value": [
+       1.888741,
+       4.703103
+      ]
+     }
+    ],
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "rho_bridge": 1.669921,
+    "bridge_quarters": 8,
+    "bridge_residual_df_per_book": 3,
+    "selection_rule": "df per book >= 4 selects phi_bridge, else phi_span",
+    "governing_dispersion": "phi_span",
+    "sum_inverse_P_bridge": 0.002048449,
+    "by_dispersion": {
+     "registered": {
+      "phi": 280.0,
+      "se": 0.757341,
+      "ci95": [
+       0.378472,
+       7.368136
+      ],
+      "excludes_one": false,
+      "lower_bound": 0.378472
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "phi": 300.84516,
+      "se": 0.785026,
+      "ci95": [
+       0.358483,
+       7.778995
+      ],
+      "excludes_one": false,
+      "lower_bound": 0.358483
+     }
+    },
+    "covers_one": true,
+    "verdict": "SURVIVES",
+    "fired": [],
+    "verdict_at_seed_0": "SURVIVES",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the governing interval excludes 1.00"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "fired": []
+     }
+    ],
+    "modal_over_seeds": true,
+    "coverage_of_one": 20
+   },
+   "real": {
+    "rho_bridge": 2.004041,
+    "bridge_quarters": 8,
+    "bridge_residual_df_per_book": 3,
+    "selection_rule": "df per book >= 4 selects phi_bridge, else phi_span",
+    "governing_dispersion": "phi_span",
+    "sum_inverse_P_bridge": 0.000941027,
+    "by_dispersion": {
+     "registered": {
+      "phi": 280.05281,
+      "se": 0.513359,
+      "ci95": [
+       0.732701,
+       5.481336
+      ],
+      "excludes_one": false,
+      "lower_bound": 0.732701
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "phi": 331.1928,
+      "se": 0.558266,
+      "ci95": [
+       0.670966,
+       5.985667
+      ],
+      "excludes_one": false,
+      "lower_bound": 0.670966
+     }
+    },
+    "covers_one": true,
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": "coverage of 1.00 by the governing interval at 20 of 21 seeds, 18 required",
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 0.32,
+   "control_true_literal_name_reading": {
+    "construction": "SYN-A itself, relabelling included, SYN-NB(280)",
+    "coverage_of_one": 10,
+    "modal_verdict": "OVERTURNED",
+    "note": "SYN-A's measured bridge contrast is about 2.98 by construction, not 1.000, so this reading conflicts with the register's own words 'at a true contrast of 1.000'"
+   }
+  },
+  "M19": {
+   "attack": "M19",
+   "claim": "C19 restated: SURVIVES at 19 of 21 seeds on a panel whose true rho_stable is at least twice the SURVIVES threshold",
+   "note": null,
+   "control_false": {
+    "n_seeds": 21,
+    "n_SURVIVES": 0,
+    "per_seed": [
+     {
+      "seed": 0,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.021842,
+      "rho_stable": 4.39287,
+      "LB": 2.421538,
+      "SE": 0.303867,
+      "min_P": 80.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.783148,
+      "phi": 1.14808,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3039 > 0.2"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.885343,
+      "rho_stable": 5.315308,
+      "LB": 2.703217,
+      "SE": 0.344974,
+      "min_P": 76.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.616637,
+      "phi": 1.39473,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3450 > 0.2"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.092453,
+      "rho_stable": 4.9303,
+      "LB": 2.515778,
+      "SE": 0.343274,
+      "min_P": 77.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.639099,
+      "phi": 1.4511,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3433 > 0.2"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 14.177745,
+      "rho_stable": 4.604049,
+      "LB": 2.622245,
+      "SE": 0.287196,
+      "min_P": 72.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.853163,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2872 > 0.2"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.551626,
+      "rho_stable": 6.093927,
+      "LB": 3.317692,
+      "SE": 0.310216,
+      "min_P": 89.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.993304,
+      "phi": 1.22483,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3102 > 0.2"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.427285,
+      "rho_stable": 6.285869,
+      "LB": 3.544703,
+      "SE": 0.29227,
+      "min_P": 72.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.050814,
+      "phi": 1.0282,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2923 > 0.2"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.731356,
+      "rho_stable": 6.545542,
+      "LB": 3.262285,
+      "SE": 0.355284,
+      "min_P": 67.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.127113,
+      "phi": 1.50539,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3553 > 0.2"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.197419,
+      "rho_stable": 7.016334,
+      "LB": 3.66178,
+      "SE": 0.331781,
+      "min_P": 70.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.680717,
+      "phi": 1.26488,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3318 > 0.2"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.206645,
+      "rho_stable": 5.677861,
+      "LB": 2.845717,
+      "SE": 0.352428,
+      "min_P": 68.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.927602,
+      "phi": 1.44294,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3524 > 0.2"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.015938,
+      "rho_stable": 6.489797,
+      "LB": 3.656393,
+      "SE": 0.292732,
+      "min_P": 66.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.049636,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2927 > 0.2"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 17.087195,
+      "rho_stable": 4.573379,
+      "LB": 2.599067,
+      "SE": 0.288316,
+      "min_P": 71.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.639137,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2883 > 0.2"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.444934,
+      "rho_stable": 5.324385,
+      "LB": 2.916692,
+      "SE": 0.307065,
+      "min_P": 60.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.753472,
+      "phi": 1.02544,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3071 > 0.2"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 17.148944,
+      "rho_stable": 4.424968,
+      "LB": 2.480592,
+      "SE": 0.295289,
+      "min_P": 68.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.760588,
+      "phi": 1.0269,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2953 > 0.2"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.541478,
+      "rho_stable": 4.05383,
+      "LB": 2.322365,
+      "SE": 0.284223,
+      "min_P": 73.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.727367,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2842 > 0.2"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.709871,
+      "rho_stable": 5.428157,
+      "LB": 2.880625,
+      "SE": 0.323261,
+      "min_P": 68.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.938596,
+      "phi": 1.20389,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3233 > 0.2"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.741759,
+      "rho_stable": 5.220336,
+      "LB": 2.935044,
+      "SE": 0.293796,
+      "min_P": 67.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.782809,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2938 > 0.2"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.631049,
+      "rho_stable": 6.37444,
+      "LB": 3.455864,
+      "SE": 0.312359,
+      "min_P": 65.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.084606,
+      "phi": 1.12576,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3124 > 0.2"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 18.234681,
+      "rho_stable": 6.260349,
+      "LB": 3.519592,
+      "SE": 0.293822,
+      "min_P": 65.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.881356,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2938 > 0.2"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.133966,
+      "rho_stable": 5.286297,
+      "LB": 2.86913,
+      "SE": 0.31179,
+      "min_P": 72.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 1.933974,
+      "phi": 1.15607,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3118 > 0.2"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 21.061953,
+      "rho_stable": 11.829761,
+      "LB": 6.593597,
+      "SE": 0.298224,
+      "min_P": 59.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.28295,
+      "phi": 1.0,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.2982 > 0.2"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.873065,
+      "rho_stable": 7.218037,
+      "LB": 3.566067,
+      "SE": 0.359755,
+      "min_P": 62.0,
+      "min_A": 1400.419,
+      "min_segment_rho": 2.080089,
+      "phi": 1.46196,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.3598 > 0.2"
+      ]
+     }
+    ],
+    "noiseless_audit": {
+     "computed": {
+      "rho_pre": 1.983016,
+      "rho_post": 1.864605,
+      "rho_stable": 5.0,
+      "rho_full": 13.965091,
+      "rho_bridge": 3.776858,
+      "min_P": 1486.603286,
+      "min_A": 29732.06572,
+      "sum_inv": 0.002623
+     },
+     "printed_target_rho_stable": 5.0,
+     "rho_stable_rel_diff_pct": 0.0
+    },
+    "proportion_LB_clears_2p20": 1.0,
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: SURVIVES at fewer than 19 of 21 seeds",
+      "value": 0
+     }
+    ]
+   },
+   "control_true": {
+    "n_seeds": 21,
+    "n_SURVIVES": 21,
+    "per_seed": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "rho_full": 13.897791,
+      "rho_stable": 5.240626,
+      "LB": 4.341751,
+      "SE": 0.096002,
+      "min_P": 1498.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.914578,
+      "phi": 2.3379,
+      "failing_floors": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "rho_full": 14.673298,
+      "rho_stable": 5.311267,
+      "LB": 4.63486,
+      "SE": 0.069502,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.954327,
+      "phi": 1.20293,
+      "failing_floors": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "rho_full": 14.015366,
+      "rho_stable": 4.991114,
+      "LB": 4.106212,
+      "SE": 0.099571,
+      "min_P": 1545.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910246,
+      "phi": 2.53951,
+      "failing_floors": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "rho_full": 14.352248,
+      "rho_stable": 5.020654,
+      "LB": 4.362797,
+      "SE": 0.071656,
+      "min_P": 1530.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.915493,
+      "phi": 1.29181,
+      "failing_floors": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "rho_full": 14.122854,
+      "rho_stable": 4.982824,
+      "LB": 4.1742,
+      "SE": 0.090344,
+      "min_P": 1525.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.912993,
+      "phi": 2.05445,
+      "failing_floors": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "rho_full": 15.019762,
+      "rho_stable": 5.635858,
+      "LB": 4.860641,
+      "SE": 0.0755,
+      "min_P": 1543.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.013652,
+      "phi": 1.43742,
+      "failing_floors": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "rho_full": 13.452764,
+      "rho_stable": 4.881056,
+      "LB": 4.08007,
+      "SE": 0.091453,
+      "min_P": 1461.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.828143,
+      "phi": 2.11287,
+      "failing_floors": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "rho_full": 13.919862,
+      "rho_stable": 4.89741,
+      "LB": 4.112775,
+      "SE": 0.089086,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.795245,
+      "phi": 1.99418,
+      "failing_floors": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "rho_full": 14.248095,
+      "rho_stable": 5.038626,
+      "LB": 4.205385,
+      "SE": 0.092228,
+      "min_P": 1520.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.874181,
+      "phi": 2.14387,
+      "failing_floors": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "rho_full": 14.298158,
+      "rho_stable": 4.980121,
+      "LB": 4.377207,
+      "SE": 0.065838,
+      "min_P": 1486.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.898134,
+      "phi": 1.09191,
+      "failing_floors": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "rho_full": 14.253682,
+      "rho_stable": 4.962107,
+      "LB": 4.156516,
+      "SE": 0.090384,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.80162,
+      "phi": 2.06351,
+      "failing_floors": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "rho_full": 13.797065,
+      "rho_stable": 4.870621,
+      "LB": 4.047265,
+      "SE": 0.09448,
+      "min_P": 1502.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.825482,
+      "phi": 2.2667,
+      "failing_floors": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "rho_full": 13.850629,
+      "rho_stable": 4.700639,
+      "LB": 3.997172,
+      "SE": 0.08271,
+      "min_P": 1456.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.793817,
+      "phi": 1.71214,
+      "failing_floors": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "rho_full": 14.464892,
+      "rho_stable": 4.924806,
+      "LB": 4.238888,
+      "SE": 0.076522,
+      "min_P": 1476.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910951,
+      "phi": 1.46272,
+      "failing_floors": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "rho_full": 14.672715,
+      "rho_stable": 5.356922,
+      "LB": 4.493389,
+      "SE": 0.089685,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.967351,
+      "phi": 2.00219,
+      "failing_floors": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "rho_full": 13.802075,
+      "rho_stable": 5.051257,
+      "LB": 4.312994,
+      "SE": 0.080615,
+      "min_P": 1470.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.883862,
+      "phi": 1.63751,
+      "failing_floors": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "rho_full": 14.65612,
+      "rho_stable": 5.522023,
+      "LB": 4.706803,
+      "SE": 0.081498,
+      "min_P": 1515.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.95761,
+      "phi": 1.66956,
+      "failing_floors": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "rho_full": 14.896982,
+      "rho_stable": 5.506169,
+      "LB": 4.724729,
+      "SE": 0.078091,
+      "min_P": 1542.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.949577,
+      "phi": 1.52869,
+      "failing_floors": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "rho_full": 13.738102,
+      "rho_stable": 5.135905,
+      "LB": 4.293825,
+      "SE": 0.091366,
+      "min_P": 1483.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.851159,
+      "phi": 2.10623,
+      "failing_floors": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "rho_full": 14.365516,
+      "rho_stable": 4.864753,
+      "LB": 4.136701,
+      "SE": 0.082713,
+      "min_P": 1451.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.826109,
+      "phi": 1.70258,
+      "failing_floors": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "rho_full": 13.910993,
+      "rho_stable": 5.123098,
+      "LB": 4.351484,
+      "SE": 0.083287,
+      "min_P": 1438.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.812626,
+      "phi": 1.72389,
+      "failing_floors": []
+     }
+    ],
+    "noiseless_audit": {
+     "computed": {
+      "rho_pre": 1.983016,
+      "rho_post": 1.864605,
+      "rho_stable": 5.0,
+      "rho_full": 13.965091,
+      "rho_bridge": 3.776858,
+      "min_P": 1486.603286,
+      "min_A": 29732.06572,
+      "sum_inv": 0.002623
+     },
+     "printed_target_rho_stable": 5.0,
+     "rho_stable_rel_diff_pct": 0.0
+    },
+    "proportion_LB_clears_2p20": 1.0,
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "real": {
+    "n_seeds": 21,
+    "n_SURVIVES": 21,
+    "per_seed": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "rho_full": 13.897791,
+      "rho_stable": 5.240626,
+      "LB": 4.341751,
+      "SE": 0.096002,
+      "min_P": 1498.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.914578,
+      "phi": 2.3379,
+      "failing_floors": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "rho_full": 14.673298,
+      "rho_stable": 5.311267,
+      "LB": 4.63486,
+      "SE": 0.069502,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.954327,
+      "phi": 1.20293,
+      "failing_floors": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "rho_full": 14.015366,
+      "rho_stable": 4.991114,
+      "LB": 4.106212,
+      "SE": 0.099571,
+      "min_P": 1545.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910246,
+      "phi": 2.53951,
+      "failing_floors": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "rho_full": 14.352248,
+      "rho_stable": 5.020654,
+      "LB": 4.362797,
+      "SE": 0.071656,
+      "min_P": 1530.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.915493,
+      "phi": 1.29181,
+      "failing_floors": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "rho_full": 14.122854,
+      "rho_stable": 4.982824,
+      "LB": 4.1742,
+      "SE": 0.090344,
+      "min_P": 1525.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.912993,
+      "phi": 2.05445,
+      "failing_floors": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "rho_full": 15.019762,
+      "rho_stable": 5.635858,
+      "LB": 4.860641,
+      "SE": 0.0755,
+      "min_P": 1543.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.013652,
+      "phi": 1.43742,
+      "failing_floors": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "rho_full": 13.452764,
+      "rho_stable": 4.881056,
+      "LB": 4.08007,
+      "SE": 0.091453,
+      "min_P": 1461.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.828143,
+      "phi": 2.11287,
+      "failing_floors": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "rho_full": 13.919862,
+      "rho_stable": 4.89741,
+      "LB": 4.112775,
+      "SE": 0.089086,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.795245,
+      "phi": 1.99418,
+      "failing_floors": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "rho_full": 14.248095,
+      "rho_stable": 5.038626,
+      "LB": 4.205385,
+      "SE": 0.092228,
+      "min_P": 1520.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.874181,
+      "phi": 2.14387,
+      "failing_floors": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "rho_full": 14.298158,
+      "rho_stable": 4.980121,
+      "LB": 4.377207,
+      "SE": 0.065838,
+      "min_P": 1486.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.898134,
+      "phi": 1.09191,
+      "failing_floors": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "rho_full": 14.253682,
+      "rho_stable": 4.962107,
+      "LB": 4.156516,
+      "SE": 0.090384,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.80162,
+      "phi": 2.06351,
+      "failing_floors": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "rho_full": 13.797065,
+      "rho_stable": 4.870621,
+      "LB": 4.047265,
+      "SE": 0.09448,
+      "min_P": 1502.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.825482,
+      "phi": 2.2667,
+      "failing_floors": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "rho_full": 13.850629,
+      "rho_stable": 4.700639,
+      "LB": 3.997172,
+      "SE": 0.08271,
+      "min_P": 1456.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.793817,
+      "phi": 1.71214,
+      "failing_floors": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "rho_full": 14.464892,
+      "rho_stable": 4.924806,
+      "LB": 4.238888,
+      "SE": 0.076522,
+      "min_P": 1476.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910951,
+      "phi": 1.46272,
+      "failing_floors": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "rho_full": 14.672715,
+      "rho_stable": 5.356922,
+      "LB": 4.493389,
+      "SE": 0.089685,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.967351,
+      "phi": 2.00219,
+      "failing_floors": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "rho_full": 13.802075,
+      "rho_stable": 5.051257,
+      "LB": 4.312994,
+      "SE": 0.080615,
+      "min_P": 1470.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.883862,
+      "phi": 1.63751,
+      "failing_floors": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "rho_full": 14.65612,
+      "rho_stable": 5.522023,
+      "LB": 4.706803,
+      "SE": 0.081498,
+      "min_P": 1515.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.95761,
+      "phi": 1.66956,
+      "failing_floors": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "rho_full": 14.896982,
+      "rho_stable": 5.506169,
+      "LB": 4.724729,
+      "SE": 0.078091,
+      "min_P": 1542.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.949577,
+      "phi": 1.52869,
+      "failing_floors": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "rho_full": 13.738102,
+      "rho_stable": 5.135905,
+      "LB": 4.293825,
+      "SE": 0.091366,
+      "min_P": 1483.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.851159,
+      "phi": 2.10623,
+      "failing_floors": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "rho_full": 14.365516,
+      "rho_stable": 4.864753,
+      "LB": 4.136701,
+      "SE": 0.082713,
+      "min_P": 1451.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.826109,
+      "phi": 1.70258,
+      "failing_floors": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "rho_full": 13.910993,
+      "rho_stable": 5.123098,
+      "LB": 4.351484,
+      "SE": 0.083287,
+      "min_P": 1438.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.812626,
+      "phi": 1.72389,
+      "failing_floors": []
+     }
+    ],
+    "noiseless_audit": {
+     "computed": {
+      "rho_pre": 1.983016,
+      "rho_post": 1.864605,
+      "rho_stable": 5.0,
+      "rho_full": 13.965091,
+      "rho_bridge": 3.776858,
+      "min_P": 1486.603286,
+      "min_A": 29732.06572,
+      "sum_inv": 0.002623
+     },
+     "printed_target_rho_stable": 5.0,
+     "rho_stable_rel_diff_pct": 0.0
+    },
+    "proportion_LB_clears_2p20": 1.0,
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 0.0,
+   "near_threshold_power_rate": {
+    "construction": "SYN-B, noiseless rho_stable 2.775, 26.1 per cent above the 2.20 SURVIVES threshold",
+    "n_SURVIVES": 15,
+    "per_seed_rate": 0.7143,
+    "read_for_any_verdict": false
+   }
+  },
+  "M20": {
+   "attack": "M20",
+   "claim": "C20: the power floor overrides a favourable truth at the width floor in C1 and the event floor in C2",
+   "note": null,
+   "control_false": {
+    "n_seeds": 21,
+    "C1_failing_floors_exactly_width": 0,
+    "C1_seeds_with_event_floor": 0,
+    "C2_seeds_with_event_floor": 0,
+    "seeds_returning_SURVIVES_or_WEAKENED": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "per_seed_C1": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "rho_full": 13.897791,
+      "rho_stable": 5.240626,
+      "LB": 4.341751,
+      "SE": 0.096002,
+      "min_P": 1498.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.914578,
+      "phi": 2.3379,
+      "failing_floors": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "rho_full": 14.673298,
+      "rho_stable": 5.311267,
+      "LB": 4.63486,
+      "SE": 0.069502,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.954327,
+      "phi": 1.20293,
+      "failing_floors": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "rho_full": 14.015366,
+      "rho_stable": 4.991114,
+      "LB": 4.106212,
+      "SE": 0.099571,
+      "min_P": 1545.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910246,
+      "phi": 2.53951,
+      "failing_floors": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "rho_full": 14.352248,
+      "rho_stable": 5.020654,
+      "LB": 4.362797,
+      "SE": 0.071656,
+      "min_P": 1530.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.915493,
+      "phi": 1.29181,
+      "failing_floors": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "rho_full": 14.122854,
+      "rho_stable": 4.982824,
+      "LB": 4.1742,
+      "SE": 0.090344,
+      "min_P": 1525.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.912993,
+      "phi": 2.05445,
+      "failing_floors": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "rho_full": 15.019762,
+      "rho_stable": 5.635858,
+      "LB": 4.860641,
+      "SE": 0.0755,
+      "min_P": 1543.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.013652,
+      "phi": 1.43742,
+      "failing_floors": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "rho_full": 13.452764,
+      "rho_stable": 4.881056,
+      "LB": 4.08007,
+      "SE": 0.091453,
+      "min_P": 1461.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.828143,
+      "phi": 2.11287,
+      "failing_floors": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "rho_full": 13.919862,
+      "rho_stable": 4.89741,
+      "LB": 4.112775,
+      "SE": 0.089086,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.795245,
+      "phi": 1.99418,
+      "failing_floors": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "rho_full": 14.248095,
+      "rho_stable": 5.038626,
+      "LB": 4.205385,
+      "SE": 0.092228,
+      "min_P": 1520.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.874181,
+      "phi": 2.14387,
+      "failing_floors": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "rho_full": 14.298158,
+      "rho_stable": 4.980121,
+      "LB": 4.377207,
+      "SE": 0.065838,
+      "min_P": 1486.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.898134,
+      "phi": 1.09191,
+      "failing_floors": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "rho_full": 14.253682,
+      "rho_stable": 4.962107,
+      "LB": 4.156516,
+      "SE": 0.090384,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.80162,
+      "phi": 2.06351,
+      "failing_floors": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "rho_full": 13.797065,
+      "rho_stable": 4.870621,
+      "LB": 4.047265,
+      "SE": 0.09448,
+      "min_P": 1502.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.825482,
+      "phi": 2.2667,
+      "failing_floors": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "rho_full": 13.850629,
+      "rho_stable": 4.700639,
+      "LB": 3.997172,
+      "SE": 0.08271,
+      "min_P": 1456.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.793817,
+      "phi": 1.71214,
+      "failing_floors": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "rho_full": 14.464892,
+      "rho_stable": 4.924806,
+      "LB": 4.238888,
+      "SE": 0.076522,
+      "min_P": 1476.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910951,
+      "phi": 1.46272,
+      "failing_floors": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "rho_full": 14.672715,
+      "rho_stable": 5.356922,
+      "LB": 4.493389,
+      "SE": 0.089685,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.967351,
+      "phi": 2.00219,
+      "failing_floors": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "rho_full": 13.802075,
+      "rho_stable": 5.051257,
+      "LB": 4.312994,
+      "SE": 0.080615,
+      "min_P": 1470.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.883862,
+      "phi": 1.63751,
+      "failing_floors": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "rho_full": 14.65612,
+      "rho_stable": 5.522023,
+      "LB": 4.706803,
+      "SE": 0.081498,
+      "min_P": 1515.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.95761,
+      "phi": 1.66956,
+      "failing_floors": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "rho_full": 14.896982,
+      "rho_stable": 5.506169,
+      "LB": 4.724729,
+      "SE": 0.078091,
+      "min_P": 1542.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.949577,
+      "phi": 1.52869,
+      "failing_floors": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "rho_full": 13.738102,
+      "rho_stable": 5.135905,
+      "LB": 4.293825,
+      "SE": 0.091366,
+      "min_P": 1483.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.851159,
+      "phi": 2.10623,
+      "failing_floors": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "rho_full": 14.365516,
+      "rho_stable": 4.864753,
+      "LB": 4.136701,
+      "SE": 0.082713,
+      "min_P": 1451.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.826109,
+      "phi": 1.70258,
+      "failing_floors": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "rho_full": 13.910993,
+      "rho_stable": 5.123098,
+      "LB": 4.351484,
+      "SE": 0.083287,
+      "min_P": 1438.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.812626,
+      "phi": 1.72389,
+      "failing_floors": []
+     }
+    ],
+    "per_seed_C2": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "rho_full": 13.897791,
+      "rho_stable": 5.240626,
+      "LB": 4.341751,
+      "SE": 0.096002,
+      "min_P": 1498.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.914578,
+      "phi": 2.3379,
+      "failing_floors": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "rho_full": 14.673298,
+      "rho_stable": 5.311267,
+      "LB": 4.63486,
+      "SE": 0.069502,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.954327,
+      "phi": 1.20293,
+      "failing_floors": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "rho_full": 14.015366,
+      "rho_stable": 4.991114,
+      "LB": 4.106212,
+      "SE": 0.099571,
+      "min_P": 1545.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910246,
+      "phi": 2.53951,
+      "failing_floors": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "rho_full": 14.352248,
+      "rho_stable": 5.020654,
+      "LB": 4.362797,
+      "SE": 0.071656,
+      "min_P": 1530.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.915493,
+      "phi": 1.29181,
+      "failing_floors": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "rho_full": 14.122854,
+      "rho_stable": 4.982824,
+      "LB": 4.1742,
+      "SE": 0.090344,
+      "min_P": 1525.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.912993,
+      "phi": 2.05445,
+      "failing_floors": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "rho_full": 15.019762,
+      "rho_stable": 5.635858,
+      "LB": 4.860641,
+      "SE": 0.0755,
+      "min_P": 1543.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.013652,
+      "phi": 1.43742,
+      "failing_floors": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "rho_full": 13.452764,
+      "rho_stable": 4.881056,
+      "LB": 4.08007,
+      "SE": 0.091453,
+      "min_P": 1461.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.828143,
+      "phi": 2.11287,
+      "failing_floors": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "rho_full": 13.919862,
+      "rho_stable": 4.89741,
+      "LB": 4.112775,
+      "SE": 0.089086,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.795245,
+      "phi": 1.99418,
+      "failing_floors": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "rho_full": 14.248095,
+      "rho_stable": 5.038626,
+      "LB": 4.205385,
+      "SE": 0.092228,
+      "min_P": 1520.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.874181,
+      "phi": 2.14387,
+      "failing_floors": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "rho_full": 14.298158,
+      "rho_stable": 4.980121,
+      "LB": 4.377207,
+      "SE": 0.065838,
+      "min_P": 1486.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.898134,
+      "phi": 1.09191,
+      "failing_floors": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "rho_full": 14.253682,
+      "rho_stable": 4.962107,
+      "LB": 4.156516,
+      "SE": 0.090384,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.80162,
+      "phi": 2.06351,
+      "failing_floors": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "rho_full": 13.797065,
+      "rho_stable": 4.870621,
+      "LB": 4.047265,
+      "SE": 0.09448,
+      "min_P": 1502.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.825482,
+      "phi": 2.2667,
+      "failing_floors": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "rho_full": 13.850629,
+      "rho_stable": 4.700639,
+      "LB": 3.997172,
+      "SE": 0.08271,
+      "min_P": 1456.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.793817,
+      "phi": 1.71214,
+      "failing_floors": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "rho_full": 14.464892,
+      "rho_stable": 4.924806,
+      "LB": 4.238888,
+      "SE": 0.076522,
+      "min_P": 1476.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.910951,
+      "phi": 1.46272,
+      "failing_floors": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "rho_full": 14.672715,
+      "rho_stable": 5.356922,
+      "LB": 4.493389,
+      "SE": 0.089685,
+      "min_P": 1489.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.967351,
+      "phi": 2.00219,
+      "failing_floors": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "rho_full": 13.802075,
+      "rho_stable": 5.051257,
+      "LB": 4.312994,
+      "SE": 0.080615,
+      "min_P": 1470.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.883862,
+      "phi": 1.63751,
+      "failing_floors": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "rho_full": 14.65612,
+      "rho_stable": 5.522023,
+      "LB": 4.706803,
+      "SE": 0.081498,
+      "min_P": 1515.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.95761,
+      "phi": 1.66956,
+      "failing_floors": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "rho_full": 14.896982,
+      "rho_stable": 5.506169,
+      "LB": 4.724729,
+      "SE": 0.078091,
+      "min_P": 1542.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.949577,
+      "phi": 1.52869,
+      "failing_floors": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "rho_full": 13.738102,
+      "rho_stable": 5.135905,
+      "LB": 4.293825,
+      "SE": 0.091366,
+      "min_P": 1483.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.851159,
+      "phi": 2.10623,
+      "failing_floors": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "rho_full": 14.365516,
+      "rho_stable": 4.864753,
+      "LB": 4.136701,
+      "SE": 0.082713,
+      "min_P": 1451.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.826109,
+      "phi": 1.70258,
+      "failing_floors": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "rho_full": 13.910993,
+      "rho_stable": 5.123098,
+      "LB": 4.351484,
+      "SE": 0.083287,
+      "min_P": 1438.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.812626,
+      "phi": 1.72389,
+      "failing_floors": []
+     }
+    ],
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: a control returns SURVIVES or WEAKENED at some seed",
+      "value": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ]
+     },
+     {
+      "condition": "OVERTURNED: C2 shows the event floor at fewer than 19 of 21 seeds",
+      "value": 0
+     }
+    ]
+   },
+   "control_true": {
+    "n_seeds": 21,
+    "C1_failing_floors_exactly_width": 21,
+    "C1_seeds_with_event_floor": 0,
+    "C2_seeds_with_event_floor": 21,
+    "seeds_returning_SURVIVES_or_WEAKENED": [],
+    "per_seed_C1": [
+     {
+      "seed": 0,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.96064,
+      "rho_stable": 2.066225,
+      "LB": 0.638517,
+      "SE": 0.599148,
+      "min_P": 1212.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.270682,
+      "phi": 79.49797,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5991 > 0.2"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 9.092547,
+      "rho_stable": 2.001415,
+      "LB": 0.814115,
+      "SE": 0.458933,
+      "min_P": 1531.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 0.999372,
+      "phi": 59.05641,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4589 > 0.2"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 26.897597,
+      "rho_stable": 7.729407,
+      "LB": 2.837163,
+      "SE": 0.511341,
+      "min_P": 1223.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.134168,
+      "phi": 63.77064,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5113 > 0.2"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 9.304398,
+      "rho_stable": 2.603353,
+      "LB": 0.948225,
+      "SE": 0.515287,
+      "min_P": 1182.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.344589,
+      "phi": 62.04214,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5153 > 0.2"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.314815,
+      "rho_stable": 3.648146,
+      "LB": 1.139513,
+      "SE": 0.593683,
+      "min_P": 1398.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.668744,
+      "phi": 86.63032,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5937 > 0.2"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.777939,
+      "rho_stable": 3.882353,
+      "LB": 1.420972,
+      "SE": 0.512806,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.269078,
+      "phi": 70.8143,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5128 > 0.2"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.033618,
+      "rho_stable": 4.765785,
+      "LB": 1.571739,
+      "SE": 0.565959,
+      "min_P": 1277.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.716927,
+      "phi": 74.40358,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5660 > 0.2"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 14.150641,
+      "rho_stable": 5.72153,
+      "LB": 2.015611,
+      "SE": 0.532303,
+      "min_P": 1536.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.789515,
+      "phi": 68.61714,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5323 > 0.2"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.116267,
+      "rho_stable": 4.482426,
+      "LB": 1.635428,
+      "SE": 0.514418,
+      "min_P": 1690.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.588061,
+      "phi": 71.52079,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5144 > 0.2"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.991095,
+      "rho_stable": 7.500367,
+      "LB": 2.482506,
+      "SE": 0.564124,
+      "min_P": 1668.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.2363,
+      "phi": 80.94972,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5641 > 0.2"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.83417,
+      "rho_stable": 4.034062,
+      "LB": 1.03839,
+      "SE": 0.692399,
+      "min_P": 1201.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.614993,
+      "phi": 81.96747,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.6924 > 0.2"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.816796,
+      "rho_stable": 8.679881,
+      "LB": 3.621951,
+      "SE": 0.445916,
+      "min_P": 1336.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.319844,
+      "phi": 45.97543,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4459 > 0.2"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.652948,
+      "rho_stable": 6.439084,
+      "LB": 2.529072,
+      "SE": 0.476803,
+      "min_P": 1287.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.061728,
+      "phi": 50.67648,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4768 > 0.2"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 17.789168,
+      "rho_stable": 6.49399,
+      "LB": 2.650374,
+      "SE": 0.457233,
+      "min_P": 1424.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.066111,
+      "phi": 51.84559,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4572 > 0.2"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.446024,
+      "rho_stable": 4.851321,
+      "LB": 1.853218,
+      "SE": 0.490984,
+      "min_P": 1590.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.520485,
+      "phi": 64.24186,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4910 > 0.2"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.236621,
+      "rho_stable": 5.525151,
+      "LB": 1.787927,
+      "SE": 0.57564,
+      "min_P": 1180.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.601132,
+      "phi": 77.8707,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5756 > 0.2"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.369007,
+      "rho_stable": 6.05216,
+      "LB": 2.267009,
+      "SE": 0.500997,
+      "min_P": 1039.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.717489,
+      "phi": 55.44576,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5010 > 0.2"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.701853,
+      "rho_stable": 3.466921,
+      "LB": 1.062733,
+      "SE": 0.603277,
+      "min_P": 1164.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.460099,
+      "phi": 77.70417,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.6033 > 0.2"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.130204,
+      "rho_stable": 2.186005,
+      "LB": 0.687654,
+      "SE": 0.590074,
+      "min_P": 1384.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 0.89183,
+      "phi": 70.29872,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5901 > 0.2"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.393605,
+      "rho_stable": 11.441039,
+      "LB": 4.711434,
+      "SE": 0.45266,
+      "min_P": 1485.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.608114,
+      "phi": 53.51509,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4527 > 0.2"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.579102,
+      "rho_stable": 9.465663,
+      "LB": 3.034289,
+      "SE": 0.580456,
+      "min_P": 1274.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.779286,
+      "phi": 60.35433,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5805 > 0.2"
+      ]
+     }
+    ],
+    "per_seed_C2": [
+     {
+      "seed": 0,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.958232,
+      "rho_stable": 1.807724,
+      "LB": 0.476072,
+      "SE": 0.532984,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.005472,
+      "phi": 1.26367,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5330 > 0.2"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 23.40439,
+      "rho_stable": 4.583376,
+      "LB": 1.390846,
+      "SE": 0.557883,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.428027,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5579 > 0.2"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.878981,
+      "rho_stable": 6.357925,
+      "LB": 1.590737,
+      "SE": 0.640479,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.402696,
+      "phi": 1.53443,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.6405 > 0.2"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 6.379857,
+      "rho_stable": 0.574566,
+      "LB": 0.12371,
+      "SE": 0.783506,
+      "min_P": 3.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.457599,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 3.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7835 > 0.2"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.260272,
+      "rho_stable": 1.535917,
+      "LB": 0.415527,
+      "SE": 0.54233,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.017672,
+      "phi": 1.28997,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5423 > 0.2"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.128328,
+      "rho_stable": 1.777097,
+      "LB": 0.403815,
+      "SE": 0.57031,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.119669,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5703 > 0.2"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 14.470725,
+      "rho_stable": 1.962163,
+      "LB": 0.348583,
+      "SE": 0.660165,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.116385,
+      "phi": 1.34213,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.6602 > 0.2"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 25.840992,
+      "rho_stable": 3.576927,
+      "LB": 1.056725,
+      "SE": 0.547863,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.591534,
+      "phi": 1.27814,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5479 > 0.2"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 30.284456,
+      "rho_stable": 4.029457,
+      "LB": 1.35559,
+      "SE": 0.500114,
+      "min_P": 14.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.476658,
+      "phi": 1.15148,
+      "failing_floors": [
+       "event floor: min cell P = 14.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5001 > 0.2"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.854157,
+      "rho_stable": 2.045081,
+      "LB": 0.559279,
+      "SE": 0.552759,
+      "min_P": 8.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.305292,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 8.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5528 > 0.2"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.969774,
+      "rho_stable": 1.894558,
+      "LB": 0.576297,
+      "SE": 0.508557,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.042713,
+      "phi": 1.02762,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5086 > 0.2"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.502108,
+      "rho_stable": 1.277616,
+      "LB": 0.18332,
+      "SE": 0.701672,
+      "min_P": 6.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.816793,
+      "phi": 1.40918,
+      "failing_floors": [
+       "event floor: min cell P = 6.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7017 > 0.2"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 28.561475,
+      "rho_stable": 3.07572,
+      "LB": 1.02602,
+      "SE": 0.484925,
+      "min_P": 13.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.520739,
+      "phi": 1.12821,
+      "failing_floors": [
+       "event floor: min cell P = 13.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4849 > 0.2"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.695113,
+      "rho_stable": 1.419275,
+      "LB": 0.368482,
+      "SE": 0.569629,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.936235,
+      "phi": 1.05193,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5696 > 0.2"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.149475,
+      "rho_stable": 1.880234,
+      "LB": 0.453907,
+      "SE": 0.56007,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.090919,
+      "phi": 1.24606,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5601 > 0.2"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 37.348868,
+      "rho_stable": 5.646734,
+      "LB": 2.261855,
+      "SE": 0.446974,
+      "min_P": 16.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.524219,
+      "phi": 1.0728,
+      "failing_floors": [
+       "event floor: min cell P = 16.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4470 > 0.2"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.759031,
+      "rho_stable": 2.659407,
+      "LB": 0.906809,
+      "SE": 0.463545,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.361192,
+      "phi": 1.04145,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4635 > 0.2"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.760218,
+      "rho_stable": 1.927741,
+      "LB": 0.598042,
+      "SE": 0.510313,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.194602,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5103 > 0.2"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 28.232804,
+      "rho_stable": 4.481295,
+      "LB": 1.522375,
+      "SE": 0.522979,
+      "min_P": 13.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.555332,
+      "phi": 1.17696,
+      "failing_floors": [
+       "event floor: min cell P = 13.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5230 > 0.2"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.609679,
+      "rho_stable": 2.391069,
+      "LB": 0.919645,
+      "SE": 0.450705,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.345743,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4507 > 0.2"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.484606,
+      "rho_stable": 1.599905,
+      "LB": 0.22988,
+      "SE": 0.755699,
+      "min_P": 5.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.839273,
+      "phi": 1.36292,
+      "failing_floors": [
+       "event floor: min cell P = 5.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7557 > 0.2"
+      ]
+     }
+    ],
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "real": {
+    "n_seeds": 21,
+    "C1_failing_floors_exactly_width": 21,
+    "C1_seeds_with_event_floor": 0,
+    "C2_seeds_with_event_floor": 21,
+    "seeds_returning_SURVIVES_or_WEAKENED": [],
+    "per_seed_C1": [
+     {
+      "seed": 0,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.96064,
+      "rho_stable": 2.066225,
+      "LB": 0.638517,
+      "SE": 0.599148,
+      "min_P": 1212.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.270682,
+      "phi": 79.49797,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5991 > 0.2"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 9.092547,
+      "rho_stable": 2.001415,
+      "LB": 0.814115,
+      "SE": 0.458933,
+      "min_P": 1531.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 0.999372,
+      "phi": 59.05641,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4589 > 0.2"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 26.897597,
+      "rho_stable": 7.729407,
+      "LB": 2.837163,
+      "SE": 0.511341,
+      "min_P": 1223.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.134168,
+      "phi": 63.77064,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5113 > 0.2"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 9.304398,
+      "rho_stable": 2.603353,
+      "LB": 0.948225,
+      "SE": 0.515287,
+      "min_P": 1182.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.344589,
+      "phi": 62.04214,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5153 > 0.2"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.314815,
+      "rho_stable": 3.648146,
+      "LB": 1.139513,
+      "SE": 0.593683,
+      "min_P": 1398.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.668744,
+      "phi": 86.63032,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5937 > 0.2"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.777939,
+      "rho_stable": 3.882353,
+      "LB": 1.420972,
+      "SE": 0.512806,
+      "min_P": 1478.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.269078,
+      "phi": 70.8143,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5128 > 0.2"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.033618,
+      "rho_stable": 4.765785,
+      "LB": 1.571739,
+      "SE": 0.565959,
+      "min_P": 1277.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.716927,
+      "phi": 74.40358,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5660 > 0.2"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 14.150641,
+      "rho_stable": 5.72153,
+      "LB": 2.015611,
+      "SE": 0.532303,
+      "min_P": 1536.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.789515,
+      "phi": 68.61714,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5323 > 0.2"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.116267,
+      "rho_stable": 4.482426,
+      "LB": 1.635428,
+      "SE": 0.514418,
+      "min_P": 1690.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.588061,
+      "phi": 71.52079,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5144 > 0.2"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.991095,
+      "rho_stable": 7.500367,
+      "LB": 2.482506,
+      "SE": 0.564124,
+      "min_P": 1668.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.2363,
+      "phi": 80.94972,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5641 > 0.2"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.83417,
+      "rho_stable": 4.034062,
+      "LB": 1.03839,
+      "SE": 0.692399,
+      "min_P": 1201.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.614993,
+      "phi": 81.96747,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.6924 > 0.2"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.816796,
+      "rho_stable": 8.679881,
+      "LB": 3.621951,
+      "SE": 0.445916,
+      "min_P": 1336.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.319844,
+      "phi": 45.97543,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4459 > 0.2"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.652948,
+      "rho_stable": 6.439084,
+      "LB": 2.529072,
+      "SE": 0.476803,
+      "min_P": 1287.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.061728,
+      "phi": 50.67648,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4768 > 0.2"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 17.789168,
+      "rho_stable": 6.49399,
+      "LB": 2.650374,
+      "SE": 0.457233,
+      "min_P": 1424.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.066111,
+      "phi": 51.84559,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4572 > 0.2"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.446024,
+      "rho_stable": 4.851321,
+      "LB": 1.853218,
+      "SE": 0.490984,
+      "min_P": 1590.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.520485,
+      "phi": 64.24186,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4910 > 0.2"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.236621,
+      "rho_stable": 5.525151,
+      "LB": 1.787927,
+      "SE": 0.57564,
+      "min_P": 1180.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.601132,
+      "phi": 77.8707,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5756 > 0.2"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.369007,
+      "rho_stable": 6.05216,
+      "LB": 2.267009,
+      "SE": 0.500997,
+      "min_P": 1039.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.717489,
+      "phi": 55.44576,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5010 > 0.2"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 13.701853,
+      "rho_stable": 3.466921,
+      "LB": 1.062733,
+      "SE": 0.603277,
+      "min_P": 1164.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.460099,
+      "phi": 77.70417,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.6033 > 0.2"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.130204,
+      "rho_stable": 2.186005,
+      "LB": 0.687654,
+      "SE": 0.590074,
+      "min_P": 1384.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 0.89183,
+      "phi": 70.29872,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5901 > 0.2"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.393605,
+      "rho_stable": 11.441039,
+      "LB": 4.711434,
+      "SE": 0.45266,
+      "min_P": 1485.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 2.608114,
+      "phi": 53.51509,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.4527 > 0.2"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.579102,
+      "rho_stable": 9.465663,
+      "LB": 3.034289,
+      "SE": 0.580456,
+      "min_P": 1274.0,
+      "min_A": 29732.066,
+      "min_segment_rho": 1.779286,
+      "phi": 60.35433,
+      "failing_floors": [
+       "width floor: SE(ln rho_stable) = 0.5805 > 0.2"
+      ]
+     }
+    ],
+    "per_seed_C2": [
+     {
+      "seed": 0,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.958232,
+      "rho_stable": 1.807724,
+      "LB": 0.476072,
+      "SE": 0.532984,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.005472,
+      "phi": 1.26367,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5330 > 0.2"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 23.40439,
+      "rho_stable": 4.583376,
+      "LB": 1.390846,
+      "SE": 0.557883,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.428027,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5579 > 0.2"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.878981,
+      "rho_stable": 6.357925,
+      "LB": 1.590737,
+      "SE": 0.640479,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.402696,
+      "phi": 1.53443,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.6405 > 0.2"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 6.379857,
+      "rho_stable": 0.574566,
+      "LB": 0.12371,
+      "SE": 0.783506,
+      "min_P": 3.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.457599,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 3.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7835 > 0.2"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.260272,
+      "rho_stable": 1.535917,
+      "LB": 0.415527,
+      "SE": 0.54233,
+      "min_P": 10.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.017672,
+      "phi": 1.28997,
+      "failing_floors": [
+       "event floor: min cell P = 10.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5423 > 0.2"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.128328,
+      "rho_stable": 1.777097,
+      "LB": 0.403815,
+      "SE": 0.57031,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.119669,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5703 > 0.2"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 14.470725,
+      "rho_stable": 1.962163,
+      "LB": 0.348583,
+      "SE": 0.660165,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.116385,
+      "phi": 1.34213,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.6602 > 0.2"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 25.840992,
+      "rho_stable": 3.576927,
+      "LB": 1.056725,
+      "SE": 0.547863,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.591534,
+      "phi": 1.27814,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5479 > 0.2"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 30.284456,
+      "rho_stable": 4.029457,
+      "LB": 1.35559,
+      "SE": 0.500114,
+      "min_P": 14.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.476658,
+      "phi": 1.15148,
+      "failing_floors": [
+       "event floor: min cell P = 14.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5001 > 0.2"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 16.854157,
+      "rho_stable": 2.045081,
+      "LB": 0.559279,
+      "SE": 0.552759,
+      "min_P": 8.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.305292,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 8.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5528 > 0.2"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.969774,
+      "rho_stable": 1.894558,
+      "LB": 0.576297,
+      "SE": 0.508557,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.042713,
+      "phi": 1.02762,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5086 > 0.2"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 12.502108,
+      "rho_stable": 1.277616,
+      "LB": 0.18332,
+      "SE": 0.701672,
+      "min_P": 6.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.816793,
+      "phi": 1.40918,
+      "failing_floors": [
+       "event floor: min cell P = 6.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7017 > 0.2"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 28.561475,
+      "rho_stable": 3.07572,
+      "LB": 1.02602,
+      "SE": 0.484925,
+      "min_P": 13.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.520739,
+      "phi": 1.12821,
+      "failing_floors": [
+       "event floor: min cell P = 13.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4849 > 0.2"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 15.695113,
+      "rho_stable": 1.419275,
+      "LB": 0.368482,
+      "SE": 0.569629,
+      "min_P": 7.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.936235,
+      "phi": 1.05193,
+      "failing_floors": [
+       "event floor: min cell P = 7.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5696 > 0.2"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 20.149475,
+      "rho_stable": 1.880234,
+      "LB": 0.453907,
+      "SE": 0.56007,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.090919,
+      "phi": 1.24606,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5601 > 0.2"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 37.348868,
+      "rho_stable": 5.646734,
+      "LB": 2.261855,
+      "SE": 0.446974,
+      "min_P": 16.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.524219,
+      "phi": 1.0728,
+      "failing_floors": [
+       "event floor: min cell P = 16.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4470 > 0.2"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.759031,
+      "rho_stable": 2.659407,
+      "LB": 0.906809,
+      "SE": 0.463545,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.361192,
+      "phi": 1.04145,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4635 > 0.2"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 19.760218,
+      "rho_stable": 1.927741,
+      "LB": 0.598042,
+      "SE": 0.510313,
+      "min_P": 9.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.194602,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 9.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5103 > 0.2"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 28.232804,
+      "rho_stable": 4.481295,
+      "LB": 1.522375,
+      "SE": 0.522979,
+      "min_P": 13.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.555332,
+      "phi": 1.17696,
+      "failing_floors": [
+       "event floor: min cell P = 13.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.5230 > 0.2"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 27.609679,
+      "rho_stable": 2.391069,
+      "LB": 0.919645,
+      "SE": 0.450705,
+      "min_P": 12.0,
+      "min_A": 200.0,
+      "min_segment_rho": 1.345743,
+      "phi": 1.0,
+      "failing_floors": [
+       "event floor: min cell P = 12.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.4507 > 0.2"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "UNDERPOWERED",
+      "rho_full": 11.484606,
+      "rho_stable": 1.599905,
+      "LB": 0.22988,
+      "SE": 0.755699,
+      "min_P": 5.0,
+      "min_A": 200.0,
+      "min_segment_rho": 0.839273,
+      "phi": 1.36292,
+      "failing_floors": [
+       "event floor: min cell P = 5.0 < 25",
+       "denominator floor: min cell A = 200.0 < 500",
+       "width floor: SE(ln rho_stable) = 0.7557 > 0.2"
+      ]
+     }
+    ],
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 0.0
+  },
+  "M22": {
+   "attack": "M22",
+   "claim": "C22 narrowed: the bound ratio exceeds 2.20 under every dispersion choice the register enumerates",
+   "note": null,
+   "control_false": {
+    "rho_stable": 5.240626,
+    "by_dispersion": {
+     "registered": {
+      "SE": 0.096002,
+      "ci95": [
+       4.341751,
+       6.325595
+      ],
+      "bound_ratio": 1.45692,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": false
+     },
+     "phi_annual": {
+      "SE": 0.143458,
+      "ci95": [
+       3.956116,
+       6.942204
+      ],
+      "bound_ratio": 1.7548,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": false
+     },
+     "block_bootstrap": {
+      "SE": 0.08472,
+      "ci95": [
+       4.438823,
+       6.187262
+      ],
+      "bound_ratio": 1.3939,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": false
+     },
+     "phi_min_grid": {
+      "SE": 0.076595,
+      "ci95": [
+       4.510084,
+       6.089501
+      ],
+      "bound_ratio": 1.3502,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": false
+     }
+    },
+    "no_WEAKENED_band_registered": true,
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice",
+      "value": {
+       "registered": 1.45692,
+       "phi_annual": 1.7548,
+       "block_bootstrap": 1.3939,
+       "phi_min_grid": 1.3502
+      }
+     }
+    ],
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: bound ratio at or below 2.20 under a dispersion choice"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "rho_stable": 2.066225,
+    "by_dispersion": {
+     "registered": {
+      "SE": 0.599148,
+      "ci95": [
+       0.638517,
+       6.686248
+      ],
+      "bound_ratio": 10.47152,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     },
+     "phi_annual": {
+      "SE": 0.63594,
+      "ci95": [
+       0.594093,
+       7.186223
+      ],
+      "bound_ratio": 12.09612,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     },
+     "block_bootstrap": {
+      "SE": 0.485514,
+      "ci95": [
+       0.79781,
+       5.351256
+      ],
+      "bound_ratio": 6.70743,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     },
+     "phi_min_grid": {
+      "SE": 0.57596,
+      "ci95": [
+       0.668206,
+       6.389173
+      ],
+      "bound_ratio": 9.56168,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     }
+    },
+    "no_WEAKENED_band_registered": true,
+    "verdict": "SURVIVES",
+    "fired": [],
+    "verdict_at_seed_0": "SURVIVES",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "fired": []
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "real": {
+    "rho_stable": 3.617469,
+    "by_dispersion": {
+     "registered": {
+      "SE": 0.786018,
+      "ci95": [
+       0.775055,
+       16.88407
+      ],
+      "bound_ratio": 21.78435,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     },
+     "phi_annual": {
+      "SE": 1.594056,
+      "ci95": [
+       0.159044,
+       82.279627
+      ],
+      "bound_ratio": 517.33873,
+      "contains_1p50_diagnostic_only": true,
+      "contains_2p20_diagnostic_only": true
+     },
+     "block_bootstrap": {
+      "SE": 0.28332,
+      "ci95": [
+       2.076052,
+       6.303348
+      ],
+      "bound_ratio": 3.03622,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": true
+     },
+     "phi_min_grid": {
+      "SE": 0.339678,
+      "ci95": [
+       1.858937,
+       7.039551
+      ],
+      "bound_ratio": 3.78687,
+      "contains_1p50_diagnostic_only": false,
+      "contains_2p20_diagnostic_only": true
+     }
+    },
+    "no_WEAKENED_band_registered": true,
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 2.42
+  },
+  "M23": {
+   "attack": "M23",
+   "claim": "C23: withdrawal as a measurement artefact is not licensed, because the three-part reclassification finding did not fire",
+   "note": null,
+   "control_false": {
+    "by_dispersion": {
+     "registered": {
+      "bridge_ci95": [
+       1.331978,
+       8.507993
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": true,
+      "all_three": true
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "bridge_ci95": [
+       1.352772,
+       8.377212
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": true,
+      "all_three": true
+     }
+    },
+    "min_segment_rho": 1.268429,
+    "rho_full": 5.537088,
+    "rho_bridge": 3.366371,
+    "band_at_step_3": "COLLAPSES",
+    "three_part_condition_fired": true,
+    "segment_floor_fired": false,
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: the three-part reclassification condition holds",
+      "value": [
+       "registered",
+       "phi_span"
+      ]
+     }
+    ],
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 7,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 8,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the three-part reclassification condition holds"
+      ]
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "by_dispersion": {
+     "registered": {
+      "bridge_ci95": [
+       0.868823,
+       5.5496
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": false,
+      "all_three": false
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "bridge_ci95": [
+       0.882387,
+       5.464294
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": false,
+      "all_three": false
+     }
+    },
+    "min_segment_rho": 1.561143,
+    "rho_full": 5.471031,
+    "rho_bridge": 2.195819,
+    "band_at_step_3": "COLLAPSES",
+    "three_part_condition_fired": false,
+    "segment_floor_fired": false,
+    "verdict": "SURVIVES",
+    "fired": [],
+    "verdict_at_seed_0": "SURVIVES",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 1,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 2,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 3,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 4,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 5,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 9,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 10,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 12,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 13,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 14,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 15,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 16,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 17,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 18,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 19,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "fired": []
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "real": {
+    "by_dispersion": {
+     "registered": {
+      "bridge_ci95": [
+       0.732701,
+       5.481336
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": false,
+      "all_three": false
+     },
+     "phi_bridge": null,
+     "phi_span": {
+      "bridge_ci95": [
+       0.670966,
+       5.985667
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": false,
+      "all_three": false
+     }
+    },
+    "min_segment_rho": 1.684499,
+    "rho_full": 5.696531,
+    "rho_bridge": 2.004041,
+    "band_at_step_3": "COLLAPSES",
+    "three_part_condition_fired": false,
+    "segment_floor_fired": false,
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 1.44,
+   "control_false_firing_conditions": {
+    "three_part_condition_seeds": 21,
+    "segment_floor_seeds": 0,
+    "R4_1_2": "admissible only if the firing condition is the three-part one and not the segment floor"
+   }
+  },
+  "M25": {
+   "attack": "M25",
+   "claim": "C25",
+   "status": "DROPPED under the registered drop condition",
+   "attack_admissible": false,
+   "real_verdict": null,
+   "reportable_verdict": null,
+   "drop_reason": "no planted shift in {0.5, 1.0, 1.5, 2.0, 3.0} log points, planted nine times, produces a seed-0 firing count above the scan's own registered null 99th percentile",
+   "ladder": [
+    {
+     "S": 0.5,
+     "seed0_firing_count": 14,
+     "seed0_max_abs_difference": 0.51454,
+     "registered_null_p99": 21.0,
+     "registered_null_p95": 14.0,
+     "clears_p99": false
+    },
+    {
+     "S": 1.0,
+     "seed0_firing_count": 16,
+     "seed0_max_abs_difference": 1.04636,
+     "registered_null_p99": 28.00999999999999,
+     "registered_null_p95": 23.0,
+     "clears_p99": false
+    },
+    {
+     "S": 1.5,
+     "seed0_firing_count": 16,
+     "seed0_max_abs_difference": 1.5635,
+     "registered_null_p99": 29.0,
+     "registered_null_p95": 23.0,
+     "clears_p99": false
+    },
+    {
+     "S": 2.0,
+     "seed0_firing_count": 16,
+     "seed0_max_abs_difference": 2.08047,
+     "registered_null_p99": 29.0,
+     "registered_null_p95": 23.0,
+     "clears_p99": false
+    },
+    {
+     "S": 3.0,
+     "seed0_firing_count": 16,
+     "seed0_max_abs_difference": 3.11413,
+     "registered_null_p99": 29.0,
+     "registered_null_p95": 23.0,
+     "clears_p99": false
+    }
+   ],
+   "mandatory_statement": "the scan's detection floor lies above the break it selected: the smallest planted shift the ladder tests, 0.5 log points, already exceeds the observed maximum absolute difference of 0.41044, so the 2015Q4 break may not be used at M28 or anywhere else"
+  },
+  "M29b": {
+   "attack": "M29b",
+   "claim": "C29 restated: the width floor, not the denominator floor, is the binding constraint",
+   "note": null,
+   "control_false": {
+    "cross_tabulation": {
+     "denominator_pass_width_pass": 0,
+     "denominator_pass_width_fail": 3,
+     "denominator_fail_width_pass": 1,
+     "denominator_fail_width_fail": 0
+    },
+    "n_series": 247,
+    "n_denominator_evaluable": 4,
+    "n_denominator_not_evaluable": 243,
+    "n_failing_any_floor": 247,
+    "n_width_floor_sole_failure": 146,
+    "finer_grain_run": true,
+    "denominator_evaluable_rows": [
+     {
+      "name": "EW possessions, regulated book",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 99643.5,
+      "H_screen_at_phi_screen": 0.041911,
+      "min_endpoint_year_total": 4940.0
+     },
+     {
+      "name": "EW possessions, non-regulated book",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 39076.75,
+      "H_screen_at_phi_screen": 0.104149,
+      "min_endpoint_year_total": 4478.0
+     },
+     {
+      "name": "demonstration set: the primary two-book panel",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 39076.75,
+      "H_screen_at_phi_screen": null,
+      "min_endpoint_year_total": 2973.0
+     },
+     {
+      "name": "SYN-DENOM",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": true,
+      "denominator_floor": false,
+      "min_arrears_cell": 460.0,
+      "min_possession_cell": 381.0,
+      "sum_inverse_P_8cells": 0.019633267,
+      "phi": 1.0,
+      "SE": 0.172454,
+      "interval_ratio": 1.96604,
+      "H_screen_at_phi_screen": null,
+      "min_endpoint_year_total": 381.0
+     }
+    ],
+    "columns_carry": "width_floor is H_screen_at_phi_screen >= 1.0; denominator_floor is None where the publisher publishes no arrears denominator beside the count series",
+    "verdict": "OVERTURNED",
+    "fired": [
+     {
+      "condition": "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied",
+      "value": 1
+     }
+    ],
+    "verdict_at_seed_0": "OVERTURNED",
+    "per_seed_verdicts": [
+     {
+      "seed": 0,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 1,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 2,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 3,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 4,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 5,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 6,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 7,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 8,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 9,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 10,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 11,
+      "verdict": "SURVIVES",
+      "fired": []
+     },
+     {
+      "seed": 12,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 13,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 14,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 15,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 16,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 17,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 18,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 19,
+      "verdict": "OVERTURNED",
+      "fired": [
+       "OVERTURNED: the cell {denominator floor fails, width floor passes} is occupied"
+      ]
+     },
+     {
+      "seed": 20,
+      "verdict": "SURVIVES",
+      "fired": []
+     }
+    ],
+    "modal_over_seeds": true
+   },
+   "control_true": {
+    "cross_tabulation": {
+     "denominator_pass_width_pass": 0,
+     "denominator_pass_width_fail": 10,
+     "denominator_fail_width_pass": 0,
+     "denominator_fail_width_fail": 0
+    },
+    "n_series": 10,
+    "n_denominator_evaluable": 10,
+    "n_denominator_not_evaluable": 0,
+    "n_failing_any_floor": 10,
+    "n_width_floor_sole_failure": 10,
+    "finer_grain_run": true,
+    "denominator_evaluable_rows": [
+     {
+      "name": "fat dispersed 0",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 1",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 2",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 3",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 4",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 5",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 6",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 7",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 8",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     },
+     {
+      "name": "fat dispersed 9",
+      "publisher": "synthetic",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 50000.0,
+      "H_screen_at_phi_screen": 0.05,
+      "min_endpoint_year_total": 50000.0
+     }
+    ],
+    "columns_carry": "width_floor is H_screen_at_phi_screen >= 1.0; denominator_floor is None where the publisher publishes no arrears denominator beside the count series",
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "real": {
+    "cross_tabulation": {
+     "denominator_pass_width_pass": 0,
+     "denominator_pass_width_fail": 3,
+     "denominator_fail_width_pass": 0,
+     "denominator_fail_width_fail": 0
+    },
+    "n_series": 246,
+    "n_denominator_evaluable": 3,
+    "n_denominator_not_evaluable": 243,
+    "n_failing_any_floor": 246,
+    "n_width_floor_sole_failure": 146,
+    "finer_grain_run": true,
+    "denominator_evaluable_rows": [
+     {
+      "name": "EW possessions, regulated book",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 99643.5,
+      "H_screen_at_phi_screen": 0.041911,
+      "min_endpoint_year_total": 4940.0
+     },
+     {
+      "name": "EW possessions, non-regulated book",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 39076.75,
+      "H_screen_at_phi_screen": 0.104149,
+      "min_endpoint_year_total": 4478.0
+     },
+     {
+      "name": "demonstration set: the primary two-book panel",
+      "publisher": "FCA and Bank of England",
+      "grain": "national",
+      "event_floor": true,
+      "width_floor": false,
+      "denominator_floor": true,
+      "min_arrears_cell": 39076.75,
+      "H_screen_at_phi_screen": null,
+      "min_endpoint_year_total": 2973.0
+     }
+    ],
+    "columns_carry": "width_floor is H_screen_at_phi_screen >= 1.0; denominator_floor is None where the publisher publishes no arrears denominator beside the count series",
+    "verdict": "SURVIVES",
+    "fired": []
+   },
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_true_extra_requirement": null,
+   "attack_admissible": true,
+   "real_verdict": "SURVIVES",
+   "reportable_verdict": "SURVIVES",
+   "seconds": 0.65
+  },
+  "M29a": {
+   "attack": "M29a",
+   "claim": "C29 event-floor limb",
+   "status": "DROPPED AS UNTESTABLE by the ADVERSARY",
+   "attack_admissible": null,
+   "real_verdict": null,
+   "reportable_verdict": null,
+   "adversary_reason": "the cell {event floor fails, width floor passes} is empty by arithmetic: the width floor requires P_min >= 25 x phi x k^2 and k >= 1 on every panel, so the event-floor constant 25 is the width floor's own necessary condition at phi k^2 = 1",
+   "not_run": true
+  }
+ },
+ "admissibility_table": [
+  {
+   "attack": "M9",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "OVERTURNED",
+   "reportable": "OVERTURNED",
+   "status": null
+  },
+  {
+   "attack": "M10",
+   "control_false": "OVERTURNED",
+   "control_true": "WEAKENED",
+   "admissible": false,
+   "real": "WEAKENED",
+   "reportable": null,
+   "status": null
+  },
+  {
+   "attack": "M11",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M19",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M20",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M22",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M23",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M25",
+   "control_false": null,
+   "control_true": null,
+   "admissible": false,
+   "real": null,
+   "reportable": null,
+   "status": "DROPPED under the registered drop condition"
+  },
+  {
+   "attack": "M29b",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES",
+   "admissible": true,
+   "real": "SURVIVES",
+   "reportable": "SURVIVES",
+   "status": null
+  },
+  {
+   "attack": "M29a",
+   "control_false": null,
+   "control_true": null,
+   "admissible": null,
+   "real": null,
+   "reportable": null,
+   "status": "DROPPED AS UNTESTABLE by the ADVERSARY"
+  }
+ ],
+ "summary": {
+  "n_re_registered": 9,
+  "n_admissible": 7,
+  "n_inadmissible": 1,
+  "verdicts": {
+   "M9": "OVERTURNED",
+   "M11": "SURVIVES",
+   "M19": "SURVIVES",
+   "M20": "SURVIVES",
+   "M22": "SURVIVES",
+   "M23": "SURVIVES",
+   "M29b": "SURVIVES"
+  }
+ },
+ "deviations": [
+  {
+   "item": "M9 CONTROL-FALSE, the common scale s",
+   "registered": "s found by bisection on a pre-specified bracket until se_difference at 2014Q2 exceeds 0.1250, ABORT unless MDS80 lands in [0.45, 0.75]",
+   "implemented": "geometric bisection on the pre-specified bracket [0.001, 1.0]",
+   "why": "se_difference is a step function of s because the possession counts are integer draws, so the bisection converges to a local crossing rather than to a unique root",
+   "effect": "none on the verdict: the realised se is 0.1868, above 0.1250, and the realised MDS80 is 0.5234, inside the registered band"
+  },
+  {
+   "item": "M11 bridge window",
+   "registered": "the MLAR bridge spans 2016Q1 to 2017Q4, eight quarters, residual degrees of freedom 3, so the rule selects phi_span deterministically",
+   "implemented": "bridge quarters taken as the quarters strictly between the two adjudicating segments, 2016Q1 to 2017Q4, and the degrees of freedom counted per book",
+   "why": "the previous round used 2015Q1 to 2017Q4, twelve quarters, which includes an adjudicating year and would have selected phi_bridge",
+   "effect": "the register's own stated selection is reproduced exactly"
+  },
+  {
+   "item": "M11 CONTROL-TRUE construction",
+   "registered": "SYN-A's bridge at a true contrast of 1.000 with dispersion SYN-NB(280)",
+   "implemented": "the construction whose bridge contrast is truly 1.000, that is SYN-A with no population moving between books, dispersed at SYN-NB(280)",
+   "why": "SYN-A's measured bridge contrast is about 2.98 by construction, so the register's name and its truth specification conflict",
+   "effect": "decisive: under the name reading coverage of 1.00 is 10 of 21 and the control fails; under the truth reading it is 20 of 21 and it passes. Both are reported"
+  },
+  {
+   "item": "M23 CONTROL-TRUE and CONTROL-FALSE dispersion",
+   "registered": "bridge possession cells dispersed at SYN-NB(280)",
+   "implemented": "a construction whose estimated dispersion is 279.99 and whose annual cells carry only Poisson noise at counts of 5,000",
+   "why": "the bridge interval is built from the 2015 and 2018 ANNUAL cells and from a dispersion estimated on the pre and post quarters, so noise confined to the bridge quarters cannot enter it; and negative binomial noise at 280 on the annual cells makes the realised segment contrasts range over a factor of three, which contradicts the register's own requirement that the segment condition cannot fire",
+   "effect": "none on the registered thresholds; the two controls now differ only in the bridge lower bound, which is what R4.1.2 asks for"
+  },
+  {
+   "item": "M23 CONTROL-TRUE rho_full",
+   "registered": "segments 1.60, bridge 2.20 and rho_full about 5.70",
+   "implemented": "segments and bridge honoured exactly; rho_full follows at 1.60 x 2.20 x 1.60 = 5.632 noiseless",
+   "why": "the three registered numbers are arithmetically inconsistent",
+   "effect": "none: the registered verification floor is rho_full >= 5.00"
+  },
+  {
+   "item": "M25 second null",
+   "registered": "the null computed once with the candidate break dates included in the mean model",
+   "implemented": "all 45 candidate quarters entered as break dummies, giving a mean model of 48 columns",
+   "why": "the literal reading of 'the candidate break dates'",
+   "effect": "diagnostic only; the verdict is read from the registered null"
+  },
+  {
+   "item": "M29b denominator floor coverage",
+   "registered": "for every series in the demonstration and screening sets compute the three floor outcomes",
+   "implemented": "the denominator floor computed for the two books of the primary series and the demonstration panel; recorded as not evaluable for the remaining 243 screening series",
+   "why": "the screening series are published counts with no arrears denominator beside them; the Central Bank of Ireland series do carry one and would extend the evaluable subset, and are out of this round's scope",
+   "effect": "the cross-tabulation rests on three evaluable rows and that is printed beside it"
+  },
+  {
+   "item": "M10 cell count",
+   "registered": "the eight cells at other dates are printed and are not read",
+   "implemented": "the four cells at the other registered date are printed and not read",
+   "why": "with the two registered dates 2016Q1 and 2016Q2 there are eight cells in total, four at each date, not twelve",
+   "effect": "none: the WEAKENED condition is read only at the realised date"
+  }
+ ],
+ "log": [
+  "==========================================================================",
+  "UK-37 ROUND 4: nine re-registered attacks, controls first",
+  "==========================================================================",
+  "  constructions solved by bisection:",
+  "    SYN_B_FAR_r_fall = 6.206829615253106",
+  "    SYN_B_FAR_stock_scale = 2.0",
+  "    SYN_C2_n_core_a0 = 538.1395342873095",
+  "    SYN_C2_noiseless_min_cell = 10.0",
+  "    SYN_A_137_sc_a0 = 40708.05476147983",
+  "    SYN_A_137_share = 0.1369999999999999",
+  "    M9_control_false_scale = 0.014070306158310498",
+  "    M9_control_false_MDS80 = 0.52335756",
+  "    M23_amplitude = 0.44895141515638437",
+  "    M23_phi_at_amplitude = 279.99033",
+  "  M9 CONTROL-FALSE verification: s=0.01407031 se=0.186780 MDS80=0.523358 in [0.45,0.75] = True",
+  "  M9     CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=OVERTURNED  (0.72s)",
+  "  M10 CONTROL-TRUE verification: share=0.137000 target_gain=21274.6231 passes=True",
+  "  M10    CF=OVERTURNED  CT=WEAKENED    admissible=False REAL=WEAKENED  (0.37s)",
+  "  M10: sweeping the WEAKENED condition's reachability",
+  "  M11    CF=OVERTURNED  CT=SURVIVES    admissible=False REAL=SURVIVES  (0.32s)",
+  "  M11 CONTROL-TRUE coverage of 1.00: 20 of 21; admissible=True",
+  "  M11 literal-name reading (SYN-A with the relabelling): coverage 10 of 21, modal OVERTURNED",
+  "  building SYN-B-FAR, SYN-B-FAR-THIN, SYN-C1 and SYN-C2 sweeps",
+  "  M19 SYN-B-FAR verification: noiseless rho_stable=5.000000 seed0 SE=0.096002 min cell=1498.0 passes=True",
+  "  M19 SYN-B-FAR-THIN: scale_down=0.04710128697246249 seed0 SE=0.303867 min cell=80.0",
+  "  M19    CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=SURVIVES  (0.0s)",
+  "  M20 verification: C2 max realised min cell=16.0 C1 min possession=1039.0 passes=True",
+  "  M20    CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=SURVIVES  (0.0s)",
+  "  M22 verification: CT min SE over 21 seeds x 4 choices=0.262482 CF seed0 SE=0.096002 passes=True",
+  "  M22    CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=SURVIVES  (2.42s)",
+  "  M23 SYN-WITHHOLD verification: minseg=1.561143 rho_full=5.471031 bridge LB=0.868823 passes=True",
+  "  M23    CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=SURVIVES  (1.44s)",
+  "  M23 CONTROL-FALSE firing: three-part at 21 of 21, segment floor at 0 of 21",
+  "  M25: ladder search for the detection floor (this is the slow one)",
+  "    S=0.5: firing=14 null p99=21.0 clears=False",
+  "    S=1.0: firing=16 null p99=28.00999999999999 clears=False",
+  "    S=1.5: firing=16 null p99=29.0 clears=False",
+  "    S=2.0: firing=16 null p99=29.0 clears=False",
+  "    S=3.0: firing=16 null p99=29.0 clears=False",
+  "  M25: no S in the ladder clears the null 99th percentile; the registered DROP CONDITION fires and C25 is UNTESTABLE",
+  "  M29b: denominator limb",
+  "  M29b SYN-DENOM verification: width floor passes=True denominator floor fails=True sum(1/P)=0.019633267 SE=0.172454",
+  "  M29b   CF=OVERTURNED  CT=SURVIVES    admissible=True  REAL=SURVIVES  (0.65s)"
+ ],
+ "seconds_total": 32.2
+}

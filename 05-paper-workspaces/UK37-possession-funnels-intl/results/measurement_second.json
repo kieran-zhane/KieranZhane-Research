@@ -1,0 +1,1126 @@
+{
+ "run": {
+  "role": "ANALYST A",
+  "scope": "second full application only, attacks M30 to M33",
+  "seed": 0,
+  "python": "3.13.11",
+  "utc": "2026-08-02T05:44:32Z"
+ },
+ "step0_provenance": {
+  "meascore_sha256_before_run": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
+  "meascore_imported": false,
+  "meascore_called": false,
+  "chronology_path": "data/processed/cbi_chronology.json",
+  "chronology_sha256": "44ab3cc798f0463ab2d3495a3c820f919982385e0819a2e730dd1ba36b0515e6",
+  "chronology_mtime": "2026-08-02T01:45:13",
+  "panel_csv_sha256": "67b8ac6b677928f8a73d90a5a3bfee77c7e0a4bd707add7833bd7533ce1540ee",
+  "panel_csv_mtime": "2026-07-23T19:27:37",
+  "panel_loaded_after_chronology_hashed": true,
+  "documents_on_disk": {
+   "cbi_2026q1_release.pdf": {
+    "sha256": "a4d158cb9a22aa37f4dc00a0e23402796cef0c8925b36763296f63a471c7029e",
+    "bytes": 1313475,
+    "mtime": "2026-08-02T01:32:30"
+   },
+   "cbi_explanatory_notes.pdf": {
+    "sha256": "c1a64d001c3c895ab284293c47e159d0947e02d150fb36f50082e607d28b2f13",
+    "bytes": 755399,
+    "mtime": "2026-08-02T01:31:14"
+   },
+   "cbi_moa_by_entity_type_2020.xlsx": {
+    "sha256": "829b52e01e56d272d82485a94507f12923eb4c93985836790b33b91f9d46e7f8",
+    "bytes": 268032,
+    "mtime": "2026-08-02T01:40:52"
+   },
+   "cbi_moa_data_tables.xlsx": {
+    "sha256": "c6af8b6f38975cecac6278ff10f5e42b54aa59d4fbc6379be3a95b869b317a35",
+    "bytes": 2017499,
+    "mtime": "2026-08-02T01:32:30"
+   },
+   "cbi_release_2012q2.pdf": {
+    "sha256": "404e66bb98920c5c86472877d6982ce8f998219c8eeb25098469f32f8d29f7e9",
+    "bytes": 143610,
+    "mtime": "2026-08-02T01:43:20"
+   },
+   "cbi_release_2012q3.pdf": {
+    "sha256": "dbf50db5aff697ec6faf8f71964d701f073bb5c6949135017dc6602da75ae91e",
+    "bytes": 319112,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2013q4.pdf": {
+    "sha256": "af0e4c7efa0791c9afb36553cf796a29a2fc35b45ff746bb4da5802292e7663d",
+    "bytes": 148488,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2014q2.pdf": {
+    "sha256": "2490e4cb6928cee1ec244379521a7ab560d0dab66da99ce9f7b7bba9d140c4f9",
+    "bytes": 384056,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2014q3.pdf": {
+    "sha256": "334f545bba42be9b6bbe33504f6f0922a89e115f9179efb64ecdfd4510c47eaf",
+    "bytes": 202562,
+    "mtime": "2026-08-02T01:43:20"
+   },
+   "cbi_release_2015q3.pdf": {
+    "sha256": "57a523151f7f846462e317fbf3e1a435df222b3662a00cef83fc1432816bdb32",
+    "bytes": 823352,
+    "mtime": "2026-08-02T01:43:20"
+   },
+   "cbi_release_2017q4.pdf": {
+    "sha256": "d352a5ec0c8f37e1fed7a906aa5c96cbb316a7a456beeb2e1934de73e702a33c",
+    "bytes": 971780,
+    "mtime": "2026-08-02T01:43:20"
+   },
+   "cbi_release_2018q3.pdf": {
+    "sha256": "daf163ee4250eef4dbad49d4737abc5e31a65b611c019c9eaa135fa0d3653eb5",
+    "bytes": 1024964,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2019q1.pdf": {
+    "sha256": "e5a08382e366da3c49b25b7f68cf180799a5b08d7d1e1e6b6c988a927744f0c6",
+    "bytes": 1048620,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2019q2.pdf": {
+    "sha256": "ff5a65c6871f80343fc08aeb3be5b7a1df9a620b925e40037d82fad07b0db219",
+    "bytes": 1292763,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2019q3.pdf": {
+    "sha256": "f3f666e38d80bb457a2f64381db127b2274965b3cc47d22db8b3003266f13934",
+    "bytes": 1275374,
+    "mtime": "2026-08-02T01:43:20"
+   },
+   "cbi_release_2020q2.pdf": {
+    "sha256": "71d5c98586de23b95284ec20d85ddaabb7e43d26c1dc503cc4b4315f35040beb",
+    "bytes": 1210606,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2020q3.pdf": {
+    "sha256": "22b8662ae891cb7e77298c6e136981e8651249ef6b3f3208e44faaedc4616fea",
+    "bytes": 854494,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2021q2_q3.pdf": {
+    "sha256": "27e1d6ddad5cf52d13bda2fda6185a91b932225dd512e3c30a1509de46f912a7",
+    "bytes": 793888,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2023q1.pdf": {
+    "sha256": "2cfaadc2e17a8222b45daaefb1ab7e28a75d77bcf540fafc3c12201451674562",
+    "bytes": 746420,
+    "mtime": "2026-08-02T01:42:27"
+   },
+   "cbi_release_2024q3.pdf": {
+    "sha256": "8527642e94fb3242aa6ab4efda1c3794a27009027d4154a541eda97cb8af5045",
+    "bytes": 1140589,
+    "mtime": "2026-08-02T01:42:27"
+   }
+  },
+  "all_documents_predate_chronology": true,
+  "meascore_sha256_after_run": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
+  "meascore_unchanged": true
+ },
+ "step1_corpus": {
+  "documents": 20,
+  "pdf_pages_total": 186,
+  "characters_total": 3195848,
+  "per_document_characters": {
+   "cbi_2026q1_release.pdf": 0,
+   "cbi_explanatory_notes.pdf": 9920,
+   "cbi_moa_by_entity_type_2020.xlsx": 347506,
+   "cbi_moa_data_tables.xlsx": 2510372,
+   "cbi_release_2012q2.pdf": 9907,
+   "cbi_release_2012q3.pdf": 19218,
+   "cbi_release_2013q4.pdf": 23492,
+   "cbi_release_2014q2.pdf": 23407,
+   "cbi_release_2014q3.pdf": 25549,
+   "cbi_release_2015q3.pdf": 21405,
+   "cbi_release_2017q4.pdf": 24888,
+   "cbi_release_2018q3.pdf": 23668,
+   "cbi_release_2019q1.pdf": 23780,
+   "cbi_release_2019q2.pdf": 22430,
+   "cbi_release_2019q3.pdf": 21134,
+   "cbi_release_2020q2.pdf": 26667,
+   "cbi_release_2020q3.pdf": 19287,
+   "cbi_release_2021q2_q3.pdf": 18840,
+   "cbi_release_2023q1.pdf": 12232,
+   "cbi_release_2024q3.pdf": 12146
+  },
+  "release_pdfs_on_disk": 16,
+  "releases_claimed_searched_by_collector": 53,
+  "documents_with_no_extractable_text": [
+   "cbi_2026q1_release.pdf"
+  ],
+  "no_extractable_text_reason": "cbi_2026q1_release.pdf is a Microsoft Print To PDF output with no text layer, 9 pages of images and vector drawings. No OCR is available in the shared venv and no installs are permitted, so the full-text search below covers 19 of the 20 documents on disk."
+ },
+ "step2_verbatim": {
+  "entries_total": 20,
+  "entries_with_quotation": 19,
+  "entries_with_empty_quotation": 1,
+  "main_quotations_reverified": 19,
+  "main_quotations_reverified_in_claimed_file": 19,
+  "corroborating_quotations": 8,
+  "corroborating_reverified": 8,
+  "failures": [],
+  "per_entry": [
+   {
+    "id": "non-bank reporting population phase-in",
+    "class": "SEGMENTATION-CRITICAL",
+    "date": null,
+    "quotation_len": 0,
+    "claimed_source_file": null,
+    "claimed_verbatim": false,
+    "reverified_in": null,
+    "reverified": null,
+    "reverified_in_claimed_file": null,
+    "corroboration": []
+   },
+   {
+    "id": "arrears duration bucket regime change, first",
+    "class": "SEGMENTATION-CRITICAL",
+    "date": "2012Q3",
+    "quotation_len": 72,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_moa_data_tables.xlsx",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_moa_data_tables.xlsx"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": [
+     {
+      "len": 82,
+      "reverified_in": [
+       "cbi_release_2017q4.pdf",
+       "cbi_release_2018q3.pdf",
+       "cbi_release_2019q1.pdf",
+       "cbi_release_2019q2.pdf",
+       "cbi_release_2019q3.pdf",
+       "cbi_release_2020q2.pdf",
+       "cbi_release_2020q3.pdf",
+       "cbi_release_2021q2_q3.pdf",
+       "cbi_release_2023q1.pdf",
+       "cbi_release_2024q3.pdf"
+      ],
+      "reverified": true
+     },
+     {
+      "len": 154,
+      "reverified_in": [
+       "cbi_release_2012q3.pdf"
+      ],
+      "reverified": true
+     },
+     {
+      "len": 130,
+      "reverified_in": [
+       "cbi_release_2012q3.pdf"
+      ],
+      "reverified": true
+     }
+    ]
+   },
+   {
+    "id": "arrears duration bucket regime change, second",
+    "class": "SEGMENTATION-CRITICAL",
+    "date": "2019Q3",
+    "quotation_len": 235,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_moa_data_tables.xlsx",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_moa_data_tables.xlsx"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": [
+     {
+      "len": 72,
+      "reverified_in": [
+       "cbi_moa_data_tables.xlsx"
+      ],
+      "reverified": true
+     },
+     {
+      "len": 83,
+      "reverified_in": [
+       "cbi_release_2020q2.pdf",
+       "cbi_release_2020q3.pdf",
+       "cbi_release_2021q2_q3.pdf",
+       "cbi_release_2023q1.pdf",
+       "cbi_release_2024q3.pdf"
+      ],
+      "reverified": true
+     },
+     {
+      "len": 90,
+      "reverified_in": [
+       "cbi_release_2021q2_q3.pdf"
+      ],
+      "reverified": true
+     }
+    ]
+   },
+   {
+    "id": "bank to non-bank loan portfolio transfers",
+    "class": "SEGMENTATION-CRITICAL",
+    "date": "2014Q2",
+    "quotation_len": 157,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2014q2.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2014q2.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": [
+     {
+      "len": 121,
+      "reverified_in": [
+       "cbi_release_2014q2.pdf"
+      ],
+      "reverified": true
+     },
+     {
+      "len": 112,
+      "reverified_in": [
+       "cbi_release_2014q2.pdf"
+      ],
+      "reverified": true
+     }
+    ]
+   },
+   {
+    "id": "further: early arrears bucket first published",
+    "class": "FURTHER-BUCKET",
+    "date": "2012Q2",
+    "quotation_len": 121,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2012q2.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2012q2.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: new collection system, prior quarters changed",
+    "class": "FURTHER-BUCKET",
+    "date": "2012Q3",
+    "quotation_len": 97,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2012q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2012q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: harmonised arrears definition, three quarters revised",
+    "class": "FURTHER-BUCKET",
+    "date": "2012Q3",
+    "quotation_len": 364,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2012q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2012q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: asset transfers affect the quarterly change",
+    "class": "FURTHER-TRANSFER",
+    "date": "2013Q4",
+    "quotation_len": 132,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2013q4.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2013q4.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: loan books sold, estimation applied",
+    "class": "FURTHER-TRANSFER",
+    "date": "2014Q3",
+    "quotation_len": 88,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2014q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2014q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: loan sales affect properties in possession",
+    "class": "FURTHER-TRANSFER",
+    "date": "2015Q3",
+    "quotation_len": 150,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2015q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2015q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: methodological change by a reporting institution",
+    "class": "FURTHER-TRANSFER",
+    "date": "2017Q4",
+    "quotation_len": 94,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2017q4.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2017q4.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: arrears value revision back to Q1 2017",
+    "class": "FURTHER-BUCKET",
+    "date": "2018Q3 (revisions back to 2017Q1)",
+    "quotation_len": 426,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2018q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2018q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: loan classifications following loan sales",
+    "class": "FURTHER-TRANSFER",
+    "date": "2019Q1",
+    "quotation_len": 168,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2019q1.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2019q1.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: non-bank composition wording changes",
+    "class": "FURTHER-SEGMENT-UNDATED",
+    "date": null,
+    "quotation_len": 257,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2019q2.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2019q2.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: legal proceedings definitions changed from Sep-19",
+    "class": "FURTHER-BUCKET",
+    "date": "2019Q3",
+    "quotation_len": 377,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_moa_data_tables.xlsx",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_moa_data_tables.xlsx"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: institution revision Q3 2019 back to Q2 2018",
+    "class": "FURTHER-BUCKET",
+    "date": "2019Q3 (revisions back to 2018Q2)",
+    "quotation_len": 501,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_moa_data_tables.xlsx",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_moa_by_entity_type_2020.xlsx",
+     "cbi_moa_data_tables.xlsx"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: withdrawn cases removed in Sep-2020",
+    "class": "FURTHER-BUCKET",
+    "date": "2020Q3",
+    "quotation_len": 258,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_moa_data_tables.xlsx",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_moa_data_tables.xlsx"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: one bank reclassified 840 withdrawn cases",
+    "class": "FURTHER-TRANSFER",
+    "date": "2020Q3",
+    "quotation_len": 168,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2020q3.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2020q3.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: borrower engagement section introduced in 2020",
+    "class": "FURTHER-BUCKET",
+    "date": "2020 (year only, no quarter given)",
+    "quotation_len": 132,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_explanatory_notes.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_explanatory_notes.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   },
+   {
+    "id": "further: reclassification arising from loan sales during Q1 2023",
+    "class": "FURTHER-TRANSFER",
+    "date": "2023Q1",
+    "quotation_len": 276,
+    "claimed_source_file": "data/raw/cbi-docs/cbi_release_2023q1.pdf",
+    "claimed_verbatim": true,
+    "reverified_in": [
+     "cbi_release_2023q1.pdf"
+    ],
+    "reverified": true,
+    "reverified_in_claimed_file": true,
+    "corroboration": []
+   }
+  ]
+ },
+ "step3_condition_A": {
+  "documents_searched": 20,
+  "phase_in_token_families": 22,
+  "hits_phase_token": 3,
+  "hits_nonbank_token": 12982,
+  "sentences_with_nonbank_and_phase_token": [
+   {
+    "doc": "cbi_explanatory_notes.pdf",
+    "sentence": "The reporting population includes all Irish-resident banks, retail credit firms and credit servicing firms that hold or service residential mortgage loans secured on properties located in the Republic of Ireland."
+   }
+  ],
+  "sentences_with_nonbank_phase_token_and_date": [],
+  "n_sentences_nonbank_and_phase_token": 1,
+  "n_sentences_nonbank_phase_token_and_date": 0,
+  "segmentation_critical_entries": 4,
+  "segmentation_critical_dated": 3,
+  "segmentation_critical_undated": [
+   "non-bank reporting population phase-in"
+  ],
+  "book_defining_entry_dated": false,
+  "verdict": "NOT SATISFIED",
+  "reproducible_over": "the 19 of 20 documents on disk that carry an extractable text layer; the collector's wider search over 53 quarterly releases is not reproducible from this workspace and is cited rather than re-established"
+ },
+ "step4_M31": {
+  "order": "CONTROL-FALSE, then CONTROL-TRUE, then REAL",
+  "control_false": {
+   "label": "CONTROL-FALSE: segmentation-critical entries quote only 'in 2019'",
+   "n_segmentation_critical": 4,
+   "n_peripheral": 16,
+   "seg_pass_rate_strict": 0.0,
+   "per_pass_rate_strict": 0.25,
+   "seg_failures_strict": [
+    "non-bank reporting population phase-in",
+    "arrears duration bucket regime change, first",
+    "arrears duration bucket regime change, second",
+    "bank to non-bank loan portfolio transfers"
+   ],
+   "peripheral_failures_strict": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: legal proceedings definitions changed from Sep-19",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_strict": 0.75,
+   "seg_pass_rate_permissive": 0.0,
+   "per_pass_rate_permissive": 0.3125,
+   "seg_failures_permissive": [
+    "non-bank reporting population phase-in",
+    "arrears duration bucket regime change, first",
+    "arrears duration bucket regime change, second",
+    "bank to non-bank loan portfolio transfers"
+   ],
+   "peripheral_failures_permissive": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_permissive": 0.6875,
+   "firing_conditions": [
+    "OVERTURNED: SEGMENTATION-CRITICAL entry fails the quoted-token check under the permissive token family: non-bank reporting population phase-in; arrears duration bucket regime change, first; arrears duration bucket regime change, second; bank to non-bank loan portfolio transfers",
+    "WEAKENED: more than 30 per cent of PERIPHERAL entries fail the token check (0.6875)"
+   ],
+   "verdict": "OVERTURNED"
+  },
+  "control_true_minimal": {
+   "label": "CONTROL-TRUE-MINIMAL: segmentation-critical limb only, PERIPHERAL entries left as retrieved",
+   "n_segmentation_critical": 4,
+   "n_peripheral": 16,
+   "seg_pass_rate_strict": 1.0,
+   "per_pass_rate_strict": 0.25,
+   "seg_failures_strict": [],
+   "peripheral_failures_strict": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: legal proceedings definitions changed from Sep-19",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_strict": 0.75,
+   "seg_pass_rate_permissive": 1.0,
+   "per_pass_rate_permissive": 0.3125,
+   "seg_failures_permissive": [],
+   "peripheral_failures_permissive": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_permissive": 0.6875,
+   "firing_conditions": [
+    "WEAKENED: more than 30 per cent of PERIPHERAL entries fail the token check (0.6875)"
+   ],
+   "verdict": "WEAKENED"
+  },
+  "control_true": {
+   "label": "CONTROL-TRUE-FULL: every segmentation-critical entry quotes a quarter and the PERIPHERAL limb is true by construction too",
+   "n_segmentation_critical": 4,
+   "n_peripheral": 16,
+   "seg_pass_rate_strict": 1.0,
+   "per_pass_rate_strict": 0.9375,
+   "seg_failures_strict": [],
+   "peripheral_failures_strict": [
+    "further: legal proceedings definitions changed from Sep-19"
+   ],
+   "peripheral_fail_share_strict": 0.0625,
+   "seg_pass_rate_permissive": 1.0,
+   "per_pass_rate_permissive": 1.0,
+   "seg_failures_permissive": [],
+   "peripheral_failures_permissive": [],
+   "peripheral_fail_share_permissive": 0.0,
+   "firing_conditions": [],
+   "verdict": "SURVIVES"
+  },
+  "control_false_required": "OVERTURNED",
+  "control_true_required": "SURVIVES",
+  "admissible": true,
+  "admissible_on_minimal_control": false,
+  "control_true_note": "the register's CONTROL-TRUE fixes only the segmentation-critical limb; run that way it returns WEAKENED, because M31 has a second, PERIPHERAL limb that the retrieved chronology fails. A claim-TRUE control must make the whole claim true, so the admissibility gate is read on CONTROL-TRUE-FULL and both are printed.",
+  "real": {
+   "label": "REAL: cbi_chronology.json as retrieved",
+   "n_segmentation_critical": 4,
+   "n_peripheral": 16,
+   "seg_pass_rate_strict": 0.0,
+   "per_pass_rate_strict": 0.25,
+   "seg_failures_strict": [
+    "non-bank reporting population phase-in",
+    "arrears duration bucket regime change, first",
+    "arrears duration bucket regime change, second",
+    "bank to non-bank loan portfolio transfers"
+   ],
+   "peripheral_failures_strict": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: legal proceedings definitions changed from Sep-19",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_strict": 0.75,
+   "seg_pass_rate_permissive": 0.5,
+   "per_pass_rate_permissive": 0.3125,
+   "seg_failures_permissive": [
+    "non-bank reporting population phase-in",
+    "bank to non-bank loan portfolio transfers"
+   ],
+   "peripheral_failures_permissive": [
+    "further: early arrears bucket first published",
+    "further: new collection system, prior quarters changed",
+    "further: harmonised arrears definition, three quarters revised",
+    "further: loan books sold, estimation applied",
+    "further: loan sales affect properties in possession",
+    "further: methodological change by a reporting institution",
+    "further: loan classifications following loan sales",
+    "further: non-bank composition wording changes",
+    "further: one bank reclassified 840 withdrawn cases",
+    "further: borrower engagement section introduced in 2020",
+    "further: reclassification arising from loan sales during Q1 2023"
+   ],
+   "peripheral_fail_share_permissive": 0.6875,
+   "firing_conditions": [
+    "OVERTURNED: SEGMENTATION-CRITICAL entry fails the quoted-token check under the permissive token family: non-bank reporting population phase-in; bank to non-bank loan portfolio transfers",
+    "WEAKENED: more than 30 per cent of PERIPHERAL entries fail the token check (0.6875)"
+   ],
+   "verdict": "OVERTURNED"
+  },
+  "verdict": "OVERTURNED"
+ },
+ "step5_M30_step2": {
+  "amendment": "A7, two residuals R1 and R2, tolerance max(5, 0.005 x (begin + rep + surr))",
+  "order": "CONTROL-FALSE, then CONTROL-TRUE, then REAL",
+  "control_false": {
+   "label": "CONTROL-FALSE: third unpublished book absorbing 10 per cent of the flows",
+   "cells_R1": 240,
+   "cells_R2": 236,
+   "fail_rate_R1": 0.075,
+   "fail_rate_R2": 0.0,
+   "fail_n_R1": 18,
+   "fail_n_R2": 0,
+   "fail_rate_R1_old_rule": 0.133333,
+   "fail_rate_R2_old_rule": 0.0,
+   "fail_n_R1_old_rule": 32,
+   "fail_n_R2_old_rule": 0,
+   "D4_literal_R1_documented_n": 100,
+   "D4_literal_R1_documented_fail_rate": 0.03,
+   "D4_literal_R1_undocumented_n": 140,
+   "D4_literal_R1_undocumented_fail_rate": 0.107143,
+   "D4_literal_R2_documented_n": 100,
+   "D4_literal_R2_documented_fail_rate": 0.0,
+   "D4_literal_R2_undocumented_n": 136,
+   "D4_literal_R2_undocumented_fail_rate": 0.0,
+   "D4_with_reachback_R1_documented_n": 124,
+   "D4_with_reachback_R1_documented_fail_rate": 0.056452,
+   "D4_with_reachback_R1_undocumented_n": 116,
+   "D4_with_reachback_R1_undocumented_fail_rate": 0.094828,
+   "D4_with_reachback_R2_documented_n": 124,
+   "D4_with_reachback_R2_documented_fail_rate": 0.0,
+   "D4_with_reachback_R2_undocumented_n": 112,
+   "D4_with_reachback_R2_undocumented_fail_rate": 0.0,
+   "D1_nonzero_R1_cells": 240,
+   "D1_share_positive": 1.0,
+   "D1_outside_band": true,
+   "D1_mean_abs_R1": 4.4975,
+   "D1_median_cell_tolerance": 10.06075,
+   "D1_mean_abs_R1_exceeds_median_tolerance": false,
+   "D2_slope": -7.415e-05,
+   "D2_slope_ci95": [
+    -0.00024969,
+    0.00010139
+   ],
+   "D2_slope_positive_ci_excludes_zero": false,
+   "D2_median_opening_stock": 1928.0,
+   "D2_fitted_absR1_at_median": 4.495894,
+   "D2_tolerance_at_median": 10.06075,
+   "D2_fitted_exceeds_tolerance": false,
+   "D3_failing_R1_with_R2": 17,
+   "D3_share_reconstructed_by_R2": 0.0,
+   "firing_conditions": [
+    "OVERTURNED: R1 failing-cell rate on undocumented reporting dates 0.107143 exceeds 0.05"
+   ],
+   "verdict": "OVERTURNED"
+  },
+  "control_true": {
+   "label": "CONTROL-TRUE: synthetic panel closing exactly",
+   "cells_R1": 240,
+   "cells_R2": 236,
+   "fail_rate_R1": 0.0,
+   "fail_rate_R2": 0.0,
+   "fail_n_R1": 0,
+   "fail_n_R2": 0,
+   "fail_rate_R1_old_rule": 0.0,
+   "fail_rate_R2_old_rule": 0.0,
+   "fail_n_R1_old_rule": 0,
+   "fail_n_R2_old_rule": 0,
+   "D4_literal_R1_documented_n": 100,
+   "D4_literal_R1_documented_fail_rate": 0.0,
+   "D4_literal_R1_undocumented_n": 140,
+   "D4_literal_R1_undocumented_fail_rate": 0.0,
+   "D4_literal_R2_documented_n": 100,
+   "D4_literal_R2_documented_fail_rate": 0.0,
+   "D4_literal_R2_undocumented_n": 136,
+   "D4_literal_R2_undocumented_fail_rate": 0.0,
+   "D4_with_reachback_R1_documented_n": 124,
+   "D4_with_reachback_R1_documented_fail_rate": 0.0,
+   "D4_with_reachback_R1_undocumented_n": 116,
+   "D4_with_reachback_R1_undocumented_fail_rate": 0.0,
+   "D4_with_reachback_R2_documented_n": 124,
+   "D4_with_reachback_R2_documented_fail_rate": 0.0,
+   "D4_with_reachback_R2_undocumented_n": 112,
+   "D4_with_reachback_R2_undocumented_fail_rate": 0.0,
+   "D1_nonzero_R1_cells": 0,
+   "D1_share_positive": null,
+   "D1_outside_band": false,
+   "D1_mean_abs_R1": 0.0,
+   "D1_median_cell_tolerance": 10.4975,
+   "D1_mean_abs_R1_exceeds_median_tolerance": false,
+   "D2_slope": 0.0,
+   "D2_slope_ci95": [
+    0.0,
+    0.0
+   ],
+   "D2_slope_positive_ci_excludes_zero": false,
+   "D2_median_opening_stock": 2002.5,
+   "D2_fitted_absR1_at_median": 0.0,
+   "D2_tolerance_at_median": 10.4975,
+   "D2_fitted_exceeds_tolerance": false,
+   "D3_failing_R1_with_R2": 0,
+   "D3_share_reconstructed_by_R2": null,
+   "firing_conditions": [],
+   "verdict": "SURVIVES"
+  },
+  "control_false_required": "OVERTURNED",
+  "control_true_required": "SURVIVES",
+  "admissible": true,
+  "real": {
+   "label": "REAL: moa-open-data.csv Repossessions rows",
+   "cells_R1": 186,
+   "cells_R2": 240,
+   "fail_rate_R1": 0.236559,
+   "fail_rate_R2": 0.125,
+   "fail_n_R1": 44,
+   "fail_n_R2": 30,
+   "fail_rate_R1_old_rule": 0.424731,
+   "fail_rate_R2_old_rule": 0.175,
+   "fail_n_R1_old_rule": 79,
+   "fail_n_R2_old_rule": 42,
+   "D4_literal_R1_documented_n": 81,
+   "D4_literal_R1_documented_fail_rate": 0.333333,
+   "D4_literal_R1_undocumented_n": 105,
+   "D4_literal_R1_undocumented_fail_rate": 0.161905,
+   "D4_literal_R2_documented_n": 96,
+   "D4_literal_R2_documented_fail_rate": 0.229167,
+   "D4_literal_R2_undocumented_n": 144,
+   "D4_literal_R2_undocumented_fail_rate": 0.055556,
+   "D4_with_reachback_R1_documented_n": 99,
+   "D4_with_reachback_R1_documented_fail_rate": 0.313131,
+   "D4_with_reachback_R1_undocumented_n": 87,
+   "D4_with_reachback_R1_undocumented_fail_rate": 0.149425,
+   "D4_with_reachback_R2_documented_n": 116,
+   "D4_with_reachback_R2_documented_fail_rate": 0.206897,
+   "D4_with_reachback_R2_undocumented_n": 124,
+   "D4_with_reachback_R2_undocumented_fail_rate": 0.048387,
+   "D1_nonzero_R1_cells": 107,
+   "D1_share_positive": 0.224299,
+   "D1_outside_band": true,
+   "D1_mean_abs_R1": 9.290323,
+   "D1_median_cell_tolerance": 5.0,
+   "D1_mean_abs_R1_exceeds_median_tolerance": true,
+   "D2_slope": 0.00167213,
+   "D2_slope_ci95": [
+    -0.00841827,
+    0.01176253
+   ],
+   "D2_slope_positive_ci_excludes_zero": false,
+   "D2_median_opening_stock": 299.5,
+   "D2_fitted_absR1_at_median": 9.029102,
+   "D2_tolerance_at_median": 5.0,
+   "D2_fitted_exceeds_tolerance": true,
+   "D3_failing_R1_with_R2": 44,
+   "D3_share_reconstructed_by_R2": 0.0,
+   "firing_conditions": [
+    "OVERTURNED: R1 failing-cell rate on undocumented reporting dates 0.161905 exceeds 0.05",
+    "OVERTURNED: R2 failing-cell rate on undocumented reporting dates 0.055556 exceeds 0.05",
+    "OVERTURNED: D1 positive share 0.224299 outside [0.35,0.65] and mean |R1| 9.2903 exceeds the median-cell tolerance 5.0000"
+   ],
+   "verdict": "OVERTURNED",
+   "step4_stock_semantics": {
+    "R2_exactly_zero_share": 0.779167,
+    "R2_within_tolerance_share": 0.875,
+    "reading": "begin(t) equals end(t-1) at this share, so the two possession rows are stocks and the three middle rows are flows"
+   },
+   "cells": [
+    "Banks x BTL",
+    "Banks x PDH",
+    "Non-Banks x BTL",
+    "Non-Banks x PDH"
+   ],
+   "reporting_dates": 67,
+   "date_min": "2009-09-30",
+   "date_max": "2026-03-31",
+   "cell_date_rows_published": 244,
+   "rows_with_a_missing_term": 58,
+   "missing_rows_are_absent_not_blank": true,
+   "absent_row_counts_by_item": {
+    "begin": 0,
+    "rep": 52,
+    "surr": 18,
+    "disp": 5,
+    "end": 0
+   },
+   "failing_R1_by_cell": {
+    "Banks x BTL": [
+     7,
+     37
+    ],
+    "Banks x PDH": [
+     9,
+     59
+    ],
+    "Non-Banks x BTL": [
+     9,
+     25
+    ],
+    "Non-Banks x PDH": [
+     19,
+     65
+    ]
+   },
+   "failing_R2_by_cell": {
+    "Banks x BTL": [
+     7,
+     54
+    ],
+    "Banks x PDH": [
+     10,
+     66
+    ],
+    "Non-Banks x BTL": [
+     6,
+     54
+    ],
+    "Non-Banks x PDH": [
+     7,
+     66
+    ]
+   },
+   "largest_absolute_R1": [
+    {
+     "cell": "Banks x PDH",
+     "date": "2021-06-30",
+     "quarter": "2021Q2",
+     "begin": 581.0,
+     "rep": 9.0,
+     "surr": 10.0,
+     "disp": 38.0,
+     "end": 302.0,
+     "R1": -260.0,
+     "R2": 0.0,
+     "quarter_documented": false
+    },
+    {
+     "cell": "Non-Banks x PDH",
+     "date": "2021-06-30",
+     "quarter": "2021Q2",
+     "begin": 140.0,
+     "rep": 1.0,
+     "surr": 13.0,
+     "disp": 22.0,
+     "end": 347.0,
+     "R1": 215.0,
+     "R2": 0.0,
+     "quarter_documented": false
+    },
+    {
+     "cell": "Banks x PDH",
+     "date": "2018-12-31",
+     "quarter": "2018Q4",
+     "begin": 1411.0,
+     "rep": 24.0,
+     "surr": 106.0,
+     "disp": 198.0,
+     "end": 1226.0,
+     "R1": -117.0,
+     "R2": -2.0,
+     "quarter_documented": true
+    },
+    {
+     "cell": "Non-Banks x PDH",
+     "date": "2019-03-29",
+     "quarter": "2019Q1",
+     "begin": 278.0,
+     "rep": 24.0,
+     "surr": 6.0,
+     "disp": 33.0,
+     "end": 365.0,
+     "R1": 90.0,
+     "R2": 0.0,
+     "quarter_documented": true
+    },
+    {
+     "cell": "Non-Banks x PDH",
+     "date": "2018-06-29",
+     "quarter": "2018Q2",
+     "begin": 330.0,
+     "rep": 12.0,
+     "surr": 10.0,
+     "disp": 26.0,
+     "end": 247.0,
+     "R1": -79.0,
+     "R2": 0.0,
+     "quarter_documented": false
+    },
+    {
+     "cell": "Banks x PDH",
+     "date": "2019-03-29",
+     "quarter": "2019Q1",
+     "begin": 1226.0,
+     "rep": 14.0,
+     "surr": 85.0,
+     "disp": 167.0,
+     "end": 1083.0,
+     "R1": -75.0,
+     "R2": 0.0,
+     "quarter_documented": true
+    }
+   ],
+   "sensitivity_absent_flow_rows_as_zero": {
+    "cells_R1": 244,
+    "fail_n_R1": 57,
+    "fail_rate_R1": 0.233607,
+    "D1_share_positive": 0.241135,
+    "note": "the 58 cell-dates at which a flow row is absent from the file are read as zero rather than dropped; the failing rate is unchanged to three decimals"
+   },
+   "cross_book_offsetting": {
+    "dates_with_all_four_cells_and_a_nonzero_residual": 18,
+    "median_offset_share": 0.0,
+    "reading": "an offset share near zero means the residuals are same-signed across books, which is an unrecorded outflow rather than a transfer between books"
+   },
+   "last_vintage_presence_only": {
+    "date": "2026-03-31",
+    "distinct_reporting_dates_whole_file": 68,
+    "distinct_reporting_dates_repossessions": 67,
+    "dates_without_repossession_rows": [
+     "2025-09-01"
+    ],
+    "reporting_dates_that_are_not_month_ends": [
+     "2025-09-01",
+     "2025-12-01"
+    ],
+    "quarter_ends_absent_where_a_month_start_appears": [
+     "2025-12-31 absent, 2025-12-01 published instead"
+    ],
+    "row_counts_by_cell_and_category": {
+     "Banks x BTL x Arrears": 24,
+     "Banks x BTL x Repossessions": 2,
+     "Banks x BTL x Restructures - By Type": 26,
+     "Banks x BTL x Restructures - Overview": 8,
+     "Banks x BTL x Total Outstanding": 2,
+     "Banks x PDH x Arrears": 17,
+     "Banks x PDH x Borrower co-operation status": 28,
+     "Banks x PDH x Duration in Legal Proceedings": 12,
+     "Banks x PDH x Legal Status of Accounts in Arrears": 12,
+     "Banks x PDH x Repossessions": 5,
+     "Banks x PDH x Restructures - By Type": 30,
+     "Banks x PDH x Restructures - Overview": 8,
+     "Non-Banks x BTL x Arrears": 24,
+     "Non-Banks x BTL x Repossessions": 4,
+     "Non-Banks x BTL x Restructures - By Type": 29,
+     "Non-Banks x BTL x Restructures - Overview": 8,
+     "Non-Banks x BTL x Total Outstanding": 2,
+     "Non-Banks x PDH x Arrears": 24,
+     "Non-Banks x PDH x Borrower co-operation status": 28,
+     "Non-Banks x PDH x Duration in Legal Proceedings": 12,
+     "Non-Banks x PDH x Legal Status of Accounts in Arrears": 12,
+     "Non-Banks x PDH x Repossessions": 5,
+     "Non-Banks x PDH x Restructures - By Type": 33,
+     "Non-Banks x PDH x Restructures - Overview": 8,
+     "Non-Banks x PDH x Total Outstanding": 2
+    },
+    "register_premise_checked": "M30's confound paragraph says the 2026Q1 vintage has the Banks PDH block absent. It is not absent: Banks PDH publishes rows in seven categories at that date. What is absent for Banks PDH alone is the Total Outstanding category."
+   }
+  },
+  "verdict": "OVERTURNED",
+  "steps_not_run": [
+   "step 1 panel assembly",
+   "step 3 endpoint-year completeness"
+  ],
+  "steps_not_run_reason": "A8.4 forbids any Irish estimand quantity while CONDITION A is unsatisfied; A7.4 requires step 2 alone to be run and reported",
+  "reproduces_previous_round": {
+   "previous_round_recorded": "79 of 186 cells failing under the 0.5 per cent relative-only rule",
+   "this_run_old_rule_R1": "79 of 186",
+   "matches": true
+  }
+ },
+ "deviations": [
+  "M31 CONTROL-TRUE as registered fixes only the segmentation-critical limb. Run that way it returns WEAKENED, because the attack has a second PERIPHERAL limb that the retrieved chronology fails at 0.6875 against a 0.30 trigger. Both variants are printed and the admissibility gate is read on the variant that makes the whole claim true.",
+  "M30's registered CONTROL-FALSE construction, a third unpublished book absorbing 10 per cent of both items, is transposed onto the A7 identity: the third book takes 10 per cent of the three published flow rows while the two stock rows carry the full total, so the five published rows cannot close. The construction and its 10 per cent magnitude are as registered; only the test applied to it is the amended one, which is what A7 requires.",
+  "M30 steps 1, 3 and 4 are not run as registered. Step 2 alone is run, per A7.4. The stock-against-flow reading of step 4 is reported only as a byproduct of R2 and no estimand numerator or denominator is formed.",
+  "CONDITION A is re-verified over the 19 of 20 on-disk documents that carry a text layer. cbi_2026q1_release.pdf has none and no OCR is available, and the collector's search over 53 quarterly releases is not reproducible from this workspace, so the negative is certified over the searchable on-disk corpus and cited for the wider archive."
+ ],
+ "step6_M32_M33": {
+  "coupling": "register section 6: if either M30 or M31 returns OVERTURNED, SPEC section 3.3 fires, the second application is deleted, M32 is void and M33 is OVERTURNED by cardinality 1",
+  "trigger": "M31 OVERTURNED",
+  "M32": {
+   "verdict": "VOID",
+   "computed": false,
+   "reason": "no Irish panel is formed, so there is no Irish code path on which the four controls, the tiling residual or determinism could be evaluated"
+  },
+  "M33": {
+   "verdict": "OVERTURNED",
+   "cardinality": 1,
+   "demonstration_set": [
+    "MLAR regulated versus non-regulated"
+   ],
+   "distinct_terminal_states": [
+    "UNDERPOWERED"
+   ],
+   "reason": "the real demonstration set contains one series returning one state"
+  }
+ },
+ "verdicts": {
+  "CONDITION_A": "NOT SATISFIED",
+  "M30_step2": "OVERTURNED",
+  "M30_step2_admissible": true,
+  "M31": "OVERTURNED",
+  "M31_admissible": true,
+  "M32": "VOID",
+  "M33": "OVERTURNED",
+  "second_full_application": "DELETED on the documentation branch of SPEC section 3.3"
+ }
+}
