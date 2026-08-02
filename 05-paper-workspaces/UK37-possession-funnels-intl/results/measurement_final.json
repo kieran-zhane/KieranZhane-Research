@@ -285,6 +285,268 @@
     "no_rung_clears_p99": true
    },
    "consequence": "the 2015Q4 break may not be used at M28 or anywhere else"
+  },
+  {
+   "repair": 6,
+   "item": "WINDOW. rereg.py m11() and m23_case() repaired to the registered span, then re-run",
+   "authority": "attacks/CERTIFICATION-REPAIR-ROUND.md repair list item 2 and the C11 certified claim; RED-TEAM-CERTIFICATION.md Methods-against-code mismatches, WINDOW and WINDOW internal to the manuscript",
+   "defect": "both call sites set span = M.common_quarters(pan), the panel's whole common span, which on the real panel runs to 2026Q1 and gives 69 quarters. The register fixes 2009Q1 to 2025Q4, 68 quarters. Before this repair no line of code produced the certified interval and it existed only in repairs_applied[1], which is not a reproducible provenance",
+   "code_change": {
+    "file": "code/meas/rereg.py",
+    "helper_added": "registered_span(pan), lines 51 to 61, returns M.qlabels(YEARS[0], YEARS[-1]) intersected with M.common_quarters(pan) so a panel that starts late or ends early is not padded",
+    "call_sites_repaired": [
+     "m11(), span = registered_span(pan), line 454",
+     "m23_case(), span = registered_span(pan), line 667"
+    ],
+    "not_changed": "code/meas/meascore.py. The screening primitive is untouched"
+   },
+   "rerun_confirmation": {
+    "runner": "rereg.m11 and rereg.m23_case called on panels.ew_panel(first_year=2009) with panels.EW_CHRONOLOGY, the same construction run_rereg.py uses for the real limb",
+    "m11": {
+     "phi_span_window": "2009Q1 to 2025Q4",
+     "phi_span_n_quarters": 68,
+     "phi_span": 315.28811,
+     "se": 0.544697,
+     "ci95": [
+      0.689051,
+      5.828569
+     ],
+     "certification_quoted_form": [
+      0.6891,
+      5.8286
+     ],
+     "rho_bridge": 2.004041,
+     "governing_dispersion": "phi_span",
+     "bridge_residual_df_per_book": 3,
+     "verdict": "SURVIVES, unchanged"
+    },
+    "m23": {
+     "phi_span_window": "2009Q1 to 2025Q4",
+     "phi_span_n_quarters": 68,
+     "phi_span": 315.28811,
+     "bridge_ci95_governing": [
+      0.689051,
+      5.828569
+     ],
+     "bridge_ci95_registered": [
+      0.732701,
+      5.481336
+     ],
+     "condition_iii_bridge": false,
+     "all_three": false,
+     "min_segment_rho": 1.684499,
+     "verdict": "SURVIVES, unchanged"
+    },
+    "reproduces_the_certified_interval": true,
+    "the_withdrawn_69_quarter_values_are_no_longer_produced_by_any_code_path": true,
+    "controls_re_run_after_the_repair": {
+     "M11": {
+      "control_false_modal": "OVERTURNED",
+      "control_true_modal": "SURVIVES",
+      "control_true_coverage_of_one": "20 of 21, 18 required",
+      "control_span_quarters": 68,
+      "note": "both controls already ran on 68 quarters before the repair, so the defect was confined to the real limb, and admissibility is unchanged"
+     },
+     "M23": {
+      "control_false_modal": "OVERTURNED",
+      "control_true_modal": "SURVIVES"
+     },
+     "attack_admissible_unchanged": true,
+     "full_run_rereg_not_re_executed": "the two repaired call sites and both attacks' controls were re-run directly with run_rereg.py's own real-limb construction. The whole runner carries about 7,400 recorded seconds, dominated by M25, and nothing in it touches the repaired lines"
+    }
+   },
+   "verdict_effect": "none. C11 and C23 both SURVIVE on the registered window: the interval still covers 1.00, its lower bound is still below the 0.90 weakening trigger, condition (iii) still fails because the bridge lower bound does not exceed 1.00, and the segment floor is still cleared at 1.684499",
+   "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+  },
+  {
+   "repair": 7,
+   "item": "SELF-CONTRADICTION. One value for M23's governing bridge lower bound",
+   "authority": "RED-TEAM-CERTIFICATION.md, SELF-CONTRADICTION same estimator, recorded as OI-1",
+   "defect": "MANUSCRIPT.md:131 gave the governing bridge lower bound as 0.6891 on 68 quarters and MANUSCRIPT.md:133 and :199 gave the same quantity as 0.670966 on 69 quarters, two sentences apart, with no signal that the windows differ",
+   "resolution": {
+    "the_single_correct_value": 0.689051,
+    "quoted_form": 0.6891,
+    "what_it_is": "the lower bound of the 95 per cent interval on the bridge contrast 2.004041 at the governing dispersion, on the registered window 2009Q1 to 2025Q4",
+    "why_this_dispersion_governs": "the selection rule fixed before any interval was inspected is df per book >= 4 selects phi_bridge, else phi_span. The eight bridge quarters leave 3 residual degrees of freedom per book, so phi_span governs and phi_bridge is not computed",
+    "identical_at_M11_and_M23": true,
+    "superseded_value": 0.670966,
+    "why_superseded": "it is the same estimator on the unregistered 69-quarter window and is no longer produced by any code path",
+    "the_other_bound_in_the_same_certified_sentence": {
+     "registered_dispersion_lower_bound": 0.732701,
+     "note": "0.732701 and 0.689051 are two dispersions on one window, not two windows. That contrast is real and reportable; 0.6891 against 0.670966 was not"
+    }
+   },
+   "claim_status_effect": "none. C23 SURVIVES. This is a figure restatement of the same kind as repair 1, which restated C26's line count from 661 to 690",
+   "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+  },
+  {
+   "repair": 8,
+   "item": "SCALE. What the factor 4.0 at meascore.py:797 is, and why it is there",
+   "authority": "RED-TEAM-CERTIFICATION.md, METHODS-CODE MISMATCH scale; attacks/REVISION-RULING.md, the 2.8 mandatory constants rider",
+   "code_not_changed": "meascore.py is untouched. This repair is to the Methods description, not to the code",
+   "the_line": "meascore.py:797, sum_inv = 4.0 * (1.0 / P_first + 1.0 / P_last), consumed at :798 as phi_max = ((FLOORS['width_se'] / K_SCREEN) ** 2) / sum_inv",
+   "what_the_factor_is": "the ratio of the primary estimand's cell count to the screen's, eight over two. The primary estimand adjudicates on eight cells, two books by the four years 2009, 2015, 2018 and 2025, and its width floor is defined on the inverse-count sum over those eight cells, 0.001456372. A single published quarterly count series affords the screen only two such cells, the first and last complete calendar year totals. The factor 4.0 replicates each of the two observed endpoint-year totals four times, so the screen forms an eight-term inverse-count sum with the same cardinality as the estimand it is screening for",
+   "what_the_factor_is_not": "it is not a quarters-per-year conversion. P_first and P_last are already calendar-year totals of four quarters, and converting the sum to quarterly cells would multiply by about 16, not 4",
+   "what_it_reproduces_and_what_it_does_not": "it reproduces the cardinality of the estimand's cell set, not the realised sum. Applied to the two books of the demonstration panel the screen returns 0.001085541 and 0.001191608 against the estimand's realised 0.001456372, because the screen sees only the endpoint years and never the two interior adjudicating years",
+   "arithmetic_verified_on_the_two_books_of_the_demonstration_panel": {
+    "note": "computed on the panel from 2009, the window on which m11 and m23_case run, so P_first is the 2009 total",
+    "regulated": {
+     "P_first": 36978.0,
+     "P_last": 4940.0,
+     "two_term_inverse_sum": 0.000229472,
+     "times_4": 0.000917889,
+     "code_sum_inverse_screen": 0.000917889,
+     "matches_exactly": true,
+     "phi_max_screen_with_the_factor": 28.76847,
+     "phi_max_screen_without_it": 115.07387,
+     "ratio": 4.0,
+     "H_with_the_factor": 0.086863,
+     "H_without_it": 0.347453
+    },
+    "non_regulated": {
+     "P_first": 15985.0,
+     "P_last": 4478.0,
+     "two_term_inverse_sum": 0.000285873,
+     "times_4": 0.001143491,
+     "code_sum_inverse_screen": 0.001143491,
+     "matches_exactly": true,
+     "phi_max_screen_with_the_factor": 23.09268,
+     "phi_max_screen_without_it": 92.37072,
+     "ratio": 4.0,
+     "H_with_the_factor": 0.103737,
+     "H_without_it": 0.414946
+    }
+   },
+   "direction_of_the_error_the_Methods_sentence_creates": "a reader implementing section 2.8 as written, 'forms the inverse count sum on the first and last complete calendar years', omits the factor and obtains phi_max and H exactly four times too large. No printed number in the manuscript is wrong; the Methods sentence is",
+   "the_second_constant_on_the_same_line": {
+    "K_SCREEN": 1.230769,
+    "provenance": "the primary variant's own k = S / (L_pre + L_post) at meascore.py:474, with S 16, L_pre 6 and L_post 7, so 16 over 13",
+    "note": "both constants are taken from the primary estimand and held fixed for every series screened. This is the transportability disclosure the revision ruling requires at 2.8"
+   },
+   "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+  },
+  {
+   "repair": 9,
+   "item": "THE THIRD STATISTIC. 222 and 146 are not on the statistic section 2.8 names",
+   "authority": "RED-TEAM-CERTIFICATION.md, METHODS-CODE MISMATCH statistic",
+   "detail": {
+    "problem": "section 2.8 declares that the screening counts reported below are on H_screen_at_phi_min_grid and that the two H statistics are never interchangeable. Three distinct quantities are in play and only two were named",
+    "the_three_quantities": {
+     "H_screen_at_phi_screen": {
+      "definition": "phi_max_screen divided by phi_screen, the series' own fitted screening dispersion",
+      "computed_at": "meascore.py:799 and :805",
+      "on_the_panel": "all 245 computed rows below 1.0, largest 0.296581"
+     },
+     "H_screen_at_phi_min_grid": {
+      "definition": "phi_max_screen divided by phi_min_grid, the smallest dispersion anywhere on the specification grid",
+      "on_the_panel": "all 245 computed rows below 1.0, largest 0.719255"
+     },
+     "THE_THIRD_QUANTITY": {
+      "name": "phi_max_screen, the screening allowance itself",
+      "equivalently": "the headroom evaluated at Poisson dispersion, that is H_screen at phi = 1, since dividing the allowance by 1 leaves it unchanged",
+      "definition": "((width-floor 0.20 divided by K_SCREEN 1.230769) squared) divided by the eight-term inverse-count sum, meascore.py:798",
+      "why_it_is_the_decisive_one": "a row whose allowance is below 1 cannot pass the width floor at any dispersion at or above Poisson, so its counts alone are the binding constraint. A row whose allowance is at or above 1 retains the arithmetic capacity to pass and fails, if it fails, on dispersion",
+      "not_a_column_of_the_M34_table": "it is not stored per row; it is recovered as H_screen_at_phi_screen times phi_screen, or equivalently as H_screen_at_phi_min_grid times phi_min_grid"
+     }
+    },
+    "which_figure_belongs_to_which": {
+     "245 of 245 computed series fail the width floor": "true on BOTH named H statistics and recorded by M34 on H_screen_at_phi_min_grid. Section 2.8's attribution is correct for this figure only",
+     "222 unable to pass at any dispersion, and its complement 23": "on THE THIRD QUANTITY, the screening allowance phi_max_screen, not on either named H statistic. The correct wording is 'unable to pass even at Poisson dispersion'",
+     "146 of the 246 rows read, sole width-floor failure": "on H_screen_at_phi_screen. M29b's own columns_carry field says so: 'width_floor is H_screen_at_phi_screen >= 1.0'"
+    },
+    "recomputation": {
+     "n_computed": 245,
+     "n_assembled": 246,
+     "route_A_H_screen_at_phi_screen_times_phi_screen": {
+      "below_1": 222,
+      "at_or_above_1": 23
+     },
+     "route_B_H_screen_at_phi_min_grid_times_phi_min_grid": {
+      "below_1": 222,
+      "at_or_above_1": 23
+     },
+     "two_routes_agree_on_every_row": true,
+     "largest_numeric_disagreement_between_the_routes": 0.001963,
+     "largest_H_screen_at_phi_screen": 0.296581,
+     "largest_H_screen_at_phi_min_grid": 0.719255,
+     "largest_screening_allowance": 120.882246,
+     "smallest_screening_allowance": 0.007006,
+     "median_phi_min_grid_panel": 1.59591,
+     "median_phi_min_grid_in_the_222": 1.549845,
+     "median_min_endpoint_year_total_in_the_222": 27.0,
+     "n_event_floor_failures": 100,
+     "all_100_sit_inside_the_222": true,
+     "max_events_among_event_floor_failures": 24.0,
+     "n_rows_with_phi_min_grid_below_1": 30,
+     "smallest_phi_min_grid": 0.29208,
+     "all_30_sit_inside_the_222": true,
+     "the_two_rows_of_the_demonstration_panel_are_in_the_23": [
+      "EW possessions, regulated book, allowance 24.3252",
+      "EW possessions, non-regulated book, allowance 22.1602"
+     ],
+     "verified_by": "ANALYST, from attacks.M34.real.series in this object, both routes"
+    },
+    "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+   },
+   "claim_status_effect": "none. M34's verdict stays OVERTURNED and M29b's stays SURVIVES. This names a quantity that was already being computed and reported",
+   "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+  },
+  {
+   "repair": 10,
+   "item": "THE BOOTSTRAP. M12's block-bootstrap standard error reported, and 3.03622 relabelled",
+   "authority": "RED-TEAM-CERTIFICATION.md, UNDISCLOSED VARIANCE ESTIMATE",
+   "detail": {
+    "SE_block_bootstrap": 0.28332,
+    "reproduced_by_the_ANALYST": true,
+    "how": "atk_a.block_bootstrap_se on panels.ew_panel(first_year=2009), pre (2009, 2015), post (2018, 2025), k 1.230769, block 3 years, 2000 replications, seed 0",
+    "what_it_is": "a moving-block bootstrap on the annual log-intensity difference between the two books. It is the only registered variance estimate that does not assume independent quasi-Poisson cells",
+    "n_annual_points": 15,
+    "the_points": "one per adjudicating year, each the difference of the two books' log intensities, so the 15 points use both books",
+    "years": [
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "years_omitted_inside_the_span": [
+     2016,
+     2017
+    ],
+    "straddles_the_excised_bridge": true,
+    "how_it_straddles": "the 15 points are concatenated across the excision, so a block of 3 consecutive positions can span the 2015 to 2018 join. 2 of the 13 admissible block start positions do so, giving the blocks [2014, 2015, 2018] and [2015, 2018, 2019]. Those two blocks treat the excised bridge as a one-year step",
+    "residual_sd": 0.125557,
+    "bound_ratio": 3.03622,
+    "bound_ratio_is": "exp(3.92 times 0.28332), reproduced exactly. 3.03622 is the BOOTSTRAP BOUND RATIO, not a dispersion choice. The bootstrap supplies a standard error directly and never estimates a dispersion parameter at all",
+    "registered_overturn_condition": "M12, ATTACK-REGISTER-MEASUREMENT.md: OVERTURNED if SE_annual is at or below 0.20, or if the block-bootstrap SE is at or below 0.20",
+    "did_it_fire": false,
+    "why_not": "0.28332 exceeds the 0.20 width floor, so the floor still fails and the UNDERPOWERED verdict stands on this route too",
+    "beside_the_other_variance_estimates": {
+     "registered_quasi_Poisson_quarterly": 0.786018,
+     "phi_annual": 1.594056,
+     "phi_min_grid": 0.339678,
+     "block_bootstrap": 0.28332,
+     "width_floor": 0.2,
+     "all_four_exceed_the_floor": true
+    },
+    "caveats_that_must_travel_with_it": [
+     "it rests on 15 annual points",
+     "2 of its 13 admissible blocks straddle the excised bridge"
+    ],
+    "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+   },
+   "claim_status_effect": "none. M12 SURVIVES and M22 SURVIVES. Reporting the standard error beside the ratio the paper already prints removes a suppression, it does not move a verdict",
+   "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
   }
  ],
  "attacks": {
@@ -4992,7 +5254,57 @@
      82.279627
     ],
     "MDE80_annual": 87.055314,
-    "verdict": "SURVIVES"
+    "verdict": "SURVIVES",
+    "block_bootstrap_reporting": {
+     "SE_block_bootstrap": 0.28332,
+     "reproduced_by_the_ANALYST": true,
+     "how": "atk_a.block_bootstrap_se on panels.ew_panel(first_year=2009), pre (2009, 2015), post (2018, 2025), k 1.230769, block 3 years, 2000 replications, seed 0",
+     "what_it_is": "a moving-block bootstrap on the annual log-intensity difference between the two books. It is the only registered variance estimate that does not assume independent quasi-Poisson cells",
+     "n_annual_points": 15,
+     "the_points": "one per adjudicating year, each the difference of the two books' log intensities, so the 15 points use both books",
+     "years": [
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ],
+     "years_omitted_inside_the_span": [
+      2016,
+      2017
+     ],
+     "straddles_the_excised_bridge": true,
+     "how_it_straddles": "the 15 points are concatenated across the excision, so a block of 3 consecutive positions can span the 2015 to 2018 join. 2 of the 13 admissible block start positions do so, giving the blocks [2014, 2015, 2018] and [2015, 2018, 2019]. Those two blocks treat the excised bridge as a one-year step",
+     "residual_sd": 0.125557,
+     "bound_ratio": 3.03622,
+     "bound_ratio_is": "exp(3.92 times 0.28332), reproduced exactly. 3.03622 is the BOOTSTRAP BOUND RATIO, not a dispersion choice. The bootstrap supplies a standard error directly and never estimates a dispersion parameter at all",
+     "registered_overturn_condition": "M12, ATTACK-REGISTER-MEASUREMENT.md: OVERTURNED if SE_annual is at or below 0.20, or if the block-bootstrap SE is at or below 0.20",
+     "did_it_fire": false,
+     "why_not": "0.28332 exceeds the 0.20 width floor, so the floor still fails and the UNDERPOWERED verdict stands on this route too",
+     "beside_the_other_variance_estimates": {
+      "registered_quasi_Poisson_quarterly": 0.786018,
+      "phi_annual": 1.594056,
+      "phi_min_grid": 0.339678,
+      "block_bootstrap": 0.28332,
+      "width_floor": 0.2,
+      "all_four_exceed_the_floor": true
+     },
+     "caveats_that_must_travel_with_it": [
+      "it rests on 15 annual points",
+      "2 of its 13 admissible blocks straddle the excised bridge"
+     ],
+     "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+    }
    },
    "control_false_verdict": "OVERTURNED",
    "control_true_verdict": "SURVIVES",
@@ -12445,7 +12757,8 @@
       ],
       "bound_ratio": 3.03622,
       "contains_1p50_diagnostic_only": false,
-      "contains_2p20_diagnostic_only": true
+      "contains_2p20_diagnostic_only": true,
+      "label_correction": "this row is the moving-block bootstrap of M12, not a dispersion choice. Its standard error is 0.28332 and 3.03622 is the bound ratio that standard error implies"
      },
      "phi_min_grid": {
       "SE": 0.339678,
@@ -12832,13 +13145,34 @@
      "phi_bridge": null,
      "phi_span": {
       "bridge_ci95": [
+       0.689051,
+       5.828569
+      ],
+      "condition_i_band_COLLAPSES": true,
+      "condition_ii_rho_full_ge_2p20": true,
+      "condition_iii_bridge": false,
+      "all_three": false,
+      "window": "2009Q1 to 2025Q4, 68 quarters, the registered window",
+      "phi_span": 315.28811,
+      "lower_bound": 0.689051,
+      "certification_quoted_form": [
+       0.6891,
+       5.8286
+      ]
+     },
+     "phi_span_printed_window_WITHDRAWN": {
+      "bridge_ci95": [
        0.670966,
        5.985667
       ],
       "condition_i_band_COLLAPSES": true,
       "condition_ii_rho_full_ge_2p20": true,
       "condition_iii_bridge": false,
-      "all_three": false
+      "all_three": false,
+      "window": "2009Q1 to 2026Q1, 69 quarters, the code's whole common span, NOT the registered window",
+      "phi_span": 331.1928,
+      "lower_bound": 0.670966,
+      "status": "WITHDRAWN, superseded by repair 6; no code path now produces it"
      }
     },
     "min_segment_rho": 1.684499,
@@ -12848,7 +13182,15 @@
     "three_part_condition_fired": false,
     "segment_floor_fired": false,
     "verdict": "SURVIVES",
-    "fired": []
+    "fired": [],
+    "dispersion_window_note": "repaired at repair 6. rereg.m23_case() built its phi_span limb by the same construction as m11() and therefore carried the same 69-quarter window. Both call sites now use registered_span(). The verdict is unchanged: condition (iii) requires the bridge lower bound to exceed 1.00 and 0.689051 does not, so M23 SURVIVES, and the segment floor is cleared at 1.684499 under either window",
+    "governing_bridge_lower_bound": 0.689051,
+    "verification": {
+     "verified_by": "ANALYST, by re-running the repaired rereg.m11 and rereg.m23_case on panels.ew_panel(first_year=2009), not read from any results object",
+     "m11_and_m23_agree": true,
+     "value": 0.689051,
+     "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+    }
    },
    "control_false_verdict": "OVERTURNED",
    "control_true_verdict": "SURVIVES",
@@ -19653,7 +19995,66 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      }
     ],
-    "verdict": "OVERTURNED"
+    "verdict": "OVERTURNED",
+    "the_third_statistic_named": {
+     "problem": "section 2.8 declares that the screening counts reported below are on H_screen_at_phi_min_grid and that the two H statistics are never interchangeable. Three distinct quantities are in play and only two were named",
+     "the_three_quantities": {
+      "H_screen_at_phi_screen": {
+       "definition": "phi_max_screen divided by phi_screen, the series' own fitted screening dispersion",
+       "computed_at": "meascore.py:799 and :805",
+       "on_the_panel": "all 245 computed rows below 1.0, largest 0.296581"
+      },
+      "H_screen_at_phi_min_grid": {
+       "definition": "phi_max_screen divided by phi_min_grid, the smallest dispersion anywhere on the specification grid",
+       "on_the_panel": "all 245 computed rows below 1.0, largest 0.719255"
+      },
+      "THE_THIRD_QUANTITY": {
+       "name": "phi_max_screen, the screening allowance itself",
+       "equivalently": "the headroom evaluated at Poisson dispersion, that is H_screen at phi = 1, since dividing the allowance by 1 leaves it unchanged",
+       "definition": "((width-floor 0.20 divided by K_SCREEN 1.230769) squared) divided by the eight-term inverse-count sum, meascore.py:798",
+       "why_it_is_the_decisive_one": "a row whose allowance is below 1 cannot pass the width floor at any dispersion at or above Poisson, so its counts alone are the binding constraint. A row whose allowance is at or above 1 retains the arithmetic capacity to pass and fails, if it fails, on dispersion",
+       "not_a_column_of_the_M34_table": "it is not stored per row; it is recovered as H_screen_at_phi_screen times phi_screen, or equivalently as H_screen_at_phi_min_grid times phi_min_grid"
+      }
+     },
+     "which_figure_belongs_to_which": {
+      "245 of 245 computed series fail the width floor": "true on BOTH named H statistics and recorded by M34 on H_screen_at_phi_min_grid. Section 2.8's attribution is correct for this figure only",
+      "222 unable to pass at any dispersion, and its complement 23": "on THE THIRD QUANTITY, the screening allowance phi_max_screen, not on either named H statistic. The correct wording is 'unable to pass even at Poisson dispersion'",
+      "146 of the 246 rows read, sole width-floor failure": "on H_screen_at_phi_screen. M29b's own columns_carry field says so: 'width_floor is H_screen_at_phi_screen >= 1.0'"
+     },
+     "recomputation": {
+      "n_computed": 245,
+      "n_assembled": 246,
+      "route_A_H_screen_at_phi_screen_times_phi_screen": {
+       "below_1": 222,
+       "at_or_above_1": 23
+      },
+      "route_B_H_screen_at_phi_min_grid_times_phi_min_grid": {
+       "below_1": 222,
+       "at_or_above_1": 23
+      },
+      "two_routes_agree_on_every_row": true,
+      "largest_numeric_disagreement_between_the_routes": 0.001963,
+      "largest_H_screen_at_phi_screen": 0.296581,
+      "largest_H_screen_at_phi_min_grid": 0.719255,
+      "largest_screening_allowance": 120.882246,
+      "smallest_screening_allowance": 0.007006,
+      "median_phi_min_grid_panel": 1.59591,
+      "median_phi_min_grid_in_the_222": 1.549845,
+      "median_min_endpoint_year_total_in_the_222": 27.0,
+      "n_event_floor_failures": 100,
+      "all_100_sit_inside_the_222": true,
+      "max_events_among_event_floor_failures": 24.0,
+      "n_rows_with_phi_min_grid_below_1": 30,
+      "smallest_phi_min_grid": 0.29208,
+      "all_30_sit_inside_the_222": true,
+      "the_two_rows_of_the_demonstration_panel_are_in_the_23": [
+       "EW possessions, regulated book, allowance 24.3252",
+       "EW possessions, non-regulated book, allowance 22.1602"
+      ],
+      "verified_by": "ANALYST, from attacks.M34.real.series in this object, both routes"
+     },
+     "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+    }
    },
    "control_false_verdict": "OVERTURNED",
    "control_true_verdict": "SURVIVES",
@@ -30480,7 +30881,10 @@
    },
    "effect_on_the_verdict": "none. Condition (iii) requires the bridge lower bound to exceed 1.00 and it does not under either window, so M23 SURVIVES either way and the segment floor is cleared at 1.684499 in both.",
    "why_not_repaired": "the adjudicator's repair list names M11 only, and C23 is certified quoting 0.670966. The RECORD KEEPER does not adjudicate. A writer using the certified C23 sentence is safe; a writer wanting to call 0.670966 an M11 figure is not, because that interval is on the withdrawal target list.",
-   "for": "the ADVERSARY, next round"
+   "for": "the ADVERSARY, next round",
+   "status": "RESOLVED by repair 6 and repair 7",
+   "resolution": "both call sites now call registered_span(). Re-running m11 and m23_case reproduces one value for the governing bridge lower bound, 0.689051, at both attacks. The 69-quarter limb is retained in the object marked WITHDRAWN and is no longer produced by any code path",
+   "the_one_number": 0.689051
   },
   {
    "id": "OI-2",
@@ -30504,7 +30908,14 @@
   "recomputed M11's phi_span on both windows independently from the published workbook and made the object carry the registered one",
   "recomputed the tally from the merged rows and matched it against the governing tally before writing anything",
   "no source object deleted, no source object edited, no git command run",
-  "appended the certified sentence list and the withdrawal target list for the writers"
+  "appended the certified sentence list and the withdrawal target list for the writers",
+  "ANALYST repair round 2026-08-02: code and record repairs only, no verdict and no claim status changed",
+  "item 1 WINDOW: rereg.py m11() line 454 and m23_case() line 667 now call registered_span(); re-ran both and confirmed phi_span 315.28811 over 68 quarters, 2009Q1 to 2025Q4, se 0.544697, ci95 [0.689051, 5.828569], certified form [0.6891, 5.8286]. WITHDRAWN 331.1928, 0.558266, [0.670966, 5.985667] are no longer produced by any code path",
+  "item 2 SELF-CONTRADICTION: M23's governing bridge lower bound has one value, 0.689051, identical to M11's. M23's real record repaired from 0.670966; certified sentence 16 carries a figure restatement, C23 still SURVIVES because condition (iii) fails under either window",
+  "item 3 SCALE: the 4.0 at meascore.py:797 is eight cells over two, replicating each endpoint-year total four times so the screen's inverse-count sum has the cardinality of the primary estimand's eight-cell sum. Verified exactly on both books, ratio 4.0. Code unchanged; the Methods sentence is what was wrong",
+  "item 4 THIRD STATISTIC: named phi_max_screen, the screening allowance, equivalently the headroom at Poisson dispersion. 222 and 23 are on it; 146 of 246 is on H_screen_at_phi_screen; 245 of 245 is on H_screen_at_phi_min_grid and also holds on the other. Two independent routes give 222 and 23, agreeing on every row",
+  "item 5 BOOTSTRAP: SE 0.28332 recorded beside 0.786018, on 15 annual points over 2009 to 2015 and 2018 to 2025, 2 of its 13 admissible blocks straddling the excised bridge. 3.03622 relabelled as the bootstrap bound ratio, exp(3.92 x 0.28332). The registered overturn at a bootstrap SE at or below 0.20 did NOT fire",
+  "no git command run, no manuscript edited"
  ],
  "certified_sentences_for_the_manuscript": [
   {
@@ -30665,7 +31076,17 @@
    },
    "certified_by": "M23 (C23)",
    "verdict": "SURVIVES",
-   "note": "0.670966 is certified HERE as an M23 figure. The same number inside M11's printed interval is withdrawn. Never attribute it to M11."
+   "note": "0.670966 is certified HERE as an M23 figure. The same number inside M11's printed interval is withdrawn. Never attribute it to M11.",
+   "figure_restatement": {
+    "was": "0.670966 under the governing one",
+    "now": "0.689051 under the governing one, quoted form 0.6891",
+    "why": "the code defect the figure came from is repaired at repair 6. The same estimator on the registered window returns 0.689051, and M11 and M23 now agree",
+    "claim_status": "UNCHANGED. C23 SURVIVES. Condition (iii) requires the bridge lower bound to exceed 1.00 and it does not under either window",
+    "sentence_as_it_must_now_read": "Withdrawing the contrast as a measurement artefact is not licensed: of the three registered reclassification conditions the first two hold and the third fails, at a bridge lower bound of 0.732701 under the registered dispersion and 0.689051 under the governing one, with the segment floor cleared at 1.684499 so the failure is the one the claim is about.",
+    "of_the_same_kind_as": "repair 1, which restated C26's line count from 661 to 690 with every certified property re-verified",
+    "ratification": "figure restatement recorded by the ANALYST on a repaired code path. The ADVERSARY should ratify it next round; nothing downstream depends on which of the two values is quoted",
+    "stamp": "ANALYST repair round, 2026-08-02, code and record repairs only"
+   }
   },
   {
    "sentence": "The procedure is one module with no series-specific branch: zero matches across 690 executable lines, a sha256 identical before and after every run, all five terminal states reachable, and eight of eight controls passing.",
@@ -30892,7 +31313,7 @@
    {
     "string": "0.670966, 5.985667",
     "why": "M11's printed interval",
-    "exception": "0.670966 alone is certified as M23's governing-dispersion bridge lower bound. The PAIR, and any attribution of 0.670966 to M11, is forbidden."
+    "exception": "SUPERSEDED at repair 7. 0.670966 was certified as M23's governing-dispersion bridge lower bound on the unrepaired code. The repaired code returns 0.689051 at both M11 and M23, so 0.670966 is now a plain target in every form and the manuscript must carry one value, 0.6891."
    },
    {
     "string": "5.985667",
@@ -30914,6 +31335,11 @@
     "string": "21.78437",
     "why": "belongs to C12, not to C22",
     "exception": "C22's certified ratio is 21.78435"
+   },
+   {
+    "string": "0.670966",
+    "why": "superseded at repair 7. No code path produces it. The governing bridge lower bound on the registered window is 0.689051, quoted 0.6891, at both M11 and M23",
+    "added_by": "ANALYST repair round"
    }
   ],
   "phrases": [

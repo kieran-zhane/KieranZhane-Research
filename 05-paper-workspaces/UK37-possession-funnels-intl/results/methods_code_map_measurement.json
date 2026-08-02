@@ -5,9 +5,10 @@
  "governing_record": "attacks/CERTIFICATION-REPAIR-ROUND.md",
  "authoritative_results_object": "results/measurement_final.json",
  "n_statistics": 81,
- "n_mismatches": 3,
+ "n_mismatches": 0,
  "all_anchors_resolved": true,
  "failures": [],
+ "entries_with_a_figure_absent_from_the_manuscript": [],
  "checked_dimensions": [
   "scale",
   "estimator",
@@ -20,6 +21,8 @@
    "manuscript_lines": [
     38
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "b0afc4d9...36e7a6d",
    "script": "code/meas/run_measurement.py",
    "line": 291,
@@ -37,6 +40,8 @@
    "manuscript_lines": [
     38
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2007Q1 to 2026Q1",
    "script": "code/meas/panels.py",
    "line": 58,
@@ -54,6 +59,8 @@
    "manuscript_lines": [
     38
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "item 29 flow, item 5 stock",
    "script": "code/meas/panels.py",
    "line": 67,
@@ -71,6 +78,8 @@
    "manuscript_lines": [
     40
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "flow, sum of four quarters",
    "script": "code/meas/meascore.py",
    "line": 117,
@@ -88,6 +97,8 @@
    "manuscript_lines": [
     40
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "stock, mean of four quarter ends",
    "script": "code/meas/meascore.py",
    "line": 132,
@@ -105,6 +116,8 @@
    "manuscript_lines": [
     40
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "notes_rows(), workbook_text_cells()",
    "script": "code/meas/build.py",
    "line": 181,
@@ -123,6 +136,8 @@
     40,
     54
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2016Q1 first, 2016Q3 last, buffer 6",
    "script": "code/meas/panels.py",
    "line": 28,
@@ -140,6 +155,8 @@
    "manuscript_lines": [
     54
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2016, 2017, 2020, 2021",
    "script": "code/meas/panels.py",
    "line": 47,
@@ -157,6 +174,8 @@
    "manuscript_lines": [
     54
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "6 quarters",
    "script": "code/meas/panels.py",
    "line": 48,
@@ -175,6 +194,8 @@
     46,
     48
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "definition",
    "script": "code/meas/meascore.py",
    "line": 158,
@@ -195,6 +216,12 @@
     26,
     108
    ],
+   "manuscript_lines_resolved_now": [
+    13,
+    21,
+    137
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "5.6965 / 5.696531",
    "script": "code/meas/atk_a.py",
    "line": 129,
@@ -212,6 +239,8 @@
    "manuscript_lines": [
     54
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2009, 2015, 2018, 2025",
    "script": "code/meas/meascore.py",
    "line": 399,
@@ -229,6 +258,8 @@
    "manuscript_lines": [
     56
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "1e-9",
    "script": "code/meas/meascore.py",
    "line": 43,
@@ -248,6 +279,12 @@
     60,
     96
    ],
+   "manuscript_lines_resolved_now": [
+    71,
+    111,
+    113
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "1.230769",
    "script": "code/meas/meascore.py",
    "line": 474,
@@ -265,6 +302,8 @@
    "manuscript_lines": [
     62
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "formula",
    "script": "code/meas/meascore.py",
    "line": 505,
@@ -282,6 +321,10 @@
    "manuscript_lines": [
     143
    ],
+   "manuscript_lines_resolved_now": [
+    174
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.001456372",
    "script": "code/meas/meascore.py",
    "line": 504,
@@ -302,6 +345,14 @@
     137,
     143
    ],
+   "manuscript_lines_resolved_now": [
+    13,
+    27,
+    166,
+    170,
+    174
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.786018 (0.7860)",
    "script": "code/meas/atk_a.py",
    "line": 664,
@@ -323,6 +374,8 @@
     139,
     199
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "95 per cent",
    "script": "code/meas/meascore.py",
    "line": 506,
@@ -340,6 +393,8 @@
    "manuscript_lines": [
     64
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "computed when any count is small",
    "script": "code/meas/meascore.py",
    "line": 514,
@@ -357,6 +412,8 @@
    "manuscript_lines": [
     64
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "whenever it is the wider of the two",
    "script": "code/meas/meascore.py",
    "line": 534,
@@ -374,6 +431,8 @@
    "manuscript_lines": [
     66
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "25 / 500 / 0.20",
    "script": "code/meas/meascore.py",
    "line": 40,
@@ -391,6 +450,8 @@
    "manuscript_lines": [
     66
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2.20",
    "script": "code/meas/meascore.py",
    "line": 41,
@@ -410,6 +471,8 @@
     139,
     195
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2.20 / 1.50 / 1.20",
    "script": "code/meas/meascore.py",
    "line": 39,
@@ -428,6 +491,8 @@
     66,
     137
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "step 1",
    "script": "code/meas/meascore.py",
    "line": 619,
@@ -446,6 +511,8 @@
     50,
     88
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "run_procedure()",
    "script": "code/meas/meascore.py",
    "line": 758,
@@ -463,6 +530,8 @@
    "manuscript_lines": [
     88
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "V1 to V4",
    "script": "code/meas/meascore.py",
    "line": 715,
@@ -481,6 +550,8 @@
     70,
     72
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "25 phi k^2; 0.04 = 0.20^2",
    "script": "code/meas/meascore.py",
    "line": 551,
@@ -498,6 +569,8 @@
    "manuscript_lines": [
     78
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "quasi-Poisson",
    "script": "code/meas/meascore.py",
    "line": 171,
@@ -515,6 +588,8 @@
    "manuscript_lines": [
     78
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "max over books",
    "script": "code/meas/meascore.py",
    "line": 260,
@@ -532,6 +607,8 @@
    "manuscript_lines": [
     78
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "segment_dummy and literal",
    "script": "code/meas/meascore.py",
    "line": 295,
@@ -549,6 +626,8 @@
    "manuscript_lines": [
     78
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "quarterly, seasonals included",
    "script": "code/meas/meascore.py",
    "line": 297,
@@ -571,6 +650,12 @@
     143,
     173
    ],
+   "manuscript_lines_resolved_now": [
+    89,
+    166,
+    178
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "280.05281 / 280.05",
    "script": "code/meas/atk_b.py",
    "line": 40,
@@ -589,6 +674,12 @@
     78,
     137
    ],
+   "manuscript_lines_resolved_now": [
+    89,
+    166,
+    178
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "292.76921",
    "script": "code/meas/meascore.py",
    "line": 296,
@@ -607,6 +698,8 @@
     80,
     88
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "eighteen cells",
    "script": "code/meas/meascore.py",
    "line": 200,
@@ -627,6 +720,8 @@
     145,
     193
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "152.79",
    "script": "code/meas/atk_b.py",
    "line": 61,
@@ -648,6 +743,10 @@
     145,
     173
    ],
+   "manuscript_lines_resolved_now": [
+    95
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "18.132 / 18.13",
    "script": "code/meas/meascore.py",
    "line": 570,
@@ -666,6 +765,8 @@
     82,
     84
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "H_realised",
    "script": "code/meas/meascore.py",
    "line": 571,
@@ -683,6 +784,8 @@
    "manuscript_lines": [
     88
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "derived_window_space()",
    "script": "code/meas/atk_b.py",
    "line": 101,
@@ -702,6 +805,12 @@
     145,
     193
    ],
+   "manuscript_lines_resolved_now": [
+    101,
+    178,
+    250
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2,754",
    "script": "code/meas/atk_b.py",
    "line": 123,
@@ -720,6 +829,11 @@
     145,
     193
    ],
+   "manuscript_lines_resolved_now": [
+    178,
+    250
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.3397",
    "script": "code/meas/atk_b.py",
    "line": 156,
@@ -737,6 +851,8 @@
    "manuscript_lines": [
     92
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "never relocates a window",
    "script": "code/meas/meascore.py",
    "line": 577,
@@ -755,6 +871,8 @@
     92,
     165
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "sqrt(se_R^2 + se_N^2)",
    "script": "code/meas/meascore.py",
    "line": 365,
@@ -772,6 +890,8 @@
    "manuscript_lines": [
     165
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.35",
    "script": "code/meas/meascore.py",
    "line": 42,
@@ -789,6 +909,10 @@
    "manuscript_lines": [
     165
    ],
+   "manuscript_lines_resolved_now": [
+    208
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "1.379453 at 2014Q2, 1.112394 at 2015Q2",
    "script": "code/meas/meascore.py",
    "line": 45,
@@ -806,9 +930,11 @@
    "manuscript_lines": [
     92
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.5 log points",
    "script": "code/meas/rereg.py",
-   "line": 804,
+   "line": 822,
    "source": "def m25_ladder(cands, base, mm, n_rep=2000):",
    "scale": "log points planted nine times",
    "estimator": "firing count against the scan's own null p99",
@@ -823,6 +949,10 @@
    "manuscript_lines": [
     92
    ],
+   "manuscript_lines_resolved_now": [
+    105
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.41044",
    "script": "code/meas/meascore.py",
    "line": 608,
@@ -842,6 +972,8 @@
     155,
     181
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "signature (counts,)",
    "script": "code/meas/meascore.py",
    "line": 763,
@@ -859,6 +991,8 @@
    "manuscript_lines": [
     96
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "log link Poisson",
    "script": "code/meas/meascore.py",
    "line": 783,
@@ -876,6 +1010,8 @@
    "manuscript_lines": [
     96
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "sum_inverse_screen",
    "script": "code/meas/meascore.py",
    "line": 797,
@@ -884,8 +1020,8 @@
    "estimator": "4 x (1/P_first + 1/P_last)",
    "window": "the series' first and last COMPLETE calendar years, which on the regulated book are 2007 and 2025, not the procedure's 2009 and 2025",
    "results_provenance": "/attacks/M34/real/series[0] (H 0.041911 at phi_screen 580.40188 implies phi_max 24.3288)",
-   "verdict": "MISMATCH",
-   "check": "MISMATCH (scale, description only): section 2.8 says the function 'forms the inverse count sum on the first and last complete calendar years'. The code multiplies that sum by 4.0. A reader implementing the sentence as written gets a phi_max four times too large and an H four times too large (0.198266 rather than 0.049566 on a 2009 endpoint test). No reported number is wrong; the Methods sentence is"
+   "verdict": "OK",
+   "check": "OK as revised. The scale mismatch the red team raised is discharged: section 2.8 now states the factor of 4 in prose, prints the sum and the allowance as displayed equations with the 4 and the 1.230769 in them, names the factor a cardinality match to the primary estimand's eight cells rather than a quarters-per-year conversion, and states that omitting it gives an allowance and a headroom exactly four times too large. A reader implementing the section as written now reproduces the code"
   },
   {
    "statistic": "Screening carrying factor",
@@ -893,6 +1029,12 @@
    "manuscript_lines": [
     96
    ],
+   "manuscript_lines_resolved_now": [
+    71,
+    111,
+    113
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "1.230769",
    "script": "code/meas/meascore.py",
    "line": 46,
@@ -910,6 +1052,10 @@
    "manuscript_lines": [
     155
    ],
+   "manuscript_lines_resolved_now": [
+    190
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.041911 and 0.104149",
    "script": "code/meas/meascore.py",
    "line": 805,
@@ -929,6 +1075,11 @@
     157,
     193
    ],
+   "manuscript_lines_resolved_now": [
+    200,
+    250
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.293119",
    "script": "code/meas/build.py",
    "line": 312,
@@ -946,6 +1097,8 @@
    "manuscript_lines": [
     155
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "6.49 per cent",
    "script": "code/meas/atk_c.py",
    "line": 99,
@@ -963,6 +1116,8 @@
    "manuscript_lines": [
     98
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "twelve",
    "script": "code/meas/build.py",
    "line": 233,
@@ -980,6 +1135,8 @@
    "manuscript_lines": [
     102
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0",
    "script": "code/meas/meascore.py",
    "line": 29,
@@ -999,6 +1156,8 @@
     149,
     201
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "690 lines, zero matches",
    "script": "code/meas/atk_c.py",
    "line": 32,
@@ -1024,6 +1183,13 @@
     125,
     112
    ],
+   "manuscript_lines_resolved_now": [
+    141,
+    147,
+    154,
+    178
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "36,978 ... 39,076.75",
    "script": "code/meas/atk_a.py",
    "line": 156,
@@ -1045,6 +1211,13 @@
     175,
     199
    ],
+   "manuscript_lines_resolved_now": [
+    25,
+    158,
+    162,
+    218
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "1.687458 and 1.684499",
    "script": "code/meas/atk_a.py",
    "line": 179,
@@ -1063,6 +1236,8 @@
     26,
     129
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "nine; two",
    "script": "code/meas/atk_a.py",
    "line": 335,
@@ -1081,6 +1256,8 @@
     26,
     129
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2025Q2",
    "script": "code/meas/atk_a.py",
    "line": 365,
@@ -1100,11 +1277,17 @@
     131,
     199
    ],
+   "manuscript_lines_resolved_now": [
+    27,
+    160,
+    260
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "2.004041",
    "script": "code/meas/rereg.py",
    "line": [
-    450,
-    656
+    463,
+    671
    ],
    "source": [
     "rb = M.rho_of(c, bl, pre_end, post_base)",
@@ -1124,9 +1307,11 @@
     131,
     199
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "three df per book; eight quarters",
    "script": "code/meas/rereg.py",
-   "line": 448,
+   "line": 461,
    "source": "governing = \"phi_bridge\" if df_book >= 4 else \"phi_span\"",
    "scale": "residual degrees of freedom per book",
    "estimator": "df_book = 8 quarters less the 5 design columns (intercept, trend, three seasonals) = 3, so the rule selects phi_span deterministically",
@@ -1141,6 +1326,8 @@
    "manuscript_lines": [
     131
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "se_b",
    "script": "code/meas/meascore.py",
    "line": 509,
@@ -1160,22 +1347,29 @@
     131,
     199
    ],
+   "manuscript_lines_resolved_now": [
+    27,
+    160,
+    220,
+    260
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "[0.6891, 5.8286]",
    "script": "code/meas/rereg.py",
    "line": [
-    441,
-    652
+    454,
+    667
    ],
    "source": [
-    "span = M.common_quarters(pan)",
-    "span = M.common_quarters(pan)"
+    "span = registered_span(pan)",
+    "span = registered_span(pan)"
    ],
    "scale": "exponentiated 1.96 log interval; NO k factor, unlike the stable contrast",
    "estimator": "sqrt(phi_span x sum of four inverse bridge counts)",
    "window": "REGISTERED 2009Q1 to 2025Q4, 68 quarters, phi_span 315.28811, SE 0.544697",
    "results_provenance": "/attacks/M11/real/by_dispersion/phi_span (repaired); /repairs_applied[1]",
-   "verdict": "MISMATCH",
-   "check": "MISMATCH (window, code not manuscript): the anchor matches TWICE, at m11 and again at m23_case, and both take the panel's whole common span, 2009Q1 to 2026Q1, 69 quarters, giving phi_span 331.1928 and the WITHDRAWN interval [0.670966, 5.985667]. No line of code computes the quoted [0.6891, 5.8286]; it exists only as repair 2 in results/measurement_final.json, verified by hand. I reproduced both windows independently: 68 quarters gives [0.689051, 5.828569] and 69 gives [0.670966, 5.985667]. The manuscript quotes the registered one, which is correct, but the repository cannot regenerate it"
+   "verdict": "OK",
+   "check": "OK as repaired. The anchor matches TWICE, at m11 and at m23_case, and both now call registered_span(pan), the helper at rereg.py:51 that intersects 2009Q1 to 2025Q4 with the panel's common quarters and returns 68 quarters. It is no longer M.common_quarters(pan), which reaches 2026Q1 and gave the unregistered 69-quarter phi_span 331.1928 and the withdrawn interval [0.670966, 5.985667]. The quoted [0.6891, 5.8286] is now produced by code and not only by repairs_applied: phi_span 315.28811, SE 0.544697, [0.689051, 5.828569]"
   },
   {
    "statistic": "Bridge lower bounds under the two reclassification dispersions",
@@ -1184,16 +1378,20 @@
     133,
     199
    ],
-   "manuscript_value": "0.732701 and 0.670966",
+   "manuscript_lines_resolved_now": [
+    162
+   ],
+   "figures_not_found_in_manuscript": [],
+   "manuscript_value": "0.732701 and 0.689051",
    "script": "code/meas/rereg.py",
-   "line": 642,
+   "line": 657,
    "source": "def m23_case(pan, chron=None):",
    "scale": "ratio scale lower bound",
    "estimator": "same bridge SE at phi_registered and at phi_span",
-   "window": "registered limb 0.732701 is on phi 280.05281; the 0.670966 limb is on the 69-QUARTER phi_span 331.1928",
-   "results_provenance": "/attacks/M23/real/by_dispersion; /open_inconsistencies_recorded_not_adjudicated[0]",
-   "verdict": "MISMATCH",
-   "check": "MISMATCH (window, internal to the manuscript): lines 131 and 133 sit in adjacent sentences and both call the same quantity the governing-dispersion bridge bound, but line 131 quotes 0.6891 on the 68-quarter window and line 133 quotes 0.670966 on the 69-quarter one. Line 199 repeats both. The certification licenses each separately (C11 and C23) and OI-1 records that m23_case shares m11's defect, but the manuscript nowhere tells the reader the two bounds are on different windows"
+   "window": "ONE window, the registered 68 quarters: the 0.732701 limb is on phi 280.05281 and the 0.689051 limb on phi_span 315.28811",
+   "results_provenance": "/attacks/M23/real/by_dispersion; /certified_sentences_for_the_manuscript[16]/figure_restatement",
+   "verdict": "OK",
+   "check": "OK as repaired and revised. OI-1 is resolved. The governing bridge lower bound now has ONE value, 0.689051 quoted 0.6891, identical at M11 and M23, because both call registered_span(). 0.670966 is the same estimator on the unregistered 69-quarter window, is produced by no code path, and appears nowhere in the manuscript. Section 3.3 states in terms that the two bounds it prints, 0.732701 and 0.689051, are two dispersions on the same registered window of 68 quarters"
   },
   {
    "statistic": "Interval bound ratios under the four enumerated dispersions",
@@ -1201,9 +1399,14 @@
    "manuscript_lines": [
     139
    ],
+   "manuscript_lines_resolved_now": [
+    168,
+    170
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "21.78435, 517.33873, 3.03622, 3.78687",
    "script": "code/meas/rereg.py",
-   "line": 589,
+   "line": 604,
    "source": "\"bound_ratio\": M.rnd(hi / lo, 5),",
    "scale": "upper over lower, dimensionless",
    "estimator": "exp(1.96 SE) squared about the same rho_stable",
@@ -1218,9 +1421,17 @@
    "manuscript_lines": [
     139
    ],
+   "manuscript_lines_resolved_now": [
+    13,
+    27,
+    166,
+    170,
+    216
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.786018, 1.594056, 0.28332, 0.339678",
    "script": "code/meas/rereg.py",
-   "line": 565,
+   "line": 580,
    "source": "def four_ses(pan, k, phi_reg, nrep=2000):",
    "scale": "log-scale SEs, k applied to three of the four",
    "estimator": "registered, annual-phi, block bootstrap (k already inside block_bootstrap_se), grid-minimum phi",
@@ -1238,6 +1449,13 @@
     143,
     173
    ],
+   "manuscript_lines_resolved_now": [
+    13,
+    27,
+    174,
+    216
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.0470",
    "script": "code/meas/atk_b.py",
    "line": 26,
@@ -1258,6 +1476,8 @@
     149,
     201
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "690, zero matches",
    "script": "code/meas/atk_c.py",
    "line": 57,
@@ -1276,6 +1496,8 @@
     149,
     201
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "five; 8 of 8",
    "script": "code/meas/atk_c.py",
    "line": 67,
@@ -1295,9 +1517,15 @@
     151,
     201
    ],
+   "manuscript_lines_resolved_now": [
+    29,
+    184,
+    262
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "21 of 21; rho_stable 5.000000; LB 3.997172 to 4.860641",
    "script": "code/meas/rereg.py",
-   "line": 505,
+   "line": 520,
    "source": "def m19(case):",
    "scale": "seed counts; ratio-scale lower bounds",
    "estimator": "modal-free count of SURVIVES over seeds 0 to 20",
@@ -1314,6 +1542,8 @@
     151,
     201
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "COLLAPSES",
    "script": "code/meas/atk_b.py",
    "line": 224,
@@ -1331,9 +1561,11 @@
    "manuscript_lines": [
     151
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0 of 21; 21 of 21; 2; 19",
    "script": "code/meas/rereg.py",
-   "line": 549,
+   "line": 564,
    "source": "if c2_event < 19:",
    "scale": "seed counts out of 21",
    "estimator": "failing-floor set membership per seed",
@@ -1348,6 +1580,10 @@
    "manuscript_lines": [
     151
    ],
+   "manuscript_lines_resolved_now": [
+    186
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "crossing 1.000000",
    "script": "code/meas/atk_c.py",
    "line": 369,
@@ -1368,6 +1604,8 @@
     157,
     181
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "245 of 245; 222; 23; 246; 1",
    "script": "code/meas/atk_c.py",
    "line": 254,
@@ -1386,6 +1624,8 @@
     157,
     193
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "6 of 13",
    "script": "code/meas/atk_c.py",
    "line": 314,
@@ -1403,6 +1643,10 @@
    "manuscript_lines": [
     157
    ],
+   "manuscript_lines_resolved_now": [
+    200
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "[-0.499184, 0.943765]",
    "script": "code/meas/atk_c.py",
    "line": 312,
@@ -1420,9 +1664,11 @@
    "manuscript_lines": [
     159
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "146; 246; 3; 0",
    "script": "code/meas/rereg.py",
-   "line": 828,
+   "line": 846,
    "source": "def m29b(case):",
    "scale": "row counts; 246 = 245 computed screening series + one demonstration row",
    "estimator": "cross-tabulation of denominator against width",
@@ -1437,6 +1683,10 @@
    "manuscript_lines": [
     167
    ],
+   "manuscript_lines_resolved_now": [
+    210
+   ],
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "0.161905, 0.055556, 0.224299, 9.290323, 5.0",
    "script": "code/meas/second_application.py",
    "line": 467,
@@ -1454,6 +1704,8 @@
    "manuscript_lines": [
     167
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "zero",
    "script": "code/meas/second_application.py",
    "line": 276,
@@ -1471,6 +1723,8 @@
    "manuscript_lines": [
     189
    ],
+   "manuscript_lines_resolved_now": null,
+   "figures_not_found_in_manuscript": [],
    "manuscript_value": "20 documents, 186 PDF pages, 19 of 19, 8 of 8",
    "script": "code/meas/second_application.py",
    "line": 134,

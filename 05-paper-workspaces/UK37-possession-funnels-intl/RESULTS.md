@@ -1,536 +1,353 @@
-# UK-37 RESULTS - the conduct-regulation perimeter and mortgage possession compression inside one country
+# UK-37 RESULTS - when can a contrast in a published administrative table be read? (measurement rebuild, round 4)
 
-All numbers below are computed by `code/12_within_perimeter.py` on the open FCA
-and Bank of England Mortgage Lenders and Administrators Return, and by
-`code/v2/a4_us_censoring.py` on the shared Freddie Mac loan-level sample.
-SEED=0, deterministic; the only stochastic elements are the seeded Poisson
-bootstraps. A second end-to-end run reproduced the results file byte-identically.
+All numbers below are computed by the modules in `code/meas/` on the open FCA and
+Bank of England Mortgage Lenders and Administrators Return, detailed long run
+tables workbook, sheet 1.7, quarterly 2007Q1 to 2026Q1, of which 2009 to 2025 is
+used. The file on disk has sha256
+`b0afc4d91697632cb05ebf8458e303d828dc5214679cf7c5358270de036e7a6d`. The screening
+panel is assembled from published possession and foreclosure count series from
+five publishers, and the second application corpus is the Central Bank of
+Ireland's own documents and data tables in `data/raw/cbi-docs/`. SEED=0
+throughout, one shared virtual environment, no package installation, every figure
+computed rather than illustrated.
 
-This file was rebuilt after adversarial protocol v2 certification
-(`00-strategy/ADVERSARIAL-PROTOCOL-V2.md`). The certification is recorded in
-`attacks/ATTACK-REGISTER.md` (written blind by the ADVERSARY before any result
-was seen) and `attacks/V2-RUN.md` (the ANALYST run and the ADJUDICATOR's
-verdicts). The paper's subject changed as a result. What follows is the
-surviving claim, the evidence for it, the evidence against it, and the record
-of what was withdrawn.
+This file was rebuilt on 2026-08-02 for the MEASUREMENT paper. It replaces the
+round-2 within-country finance results file completely. Nothing from that file
+survives here as a finding, an illustration, a motivating example or a weakened
+version of itself; the record of what was struck is in `SPEC-MEASUREMENT.md`
+section 7 and in the certifications under `attacks/`.
 
-Scripts, run in order: `12_within_perimeter.py` (the paper's pipeline),
-`13_withdrawal_sweep.py` (the repository-wide withdrawal sweep),
-`14_methods_code_check.py` (the Methods-versus-code map),
-`9v_visual_abstract.py` (the figure). Machine-readable outputs:
-`results/within_perimeter.json`, `results/withdrawal_sweep.json`,
-`results/methods_code_map.json`. Scripts `01` to `11` are the withdrawn arm's
-pipeline and are retained unaltered as the audit trail; nothing in this file is
-computed by them.
+Scripts, run in order: `code/meas/run_measurement.py` (the primary run, attacks
+M1 to M37 on the primary series, output `results/measurement.json`),
+`code/meas/second_application.py` (the second full application, M30 to M33,
+output `results/measurement_second.json`), `code/meas/run_rereg.py` (round 4's
+re-registration of nine attacks with M29 split, output
+`results/measurement_reregistered.json`), `code/meas/repair_2026_08_02.py` and
+`repair_2026_08_02b.py` (the six recorded defect repairs and the finishing pass),
+`code/13_withdrawal_sweep.py` (the repository-wide withdrawal sweep, output
+`results/withdrawal_sweep_measurement.json`),
+`code/14m_methods_code_check_measurement.py` (the Methods-versus-code map, output
+`results/methods_code_map_measurement.json`) and
+`code/9v_visual_abstract_measurement.py` (the figure and its PDF twin).
+
+AUTHORITY RULE. The governing adjudication is
+`attacks/CERTIFICATION-REPAIR-ROUND.md`, adjudicated 2026-08-02 under adversarial
+protocol v2 round 4 by an agent that wrote none of the spec, the registers, the
+fixes or the analyses. It supersedes `attacks/CERTIFICATION-MEASUREMENT.md`,
+which stays on disk as the round-3 record. The single authoritative results
+object is `results/measurement_final.json`, assembled by the RECORD KEEPER from
+the three run objects above under the supersession rule the object itself
+records: the re-registered run governs M9, M10, M11, M19, M20, M22, M23 and M25
+and replaces the single M29 row with M29a and M29b; the second application
+governs M30 to M33 except M31's admissibility, which the adjudication overrides;
+everything else is the primary run unchanged. No source object was deleted or
+edited. Every sentence below traces to a certified claim in the adjudication or
+to that object.
+
+Scripts `01` to `12` and the directories `code/v2/`, `code/v2r2/` and `code/v2r3/`
+are the withdrawn arms' pipeline. They are retained unaltered as the audit trail
+and nothing in this file is computed by them, with one exception named in the
+text: the panel loader `code/v2r2/r2common.py mlar_panel()`, which is reused
+because it is the loader the earlier adjudicated work used.
 
 ---
 
-## What certification changed
+## What the adversarial chain settled
 
-Five attacks were registered blind against this project. All five fired
-OVERTURNED on their constructed cases before any real number was produced, so
-all five results are admissible under protocol v2 section 2. The adjudicated
-verdicts were:
+publishable against the Journal of Official Statistics ladder in
+`SPEC-MEASUREMENT.md`: False. Target restated to the Statistical Journal of the
+IAOS, with Data and Policy as the fallback registered in advance at SPEC risk 2.
 
-| attack | subject | verdict |
+Tally after the M29 split: 38 entries, of which 34 admissible.
+
+| outcome | n | attacks |
 |---|---|---|
-| A1 stock saturation and duration composition | the cross-country comparison | OVERTURNED |
-| A2 definitional degrees of freedom | the cross-country comparison | OVERTURNED |
-| A3 measurement variance against institutional variance | the cross-country comparison | OVERTURNED |
-| A4 censoring, portfolio exit and classification | the United States contrast | WEAKENED |
-| A5 product mix, moving boundary, geographic scope | the within-country contrast | SURVIVES |
+| SURVIVES | 19 | M1, M2, M3, M6, M7, M11, M12, M13, M14, M17, M18, M19, M20, M22, M23, M26, M27, M29b, M37 |
+| WEAKENED | 3 | M15, M16, M35 |
+| OVERTURNED | 11 | M4, M5, M8, M9, M21, M24, M28, M30, M33, M34, M36 |
+| VOID | 1 | M32 |
+| inadmissible | 2 | M10, M31 |
+| dropped | 2 | M25, M29a |
 
-Consequences, in order of size:
+Round 3 was 28 admissible and 9 inadmissible. The ladder walked down one rung
+because two things failed together, exactly as SPEC risk 2 registered in advance:
+the second full application and the panel headline. The paper that remains is a
+single-series measurement note in three parts, the diagnosis, the procedure as an
+artefact, and the transportable screening primitive.
 
-- W1 THE CROSS-COUNTRY ARM IS WITHDRAWN IN FULL. A1, A2 and A3 overturned it
-  three independent ways. It is not retained as a weakened claim, an
-  illustration or a motivating example, and none of its numbers is restated
-  anywhere in this file, in the manuscript, in the response to reviewers or in
-  the figure. `13_withdrawal_sweep.py` checks that assertion mechanically.
-- W2 THE PAPER'S SUBJECT IS NOW THE WITHIN-COUNTRY CONTRAST. What changes when
-  the same legal system, the same market and the same period are split by
-  regulatory perimeter. The sixteen-year panel, the severity schedules and the
-  geographic bound now carry this claim, which is what they were always
-  measuring.
-- W3 THE UNITED STATES ARM IS RETAINED AS A SECONDARY AND EXPLICITLY WEAKER
-  CONTRAST, restricted to the timing statistic that survived A4. Its level
-  contrast is dropped, because A4 could not distinguish it from a random
-  relabelling of states.
-- W4 THREE MECHANICAL FAILURES ARE FIXED. The least-favourable cut is now
-  computed over a candidate space derived by parsing the pipeline sources; the
-  withdrawal is executed and checked repository-wide; and the two statistics
-  described in Methods differently from the way the code computes them are
-  corrected with script and line named.
+## The estimand named before the attack
 
-## The statistic
+For book b in {regulated, non-regulated} and years Y0 and Y1, with P the
+possession flow in the calendar year and A the arrears stock:
 
-For book b in {regulated, non-regulated} and year Y, with F the possession
-flow in the calendar year and N the arrears stock:
+    I(b, Y)   = P(b, Y) / A(b, Y)
+    C(b)      = I(b, Y0) / I(b, Y1)
+    rho       = C(regulated) / C(non-regulated)
 
-    R(b, Y)  = 1000 * F(b, Y) / N(b, Y)
-    CF(b, Y) = R(b, 2009) / R(b, Y)
-    Q(Y)     = CF(regulated, Y) / CF(non-regulated, Y)
+Item 29 is new possessions in the quarter, a flow, summed over the four quarters
+of the calendar year. Item 5 is accounts in arrears of at least 1.5 per cent of
+balance, a stock, taken as the mean of the four quarter-end values. Section A of
+sheet 1.7 is the regulated book and section B the non-regulated one. These are
+computed by `code/meas/meascore.py rho_of()` inside `variant()`.
 
-The regulated book is return table 1.7 sub-table A (FCA-regulated residential
-lending, to which MCOB and the Mortgage Charter apply). The non-regulated book
-is sub-table B (outside both). A plus B reconciles to C exactly for items 5, 29
-and 35 in all 77 quarters, at a maximum absolute difference of 0.0.
+The paper claims no value for rho. Its estimand is the restriction procedure
+itself, `code/meas/meascore.py run_procedure()`, a verdict function returning
+exactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE
+together with the segment statistics, the excised bridge, the dispersion
+estimate, the three floors and the reason for the verdict. The procedure is
+documentation-first: windows are fixed by the publisher's own dated changes and
+by nothing else, at `segment()`. Three power floors are evaluated before any
+interpretation, in `variant()`: an event floor of 25 on every adjudicating
+numerator cell, a denominator floor of 500 on every adjudicating denominator
+cell, and a width floor requiring the standard error of the log stable contrast
+to be at or below 0.20 and, when that passes, the governing interval's
+upper-to-lower bound ratio to be at or below 2.20.
 
-Registered convention: numerator is item 29 summed over the four quarters of
-the calendar year (`12_within_perimeter.py:352`); denominator is item 5
-averaged over the four quarter-end stocks (`12_within_perimeter.py:356`); base
-year 2009, fixed by the ADVERSARY before any result was seen. Intervals are a
-Poisson bootstrap redrawing all eight counts at their observed values, 2,000
-draws, SEED=0 (`a5_ew_perimeter.py:111`).
+## Finding 1 (the diagnosis) - the published contrast cannot be read, and what binds is dispersion
 
-Q is a ratio of ratios, so anything scaling both books equally in a year, and
-anything fixed within a book across the window, cancels.
+A published FCA and Bank of England table, MLAR sheet 1.7, asserts a regulated
+against non-regulated compression contrast of 5.6965 on possessions per arrears
+case over 2009 to 2025 (M1, SURVIVES; 5.696531 at full precision, both forms
+certified). The eight adjudicating cells each carry thousands of possessions (M2,
+SURVIVES). Each label-stable segment asserts far less than the straddling
+contrast, at 1.687458 before the documented change and 1.684499 after it (M3,
+SURVIVES).
 
-## Finding 1 - the two-book level panel, 2007 to 2025
+The width floor fails: the standard error of the log stable contrast is 0.786018
+against a threshold of 0.20 (M12, SURVIVES). The failure is not a small-numbers
+problem: the counts alone would give a standard error of 0.0470, the sum of
+inverse possession counts over the eight cells being 0.001456372 (M13, SURVIVES).
+The binding constraint is dispersion rather than thin counts, at 280.05 against
+an allowance of 18.13 (M14, SURVIVES; 280.05281 at full precision under the
+primary specification, 292.76921 under the register's literal one, allowance
+recorded as 18.132).
 
-| year | regulated per 1,000 (n / stock) | non-regulated per 1,000 (n / stock) | spread |
-|---|---|---|---:|
-| 2007 | 145.54 (14,502 / 99,644) | 77.79 (13,407 / 172,346) | 0.535 |
-| 2008 | 191.22 (30,803 / 161,088) | 94.51 (16,143 / 170,809) | 0.494 |
-| 2009 | 169.78 (36,978 / 217,797) | 93.85 (15,985 / 170,320) | 0.553 |
-| 2010 | 131.58 (27,163 / 206,443) | 74.02 (10,654 / 143,938) | 0.563 |
-| 2011 | 139.67 (27,098 / 194,019) | 80.01 (10,625 / 132,791) | 0.573 |
-| 2012 | 130.94 (23,709 / 181,074) | 91.03 (10,830 / 118,975) | 0.695 |
-| 2013 | 115.42 (20,173 / 174,783) | 84.16 (9,142 / 108,630) | 0.729 |
-| 2014 | 97.12 (14,254 / 146,760) | 83.95 (7,399 / 88,140) | 0.864 |
-| 2015 | 56.28 (7,077 / 125,754) | 52.49 (4,050 / 77,151) | 0.933 |
-| 2016 | 39.77 (5,874 / 147,695) | 55.12 (3,291 / 59,703) | 1.386 |
-| 2017 | 36.46 (5,156 / 141,418) | 62.07 (3,297 / 53,116) | 1.702 |
-| 2018 | 33.58 (4,620 / 137,601) | 62.76 (2,973 / 47,368) | 1.869 |
-| 2019 | 39.64 (5,271 / 132,964) | 80.66 (3,555 / 44,073) | 2.035 |
-| 2020 | 11.28 (1,459 / 129,331) | 32.92 (1,376 / 41,793) | 2.919 |
-| 2021 | 10.53 (1,309 / 124,260) | 35.04 (1,321 / 37,703) | 3.326 |
-| 2022 | 26.96 (3,168 / 117,525) | 67.24 (2,224 / 33,074) | 2.495 |
-| 2023 | 21.80 (2,946 / 135,139) | 77.77 (2,901 / 37,302) | 3.568 |
-| 2024 | 25.58 (3,758 / 146,895) | 108.53 (4,451 / 41,012) | 4.242 |
-| 2025 | 36.39 (4,940 / 135,746) | 114.59 (4,478 / 39,077) | 3.149 |
+Two robustness statements attach, both certified as WEAKENED and both to be
+written that way. The dispersion is not only a pandemic artefact, at 152.79 in
+the pre segment, but the excess is materially sensitive to trend specification
+(M15, WEAKENED). No cell of the variant space rescues the comparison, but the
+smallest standard error over the 2,754 cells enumerated is 0.3397 (M16,
+WEAKENED); the four hand-listed variants may not be described as that space.
 
-Cut: sheet 1.7, item 29, item 5 denominator, four-quarter mean.
+## Finding 2 - the windows come from the publisher's own documentation
 
-The ordering REVERSES in 2016. From 2007 to 2015 the regulated book converted
-arrears into possession faster than the non-regulated book; from 2016 it
-converts more slowly, and the gap reaches 4.242 in 2024 (bootstrap 4.069 to
-4.427). This is a divergence in trajectory, not a standing gap, and reporting
-the 2024 level gap alone would misdescribe it.
+The publisher's own note rows carry at least nine dated reporting instructions,
+of which two land on sheet 1.7 or inside an endpoint year of the headline
+comparison (M6, SURVIVES). A second documented reporting change sits inside the
+terminal endpoint year, at 2025Q2 (M7, SURVIVES).
 
-Composition of the two books over the same window: the non-regulated share of
-combined arrears cases fell from 0.439 (2009) to 0.218 (2024) while its share
-of combined possessions rose from 0.302 to 0.542. Between 2009 and 2024 its
-arrears stock fell 76 per cent against the regulated book's 33 per cent.
+The excised bridge is undecided: the bridge contrast is 2.004041 with a governing
+95 per cent interval of [0.6891, 5.8286] that includes 1.00 and a lower bound
+below 0.90, at a dispersion selected by a rule fixed before any interval was
+inspected, namely 3 residual degrees of freedom per book over the eight bridge
+quarters, so the whole-span dispersion governs (M11, SURVIVES). The registered
+window interval is the one to quote; the printed one is on the withdrawal target
+list, and the code defect that produced it is recorded at repair 2 of
+`results/measurement_final.json` and unrepaired in `code/meas/rereg.py m11()`.
 
-## Finding 2 (the headline) - the compression ratio, sixteen years
+MANDATORY STATEMENT, registered in advance at M25 and now due. The undocumented
+break scan's detection floor lies above the break it selected: the smallest
+planted shift the ladder tests, 0.5 log points, exceeds the observed maximum
+absolute difference of 0.41044, so the break the scan selected may not be used at
+M28 or anywhere else, and it is not used. Every window used here is fixed by the
+publisher's documentation alone.
 
-| year | CF regulated | CF non-regulated | Q(Y) | 95% CI |
-|---|---:|---:|---:|---|
-| 2010 | 1.290 | 1.268 | 1.018 | 0.985 to 1.049 |
-| 2011 | 1.216 | 1.173 | 1.036 | 1.005 to 1.069 |
-| 2012 | 1.297 | 1.031 | 1.258 | 1.219 to 1.297 |
-| 2013 | 1.471 | 1.115 | 1.319 | 1.276 to 1.363 |
-| 2014 | 1.748 | 1.118 | 1.564 | 1.511 to 1.621 |
-| 2015 | 3.017 | 1.788 | 1.687 | 1.614 to 1.763 |
-| 2016 | 4.269 | 1.703 | 2.507 | 2.387 to 2.630 |
-| 2017 | 4.657 | 1.512 | 3.080 | 2.935 to 3.232 |
-| 2018 | 5.057 | 1.495 | 3.382 | 3.215 to 3.559 |
-| 2019 | 4.283 | 1.164 | 3.681 | 3.511 to 3.862 |
-| 2020 | 15.050 | 2.851 | 5.280 | 4.884 to 5.741 |
-| 2021 | 16.117 | 2.679 | 6.017 | 5.547 to 6.529 |
-| 2022 | 6.298 | 1.396 | 4.513 | 4.240 to 4.788 |
-| 2023 | 7.788 | 1.207 | 6.454 | 6.118 to 6.828 |
-| 2024 | 6.637 | 0.865 | 7.674 | 7.313 to 8.059 |
-| 2025 | 4.665 | 0.819 | 5.697 | 5.445 to 5.968 |
+## Finding 3 - the verdict, and the two readings neither of which is licensed
 
-Cut printed beside every row in `results/within_perimeter.json`: sheet 1.7,
-item 29, item 5 denominator, four-quarter mean, no schedule, f=0.00, no
-product-mix adjustment.
+A documentation-first restriction procedure returns UNDERPOWERED at step 1, on
+the width floor, under both dispersion specifications (M17, SURVIVES).
 
-Range 1.018 (2010) to 7.674 (2024), median 3.231. The interval excludes 1 in
-15 of 16 years (the exception is 2010) and Q is at or above the ADVERSARY's
-substantiality floor of 1.5 in 12 of 16. Q rises in 13 of the 15 year-on-year
-steps; the two falls are 2022 and 2025.
+The governing interval on the stable contrast has an upper-to-lower bound ratio
+above 2.20 under every dispersion choice the register enumerates, at 21.78435,
+517.33873, 3.03622 and 3.78687, so it cannot separate the ladder's thresholds of
+1.50 and 2.20 (M22, SURVIVES). Reporting a restricted headline is therefore not
+licensed.
 
-The decomposition matters more than the ratio. By 2024 the regulated book's
-possession rate per arrears case had fallen 6.637-fold since 2009. The
-non-regulated book's had NOT fallen: CF is 0.865 in 2024 and 0.819 in 2025,
-that is its 2025 rate is 22 per cent ABOVE its 2009 rate. The compression is a
-trend in one book and its absence in the other, not a shared trend of which one
-book got more.
+Withdrawing the contrast as a measurement artefact is not licensed either: of the
+three registered reclassification conditions the first two hold and the third
+fails, at a bridge lower bound of 0.732701 under the registered dispersion and
+0.670966 under the governing one, with the segment floor cleared at 1.684499 so
+the failure is the one the claim is about (M23, SURVIVES). The figure 0.670966 is
+certified here as an M23 figure and must never be attributed to M11.
 
-## Finding 3 - the least favourable cut over a DERIVED candidate space
+No conclusion about conduct regulation follows from any of this, in either
+direction.
 
-Protocol v2: candidate sets are derived, not listed. The space is enumerated by
-parsing the pipeline sources with `ast` (`12_within_perimeter.py:135`): module
-constants, literal for-loop iterables, keyword arguments at call sites and
-function-argument defaults. Eight dimensions discovered:
+## Finding 4 - the procedure as an artefact, with certified capability
 
-| dimension | levels | discovered from |
-|---|---:|---|
-| instrument | 3 | `book_panel(sheet=)` default plus the step-6 loop: 1.7, 1.4, 1.6 |
-| possession numerator | 2 | items whose verified label names a possession flow: 29, 30 |
-| denominator base | 4 | item 5; sum of bands 21 to 25; item 35; deepest band alone (`deep_only`) |
-| denominator convention | 6 | `QUARTER_CONV` in `10_perimeter_panel.py` |
-| severity schedule | 4 | none; NNLS-fitted; the two `FIXED_SCHEDULES` entries |
-| reference distribution | 2 | the two `standard=` arguments at the compression call sites |
-| geographic reallocation | 4 | the literal `for f in [0.0, 0.05, 0.10, 0.15]` |
-| product-mix multiplier | 3 | the `btl_rate_mult=` literals 1.0 and 3.0, plus unadjusted |
+The procedure is one module with no series-specific branch: zero matches across
+690 executable lines, a sha256 identical before and after every run, all five
+terminal states reachable, and eight of eight controls passing (M26, SURVIVES,
+restated from the round-3 figure when `level_shift()` was repaired).
 
-Naive product excluding the year: 13,824. Admissible non-year cells: 6,720
-(the product-mix dimension varies on the pooled instrument only, as the
-pipeline varies it, and the reference distribution is inert without a
-schedule). With 16 comparison years: 107,520 cells. Anti-truncation guard (at
-least 24 non-year cells) passes.
+It returns COLLAPSES on a panel whose contrast is false by construction (M18,
+SURVIVES). On a panel whose true stable contrast is 5.000000, at least twice the
+SURVIVES threshold, and whose cells are fat enough that the width floor passes at
+every seed, it returns SURVIVES at 21 of 21 seeds, with lower bounds from
+3.997172 to 4.860641 (M19, SURVIVES). The near-threshold detection rate of 15 of
+21 at a true stable contrast of 2.775 is a power statement about the synthetic
+panel, not a verdict, and may only be written as such.
 
-| year | min Q | 95% CI | median over cells | winning cut |
-|---|---:|---|---:|---|
-| 2010 | 0.633 | 0.601 to 0.667 | 1.122 | 1.6 / 29 / item 35 / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2011 | 0.576 | 0.544 to 0.611 | 1.197 | 1.6 / 29 / bands / Q3 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2012 | 0.693 | 0.639 to 0.750 | 1.407 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2013 | 0.591 | 0.542 to 0.645 | 1.530 | 1.6 / 29 / deepest band / Q3 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2014 | 0.630 | 0.573 to 0.694 | 1.745 | 1.6 / 29 / deepest band / Q1 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2015 | 0.401 | 0.360 to 0.448 | 1.928 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / reg2009 / f=0.00 / none |
-| 2016 | 0.297 | 0.262 to 0.339 | 2.988 | 1.6 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / none |
-| 2017 | 0.694 | 0.617 to 0.774 | 3.912 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.00 / none |
-| 2018 | 0.576 | 0.513 to 0.647 | 4.340 | 1.6 / 29 / item 35 / Q2 / fitted / reg2009 / f=0.00 / none |
-| 2019 | 0.973 | 0.888 to 1.066 | 4.741 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.15 / none |
-| 2020 | 1.046 | 0.889 to 1.239 | 6.370 | 1.6 / 29 / item 35 / Q2 / fitted / reg2009 / f=0.15 / none |
-| 2021 | 1.224 | 1.051 to 1.422 | 8.076 | 1.6 / 29 / item 35 / Q4 / fitted / reg2009 / f=0.15 / none |
-| 2022 | 1.392 | 1.239 to 1.573 | 5.973 | 1.6 / 29 / item 35 / Q2 / fitted / non2009 / f=0.15 / none |
-| 2023 | 1.650 | 1.544 to 1.760 | 8.149 | 1.7 / 30 / item 5 / Q4 / fitted / reg2009 / f=0.15 / k=3 |
-| 2024 | 2.512 | 2.363 to 2.661 | 10.090 | 1.7 / 30 / item 5 / Q4 / fitted / reg2009 / f=0.15 / k=3 |
-| 2025 | 1.647 | 1.526 to 1.797 | 8.699 | 1.6 / 29 / item 5 / Q2 / fitted / non2009 / f=0.15 / none |
+The power floor overrides a favourable truth at two different floors: the
+width-floor control fails exactly the width floor at 21 of 21 seeds with the
+event floor never firing, and the event-floor control fails the event floor at 21
+of 21 (M20, SURVIVES). A positive control can be registered with the confound
+running in the wrong direction and still pass, at a measured crossing of 1.000000
+(M37, SURVIVES).
 
-The claim is stated at this boundary and not at a flattering scope:
+METHODS STATEMENT, not a finding (M29a, DROPPED AS UNTESTABLE, arithmetic
+verified by the adjudicator). The procedure's three floors are not independent:
+the width floor implies that the minimum cell count is at least 25 times the
+dispersion times k squared, and k is at least 1 on every panel, so the event
+floor is redundant against the width floor whenever the product of dispersion and
+k squared is at least 1, and the cell in which the event floor fails while the
+width floor passes is structurally, not empirically, empty. This must sit in
+Methods, must be labelled structurally empty, and may never be written as a
+finding or carry a count.
 
-- In the three comparison years the ADVERSARY registered, 2023 to 2025, the
-  least-favourable cell of 6,720 gives 1.650, 2.512 and 1.647, every interval
-  excludes 1, and 100 per cent of cells in each of those years are at or above
-  1.5.
-- Over the whole sixteen-year panel it does NOT hold: min Q falls below 1.5 in
-  13 of 16 years and below 1.0 in 10, and the least favourable cell over
-  everything is 0.297 (2016).
-- The pre-2019 winning cells all use the securitised instrument together with
-  either the deepest-band or the loan-book denominator. No cell is excluded.
-  They are published definitions applied to published data.
+## Finding 5 - the transportable primitive, reportable only as a count
 
-## Finding 4 - the registered specification battery
+The screening statistic, `H_screen_at_phi_screen`, is computed from a published
+quarterly count series alone by a function whose signature accepts no
+segmentation, documentation or second-book argument. It agrees with the realised
+width-floor outcome on both books of the demonstration panel, returning 0.041911
+and 0.104149, and differs by 6.49 per cent across the registered comparability
+pair (M27, SURVIVES). The statistic must be named in full; the bare name is
+withdrawn.
 
-| specification | 2023 | 2024 | 2025 |
-|---|---|---|---|
-| base | 6.454 [6.118, 6.828] | 7.674 [7.313, 8.059] | 5.697 [5.445, 5.968] |
-| severity standardised, fitted, reg2009 standard | 4.281 [4.058, 4.529] | 5.600 [5.336, 5.880] | 4.148 [3.965, 4.346] |
-| severity standardised, fitted, non2009 standard | 4.281 [4.058, 4.529] | 5.600 [5.336, 5.880] | 4.148 [3.965, 4.346] |
-| severity standardised, geometric 1:2:4:8:16 | 12.960 [12.286, 13.711] | 14.654 [13.963, 15.388] | 10.836 [10.358, 11.352] |
-| severity standardised, band midpoints | 10.226 [9.695, 10.818] | 11.672 [11.122, 12.257] | 8.648 [8.266, 9.060] |
-| product mix, BTL rate = owner-occupier | 6.454 [6.118, 6.828] | 7.674 [7.313, 8.059] | 5.697 [5.445, 5.968] |
-| product mix, BTL rate = 3x owner-occupier | 3.957 [3.751, 4.186] | 4.673 [4.453, 4.907] | 3.450 [3.298, 3.614] |
-| geographic bound f = 0.05 | 6.078 [5.751, 6.451] | 7.169 [6.836, 7.551] | 5.388 [5.143, 5.659] |
-| geographic bound f = 0.10 | 5.774 [5.462, 6.100] | 6.759 [6.441, 7.107] | 5.137 [4.917, 5.371] |
-| geographic bound f = 0.15 | 5.521 [5.212, 5.859] | 6.419 [6.117, 6.743] | 4.929 [4.707, 5.165] |
-| numerator item 30 (possession sales) | 5.060 [4.731, 5.390] | 6.613 [6.229, 7.038] | 5.872 [5.551, 6.211] |
-| denominator item 35 (whole loan book) | 6.249 [5.930, 6.603] | 8.028 [7.669, 8.432] | 6.603 [6.313, 6.901] |
-| denominator excluding in-possession | 6.831 [6.470, 7.228] | 8.340 [7.948, 8.769] | 6.361 [6.072, 6.660] |
-| denominator deepest band only | 34.168 [32.177, 36.459] | 39.440 [37.270, 41.760] | 29.524 [28.052, 31.099] |
-| instrument 1.4 (unsecuritised) | 5.737 [5.326, 6.168] | 6.432 [6.043, 6.849] | 6.879 [6.495, 7.293] |
-| instrument 1.6 (securitised) | 8.147 [7.356, 9.020] | 9.759 [8.996, 10.635] | 3.994 [3.683, 4.328] |
-| convention Q4 | 5.561 [5.272, 5.891] | 7.267 [6.919, 7.642] | 5.428 [5.185, 5.679] |
-| convention Q1 | 7.471 [7.082, 7.895] | 8.249 [7.865, 8.673] | 6.076 [5.797, 6.359] |
-| convention Q2 | 7.064 [6.694, 7.472] | 7.825 [7.462, 8.219] | 5.769 [5.515, 6.037] |
-| convention Q3 | 5.987 [5.678, 6.340] | 7.347 [7.017, 7.732] | 5.508 [5.260, 5.770] |
-| convention prevQ4 | 7.892 [7.473, 8.341] | 8.696 [8.288, 9.143] | 7.231 [6.901, 7.569] |
+The screening primitive is reportable only as a count: 245 of 245 computed
+published series fail the width floor, with 222 of them unable to pass at any
+dispersion, the complement being the 23 with the arithmetic capacity to pass
+(the certification's part three, on the M34 panel). M34 as a dispersion claim is
+OVERTURNED and may not be written; only the count form survives.
 
-Pre-boundary basis (2009 against 2014 and 2015, no quarter from 2016Q2 on):
-1.564 [1.511, 1.621] and 1.687 [1.614, 1.763]. Both above 1.5, both excluding
-1: the divergence was already open before the perimeter moved.
+Within the thirteen national-grain series of the panel the primary regulated
+book's dispersion headroom at the most favourable defensible specification is
+0.293119, ranking 6 of 13 and sitting inside the panel's Tukey fence of
+[-0.499184, 0.943765], so it is not an outlier of that subset; but its rank moves
+by more than two positions when the Central Bank of Ireland series are removed,
+so this is reported as weakened (M35, WEAKENED).
 
-2016Q2 level break in log possessions per arrears case against a linear trend:
+The width floor and not the denominator floor is the binding constraint: the cell
+in which the denominator floor fails while the width floor passes is empty on
+evidence, and the width floor is the sole failing floor for 146 of the 246 rows
+read (M29b, SURVIVES). MANDATORY COMPANION SENTENCE: the denominator floor was
+evaluable on only 3 rows. The 246 rows are the 245 computed screening series plus
+one demonstration row and must be described that way.
 
-| instrument | regulated | non-regulated |
+## Finding 6 - the second full application was attempted and is deleted, on evidence
+
+The second full application was attempted and is deleted on the documentation
+branch of the specification, on evidence rather than on a collection gap: 20
+documents and 186 PDF pages on disk, quotations reverified at 19 of 19 and 8 of
+8.
+
+On this series the segmentation dimension that can be documented, the arrears
+duration buckets, is not the dimension the estimand splits on, and the dimension
+the estimand splits on is the one the publisher never dates: zero sentences carry
+all three tokens. This rests on CONDITION A, a registered admissibility
+condition, and NOT on an admissible attack. M31 is inadmissible and certifies
+nothing, so the sentence may never be attributed to M31.
+
+The Central Bank of Ireland file does not admit the estimand on its own published
+rows: the reconciliation identity fails at 0.161905 of reporting dates the
+publisher's documentation does not cover on the first residual and 0.055556 on
+the second, both above the registered 5 per cent trigger, and the failing
+residuals are systematically signed at a positive share of 0.224299 with a mean
+absolute residual of 9.290323 against a tolerance of 5.0 (M30 step 2, OVERTURNED).
+
+## Finding 7 - the negative results, reported in the body
+
+The integrity branch cannot detect the shift it reads against at the registered
+pre-segment dates: the minimum detectable shift at 80 per cent power is 1.379453
+at 2014Q2 and 1.112394 at 2015Q2 against a 0.35 trigger, so its failure to fire
+is uninformative about the pre segment (M9, OVERTURNED). The original form of
+that claim is now actively false and is on the withdrawal target list.
+
+The demonstration set is one real series returning one terminal state (M33,
+OVERTURNED at cardinality 1). This is a limitation the paper must state, not a
+result, and no sentence may imply the demonstration set contains more than one
+real series.
+
+## The repairs the adjudication ordered, and their status
+
+| repair | item | status |
 |---|---|---|
-| 1.7 | -0.978 [-1.447, -0.508] | -0.487 [-0.836, -0.138] |
-| 1.4 | -0.978 [-1.467, -0.489] | -0.593 [-0.929, -0.258] |
-| 1.6 | -1.084 [-1.526, -0.641] | -0.131 [-0.586, +0.325] |
-
-Registered falsification clauses, read mechanically:
-
-- Interval covers 1.0 in 0 of 3 comparison years under severity
-  standardisation (either standard), under the product-mix equal-rate
-  specification, and at f = 0.10. NOT TRIGGERED.
-- Q below 1.5 in 0 of 3 comparison years under severity standardisation
-  (minimum 4.148). NOT TRIGGERED.
-- The 2016Q2 clause required the non-regulated break above 0.35 in absolute
-  value WHILE the regulated break was below 0.15. The regulated break is
-  -0.978 and the non-regulated -0.487: the break is TWICE AS LARGE in the
-  regulated book, the opposite of the pattern the attack was written to catch.
-  NOT TRIGGERED.
-- WEAKENED clause on the securitised instrument: 1.6 differs from 1.7 by
-  factors of 1.262, 1.272 and 1.426, inside the registered factor of 2. NOT
-  TRIGGERED.
-
-Verdict SURVIVES.
-
-Two properties of the estimator, reported rather than repaired:
-
-- The reference distribution cancels EXACTLY, because the standardisation
-  enters Q as a ratio of ratios, so the 2009 regulated and 2009 non-regulated
-  standards give identical Q by construction. Only the assumed band schedule
-  matters, which is why three are reported.
-- The NNLS-fitted common schedule is economically perverse: on 38 book-years it
-  loads 326.30 per 1,000 on the 1.5 to 2.5 per cent band, 47.19 on the 2.5 to
-  5.0 per cent band and ZERO on the three deepest bands. That is evidence
-  against the common-schedule null the standardisation assumes.
-
-Positive control (required before the result is admissible). Synthetic two-book
-quarterly panel 2007Q1 to 2025Q4, true Q = 1 by construction, non-regulated
-deepest-band share falling 0.40 to 0.12 and 20 per cent of its accounts
-reclassified into the regulated book at 2016Q2. A5 run unchanged returns
-OVERTURNED on both criteria: severity-standardised Q covers 1.0 in 3 of 3 years
-(1.053, 1.001, 0.938) and the 2016Q2 break is -0.711 non-regulated against
-+0.143 regulated. Unstandardised Q on the control is 0.148 to 0.189.
-
-Registered SECOND control FAILED, and is reported as a failed prediction.
-Restricting both books to the deepest published band was predicted to move Q
-toward 1 by at least 25 per cent of the log distance. It moves Q AWAY from 1
-by 0.894, 0.803 and 0.946 of that distance. The severity standardisation closes
-only 0.220, 0.155 and 0.182 of it. The prediction about the direction of
-the composition confound was wrong; the primary control fires, so A5 is
-admissible.
-
-## Finding 5 - what does NOT survive: the level contrast
-
-Applying the same least-favourable rule to the LEVEL spread (non-regulated rate
-over regulated rate in the same year) over the same 6,720 cells:
-
-| year | min spread | 95% CI | winning cut |
-|---|---:|---|---|
-| 2010 | 0.034 | 0.033 to 0.035 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2010 |
-| 2011 | 0.039 | 0.038 to 0.040 | 1.7 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2011 |
-| 2012 | 0.048 | 0.047 to 0.050 | 1.7 / 30 / deepest band / Q2 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2012 |
-| 2013 | 0.050 | 0.049 to 0.052 | 1.7 / 29 / deepest band / Q1 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2013 |
-| 2014 | 0.058 | 0.056 to 0.060 | 1.7 / 30 / deepest band / Q1 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2014 |
-| 2015 | 0.048 | 0.044 to 0.053 | 1.6 / 29 / deepest band / Q4 / 1:2:4:8:16 / non2009 / f=0.00 / none / 2015 |
-| 2016 | 0.038 | 0.034 to 0.042 | 1.6 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / none / 2016 |
-| 2017 | 0.354 | 0.339 to 0.371 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2017 |
-| 2018 | 0.351 | 0.334 to 0.368 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2018 |
-| 2019 | 0.473 | 0.452 to 0.495 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2019 |
-| 2020 | 0.602 | 0.569 to 0.635 | 1.7 / 30 / deepest band / Q1 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2020 |
-| 2021 | 0.818 | 0.755 to 0.882 | 1.7 / 29 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2021 |
-| 2022 | 0.602 | 0.561 to 0.645 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / reg2009 / f=0.00 / k=3 / 2022 |
-| 2023 | 0.744 | 0.699 to 0.789 | 1.7 / 30 / deepest band / prevQ4 / 1:2:4:8:16 / non2009 / f=0.00 / k=3 / 2023 |
-| 2024 | 0.961 | 0.910 to 1.015 | 1.7 / 30 / item 5 / prevQ4 / fitted / reg2009 / f=0.00 / k=3 / 2024 |
-| 2025 | 0.954 | 0.905 to 1.003 | 1.7 / 30 / item 5 / Q1 / fitted / reg2009 / f=0.00 / k=3 / 2025 |
-
-The minimum is below 1.0 in ALL 16 years. The 4.242 level spread of Finding 1
-can be driven to 0.961 in 2024 and to 0.034 in 2010. The paper therefore does
-NOT claim that the non-regulated book dispossesses more per arrears case; it
-claims that its conversion of arrears into possession did not fall while the
-regulated book's fell six to seven-fold, which is what survives.
-
-The asymmetry is structural. The level spread compares two books at one date,
-so any reweighting between them moves it directly. Q is a ratio of ratios, so
-only an adjustment that changes DIFFERENTLY in the two books over time can
-move it.
-
-## Finding 6 (secondary, WEAKENED) - procedural friction without conduct regulation
-
-Purpose: to separate "any friction between arrears and sale compresses the
-level" from "a conduct perimeter compresses the level". Judicial foreclosure is
-procedural friction with no conduct-regulation content.
-
-Freddie loan-level sample, panel end 202509. 181,514 severity entrants;
-145,112 with at least 60 months of follow-up. A4 verdict: WEAKENED.
-
-WHAT SURVIVED, and is used:
-
-- Follow-up-equalised judicial over non-judicial median months from severity
-  entry to forced sale within 60 months: 1.33 to 2.25 in every entry year 2000
-  to 2019; below the registered 1.25 threshold only in the 2020 cohort, 1 of 22
-  years, under all four assignments of the five contested states.
-- Pooled duration ratio 1.727. Leave-one-state-out over the 13 states above 5
-  per cent of severity entries: largest movement 10.5 per cent (Florida),
-  inside the registered 25 per cent.
-- Permutation control, 1,000 draws, SEED=0: observed 1.727 outside the null
-  interval [0.750, 1.417], p = 0.000.
-
-WHAT DID NOT SURVIVE, and is DROPPED:
-
-- The level difference in P(forced sale within 60 months of entry). Its sign
-  flips between the two competing-risk extremes in 5 to 6 of 22 entry years
-  depending on classification; its absolute value exceeds 10 percentage points
-  in 7 to 9 of them; and the pooled difference of -9.66 points lies INSIDE the
-  permutation null interval [-10.45, +11.62] with p = 0.083. A contrast a
-  random relabelling of states reproduces is not evidence. No level statement
-  is made from this arm.
-
-Limits stated rather than buried: different estimand from the main arm (cohort
-duration against period rate, so no number crosses between them); inference at
-loan level while judicial status varies at state level; and the arm is
-WEAKENED by its own adjudication.
-
-## Finding 7 - what could not be identified
-
-The cross-country comparison is withdrawn. The reason, without restating any of
-its numbers:
-
-- A1 replaced the stock denominator with an identically constructed entry-flow
-  denominator and recomputed on entry cohorts. The registered cohort statistic
-  fell below the registered threshold in 9 of 12 covered entry years (75.0 per
-  cent, above the registered 50 per cent ceiling), and the flow-matched ratio
-  inverted relative to the stock-based one in 6 of 16 years. OVERTURNED.
-- A2 enumerated the published definitional choices on both sides (583,200
-  non-year cells, derived programmatically). The min-over-grid ratio fell below
-  the registered substantiality threshold in 15 of 16 years (93.8 per cent) and
-  reversed the ordering of the two countries, at counts above 30 events on both
-  sides, in 14 years. OVERTURNED.
-- A3 compared between-country dispersion with the dispersion produced inside
-  each country by defensible measurement choices alone. The statistic was below
-  1.0 in 15 of 15 covered years, pooled 0.516, and the permutation p-value
-  against random reassignment of country labels was 1.000, meaning the observed
-  between-country signal is SMALLER than under random relabelling. OVERTURNED.
-
-Reading: on published aggregates with incompatible severity units bridged by a
-crosswalk, the comparison is not identified. Instrument noise exceeds
-institutional signal. That is a result about the design, and it is why this
-paper is a within-country paper.
-
-## Mechanical fixes recorded
-
-(a) THE LEAST-FAVOURABLE CUT NOW USES A DERIVED CANDIDATE SPACE. The previous
-draft's space of 164 cuts was hand-written and omitted dimensions the pipeline
-varies, including the possession-sales numerator, the loan-book denominator and
-the severity schedule. The new space is parsed out of the sources
-(`12_within_perimeter.py:135`) and has 6,720 non-year cells. Those omitted
-dimensions are exactly the ones that produce the least-favourable value in the
-pre-2019 years, so the omission was not harmless. The winning cut is printed
-beside every reported number, in the tables above and in
-`results/within_perimeter.json`.
-
-(b) WITHDRAWAL IS EXECUTED REPOSITORY-WIDE AND CHECKED.
-`13_withdrawal_sweep.py` harvests the withdrawn claims' distinctive numbers
-from the artefacts that computed them, rather than from a typed list, adds a
-register of distinctive phrases, and greps every markdown, Python, text, CSV,
-JSON and Word file in the workspace. Surfaces are classified. CLAIM-BEARING
-surfaces (this file, `manuscript/MANUSCRIPT.md`,
-`manuscript/response-to-reviewers.md`, `code/9v_visual_abstract.py`,
-`references/VERIFICATION.md`) must carry no withdrawn number and no hard
-phrase, and the sweep exits non-zero if they do. AUDIT-TRAIL surfaces (the
-attack register, the run logs, the withdrawn pipeline's scripts and JSON) are
-expected to carry them and are counted, not cleaned, because they are the
-record. `figures/visual_abstract.png` was regenerated from
-`code/9v_visual_abstract.py`, which was rewritten to read only
-`results/within_perimeter.json`; the figure previously carried four withdrawn
-claims (the cross-country point estimate, the quoted floor, the Irish funnel
-stages and the withdrawn severity-matching cells) and now carries none.
-
-ONE ARTEFACT IS KNOWINGLY STALE. `manuscript/UK37.docx` was NOT regenerated at
-this revision, by instruction. It still contains the withdrawn cross-country
-claim. The sweep reports it under `stale_by_instruction`. It should not be
-circulated, and it must be regenerated from the current
-`manuscript/MANUSCRIPT.md` before any submission.
-
-(c) METHODS NOW MATCH THE CODE. `14_methods_code_check.py` resolves each of 17
-statistics named in the manuscript's Method section to exactly one line of
-source by regular expression, so the map cannot go stale silently. Two carried
-corrections, both in the United States arm:
-
-1. SEVERITY ENTRY (window). Methods said the duration runs from the month the
-   loan reaches 180 days past due. The code runs it from `default_period`,
-   which the shared builder defines as the FIRST CREDIT-EVENT month, the
-   earlier of the first month at CLDS >= 6 and the first month carrying a
-   zero-balance code in {02, 03, 09}
-   (`_shared-credit-data/code/gse_freddie.py:495`). On the ever-D180
-   restriction used here it is at or before the D180 month, so the window opens
-   at or before the stated point. Methods corrected.
-2. THE LOWER COMPLETION QUANTILE (estimator). Methods named the 40th percentile
-   of time to completion as the estimand. The code applies a data-adaptive rule
-   that takes the HIGHEST candidate quantile reached in both arms from
-   `FALLBACK_Q_CANDIDATES = [0.40, 0.25]` (`code/09_us_km.py:52`). This draft
-   does not report that quantile at all, and Methods records the selection rule
-   rather than the realised value.
-
-## Claims withdrawn at this rebuild
-
-1. The entire England and Wales against Ireland matched-severity comparison, at
-   every perimeter pairing, in every year, at every convention and at every
-   matched-severity cell. Withdrawn: A1, A2 and A3 all returned OVERTURNED.
-2. The least-favourable-cut statements attached to that comparison, at every
-   scope. Withdrawn with it, and in any case computed over a hand-written
-   candidate space.
-3. The composition-null bound that tested it, and its per-year verdicts.
-   Withdrawn: it bounded the withdrawn ratio, so with the ratio withdrawn it
-   has no claim to bound.
-4. The Irish funnel-stage description (proceedings, orders and completions per
-   1,000 accounts). Withdrawn: it existed to interpret the withdrawn gap.
-   Ireland now appears only as a comparison that could not be identified.
-5. The Irish court-list, orders-granted and repossession-reconciliation
-   findings, and the Spanish flows panel. Withdrawn: all were support for the
-   withdrawn arm and none bears on the within-country claim.
-6. The whole-Enterprise FHFA benchmark. Withdrawn: it existed to locate the
-   withdrawn cross-country comparison against a United States population.
-7. The United States LEVEL contrast (the difference in eventual probability of
-   forced sale). Withdrawn: A4 found the sign flips between competing-risk
-   extremes in a quarter of entry years and the pooled difference is inside the
-   permutation null (p = 0.083).
-8. The 40th-percentile time-to-completion statistic. Withdrawn as a
-   Methods-versus-code mismatch: the code selects the quantile adaptively.
-9. The description of the United States duration as running from 180-day entry.
-   Corrected to the first credit-event month, per the shared builder.
-10. The claim that the previous draft's least-favourable cut was computed over
-    the space the pipeline varies. Withdrawn: it was hand-written and omitted
-    at least three dimensions the pipeline varies.
-
-## What survives
-
-- Between 2009 and 2024 the FCA-regulated book's possession rate per arrears
-  case fell 6.637-fold, from 169.78 to 25.58 per 1,000, while the non-regulated
-  book's did not fall, moving from 93.85 to 108.53 per 1,000. Q(2024) = 7.674
-  [7.313, 8.059].
-- Run on every year the return covers, Q rises from 1.018 (2010) to 7.674
-  (2024), excludes 1 in 15 of 16 years and reaches 1.5 in 12.
-- It survives severity standardisation under three schedules, a product-mix
-  bound at three times the buy-to-let possession rate, a geographic
-  reallocation of up to 15 per cent, both securitisation instruments, all six
-  denominator conventions, both possession numerators and all four denominator
-  bases.
-- The 2016 regulatory-boundary move does not explain it: the estimated break is
-  twice as large in the regulated book, and the pre-boundary basis already
-  gives 1.564 and 1.687 with intervals excluding 1.
-- Over 6,720 derived definitional cells the least-favourable cell in the
-  registered comparison window is 1.647.
-- What does NOT survive is the level contrast between the two books, which can
-  be pushed below 1 in every year of the panel, and the cross-country
-  comparison, which three registered attacks overturned.
+| 1 | M26's executable line count restated to 690 | applied in prose; the results objects already carried 690 |
+| 2 | M11's whole-span dispersion recomputed on the registered 68-quarter window | recorded and independently verified; the code line is NOT repaired, so the repository cannot regenerate the quoted interval |
+| 3 | two unsupported items struck from the register's A8.4 MAY list | applied as an APPENDED STRIKE, append-only, original text not overwritten |
+| 4 | C10 dropped as untestable, in the same terms M29a was dropped | applied; no tally effect |
+| 5 | M25's mandatory statement printed | applied, above |
 
 ## Provenance, caveats and known limits
 
-- The return is a United Kingdom book. A common jurisdictional scope error
-  cancels in Q; a differential one does not, and the f-bound is a one-sided
-  adversarial stand-in for it, not an elimination.
-- Band counts are reconstructed, not published: the band rows are percentages
-  of the loan book and the counts are percentage times item 35
-  (`v2common.py:240`), which is why denominators carry fractional values.
-- The severity standardisation is NOT a direct standardisation. The return does
-  not publish possessions by band, so band-specific intensities are not
-  identified; the adjustment is multiplicative under an assumed common
-  schedule, and the fitted schedule is perverse.
-- The buy-to-let share used in the product-mix bound is a share of BALANCES
-  (table 1.33, regulated item 16, non-regulated item 13, component rows are
-  percentages of the book), not of arrears cases, which the return does not
-  publish.
-- The base year 2009 was fixed by the ADVERSARY before any result was seen. No
-  base-year sensitivity is reported, and adding one would be a post-hoc
-  dimension the register does not contain.
-- 2020 and 2021 carry the least information in the panel, because a moratorium
-  applied to both books.
-- The comparison is descriptive. No causal identification of conduct
-  regulation's effect is claimed, and the dates named against the panel are a
-  reading of the timing.
-- The United States arm is a sample, is inferred at loan level while judicial
-  status varies at state level, and is WEAKENED by its own adjudication.
-- Five of the manuscript's 25 references are marked UNVERIFIED in
-  `references/verified.csv`, and the March 2016 boundary instrument is stated
-  from the return's structure and the conduct sourcebook rather than from an
-  independently verified citation.
+- The panel is not re-derived here. It is assembled by the loader the earlier
+  adjudicated work used, `code/v2r2/r2common.py mlar_panel()`, and wrapped for the
+  procedure by `code/meas/panels.py ew_panel()`. Every dated change the procedure
+  may use is held in one object, `code/meas/panels.py EW_CHRONOLOGY`.
+- The verdict binds one estimand on eight cells at a 0.20 width floor. It is not
+  a verdict on the return, on the publisher, or on any other quantity the return
+  carries, and it is not a clean bill of health either.
+- The demonstration set is one real series returning one terminal state. The
+  procedure's capability rests on synthetic controls, which are labelled
+  synthetic everywhere they appear.
+- MLAR is a regulatory census, so every standard error reported here is
+  model-based quasi-Poisson and none is design-based. The variance model assumes
+  independence of the annual counts, transfer of a quarterly-grain dispersion to
+  annual totals, and arrears denominators as known constants.
+- OI-1, recorded and not adjudicated: `code/meas/rereg.py m23_case()` builds its
+  whole-span limb by the same construction as `m11()` and therefore carries the
+  same 69-quarter window. The verdict is unaffected under either window, but the
+  manuscript quotes two lower bounds for the same estimator and must disclose or
+  reconcile that on the page.
+- OI-2, recorded and not adjudicated: the adjudication's prose and
+  `results/measurement_second.json` disagree on the readable document count. The
+  on-disk figures are the ones to quote: 20 documents, 186 PDF pages, 16 release
+  PDFs, one with no text layer, 19 searchable.
+- OI-3, recorded and not adjudicated: the deletion of the second application is
+  attributed to CONDITION A and to M30, never to M31.
+- OPERATIONAL HAZARD. `results/measurement.json` and
+  `results/measurement_reregistered.json` disagree on seven attack rows. Only
+  `results/measurement_final.json` is authoritative, and
+  `attacks/MEASUREMENT-RUN.md` transcribes the primary object only and does not
+  carry the re-registered results at all.
+- REACHABILITY. The Journal of Official Statistics ladder is reachable in one
+  more round only by a second real application. CONDITION B in the register
+  states exactly what would unlock it, a publisher statement dating the
+  phase-in completion to a quarter, plus the B1 to B5 gates. Absent that
+  statement no amount of further attack work moves the ladder, because the
+  deficiency is a missing real series and not a missing test.
+- RED TEAM, OPEN. `manuscript/RED-TEAM-CERTIFICATION.md` records
+  submission_ready False on 2026-08-02, three referees at major revision, eleven
+  blocking items and three Methods-against-code mismatches. That record governs
+  the manuscript and nothing in this file closes it.
+- PROCESS NOTE, recorded by the adjudicator: ANALYST A ran `git status` once,
+  read-only, which breaches the letter of the no-git rule. Nothing was staged,
+  committed or pushed.
+- Reference verification for the current 32-reference list is
+  `references/VERIFICATION.md`, rebuilt 2026-08-02 against
+  `references/MEASUREMENT-LIT.md`. `references/verified.csv` documents the
+  withdrawn 49-reference list and is retained as the record of that pass.
+
+## What is withdrawn, and where the record lives
+
+Nothing withdrawn is restated here, in any form. The drop register is
+`SPEC-MEASUREMENT.md` section 7, claim by claim, with the sweep targets beside
+each entry: D-Group 1 the four-jurisdiction comparison, D-Group 2 the United
+States arm, D-Group 3 the within-country finance claim including the round-2
+headline this file used to carry, D-Group 4 the method statements, and D-Group 5
+the round-3 and round-4 strikes. The additions layer is
+`attacks/CERTIFICATION-REPAIR-ROUND.md` under "Additions to the withdrawal target
+list", and the machine-readable list is the `withdrawal_target_list` field of
+`results/measurement_final.json`.
+
+The three claim-bearing artefacts of the withdrawn framing are under
+`superseded/` with a README stating what they were and why they are not the
+submission. They are reported by the sweep in full and separately, and are never
+counted towards a clean sweep.
+
+The sweep itself is `code/13_withdrawal_sweep.py`. It reads its targets from the
+certifications and the results objects and types none of them into the script,
+scans every readable file in the workspace, and exits non-zero on any surviving
+instance on a current surface. Its output is
+`results/withdrawal_sweep_measurement.json`.

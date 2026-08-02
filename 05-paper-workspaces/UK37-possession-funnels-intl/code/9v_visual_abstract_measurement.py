@@ -15,11 +15,20 @@ dispersion, not on counts.
   C  dispersion against the largest dispersion these counts can carry
   D  the screening primitive on the assembled panel of published series
 
+Panel D is rebuilt to attacks/REVISION-RULING.md, which demoted the panel: the
+certified count may not appear anywhere without the contrary-direction
+disclosure attached to it, because the panel fails for a different reason from
+the one diagnosed on sheet 1.7. The panel is not evidence for the
+dispersion-not-counts diagnosis and this figure does not carry it as evidence.
+
 Every number is read from results/measurement_final.json, the authoritative
-object named by the governing certification. Deterministic, SEED=0, no
+object named by the governing certification. The three disclosure figures are
+recovered from that object's own M34 rows and asserted against the values the
+ruling recomputed, so nothing here is illustrated. Deterministic, SEED=0, no
 randomness anywhere.
 """
 import json
+import statistics
 from pathlib import Path
 
 import matplotlib
@@ -60,6 +69,18 @@ n_capacity = sum(1 for r in rows
                  if r["H_screen_at_phi_min_grid"] * r["phi_min_grid"] >= 1.0)
 n_no_capacity = len(rows) - n_capacity                             # 222 and 23
 
+# ---- the contrary-direction disclosure the revision ruling makes mandatory --
+no_cap = [r for r in rows
+          if r["H_screen_at_phi_min_grid"] * r["phi_min_grid"] < 1.0]
+n_event_fail = sum(1 for r in rows if not r["event_floor_pass"])
+med_events_no_cap = statistics.median(r["min_endpoint_year_total"]
+                                      for r in no_cap)
+panel_med_phi = A["M34"]["real"]["phi_min_grid_median"]
+assert n_event_fail == 100, n_event_fail
+assert med_events_no_cap == 27.0, med_events_no_cap
+assert panel_med_phi == 1.59591, panel_med_phi
+assert n_no_capacity == 222 and n_capacity == 23
+
 n_lines = A["M26"]["real"]["n_executable_lines"]                    # 690
 n_true_seeds = A["M19"]["real"]["n_seeds"]
 n_survives = A["M19"]["real"]["n_SURVIVES"]                        # 21 of 21
@@ -75,17 +96,19 @@ plt.rcParams.update({
 })
 
 fig = plt.figure(figsize=(12.4, 8.9))
-gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 0.44],
+gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 0.56],
                       hspace=0.46, wspace=0.30,
-                      left=0.125, right=0.975, top=0.885, bottom=0.045)
+                      left=0.125, right=0.975, top=0.872, bottom=0.035)
 
-fig.suptitle("A published contrast that cannot be read: the binding constraint "
-             "is dispersion, not thin counts", fontsize=13.5, y=0.968)
-fig.text(0.5, 0.925,
-         "FCA and Bank of England, MLAR sheet 1.7: a regulated against "
-         "non-regulated compression contrast of 5.6965 on possessions per "
-         "arrears case, 2009 to 2025",
-         ha="center", fontsize=9.8, color=MID)
+fig.suptitle("A contrast a reader can form but cannot read: the binding "
+             "constraint is dispersion, not thin counts", fontsize=13.5,
+             y=0.968)
+fig.text(0.5, 0.932,
+         "FCA and Bank of England, MLAR sheet 1.7 supports a regulated against "
+         "non-regulated compression contrast of 5.6965\non possessions per "
+         "arrears case, 2009 to 2025; the producers publish the two items and "
+         "state no value for the comparison",
+         ha="center", va="top", fontsize=9.6, color=MID)
 
 # ---- A: the eight adjudicating cells against the event floor ---------------
 a = fig.add_subplot(gs[0, 0])
@@ -157,45 +180,66 @@ c.set_title("C.  Estimated dispersion against what the counts allow",
 
 # ---- D: the screening primitive on the assembled panel ---------------------
 d = fig.add_subplot(gs[1, 1])
-d.barh([1], [n_no_capacity], height=0.5, color=MID, edgecolor=INK, linewidth=0.8)
-d.barh([1], [n_capacity], left=[n_no_capacity], height=0.5, color=LITE,
+d.barh([1], [n_no_capacity], height=0.42, color=MID, edgecolor=INK,
+       linewidth=0.8)
+d.barh([1], [n_capacity], left=[n_no_capacity], height=0.42, color=LITE,
        edgecolor=INK, linewidth=0.8)
-d.set_yticks([1])
-d.set_yticklabels(["computed\npublished series"], fontsize=8.4)
+d.set_yticks([])
 d.set_xlim(0, n_computed * 1.02)
-d.set_ylim(0.4, 1.6)
+d.set_ylim(-0.35, 1.62)
 d.text(n_no_capacity / 2, 1, "%d" % n_no_capacity, ha="center", va="center",
        fontsize=12, color="white")
-d.text(n_no_capacity / 2, 0.66,
-       "unable to pass the width floor at any dispersion",
-       ha="center", va="center", fontsize=8.4, color=MID)
-d.text(n_computed, 1.34, "%d with the arithmetic capacity to pass"
-       % n_capacity, ha="right", va="center", fontsize=8.4, color=MID)
-d.set_xlabel("published quarterly count series in the screening panel")
-d.set_title("D.  %d of %d computed published series fail the width floor"
-            % (n_fail, n_computed), loc="left")
-for s in ("top", "right", "left"):
+d.text(n_no_capacity / 2, 1.36,
+       "counts alone insufficient at Poisson dispersion",
+       ha="center", va="center", fontsize=8.2, color=MID)
+d.text(n_computed, 0.63, "%d retaining the arithmetic capacity to pass"
+       % n_capacity, ha="right", va="center", fontsize=8.2, color=MID)
+d.text(0.0, 0.30,
+       "The panel fails for a different reason from the one diagnosed on sheet "
+       "1.7. Their median smaller\nendpoint year total is %d events, %d of the "
+       "%d computed rows fail the procedure's event floor of\n%d, and the "
+       "panel median dispersion at the most favourable defensible "
+       "specification is %s."
+       % (med_events_no_cap, n_event_fail, n_computed, int(EVENT_FLOOR),
+          panel_med_phi),
+       transform=d.get_yaxis_transform(), fontsize=8.0, va="top", color=INK)
+d.text(0.0, -0.06,
+       "That count of %d is a marginal and not a count for the cell in which "
+       "the event floor fails while the\nwidth floor passes, which is "
+       "structurally empty. The condition diagnosed on sheet 1.7 holds on the "
+       "%d,\nand two of those %d are this table's own two books. The panel is "
+       "an assembly of %d published\npossession and foreclosure series from "
+       "five publishers and is not a sample of published statistics."
+       % (n_event_fail, n_capacity, n_capacity,
+          A["M34"]["real"]["n_series_assembled"]),
+       transform=d.get_yaxis_transform(), fontsize=8.0, va="top", color=MID)
+d.set_title("D.  What the screen can be run on: %d of %d computed published "
+            "series fail\n     the width floor, and not for this table's "
+            "reason" % (n_fail, n_computed), loc="left", fontsize=9.4)
+for s in ("top", "right", "left", "bottom"):
     d.spines[s].set_visible(False)
+d.set_xticks([])
 
 # ---- footer: the verdict, and what the procedure can return ----------------
 f = fig.add_subplot(gs[2, :])
 f.axis("off")
 f.add_patch(plt.Rectangle((0.0, 0.06), 1.0, 0.88, transform=f.transAxes,
                           facecolor="#f4f4f4", edgecolor=INK, linewidth=0.8))
-f.text(0.018, 0.79,
+f.text(0.018, 0.88,
        "VERDICT.  A documentation-first restriction procedure returns "
        "UNDERPOWERED at step 1, on the width floor, under both dispersion "
        "specifications.",
        transform=f.transAxes, fontsize=10, va="top")
-f.text(0.018, 0.53,
-       "THE PROCEDURE.  One module, no series-specific branch: zero matches "
-       "across %d executable lines, all five terminal states reachable, eight "
-       "of eight controls passing.\nIt returns COLLAPSES on a panel whose "
-       "contrast is false by construction, and SURVIVES at %d of %d seeds on "
-       "a panel whose true stable contrast is 5.000000."
+f.text(0.018, 0.62,
+       "THE PROCEDURE.  One module, no series-specific branch: a scan for "
+       "seven publisher and sheet identifiers returns zero matches across %d "
+       "executable lines,\nall five terminal states are reachable and eight of "
+       "eight controls pass. It returns COLLAPSES on a panel whose contrast is "
+       "false by construction,\nand SURVIVES at %d of %d seeds on a panel "
+       "whose true stable contrast is 5.000000."
        % (n_lines, n_survives, n_true_seeds),
        transform=f.transAxes, fontsize=9.3, va="top", color=INK)
-f.text(0.018, 0.215,
+f.text(0.018, 0.16,
        "No conclusion about conduct regulation follows, in any jurisdiction. "
        "The subject is whether a published number can be read.",
        transform=f.transAxes, fontsize=9.3, va="top", color=MID)

@@ -569,13 +569,15 @@ MAP = [
                 "2009 and 2025",
          provenance="/attacks/M34/real/series[0] (H 0.041911 at "
                     "phi_screen 580.40188 implies phi_max 24.3288)",
-         check="MISMATCH (scale, description only): section 2.8 says the "
-               "function 'forms the inverse count sum on the first and last "
-               "complete calendar years'. The code multiplies that sum by "
-               "4.0. A reader implementing the sentence as written gets a "
-               "phi_max four times too large and an H four times too large "
-               "(0.198266 rather than 0.049566 on a 2009 endpoint test). No "
-               "reported number is wrong; the Methods sentence is"),
+         check="OK as revised. The scale mismatch the red team raised is "
+               "discharged: section 2.8 now states the factor of 4 in prose, "
+               "prints the sum and the allowance as displayed equations with "
+               "the 4 and the 1.230769 in them, names the factor a "
+               "cardinality match to the primary estimand's eight cells "
+               "rather than a quarters-per-year conversion, and states that "
+               "omitting it gives an allowance and a headroom exactly four "
+               "times too large. A reader implementing the section as "
+               "written now reproduces the code"),
     dict(stat="Screening carrying factor",
          ms_lines=[96], value="1.230769",
          file="code/meas/meascore.py",
@@ -724,7 +726,7 @@ MAP = [
     dict(stat="Bridge interval, governing dispersion",
          ms_lines=[26, 131, 199], value="[0.6891, 5.8286]",
          file="code/meas/rereg.py",
-         anchor=r"^\s+span = M\.common_quarters\(pan\)$",
+         anchor=r"^\s+span = registered_span\(pan\)$",
          expect=2,
          scale="exponentiated 1.96 log interval; NO k factor, unlike the "
                "stable contrast",
@@ -733,36 +735,29 @@ MAP = [
                 "315.28811, SE 0.544697",
          provenance="/attacks/M11/real/by_dispersion/phi_span (repaired); "
                     "/repairs_applied[1]",
-         check="MISMATCH (window, code not manuscript): the anchor matches "
-               "TWICE, at m11 and again at m23_case, and both take the "
-               "panel's whole common span, 2009Q1 to 2026Q1, 69 quarters, "
-               "giving phi_span 331.1928 and the WITHDRAWN interval "
-               "[0.670966, 5.985667]. No line of code computes the quoted "
-               "[0.6891, 5.8286]; it exists only as repair 2 in "
-               "results/measurement_final.json, verified by hand. I "
-               "reproduced both windows independently: 68 quarters gives "
-               "[0.689051, 5.828569] and 69 gives [0.670966, 5.985667]. The "
-               "manuscript quotes the registered one, which is correct, but "
-               "the repository cannot regenerate it"),
+         check="OK as repaired. The anchor matches TWICE, at m11 and at "
+               "m23_case, and both now call registered_span(pan), the helper "
+               "at rereg.py:51 that intersects 2009Q1 to 2025Q4 with the "
+               "panel's common quarters and returns 68 quarters. It is no "
+               "longer M.common_quarters(pan), which reaches 2026Q1 and gave "
+               "the unregistered 69-quarter phi_span 331.1928 and the "
+               "withdrawn interval [0.670966, 5.985667]. The quoted "
+               "[0.6891, 5.8286] is now produced by code and not only by "
+               "repairs_applied: phi_span 315.28811, SE 0.544697, "
+               "[0.689051, 5.828569]"),
     dict(stat="Bridge lower bounds under the two reclassification dispersions",
-         ms_lines=[133, 199], value="0.732701 and 0.670966",
+         ms_lines=[133, 199], value="0.732701 and 0.689051",
          file="code/meas/rereg.py",
          anchor=r"^def m23_case\(pan, chron=None\):",
          scale="ratio scale lower bound",
          estimator="same bridge SE at phi_registered and at phi_span",
-         window="registered limb 0.732701 is on phi 280.05281; the 0.670966 "
-                "limb is on the 69-QUARTER phi_span 331.1928",
+         window="ONE window, the registered 68 quarters: the 0.732701 limb "
+                "is on phi 280.05281 and the 0.689051 limb on phi_span "
+                "315.28811",
          provenance="/attacks/M23/real/by_dispersion; "
-                    "/open_inconsistencies_recorded_not_adjudicated[0]",
-         check="MISMATCH (window, internal to the manuscript): lines 131 and "
-               "133 sit in adjacent sentences and both call the same "
-               "quantity the governing-dispersion bridge bound, but line 131 "
-               "quotes 0.6891 on the 68-quarter window and line 133 quotes "
-               "0.670966 on the 69-quarter one. Line 199 repeats both. The "
-               "certification licenses each separately (C11 and C23) and "
-               "OI-1 records that m23_case shares m11's defect, but the "
-               "manuscript nowhere tells the reader the two bounds are on "
-               "different windows"),
+                    "/certified_sentences_for_the_manuscript[16]"
+                    "/figure_restatement",
+         check="OK as repaired and revised. OI-1 is resolved. The governing bridge lower bound now has ONE value, 0.689051 quoted 0.6891, identical at M11 and M23, because both call registered_span(). 0.670966 is the same estimator on the unregistered 69-quarter window, is produced by no code path, and appears nowhere in the manuscript. Section 3.3 states in terms that the two bounds it prints, 0.732701 and 0.689051, are two dispersions on the same registered window of 68 quarters"),
     # ----------------------------------------------- 3.4 verdict and floors
     dict(stat="Interval bound ratios under the four enumerated dispersions",
          ms_lines=[139], value="21.78435, 517.33873, 3.03622, 3.78687",
@@ -962,8 +957,35 @@ def resolve(entry):
     return (hits, [lines[h - 1].strip() for h in hits]), None
 
 
+# --------------------------------------------------------------------------
+# The manuscript was rewritten between rounds, so the declared ms_lines are a
+# drafting record and not a check. This resolves each entry's printed figures
+# against the CURRENT manuscript mechanically: any figure carrying three or
+# more decimal places, or a thousands separator, is unambiguous enough to
+# locate. An entry whose figures have vanished from the manuscript is reported,
+# because that is how a statistic gets silently dropped in a rewrite.
+# --------------------------------------------------------------------------
+FIGURE_RE = re.compile(r"\d+\.\d{3,}|\d{1,3},\d{3}")
+
+
+def refresh_ms_lines(entry, ms_lines_text):
+    figs = FIGURE_RE.findall(entry.get("value", "") or "")
+    if not figs:
+        return None, []
+    found, missing = set(), []
+    for f in figs:
+        hit = [i + 1 for i, ln in enumerate(ms_lines_text) if f in ln]
+        if hit:
+            found.update(hit)
+        else:
+            missing.append(f)
+    return sorted(found), missing
+
+
 def main():
     rows, bad = [], []
+    ms_text = (WS / MS).read_text().splitlines()
+    absent = []
     print("=" * 78)
     print("UK-37 MEASUREMENT: METHODS-VERSUS-CODE MAP")
     print("=" * 78)
@@ -975,9 +997,14 @@ def main():
             continue
         hits, srcs = got
         mism = e["check"].startswith("MISMATCH")
+        machine, missing = refresh_ms_lines(e, ms_text)
+        if missing:
+            absent.append({"statistic": e["stat"], "figures": missing})
         rows.append({"statistic": e["stat"],
                      "manuscript_file": MS,
                      "manuscript_lines": e["ms_lines"],
+                     "manuscript_lines_resolved_now": machine,
+                     "figures_not_found_in_manuscript": missing,
                      "manuscript_value": e["value"],
                      "script": e["file"],
                      "line": hits[0] if len(hits) == 1 else hits,
@@ -994,8 +1021,12 @@ def main():
             print(f"    {e['check']}")
     n_mis = sum(1 for r in rows if r["verdict"] == "MISMATCH")
     ok = not bad
+    if absent:
+        print("\nFIGURES DECLARED IN THE MAP BUT ABSENT FROM THE MANUSCRIPT:")
+        for a in absent:
+            print(f"  {a['statistic'][:58]}: {', '.join(a['figures'])}")
     print(f"\nANCHORS RESOLVED: {ok}   statistics mapped: {len(rows)}   "
-          f"mismatches: {n_mis}")
+          f"mismatches: {n_mis}   entries with an absent figure: {len(absent)}")
     out = {
         "script": "code/14m_methods_code_check_measurement.py",
         "role": "protocol v2 mechanical rule 3, Methods against code, for the "
@@ -1008,6 +1039,7 @@ def main():
         "n_mismatches": n_mis,
         "all_anchors_resolved": ok,
         "failures": bad,
+        "entries_with_a_figure_absent_from_the_manuscript": absent,
         "checked_dimensions": ["scale", "estimator", "window"],
         "map": rows,
     }

@@ -331,9 +331,12 @@ complaint.
   completed study, and UK-37 must be explicit that it reports a *design-based minimum detectable
   effect* using the observed dispersion as a variance input, not a retrospective observed power.
   Omitting this invites the single most damaging referee objection available.
-- **Altman and Bland (1995), BMJ 311:485.** Absence of evidence is not evidence of absence. The one
-  sentence that licenses UK-37's adjudicated double refusal: neither reporting `rho_stable = 3.62`
-  nor withdrawing the contrast as an artefact is supported.
+- **Altman and Bland (1995), BMJ 311:485.** Absence of evidence is not evidence of absence. Cite for
+  the general point that a wide interval is not a null result. STRUCK 2026-08-02: the gloss that
+  previously stood here named the restricted point estimate and framed the paper's lead as a double
+  refusal. Both are withdrawn; the original wording is preserved in the struck-record section at the
+  foot of this file. Use the certified M22 and M23 sentences instead, each on its own, and name no
+  point value.
 - **Lakens (2017), Social Psychological and Personality Science 8(4):355-362.** Equivalence tests.
   Cite when explaining why the paper does *not* claim equivalence either: the interval
   [0.775, 16.884] is far too wide for any equivalence bound, which is itself the finding.
@@ -716,10 +719,15 @@ paragraph content.
    to UK mortgage possessions". Whatever the wording, the diagnostic must be the subject and MLAR the
    object, or the paper reads as a failed finance paper.
 
-2. **Lead with the double refusal, do not bury it.** The adjudicated result is unusual and it is the
-   selling point: the data license neither the headline (`rho_full = 5.6965`, or the restricted
-   `rho_stable = 3.62`) nor the withdrawal. Frame this as a *determinate* verdict with two named
-   sides, and anchor it on Altman and Bland (1995) and Hoenig and Heisey (2001).
+2. **STRUCK 2026-08-02. Do not use this advice.** The item that stood here told the writer to lead
+   with a double refusal and named a restricted point estimate. The framing was overturned at C24
+   and the point estimate is on the withdrawal target list. The original wording is preserved in the
+   struck-record section at the foot of this file. What may be written instead is the certified pair,
+   separately and without any point value: M22, that the governing interval's upper-to-lower bound
+   ratio exceeds 2.20 under every dispersion choice the register enumerates, so it cannot separate
+   the ladder's thresholds; and M23, that of the three registered reclassification conditions the
+   first two hold and the third fails. Neither may be packaged as the paper's lead, and no sentence
+   may assert what the two of them jointly license.
 
 3. **Two independent failures, presented as a sieve.** Structure the contribution as an ordered test:
    (i) is there a documented perimeter or definitional move inside the comparison window, evidenced
@@ -765,3 +773,65 @@ paragraph content.
 10. **Do not use the word "underpowered" in the abstract without immediately defining it as a
     design-based MDE.** A general-audience referee will read "underpowered" as "small sample", which
     is the one thing this is not. The counts are large; the variance is the problem.
+
+---
+
+## STRUCK 2026-08-02, and why. The record of two withdrawals in this file
+
+Appended after `attacks/CERTIFICATION-REPAIR-ROUND.md` (round 4) and the
+repository withdrawal sweep. The two items below were live in this file, one as
+a reference gloss and one as drafting advice the writer was being told to
+follow. Both are struck. They are preserved verbatim here rather than deleted,
+because protocol v2 requires the record of a strike to survive the strike, and
+because a reader of the file needs to know what the advice used to say in order
+to recognise it if it has already leaked into a draft.
+
+Nothing in this section is guidance. Nothing in it may be quoted, reused or
+carried into any draft.
+
+### Struck item 1. Strand E, the Altman and Bland gloss
+
+Original wording, verbatim:
+
+> Absence of evidence is not evidence of absence. The one sentence that licenses
+> UK-37's adjudicated double refusal: neither reporting `rho_stable = 3.62` nor
+> withdrawing the contrast as an artefact is supported.
+
+Why struck. Two defects, either sufficient. First, it names the restricted point
+estimate, which is on the withdrawal target list at D21 and again at D-Group 5
+entry D30 of `SPEC-MEASUREMENT.md`, in any form including a bracketed, weakened
+or illustrative one. Second, the double-refusal framing was overturned at C24;
+the two refusals are certified individually, at M22 and M23, and nothing
+certifies the conjunction or licenses a single sentence built on it.
+
+The reference itself is unaffected and stays in the list.
+
+### Struck item 2. Framing advice item 2
+
+Original wording, verbatim:
+
+> Lead with the double refusal, do not bury it. The adjudicated result is
+> unusual and it is the selling point: the data license neither the headline
+> (`rho_full = 5.6965`, or the restricted `rho_stable = 3.62`) nor the
+> withdrawal. Frame this as a determinate verdict with two named sides, and
+> anchor it on Altman and Bland (1995) and Hoenig and Heisey (2001).
+
+Why struck. Same two defects, and worse in kind than item 1, because this is an
+instruction to the writer rather than a note beside a citation. It tells the
+writer to lead the paper on the framing C24 overturned, and it supplies the
+struck point estimate in the same breath. It survived three rounds of
+certification because the sweep before round 4 did not read this file as a
+current surface.
+
+What replaces it is already in the file at framing advice item 2: the certified
+M22 and M23 sentences, written separately, with no point value named and no
+sentence asserting what the two of them jointly license.
+
+### Standing note for this file
+
+`references/MEASUREMENT-LIT.md` is a CURRENT surface for
+`code/13_withdrawal_sweep.py`. Drafting advice written into it is read by the
+sweep exactly as manuscript text is, and rightly so, since advice that names a
+withdrawn quantity is how a withdrawn quantity gets back into a draft. Any
+future advice added here must be checked against the `withdrawal_target_list`
+field of `results/measurement_final.json` before it is written.

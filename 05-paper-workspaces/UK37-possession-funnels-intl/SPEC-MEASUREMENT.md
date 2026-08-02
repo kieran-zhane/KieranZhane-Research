@@ -210,7 +210,8 @@ one.
 **Five. The marginal cost is genuinely lower than the first application.** The
 four positive controls are series-agnostic: A, B, C1 and C2 are synthetic
 panels built inside the procedure and reused unchanged. The verdict scale, the
-power floors, the tiling identity and the inference machinery all transfer.
+power floors, the multiplicative decomposition check and the inference machinery
+all transfer.
 What does not transfer, and is the whole cost, is the documentation work and a
 fresh blind adversarial cycle.
 
@@ -354,9 +355,12 @@ D is the generalisation of the restriction test at
    labelled under the same perimeter, with a buffer after the last plausible
    relabelling date long enough for the publication's own pipeline lag. Excise
    the bridge. No endpoint year may be a suppression year.
-3. **Compute and check the tiling identity.** rho_full must equal
+3. **Compute and check the multiplicative decomposition.** rho_full must equal
    rho_pre x rho_bridge x rho_post to a log residual below 1e-9. A larger
-   residual means the panel was not held fixed and the run is void.
+   residual means the panel was not held fixed and the run is void. This is a
+   run-validity gate and never a finding; the name was changed at round four
+   when the claim form was struck, and the change is recorded at section 7,
+   D-Group 5, entry D27.
 4. **Carry the clean evidence across the claimed span.** rho_stable =
    exp(k [ln rho_pre + ln rho_post]), with k = S / (L_pre + L_post). This
    neither credits nor debits the excised bridge.
@@ -411,11 +415,11 @@ assert a contrast less than half the size of the straddling one: rho_pre =
 rho_full = 5.6965. *Statistic:* rho_pre = 1.687458, rho_post = 1.684499.
 *Tag:* ADJUDICATED.
 
-**C4.** The straddling contrast is arithmetically the product of the two
-label-stable segment contrasts and the excised bridge, exactly: the tiling
-identity rho_full = rho_pre x rho_bridge x rho_post holds with a log residual
-of 0.0 in all four registered variants, against a 1e-9 tolerance. *Statistic:*
-`tiling_identity_log_residual` = 0.0 for V1 to V4. *Tag:* ADJUDICATED.
+**C4.** STRUCK at round three. M4 returned OVERTURNED and the certification
+dropped C4 from the claim list entirely rather than weakening it. Demoted to
+section 7, D-Group 5, entry D27, where the claim text and its sweep targets are
+recorded. The multiplicative decomposition survives ONLY as the procedure's own
+run-validity gate at section 5 step 3, never as a finding.
 
 ### Part B. What the publisher's own documentation says
 
@@ -438,12 +442,10 @@ arrears cases were reclassified as possessions, increasing the stock, with the
 increase not fully reflected in the new possessions number because it is a
 correction. *Statistic:* the sheet 1.7 note row at 2025Q2. *Tag:* ADJUDICATED.
 
-**C8.** The documented 2016 move is visible as a differential level shift of
-the size the register set in advance as material: gamma_R minus gamma_N is
--0.5182 with a 95 per cent interval of [-0.6899, -0.3466] at the workbook's own
-2016Q1 date and -0.46868 with [-0.7014, -0.2359] at 2016Q2, both exceeding
-0.35 in absolute value with intervals excluding zero. *Statistic:* the R2-A3
-step 2 estimator, Newey-West at four lags, run unchanged. *Tag:* ADJUDICATED.
+**C8.** STRUCK at round three. M8 returned OVERTURNED. Demoted to section 7,
+D-Group 5, entry D28, where the claim text and its sweep targets are recorded.
+The differential level shift at the documented date may not be reported as a
+finding, at either candidate date, at any precision.
 
 **C9.** The two candidate label moves inside the primary pre segment do not
 reach the same threshold, so the pre segment is not declared contaminated:
@@ -468,10 +470,12 @@ itself undecided: rho_bridge = 2.0040 with a 95 per cent interval of
 
 **C12.** The restricted statistic cannot be reported, because the primary
 variant fails the width floor: SE(ln rho_stable) = 0.7860 against a floor of
-0.20, giving an interval of [0.775, 16.884] on a point estimate of 3.6175, an
-upper-to-lower bound ratio of 21.78 against a permitted 2.20, and MDE80 =
-9.047 against the 1.751 the floor implies. *Statistic:* `power_check.width_floor`.
-*Tag:* ADJUDICATED.
+0.20, giving an interval of [0.775, 16.884], an upper-to-lower bound ratio of
+21.78 against a permitted 2.20, and MDE80 = 9.047 against the 1.751 the floor
+implies. *Statistic:* `power_check.width_floor`. *Tag:* ADJUDICATED. Restated
+2026-08-02: the point estimate the interval sits on is struck at section 7,
+D-Group 5, entry D30, and may not be named here or anywhere. The claim's status
+is unchanged, M12 SURVIVES; only the struck token is removed.
 
 **C13.** The failure is not a small-numbers problem: the event floor passes by
 a factor of 119 and the denominator floor by a factor of 78, and the sum of
@@ -528,20 +532,24 @@ the width floor in one case and the event floor in the other. *Statistic:*
 controls C1 (SE 0.2758) and C2 (minimum cell 20 possessions). *Tag:*
 ADJUDICATED.
 
-**C21.** A documented perimeter move, acting alone with no behavioural
-difference anywhere in the data, is sufficient to manufacture a published
-headline contrast of the size and direction the original specification
-predicted. *Statistic:* control A's rho_full = 2.9767 on a panel whose true
-contrast is 1.000 at every date, against the disclosed prior range of 2.6 to
-3.9. *Tag:* ADJUDICATED. This is the paper's motivating demonstration and it
-is synthetic by design.
+**C21.** STRUCK at round three. M21 returned OVERTURNED. Demoted to section 7,
+D-Group 5, entry D29, where the claim text and its sweep targets are recorded.
+Control A's own headline of 2.9767 on a panel whose true contrast is 1.000 at
+every date remains quotable as a recorded control result, always labelled
+synthetic; what is struck is the comparison of that figure against the disclosed
+prior range, which is recorded at D29 and nowhere else.
 
 ### Part E. What is and is not licensed on MLAR
 
-**C22.** Reporting rho_stable = 3.62 as a restricted headline is not licensed,
-because the interval on it spans from 0.775 to 16.884 and separates nothing.
-*Statistic:* the width floor failure at C12. *Tag:* ADJUDICATED
-(`V2-RESTRICTION-RUN.md`, closing section).
+**C22.** NARROWED at round four; the round-three wording is STRUCK. The
+restricted point estimate may not be named at all, so the claim may no longer be
+stated as a refusal to report a specific value. Demoted to section 7, D-Group 5,
+entry D30. The certified round-four replacement, M22 SURVIVES, is that the
+governing interval on the stable contrast has an upper-to-lower bound ratio above
+2.20 under every dispersion choice the register enumerates, at 21.78435,
+517.33873, 3.03622 and 3.78687, so it cannot separate the ladder's thresholds of
+1.50 and 2.20. *Statistic:* `results/measurement_final.json`, attacks M22.
+*Tag:* ADJUDICATED (`attacks/CERTIFICATION-REPAIR-ROUND.md`, C22 narrowed).
 
 **C23.** Withdrawing the contrast as a measurement artefact is equally not
 licensed: the registered three-part reclassification finding did not fire,
@@ -556,12 +564,16 @@ data the England and Wales regulated versus non-regulated compression contrast
 cannot be separated from the documented 2016 perimeter move. *Statistic:* the
 conjunction of C17, C22 and C23. *Tag:* ADJUDICATED.
 
-**C25.** An undocumented break scan over the adjudicating windows fires in 9 of
-45 candidate quarters, at 2015Q4, 2021Q1, 2021Q3, 2021Q4, 2022Q1 and 2025Q1
-through 2025Q4, with the largest at 2015Q4 (-0.4104, [-0.599, -0.222]); under
-the registered rule this can only cap a verdict and never relocate a window,
-and it is inert here because the verdict is UNDERPOWERED. *Statistic:*
-`undocumented_break_scan`. *Tag:* ADJUDICATED.
+**C25.** DROPPED at round four under its own registered drop condition, not
+merely untested: no rung of the planted-shift ladder clears the registered null
+p99. Demoted to section 7, D-Group 5, entry D31, where the claim text, the
+firing counts and the selected quarter are recorded. What is due instead is the
+registered MANDATORY statement: the scan's detection floor lies above the break
+it selected, since the smallest planted shift the ladder tests, 0.5 log points,
+exceeds the observed maximum absolute difference of 0.41044, so the break the
+scan selected may not be used at M28 or anywhere else. *Statistic:*
+`results/measurement_final.json`, repairs_applied entry 5. *Tag:* ADJUDICATED
+(`attacks/CERTIFICATION-REPAIR-ROUND.md`, M25 DROPPED).
 
 ### Part F. The generalised procedure (NEW)
 
@@ -582,15 +594,10 @@ realised width-floor outcomes agree on every series in the demonstration set.
 adjudicated numbers, but the claim that H PREDICTS the floor outcome on other
 series is not, and it is the falsifiable part.
 
-**C28.** Documentation-first segmentation is not equivalent to break-search
-segmentation: on MLAR the publisher's own date (2016Q1) and the largest
-data-driven break inside the adjudicating windows (2015Q4) are different
-quarters, and a break-search rule would have placed at least one window
-boundary where the documentation does not. *Statistic:* the comparison of
-`mlar_note_changes` dates against `undocumented_break_scan.firing_quarters`,
-with the segmentation each rule produces and the verdict each yields. *Tag:*
-NEW. The component dates are ADJUDICATED; the claim that the two rules produce
-different segmentations and different verdicts is NEW.
+**C28.** STRUCK at round three and again at round four. M28 returned OVERTURNED,
+and M25's drop then removed the break this claim compares the documentation
+against, so the comparison has no second term. Demoted to section 7, D-Group 5,
+entry D32, where the claim text and its sweep targets are recorded.
 
 **C29.** The width floor, and not the event floor or the denominator floor, is
 the binding constraint on published administrative count comparisons: across
@@ -613,12 +620,11 @@ transcribed chronology, one dated entry per event, each carrying a page-level
 provenance reference to a Central Bank of Ireland publication. *Tag:* NEW.
 If this claim fails, section 3.3 fires and the second application is deleted.
 
-**C32.** The restriction procedure run unchanged on that series returns a
-terminal state, with its four positive controls passing on the Irish panel.
-*Statistic:* the verdict, the segment contrasts, the bridge, the tiling
-residual, phi, the three floors and the four control verdicts. *Tag:* NEW.
-The DESIGNER registers no expectation about which terminal state, and the
-ADVERSARY must set the falsification condition without one.
+**C32.** STRUCK at round four. M32 is VOID, recorded by the section 6 coupling
+on M30 and not computed, because M30 step 2 overturned the admissibility of the
+estimand on that publisher's own rows. Demoted to section 7, D-Group 5, entry
+D33. No contrast, verdict, segment, bridge, dispersion, floor outcome or terminal
+state for that series may be reported anywhere.
 
 **C33.** At least one series in the demonstration set exercises a terminal
 state that MLAR does not, so the procedure is shown to discriminate between
@@ -629,11 +635,16 @@ rather than engineered around if it does.
 
 ### Part H. The screening panel (NEW)
 
-**C34.** The overdispersion of published possession and foreclosure count
-series is far above Poisson as a rule and not as an exception, so
-interval-based readings of headline ratios computed from them are
-systematically overconfident. *Statistic:* phi and H for every series in the
-screening panel, with the count of series at H < 1. *Tag:* NEW.
+**C34.** STRUCK at round four as a dispersion claim. M34 returned OVERTURNED and
+only the count form survives. Demoted to section 7, D-Group 5, entry D34, where
+the claim text and its sweep targets are recorded. The certified replacement is
+a bare count and nothing more: 245 of 245 computed published series fail the
+width floor, with 222 of them unable to pass at any dispersion, the complement
+being the 23 with the arithmetic capacity to pass. No generality claim about
+published statistics, and no statement about what interval-based readings of
+them are, is licensed by that count. *Statistic:* the M34 panel rows in
+`results/measurement_final.json`. *Tag:* ADJUDICATED as a count only
+(`attacks/CERTIFICATION-REPAIR-ROUND.md`, part three).
 
 **C35.** MLAR's dispersion is not an outlier within that panel. *Statistic:*
 MLAR's phi and H against the panel's distribution, with the rank reported.
@@ -642,16 +653,10 @@ and the paper's generality claim is weakened accordingly.
 
 ### Part I. Reflexive claims about the certification chain itself (NEW)
 
-**C36.** The attack that motivated this restriction test was recorded as
-admissible while its own two-sided control had failed: R2-A3's claim-TRUE
-control is recorded returning OVERTURNED with `fires: false`, and R2-A3 is
-nonetheless recorded `admissible: true` with its OVERTURNED verdict standing in
-the round-two tally, which protocol v2 section 2 does not permit.
-*Statistic:* the recorded control verdicts and admissibility flag in
-`attacks/v2r2_results.json`. *Tag:* ADJUDICATED as a recorded fact
-(`V2-RESTRICTION-RUN.md`, section "Two findings the ADVERSARY asked to have
-checked"); the CONSEQUENCE for R2-A3's verdict is NEW and must be adjudicated
-before the paper leans on R2-A3 for anything.
+**C36.** STRUCK at round three. M36 returned OVERTURNED. Demoted to section 7,
+D-Group 5, entry D35, where the claim text and its sweep targets are recorded.
+The paper leans on R2-A3 for nothing, so nothing downstream depends on the
+consequence this claim asked to have adjudicated.
 
 **C37.** A positive control can be registered with the confound running in the
 wrong direction and still be recorded as passing: R2-A3's literal claim-FALSE
@@ -723,26 +728,87 @@ two uses rather than deleting the file names.
 | **D25** | Any statement that the cross-country arm is retained as a limitation, a motivating example or an illustration | protocol v2 requires withdrawal to be complete, and the previous rebuild's own record shows withdrawn claims surviving verbatim in unedited sections |
 | **D26** | The four-jurisdiction framing in the workspace directory name's implied scope | the workspace directory keeps its name for path stability; no manuscript text may describe the paper as an international comparison |
 
+### D-Group 5. Struck at rounds three and four, and demoted here from section 6
+
+Added 2026-08-02, after `attacks/CERTIFICATION-REPAIR-ROUND.md`. Groups 1 to 4
+carry rounds one and two; this group carries the round-3 and round-4 strikes,
+which section 6 had gone on registering as live claims. Each entry below names
+the claim it demotes, and section 6 now carries a STRUCK pointer in its place.
+The first block is claim-numbered. The second block is the additions layer of
+the round-4 certification, which strikes quantities rather than numbered claims.
+
+| id | dropped claim | why | sweep targets |
+|---|---|---|---|
+| **D27** | C4, that the straddling contrast is exactly the product of the two label-stable segment contrasts and the excised bridge, the tiling identity, holding with a log residual of 0.0 in all four registered variants | M4 OVERTURNED; the certification dropped C4 from the claim list entirely rather than weakening it | "tiling identity", "log residual of 0.0", `tiling_identity_log_residual` quoted as a result. RETAINED USE: the multiplicative decomposition remains the procedure's run-validity gate at section 5 step 3, under that name and never as a finding |
+| **D28** | C8, that the documented 2016 move is visible as a differential level shift of the size the register set in advance as material | M8 OVERTURNED | 0.5182, 0.6899, 0.3466, 0.46868, 0.7014, 0.2359, and the gamma_R minus gamma_N difference quoted as a finding at either candidate date |
+| **D29** | C21, that a documented perimeter move acting alone is sufficient to manufacture a published headline contrast of the size and direction the original specification predicted | M21 OVERTURNED | "2.6 to 3.9", "between 2.6 and 3.9", "the range the original specification predicted", "the prior the original specification disclosed". PERMITTED: control A's own 2.9767, always labelled synthetic |
+| **D30** | C22 in its round-3 wording, that reporting rho_stable = 3.62 as a restricted headline is not licensed | C22 narrowed at round four to the bound-ratio statement; the restricted point estimate may not be named at all, so a refusal to report a named value is itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and rho_stable quoted with any point value |
+| **D31** | C25, the undocumented break scan and its firing counts | M25 DROPPED under its own registered drop condition: no rung of the planted-shift ladder clears the registered null p99 (14, 16, 16, 16, 16 against 21.0, 28.01, 29.0, 29.0, 29.0) | "9 of 45", "11 of 45", the quarter label 2015Q4 in every form including any use of that break at M28 or elsewhere, and 0.41044 presented as a firing. PERMITTED: 0.41044 ONLY inside M25's mandatory statement, as the observed maximum the detection floor exceeds |
+| **D32** | C28, that documentation-first segmentation and break-search segmentation produce different segmentations and different verdicts on this series | M28 OVERTURNED, and M25's drop then removed the second term of the comparison | the quarter label named at D31, quoted as the largest data-driven break, and the paired comparison of the publisher's own date against it |
+| **D33** | C32, that the procedure run unchanged on the second series returns a terminal state with its four positive controls passing | M32 VOID, recorded by the section 6 coupling on M30 and not computed | "the Irish panel", and any contrast, verdict, segment, bridge, dispersion, floor outcome or terminal state for that series |
+| **D34** | C34 as a dispersion claim, that the overdispersion of published possession and foreclosure count series is far above Poisson as a rule so interval-based readings of them are systematically overconfident | M34 OVERTURNED; only the bare count survives | "far above Poisson as a rule", "systematically overconfident", and any reading of the panel as a statement about published statistics in general. PERMITTED: the count form alone, 245 of 245 with 222 unable to pass at any dispersion |
+| **D35** | C36, that the consequence of R2-A3's recorded admissibility defect must be adjudicated before the paper leans on R2-A3 | M36 OVERTURNED; and the paper leans on R2-A3 for nothing, so nothing downstream depends on it | "which protocol v2 section 2 does not permit", "breach of protocol" |
+
+| id | struck quantity | why | sweep targets |
+|---|---|---|---|
+| **D36** | C9 in its original form, that the pre segment is not contaminated so the integrity branch does not fire | M9 OVERTURNED. The branch cannot detect the shift it reads against at those dates, so its non-firing is uninformative. Now actively false rather than untested | 0.3363, 0.3429, 0.336268, 0.342909, "just below the 0.35 trigger", "the pre segment is not contaminated", "the integrity branch does not fire, so the segment is clean", and any reading of the branch's non-firing as evidence about the segment |
+| **D37** | C10 as a tested quantity, that 13.7 per cent of the regulated arrears denominator arrives in the move quarter | M10 INADMISSIBLE, its claim-TRUE control returning WEAKENED where SURVIVES was required, and the WEAKENED band unreachable by construction. DROPPED AS UNTESTABLE, in the same terms as M29a | 13.7 per cent presented as attacked or confirmed, and any sentence implying an admissible attack stands behind +20,414.5 or -9,748.75. PERMITTED: the two workbook figures as arithmetic with no attack behind them |
+| **D38** | The event-floor limb of C29 as an empirical result | DROPPED AS UNTESTABLE. It is an arithmetic consequence of two registered constants and belongs in Methods, labelled structurally empty | any sentence asserting the width floor binds before the event floor as a finding, "binding constraint" applied to the event-floor comparison, and any count for the cell in which the event floor fails and the width floor passes |
+| **D39** | Superseded round-3 figures now contradicted by admissible attacks | the round-4 run supersedes them | the bridge interval [1.7276, 2.3248], "the bridge is decided", "all three reclassification conditions fire", and "15 of 21" or "16 of 21" read as reliability failures of the procedure. PERMITTED: 15 of 21 as a near-threshold power rate on SYN-B |
+| **D40** | C26's executable line count | the supporting figure moved when `level_shift()` was repaired; C26 RESTATED to 690 with every certified property re-verified | 661. The sentence is now "zero matches across 690 executable lines" |
+| **D41** | Two items on the register's own A8.4 MAY list, found unsupported on independent recomputation | struck by APPENDED STRIKE at `attacks/ATTACK-REGISTER-MEASUREMENT.md` A8.4, append-only, original text not overwritten | "a bank to non-bank reclassification is dated by the publisher to 2014Q2", "five documents and 53 statistical releases searched". RESTATED TO: the quarter is the release's own reporting period and is not carried by the quoted sentence; and 20 documents, 186 PDF pages, 16 release PDFs, one with no text layer, 19 searchable |
+| **D42** | M11's printed whole-span dispersion and the interval it produced | the code takes the panel's whole common span, 69 quarters; the register fixes 68 | 331.1928, 0.558266, the interval [0.670966, 5.985667] as a pair. PERMITTED: 0.670966 alone, as M23's governing bridge lower bound, never attributed to M11 |
+| **D43** | M29b's row count written unqualified | the 246 rows are 245 computed screening series plus one demonstration row | "246 series" unqualified, "245 of 246". REQUIRED FORM: "146 of the 246 rows read, those rows being the 245 computed screening series plus one demonstration row" |
+
+TWO ADJUDICATED FALSE POSITIVES IN THIS FILE, recorded 2026-08-02 so that they
+are not edited out by a later pass. `code/13_withdrawal_sweep.py` matches the
+bare quarter label named at D31 wherever it appears, and will go on reporting
+two occurrences of it in section 6 that are not the withdrawn break and must
+stay:
+
+- C5, where the label is the end of the publisher's own documentation date,
+  quoted from the workbook's Notes sheet. Striking it would misquote the
+  publisher.
+- C15, where the label is the closing endpoint of the certified pre-segment
+  window on which the dispersion of 152.79 is estimated. It is a window endpoint
+  fixed by the documentation, not a break selected from the data.
+
+Neither is a use of the break struck at D31 and D32. The sweep's own notes carry
+the same two exclusions. The surviving count for this file is therefore expected
+to be two, and a sweep reporting zero here would mean the record had been
+damaged rather than cleaned.
+
+The label is written out once in this file's drop register, at D31, and nowhere
+else outside the two entries above. That is deliberate: the register must name
+its target, but every avoidable repetition of a hard token inflates the sweep's
+instance count and hides the two occurrences that actually need reading.
+
 ### Retained but reframed, and therefore NOT sweep targets
 
 These numbers appear in the new paper with a different meaning and must not be
-deleted by the sweep. The sweep must be claim-level.
+deleted by the sweep. The sweep must be claim-level. Restated 2026-08-02: three
+entries moved out of this list to D-Group 5 when their claims were struck, and
+one interval was replaced by the registered-window form.
 
 - 5.6965 and 5.697: retained as what the published table asserts (C1), never
   as what the two books did.
 - 1.6875 and 1.6845: retained as label-stable segment contrasts (C3), never as
   a conduct finding.
-- 2.0040 and [0.733, 5.481]: retained as the excised bridge (C11).
-- -0.5182 and -0.46868: retained as the documented differential level shift
-  (C8).
-- 20,415, -9,749 and 13.7 per cent: retained as the size of the moved
-  population (C10).
+- 2.0040 and [0.6891, 5.8286]: retained as the excised bridge (C11), on the
+  registered 68-quarter window. The round-3 printed interval is superseded and
+  the round-4 printed one is struck at D42.
 - 280.05, 292.77, 152.79, 60.80, 18.13: retained as the dispersion finding
-  (C14, C15).
-- 0.7860, [0.775, 16.884], 9.047, 21.78: retained as the width-floor failure
-  (C12).
-- 2.9767 and 1.0623: retained as control A, always labelled synthetic (C18,
-  C21).
+  (C14, C15), with C15 written as weakened everywhere.
+- 0.7860, [0.775, 16.884], 9.047: retained as the width-floor failure (C12).
+  The bound ratio to quote is M22's 21.78435; the object's C12 block records
+  21.78437 and that value belongs to C12 alone.
+- 2.9767 and 1.0623: retained as control A, always labelled synthetic (C18).
+  C21's comparison of 2.9767 against a disclosed prior range is struck at D29.
+- 0.732701 and 0.670966: retained as M23's bridge lower bounds under the
+  registered and the governing dispersion (C23). Never attributed to M11 and
+  never written as the pair struck at D42.
+- +20,414.5 and -9,748.75: retained as arithmetic only, with no attack behind
+  them (C10 dropped at D37). The 13.7 per cent form is struck.
 
 ---
 
