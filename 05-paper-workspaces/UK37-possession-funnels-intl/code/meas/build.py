@@ -293,7 +293,8 @@ def screen_row(rec, with_grid=True):
     h = M.h_screen(s)
     row = {"name": rec["name"], "publisher": rec["publisher"],
            "grain": rec["grain"], "n_quarters": h.get("n_quarters"),
-           "phi_screen": h.get("phi_screen"), "H_screen": h.get("H_screen"),
+           "phi_screen": h.get("phi_screen"),
+           "H_screen_at_phi_screen": h.get("H_screen_at_phi_screen"),
            "predicted_width_floor": h.get("predicted_width_floor"),
            "event_floor_pass": h.get("event_floor_pass"),
            "min_endpoint_year_total": h.get("min_endpoint_year_total"),
@@ -308,14 +309,18 @@ def screen_row(rec, with_grid=True):
         row["phi_min_cell"] = g["argmin"]
         row["phi_max_grid"] = g["max"]
         if g["min"] and h.get("phi_max_screen"):
-            row["H_screen_at_phi_min"] = M.rnd(h["phi_max_screen"] / g["min"],
-                                               6)
+            row["H_screen_at_phi_min_grid"] = M.rnd(
+                h["phi_max_screen"] / g["min"], 6)
         else:
-            row["H_screen_at_phi_min"] = None
+            row["H_screen_at_phi_min_grid"] = None
     else:
         row["phi_min_grid"] = None
         row["phi_max_grid"] = None
-        row["H_screen_at_phi_min"] = None
+        row["H_screen_at_phi_min_grid"] = None
+    row["columns_carry"] = ("H_screen_at_phi_screen is evaluated at "
+                            "phi_screen; H_screen_at_phi_min_grid is the same "
+                            "headroom evaluated at phi_min_grid. They are two "
+                            "statistics and never interchangeable.")
     return row
 
 

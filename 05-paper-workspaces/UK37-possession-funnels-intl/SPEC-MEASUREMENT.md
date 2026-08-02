@@ -193,7 +193,8 @@ into a favourable point estimate. On MLAR the floor binds on dispersion and
 not on counts, which is a specific and slightly surprising failure mode: every
 one of the eight adjudicating cells carries thousands of possessions and the
 event floor passes by a factor of 119, yet the width floor fails by a factor
-of about four on MDE. Whether that is a property of MLAR or a property of
+of 5.166 on MDE, which is MDE80 of 9.046915 against the 1.7514 the floor
+implies. Whether that is a property of MLAR or a property of
 published administrative count series generally is exactly the question a
 second series and a screening panel answer, and it is the question a referee
 will ask first.

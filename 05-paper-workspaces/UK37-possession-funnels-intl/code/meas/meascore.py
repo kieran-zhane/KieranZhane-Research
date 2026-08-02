@@ -318,7 +318,16 @@ def hac_se(X, y, lags=4):
 
 def level_shift(panel, breaks, target, corr_correct=False):
     """log(num/den) per book on constant, trend and break indicators; the
-    difference between the two books' shifts at `target`, Newey-West at 4."""
+    difference between the two books' shifts at `target`, Newey-West at 4.
+
+    The PRIMARY difference standard error is the one the register fixes at
+    section 2.3, `sqrt(se_R^2 + se_N^2)`, and it is what `difference_se`,
+    `difference_ci95`, `ci_excludes_zero` and `fires` carry. The standard error
+    of the differenced regression, which earlier runs reported under the same
+    name, is retained beside it under `difference_se_hac_differenced` with its
+    own interval and flags. `corr_correct=True` is the correlation-corrected
+    variant M8 registers explicitly, and it then governs the primary fields.
+    """
     bl = books_of(panel)
     qs = [q for q in common_quarters(panel)
           if all(np.isfinite(panel[b].loc[q, "num"])
@@ -350,24 +359,40 @@ def level_shift(panel, breaks, target, corr_correct=False):
     n, kk = X.shape
     dof = max(n - kk, 1)
     tc = float(stats.t.ppf(0.975, dof))
-    d, sed = float(bd[j]), float(sd[j])
+    d = float(bd[j])
     rho_res = float(np.corrcoef(resid[bl[0]], resid[bl[1]])[0, 1])
+    se_hac = float(sd[j])                       # differenced-regression HAC
+    se_reg = float(np.sqrt(per[bl[0]]["se"] ** 2
+                           + per[bl[1]]["se"] ** 2))   # register section 2.3
+    formula = "sqrt(se_R^2 + se_N^2), ATTACK-REGISTER-MEASUREMENT.md 2.3"
     if corr_correct:
         vr = per[bl[0]]["se"] ** 2 + per[bl[1]]["se"] ** 2 \
             - 2.0 * rho_res * per[bl[0]]["se"] * per[bl[1]]["se"]
-        sed = float(np.sqrt(max(vr, 0.0)))
+        se_reg = float(np.sqrt(max(vr, 0.0)))
+        formula = ("sqrt(se_R^2 + se_N^2 - 2 r se_R se_N), the correlation "
+                   "correction M8 registers explicitly")
         d = float(per[bl[0]]["gamma"] - per[bl[1]]["gamma"])
-    lo, hi = d - tc * sed, d + tc * sed
+    lo, hi = d - tc * se_reg, d + tc * se_reg
+    lo_h, hi_h = d - tc * se_hac, d + tc * se_hac
     return {"status": "run", "target_break": target,
             "breaks_used": list(breaks), "per_book": per,
-            "difference": rnd(d, 5), "difference_se": rnd(sed, 5),
+            "difference": rnd(d, 5),
+            "difference_se": rnd(se_reg, 5),
+            "difference_se_formula": formula,
             "difference_ci95": [rnd(lo, 5), rnd(hi, 5)],
+            "difference_se_hac_differenced": rnd(se_hac, 5),
+            "difference_ci95_hac_differenced": [rnd(lo_h, 5), rnd(hi_h, 5)],
+            "se_ratio_registered_over_hac": rnd(se_reg / se_hac, 4)
+            if se_hac else None,
             "residual_correlation": rnd(rho_res, 5),
             "corr_corrected": bool(corr_correct),
             "n_quarters": int(n),
             "abs_exceeds_trigger": bool(abs(d) > LEVEL_SHIFT_TRIGGER),
             "ci_excludes_zero": bool(lo > 0 or hi < 0),
-            "fires": bool(abs(d) > LEVEL_SHIFT_TRIGGER and (lo > 0 or hi < 0))}
+            "fires": bool(abs(d) > LEVEL_SHIFT_TRIGGER and (lo > 0 or hi < 0)),
+            "ci_excludes_zero_hac_differenced": bool(lo_h > 0 or hi_h < 0),
+            "fires_hac_differenced": bool(abs(d) > LEVEL_SHIFT_TRIGGER
+                                          and (lo_h > 0 or hi_h < 0))}
 
 
 # ------------------------------------------------------------ segmentation
@@ -562,7 +587,7 @@ def break_search(panel, windows, chronology):
             if y0 < qyear(q) <= y1 and q not in documented:
                 cand.append(q)
     cand = sorted(set(cand), key=qidx)
-    hits, best = [], None
+    hits, hits_h, best = [], [], None
     for q in cand:
         breaks = sorted(set(bset[1:] + [q]), key=qidx) if len(bset) > 1 \
             else sorted(set(bset + [q]), key=qidx)
@@ -570,14 +595,24 @@ def break_search(panel, windows, chronology):
         if res.get("status") != "run":
             continue
         rec = {"quarter": q, "difference": res["difference"],
-               "ci95": res["difference_ci95"], "fires": res["fires"]}
+               "se": res["difference_se"],
+               "se_formula": res["difference_se_formula"],
+               "ci95": res["difference_ci95"], "fires": res["fires"],
+               "se_hac_differenced": res["difference_se_hac_differenced"],
+               "ci95_hac_differenced": res["difference_ci95_hac_differenced"],
+               "fires_hac_differenced": res["fires_hac_differenced"]}
         if res["fires"]:
             hits.append(rec)
+        if res["fires_hac_differenced"]:
+            hits_h.append(rec["quarter"])
         if best is None or abs(rec["difference"]) > abs(best["difference"]):
             best = rec
     return {"n_candidates": len(cand), "candidates": cand,
             "max_abs_difference": best, "firing_quarters": hits,
-            "n_firing": len(hits), "any_fires": bool(hits)}
+            "n_firing": len(hits), "any_fires": bool(hits),
+            "se_used": "sqrt(se_R^2 + se_N^2), register section 2.3",
+            "firing_quarters_hac_differenced": hits_h,
+            "n_firing_hac_differenced": len(hits_h)}
 
 
 # --------------------------------------------------------------- decision
@@ -767,7 +802,10 @@ def h_screen(counts):
             "last_complete_year": y_last, "P_first": rnd(P_first, 3),
             "P_last": rnd(P_last, 3), "sum_inverse_screen": rnd(sum_inv, 9),
             "k_screen": K_SCREEN, "phi_max_screen": rnd(phi_max, 5),
-            "H_screen": rnd(H, 6),
+            "H_screen_at_phi_screen": rnd(H, 6),
+            "statistic": "H_screen_at_phi_screen = phi_max_screen / "
+                         "phi_screen, the screening dispersion of section 2.5; "
+                         "it is NOT H_screen_at_phi_min_grid",
             "predicted_width_floor": "pass" if H >= 1.0 else "fail",
             "event_floor_pass": bool(min(P_first, P_last) >= FLOORS["event"]),
             "min_endpoint_year_total": rnd(min(P_first, P_last), 3)}

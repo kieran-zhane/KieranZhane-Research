@@ -257,21 +257,45 @@ def _breaksets(chron, cells):
     inside = sorted({q for h in cells for q in h["quarters"]
                      if 2009 <= int(q[:4]) <= 2025}, key=M.qidx)
     b2 = ["2014Q2", "2016Q2", "2020Q1"]
-    return {"B1": [], "B2": b2, "B3": sorted(set(b2 + inside), key=M.qidx)}
+    b3 = sorted(set(b2 + inside), key=M.qidx)
+    prov = {
+        "B1": "the single tested break alone, no other break in the design",
+        "B2": "the registered set {2014Q2, 2016Q2, 2020Q1}",
+        "B3": ("the registered set {2014Q2, 2016Q2, 2020Q1} plus every quarter "
+               "the M6 union enumeration returns that lies inside 2009 to "
+               f"2025, which is {len(inside)} quarters ("
+               + ", ".join(inside) + f"), giving {len(b3)} distinct quarters")}
+    return {"B1": [], "B2": b2, "B3": b3}, prov, inside
 
 
 def m8_cases():
     cells = B.workbook_text_cells(XLSX)
-    bs = _breaksets(P.EW_CHRONOLOGY, A.enumerate_notes(cells, "union"))
+    bs, prov, inside = _breaksets(P.EW_CHRONOLOGY,
+                                  A.enumerate_notes(cells, "union"))
     base = dict(dates=["2016Q1", "2016Q2"], registered_breakset="B2")
     syn_bs = {"B1": [], "B2": ["2014Q2", "2016Q2", "2020Q1"],
               "B3": ["2014Q2", "2015Q2", "2016Q2", "2020Q1"]}
+    # the synthetic controls carry no workbook and therefore no M6
+    # enumeration; their B3 is a constructed stand-in and must not be
+    # described as the enumerated set.
+    syn_prov = {
+        "B1": "the single tested break alone, no other break in the design",
+        "B2": "the registered set {2014Q2, 2016Q2, 2020Q1}",
+        "B3": ("the registered set plus one constructed extra quarter 2015Q2. "
+               "The control carries no workbook, so no M6 enumeration exists "
+               "for it and 2015Q2 is NOT an enumerated quarter")}
     return {
         "control_false": lambda s: dict(base, panel=syn("SYN-A0", s)[0],
-                                        breaksets=syn_bs),
+                                        breaksets=syn_bs,
+                                        breakset_provenance=syn_prov,
+                                        m6_quarters_inside_span=[]),
         "control_true": lambda s: dict(base, panel=syn("SYN-A", s)[0],
-                                       breaksets=syn_bs),
-        "real": dict(base, panel=ew_full(), breaksets=bs)}
+                                       breaksets=syn_bs,
+                                       breakset_provenance=syn_prov,
+                                       m6_quarters_inside_span=[]),
+        "real": dict(base, panel=ew_full(), breaksets=bs,
+                     breakset_provenance=prov,
+                     m6_quarters_inside_span=inside)}
 
 
 # ================================================================== M9

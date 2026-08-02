@@ -404,6 +404,7 @@ def m7(case):
 def m8(case):
     pan = case["panel"]
     bsets = case["breaksets"]
+    prov = case.get("breakset_provenance", {})
     out = {}
     for bname, bs in bsets.items():
         for date in case["dates"]:
@@ -415,9 +416,15 @@ def m8(case):
             corr = M.level_shift(pan, bs2, date, corr_correct=True)
             out[f"{bname}|{date}"] = {
                 "breaks": bs2,
+                "breakset_provenance": prov.get(bname),
                 "difference": plain.get("difference"),
-                "ci95": plain.get("difference_ci95"),
-                "se": plain.get("difference_se"),
+                "se_registered": plain.get("difference_se"),
+                "se_registered_formula": plain.get("difference_se_formula"),
+                "ci95_registered": plain.get("difference_ci95"),
+                "se_hac_differenced": plain.get(
+                    "difference_se_hac_differenced"),
+                "ci95_hac_differenced": plain.get(
+                    "difference_ci95_hac_differenced"),
                 "residual_correlation": plain.get("residual_correlation"),
                 "difference_corr": corr.get("difference"),
                 "se_corr": corr.get("difference_se"),
@@ -441,9 +448,20 @@ def m8(case):
     elif one_include or one_small:
         v = WEAK
     return res(v, estimates=out,
+               breakset_provenance=prov,
+               breakset_members={k: list(vv) for k, vv in bsets.items()},
+               m6_quarters_inside_span=case.get("m6_quarters_inside_span", []),
                corrected_interval_includes_zero_at_both=bool(both_include_zero),
                small_under_breakset=small_all,
-               any_breakset_all_below_trigger=bool(any_breakset_small))
+               any_breakset_all_below_trigger=bool(any_breakset_small),
+               standard_errors_reported=("se_registered is sqrt(se_R^2 + "
+                                         "se_N^2), the register's section 2.3 "
+                                         "quantity and the primary one; "
+                                         "se_hac_differenced is the HAC error "
+                                         "of the differenced regression; "
+                                         "se_corr is the M8 correlation "
+                                         "correction the falsification "
+                                         "conditions read"))
 
 
 # ================================================================== M9
@@ -454,22 +472,34 @@ def m9(case):
         bs = sorted(set(list(case["breakset"]) + [date]), key=M.qidx)
         r = M.level_shift(pan, bs, date)
         se = r["difference_se"]
+        se_h = r["difference_se_hac_differenced"]
         mds = 2.802 * se
         d = abs(r["difference"])
         lo_abs = max(0.0, d - 1.96 * se)
         hi_abs = d + 1.96 * se
-        out[date] = {"difference": r["difference"], "se": se,
-                     "ci95": r["difference_ci95"], "MDS80": M.rnd(mds, 6),
+        out[date] = {"difference": r["difference"],
+                     "se_registered": se,
+                     "se_registered_formula": r["difference_se_formula"],
+                     "se_hac_differenced": se_h,
+                     "ci95_registered": r["difference_ci95"],
+                     "ci95_hac_differenced": r["difference_ci95_hac_differenced"],
+                     "MDS80": M.rnd(mds, 6),
+                     "MDS80_hac_differenced": M.rnd(2.802 * se_h, 6),
                      "abs_ci95": [M.rnd(lo_abs, 6), M.rnd(hi_abs, 6)],
                      "abs_interval_contains_trigger":
                          bool(lo_abs <= M.LEVEL_SHIFT_TRIGGER <= hi_abs),
-                     "fires": r["fires"]}
+                     "fires": r["fires"],
+                     "fires_hac_differenced": r["fires_hac_differenced"]}
     v = SURV
     if any(o["MDS80"] > M.LEVEL_SHIFT_TRIGGER for o in out.values()):
         v = OVER
     elif any(o["abs_interval_contains_trigger"] for o in out.values()):
         v = WEAK
-    return res(v, per_date=out, trigger=M.LEVEL_SHIFT_TRIGGER)
+    return res(v, per_date=out, trigger=M.LEVEL_SHIFT_TRIGGER,
+               MDS80_computed_on=("se_registered = sqrt(se_R^2 + se_N^2), "
+                                  "register section 2.3; the HAC error of the "
+                                  "differenced regression is printed beside "
+                                  "it as se_hac_differenced"))
 
 
 # ================================================================== M10

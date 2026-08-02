@@ -213,8 +213,14 @@ def main():
         "cells is a published record that extends past the adjudicating "
         "window; a count dip confined to the adjudicating years inflates "
         "phi_screen by exactly the amount that removes the disagreement",
-        "the required property, H_screen at or above 1 while the realised "
-        "width floor fails, is met on both books"),
+        "the substitute delivers the two disagreements the falsification "
+        "condition counts, but in the mirror of the registered direction: the "
+        "recorded control has H_screen_at_phi_screen of 0.435209 and 0.550265, "
+        "both predicting failure, against realised width-floor passes on both "
+        "books. It is NOT the registered construction of H_screen at or above "
+        "1 against a realised failure. The control still discharges its "
+        "function, which is to make the attack return OVERTURNED when the "
+        "screening statistic and the realised outcome part company"),
     dev("M28 CONTROL-FALSE construction",
         "a constructed panel where the documented date and the largest "
         "data-driven break fall in the same quarter",
@@ -266,6 +272,17 @@ def main():
         "the second application is deleted, so the second panel's call "
         "configuration rather than its data is what can be exercised",
         "recorded against M26")
+    dev("M4, M27 and M28 control substitutions, register amendment",
+        "the register requires every replaced control construction to be "
+        "appended to its amendment log, and the log recorded None",
+        "amendments A1 (M4), A2 (M27) and A3 (M28) appended to "
+        "attacks/ATTACK-REGISTER-MEASUREMENT.md, append-only, with the reason "
+        "for each substitution and what the substitute actually built",
+        "protocol v2 does not allow a control to be swapped silently; the "
+        "substitutions were real and their absence from the log was the defect",
+        "no number moves; M4 and M28 returned OVERTURNED so nothing is "
+        "certified on a substituted control, and M27's substitution is now "
+        "described in the direction it was actually built")
 
     # ------------------------------------------------------- provenance
     xl = K.XLSX
@@ -490,7 +507,8 @@ def main():
                       ("non_regulated", "EW possessions, non-regulated book")):
         scr_ew[lab] = M.h_screen(fr[book]["poss29"].dropna())
     realised = "fail" if not RV["informative"] else "pass"
-    demo = [{"name": k, "H_screen": v.get("H_screen"),
+    demo = [{"name": k,
+             "H_screen_at_phi_screen": v.get("H_screen_at_phi_screen"),
              "predicted": v.get("predicted_width_floor"),
              "realised": realised} for k, v in scr_ew.items()]
     # comparability probe
@@ -504,12 +522,12 @@ def main():
     seas = np.array([1.9, 0.6, 1.0, 0.5])[[int(x[-1]) - 1 for x in q]]
     s_seas = pd.Series(rng.poisson(mu * seas).astype(float), index=q)
     s_flat = pd.Series(rng.poisson(mu).astype(float), index=q)
-    comp = {"COMP": {"H_a": M.h_screen(sq)["H_screen"],
-                     "H_b": M.h_screen(sm)["H_screen"],
+    comp = {"COMP": {"H_a": M.h_screen(sq)["H_screen_at_phi_screen"],
+                     "H_b": M.h_screen(sm)["H_screen_at_phi_screen"],
                      "note": "same relative profile and true dispersion, one "
                              "natively quarterly and one monthly aggregated"},
-            "NONCOMP": {"H_seasonal": M.h_screen(s_seas)["H_screen"],
-                        "H_flat": M.h_screen(s_flat)["H_screen"],
+            "NONCOMP": {"H_seasonal": M.h_screen(s_seas)["H_screen_at_phi_screen"],
+                        "H_flat": M.h_screen(s_flat)["H_screen_at_phi_screen"],
                         "note": "same true dispersion, one carrying strong "
                                 "deterministic seasonality the screening fit "
                                 "models"}}
@@ -522,7 +540,9 @@ def main():
             d = []
             for b in M.books_of(pan):
                 h = M.h_screen(pan[b]["num"])
-                d.append({"name": f"{tag} {b}", "H_screen": h["H_screen"],
+                d.append({"name": f"{tag} {b}",
+                          "H_screen_at_phi_screen":
+                              h["H_screen_at_phi_screen"],
                           "predicted": h["predicted_width_floor"],
                           "realised": rz})
             return {"demonstration": d, "comparability": comp}
@@ -601,13 +621,13 @@ def main():
     def floor_rows(rws, extra=None):
         o = []
         for r in rws:
-            if r["H_screen"] is None:
+            if r["H_screen_at_phi_screen"] is None:
                 continue
             o.append({"name": r["name"], "publisher": r["publisher"],
                       "grain": r["grain"],
                       "event_floor": bool(r["event_floor_pass"]),
-                      "width_floor": bool(r["H_screen"] >= 1.0),
-                      "H_screen": r["H_screen"],
+                      "width_floor": bool(r["H_screen_at_phi_screen"] >= 1.0),
+                      "H_screen_at_phi_screen": r["H_screen_at_phi_screen"],
                       "min_endpoint_year_total":
                           r["min_endpoint_year_total"]})
         return o + (extra or [])
@@ -617,13 +637,13 @@ def main():
         return {"name": "SYN-THIN, thin book", "publisher": "synthetic",
                 "grain": "national",
                 "event_floor": bool(h["event_floor_pass"]),
-                "width_floor": bool(h["H_screen"] >= 1.0),
-                "H_screen": h["H_screen"],
+                "width_floor": bool(h["H_screen_at_phi_screen"] >= 1.0),
+                "H_screen_at_phi_screen": h["H_screen_at_phi_screen"],
                 "min_endpoint_year_total": h["min_endpoint_year_total"]}
     thin_row = thin_row_at(0)
     fat_rows = [{"name": f"fat dispersed {i}", "publisher": "synthetic",
                  "grain": "national", "event_floor": True,
-                 "width_floor": False, "H_screen": 0.05,
+                 "width_floor": False, "H_screen_at_phi_screen": 0.05,
                  "min_endpoint_year_total": 50000.0} for i in range(10)]
     m29c = {"control_false": lambda s: {
                 "series": floor_rows(rows, [thin_row_at(s)]),
@@ -850,11 +870,12 @@ def main():
     target = "EW possessions, regulated book"
     nat = [r for r in rows if r["grain"] == "national"]
     lopo = {}
-    hs_all = {r["name"]: r["H_screen_at_phi_min"] for r in nat
-              if r["H_screen_at_phi_min"] is not None}
+    hs_all = {r["name"]: r["H_screen_at_phi_min_grid"] for r in nat
+              if r["H_screen_at_phi_min_grid"] is not None}
     for pub in sorted({r["publisher"] for r in nat}):
-        sub = {r["name"]: r["H_screen_at_phi_min"] for r in nat
-               if r["publisher"] != pub and r["H_screen_at_phi_min"] is not None}
+        sub = {r["name"]: r["H_screen_at_phi_min_grid"] for r in nat
+               if r["publisher"] != pub
+               and r["H_screen_at_phi_min_grid"] is not None}
         if target in sub:
             lopo[pub] = sorted(sub, key=sub.get).index(target) + 1
     tgt_row = [r for r in nat if r["name"] == target]

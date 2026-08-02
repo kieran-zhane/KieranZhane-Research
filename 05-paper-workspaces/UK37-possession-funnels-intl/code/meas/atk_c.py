@@ -89,7 +89,7 @@ def m27(case):
     rows = []
     for r in case["demonstration"]:
         rows.append({"series": r["name"],
-                     "H_screen": r["H_screen"],
+                     "H_screen_at_phi_screen": r["H_screen_at_phi_screen"],
                      "predicted": r["predicted"],
                      "realised": r["realised"],
                      "agrees": bool(r["predicted"] == r["realised"])})
@@ -103,8 +103,11 @@ def m27(case):
     elif len(dis) == 1:
         v = WEAK
     return res(v, h_screen_signature=sig, disallowed_arguments=bad_args,
-               agreement_table=rows, n_disagreements=len(dis),
+               agreement_table=rows,
+               agreement_table_carries="H_screen_at_phi_screen",
+               n_disagreements=len(dis),
                comparability=comp,
+               comparability_carries="H_screen_at_phi_screen",
                comparability_relative_gap=M.rnd(comp_gap, 6))
 
 
@@ -246,25 +249,48 @@ def m33(case):
 # ================================================================== M34
 def m34(case):
     rows = case["series"]
-    pmins = [r["phi_min_grid"] for r in rows if r["phi_min_grid"] is not None]
+    # the denominator is the set of series actually computed, never the set
+    # assembled: a computed numerator over an uncomputed denominator is not a
+    # share of anything.
+    computed = [r for r in rows if r.get("status") == "computed"
+                and r["H_screen_at_phi_min_grid"] is not None]
+    uncomputed = [{"name": r["name"], "publisher": r["publisher"],
+                   "status": r.get("status"), "phi_screen": r.get("phi_screen"),
+                   "H_screen_at_phi_screen": r.get("H_screen_at_phi_screen"),
+                   "H_screen_at_phi_min_grid": r.get(
+                       "H_screen_at_phi_min_grid")}
+                  for r in rows if r not in computed]
+    pmins = [r["phi_min_grid"] for r in computed
+             if r["phi_min_grid"] is not None]
     med = float(np.median(pmins)) if pmins else None
     q1 = float(np.percentile(pmins, 25)) if pmins else None
     q3 = float(np.percentile(pmins, 75)) if pmins else None
-    below = [r for r in rows if r["H_screen_at_phi_min"] is not None
-             and r["H_screen_at_phi_min"] < 1.0]
-    pmaxs = [r["phi_max_grid"] for r in rows if r["phi_max_grid"] is not None]
+    below = [r for r in computed if r["H_screen_at_phi_min_grid"] < 1.0]
+    pmaxs = [r["phi_max_grid"] for r in computed
+             if r["phi_max_grid"] is not None]
     v = SURV
-    if med is None or med < 5 or len(below) < 0.5 * len(rows):
+    if med is None or med < 5 or len(below) < 0.5 * len(computed):
         v = OVER
     elif med < 18.132:
         v = WEAK
-    return res(v, n_series=len(rows),
+    return res(v, n_series_assembled=len(rows),
+               n_series_computed=len(computed),
+               n_series_not_computed=len(uncomputed),
+               series_not_computed=uncomputed,
+               denominator="computed series only",
                phi_min_grid_median=M.rnd(med, 5),
                phi_min_grid_q1=M.rnd(q1, 5), phi_min_grid_q3=M.rnd(q3, 5),
                phi_max_grid_median=M.rnd(float(np.median(pmaxs)), 5)
                if pmaxs else None,
-               n_H_screen_below_one=len(below),
-               share_H_screen_below_one=M.rnd(len(below) / max(len(rows), 1), 4),
+               n_H_screen_at_phi_min_grid_below_one=len(below),
+               width_floor_statement=f"{len(below)} of {len(computed)} "
+                                     f"computed series",
+               share_over_computed_series=M.rnd(
+                   len(below) / max(len(computed), 1), 4),
+               table_carries=("H_screen_at_phi_screen and "
+                              "H_screen_at_phi_min_grid are separate columns; "
+                              "the width-floor count above is on "
+                              "H_screen_at_phi_min_grid"),
                series=rows)
 
 
@@ -272,8 +298,8 @@ def m34(case):
 def m35(case):
     rows = case["series"]
     name = case["target"]
-    hs = {r["name"]: r["H_screen_at_phi_min"] for r in rows
-          if r["H_screen_at_phi_min"] is not None}
+    hs = {r["name"]: r["H_screen_at_phi_min_grid"] for r in rows
+          if r["H_screen_at_phi_min_grid"] is not None}
     if name not in hs:
         return res(OVER, reason="target series absent from the panel")
     vals = np.array(list(hs.values()), float)
@@ -292,7 +318,10 @@ def m35(case):
         v = OVER
     elif moved:
         v = WEAK
-    return res(v, target=name, H_screen=M.rnd(x, 6), rank=rank,
+    return res(v, target=name, H_screen_at_phi_min_grid=M.rnd(x, 6),
+               ranked_on="H_screen_at_phi_min_grid, NOT "
+                         "H_screen_at_phi_screen",
+               rank=rank,
                n_series=len(vals), panel_median=M.rnd(float(np.median(vals)), 6),
                q1=M.rnd(float(q1), 6), q3=M.rnd(float(q3), 6),
                iqr=M.rnd(float(iqr), 6),

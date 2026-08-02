@@ -1687,3 +1687,77 @@ Stated now so that none of it can later be presented as a discovery.
 
 None. Amendments are appended here with date and reason and never overwrite the
 text above.
+
+---
+
+**The line above, recording None, is superseded by the entries that follow. It is
+left standing because this log is append-only.** Three control constructions were
+replaced at run time and the replacements were recorded only in
+`results/measurement.json`'s deviations block, not here, which is the defect the
+adjudication of 2026-08-02 recorded. The three are entered now, in the open, with
+the reason for each. No verdict, threshold or falsification condition is altered
+by these entries; they record what was built.
+
+**A1. 2026-08-02. M4 control assignment.** REGISTERED: CONTROL-FALSE is the
+mixed-convention case, and CONTROL-TRUE is the real panel together with SYN-A
+computed from a single loaded panel. BUILT: CONTROL-FALSE is an interior-cell
+perturbation, and CONTROL-TRUE is the mixed-convention case together with the
+held-fixed real panel. REASON: the mixed-convention case is one in which the
+restated claim, that the check is a live detector, is TRUE, because the check
+does fire on it, so it cannot serve as the claim-false control. The interior-cell
+perturbation is a non-fixity the check provably cannot see, which is a
+construction in which the claim is false. EFFECT: none on the real verdict, which
+is read from the registered falsification conditions unchanged. M4 returned
+OVERTURNED, so nothing is certified on the substituted control.
+
+**A2. 2026-08-02. M27 CONTROL-FALSE mechanism.** REGISTERED: a constructed series
+whose published counts are large at the start and end of the record but tiny in
+the four adjudicating endpoint years, so that `H_screen >= 1` while the realised
+width floor fails. BUILT: a series whose published record extends well beyond the
+adjudicating window at both ends, so that the first and last complete published
+years are not adjudicating years, with the terminal years excluded as endpoints
+by the chronology. REASON: `H_screen` takes the first and last complete published
+years, so the only way to separate its inputs from the adjudicating cells is a
+published record that extends past the adjudicating window; a count dip confined
+to the adjudicating years inflates `phi_screen` by exactly the amount that
+removes the disagreement. EFFECT: the substitute delivers the two disagreements
+the falsification condition counts, but in the MIRROR of the registered
+direction. The recorded control carries `H_screen_at_phi_screen` of 0.435209 and
+0.550265, both predicting failure, against realised width-floor passes on both
+books. It is not the registered construction of `H_screen` at or above 1 against
+a realised failure, and any note saying otherwise is wrong. The control still
+discharges its function, which is to make the attack return OVERTURNED when the
+screening statistic and the realised outcome part company. M27 returned SURVIVES,
+so this substitution is the one that matters and it is recorded in full here.
+
+**A3. 2026-08-02. M28 CONTROL-FALSE construction.** REGISTERED: a constructed
+panel where the documented date and the largest data-driven break fall in the
+same quarter. BUILT: a dispersed panel carrying a dominant undocumented break, on
+which the two segmentation rules return the same terminal verdict at every seed.
+REASON: the registered undocumented break scan excludes documented quarters from
+its candidate set by construction, so the largest data-driven break can never
+fall in a documented quarter and the registered control is unbuildable as
+written. The falsification condition is about the two rules returning the same
+terminal verdict, and the substitute is a construction in which that is true.
+EFFECT: none on the real verdict. M28 returned OVERTURNED, so nothing is
+certified on the substituted control.
+
+**A4. 2026-08-02. Section 2.3, which standard error the code reports.** No change
+to section 2.3, which stands as written and governs: the difference standard
+error is `sqrt(se_R^2 + se_N^2)` unless an attack says otherwise. Recorded here
+because `meascore.py level_shift()` reported the HAC standard error of the
+differenced regression under that name in every run up to and including the run
+adjudicated on 2026-08-02. The code now reports the registered quantity as
+`difference_se` and the differenced-regression value beside it as
+`difference_se_hac_differenced`, and both are printed for every level shift the
+pipeline reports. The registered formula is primary because it is what was
+registered, not because of which answer it gives.
+
+**A5. 2026-08-02. M8 break-set provenance.** No change to the M8 computation,
+which stands: B3 is the registered set plus every quarter the M6 enumeration
+returns inside the fitted span. Recorded here because the label B3 was carried by
+two different sets, the enumerated ten-quarter set on the real panel and a
+hard-coded four-quarter stand-in on the synthetic controls that includes 2015Q2,
+a quarter no M6 enumeration returns. Every break set is now printed with its
+provenance string beside its membership, and the synthetic stand-in is labelled
+as constructed rather than enumerated.
