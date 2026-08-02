@@ -48,6 +48,19 @@ def res(v, fired=None, **d):
     return d
 
 
+def registered_span(pan):
+    """The whole-span dispersion window the register fixes.
+
+    2009Q1 to 2025Q4, YEARS[0] to YEARS[-1], 68 quarters. Intersected with
+    the panel's common quarters so a panel that starts late or ends early is
+    not padded. This is NOT M.common_quarters(pan), which runs to whatever
+    the publisher has released and on the real panel reaches 2026Q1, giving
+    69 quarters and an unregistered window.
+    """
+    return [q for q in M.qlabels(YEARS[0], YEARS[-1])
+            if q in M.common_quarters(pan)]
+
+
 # ====================================================================
 #  constructions, all solved numerically and printed
 # ====================================================================
@@ -438,7 +451,7 @@ def m11(case):
     df_book = len(bq) - X.shape[1]
     cb = M.phi_cell({b: pan[b].loc[bq] for b in bl}, bq, [], "quarterly",
                     "included", "linear", "max_over_books")
-    span = M.common_quarters(pan)
+    span = registered_span(pan)
     cs = M.phi_cell({b: pan[b].loc[span] for b in bl}, span, [], "quarterly",
                     "included", "linear", "max_over_books")
     phis = {"registered": case["phi_registered"],
@@ -477,6 +490,8 @@ def m11(case):
                selection_rule="df per book >= 4 selects phi_bridge, else "
                               "phi_span",
                governing_dispersion=governing, sum_inverse_P_bridge=M.rnd(si, 9),
+               phi_span_window=f"{span[0]} to {span[-1]}",
+               phi_span_n_quarters=len(span),
                by_dispersion=out, covers_one=bool(not G["excludes_one"]))
 
 
@@ -649,7 +664,7 @@ def m23_case(pan, chron=None):
           if q in M.common_quarters(pan)]
     X = M.design(bq, [False] * len(bq), "quarterly", "included", "linear")
     df_book = len(bq) - X.shape[1]
-    span = M.common_quarters(pan)
+    span = registered_span(pan)
     cs = M.phi_cell({b: pan[b].loc[span] for b in bl}, span, [], "quarterly",
                     "included", "linear", "max_over_books")
     c = M.cells_for(pan, [pre_end, post_base], "mean4Q")
@@ -666,6 +681,9 @@ def m23_case(pan, chron=None):
             "min_segment_rho": V["min_segment_rho"],
             "procedure_verdict": r["verdict"], "phi": r["phi"]["used"],
             "bridge_residual_df_per_book": df_book,
+            "phi_span": M.rnd(max(1.0, cs["phi"]), 5) if cs["phi"] else None,
+            "phi_span_window": f"{span[0]} to {span[-1]}",
+            "phi_span_n_quarters": len(span),
             "rho_pre": V["rho_pre"], "rho_post": V["rho_post"],
             "SE": V["se_ln_rho_stable"]}
 

@@ -1862,8 +1862,8 @@
   "AUDIT": "attacks/, results/, code/ pipeline",
   "SOURCE": "data/"
  },
- "n_files_scanned": 181,
- "n_files_found": 186,
+ "n_files_scanned": 186,
+ "n_files_found": 191,
  "unreadable": [
   {
    "file": "data/raw/cbi-docs/cbi_2026q1_release.pdf",
@@ -7835,6 +7835,69 @@
      }
     ]
    },
+   "attacks/REVISION-RULING.md": {
+    "unit": "line",
+    "n_tokens": 3,
+    "n_instances": 7,
+    "n_hard": 0,
+    "local_register_spans": [
+     [
+      142,
+      154
+     ]
+    ],
+    "hits": [
+     {
+      "token": "H_screen",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 3,
+      "lines": [
+       166,
+       168,
+       171
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       279
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 3,
+      "lines": [
+       124,
+       167,
+       266
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
    "attacks/SECOND-APPLICATION-RUN.md": {
     "unit": "line",
     "n_tokens": 1,
@@ -11641,8 +11704,8 @@
       "conditional_because": null,
       "n": 2,
       "lines": [
-       712,
-       727
+       739,
+       754
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11657,8 +11720,8 @@
       "conditional_because": null,
       "n": 2,
       "lines": [
-       713,
-       717
+       740,
+       744
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11703,7 +11766,7 @@
       "conditional_because": null,
       "n": 1,
       "lines": [
-       915
+       942
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11718,7 +11781,7 @@
       "conditional_because": null,
       "n": 1,
       "lines": [
-       915
+       942
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11748,11 +11811,11 @@
       "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits",
       "n": 5,
       "lines": [
-       713,
-       717,
-       721,
-       726,
-       734
+       740,
+       744,
+       748,
+       753,
+       761
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11785,8 +11848,8 @@
       "n": 3,
       "lines": [
        283,
-       807,
-       808
+       834,
+       835
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11801,8 +11864,8 @@
       "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits",
       "n": 2,
       "lines": [
-       713,
-       717
+       740,
+       744
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11817,8 +11880,8 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 2,
       "lines": [
-       749,
-       751
+       776,
+       778
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11864,7 +11927,7 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 1,
       "lines": [
-       805
+       832
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -11894,7 +11957,7 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       805
+       832
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -12934,6 +12997,646 @@
       "lines": [
        110,
        142
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/RED-TEAM-CERTIFICATION.md": {
+    "unit": "line",
+    "n_tokens": 66,
+    "n_instances": 110,
+    "n_hard": 18,
+    "local_register_spans": [
+     [
+      96,
+      113
+     ]
+    ],
+    "hits": [
+     {
+      "token": "2015Q4",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "the break, in every form",
+      "exception": null,
+      "conditional_because": null,
+      "n": 9,
+      "lines": [
+       80,
+       100,
+       100,
+       104,
+       104,
+       124,
+       124,
+       124,
+       128
+      ],
+      "lines_in_local_register": [
+       100,
+       100,
+       104,
+       104
+      ],
+      "contexts": []
+     },
+     {
+      "token": "tiling identity",
+      "kind": "phrase",
+      "severity": "hard",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
+      "exception": null,
+      "conditional_because": null,
+      "n": 8,
+      "lines": [
+       16,
+       16,
+       70,
+       100,
+       102,
+       102,
+       104,
+       128
+      ],
+      "lines_in_local_register": [
+       100,
+       102,
+       102,
+       104
+      ],
+      "contexts": []
+     },
+     {
+      "token": "3.62",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
+      "exception": null,
+      "conditional_because": null,
+      "n": 3,
+      "lines": [
+       36,
+       100,
+       106
+      ],
+      "lines_in_local_register": [
+       100,
+       106
+      ],
+      "contexts": []
+     },
+     {
+      "token": "9 of 45",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "C25's firing count",
+      "exception": null,
+      "conditional_because": null,
+      "n": 2,
+      "lines": [
+       100,
+       118
+      ],
+      "lines_in_local_register": [
+       100
+      ],
+      "contexts": []
+     },
+     {
+      "token": "neither reading is licensed",
+      "kind": "phrase",
+      "severity": "hard",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": null,
+      "n": 2,
+      "lines": [
+       36,
+       106
+      ],
+      "lines_in_local_register": [
+       106
+      ],
+      "contexts": []
+     },
+     {
+      "token": "9 of 45",
+      "kind": "phrase",
+      "severity": "hard",
+      "source": "S2 repair-round additions",
+      "why": "The 2015Q4 break in every form, and C25's firing counts. Sweep targets: '9 of 45', '11 of 45', 0.41044 presented as a firing, and any use of the 2015Q",
+      "exception": null,
+      "conditional_because": null,
+      "n": 2,
+      "lines": [
+       100,
+       118
+      ],
+      "lines_in_local_register": [
+       100
+      ],
+      "contexts": []
+     },
+     {
+      "token": "16 of 21",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "read as a reliability failure",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       122
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "331.1928",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "M11's printed phi_span",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       92
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.670966, 5.985667",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "M11's printed interval",
+      "exception": "0.670966 alone is certified as M23's governing-dispersion bridge lower bound. The PAIR, and any attribution of 0.670966 to M11, is forbidden.",
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       92
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "4.13",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 1 in full, the four-jurisdiction comparison: the England and Wales against Ireland matched-severity dispossession comparison at every perimete",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "5.48",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 2 in full, the United States arm: the judicial against non-judicial level contrast (0.3087, 0.3634, -5.48 points, -9.66 points); the duration ",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "2.06",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S4 round-1/2 artefact",
+      "why": "harvested from results/*.json",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "2.76",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S4 round-1/2 artefact",
+      "why": "harvested from results/*.json",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "3.23",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S4 round-1/2 artefact",
+      "why": "harvested from results/*.json",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "8.13",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S4 round-1/2 artefact",
+      "why": "harvested from results/*.json",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "8.20",
+      "kind": "number",
+      "severity": "hard",
+      "source": "S4 round-1/2 artefact",
+      "why": "harvested from results/*.json",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "16 of 21",
+      "kind": "phrase",
+      "severity": "hard",
+      "source": "S2 repair-round additions",
+      "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       122
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "245 of 246",
+      "kind": "phrase",
+      "severity": "hard",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not app",
+      "exception": null,
+      "conditional_because": null,
+      "n": 1,
+      "lines": [
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.670966",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "M11's printed phi_span and its interval. The code takes the whole-span dispersion over the panel's common quarters, 2009Q1 to 2026Q1, giving 331.1928;",
+      "exception": null,
+      "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits",
+      "n": 6,
+      "lines": [
+       24,
+       92,
+       94,
+       122,
+       122,
+       156
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "H_screen",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 5,
+      "lines": [
+       18,
+       90,
+       122,
+       122,
+       192
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "6,720",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 3 in full, the within-country finance claim: the 6.637-fold fall read as a conduct-regulation statement (169.78, 25.58, 93.85, 108.53); the co",
+      "exception": null,
+      "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
+      "n": 4,
+      "lines": [
+       98,
+       98,
+       108,
+       110
+      ],
+      "lines_in_local_register": [
+       98,
+       98,
+       108,
+       110
+      ],
+      "contexts": []
+     },
+     {
+      "token": "0.04",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 1 in full, the four-jurisdiction comparison: the England and Wales against Ireland matched-severity dispossession comparison at every perimete",
+      "exception": null,
+      "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
+      "n": 3,
+      "lines": [
+       120,
+       124,
+       124
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.41044",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "presented as a firing",
+      "exception": "permitted ONLY inside M25's mandatory statement, as the observed maximum the detection floor exceeds",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 2,
+      "lines": [
+       70,
+       122
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "661",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "C26's superseded line count",
+      "exception": "none in the manuscript. Use 690.",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 2,
+      "lines": [
+       70,
+       120
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "5.985667",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "M11's printed upper bound",
+      "exception": null,
+      "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits",
+      "n": 2,
+      "lines": [
+       92,
+       122
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/referee_applied-housing.md": {
+    "unit": "line",
+    "n_tokens": 1,
+    "n_instances": 2,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 2,
+      "lines": [
+       85,
+       155
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/referee_official-statistics.md": {
+    "unit": "line",
+    "n_tokens": 6,
+    "n_instances": 13,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "0.670966",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "M11's printed phi_span and its interval. The code takes the whole-span dispersion over the panel's common quarters, 2009Q1 to 2026Q1, giving 331.1928;",
+      "exception": null,
+      "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits",
+      "n": 2,
+      "lines": [
+       130,
+       130
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.41044",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "presented as a firing",
+      "exception": "permitted ONLY inside M25's mandatory statement, as the observed maximum the detection floor exceeds",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       19
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "661",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "C26's superseded line count",
+      "exception": "none in the manuscript. Use 690.",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       19
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       15
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "second application",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C30, C31, C32 and C33, the entire second full application and everything it implied: that the Central Bank of Ireland series admits the same estimand;",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       157
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 7,
+      "lines": [
+       21,
+       37,
+       85,
+       93,
+       130,
+       132,
+       144
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/referee_statistical-method.md": {
+    "unit": "line",
+    "n_tokens": 3,
+    "n_instances": 8,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "H_screen",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 2,
+      "lines": [
+       97,
+       99
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 2,
+      "lines": [
+       37,
+       43
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 4,
+      "lines": [
+       43,
+       51,
+       55,
+       99
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -18047,6 +18750,76 @@
     "text": "What the paper delivers is a diagnosis and a transportable artefact. The procedure is one module with no series-specific branch: zero matches across 690 executable lines, a sha256 identical before and after every run, al"
    },
    {
+    "file": "SPEC-MEASUREMENT.md",
+    "line": 195,
+    "matched": 6,
+    "of": 7,
+    "text": "event floor passes by a factor of 119, yet the width floor fails by a factor"
+   },
+   {
+    "file": "SPEC-MEASUREMENT.md",
+    "line": 598,
+    "matched": 5,
+    "of": 7,
+    "text": "where the width floor fails, and no series fails the event floor while passing"
+   },
+   {
+    "file": "manuscript/sec4_discussion.md",
+    "line": 13,
+    "matched": 6,
+    "of": 7,
+    "text": "The screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion. The statistic behind that count, H_screen_at_phi_screen"
+   },
+   {
+    "file": "manuscript/sec4_discussion.md",
+    "line": 35,
+    "matched": 6,
+    "of": 7,
+    "text": "What the paper delivers is a diagnosis and a transportable artefact. The procedure is one module with no series-specific branch: zero matches across 690 executable lines, a sha256 identical before and after every run, al"
+   },
+   {
+    "file": "code/9v_visual_abstract_measurement.py",
+    "line": 132,
+    "matched": 5,
+    "of": 7,
+    "text": "b.set_title(\"B.  The width floor fails by a factor the counts cannot explain\","
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "line": 33,
+    "matched": 5,
+    "of": 7,
+    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "line": 41,
+    "matched": 7,
+    "of": 7,
+    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
+   },
+   {
+    "file": "figures/visual_abstract_measurement.pdf",
+    "line": 38,
+    "matched": 5,
+    "of": 7,
+    "text": "B.  The width floor fails by a factor the counts cannot explain"
+   },
+   {
+    "file": "manuscript/sec3_results.md",
+    "line": 48,
+    "matched": 6,
+    "of": 7,
+    "text": "On a panel whose contrast is false by construction, the procedure returns COLLAPSES. On a panel whose true stable contrast is 5.000000, at least twice the SURVIVES threshold, and whose cells are fat enough that the width"
+   },
+   {
+    "file": "manuscript/sec3_results.md",
+    "line": 56,
+    "matched": 5,
+    "of": 7,
+    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, and the width floor is the sole failing floor for "
+   },
+   {
     "file": "manuscript/MANUSCRIPT.md",
     "line": 66,
     "matched": 6,
@@ -18082,55 +18855,6 @@
     "text": "The screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion. The statistic behind that count is computed from a publ"
    },
    {
-    "file": "manuscript/sec3_results.md",
-    "line": 48,
-    "matched": 6,
-    "of": 7,
-    "text": "On a panel whose contrast is false by construction, the procedure returns COLLAPSES. On a panel whose true stable contrast is 5.000000, at least twice the SURVIVES threshold, and whose cells are fat enough that the width"
-   },
-   {
-    "file": "manuscript/sec3_results.md",
-    "line": 56,
-    "matched": 5,
-    "of": 7,
-    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, and the width floor is the sole failing floor for "
-   },
-   {
-    "file": "code/9v_visual_abstract_measurement.py",
-    "line": 132,
-    "matched": 5,
-    "of": 7,
-    "text": "b.set_title(\"B.  The width floor fails by a factor the counts cannot explain\","
-   },
-   {
-    "file": "manuscript/sec2_methods.md",
-    "line": 33,
-    "matched": 5,
-    "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
-   },
-   {
-    "file": "manuscript/sec2_methods.md",
-    "line": 41,
-    "matched": 7,
-    "of": 7,
-    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
-   },
-   {
-    "file": "SPEC-MEASUREMENT.md",
-    "line": 195,
-    "matched": 6,
-    "of": 7,
-    "text": "event floor passes by a factor of 119, yet the width floor fails by a factor"
-   },
-   {
-    "file": "SPEC-MEASUREMENT.md",
-    "line": 598,
-    "matched": 5,
-    "of": 7,
-    "text": "where the width floor fails, and no series fails the event floor while passing"
-   },
-   {
     "file": "manuscript/UK37.docx",
     "line": 33,
     "matched": 6,
@@ -18164,27 +18888,6 @@
     "matched": 5,
     "of": 7,
     "text": "The screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion. The statistic behind that count is computed from a publ"
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 13,
-    "matched": 6,
-    "of": 7,
-    "text": "The screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion. The statistic behind that count, H_screen_at_phi_screen"
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 35,
-    "matched": 6,
-    "of": 7,
-    "text": "What the paper delivers is a diagnosis and a transportable artefact. The procedure is one module with no series-specific branch: zero matches across 690 executable lines, a sha256 identical before and after every run, al"
-   },
-   {
-    "file": "figures/visual_abstract_measurement.pdf",
-    "line": 38,
-    "matched": 5,
-    "of": 7,
-    "text": "B.  The width floor fails by a factor the counts cannot explain"
    }
   ],
   "any reading of the integrity branch's non-firing as evidence about the segment": [

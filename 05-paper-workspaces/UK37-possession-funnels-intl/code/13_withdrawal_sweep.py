@@ -80,17 +80,24 @@ CURRENT = {
     "figures/visual_abstract_measurement.pdf",
     "code/9v_visual_abstract_measurement.py",
     "references/MEASUREMENT-LIT.md",
+    # rebuilt 2026-08-02 against the 32-reference measurement list, so it is a
+    # surface of the submission rather than a record of the withdrawn one
+    "references/VERIFICATION.md",
 }
 # Claim-bearing, but belonging to a framing that is itself withdrawn, and not
 # regenerated. Reported in full and separately: these are not the submission,
 # but they are assertions on disk that the withdrawal did not reach.
+# 2026-08-02: the three claim-bearing artefacts of the withdrawn framing were
+# moved under superseded/ with a README. Paths repointed, nothing else changed;
+# without this they would fall through to AUDIT, which asserts that they are the
+# record of a strike, and they are not. The target harvest is untouched.
 SUPERSEDED = {
     "SPEC.md",
     "STAGE0.md",
-    "manuscript/response-to-reviewers.md",
-    "figures/visual_abstract.png",
-    "code/9v_visual_abstract.py",
-    "references/VERIFICATION.md",
+    "superseded/README.md",
+    "superseded/response-to-reviewers.md",
+    "superseded/visual_abstract.png",
+    "superseded/9v_visual_abstract.py",
     "references/verified.csv",
 }
 
