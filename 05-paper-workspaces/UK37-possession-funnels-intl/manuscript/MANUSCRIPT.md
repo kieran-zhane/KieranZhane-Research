@@ -1,524 +1,273 @@
-# Same Courts, Same Market, Same Years: The Conduct-Regulation Perimeter and the Collapse of the Mortgage Possession Funnel
-Target journal: Journal of Financial Stability (ladder: Journal of Banking and Finance, then Journal of Housing Economics)
-Manuscript type: Full-length research article
-Status: Rebuilt draft. Every reported figure is produced by a deterministic seeded pipeline on the open FCA and Bank of England Mortgage Lenders and Administrators Return and on the Freddie Mac Single-Family Loan-Level Dataset, and is frozen in the project results file. This version replaces a draft whose cross-country comparison did not survive adversarial certification. Section 4.7 and the accompanying response to reviewers record what was withdrawn and why.
+# A Published Contrast That Cannot Be Read: Dispersion Rather Than Thin Counts in an Official Arrears and Possessions Table, and a Documentation-First Restriction Procedure
+
+Target journal: Statistical Journal of the IAOS (fallback: Data and Policy)
+Manuscript type: Research article
 
 Kieran Zhane
+
 Independent Author
+
 kieranzhane@gmail.com
 
 ## Abstract
 
-A regulatory return that splits one country's mortgage book at the conduct-regulation perimeter offers something a cross-country comparison cannot: two books facing the same courts, the same housing market, the same interest rates and the same sixteen years, differing in whether the conduct sourcebook and, since 2023, the Mortgage Charter apply to them. We use that split to measure what conduct regulation does to the conversion of arrears into possession. Between 2009 and 2024 the FCA-regulated book's possession rate per arrears case fell 6.64-fold, from 169.78 to 25.58 per 1,000, while the non-regulated book's rate did not fall at all, moving from 93.85 to 108.53 per 1,000. The compression ratio, the regulated book's fall divided by the non-regulated book's, is 7.67 in 2024 with a 95 per cent Poisson bootstrap interval of 7.31 to 8.06, 6.45 in 2023 and 5.70 in 2025. Run on every year the return covers, it rises from 1.02 in 2010 to 7.67 in 2024, excludes 1 in fifteen of sixteen years and reaches the adversary's substantiality floor of 1.5 in twelve. The claim was certified under a separation-of-duties protocol in which the attack was registered blind, carried a numeric falsification condition, and was shown capable of returning a rejection on a constructed case before any real number was produced. It survives severity standardisation under three band schedules, a product-mix bound in which buy-to-let possessions run at three times the owner-occupier rate, a geographic reallocation of up to 15 per cent of regulated possessions into the non-regulated numerator, the securitised and unsecuritised instruments taken separately, and the 2016 move of the regulatory boundary, whose estimated break is larger in the regulated book than in the non-regulated one and therefore the wrong sign for the rival story. Over a candidate space of 6,720 definitional cells derived programmatically from the pipeline rather than listed by hand, the least-favourable cell still gives 1.65 in the registered comparison window; extended to the whole panel it does not, and we report where it fails. Two things this design cannot deliver are stated rather than implied: the level contrast between the two books does not survive the same definitional space, and a companion cross-country comparison was abandoned because three registered attacks overturned it.
+A published FCA and Bank of England table, MLAR sheet 1.7, asserts a regulated against non-regulated compression contrast of 5.6965 on possessions per arrears case over 2009 to 2025. The arithmetic is sound and the eight adjudicating cells each carry thousands of possessions, yet the contrast cannot be read as it appears. With the contaminated window excised, the standard error of the log stable contrast is 0.786018 against a threshold of 0.20; the counts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against an allowance of 18.13, and it is not only a pandemic artefact, at 152.79 in the earlier window, though that excess is materially sensitive to trend specification and reported as weakened. A documentation-first restriction procedure returns UNDERPOWERED at step 1 on the width floor, a statement about the interval the series supports, not about sample size. Across 690 executable lines it carries no series-specific branch, returning COLLAPSES on a panel false by construction and SURVIVES at 21 of 21 seeds on one built true. Its screening primitive records 245 of 245 computed published series failing the width floor, 222 of them unable to pass at any dispersion. No conclusion about conduct regulation follows.
+
+## Keywords
+
+official statistics; administrative data quality; comparability over time; overdispersion; design-based power
 
 ## 1 Introduction
 
-Two mortgage books sit inside one British regulatory return. One is lending regulated by the Financial Conduct Authority, to which the Mortgages and Home Finance conduct sourcebook applies and to which the 2023 Mortgage Charter was extended [2]. The other is residential lending outside that perimeter, mostly buy-to-let with a legacy specialist and second-charge tail, to which neither applies. They are reported quarterly on the same form, by the same firms, under the same accounting definitions, and they are enforced through the same county courts under the same statute. They have faced the same house-price path, the same base rate and the same two macroeconomic shocks. What separates them is a regulatory perimeter.
+Sheet 1.7 of the Mortgage Lenders and Administrators Return, published by the Financial Conduct Authority and the Bank of England, reports accounts in arrears and properties taken into possession each quarter, for regulated and for non-regulated residential lending separately ^\[1\]^. A reader who sets one book's change in possessions per arrears case against the other's over 2009 to 2025 obtains a compression contrast of 5.6965. Nothing in that arithmetic is wrong, the eight cells that adjudicate the comparison each carry thousands of possessions, and the question is reasonable: whether lending inside a conduct perimeter converts distress into dispossession differently from lending outside it is a live research object ^\[2\]^, on the series United Kingdom work on mortgage distress uses ^\[3\]^. The return is doing what it was built to do; the failure is not in the table but in the inference it invites.
 
-This paper measures what that perimeter does to the conversion of mortgage arrears into completed possession. The estimand is deliberately narrow. For each book we take the possession flow in a calendar year over the arrears stock in the same year, a period rate in the same units on both sides, and we ask how much that rate has fallen since 2009. The ratio of the two falls, which we call the compression ratio, is the paper's statistic. It is a difference in differences on rates, so anything that scales both books equally in a year, and anything that is fixed about either book across the window, drops out.
+This paper therefore reaches no conclusion about whether conduct regulation compressed the funnel. It reports neither a small effect nor an absent one, but that the series cannot resolve the question at any width at which an answer would be worth stating, a property of the series and not of the analyst's sample. Absence of evidence is not evidence of absence ^\[4\]^, and what a design can resolve must be established from the variance the data carry rather than backwards from a completed test ^\[5\]^. What follows is a design-based statement about the interval the series supports, taking the observed dispersion as an input as a power calculation for count regression is built to do ^\[6\]^, not retrospective observed power.
 
-Why a ratio of two falls rather than a difference between two levels is worth settling at the outset, because the choice does most of the identification. A level comparison of the two books at one date asks whether a landlord book and an owner-occupier book dispossess at the same rate per arrears case, which they have no reason to do and which nothing in this design can adjudicate. A comparison of the two books' movements asks whether the two responded alike to fifteen years of shared shocks, which is a question the design can answer, because anything constant within a book across the window leaves the statistic untouched. Section 5.5 shows that this is not a rhetorical preference: the level contrast does not survive the definitional space and the ratio of movements does.
+The first part of the diagnosis is documentary. The publisher's own note rows carry at least nine dated reporting instructions, two of which land on sheet 1.7 or inside an endpoint year of the comparison, and a second documented change sits inside its terminal endpoint year, at 2025Q2. A contrast computed straight across that window straddles a definitional move, and each label-stable segment asserts far less, at 1.687458 before the documented change and 1.684499 after it. The second part is that excision does not rescue it. The standard error of the log stable contrast is 0.786018 against a threshold of 0.20, while the counts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against an allowance of 18.13, estimated on the quasi-likelihood variance function ^\[7\]^. Nor is the dispersion only a pandemic artefact, at 152.79 in the earlier window, although that excess is materially sensitive to trend specification and we report it as weakened. Nor can the excised window be bridged: the bridge contrast is 2.004041 with a governing 95 per cent interval, [0.6891, 5.8286], that includes 1.00.
 
-The answer is large and it moves in one direction. In 2009 both books were converting arrears into possession at high rates, the regulated book faster than the non-regulated one. By 2024 the regulated book's rate had fallen 6.64-fold while the non-regulated book's rate was 16 per cent higher than it had been. The compression ratio in 2024 is 7.67, with a 95 per cent interval of 7.31 to 8.06. Run on every year the return covers it rises steadily from parity in 2010, crosses the adversary's substantiality floor of 1.5 in 2014 and stays above it thereafter.
+The contribution is that diagnosis and the procedure that delivers it, not a verdict on mortgage conduct regulation. It is documentation-first: it asks in a fixed order whether the producer's metadata dates a definitional move inside the comparison window, and then whether what survives restriction can be read at all, against floors fixed before any interval is inspected. On this series it returns UNDERPOWERED at step 1, on the width floor, under both dispersion specifications. It is transportable rather than a description of one analysis: one module with no series-specific branch, at zero matches across 690 executable lines, and eight of eight controls passing. It returns COLLAPSES on a panel whose contrast is false by construction and SURVIVES at 21 of 21 seeds on one whose true stable contrast is 5.000000. Its screening primitive needs only published counts: reported as a count, 245 of 245 computed published series fail the width floor, 222 of them unable to pass at any dispersion.
 
-We are unusually explicit about how this claim was certified, because a previous version of this paper made a different claim that did not survive. That version compared England and Wales with Ireland at matched arrears severity. Under a separation-of-duties protocol, in which one agent writes the specification, a second writes the attacks blind and fixes a numeric falsification condition in advance, a third implements them without discretion and a fourth reads the number against the threshold, that comparison was overturned three independent ways: on stock saturation and duration composition, on definitional degrees of freedom, and on the ratio of between-country to within-country measurement dispersion. It is withdrawn in full, and Section 5.7 records the reason without restating any of its numbers. The within-country claim was tested by the same protocol, in the same run, by the same adversary, and survived every registered specification. That asymmetry, one arm dying and one arm living under an identical procedure, is the strongest evidence available that the surviving arm is not an artefact of the procedure.
+Official statistics has a mature programme for this class of problem, and it is one of estimation and adjustment: comparability ratios measure a coding change so that a series can be read across it ^\[8\]^, and models embedding a jump in a continuous trend are their modern form ^\[9\]^. Survey transitions are handled by parallel runs whose design question is the power to detect the discontinuity ^\[10\]^, or, without one, by intervention analysis in a state-space model ^\[11,12\]^. The programme has an edge rarely made the headline: a level shift coinciding with a slower trend cannot be separated from it, and adjustment can leave a series that no longer supports trend analysis ^\[13\]^. Whether an administrative source can bear a given comparison is likewise an established research question rather than a complaint ^\[14,15\]^. What is missing is the case in which the discontinuity cannot be estimated well enough to license any adjustment, and a rule that says so first, in the form of a density test for when a discontinuity may not be given a causal reading ^\[16\]^, applied to a definitional one, and what police recorded crime ^\[17\]^ and statutory homelessness ^\[18\]^ each lacked.
 
-Three features of the design carry the argument. The first is that everything except the perimeter is held fixed by construction rather than by covariate adjustment. There is no comparison of legal systems, no crosswalk between incompatible severity units, no assumption that two national statistical agencies count the same event. The two series are two rows of one table. The second is the length of the window. A single cross-section of two books is a statement about one year's mix; sixteen years of the same construction, spanning the post-crisis workout, the 2016 boundary move, the pandemic moratorium and the 2023 restart, is a statement about a trajectory. The third is that the least-favourable cut is computed over a candidate space derived by parsing the pipeline's own source rather than written out by hand, so the space cannot quietly omit the dimension that would have moved the answer.
+Three limits are stated here rather than at the end. The demonstration set is one real series returning one terminal state. A second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap. And withdrawing the contrast as a measurement artefact is not licensed either: of the three registered reclassification conditions the first two hold and the third fails. The recommendation is therefore addressed to the producer. The Code of Practice for Statistics already requires that users be told the nature and extent of a change and be given a consistent series where possible ^\[19\]^, which euro area monetary statistics discharge in published reclassification adjustments ^\[20\]^.
 
-The question matters beyond the United Kingdom. Financial-stability monitoring reads a stock of loans in deep arrears as latent loss waiting to crystallise, and supervisory guidance on non-performing loans is built on the premise that a given stock implies a broadly given flow of realised enforcement [15, 16, 17]. If the conversion rate from arrears to possession can fall by a factor of six inside one country, in one legal system, in fifteen years, while an adjacent book under the same law does not move, then the conversion rate is a regulatory variable rather than a market constant, and a stock read without knowing which side of a conduct perimeter it sits on is not informative about realised loss. The cross-country enforcement literature measures inputs, statutory route and procedure duration [11, 12, 13, 14], and the one official cross-country outcome exercise conditions on entry into enforcement rather than on borrower distress and rests on confidential returns [18]. This paper measures an output, conditional on arrears, on open data, with the perimeter resolved.
+## 2 Data and methods
 
-The contribution has to be stated against a close neighbour. A companion single-country study established that United Kingdom possession compression is a regulated-book phenomenon, with episode parity on the non-regulated book, across three episodes [1]. What is new here is the estimand and the certification: a compression ratio defined as a ratio of two book-specific falls, computed on every year the return covers rather than on three episodes, standardised for severity composition under three band schedules, bounded for product mix and for the jurisdictional scope of the return, and tested by a blind-registered attack with a numeric falsification condition and a positive control. The negative results are part of the contribution: the level contrast between the books does not survive the definitional space, and the cross-country extension could not be identified at all.
+### 2.1 The published return, and what is read from it
 
-## 2 Related work and position
+The primary series is the Mortgage Lenders and Administrators Return published jointly by the Financial Conduct Authority and the Bank of England, in its detailed long run tables workbook, sheet 1.7 ^\[1\]^. That sheet separates the two supervisory books into sections: section A carries regulated lending and section B carries non-regulated lending. Two items are read. Item 29 is new possessions in the quarter, a flow. Item 5 is the number of accounts in arrears of at least 1.5 per cent of the balance, a stock. The workbook is quarterly from 2007Q1 to 2026Q1 and this paper uses 2009 to 2025. The file on disk has sha256 `b0afc4d91697632cb05ebf8458e303d828dc5214679cf7c5358270de036e7a6d`.
 
-### 2.1 What is already known about the United Kingdom possession funnel
+The panel is not re-derived here. It is assembled by the loader the earlier adjudicated work used, `code/v2r2/r2common.py mlar_panel()`, and wrapped for the procedure by `code/meas/panels.py ew_panel()`. The annual numerator is the four quarterly values of item 29 summed over the calendar year; the annual denominator is the mean of the four quarter end values of item 5. The publisher's own note rows are read mechanically rather than by hand, by `code/meas/build.py notes_rows()` and `workbook_text_cells()`, and enumerated into dated reporting instructions by `code/meas/atk_a.py enumerate_notes()` and `m6()`; the note falling inside the terminal endpoint year is isolated by `m7()`. Every dated change the procedure may use is held in one object, `code/meas/panels.py EW_CHRONOLOGY`, carrying the window moving changes, the integrity candidates, the excluded endpoint years, the publication lag buffer and the break set.
 
-That arrears need not lead to possession in the United Kingdom is established. The companion study [1] documents the compression across three episodes and locates it inside the regulated book. Aron and Muellbauer model and forecast United Kingdom mortgage delinquency and foreclosure and show how far institutional and policy variables move the possession series relative to the arrears series [7]. Montebruno, Silva and Szumilo construct a court-level severity measure for England and Wales, the share of submitted claims that end in an order for possession in each county court's catchment, and estimate its effect on repossession risk and on housing demand [6]; theirs is a causal design on the court stage of the funnel, and it establishes that the courts themselves vary in a way that matters. This paper is not about the court stage. It holds the courts fixed by comparing two books that use the same courts, and asks what the conduct perimeter adds on top.
+### 2.2 The estimand, at two levels
 
-The crisis-era comparative literature on government responses to mortgage distress catalogues the policy instruments used and is the source of the standing hypothesis that forbearance policy, rather than the credit cycle, governs realised possession [8]. Household microdata work on who falls into arrears establishes that arrears incidence has determinants of its own [9]; this paper conditions on arrears throughout and therefore says nothing about incidence.
+For book $b$ in {R, N}, with count numerator $P$ and count denominator $A$ at annual grain,
 
-### 2.2 The cross-country enforcement literature, and why this paper is not part of it
+$$ I_{b,y} \;=\; \frac{P_{b,y}}{A_{b,y}}, \qquad C_b(y_0,y_1) \;=\; \frac{I_{b,y_0}}{I_{b,y_1}}, \qquad \rho(y_0,y_1) \;=\; \frac{C_R(y_0,y_1)}{C_N(y_0,y_1)} . $$
 
-The mortgage-specific cross-country literature measures legal design and procedure duration rather than realised outcome per unit of distress: foreclosure indices and typical procedure durations [11], the creditor-rights and debt-enforcement tradition behind them [12, 13], and the enforcement indicators of the Doing Business programme [14]. Stanga, Vlahu and de Haan relate mortgage arrears to macroprudential regulation, lender recourse and institutional quality across 26 countries, with the arrears stock ratio as the dependent variable [10]. Hypostat publishes arrears and repossession series country by country and states in its own front matter that national series are not comparable because of source-level methodological differences [19]. The European Banking Authority's benchmarking of national loan-enforcement frameworks is the official cross-country outcome exercise, collecting loan-by-loan data from more than 160 banks in 27 Member States and publishing per-country recovery rates and times to recovery [18]; it conditions on entry into enforcement rather than on arrears severity and rests on confidential supervisory data.
+$I$ is possessions per arrears case. $C_b$ is the compression of book $b$ across the two years, the factor by which its possessions per arrears case has fallen. $\rho$ is the ratio of the two compressions, and it is what a reader obtains on comparing the two sections of sheet 1.7 across the full window. These are computed by `code/meas/meascore.py rho_of()` within `variant()`.
 
-An earlier version of this paper attempted to add a realised-outcome measure to that literature by comparing England and Wales with Ireland at matched arrears severity. Section 5.7 reports why that attempt failed, and the failure is informative about the literature: the definitional spread available inside one country, under the published conventions of one statistical agency, turned out to exceed the spread between countries. That is a result about the identifiability of the cross-country design, and it is the reason this paper is a within-country paper.
+This paper claims no value for $\rho$. Its estimand is the restriction procedure itself, a verdict function returning exactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, together with the segment statistics, the excised bridge, the tiling residual, the dispersion estimate, the floors and the reason for the verdict. The procedure is `code/meas/meascore.py run_procedure()`.
 
-### 2.3 The United States judicial and non-judicial contrast
+### 2.3 The restriction procedure
 
-The judicial requirement has been used as an instrument for the speed and volume of foreclosure [20], borrower-protection requirements are shown to lengthen the timeline without materially changing the eventual outcome for most borrowers [21], the crisis-era extension of timelines and the associated rise in foreclosure costs concentrated in judicial-review states are documented [22], and the judicial classification is established as a meaningful institutional split rather than a labelling convenience [23]. The state classification used here is that of Ghent and Kudlyak [24]. Goodman and Zhu survey what has been done to prevent foreclosures in the United States and what remains [25].
+The procedure is documentation-first. Windows are fixed by the publisher's own dated changes and by nothing else, at `code/meas/meascore.py segment()`. On this return that gives a base year of 2009, a pre segment ending 2015, a post segment beginning 2018 and a terminal year of 2025, with the first documented window moving change at 2016Q1, the last at 2016Q3, a publication lag buffer of 6 quarters and endpoint years 2016, 2017, 2020 and 2021 excluded. The span between 2015 and 2018 is excised as the bridge, so the eight adjudicating cells are the two books at 2009, 2015, 2018 and 2025.
 
-This paper uses the United States only as a contrast case, in Section 5.6, and reports it as explicitly weaker than the main arm. Its role is to separate two mechanisms. Judicial process is procedural friction with no conduct-regulation content, and if procedural friction moves the timing of dispossession without moving its eventual level, then a conduct perimeter that moves the level is doing something a court queue does not do. That is the only work the American arm does here, and its own certification result, reported in full, is that the timing contrast survives follow-up equalisation while the level contrast does not.
+The tiling identity, that $\rho_{\text{full}}$ equals the product of the pre, bridge and post contrasts, is checked to a log residual below $10^{-9}$ in `code/meas/meascore.py variant()`; a larger residual voids the run. The clean evidence is then carried across the claimed span without either crediting or debiting the excised bridge,
 
-## 3 Data
+$$ \ln \rho_{\text{stable}} \;=\; k\left(\ln \rho_{\text{pre}} + \ln \rho_{\text{post}}\right), \qquad k \;=\; \frac{S}{L_{\text{pre}} + L_{\text{post}}}, $$
 
-Every series is open and was retrieved by direct download with no registration, login or paywall. Provenance is recorded in Table 1 and in full, with byte counts and sha256 digests, in the project data manifest.
+with $S$ the full span in years; $k$ is 1.230769 on this segmentation. The interval is analytic,
 
-Table 1. Data sources. All licences permit reuse. Coverage is the span used in this paper.
+$$ \mathrm{SE}\!\left(\ln \rho_{\text{stable}}\right) \;=\; k\sqrt{\phi \sum_{i=1}^{8} \frac{1}{P_i}} , $$
 
-| role | source | licence | coverage |
-|---|---|---|---|
-| main arm | FCA and Bank of England, Mortgage Lenders and Administrators Return, tables 1.4, 1.6, 1.7 and 1.33 [3] | reuse with attribution | quarterly 2007Q1 to 2026Q1, 77 quarters; 2007Q1 to 2025Q4 used |
-| secondary arm | Freddie Mac, Single-Family Loan-Level Dataset [5] | Freddie Mac terms of use (no row redistribution) | 107 origination quarters 1999Q1 to 2025Q3; 5,350,000 loans |
+with a negative binomial Monte Carlo alternative computed when any adjudicating count is small ^\[21\]^, which governs whenever it is the wider of the two.
 
-### 3.1 The return and its three sub-tables
+Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor requiring the standard error of the log stable contrast to be at or below 0.20 and, when that passes, the governing interval's upper-to-lower bound ratio to be at or below 2.20. These are design quantities of the kind a sample size calculation for a count model fixes in advance ^\[6,22\]^, and each is fixed before any interval is inspected. Failure of any floor on the primary variant returns UNDERPOWERED at step 1 and stops the run, with one exception in one direction only: an informative non primary variant returning COLLAPSES still forces COLLAPSES. The decision ladder, `code/meas/meascore.py decide()`, then reads the 95 per cent lower bound against thresholds of 2.20 and 1.50, subject to downgrade only conditions including a segment floor of 1.20 and any informative non primary variant returning a lower band.
 
-The return publishes the residential mortgage book in three sub-tables: A, regulated residential lending to individuals; B, non-regulated residential lending to individuals; and C, the two together. Sub-table A plus sub-table B reconciles to sub-table C exactly for the arrears-case count, the possession flow and the loan-book count in all 77 quarters, with a maximum absolute difference of zero. Sub-table A is the book to which the conduct sourcebook and the Mortgage Charter apply; sub-table B is outside both [2].
+### 2.4 The three floors are not independent
 
-Three fields are used. The count of accounts in arrears, which the return publishes as a single number and also as a distribution over five arrears-balance bands, where the band is the arrears balance expressed as a percentage of the outstanding loan balance: 1.5 to under 2.5 per cent, 2.5 to under 5, 5 to under 7.5, 7.5 to under 10, and 10 per cent or more. The count of properties taken into possession in the quarter, which includes voluntary possession and surrender. And the loan-book account count. The return also publishes possession sales in the quarter, which the paper uses as an alternative numerator, and the stock of properties in possession at quarter end, which distinguishes the two arrears-case conventions.
+This subsection is arithmetic and not a finding. Because $\sum_i 1/P_i$ is at least $1/P_{\min}$, a width floor pass implies $k^2\phi/P_{\min} \le 0.04$, that is
 
-One construction fact governs the band series and is stated here because the previous draft got it wrong. The band rows are not published as counts. They are percentages of the loan book, and a band count is the percentage multiplied by the loan-book account count, which is why the panel carries fractional values. The reconstruction is at `code/v2/v2common.py:240`.
+$$ P_{\min} \;\ge\; 25\,\phi\,k^2 . $$
 
-### 3.2 The jurisdiction label
+On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pass, and the cell in which the event floor fails while the width floor passes is structurally empty rather than empirically empty. No count is reported for that cell anywhere in this paper and no result is read off it. Both floors are evaluated in the same function, `code/meas/meascore.py variant()`.
 
-The return is published on a United Kingdom basis. No England-and-Wales-only regulatory arrears and possession return exists. Scotland and Northern Ireland operate their own possession procedures and are inside the return's coverage. Because both books in the comparison carry the same jurisdictional mixture, a common scope error cancels in the compression ratio; what does not cancel is a differential one, if the two books have different Scottish and Northern Irish shares. Section 5.4 bounds that adversarially rather than assuming it away. Every table carrying a return figure is marked United Kingdom basis. An England-and-Wales-only series does exist for the court stage of the funnel [4], which is why the causal work on that stage can be jurisdictionally clean [6]; no equivalent exists for regulatory arrears and possession data, which is why this paper's tables carry the label they do.
+### 2.5 The dispersion estimator
 
-### 3.3 What the two books contain, and how that changes
+Dispersion is estimated from the series and never assumed. $\phi$ is a quasi Poisson overdispersion, the Pearson chi square over residual degrees of freedom ^\[23\]^ from a log link Poisson generalised linear model fitted to each book's quarterly count numerator over the two retained segments, taking the larger of the two book values: `code/meas/meascore.py pois_phi()`, `design()` and `phi_cell()`. Extra-Poisson variation of this kind is a familiar property of aggregated administrative counts ^\[24\]^, it is detectable by construction rather than assumed away ^\[25\]^, and the quasi-likelihood treatment is preferred here to a fully parametric one because it reads the observed variance function rather than imposing a mean-variance law ^\[7,21\]^. Two specifications are primary, both quarterly and both carrying seasonal indicators rather than a seasonal adjustment filter ^\[26\]^, at `phi_primary()`: one adds an indicator for the post bridge block and gives 280.05281, the other is the literal linear trend and gives 292.76921.
 
-The two books are not fixed populations, and the paper's own attack is aimed at that. Two changes are measurable in the return itself.
+A derived grid over grain, seasonal treatment, trend form and cross book aggregation is enumerated from the module's own `PHI_GRID_PARAMS` by `phi_grid()`, giving the eighteen cells scored at `code/meas/atk_b.py m14()`; sensitivity of the estimate to trend specification within segments is scored at `m15()`. The allowance against which any estimate is read is the largest dispersion the observed counts can carry while still meeting the width floor,
 
-The first is product mix. The buy-to-let share of balances rose from 0.3841 of the non-regulated book in 2009 to 0.9547 in 2025, while the regulated book's buy-to-let share fell from 0.0032 to 0.0013. The non-regulated book of 2025 is close to a pure landlord book; the non-regulated book of 2009 was not. Section 5.4 bounds what that can do to the compression ratio.
+$$ \phi_{\max} \;=\; \frac{(0.20/k)^2}{\sum_i 1/P_i}, \qquad H \;=\; \frac{\phi_{\max}}{\phi} , $$
 
-The second is the perimeter itself. On 21 March 2016 the United Kingdom implementation of the Mortgage Credit Directive brought second-charge lending inside the regulated perimeter and created a separate consumer buy-to-let regime, so accounts moved between the two books mid-window. Section 5.4 tests for a level break at that date in each book separately, and computes the compression ratio on a pre-boundary basis that uses no quarter from 2016Q2 onward.
+reported by `variant()` as `phi_max_realised` and `H_realised`. On these eight counts the allowance is 18.132.
 
-A third change is visible and is not a confound but a finding. The non-regulated book's share of the combined arrears stock fell from 0.439 in 2009 to 0.218 in 2024 while its share of combined possessions rose from 0.302 to 0.542. The book that shrank as a share of distress grew as a share of realised enforcement.
+### 2.6 The variant grid, derived rather than hand listed
 
-### 3.4 The American sample
+`run_procedure()` computes four registered variants, V1 to V4, which move the pre segment endpoint, the post segment base and the stock convention. Those four are the procedure's own grid and are not the candidate space. The candidate space is derived from the implementation's parameters by `code/meas/atk_b.py derived_window_space()`, which reads the admissible pre ends, post bases, terminal years and stock conventions off `segment()` and `book_year()` and crosses them with the dispersion grid, giving 2,754 cells at `m16()`.
 
-The Freddie panel is the 30-year fixed conventional book at 50,000 loans per origination quarter, so counts are sample-scaled and only probabilities and duration ratios travel. The secondary arm restricts to loans that ever reach 180 days past due, of which there are 181,514 with a severity-entry month, and to the 145,112 of those whose entry is at least 60 months before the panel end of September 2025.
+### 2.7 The break scan, and why no data driven break is used
 
-## 4 Method
+An undocumented break scan is permitted to downgrade a verdict and is never permitted to relocate a window or to upgrade one, at `code/meas/meascore.py break_search()` with `level_shift()`, on the standard treatment of level shifts at unknown dates ^\[27\]^. Its detection floor was calibrated against its own null by a planted shift ladder at `code/meas/rereg.py m25()`, `m25_ladder()` and `_null()`, and the registered mandatory statement is due and printed here: the undocumented break scan's detection floor lies above the break it selected, since the smallest planted shift the ladder tests, 0.5 log points, exceeds the observed maximum absolute difference of 0.41044, so the break the scan selected may not be used anywhere in this paper, and it is not used. Every window used here is consequently fixed by the publisher's documentation alone.
 
-### 4.1 The estimand
+### 2.8 The screening primitive
 
-For book $b$ in {regulated, non-regulated} and year $Y$, let $F_{b,Y}$ be the possession flow in the calendar year and $N_{b,Y}$ the arrears stock, and let
+The screening statistic, named `H_screen_at_phi_screen`, is computed from one published quarterly count series and from nothing else, at `code/meas/meascore.py h_screen()`, whose signature accepts a single argument and admits no segmentation, documentation or second-book argument, a property checked mechanically by reading that signature at `code/meas/atk_c.py m27()`. The function fits a log link Poisson model with a linear trend and three quarterly indicators, takes the dispersion as Pearson chi square over residual degrees of freedom through `pois_phi()`, forms the inverse count sum on the first and last complete calendar years, converts the width floor into a dispersion allowance at a fixed carrying factor of 1.230769, and returns the ratio of allowance to estimated dispersion. A value at or above 1 means the series has the arithmetic capacity to carry an interval narrow enough to decide; below 1 it does not, whatever the point estimate may be.
 
-$$ R_{b,Y} \;=\; 1000 \times \frac{F_{b,Y}}{N_{b,Y}} , \qquad \mathrm{CF}_b(Y) \;=\; \frac{R_{b,2009}}{R_{b,Y}} , \qquad Q(Y) \;=\; \frac{\mathrm{CF}_{\mathrm{reg}}(Y)}{\mathrm{CF}_{\mathrm{non}}(Y)} . $$
+A second column, `H_screen_at_phi_min_grid`, is the same headroom evaluated at the minimum of the dispersion grid rather than at the screening dispersion, at `code/meas/build.py screen_row()`. The two are separate statistics and are never interchangeable; the screening counts reported below are on `H_screen_at_phi_min_grid`. The screening panel is every published possession or foreclosure count series on disk carrying at least twelve positive quarters, assembled by `code/meas/build.py screening_series()` from the two return books, the Ministry of Justice mortgage and landlord possession court files, the Consejo General del Poder Judicial series on the effect of the crisis, the Instituto Nacional de Estadistica tables on mortgage enforcement, and the Central Bank of Ireland residential mortgage arrears and repossessions file. It is counted at `code/meas/atk_c.py m34()` and ranked within its national grain subset at `m35()`.
 
-$\mathrm{CF}_b(Y)$ is the factor by which book $b$'s possession rate per arrears case has fallen since the 2009 base year. $Q(Y)$ is the ratio of the two falls. $Q=1$ means the perimeter makes no difference to the trajectory; $Q>1$ means the regulated book compressed further.
+### 2.9 Determinism, admissibility and provenance
 
-The base year 2009 was fixed by the adversary in the attack register before any result was seen, and is not a choice this paper made after looking. It is the peak year of the regulated book's possession rate in the return, which is what makes a compression factor interpretable, and it precedes every policy change under discussion.
+Seed 0 throughout, one shared virtual environment, no package installation, and every figure computed rather than illustrated. The procedure is inadmissible on any series until control A returns COLLAPSES, control B returns SURVIVES and controls C1 and C2 return UNDERPOWERED, each through the same code path with nothing changed; the synthetic panels are built at `code/meas/build.py` and `code/meas/rereg.py` and executed by `run_measurement.py main()` and `run_rereg.py main()`. The module audit, covering the sha256 of the procedure before and after every run, its executable line count, the reachability of all five terminal states and the token scan for series specific branching, is `code/meas/atk_c.py m26()` with `executable_lines()` and `sha256_of()`. The authoritative object is `results/measurement_final.json`, whose sources field names the three runs it composes and the rows each governs.
 
-Two properties of $Q$ matter. It is a ratio of ratios, so any multiplicative factor common to both books in a year cancels, as does any factor fixed within a book across the window. And it is invariant to the reference distribution used in the severity standardisation of Section 4.4, exactly and by construction, because the reference enters the numerator and the denominator identically; the standardisation therefore turns on the assumed band schedule alone, and we report three.
+## 3 Results
 
-### 4.2 Numerator, denominator and interval
+### 3.1 The contrast as published
 
-The numerator is the four quarter-end values of the possession item summed over the calendar year (`code/12_within_perimeter.py:352`). The denominator is the mean over the quarters that the convention dimension names, which at the registered convention is the mean of the four quarter-end arrears stocks and not the fourth-quarter stock alone (`code/12_within_perimeter.py:356`). That distinction is stated here because the previous draft's headline used a fourth-quarter stock and the estimand certified by the adversary uses a four-quarter mean; the fourth-quarter convention is reported as one cell of the sensitivity grid.
+A published FCA and Bank of England table, MLAR sheet 1.7, asserts a regulated against non-regulated compression contrast of 5.6965 on possessions per arrears case over 2009 to 2025. Recomputation under the registered convention reproduces the published quantity exactly, at 5.696531 to full precision, so nothing in what follows turns on a disagreement about arithmetic. The contrast is the quantity a reader of the table would form. The question this section answers is not whether the number is correctly computed from the published rows, but whether it can be read as it appears.
 
-Intervals are a Poisson bootstrap that redraws all eight inputs, both possession counts and both arrears stocks in both years, at their observed values, 2,000 draws, seed 0, reporting the 2.5th and 97.5th percentiles of the resulting $Q$ (`code/v2/a5_ew_perimeter.py:111`). Redrawing the denominator as well as the numerator is deliberately conservative: an arrears stock is not a sample and its sampling variance is arguably zero, so this interval is wider than a numerator-only interval would be.
+### 3.2 The cells behind the contrast
 
-These intervals are sampling-only. They do not quantify the definitional choices that set the denominator, which is what the candidate space of Section 4.5 exists to price, and on this design the definitional dimension is much the larger of the two.
+The eight adjudicating cells each carry thousands of possessions. Table 1 gives them. The smallest possession count in the comparison is 2,973 and the smallest arrears denominator is 39,076.75. Whatever prevents the contrast from being read, it is not a shortage of events.
 
-### 4.3 Severity standardisation, and why it is not a direct standardisation
+Table 1. The eight adjudicating cells of the headline comparison, as the registered convention forms them.
 
-The obvious rival explanation is composition: the two books' arrears distributions could have diverged, so that the regulated book's falling possession rate reflects a shallower book rather than a different response to the same depth. Direct standardisation is the textbook fix and it is not computable here, because the return does not publish possessions by arrears band. Only the arrears stock is banded.
+| book | year | possessions, P | arrears cases, A |
+|---|---:|---:|---:|
+| regulated | 2009 | 36,978 | 217,796.5 |
+| regulated | 2015 | 7,077 | 125,754.0 |
+| regulated | 2018 | 4,620 | 137,601.0 |
+| regulated | 2025 | 4,940 | 135,745.75 |
+| non-regulated | 2009 | 15,985 | 170,320.0 |
+| non-regulated | 2015 | 4,050 | 77,150.75 |
+| non-regulated | 2018 | 2,973 | 47,367.5 |
+| non-regulated | 2025 | 4,478 | 39,076.75 |
 
-What is computable, and what the pipeline does, is a multiplicative composition adjustment under an assumed common band schedule. Let $w_{b,Y}$ be book $b$'s band-share vector in year $Y$, $s$ a non-negative vector of band-specific possession intensities common to both books, and $w^\star$ a reference distribution. Each book-year's rate is multiplied by $(w^\star \cdot s) / (w_{b,Y} \cdot s)$ (`code/12_within_perimeter.py:411`), which is the factor that would map its observed mix onto the reference mix if the schedule were true. Band shares are computed as the mean over the year's quarters of the quarterly shares (`code/12_within_perimeter.py:347`).
+### 3.3 The segments either side of the documented change
 
-Three schedules are reported. The first is identified from the data under the register's own null that the two books share one schedule, by non-negative least squares of the aggregate rate on the five band shares across both books and all covered years, weighted by the square root of the possession count (`code/12_within_perimeter.py:372`). The second and third are fixed and assumption-led: a geometric schedule 1:2:4:8:16 across the five bands, and a schedule proportional to the band midpoints. Reporting three is not decoration. The fitted schedule turns out to be economically perverse, and we report that rather than repair it: on 38 book-years it loads 326.30 per 1,000 on the shallowest band, 47.19 on the next, and exactly zero on the three deepest. A schedule under which deep arrears never produce a possession is not credible as a description of the world; it is what the common-schedule null implies when forced onto data that do not satisfy it, and it is itself evidence against that null.
+Each label-stable segment asserts far less than the straddling contrast, at 1.687458 before the documented change and 1.684499 after it. The publisher's own note rows carry at least nine dated reporting instructions, of which two land on sheet 1.7 or inside an endpoint year of the headline comparison, and a second documented reporting change sits inside the terminal endpoint year of that comparison, at 2025Q2. The straddling contrast therefore spans a documented move in the labelling that defines the two books, while neither segment on its own asserts anything like it.
 
-### 4.4 The registered attack, its falsification conditions and its positive control
+The excised bridge is undecided. The bridge contrast is 2.004041, with a governing 95 per cent interval of [0.6891, 5.8286] that includes 1.00 and a lower bound below 0.90, at a dispersion selected by a rule fixed before any interval was inspected: three residual degrees of freedom per book over the eight bridge quarters, so the whole-span dispersion governs rather than the bridge one. The bridge is thus consistent both with a real move and with none.
 
-The claim was certified under a protocol with four separated roles. A designer wrote the specification and saw no results. An adversary, who saw only the specification and the data dictionary and none of the analysis code or output, wrote the attack, fixed its computation, and fixed a numeric falsification condition before any analysis was run. An analyst implemented the attack exactly as registered, with no authority to alter the condition. An adjudicator, who wrote none of the above, compared the computed statistic against the registered threshold. The register is in the workspace and was not editable after registration.
+Withdrawing the contrast as a measurement artefact is not licensed either. Of the three registered reclassification conditions the first two hold and the third fails, at a bridge lower bound of 0.732701 under the registered dispersion and 0.670966 under the governing one, with the segment floor cleared at 1.684499, so the failure is the one the claim is about rather than an incidental one.
 
-The adversary's attack on this claim named three rival explanations, each sufficient on its own: product mix, because the non-regulated book is predominantly buy-to-let and a regulated-against-non-regulated contrast may be an owner-occupier-against-landlord contrast; the moving boundary of March 2016; and the geographic scope of the return, which is a United Kingdom book while the claim is about conduct regulation in England and Wales. The registered computation was: the base specification; severity standardisation to the 2009 regulated and the 2009 non-regulated band distributions; a product-mix bound under an equal-rate and a three-times-rate assumption for buy-to-let; a pre-boundary recomputation and a break test at 2016Q2; an adversarial geographic reallocation of a fraction $f$ of regulated possessions into the non-regulated numerator for $f$ in {0, 0.05, 0.10, 0.15}; and a repetition on the unsecuritised and securitised instruments.
+### 3.4 The verdict, and the floor it is returned on
 
-The registered falsification conditions were numeric. The claim was to be recorded as overturned if the 95 per cent interval for $Q$ covered 1.0 in at least two of the three comparison years under the severity-standardised specification, or under the product-mix equal-rate specification, or at $f = 0.10$; or if the point estimate fell below 1.5 in at least two of the three years under severity standardisation; or if the 2016Q2 break in the non-regulated book's log possessions per arrears case exceeded 0.35 in absolute value while the regulated book's break was below 0.15. It was to be recorded as weakened if any of those held in exactly one of the three years, or if the securitised-only instrument differed from the pooled instrument by more than a factor of 2 in at least two years.
+A documentation-first restriction procedure returns UNDERPOWERED at step 1, on the width floor, under both dispersion specifications. The width floor fails: the standard error of the log stable contrast is 0.786018 against a threshold of 0.20. The result does not depend on which of the two admissible dispersion specifications is taken, at 280.05281 under the segment specification and 292.76921 under the literal one. UNDERPOWERED is not a rejection of the published contrast. It is the procedure declining to adjudicate a quantity whose interval is too wide for any band of the ladder to be reached, and the return is made at step 1, where the register places the power floor, so no later step of the procedure is reached on this series.
 
-The protocol also requires that an attack be shown capable of failing before its result is admissible. The adversary specified the construction: a synthetic two-book quarterly panel from 2007Q1 to 2025Q4 in which the two books have identical true possession propensity conditional on band, so the true $Q$ is 1, and in which two confounds are imposed at known magnitude, the non-regulated book's deepest-band share falling from 0.40 in 2009 to 0.12 in 2024 and 20 per cent of its accounts reclassified into the regulated book at 2016Q2. Run unchanged on that panel, the attack returns overturned on both criteria: the severity-standardised interval covers 1.0 in all three comparison years, at 1.053, 1.001 and 0.938, and the 2016Q2 break in the non-regulated book is -0.711 while the regulated book's is +0.143. The unstandardised $Q$ on the constructed panel is 0.148 to 0.189, a factor of 5.3 to 6.8 from 1. The attack can therefore detect exactly the confound it was written to detect, at the magnitude at which it was written to detect it.
+The consequence is that the interval cannot do the work the table is read as doing. The governing interval on the stable contrast has an upper-to-lower bound ratio above 2.20 under every dispersion choice the register enumerates, at 21.78435, 517.33873, 3.03622 and 3.78687, so it cannot separate the ladder's thresholds of 1.50 and 2.20. An interval that cannot distinguish a modest contrast from a substantive one cannot license the published reading, whatever the point estimate.
 
-One registered secondary control did not behave as written, and it is reported rather than worked around. The adversary predicted that restricting both books to the deepest published band, where composition is largely removed by construction, would move $Q$ toward 1 by at least a quarter of the log distance. It moves it away from 1, and by a large margin. That is a failed prediction about the direction of the composition confound, not a failure of the claim, and Section 5.4 gives the numbers.
+### 3.5 The failure is dispersion and not counts
 
-### 4.5 The candidate space, derived rather than listed
+The failure is not a small-numbers problem: the counts alone would give a standard error of 0.0470, since the summed inverse counts over the eight adjudicating cells are 0.001456372. Against that figure of 0.0470, the realised standard error is 0.7860. The binding constraint is dispersion rather than thin counts, at 280.05 against an allowance of 18.13.
 
-Where a least-favourable cut is reported, the protocol requires the candidate space to be enumerated programmatically from the dimensions the pipeline actually varies, discovered by inspecting the code rather than by writing them out, with the winning cut printed beside every reported number. The previous draft failed this: its space of 164 cuts was hand-written and omitted dimensions the pipeline varied.
+The dispersion is not only a pandemic artefact. Fitted over the pre-window alone it stands at 152.79, against the same allowance of 18.13, but the excess is materially sensitive to trend specification and this is reported as weakened. Nor is the failure an artefact of the particular cut taken. No cell of the variant space rescues the comparison, but the smallest standard error over that space is 0.3397, itself above the width floor, and this too is reported as weakened; the space contains 2,754 cells, and the four variants that could be listed by hand are not that space.
 
-The space is now derived by parsing the pipeline sources with Python's `ast` module (`code/12_within_perimeter.py:135`). Module-level constants, literal for-loop iterables, keyword arguments at call sites and function-argument defaults are read out of the source and become dimension levels. The eight dimensions and their provenance are in Table 2. The product excluding the year is 13,824 raw combinations; 6,720 are admissible once the product-mix dimension is restricted to the instrument on which the pipeline varies it and the reference distribution is dropped where no schedule is applied. With the sixteen comparison years the space is 107,520 cells. The script asserts a floor of 24 non-year cells and aborts otherwise.
+### 3.6 What the procedure can return
 
-Table 2. The candidate space, discovered from the pipeline sources. Levels are read off the code, not listed.
+An UNDERPOWERED return is only informative if the procedure can return the other states. It can. The procedure is one module with no series-specific branch: zero matches across 690 executable lines, a sha256 identical before and after every run, all five terminal states reachable, and eight of eight controls passing.
 
-| dimension | levels | discovered from |
-|---|---:|---|
-| instrument | 3 | the default of `book_panel(sheet=)` plus the sheets in the step-6 loop: 1.7 pooled, 1.4 unsecuritised, 1.6 securitised |
-| possession numerator | 2 | return items whose verified label names a possession flow: new possessions in quarter, possession sales in quarter |
-| denominator base | 4 | the published arrears-case count, the sum of the five bands which excludes the in-possession line, the loan-book count, and the deepest band alone which the pipeline varies through a `deep_only` flag |
-| denominator convention | 6 | the quarter list in the panel script: each of the four quarters, the four-quarter mean, the prior-year fourth quarter |
-| severity schedule | 4 | none, the schedule fitted by non-negative least squares, and the two fixed schedules in the pipeline's schedule dictionary |
-| reference distribution | 2 | the two standards passed to the compression routine, the 2009 regulated and 2009 non-regulated band distributions |
-| geographic reallocation | 4 | the literal fractions in the step-5 loop: 0, 0.05, 0.10, 0.15 |
-| product-mix multiplier | 3 | the multipliers passed at the step-3 call sites, 1 and 3, plus the unadjusted level |
+On a panel whose contrast is false by construction, the procedure returns COLLAPSES. On a panel whose true stable contrast is 5.000000, at least twice the SURVIVES threshold, and whose cells are fat enough that the width floor passes at every seed, the procedure returns SURVIVES at 21 of 21 seeds, with lower bounds from 3.997172 to 4.860641. It also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event floor never firing, at 0 of 21 against a tolerance of 2, and the event-floor control fails the event floor at 21 of 21 against a required 19. Registration alone is no protection here, since a positive control can be registered with the confound running in the wrong direction and still pass, at a measured crossing of 1.000000.
 
-### 4.6 Determinism and the Methods-to-code map
+### 3.7 The screening primitive and the panel
 
-The pipeline is deterministic with a fixed seed of zero, the only stochastic elements being the seeded Poisson bootstraps. A second end-to-end run reproduced the results file byte-identically.
+The screening statistic, computed from a published quarterly count series alone by a function whose signature accepts no segmentation, documentation or second-book argument, agrees with the realised width-floor outcome on both series of the demonstration set, returning H_screen_at_phi_screen of 0.041911 and 0.104149, and differs by 6.49 per cent across the registered comparability pair. Because the statistic reads nothing but the counts, it can be formed wherever a published quarterly count series exists, and it does not require the segmentation and documentation evidence that the full procedure consumes.
 
-Every statistic named in this section carries the script and line that computes it, and a check script resolves each of the seventeen named statistics to exactly one line of source by regular expression, so the map cannot go stale silently (`code/14_methods_code_check.py`). Two entries in that map carry corrections, and both are in the secondary American arm. The previous draft's Methods said the American duration runs from the month a loan reaches 180 days past due; the code runs it from the shared builder's first-credit-event month, which is the earlier of that month and the first month carrying a credit-event zero-balance code (`_shared-credit-data/code/gse_freddie.py:495`). The window is corrected here. The previous draft's Methods named the 40th percentile of time to completion as an estimand; the code applies a data-adaptive rule that takes the highest of a candidate set of quantiles reached in both arms (`code/09_us_km.py:52`). This draft does not report that quantile at all, and records the rule rather than the realised value.
+Applied to the assembled panel, the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion and 23 retaining the arithmetic capacity to pass. One assembled series was not computed, the Ministry of Justice series for mortgage repossessions at the Mayors and City of London Court, which carries fewer than two complete calendar years. Within the thirteen national-grain series of the panel the primary regulated book's dispersion headroom at the most favourable defensible specification, H_screen_at_phi_min_grid, is 0.293119, ranking 6 of 13 and sitting inside the panel's Tukey fence of [-0.499184, 0.943765], so it is not an outlier of that subset; but its rank moves by more than two positions when the Central Bank of Ireland series are removed, so this is reported as weakened.
 
-### 4.7 What changed from the previous draft
+The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, and the width floor is the sole failing floor for 146 of the 246 rows read, those rows being the 245 computed screening series plus one demonstration row. The denominator floor was evaluable on only 3 rows.
 
-The cross-country comparison is withdrawn in full, with its supporting Irish funnel description and the composition bound that tested it; Section 5.7 gives the reason. The least-favourable cut is now computed over a derived rather than a listed space. The two Methods-to-code mismatches above are corrected. The American arm is retained only as a secondary contrast on timing, with its level contrast dropped. A repository-wide sweep, which harvests the withdrawn claims' distinctive numbers from the artefacts that computed them and greps every file in the workspace, reports the surviving instances by surface (`code/13_withdrawal_sweep.py`); the manuscript, the results file, the response to reviewers and the figure script are clean, and the one stale artefact is named in Section 6.4.
+### 3.8 Two negative results, and what they do not license
 
-## 5 Results
+Two registered checks returned against the reading they were built to support, and both are reported here rather than in a supplement.
 
-### 5.1 The two books, 2007 to 2025
+First, the integrity branch cannot detect the shift it reads against at the registered pre-segment dates. The minimum detectable shift at 80 per cent power is 1.379453 at 2014Q2 and 1.112394 at 2015Q2 against a 0.35 trigger, so its failure to fire is uninformative about the pre segment and may not be read as evidence that the segment is clean. Relatedly, and for the reason stated at section 2.7, the undocumented break scan's detection floor lies above the break it selected, and that break is not used anywhere in this paper.
 
-Table 3 gives the possession rate per 1,000 arrears cases for each book, every year the return covers, on the registered convention.
+Second, the second series does not admit the estimand on its own published rows. The Central Bank of Ireland file fails the reconciliation identity at 0.161905 of reporting dates the publisher's documentation does not cover on the first residual and 0.055556 on the second, both above the registered 5 per cent trigger, and the failing residuals are systematically signed, at a positive share of 0.224299 with a mean absolute residual of 9.290323 against a tolerance of 5.0. On this series the segmentation dimension that can be documented, the arrears duration buckets, is not the dimension the estimand splits on, and the dimension the estimand splits on, banks against non-banks, is the one the publisher never dates: zero sentences across the retrieved corpus carry all three tokens, so the registered admissibility condition is not satisfied.
 
-Table 3. Possessions per 1,000 arrears cases by book, return table 1.7, United Kingdom basis. Numerator is new possessions in the quarter summed over the calendar year; denominator is the mean of the four quarter-end arrears-case counts. The spread is the non-regulated rate over the regulated rate, with a Poisson bootstrap interval.
+## 4 Discussion
 
-| year | regulated rate | possessions / arrears cases | non-regulated rate | possessions / arrears cases | spread |
-|---|---:|---|---:|---|---:|
-| 2007 | 145.54 | 14,502 / 99,644 | 77.79 | 13,407 / 172,346 | 0.535 |
-| 2008 | 191.22 | 30,803 / 161,088 | 94.51 | 16,143 / 170,809 | 0.494 |
-| 2009 | 169.78 | 36,978 / 217,797 | 93.85 | 15,985 / 170,320 | 0.553 |
-| 2010 | 131.58 | 27,163 / 206,443 | 74.02 | 10,654 / 143,938 | 0.563 |
-| 2011 | 139.67 | 27,098 / 194,019 | 80.01 | 10,625 / 132,791 | 0.573 |
-| 2012 | 130.94 | 23,709 / 181,074 | 91.03 | 10,830 / 118,975 | 0.695 |
-| 2013 | 115.42 | 20,173 / 174,783 | 84.16 | 9,142 / 108,630 | 0.729 |
-| 2014 | 97.12 | 14,254 / 146,760 | 83.95 | 7,399 / 88,140 | 0.864 |
-| 2015 | 56.28 | 7,077 / 125,754 | 52.49 | 4,050 / 77,151 | 0.933 |
-| 2016 | 39.77 | 5,874 / 147,695 | 55.12 | 3,291 / 59,703 | 1.386 |
-| 2017 | 36.46 | 5,156 / 141,418 | 62.07 | 3,297 / 53,116 | 1.702 |
-| 2018 | 33.58 | 4,620 / 137,601 | 62.76 | 2,973 / 47,368 | 1.869 |
-| 2019 | 39.64 | 5,271 / 132,964 | 80.66 | 3,555 / 44,073 | 2.035 |
-| 2020 | 11.28 | 1,459 / 129,331 | 32.92 | 1,376 / 41,793 | 2.919 |
-| 2021 | 10.53 | 1,309 / 124,260 | 35.04 | 1,321 / 37,703 | 3.326 |
-| 2022 | 26.96 | 3,168 / 117,525 | 67.24 | 2,224 / 33,074 | 2.495 |
-| 2023 | 21.80 | 2,946 / 135,139 | 77.77 | 2,901 / 37,302 | 3.568 |
-| 2024 | 25.58 | 3,758 / 146,895 | 108.53 | 4,451 / 41,012 | 4.242 |
-| 2025 | 36.39 | 4,940 / 135,746 | 114.59 | 4,478 / 39,077 | 3.149 |
+### 4.1 A ratio can be unreadable for reasons that are invisible in the ratio
 
-The pattern is a divergence, not a standing gap, and the direction of the level contrast reverses inside the window. From 2007 to 2015 the regulated book converted arrears into possession faster than the non-regulated book, by roughly a factor of two at the start. The ordering reverses in 2016 and the gap then widens to 4.24-fold in 2024, with a bootstrap interval of 4.07 to 4.43. Reading the 2024 level gap on its own would say the perimeter has always mattered in one direction; the panel says it has mattered in both directions and that what changed is the trajectory.
+A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative table does not print: it cannot be recovered from the levels published, it does not fall as the cells fill, and it is not what a reader auditing a headline ratio has been taught to look for. On this series it is the whole of the distance between an interval that would settle the question and one that cannot, since the binding constraint is dispersion rather than thin counts, at 280.05 against an allowance of 18.13, where the counts alone would give a standard error of 0.0470.
 
-Two facts about the composition of the two books belong beside this table. The non-regulated book's share of the combined arrears stock fell from 0.439 in 2009 to 0.218 in 2024, while its share of combined possessions rose from 0.302 to 0.542. And between 2009 and 2024 the non-regulated book's arrears stock fell by 76 per cent while the regulated book's fell by 33 per cent, so the smaller book is also the faster-shrinking one, which is why the paper works in rates throughout.
+Two further properties are invisible in the ratio and visible in the publisher's own documentation. Each label-stable segment asserts far less than the straddling contrast, at 1.687458 before the documented change and 1.684499 after it, so the headline compares across a definitional boundary rather than within one; and the instructions that date the move are prose attached to sheets rather than metadata attached to cells. Neither property is concealed, and neither leaves any trace in the ratio: both require the reader to leave the table, read the notes and reconstruct a chronology before the number can be interpreted. The two defects are complementary rather than alternative. The documentary one fixes which span may be compared at all; the statistical one decides whether the span that survives restriction can be read. A diagnostic that tested only the first would restrict the window and then report the restricted contrast as though restriction had made it legible, and one that tested only the second would price the uncertainty of a quantity that straddles a definitional move.
 
-### 5.2 The compression ratio, every year the return covers
+The consequence is that the evidence cannot resolve the decision the contrast is quoted for, because the governing interval cannot separate the thresholds the ladder is built on under any dispersion choice the register enumerates, as section 3.4 records. That is why the procedure returns UNDERPOWERED at step 1 rather than a small contrast or a null.
 
-Table 4 gives the compression ratio against the 2009 base, with both books' compression factors beside it.
+### 4.2 The condition is not peculiar to one table
 
-Table 4. The compression ratio $Q(Y)$ against the 2009 base, base specification. $\mathrm{CF}$ is the factor by which each book's possession rate per arrears case has fallen since 2009. Intervals are the registered Poisson bootstrap, 2,000 draws, seed 0.
+The screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 222 of them unable to pass at any dispersion. The statistic behind that count is computed from a published quarterly count series alone by a function whose signature accepts no segmentation, documentation or second-book argument, so the screen can be run wherever a producer has already released a count series, at no further collection cost. Quality frameworks for administrative statistics already treat the reporting procedures of contributing institutions as a source of error in their own right ^\[28\]^, and recent work formalises that into a total data quality paradigm for official statistics built on administrative sources ^\[29\]^. What the count adds is not an explanation of the variability those frameworks anticipate but a measure of its consequence for readability, computed on the published series themselves. It is also, on the evidence assembled here, the constraint that decides: as section 3.7 records, it is the width floor and not the denominator floor that fails, and no series in the panel is rescued by the counts it carries.
 
-| year | regulated compression factor | non-regulated compression factor | Q(Y) | 95 per cent interval |
-|---|---:|---:|---:|---|
-| 2010 | 1.290 | 1.268 | 1.018 | 0.985 to 1.049 |
-| 2011 | 1.216 | 1.173 | 1.036 | 1.005 to 1.069 |
-| 2012 | 1.297 | 1.031 | 1.258 | 1.219 to 1.297 |
-| 2013 | 1.471 | 1.115 | 1.319 | 1.276 to 1.363 |
-| 2014 | 1.748 | 1.118 | 1.564 | 1.511 to 1.621 |
-| 2015 | 3.017 | 1.788 | 1.687 | 1.614 to 1.763 |
-| 2016 | 4.269 | 1.703 | 2.507 | 2.387 to 2.630 |
-| 2017 | 4.657 | 1.512 | 3.080 | 2.935 to 3.232 |
-| 2018 | 5.057 | 1.495 | 3.382 | 3.215 to 3.559 |
-| 2019 | 4.283 | 1.164 | 3.681 | 3.511 to 3.862 |
-| 2020 | 15.050 | 2.851 | 5.280 | 4.884 to 5.741 |
-| 2021 | 16.117 | 2.679 | 6.017 | 5.547 to 6.529 |
-| 2022 | 6.298 | 1.396 | 4.513 | 4.240 to 4.788 |
-| 2023 | 7.788 | 1.207 | 6.454 | 6.118 to 6.828 |
-| 2024 | 6.637 | 0.865 | 7.674 | 7.313 to 8.059 |
-| 2025 | 4.665 | 0.819 | 5.697 | 5.445 to 5.968 |
+### 4.3 What a producer of official statistics could publish
 
-The ratio runs from 1.018 in 2010 to 7.674 in 2024, with a median of 3.231. Its interval excludes 1 in fifteen of the sixteen years, the exception being 2010, and it is at or above the adversary's substantiality floor of 1.5 in twelve. The series is close to monotone: it rises in thirteen of the fifteen year-on-year steps, and the two falls are 2022, when the post-moratorium restart hit the regulated book harder, and 2025.
+Four changes would repair this at the source, each cheap relative to the collection already done. First, publish a dispersion statistic for each series, or the disaggregation from which a user can estimate one; a table that prints levels and counts invites the sample-size check and forecloses the check that binds. Second, date every definitional change to a quarter in machine-readable form, attached to the sheet and the cells it touches, rather than leaving it in a prose note row. Third, where a series straddles a documented change, publish the figures for each segment either side of it and mark the quarters over which the change phases in, so that a user is not forced to straddle in order to cover a span. Fourth, do not print a headline contrast alone: publish beside it the interval that the producer's own variability implies. None of the four is a new principle. Existing guidance on communicating quality, uncertainty and change asks producers to say what a change does to comparability ^\[30\]^, the European quality and metadata reporting framework asks the same of administrative and multi-source processes ^\[31\]^, and the Code of Practice already requires that users be told the nature and extent of a change ^\[19\]^. What is missing is the quantity that decides whether the change can be adjusted for at all. The screening statistic used here is one way to supply the first and the fourth of the four, since it is computable from a count series the producer has already released.
 
-The decomposition is more informative than the ratio. By 2024 the regulated book's possession rate per arrears case had fallen 6.64-fold since 2009. The non-regulated book's had not fallen: its compression factor is 0.865 in 2024 and 0.819 in 2025, meaning its 2025 rate is 22 per cent above its 2009 rate. The compression is not a shared national trend of which the regulated book got more. It is a trend in one book and its absence in the other.
+## 5 Limitations
 
-The two shocks in the window are visible and they are informative. In 2020 and 2021 both books fell, so the compression ratio rises to 5.28 and 6.02 but from a common cause, and those two years are the least useful in the panel for separating regulation from a moratorium that applied across the market. The post-moratorium years are the useful ones: by 2023 to 2025 the non-regulated book had returned to and passed its 2009 rate while the regulated book had not, and the ratio in those three years, 6.45, 7.67 and 5.70, is measured against a non-regulated book that has fully restarted.
+The second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap: 20 documents and 186 PDF pages were assembled, and 19 of 19 main quotations and 8 of 8 corroborating quotations were re-verified against the files on disk. The two findings that delete it are reported at section 3.8, and neither is a statement about the second publisher's subject matter. The consequence for this paper is that the demonstration set is one real series returning one terminal state. That is a limitation and not a result. The procedure's behaviour on real data is evidenced once, and everything else reported here about that behaviour comes from constructed panels and from the screening primitive.
 
-The trajectory has three visible phases, and the dates line up with policy rather than with the credit cycle, which we report as a reading of the timing and not as an estimate of an effect. From 2010 to 2013 the two books move together and the ratio sits between 1.018 and 1.319. The separation opens in 2014 and 2015, when the regulated book's rate falls by 42 per cent in a single year while the non-regulated book's falls by 37 per cent and then stalls, and it is in those two pre-boundary years that the ratio first clears the substantiality floor. From 2016 the regulated book's rate stays in the thirties per 1,000 while the non-regulated book's climbs back through the fifties, sixties and eighties, so the ratio doubles again without either book being in crisis. The 2020 and 2021 peaks are a common moratorium and carry the least information. The most informative years are the last three, in which the non-regulated book completes its return to and past its 2009 rate while the regulated book, under the Mortgage Charter from 2023, recovers only to a fifth of its 2009 rate.
+Two registered claims are dropped rather than reported. The first is arithmetic, an implication of two registered constants; it belongs in Methods, where it is stated at section 2.4 and labelled structurally empty, and no count is reported for the cell it concerns. The second is the undocumented break scan, dropped under its own registered drop condition, for the reason printed at section 2.7: its detection floor lies above the break it selected, so the break the scan selected is not used anywhere in this paper.
 
-### 5.3 The least-favourable cut over the derived candidate space
+Two claims are reported as weakened, and both are stated in their weakened form wherever they appear. The dispersion is not only a pandemic artefact, at 152.79, but the excess is materially sensitive to trend specification. Separately, no cell of the variant space rescues the comparison, but the smallest standard error over the 2,754 cells of that space is 0.3397, above the width floor yet far below the realised value, and the claim is weakened on that ground. A third result is likewise weakened: the regulated book is not an outlier of the national-grain subset, at a headroom of 0.293119 and a rank of 6 of 13, but that rank moves by more than two positions when one publisher's series are removed.
 
-Table 5 gives the minimum of $Q$ over the 6,720 admissible cells in each year, with the winning cut printed beside it as the protocol requires.
+The floors are functions of the decision rather than universal constants. The width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor; framed as an equivalence test, the same point is that the resolution required is a property of the question rather than of the data ^\[32\]^. That does not rescue this comparison, because the bound ratio exceeds 2.20 under every dispersion choice enumerated. The procedure also cannot separate a change in a reporting perimeter from any change in conduct that coincides with it, and no window restriction can, so restriction removes real signal along with contamination. Nor is the integrity branch's silence evidence of anything: as section 3.8 records, it cannot detect the shift it reads against at the registered pre-segment dates. Finally, and centrally, no claim is made here about mortgage conduct regulation in any jurisdiction. The subject is whether a published number can be read, and the finding is that this one cannot be read as it appears.
 
-Table 5. Least-favourable cut by year over the derived candidate space. Each row is the minimum of $Q(Y)$ over 6,720 definitional cells, with its own bootstrap interval, the median over cells, and the cell that produced the minimum. Cut fields are instrument, numerator item, denominator base, denominator convention, severity schedule, reference distribution, geographic fraction, product-mix multiplier.
+## 6 Conclusion
 
-| year | minimum Q | 95 per cent interval | median over cells | winning cut |
-|---|---:|---|---:|---|
-| 2010 | 0.633 | 0.601 to 0.667 | 1.122 | 1.6, 29, loan book, prior-year Q4, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2011 | 0.576 | 0.544 to 0.611 | 1.197 | 1.6, 29, bands only, Q3, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2012 | 0.693 | 0.639 to 0.750 | 1.407 | 1.6, 29, deepest band, Q4, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2013 | 0.591 | 0.542 to 0.645 | 1.530 | 1.6, 29, deepest band, Q3, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2014 | 0.630 | 0.573 to 0.694 | 1.745 | 1.6, 29, deepest band, Q1, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2015 | 0.401 | 0.360 to 0.448 | 1.928 | 1.6, 29, deepest band, Q4, 1:2:4:8:16, reg 2009, 0.00, none |
-| 2016 | 0.297 | 0.262 to 0.339 | 2.988 | 1.6, 29, deepest band, prior-year Q4, 1:2:4:8:16, non-reg 2009, 0.00, none |
-| 2017 | 0.694 | 0.617 to 0.774 | 3.912 | 1.6, 29, loan book, Q4, fitted, reg 2009, 0.00, none |
-| 2018 | 0.576 | 0.513 to 0.647 | 4.340 | 1.6, 29, loan book, Q2, fitted, reg 2009, 0.00, none |
-| 2019 | 0.973 | 0.888 to 1.066 | 4.741 | 1.6, 29, loan book, Q4, fitted, reg 2009, 0.15, none |
-| 2020 | 1.046 | 0.889 to 1.239 | 6.370 | 1.6, 29, loan book, Q2, fitted, reg 2009, 0.15, none |
-| 2021 | 1.224 | 1.051 to 1.422 | 8.076 | 1.6, 29, loan book, Q4, fitted, reg 2009, 0.15, none |
-| 2022 | 1.392 | 1.239 to 1.573 | 5.973 | 1.6, 29, loan book, Q2, fitted, non-reg 2009, 0.15, none |
-| 2023 | 1.650 | 1.544 to 1.760 | 8.149 | 1.7, 30, arrears cases, Q4, fitted, reg 2009, 0.15, three times |
-| 2024 | 2.512 | 2.363 to 2.661 | 10.090 | 1.7, 30, arrears cases, Q4, fitted, reg 2009, 0.15, three times |
-| 2025 | 1.647 | 1.526 to 1.797 | 8.699 | 1.6, 29, arrears cases, Q2, fitted, non-reg 2009, 0.15, none |
+The paper neither replaces the published contrast with a smaller one nor withdraws it. The excised bridge is undecided: the bridge contrast is 2.004041 with a governing 95 per cent interval of [0.6891, 5.8286] that includes 1.00 and a lower bound below 0.90, at a dispersion selected by a rule fixed before any interval was inspected. Withdrawing the contrast as a measurement artefact is not licensed either: of the three registered reclassification conditions the first two hold and the third fails, at a bridge lower bound of 0.732701 under the registered dispersion and 0.670966 under the governing one, with the segment floor cleared at 1.684499, so the failure is the one the claim is about.
 
-The result has a sharp boundary and we state the claim at that boundary rather than at a flattering scope. In the three comparison years the adversary registered, 2023 to 2025, the least-favourable cell of 6,720 gives 1.65, 2.51 and 1.65, every interval excludes 1, and every one of the 6,720 cells in each of those years is at or above 1.5. In those years the claim does not depend on any definitional choice this pipeline can make. Extended to the whole sixteen-year panel it does depend on them: the minimum falls below 1.5 in thirteen years and below 1.0 in ten, and the least-favourable cell over everything is 0.297, in 2016, on the securitised instrument with the deepest arrears band as the denominator, the prior-year fourth quarter as the convention and the geometric severity schedule.
+What the paper delivers is that diagnosis and a transportable artefact. The procedure is one module with no series-specific branch, at zero matches across 690 executable lines, with a sha256 identical before and after every run, all five terminal states reachable and eight of eight controls passing. It returns COLLAPSES on a panel whose contrast is false by construction, SURVIVES at 21 of 21 seeds on a panel whose true stable contrast is 5.000000, and, on the two controls built to test its attribution, names as failing the floor that fails.
 
-Two things should be said about that. The first is that the winning cuts before 2019 are dominated by two levers used together: the securitised-only instrument, which is a small and volatile book, and the deepest-band denominator, which in the mid-decade years is a small slice of a shrinking book. The second is that we make no attempt to exclude those cells. They are published definitions applied to published data, and the honest report of a least-favourable rule is the number it returns, not the number it returns after the inconvenient cells have been removed.
+The general lesson is small and uncomfortable. A headline ratio computed from thousands of events, on a table maintained to a high standard by two public bodies, can still be unreadable, and the quantity that decides whether it is readable is not published beside it. The remedy sits with the producer, and the screening count reported here suggests the condition is common rather than exceptional.
 
-### 5.4 The registered specification battery
+## Data and code availability
 
-Table 6 gives the registered specifications for the three comparison years, each with the cut that produced it.
-
-Table 6. The registered specification battery. All cells use the 2009 base year, the pooled instrument and the four-quarter mean convention unless the row names otherwise. Intervals are the registered Poisson bootstrap.
-
-| specification | 2023 | 2024 | 2025 |
-|---|---|---|---|
-| base | 6.454 (6.118 to 6.828) | 7.674 (7.313 to 8.059) | 5.697 (5.445 to 5.968) |
-| severity standardised, fitted schedule, 2009 regulated reference | 4.281 (4.058 to 4.529) | 5.600 (5.336 to 5.880) | 4.148 (3.965 to 4.346) |
-| severity standardised, fitted schedule, 2009 non-regulated reference | 4.281 (4.058 to 4.529) | 5.600 (5.336 to 5.880) | 4.148 (3.965 to 4.346) |
-| severity standardised, geometric 1:2:4:8:16 | 12.960 (12.286 to 13.711) | 14.654 (13.963 to 15.388) | 10.836 (10.358 to 11.352) |
-| severity standardised, band midpoints | 10.226 (9.695 to 10.818) | 11.672 (11.122 to 12.257) | 8.648 (8.266 to 9.060) |
-| product mix, buy-to-let rate equal to owner-occupier | 6.454 (6.118 to 6.828) | 7.674 (7.313 to 8.059) | 5.697 (5.445 to 5.968) |
-| product mix, buy-to-let rate three times owner-occupier | 3.957 (3.751 to 4.186) | 4.673 (4.453 to 4.907) | 3.450 (3.298 to 3.614) |
-| geographic reallocation, 5 per cent | 6.078 (5.751 to 6.451) | 7.169 (6.836 to 7.551) | 5.388 (5.143 to 5.659) |
-| geographic reallocation, 10 per cent | 5.774 (5.462 to 6.100) | 6.759 (6.441 to 7.107) | 5.137 (4.917 to 5.371) |
-| geographic reallocation, 15 per cent | 5.521 (5.212 to 5.859) | 6.419 (6.117 to 6.743) | 4.929 (4.707 to 5.165) |
-| possession sales as numerator | 5.060 (4.731 to 5.390) | 6.613 (6.229 to 7.038) | 5.872 (5.551 to 6.211) |
-| whole loan book as denominator | 6.249 (5.930 to 6.603) | 8.028 (7.669 to 8.432) | 6.603 (6.313 to 6.901) |
-| arrears cases excluding in-possession | 6.831 (6.470 to 7.228) | 8.340 (7.948 to 8.769) | 6.361 (6.072 to 6.660) |
-| deepest arrears band only | 34.168 (32.177 to 36.459) | 39.440 (37.270 to 41.760) | 29.524 (28.052 to 31.099) |
-| unsecuritised instrument, table 1.4 | 5.737 (5.326 to 6.168) | 6.432 (6.043 to 6.849) | 6.879 (6.495 to 7.293) |
-| securitised instrument, table 1.6 | 8.147 (7.356 to 9.020) | 9.759 (8.996 to 10.635) | 3.994 (3.683 to 4.328) |
-| fourth-quarter denominator | 5.561 (5.272 to 5.891) | 7.267 (6.919 to 7.642) | 5.428 (5.185 to 5.679) |
-
-Read against the registered falsification conditions, none is triggered. The interval covers 1.0 in none of the three years under any specification named in the conditions. The point estimate falls below 1.5 in none of the three years under severity standardisation, its minimum there being 4.148. The securitised instrument differs from the pooled instrument by factors of 1.262, 1.272 and 1.426, inside the registered factor of 2.
-
-Four of these rows deserve comment.
-
-Severity standardisation lowers the ratio under the fitted schedule and raises it under both fixed schedules. The direction depends entirely on the schedule, which is what one would expect when the schedule is not identified by the data, and the fitted one is perverse in the way Section 4.3 describes. The honest reading is that the most favourable-to-the-null schedule available removes 27 per cent of the 2024 ratio and leaves the rest, and that any schedule rising with arrears depth moves the ratio the other way.
-
-The product-mix bound is the tightest of the registered adjustments and it does not break the claim. Assuming buy-to-let possessions run at three times the owner-occupier rate, which is a strong assumption in the direction of the rival explanation, the 2024 ratio falls from 7.67 to 4.67 and its interval still excludes 1 by a wide margin. The equal-rate assumption leaves the ratio unchanged by construction, because the adjustment is multiplicative and cancels.
-
-The geographic bound is mild. Moving 15 per cent of the regulated book's possessions into the non-regulated numerator, standing in for an unobservable and entirely one-sided Scottish and Northern Irish scope mismatch, takes the 2024 ratio from 7.67 to 6.42.
-
-The deepest-band restriction is the registered secondary control, and it fails in the direction that makes the composition explanation less rather than more plausible. Restricting both books to accounts at least 10 per cent in arrears, where composition is largely removed by construction, moves $Q$ from 6.45, 7.67 and 5.70 to 34.17, 39.44 and 29.52. The adversary predicted that this restriction would move $Q$ toward 1 by at least a quarter of the log distance; it moves it away by 89, 80 and 95 per cent of that distance. We report the failed prediction as a failed prediction.
-
-The two securitisation instruments agree in 2023 and 2024 and part company in 2025, at 6.879 on the unsecuritised book against 3.994 on the securitised one. That is inside the adversary's tolerance and it is not a threat to the claim, but it is worth naming, because it is the one place in the battery where the instrument choice moves the answer by more than a third. The securitised book is small and its non-regulated half is the smallest cell in the whole design, so a single year's issuance or redemption can move it; the same instrument shows the only statistically insignificant boundary break in Table A3. We report the securitised instrument throughout rather than dropping it, and we would not build a claim on 2025 alone.
-
-The 2016 boundary move is the rival explanation the adversary rated most likely to be decisive, and it is the wrong sign. Fitting a level break at 2016Q2 in log possessions per arrears case against a linear quarterly trend gives a break of -0.978, with a 95 per cent interval of -1.447 to -0.508, in the regulated book, and -0.487, with an interval of -0.836 to -0.138, in the non-regulated book. The registered condition required the non-regulated break to exceed 0.35 while the regulated break stayed below 0.15; instead the regulated break is twice the non-regulated one. The unsecuritised instrument gives -0.978 against -0.593 and the securitised instrument -1.084 against -0.131. Whatever the boundary move did, it did not manufacture the divergence by moving accounts.
-
-Two further pieces of evidence point the same way. The compression ratio computed on a pre-boundary basis, comparing 2009 with 2014 and 2015 and using no quarter from 2016Q2 onward, is 1.564 with an interval of 1.511 to 1.621 and 1.687 with an interval of 1.614 to 1.763. Both are above the substantiality floor and both exclude 1, so the divergence was already open before the boundary moved. And the buy-to-let share of the non-regulated book was already 0.7584 in 2016, so most of the product-mix shift the boundary is blamed for had happened before it.
-
-### 5.5 What the level contrast does not survive
-
-The compression ratio survives the definitional space in the registered window. The level contrast does not, and the difference between them is the reason the paper is built on the ratio.
-
-Applying the same least-favourable rule to the level spread, the non-regulated book's possession rate divided by the regulated book's in the same year, over the same 6,720 cells, the minimum is below 1.0 in every one of the sixteen years. In 2024 the 4.24-fold level spread of Table 3 can be pushed to 0.961, with an interval of 0.910 to 1.015, by taking possession sales rather than new possessions as the numerator, the prior-year fourth quarter as the convention, the fitted severity schedule, and the assumption that buy-to-let possessions run at three times the owner-occupier rate. In 2010 it can be pushed to 0.034.
-
-The mechanism is not mysterious. The level spread is a comparison of two books at one date, so any adjustment that reweights the books relative to one another moves it directly, and the two most aggressive adjustments in the space, the deepest-band denominator and the three-times buy-to-let multiplier, both work in that direction and compound. The compression ratio is a ratio of ratios, so an adjustment that is stable within a book across the window cancels out of it, and only an adjustment that changes differently in the two books over time can move it.
-
-We therefore do not claim that the non-regulated book dispossesses more than the regulated book per arrears case. We claim that its conversion of arrears into possession did not fall while the regulated book's fell by a factor of six or seven, and that this is what survives.
-
-### 5.6 A secondary contrast: procedural friction without conduct regulation
-
-The main arm shows a perimeter that changes a level trajectory. A natural objection is that any friction between arrears and sale would do the same, so that nothing specifically regulatory has been identified. The United States judicial and non-judicial split is the cleanest available test of that objection, because judicial process is procedural friction with no conduct-regulation content, and it is reported here as a secondary and explicitly weaker arm.
-
-The registered attack on this arm targeted differential censoring, portfolio exit and the classification of five contested states. Its finding, adjudicated mechanically against numeric thresholds, was that the arm is weakened. We report the weakening and then use only what survived it.
-
-What survived is the timing contrast. On loans that reach the severity threshold at least 60 months before the panel end, so that both groups have equal follow-up, the ratio of the judicial to the non-judicial median months from entry to forced sale is between 1.33 and 2.25 in every entry year from 2000 to 2019, and falls below the registered threshold of 1.25 only in the 2020 entry cohort, one of 22 years, under all four assignments of the contested states. The pooled ratio is 1.727. Leaving out each of the thirteen states contributing more than 5 per cent of severity entries in either class moves it by at most 10.5 per cent, for Florida. A permutation control that reassigns the judicial labels across states 1,000 times places the observed ratio outside the null interval of 0.750 to 1.417 with a permutation p-value of 0.000.
-
-What did not survive is the level contrast, and it is dropped. The sign of the judicial minus non-judicial difference in the probability of forced sale within 60 months of entry flips between the two competing-risk extremes in five to six of 22 entry years depending on the classification, its absolute value exceeds 10 percentage points in seven to nine of them, and the pooled difference of -9.66 points lies inside the permutation null interval of -10.45 to +11.62 with a p-value of 0.083. A contrast that a random relabelling of states reproduces is not evidence, and no level statement is made from this arm.
-
-The contrast with the main arm is therefore between a friction that moves timing and a perimeter that moves the level trajectory. That is suggestive rather than decisive, for three reasons we state rather than bury. The two arms are different estimands, a period rate ratio on one side and a cohort duration ratio on the other, so no number crosses between them. The American arm is inferred at the loan level while judicial status varies at the state level, so its intervals are narrower than the design supports. And the arm is a weakened one by its own registered adjudication.
-
-### 5.7 What could not be identified
-
-An earlier version of this paper compared England and Wales with Ireland on a matched-severity basis. That comparison is withdrawn in full and none of its numbers is restated here. The reason is worth recording, because it is a result about the design rather than about the two countries.
-
-Three registered attacks were run against it and all three returned overturned. The first replaced the stock denominator with an entry-flow denominator constructed identically in each country and recomputed the comparison on entry cohorts; the ratio the stock-based construction produced did not survive, falling below the registered threshold in three quarters of the covered entry years, and the flow-matched ratio inverting relative to the stock-based one in six of the sixteen years. The second enumerated the published definitional choices available on both sides, the severity crosswalk cell, the numerator scope, the instrument and the denominator base, and found that the minimum over that grid fell below the registered substantiality threshold in fifteen of sixteen years and reversed the ordering of the two countries, at counts too large to be noise, in fourteen. The third compared between-country dispersion with the dispersion produced inside each country by defensible measurement choices alone, and found the between-country signal smaller than the within-country measurement noise in all fifteen covered years, with a permutation test showing the observed between-country signal smaller than under random reassignment of the country labels.
-
-The reading we take is not that the two countries enforce alike. It is that on published aggregates, with incompatible severity units bridged by a crosswalk, the comparison is not identified: the instrument noise exceeds the institutional signal. Ireland appears in this paper only in this paragraph and for this reason.
-
-## 6 Discussion
-
-### 6.1 What a perimeter can do
-
-The central number is not the compression ratio but its decomposition. Between 2009 and 2024 one book's conversion of arrears into possession fell by a factor of 6.64 and the adjacent book's did not fall at all. Both books were enforced through the same courts, under the same possession statute, against the same housing market, over the same fifteen years, by an overlapping set of firms filing one return. The difference between them is which conduct rules apply.
-
-That does not identify a causal effect, and we do not claim one. Conduct regulation is not randomly assigned to books, and the two books differ in ways the return does not report. What the design does do is exhaust the usual alternatives. A macroeconomic explanation would have to act on one book and not the other in the same year. A judicial-capacity explanation would have to act on one book and not the other in the same courts. A composition explanation has to survive standardisation under three band schedules, a product-mix bound at three times the owner-occupier possession rate, and the deepest-band restriction, which moves the ratio the wrong way for it. A boundary explanation has to survive a break test that puts the larger break in the wrong book and a pre-boundary recomputation that finds the divergence already open. What remains after those is a perimeter.
-
-The mechanism this is consistent with is not exotic. The conduct sourcebook constrains when a regulated lender may commence possession proceedings and requires forbearance to be considered first; the Mortgage Charter, extended to the regulated book in 2023, added a minimum period before repossession [2]. A lender outside that perimeter faces no such constraint and, as Table 3 shows, has behaved accordingly, returning to and passing its 2009 conversion rate while the regulated book has recovered only a third of the way back.
-
-### 6.2 What this means for reading an arrears stock
-
-Supervisory practice reads a stock of loans in arrears as latent loss awaiting crystallisation, and non-performing-loan guidance is built on that premise [15, 16, 17]. The result here says the crystallisation rate is a regulatory variable of the first order. A given arrears stock in the regulated book in 2024 converted to possession at a seventh of the rate the same stock would have converted at in 2009; the same stock in the adjacent non-regulated book converted at slightly more than its 2009 rate. Aggregating the two, as the return's pooled sub-table invites, produces a conversion rate that is a weighted average of two very different regimes with weights that themselves moved sharply over the window, the non-regulated share of arrears falling by half while its share of possessions nearly doubled.
-
-The practical implication is narrow and testable. A monitor holding an arrears stock and wanting a possession forecast needs the perimeter split, not a national average, and needs a recent conversion rate rather than a historical one, because the regulated book's rate moved by a factor of six inside fifteen years. Translating this into a balance-sheet loss quantity would need assumptions about collateral value paths and discount rates that this paper's open-data discipline does not support, and is not attempted.
-
-### 6.3 What the certification procedure showed
-
-Two features of the procedure did work that a conventional robustness section would not have done, and both are worth transferring.
-
-The first is the positive control on the attack. Requiring that the attack be run unchanged on a constructed case where the claim is false by construction, and shown to return a rejection there, is what licenses reading its non-rejection on the real data as informative. On the constructed panel the attack returns overturned on both registered criteria. Without that, a composition test that fails to reject is indistinguishable from a composition test that cannot reject.
-
-The second is deriving the candidate space from the code. The hand-written space in the previous draft had 164 cuts and omitted, among others, the possession-sales numerator, the loan-book denominator and the severity schedule. The derived space has 6,720 non-year cells, and the cells that produce the least-favourable value in the pre-2019 years use precisely the dimensions the hand-written space omitted. A least-favourable cut over a space chosen by the author is not a least-favourable cut.
-
-The procedure also produced a negative result that a conventional treatment would have suppressed. Under an identical protocol, in the same run, by the same adversary, the cross-country arm of this project was overturned three ways while the within-country arm survived every registered specification. We report both. A protocol that never kills anything is not a protocol.
-
-### 6.4 What would change the reading
-
-The reading offered here makes predictions that later vintages of the same return will test without any further data collection, which is unusual enough in this literature to be worth stating.
-
-If the divergence is conduct regulation, the regulated book's rate should stay well below its 2009 level for as long as the sourcebook and the Charter stand, and the compression ratio should be roughly flat or drifting up as the non-regulated book normalises. If the divergence is instead a composition drift that this paper has failed to standardise away, the ratio should keep rising mechanically as the non-regulated book completes its conversion into a pure landlord book, and it should keep rising fastest in the years when the buy-to-let share moves fastest. Those two are separable: the buy-to-let share is published quarterly and has already risen from 0.3841 to 0.9547, so most of the available drift has happened, and the ratio's steepest years, 2016 to 2019 and 2023 to 2024, are not the years of fastest share movement.
-
-A third possibility is that the regulated book's compression is a deferral rather than a reduction, in which case the regulated possession rate should rise sharply as forbearance cohorts exhaust. The 2022 and 2025 rises are consistent with the beginning of that, and they are the only two years in the panel in which the regulated rate rose while the ratio fell. One further year of the return will separate a partial normalisation from a full one, and we would treat a return of the regulated rate to within a factor of two of its 2009 level as a serious problem for the reading given here.
-
-### 6.5 What the paper does not claim
-
-The comparison is descriptive and no causal identification of conduct regulation's effect is claimed. The dates named against the panel, the 2016 boundary move, the pandemic moratorium and the 2023 Mortgage Charter, are a reading of the timing and not an estimate of an effect.
-
-The level contrast between the two books is not claimed, for the reason given in Section 5.5: it does not survive the same definitional space that the compression ratio survives. The 4.24-fold level spread in 2024 is reported as a base-specification fact, not as a finding.
-
-The claim holds at an explicit scope. In the three comparison years the adversary registered, the least-favourable cell of the derived space gives 1.65 or above; over the full sixteen-year panel it does not, and Table 5 shows exactly where and by how much it fails. Readers who want a claim about the early 2010s will not find one here.
-
-The return is a United Kingdom book and the conduct perimeter it splits is a United Kingdom perimeter, so the Scottish and Northern Irish component is inside the measurement. Section 5.4 bounds a one-sided version of that mismatch and does not eliminate it. The severity standardisation is not a direct standardisation, because the return does not publish possessions by band, and its fitted schedule is perverse. The buy-to-let share used in the product-mix bound is a share of balances, not of arrears cases, which the return does not publish. The American arm is a sample, its judicial status varies at a level coarser than its inference, and it is a weakened arm by its own adjudication.
-
-Two housekeeping disclosures. Five of the twenty-five references below could not be independently confirmed against a primary source in the accompanying reference audit, where they are marked rather than silently corrected, and the March 2016 boundary instrument is stated from the return's own structure and the conduct sourcebook rather than from an independently verified citation. And one artefact in the project repository, a Word rendering of the previous draft, has deliberately not been regenerated at this revision and still carries the withdrawn cross-country claim; the withdrawal sweep names it, and it should not be circulated.
-
-## 7 Conclusion
-
-One regulatory return splits a national mortgage book at the conduct-regulation perimeter and reports both halves quarterly on the same form, under the same definitions, enforced through the same courts. Between 2009 and 2024 the regulated half's conversion of arrears into completed possession fell 6.64-fold, from 169.78 to 25.58 per 1,000 arrears cases. The non-regulated half's did not fall: it ran at 93.85 per 1,000 in 2009 and 108.53 in 2024. The ratio of the two falls is 7.67 in 2024, with a 95 per cent interval of 7.31 to 8.06, and run on every year the return covers it rises from 1.02 in 2010 to 7.67 in 2024, excluding 1 in fifteen of sixteen years.
-
-The claim was tested by an attack registered blind, with numeric falsification conditions fixed in advance and a positive control demonstrating that the attack could reject a claim of this kind at the magnitude in question. It survives severity standardisation under three band schedules, a product-mix bound at three times the buy-to-let possession rate, a geographic reallocation of up to 15 per cent of regulated possessions, both securitisation instruments taken separately, and the 2016 boundary move, whose estimated break is larger in the regulated book than in the non-regulated one. Over 6,720 definitional cells derived by parsing the pipeline's own source, the least-favourable cell in the registered comparison window still gives 1.65.
-
-Two limits are part of the result. The level contrast between the books does not survive that same space and is not claimed. And a cross-country version of this design, tested by the same adversary in the same run, was overturned three independent ways, because the definitional spread available inside one country exceeded the spread between countries. The within-country design works for the reason the cross-country one failed: it holds the instrument fixed and varies only the perimeter.
+The analysis uses published administrative sources only: the FCA and Bank of England Mortgage Lenders and Administrators Return, the published count series that make up the screening panel described at section 2.8, and the Central Bank of Ireland documentation corpus and data tables described at sections 3.8 and 5. No confidential or licensed microdata are used. The analysis code, the pre-registered attack register and its amendments, the certification records, the Methods-to-code map and the machine-readable results object from which every figure quoted here is drawn will be deposited in a public repository under a permanent identifier at acceptance, the procedure as a single module with its recorded sha256, so that a reader can confirm that the version producing the reported results is the version released.
 
 ## References
 
-[1] Zhane, K. (2026). Arrears Without Possessions: The UK Mortgage Forbearance Wedge Is Confined to the Regulatory Perimeter. Companion working paper (UK-16), PhD-by-publication programme. Working paper.
+[1] Financial Conduct Authority and Bank of England (2021) Mortgage Lenders and Administrators Return: Technical Notes. London: Financial Conduct Authority. Available at: https://www.fca.org.uk/publication/data/mlar-statistics-technical-notes.pdf (accessed 1 August 2026).
 
-[2] Financial Conduct Authority. Mortgages and Home Finance: Conduct of Business sourcebook (MCOB), FCA Handbook, chapter 13 (arrears, payment shortfalls and repossessions); and HM Treasury, the Financial Conduct Authority and participating lenders (2023). Mortgage Charter. GOV.UK, June 2023. The Mortgage Charter is a separate voluntary agreement published alongside, not inside, the FCA Handbook.
+[2] Buchak, G., Matvos, G., Piskorski, T. and Seru, A. (2018) Fintech, regulatory arbitrage, and the rise of shadow banks. Journal of Financial Economics, 130(3), pp. 453-483. doi: 10.1016/j.jfineco.2018.03.011.
 
-[3] Financial Conduct Authority and Bank of England (2026). Mortgage Lenders and Administrators Return (MLAR) statistics, tables 1.4, 1.6, 1.7 and 1.33. United Kingdom, regulated and non-regulated book, quarterly 2007Q1 to 2026Q1. https://www.fca.org.uk/data/mortgage-lending-statistics
+[3] Aron, J. and Muellbauer, J. (2016) Modelling and forecasting mortgage delinquency and foreclosure in the UK. Journal of Urban Economics, 94, pp. 32-53.
 
-[4] Ministry of Justice (2026). Mortgage and landlord possession statistics, England and Wales. GOV.UK, annual and quarterly to 2026Q1. Open Government Licence v3. https://www.gov.uk/government/collections/mortgage-and-landlord-possession-statistics
+[4] Altman, D. G. and Bland, J. M. (1995) Statistics notes: absence of evidence is not evidence of absence. BMJ, 311(7003), p. 485.
 
-[5] Freddie Mac (2026). Single-Family Loan-Level Dataset. freddiemac.com, standard 30-year fixed sample, origination quarters 1999Q1 to 2025Q3. https://www.freddiemac.com/research/datasets/sf-loanlevel-dataset
+[5] Hoenig, J. M. and Heisey, D. M. (2001) The abuse of power: the pervasive fallacy of power calculations for data analysis. The American Statistician, 55(1), pp. 19-24. doi: 10.1198/000313001300339897.
 
-[6] Montebruno, P., Silva, O., and Szumilo, N. (2025). Judge Dread: Court severity, repossession risk and demand in mortgage and housing markets. The Economic Journal, 135(669), 1677-1710. DOI 10.1093/ej/ueaf006.
+[6] Signorini, D. F. (1991) Sample size for Poisson regression. Biometrika, 78(2), pp. 446-450.
 
-[7] Aron, J., and Muellbauer, J. (2016). Modelling and forecasting mortgage delinquency and foreclosure in the UK. Journal of Urban Economics, 94, 32-53. DOI 10.1016/j.jue.2016.03.005.
+[7] Wedderburn, R. W. M. (1974) Quasi-likelihood functions, generalized linear models, and the Gauss-Newton method. Biometrika, 61(3), pp. 439-447. doi: 10.1093/biomet/61.3.439.
 
-[8] Scanlon, K., Lunde, J., and Whitehead, C. (2011). Responding to the housing and financial crises: mortgage lending, mortgage products and government policies. International Journal of Housing Policy, 11(1), 23-49. DOI 10.1080/14616718.2011.548585.
+[8] Anderson, R. N., Minino, A. M., Hoyert, D. L. and Rosenberg, H. M. (2001) Comparability of cause of death between ICD-9 and ICD-10: preliminary estimates. National Vital Statistics Reports, 49(2). Hyattsville, MD: National Center for Health Statistics.
 
-[9] Gerlach-Kristen, P., and Lyons, S. (2018). Determinants of mortgage arrears in Europe: evidence from household microdata. International Journal of Housing Policy, 18(4), 545-567. DOI 10.1080/19491247.2017.1357398.
+[9] Chen, H.-S., Zeichner, S., Anderson, R. N., Espey, D. K., Kim, H.-J. and Feuer, E. J. (2020) The joinpoint-jump and joinpoint-comparability ratio model for trend analysis with applications to coding changes in health statistics. Journal of Official Statistics, 36(1), pp. 49-62. doi: 10.2478/jos-2020-0003.
 
-[10] Stanga, I., Vlahu, R., and de Haan, J. (2020). Mortgage arrears, regulation and institutions: Cross-country evidence. Journal of Banking and Finance, 118, 105889. DOI 10.1016/j.jbankfin.2020.105889.
+[10] van den Brakel, J. A., Smith, P. A. and Compton, S. (2008) Quality procedures for survey transitions: experiments, time series and discontinuities. Survey Research Methods, 2(3), pp. 123-141.
 
-[11] van Hoenselaar, F., Cournede, B., De Pace, F., and Ziemann, V. (2021). Mortgage finance across OECD countries. OECD Economics Department Working Papers No. 1693, OECD Publishing, Paris. DOI 10.1787/f97d7fe0-en.
+[11] van den Brakel, J. and Roels, J. (2010) Intervention analysis with state-space models to estimate discontinuities due to a survey redesign. The Annals of Applied Statistics, 4(2), pp. 1105-1138. doi: 10.1214/09-AOAS305.
 
-[12] Djankov, S., McLiesh, C., and Shleifer, A. (2007). Private credit in 129 countries. Journal of Financial Economics, 84(2), 299-329. DOI 10.1016/j.jfineco.2006.03.004.
+[12] Smith, P. A., van den Brakel, J. and Horsfield, G. (2024) Estimation of discontinuities from the introduction of tablet based data collection on the International Passenger Survey. Journal of Official Statistics, 40(4), pp. 748-782. doi: 10.1177/0282423X241275836.
 
-[13] Djankov, S., Hart, O., McLiesh, C., and Shleifer, A. (2008). Debt Enforcement around the World. Journal of Political Economy, 116(6), 1105-1149. DOI 10.1086/595015.
+[13] von Bromssen, C., Folster, J., Futter, M. and McEwan, K. (2018) Statistical models for evaluating suspected artefacts in long-term environmental monitoring data. Environmental Monitoring and Assessment, 190, article 558. doi: 10.1007/s10661-018-6900-3.
 
-[14] World Bank (2020). Doing Business 2020: Comparing Business Regulation in 190 Economies. Enforcing Contracts and Resolving Insolvency indicators. World Bank, Washington DC.
+[14] Zhang, L.-C. (2012) Topics of statistical theory for register-based statistics and data integration. Statistica Neerlandica, 66(1), pp. 41-63. doi: 10.1111/j.1467-9574.2011.00508.x.
 
-[15] European Central Bank (2017). Guidance to banks on non-performing loans. ECB Banking Supervision, Frankfurt, March 2017.
+[15] Reid, G., Zabala, F. and Holmberg, A. (2017) Extending TSE to administrative data: a quality framework and case studies from Stats NZ. Journal of Official Statistics, 33(2), pp. 477-511.
 
-[16] European Systemic Risk Board (2019). Macroprudential approaches to non-performing loans. European Systemic Risk Board, Frankfurt, January 2019. Marked unverified in the accompanying reference audit.
+[16] McCrary, J. (2008) Manipulation of the running variable in the regression discontinuity design: a density test. Journal of Econometrics, 142(2), pp. 698-714. doi: 10.1016/j.jeconom.2007.05.005.
 
-[17] Aiyar, S., Bergthaler, W., Garrido, J. M., Ilyina, A., Jobst, A., Kang, K., Kovtun, D., Liu, Y., Monaghan, D., and Moretti, M. (2015). A Strategy for Resolving Europe's Problem Loans. IMF Staff Discussion Note SDN/15/19, International Monetary Fund, Washington DC. Marked unverified in the accompanying reference audit.
+[17] Office for Statistics Regulation (n.d.) The quality of police recorded crime statistics for England and Wales. Systemic review. London: Office for Statistics Regulation.
 
-[18] European Banking Authority (2020). Report on the benchmarking of national loan enforcement frameworks, response to the European Commission Call for Advice. EBA, Paris, 18 November 2020. Marked unverified in the accompanying reference audit.
+[18] Ministry of Housing, Communities and Local Government (2018) Changes to statutory homelessness statistics: user note. London: Ministry of Housing, Communities and Local Government.
 
-[19] European Mortgage Federation (2025). Hypostat 2025: A Review of Europe's Mortgage and Housing Markets. EMF-ECBC, Brussels. Marked unverified in the accompanying reference audit.
+[19] UK Statistics Authority (2018) Code of Practice for Statistics: ensuring official statistics serve the public, Edition 2.0. London: UK Statistics Authority. Available at: https://code.statisticsauthority.gov.uk/wp-content/uploads/2018/02/Code-of-Practice-for-Statistics.pdf (accessed 1 August 2026).
 
-[20] Mian, A., Sufi, A., and Trebbi, F. (2015). Foreclosures, House Prices, and the Real Economy. The Journal of Finance, 70(6), 2587-2634. DOI 10.1111/jofi.12310.
+[20] European Central Bank (2024) Manual on MFI balance sheet statistics. Frankfurt am Main: European Central Bank.
 
-[21] Gerardi, K., Lambie-Hanson, L., and Willen, P. S. (2013). Do borrower rights improve borrower outcomes? Evidence from the foreclosure process. Journal of Urban Economics, 73(1), 1-17. DOI 10.1016/j.jue.2012.06.003.
+[21] Ver Hoef, J. M. and Boveng, P. L. (2007) Quasi-Poisson vs. negative binomial regression: how should we model overdispersed count data? Ecology, 88(11), pp. 2766-2772. doi: 10.1890/07-0043.1.
 
-[22] Cordell, L., Geng, L., Goodman, L. S., and Yang, L. (2015). The Cost of Foreclosure Delay. Real Estate Economics, 43(4), 916-956. DOI 10.1111/1540-6229.12107.
+[22] Shieh, G. (2001) Sample size calculations for logistic and Poisson regression models. Biometrika, 88(4), pp. 1193-1199.
 
-[23] Demiroglu, C., Dudley, E., and James, C. M. (2014). State Foreclosure Laws and the Incidence of Mortgage Default. Journal of Law and Economics, 57(1), 225-280. DOI 10.1086/674868.
+[23] McCullagh, P. and Nelder, J. A. (1989) Generalized Linear Models, 2nd edn. London: Chapman and Hall.
 
-[24] Ghent, A. C., and Kudlyak, M. (2011). Recourse and Residential Mortgage Default: Evidence from US States. The Review of Financial Studies, 24(9), 3139-3186. DOI 10.1093/rfs/hhr055.
+[24] Breslow, N. E. (1984) Extra-Poisson variation in log-linear models. Journal of the Royal Statistical Society, Series C (Applied Statistics), 33(1), pp. 38-44. doi: 10.2307/2347661.
 
-[25] Goodman, L., and Zhu, J. (2024). Preventing Foreclosures: What Has Been Done? What Is to Come? Urban Institute, Washington DC, July 2024. Marked unverified in the accompanying reference audit.
+[25] Cameron, A. C. and Trivedi, P. K. (1990) Regression-based tests for overdispersion in the Poisson model. Journal of Econometrics, 46(3), pp. 347-364.
 
-## Appendix
+[26] Findley, D. F., Monsell, B. C., Bell, W. R., Otto, M. C. and Chen, B.-C. (1998) New capabilities and methods of the X-12-ARIMA seasonal-adjustment program. Journal of Business and Economic Statistics, 16(2), pp. 127-152. doi: 10.1080/07350015.1998.10524743.
 
-### Appendix A. Supplementary tables
+[27] Bai, J. and Perron, P. (1998) Estimating and testing linear models with multiple structural changes. Econometrica, 66(1), pp. 47-78.
 
-Table A1. The fitted common band schedule, return table 1.7, registered convention. Non-negative least squares of the aggregate possession rate on the five band shares, both books, 38 book-years, weighted by the square root of the possession count. Reported rather than repaired: a schedule loading nothing on the three deepest bands is not credible, and is evidence against the common-schedule null the standardisation assumes.
+[28] Groen, J. A. (2012) Sources of error in survey and administrative data: the importance of reporting procedures. Journal of Official Statistics, 28(2), pp. 173-198.
 
-| band, arrears as a share of balance | fitted intensity, possessions per 1,000 arrears cases per year |
-|---|---:|
-| 1.5 to under 2.5 per cent | 326.30 |
-| 2.5 to under 5 per cent | 47.19 |
-| 5 to under 7.5 per cent | 0.00 |
-| 7.5 to under 10 per cent | 0.00 |
-| 10 per cent or more | 0.00 |
+[29] Berzofsky, M. E., Liao, D., Barnett-Ryan, C. and Smith, E. L. (2025) A total data quality paradigm for official statistics based on administrative data. Statistical Journal of the IAOS, 41(2), pp. 205-215. doi: 10.1177/18747655251337671.
 
-Table A2. Buy-to-let share of balances by book, return table 1.33. The component rows in the balances block are percentages of the book and only the total row carries the amount, so the share is the component row divided by 100 (regulated item 16, non-regulated item 13).
+[30] Government Analysis Function (2018) Communicating quality, uncertainty and change. London: Government Statistical Service.
 
-| year | regulated | non-regulated |
-|---|---:|---:|
-| 2009 | 0.0032 | 0.3841 |
-| 2016 | 0.0025 | 0.7584 |
-| 2023 | 0.0017 | 0.9379 |
-| 2024 | 0.0014 | 0.9471 |
-| 2025 | 0.0013 | 0.9547 |
+[31] Eurostat (2020) European Statistical System handbook for quality and metadata reports, 2020 edition. Luxembourg: Publications Office of the European Union. Publication code KS-GQ-19-006.
 
-Table A3. Level break at 2016Q2 in log possessions per arrears case, by book and instrument, against a linear quarterly trend, 77 quarters. The registered condition required the non-regulated break to exceed 0.35 in absolute value while the regulated break stayed below 0.15.
-
-| instrument | regulated | non-regulated |
-|---|---|---|
-| 1.7, both | -0.978 (-1.447 to -0.508) | -0.487 (-0.836 to -0.138) |
-| 1.4, unsecuritised | -0.978 (-1.467 to -0.489) | -0.593 (-0.929 to -0.258) |
-| 1.6, securitised | -1.084 (-1.526 to -0.641) | -0.131 (-0.586 to +0.325) |
-
-Table A4. Non-regulated shares of the combined book, registered convention.
-
-| year | share of combined arrears cases | share of combined possessions |
-|---|---:|---:|
-| 2009 | 0.439 | 0.302 |
-| 2016 | 0.288 | 0.359 |
-| 2020 | 0.244 | 0.485 |
-| 2024 | 0.218 | 0.542 |
-| 2025 | 0.224 | 0.475 |
-
-Table A5. Least-favourable level spread, non-regulated over regulated possession rate, over the same 6,720 cells. The minimum is below 1 in every year, which is why the paper's claim is the compression ratio and not the level.
-
-| year | minimum spread | 95 per cent interval |
-|---|---:|---|
-| 2010 | 0.034 | 0.033 to 0.035 |
-| 2011 | 0.039 | 0.038 to 0.040 |
-| 2012 | 0.048 | 0.047 to 0.050 |
-| 2013 | 0.050 | 0.049 to 0.052 |
-| 2014 | 0.058 | 0.056 to 0.060 |
-| 2015 | 0.048 | 0.044 to 0.053 |
-| 2016 | 0.038 | 0.034 to 0.042 |
-| 2017 | 0.354 | 0.339 to 0.371 |
-| 2018 | 0.351 | 0.334 to 0.368 |
-| 2019 | 0.473 | 0.452 to 0.495 |
-| 2020 | 0.602 | 0.569 to 0.635 |
-| 2021 | 0.818 | 0.755 to 0.882 |
-| 2022 | 0.602 | 0.561 to 0.645 |
-| 2023 | 0.744 | 0.699 to 0.789 |
-| 2024 | 0.961 | 0.910 to 1.015 |
-| 2025 | 0.954 | 0.905 to 1.003 |
-
-Table A6. The compression ratio under all six denominator conventions, return table 1.7, numerator item 29. The registered convention is the mean of the four quarters; the fourth-quarter convention is the one the previous draft used.
-
-| denominator convention | 2023 | 2024 | 2025 |
-|---|---|---|---|
-| first quarter | 7.471 (7.082 to 7.895) | 8.249 (7.865 to 8.673) | 6.076 (5.797 to 6.359) |
-| second quarter | 7.064 (6.694 to 7.472) | 7.825 (7.462 to 8.219) | 5.769 (5.515 to 6.037) |
-| third quarter | 5.987 (5.678 to 6.340) | 7.347 (7.017 to 7.732) | 5.508 (5.260 to 5.770) |
-| fourth quarter | 5.561 (5.272 to 5.891) | 7.267 (6.919 to 7.642) | 5.428 (5.185 to 5.679) |
-| mean of the four quarters | 6.454 (6.118 to 6.828) | 7.674 (7.313 to 8.059) | 5.697 (5.445 to 5.968) |
-| prior-year fourth quarter | 7.892 (7.473 to 8.341) | 8.696 (8.288 to 9.143) | 7.231 (6.901 to 7.569) |
-
-### Appendix B. Reproduction and archival
-
-The main arm runs as one deterministic script with a fixed seed of zero (`code/12_within_perimeter.py`), which discovers the candidate space from the pipeline sources, builds the two-book panel from the return, computes the level panel, the compression-ratio panel, the least-favourable cut and the registered specification battery, and writes a single machine-readable results file. Two audit scripts run beside it: the repository-wide withdrawal sweep (`code/13_withdrawal_sweep.py`), which harvests the withdrawn claims' distinctive numbers from the artefacts that computed them and reports every surviving instance by surface, and the Methods-to-code check (`code/14_methods_code_check.py`), which resolves every statistic named in Section 4 to exactly one line of source. The figure is generated from the results file by `code/9v_visual_abstract.py`. The registered attack, its positive control and the adjudication are in the workspace attack register and run log.
-
-The only stochastic elements are the seeded Poisson bootstraps, drawn from a generator seeded at zero and consumed in a fixed order; a second end-to-end run reproduced the results file byte-identically. The environment version and the sha256 digests of every raw input are recorded in the project data manifest. Every source is open, with one licence caveat: the Freddie Mac Single-Family Loan-Level Dataset may not be redistributed row by row under its terms of use, so the secondary arm is reproduced by the reader's own licensed pull of that dataset against the origination-quarter and field list documented in the manifest.
-
-### Appendix C. Construction of the two-book series from the return
-
-So that the paper is self-contained, the two series are read directly from the return in three sub-tables, A regulated, B non-regulated and C the two together, with A plus B reconciling to C exactly for the arrears-case count, the possession flow and the loan-book count in all 77 quarters, at a maximum absolute difference of zero.
-
-The possession numerator is the four-quarter sum of new possessions in the quarter, which includes voluntary possession and surrender: 36,978 on the regulated book and 15,985 on the non-regulated book in 2009, 3,758 and 4,451 in 2024. Possession sales in the quarter is the alternative numerator in the candidate space.
-
-The arrears denominator is the published arrears-case count, averaged over the four quarter-end stocks: 217,797 and 170,320 in 2009, 146,895 and 41,012 in 2024. That published count is the sum of the severity bands including the in-possession line, so the excluding-in-possession convention reconstructs the denominator from the five arrears bands alone. Those band counts are not published as counts: the band rows are percentages of the loan book and the counts are reconstructed as the percentage multiplied by the loan-book account count, which is why the panel carries fractional denominators. The loan-book account count and the deepest band alone are the remaining two denominator bases in the candidate space.
-
-No definitional splice is required within the window used here. The return's arrears bands are on a single basis throughout 2007Q1 to 2026Q1, and the 2026Q1 vintage is partial and enters no reported cell.
+[32] Lakens, D. (2017) Equivalence tests: a practical primer for t tests, correlations, and meta-analyses. Social Psychological and Personality Science, 8(4), pp. 355-362. doi: 10.1177/1948550617697177.
