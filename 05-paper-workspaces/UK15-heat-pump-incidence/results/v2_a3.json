@@ -1,0 +1,157 @@
+{
+  "attack": "A3",
+  "thresholds": {
+    "surv_le": 0.0319,
+    "over_gt": 0.0479
+  },
+  "control_claim_false": {
+    "world": "WORLD-PRICE",
+    "want": "OVERTURNED",
+    "value_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32843,
+      "C": 0.1595
+    },
+    "value_5cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "gas_share_purged2",
+        "rural_share",
+        "flat_share",
+        "mean_floor_area"
+      ],
+      "lsoas": 32843,
+      "C": 0.0949
+    },
+    "imd_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32844,
+      "C": 0.081
+    },
+    "corr_gas_vs_purged": 0.9981,
+    "verdict": "OVERTURNED",
+    "pop_C_value": 0.1599
+  },
+  "control_claim_true": {
+    "world": "WORLD-GAS",
+    "want": "SURVIVES",
+    "value_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32843,
+      "C": 0.0
+    },
+    "value_5cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "gas_share_purged2",
+        "rural_share",
+        "flat_share",
+        "mean_floor_area"
+      ],
+      "lsoas": 32843,
+      "C": -0.0012
+    },
+    "imd_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32844,
+      "C": 0.0029
+    },
+    "corr_gas_vs_purged": 0.9992,
+    "verdict": "SURVIVES",
+    "pop_C_value": 0.1603
+  },
+  "admissible": true,
+  "real": {
+    "value_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32843,
+      "C": 0.0226,
+      "boot": {
+        "ci": 0.0226,
+        "lo95": 0.0028,
+        "hi95": 0.0416,
+        "se": 0.0097,
+        "n_areas": 32843,
+        "n_events": 69259,
+        "mde_80pct": 0.0271
+      },
+      "dev_explained": 0.3994
+    },
+    "value_5cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "gas_share_purged2",
+        "rural_share",
+        "flat_share",
+        "mean_floor_area"
+      ],
+      "lsoas": 32843,
+      "C": 0.0267,
+      "boot": {
+        "ci": 0.0267,
+        "lo95": 0.0067,
+        "hi95": 0.0461,
+        "se": 0.0097,
+        "n_areas": 32843,
+        "n_events": 69259,
+        "mde_80pct": 0.027
+      },
+      "dev_explained": 0.4058
+    },
+    "imd_2cov_purged": {
+      "covariates": [
+        "gas_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32844,
+      "C": -0.0258,
+      "boot": {
+        "ci": -0.0258,
+        "lo95": -0.0436,
+        "hi95": -0.0062,
+        "se": 0.0092,
+        "n_areas": 32844,
+        "n_events": 69259,
+        "mde_80pct": 0.0259
+      },
+      "dev_explained": 0.3994
+    },
+    "value_2cov_gasflag_purged": {
+      "covariates": [
+        "gasflag_share_purged",
+        "rural_share"
+      ],
+      "lsoas": 32843,
+      "C": 0.0143,
+      "boot": {
+        "ci": 0.0143,
+        "lo95": -0.005,
+        "hi95": 0.0331,
+        "se": 0.0097,
+        "n_areas": 32843,
+        "n_events": 69259,
+        "mde_80pct": 0.0271
+      },
+      "dev_explained": 0.4051
+    },
+    "corr_gas_vs_purged": 0.9961,
+    "verdict": "SURVIVES",
+    "hp_certs_removed_from_gas_denominator": 347676,
+    "hp_certs_recording_mains_gas": 2893
+  }
+}

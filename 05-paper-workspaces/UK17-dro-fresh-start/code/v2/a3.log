@@ -1,0 +1,2 @@
+[A3 control_false] D_primary 601 D_paper 601 R3 0.357  R range 0.357-0.528  cells 64 ceil>0 62 pt>0 64 lowfee 1 -> OVERTURNED
+[A3 control_true] D_primary 1,197 D_paper 1,197 R3 0.870  R range 0.870-1.426  cells 64 ceil>0 0 pt>0 4 lowfee 0 -> OVERTURNED

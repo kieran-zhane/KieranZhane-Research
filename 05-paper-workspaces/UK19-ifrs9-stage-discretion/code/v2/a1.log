@@ -1,0 +1,46 @@
+grid: 1183 distinct admissible sample cuts x 2 specs x 3 tail treatments = 7098 cells  [4.6s]
+
+== equivalence of the fast engine and the published estimator
+  40 random cells x 2 specs: max |lambda_fast - lambda_published| = 1.19e-14
+
+observed S3: lambda 0.5514, sd_mu 3.25 pp, sd_eps 2.93 pp; 49 of 142 banks report < 16 quarters
+
+== positive control, CLAIM FALSE: persistent component only among banks reporting fewer than 16 quarters
+  calibrated sd_mu = 12.58 pp; full-panel S3 lambda = 0.5063; LAMBDA_MIN = 0.0000 over 7098 cells [7.2s]
+  winning cell: S4 minT=2 q_book=0.0 q_core=0.1 q_scope=0.6 tail=0.0 n_banks=50 n_obs=922
+  control verdict: OVERTURNED (must be OVERTURNED)
+
+== positive control, CLAIM TRUE: iid persistent component across all banks
+  calibrated sd_mu = 4.60 pp; full-panel S3 lambda = 0.5138; LAMBDA_MIN = 0.0000 [8.3s]
+  winning cell: S4 minT=2 q_book=0.0 q_core=0.6 q_scope=0.1 tail=0.0 n_banks=50 n_obs=907
+  control verdict: OVERTURNED (must be SURVIVES)
+
+== A1 on the real panel
+  LAMBDA_MIN = 0.0066 over 7098 admissible cells [7.9s]
+  ten lowest cells:
+    0.0066  S4 minT=12 q_book=0.5 q_core=0.1 q_scope=0.1 tail=0.001 | banks=51 obs=1086 sd_mu=0.20pp sd_eps=2.51pp F=1.14 df=(50,945)
+    0.0066  S4 minT=12 q_book=0.5 q_core=0.1 q_scope=0.1 tail=0.0 | banks=51 obs=1086 sd_mu=0.21pp sd_eps=2.53pp F=1.14 df=(50,945)
+    0.0070  S4 minT=12 q_book=0.5 q_core=0.1 q_scope=0.1 tail=0.01 | banks=51 obs=1086 sd_mu=0.21pp sd_eps=2.46pp F=1.15 df=(50,945)
+    0.0088  S4 minT=22 q_book=0.5 q_core=0.0 q_scope=0.0 tail=0.001 | banks=50 obs=1100 sd_mu=0.21pp sd_eps=2.26pp F=1.20 df=(49,959)
+    0.0090  S4 minT=22 q_book=0.5 q_core=0.0 q_scope=0.0 tail=0.0 | banks=50 obs=1100 sd_mu=0.22pp sd_eps=2.28pp F=1.20 df=(49,959)
+    0.0112  S4 minT=12 q_book=0.1 q_core=0.0 q_scope=0.5 tail=0.0 | banks=50 obs=1041 sd_mu=0.22pp sd_eps=2.05pp F=1.24 df=(49,898)
+    0.0113  S4 minT=12 q_book=0.1 q_core=0.0 q_scope=0.5 tail=0.001 | banks=50 obs=1041 sd_mu=0.22pp sd_eps=2.05pp F=1.24 df=(49,898)
+    0.0114  S4 minT=12 q_book=0.1 q_core=0.0 q_scope=0.5 tail=0.01 | banks=50 obs=1041 sd_mu=0.21pp sd_eps=1.97pp F=1.24 df=(49,898)
+    0.0117  S4 minT=12 q_book=0.5 q_core=0.0 q_scope=0.2 tail=0.001 | banks=50 obs=1064 sd_mu=0.28pp sd_eps=2.53pp F=1.25 df=(49,925)
+    0.0118  S4 minT=12 q_book=0.5 q_core=0.0 q_scope=0.2 tail=0.0 | banks=50 obs=1064 sd_mu=0.28pp sd_eps=2.56pp F=1.25 df=(49,925)
+  verdict on the primary registered threshold: OVERTURNED
+
+== the claim-true control failed, so the pre-specified fallback applies: 200 claim-true synthetic draws
+    25/200 draws, running p5 = 0.0000 [480s]
+    50/200 draws, running p5 = 0.0000 [1071s]
+    75/200 draws, running p5 = 0.0000 [1859s]
+    100/200 draws, running p5 = 0.0000 [2406s]
+    125/200 draws, running p5 = 0.0000 [3386s]
+    150/200 draws, running p5 = 0.0000 [4345s]
+    175/200 draws, running p5 = 0.0000 [5377s]
+    200/200 draws, running p5 = 0.0000 [6091s]
+  claim-true LAMBDA_MIN distribution: p5 0.0000, p25 0.0000, p50 0.0121, min 0.0000, max 0.1002
+  observed 0.0066 -> fallback verdict SURVIVES
+
+A1 VERDICT: SURVIVES
+wrote a1_results.json

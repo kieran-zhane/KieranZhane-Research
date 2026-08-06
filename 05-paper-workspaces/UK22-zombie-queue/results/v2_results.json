@@ -1,0 +1,2083 @@
+{
+  "paper": "UK-22 zombie-queue",
+  "protocol": "ADVERSARIAL-PROTOCOL-V2",
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "seed": 0,
+  "as_at": "2026-07-17",
+  "attacks": {
+    "A1": {
+      "admissible": true,
+      "control_false": {
+        "tag": "control_claim_false",
+        "register_gw": 691.3707800000001,
+        "strict": {
+          "theta_res": 12.8702,
+          "residual_gw": 88.9805,
+          "residual_developers": 211,
+          "J1": 8.5686,
+          "J1_dropped": "APATURA BATTERY LIMITED",
+          "Jk": {
+            "1": 8.5686,
+            "2": 7.813,
+            "3": 7.53,
+            "4": 7.2452,
+            "5": 7.095,
+            "6": 6.9479,
+            "7": 6.8039,
+            "8": 6.6595,
+            "9": 6.5147,
+            "10": 6.3694
+          },
+          "largest_holder_share_of_residual": 0.3656,
+          "top5_residual_gw": 42.977
+        },
+        "primary": {
+          "theta_res": 7.4383,
+          "residual_gw": 51.4261,
+          "residual_developers": 132,
+          "J1": 2.8685,
+          "J1_dropped": "APATURA BATTERY LIMITED",
+          "Jk": {
+            "1": 2.8685,
+            "2": 2.7696,
+            "3": 2.7002,
+            "4": 2.641,
+            "5": 2.5817,
+            "6": 2.5223,
+            "7": 2.4629,
+            "8": 2.4034,
+            "9": 2.3438,
+            "10": 2.2842
+          },
+          "largest_holder_share_of_residual": 0.6325,
+          "top5_residual_gw": 34.467
+        },
+        "maximal": {
+          "theta_res": 1.742,
+          "residual_gw": 12.0436,
+          "residual_developers": 77,
+          "J1": 1.6467,
+          "J1_dropped": "ER PROJECT DEVELOPMENT CO LIMITED",
+          "Jk": {
+            "1": 1.6467,
+            "2": 1.5797,
+            "3": 1.5226,
+            "4": 1.4655,
+            "5": 1.4083,
+            "6": 1.351,
+            "7": 1.2937,
+            "8": 1.2363,
+            "9": 1.1817,
+            "10": 1.1314
+          },
+          "largest_holder_share_of_residual": 0.0556,
+          "top5_residual_gw": 2.34
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "register_gw": 691.3707800000001,
+        "strict": {
+          "theta_res": 12.8702,
+          "residual_gw": 88.9805,
+          "residual_developers": 211,
+          "J1": 12.1843,
+          "J1_dropped": "SSE DE SOLAR HOLDCO LIMITED",
+          "Jk": {
+            "1": 12.1843,
+            "2": 11.9275,
+            "3": 11.6692,
+            "4": 11.533,
+            "5": 11.3996,
+            "6": 11.2691,
+            "7": 11.1382,
+            "8": 11.0069,
+            "9": 10.8753,
+            "10": 10.7564
+          },
+          "largest_holder_share_of_residual": 0.0607,
+          "top5_residual_gw": 11.475
+        },
+        "primary": {
+          "theta_res": 7.4383,
+          "residual_gw": 51.4261,
+          "residual_developers": 132,
+          "J1": 7.3521,
+          "J1_dropped": "AGILE ENERGY RECOVERY INVERURIE LIMITED",
+          "Jk": {
+            "1": 7.3521,
+            "2": 7.2658,
+            "3": 7.1794,
+            "4": 7.0927,
+            "5": 7.006,
+            "6": 6.919,
+            "7": 6.8319,
+            "8": 6.7446,
+            "9": 6.6572,
+            "10": 6.5696
+          },
+          "largest_holder_share_of_residual": 0.0125,
+          "top5_residual_gw": 3.2141
+        },
+        "maximal": {
+          "theta_res": 4.184,
+          "residual_gw": 28.9272,
+          "residual_developers": 77,
+          "J1": 4.0949,
+          "J1_dropped": "AGILE ENERGY RECOVERY INVERURIE LIMITED",
+          "Jk": {
+            "1": 4.0949,
+            "2": 4.0055,
+            "3": 3.916,
+            "4": 3.8263,
+            "5": 3.7365,
+            "6": 3.6465,
+            "7": 3.5563,
+            "8": 3.466,
+            "9": 3.3755,
+            "10": 3.2848
+          },
+          "largest_holder_share_of_residual": 0.0222,
+          "top5_residual_gw": 3.2141
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "register_gw": 691.3707800000001,
+        "strict": {
+          "theta_res": 12.8702,
+          "residual_gw": 88.9805,
+          "residual_developers": 211,
+          "J1": 12.1843,
+          "J1_dropped": "SSE DE SOLAR HOLDCO LIMITED",
+          "Jk": {
+            "1": 12.1843,
+            "2": 11.6212,
+            "3": 11.0995,
+            "4": 10.6021,
+            "5": 10.336,
+            "6": 10.0683,
+            "7": 9.799,
+            "8": 9.5552,
+            "9": 9.351,
+            "10": 9.146
+          },
+          "largest_holder_share_of_residual": 0.0607,
+          "top5_residual_gw": 19.54
+        },
+        "primary": {
+          "theta_res": 7.4383,
+          "residual_gw": 51.4261,
+          "residual_developers": 132,
+          "J1": 6.8495,
+          "J1_dropped": "APATURA BATTERY LIMITED",
+          "Jk": {
+            "1": 6.8495,
+            "2": 6.304,
+            "3": 5.7839,
+            "4": 5.5057,
+            "5": 5.2538,
+            "6": 5.043,
+            "7": 4.8311,
+            "8": 4.6894,
+            "9": 4.5472,
+            "10": 4.4047
+          },
+          "largest_holder_share_of_residual": 0.085,
+          "top5_residual_gw": 15.94
+        },
+        "maximal": {
+          "theta_res": 4.1676,
+          "residual_gw": 28.8136,
+          "residual_developers": 77,
+          "J1": 3.6099,
+          "J1_dropped": "KARI ENERGY LIMITED",
+          "Jk": {
+            "1": 3.6099,
+            "2": 3.0783,
+            "3": 2.794,
+            "4": 2.6511,
+            "5": 2.5366,
+            "6": 2.4289,
+            "7": 2.3282,
+            "8": 2.2418,
+            "9": 2.1667,
+            "10": 2.0944
+          },
+          "largest_holder_share_of_residual": 0.1388,
+          "top5_residual_gw": 11.57
+        },
+        "verdict": "WEAKENED"
+      }
+    },
+    "A2": {
+      "admissible": true,
+      "control_false": {
+        "tag": "control_claim_false",
+        "grid_size": 9720,
+        "m": 0.0,
+        "winning_tuple": {
+          "K": 50,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 500,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "base"
+        },
+        "grid_max": 7.9658,
+        "published_points": {
+          "strict": 5.4319,
+          "primary": 0.0,
+          "maximal": 0.0
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "grid_size": 9720,
+        "m": 7.4383,
+        "winning_tuple": {
+          "K": 50,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 500,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "base"
+        },
+        "grid_max": 15.4041,
+        "published_points": {
+          "strict": 12.8702,
+          "primary": 7.4383,
+          "maximal": 7.4383
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "grid_size": 9720,
+        "m": 0.1128,
+        "winning_tuple": {
+          "K": 100000,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 2000,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "plus_both"
+        },
+        "grid_max": 15.4041,
+        "published_points": {
+          "strict": 12.8702,
+          "primary": 7.4383,
+          "maximal": 4.1676
+        },
+        "verdict": "OVERTURNED"
+      }
+    },
+    "A3": {
+      "admissible": true,
+      "control_false": {
+        "tag": "control_claim_false",
+        "category_order": [
+          "NO ACCOUNTS FILED",
+          "DORMANT",
+          "MICRO ENTITY",
+          "TOTAL EXEMPTION SMALL",
+          "TOTAL EXEMPTION FULL",
+          "SMALL",
+          "UNAUDITED ABRIDGED",
+          "AUDIT EXEMPTION SUBSIDIARY",
+          "FILING EXEMPTION SUBSIDIARY",
+          "AUDITED ABRIDGED",
+          "PARTIAL EXEMPTION",
+          "MEDIUM",
+          "FULL",
+          "GROUP",
+          "INITIAL",
+          "ACCOUNTS TYPE NOT AVAILABLE"
+        ],
+        "s1_tierA_only_primary": 0.0,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "category_order": [
+          "NO ACCOUNTS FILED",
+          "DORMANT",
+          "MICRO ENTITY",
+          "TOTAL EXEMPTION SMALL",
+          "TOTAL EXEMPTION FULL",
+          "SMALL",
+          "UNAUDITED ABRIDGED",
+          "AUDIT EXEMPTION SUBSIDIARY",
+          "FILING EXEMPTION SUBSIDIARY",
+          "AUDITED ABRIDGED",
+          "PARTIAL EXEMPTION",
+          "MEDIUM",
+          "FULL",
+          "GROUP",
+          "INITIAL",
+          "ACCOUNTS TYPE NOT AVAILABLE"
+        ],
+        "s1_tierA_only_primary": 7.4383,
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "category_order": [
+          "NO ACCOUNTS FILED",
+          "DORMANT",
+          "MICRO ENTITY",
+          "TOTAL EXEMPTION SMALL",
+          "TOTAL EXEMPTION FULL",
+          "SMALL",
+          "UNAUDITED ABRIDGED",
+          "AUDIT EXEMPTION SUBSIDIARY",
+          "FILING EXEMPTION SUBSIDIARY",
+          "AUDITED ABRIDGED",
+          "PARTIAL EXEMPTION",
+          "MEDIUM",
+          "FULL",
+          "GROUP",
+          "INITIAL",
+          "ACCOUNTS TYPE NOT AVAILABLE"
+        ],
+        "curve": [
+          {
+            "line_after": "NO ACCOUNTS FILED",
+            "thin_set_size": 1,
+            "theta": 2.8009,
+            "theta_res_primary": 1.3133,
+            "theta_res_maximal": 1.0674
+          },
+          {
+            "line_after": "DORMANT",
+            "thin_set_size": 2,
+            "theta": 8.7316,
+            "theta_res_primary": 3.3688,
+            "theta_res_maximal": 1.8905
+          },
+          {
+            "line_after": "MICRO ENTITY",
+            "thin_set_size": 3,
+            "theta": 15.5176,
+            "theta_res_primary": 7.4383,
+            "theta_res_maximal": 4.1676
+          },
+          {
+            "line_after": "TOTAL EXEMPTION SMALL",
+            "thin_set_size": 4,
+            "theta": 15.5176,
+            "theta_res_primary": 7.4383,
+            "theta_res_maximal": 4.1676
+          },
+          {
+            "line_after": "TOTAL EXEMPTION FULL",
+            "thin_set_size": 5,
+            "theta": 29.4404,
+            "theta_res_primary": 15.0359,
+            "theta_res_maximal": 8.7931
+          },
+          {
+            "line_after": "SMALL",
+            "thin_set_size": 6,
+            "theta": 49.0588,
+            "theta_res_primary": 22.7299,
+            "theta_res_maximal": 11.2735
+          },
+          {
+            "line_after": "UNAUDITED ABRIDGED",
+            "thin_set_size": 7,
+            "theta": 49.6301,
+            "theta_res_primary": 23.1349,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "AUDIT EXEMPTION SUBSIDIARY",
+            "thin_set_size": 8,
+            "theta": 60.5905,
+            "theta_res_primary": 24.2748,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "FILING EXEMPTION SUBSIDIARY",
+            "thin_set_size": 9,
+            "theta": 60.5905,
+            "theta_res_primary": 24.2748,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "AUDITED ABRIDGED",
+            "thin_set_size": 10,
+            "theta": 60.605,
+            "theta_res_primary": 24.2748,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "PARTIAL EXEMPTION",
+            "thin_set_size": 11,
+            "theta": 60.605,
+            "theta_res_primary": 24.2748,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "MEDIUM",
+            "thin_set_size": 12,
+            "theta": 60.6125,
+            "theta_res_primary": 24.2748,
+            "theta_res_maximal": 11.4326
+          },
+          {
+            "line_after": "FULL",
+            "thin_set_size": 13,
+            "theta": 94.7536,
+            "theta_res_primary": 27.6314,
+            "theta_res_maximal": 13.3882
+          },
+          {
+            "line_after": "GROUP",
+            "thin_set_size": 14,
+            "theta": 96.9861,
+            "theta_res_primary": 27.653,
+            "theta_res_maximal": 13.3882
+          },
+          {
+            "line_after": "INITIAL",
+            "thin_set_size": 15,
+            "theta": 96.9861,
+            "theta_res_primary": 27.653,
+            "theta_res_maximal": 13.3882
+          },
+          {
+            "line_after": "ACCOUNTS TYPE NOT AVAILABLE",
+            "thin_set_size": 16,
+            "theta": 96.9861,
+            "theta_res_primary": 27.653,
+            "theta_res_maximal": 13.3882
+          }
+        ],
+        "s1_tierA_only_primary": 3.3688,
+        "verdict": "OVERTURNED"
+      }
+    },
+    "A4": {
+      "admissible": true,
+      "control_false": {
+        "cells_total": 48,
+        "cells_kept": 48,
+        "lo": -10.1027,
+        "hi": 21.5852,
+        "range": 31.6879,
+        "lo_cell": {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback"
+        },
+        "hi_cell": {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback"
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "cells_total": 48,
+        "cells_kept": 48,
+        "lo": 7.4383,
+        "hi": 8.4045,
+        "range": 0.9662,
+        "lo_cell": {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback"
+        },
+        "hi_cell": {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback"
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "cells_total": 48,
+        "cells_kept": 48,
+        "lo": 0.0,
+        "hi": 8.9529,
+        "range": 8.9529,
+        "lo_cell": {
+          "col": "MW Connected",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback"
+        },
+        "hi_cell": {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback"
+        },
+        "verdict": "OVERTURNED"
+      },
+      "cells": [
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 2,
+          "register_gw": 691.3708,
+          "theta": 15.5176,
+          "theta_res_primary": 7.4383,
+          "theta_res_maximal": 4.1676
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 2,
+          "register_gw": 611.7736,
+          "theta": 17.4914,
+          "theta_res_primary": 8.4045,
+          "theta_res_maximal": 4.7083
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2068,
+          "blank_cells": 2,
+          "register_gw": 691.2415,
+          "theta": 15.5205,
+          "theta_res_primary": 7.4397,
+          "theta_res_maximal": 4.1684
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 2,
+          "register_gw": 611.6742,
+          "theta": 17.4942,
+          "theta_res_primary": 8.4059,
+          "theta_res_maximal": 4.709
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 2,
+          "register_gw": 691.3708,
+          "theta": 15.5176,
+          "theta_res_primary": 7.4383,
+          "theta_res_maximal": 4.1676
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 2,
+          "register_gw": 611.7736,
+          "theta": 17.4914,
+          "theta_res_primary": 8.4045,
+          "theta_res_maximal": 4.7083
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2068,
+          "blank_cells": 2,
+          "register_gw": 691.2415,
+          "theta": 15.5205,
+          "theta_res_primary": 7.4397,
+          "theta_res_maximal": 4.1684
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 2,
+          "register_gw": 611.6742,
+          "theta": 17.4942,
+          "theta_res_primary": 8.4059,
+          "theta_res_maximal": 4.709
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1969,
+          "register_gw": 687.1051,
+          "theta": 15.6007,
+          "theta_res_primary": 7.4712,
+          "theta_res_maximal": 4.1852
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1969,
+          "register_gw": 608.9626,
+          "theta": 17.5572,
+          "theta_res_primary": 8.4283,
+          "theta_res_maximal": 4.7207
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 101,
+          "blank_cells": 1969,
+          "register_gw": 12.5495,
+          "theta": 7.0241,
+          "theta_res_primary": 6.4983,
+          "theta_res_maximal": 3.4822
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 96,
+          "blank_cells": 1969,
+          "register_gw": 12.0705,
+          "theta": 7.3029,
+          "theta_res_primary": 6.7562,
+          "theta_res_maximal": 3.6204
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 2,
+          "register_gw": 742.1387,
+          "theta": 14.8981,
+          "theta_res_primary": 7.0227,
+          "theta_res_maximal": 3.8902
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 2,
+          "register_gw": 660.7085,
+          "theta": 16.6923,
+          "theta_res_primary": 7.8868,
+          "theta_res_maximal": 4.3682
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2068,
+          "blank_cells": 2,
+          "register_gw": 742.0094,
+          "theta": 14.9007,
+          "theta_res_primary": 7.0239,
+          "theta_res_maximal": 3.8909
+        },
+        {
+          "col": "Cumulative Total Capacity (MW)",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 2,
+          "register_gw": 660.6091,
+          "theta": 16.6948,
+          "theta_res_primary": 7.8879,
+          "theta_res_maximal": 4.3688
+        },
+        {
+          "col": "MW Connected",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 81.8294,
+          "theta": 0.4077,
+          "theta_res_primary": 0.0814,
+          "theta_res_maximal": 0.0814
+        },
+        {
+          "col": "MW Connected",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 4.1003,
+          "theta": 1.3902,
+          "theta_res_primary": 1.3902,
+          "theta_res_maximal": 1.3902
+        },
+        {
+          "col": "MW Connected",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 81.73,
+          "theta": 0.4082,
+          "theta_res_primary": 0.0815,
+          "theta_res_maximal": 0.0815
+        },
+        {
+          "col": "MW Connected",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 1,
+          "register_gw": 4.0009,
+          "theta": 1.4247,
+          "theta_res_primary": 1.4247,
+          "theta_res_maximal": 1.4247
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 76.5655,
+          "theta": 0.3613,
+          "theta_res_primary": 0.0125,
+          "theta_res_maximal": 0.0125
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 0.1694,
+          "theta": 0.0,
+          "theta_res_primary": 0.0,
+          "theta_res_maximal": 0.0
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 76.4661,
+          "theta": 0.3617,
+          "theta_res_primary": 0.0126,
+          "theta_res_maximal": 0.0126
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 1,
+          "register_gw": 0.07,
+          "theta": 0.0,
+          "theta_res_primary": 0.0,
+          "theta_res_maximal": 0.0
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1969,
+          "register_gw": 674.7348,
+          "theta": 15.7561,
+          "theta_res_primary": 7.4873,
+          "theta_res_maximal": 4.1971
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1969,
+          "register_gw": 596.9092,
+          "theta": 17.764,
+          "theta_res_primary": 8.4619,
+          "theta_res_maximal": 4.7428
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 101,
+          "blank_cells": 1969,
+          "register_gw": 0.1792,
+          "theta": 0.0,
+          "theta_res_primary": 0.0,
+          "theta_res_maximal": 0.0
+        },
+        {
+          "col": "MW Connected",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 96,
+          "blank_cells": 1969,
+          "register_gw": 0.017,
+          "theta": 0.0,
+          "theta_res_primary": 0.0,
+          "theta_res_maximal": 0.0
+        },
+        {
+          "col": "MW Connected",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 81.8424,
+          "theta": 0.4076,
+          "theta_res_primary": 0.0814,
+          "theta_res_maximal": 0.0814
+        },
+        {
+          "col": "MW Connected",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 4.1133,
+          "theta": 1.3858,
+          "theta_res_primary": 1.3858,
+          "theta_res_maximal": 1.3858
+        },
+        {
+          "col": "MW Connected",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 81.743,
+          "theta": 0.4081,
+          "theta_res_primary": 0.0815,
+          "theta_res_maximal": 0.0815
+        },
+        {
+          "col": "MW Connected",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1720,
+          "blank_cells": 1,
+          "register_gw": 4.0139,
+          "theta": 1.4201,
+          "theta_res_primary": 1.4201,
+          "theta_res_maximal": 1.4201
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 582.1119,
+          "theta": 17.8465,
+          "theta_res_primary": 8.7226,
+          "theta_res_maximal": 4.9384
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 580.2619,
+          "theta": 17.9034,
+          "theta_res_primary": 8.7504,
+          "theta_res_maximal": 4.9541
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "max_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 582.082,
+          "theta": 17.8474,
+          "theta_res_primary": 8.7231,
+          "theta_res_maximal": 4.9387
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "max_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 580.2619,
+          "theta": 17.9034,
+          "theta_res_primary": 8.7504,
+          "theta_res_maximal": 4.9541
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 567.9716,
+          "theta": 18.2752,
+          "theta_res_primary": 8.9308,
+          "theta_res_maximal": 5.0613
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 566.5737,
+          "theta": 18.3202,
+          "theta_res_primary": 8.9529,
+          "theta_res_maximal": 5.0738
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 567.9417,
+          "theta": 18.2761,
+          "theta_res_primary": 8.9313,
+          "theta_res_maximal": 5.0616
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 566.5737,
+          "theta": 18.3202,
+          "theta_res_primary": 8.9529,
+          "theta_res_maximal": 5.0738
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1969,
+          "register_gw": 686.3629,
+          "theta": 15.6176,
+          "theta_res_primary": 7.4793,
+          "theta_res_maximal": 4.1897
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1969,
+          "register_gw": 608.3826,
+          "theta": 17.5739,
+          "theta_res_primary": 8.4364,
+          "theta_res_maximal": 4.7252
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 101,
+          "blank_cells": 1969,
+          "register_gw": 11.8073,
+          "theta": 7.4657,
+          "theta_res_primary": 6.9068,
+          "theta_res_maximal": 3.7011
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "latest_effective_le_snapshot",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 96,
+          "blank_cells": 1969,
+          "register_gw": 11.4905,
+          "theta": 7.6715,
+          "theta_res_primary": 7.0972,
+          "theta_res_maximal": 3.8032
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "documented_fallback",
+          "projects_kept": 2070,
+          "blank_cells": 1,
+          "register_gw": 609.6577,
+          "theta": 17.5427,
+          "theta_res_primary": 8.4243,
+          "theta_res_maximal": 4.7153
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "documented_fallback",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 607.7598,
+          "theta": 17.5975,
+          "theta_res_primary": 8.4506,
+          "theta_res_maximal": 4.73
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "sum_over_rows",
+          "pop": "all",
+          "blank": "drop",
+          "projects_kept": 2069,
+          "blank_cells": 1,
+          "register_gw": 609.6278,
+          "theta": 17.5436,
+          "theta_res_primary": 8.4247,
+          "theta_res_maximal": 4.7155
+        },
+        {
+          "col": "MW Increase / Decrease",
+          "agg": "sum_over_rows",
+          "pop": "live_only",
+          "blank": "drop",
+          "projects_kept": 1721,
+          "blank_cells": 1,
+          "register_gw": 607.7598,
+          "theta": 17.5975,
+          "theta_res_primary": 8.4506,
+          "theta_res_maximal": 4.73
+        }
+      ],
+      "diagnostic_subgrids": {
+        "all_48_cells_as_registered": {
+          "n": 48,
+          "lo": 0.0,
+          "hi": 8.9529,
+          "range": 8.9529
+        },
+        "contracted_capacity_columns_only": {
+          "n": 32,
+          "lo": 6.4983,
+          "hi": 8.9529,
+          "range": 2.4546
+        },
+        "contracted_columns_excluding_le_snapshot_drop": {
+          "n": 28,
+          "lo": 7.0227,
+          "hi": 8.9529,
+          "range": 1.9302
+        },
+        "note": "the MW Connected column measures energised rather than contracted capacity and collapses the register to 0.07-81.8 GW; it is a registered dimension and is adjudicated, and the two sub-grids above are reported so the decomposition is visible"
+      }
+    },
+    "A5": {
+      "admissible": true,
+      "control_false": {
+        "tag": "control_claim_false",
+        "grid_points_detector": 9720,
+        "age_values": 22,
+        "cells_total": 44,
+        "cells_retained_ge50pc": 24,
+        "mJ": 0.0,
+        "mJ_cell": {
+          "leg": "raw",
+          "min_age": null
+        },
+        "mJ_tuple": {
+          "K": 50,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 500,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "base"
+        },
+        "verdict_grid": "OVERTURNED",
+        "theta_res_primary_a3": 0.0
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "grid_points_detector": 9720,
+        "age_values": 22,
+        "cells_total": 44,
+        "cells_retained_ge50pc": 42,
+        "mJ": 6.8922,
+        "mJ_cell": {
+          "leg": "std",
+          "min_age": 1.5
+        },
+        "mJ_tuple": {
+          "K": 50,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 500,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "base"
+        },
+        "verdict_grid": "SURVIVES",
+        "theta_res_primary_a3": 7.6743
+      },
+      "real": {
+        "tag": "real",
+        "grid_points_detector": 9720,
+        "age_values": 22,
+        "cells_total": 44,
+        "cells_retained_ge50pc": 22,
+        "mJ": 0.0277,
+        "mJ_cell": {
+          "leg": "std",
+          "min_age": 3.5
+        },
+        "mJ_tuple": {
+          "K": 100000,
+          "stem_on": true,
+          "lo": 2,
+          "hi": 2000,
+          "L1": 3,
+          "L2": 6,
+          "bigset": "plus_both"
+        },
+        "verdict_grid": "OVERTURNED",
+        "theta_res_primary_a3": 5.7025,
+        "reproduction_leg": {
+          "theta_res_primary_a3": 5.7025,
+          "published": 5.7,
+          "fails": false
+        },
+        "verdict": "OVERTURNED",
+        "age_curve": [
+          {
+            "a": 0.0,
+            "retention": 0.9699,
+            "primary": 7.6694
+          },
+          {
+            "a": 0.5,
+            "retention": 0.9699,
+            "primary": 7.6694
+          },
+          {
+            "a": 1.0,
+            "retention": 0.9696,
+            "primary": 7.6419
+          },
+          {
+            "a": 1.5,
+            "retention": 0.9609,
+            "primary": 7.2506
+          },
+          {
+            "a": 2.0,
+            "retention": 0.9381,
+            "primary": 6.4053
+          },
+          {
+            "a": 2.5,
+            "retention": 0.9184,
+            "primary": 5.978
+          },
+          {
+            "a": 3.0,
+            "retention": 0.8168,
+            "primary": 5.7025
+          },
+          {
+            "a": 3.5,
+            "retention": 0.7434,
+            "primary": 5.2366
+          },
+          {
+            "a": 4.0,
+            "retention": 0.6219,
+            "primary": 4.8655
+          },
+          {
+            "a": 4.5,
+            "retention": 0.554,
+            "primary": 3.5245
+          },
+          {
+            "a": 5.0,
+            "retention": 0.4802,
+            "primary": 3.5356
+          },
+          {
+            "a": 5.5,
+            "retention": 0.4188,
+            "primary": 3.2975
+          },
+          {
+            "a": 6.0,
+            "retention": 0.3967,
+            "primary": 2.9095
+          },
+          {
+            "a": 6.5,
+            "retention": 0.3549,
+            "primary": 1.5854
+          },
+          {
+            "a": 7.0,
+            "retention": 0.3343,
+            "primary": 1.5788
+          },
+          {
+            "a": 7.5,
+            "retention": 0.3217,
+            "primary": 1.3036
+          },
+          {
+            "a": 8.0,
+            "retention": 0.3039,
+            "primary": 1.072
+          },
+          {
+            "a": 8.5,
+            "retention": 0.2972,
+            "primary": 0.9222
+          },
+          {
+            "a": 9.0,
+            "retention": 0.286,
+            "primary": 0.8778
+          },
+          {
+            "a": 9.5,
+            "retention": 0.2768,
+            "primary": 0.5678
+          },
+          {
+            "a": 10.0,
+            "retention": 0.2707,
+            "primary": 0.5806
+          }
+        ]
+      }
+    },
+    "A6": {
+      "admissible": true,
+      "control_false": {
+        "exits_total": 3007,
+        "project_years": 5530.1,
+        "terminal_states_derived": [],
+        "r_any": 0.9298,
+        "r_by_project_number": 0.9206,
+        "r_by_name_triple": 0.7872,
+        "uncounted_departures_d": 985,
+        "combinations": {
+          "reid_removed=False,zero_counted=False": {
+            "exits": 3007.0,
+            "lambda_pc_per_yr": 54.3756,
+            "S_3_42y": 0.1087
+          },
+          "reid_removed=False,zero_counted=True": {
+            "exits": 3992.0,
+            "lambda_pc_per_yr": 72.1873,
+            "S_3_42y": 0.042
+          },
+          "reid_removed=True,zero_counted=False": {
+            "exits": 211.0,
+            "lambda_pc_per_yr": 3.8155,
+            "S_3_42y": 0.8501
+          },
+          "reid_removed=True,zero_counted=True": {
+            "exits": 1196.0,
+            "lambda_pc_per_yr": 21.6273,
+            "S_3_42y": 0.3359
+          }
+        },
+        "lambda_max": 72.1873,
+        "S_min": 0.042,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "exits_total": 128,
+        "project_years": 5548.1,
+        "terminal_states_derived": [],
+        "r_any": 0.0,
+        "r_by_project_number": null,
+        "r_by_name_triple": 0.0,
+        "uncounted_departures_d": 0,
+        "combinations": {
+          "reid_removed=False,zero_counted=False": {
+            "exits": 128.0,
+            "lambda_pc_per_yr": 2.3071,
+            "S_3_42y": 0.9202
+          },
+          "reid_removed=False,zero_counted=True": {
+            "exits": 128.0,
+            "lambda_pc_per_yr": 2.3071,
+            "S_3_42y": 0.9202
+          },
+          "reid_removed=True,zero_counted=False": {
+            "exits": 128.0,
+            "lambda_pc_per_yr": 2.3071,
+            "S_3_42y": 0.9202
+          },
+          "reid_removed=True,zero_counted=True": {
+            "exits": 128.0,
+            "lambda_pc_per_yr": 2.3071,
+            "S_3_42y": 0.9202
+          }
+        },
+        "lambda_max": 2.3071,
+        "S_min": 0.9202,
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "exits_total": 129,
+        "project_years": 5530.1,
+        "terminal_states_derived": [],
+        "status_out_transitions": {
+          "Awaiting Consents": {
+            "out_transitions": 59,
+            "at_risk": 762
+          },
+          "Built": {
+            "out_transitions": 8,
+            "at_risk": 1745
+          },
+          "Consents Approved": {
+            "out_transitions": 40,
+            "at_risk": 697
+          },
+          "Scoping": {
+            "out_transitions": 113,
+            "at_risk": 6289
+          },
+          "Under Construction/Commissioning": {
+            "out_transitions": 18,
+            "at_risk": 109
+          }
+        },
+        "r_any": 0.0233,
+        "r_by_project_number": 0.0,
+        "r_by_name_triple": 0.0233,
+        "uncounted_departures_d": 361,
+        "combinations": {
+          "reid_removed=False,zero_counted=False": {
+            "exits": 129.0,
+            "lambda_pc_per_yr": 2.3327,
+            "S_3_42y": 0.9213
+          },
+          "reid_removed=False,zero_counted=True": {
+            "exits": 490.0,
+            "lambda_pc_per_yr": 8.8607,
+            "S_3_42y": 0.7277
+          },
+          "reid_removed=True,zero_counted=False": {
+            "exits": 126.0,
+            "lambda_pc_per_yr": 2.2785,
+            "S_3_42y": 0.923
+          },
+          "reid_removed=True,zero_counted=True": {
+            "exits": 487.0,
+            "lambda_pc_per_yr": 8.8064,
+            "S_3_42y": 0.729
+          }
+        },
+        "lambda_max": 8.8607,
+        "S_min": 0.7277,
+        "verdict": "OVERTURNED",
+        "intervals": [
+          {
+            "from": "2023-02-14",
+            "to": "2023-12-08",
+            "years": 0.813141683778234,
+            "at_risk": 953,
+            "exits": 18,
+            "uncounted": 277
+          },
+          {
+            "from": "2023-12-08",
+            "to": "2024-06-01",
+            "years": 0.48186173853524983,
+            "at_risk": 1421,
+            "exits": 14,
+            "uncounted": 21
+          },
+          {
+            "from": "2024-06-01",
+            "to": "2024-10-02",
+            "years": 0.33675564681724846,
+            "at_risk": 1689,
+            "exits": 22,
+            "uncounted": 3
+          },
+          {
+            "from": "2024-10-02",
+            "to": "2024-12-25",
+            "years": 0.2299794661190965,
+            "at_risk": 1755,
+            "exits": 19,
+            "uncounted": 11
+          },
+          {
+            "from": "2024-12-25",
+            "to": "2025-07-24",
+            "years": 0.5776865160848734,
+            "at_risk": 1832,
+            "exits": 29,
+            "uncounted": 22
+          },
+          {
+            "from": "2025-07-24",
+            "to": "2026-07-17",
+            "years": 0.9801505817932923,
+            "at_risk": 2081,
+            "exits": 27,
+            "uncounted": 27
+          }
+        ]
+      },
+      "diagnostic_legs": {
+        "d_total": 361,
+        "d_last_effective_cumulative_le_zero": 25,
+        "d_net_increments_le_zero": 361,
+        "d_net_only": 336,
+        "terminal_state_leg": "empty set derived; contributes nothing",
+        "lambda_S_counting_cumulative_leg_only": [
+          2.7848,
+          0.9066
+        ],
+        "lambda_S_counting_both_legs": [
+          8.8607,
+          0.7277
+        ],
+        "note": "the OVERTURNED verdict is carried by the net-increments leg. The re-identification leg, which the paper names as its unresolved limit, comes back clean: 3 of 129 exits, none of them by Project Number on the five checkable intervals"
+      }
+    },
+    "A7": {
+      "admissible": true,
+      "control_false": {
+        "tag": "control_claim_false",
+        "raw_gate1_pc": 18.896,
+        "raw_nolabel_pc": 13.415,
+        "raw_diff_pts": 5.481,
+        "delta_std_pts": -1.451,
+        "bootstrap": {
+          "reps": 2000,
+          "mean": -1.518,
+          "lo95": -6.225,
+          "hi95": 2.866
+        },
+        "bands": {
+          "<2": {
+            "gate1": 94.965,
+            "nolabel": 94.848,
+            "weight": 0.0327,
+            "gate1_gw": 15.29,
+            "nolabel_gw": 6.638
+          },
+          "2-3": {
+            "gate1": 24.936,
+            "nolabel": 27.946,
+            "weight": 0.1251,
+            "gate1_gw": 44.13,
+            "nolabel_gw": 39.414
+          },
+          "3-5": {
+            "gate1": 19.216,
+            "nolabel": 22.272,
+            "weight": 0.3471,
+            "gate1_gw": 102.573,
+            "nolabel_gw": 127.143
+          },
+          "5-10": {
+            "gate1": 10.096,
+            "nolabel": 9.349,
+            "weight": 0.216,
+            "gate1_gw": 44.13,
+            "nolabel_gw": 95.808
+          },
+          "10+": {
+            "gate1": 0.428,
+            "nolabel": 1.071,
+            "weight": 0.2791,
+            "gate1_gw": 50.867,
+            "nolabel_gw": 135.298
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "raw_gate1_pc": 22.528,
+        "raw_nolabel_pc": 9.569,
+        "raw_diff_pts": 12.959,
+        "delta_std_pts": 12.976,
+        "bootstrap": {
+          "reps": 2000,
+          "mean": 12.446,
+          "lo95": 4.534,
+          "hi95": 20.084
+        },
+        "bands": {
+          "<2": {
+            "gate1": 24.062,
+            "nolabel": 14.689,
+            "weight": 0.0327,
+            "gate1_gw": 8.312,
+            "nolabel_gw": 13.616
+          },
+          "2-3": {
+            "gate1": 24.051,
+            "nolabel": 8.954,
+            "weight": 0.1251,
+            "gate1_gw": 29.936,
+            "nolabel_gw": 53.607
+          },
+          "3-5": {
+            "gate1": 21.832,
+            "nolabel": 9.094,
+            "weight": 0.3471,
+            "gate1_gw": 82.385,
+            "nolabel_gw": 147.331
+          },
+          "5-10": {
+            "gate1": 21.161,
+            "nolabel": 9.32,
+            "weight": 0.216,
+            "gate1_gw": 39.818,
+            "nolabel_gw": 100.12
+          },
+          "10+": {
+            "gate1": 22.499,
+            "nolabel": 8.878,
+            "weight": 0.2791,
+            "gate1_gw": 66.928,
+            "nolabel_gw": 119.237
+          }
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "raw_gate1_pc": 21.692,
+        "raw_nolabel_pc": 11.372,
+        "raw_diff_pts": 10.32,
+        "delta_std_pts": 3.017,
+        "bootstrap": {
+          "reps": 2000,
+          "mean": 3.072,
+          "lo95": -2.66,
+          "hi95": 9.547
+        },
+        "bands": {
+          "<2": {
+            "gate1": 98.861,
+            "nolabel": 86.551,
+            "weight": 0.0327,
+            "gate1_gw": 14.925,
+            "nolabel_gw": 7.003
+          },
+          "2-3": {
+            "gate1": 17.605,
+            "nolabel": 44.475,
+            "weight": 0.1251,
+            "gate1_gw": 56.335,
+            "nolabel_gw": 27.209
+          },
+          "3-5": {
+            "gate1": 29.352,
+            "nolabel": 14.822,
+            "weight": 0.3471,
+            "gate1_gw": 96.212,
+            "nolabel_gw": 133.503
+          },
+          "5-10": {
+            "gate1": 12.224,
+            "nolabel": 8.05,
+            "weight": 0.216,
+            "gate1_gw": 51.468,
+            "nolabel_gw": 88.47
+          },
+          "10+": {
+            "gate1": 0.979,
+            "nolabel": 0.864,
+            "weight": 0.2791,
+            "gate1_gw": 51.086,
+            "nolabel_gw": 135.08
+          }
+        },
+        "verdict": "OVERTURNED"
+      }
+    },
+    "A8": {
+      "admissible": false,
+      "control_false": {
+        "tag": "control_claim_false",
+        "raw_diff_pts": 10.35,
+        "std_tenure_snaps": 4.0,
+        "std_tenure_eff": -1.821,
+        "loo_min": 9.657,
+        "loo_max": 11.208,
+        "distinct_developers": 1226,
+        "distinct_developers_tierA": 135,
+        "distinct_developers_tierC": 1141,
+        "cohorts_ge30_tierA": {
+          "2023-02-14": 5.355,
+          "2023-12-08": 2.095,
+          "2025-07-24": 0.885
+        },
+        "cohorts_below_8": 3,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "raw_diff_pts": 23.199,
+        "std_tenure_snaps": 22.83,
+        "std_tenure_eff": 23.366,
+        "loo_min": 21.959,
+        "loo_max": 23.797,
+        "distinct_developers": 1226,
+        "distinct_developers_tierA": 150,
+        "distinct_developers_tierC": 1076,
+        "cohorts_ge30_tierA": {
+          "2023-02-14": 40.007,
+          "2023-12-08": 6.283,
+          "2025-07-24": 0.901
+        },
+        "cohorts_below_8": 2,
+        "verdict": "OVERTURNED"
+      },
+      "real": null
+    },
+    "A9": {
+      "admissible": false,
+      "control_false": {
+        "tag": "control_claim_false",
+        "a_strict_matched_pc": 0.0,
+        "a_strict_thin_pc": 0.0,
+        "a_primary_matched_pc": 53.173,
+        "a_primary_thin_pc": 34.967,
+        "a_maximal_matched_pc": 53.173,
+        "a_quoted_pc": 53.173,
+        "gap_from_69_6": 16.427,
+        "matched_projects": 2001,
+        "thin_projects": 306,
+        "grid_min_pc": 0.0,
+        "grid_max_pc": 82.709,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "a_strict_matched_pc": 100.0,
+        "a_strict_thin_pc": 100.0,
+        "a_primary_matched_pc": 100.0,
+        "a_primary_thin_pc": 100.0,
+        "a_maximal_matched_pc": 100.0,
+        "a_quoted_pc": 100.0,
+        "gap_from_69_6": 30.4,
+        "matched_projects": 2001,
+        "thin_projects": 306,
+        "grid_min_pc": 100.0,
+        "grid_max_pc": 100.0,
+        "verdict": "OVERTURNED"
+      },
+      "real": null,
+      "diagnostic_only": {
+        "tag": "diagnostic_not_adjudicated",
+        "a_strict_matched_pc": 34.483,
+        "a_strict_thin_pc": 17.32,
+        "a_primary_matched_pc": 69.565,
+        "a_primary_thin_pc": 47.712,
+        "a_maximal_matched_pc": 85.307,
+        "a_quoted_pc": 85.307,
+        "gap_from_69_6": 15.707,
+        "matched_projects": 2001,
+        "thin_projects": 306,
+        "grid_min_pc": 5.847,
+        "grid_max_pc": 99.15,
+        "verdict": "OVERTURNED"
+      }
+    },
+    "A10": {
+      "admissible": false,
+      "power_gate": {
+        "tag": "real",
+        "developers": 1336,
+        "joined_rows_with_net_assets": 58,
+        "n_thin_with_net_assets": 11,
+        "n_substantive_with_net_assets": 47,
+        "verdict": "INADMISSIBLE_FOR_POWER"
+      },
+      "control_false": {
+        "tag": "control_claim_false",
+        "developers": 1336,
+        "joined_rows_with_net_assets": 307,
+        "n_thin_with_net_assets": 260,
+        "n_substantive_with_net_assets": 47,
+        "q_gt_316k": 1.0,
+        "wilson_lo": 0.9854,
+        "wilson_hi": 1.0,
+        "q_gt_500k": 1.0,
+        "tierC_q_gt_316k": 0.1064,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_claim_true",
+        "developers": 1336,
+        "joined_rows_with_net_assets": 307,
+        "n_thin_with_net_assets": 260,
+        "n_substantive_with_net_assets": 47,
+        "q_gt_316k": 0.0,
+        "wilson_lo": 0.0,
+        "wilson_hi": 0.0146,
+        "q_gt_500k": 0.0,
+        "tierC_q_gt_316k": 0.1064,
+        "verdict": "SURVIVES"
+      },
+      "real": null
+    }
+  },
+  "rollup": {
+    "A1": {
+      "admissible": true,
+      "verdict": "WEAKENED"
+    },
+    "A2": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A3": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A4": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A5": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A6": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A7": {
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A8": {
+      "admissible": false,
+      "verdict": null
+    },
+    "A9": {
+      "admissible": false,
+      "verdict": null
+    },
+    "A10": {
+      "admissible": false,
+      "verdict": "INADMISSIBLE_FOR_POWER"
+    }
+  },
+  "withdrawal_sweep_targets": {
+    "7.44": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/repd_matched.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/cover-letter.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "4.17": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "51.43": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/cover-letter.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "28.81": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "15.52": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/cover-letter.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "5.70": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/DATA-MANIFEST.md",
+      "data/raw/MANIFEST.md",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "69.6": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/queue_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/DATA-MANIFEST.md",
+      "data/raw/MANIFEST.md",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec_snapshot_2023-02-14.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "21.7": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/DATA-MANIFEST.md",
+      "data/raw/MANIFEST.md",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "11.4": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md",
+      "references/verified.csv"
+    ],
+    "10.4": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/DATA-MANIFEST.md",
+      "data/raw/MANIFEST.md",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md",
+      "references/verified.csv"
+    ],
+    "26.90": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "manuscript/MANUSCRIPT.md"
+    ],
+    "3.70": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md"
+    ],
+    "2.33": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_matched.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-02-14.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md"
+    ],
+    "0.921": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md"
+    ],
+    "43.3": [
+      "RESULTS.md",
+      "attacks/ATTACK-REGISTER-V2.md",
+      "data/processed/developers.parquet",
+      "data/processed/queue_panel.parquet",
+      "data/processed/repd_panel.parquet",
+      "data/processed/v2_dev_detector_inputs.parquet",
+      "data/raw/REPD_Publication_Q3_2025.csv",
+      "data/raw/REPD_publication_Q1_2026.csv",
+      "data/raw/repd-september-2021.csv",
+      "data/raw/tec-register-17-july-2026.csv",
+      "data/raw/tec_snapshot_2023-12-08.csv",
+      "data/raw/tec_snapshot_2024-06-01.csv",
+      "data/raw/tec_snapshot_2024-10-02.csv",
+      "data/raw/tec_snapshot_2024-12-25.csv",
+      "data/raw/tec_snapshot_2025-07-24.csv",
+      "manuscript/MANUSCRIPT.md",
+      "manuscript/response-to-reviewers.md",
+      "references/VERIFICATION.md",
+      "references/verified.csv"
+    ]
+  }
+}

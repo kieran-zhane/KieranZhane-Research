@@ -1,0 +1,63 @@
+extractor: 22 quarter(s), sample=8000/quarter, SEED=0, parts -> /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3
+[1999Q1] SKIP (parts exist and read cleanly)
+[2000Q2] SKIP (parts exist and read cleanly)
+[2001Q3] SKIP (parts exist and read cleanly)
+[2002Q4] qidx=15 seed=15 sampled=8,000 perf_rows=69,986,781 (5,819 MB) state_rows=520,911 no_perf=0 dups=0 unknown_dropped=0 in 475.2s
+        states: CURRENT=503,389  DELINQ_EARLY=6,351  DELINQ_SERIOUS=2,999  FORB_MOD=239  PREPAID=7,793  CREDIT_EVENT=110  OTHER_EXIT=30
+        terminals: PREPAID=7,793  CREDIT_EVENT=110  OTHER_EXIT=30
+[2004Q1] qidx=20 seed=20 sampled=8,000 perf_rows=40,813,301 (3,404 MB) state_rows=659,603 no_perf=0 dups=0 unknown_dropped=0 in 186.4s
+        states: CURRENT=634,430  DELINQ_EARLY=10,428  DELINQ_SERIOUS=6,114  FORB_MOD=790  PREPAID=7,595  CREDIT_EVENT=167  OTHER_EXIT=79
+        terminals: PREPAID=7,595  CREDIT_EVENT=167  OTHER_EXIT=79
+[2005Q2] qidx=25 seed=25 sampled=8,000 perf_rows=30,380,307 (2,548 MB) state_rows=618,813 no_perf=0 dups=0 unknown_dropped=0 in 138.5s
+        states: CURRENT=580,662  DELINQ_EARLY=15,522  DELINQ_SERIOUS=13,341  FORB_MOD=1,475  PREPAID=7,273  CREDIT_EVENT=386  OTHER_EXIT=154
+        terminals: PREPAID=7,273  CREDIT_EVENT=386  OTHER_EXIT=154
+[2006Q3] qidx=30 seed=30 sampled=8,000 perf_rows=17,037,982 (1,437 MB) state_rows=468,446 no_perf=0 dups=0 unknown_dropped=0 in 76.1s
+        states: CURRENT=424,585  DELINQ_EARLY=17,294  DELINQ_SERIOUS=17,102  FORB_MOD=1,624  PREPAID=7,029  CREDIT_EVENT=591  OTHER_EXIT=221
+        terminals: PREPAID=7,029  CREDIT_EVENT=591  OTHER_EXIT=221
+[2007Q4] qidx=35 seed=35 sampled=8,000 perf_rows=16,884,990 (1,429 MB) state_rows=450,701 no_perf=0 dups=0 unknown_dropped=0 in 81.3s
+        states: CURRENT=398,499  DELINQ_EARLY=19,255  DELINQ_SERIOUS=22,659  FORB_MOD=2,495  PREPAID=6,726  CREDIT_EVENT=741  OTHER_EXIT=326
+        terminals: PREPAID=6,726  CREDIT_EVENT=741  OTHER_EXIT=326
+[2009Q1] qidx=40 seed=40 sampled=8,000 perf_rows=34,878,164 (2,929 MB) state_rows=446,294 no_perf=0 dups=0 unknown_dropped=0 in 199.4s
+        states: CURRENT=432,971  DELINQ_EARLY=3,441  DELINQ_SERIOUS=1,660  FORB_MOD=492  PREPAID=7,628  CREDIT_EVENT=70  OTHER_EXIT=32
+        terminals: PREPAID=7,628  CREDIT_EVENT=70  OTHER_EXIT=32
+[2010Q2] qidx=45 seed=45 sampled=8,000 perf_rows=22,998,718 (1,933 MB) state_rows=505,597 no_perf=0 dups=0 unknown_dropped=0 in 132.8s
+        states: CURRENT=488,619  DELINQ_EARLY=5,367  DELINQ_SERIOUS=2,479  FORB_MOD=1,599  PREPAID=7,401  CREDIT_EVENT=72  OTHER_EXIT=60
+        terminals: PREPAID=7,401  CREDIT_EVENT=72  OTHER_EXIT=60
+[2011Q3] qidx=50 seed=50 sampled=8,000 perf_rows=25,209,317 (2,121 MB) state_rows=561,131 no_perf=0 dups=0 unknown_dropped=0 in 130.8s
+        states: CURRENT=547,476  DELINQ_EARLY=3,450  DELINQ_SERIOUS=1,740  FORB_MOD=1,302  PREPAID=7,078  CREDIT_EVENT=37  OTHER_EXIT=48
+        terminals: PREPAID=7,078  CREDIT_EVENT=37  OTHER_EXIT=48
+[2012Q4] qidx=55 seed=55 sampled=8,000 perf_rows=55,514,449 (4,693 MB) state_rows=748,052 no_perf=0 dups=0 unknown_dropped=0 in 295.1s
+        states: CURRENT=735,005  DELINQ_EARLY=3,522  DELINQ_SERIOUS=1,321  FORB_MOD=2,259  PREPAID=5,864  CREDIT_EVENT=46  OTHER_EXIT=35
+        terminals: PREPAID=5,864  CREDIT_EVENT=46  OTHER_EXIT=35
+[2014Q1] qidx=60 seed=60 sampled=8,000 perf_rows=14,965,710 (1,267 MB) state_rows=547,061 no_perf=0 dups=0 unknown_dropped=0 in 83.9s
+        states: CURRENT=531,064  DELINQ_EARLY=4,917  DELINQ_SERIOUS=1,637  FORB_MOD=2,870  PREPAID=6,482  CREDIT_EVENT=41  OTHER_EXIT=50
+        terminals: PREPAID=6,482  CREDIT_EVENT=41  OTHER_EXIT=50
+[2015Q2] qidx=65 seed=65 sampled=8,000 perf_rows=28,731,080 (2,449 MB) state_rows=556,416 no_perf=0 dups=0 unknown_dropped=0 in 159.5s
+        states: CURRENT=542,187  DELINQ_EARLY=3,744  DELINQ_SERIOUS=1,142  FORB_MOD=3,232  PREPAID=6,079  CREDIT_EVENT=14  OTHER_EXIT=18
+        terminals: PREPAID=6,079  CREDIT_EVENT=14  OTHER_EXIT=18
+[2016Q3] qidx=70 seed=70 sampled=8,000 perf_rows=31,989,541 (2,746 MB) state_rows=540,258 no_perf=0 dups=0 unknown_dropped=0 in 169.3s
+        states: CURRENT=525,289  DELINQ_EARLY=3,716  DELINQ_SERIOUS=1,335  FORB_MOD=4,457  PREPAID=5,425  CREDIT_EVENT=8  OTHER_EXIT=28
+        terminals: PREPAID=5,425  CREDIT_EVENT=8  OTHER_EXIT=28
+[2017Q4] qidx=75 seed=75 sampled=8,000 perf_rows=19,164,748 (1,651 MB) state_rows=424,445 no_perf=0 dups=0 unknown_dropped=0 in 107.6s
+        states: CURRENT=407,972  DELINQ_EARLY=3,852  DELINQ_SERIOUS=1,416  FORB_MOD=5,440  PREPAID=5,732  CREDIT_EVENT=10  OTHER_EXIT=23
+        terminals: PREPAID=5,732  CREDIT_EVENT=10  OTHER_EXIT=23
+[2019Q1] qidx=80 seed=80 sampled=8,000 perf_rows=9,481,511 (819 MB) state_rows=269,672 no_perf=0 dups=0 unknown_dropped=0 in 60.1s
+        states: CURRENT=254,149  DELINQ_EARLY=2,805  DELINQ_SERIOUS=1,334  FORB_MOD=4,987  PREPAID=6,351  CREDIT_EVENT=11  OTHER_EXIT=35
+        terminals: PREPAID=6,351  CREDIT_EVENT=11  OTHER_EXIT=35
+[2020Q2] qidx=85 seed=85 sampled=8,000 perf_rows=42,889,108 (3,691 MB) state_rows=371,785 no_perf=0 dups=0 unknown_dropped=0 in 285.0s
+        states: CURRENT=364,741  DELINQ_EARLY=1,938  DELINQ_SERIOUS=486  FORB_MOD=1,347  PREPAID=3,253  CREDIT_EVENT=2  OTHER_EXIT=18
+        terminals: PREPAID=3,253  CREDIT_EVENT=2  OTHER_EXIT=18
+[2021Q3] qidx=90 seed=90 sampled=8,000 perf_rows=47,001,603 (4,043 MB) state_rows=359,866 no_perf=0 dups=0 unknown_dropped=0 in 300.0s
+        states: CURRENT=354,039  DELINQ_EARLY=2,902  DELINQ_SERIOUS=475  FORB_MOD=1,136  PREPAID=1,292  CREDIT_EVENT=2  OTHER_EXIT=20
+        terminals: PREPAID=1,292  CREDIT_EVENT=2  OTHER_EXIT=20
+[2022Q4] qidx=95 seed=95 sampled=8,000 perf_rows=6,919,336 (596 MB) state_rows=249,122 no_perf=0 dups=0 unknown_dropped=0 in 35.4s
+        states: CURRENT=242,538  DELINQ_EARLY=2,983  DELINQ_SERIOUS=824  FORB_MOD=1,194  PREPAID=1,535  CREDIT_EVENT=6  OTHER_EXIT=42
+        terminals: PREPAID=1,535  CREDIT_EVENT=6  OTHER_EXIT=42
+[2024Q1] qidx=100 seed=100 sampled=8,000 perf_rows=3,831,720 (330 MB) state_rows=142,579 no_perf=0 dups=0 unknown_dropped=0 in 19.4s
+        states: CURRENT=139,976  DELINQ_EARLY=1,022  DELINQ_SERIOUS=249  FORB_MOD=316  PREPAID=981  OTHER_EXIT=35
+        terminals: PREPAID=981  OTHER_EXIT=35
+[2025Q2] qidx=105 seed=105 sampled=8,000 perf_rows=1,054,209 (91 MB) state_rows=31,587 no_perf=0 dups=0 unknown_dropped=0 in 7.5s
+        states: CURRENT=31,374  DELINQ_EARLY=99  DELINQ_SERIOUS=3  FORB_MOD=1  PREPAID=107  OTHER_EXIT=3
+        terminals: PREPAID=107  OTHER_EXIT=3
+
+done: 19 extracted, 3 skipped, total 2,943.4s

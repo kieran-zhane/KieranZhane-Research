@@ -1,0 +1,86 @@
+[
+  {
+    "sample": "full panel",
+    "spec": "S3",
+    "n_banks": 106,
+    "pearson_r": 0.6115799874469922
+  },
+  {
+    "sample": "T >= 16",
+    "spec": "S3",
+    "n_banks": 93,
+    "pearson_r": 0.46366749130744567
+  },
+  {
+    "sample": "T >= 18",
+    "spec": "S3",
+    "n_banks": 89,
+    "pearson_r": 0.46447079954614817
+  },
+  {
+    "sample": "T >= 20",
+    "spec": "S3",
+    "n_banks": 80,
+    "pearson_r": 0.4747745850092986
+  },
+  {
+    "sample": "T >= 22",
+    "spec": "S3",
+    "n_banks": 79,
+    "pearson_r": 0.39298457279201493
+  },
+  {
+    "sample": "book >= EUR 10bn",
+    "spec": "S3",
+    "n_banks": 94,
+    "pearson_r": 0.471023692001296
+  },
+  {
+    "sample": "book >= EUR 10bn and T >= 16",
+    "spec": "S3",
+    "n_banks": 84,
+    "pearson_r": 0.4212190987752763
+  },
+  {
+    "sample": "full panel",
+    "spec": "S4",
+    "n_banks": 106,
+    "pearson_r": 0.5857317998386056
+  },
+  {
+    "sample": "T >= 16",
+    "spec": "S4",
+    "n_banks": 93,
+    "pearson_r": 0.37291370378232896
+  },
+  {
+    "sample": "T >= 18",
+    "spec": "S4",
+    "n_banks": 89,
+    "pearson_r": 0.3502583839834609
+  },
+  {
+    "sample": "T >= 20",
+    "spec": "S4",
+    "n_banks": 80,
+    "pearson_r": 0.24911525287614492
+  },
+  {
+    "sample": "T >= 22",
+    "spec": "S4",
+    "n_banks": 79,
+    "pearson_r": 0.14957814602260303
+  },
+  {
+    "sample": "book >= EUR 10bn",
+    "spec": "S4",
+    "n_banks": 94,
+    "pearson_r": 0.3782514130902368
+  },
+  {
+    "sample": "book >= EUR 10bn and T >= 16",
+    "spec": "S4",
+    "n_banks": 84,
+    "pearson_r": 0.296610973306904
+  }
+]

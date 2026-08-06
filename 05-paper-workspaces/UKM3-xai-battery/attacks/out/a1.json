@@ -1,0 +1,207 @@
+{
+  "candidate_space": [
+    {
+      "c": 2001,
+      "w": 1,
+      "train_years": [
+        1999,
+        2000
+      ],
+      "retrain_years": [
+        2001
+      ]
+    },
+    {
+      "c": 2001,
+      "w": 2,
+      "train_years": [
+        1999,
+        2000
+      ],
+      "retrain_years": [
+        2001,
+        2002
+      ]
+    },
+    {
+      "c": 2001,
+      "w": 3,
+      "train_years": [
+        1999,
+        2000
+      ],
+      "retrain_years": [
+        2001,
+        2002,
+        2003
+      ]
+    },
+    {
+      "c": 2001,
+      "w": 4,
+      "train_years": [
+        1999,
+        2000
+      ],
+      "retrain_years": [
+        2001,
+        2002,
+        2003,
+        2004
+      ]
+    },
+    {
+      "c": 2002,
+      "w": 1,
+      "train_years": [
+        1999,
+        2000,
+        2001
+      ],
+      "retrain_years": [
+        2002
+      ]
+    },
+    {
+      "c": 2002,
+      "w": 2,
+      "train_years": [
+        1999,
+        2000,
+        2001
+      ],
+      "retrain_years": [
+        2002,
+        2003
+      ]
+    },
+    {
+      "c": 2002,
+      "w": 3,
+      "train_years": [
+        1999,
+        2000,
+        2001
+      ],
+      "retrain_years": [
+        2002,
+        2003,
+        2004
+      ]
+    },
+    {
+      "c": 2003,
+      "w": 1,
+      "train_years": [
+        1999,
+        2000,
+        2001,
+        2002
+      ],
+      "retrain_years": [
+        2003
+      ]
+    },
+    {
+      "c": 2003,
+      "w": 2,
+      "train_years": [
+        1999,
+        2000,
+        2001,
+        2002
+      ],
+      "retrain_years": [
+        2003,
+        2004
+      ]
+    },
+    {
+      "c": 2004,
+      "w": 1,
+      "train_years": [
+        1999,
+        2000,
+        2001,
+        2002,
+        2003
+      ],
+      "retrain_years": [
+        2004
+      ]
+    }
+  ],
+  "B": 8,
+  "D_crisis_published": {
+    "scorecard": 0.429,
+    "gbm": 0.18,
+    "mlp": 0.266
+  },
+  "runs": {},
+  "control2_claim_true": {
+    "scorecard": {
+      "validity": 0.735,
+      "n_valid": 294,
+      "regime": 0.826530612244898,
+      "boot_mean": 0.9430272108843538,
+      "boot_std": 0.0236112982600592,
+      "drop": 0.11649659863945583
+    },
+    "gbm": {
+      "validity": 0.56,
+      "n_valid": 224,
+      "regime": 0.8839285714285714,
+      "boot_mean": 0.8364955357142857,
+      "boot_std": 0.09181510687922562,
+      "drop": -0.0474330357142857
+    },
+    "mlp": {
+      "validity": 0.65,
+      "n_valid": 260,
+      "regime": 0.9307692307692308,
+      "boot_mean": 0.8278846153846153,
+      "boot_std": 0.04508990033728213,
+      "drop": -0.10288461538461546
+    }
+  },
+  "control2_verdict": {
+    "scorecard": "WEAKENED",
+    "gbm": "SURVIVES",
+    "mlp": "SURVIVES"
+  },
+  "control2_pass": false,
+  "control1_claim_false": {
+    "scorecard": {
+      "validity": 0.735,
+      "n_valid": 294,
+      "regime": 1.0,
+      "boot_mean": 0.9430272108843538,
+      "boot_std": 0.0236112982600592,
+      "drop": -0.05697278911564618
+    },
+    "gbm": {
+      "validity": 0.56,
+      "n_valid": 224,
+      "regime": 0.8526785714285714,
+      "boot_mean": 0.8364955357142857,
+      "boot_std": 0.09181510687922562,
+      "drop": -0.0161830357142857
+    },
+    "mlp": {
+      "validity": 0.65,
+      "n_valid": 260,
+      "regime": 0.8884615384615384,
+      "boot_mean": 0.8278846153846153,
+      "boot_std": 0.04508990033728213,
+      "drop": -0.060576923076923084
+    }
+  },
+  "control1_block_rate": 0.03302,
+  "control1_verdict": {
+    "scorecard": "SURVIVES",
+    "gbm": "SURVIVES",
+    "mlp": "SURVIVES"
+  },
+  "control1_pass": false,
+  "admissible": false
+}

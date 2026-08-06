@@ -1,0 +1,2 @@
+[A6 control_false] |P|=38 observed -5.1%  q95 +11.0 q99 +17.3 max +20.3  share above 1.000  9/38 exclude zero -> OVERTURNED
+[A6 control_true] |P|=38 observed +18.7%  q95 +11.0 q99 +17.3 max +20.3  share above 0.026  9/38 exclude zero -> WEAKENED

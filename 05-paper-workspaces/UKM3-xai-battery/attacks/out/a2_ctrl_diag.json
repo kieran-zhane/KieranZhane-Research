@@ -1,0 +1,26 @@
+{
+  "transform_check": {
+    "spearman_orig_vs_reversed_column": -0.9999643093932254,
+    "sorted_values_identical": true
+  },
+  "models": {
+    "scorecard": {
+      "auc_base": 0.8738328519418151,
+      "auc_reversed": 0.38576141788668306,
+      "spearman_scores_base_vs_reversed": 0.012179118320852883,
+      "declined_set_jaccard": 0.14664897146648972
+    },
+    "gbm": {
+      "auc_base": 0.86490415437653,
+      "auc_reversed": 0.5845883758562924,
+      "spearman_scores_base_vs_reversed": 0.16018679348643028,
+      "declined_set_jaccard": 0.18774548311076197
+    },
+    "mlp": {
+      "auc_base": 0.8693752064245339,
+      "auc_reversed": 0.4945787853143444,
+      "spearman_scores_base_vs_reversed": -0.08793324410932296,
+      "declined_set_jaccard": 0.12602632607845693
+    }
+  }
+}

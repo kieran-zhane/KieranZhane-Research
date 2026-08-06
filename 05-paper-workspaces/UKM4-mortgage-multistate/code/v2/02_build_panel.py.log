@@ -1,0 +1,181 @@
+panel builder: 107 quarter part(s) -> /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3/panel.parquet
+[1999Q1] state_rows=486,965 loans=8,000 panel_rows=478,964 censored(no successor)=30
+[1999Q2] state_rows=454,000 loans=8,000 panel_rows=446,000 censored(no successor)=23
+[1999Q3] state_rows=350,544 loans=8,000 panel_rows=342,539 censored(no successor)=19
+[1999Q4] state_rows=317,776 loans=8,000 panel_rows=309,773 censored(no successor)=27
+[2000Q1] state_rows=257,044 loans=8,000 panel_rows=249,025 censored(no successor)=39
+[2000Q2] state_rows=219,053 loans=8,000 panel_rows=211,051 censored(no successor)=15
+[2000Q3] state_rows=212,761 loans=8,000 panel_rows=204,758 censored(no successor)=21
+[2000Q4] state_rows=228,036 loans=8,000 panel_rows=220,035 censored(no successor)=33
+[2001Q1] state_rows=292,104 loans=8,000 panel_rows=284,103 censored(no successor)=29
+[2001Q2] state_rows=303,447 loans=8,000 panel_rows=295,446 censored(no successor)=34
+[2001Q3] state_rows=303,124 loans=8,000 panel_rows=295,123 censored(no successor)=32
+[2001Q4] state_rows=363,874 loans=8,000 panel_rows=355,872 censored(no successor)=23
+[2002Q1] state_rows=335,167 loans=8,000 panel_rows=327,165 censored(no successor)=33
+[2002Q2] state_rows=325,880 loans=8,000 panel_rows=317,878 censored(no successor)=70
+[2002Q3] state_rows=404,060 loans=8,000 panel_rows=396,058 censored(no successor)=55
+[2002Q4] state_rows=520,911 loans=8,000 panel_rows=512,911 censored(no successor)=67
+[2003Q1] state_rows=592,437 loans=8,000 panel_rows=584,435 censored(no successor)=84
+[2003Q2] state_rows=663,897 loans=8,000 panel_rows=655,893 censored(no successor)=104
+[2003Q3] state_rows=695,149 loans=8,000 panel_rows=687,148 censored(no successor)=117
+[2003Q4] state_rows=632,347 loans=8,000 panel_rows=624,344 censored(no successor)=147
+[2004Q1] state_rows=659,603 loans=8,000 panel_rows=651,600 censored(no successor)=162
+[2004Q2] state_rows=644,984 loans=8,000 panel_rows=636,982 censored(no successor)=154
+[2004Q3] state_rows=594,347 loans=8,000 panel_rows=586,338 censored(no successor)=171
+[2004Q4] state_rows=651,335 loans=8,000 panel_rows=643,325 censored(no successor)=218
+[2005Q1] state_rows=633,029 loans=8,000 panel_rows=625,022 censored(no successor)=212
+[2005Q2] state_rows=618,813 loans=8,000 panel_rows=610,807 censored(no successor)=193
+[2005Q3] state_rows=632,613 loans=8,000 panel_rows=624,603 censored(no successor)=223
+[2005Q4] state_rows=595,343 loans=8,000 panel_rows=587,326 censored(no successor)=238
+[2006Q1] state_rows=544,422 loans=8,000 panel_rows=536,413 censored(no successor)=209
+[2006Q2] state_rows=492,351 loans=8,000 panel_rows=484,341 censored(no successor)=180
+[2006Q3] state_rows=468,446 loans=8,000 panel_rows=460,438 censored(no successor)=167
+[2006Q4] state_rows=509,981 loans=8,000 panel_rows=501,977 censored(no successor)=190
+[2007Q1] state_rows=509,097 loans=8,000 panel_rows=501,086 censored(no successor)=198
+[2007Q2] state_rows=502,464 loans=8,000 panel_rows=494,452 censored(no successor)=231
+[2007Q3] state_rows=443,087 loans=8,000 panel_rows=435,076 censored(no successor)=226
+[2007Q4] state_rows=450,701 loans=8,000 panel_rows=442,688 censored(no successor)=220
+[2008Q1] state_rows=444,733 loans=8,000 panel_rows=436,723 censored(no successor)=196
+[2008Q2] state_rows=423,824 loans=8,000 panel_rows=415,818 censored(no successor)=228
+[2008Q3] state_rows=346,866 loans=8,000 panel_rows=338,862 censored(no successor)=163
+[2008Q4] state_rows=356,793 loans=8,000 panel_rows=348,792 censored(no successor)=196
+[2009Q1] state_rows=446,294 loans=8,000 panel_rows=438,293 censored(no successor)=271
+[2009Q2] state_rows=525,897 loans=8,000 panel_rows=517,896 censored(no successor)=383
+[2009Q3] state_rows=521,365 loans=8,000 panel_rows=513,364 censored(no successor)=406
+[2009Q4] state_rows=522,590 loans=8,000 panel_rows=514,588 censored(no successor)=446
+[2010Q1] state_rows=508,585 loans=8,000 panel_rows=500,585 censored(no successor)=401
+[2010Q2] state_rows=505,597 loans=8,000 panel_rows=497,595 censored(no successor)=469
+[2010Q3] state_rows=552,250 loans=8,000 panel_rows=544,249 censored(no successor)=532
+[2010Q4] state_rows=611,906 loans=8,000 panel_rows=603,906 censored(no successor)=749
+[2011Q1] state_rows=564,980 loans=8,000 panel_rows=556,980 censored(no successor)=736
+[2011Q2] state_rows=522,277 loans=8,000 panel_rows=514,274 censored(no successor)=749
+[2011Q3] state_rows=561,131 loans=8,000 panel_rows=553,129 censored(no successor)=839
+[2011Q4] state_rows=632,532 loans=8,000 panel_rows=624,531 censored(no successor)=1,101
+[2012Q1] state_rows=672,421 loans=8,000 panel_rows=664,421 censored(no successor)=1,332
+[2012Q2] state_rows=693,277 loans=8,000 panel_rows=685,277 censored(no successor)=1,483
+[2012Q3] state_rows=732,613 loans=8,000 panel_rows=724,612 censored(no successor)=1,798
+[2012Q4] state_rows=748,052 loans=8,000 panel_rows=740,052 censored(no successor)=2,055
+[2013Q1] state_rows=732,760 loans=8,000 panel_rows=724,759 censored(no successor)=2,026
+[2013Q2] state_rows=717,587 loans=8,000 panel_rows=709,586 censored(no successor)=2,037
+[2013Q3] state_rows=615,054 loans=8,000 panel_rows=607,053 censored(no successor)=1,550
+[2013Q4] state_rows=570,331 loans=8,000 panel_rows=562,331 censored(no successor)=1,402
+[2014Q1] state_rows=547,061 loans=8,000 panel_rows=539,059 censored(no successor)=1,429
+[2014Q2] state_rows=528,186 loans=8,000 panel_rows=520,186 censored(no successor)=1,379
+[2014Q3] state_rows=537,802 loans=8,000 panel_rows=529,802 censored(no successor)=1,554
+[2014Q4] state_rows=544,636 loans=8,000 panel_rows=536,636 censored(no successor)=1,653
+[2015Q1] state_rows=565,455 loans=8,000 panel_rows=557,455 censored(no successor)=1,899
+[2015Q2] state_rows=556,416 loans=8,000 panel_rows=548,416 censored(no successor)=1,889
+[2015Q3] state_rows=521,537 loans=8,000 panel_rows=513,537 censored(no successor)=1,773
+[2015Q4] state_rows=528,111 loans=8,000 panel_rows=520,110 censored(no successor)=2,027
+[2016Q1] state_rows=521,584 loans=8,000 panel_rows=513,583 censored(no successor)=2,055
+[2016Q2] state_rows=525,898 loans=8,000 panel_rows=517,898 censored(no successor)=2,230
+[2016Q3] state_rows=540,258 loans=8,000 panel_rows=532,258 censored(no successor)=2,539
+[2016Q4] state_rows=523,550 loans=8,000 panel_rows=515,550 censored(no successor)=2,593
+[2017Q1] state_rows=456,111 loans=8,000 panel_rows=448,110 censored(no successor)=2,030
+[2017Q2] state_rows=435,579 loans=8,000 panel_rows=427,577 censored(no successor)=1,917
+[2017Q3] state_rows=433,057 loans=8,000 panel_rows=425,056 censored(no successor)=2,124
+[2017Q4] state_rows=424,445 loans=8,000 panel_rows=416,445 censored(no successor)=2,235
+[2018Q1] state_rows=373,949 loans=8,000 panel_rows=365,949 censored(no successor)=1,865
+[2018Q2] state_rows=319,882 loans=8,000 panel_rows=311,879 censored(no successor)=1,497
+[2018Q3] state_rows=298,704 loans=8,000 panel_rows=290,704 censored(no successor)=1,548
+[2018Q4] state_rows=276,811 loans=8,000 panel_rows=268,810 censored(no successor)=1,560
+[2019Q1] state_rows=269,672 loans=8,000 panel_rows=261,671 censored(no successor)=1,604
+[2019Q2] state_rows=278,639 loans=8,000 panel_rows=270,638 censored(no successor)=1,944
+[2019Q3] state_rows=309,959 loans=8,000 panel_rows=301,958 censored(no successor)=2,678
+[2019Q4] state_rows=314,646 loans=8,000 panel_rows=306,639 censored(no successor)=3,079
+[2020Q1] state_rows=321,926 loans=8,000 panel_rows=313,925 censored(no successor)=3,499
+[2020Q2] state_rows=371,785 loans=8,000 panel_rows=363,784 censored(no successor)=4,728
+[2020Q3] state_rows=398,176 loans=8,000 panel_rows=390,175 censored(no successor)=5,629
+[2020Q4] state_rows=402,997 loans=8,000 panel_rows=394,997 censored(no successor)=6,189
+[2021Q1] state_rows=389,607 loans=8,000 panel_rows=381,606 censored(no successor)=6,374
+[2021Q2] state_rows=372,058 loans=8,000 panel_rows=364,054 censored(no successor)=6,444
+[2021Q3] state_rows=359,866 loans=8,000 panel_rows=351,863 censored(no successor)=6,689
+[2021Q4] state_rows=343,486 loans=8,000 panel_rows=335,484 censored(no successor)=6,795
+[2022Q1] state_rows=320,694 loans=8,000 panel_rows=312,692 censored(no successor)=6,796
+[2022Q2] state_rows=299,257 loans=8,000 panel_rows=291,254 censored(no successor)=6,728
+[2022Q3] state_rows=274,730 loans=8,000 panel_rows=266,728 censored(no successor)=6,671
+[2022Q4] state_rows=249,122 loans=8,000 panel_rows=241,115 censored(no successor)=6,424
+[2023Q1] state_rows=228,507 loans=8,000 panel_rows=220,500 censored(no successor)=6,646
+[2023Q2] state_rows=210,115 loans=8,000 panel_rows=202,114 censored(no successor)=6,850
+[2023Q3] state_rows=186,863 loans=8,000 panel_rows=178,862 censored(no successor)=6,643
+[2023Q4] state_rows=157,907 loans=8,000 panel_rows=149,904 censored(no successor)=5,955
+[2024Q1] state_rows=142,579 loans=8,000 panel_rows=134,577 censored(no successor)=6,986
+[2024Q2] state_rows=121,538 loans=8,000 panel_rows=113,538 censored(no successor)=6,997
+[2024Q3] state_rows=100,672 loans=8,000 panel_rows=92,671 censored(no successor)=7,416
+[2024Q4] state_rows=79,005 loans=8,000 panel_rows=71,005 censored(no successor)=7,617
+[2025Q1] state_rows=54,030 loans=8,000 panel_rows=46,030 censored(no successor)=7,688
+[2025Q2] state_rows=31,587 loans=8,000 panel_rows=23,587 censored(no successor)=7,890
+[2025Q3] state_rows=12,294 loans=8,000 panel_rows=4,294 censored(no successor)=7,980
+
+panel written: /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/ukm4_parts_v3/panel.parquet
+quarters=107  loans=856,000  state_rows=46,499,656  panel_rows=45,643,356  right-censored loan-months (no successor)=224,477
+
+monthly state distribution (all loan-months in the state parts):
+  0 CURRENT           44,560,024
+  1 DELINQ_EARLY         675,211
+  2 DELINQ_SERIOUS       434,265
+  3 FORB_MOD             198,333
+  4 PREPAID              611,905
+  5 CREDIT_EVENT          12,898
+  6 OTHER_EXIT             7,020
+
+TRANSITION COUNTS (rows: from-state at t; cols: to-state at t+1)
+
+--- ALL REGIMES POOLED ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR           43,434,616     276,234         769      26,192     597,371          77       4,631
+D30              224,781     383,286      47,260       7,675       8,802         116         720
+D90               16,342      10,238     375,342      14,451       2,955      12,602       1,351
+FMOD              29,411       5,076      10,797     150,003       2,044          34         180
+(rows)        45,643,356
+
+--- regime: calm_pre ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR            6,111,091      46,819         172         368     123,372           3         233
+D30               38,598      45,333       4,556           2       3,093           3          56
+D90                1,623       1,103      18,108           2         486         960         177
+FMOD                 281          78           5           0           3           0           1
+(rows)         6,396,526
+
+--- regime: gfc ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR            6,835,370      59,954         211       3,017      85,420          30         212
+D30               44,211      91,941      15,450           0       1,135          39          28
+D90                4,753       2,594     102,415          10         423       3,339         219
+FMOD               2,276         444         172           0           0           0           4
+(rows)         7,253,667
+
+--- regime: post_gfc ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR           18,479,008     111,154         265       7,569     230,869          43       2,294
+D30               93,322     184,112      21,025       3,124       2,587          74         408
+D90                7,929       5,247     216,669       5,412       1,195       7,894         696
+FMOD              10,246       2,398       3,045      22,198         186          21          57
+(rows)        19,419,047
+
+--- regime: covid ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR            4,013,123      17,612          49      13,467     105,501           0       1,098
+D30               14,831      16,259       1,677       2,400         883           0         109
+D90                  607         381      15,872       3,988         302         122         126
+FMOD              11,818       1,070       4,058     105,285       1,579           3          91
+(rows)         4,332,311
+
+--- regime: rate_shock ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR            6,109,010      31,251          56       1,462      39,434           1         601
+D30               25,950      33,519       3,283       1,557         841           0         101
+D90                1,130         678      17,585       3,652         423         214         107
+FMOD               3,676         828       2,667      17,685         222           8          22
+(rows)         6,295,963
+
+--- regime: post ---
+from \ to            CUR         D30         D90        FMOD         PRE          CE         OTH
+CUR            1,887,014       9,444          16         309      12,775           0         193
+D30                7,869      12,122       1,269         592         263           0          18
+D90                  300         235       4,693       1,387         126          73          26
+FMOD               1,114         258         850       4,835          54           2           5
+(rows)         1,945,842
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/results/transition_counts.json
+total 100.4s

@@ -1,0 +1,433 @@
+{
+  "attack": "A2",
+  "seed": 0,
+  "split_at": "202212",
+  "baseline": {
+    "style_share": 0.5513906516926057,
+    "n_banks_style": 126,
+    "split_half_r": 0.6115799874469922,
+    "n_banks_corr": 106
+  },
+  "control_claim_false": {
+    "sd_mu_pp": 7.539287748036089,
+    "full_sample_r": 0.3528786205397231,
+    "full_sample_lambda": 0.024022994975897827,
+    "r_after_5pc": -0.04638409073865592,
+    "lambda_after_5pc": 0.0,
+    "verdict": "OVERTURNED",
+    "passes": true,
+    "path_r": [
+      {
+        "m": 0,
+        "value": 0.3528786205397231,
+        "deleted_next": "213800TC9PZRBHMJW403"
+      },
+      {
+        "m": 1,
+        "value": 0.23685842131932106,
+        "deleted_next": "213800X3Q9LSAKRUWY91"
+      },
+      {
+        "m": 2,
+        "value": 0.11023450910006764,
+        "deleted_next": "O2RNE8IBXP4R0TD8PU41"
+      },
+      {
+        "m": 3,
+        "value": 0.059229307464059425,
+        "deleted_next": "2138009Y59EAR7H1UO97"
+      },
+      {
+        "m": 4,
+        "value": 0.01693495874700502,
+        "deleted_next": "549300TLZPT6JELDWM92"
+      },
+      {
+        "m": 5,
+        "value": -0.01784879825154476,
+        "deleted_next": "CXUHEGU3MADZ2CEV7C11"
+      },
+      {
+        "m": 6,
+        "value": -0.04638409073865592,
+        "deleted_next": "549300TRUWO2CD2G5692"
+      },
+      {
+        "m": 7,
+        "value": -0.07082373448425809,
+        "deleted_next": "635400L14KNHZXPUZM19"
+      },
+      {
+        "m": 8,
+        "value": -0.10345607867528366,
+        "deleted_next": "851WYGNLUQLFZBSYGB56"
+      },
+      {
+        "m": 9,
+        "value": -0.13949307504362551,
+        "deleted_next": "7LTWFZYICNSX8D621K86"
+      },
+      {
+        "m": 10,
+        "value": -0.174985758070441,
+        "deleted_next": "7V6Z97IO7R1SEAO84Q32"
+      },
+      {
+        "m": 11,
+        "value": -0.21509965548113374
+      }
+    ],
+    "path_lambda": [
+      {
+        "m": 0,
+        "value": 0.024022994975897827,
+        "deleted_next": "213800TC9PZRBHMJW403"
+      },
+      {
+        "m": 1,
+        "value": 0.0,
+        "deleted_next": "0W2PZJM8XOY22M4GG883"
+      },
+      {
+        "m": 2,
+        "value": 0.0,
+        "deleted_next": "2138008AVF4W7FMW8W87"
+      },
+      {
+        "m": 3,
+        "value": 0.0,
+        "deleted_next": "2138009Y59EAR7H1UO97"
+      },
+      {
+        "m": 4,
+        "value": 0.0,
+        "deleted_next": "213800DBQIB6VBNU5C64"
+      },
+      {
+        "m": 5,
+        "value": 0.0,
+        "deleted_next": "213800HDJ876ACJXXD05"
+      },
+      {
+        "m": 6,
+        "value": 0.0,
+        "deleted_next": "213800RZWHE5EUX9R444"
+      },
+      {
+        "m": 7,
+        "value": 0.0,
+        "deleted_next": "213800X3Q9LSAKRUWY91"
+      },
+      {
+        "m": 8,
+        "value": 0.0,
+        "deleted_next": "222100K6QL2V4MLHWQ08"
+      },
+      {
+        "m": 9,
+        "value": 0.0,
+        "deleted_next": "222100ZXZ9BRGDMKXL75"
+      },
+      {
+        "m": 10,
+        "value": 0.0,
+        "deleted_next": "254900RNFMDM0P11YR84"
+      },
+      {
+        "m": 11,
+        "value": 0.0,
+        "deleted_next": "2W8N8UU78PMDQKZENC08"
+      },
+      {
+        "m": 12,
+        "value": 0.0,
+        "deleted_next": "3H0Q3U74FVFED2SHZT16"
+      },
+      {
+        "m": 13,
+        "value": 0.0
+      }
+    ]
+  },
+  "control_claim_true": {
+    "full_sample_r": 0.8267539057257911,
+    "full_sample_lambda": 0.35162755934401274,
+    "min_r_over_path": 0.5912377120861989,
+    "min_lambda_over_path": 0.15986425022639536,
+    "verdict": "SURVIVES",
+    "passes": true,
+    "path_r": [
+      {
+        "m": 0,
+        "value": 0.8267539057257911,
+        "deleted_next": "M312WZV08Y7LYUC71685"
+      },
+      {
+        "m": 1,
+        "value": 0.8033003857306154,
+        "deleted_next": "7437003B5WFBOIEFY714"
+      },
+      {
+        "m": 2,
+        "value": 0.7725437096566952,
+        "deleted_next": "LOO0AWXR8GF142JCO404"
+      },
+      {
+        "m": 3,
+        "value": 0.7454879031707182,
+        "deleted_next": "549300GKFG0RYRRQ1414"
+      },
+      {
+        "m": 4,
+        "value": 0.7274563112601051,
+        "deleted_next": "213800HDJ876ACJXXD05"
+      },
+      {
+        "m": 5,
+        "value": 0.7078040990660324,
+        "deleted_next": "DIZES5CFO5K3I5R58746"
+      },
+      {
+        "m": 6,
+        "value": 0.6916684592965443,
+        "deleted_next": "549300TRUWO2CD2G5692"
+      },
+      {
+        "m": 7,
+        "value": 0.6723508988872153,
+        "deleted_next": "549300DYPOFMXOR7XM56"
+      },
+      {
+        "m": 8,
+        "value": 0.6512737817010797,
+        "deleted_next": "549300PZMFIQR79Q0T97"
+      },
+      {
+        "m": 9,
+        "value": 0.6245041610377072,
+        "deleted_next": "TO822O0VT80V06K0FH57"
+      },
+      {
+        "m": 10,
+        "value": 0.6090087652287988,
+        "deleted_next": "5299007QVIQ7IO64NX37"
+      },
+      {
+        "m": 11,
+        "value": 0.5912377120861989
+      }
+    ],
+    "path_lambda": [
+      {
+        "m": 0,
+        "value": 0.35162755934401274,
+        "deleted_next": "LOO0AWXR8GF142JCO404"
+      },
+      {
+        "m": 1,
+        "value": 0.3314928712167284,
+        "deleted_next": "549300U4LIZV0REEQQ46"
+      },
+      {
+        "m": 2,
+        "value": 0.314522341122897,
+        "deleted_next": "7LTWFZYICNSX8D621K86"
+      },
+      {
+        "m": 3,
+        "value": 0.29601423847629565,
+        "deleted_next": "9ZHRYM6F437SQJ6OUG95"
+      },
+      {
+        "m": 4,
+        "value": 0.28144217738285127,
+        "deleted_next": "DZZ47B9A52ZJ6LT6VV95"
+      },
+      {
+        "m": 5,
+        "value": 0.2647825011429864,
+        "deleted_next": "635400L14KNHZXPUZM19"
+      },
+      {
+        "m": 6,
+        "value": 0.24786379971425077,
+        "deleted_next": "BFXS5XCH7N0Y05NIXW11"
+      },
+      {
+        "m": 7,
+        "value": 0.23038024616992836,
+        "deleted_next": "529900S9YO2JHTIIDG38"
+      },
+      {
+        "m": 8,
+        "value": 0.21719689308653797,
+        "deleted_next": "M312WZV08Y7LYUC71685"
+      },
+      {
+        "m": 9,
+        "value": 0.20393997497727828,
+        "deleted_next": "529900GJD3OQLRZCKW37"
+      },
+      {
+        "m": 10,
+        "value": 0.19328464438513096,
+        "deleted_next": "MMYX0N4ZEZ13Z4XCG897"
+      },
+      {
+        "m": 11,
+        "value": 0.18127244371196494,
+        "deleted_next": "TO822O0VT80V06K0FH57"
+      },
+      {
+        "m": 12,
+        "value": 0.17110744688396784,
+        "deleted_next": "K8MS7FD7N5Z2WQ51AZ71"
+      },
+      {
+        "m": 13,
+        "value": 0.15986425022639536
+      }
+    ]
+  },
+  "observed": {
+    "path_r": [
+      {
+        "m": 0,
+        "value": 0.6115799874469922,
+        "deleted_next": "96950001WI712W7PQG45"
+      },
+      {
+        "m": 1,
+        "value": 0.49054848572958404,
+        "deleted_next": "549300HFEHJOXGE4ZE63"
+      },
+      {
+        "m": 2,
+        "value": 0.40966099265798883,
+        "deleted_next": "969500STN7T9MRUMJ267"
+      },
+      {
+        "m": 3,
+        "value": 0.341692786986459,
+        "deleted_next": "3M5E1GQGKL17HI6CPN30"
+      },
+      {
+        "m": 4,
+        "value": 0.2988467843315198,
+        "deleted_next": "5493001BABFV7P27OW30"
+      },
+      {
+        "m": 5,
+        "value": 0.2576007649375771,
+        "deleted_next": "213800RZWHE5EUX9R444"
+      },
+      {
+        "m": 6,
+        "value": 0.22647094460958445,
+        "deleted_next": "851WYGNLUQLFZBSYGB56"
+      },
+      {
+        "m": 7,
+        "value": 0.19808623512257623,
+        "deleted_next": "3H0Q3U74FVFED2SHZT16"
+      },
+      {
+        "m": 8,
+        "value": 0.1689929582265905,
+        "deleted_next": "815600AD83B2B6317788"
+      },
+      {
+        "m": 9,
+        "value": 0.1379205837019646,
+        "deleted_next": "5493007SJLLCTM6J6M37"
+      },
+      {
+        "m": 10,
+        "value": 0.10823658203856426,
+        "deleted_next": "549300OLBL49CW8CT155"
+      },
+      {
+        "m": 11,
+        "value": 0.0813871746291454
+      }
+    ],
+    "path_lambda": [
+      {
+        "m": 0,
+        "value": 0.5513906516926057,
+        "deleted_next": "529900SSGT49ZZSWYE62"
+      },
+      {
+        "m": 1,
+        "value": 0.4822300501546142,
+        "deleted_next": "549300C9KPZR0VZ16R05"
+      },
+      {
+        "m": 2,
+        "value": 0.4453535995728719,
+        "deleted_next": "529900GJD3OQLRZCKW37"
+      },
+      {
+        "m": 3,
+        "value": 0.40241339770789825,
+        "deleted_next": "969500STN7T9MRUMJ267"
+      },
+      {
+        "m": 4,
+        "value": 0.35470515280410986,
+        "deleted_next": "529900HEKOENJHPNN480"
+      },
+      {
+        "m": 5,
+        "value": 0.3383984836997542,
+        "deleted_next": "5493007SJLLCTM6J6M37"
+      },
+      {
+        "m": 6,
+        "value": 0.31826396581181304,
+        "deleted_next": "H0YX5LBGKDVOWCXBZ594"
+      },
+      {
+        "m": 7,
+        "value": 0.3054565158984691,
+        "deleted_next": "3M5E1GQGKL17HI6CPN30"
+      },
+      {
+        "m": 8,
+        "value": 0.2889569993542756,
+        "deleted_next": "529900ODI3047E2LIV03"
+      },
+      {
+        "m": 9,
+        "value": 0.2727076891486456,
+        "deleted_next": "3H0Q3U74FVFED2SHZT16"
+      },
+      {
+        "m": 10,
+        "value": 0.2588731082421993,
+        "deleted_next": "F3JS33DEI6XQ4ZBPTN86"
+      },
+      {
+        "m": 11,
+        "value": 0.24618097636805342,
+        "deleted_next": "549300RG3H390KEL8896"
+      },
+      {
+        "m": 12,
+        "value": 0.23407370831134985,
+        "deleted_next": "213800HDJ876ACJXXD05"
+      },
+      {
+        "m": 13,
+        "value": 0.22200671869658145
+      }
+    ],
+    "r_after_5pc": 0.22647094460958445,
+    "r_after_10pc": 0.0813871746291454,
+    "lambda_after_5pc": 0.3054565158984691,
+    "lambda_after_10pc": 0.22200671869658145,
+    "n_deletions_5pc_corr": 6,
+    "n_deletions_10pc_corr": 11
+  },
+  "verdict": "WEAKENED"
+}

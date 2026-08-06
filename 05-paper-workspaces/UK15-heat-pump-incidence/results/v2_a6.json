@@ -1,0 +1,129 @@
+{
+  "attack": "A6",
+  "control_claim_false": {
+    "world": "residual->least-deprived",
+    "blocks": {
+      "owner_occupied": {
+        "N": 32907,
+        "C": 0.1235
+      },
+      "social_rented": {
+        "N": 25589,
+        "C": -0.1243
+      },
+      "private_rented": {
+        "N": 8070,
+        "C": -0.0117
+      },
+      "RESIDUAL": {
+        "N": 2693,
+        "C": 0.9243
+      }
+    },
+    "N_total": 69259,
+    "aggregate_C": 0.0473,
+    "identity_reconstruction": 0.047346,
+    "identity_holds_4dp": true,
+    "residual_contribution_share": 0.7591,
+    "residual_N": 2693,
+    "verdict": "OVERTURNED",
+    "_recon_rounded": 0.04733
+  },
+  "control_claim_true": {
+    "world": "tenure permutation SEED=0",
+    "blocks": {
+      "owner_occupied": {
+        "N": 32907,
+        "C": 0.0161
+      },
+      "social_rented": {
+        "N": 25589,
+        "C": 0.0176
+      },
+      "private_rented": {
+        "N": 8070,
+        "C": 0.0185
+      },
+      "RESIDUAL": {
+        "N": 2693,
+        "C": 0.0262
+      }
+    },
+    "N_total": 69259,
+    "aggregate_C": 0.0173,
+    "identity_reconstruction": 0.017305,
+    "identity_holds_4dp": true,
+    "residual_contribution_share": 0.0589,
+    "residual_N": 2693,
+    "verdict": "SURVIVES",
+    "_recon_rounded": 0.017327
+  },
+  "admissible": true,
+  "real": {
+    "blocks": {
+      "owner_occupied": {
+        "N": 32907,
+        "C": 0.1235,
+        "boot": {
+          "ci": 0.1235,
+          "lo95": 0.1066,
+          "hi95": 0.1398,
+          "se": 0.0088,
+          "n_areas": 32844,
+          "n_events": 32907,
+          "mde_80pct": 0.0247
+        }
+      },
+      "social_rented": {
+        "N": 25589,
+        "C": -0.1243,
+        "boot": {
+          "ci": -0.1243,
+          "lo95": -0.1537,
+          "hi95": -0.0916,
+          "se": 0.0156,
+          "n_areas": 32844,
+          "n_events": 25589,
+          "mde_80pct": 0.0438
+        }
+      },
+      "private_rented": {
+        "N": 8070,
+        "C": -0.0117,
+        "boot": {
+          "ci": -0.0117,
+          "lo95": -0.0507,
+          "hi95": 0.0274,
+          "se": 0.0201,
+          "n_areas": 32844,
+          "n_events": 8070,
+          "mde_80pct": 0.0563
+        }
+      },
+      "RESIDUAL": {
+        "N": 2693,
+        "C": 0.1517,
+        "boot": {
+          "ci": 0.1517,
+          "lo95": 0.0965,
+          "hi95": 0.2106,
+          "se": 0.029,
+          "n_areas": 32844,
+          "n_events": 2693,
+          "mde_80pct": 0.0814
+        }
+      }
+    },
+    "N_total": 69259,
+    "aggregate_C": 0.0173,
+    "identity_reconstruction": 0.017305,
+    "identity_holds_4dp": true,
+    "residual_contribution_share": 0.3408,
+    "residual_N": 2693,
+    "verdict": "OVERTURNED",
+    "_recon_rounded": 0.017289,
+    "residual_tenure_values": {
+      "unknown": 2693
+    }
+  }
+}

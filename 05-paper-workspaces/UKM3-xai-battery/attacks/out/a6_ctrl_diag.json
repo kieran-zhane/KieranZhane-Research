@@ -1,0 +1,27 @@
+{
+  "note": "diagnostic only; does not change A6's registered verdict",
+  "R": 100,
+  "models": {
+    "scorecard": {
+      "modal_from": "credit_score",
+      "modal_to": "original_interest_rate",
+      "persistence": 0.92,
+      "precondition_credit_score_not_rank1": true,
+      "rank1_distribution_noise_model": {
+        "number_of_borrowers": 7,
+        "original_interest_rate": 92,
+        "original_upb": 1
+      }
+    },
+    "mlp": {
+      "modal_from": "credit_score",
+      "modal_to": "original_upb",
+      "persistence": 1.0,
+      "precondition_credit_score_not_rank1": true,
+      "rank1_distribution_noise_model": {
+        "original_upb": 100
+      }
+    }
+  },
+  "would_pass_control2": false
+}

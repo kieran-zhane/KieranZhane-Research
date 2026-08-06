@@ -1,0 +1,89 @@
+{
+  "A9": {
+    "admissible": false,
+    "control_false": {
+      "tag": "control_claim_false",
+      "a_strict_matched_pc": 0.0,
+      "a_strict_thin_pc": 0.0,
+      "a_primary_matched_pc": 53.173,
+      "a_primary_thin_pc": 34.967,
+      "a_maximal_matched_pc": 53.173,
+      "a_quoted_pc": 53.173,
+      "gap_from_69_6": 16.427,
+      "matched_projects": 2001,
+      "thin_projects": 306,
+      "grid_min_pc": 0.0,
+      "grid_max_pc": 82.709,
+      "verdict": "OVERTURNED"
+    },
+    "control_true": {
+      "tag": "control_claim_true",
+      "a_strict_matched_pc": 100.0,
+      "a_strict_thin_pc": 100.0,
+      "a_primary_matched_pc": 100.0,
+      "a_primary_thin_pc": 100.0,
+      "a_maximal_matched_pc": 100.0,
+      "a_quoted_pc": 100.0,
+      "gap_from_69_6": 30.4,
+      "matched_projects": 2001,
+      "thin_projects": 306,
+      "grid_min_pc": 100.0,
+      "grid_max_pc": 100.0,
+      "verdict": "OVERTURNED"
+    },
+    "real": null,
+    "diagnostic_only": {
+      "tag": "diagnostic_not_adjudicated",
+      "a_strict_matched_pc": 34.483,
+      "a_strict_thin_pc": 17.32,
+      "a_primary_matched_pc": 69.565,
+      "a_primary_thin_pc": 47.712,
+      "a_maximal_matched_pc": 85.307,
+      "a_quoted_pc": 85.307,
+      "gap_from_69_6": 15.707,
+      "matched_projects": 2001,
+      "thin_projects": 306,
+      "grid_min_pc": 5.847,
+      "grid_max_pc": 99.15,
+      "verdict": "OVERTURNED"
+    }
+  },
+  "A10": {
+    "admissible": false,
+    "power_gate": {
+      "tag": "real",
+      "developers": 1336,
+      "joined_rows_with_net_assets": 58,
+      "n_thin_with_net_assets": 11,
+      "n_substantive_with_net_assets": 47,
+      "verdict": "INADMISSIBLE_FOR_POWER"
+    },
+    "control_false": {
+      "tag": "control_claim_false",
+      "developers": 1336,
+      "joined_rows_with_net_assets": 307,
+      "n_thin_with_net_assets": 260,
+      "n_substantive_with_net_assets": 47,
+      "q_gt_316k": 1.0,
+      "wilson_lo": 0.9854,
+      "wilson_hi": 1.0,
+      "q_gt_500k": 1.0,
+      "tierC_q_gt_316k": 0.1064,
+      "verdict": "OVERTURNED"
+    },
+    "control_true": {
+      "tag": "control_claim_true",
+      "developers": 1336,
+      "joined_rows_with_net_assets": 307,
+      "n_thin_with_net_assets": 260,
+      "n_substantive_with_net_assets": 47,
+      "q_gt_316k": 0.0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.0146,
+      "q_gt_500k": 0.0,
+      "tierC_q_gt_316k": 0.1064,
+      "verdict": "SURVIVES"
+    },
+    "real": null
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "attack": "A5",
+  "seed": 0,
+  "denominator_meur": 1544083.0,
+  "winning_cell": {
+    "spec": "S4",
+    "minT": 12,
+    "q_book": 0.5,
+    "q_core": 0.1,
+    "q_scope": 0.1,
+    "tail": 0.001,
+    "n_banks": 51,
+    "n_obs": 1086,
+    "style_share": 0.006570819576121716
+  },
+  "control_claim_false": {
+    "i_full_panel_S3": {
+      "n_priced": 105,
+      "out_meur": 67387.24842010088,
+      "in_meur": 95470.66622804065,
+      "gross_meur": 162857.91464814154,
+      "pc_of_stock": 10.54722541781378,
+      "median_style_pp": -0.005743992284361549
+    },
+    "ii_winning_cell": {
+      "n_priced": 49,
+      "out_meur": 13039.095286970187,
+      "in_meur": 17515.56239108814,
+      "gross_meur": 30554.657678058327,
+      "pc_of_stock": 1.9788222315807071,
+      "median_style_pp": -2.4223047810003413e-14
+    },
+    "iii_full_panel_S4": {
+      "n_priced": 105,
+      "out_meur": 57600.05269255177,
+      "in_meur": 57391.97662244455,
+      "gross_meur": 114992.02931499633,
+      "pc_of_stock": 7.447269953428431,
+      "median_style_pp": 1.734723475976807e-15
+    },
+    "verdict": "OVERTURNED",
+    "passes": true
+  },
+  "control_claim_true": {
+    "i_full_panel_S3": {
+      "n_priced": 105,
+      "out_meur": 121656.18330121797,
+      "in_meur": 196180.00523923305,
+      "gross_meur": 317836.188540451,
+      "pc_of_stock": 20.584138841011203,
+      "median_style_pp": 0.1390366799507845
+    },
+    "ii_winning_cell": {
+      "n_priced": 49,
+      "out_meur": 36643.34695365798,
+      "in_meur": 34769.47205527281,
+      "gross_meur": 71412.81900893079,
+      "pc_of_stock": 4.62493395814414,
+      "median_style_pp": -1.6905668784064885e-14
+    },
+    "iii_full_panel_S4": {
+      "n_priced": 105,
+      "out_meur": 122459.65755031629,
+      "in_meur": 139276.59324856455,
+      "gross_meur": 261736.25079888082,
+      "pc_of_stock": 16.950918493298666,
+      "median_style_pp": 0.03643599191850995
+    },
+    "verdict": "OVERTURNED",
+    "gap_pp": 15.959204882867063,
+    "passes": false
+  },
+  "verdict_if_admissible": "OVERTURNED",
+  "verdict": "INADMISSIBLE",
+  "observed": {
+    "i_full_panel_S3": {
+      "n_priced": 105,
+      "out_meur": 188723.51106428323,
+      "in_meur": 168825.16911061015,
+      "gross_meur": 357548.68017489335,
+      "pc_of_stock": 23.156053150957128,
+      "median_style_pp": -0.24053596150257528
+    },
+    "ii_winning_cell": {
+      "n_priced": 49,
+      "out_meur": 30581.902436669294,
+      "in_meur": 27972.64470690521,
+      "gross_meur": 58554.5471435745,
+      "pc_of_stock": 3.7921890949887085,
+      "median_style_pp": 0.025443533087845735
+    },
+    "iii_full_panel_S4": {
+      "n_priced": 105,
+      "out_meur": 191846.26419671747,
+      "in_meur": 192982.1293878924,
+      "gross_meur": 384828.39358460985,
+      "pc_of_stock": 24.922778994691985,
+      "median_style_pp": -2.7282469213089785e-15
+    }
+  }
+}

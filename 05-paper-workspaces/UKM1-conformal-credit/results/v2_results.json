@@ -1,0 +1,522 @@
+{
+  "paper": "UK-M1",
+  "protocol": "adversarial-v2",
+  "seed": 0,
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "attacks": {
+    "A1": {
+      "claim": "Abstract clause 1: split-conformal marginal coverage 0.90 to 0.99 across every regime boundary",
+      "control_claim_true_verdict": "WEAKENED",
+      "control_claim_false_verdict": "OVERTURNED",
+      "admissible": false,
+      "adjudicated_verdict": null,
+      "detail": {
+        "claim_true_cells": [
+          {
+            "cell": "pre_gfc_uniform_split",
+            "oot": false,
+            "alpha": 0.1,
+            "score": "aps",
+            "n": 50000,
+            "defaults": 525,
+            "nominal": 0.9,
+            "marginal": 0.90108,
+            "cov_default": 0.0380952380952381,
+            "qhat": 0.9009083117403593
+          },
+          {
+            "cell": "pre_gfc_uniform_split",
+            "oot": false,
+            "alpha": 0.2,
+            "score": "aps",
+            "n": 50000,
+            "defaults": 525,
+            "nominal": 0.8,
+            "marginal": 0.80072,
+            "cov_default": 0.007619047619047619,
+            "qhat": 0.7996913643426752
+          },
+          {
+            "cell": "pre_gfc_uniform_split",
+            "oot": false,
+            "alpha": 0.1,
+            "score": "lac",
+            "n": 50000,
+            "defaults": 525,
+            "nominal": 0.9,
+            "marginal": 0.89892,
+            "cov_default": 0.0,
+            "qhat": 0.031149111418196318
+          },
+          {
+            "cell": "pre_gfc_uniform_split",
+            "oot": false,
+            "alpha": 0.2,
+            "score": "lac",
+            "n": 50000,
+            "defaults": 525,
+            "nominal": 0.8,
+            "marginal": 0.79714,
+            "cov_default": 0.0,
+            "qhat": 0.015670406052399888
+          }
+        ],
+        "claim_false_m": 0.5223166666666667,
+        "inadmissible_reason": "the registered SURVIVES limb requires realised marginal coverage >= nominal in every cell with no Monte-Carlo allowance; on an exchangeable-by-construction pre-crisis split two of four cells land 0.001 to 0.003 below nominal"
+      }
+    },
+    "A2": {
+      "claim": "Abstract clause 2: default-class coverage collapses by 14 to 45 points",
+      "control_claim_true_verdict": "SURVIVES",
+      "control_claim_false_verdict": "OVERTURNED",
+      "admissible": true,
+      "adjudicated_verdict": "OVERTURNED",
+      "detail": {
+        "range_i_as_printed": {
+          "L": 12.95356629966491,
+          "U": 43.93939393939394,
+          "L_cut": {
+            "regime": "gfc",
+            "horizon": 60,
+            "defaults": 4178
+          },
+          "U_cut": {
+            "regime": "covid_forbearance",
+            "horizon": 36,
+            "defaults": 495
+          }
+        },
+        "range_ii_screened": {
+          "L": 12.95356629966491,
+          "U": 31.372549019607842,
+          "L_cut": {
+            "regime": "gfc",
+            "horizon": 60,
+            "defaults": 4178
+          },
+          "U_cut": {
+            "regime": "post_gfc_calm",
+            "horizon": 36,
+            "defaults": 510
+          }
+        },
+        "range_iii_control_referenced": {
+          "L": 14.545695101096035,
+          "U": 33.215449321722645,
+          "L_cut": {
+            "regime": "gfc",
+            "horizon": 60,
+            "defaults": 4178
+          },
+          "U_cut": {
+            "regime": "post_gfc_calm",
+            "horizon": 36,
+            "defaults": 510
+          }
+        },
+        "confounded_screened": [
+          "covid_forbearance"
+        ],
+        "cells_alpha_0.1": [
+          {
+            "regime": "covid_forbearance",
+            "alpha": 0.1,
+            "horizon": 36,
+            "n": 60000,
+            "defaults": 495,
+            "cov_default": 0.46060606060606063,
+            "wilson": [
+              0.41716699142872143,
+              0.5046518785291971
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 43.93939393939394,
+            "control_cov": 0.918429003021148,
+            "gap_vs_control_pp": 45.782294241508744
+          },
+          {
+            "regime": "gfc",
+            "alpha": 0.1,
+            "horizon": 36,
+            "n": 60000,
+            "defaults": 2010,
+            "cov_default": 0.7691542288557214,
+            "wilson": [
+              0.7502296780618564,
+              0.7870519035679998
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 13.084577114427864,
+            "control_cov": 0.918429003021148,
+            "gap_vs_control_pp": 14.927477416542667
+          },
+          {
+            "regime": "post_gfc_calm",
+            "alpha": 0.1,
+            "horizon": 36,
+            "n": 60000,
+            "defaults": 510,
+            "cov_default": 0.5862745098039216,
+            "wilson": [
+              0.5430404566554344,
+              0.6282185461189614
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 31.372549019607842,
+            "control_cov": 0.918429003021148,
+            "gap_vs_control_pp": 33.215449321722645
+          },
+          {
+            "regime": "rate_shock",
+            "alpha": 0.1,
+            "horizon": 36,
+            "n": 60000,
+            "defaults": 800,
+            "cov_default": 0.64625,
+            "wilson": [
+              0.6124900317352866,
+              0.6786120958480581
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 25.375000000000004,
+            "control_cov": 0.918429003021148,
+            "gap_vs_control_pp": 27.217900302114806
+          },
+          {
+            "regime": "covid_forbearance",
+            "alpha": 0.1,
+            "horizon": 60,
+            "n": 60000,
+            "defaults": 812,
+            "cov_default": 0.5775862068965517,
+            "wilson": [
+              0.5433242966442622,
+              0.6111174479296846
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 32.24137931034483,
+            "control_cov": 0.9159212880143113,
+            "gap_vs_control_pp": 33.833508111775956
+          },
+          {
+            "regime": "gfc",
+            "alpha": 0.1,
+            "horizon": 60,
+            "n": 60000,
+            "defaults": 4178,
+            "cov_default": 0.7704643370033509,
+            "wilson": [
+              0.757467464802114,
+              0.782964291388747
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 12.95356629966491,
+            "control_cov": 0.9159212880143113,
+            "gap_vs_control_pp": 14.545695101096035
+          },
+          {
+            "regime": "post_gfc_calm",
+            "alpha": 0.1,
+            "horizon": 60,
+            "n": 60000,
+            "defaults": 958,
+            "cov_default": 0.6910229645093946,
+            "wilson": [
+              0.6610479832488044,
+              0.7194720524826508
+            ],
+            "nominal": 0.9,
+            "gap_vs_nominal_pp": 20.89770354906054,
+            "control_cov": 0.9159212880143113,
+            "gap_vs_control_pp": 22.489832350491668
+          }
+        ]
+      }
+    },
+    "A3": {
+      "claim": "Sections 3/5.1/7.4: the 60-month fixed-horizon label spill biases the collapse conservatively",
+      "control_claim_true_verdict": "WEAKENED",
+      "control_claim_false_verdict": "OVERTURNED",
+      "admissible": false,
+      "adjudicated_verdict": null,
+      "detail": {
+        "real_not_adjudicated": {
+          "sec4_8_200501": {
+            "c60": 0.5357392316647265,
+            "ctrl60": 0.8584474885844748,
+            "verdict": "WEAKENED",
+            "ordering_holds": true
+          },
+          "paper_200712": {
+            "c60": 0.6076833527357393,
+            "ctrl60": 0.8894645941278065,
+            "verdict": "WEAKENED",
+            "ordering_holds": true
+          }
+        },
+        "vintage_spans": {
+          "sec4_8_200501": {
+            "n_spillfree_pre": 200000,
+            "vintage_span": [
+              199901,
+              199910
+            ],
+            "n_train": 120000,
+            "n_calib": 40000,
+            "n_control": 40000
+          },
+          "paper_200712": {
+            "n_spillfree_pre": 800000,
+            "vintage_span": [
+              199901,
+              200210
+            ],
+            "n_train": 480000,
+            "n_calib": 160000,
+            "n_control": 160000
+          }
+        },
+        "control_claim_true_c60": 0.734,
+        "inadmissible_reason": "the registered 30 per cent hard-tail claim-true control moves crisis coverage 0.045 down, which trips the register's own WEAKENED limb (|c60 - 0.779| > 0.020 in the conservative direction), so no case in which the claim is true can return SURVIVES"
+      }
+    },
+    "A4": {
+      "claim": "Abstract clause 3: the mechanism is covariate shift in P(x|Y=1), repaired by reweighting the defaulter calibration",
+      "control_claim_true_verdict": "OVERTURNED",
+      "control_claim_false_verdict": "SURVIVES",
+      "admissible": false,
+      "adjudicated_verdict": null,
+      "detail": {
+        "claim_false_concept_only": {
+          "split_defcov": 0.7476884913177478,
+          "weighted_defcov": 0.9086296324137413,
+          "inregime_defcov": 0.8997218672479892,
+          "placebo_defcov": 0.7575734796662407,
+          "ess_frac": 0.6965738170742115,
+          "abstention_gap": 0.015182222222222208,
+          "plus_inf_fraction": 0.0
+        },
+        "claim_true_covariate_only": {
+          "split_defcov": 0.9961061416765374,
+          "weighted_defcov": 0.8999169491756185,
+          "inregime_defcov": 0.90205448678675,
+          "placebo_defcov": 0.9963239799044235,
+          "ess_frac": 0.08576887326785924,
+          "abstention_gap": 0.0,
+          "plus_inf_fraction": 0.00016888888888888889
+        },
+        "inadmissible_reason": "both gates fail and they invert: on a PURE CONCEPT SHIFT panel, where the covariate-shift claim is false by construction, the weighted defaulter arm repairs coverage 0.748 to 0.909 with a healthy ESS and a placebo that does not repair, and A4 returns SURVIVES; on a PURE COVARIATE SHIFT panel there is no collapse to repair (split coverage 0.996) and A4 returns OVERTURNED"
+      }
+    },
+    "A5": {
+      "claim": "Highlight 4: Mondrian calibration equalises default-class coverage across credit-score bands (0.617 to 0.064)",
+      "control_claim_true_verdict": "SURVIVES",
+      "control_claim_false_verdict": "OVERTURNED",
+      "admissible": true,
+      "adjudicated_verdict": "SURVIVES",
+      "detail": {
+        "pooled_spread": 0.6170212765957447,
+        "mondrian_spread": 0.06393653516295028,
+        "reduction_ratio": 9.650527277138002,
+        "pct_pooled_spread": 100.0,
+        "pct_ratio": 99.8,
+        "null_spread_p95": 0.07906073166964292,
+        "null_ratio_p95": 1.64818253794379,
+        "cov_pooled": {
+          "0-660": 1.0,
+          "660-720": 0.9132075471698113,
+          "720-760": 0.5681818181818182,
+          "760-851": 0.3829787234042553
+        },
+        "cov_mondrian": {
+          "0-660": 0.9292237442922374,
+          "660-720": 0.879245283018868,
+          "720-760": 0.9431818181818182,
+          "760-851": 0.8936170212765957
+        },
+        "B": 1000
+      }
+    },
+    "A6": {
+      "claim": "Highlight 3 / Table 5: about 2,000 in-regime loans suffice",
+      "control_claim_true_verdict": "OVERTURNED",
+      "control_claim_false_verdict": "OVERTURNED",
+      "admissible": false,
+      "adjudicated_verdict": null,
+      "detail": {
+        "real_not_adjudicated": {
+          "p10_2000": 0.8681996764501965,
+          "med_2000": 0.912641553039057,
+          "med_1000": 0.9233880286572683,
+          "p10_1000": 0.8674601340420615,
+          "first_budget_p10_ge_0880": 4000,
+          "mean_defaults_at_2000": 139.8,
+          "verdict": "OVERTURNED"
+        },
+        "curve_alpha_0.1": {
+          "250": {
+            "median": 0.9470764964178414,
+            "p10": 0.8549110238040213,
+            "p90": 0.9879824358678068,
+            "mean_defaults": 16.9
+          },
+          "354": {
+            "median": 0.9378322163161544,
+            "p10": 0.8741160157152762,
+            "p90": 0.9641784146059625,
+            "mean_defaults": 26.5
+          },
+          "500": {
+            "median": 0.9267390801941299,
+            "p10": 0.8746706725213774,
+            "p90": 0.9689392188583313,
+            "mean_defaults": 32.6
+          },
+          "707": {
+            "median": 0.912641553039057,
+            "p10": 0.8682458978507048,
+            "p90": 0.9498035590478392,
+            "mean_defaults": 48.9
+          },
+          "1000": {
+            "median": 0.9233880286572683,
+            "p10": 0.8674601340420615,
+            "p90": 0.946498728911486,
+            "mean_defaults": 69.8
+          },
+          "1414": {
+            "median": 0.9168014790848162,
+            "p10": 0.8748555581234111,
+            "p90": 0.9417841460596256,
+            "mean_defaults": 101.6
+          },
+          "2000": {
+            "median": 0.912641553039057,
+            "p10": 0.8681996764501965,
+            "p90": 0.9350127108851398,
+            "mean_defaults": 139.8
+          },
+          "2828": {
+            "median": 0.912641553039057,
+            "p10": 0.8793159232724752,
+            "p90": 0.9312918881442107,
+            "mean_defaults": 201.5
+          },
+          "4000": {
+            "median": 0.9094060550034666,
+            "p10": 0.884400277328403,
+            "p90": 0.9285879362144672,
+            "mean_defaults": 285.8
+          },
+          "5657": {
+            "median": 0.912641553039057,
+            "p10": 0.8914721516061936,
+            "p90": 0.9267390801941299,
+            "mean_defaults": 403.0
+          },
+          "8000": {
+            "median": 0.912641553039057,
+            "p10": 0.8976195978738156,
+            "p90": 0.9283568292119251,
+            "mean_defaults": 566.8
+          },
+          "11314": {
+            "median": 0.9132193205454124,
+            "p10": 0.9040905939449966,
+            "p90": 0.924936445574301,
+            "mean_defaults": 801.9
+          },
+          "16000": {
+            "median": 0.912641553039057,
+            "p10": 0.9040905939449966,
+            "p90": 0.9201756413219321,
+            "mean_defaults": 1138.6
+          },
+          "22627": {
+            "median": 0.912641553039057,
+            "p10": 0.9068638779755026,
+            "p90": 0.9165934827825283,
+            "mean_defaults": 1606.3
+          },
+          "32000": {
+            "median": 0.912641553039057,
+            "p10": 0.9070949849780449,
+            "p90": 0.9138664201525306,
+            "mean_defaults": 2278.6
+          },
+          "40000": {
+            "median": 0.912641553039057,
+            "p10": 0.912641553039057,
+            "p90": 0.912641553039057,
+            "mean_defaults": 2831.0
+          }
+        },
+        "claim_true_constructibility_scan": {
+          "0.05": {
+            "p10_2000": 0.8605960264900662,
+            "med_1000": 0.9206953642384106,
+            "verdict": "OVERTURNED"
+          },
+          "0.1": {
+            "p10_2000": 0.8676714143756211,
+            "med_1000": 0.9133819145412387,
+            "verdict": "OVERTURNED"
+          },
+          "0.2": {
+            "p10_2000": 0.8742260381408404,
+            "med_1000": 0.9045240650540741,
+            "verdict": "OVERTURNED"
+          },
+          "0.35": {
+            "p10_2000": 0.8904698749526335,
+            "med_1000": 0.9075881015536188,
+            "verdict": "OVERTURNED"
+          },
+          "0.5": {
+            "p10_2000": 0.8879085183957574,
+            "med_1000": 0.901508120649652,
+            "verdict": "OVERTURNED"
+          }
+        },
+        "inadmissible_reason": "the registered OVERTURNED trigger med(1000) >= 0.890 fires on every exchangeable in-regime recalibration, because the finite-sample conformal quantile has expected coverage ceil((n+1)(1-alpha))/(n+1) >= 1 - alpha at any budget with a finite quantile; a scan over crisis base rates 0.05 to 0.50 returns OVERTURNED at every point, so no claim-true case can return SURVIVES"
+      }
+    },
+    "A7": {
+      "claim": "Section 5.1: the shared Freddie panel is roughly 4.2 million loans (backbone of M1 to M4)",
+      "control_claim_true_verdict": "WEAKENED",
+      "control_claim_false_verdict": "OVERTURNED/OVERTURNED",
+      "admissible": false,
+      "adjudicated_verdict": null,
+      "detail": {
+        "manifest_measurement": {
+          "part_files": 107,
+          "rows": 5350000,
+          "defaults": 184373,
+          "rows_per_quarter_min": 50000,
+          "rows_per_quarter_max": 50000,
+          "manuscript_stated_size": 4200000,
+          "size_overstatement_pct": 27.38,
+          "rows_regime_inconsistent_with_orig_year": 0,
+          "rows_outside_own_part_file_quarter": 4,
+          "any_regime_crosses_section_4_8_bin": false
+        },
+        "inadmissible_reason": "the registered SURVIVES limb requires BOTH integrity counts to be exactly zero; the untouched panel carries 4 rows (0.000075 per cent) whose origination quarter disagrees with their own part file, which the register did not know about, and no WEAKENED trigger covers that case, so the claim-true control cannot return SURVIVES"
+      }
+    }
+  },
+  "summary": {
+    "admissible": 2,
+    "inadmissible": 5,
+    "adjudicated": {
+      "A2": "OVERTURNED",
+      "A5": "SURVIVES"
+    },
+    "untested": [
+      "A1",
+      "A3",
+      "A4",
+      "A6",
+      "A7"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "attack": "A1",
+  "thresholds": {
+    "surv_le": 0.02601,
+    "over_gt": 0.02805
+  },
+  "control_claim_false": {
+    "world": "WORLD-D@+0.0255",
+    "C": 0.0273,
+    "se": 0.0022,
+    "mde_80": 0.0063,
+    "ci95": [
+      0.0231,
+      0.0317
+    ],
+    "L90": 0.0237,
+    "U90": 0.0309,
+    "U97_5": 0.0317,
+    "delta_min": 0.0309,
+    "verdict": "OVERTURNED",
+    "pop_C_IMD": 0.0259
+  },
+  "control_claim_true": {
+    "world": "WORLD-NULL",
+    "C": -0.0008,
+    "se": 0.0021,
+    "mde_80": 0.0059,
+    "ci95": [
+      -0.0046,
+      0.0036
+    ],
+    "L90": -0.0042,
+    "U90": 0.0029,
+    "U97_5": 0.0036,
+    "delta_min": 0.0042,
+    "verdict": "SURVIVES",
+    "pop_C_IMD": -0.0
+  },
+  "admissible": true,
+  "real": {
+    "C": 0.0173,
+    "se": 0.0091,
+    "mde_80": 0.0255,
+    "ci95": [
+      -0.0005,
+      0.0357
+    ],
+    "L90": 0.0022,
+    "U90": 0.0329,
+    "U97_5": 0.0357,
+    "delta_min": 0.0329,
+    "verdict": "OVERTURNED"
+  },
+  "claimed_mde": 0.0255
+}

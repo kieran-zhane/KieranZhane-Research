@@ -1,0 +1,940 @@
+{
+  "paper": "UK-15",
+  "protocol": "adversarial v2",
+  "seed": 0,
+  "bootstrap_B": 1000,
+  "machinery_check": "v2 Poisson/bootstrap reproduce the paper's published headline and all 7 standardised indices to 4 dp (code/v2/v2_validate.py)",
+  "attacks": {
+    "A1": {
+      "attack": "A1",
+      "thresholds": {
+        "surv_le": 0.02601,
+        "over_gt": 0.02805
+      },
+      "control_claim_false": {
+        "world": "WORLD-D@+0.0255",
+        "C": 0.0273,
+        "se": 0.0022,
+        "mde_80": 0.0063,
+        "ci95": [
+          0.0231,
+          0.0317
+        ],
+        "L90": 0.0237,
+        "U90": 0.0309,
+        "U97_5": 0.0317,
+        "delta_min": 0.0309,
+        "verdict": "OVERTURNED",
+        "pop_C_IMD": 0.0259
+      },
+      "control_claim_true": {
+        "world": "WORLD-NULL",
+        "C": -0.0008,
+        "se": 0.0021,
+        "mde_80": 0.0059,
+        "ci95": [
+          -0.0046,
+          0.0036
+        ],
+        "L90": -0.0042,
+        "U90": 0.0029,
+        "U97_5": 0.0036,
+        "delta_min": 0.0042,
+        "verdict": "SURVIVES",
+        "pop_C_IMD": -0.0
+      },
+      "admissible": true,
+      "real": {
+        "C": 0.0173,
+        "se": 0.0091,
+        "mde_80": 0.0255,
+        "ci95": [
+          -0.0005,
+          0.0357
+        ],
+        "L90": 0.0022,
+        "U90": 0.0329,
+        "U97_5": 0.0357,
+        "delta_min": 0.0329,
+        "verdict": "OVERTURNED"
+      },
+      "claimed_mde": 0.0255
+    },
+    "A2": {
+      "attack": "A2",
+      "synth_shares": "global",
+      "denominators": [
+        "households",
+        "n_uprn_distinct",
+        "n_cert_bus"
+      ],
+      "numerators": [
+        "all_detected",
+        "observed_switchers_only",
+        "excluding_prior_heat_pump",
+        "no_prior_certificate_only"
+      ],
+      "standardisations": 192,
+      "rural_reweightings": 2,
+      "factorial_cells": 4608,
+      "stated_range": [
+        -0.024,
+        0.115
+      ],
+      "control_claim_false": {
+        "world": "WORLD-LODGE",
+        "want": "OVERTURNED",
+        "pop_C_IMD": -0.499,
+        "cells": 4608,
+        "range_min": -1.0,
+        "range_max": 1.0,
+        "argmin": {
+          "denominator": "households",
+          "numerator": "excluding_prior_heat_pump",
+          "standardisation": "gas_share+rural_share+lad19cd+flat_share+social_share+gasflag_share+gas_share2",
+          "rural": "raw"
+        },
+        "argmax": {
+          "denominator": "n_cert_bus",
+          "numerator": "observed_switchers_only",
+          "standardisation": "gas_share+rural_share+lad19cd+flat_share+social_share+gasflag_share+gas_share2",
+          "rural": "raw"
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_claim_true": {
+        "world": "WORLD-NULL",
+        "want": "SURVIVES",
+        "pop_C_IMD": -0.0,
+        "cells": 4608,
+        "range_min": -0.0203,
+        "range_max": 0.1881,
+        "argmin": {
+          "denominator": "households",
+          "numerator": "observed_switchers_only",
+          "standardisation": "lad19cd+flat_share+mean_floor_area",
+          "rural": "reweighted"
+        },
+        "argmax": {
+          "denominator": "n_cert_bus",
+          "numerator": "all_detected",
+          "standardisation": "gas_share+gasflag_share+gas_share2",
+          "rural": "reweighted"
+        },
+        "verdict": "OVERTURNED"
+      },
+      "admissible": false,
+      "result": "INADMISSIBLE: claim recorded UNTESTED"
+    },
+    "A3": {
+      "attack": "A3",
+      "thresholds": {
+        "surv_le": 0.0319,
+        "over_gt": 0.0479
+      },
+      "control_claim_false": {
+        "world": "WORLD-PRICE",
+        "want": "OVERTURNED",
+        "value_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32843,
+          "C": 0.1595
+        },
+        "value_5cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "gas_share_purged2",
+            "rural_share",
+            "flat_share",
+            "mean_floor_area"
+          ],
+          "lsoas": 32843,
+          "C": 0.0949
+        },
+        "imd_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32844,
+          "C": 0.081
+        },
+        "corr_gas_vs_purged": 0.9981,
+        "verdict": "OVERTURNED",
+        "pop_C_value": 0.1599
+      },
+      "control_claim_true": {
+        "world": "WORLD-GAS",
+        "want": "SURVIVES",
+        "value_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32843,
+          "C": 0.0
+        },
+        "value_5cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "gas_share_purged2",
+            "rural_share",
+            "flat_share",
+            "mean_floor_area"
+          ],
+          "lsoas": 32843,
+          "C": -0.0012
+        },
+        "imd_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32844,
+          "C": 0.0029
+        },
+        "corr_gas_vs_purged": 0.9992,
+        "verdict": "SURVIVES",
+        "pop_C_value": 0.1603
+      },
+      "admissible": true,
+      "real": {
+        "value_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32843,
+          "C": 0.0226,
+          "boot": {
+            "ci": 0.0226,
+            "lo95": 0.0028,
+            "hi95": 0.0416,
+            "se": 0.0097,
+            "n_areas": 32843,
+            "n_events": 69259,
+            "mde_80pct": 0.0271
+          },
+          "dev_explained": 0.3994
+        },
+        "value_5cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "gas_share_purged2",
+            "rural_share",
+            "flat_share",
+            "mean_floor_area"
+          ],
+          "lsoas": 32843,
+          "C": 0.0267,
+          "boot": {
+            "ci": 0.0267,
+            "lo95": 0.0067,
+            "hi95": 0.0461,
+            "se": 0.0097,
+            "n_areas": 32843,
+            "n_events": 69259,
+            "mde_80pct": 0.027
+          },
+          "dev_explained": 0.4058
+        },
+        "imd_2cov_purged": {
+          "covariates": [
+            "gas_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32844,
+          "C": -0.0258,
+          "boot": {
+            "ci": -0.0258,
+            "lo95": -0.0436,
+            "hi95": -0.0062,
+            "se": 0.0092,
+            "n_areas": 32844,
+            "n_events": 69259,
+            "mde_80pct": 0.0259
+          },
+          "dev_explained": 0.3994
+        },
+        "value_2cov_gasflag_purged": {
+          "covariates": [
+            "gasflag_share_purged",
+            "rural_share"
+          ],
+          "lsoas": 32843,
+          "C": 0.0143,
+          "boot": {
+            "ci": 0.0143,
+            "lo95": -0.005,
+            "hi95": 0.0331,
+            "se": 0.0097,
+            "n_areas": 32843,
+            "n_events": 69259,
+            "mde_80pct": 0.0271
+          },
+          "dev_explained": 0.4051
+        },
+        "corr_gas_vs_purged": 0.9961,
+        "verdict": "SURVIVES",
+        "hp_certs_removed_from_gas_denominator": 347676,
+        "hp_certs_recording_mains_gas": 2893
+      }
+    },
+    "A4": {
+      "attack": "A4",
+      "pool": [
+        "gas_share",
+        "rural_share",
+        "lad19cd",
+        "flat_share",
+        "social_share",
+        "gasflag_share",
+        "mean_floor_area",
+        "gas_share2"
+      ],
+      "lattice_size": 191,
+      "thresholds": {
+        "surv_le": 0.035,
+        "over_gt": 0.0479
+      },
+      "control_claim_false": {
+        "world": "WORLD-PRICE",
+        "want": "OVERTURNED",
+        "pop_C_value": 0.1599,
+        "n_specifications": 191,
+        "lattice_max": 0.1605,
+        "argmax": [
+          "gas_share",
+          "gasflag_share"
+        ],
+        "argmax_lsoas": 32843,
+        "top10": [
+          {
+            "C": 0.1605,
+            "covariates": [
+              "gas_share",
+              "gasflag_share"
+            ]
+          },
+          {
+            "C": 0.1599,
+            "covariates": [
+              "rural_share"
+            ]
+          },
+          {
+            "C": 0.1597,
+            "covariates": [
+              "gas_share",
+              "rural_share",
+              "gasflag_share"
+            ]
+          },
+          {
+            "C": 0.1593,
+            "covariates": [
+              "gasflag_share"
+            ]
+          },
+          {
+            "C": 0.1588,
+            "covariates": [
+              "rural_share",
+              "gasflag_share"
+            ]
+          },
+          {
+            "C": 0.1583,
+            "covariates": [
+              "gas_share",
+              "gasflag_share",
+              "gas_share2"
+            ]
+          },
+          {
+            "C": 0.1572,
+            "covariates": [
+              "gas_share",
+              "rural_share"
+            ]
+          },
+          {
+            "C": 0.157,
+            "covariates": [
+              "gas_share"
+            ]
+          },
+          {
+            "C": 0.157,
+            "covariates": [
+              "gas_share",
+              "rural_share",
+              "gasflag_share",
+              "gas_share2"
+            ]
+          },
+          {
+            "C": 0.1557,
+            "covariates": [
+              "gas_share",
+              "flat_share",
+              "gasflag_share",
+              "gas_share2"
+            ]
+          }
+        ],
+        "bottom5": [
+          {
+            "C": 0.0181,
+            "covariates": [
+              "gas_share",
+              "lad19cd",
+              "flat_share",
+              "mean_floor_area",
+              "gas_share2"
+            ]
+          },
+          {
+            "C": 0.0181,
+            "covariates": [
+              "gas_share",
+              "lad19cd",
+              "flat_share",
+              "social_share",
+              "mean_floor_area",
+              "gas_share2"
+            ]
+          },
+          {
+            "C": 0.018,
+            "covariates": [
+              "gas_share",
+              "lad19cd",
+              "flat_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": 0.0179,
+            "covariates": [
+              "gas_share",
+              "rural_share",
+              "lad19cd",
+              "flat_share",
+              "social_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": 0.0175,
+            "covariates": [
+              "gas_share",
+              "lad19cd",
+              "flat_share",
+              "social_share",
+              "mean_floor_area"
+            ]
+          }
+        ],
+        "verdict": "OVERTURNED",
+        "reference_rows": {
+          "lad19cd": 0.0484,
+          "rural_share": 0.1599,
+          "gas_share": 0.157
+        },
+        "secondary_attribution": {
+          "lad19cd_alone": 0.0484,
+          "verdict_attribution": "SURVIVES",
+          "rural_share_alone": 0.1599,
+          "verdict_rural_only": "SURVIVES"
+        }
+      },
+      "control_claim_true": {
+        "world": "WORLD-GAS",
+        "want": "SURVIVES",
+        "pop_C_value": 0.1603,
+        "n_specifications": 191,
+        "lattice_max": 0.1904,
+        "argmax": [
+          "flat_share"
+        ],
+        "argmax_lsoas": 32843,
+        "top10": [
+          {
+            "C": 0.1904,
+            "covariates": [
+              "flat_share"
+            ]
+          },
+          {
+            "C": 0.174,
+            "covariates": [
+              "flat_share",
+              "social_share"
+            ]
+          },
+          {
+            "C": 0.151,
+            "covariates": [
+              "lad19cd"
+            ]
+          },
+          {
+            "C": 0.1417,
+            "covariates": [
+              "lad19cd",
+              "flat_share"
+            ]
+          },
+          {
+            "C": 0.1417,
+            "covariates": [
+              "lad19cd",
+              "social_share"
+            ]
+          },
+          {
+            "C": 0.1375,
+            "covariates": [
+              "social_share"
+            ]
+          },
+          {
+            "C": 0.136,
+            "covariates": [
+              "lad19cd",
+              "flat_share",
+              "social_share"
+            ]
+          },
+          {
+            "C": 0.0786,
+            "covariates": [
+              "rural_share",
+              "lad19cd",
+              "flat_share"
+            ]
+          },
+          {
+            "C": 0.0741,
+            "covariates": [
+              "rural_share",
+              "lad19cd",
+              "flat_share",
+              "social_share"
+            ]
+          },
+          {
+            "C": 0.0732,
+            "covariates": [
+              "rural_share"
+            ]
+          }
+        ],
+        "bottom5": [
+          {
+            "C": -0.0148,
+            "covariates": [
+              "rural_share",
+              "social_share",
+              "gasflag_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": -0.0249,
+            "covariates": [
+              "social_share",
+              "gasflag_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": -0.0251,
+            "covariates": [
+              "gasflag_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": -0.0259,
+            "covariates": [
+              "rural_share",
+              "flat_share",
+              "social_share",
+              "mean_floor_area"
+            ]
+          },
+          {
+            "C": -0.0288,
+            "covariates": [
+              "rural_share",
+              "flat_share",
+              "mean_floor_area"
+            ]
+          }
+        ],
+        "verdict": "OVERTURNED",
+        "reference_rows": {
+          "lad19cd": 0.151,
+          "rural_share": 0.0732,
+          "gas_share": 0.0259
+        },
+        "secondary_attribution": {
+          "lad19cd_alone": 0.151,
+          "verdict_attribution": "SURVIVES",
+          "rural_share_alone": 0.0732,
+          "verdict_rural_only": "SURVIVES"
+        }
+      },
+      "admissible": false,
+      "result": "INADMISSIBLE: claim recorded UNTESTED"
+    },
+    "A5": {
+      "attack": "A5",
+      "thresholds": {
+        "over_lt": 0.0798,
+        "weak_lt": 0.1277
+      },
+      "control_claim_false": {
+        "world": "WORLD-SIZE",
+        "C_value": {
+          "ci": 0.1592,
+          "lo95": 0.143,
+          "hi95": 0.1804,
+          "se": 0.0099,
+          "n_areas": 32843,
+          "n_events": 69197,
+          "mde_80pct": 0.0279
+        },
+        "C_ppsm": {
+          "ci": 0.0502,
+          "lo95": 0.0348,
+          "hi95": 0.0732,
+          "se": 0.0102,
+          "n_areas": 32843,
+          "n_events": 69197,
+          "mde_80pct": 0.0285
+        },
+        "lsoas_ppsm": 32843,
+        "hh_weighted_rank_corr": 0.9074,
+        "verdict": "OVERTURNED",
+        "pop_C_value": 0.1596
+      },
+      "control_claim_true": {
+        "world": "WORLD-PPSM",
+        "C_value": {
+          "ci": 0.1583,
+          "lo95": 0.1533,
+          "hi95": 0.1628,
+          "se": 0.0023,
+          "n_areas": 32843,
+          "n_events": 68984,
+          "mde_80pct": 0.0065
+        },
+        "C_ppsm": {
+          "ci": 0.1738,
+          "lo95": 0.169,
+          "hi95": 0.178,
+          "se": 0.0023,
+          "n_areas": 32843,
+          "n_events": 68984,
+          "mde_80pct": 0.0064
+        },
+        "lsoas_ppsm": 32843,
+        "hh_weighted_rank_corr": 0.9074,
+        "verdict": "SURVIVES",
+        "pop_C_value": 0.16
+      },
+      "admissible": true,
+      "real": {
+        "C_value": {
+          "ci": 0.1596,
+          "lo95": 0.1377,
+          "hi95": 0.1781,
+          "se": 0.0102,
+          "n_areas": 32843,
+          "n_events": 69259,
+          "mde_80pct": 0.0287
+        },
+        "C_ppsm": {
+          "ci": -0.0051,
+          "lo95": -0.0258,
+          "hi95": 0.0127,
+          "se": 0.0097,
+          "n_areas": 32843,
+          "n_events": 69259,
+          "mde_80pct": 0.0271
+        },
+        "lsoas_ppsm": 32843,
+        "hh_weighted_rank_corr": 0.9074,
+        "verdict": "OVERTURNED"
+      }
+    },
+    "A6": {
+      "attack": "A6",
+      "control_claim_false": {
+        "world": "residual->least-deprived",
+        "blocks": {
+          "owner_occupied": {
+            "N": 32907,
+            "C": 0.1235
+          },
+          "social_rented": {
+            "N": 25589,
+            "C": -0.1243
+          },
+          "private_rented": {
+            "N": 8070,
+            "C": -0.0117
+          },
+          "RESIDUAL": {
+            "N": 2693,
+            "C": 0.9243
+          }
+        },
+        "N_total": 69259,
+        "aggregate_C": 0.0473,
+        "identity_reconstruction": 0.047346,
+        "identity_holds_4dp": true,
+        "residual_contribution_share": 0.7591,
+        "residual_N": 2693,
+        "verdict": "OVERTURNED",
+        "_recon_rounded": 0.04733
+      },
+      "control_claim_true": {
+        "world": "tenure permutation SEED=0",
+        "blocks": {
+          "owner_occupied": {
+            "N": 32907,
+            "C": 0.0161
+          },
+          "social_rented": {
+            "N": 25589,
+            "C": 0.0176
+          },
+          "private_rented": {
+            "N": 8070,
+            "C": 0.0185
+          },
+          "RESIDUAL": {
+            "N": 2693,
+            "C": 0.0262
+          }
+        },
+        "N_total": 69259,
+        "aggregate_C": 0.0173,
+        "identity_reconstruction": 0.017305,
+        "identity_holds_4dp": true,
+        "residual_contribution_share": 0.0589,
+        "residual_N": 2693,
+        "verdict": "SURVIVES",
+        "_recon_rounded": 0.017327
+      },
+      "admissible": true,
+      "real": {
+        "blocks": {
+          "owner_occupied": {
+            "N": 32907,
+            "C": 0.1235,
+            "boot": {
+              "ci": 0.1235,
+              "lo95": 0.1066,
+              "hi95": 0.1398,
+              "se": 0.0088,
+              "n_areas": 32844,
+              "n_events": 32907,
+              "mde_80pct": 0.0247
+            }
+          },
+          "social_rented": {
+            "N": 25589,
+            "C": -0.1243,
+            "boot": {
+              "ci": -0.1243,
+              "lo95": -0.1537,
+              "hi95": -0.0916,
+              "se": 0.0156,
+              "n_areas": 32844,
+              "n_events": 25589,
+              "mde_80pct": 0.0438
+            }
+          },
+          "private_rented": {
+            "N": 8070,
+            "C": -0.0117,
+            "boot": {
+              "ci": -0.0117,
+              "lo95": -0.0507,
+              "hi95": 0.0274,
+              "se": 0.0201,
+              "n_areas": 32844,
+              "n_events": 8070,
+              "mde_80pct": 0.0563
+            }
+          },
+          "RESIDUAL": {
+            "N": 2693,
+            "C": 0.1517,
+            "boot": {
+              "ci": 0.1517,
+              "lo95": 0.0965,
+              "hi95": 0.2106,
+              "se": 0.029,
+              "n_areas": 32844,
+              "n_events": 2693,
+              "mde_80pct": 0.0814
+            }
+          }
+        },
+        "N_total": 69259,
+        "aggregate_C": 0.0173,
+        "identity_reconstruction": 0.017305,
+        "identity_holds_4dp": true,
+        "residual_contribution_share": 0.3408,
+        "residual_N": 2693,
+        "verdict": "OVERTURNED",
+        "_recon_rounded": 0.017289,
+        "residual_tenure_values": {
+          "unknown": 2693
+        }
+      }
+    }
+  },
+  "admissible_count": 4,
+  "inadmissible": [
+    "A2",
+    "A4"
+  ],
+  "withdrawal_sweep": {
+    "0.0255": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/headline.json"
+      ],
+      "in_docx": true
+    },
+    "-0.024": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "+0.115": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)"
+      ],
+      "in_docx": true
+    },
+    "0.0318": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "0.1596": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/04.log",
+        "code/05.log",
+        "code/9v_visual_abstract.py",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/cover-letter.md",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/headline.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "0.1235": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "-0.1243": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "0.0157": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json"
+      ],
+      "in_docx": true
+    },
+    "0.0105": {
+      "files": [
+        "RESULTS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "attacks/V2-RUN.md",
+        "code/05.log",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UK15.docx (as text)",
+        "manuscript/response-to-reviewers.md",
+        "results/attack.json",
+        "results/redteam_fixes.json",
+        "results/supporting.json"
+      ],
+      "in_docx": true
+    }
+  }
+}

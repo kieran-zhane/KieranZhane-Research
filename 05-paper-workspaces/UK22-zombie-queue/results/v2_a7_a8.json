@@ -1,0 +1,198 @@
+{
+  "A7": {
+    "admissible": true,
+    "control_false": {
+      "tag": "control_claim_false",
+      "raw_gate1_pc": 18.896,
+      "raw_nolabel_pc": 13.415,
+      "raw_diff_pts": 5.481,
+      "delta_std_pts": -1.451,
+      "bootstrap": {
+        "reps": 2000,
+        "mean": -1.518,
+        "lo95": -6.225,
+        "hi95": 2.866
+      },
+      "bands": {
+        "<2": {
+          "gate1": 94.965,
+          "nolabel": 94.848,
+          "weight": 0.0327,
+          "gate1_gw": 15.29,
+          "nolabel_gw": 6.638
+        },
+        "2-3": {
+          "gate1": 24.936,
+          "nolabel": 27.946,
+          "weight": 0.1251,
+          "gate1_gw": 44.13,
+          "nolabel_gw": 39.414
+        },
+        "3-5": {
+          "gate1": 19.216,
+          "nolabel": 22.272,
+          "weight": 0.3471,
+          "gate1_gw": 102.573,
+          "nolabel_gw": 127.143
+        },
+        "5-10": {
+          "gate1": 10.096,
+          "nolabel": 9.349,
+          "weight": 0.216,
+          "gate1_gw": 44.13,
+          "nolabel_gw": 95.808
+        },
+        "10+": {
+          "gate1": 0.428,
+          "nolabel": 1.071,
+          "weight": 0.2791,
+          "gate1_gw": 50.867,
+          "nolabel_gw": 135.298
+        }
+      },
+      "verdict": "OVERTURNED"
+    },
+    "control_true": {
+      "tag": "control_claim_true",
+      "raw_gate1_pc": 22.528,
+      "raw_nolabel_pc": 9.569,
+      "raw_diff_pts": 12.959,
+      "delta_std_pts": 12.976,
+      "bootstrap": {
+        "reps": 2000,
+        "mean": 12.446,
+        "lo95": 4.534,
+        "hi95": 20.084
+      },
+      "bands": {
+        "<2": {
+          "gate1": 24.062,
+          "nolabel": 14.689,
+          "weight": 0.0327,
+          "gate1_gw": 8.312,
+          "nolabel_gw": 13.616
+        },
+        "2-3": {
+          "gate1": 24.051,
+          "nolabel": 8.954,
+          "weight": 0.1251,
+          "gate1_gw": 29.936,
+          "nolabel_gw": 53.607
+        },
+        "3-5": {
+          "gate1": 21.832,
+          "nolabel": 9.094,
+          "weight": 0.3471,
+          "gate1_gw": 82.385,
+          "nolabel_gw": 147.331
+        },
+        "5-10": {
+          "gate1": 21.161,
+          "nolabel": 9.32,
+          "weight": 0.216,
+          "gate1_gw": 39.818,
+          "nolabel_gw": 100.12
+        },
+        "10+": {
+          "gate1": 22.499,
+          "nolabel": 8.878,
+          "weight": 0.2791,
+          "gate1_gw": 66.928,
+          "nolabel_gw": 119.237
+        }
+      },
+      "verdict": "SURVIVES"
+    },
+    "real": {
+      "tag": "real",
+      "raw_gate1_pc": 21.692,
+      "raw_nolabel_pc": 11.372,
+      "raw_diff_pts": 10.32,
+      "delta_std_pts": 3.017,
+      "bootstrap": {
+        "reps": 2000,
+        "mean": 3.072,
+        "lo95": -2.66,
+        "hi95": 9.547
+      },
+      "bands": {
+        "<2": {
+          "gate1": 98.861,
+          "nolabel": 86.551,
+          "weight": 0.0327,
+          "gate1_gw": 14.925,
+          "nolabel_gw": 7.003
+        },
+        "2-3": {
+          "gate1": 17.605,
+          "nolabel": 44.475,
+          "weight": 0.1251,
+          "gate1_gw": 56.335,
+          "nolabel_gw": 27.209
+        },
+        "3-5": {
+          "gate1": 29.352,
+          "nolabel": 14.822,
+          "weight": 0.3471,
+          "gate1_gw": 96.212,
+          "nolabel_gw": 133.503
+        },
+        "5-10": {
+          "gate1": 12.224,
+          "nolabel": 8.05,
+          "weight": 0.216,
+          "gate1_gw": 51.468,
+          "nolabel_gw": 88.47
+        },
+        "10+": {
+          "gate1": 0.979,
+          "nolabel": 0.864,
+          "weight": 0.2791,
+          "gate1_gw": 51.086,
+          "nolabel_gw": 135.08
+        }
+      },
+      "verdict": "OVERTURNED"
+    }
+  },
+  "A8": {
+    "admissible": false,
+    "control_false": {
+      "tag": "control_claim_false",
+      "raw_diff_pts": 10.35,
+      "std_tenure_snaps": 4.0,
+      "std_tenure_eff": -1.821,
+      "loo_min": 9.657,
+      "loo_max": 11.208,
+      "distinct_developers": 1226,
+      "distinct_developers_tierA": 135,
+      "distinct_developers_tierC": 1141,
+      "cohorts_ge30_tierA": {
+        "2023-02-14": 5.355,
+        "2023-12-08": 2.095,
+        "2025-07-24": 0.885
+      },
+      "cohorts_below_8": 3,
+      "verdict": "OVERTURNED"
+    },
+    "control_true": {
+      "tag": "control_claim_true",
+      "raw_diff_pts": 23.199,
+      "std_tenure_snaps": 22.83,
+      "std_tenure_eff": 23.366,
+      "loo_min": 21.959,
+      "loo_max": 23.797,
+      "distinct_developers": 1226,
+      "distinct_developers_tierA": 150,
+      "distinct_developers_tierC": 1076,
+      "cohorts_ge30_tierA": {
+        "2023-02-14": 40.007,
+        "2023-12-08": 6.283,
+        "2025-07-24": 0.901
+      },
+      "cohorts_below_8": 2,
+      "verdict": "OVERTURNED"
+    },
+    "real": null
+  }
+}

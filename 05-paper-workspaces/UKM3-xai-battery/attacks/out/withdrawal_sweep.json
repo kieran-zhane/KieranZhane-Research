@@ -1,0 +1,131 @@
+{
+  "C1 sigma multiples": {
+    "about eighteen": {
+      "manuscript/MANUSCRIPT.md": 6,
+      "manuscript/cover-letter.md": 1,
+      "manuscript/UKM3.docx": 6
+    },
+    "eighteen bootstrap standard": {
+      "manuscript/MANUSCRIPT.md": 3,
+      "manuscript/cover-letter.md": 1,
+      "manuscript/UKM3.docx": 3
+    },
+    "about two": {
+      "manuscript/MANUSCRIPT.md": 10,
+      "manuscript/UKM3.docx": 10
+    },
+    "only about two": {
+      "manuscript/MANUSCRIPT.md": 2,
+      "manuscript/UKM3.docx": 2
+    },
+    "0.943": {
+      "manuscript/MANUSCRIPT.md": 9,
+      "RESULTS.md": 1,
+      "manuscript/DRAFT-STATUS.md": 2,
+      "manuscript/cover-letter.md": 1,
+      "code/BUILD-STATUS.md": 1,
+      "code/README.md": 1,
+      "manuscript/UKM3.docx": 9
+    }
+  },
+  "C1 two raw drops": {
+    "0.429": {
+      "manuscript/MANUSCRIPT.md": 5,
+      "RESULTS.md": 2,
+      "manuscript/response-to-reviewers.md": 2,
+      "manuscript/UKM3.docx": 5
+    },
+    "0.420": {
+      "manuscript/MANUSCRIPT.md": 2,
+      "RESULTS.md": 2,
+      "manuscript/UKM3.docx": 2
+    },
+    "0.180": {
+      "manuscript/MANUSCRIPT.md": 2,
+      "RESULTS.md": 2,
+      "manuscript/response-to-reviewers.md": 2,
+      "manuscript/UKM3.docx": 2
+    },
+    "0.187": {
+      "manuscript/MANUSCRIPT.md": 1,
+      "RESULTS.md": 1,
+      "manuscript/UKM3.docx": 1
+    },
+    "0.266": {
+      "manuscript/MANUSCRIPT.md": 2,
+      "RESULTS.md": 2,
+      "manuscript/response-to-reviewers.md": 1,
+      "manuscript/UKM3.docx": 2
+    },
+    "0.254": {
+      "manuscript/MANUSCRIPT.md": 1,
+      "RESULTS.md": 1,
+      "manuscript/UKM3.docx": 1
+    }
+  },
+  "C2 pooled matched range": {
+    "0.125 to 0.253": {
+      "manuscript/MANUSCRIPT.md": 6,
+      "RESULTS.md": 2,
+      "manuscript/UKM3.docx": 6
+    },
+    "threshold-independent collapse": {
+      "manuscript/MANUSCRIPT.md": 5,
+      "RESULTS.md": 1,
+      "manuscript/UKM3.docx": 5
+    },
+    "33 to 44": {
+      "manuscript/MANUSCRIPT.md": 6,
+      "RESULTS.md": 2,
+      "manuscript/UKM3.docx": 6
+    }
+  },
+  "C3 one in seven": {
+    "one in seven": {
+      "manuscript/MANUSCRIPT.md": 1,
+      "manuscript/UKM3.docx": 1
+    },
+    "different principal reason": {
+      "manuscript/MANUSCRIPT.md": 3,
+      "manuscript/UKM3.docx": 3
+    }
+  },
+  "C6 same applicants": {
+    "forced to decline the same applicants": {
+      "manuscript/MANUSCRIPT.md": 1,
+      "manuscript/UKM3.docx": 1
+    },
+    "the same applicants as the calm-era": {
+      "manuscript/MANUSCRIPT.md": 1,
+      "manuscript/UKM3.docx": 1
+    }
+  },
+  "C7 verbatim anchor": {
+    "verbatim, page-anchored": {
+      "manuscript/MANUSCRIPT.md": 3,
+      "code/battery_spec.md": 1,
+      "manuscript/UKM3.docx": 3
+    },
+    "page-anchored sentence": {
+      "manuscript/MANUSCRIPT.md": 3,
+      "code/battery_spec.md": 1,
+      "manuscript/UKM3.docx": 3
+    },
+    "hyperparameters selected and the randomness": {
+      "manuscript/MANUSCRIPT.md": 2,
+      "code/battery_spec.md": 1,
+      "manuscript/UKM3.docx": 2
+    }
+  },
+  "U1 superlative": {
+    "axis least covered": {
+      "manuscript/MANUSCRIPT.md": 5,
+      "manuscript/response-to-reviewers.md": 1,
+      "manuscript/UKM3.docx": 5
+    },
+    "least covered as a supervisory": {
+      "manuscript/MANUSCRIPT.md": 4,
+      "manuscript/UKM3.docx": 4
+    }
+  }
+}

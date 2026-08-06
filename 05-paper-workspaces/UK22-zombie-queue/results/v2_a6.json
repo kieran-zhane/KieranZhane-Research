@@ -1,0 +1,179 @@
+{
+  "A6": {
+    "admissible": true,
+    "control_false": {
+      "exits_total": 3007,
+      "project_years": 5530.1,
+      "terminal_states_derived": [],
+      "r_any": 0.9298,
+      "r_by_project_number": 0.9206,
+      "r_by_name_triple": 0.7872,
+      "uncounted_departures_d": 985,
+      "combinations": {
+        "reid_removed=False,zero_counted=False": {
+          "exits": 3007.0,
+          "lambda_pc_per_yr": 54.3756,
+          "S_3_42y": 0.1087
+        },
+        "reid_removed=False,zero_counted=True": {
+          "exits": 3992.0,
+          "lambda_pc_per_yr": 72.1873,
+          "S_3_42y": 0.042
+        },
+        "reid_removed=True,zero_counted=False": {
+          "exits": 211.0,
+          "lambda_pc_per_yr": 3.8155,
+          "S_3_42y": 0.8501
+        },
+        "reid_removed=True,zero_counted=True": {
+          "exits": 1196.0,
+          "lambda_pc_per_yr": 21.6273,
+          "S_3_42y": 0.3359
+        }
+      },
+      "lambda_max": 72.1873,
+      "S_min": 0.042,
+      "verdict": "OVERTURNED"
+    },
+    "control_true": {
+      "exits_total": 128,
+      "project_years": 5548.1,
+      "terminal_states_derived": [],
+      "r_any": 0.0,
+      "r_by_project_number": null,
+      "r_by_name_triple": 0.0,
+      "uncounted_departures_d": 0,
+      "combinations": {
+        "reid_removed=False,zero_counted=False": {
+          "exits": 128.0,
+          "lambda_pc_per_yr": 2.3071,
+          "S_3_42y": 0.9202
+        },
+        "reid_removed=False,zero_counted=True": {
+          "exits": 128.0,
+          "lambda_pc_per_yr": 2.3071,
+          "S_3_42y": 0.9202
+        },
+        "reid_removed=True,zero_counted=False": {
+          "exits": 128.0,
+          "lambda_pc_per_yr": 2.3071,
+          "S_3_42y": 0.9202
+        },
+        "reid_removed=True,zero_counted=True": {
+          "exits": 128.0,
+          "lambda_pc_per_yr": 2.3071,
+          "S_3_42y": 0.9202
+        }
+      },
+      "lambda_max": 2.3071,
+      "S_min": 0.9202,
+      "verdict": "SURVIVES"
+    },
+    "real": {
+      "exits_total": 129,
+      "project_years": 5530.1,
+      "terminal_states_derived": [],
+      "status_out_transitions": {
+        "Awaiting Consents": {
+          "out_transitions": 59,
+          "at_risk": 762
+        },
+        "Built": {
+          "out_transitions": 8,
+          "at_risk": 1745
+        },
+        "Consents Approved": {
+          "out_transitions": 40,
+          "at_risk": 697
+        },
+        "Scoping": {
+          "out_transitions": 113,
+          "at_risk": 6289
+        },
+        "Under Construction/Commissioning": {
+          "out_transitions": 18,
+          "at_risk": 109
+        }
+      },
+      "r_any": 0.0233,
+      "r_by_project_number": 0.0,
+      "r_by_name_triple": 0.0233,
+      "uncounted_departures_d": 361,
+      "combinations": {
+        "reid_removed=False,zero_counted=False": {
+          "exits": 129.0,
+          "lambda_pc_per_yr": 2.3327,
+          "S_3_42y": 0.9213
+        },
+        "reid_removed=False,zero_counted=True": {
+          "exits": 490.0,
+          "lambda_pc_per_yr": 8.8607,
+          "S_3_42y": 0.7277
+        },
+        "reid_removed=True,zero_counted=False": {
+          "exits": 126.0,
+          "lambda_pc_per_yr": 2.2785,
+          "S_3_42y": 0.923
+        },
+        "reid_removed=True,zero_counted=True": {
+          "exits": 487.0,
+          "lambda_pc_per_yr": 8.8064,
+          "S_3_42y": 0.729
+        }
+      },
+      "lambda_max": 8.8607,
+      "S_min": 0.7277,
+      "verdict": "OVERTURNED",
+      "intervals": [
+        {
+          "from": "2023-02-14",
+          "to": "2023-12-08",
+          "years": 0.813141683778234,
+          "at_risk": 953,
+          "exits": 18,
+          "uncounted": 277
+        },
+        {
+          "from": "2023-12-08",
+          "to": "2024-06-01",
+          "years": 0.48186173853524983,
+          "at_risk": 1421,
+          "exits": 14,
+          "uncounted": 21
+        },
+        {
+          "from": "2024-06-01",
+          "to": "2024-10-02",
+          "years": 0.33675564681724846,
+          "at_risk": 1689,
+          "exits": 22,
+          "uncounted": 3
+        },
+        {
+          "from": "2024-10-02",
+          "to": "2024-12-25",
+          "years": 0.2299794661190965,
+          "at_risk": 1755,
+          "exits": 19,
+          "uncounted": 11
+        },
+        {
+          "from": "2024-12-25",
+          "to": "2025-07-24",
+          "years": 0.5776865160848734,
+          "at_risk": 1832,
+          "exits": 29,
+          "uncounted": 22
+        },
+        {
+          "from": "2025-07-24",
+          "to": "2026-07-17",
+          "years": 0.9801505817932923,
+          "at_risk": 2081,
+          "exits": 27,
+          "uncounted": 27
+        }
+      ]
+    }
+  }
+}

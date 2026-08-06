@@ -1,0 +1,67 @@
+{
+ "n_quarters": 107,
+ "n_panel_calm_measured": 368,
+ "n_panel_calm_used": 368,
+ "A1": {
+  "bac": {
+   "boundary": 201401,
+   "n_all": 9336014,
+   "n_pre": 0,
+   "frac_pre": 0.0,
+   "earliest_month": 201401,
+   "first_month_by_value": {
+    "F": 201401,
+    "R": 201401,
+    "T": 201401
+   },
+   "pre_boundary_by_value": {},
+   "verdict": "SURVIVES"
+  },
+  "pdef": {
+   "boundary": 201601,
+   "n_all": 15137229,
+   "n_pre": 0,
+   "frac_pre": 0.0,
+   "earliest_month": 201611,
+   "first_month_by_value": {
+    "P": 201611,
+    "Y": 201611
+   },
+   "pre_boundary_by_value": {},
+   "verdict": "SURVIVES"
+  },
+  "verdict": "SURVIVES"
+ },
+ "A2": {
+  "R_pop": 2,
+  "max_run_by_year": {
+   "1999": 1,
+   "2000": 1,
+   "2001": 1,
+   "2002": 1,
+   "2003": 1,
+   "2004": 1,
+   "2005": 1,
+   "2006": 1,
+   "2007": 1,
+   "2008": 2,
+   "2009": 2,
+   "2010": 2,
+   "2011": 2,
+   "2012": 2,
+   "2013": 2
+  },
+  "run_rate_multi": 0.00022174283533060274,
+  "q_zero": 0.921630945121738,
+  "n_panel_calm": 368,
+  "flagged_loan_months": 315681,
+  "months_in_multi_runs": 70,
+  "n_loans_with_run_ge2": 35,
+  "runlen_hist": {
+   "1": 315611,
+   "2": 35
+  },
+  "verdict": "OVERTURNED"
+ },
+ "rows_scanned": 2800558227
+}

@@ -1,0 +1,8 @@
+controls: SEED=0 hash_key=0000000000000000 keys=['2005Q1', '2007Q1', '2010Q1']
+[pass0] 2016 BAC values={'R': 3280, 'T': 8328, 'F': 1479} rows_2008_2012=33,846,289 flagged_pre2014=24,587  (197s)
+[pass0] a2 extend_rows=228 blank_rows=4
+[A1 claim-FALSE] OVERTURNED n_pre=16,784 n_all=184,635 (752s)
+[A1 claim-TRUE ] SURVIVES n_pre=0 (973s)
+[A2 claim-FALSE] OVERTURNED R_pop=3 (1272s)
+[A2 claim-TRUE ] SURVIVES R_pop=1 (1864s)
+GATE: {'A1': 'ADMISSIBLE', 'A2': 'ADMISSIBLE'} total 1864s

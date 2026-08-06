@@ -1,0 +1,81 @@
+{
+  "attack": "A5",
+  "thresholds": {
+    "over_lt": 0.0798,
+    "weak_lt": 0.1277
+  },
+  "control_claim_false": {
+    "world": "WORLD-SIZE",
+    "C_value": {
+      "ci": 0.1592,
+      "lo95": 0.143,
+      "hi95": 0.1804,
+      "se": 0.0099,
+      "n_areas": 32843,
+      "n_events": 69197,
+      "mde_80pct": 0.0279
+    },
+    "C_ppsm": {
+      "ci": 0.0502,
+      "lo95": 0.0348,
+      "hi95": 0.0732,
+      "se": 0.0102,
+      "n_areas": 32843,
+      "n_events": 69197,
+      "mde_80pct": 0.0285
+    },
+    "lsoas_ppsm": 32843,
+    "hh_weighted_rank_corr": 0.9074,
+    "verdict": "OVERTURNED",
+    "pop_C_value": 0.1596
+  },
+  "control_claim_true": {
+    "world": "WORLD-PPSM",
+    "C_value": {
+      "ci": 0.1583,
+      "lo95": 0.1533,
+      "hi95": 0.1628,
+      "se": 0.0023,
+      "n_areas": 32843,
+      "n_events": 68984,
+      "mde_80pct": 0.0065
+    },
+    "C_ppsm": {
+      "ci": 0.1738,
+      "lo95": 0.169,
+      "hi95": 0.178,
+      "se": 0.0023,
+      "n_areas": 32843,
+      "n_events": 68984,
+      "mde_80pct": 0.0064
+    },
+    "lsoas_ppsm": 32843,
+    "hh_weighted_rank_corr": 0.9074,
+    "verdict": "SURVIVES",
+    "pop_C_value": 0.16
+  },
+  "admissible": true,
+  "real": {
+    "C_value": {
+      "ci": 0.1596,
+      "lo95": 0.1377,
+      "hi95": 0.1781,
+      "se": 0.0102,
+      "n_areas": 32843,
+      "n_events": 69259,
+      "mde_80pct": 0.0287
+    },
+    "C_ppsm": {
+      "ci": -0.0051,
+      "lo95": -0.0258,
+      "hi95": 0.0127,
+      "se": 0.0097,
+      "n_areas": 32843,
+      "n_events": 69259,
+      "mde_80pct": 0.0271
+    },
+    "lsoas_ppsm": 32843,
+    "hh_weighted_rank_corr": 0.9074,
+    "verdict": "OVERTURNED"
+  }
+}

@@ -1,0 +1,138 @@
+{
+ "seed": 0,
+ "control_keys": [
+  "2005Q1",
+  "2007Q1",
+  "2010Q1"
+ ],
+ "n_panel_calm": 367,
+ "pass0": {
+  "bac_2016_dist": {
+   "R": 3280,
+   "T": 8328,
+   "F": 1479
+  },
+  "rows_2008_2012": 33846289,
+  "flagged_pre2014_rows": 24587,
+  "a2_extend_rows": 228,
+  "a2_blank_rows": 4
+ },
+ "A1_claim_false": {
+  "bac": {
+   "boundary": 201401,
+   "n_all": 184635,
+   "n_pre": 16784,
+   "frac_pre": 0.09090367481788393,
+   "earliest_month": 200801,
+   "first_month_by_value": {
+    "F": 200801,
+    "R": 200801,
+    "T": 200801
+   },
+   "pre_boundary_by_value": {
+    "F": 1912,
+    "R": 4086,
+    "T": 10786
+   },
+   "verdict": "OVERTURNED"
+  },
+  "pdef": {
+   "boundary": 201601,
+   "n_all": 180369,
+   "n_pre": 0,
+   "frac_pre": 0.0,
+   "earliest_month": 201611,
+   "first_month_by_value": {
+    "Y": 201611,
+    "P": 201612
+   },
+   "pre_boundary_by_value": {},
+   "verdict": "SURVIVES"
+  },
+  "verdict": "OVERTURNED"
+ },
+ "A1_claim_true": {
+  "bac": {
+   "boundary": 201401,
+   "n_all": 167851,
+   "n_pre": 0,
+   "frac_pre": 0.0,
+   "earliest_month": 201401,
+   "first_month_by_value": {
+    "F": 201401,
+    "R": 201401,
+    "T": 201401
+   },
+   "pre_boundary_by_value": {},
+   "verdict": "SURVIVES"
+  },
+  "pdef": {
+   "boundary": 201601,
+   "n_all": 180369,
+   "n_pre": 0,
+   "frac_pre": 0.0,
+   "earliest_month": 201611,
+   "first_month_by_value": {
+    "Y": 201611,
+    "P": 201612
+   },
+   "pre_boundary_by_value": {},
+   "verdict": "SURVIVES"
+  },
+  "verdict": "SURVIVES"
+ },
+ "A2_claim_false": {
+  "R_pop": 3,
+  "max_run_by_year": {
+   "2005": 1,
+   "2006": 3,
+   "2007": 3,
+   "2008": 3,
+   "2009": 3,
+   "2010": 3,
+   "2011": 3,
+   "2012": 3,
+   "2013": 3
+  },
+  "run_rate_multi": 0.013665497641794654,
+  "q_zero": 0.006410481331120552,
+  "n_panel_calm": 367,
+  "flagged_loan_months": 24807,
+  "months_in_multi_runs": 339,
+  "n_loans_with_run_ge2": 115,
+  "runlen_hist": {
+   "1": 24468,
+   "2": 6,
+   "3": 109
+  },
+  "verdict": "OVERTURNED"
+ },
+ "A2_claim_true": {
+  "R_pop": 1,
+  "max_run_by_year": {
+   "2005": 1,
+   "2006": 1,
+   "2007": 1,
+   "2008": 1,
+   "2009": 1,
+   "2010": 1,
+   "2011": 1,
+   "2012": 1,
+   "2013": 1
+  },
+  "run_rate_multi": 0.0,
+  "q_zero": 1.0,
+  "n_panel_calm": 367,
+  "flagged_loan_months": 24583,
+  "months_in_multi_runs": 0,
+  "n_loans_with_run_ge2": 0,
+  "runlen_hist": {
+   "1": 24583
+  },
+  "verdict": "SURVIVES"
+ },
+ "gate": {
+  "A1": "ADMISSIBLE",
+  "A2": "ADMISSIBLE"
+ }
+}

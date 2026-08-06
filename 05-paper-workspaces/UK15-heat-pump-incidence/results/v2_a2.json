@@ -1,0 +1,66 @@
+{
+  "attack": "A2",
+  "synth_shares": "global",
+  "denominators": [
+    "households",
+    "n_uprn_distinct",
+    "n_cert_bus"
+  ],
+  "numerators": [
+    "all_detected",
+    "observed_switchers_only",
+    "excluding_prior_heat_pump",
+    "no_prior_certificate_only"
+  ],
+  "standardisations": 192,
+  "rural_reweightings": 2,
+  "factorial_cells": 4608,
+  "stated_range": [
+    -0.024,
+    0.115
+  ],
+  "control_claim_false": {
+    "world": "WORLD-LODGE",
+    "want": "OVERTURNED",
+    "pop_C_IMD": -0.499,
+    "cells": 4608,
+    "range_min": -1.0,
+    "range_max": 1.0,
+    "argmin": {
+      "denominator": "households",
+      "numerator": "excluding_prior_heat_pump",
+      "standardisation": "gas_share+rural_share+lad19cd+flat_share+social_share+gasflag_share+gas_share2",
+      "rural": "raw"
+    },
+    "argmax": {
+      "denominator": "n_cert_bus",
+      "numerator": "observed_switchers_only",
+      "standardisation": "gas_share+rural_share+lad19cd+flat_share+social_share+gasflag_share+gas_share2",
+      "rural": "raw"
+    },
+    "verdict": "OVERTURNED"
+  },
+  "control_claim_true": {
+    "world": "WORLD-NULL",
+    "want": "SURVIVES",
+    "pop_C_IMD": -0.0,
+    "cells": 4608,
+    "range_min": -0.0203,
+    "range_max": 0.1881,
+    "argmin": {
+      "denominator": "households",
+      "numerator": "observed_switchers_only",
+      "standardisation": "lad19cd+flat_share+mean_floor_area",
+      "rural": "reweighted"
+    },
+    "argmax": {
+      "denominator": "n_cert_bus",
+      "numerator": "all_detected",
+      "standardisation": "gas_share+gasflag_share+gas_share2",
+      "rural": "reweighted"
+    },
+    "verdict": "OVERTURNED"
+  },
+  "admissible": false,
+  "result": "INADMISSIBLE: claim recorded UNTESTED"
+}

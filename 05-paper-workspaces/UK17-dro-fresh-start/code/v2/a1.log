@@ -1,0 +1,11 @@
+[A1 control_false] cells 390 retained 390 dropped 0  m=-3,258 (steps=step_2021_06+step_2023_10)  max=12,649 (steps=none)  z=0.092  -> OVERTURNED  [108.0s]
+[A1 control_true] cells 390 retained 390 dropped 0  m=7,670 (steps=step_2021_06+step_2023_10)  max=23,577 (steps=none)  z=0.003  -> SURVIVES  [123.3s]
+[A1 real] cells 390 retained 390 dropped 0  m=4,100 (trend_order=5)  max=16,462 (steps=none)  z=0.003  -> SURVIVES  [94.8s]
+{
+  "control_false": "OVERTURNED",
+  "control_true": "SURVIVES",
+  "controls_pass": true,
+  "admissible": true,
+  "real": "SURVIVES",
+  "control_meta": null
+}

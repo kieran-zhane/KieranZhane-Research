@@ -1,0 +1,347 @@
+{
+  "paper": "UK-17 DRO fee abolition (JBF)",
+  "protocol": "ADVERSARIAL-PROTOCOL-V2, register attacks/ATTACK-REGISTER-V2.md",
+  "run_date": "2026-08-06",
+  "seed": 0,
+  "environment": "shared venv _shared-credit-data/.venv, deterministic",
+  "attacks": {
+    "A1": {
+      "claim": "C2/C1 envelope",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "SURVIVES",
+      "control_true_required": "SURVIVES",
+      "admissible": true,
+      "verdict": "SURVIVES",
+      "evidence": {
+        "dimensions_derived": {
+          "fit_start": 146,
+          "trend_order": 5,
+          "covid_block": 223,
+          "hac_lags": 7,
+          "step_subset": 8,
+          "seasonality": 3,
+          "announcement": 2,
+          "workday_term": 2,
+          "outcome_series": 2
+        },
+        "cells_retained": 390,
+        "cells_dropped": 0,
+        "m_min_excess": 4100,
+        "argmin_cell": "trend_order=5",
+        "max_excess": 16462,
+        "argmax_cell": "steps=none",
+        "z_share_spanning_zero": 0.0026,
+        "thresholds": "OVERTURNED m<=0 or z>=0.25; WEAKENED m<2605 or z in [0.10,0.25)",
+        "lowest_cells": [
+          {
+            "cell": "trend_order=5",
+            "excess": 4100.047004665801,
+            "lo95": NaN,
+            "hi95": NaN,
+            "pct": 9.802872952716001
+          },
+          {
+            "cell": "trend_order=4",
+            "excess": 5746.534203265495,
+            "lo95": -15687.55,
+            "hi95": 19649.850000000006,
+            "pct": 14.3025227303043
+          },
+          {
+            "cell": "trend_order=3",
+            "excess": 6421.316897026241,
+            "lo95": 187.95000000000002,
+            "hi95": 11365.300000000001,
+            "pct": 16.254982808281127
+          },
+          {
+            "cell": "fit_start=2019-03",
+            "excess": 7557.687855217206,
+            "lo95": 3681.5,
+            "hi95": 11049.05,
+            "pct": 19.698246847987512
+          },
+          {
+            "cell": "fit_start=2019-06",
+            "excess": 7572.010446513763,
+            "lo95": 3693.0750000000003,
+            "hi95": 11033.400000000001,
+            "pct": 19.742947120077826
+          },
+          {
+            "cell": "fit_start=2019-05",
+            "excess": 7573.5235648511225,
+            "lo95": 3859.7000000000003,
+            "hi95": 11116.275000000001,
+            "pct": 19.747671455772277
+          }
+        ]
+      }
+    },
+    "A2": {
+      "claim": "C3 persistence",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "OVERTURNED",
+      "control_true_required": "SURVIVES",
+      "admissible": false,
+      "verdict": "UNTESTED",
+      "why_inadmissible": {
+        "control_true_min_per_month": 651,
+        "control_true_orders_with_interval_covering_zero": [
+          4,
+          5
+        ],
+        "reason": "with a genuine constant 1.247 level shift over all 27 months, the 27-month interval covers zero at trend orders 4 and 5, which the registered condition number rule admits; the attack therefore cannot return SURVIVES on any case"
+      }
+    },
+    "A3": {
+      "claim": "C4 ceiling",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "OVERTURNED",
+      "control_true_required": "SURVIVES",
+      "admissible": false,
+      "verdict": "UNTESTED",
+      "why_inadmissible": {
+        "control_true_R3": 0.87,
+        "control_true_R_by_h": {
+          "3": 0.87,
+          "6": 1.15,
+          "12": 1.312,
+          "18": 1.381,
+          "24": 1.41,
+          "27": 1.426
+        },
+        "reason": "netting the whole March deferral off a three-month numerator and a twelve-month denominator costs the ratio more than the registered decay profile supplies, so R(3)=0.87<1.00 on a case where the claim is true by construction"
+      }
+    },
+    "A4": {
+      "claim": "C5 distress shock",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "SURVIVES",
+      "control_true_required": "SURVIVES",
+      "admissible": true,
+      "verdict": "OVERTURNED",
+      "evidence": {
+        "breathing_space": {
+          "dro_ratio_trend_adj": 1.2468068656535285,
+          "B": 0.8264530394885938,
+          "did_star": 1.50862397024403,
+          "lo95": 1.401629429983837,
+          "hi95": 1.6278403098151955,
+          "mde_80": 1.1128732327493307,
+          "ctrl_actual": 89042.0,
+          "ctrl_cf": 107739.93892635312,
+          "ctrl_window": "2021-06..2024-03",
+          "ctrl_n_fit": 34
+        },
+        "ramp_test_admissible_windows": [
+          "2021-06",
+          "2021-07",
+          "2021-08",
+          "2021-09",
+          "2022-02",
+          "2022-04",
+          "2022-05",
+          "2022-06",
+          "2022-07"
+        ],
+        "B_range": [
+          {
+            "start": "2021-06",
+            "B": 0.8264530394885938
+          },
+          {
+            "start": "2021-07",
+            "B": 0.8195673445775143
+          },
+          {
+            "start": "2021-08",
+            "B": 0.8111778228000541
+          },
+          {
+            "start": "2021-09",
+            "B": 0.809978147157477
+          },
+          {
+            "start": "2022-02",
+            "B": 0.8571791368507276
+          },
+          {
+            "start": "2022-04",
+            "B": 0.8638051056531204
+          },
+          {
+            "start": "2022-05",
+            "B": 0.8639562120001041
+          },
+          {
+            "start": "2022-06",
+            "B": 0.8678516846925549
+          },
+          {
+            "start": "2022-07",
+            "B": 0.863277983831275
+          }
+        ],
+        "northern_ireland": {
+          "admissible_windows": 30,
+          "dro_ratio_trend_adj": 1.2468068656535285,
+          "B": 2.0899978320617243,
+          "did_star": 0.5965589277303645,
+          "lo95": 0.3796105308319004,
+          "hi95": 0.8708470612927149,
+          "mde_80": 1.815087974884773,
+          "ctrl_actual": 227.0,
+          "ctrl_cf": 108.61255285421558,
+          "ctrl_window": "2019-01..2024-03",
+          "ctrl_n_fit": 63
+        },
+        "scotland": {
+          "admissible_windows": 0
+        },
+        "thresholds": "OVERTURNED if B outside [0.893,1.12] or DiD* interval covers 1.00"
+      }
+    },
+    "A5": {
+      "claim": "C6 deprivation",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "WEAKENED",
+      "control_true_required": "SURVIVES",
+      "admissible": false,
+      "verdict": "UNTESTED",
+      "why_inadmissible": {
+        "control_true_MDE_emp_pct_per_sd": 3.32,
+        "control_true_F": 16,
+        "control_true_z_delta": -0.95,
+        "reason": "on a panel with a zero gradient by construction the empirical MDE is 3.32 per cent per SD, above the 2.97 the registered SURVIVES band requires, so the attack cannot acquit; the live-instrument scan does fire, 16 of 40 cells, so the instrument is not dead"
+      }
+    },
+    "A6": {
+      "claim": "C1 placebo",
+      "control_false_verdict": "OVERTURNED",
+      "control_false_required": "OVERTURNED",
+      "control_true_verdict": "WEAKENED",
+      "control_true_required": "SURVIVES",
+      "admissible": false,
+      "verdict": "UNTESTED",
+      "why_inadmissible": {
+        "control_true_observed_pct": 18.7,
+        "control_true_q99": 17.3,
+        "control_true_max": 20.3,
+        "n_placebos_derived": 38,
+        "reason": "on a series with a genuine 24.7 per cent step the derived placebo maximum is +20.3 per cent, above the registered 18.1 ceiling, so the attack returns WEAKENED on a case where the claim is true"
+      }
+    }
+  },
+  "mechanical": {
+    "M_A": {
+      "verdict": "OVERTURNED",
+      "live_instances": [
+        {
+          "file": "attack.json",
+          "path": ".attack1.admissible_min_lower_bound",
+          "value": 5314.2,
+          "which": "5,314 (superseded envelope lower bound)",
+          "per_cell_datum": false,
+          "in_withdrawal_context": false
+        },
+        {
+          "file": "attack.json",
+          "path": ".verdict.attack1_min_lower_bound_excess_admissible",
+          "value": 5314.2,
+          "which": "5,314 (superseded envelope lower bound)",
+          "per_cell_datum": false,
+          "in_withdrawal_context": false
+        }
+      ]
+    },
+    "M_B": {
+      "verdict": "PASS",
+      "checks": [
+        {
+          "target": "Bartlett weights 1 - l/7 at six lags",
+          "code": "statsmodels HAC maxlags=6 via common.fit_its",
+          "agrees": true,
+          "value": [
+            1.0,
+            0.8571,
+            0.7143,
+            0.5714,
+            0.4286,
+            0.2857,
+            0.1429
+          ]
+        },
+        {
+          "target": "96-month fit sample, COVID block 2020-03 to 2021-05",
+          "code": "common.COVID_BLOCK + 02_headline PRE_START/PRE_END",
+          "agrees": true,
+          "value": 96
+        },
+        {
+          "target": "Gamma(mu/(phi-1), phi-1) gives Var = phi mu",
+          "code": "common._gamma_poisson",
+          "agrees": true,
+          "value": 12.608
+        },
+        {
+          "target": "dispersion floor max{1, .}",
+          "code": "common.fit_its line 76; 02/03/9x replicate",
+          "agrees": true,
+          "value": "max(phi, 1.0)"
+        },
+        {
+          "target": "MDE_95 = 1.96 sd(E)",
+          "code": "common.cf_summary line 136",
+          "agrees": true,
+          "value": 1709.0
+        },
+        {
+          "target": "primary and sweep differ only in bootstrap draws",
+          "code": "03_attack n_boot=4000 vs 2000",
+          "agrees": true,
+          "value": {
+            "point": 9090.9,
+            "ci_4000": [
+              7416,
+              10864
+            ],
+            "ci_2000": [
+              7409,
+              10837
+            ]
+          }
+        }
+      ],
+      "byte_identical_rerun": "02, 03, 04 and 9x re-run in order on the shared venv; sha256 of all six results JSON files unchanged"
+    },
+    "M_C": {
+      "source_value": 9627.760734126387,
+      "correct_rounding": "9,628",
+      "counts": {
+        "RESULTS.md": {
+          "9,627": 2,
+          "9,628": 1
+        },
+        "MANUSCRIPT.md": {
+          "9,627": 1,
+          "9,628": 6
+        }
+      },
+      "verdict": "one quantity printed as two numbers; 9,628 is correct"
+    }
+  },
+  "claim_status": {
+    "C1 headline 9,091 / +24.7 per cent": "NOT DIRECTLY ATTACKED; supported indirectly by A1 SURVIVES; its placebo support is UNTESTED (A6 inadmissible)",
+    "C2 envelope 2,605 to 11,896": "SURVIVES (A1)",
+    "C3 persistence 804 a month at 27 months": "UNTESTED (A2 inadmissible)",
+    "C4 fee-attributable, ceiling adds nothing": "UNTESTED (A3 inadmissible)",
+    "C5 distress shock rejected by Breathing Space": "OVERTURNED (A4)",
+    "C6 deprivation null": "UNTESTED (A5 inadmissible)"
+  }
+}

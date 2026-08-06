@@ -45,3 +45,9 @@ __pycache__/
 .ep_online_key
 *.key
 .secrets/
+
+# Regenerable analysis intermediates. GitHub rejects files over 100 MB, and a
+# 222 MB grid pickle from UK-M4's v2 run blocked a push on 2026-08-06. These are
+# derived artefacts: the code that writes them is tracked, so they rebuild.
+05-paper-workspaces/*/results/*.pkl
+05-paper-workspaces/*/attacks/**/*.pkl

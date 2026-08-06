@@ -1,0 +1,103 @@
+{
+  "M_A_withdrawal_sweep_code_and_results": {
+    "n_json_hits": 13,
+    "n_json_live": 2,
+    "live_json": [
+      {
+        "file": "attack.json",
+        "path": ".attack1.admissible_min_lower_bound",
+        "value": 5314.2,
+        "which": "5,314 (superseded envelope lower bound)",
+        "per_cell_datum": false,
+        "in_withdrawal_context": false
+      },
+      {
+        "file": "attack.json",
+        "path": ".verdict.attack1_min_lower_bound_excess_admissible",
+        "value": 5314.2,
+        "which": "5,314 (superseded envelope lower bound)",
+        "per_cell_datum": false,
+        "in_withdrawal_context": false
+      }
+    ],
+    "n_code_hits": 4,
+    "live_code": [],
+    "verdict": "OVERTURNED"
+  },
+  "M_B_methods_against_code": {
+    "checks": [
+      {
+        "target": "Bartlett weights 1 - l/7 at six lags",
+        "code": "statsmodels HAC maxlags=6 via common.fit_its",
+        "agrees": true,
+        "value": [
+          1.0,
+          0.8571,
+          0.7143,
+          0.5714,
+          0.4286,
+          0.2857,
+          0.1429
+        ]
+      },
+      {
+        "target": "96-month fit sample, COVID block 2020-03 to 2021-05",
+        "code": "common.COVID_BLOCK + 02_headline PRE_START/PRE_END",
+        "agrees": true,
+        "value": 96
+      },
+      {
+        "target": "Gamma(mu/(phi-1), phi-1) gives Var = phi mu",
+        "code": "common._gamma_poisson",
+        "agrees": true,
+        "value": 12.608
+      },
+      {
+        "target": "dispersion floor max{1, .}",
+        "code": "common.fit_its line 76; 02/03/9x replicate",
+        "agrees": true,
+        "value": "max(phi, 1.0)"
+      },
+      {
+        "target": "MDE_95 = 1.96 sd(E)",
+        "code": "common.cf_summary line 136",
+        "agrees": true,
+        "value": 1709.0
+      },
+      {
+        "target": "primary and sweep differ only in bootstrap draws",
+        "code": "03_attack n_boot=4000 vs 2000",
+        "agrees": true,
+        "value": {
+          "point": 9090.9,
+          "ci_4000": [
+            7416,
+            10864
+          ],
+          "ci_2000": [
+            7409,
+            10837
+          ]
+        }
+      }
+    ],
+    "byte_identical_rerun": true,
+    "byte_identical_note": "02, 03, 04 and 9x re-run in order on the shared venv; sha256 of all six results JSON files unchanged",
+    "verdict": "PASS"
+  },
+  "M_C_consistency": {
+    "source_value": 9627.760734126387,
+    "correct_rounding": "9,628",
+    "counts": {
+      "RESULTS.md": {
+        "9,627": 2,
+        "9,628": 1
+      },
+      "MANUSCRIPT.md": {
+        "9,627": 1,
+        "9,628": 6
+      }
+    },
+    "verdict": "one quantity printed as two numbers; 9,628 is correct"
+  }
+}

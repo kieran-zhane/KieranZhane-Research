@@ -1,0 +1,109 @@
+{
+  "B": 10,
+  "attack": {
+    "n_declined_all": 22389,
+    "n_common": 9931,
+    "arms": {
+      "scorecard": {
+        "drop_raw": 0.41272782197160407,
+        "drop_matched": 0.26699224650085585,
+        "regime_raw": 0.5550297049642533,
+        "regime_matched": 0.7015406303494109,
+        "boot_raw_mean": 0.9677575269358574,
+        "boot_matched_mean": 0.9685328768502668
+      },
+      "gbm": {
+        "drop_raw": 0.2035545262309939,
+        "drop_matched": 0.14196959017218813,
+        "regime_raw": 0.6537106031618165,
+        "regime_matched": 0.7162420702849662,
+        "boot_raw_mean": 0.8572651293928104,
+        "boot_matched_mean": 0.8582116604571544
+      },
+      "mlp": {
+        "drop_raw": 0.35331789346490794,
+        "drop_matched": 0.22565703353136657,
+        "regime_raw": 0.5176719363608902,
+        "regime_matched": 0.6410230591078441,
+        "boot_raw_mean": 0.8709898298257981,
+        "boot_matched_mean": 0.8666800926392106
+      }
+    }
+  },
+  "G_raw": 0.05940992850669613,
+  "G_matched": 0.04133521296948928,
+  "control1_claim_false": {
+    "detail": {
+      "n_declined_all": 28025,
+      "n_common": 16476,
+      "arms": {
+        "scorecard": {
+          "drop_raw": 0.41819616411750427,
+          "drop_matched": 0.27374362709395494,
+          "regime_raw": 0.5429715950473416,
+          "regime_matched": 0.688334547220199,
+          "boot_raw_mean": 0.9611677591648459,
+          "boot_matched_mean": 0.962078174314154
+        },
+        "sc_b1": {
+          "drop_raw": 0.39453143966982274,
+          "drop_matched": 0.2508861374119933,
+          "regime_raw": 0.5411507647487254,
+          "regime_matched": 0.6832362223840738,
+          "boot_raw_mean": 0.9356822044185481,
+          "boot_matched_mean": 0.9341223597960671
+        },
+        "sc_b2": {
+          "drop_raw": 0.4209698956057296,
+          "drop_matched": 0.2808752124302014,
+          "regime_raw": 0.5501335275552318,
+          "regime_matched": 0.692461762563729,
+          "boot_raw_mean": 0.9711034231609614,
+          "boot_matched_mean": 0.9733369749939305
+        }
+      }
+    },
+    "G_raw": -0.0027737314882253505,
+    "G_matched": -0.007131585336246471,
+    "verdict": "OVERTURNED"
+  },
+  "control1_pass": true,
+  "control2_claim_true": {
+    "detail": {
+      "n_declined_all": 22389,
+      "n_common": 9931,
+      "arms": {
+        "scorecard": {
+          "drop_raw": 0.41272782197160407,
+          "drop_matched": 0.26699224650085585,
+          "regime_raw": 0.5550297049642533,
+          "regime_matched": 0.7015406303494109,
+          "boot_raw_mean": 0.9677575269358574,
+          "boot_matched_mean": 0.9685328768502668
+        },
+        "gbm": {
+          "drop_raw": -0.1427348706071896,
+          "drop_matched": -0.14178833954284564,
+          "regime_raw": 1.0,
+          "regime_matched": 1.0,
+          "boot_raw_mean": 0.8572651293928104,
+          "boot_matched_mean": 0.8582116604571544
+        },
+        "mlp": {
+          "drop_raw": -0.1290101701742019,
+          "drop_matched": -0.13331990736078936,
+          "regime_raw": 1.0,
+          "regime_matched": 1.0,
+          "boot_raw_mean": 0.8709898298257981,
+          "boot_matched_mean": 0.8666800926392106
+        }
+      }
+    },
+    "G_raw": 0.541737992145806,
+    "G_matched": 0.4003121538616452,
+    "verdict": "SURVIVES"
+  },
+  "control2_pass": true,
+  "admissible": true,
+  "verdict": "WEAKENED"
+}

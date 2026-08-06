@@ -1,0 +1,62 @@
+{
+  "tolerance_matched": 0.002,
+  "tolerance_ctrl2": 0.0005,
+  "models": {
+    "scorecard": {
+      "r_pre": 0.251975,
+      "q_matched_recomputed": 0.05873742552104552,
+      "published_matched": 0.05873742552104552,
+      "abs_diff_matched": 0.0,
+      "q_raw_recomputed": 0.039477566983902854,
+      "published_raw": 0.039477566983902854,
+      "abs_diff_raw": 0.0,
+      "sign_matched_minus_raw_recomputed": 1,
+      "sign_matched_minus_raw_published": 1,
+      "jaccard_declined_sets": 0.5682684577682114,
+      "control1_q_inverted": 0.004418626059709014,
+      "control1_flags_mismatch": true,
+      "control2_q_pre": 0.006006399566353305,
+      "control2_published_tau_pre": 0.006006445607406027,
+      "control2_within_tol": true
+    },
+    "gbm": {
+      "r_pre": 0.2521333333333333,
+      "q_matched_recomputed": 0.04767389598637817,
+      "published_matched": 0.04767389598637817,
+      "abs_diff_matched": 0.0,
+      "q_raw_recomputed": 0.0407470241189003,
+      "published_raw": 0.0407470241189003,
+      "abs_diff_raw": 0.0,
+      "sign_matched_minus_raw_recomputed": 1,
+      "sign_matched_minus_raw_published": 1,
+      "jaccard_declined_sets": 0.4895628200078771,
+      "control1_q_inverted": 0.003053071735271563,
+      "control1_flags_mismatch": true,
+      "control2_q_pre": 0.005196065834785497,
+      "control2_published_tau_pre": 0.005196323269046843,
+      "control2_within_tol": true
+    },
+    "mlp": {
+      "r_pre": 0.2533166666666667,
+      "q_matched_recomputed": 0.06188244697323969,
+      "published_matched": 0.06188244697323969,
+      "abs_diff_matched": 0.0,
+      "q_raw_recomputed": 0.04551148201328047,
+      "published_raw": 0.04551148201328047,
+      "abs_diff_raw": 0.0,
+      "sign_matched_minus_raw_recomputed": 1,
+      "sign_matched_minus_raw_published": 1,
+      "jaccard_declined_sets": 0.4642581888246628,
+      "control1_q_inverted": 0.0031462737011324292,
+      "control1_flags_mismatch": true,
+      "control2_q_pre": 0.0055383522801514635,
+      "control2_published_tau_pre": 0.005538302941994181,
+      "control2_within_tol": true
+    }
+  },
+  "control1_pass": true,
+  "control2_pass": true,
+  "admissible": true,
+  "jaccard_min": 0.4642581888246628,
+  "verdict": "WEAKENED"
+}

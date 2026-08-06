@@ -1,0 +1,310 @@
+{
+  "attack": "A4",
+  "pool": [
+    "gas_share",
+    "rural_share",
+    "lad19cd",
+    "flat_share",
+    "social_share",
+    "gasflag_share",
+    "mean_floor_area",
+    "gas_share2"
+  ],
+  "lattice_size": 191,
+  "thresholds": {
+    "surv_le": 0.035,
+    "over_gt": 0.0479
+  },
+  "control_claim_false": {
+    "world": "WORLD-PRICE",
+    "want": "OVERTURNED",
+    "pop_C_value": 0.1599,
+    "n_specifications": 191,
+    "lattice_max": 0.1605,
+    "argmax": [
+      "gas_share",
+      "gasflag_share"
+    ],
+    "argmax_lsoas": 32843,
+    "top10": [
+      {
+        "C": 0.1605,
+        "covariates": [
+          "gas_share",
+          "gasflag_share"
+        ]
+      },
+      {
+        "C": 0.1599,
+        "covariates": [
+          "rural_share"
+        ]
+      },
+      {
+        "C": 0.1597,
+        "covariates": [
+          "gas_share",
+          "rural_share",
+          "gasflag_share"
+        ]
+      },
+      {
+        "C": 0.1593,
+        "covariates": [
+          "gasflag_share"
+        ]
+      },
+      {
+        "C": 0.1588,
+        "covariates": [
+          "rural_share",
+          "gasflag_share"
+        ]
+      },
+      {
+        "C": 0.1583,
+        "covariates": [
+          "gas_share",
+          "gasflag_share",
+          "gas_share2"
+        ]
+      },
+      {
+        "C": 0.1572,
+        "covariates": [
+          "gas_share",
+          "rural_share"
+        ]
+      },
+      {
+        "C": 0.157,
+        "covariates": [
+          "gas_share"
+        ]
+      },
+      {
+        "C": 0.157,
+        "covariates": [
+          "gas_share",
+          "rural_share",
+          "gasflag_share",
+          "gas_share2"
+        ]
+      },
+      {
+        "C": 0.1557,
+        "covariates": [
+          "gas_share",
+          "flat_share",
+          "gasflag_share",
+          "gas_share2"
+        ]
+      }
+    ],
+    "bottom5": [
+      {
+        "C": 0.0181,
+        "covariates": [
+          "gas_share",
+          "lad19cd",
+          "flat_share",
+          "mean_floor_area",
+          "gas_share2"
+        ]
+      },
+      {
+        "C": 0.0181,
+        "covariates": [
+          "gas_share",
+          "lad19cd",
+          "flat_share",
+          "social_share",
+          "mean_floor_area",
+          "gas_share2"
+        ]
+      },
+      {
+        "C": 0.018,
+        "covariates": [
+          "gas_share",
+          "lad19cd",
+          "flat_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": 0.0179,
+        "covariates": [
+          "gas_share",
+          "rural_share",
+          "lad19cd",
+          "flat_share",
+          "social_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": 0.0175,
+        "covariates": [
+          "gas_share",
+          "lad19cd",
+          "flat_share",
+          "social_share",
+          "mean_floor_area"
+        ]
+      }
+    ],
+    "verdict": "OVERTURNED",
+    "reference_rows": {
+      "lad19cd": 0.0484,
+      "rural_share": 0.1599,
+      "gas_share": 0.157
+    },
+    "secondary_attribution": {
+      "lad19cd_alone": 0.0484,
+      "verdict_attribution": "SURVIVES",
+      "rural_share_alone": 0.1599,
+      "verdict_rural_only": "SURVIVES"
+    }
+  },
+  "control_claim_true": {
+    "world": "WORLD-GAS",
+    "want": "SURVIVES",
+    "pop_C_value": 0.1603,
+    "n_specifications": 191,
+    "lattice_max": 0.1904,
+    "argmax": [
+      "flat_share"
+    ],
+    "argmax_lsoas": 32843,
+    "top10": [
+      {
+        "C": 0.1904,
+        "covariates": [
+          "flat_share"
+        ]
+      },
+      {
+        "C": 0.174,
+        "covariates": [
+          "flat_share",
+          "social_share"
+        ]
+      },
+      {
+        "C": 0.151,
+        "covariates": [
+          "lad19cd"
+        ]
+      },
+      {
+        "C": 0.1417,
+        "covariates": [
+          "lad19cd",
+          "flat_share"
+        ]
+      },
+      {
+        "C": 0.1417,
+        "covariates": [
+          "lad19cd",
+          "social_share"
+        ]
+      },
+      {
+        "C": 0.1375,
+        "covariates": [
+          "social_share"
+        ]
+      },
+      {
+        "C": 0.136,
+        "covariates": [
+          "lad19cd",
+          "flat_share",
+          "social_share"
+        ]
+      },
+      {
+        "C": 0.0786,
+        "covariates": [
+          "rural_share",
+          "lad19cd",
+          "flat_share"
+        ]
+      },
+      {
+        "C": 0.0741,
+        "covariates": [
+          "rural_share",
+          "lad19cd",
+          "flat_share",
+          "social_share"
+        ]
+      },
+      {
+        "C": 0.0732,
+        "covariates": [
+          "rural_share"
+        ]
+      }
+    ],
+    "bottom5": [
+      {
+        "C": -0.0148,
+        "covariates": [
+          "rural_share",
+          "social_share",
+          "gasflag_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": -0.0249,
+        "covariates": [
+          "social_share",
+          "gasflag_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": -0.0251,
+        "covariates": [
+          "gasflag_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": -0.0259,
+        "covariates": [
+          "rural_share",
+          "flat_share",
+          "social_share",
+          "mean_floor_area"
+        ]
+      },
+      {
+        "C": -0.0288,
+        "covariates": [
+          "rural_share",
+          "flat_share",
+          "mean_floor_area"
+        ]
+      }
+    ],
+    "verdict": "OVERTURNED",
+    "reference_rows": {
+      "lad19cd": 0.151,
+      "rural_share": 0.0732,
+      "gas_share": 0.0259
+    },
+    "secondary_attribution": {
+      "lad19cd_alone": 0.151,
+      "verdict_attribution": "SURVIVES",
+      "rural_share_alone": 0.0732,
+      "verdict_rural_only": "SURVIVES"
+    }
+  },
+  "admissible": false,
+  "result": "INADMISSIBLE: claim recorded UNTESTED"
+}

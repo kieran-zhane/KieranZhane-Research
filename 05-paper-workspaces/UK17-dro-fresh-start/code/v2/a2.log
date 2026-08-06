@@ -1,0 +1,12 @@
+[A2 control_false] cells 30 orders [1, 2, 3, 4, 5] min per-month -119 min r -0.199 spanning 4 -> OVERTURNED
+    order 1: E27     -3,222 [    -6,327,      -193]     -119/month     -3.7%  r=-0.199
+    order 2: E27       -770 [   -10,806,     8,002]      -29/month     -0.9%  r=-0.044
+    order 3: E27      6,902 [   -10,137,    19,773]      256/month     +9.1%  r=0.326
+    order 4: E27      9,731 [   -42,058,    34,950]      360/month    +13.3%  r=0.435
+    order 5: E27     38,398 [  -618,650,    77,252]    1,422/month    +86.0%  r=1.050
+[A2 control_true] cells 30 orders [1, 2, 3, 4, 5] min per-month 651 min r 1.087 spanning 2 -> OVERTURNED
+    order 1: E27     17,586 [    14,481,    20,615]      651/month    +20.4%  r=1.087
+    order 2: E27     20,038 [    10,002,    28,810]      742/month    +23.9%  r=1.147
+    order 3: E27     27,710 [    10,671,    40,581]    1,026/month    +36.4%  r=1.308
+    order 4: E27     30,539 [   -21,250,    55,758]    1,131/month    +41.7%  r=1.363
+    order 5: E27     59,206 [  -597,842,    98,060]    2,193/month   +132.6%  r=1.618

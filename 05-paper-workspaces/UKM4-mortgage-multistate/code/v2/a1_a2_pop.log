@@ -1,0 +1,15 @@
+A1/A2 population scan: 107 quarters, 4 workers
+  10/107 (197s) last=2001Q3
+  20/107 (895s) last=2003Q2
+  30/107 (1307s) last=2006Q2
+  40/107 (1549s) last=2008Q4
+  50/107 (2141s) last=2011Q3
+  60/107 (2627s) last=2014Q1
+  70/107 (2891s) last=2017Q1
+  80/107 (3077s) last=2018Q3
+  90/107 (3464s) last=2021Q2
+  100/107 (3591s) last=2024Q1
+  107/107 (3605s) last=2024Q3
+A1 SURVIVES  bac n_pre=0/9,336,014  pdef n_pre=0/15,137,229
+A2 OVERTURNED  R_pop=2 rate=0.000222 q=0.9216
+rows=2,800,558,227 total 3606s

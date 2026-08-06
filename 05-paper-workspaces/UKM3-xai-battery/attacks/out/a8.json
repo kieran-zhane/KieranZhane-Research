@@ -1,0 +1,568 @@
+{
+  "n_clauses": 21,
+  "clauses": [
+    {
+      "clause": "Another challenge for financial institutions relates to the explainability and interpretability of the results of ML mod",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "section 4.3, paragraph 30, page 10",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        10
+      ],
+      "cited_page": 10,
+      "at_cited_page": true,
+      "cited_paragraph": "30",
+      "paragraph_marker_matches": true,
+      "cited_section": "4.3",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "detect which risk drivers influence model prediction the most",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 21",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        21
+      ],
+      "cited_page": 21,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "should be robust, accurate and actionable",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 64, page 24",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        25
+      ],
+      "cited_page": 24,
+      "at_cited_page": false,
+      "cited_paragraph": "64",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the contribution of the individual key risk drivers to each given prediction",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 62(b), page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        24
+      ],
+      "cited_page": 23,
+      "at_cited_page": false,
+      "cited_paragraph": "62",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "evaluating the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.3, paragraph 43(a), page 19",
+      "found_verbatim": false,
+      "found_case_insensitive": false,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        20
+      ],
+      "cited_page": 19,
+      "at_cited_page": false,
+      "cited_paragraph": "43",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.3",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the parameters of the model should generally be stable",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 22",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        22
+      ],
+      "cited_page": 22,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "acceptable monitoring, validation and explainability of the methodology and of the model outcomes",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 20",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        20
+      ],
+      "cited_page": 20,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "whether the selected risk drivers contribute to the risk assessment in line with their economic meaning",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "section 4, paragraph 19(b), page 8",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        8,
+        22
+      ],
+      "cited_page": 8,
+      "at_cited_page": true,
+      "cited_paragraph": "19",
+      "paragraph_marker_matches": true,
+      "cited_section": "4",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "Assess the economic relationship of each risk driver with the output variable to ensure that the model estimates are pla",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 21",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        21
+      ],
+      "cited_page": 21,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "to ensure the economic rationale of ML-based internal models and their risk drivers",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 61, page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        24
+      ],
+      "cited_page": 23,
+      "at_cited_page": false,
+      "cited_paragraph": "61",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the risk parameter estimates must be plausible and intuitive",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 62, page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        24
+      ],
+      "cited_page": 23,
+      "at_cited_page": false,
+      "cited_paragraph": "62",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 64, page 24",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        25
+      ],
+      "cited_page": 24,
+      "at_cited_page": false,
+      "cited_paragraph": "64",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "monitor the performance of the component or of the internal model, analyse how the updates affect the outputs of the int",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.2.2, paragraph 41, page 18",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        19
+      ],
+      "cited_page": 18,
+      "at_cited_page": false,
+      "cited_paragraph": "41",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.2.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "in subsequent releases of the model",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        23
+      ],
+      "cited_page": 23,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "monitor the performance of the component or of the internal model, analyse how the updates affect the outputs of the int",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.2.2, paragraph 41, page 18",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        19
+      ],
+      "cited_page": 18,
+      "at_cited_page": false,
+      "cited_paragraph": "41",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.2.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 64, page 24",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        25
+      ],
+      "cited_page": 24,
+      "at_cited_page": false,
+      "cited_paragraph": "64",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "in subsequent releases of the model",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        23
+      ],
+      "cited_page": 23,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters selected a",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.3, paragraph 43(a), page 19",
+      "found_verbatim": false,
+      "found_case_insensitive": false,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        20
+      ],
+      "cited_page": 19,
+      "at_cited_page": false,
+      "cited_paragraph": "43",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.3",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the parameters of the model should generally be stable",
+      "doc": "EBA/REP/2023/28",
+      "anchor": "Annex I, page 22",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        22
+      ],
+      "cited_page": 22,
+      "at_cited_page": true,
+      "cited_paragraph": null,
+      "paragraph_marker_matches": null,
+      "cited_section": null,
+      "cited_annex": "I",
+      "annex_ok": true,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 64, page 24",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        25
+      ],
+      "cited_page": 24,
+      "at_cited_page": false,
+      "cited_paragraph": "64",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    },
+    {
+      "clause": "the individual key risk drivers to each given prediction",
+      "doc": "ECB Guide to Internal Models, July 2025",
+      "anchor": "section 9.7.2, paragraph 62(b), page 23",
+      "found_verbatim": true,
+      "found_case_insensitive": true,
+      "found_footnote_stripped": true,
+      "pages_found": [
+        24
+      ],
+      "cited_page": 23,
+      "at_cited_page": false,
+      "cited_paragraph": "62",
+      "paragraph_marker_matches": true,
+      "cited_section": "9.7.2",
+      "cited_annex": null,
+      "annex_ok": null,
+      "at_cited_anchor": true
+    }
+  ],
+  "sources": {
+    "2": {
+      "name": "EBA/REP/2023/28",
+      "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Reports/2023/1061483/Follow-up%20report%20on%20machine%20learning%20for%20IRB%20models.pdf",
+      "pages": 24
+    },
+    "3": {
+      "name": "ECB Guide to Internal Models, July 2025",
+      "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guide202507.en.pdf",
+      "pages": 370
+    }
+  },
+  "control1_claim_false": {
+    "clause": "adequately explainable",
+    "doc": "ECB Guide to Internal Models, July 2025",
+    "anchor": "section 9.7.2, paragraph 62, page 23",
+    "found_verbatim": false,
+    "found_case_insensitive": false,
+    "found_footnote_stripped": false,
+    "pages_found": [],
+    "cited_page": 23,
+    "at_cited_page": null,
+    "cited_paragraph": "62",
+    "paragraph_marker_matches": null,
+    "cited_section": "9.7.2",
+    "cited_annex": null,
+    "annex_ok": null,
+    "at_cited_anchor": null
+  },
+  "control1_pass": true,
+  "control2_claim_true": {
+    "clause": "plausible and intuitive",
+    "doc": "ECB Guide to Internal Models, July 2025",
+    "anchor": "section 9.7.2, paragraph 62, page 23",
+    "found_verbatim": true,
+    "found_case_insensitive": true,
+    "found_footnote_stripped": true,
+    "pages_found": [
+      24,
+      113
+    ],
+    "cited_page": 23,
+    "at_cited_page": false,
+    "cited_paragraph": "62",
+    "paragraph_marker_matches": true,
+    "cited_section": "9.7.2",
+    "cited_annex": null,
+    "annex_ok": null,
+    "at_cited_anchor": true
+  },
+  "control2_pass": true,
+  "admissible": true,
+  "n_absent": 2,
+  "n_off_anchor": 0,
+  "n_page_mismatch": 12,
+  "absent_clauses": [
+    "evaluating the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters",
+    "the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters selected a"
+  ],
+  "absent_but_present_footnote_stripped": [
+    "evaluating the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters",
+    "the stability and robustness of the outcomes with respect to other possible approaches taken, hyperparameters selected a"
+  ],
+  "page_mismatch": [
+    {
+      "clause": "should be robust, accurate and actionable",
+      "doc": "ECB",
+      "cited_page": 24,
+      "pages_found": [
+        25
+      ]
+    },
+    {
+      "clause": "the contribution of the individual key risk drivers to each ",
+      "doc": "ECB",
+      "cited_page": 23,
+      "pages_found": [
+        24
+      ]
+    },
+    {
+      "clause": "evaluating the stability and robustness of the outcomes with",
+      "doc": "ECB",
+      "cited_page": 19,
+      "pages_found": [
+        20
+      ]
+    },
+    {
+      "clause": "to ensure the economic rationale of ML-based internal models",
+      "doc": "ECB",
+      "cited_page": 23,
+      "pages_found": [
+        24
+      ]
+    },
+    {
+      "clause": "the risk parameter estimates must be plausible and intuitive",
+      "doc": "ECB",
+      "cited_page": 23,
+      "pages_found": [
+        24
+      ]
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB",
+      "cited_page": 24,
+      "pages_found": [
+        25
+      ]
+    },
+    {
+      "clause": "monitor the performance of the component or of the internal ",
+      "doc": "ECB",
+      "cited_page": 18,
+      "pages_found": [
+        19
+      ]
+    },
+    {
+      "clause": "monitor the performance of the component or of the internal ",
+      "doc": "ECB",
+      "cited_page": 18,
+      "pages_found": [
+        19
+      ]
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB",
+      "cited_page": 24,
+      "pages_found": [
+        25
+      ]
+    },
+    {
+      "clause": "the stability and robustness of the outcomes with respect to",
+      "doc": "ECB",
+      "cited_page": 19,
+      "pages_found": [
+        20
+      ]
+    },
+    {
+      "clause": "robust, accurate and actionable",
+      "doc": "ECB",
+      "cited_page": 24,
+      "pages_found": [
+        25
+      ]
+    },
+    {
+      "clause": "the individual key risk drivers to each given prediction",
+      "doc": "ECB",
+      "cited_page": 23,
+      "pages_found": [
+        24
+      ]
+    }
+  ],
+  "verdict": "OVERTURNED",
+  "diagnostic_verdict_footnote_stripped": "WEAKENED"
+}

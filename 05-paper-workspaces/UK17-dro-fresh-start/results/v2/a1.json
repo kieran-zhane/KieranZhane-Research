@@ -1,0 +1,271 @@
+{
+  "control_false": {
+    "tag": "control_false",
+    "n_cells_built": 390,
+    "n_retained": 390,
+    "n_dropped": 0,
+    "dropped": [],
+    "dimension_cardinality": {
+      "fit_start": 146,
+      "trend_order": 5,
+      "covid_block": 223,
+      "hac_lags": 7,
+      "step_subset": 8,
+      "seasonality": 3,
+      "announcement": 2,
+      "workday_term": 2,
+      "outcome_series": 2
+    },
+    "m_min_excess": -3257.9136449971193,
+    "argmin": {
+      "cell": "steps=step_2021_06+step_2023_10",
+      "excess": -3257.9136449971193,
+      "lo95": -5927.025,
+      "hi95": -687.724999999999,
+      "pct": -6.95215664831248,
+      "n_fit": 96,
+      "p": 17
+    },
+    "argmax": {
+      "cell": "steps=none",
+      "excess": 12649.14861560876,
+      "lo95": 4725.475,
+      "hi95": 18884.05,
+      "pct": 40.86321868754634,
+      "n_fit": 96,
+      "p": 15
+    },
+    "z_share_spanning_zero": 0.09230769230769231,
+    "n_spanning_zero": 36,
+    "spanning_cells": [
+      "fit_start=2016-11",
+      "fit_start=2016-12",
+      "fit_start=2017-01",
+      "fit_start=2018-02",
+      "fit_start=2018-03",
+      "fit_start=2018-04",
+      "fit_start=2018-05",
+      "fit_start=2018-06",
+      "fit_start=2018-07",
+      "fit_start=2018-08",
+      "fit_start=2018-09",
+      "fit_start=2018-10",
+      "fit_start=2019-02",
+      "fit_start=2019-03",
+      "fit_start=2019-04",
+      "fit_start=2019-05",
+      "fit_start=2019-06",
+      "fit_start=2019-07",
+      "fit_start=2019-08",
+      "fit_start=2019-09",
+      "fit_start=2019-10",
+      "fit_start=2019-11",
+      "fit_start=2019-12",
+      "fit_start=2020-01",
+      "trend_order=2"
+    ],
+    "verdict": "OVERTURNED",
+    "seconds": 108.0
+  },
+  "control_true": {
+    "tag": "control_true",
+    "n_cells_built": 390,
+    "n_retained": 390,
+    "n_dropped": 0,
+    "dropped": [],
+    "dimension_cardinality": {
+      "fit_start": 146,
+      "trend_order": 5,
+      "covid_block": 223,
+      "hac_lags": 7,
+      "step_subset": 8,
+      "seasonality": 3,
+      "announcement": 2,
+      "workday_term": 2,
+      "outcome_series": 2
+    },
+    "m_min_excess": 7670.086355002881,
+    "argmin": {
+      "cell": "steps=step_2021_06+step_2023_10",
+      "excess": 7670.086355002881,
+      "lo95": 5000.975,
+      "hi95": 10240.275000000001,
+      "pct": 16.367420274612975,
+      "n_fit": 96,
+      "p": 17
+    },
+    "argmax": {
+      "cell": "steps=none",
+      "excess": 23577.14861560876,
+      "lo95": 15653.475,
+      "hi95": 29812.05,
+      "pct": 76.16624716698645,
+      "n_fit": 96,
+      "p": 15
+    },
+    "z_share_spanning_zero": 0.002564102564102564,
+    "n_spanning_zero": 1,
+    "spanning_cells": [
+      "trend_order=5"
+    ],
+    "verdict": "SURVIVES",
+    "seconds": 123.3
+  },
+  "controls_pass": true,
+  "admissible": true,
+  "real": {
+    "tag": "real",
+    "n_cells_built": 390,
+    "n_retained": 390,
+    "n_dropped": 0,
+    "dropped": [],
+    "dimension_cardinality": {
+      "fit_start": 146,
+      "trend_order": 5,
+      "covid_block": 223,
+      "hac_lags": 7,
+      "step_subset": 8,
+      "seasonality": 3,
+      "announcement": 2,
+      "workday_term": 2,
+      "outcome_series": 2
+    },
+    "m_min_excess": 4100.047004665801,
+    "argmin": {
+      "cell": "trend_order=5",
+      "excess": 4100.047004665801,
+      "lo95": NaN,
+      "hi95": NaN,
+      "pct": 9.802872952716001,
+      "n_fit": 96,
+      "p": 22
+    },
+    "argmax": {
+      "cell": "steps=none",
+      "excess": 16462.467846748237,
+      "lo95": 10882.7,
+      "hi95": 21209.025,
+      "pct": 55.875943592076105,
+      "n_fit": 96,
+      "p": 15
+    },
+    "z_share_spanning_zero": 0.002564102564102564,
+    "n_spanning_zero": 1,
+    "spanning_cells": [
+      "trend_order=4"
+    ],
+    "verdict": "SURVIVES",
+    "seconds": 94.8,
+    "cells_sorted": [
+      {
+        "cell": "trend_order=5",
+        "excess": 4100.047004665801,
+        "lo95": NaN,
+        "hi95": NaN,
+        "pct": 9.802872952716001
+      },
+      {
+        "cell": "trend_order=4",
+        "excess": 5746.534203265495,
+        "lo95": -15687.55,
+        "hi95": 19649.850000000006,
+        "pct": 14.3025227303043
+      },
+      {
+        "cell": "trend_order=3",
+        "excess": 6421.316897026241,
+        "lo95": 187.95000000000002,
+        "hi95": 11365.300000000001,
+        "pct": 16.254982808281127
+      },
+      {
+        "cell": "fit_start=2019-03",
+        "excess": 7557.687855217206,
+        "lo95": 3681.5,
+        "hi95": 11049.05,
+        "pct": 19.698246847987512
+      },
+      {
+        "cell": "fit_start=2019-06",
+        "excess": 7572.010446513763,
+        "lo95": 3693.0750000000003,
+        "hi95": 11033.400000000001,
+        "pct": 19.742947120077826
+      },
+      {
+        "cell": "fit_start=2019-05",
+        "excess": 7573.5235648511225,
+        "lo95": 3859.7000000000003,
+        "hi95": 11116.275000000001,
+        "pct": 19.747671455772277
+      },
+      {
+        "cell": "fit_start=2019-04",
+        "excess": 7588.130263921099,
+        "lo95": 3709.5750000000003,
+        "hi95": 11074.0,
+        "pct": 19.793296417156082
+      },
+      {
+        "cell": "fit_start=2019-09",
+        "excess": 7595.497110871074,
+        "lo95": 3851.975,
+        "hi95": 10991.1,
+        "pct": 19.816320427743726
+      },
+      {
+        "cell": "fit_start=2019-11",
+        "excess": 7617.3229514229315,
+        "lo95": 3858.85,
+        "hi95": 11121.600000000002,
+        "pct": 19.884585906275596
+      },
+      {
+        "cell": "fit_start=2019-10",
+        "excess": 7631.391644873474,
+        "lo95": 3603.725,
+        "hi95": 11103.125,
+        "pct": 19.928630318933706
+      },
+      {
+        "cell": "fit_start=2019-12",
+        "excess": 7654.921604130548,
+        "lo95": 3976.675,
+        "hi95": 11040.05,
+        "pct": 20.002367188661818
+      },
+      {
+        "cell": "fit_start=2019-07",
+        "excess": 7669.021317438535,
+        "lo95": 4056.75,
+        "hi95": 10978.1,
+        "pct": 20.04659554281476
+      },
+      {
+        "cell": "trend_order=2",
+        "excess": 7686.513642429527,
+        "lo95": 4236.725,
+        "hi95": 10813.150000000001,
+        "pct": 20.101511264207627
+      },
+      {
+        "cell": "fit_start=2019-08",
+        "excess": 7692.961046687982,
+        "lo95": 3932.775,
+        "hi95": 11013.675000000003,
+        "pct": 20.121765036079896
+      },
+      {
+        "cell": "fit_start=2020-01",
+        "excess": 7700.548034993051,
+        "lo95": 4101.925,
+        "hi95": 10879.05,
+        "pct": 20.145607429617595
+      }
+    ]
+  },
+  "control_meta": {
+    "phi_false": 18.31771262998427,
+    "phi_true": 18.31771262998427
+  }
+}

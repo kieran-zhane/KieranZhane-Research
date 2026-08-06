@@ -1,0 +1,134 @@
+{
+  "R": 100,
+  "n_repeats_released": 10,
+  "models": {
+    "scorecard": {
+      "modal_from": "credit_score",
+      "modal_to": "original_interest_rate",
+      "persistence_modal": 1.0,
+      "persistence_credit_score_to_rate": 1.0
+    },
+    "gbm": {
+      "modal_from": "credit_score",
+      "modal_to": "credit_score",
+      "persistence_modal": 0.0,
+      "persistence_credit_score_to_rate": 0.0
+    },
+    "mlp": {
+      "modal_from": "credit_score",
+      "modal_to": "original_interest_rate",
+      "persistence_modal": 1.0,
+      "persistence_credit_score_to_rate": 1.0
+    }
+  },
+  "gaps": {
+    "pre|scorecard": {
+      "rank1_minus_rank2_mean": 0.07777175180201938,
+      "rank1_minus_rank2_sd": 0.0017395786929773243,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "gfc|scorecard": {
+      "rank1_minus_rank2_mean": 0.006283324382768224,
+      "rank1_minus_rank2_sd": 0.0019001866353380926,
+      "modal_rank1": "original_interest_rate",
+      "rank1_distribution": {
+        "original_interest_rate": 100
+      }
+    },
+    "pre|gbm": {
+      "rank1_minus_rank2_mean": 0.11652226056688626,
+      "rank1_minus_rank2_sd": 0.0020988585707282154,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "gfc|gbm": {
+      "rank1_minus_rank2_mean": 0.032294760609008696,
+      "rank1_minus_rank2_sd": 0.0017461055222997982,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "pre|mlp": {
+      "rank1_minus_rank2_mean": 0.14878897253397996,
+      "rank1_minus_rank2_sd": 0.0025888476201863984,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "gfc|mlp": {
+      "rank1_minus_rank2_mean": 0.008217938685413378,
+      "rank1_minus_rank2_sd": 0.0019233348366772315,
+      "modal_rank1": "original_interest_rate",
+      "rank1_distribution": {
+        "original_interest_rate": 100
+      }
+    },
+    "boot|scorecard": {
+      "rank1_minus_rank2_mean": 0.07687089724264971,
+      "rank1_minus_rank2_sd": 0.0016475912946134173,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "noise|scorecard": {
+      "rank1_minus_rank2_mean": 0.13291481426949844,
+      "rank1_minus_rank2_sd": 0.002279204919419916,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "boot|mlp": {
+      "rank1_minus_rank2_mean": 0.11686146082102565,
+      "rank1_minus_rank2_sd": 0.002539687223896133,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    },
+    "noise|mlp": {
+      "rank1_minus_rank2_mean": 0.2733358061357303,
+      "rank1_minus_rank2_sd": 0.003380383152767483,
+      "modal_rank1": "credit_score",
+      "rank1_distribution": {
+        "credit_score": 100
+      }
+    }
+  },
+  "control1_claim_false": {
+    "scorecard": {
+      "persistence": 0.0,
+      "from": "credit_score",
+      "to": "credit_score"
+    },
+    "mlp": {
+      "persistence": 0.0,
+      "from": "credit_score",
+      "to": "credit_score"
+    }
+  },
+  "control2_claim_true": {
+    "scorecard": {
+      "persistence": 0.0,
+      "from": "credit_score",
+      "to": "credit_score"
+    },
+    "mlp": {
+      "persistence": 0.0,
+      "from": "credit_score",
+      "to": "credit_score"
+    }
+  },
+  "control1_pass": true,
+  "control2_pass": false,
+  "admissible": false,
+  "verdict": "INADMISSIBLE"
+}

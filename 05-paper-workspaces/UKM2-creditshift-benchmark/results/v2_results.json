@@ -1,0 +1,3041 @@
+{
+  "paper": "UK-M2 CreditShift",
+  "protocol": "adversarial v2",
+  "run_date": "2026-08-06",
+  "seed": 0,
+  "frame": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/data/processed/freddie_sample_parts",
+  "eligible_rows": 4750001,
+  "supporting": {
+    "appendix_A_two_marginals_max_abs_gap": {
+      "model": "gbm",
+      "panel": "gfc",
+      "alpha": 0.1,
+      "gap": 0.02059999999999995,
+      "cc_marginal": 0.9204,
+      "split_marginal": 0.8998
+    },
+    "appendix_A_n_cells": 50,
+    "abstract_min_default_cov_decay_over_lattice": {
+      "model": "gbm",
+      "regime": "gfc",
+      "alpha": 0.1,
+      "decay": 0.1673032262728431
+    }
+  },
+  "attacks": {
+    "A1": {
+      "placebo_block_sizes": {
+        "early": 599999,
+        "late": 600000
+      },
+      "placebo_default_rates": {
+        "early": 0.007386678977798296,
+        "late": 0.004635
+      },
+      "cells": {
+        "PC1": {
+          "verdict": "OVERTURNED",
+          "n_over": 9,
+          "n_weak": 10,
+          "worst_cut": {
+            "model": "mlp",
+            "alpha": 0.1,
+            "T_placebo": 0.563264978932549,
+            "D_min": 0.33851767958962997,
+            "D_min_regime": "gfc",
+            "tol": 0.10658611461070311,
+            "n_def_oot": 2006
+          },
+          "max_T_minus_Dmin": 0.22474729934291904,
+          "all": [
+            {
+              "model": "logistic",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.9020100502512562,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.48404785643070786,
+              "n_def_oot": 2006,
+              "T_placebo": 0.4179621938205484,
+              "D_min": 0.2679107692029651,
+              "D_min_regime": "gfc",
+              "tol": 0.10234052735545945
+            },
+            {
+              "model": "logistic",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7814070351758794,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.26869391824526423,
+              "n_def_oot": 2006,
+              "T_placebo": 0.5127131169306152,
+              "D_min": 0.3730078646236517,
+              "D_min_regime": "gfc",
+              "tol": 0.11976833153000377
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.5957128614157527,
+              "n_def_oot": 2006,
+              "T_placebo": 0.2786589978807297,
+              "D_min": 0.1673032262728431,
+              "D_min_regime": "gfc",
+              "tol": 0.1081178511134957
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.3708873379860419,
+              "n_def_oot": 2006,
+              "T_placebo": 0.3828815062350637,
+              "D_min": 0.27415337070359924,
+              "D_min_regime": "gfc",
+              "tol": 0.12662521533937854
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8693467336683417,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.30608175473579263,
+              "n_def_oot": 2006,
+              "T_placebo": 0.563264978932549,
+              "D_min": 0.33851767958962997,
+              "D_min_regime": "gfc",
+              "tol": 0.10658611461070311
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7386934673366834,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.14905284147557327,
+              "n_def_oot": 2006,
+              "T_placebo": 0.5896406258611101,
+              "D_min": 0.365590539559569,
+              "D_min_regime": "gfc",
+              "tol": 0.1172049722732878
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.5343968095712861,
+              "n_def_oot": 2006,
+              "T_placebo": 0.3399750497251963,
+              "D_min": 0.1936034795914372,
+              "D_min_regime": "gfc",
+              "tol": 0.10882141429027614
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7613065326633166,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.357926221335992,
+              "n_def_oot": 2006,
+              "T_placebo": 0.4033803113273246,
+              "D_min": 0.2583819538363761,
+              "D_min_regime": "gfc",
+              "tol": 0.12543069427374942
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8793969849246231,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.5049850448654037,
+              "n_def_oot": 2006,
+              "T_placebo": 0.3744119400592194,
+              "D_min": 0.19008382706864302,
+              "D_min_regime": "gfc",
+              "tol": 0.1078131199032335
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.3305084745762712,
+              "n_def_oot": 2006,
+              "T_placebo": 0.4232603696448344,
+              "D_min": 0.2536544445214206,
+              "D_min_regime": "gfc",
+              "tol": 0.12552167071780662
+            }
+          ]
+        },
+        "PC2": {
+          "verdict": "SURVIVES",
+          "n_over": 0,
+          "n_weak": 0,
+          "worst_cut": {
+            "model": "gbm",
+            "alpha": 0.1,
+            "T_placebo": -0.027802053746995847,
+            "D_min": 0.1673032262728431,
+            "D_min_regime": "gfc",
+            "tol": 0.11968626953179129,
+            "n_def_oot": 460
+          },
+          "max_T_minus_Dmin": -0.19510528001983896,
+          "all": [
+            {
+              "model": "logistic",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.9020100502512562,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.9065217391304348,
+              "n_def_oot": 460,
+              "T_placebo": -0.0045116888791785215,
+              "D_min": 0.2679107692029651,
+              "D_min_regime": "gfc",
+              "tol": 0.11205353468545232
+            },
+            {
+              "model": "logistic",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7814070351758794,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.7934782608695652,
+              "n_def_oot": 460,
+              "T_placebo": -0.012071225693685794,
+              "D_min": 0.3730078646236517,
+              "D_min_regime": "gfc",
+              "tol": 0.15483878932083028
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.9021739130434783,
+              "n_def_oot": 460,
+              "T_placebo": -0.027802053746995847,
+              "D_min": 0.1673032262728431,
+              "D_min_regime": "gfc",
+              "tol": 0.11968626953179129
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.7978260869565217,
+              "n_def_oot": 460,
+              "T_placebo": -0.04405724273541611,
+              "D_min": 0.27415337070359924,
+              "D_min_regime": "gfc",
+              "tol": 0.157651956402453
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8693467336683417,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.8913043478260869,
+              "n_def_oot": 460,
+              "T_placebo": -0.02195761415774522,
+              "D_min": 0.33851767958962997,
+              "D_min_regime": "gfc",
+              "tol": 0.1233040464428039
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7386934673366834,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.7717391304347826,
+              "n_def_oot": 460,
+              "T_placebo": -0.0330456630980992,
+              "D_min": 0.365590539559569,
+              "D_min_regime": "gfc",
+              "tol": 0.1625607693993003
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.8869565217391304,
+              "n_def_oot": 460,
+              "T_placebo": -0.012584662442647998,
+              "D_min": 0.1936034795914372,
+              "D_min_regime": "gfc",
+              "tol": 0.12319414019327057
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7613065326633166,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.7891304347826087,
+              "n_def_oot": 460,
+              "T_placebo": -0.027823902119292088,
+              "D_min": 0.2583819538363761,
+              "D_min_regime": "gfc",
+              "tol": 0.15791169824153273
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8793969849246231,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.9065217391304348,
+              "n_def_oot": 460,
+              "T_placebo": -0.02712475420581162,
+              "D_min": 0.19008382706864302,
+              "D_min_regime": "gfc",
+              "tol": 0.1175060822598355
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.7804347826086957,
+              "n_def_oot": 460,
+              "T_placebo": -0.026665938387590127,
+              "D_min": 0.2536544445214206,
+              "D_min_regime": "gfc",
+              "tol": 0.15987310819799605
+            }
+          ]
+        },
+        "REAL": {
+          "verdict": "WEAKENED",
+          "n_over": 0,
+          "n_weak": 2,
+          "worst_cut": {
+            "model": "mlp",
+            "alpha": 0.2,
+            "T_placebo": 0.44894081716000495,
+            "D_min": 0.365590539559569,
+            "D_min_regime": "gfc",
+            "tol": 0.1911850333971482,
+            "n_def_oot": 283
+          },
+          "max_T_minus_Dmin": 0.08335027760043595,
+          "all": [
+            {
+              "model": "logistic",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.9020100502512562,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.6855123674911661,
+              "n_def_oot": 283,
+              "T_placebo": 0.21649768276009018,
+              "D_min": 0.2679107692029651,
+              "D_min_regime": "gfc",
+              "tol": 0.16622489037732957
+            },
+            {
+              "model": "logistic",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7814070351758794,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.44876325088339225,
+              "n_def_oot": 283,
+              "T_placebo": 0.33264378429248714,
+              "D_min": 0.3730078646236517,
+              "D_min_regime": "gfc",
+              "tol": 0.19612430074023507
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.696113074204947,
+              "n_def_oot": 283,
+              "T_placebo": 0.17825878509153548,
+              "D_min": 0.1673032262728431,
+              "D_min_regime": "gfc",
+              "tol": 0.17178855543503047
+            },
+            {
+              "model": "gbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.5229681978798587,
+              "n_def_oot": 283,
+              "T_placebo": 0.23080064634124686,
+              "D_min": 0.27415337070359924,
+              "D_min_regime": "gfc",
+              "tol": 0.199992147442625
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8693467336683417,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.49469964664310956,
+              "n_def_oot": 283,
+              "T_placebo": 0.37464708702523214,
+              "D_min": 0.33851767958962997,
+              "D_min_regime": "gfc",
+              "tol": 0.1820024705158585
+            },
+            {
+              "model": "mlp",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7386934673366834,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.28975265017667845,
+              "n_def_oot": 283,
+              "T_placebo": 0.44894081716000495,
+              "D_min": 0.365590539559569,
+              "D_min_regime": "gfc",
+              "tol": 0.1911850333971482
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8743718592964824,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.6537102473498233,
+              "n_def_oot": 283,
+              "T_placebo": 0.22066161194665912,
+              "D_min": 0.1936034795914372,
+              "D_min_regime": "gfc",
+              "tol": 0.17540508927145626
+            },
+            {
+              "model": "xgboost",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7613065326633166,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.48056537102473496,
+              "n_def_oot": 283,
+              "T_placebo": 0.28074116163858165,
+              "D_min": 0.2583819538363761,
+              "D_min_regime": "gfc",
+              "tol": 0.19915057147411375
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.1,
+              "cov_placebo_control": 0.8793969849246231,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.6219081272084805,
+              "n_def_oot": 283,
+              "T_placebo": 0.2574888577161426,
+              "D_min": 0.19008382706864302,
+              "D_min_regime": "gfc",
+              "tol": 0.17637788933409704
+            },
+            {
+              "model": "lightgbm",
+              "alpha": 0.2,
+              "cov_placebo_control": 0.7537688442211056,
+              "n_def_control": 398,
+              "cov_placebo_oot": 0.4416961130742049,
+              "n_def_oot": 283,
+              "T_placebo": 0.31207273114690065,
+              "D_min": 0.2536544445214206,
+              "D_min_regime": "gfc",
+              "tol": 0.19933379997575273
+            }
+          ]
+        }
+      },
+      "admissible": true,
+      "verdict": "WEAKENED"
+    },
+    "A2": {
+      "PC2_pipeline_vs_itself": {
+        "verdict": "SURVIVES",
+        "min_J": 1.0,
+        "min_ORD": 1
+      },
+      "PC1a_shuffle_seed_0_to_1": {
+        "verdict": "OVERTURNED",
+        "min_J": 0.021335702832163905,
+        "min_ORD": 0
+      },
+      "PC1b_train_300000_to_299999": {
+        "verdict": "OVERTURNED",
+        "min_J": 0.999960000799984,
+        "min_ORD": 0
+      },
+      "admissible": true,
+      "real": {
+        "per_fold": {
+          "calib": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 60000,
+            "n_pipe": 60000
+          },
+          "control": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 50000,
+            "n_pipe": 50000
+          },
+          "covid_forbearance": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 60000,
+            "n_pipe": 60000
+          },
+          "gfc": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 60000,
+            "n_pipe": 60000
+          },
+          "post_gfc_calm": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 60000,
+            "n_pipe": 60000
+          },
+          "rate_shock": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 60000,
+            "n_pipe": 60000
+          },
+          "train": {
+            "J": 1.0,
+            "ORD": 1,
+            "n_doc": 300000,
+            "n_pipe": 300000
+          }
+        },
+        "min_J": 1.0,
+        "min_ORD": 1,
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES"
+    },
+    "A3": {
+      "quarter": "2000Q1",
+      "P": [
+        "categorical_fields",
+        "d180_status",
+        "keep_diagnostics",
+        "numeric_features",
+        "regime_bins",
+        "usecols",
+        "zb_codes"
+      ],
+      "P_star": [
+        "numeric_features",
+        "categorical_fields",
+        "regime_bins",
+        "zb_codes",
+        "d180_status",
+        "keep_diagnostics"
+      ],
+      "effects": {
+        "numeric_features": "drop last element -> quarter DIFFERS",
+        "categorical_fields": "drop last element -> quarter DIFFERS",
+        "regime_bins": "collapse first interval to its start -> quarter DIFFERS",
+        "zb_codes": "drop last element -> quarter DIFFERS",
+        "d180_status": "int + 1 -> quarter DIFFERS",
+        "keep_diagnostics": "bool flip -> quarter DIFFERS",
+        "usecols": "drop last element raised KeyError; not an admissible neighbour, excluded from P* conservatively"
+      },
+      "M": 3,
+      "misses": [
+        {
+          "param": "categorical_fields",
+          "const": "DEFAULT_CATEGORICAL_FIELDS",
+          "why": "not pinned"
+        },
+        {
+          "param": "zb_codes",
+          "const": "DEFAULT_ZB_CODES",
+          "why": "not pinned"
+        },
+        {
+          "param": "keep_diagnostics",
+          "const": null,
+          "why": "not pinned"
+        }
+      ],
+      "hits": [
+        {
+          "param": "numeric_features",
+          "const": "DEFAULT_NUMERIC_FEATURES",
+          "why": "all 10 value tokens present"
+        },
+        {
+          "param": "regime_bins",
+          "const": "DEFAULT_REGIME_BINS",
+          "why": "param name 'regime_bins'"
+        },
+        {
+          "param": "d180_status",
+          "const": "D180_STATUS",
+          "why": "all 1 value tokens present"
+        }
+      ],
+      "PC1": {
+        "passed": true,
+        "detail": [
+          {
+            "deleted": "numeric_features",
+            "M": 4,
+            "M_base": 3
+          },
+          {
+            "deleted": "regime_bins",
+            "M": 3,
+            "M_base": 3
+          },
+          {
+            "deleted": "d180_status",
+            "M": 3,
+            "M_base": 3
+          }
+        ],
+        "member": "numeric_features"
+      },
+      "PC2": {
+        "passed": true,
+        "M": 0
+      },
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A4": {
+      "n_cells_per_construction": 40,
+      "PC1": {
+        "default_class": {
+          "N_below": 40,
+          "N_notrise": 40,
+          "below_cuts": [
+            {
+              "model": "logistic",
+              "regime": "gfc",
+              "alpha": 0.1,
+              "value": 0.6535393818544367,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0038074202052221784
+            },
+            {
+              "model": "logistic",
+              "regime": "gfc",
+              "alpha": 0.2,
+              "value": 0.43968095712861416,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0039714881239977795
+            },
+            {
+              "model": "logistic",
+              "regime": "post_gfc_calm",
+              "alpha": 0.1,
+              "value": 0.3381294964028777,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0037852643404258646
+            },
+            {
+              "model": "logistic",
+              "regime": "post_gfc_calm",
+              "alpha": 0.2,
+              "value": 0.1960431654676259,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0031766320376037938
+            },
+            {
+              "model": "logistic",
+              "regime": "covid_forbearance",
+              "alpha": 0.1,
+              "value": 0.11909262759924386,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0025917513329036246
+            },
+            {
+              "model": "logistic",
+              "regime": "covid_forbearance",
+              "alpha": 0.2,
+              "value": 0.020793950850661626,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0011421649485620564
+            },
+            {
+              "model": "logistic",
+              "regime": "rate_shock",
+              "alpha": 0.1,
+              "value": 0.24375,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0034353935951739467
+            },
+            {
+              "model": "logistic",
+              "regime": "rate_shock",
+              "alpha": 0.2,
+              "value": 0.11,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0025036838460089084
+            }
+          ],
+          "notrise_cuts": [
+            {
+              "model": "logistic",
+              "regime": "gfc",
+              "alpha": 0.1,
+              "value": 0.6535393818544367,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0038074202052221784
+            },
+            {
+              "model": "logistic",
+              "regime": "gfc",
+              "alpha": 0.2,
+              "value": 0.43968095712861416,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0039714881239977795
+            },
+            {
+              "model": "logistic",
+              "regime": "post_gfc_calm",
+              "alpha": 0.1,
+              "value": 0.3381294964028777,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0037852643404258646
+            },
+            {
+              "model": "logistic",
+              "regime": "post_gfc_calm",
+              "alpha": 0.2,
+              "value": 0.1960431654676259,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0031766320376037938
+            },
+            {
+              "model": "logistic",
+              "regime": "covid_forbearance",
+              "alpha": 0.1,
+              "value": 0.11909262759924386,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0025917513329036246
+            },
+            {
+              "model": "logistic",
+              "regime": "covid_forbearance",
+              "alpha": 0.2,
+              "value": 0.020793950850661626,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0011421649485620564
+            },
+            {
+              "model": "logistic",
+              "regime": "rate_shock",
+              "alpha": 0.1,
+              "value": 0.24375,
+              "control": 0.9214501510574018,
+              "n": 60000,
+              "hw": 0.0034353935951739467
+            },
+            {
+              "model": "logistic",
+              "regime": "rate_shock",
+              "alpha": 0.2,
+              "value": 0.11,
+              "control": 0.8126888217522659,
+              "n": 60000,
+              "hw": 0.0025036838460089084
+            }
+          ]
+        }
+      },
+      "PC1_verdict": "OVERTURNED",
+      "PC2": {
+        "nondefault_class": {
+          "N_below": 0,
+          "N_notrise": 0,
+          "below_cuts": [],
+          "notrise_cuts": []
+        }
+      },
+      "PC2_verdict": "SURVIVES",
+      "admissible": true,
+      "real": {
+        "cc_marginal": {
+          "N_below": 0,
+          "N_notrise": 0,
+          "below_cuts": [],
+          "notrise_cuts": []
+        },
+        "split_marginal": {
+          "N_below": 1,
+          "N_notrise": 0,
+          "below_cuts": [
+            {
+              "model": "xgboost",
+              "regime": "gfc",
+              "alpha": 0.1,
+              "value": 0.8935,
+              "control": 0.89812,
+              "n": 60000,
+              "hw": 0.002468375610634732
+            }
+          ],
+          "notrise_cuts": []
+        }
+      },
+      "verdict": "OVERTURNED"
+    },
+    "A5": {
+      "n_cells": 40,
+      "PC1": {
+        "cell": "post_gfc_calm|logistic|0.1",
+        "verdict": "OVERTURNED",
+        "F": [
+          "post_gfc_calm|logistic|0.1"
+        ]
+      },
+      "PC2": {
+        "cell": "gfc|gbm|0.1",
+        "verdict": "WEAKENED",
+        "F": [],
+        "S": [
+          {
+            "cell": "gfc|gbm|0.1",
+            "strategies": [
+              "platt_recal",
+              "isotonic_recal",
+              "conformal_wrapper"
+            ]
+          }
+        ]
+      },
+      "admissible": false,
+      "verdict": "INADMISSIBLE",
+      "F_cells": [],
+      "S_cells": [
+        {
+          "cell": "gfc|logistic|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|logistic|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|gbm|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|gbm|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|mlp|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|mlp|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|xgboost|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|xgboost|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|lightgbm|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "gfc|lightgbm|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "post_gfc_calm|logistic|0.1",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        },
+        {
+          "cell": "post_gfc_calm|logistic|0.2",
+          "strategies": [
+            "platt_recal",
+            "isotonic_recal",
+            "conformal_wrapper"
+          ]
+        }
+      ],
+      "n_F": 0,
+      "n_S": 40,
+      "lattice": {
+        "gfc|logistic|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.6429003021148036,
+            "ece": 0.02902988610999826,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006605581184123549,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9836858006042296,
+            "ece": 0.0006866629929785687,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8894259818731118,
+            "ece": 0.02902988610999826,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8930513595166163,
+            "ece": 0.0006866629929785687,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|logistic|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.45498489425981875,
+            "ece": 0.02902988610999826,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006605581184123549,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9836858006042296,
+            "ece": 0.0006866629929785687,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7939577039274924,
+            "ece": 0.02902988610999826,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8555891238670695,
+            "ece": 0.0006866629929785687,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|gbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.7492447129909365,
+            "ece": 0.028401642398813896,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006134105279909097,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9909365558912386,
+            "ece": 0.0020779073018375987,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8918429003021148,
+            "ece": 0.028401642398813896,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9129909365558913,
+            "ece": 0.0020779073018375987,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|gbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.5129909365558912,
+            "ece": 0.028401642398813896,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006134105279909097,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9673716012084592,
+            "ece": 0.0020779073018375987,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7939577039274924,
+            "ece": 0.028401642398813896,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.879154078549849,
+            "ece": 0.0020779073018375987,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|mlp|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.5854984894259819,
+            "ece": 0.028471951327288955,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006444096542817176,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9836858006042296,
+            "ece": 0.0007868362571859841,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8833836858006042,
+            "ece": 0.028471951327288955,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9027190332326284,
+            "ece": 0.0007868362571859841,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|mlp|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.4797583081570997,
+            "ece": 0.028471951327288955,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006444096542817176,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9836858006042296,
+            "ece": 0.0007868362571859841,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8006042296072508,
+            "ece": 0.028471951327288955,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8114803625377643,
+            "ece": 0.0007868362571859841,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|xgboost|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.7202416918429003,
+            "ece": 0.02822519303046309,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000619138550013304,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9848942598187311,
+            "ece": 0.0018893224136083161,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9063444108761329,
+            "ece": 0.02822519303046309,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9462235649546827,
+            "ece": 0.0018893224136083161,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|xgboost|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.5498489425981873,
+            "ece": 0.02822519303046309,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000619138550013304,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9848942598187311,
+            "ece": 0.0018893224136083161,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8012084592145015,
+            "ece": 0.02822519303046309,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8120845921450152,
+            "ece": 0.0018893224136083161,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|lightgbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.7051359516616315,
+            "ece": 0.028369416098624832,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006208018248243935,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9812688821752266,
+            "ece": 0.0021456711209906346,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.913595166163142,
+            "ece": 0.028369416098624832,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9335347432024169,
+            "ece": 0.0021456711209906346,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "gfc|lightgbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.5274924471299094,
+            "ece": 0.028369416098624832,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006208018248243935,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9812688821752266,
+            "ece": 0.0021456711209906346,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7830815709969788,
+            "ece": 0.028369416098624832,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.7933534743202417,
+            "ece": 0.0021456711209906346,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|logistic|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.35648148148148145,
+            "ece": 0.007399573507985137,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000662582223678751,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9398148148148148,
+            "ece": 0.0007455533367641693,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9189814814814815,
+            "ece": 0.007399573507985137,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9398148148148148,
+            "ece": 0.0007455533367641693,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|logistic|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.19675925925925927,
+            "ece": 0.007399573507985137,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000662582223678751,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.7962962962962963,
+            "ece": 0.0007455533367641693,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8449074074074074,
+            "ece": 0.007399573507985137,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8888888888888888,
+            "ece": 0.0007455533367641693,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|gbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.48842592592592593,
+            "ece": 0.007076279547996763,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006622574434717622,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9212962962962963,
+            "ece": 0.0006749869942807825,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8310185185185185,
+            "ece": 0.007076279547996763,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8680555555555556,
+            "ece": 0.0006749869942807825,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|gbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.20833333333333334,
+            "ece": 0.007076279547996763,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006622574434717622,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8680555555555556,
+            "ece": 0.0006749869942807825,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7708333333333334,
+            "ece": 0.007076279547996763,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.7777777777777778,
+            "ece": 0.0006749869942807825,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|mlp|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.2013888888888889,
+            "ece": 0.007978668130496074,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006644108696206991,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9907407407407407,
+            "ece": 0.0007564315745589999,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9236111111111112,
+            "ece": 0.007978668130496074,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9907407407407407,
+            "ece": 0.0007564315745589999,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|mlp|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.10416666666666667,
+            "ece": 0.007978668130496074,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006644108696206991,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.6481481481481481,
+            "ece": 0.0007564315745589999,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7731481481481481,
+            "ece": 0.007978668130496074,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8356481481481481,
+            "ece": 0.0007564315745589999,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|xgboost|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.5277777777777778,
+            "ece": 0.006601366076055586,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000658823226001113,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9305555555555556,
+            "ece": 0.000569010544108942,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8425925925925926,
+            "ece": 0.006601366076055586,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8472222222222222,
+            "ece": 0.000569010544108942,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|xgboost|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.33564814814814814,
+            "ece": 0.006601366076055586,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.000658823226001113,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8472222222222222,
+            "ece": 0.000569010544108942,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7638888888888888,
+            "ece": 0.006601366076055586,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8472222222222222,
+            "ece": 0.000569010544108942,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|lightgbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.4791666666666667,
+            "ece": 0.0067697817122765345,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006624157389042238,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.875,
+            "ece": 0.0007279022177210188,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8518518518518519,
+            "ece": 0.0067697817122765345,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.875,
+            "ece": 0.0007279022177210188,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "post_gfc_calm|lightgbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.25925925925925924,
+            "ece": 0.0067697817122765345,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0006624157389042238,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8240740740740741,
+            "ece": 0.0007279022177210188,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7569444444444444,
+            "ece": 0.0067697817122765345,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.7754629629629629,
+            "ece": 0.0007279022177210188,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|logistic|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.10835214446952596,
+            "ece": 0.00826172221083337,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0001536629373859854,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9345372460496614,
+            "ece": 4.131798100222121e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9209932279909706,
+            "ece": 0.00826172221083337,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9232505643340858,
+            "ece": 4.131798100222121e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|logistic|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.029345372460496615,
+            "ece": 0.00826172221083337,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0001536629373859854,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8871331828442438,
+            "ece": 4.131798100222121e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8577878103837472,
+            "ece": 0.00826172221083337,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8871331828442438,
+            "ece": 4.131798100222121e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|gbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.309255079006772,
+            "ece": 0.007693423947737144,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015380075657929308,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9616252821670429,
+            "ece": 3.9396101993282445e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9435665914221218,
+            "ece": 0.007693423947737144,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9616252821670429,
+            "ece": 3.9396101993282445e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|gbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.0744920993227991,
+            "ece": 0.007693423947737144,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015380075657929308,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.7336343115124153,
+            "ece": 3.9396101993282445e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7990970654627539,
+            "ece": 0.007693423947737144,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8465011286681715,
+            "ece": 3.9396101993282445e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|mlp|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.024830699774266364,
+            "ece": 0.008696101005623002,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0001536350296585283,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 1.0,
+            "ece": 7.330865070700326e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9413092550790068,
+            "ece": 0.008696101005623002,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 1.0,
+            "ece": 7.330865070700326e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|mlp|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.009029345372460496,
+            "ece": 0.008696101005623002,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0001536350296585283,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 1.0,
+            "ece": 7.330865070700326e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9006772009029346,
+            "ece": 0.008696101005623002,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 1.0,
+            "ece": 7.330865070700326e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|xgboost|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.36343115124153497,
+            "ece": 0.007614329919364053,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015382896386086954,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9345372460496614,
+            "ece": 2.903857893576077e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9345372460496614,
+            "ece": 0.007614329919364053,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9345372460496614,
+            "ece": 2.903857893576077e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|xgboost|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.16478555304740405,
+            "ece": 0.007614329919364053,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015382896386086954,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.801354401805869,
+            "ece": 2.903857893576077e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7990970654627539,
+            "ece": 0.007614329919364053,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.801354401805869,
+            "ece": 2.903857893576077e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|lightgbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.3476297968397291,
+            "ece": 0.007351875747313237,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015381811032101102,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9774266365688488,
+            "ece": 8.863506483047963e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.945823927765237,
+            "ece": 0.007351875747313237,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9661399548532731,
+            "ece": 8.863506483047963e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "covid_forbearance|lightgbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.1670428893905192,
+            "ece": 0.007351875747313237,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00015381811032101102,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.7494356659142212,
+            "ece": 8.863506483047963e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8577878103837472,
+            "ece": 0.007351875747313237,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9661399548532731,
+            "ece": 8.863506483047963e-05,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|logistic|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.2727272727272727,
+            "ece": 0.01165346608948595,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005536063486819027,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00036224306888866034,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9275808936825886,
+            "ece": 0.01165346608948595,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9506933744221879,
+            "ece": 0.00036224306888866034,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|logistic|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.13713405238828968,
+            "ece": 0.01165346608948595,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005536063486819027,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.864406779661017,
+            "ece": 0.00036224306888866034,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8120184899845917,
+            "ece": 0.01165346608948595,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8181818181818182,
+            "ece": 0.00036224306888866034,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|gbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.5454545454545454,
+            "ece": 0.010835066440465602,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005530980201534207,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9907550077041603,
+            "ece": 0.0005282536385753656,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.9106317411402157,
+            "ece": 0.010835066440465602,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9907550077041603,
+            "ece": 0.0005282536385753656,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|gbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.21263482280431434,
+            "ece": 0.010835066440465602,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005530980201534207,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8782742681047766,
+            "ece": 0.0005282536385753656,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7950693374422187,
+            "ece": 0.010835066440465602,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8258859784283513,
+            "ece": 0.0005282536385753656,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|mlp|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.24345146379044685,
+            "ece": 0.011954867057124462,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005534333756590064,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9938366718027735,
+            "ece": 0.00043827587013289815,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8751926040061633,
+            "ece": 0.011954867057124462,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.9922958397534669,
+            "ece": 0.00043827587013289815,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|mlp|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.1694915254237288,
+            "ece": 0.011954867057124462,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005534333756590064,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9922958397534669,
+            "ece": 0.00043827587013289815,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7812018489984591,
+            "ece": 0.011954867057124462,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8505392912172574,
+            "ece": 0.00043827587013289815,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|xgboost|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.539291217257319,
+            "ece": 0.010946801754227676,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005527566425688555,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.9922958397534669,
+            "ece": 0.00047282089611165243,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.8705701078582434,
+            "ece": 0.010946801754227676,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8705701078582434,
+            "ece": 0.00047282089611165243,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|xgboost|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.25115562403698,
+            "ece": 0.010946801754227676,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005527566425688555,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8721109399075501,
+            "ece": 0.00047282089611165243,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7996918335901386,
+            "ece": 0.010946801754227676,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.8089368258859785,
+            "ece": 0.00047282089611165243,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|lightgbm|0.1": {
+          "no_adaptation": {
+            "cov_default": 0.5115562403697997,
+            "ece": 0.010743601035883366,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005526761507636223,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 1.0,
+            "ece": 0.00043723306354168784,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.889060092449923,
+            "ece": 0.010743601035883366,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.889060092449923,
+            "ece": 0.00043723306354168784,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        },
+        "rate_shock|lightgbm|0.2": {
+          "no_adaptation": {
+            "cov_default": 0.25115562403698,
+            "ece": 0.010743601035883366,
+            "COV_OK": false,
+            "ECE_OK": true,
+            "BOTH": false
+          },
+          "platt_recal": {
+            "cov_default": 1.0,
+            "ece": 0.0005526761507636223,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_recal": {
+            "cov_default": 0.8952234206471494,
+            "ece": 0.00043723306354168784,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "conformal_wrapper": {
+            "cov_default": 0.7719568567026194,
+            "ece": 0.010743601035883366,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          },
+          "isotonic_plus_conformal": {
+            "cov_default": 0.810477657935285,
+            "ece": 0.00043723306354168784,
+            "COV_OK": true,
+            "ECE_OK": true,
+            "BOTH": true
+          }
+        }
+      },
+      "meta": {
+        "gfc|logistic|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|logistic|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|gbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|gbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|mlp|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|mlp|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|xgboost|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|xgboost|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|lightgbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "gfc|lightgbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 1672
+        },
+        "post_gfc_calm|logistic|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|logistic|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|gbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|gbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|mlp|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|mlp|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|xgboost|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|xgboost|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|lightgbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "post_gfc_calm|lightgbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 463
+        },
+        "covid_forbearance|logistic|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|logistic|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|gbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|gbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|mlp|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|mlp|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|xgboost|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|xgboost|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|lightgbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "covid_forbearance|lightgbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 441
+        },
+        "rate_shock|logistic|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|logistic|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|gbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|gbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|mlp|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|mlp|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|xgboost|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|xgboost|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|lightgbm|0.1": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        },
+        "rate_shock|lightgbm|0.2": {
+          "n_eval": 50000,
+          "n_def_eval": 667
+        }
+      }
+    },
+    "A6": {
+      "n_cuts": 30,
+      "family_mapping": {
+        "boosted": [
+          "gbm",
+          "lightgbm",
+          "xgboost"
+        ],
+        "non_boosted": [
+          "logistic",
+          "mlp"
+        ]
+      },
+      "PC1_verdict": "OVERTURNED",
+      "PC2_verdict": "SURVIVES",
+      "admissible": true,
+      "verdict": "WEAKENED",
+      "min_SEP": 0.006112934425873129,
+      "min_margin": -0.1853802948421483,
+      "worst_margin_cut": {
+        "subset": [
+          "post_gfc_calm"
+        ],
+        "alpha": 0.2,
+        "SEP": 0.006112934425873129,
+        "tol_cut": 0.19149322926802143,
+        "margin": -0.1853802948421483,
+        "worst_boosted": "gbm",
+        "best_non_boosted": "logistic"
+      },
+      "worst_sep_cut": {
+        "subset": [
+          "post_gfc_calm"
+        ],
+        "alpha": 0.2,
+        "SEP": 0.006112934425873129,
+        "tol_cut": 0.19149322926802143,
+        "margin": -0.1853802948421483,
+        "worst_boosted": "gbm",
+        "best_non_boosted": "logistic"
+      },
+      "cuts": [
+        {
+          "subset": [
+            "gfc"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.07430728961152788,
+          "tol_cut": 0.16361101362146496,
+          "margin": -0.08930372400993708,
+          "worst_boosted": "xgboost",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.09143716885596975,
+          "tol_cut": 0.16361101362146496,
+          "margin": -0.07217384476549521,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "mlp"
+        },
+        {
+          "subset": [
+            "post_gfc_calm"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.10424590840922426,
+          "tol_cut": 0.19149322926802143,
+          "margin": -0.08724732085879716,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "post_gfc_calm"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.006112934425873129,
+          "tol_cut": 0.19149322926802143,
+          "margin": -0.1853802948421483,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "covid_forbearance"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.19320498689312893,
+          "tol_cut": 0.19330046442542256,
+          "margin": -9.547753229363631e-05,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "covid_forbearance"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.07181651522852783,
+          "tol_cut": 0.19330046442542256,
+          "margin": -0.12148394919689473,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.2410422960725075,
+          "tol_cut": 0.18028831618187627,
+          "margin": 0.06075397989063122,
+          "worst_boosted": "lightgbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.11614803625377634,
+          "tol_cut": 0.18028831618187627,
+          "margin": -0.06414027992809992,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "mlp"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.09679073421132844,
+          "tol_cut": 0.16532526315469992,
+          "margin": -0.06853452894337148,
+          "worst_boosted": "lightgbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.052483714172962825,
+          "tol_cut": 0.16532526315469992,
+          "margin": -0.1128415489817371,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "covid_forbearance"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.1469062649116254,
+          "tol_cut": 0.16585022101302138,
+          "margin": -0.018943956101395987,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "covid_forbearance"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.08533550457429012,
+          "tol_cut": 0.16585022101302138,
+          "margin": -0.08051471643873126,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.15943461910341478,
+          "tol_cut": 0.1621449896272502,
+          "margin": -0.002710370523835437,
+          "worst_boosted": "lightgbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.10379260255487299,
+          "tol_cut": 0.1621449896272502,
+          "margin": -0.05835238707237722,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "mlp"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "covid_forbearance"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.14872544765117657,
+          "tol_cut": 0.17315186709758862,
+          "margin": -0.02442641944641205,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "covid_forbearance"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.03896472482720048,
+          "tol_cut": 0.17315186709758862,
+          "margin": -0.13418714227038814,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.17839841118042116,
+          "tol_cut": 0.1696062231480143,
+          "margin": 0.008792188032406861,
+          "worst_boosted": "lightgbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.06560933730357099,
+          "tol_cut": 0.1696062231480143,
+          "margin": -0.1039968858444433,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.23019577139218383,
+          "tol_cut": 0.1701179711360069,
+          "margin": 0.06007780025617693,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.09846112770489834,
+          "tol_cut": 0.1701179711360069,
+          "margin": -0.07165684343110856,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "covid_forbearance"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.13268614607749168,
+          "tol_cut": 0.16278067723359718,
+          "margin": -0.030094531156105497,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "covid_forbearance"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.05892798119148446,
+          "tol_cut": 0.16278067723359718,
+          "margin": -0.10385269604211272,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.14487458816505477,
+          "tol_cut": 0.16111305462323622,
+          "margin": -0.016238466458181444,
+          "worst_boosted": "lightgbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.07669105617573152,
+          "tol_cut": 0.16111305462323622,
+          "margin": -0.0844219984475047,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.18699969523816318,
+          "tol_cut": 0.16135267102491088,
+          "margin": 0.025647024213252295,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.09829860408399715,
+          "tol_cut": 0.16135267102491088,
+          "margin": -0.06305406694091373,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "mlp"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.18821248373119726,
+          "tol_cut": 0.16472645780171774,
+          "margin": 0.023486025929479515,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "post_gfc_calm",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.0676783966118899,
+          "tol_cut": 0.16472645780171774,
+          "margin": -0.09704806118982784,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.1,
+          "SEP": 0.16631124853092843,
+          "tol_cut": 0.15981560988804172,
+          "margin": 0.006495638642886714,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        },
+        {
+          "subset": [
+            "gfc",
+            "post_gfc_calm",
+            "covid_forbearance",
+            "rate_shock"
+          ],
+          "alpha": 0.2,
+          "SEP": 0.07547242093893058,
+          "tol_cut": 0.15981560988804172,
+          "margin": -0.08434318894911114,
+          "worst_boosted": "gbm",
+          "best_non_boosted": "logistic"
+        }
+      ]
+    },
+    "A7": {
+      "pattern": "(?<![A-Za-z0-9])[A-Za-z]\\d\\d[A-Za-z]\\d\\d\\d\\d\\d\\d\\d\\d(?![A-Za-z0-9])",
+      "id_lengths": [
+        12
+      ],
+      "n_shipped_files": 35,
+      "shipped": [
+        ".gitignore",
+        "RESULTS.md",
+        "SPEC.md",
+        "SPLITS.md",
+        "attacks/ATTACK-REGISTER-V2.md",
+        "code/04_figures.py",
+        "code/BUILD-STATUS.md",
+        "code/README.md",
+        "code/baselines.py",
+        "code/build_splits.py",
+        "code/run_creditshift_gse.py",
+        "code/run_multiseed_ci.py",
+        "code/v2/a1_run.py",
+        "code/v2/a2_reimplement.py",
+        "code/v2/a2_run.py",
+        "code/v2/a3_run.py",
+        "code/v2/a4_run.py",
+        "code/v2/a5_run.py",
+        "code/v2/a6_run.py",
+        "code/v2/a7_run.py",
+        "code/v2/v2_common.py",
+        "data/processed/SPLIT_RULE.json",
+        "figures/Figure_1_default_coverage_decay.png",
+        "figures/Figure_2_adaptation_gfc.png",
+        "figures/Figure_3_leaderboard.png",
+        "figures/visual_abstract.png",
+        "manuscript/DRAFT-STATUS.md",
+        "manuscript/MANUSCRIPT.md",
+        "manuscript/UKM2.docx",
+        "manuscript/cover-letter.md",
+        "manuscript/response-to-reviewers.md",
+        "references/verified.csv",
+        "requirements.txt",
+        "results/creditshift_gse.json",
+        "results/creditshift_multiseed.json"
+      ],
+      "L": 0,
+      "hits": [],
+      "per_loan_arrays": [],
+      "PC1": {
+        "verdict": "OVERTURNED",
+        "L": 100
+      },
+      "PC2": {
+        "verdict": "SURVIVES",
+        "L": 0
+      },
+      "admissible": true,
+      "verdict": "SURVIVES"
+    }
+  }
+}

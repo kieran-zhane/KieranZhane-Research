@@ -1,0 +1,973 @@
+{
+  "paper": "UK-16",
+  "protocol": "v2",
+  "seed": 0,
+  "documentation": {
+    "D_all": [
+      "2015Q1",
+      "2015Q4",
+      "2016Q1",
+      "2019Q4",
+      "2020Q1",
+      "2020Q2",
+      "2024Q3",
+      "2025Q2"
+    ],
+    "D_counts": [
+      "2015Q4",
+      "2016Q1",
+      "2025Q2"
+    ],
+    "n_note_rows": 18,
+    "rows": [
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.11",
+        "row": 35,
+        "quarters": [
+          "2019Q4",
+          "2020Q1"
+        ],
+        "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans for 2020 Q1 and 2019 Q4."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.11",
+        "row": 36,
+        "quarters": [
+          "2024Q3"
+        ],
+        "text": "(b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions to a number of series that include unsecuritised balances from 2024 Q3 onwards, including a"
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.21",
+        "row": 63,
+        "quarters": [
+          "2019Q4"
+        ],
+        "text": "(a) Due to reporting improvements at one institution, some data for balances outstanding have been moved from regulated to non-regulated loans from 2019 Q4."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.32",
+        "row": 119,
+        "quarters": [
+          "2020Q2"
+        ],
+        "text": "(b) Due to a reclassification by one reporting institution, some data for loans with extra drawing facility have been moved from non-regulated to regulated loans in 2020 Q2."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.33",
+        "row": 154,
+        "quarters": [
+          "2015Q1"
+        ],
+        "text": "(b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution.  This has caused revisions to a number of series since 2015 Q1."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.6",
+        "row": 209,
+        "quarters": [
+          "2025Q2"
+        ],
+        "text": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to re"
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "1.7",
+        "row": 203,
+        "quarters": [
+          "2025Q2"
+        ],
+        "text": "(b) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to re"
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 20,
+        "quarters": [
+          "2015Q4"
+        ],
+        "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 21,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 44,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      },
+      {
+        "file": "mlar-statistics-detailed-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 58,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Summary 1",
+        "row": 47,
+        "quarters": [
+          "2015Q1"
+        ],
+        "text": "(b) Some data for regulated BTL has been reclassified as non-regulated BTL for one institution. This has caused revisions to a number of series since 2015 Q1."
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Summary 2",
+        "row": 40,
+        "quarters": [
+          "2024Q3"
+        ],
+        "text": "(b) Due to improvements in reporting by one reporting institution and subsequent corrections to previously submitted data, there have been revisions to a number of series that include unsecuritised balances from 2024 Q3 onwards, including a"
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Summary 3",
+        "row": 60,
+        "quarters": [
+          "2025Q2"
+        ],
+        "text": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to re"
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 20,
+        "quarters": [
+          "2015Q4"
+        ],
+        "text": "most 2nd charge loans go into a separate reporting category (non-regulated) up to Q4 2015."
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 21,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 44,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      },
+      {
+        "file": "mlar-statistics-summary-long-run.xlsx",
+        "sheet": "Notes",
+        "row": 58,
+        "quarters": [
+          "2016Q1"
+        ],
+        "text": "From Q1 2016  2nd charge lending is included in the regulated section."
+      }
+    ]
+  },
+  "conduct_quarters": [
+    "2007Q1",
+    "2007Q2",
+    "2008Q1",
+    "2008Q2",
+    "2008Q4",
+    "2009Q1",
+    "2009Q2",
+    "2013Q1",
+    "2013Q2",
+    "2014Q1",
+    "2014Q2",
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2024Q1",
+    "2024Q2",
+    "2025Q1",
+    "2026Q1"
+  ],
+  "controls": {
+    "V2-A1": {
+      "control_false": "OVERTURNED",
+      "control_true": "SURVIVES",
+      "admissible": true,
+      "detail": {
+        "false": {
+          "rho_pre": 1.00176,
+          "rho_post": 0.999638,
+          "rho_straddle_pooled": 0.838718,
+          "straddle_over_label_stable": 0.837244,
+          "arrears_2016Q1_ratio_to_m": 55.474751,
+          "conditions": {
+            "step_gt_5m": true,
+            "rho_post_lt_2": true,
+            "straddle_ratio": 0.837244
+          }
+        },
+        "true": {
+          "rho_pre": 1.00176,
+          "rho_post": 3.906756,
+          "rho_straddle_pooled": 3.902323,
+          "straddle_over_label_stable": 0.998865,
+          "arrears_2016Q1_ratio_to_m": 1.252916,
+          "conditions": {
+            "step_gt_5m": false,
+            "rho_post_lt_2": false,
+            "straddle_ratio": 0.998865
+          }
+        }
+      }
+    },
+    "V2-A2": {
+      "control_false": "OVERTURNED",
+      "control_true": "SURVIVES",
+      "admissible": true,
+      "detail": {
+        "false": {
+          "grid_min_2025": 1.099808,
+          "grid_argmin": {
+            "cut_w_l": [
+              2,
+              9
+            ],
+            "value": 1.099808,
+            "stock_cut": 3.4198
+          },
+          "paper_six_cut_min_2025": 2.549803
+        },
+        "true": {
+          "grid_min_2025": 3.0,
+          "aggregate_min": 2.0
+        }
+      }
+    },
+    "V2-A3": {
+      "control_false": "OVERTURNED",
+      "control_true": "SURVIVES",
+      "admissible": true,
+      "detail": {
+        "false": {
+          "point": {
+            "C_A": 2.441925,
+            "C_B": 2.898409,
+            "rho": 0.842505
+          },
+          "qp_rho_ci": [
+            0.569998,
+            1.245294
+          ],
+          "bs_rho_ci": [
+            0.416003,
+            1.360998
+          ]
+        },
+        "true": {
+          "point": {
+            "C_A": 3.762474,
+            "C_B": 0.994589,
+            "rho": 3.782944
+          },
+          "qp_rho_ci": [
+            3.514621,
+            4.071751
+          ],
+          "qp_CA_ci": [
+            3.617992,
+            3.912726
+          ],
+          "bs_CA_ci": [
+            3.722808,
+            3.879421
+          ],
+          "qp_CB_bound_ratio": 1.13266,
+          "bs_CB_bound_ratio": 1.022699
+        }
+      }
+    },
+    "V2-A4": {
+      "control_false": "OVERTURNED",
+      "control_true": "SURVIVES",
+      "admissible": true,
+      "detail": {
+        "false": {
+          "statistics": {
+            "as_published": {
+              "C_A_terminal": 3.9,
+              "C_B_terminal": 0.402062,
+              "C_A_pooled": 3.9,
+              "C_B_pooled": 1.0,
+              "rho_pooled": 3.9,
+              "terminal_year": 2025
+            },
+            "excess_reversed": {
+              "C_A_terminal": 3.9,
+              "C_B_terminal": 3.9,
+              "C_A_pooled": 3.9,
+              "C_B_pooled": 3.9,
+              "rho_pooled": 1.0,
+              "terminal_year": 2025
+            },
+            "drop_2025": {
+              "C_A_terminal": 3.9,
+              "C_B_terminal": 3.9,
+              "C_A_pooled": 3.9,
+              "C_B_pooled": 3.9,
+              "rho_pooled": 1.0,
+              "terminal_year": 2024
+            }
+          },
+          "reasons": [
+            "excess_reversed: pooled C_B 3.9 outside [0.85,1.10]",
+            "excess_reversed: rho pooled 1.0 < 2.00",
+            "drop_2025: pooled C_B 3.9 outside [0.85,1.10]",
+            "drop_2025: rho pooled 1.0 < 2.00"
+          ]
+        },
+        "true": {
+          "pct_moves": {
+            "excess_reversed": {
+              "C_A_terminal": 0.0,
+              "C_B_terminal": 0.0,
+              "C_A_pooled": 0.0,
+              "C_B_pooled": 0.0,
+              "rho_pooled": 0.0
+            },
+            "drop_2025": {
+              "C_A_terminal": 0.0,
+              "C_B_terminal": 0.0,
+              "C_A_pooled": 0.0,
+              "C_B_pooled": 0.0,
+              "rho_pooled": 0.0
+            }
+          }
+        }
+      }
+    },
+    "V2-A5": {
+      "control_false": "OVERTURNED",
+      "control_true": "SURVIVES",
+      "admissible": true,
+      "detail": {
+        "false": {
+          "detection_floor": 0.1,
+          "observed_max_abs_step": 0.6,
+          "largest_step_quarter": "2016Q1",
+          "largest_over_conduct": 1e+30
+        },
+        "true": {
+          "detection_floor": 0.1,
+          "largest_step_quarter": "2023Q3",
+          "top3_steps": [
+            [
+              "2023Q3",
+              0.6
+            ],
+            [
+              "2007Q2",
+              0.0
+            ],
+            [
+              "2007Q3",
+              0.0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "attacks": {
+    "V2-A1": {
+      "attack": "V2-A1",
+      "D_all": [
+        "2015Q1",
+        "2015Q4",
+        "2016Q1",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2024Q3",
+        "2025Q2"
+      ],
+      "D_counts": [
+        "2015Q4",
+        "2016Q1",
+        "2025Q2"
+      ],
+      "label_stable_windows": [
+        {
+          "from": "2007Q1",
+          "to": "2015Q3",
+          "y0": 2007,
+          "y1": 2014
+        },
+        {
+          "from": "2015Q4",
+          "to": "2015Q4",
+          "y0": null,
+          "y1": null
+        },
+        {
+          "from": "2016Q1",
+          "to": "2025Q1",
+          "y0": 2017,
+          "y1": 2024
+        },
+        {
+          "from": "2025Q2",
+          "to": "2026Q1",
+          "y0": null,
+          "y1": null
+        }
+      ],
+      "rho_straddle_pooled": 3.882915,
+      "rho_straddle_2025": 3.748633,
+      "per_window": [
+        {
+          "from": "2007Q1",
+          "to": "2015Q3",
+          "y0": 2007,
+          "y1": 2014,
+          "rho_flow_4q0": 1.484054,
+          "rho_stock": 1.769633,
+          "rho_by_cut": {
+            "w4l0": 1.484054
+          },
+          "winning_cut": "w4l0",
+          "rho_least_favourable": 1.484054
+        },
+        {
+          "from": "2015Q4",
+          "to": "2015Q4",
+          "rho": null
+        },
+        {
+          "from": "2016Q1",
+          "to": "2025Q1",
+          "y0": 2017,
+          "y1": 2024,
+          "rho_flow_4q0": 1.906494,
+          "rho_stock": 2.503708,
+          "rho_by_cut": {
+            "w4l0": 1.906494,
+            "w8l0": 1.826073,
+            "w12l0": 2.100499,
+            "w4l4": 1.775989,
+            "w8l4": 2.176237
+          },
+          "winning_cut": "w4l4",
+          "rho_least_favourable": 1.775989
+        },
+        {
+          "from": "2025Q2",
+          "to": "2026Q1",
+          "rho": null
+        }
+      ],
+      "rho_pre": 1.484054,
+      "rho_post": 1.906494,
+      "pre_window": [
+        "2007Q1",
+        "2015Q3",
+        2007,
+        2014
+      ],
+      "post_window": [
+        "2016Q1",
+        "2025Q1",
+        2017,
+        2024
+      ],
+      "share_steps": {
+        "loan_accounts": {
+          "median_abs_step_off_D": 0.0034735451372667203,
+          "2016Q1": {
+            "step": 0.00848414704543421,
+            "ratio_to_m": 2.442503756295004
+          },
+          "2025Q2": {
+            "step": 0.002829857863057783,
+            "ratio_to_m": 0.8146886685585307
+          }
+        },
+        "arrears_cases": {
+          "median_abs_step_off_D": 0.0034195819989558673,
+          "2016Q1": {
+            "step": 0.08736882328962259,
+            "ratio_to_m": 25.54956229044945
+          },
+          "2025Q2": {
+            "step": 0.0018388226543466502,
+            "ratio_to_m": 0.5377331658980878
+          }
+        },
+        "new_possessions": {
+          "median_abs_step_off_D": 0.016314150850381348,
+          "2016Q1": {
+            "step": 0.027313594642125794,
+            "ratio_to_m": 1.6742271720190285
+          },
+          "2025Q2": {
+            "step": 0.02308101698727577,
+            "ratio_to_m": 1.414785065980694
+          }
+        }
+      },
+      "arrears_2016Q1_ratio_to_m": 25.549562,
+      "arrears_share_A": {
+        "2015Q4": 0.623531,
+        "2016Q1": 0.7109
+      },
+      "move_as_share_of_post_move_regulated_arrears": 0.122899,
+      "power": {
+        "passes": false,
+        "cells": {
+          "P_A_2017": 5156.0,
+          "F_A_2017": 53000.0,
+          "P_A_2024": 3758.0,
+          "F_A_2024": 49729.0,
+          "P_B_2017": 3297.0,
+          "F_B_2017": 16715.0,
+          "P_B_2024": 4451.0,
+          "F_B_2024": 15237.0
+        },
+        "phi": {
+          "A": 80.62183,
+          "B": 33.566988
+        },
+        "se_log_rho_post": 0.234121,
+        "bound_ratio": 2.503657,
+        "se_log_rho_post_poisson_only": 0.031433
+      },
+      "straddle_over_label_stable": 2.036678,
+      "conditions": {
+        "step_gt_5m": true,
+        "rho_post_lt_2": true,
+        "straddle_ratio": 2.036678
+      },
+      "verdict_substantive": "OVERTURNED",
+      "verdict": "UNDERPOWERED"
+    },
+    "V2-A2": {
+      "attack": "V2-A2",
+      "grid_size": 78,
+      "grid_contains_paper_cuts": true,
+      "paper_cuts_missing": [],
+      "regulated_grid_min_by_year": {
+        "2023": {
+          "cut_w_l": [
+            1,
+            7
+          ],
+          "value": 3.597155,
+          "stock_cut": 7.513048
+        },
+        "2024": {
+          "cut_w_l": [
+            1,
+            3
+          ],
+          "value": 3.583068,
+          "stock_cut": 6.675703
+        },
+        "2025": {
+          "cut_w_l": [
+            1,
+            3
+          ],
+          "value": 2.179079,
+          "stock_cut": 4.694612
+        }
+      },
+      "aggregate_grid_min_by_year": {
+        "2023": {
+          "cut_w_l": [
+            1,
+            10
+          ],
+          "value": 1.152158
+        },
+        "2024": {
+          "cut_w_l": [
+            1,
+            11
+          ],
+          "value": 0.68629
+        },
+        "2025": {
+          "cut_w_l": [
+            1,
+            4
+          ],
+          "value": 0.973518
+        }
+      },
+      "regulated_min_any_year_any_cut": 2.179079,
+      "regulated_2025_grid_min": 2.179079,
+      "aggregate_fully_attacked_grid_min": 0.68629,
+      "paper_six_cut_regulated_2025_min": 2.554195,
+      "paper_six_cut_aggregate_min": 1.219843,
+      "supplementary_w_ge_4": {
+        "regulated_2025_min": 2.354244,
+        "aggregate_min": 0.939686,
+        "n_cells": 45
+      },
+      "verdict": "OVERTURNED"
+    },
+    "V2-A3": {
+      "attack": "V2-A3",
+      "phi": {
+        "full_span": {
+          "A": 59.136264,
+          "B": 25.523745
+        },
+        "label_stable_post_2016": {
+          "A": 80.62183,
+          "B": 33.566988
+        },
+        "ex_covid": {
+          "A": 29.262229,
+          "B": 13.806188
+        }
+      },
+      "point": {
+        "C_A": 3.817956,
+        "C_B": 0.98327,
+        "rho": 3.882915
+      },
+      "quasi_poisson": {
+        "C_A": {
+          "ci": [
+            3.2529,
+            4.481167
+          ],
+          "se_log": 0.081719,
+          "bound_ratio": 1.377591
+        },
+        "C_B": {
+          "ci": [
+            0.872001,
+            1.108738
+          ],
+          "se_log": 0.061272,
+          "bound_ratio": 1.271487
+        },
+        "rho": {
+          "ci": [
+            3.178456,
+            4.743508
+          ],
+          "se_log": 0.102138,
+          "bound_ratio": 1.492394
+        }
+      },
+      "bootstrap": {
+        "C_A": {
+          "ci": [
+            2.793023,
+            5.530571
+          ],
+          "bound_ratio": 1.980138
+        },
+        "C_B": {
+          "ci": [
+            0.699463,
+            1.426635
+          ],
+          "bound_ratio": 2.039615
+        },
+        "rho": {
+          "ci": [
+            2.382965,
+            6.621503
+          ],
+          "bound_ratio": 2.778683
+        }
+      },
+      "overturn_reasons": [],
+      "verdict": "SURVIVES"
+    },
+    "V2-A4": {
+      "attack": "V2-A4",
+      "note_2025Q2": "(a) Due to improvements in reporting, some arrears cases have been reclassified as possessions in 2025 Q2, resulting in an increase in the stock. This increase is not fully reflected in the new possessions number as it is a correction to re",
+      "excess": {
+        "A": {
+          "observed_2025Q2": 1270.0,
+          "median_baseline": 998.0,
+          "same_quarter_growth_baseline": 1215.533121,
+          "growth_ex_Q2": 1.300035,
+          "excess_bound": 272.0,
+          "P_2023Q2": 735.0,
+          "P_2024Q2": 935.0
+        },
+        "B": {
+          "observed_2025Q2": 1169.0,
+          "median_baseline": 1106.0,
+          "same_quarter_growth_baseline": 1019.051425,
+          "growth_ex_Q2": 0.972377,
+          "excess_bound": 149.948575,
+          "P_2023Q2": 753.0,
+          "P_2024Q2": 1048.0
+        }
+      },
+      "statistics": {
+        "as_published": {
+          "C_A_terminal": 2.554195,
+          "C_B_terminal": 0.681367,
+          "C_A_pooled": 3.817956,
+          "C_B_pooled": 0.98327,
+          "rho_pooled": 3.882915,
+          "terminal_year": 2025
+        },
+        "excess_reversed": {
+          "C_A_terminal": 2.703026,
+          "C_B_terminal": 0.704973,
+          "C_A_pooled": 3.909275,
+          "C_B_pooled": 0.995894,
+          "rho_pooled": 3.925394,
+          "terminal_year": 2025
+        },
+        "drop_2025": {
+          "C_A_terminal": 3.85519,
+          "C_B_terminal": 0.793208,
+          "C_A_pooled": 4.749188,
+          "C_B_pooled": 1.167156,
+          "rho_pooled": 4.069027,
+          "terminal_year": 2024
+        }
+      },
+      "pct_moves": {
+        "excess_reversed": {
+          "C_A_terminal": 5.826924,
+          "C_B_terminal": 3.464506,
+          "C_A_pooled": 2.39183,
+          "C_B_pooled": 1.283879,
+          "rho_pooled": 1.093998
+        },
+        "drop_2025": {
+          "C_A_terminal": 50.935618,
+          "C_B_terminal": 16.414208,
+          "C_A_pooled": 24.390852,
+          "C_B_pooled": 18.701476,
+          "rho_pooled": 4.7931
+        }
+      },
+      "reasons": [
+        "drop_2025: pooled C_B 1.167156 outside [0.85,1.10]"
+      ],
+      "verdict": "OVERTURNED"
+    },
+    "V2-A5": {
+      "attack": "V2-A5",
+      "conduct_quarters": [
+        "2007Q1",
+        "2007Q2",
+        "2008Q1",
+        "2008Q2",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2013Q1",
+        "2013Q2",
+        "2014Q1",
+        "2014Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2024Q1",
+        "2024Q2",
+        "2025Q1",
+        "2026Q1"
+      ],
+      "observed_max_abs_step": 0.607838,
+      "null_step_sigma_mad": 0.119884,
+      "candidate_quarters": [
+        "2007Q2",
+        "2008Q1",
+        "2008Q2",
+        "2008Q4",
+        "2009Q1",
+        "2009Q2",
+        "2013Q1",
+        "2013Q2",
+        "2014Q1",
+        "2014Q2",
+        "2015Q1",
+        "2015Q4",
+        "2016Q1",
+        "2016Q2",
+        "2019Q4",
+        "2020Q1",
+        "2020Q2",
+        "2021Q3",
+        "2021Q4",
+        "2022Q1",
+        "2022Q2",
+        "2022Q4",
+        "2023Q1",
+        "2023Q2",
+        "2023Q3",
+        "2024Q1",
+        "2024Q2",
+        "2024Q3",
+        "2025Q1",
+        "2025Q2",
+        "2026Q1"
+      ],
+      "recovery_by_delta": {
+        "0.1": {
+          "mean": 0.045613,
+          "min": 0.032
+        },
+        "0.2": {
+          "mean": 0.183355,
+          "min": 0.163
+        },
+        "0.3": {
+          "mean": 0.443774,
+          "min": 0.416
+        },
+        "0.4": {
+          "mean": 0.739,
+          "min": 0.712
+        },
+        "0.5": {
+          "mean": 0.918677,
+          "min": 0.906
+        },
+        "0.6": {
+          "mean": 0.98271,
+          "min": 0.975
+        },
+        "0.7": {
+          "mean": 0.998226,
+          "min": 0.996
+        },
+        "0.8": {
+          "mean": 0.999806,
+          "min": 0.999
+        },
+        "0.9": {
+          "mean": 0.999968,
+          "min": 0.999
+        },
+        "1.0": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "detection_floor": 0.5,
+      "top3_steps": [
+        [
+          "2021Q1",
+          0.607838
+        ],
+        [
+          "2020Q2",
+          -0.544786
+        ],
+        [
+          "2020Q4",
+          -0.427645
+        ]
+      ],
+      "largest_step_quarter": "2021Q1",
+      "largest_step": 0.607838,
+      "largest_conduct_step": 0.427074,
+      "conduct_step_detail": {
+        "2007Q2": 0.037321,
+        "2008Q1": 0.061156,
+        "2008Q2": 0.063705,
+        "2008Q4": -0.118229,
+        "2009Q1": 0.049261,
+        "2009Q2": -0.095727,
+        "2013Q1": 0.176921,
+        "2013Q2": -0.110963,
+        "2014Q1": -0.125867,
+        "2014Q2": -0.043486,
+        "2021Q3": 0.308921,
+        "2021Q4": -0.081715,
+        "2022Q1": 0.114571,
+        "2022Q2": 0.308898,
+        "2022Q4": -0.427074,
+        "2023Q1": -0.020988,
+        "2023Q2": -0.181228,
+        "2023Q3": 0.145584,
+        "2024Q1": -0.326663,
+        "2024Q2": 0.244649,
+        "2025Q1": 0.124458,
+        "2026Q1": -0.016675
+      },
+      "largest_over_conduct": 1.423262,
+      "verdict": "WEAKENED"
+    }
+  },
+  "verdicts": {
+    "V2-A1": "UNDERPOWERED",
+    "V2-A2": "OVERTURNED",
+    "V2-A3": "SURVIVES",
+    "V2-A4": "OVERTURNED",
+    "V2-A5": "WEAKENED"
+  },
+  "manuscript_check": {
+    "regulated_published_grid_by_year": {
+      "2023": [
+        5.89,
+        4.804,
+        4.77,
+        3.773,
+        4.164,
+        7.513
+      ],
+      "2024": [
+        3.855,
+        4.127,
+        4.069,
+        4.386,
+        4.184,
+        6.676
+      ],
+      "2025": [
+        2.554,
+        2.673,
+        3.16,
+        2.786,
+        3.488,
+        4.695
+      ]
+    },
+    "regulated_grid_span_all_years": [
+      2.554,
+      7.513
+    ],
+    "abstract_paraphrase_2_55_to_3_82_is_wrong": true
+  }
+}

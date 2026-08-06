@@ -1,0 +1,73 @@
+{
+  "attack": "A4",
+  "seed": 0,
+  "part_a": {
+    "analytic": {
+      "3": {
+        "T_bar_harmonic": 8.83675937122128,
+        "sigma2_mu": 0.0007393934632632018,
+        "sigma2_eps": 0.0006739072263554165,
+        "rho": 0.9065024053429521,
+        "n_banks": 116
+      },
+      "4": {
+        "T_bar_harmonic": 9.14904458598726,
+        "sigma2_mu": 0.0007088860809707138,
+        "sigma2_eps": 0.0006747683888441506,
+        "rho": 0.9057638530478166,
+        "n_banks": 114
+      }
+    },
+    "empirical_split_r": 0.5127303344391905,
+    "empirical_spearman_brown_rho": 0.6778872912987143,
+    "rho_used": 0.9065024053429521,
+    "mde_corrected": 0.2868166686238804,
+    "control_claim_false": {
+      "power": 1.0,
+      "verdict": "SURVIVES",
+      "passes": false
+    },
+    "control_claim_true": {
+      "non_significant_share": 0.95,
+      "verdict": "SURVIVES",
+      "passes": true
+    },
+    "verdict": "INADMISSIBLE"
+  },
+  "part_b": {
+    "control_claim_false": {
+      "reps": 1000,
+      "point": -0.0006517866183370913,
+      "lo": -0.007790577085151737,
+      "hi": 0.006792939973806489,
+      "width": 0.014583517058958226,
+      "share_negative": 0.638,
+      "median": -0.0007083437848556251,
+      "verdict": "WEAKENED",
+      "passes": false
+    },
+    "control_claim_true": {
+      "reps": 1000,
+      "point": -0.07739279566736001,
+      "lo": -0.12068479866805011,
+      "hi": -0.025443217018220707,
+      "width": 0.0952415816498294,
+      "share_negative": 1.0,
+      "median": -0.06368134186981056,
+      "verdict": "SURVIVES",
+      "passes": true
+    },
+    "observed": {
+      "reps": 1000,
+      "point": -0.005839659991576207,
+      "lo": -0.05610190473390567,
+      "hi": 0.056002552712744624,
+      "width": 0.11210445744665029,
+      "share_negative": 0.568,
+      "median": -0.0027378873036484896,
+      "verdict": "OVERTURNED"
+    },
+    "verdict": "INADMISSIBLE"
+  },
+  "verdict": "INADMISSIBLE"
+}
