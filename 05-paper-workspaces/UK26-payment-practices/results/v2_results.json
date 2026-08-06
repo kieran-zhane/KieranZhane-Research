@@ -1,0 +1,1140 @@
+{
+  "paper": "UK-26 payment practices",
+  "protocol": "ADVERSARIAL-PROTOCOL-V2.md, register attacks/ATTACK-REGISTER-V2.md",
+  "seed": 0,
+  "reproduction_of_the_paper_pipeline": {
+    "drift_cells": {
+      "checks": [
+        {
+          "name": "n_corporate_groups",
+          "v2": "56",
+          "paper": "56",
+          "ok": true
+        },
+        {
+          "name": "primary avg_days",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        },
+        {
+          "name": "primary pct_late",
+          "v2": "28/55",
+          "paper": "28/55",
+          "ok": true
+        },
+        {
+          "name": "naive event cutoff avg_days",
+          "v2": "29/55",
+          "paper": "29/55",
+          "ok": true
+        },
+        {
+          "name": "naive event cutoff pct_late",
+          "v2": "29/55",
+          "paper": "29/55",
+          "ok": true
+        },
+        {
+          "name": "demeaned avg_days",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        },
+        {
+          "name": "demeaned pct_late",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        },
+        {
+          "name": "sector-matched only",
+          "v2": "22/43",
+          "paper": "22/43",
+          "ok": true
+        },
+        {
+          "name": "active controls avg_days",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        },
+        {
+          "name": "active controls pct_late",
+          "v2": "31/55",
+          "paper": "31/55",
+          "ok": true
+        },
+        {
+          "name": "strict-valid avg_days",
+          "v2": "26/51",
+          "paper": "26/51",
+          "ok": true
+        },
+        {
+          "name": "strict-valid pct_late",
+          "v2": "26/51",
+          "paper": "26/51",
+          "ok": true
+        },
+        {
+          "name": "group de-duplicated avg_days",
+          "v2": "26/49",
+          "paper": "26/49",
+          "ok": true
+        },
+        {
+          "name": "baseline-matched avg_days",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        },
+        {
+          "name": "baseline-matched pct_late",
+          "v2": "35/55",
+          "paper": "35/55",
+          "ok": true
+        },
+        {
+          "name": "pre-repair pool A avg_days",
+          "v2": "30/55",
+          "paper": "30/55",
+          "ok": true
+        }
+      ],
+      "n_ok": 16,
+      "n_checks": 16
+    },
+    "silence_cells": {
+      "checks": [
+        {
+          "name": "pool C entity",
+          "ok": true
+        },
+        {
+          "name": "pool D entity",
+          "ok": true
+        },
+        {
+          "name": "pool C tenure>=4",
+          "ok": true
+        },
+        {
+          "name": "group de-duplicated",
+          "ok": true
+        },
+        {
+          "name": "second-stage excluded",
+          "ok": true
+        },
+        {
+          "name": "event date -30d",
+          "ok": true
+        }
+      ],
+      "n_ok": 6,
+      "n_checks": 6
+    }
+  },
+  "A1_abstract_audit": {
+    "admissible": true,
+    "controls": {
+      "overturned_caught": true,
+      "overturned_findings": [
+        {
+          "assertion": "headline share",
+          "issue": "value mismatch",
+          "found": "0.554",
+          "expected": "0.545"
+        },
+        {
+          "assertion": "control rate",
+          "issue": "scope 'mean' value mismatch",
+          "found": "0.273",
+          "expected": "0.256",
+          "scope_used": "mean"
+        },
+        {
+          "assertion": "risk ratio",
+          "issue": "value mismatch",
+          "found": "2.10",
+          "expected": "1.87"
+        }
+      ],
+      "survives_findings": 0
+    },
+    "abstract_findings": [],
+    "n_assertions": 37,
+    "table_rows_reproducing": {
+      "ok": 14,
+      "n": 14
+    },
+    "D2_section62_scope": {
+      "text": [
+        1.96,
+        2.18
+      ],
+      "pooled_range": [
+        1.9199361702535003,
+        2.498489564262175
+      ],
+      "mean_range": [
+        2.0363209901170234,
+        2.601347538843671
+      ],
+      "consistent_with_pooled": false,
+      "consistent_with_mean": false,
+      "mixed_denominators": true
+    },
+    "D3_response_doc": {
+      "text_count": "twelve",
+      "text_range": [
+        0.51,
+        0.564
+      ],
+      "primary_metric_cut_count": 8,
+      "primary_metric_range": [
+        0.5098039215686274,
+        0.5454545454545454
+      ],
+      "0.564_belongs_to": [
+        "active controls late share"
+      ],
+      "endpoint_is_secondary_metric": true
+    },
+    "register_reconciliation": {
+      "insolvency_adjacent_total": 237,
+      "purged_from_pool": 186,
+      "insolvency_adjacent_failed_or_event": 48,
+      "insolvency_adjacent_in_cvl_census_removed": 3,
+      "absent_total": 532,
+      "absent_in_pool_C": 509,
+      "absent_not_in_pool_C": 23,
+      "residual_237": 0,
+      "residual_532": 0
+    },
+    "two_55_sets": {
+      "drift_eligible_n": 55,
+      "silence_group_n": 55,
+      "intersection": 48,
+      "identical": false,
+      "in_drift_not_silence": [
+        "00428672",
+        "00533033",
+        "05095978",
+        "11143010",
+        "11830440",
+        "SC013840",
+        "SC545400"
+      ],
+      "in_silence_not_drift": [
+        "00088456",
+        "01674987",
+        "02821207",
+        "04749739",
+        "06069233",
+        "06402509",
+        "OC383616"
+      ]
+    },
+    "twin_28_55": {
+      "late_share_drift": {
+        "k": 28,
+        "n": 55,
+        "statistic": "share exceeding matched-control median change in late share"
+      },
+      "group_silence": {
+        "k": 28,
+        "n": 55,
+        "statistic": "share of failed groups silent at the event"
+      },
+      "same_k_n": true,
+      "member_sets_identical": false
+    },
+    "D4": {
+      "pool_C_size": 9888,
+      "pool_C_absent_from_2026_07_register": 509,
+      "pool_C_in_any_gazette_notice": 0
+    },
+    "falsification_fired": {
+      "abstract_number_off_at_claimed_scope": false,
+      "two_55_sets_identical": false,
+      "register_residual_gt_3": false,
+      "pool_members_absent_from_register_gt_0": true
+    },
+    "verdict": "OVERTURNED"
+  },
+  "A2_mde": {
+    "n55": {
+      "critical_region": "k <= 19 or k >= 36",
+      "actual_size": 0.030028945411892466,
+      "quoted_mde": 0.685,
+      "quoted_mde_normal_fixed_point": 0.6848621766032741,
+      "exact_power_at_quoted_mde": 0.7394613303988703,
+      "exact_mde_at_80pct": 0.6974999999999782
+    },
+    "n49": {
+      "critical_region": "k <= 17 or k >= 32",
+      "actual_size": 0.04438416098714976,
+      "quoted_mde": 0.695,
+      "quoted_mde_normal_fixed_point": 0.695335832571832,
+      "exact_power_at_quoted_mde": 0.7881683969810146,
+      "exact_mde_at_80pct": 0.6979999999999782
+    },
+    "effective_n": {
+      "events": 55,
+      "independent_groups": 49,
+      "distinct_change_vectors": 52,
+      "exact_mde_at_events": 0.6974999999999782,
+      "exact_mde_at_groups": 0.6979999999999782,
+      "exact_mde_at_distinct_vectors": 0.6974999999999782
+    },
+    "group_block_permutation": {
+      "n_blocks": 49,
+      "n_events": 55,
+      "null_critical_counts": [
+        19.0,
+        36.0
+      ],
+      "mde_at_80pct_power": 0.7250000000000002,
+      "n_draws": 10000
+    },
+    "admissible": true,
+    "controls": {
+      "overturned_power_at_0.685_size_0.01": 0.5273961459774257,
+      "survives_power_at_0.70_size_0.05": 0.812506797784975
+    },
+    "falsification_fired": {
+      "exact_power_below_0.80": true,
+      "group_block_mde_above_0.71": true
+    },
+    "verdict": "OVERTURNED"
+  },
+  "A3_drift_cut_space": {
+    "admissible": "False",
+    "dimensions": {
+      "metric": [
+        "avg_days",
+        "pct_late"
+      ],
+      "cutoff": [
+        "last_filing",
+        "event"
+      ],
+      "demeaned": [
+        false,
+        true
+      ],
+      "pool": [
+        "poolC_repaired",
+        "poolA_prerepair",
+        "poolD_nodissolved"
+      ],
+      "validity": [
+        "presence",
+        "strict"
+      ],
+      "dedup": [
+        "entity",
+        "group_first",
+        "no_second_stage"
+      ],
+      "matching": [
+        "cohort_sector",
+        "cohort_only",
+        "sector_matched_events",
+        "baseline_tercile"
+      ],
+      "activity": [
+        "all",
+        "active_365"
+      ]
+    },
+    "cardinality": 1152,
+    "n_reported": 14,
+    "controls": {
+      "overturned": {
+        "base_cell": {
+          "k": 32,
+          "n": 55,
+          "share": 0.5818181818181818,
+          "wilson_lo": 0.4503310373523076,
+          "wilson_hi": 0.7026223424648964,
+          "binom_p": 0.2806097176983543,
+          "label": "metric=avg_days|cutoff=last_filing|demeaned=False|pool=poolC_repaired|validity=presence|dedup=entity|matching=cohort_sector|activity=all",
+          "metric": "avg_days",
+          "cutoff": "last_filing",
+          "demeaned": false,
+          "pool": "poolC_repaired",
+          "validity": "presence",
+          "dedup": "entity",
+          "matching": "cohort_sector",
+          "activity": "all"
+        },
+        "primary_majority_clearing": 0.03993055555555555,
+        "returns_overturned": false
+      },
+      "survives": {
+        "base_cell": {
+          "k": 25,
+          "n": 55,
+          "share": 0.45454545454545453,
+          "wilson_lo": 0.33025280252016564,
+          "wilson_hi": 0.5847730975813876,
+          "binom_p": 0.5900533317766362,
+          "label": "metric=avg_days|cutoff=last_filing|demeaned=False|pool=poolC_repaired|validity=presence|dedup=entity|matching=cohort_sector|activity=all",
+          "metric": "avg_days",
+          "cutoff": "last_filing",
+          "demeaned": false,
+          "pool": "poolC_repaired",
+          "validity": "presence",
+          "dedup": "entity",
+          "matching": "cohort_sector",
+          "activity": "all"
+        },
+        "primary_fraction_excluding_half": 0.043402777777777776,
+        "returns_survives": true
+      }
+    },
+    "falsification_fired": {
+      "a": false,
+      "b": true,
+      "c": true
+    },
+    "result_withheld": "attack inadmissible under protocol v2 section 2; the sweep ran but its outcome is not a result"
+  },
+  "A4_silence_cut_space": {
+    "admissible": true,
+    "dimensions": {
+      "dedup": [
+        "entity",
+        "group_first",
+        "no_second_stage"
+      ],
+      "pool": [
+        "poolC_repaired",
+        "poolA_prerepair",
+        "poolD_nodissolved"
+      ],
+      "matching": [
+        "cohort_sector",
+        "cohort_only",
+        "sector_matched_events"
+      ],
+      "tenure": [
+        "0",
+        "4"
+      ],
+      "shift": [
+        "0",
+        "30"
+      ],
+      "window": [
+        "183",
+        "365",
+        "548"
+      ],
+      "duty": [
+        "550",
+        "730"
+      ]
+    },
+    "cardinality": 648,
+    "n_reported": 6,
+    "controls": {
+      "overturned": {
+        "n_cells": 648,
+        "n_cells_n_ge_30": 648,
+        "min_pooled_rr": 0.36744630773756987,
+        "max_pooled_rr": 1.590159630329763,
+        "min_cell": {
+          "label": "dedup=entity|pool=poolA_prerepair|matching=sector_matched_events|tenure=4|shift=0|window=183|duty=550",
+          "k": 4,
+          "n": 40,
+          "share": 0.1,
+          "control_pooled": 0.2721486048280556,
+          "rr_pooled": 0.36744630773756987,
+          "newcombe": [
+            -0.17214860482805558,
+            -0.23282381109133735,
+            -0.041515693506658735
+          ],
+          "sim_p": 0.9963
+        },
+        "cells_newcombe_covering_zero": 632,
+        "cells_sim_p_above_0.05": 647,
+        "cells_sim_p_at_or_above_0.01": 648,
+        "all_cells_rr_ge_1.60": false
+      },
+      "survives": {
+        "n_cells": 648,
+        "n_cells_n_ge_30": 648,
+        "min_pooled_rr": 1.915980485541587,
+        "max_pooled_rr": 5.972056514913658,
+        "min_cell": {
+          "label": "dedup=group_first|pool=poolA_prerepair|matching=cohort_only|tenure=0|shift=30|window=548|duty=730",
+          "k": 26,
+          "n": 51,
+          "share": 0.5098039215686274,
+          "control_pooled": 0.2660799133476153,
+          "rr_pooled": 1.915980485541587,
+          "newcombe": [
+            0.2437240082210121,
+            0.11072177619875048,
+            0.3753528043509919
+          ],
+          "sim_p": 0.0003
+        },
+        "cells_newcombe_covering_zero": 0,
+        "cells_sim_p_above_0.05": 0,
+        "cells_sim_p_at_or_above_0.01": 0,
+        "all_cells_rr_ge_1.60": true
+      },
+      "overturned_passes": true,
+      "survives_passes": true
+    },
+    "adjudication": {
+      "n_cells": 648,
+      "n_cells_n_ge_30": 648,
+      "min_pooled_rr": 1.549241836456848,
+      "max_pooled_rr": 2.94371565498326,
+      "min_cell": {
+        "label": "dedup=entity|pool=poolA_prerepair|matching=sector_matched_events|tenure=0|shift=30|window=548|duty=550",
+        "k": 17,
+        "n": 47,
+        "share": 0.3617021276595745,
+        "control_pooled": 0.23347041058921802,
+        "rr_pooled": 1.549241836456848,
+        "newcombe": [
+          0.12823171707035647,
+          0.006100001931465149,
+          0.27124678019300885
+        ],
+        "sim_p": 0.0238
+      },
+      "cells_newcombe_covering_zero": 7,
+      "cells_sim_p_above_0.05": 3,
+      "cells_sim_p_at_or_above_0.01": 68,
+      "all_cells_rr_ge_1.60": false
+    },
+    "sector_matched_cells": 216,
+    "verdict": "OVERTURNED"
+  },
+  "A5_trait_or_signal": {
+    "admissible": true,
+    "horizon_set": [
+      {
+        "h": 0,
+        "entity_events": 68,
+        "group_events": 55
+      },
+      {
+        "h": 183,
+        "entity_events": 63,
+        "group_events": 51
+      },
+      {
+        "h": 366,
+        "entity_events": 63,
+        "group_events": 51
+      },
+      {
+        "h": 549,
+        "entity_events": 62,
+        "group_events": 50
+      },
+      {
+        "h": 732,
+        "entity_events": 59,
+        "group_events": 48
+      },
+      {
+        "h": 915,
+        "entity_events": 49,
+        "group_events": 41
+      },
+      {
+        "h": 1098,
+        "entity_events": 46,
+        "group_events": 38
+      }
+    ],
+    "h_max_at_30_group_events": 1098,
+    "reached_1098": true,
+    "h_tested": 1098,
+    "controls": {
+      "trait_world": {
+        "h_used": 1098,
+        "diff_at_0": 0.2907386549548224,
+        "diff_at_h": 0.5337629349407094,
+        "ratio": 1.8358856858013954,
+        "sim_p_at_h": 0.0,
+        "newcombe_at_h": [
+          0.5337629349407094,
+          0.3750093753445204,
+          0.6683579228485215
+        ],
+        "k_at_h": 24,
+        "n_at_h": 38,
+        "share_at_h": 0.631578947368421,
+        "pooled_at_h": 0.09781601242771171,
+        "rr_at_h": 6.456805298980803
+      },
+      "signal_world": {
+        "h_used": 1098,
+        "diff_at_0": 0.7271022913184588,
+        "diff_at_h": -0.09781601242771171,
+        "ratio": -0.1345285437766141,
+        "sim_p_at_h": 1.0,
+        "newcombe_at_h": [
+          -0.09781601242771171,
+          -0.09993989451163944,
+          -0.005982505081356296
+        ],
+        "k_at_h": 0,
+        "n_at_h": 38,
+        "share_at_h": 0.0,
+        "pooled_at_h": 0.09781601242771171,
+        "rr_at_h": 0.0
+      },
+      "overturned_passes": true,
+      "survives_passes": true
+    },
+    "profile": [
+      {
+        "h": 0,
+        "k": 28,
+        "n": 55,
+        "share": 0.509090909090909,
+        "control_mean": 0.25613488878092444,
+        "control_pooled": 0.27289770868154123,
+        "risk_ratio_vs_pooled": 1.8655008557986617,
+        "newcombe_diff_vs_pooled": [
+          0.2361932004093678,
+          0.10783847308012817,
+          0.3633608611037188
+        ],
+        "simulation_p_one_sided": 0.0
+      },
+      {
+        "h": 183,
+        "k": 24,
+        "n": 51,
+        "share": 0.47058823529411764,
+        "control_mean": 0.2428976693068926,
+        "control_pooled": 0.25055513443617067,
+        "risk_ratio_vs_pooled": 1.8781823663406139,
+        "newcombe_diff_vs_pooled": [
+          0.22003310085794697,
+          0.0899498733661667,
+          0.35423563045442175
+        ],
+        "simulation_p_one_sided": 0.0003
+      },
+      {
+        "h": 366,
+        "k": 23,
+        "n": 51,
+        "share": 0.45098039215686275,
+        "control_mean": 0.2240188398221712,
+        "control_pooled": 0.2262758633087059,
+        "risk_ratio_vs_pooled": 1.9930556691395527,
+        "newcombe_diff_vs_pooled": [
+          0.22470452884815686,
+          0.0963755866700346,
+          0.35989923731340556
+        ],
+        "simulation_p_one_sided": 0.0001
+      },
+      {
+        "h": 549,
+        "k": 19,
+        "n": 50,
+        "share": 0.38,
+        "control_mean": 0.1972255475468144,
+        "control_pooled": 0.18967473001761456,
+        "risk_ratio_vs_pooled": 2.0034297661302087,
+        "newcombe_diff_vs_pooled": [
+          0.19032526998238544,
+          0.0689305223258307,
+          0.32884027218613965
+        ],
+        "simulation_p_one_sided": 0.0028
+      },
+      {
+        "h": 732,
+        "k": 12,
+        "n": 48,
+        "share": 0.25,
+        "control_mean": 0.17223640889942124,
+        "control_pooled": 0.17285668884042565,
+        "risk_ratio_vs_pooled": 1.4462847904647183,
+        "newcombe_diff_vs_pooled": [
+          0.07714331115957435,
+          -0.023680542179870798,
+          0.21500862613954108
+        ],
+        "simulation_p_one_sided": 0.1082
+      },
+      {
+        "h": 915,
+        "k": 10,
+        "n": 41,
+        "share": 0.24390243902439024,
+        "control_mean": 0.15882674829684662,
+        "control_pooled": 0.15764681129605387,
+        "risk_ratio_vs_pooled": 1.5471447663242108,
+        "newcombe_diff_vs_pooled": [
+          0.08625562772833636,
+          -0.01942535493128547,
+          0.2358062374268013
+        ],
+        "simulation_p_one_sided": 0.1034
+      },
+      {
+        "h": 1098,
+        "k": 7,
+        "n": 38,
+        "share": 0.18421052631578946,
+        "control_mean": 0.11478308272489549,
+        "control_pooled": 0.09781601242771171,
+        "risk_ratio_vs_pooled": 1.8832348788694009,
+        "newcombe_diff_vs_pooled": [
+          0.08639451388807776,
+          -0.005622874833716679,
+          0.236387040262564
+        ],
+        "simulation_p_one_sided": 0.1334
+      }
+    ],
+    "summary": {
+      "h_used": 1098,
+      "diff_at_0": 0.2361932004093678,
+      "diff_at_h": 0.08639451388807776,
+      "ratio": 0.36577900523105494,
+      "sim_p_at_h": 0.1334,
+      "newcombe_at_h": [
+        0.08639451388807776,
+        -0.005622874833716679,
+        0.236387040262564
+      ],
+      "k_at_h": 7,
+      "n_at_h": 38,
+      "share_at_h": 0.18421052631578946,
+      "pooled_at_h": 0.09781601242771171,
+      "rr_at_h": 1.8832348788694009
+    },
+    "verdict": "SURVIVES"
+  },
+  "A6_nil_taper": {
+    "admissible": true,
+    "controls": {
+      "overturned_p_zero": 0.544246992536749,
+      "survives_p_zero": 0.00013123235253910048
+    },
+    "legs": [
+      {
+        "tag": "primary (field presence)",
+        "k_failed": 0,
+        "n_failed": 55,
+        "failed_wilson": [
+          0.0,
+          0.0,
+          0.06528490111708637
+        ],
+        "control_mean_rate": 0.01034492120467332,
+        "control_pooled_rate": 0.013379259931996146,
+        "control_pooled_k_n": [
+          1208,
+          90289
+        ],
+        "p_zero_under_mean_rate": 0.564432713016454,
+        "p_zero_under_pooled_rate": 0.4767198508488782,
+        "p_zero_poisson_binomial": 0.5633837147014187,
+        "newcombe_diff_vs_pooled": [
+          -0.013379259931996146,
+          -0.014149646975206317,
+          0.051909711014114325
+        ],
+        "control_rate_needed_for_p_below_0.05": 0.0530110549512538
+      },
+      {
+        "tag": "strict non-nil validity",
+        "k_failed": 0,
+        "n_failed": 51,
+        "failed_wilson": [
+          0.0,
+          0.0,
+          0.07004661989853143
+        ],
+        "control_mean_rate": 0.008106989257937895,
+        "control_pooled_rate": 0.008392176642008519,
+        "control_pooled_k_n": [
+          599,
+          71376
+        ],
+        "p_zero_under_mean_rate": 0.6602468432229303,
+        "p_zero_under_pooled_rate": 0.6506346223756595,
+        "p_zero_poisson_binomial": 0.6595971070708109,
+        "newcombe_diff_vs_pooled": [
+          -0.008392176642008519,
+          -0.009088374290693235,
+          0.06165739704157275
+        ],
+        "control_rate_needed_for_p_below_0.05": 0.0570479523604428
+      },
+      {
+        "tag": "group de-duplicated",
+        "k_failed": 0,
+        "n_failed": 49,
+        "failed_wilson": [
+          0.0,
+          6.938893903907228e-18,
+          0.07269781922049637
+        ],
+        "control_mean_rate": 0.010288630580943434,
+        "control_pooled_rate": 0.013533575461944275,
+        "control_pooled_k_n": [
+          1021,
+          75442
+        ],
+        "p_zero_under_mean_rate": 0.6024477762901446,
+        "p_zero_under_pooled_rate": 0.5129004728983002,
+        "p_zero_poisson_binomial": 0.6014350589194567,
+        "newcombe_diff_vs_pooled": [
+          -0.013533575461944275,
+          -0.01438319245609128,
+          0.05916864627061592
+        ],
+        "control_rate_needed_for_p_below_0.05": 0.059306014189697054
+      }
+    ],
+    "verdict": "OVERTURNED",
+    "falsification_fired": {
+      "p_zero_above_0.05": true
+    }
+  },
+  "A7_comparator": {
+    "admissible": false,
+    "controls": {
+      "size_world": {
+        "unmatched": {
+          "k": 11,
+          "n": 36,
+          "share": 0.3055555555555556,
+          "wilson": [
+            0.1800445159482992,
+            0.4685627285051034
+          ],
+          "control_mean": 0.25777531755183136,
+          "control_pooled": 0.256765574025167,
+          "pooled_controls": {
+            "k": 8264,
+            "n": 32185
+          },
+          "expected_under_control_rates": 9.279911431865928,
+          "risk_ratio_vs_mean": 1.1853561406014637,
+          "risk_ratio_vs_pooled": 1.190017613208562,
+          "newcombe_diff_vs_pooled": [
+            0.048789981530388604,
+            -0.07681286299943549,
+            0.211866153287678
+          ],
+          "simulation_p_one_sided": 0.3114
+        },
+        "matched": {
+          "k": 11,
+          "n": 36,
+          "share": 0.3055555555555556,
+          "wilson": [
+            0.1800445159482992,
+            0.4685627285051034
+          ],
+          "control_mean": 0.3692028156510429,
+          "control_pooled": 0.2192401533635413,
+          "pooled_controls": {
+            "k": 629,
+            "n": 2869
+          },
+          "expected_under_control_rates": 13.291301363437544,
+          "risk_ratio_vs_mean": 0.8276089525935674,
+          "risk_ratio_vs_pooled": 1.3937025260554674,
+          "newcombe_diff_vs_pooled": [
+            0.08631540219201428,
+            -0.04015021956283871,
+            0.24998929990177324
+          ],
+          "simulation_p_one_sided": 0.9031
+        },
+        "alpha": 1.25
+      },
+      "failure_world": {
+        "unmatched": {
+          "k": 17,
+          "n": 36,
+          "share": 0.4722222222222222,
+          "wilson": [
+            0.31986041515179053,
+            0.629940619770124
+          ],
+          "control_mean": 0.27153947709197973,
+          "control_pooled": 0.27419605406245146,
+          "pooled_controls": {
+            "k": 8825,
+            "n": 32185
+          },
+          "expected_under_control_rates": 9.775421175311271,
+          "risk_ratio_vs_mean": 1.7390555041183362,
+          "risk_ratio_vs_pooled": 1.722206484104501,
+          "newcombe_diff_vs_pooled": [
+            0.19802616815977075,
+            0.04558557386061504,
+            0.35581901381728576
+          ],
+          "simulation_p_one_sided": 0.0078
+        },
+        "matched": {
+          "k": 17,
+          "n": 36,
+          "share": 0.4722222222222222,
+          "wilson": [
+            0.31986041515179053,
+            0.629940619770124
+          ],
+          "control_mean": 0.26425889871889024,
+          "control_pooled": 0.2722202858138724,
+          "pooled_controls": {
+            "k": 781,
+            "n": 2869
+          },
+          "expected_under_control_rates": 9.513320353880049,
+          "risk_ratio_vs_mean": 1.7869681002665359,
+          "risk_ratio_vs_pooled": 1.7347062171005834,
+          "newcombe_diff_vs_pooled": [
+            0.2000019364083498,
+            0.04674027678991935,
+            0.3585272529867093
+          ],
+          "simulation_p_one_sided": 0.0049
+        }
+      },
+      "overturned_passes": false,
+      "survives_passes": true,
+      "constructibility": [
+        {
+          "alpha": 1.25,
+          "design_ratio": 1.6182328629752987,
+          "unmatched_rr": 1.190017613208562,
+          "matched_rr": 1.3937025260554674
+        },
+        {
+          "alpha": 2.0,
+          "design_ratio": 1.7366907698493568,
+          "unmatched_rr": 1.3104108138919426,
+          "matched_rr": 1.607282913165266
+        },
+        {
+          "alpha": 3.0,
+          "design_ratio": 1.7398878091574592,
+          "unmatched_rr": 1.311051366654446,
+          "matched_rr": 1.5833333333333333
+        },
+        {
+          "alpha": 4.0,
+          "design_ratio": 1.7416810383888237,
+          "unmatched_rr": 1.3100907721740545,
+          "matched_rr": 1.56775956284153
+        },
+        {
+          "alpha": 6.0,
+          "design_ratio": 1.7433390227844139,
+          "unmatched_rr": 1.3086525168740342,
+          "matched_rr": 1.5524891774891774
+        },
+        {
+          "alpha": 8.0,
+          "design_ratio": 1.7439137938432863,
+          "unmatched_rr": 1.3104108138919426,
+          "matched_rr": 1.5474649406688241
+        }
+      ]
+    },
+    "n_dropped": 29,
+    "result_withheld": "attack inadmissible under protocol v2 section 2; the OVERTURNED control is not constructible"
+  },
+  "A8_detection": {
+    "phrase_leg": {
+      "admissible": true,
+      "controls": {
+        "complexity_world": {
+          "with_number": [
+            0,
+            12421,
+            0.0
+          ],
+          "without_number": [
+            30,
+            613,
+            0.048939641109298535
+          ],
+          "diff": -0.048939641109298535,
+          "ci": [
+            -0.0690041925704083,
+            -0.034489853395966795
+          ],
+          "abs_diff_gt_0.02_and_excludes_0": true
+        },
+        "independent_world": {
+          "with_number": [
+            26,
+            9348,
+            0.0027813436029097134
+          ],
+          "without_number": [
+            4,
+            3686,
+            0.0010851871947911015
+          ],
+          "diff": 0.001696156408118612,
+          "ci": [
+            -0.00022097547863398292,
+            0.003147490544239995
+          ],
+          "abs_diff_gt_0.02_and_excludes_0": false
+        }
+      },
+      "result": {
+        "with_number": [
+          29,
+          12450,
+          0.002329317269076305
+        ],
+        "without_number": [
+          1,
+          584,
+          0.0017123287671232876
+        ],
+        "diff": 0.0006169885019530175,
+        "ci": [
+          -0.007336962670713933,
+          0.002353713723624939
+        ],
+        "abs_diff_gt_0.02_and_excludes_0": false
+      },
+      "verdict": "SURVIVES"
+    },
+    "recovery_leg": {
+      "admissible": false,
+      "controls": {
+        "selective": {
+          "tag": "selective world",
+          "notices_without_number": 1666,
+          "exact_name_matches": 23,
+          "recovered_reporters": 22,
+          "recovered_in_control_pool": 21,
+          "detected_silence": [
+            20,
+            46
+          ],
+          "recovered_silence": [
+            16,
+            21
+          ],
+          "silence_share_diff": 0.3271221532091097,
+          "silence_share_diff_ci": [
+            0.07086751090592269,
+            0.5141565182274825
+          ],
+          "base": {
+            "k": 14,
+            "n": 36,
+            "share": 0.3888888888888889,
+            "control_pooled": 0.2639485704618508,
+            "risk_ratio_vs_pooled": 1.4733509948866956,
+            "newcombe_diff_vs_pooled": [
+              0.12494031842703812,
+              -0.016144977777088676,
+              0.2874453544067347
+            ],
+            "simulation_p_one_sided": 0.0528
+          },
+          "augmented": {
+            "k": 28,
+            "n": 55,
+            "share": 0.509090909090909,
+            "control_pooled": 0.2727907141090421,
+            "risk_ratio_vs_pooled": 1.8662325466379737,
+            "newcombe_diff_vs_pooled": [
+              0.23630019498186694,
+              0.10794550327515315,
+              0.3634678201331336
+            ],
+            "simulation_p_one_sided": 0.0
+          },
+          "fires_overturned": false,
+          "fires_weakened": true
+        },
+        "unselective": {
+          "tag": "unselective world",
+          "notices_without_number": 1666,
+          "exact_name_matches": 15,
+          "recovered_reporters": 14,
+          "recovered_in_control_pool": 13,
+          "detected_silence": [
+            30,
+            56
+          ],
+          "recovered_silence": [
+            8,
+            14
+          ],
+          "silence_share_diff": 0.0357142857142857,
+          "silence_share_diff_ci": [
+            -0.23938341274333852,
+            0.28607390417521056
+          ],
+          "base": {
+            "k": 21,
+            "n": 44,
+            "share": 0.4772727272727273,
+            "control_pooled": 0.2630627647391586,
+            "risk_ratio_vs_pooled": 1.8142922193719426,
+            "newcombe_diff_vs_pooled": [
+              0.21420996253356867,
+              0.07445009366137409,
+              0.35761812722962427
+            ],
+            "simulation_p_one_sided": 0.0017
+          },
+          "augmented": {
+            "k": 29,
+            "n": 57,
+            "share": 0.5087719298245614,
+            "control_pooled": 0.27398073135152506,
+            "risk_ratio_vs_pooled": 1.8569624488365666,
+            "newcombe_diff_vs_pooled": [
+              0.23479119847303637,
+              0.10859315819681314,
+              0.359881475024838
+            ],
+            "simulation_p_one_sided": 0.0002
+          },
+          "fires_overturned": false,
+          "fires_weakened": false
+        }
+      },
+      "result_withheld": "control returned WEAKENED, not OVERTURNED, so the leg is inadmissible under the strict reading of protocol v2 section 2"
+    }
+  },
+  "verdicts": {
+    "A1": "OVERTURNED",
+    "A2": "OVERTURNED",
+    "A3": "INADMISSIBLE",
+    "A4": "OVERTURNED",
+    "A5": "SURVIVES",
+    "A6": "OVERTURNED",
+    "A7": "INADMISSIBLE",
+    "A8 phrase leg": "SURVIVES",
+    "A8 recovery leg": "INADMISSIBLE"
+  }
+}

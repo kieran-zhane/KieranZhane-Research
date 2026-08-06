@@ -1,0 +1,33 @@
+full enumeration 7260 (start, length) windows over 120 months; the paper's correction uses 114 (length fixed at 7)
+paper's window index 772: 2021-08..2022-02, exposure share 5.57 pct (RESULTS.md: 5.57)
+  vectorised binomial check: 1.513120e-19 vs scipy binomtest 1.513120e-19
+
+==========================================================================================
+A6 CONTROLS (run before any real-data adjudication)
+==========================================================================================
+  control OVERTURNED  returns OVERTURNED in 100.0% of 2000  {'OVERTURNED': 2000}
+  control SURVIVES    returns SURVIVES   in 61.4% of 2000  {'WEAKENED': 773, 'SURVIVES': 1227}
+    (register's literal sub-criterion, corrected p < 1e-10: 90.1%)
+
+  A6 ADMISSIBLE: False
+
+==========================================================================================
+A6 ON THE REAL DATA
+==========================================================================================
+  paper's window 2021-08..2022-02: 26/51 failures, rate ratio 17.6 (RESULTS.md 17.6), raw p 1.51e-19
+    corrected x114 (the paper's own): 1.72e-17  (RESULTS.md 1.7e-17)
+    corrected x7260 (full space)    : 1.1e-15  -> above 0.05: False
+  argmin over all 7,260: 2021-09..2021-11 (length 3), 22/51 failures, exposure share 2.70 pct, rate ratio 27.3, corrected p 1.69e-17
+    is the paper's window the argmin of the full space? False
+    argmin rate ratio / reference rate ratio = 1.55 (OVERTURNED threshold 2.0)
+  argmin over the paper's own 114-window space: 2021-08..2022-02 -> paper's window is that argmin: True
+  five smallest raw p over the full space (winning cells):
+    2021-09..2021-11 (L= 3)  22/51 failures  RR  27.3  raw p 2.33e-21  corrected 1.69e-17
+    2021-09..2022-02 (L= 6)  25/51 failures  RR  19.9  raw p 2.81e-20  corrected 2.04e-16
+    2021-09..2022-01 (L= 5)  24/51 failures  RR  20.9  raw p 3.64e-20  corrected 2.65e-16
+    2021-09..2021-12 (L= 4)  23/51 failures  RR  22.2  raw p 3.87e-20  corrected 2.81e-16
+    2021-08..2021-11 (L= 4)  23/51 failures  RR  21.6  raw p 7.05e-20  corrected 5.12e-16
+  largest rate ratio anywhere in the space: 27.3 at 2021-09 (L=3)
+
+A6 VERDICT: WEAKENED
+wrote a6_out.json

@@ -1,0 +1,171 @@
+{
+ "attack": "A7",
+ "claim": "C7",
+ "derived_rules": {
+  "lengths": {
+   "8": 5734779
+  },
+  "modal_length": 8,
+  "prefixes": [
+   "AC",
+   "CE",
+   "CS",
+   "FC",
+   "GE",
+   "IC",
+   "IP",
+   "LP",
+   "NC",
+   "NF",
+   "NI",
+   "NL",
+   "NO",
+   "NP",
+   "OC",
+   "OE",
+   "R",
+   "RC",
+   "RS",
+   "SA",
+   "SC",
+   "SF",
+   "SG",
+   "SI",
+   "SL",
+   "SO",
+   "SP",
+   "ZC"
+  ],
+  "prefix_counts": {
+   "AC": 878,
+   "CE": 39924,
+   "CS": 7809,
+   "FC": 13823,
+   "GE": 266,
+   "IC": 700,
+   "IP": 6277,
+   "LP": 21839,
+   "NC": 590,
+   "NF": 509,
+   "NI": 90060,
+   "NL": 925,
+   "NO": 146,
+   "NP": 133,
+   "OC": 47495,
+   "OE": 30246,
+   "R": 93,
+   "RC": 907,
+   "RS": 3732,
+   "SA": 43,
+   "SC": 278480,
+   "SF": 184,
+   "SG": 241,
+   "SI": 10,
+   "SL": 38068,
+   "SO": 2929,
+   "SP": 636,
+   "ZC": 35
+  }
+ },
+ "control_true": {
+  "n": 20000,
+  "malformed_pct": 0.065,
+  "required": "< 1 per cent",
+  "passes": true
+ },
+ "control_false": {
+  "corrupted": 2437,
+  "corrupted_flagged_pct": 100.0,
+  "summary": {
+   "extracted": 36533,
+   "unlinked": 22503,
+   "malformed_share_overall": 10.9319,
+   "by_event_type": {
+    "administrator_appointment": {
+     "extracted": 4326,
+     "unlinked": 2318,
+     "malformed_share_of_unlinked_pct": 0.5608,
+     "link_rate_given_number_pct": 46.417,
+     "link_rate_well_formed_only_pct": 46.5569,
+     "well_formed_n": 4313
+    },
+    "cvl_liquidator_appointment": {
+     "extracted": 21315,
+     "unlinked": 14596,
+     "malformed_share_of_unlinked_pct": 0.0617,
+     "link_rate_given_number_pct": 31.5224,
+     "link_rate_well_formed_only_pct": 31.5357,
+     "well_formed_n": 21306
+    },
+    "cvl_resolution": {
+     "extracted": 2768,
+     "unlinked": 1991,
+     "malformed_share_of_unlinked_pct": 0.0,
+     "link_rate_given_number_pct": 28.0708,
+     "link_rate_well_formed_only_pct": 28.0708,
+     "well_formed_n": 2768
+    },
+    "winding_up_order": {
+     "extracted": 8124,
+     "unlinked": 3598,
+     "malformed_share_of_unlinked_pct": 67.7599,
+     "link_rate_given_number_pct": 55.7115,
+     "link_rate_well_formed_only_pct": 79.599,
+     "well_formed_n": 5686
+    }
+   },
+   "malformed_spread_pp": 67.7599,
+   "differential_reported_pp": 47.9828,
+   "differential_well_formed_pp": 48.0633,
+   "narrowing_pp": -0.0805
+  },
+  "verdict": "OVERTURNED",
+  "required": "corrupted numbers flagged and OVERTURNED",
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "extracted": 36533,
+  "unlinked": 20570,
+  "malformed_share_overall": 0.1215,
+  "by_event_type": {
+   "administrator_appointment": {
+    "extracted": 4326,
+    "unlinked": 2318,
+    "malformed_share_of_unlinked_pct": 0.5608,
+    "link_rate_given_number_pct": 46.417,
+    "link_rate_well_formed_only_pct": 46.5569,
+    "well_formed_n": 4313
+   },
+   "cvl_liquidator_appointment": {
+    "extracted": 21315,
+    "unlinked": 14596,
+    "malformed_share_of_unlinked_pct": 0.0617,
+    "link_rate_given_number_pct": 31.5224,
+    "link_rate_well_formed_only_pct": 31.5357,
+    "well_formed_n": 21306
+   },
+   "cvl_resolution": {
+    "extracted": 2768,
+    "unlinked": 1991,
+    "malformed_share_of_unlinked_pct": 0.0,
+    "link_rate_given_number_pct": 28.0708,
+    "link_rate_well_formed_only_pct": 28.0708,
+    "well_formed_n": 2768
+   },
+   "winding_up_order": {
+    "extracted": 8124,
+    "unlinked": 1665,
+    "malformed_share_of_unlinked_pct": 0.1802,
+    "link_rate_given_number_pct": 79.5052,
+    "link_rate_well_formed_only_pct": 79.532,
+    "well_formed_n": 8120
+   }
+  },
+  "malformed_spread_pp": 0.5608,
+  "differential_reported_pp": 47.9828,
+  "differential_well_formed_pp": 47.9963,
+  "narrowing_pp": -0.0135,
+  "verdict": "SURVIVES"
+ }
+}

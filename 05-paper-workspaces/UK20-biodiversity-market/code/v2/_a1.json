@@ -1,0 +1,57 @@
+{
+ "controls": {
+  "overturned_case": {
+   "statutory": {
+    "parcels": 205,
+    "share_parcels_infeasible": 0.5512,
+    "share_units_infeasible": 0.9138,
+    "share_units_dropped_by_best_density": 0.3357,
+    "multi_buyer_units": 734.17
+   },
+   "statutory x temporal": {
+    "parcels": 205,
+    "share_parcels_infeasible": 0.0,
+    "share_units_infeasible": 0.0,
+    "share_units_dropped_by_best_density": 0.0,
+    "multi_buyer_units": 734.17
+   }
+  },
+  "survives_case": {
+   "statutory": {
+    "parcels": 207,
+    "share_parcels_infeasible": 0.0,
+    "share_units_infeasible": 0.0,
+    "share_units_dropped_by_best_density": 0.0,
+    "multi_buyer_units": 791.08
+   },
+   "statutory x temporal": {
+    "parcels": 207,
+    "share_parcels_infeasible": 0.0,
+    "share_units_infeasible": 0.0,
+    "share_units_dropped_by_best_density": 0.0,
+    "multi_buyer_units": 791.08
+   }
+  },
+  "control_overturned_pass": true,
+  "control_survives_pass": true,
+  "admissible": true
+ },
+ "real": {
+  "statutory": {
+   "parcels": 207,
+   "share_parcels_infeasible": 0.2415,
+   "share_units_infeasible": 0.4961,
+   "share_units_dropped_by_best_density": 0.1243,
+   "multi_buyer_units": 839.6
+  },
+  "statutory x temporal": {
+   "parcels": 207,
+   "share_parcels_infeasible": 0.0242,
+   "share_units_infeasible": 0.1531,
+   "share_units_dropped_by_best_density": 0.0354,
+   "multi_buyer_units": 839.6
+  }
+ },
+ "verdict": "OVERTURNED",
+ "runtime_s": 5.2
+}

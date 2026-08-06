@@ -1,0 +1,1191 @@
+{
+ "paper": "UK-7 renewables-spv-credit",
+ "protocol": "adversarial v2",
+ "seed": 0,
+ "attacks": {
+  "A1": {
+   "attack": "A1",
+   "seed": 0,
+   "controls": {
+    "control_unit": "AR2-HRN-206",
+    "control_cap_MW": 454.56,
+    "control_year": 2025,
+    "control_days": 365,
+    "claim_false_lf": 0.06900941715527203,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_lf": 0.4328665200750106,
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "null": [
+    {
+     "year": 2024,
+     "n": 23,
+     "min": 0.17015415561910813,
+     "p10": 0.20280390267057358,
+     "median": 0.41162134022085606,
+     "max": 0.48771834429470984
+    },
+    {
+     "year": 2025,
+     "n": 24,
+     "min": 0.19484563454018394,
+     "p10": 0.2309646406402152,
+     "median": 0.42898537208807674,
+     "max": 0.4885822211757991
+    }
+   ],
+   "load_factors": [
+    {
+     "plant": "Seagreen",
+     "year": 2023,
+     "convention": "divide_by_2_MW_to_MWh",
+     "days": 365,
+     "plant_MWh": 728875.7435,
+     "attributed_MWh": 307822.87213860464,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.0326879974661362,
+     "lf_vs_contracted": 0.07739999400021239,
+     "lf_plant_vs_nameplate": 0.07739999400021239
+    },
+    {
+     "plant": "Seagreen",
+     "year": 2023,
+     "convention": "no_divide_MWh_per_SP",
+     "days": 365,
+     "plant_MWh": 1457751.487,
+     "attributed_MWh": 615645.7442772093,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.0653759949322724,
+     "lf_vs_contracted": 0.15479998800042477,
+     "lf_plant_vs_nameplate": 0.15479998800042477
+    },
+    {
+     "plant": "Seagreen",
+     "year": 2024,
+     "convention": "divide_by_2_MW_to_MWh",
+     "days": 366,
+     "plant_MWh": 673840.449,
+     "attributed_MWh": 284580.0593916279,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.03013725371623119,
+     "lf_vs_contracted": 0.07136023732367518,
+     "lf_plant_vs_nameplate": 0.07136023732367518
+    },
+    {
+     "plant": "Seagreen",
+     "year": 2024,
+     "convention": "no_divide_MWh_per_SP",
+     "days": 366,
+     "plant_MWh": 1347680.898,
+     "attributed_MWh": 569160.1187832558,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.06027450743246238,
+     "lf_vs_contracted": 0.14272047464735035,
+     "lf_plant_vs_nameplate": 0.14272047464735035
+    },
+    {
+     "plant": "Seagreen",
+     "year": 2025,
+     "convention": "divide_by_2_MW_to_MWh",
+     "days": 365,
+     "plant_MWh": 793124.1295,
+     "attributed_MWh": 334956.6091097674,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.0355693542646031,
+     "lf_vs_contracted": 0.0842225899437188,
+     "lf_plant_vs_nameplate": 0.08422258994371881
+    },
+    {
+     "plant": "Seagreen",
+     "year": 2025,
+     "convention": "no_divide_MWh_per_SP",
+     "days": 365,
+     "plant_MWh": 1586248.259,
+     "attributed_MWh": 669913.2182195348,
+     "attrib_share": 0.4223255813953488,
+     "lf_registered": 0.0711387085292062,
+     "lf_vs_contracted": 0.1684451798874376,
+     "lf_plant_vs_nameplate": 0.16844517988743762
+    }
+   ],
+   "min_lf_pipeline_convention": 0.03013725371623119,
+   "min_lf_most_generous_variant": 0.14272047464735035,
+   "capacity_ratio": {
+    "divide_by_2_MW_to_MWh": {
+     "n": 20,
+     "median": 0.11029574805068226,
+     "max": 0.24411785714285714
+    },
+    "no_divide_MWh_per_SP": {
+     "n": 20,
+     "median": 0.22059149610136453,
+     "max": 0.4882357142857143
+    }
+   },
+   "plant_peaks": {
+    "Sofia": {
+     "peak_q": 0.313,
+     "nameplate_MW": 1400.0,
+     "peak_over_nameplate_paper_convention": 0.00022357142857142858,
+     "peak_over_nameplate_q_as_MWh": 0.00044714285714285716,
+     "sp_within_1pc_of_peak": 1
+    },
+    "Dogger Bank A": {
+     "peak_q": 256.145,
+     "nameplate_MW": 1200.0,
+     "peak_over_nameplate_paper_convention": 0.21345416666666664,
+     "peak_over_nameplate_q_as_MWh": 0.4269083333333333,
+     "sp_within_1pc_of_peak": 7
+    },
+    "Dogger Bank B": {
+     "peak_q": 150.565,
+     "nameplate_MW": 1200.0,
+     "peak_over_nameplate_paper_convention": 0.12547083333333334,
+     "peak_over_nameplate_q_as_MWh": 0.2509416666666667,
+     "sp_within_1pc_of_peak": 19
+    },
+    "Seagreen": {
+     "peak_q": 536.27,
+     "nameplate_MW": 1075.0,
+     "peak_over_nameplate_paper_convention": 0.4988558139534884,
+     "peak_over_nameplate_q_as_MWh": 0.9977116279069768,
+     "sp_within_1pc_of_peak": 32
+    }
+   },
+   "verdict": "OVERTURNED"
+  },
+  "A2": {
+   "attack": "A2",
+   "seed": 0,
+   "controls": {
+    "claim_false_grid_min": 0.0,
+    "claim_false_grid_max": 0.0,
+    "claim_false_cells": 2160,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_grid_min": 4.0,
+    "claim_true_grid_max": 8.0,
+    "claim_true_cells": 2160,
+    "claim_true_verdict": "OVERTURNED",
+    "claim_true_pass": false,
+    "claim_true_distinct": [
+     4.0,
+     8.0
+    ],
+    "claim_true_both_anchorings": {
+     "q_as_MW_per_SP": {
+      "min": 4.0,
+      "max": 8.0,
+      "distinct": [
+       4.0,
+       8.0
+      ]
+     },
+     "q_as_MWh_per_SP": {
+      "min": 2.0,
+      "max": 4.0,
+      "distinct": [
+       2.0,
+       4.0
+      ]
+     }
+    }
+   },
+   "admissible": false,
+   "verdict": "INADMISSIBLE",
+   "result": "attack deleted; claim 'bounded GBP 40.5-66.4 m' recorded UNTESTED"
+  },
+  "A3": {
+   "attack": "A3",
+   "seed": 0,
+   "controls": {
+    "claim_false_AR2_join": {
+     "n_contracts": 16,
+     "matched_rows": 9956,
+     "matched_rows_positive_gen": 9792,
+     "matched_generation_MWh": 27096880.071000002,
+     "matched_ids": [
+      "AR2-HRN-106",
+      "AR2-HRN-206",
+      "AR2-HRN-306",
+      "AR2-MRY-107",
+      "AR2-MRY-207"
+     ]
+    },
+    "claim_false_AR2_deferral_share": 0.5625,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_AR7_join": {
+     "n_contracts": 211,
+     "matched_rows": 0,
+     "matched_rows_positive_gen": 0,
+     "matched_generation_MWh": 0.0,
+     "matched_ids": []
+    },
+    "claim_true_AR7_deferral_share": 0.0,
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "join": {
+    "n_contracts": 22,
+    "matched_rows": 0,
+    "matched_rows_positive_gen": 0,
+    "matched_generation_MWh": 0.0,
+    "matched_ids": []
+   },
+   "deferral": {
+    "share_contracts": 0.4090909090909091,
+    "share_MW": 0.4942145382886393,
+    "n_deferrable": 9,
+    "n": 22,
+    "total_MW": 5774.82,
+    "deferrable_MW": 2854.0,
+    "share_contracts_no_divide": 0.4090909090909091,
+    "detail": [
+     {
+      "cid": "AR3-BEL-001",
+      "cap_MW": 27.5,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 2409.0,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-CHW-002",
+      "cap_MW": 16.32,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 1429.632,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-DLW-112",
+      "cap_MW": 49.5,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 4336.2,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-DP1-101",
+      "cap_MW": 302.4,
+      "has_bmu": true,
+      "cum_MWh": 1041573.2825,
+      "threshold_MWh": 26490.24,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP1-102",
+      "cap_MW": 441.0,
+      "has_bmu": true,
+      "cum_MWh": 1041573.2825,
+      "threshold_MWh": 38631.6,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP1-103",
+      "cap_MW": 456.6,
+      "has_bmu": true,
+      "cum_MWh": 1041573.2825,
+      "threshold_MWh": 39998.16,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP2-201",
+      "cap_MW": 302.4,
+      "has_bmu": true,
+      "cum_MWh": 99971.5325,
+      "threshold_MWh": 26490.24,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP2-202",
+      "cap_MW": 441.0,
+      "has_bmu": true,
+      "cum_MWh": 99971.5325,
+      "threshold_MWh": 38631.6,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP2-203",
+      "cap_MW": 456.6,
+      "has_bmu": true,
+      "cum_MWh": 99971.5325,
+      "threshold_MWh": 39998.16,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-DP3-301",
+      "cap_MW": 302.4,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 26490.24,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-DP3-302",
+      "cap_MW": 441.0,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 38631.6,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-DP3-303",
+      "cap_MW": 456.6,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 39998.16,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-FWL-321",
+      "cap_MW": 12.0,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 1051.2,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-HHW-001",
+      "cap_MW": 20.4,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 1787.04,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-SEW-101",
+      "cap_MW": 138.0,
+      "has_bmu": true,
+      "cum_MWh": 2783445.2445,
+      "threshold_MWh": 12088.800000000001,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-SEW-102",
+      "cap_MW": 158.0,
+      "has_bmu": true,
+      "cum_MWh": 2783445.2445,
+      "threshold_MWh": 13840.800000000001,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-SEW-103",
+      "cap_MW": 158.0,
+      "has_bmu": true,
+      "cum_MWh": 2783445.2445,
+      "threshold_MWh": 13840.800000000001,
+      "deferrable": true
+     },
+     {
+      "cid": "AR3-SHB-101",
+      "cap_MW": 6.1,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 534.36,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-SOW-101",
+      "cap_MW": 364.0,
+      "has_bmu": true,
+      "cum_MWh": -138.5865,
+      "threshold_MWh": 31886.4,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-SOW-102",
+      "cap_MW": 420.0,
+      "has_bmu": true,
+      "cum_MWh": -138.5865,
+      "threshold_MWh": 36792.0,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-SOW-103",
+      "cap_MW": 616.0,
+      "has_bmu": true,
+      "cum_MWh": -138.5865,
+      "threshold_MWh": 53961.6,
+      "deferrable": false
+     },
+     {
+      "cid": "AR3-UPL-123",
+      "cap_MW": 189.0,
+      "has_bmu": false,
+      "cum_MWh": 0.0,
+      "threshold_MWh": 16556.4,
+      "deferrable": false
+     }
+    ]
+   },
+   "status_counts": {
+    "Pre-Start Date": 15,
+    "Terminated": 4,
+    "Pre-MDD": 3
+   },
+   "snapshot": "2026-07-16",
+   "earliest_pre_start_expected": "2026-07-31",
+   "gap_days": 15,
+   "verdict_none_activated": "SURVIVES",
+   "verdict_vintage_declined": "OVERTURNED",
+   "verdict_unqualified_tense": "WEAKENED"
+  },
+  "A4": {
+   "attack": "A4",
+   "seed": 0,
+   "controls": {
+    "claim_false_shifted": [
+     "-66.4",
+     "130.55",
+     "2.95"
+    ],
+    "claim_false_expected_flags": [
+     "-66.3",
+     "130.65",
+     "3.05"
+    ],
+    "claim_false_new_flags": [
+     "-66.3",
+     "130.65",
+     "3.05"
+    ],
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_n_checked": 38,
+    "claim_true_unmatched": [],
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "traceability": {
+    "n_checked": 311,
+    "n_unmatched_distinct": 19,
+    "distinct": [
+     "-6.6",
+     "12.2",
+     "133.50",
+     "17.1",
+     "17.2",
+     "234.6",
+     "30.4",
+     "40.5",
+     "44.9",
+     "49.2",
+     "5,454.0",
+     "51.1",
+     "566.9",
+     "60.1",
+     "62.4",
+     "63.4",
+     "65.9",
+     "73.4",
+     "86.2"
+    ],
+    "examples": [
+     {
+      "section": "abstract",
+      "numeral": "40.5",
+      "sentence": "Two-way contracts for difference (CfDs) became the European Union's default instrument for supporting new renewable generation under the 2024 electricity market design reform, yet"
+     },
+     {
+      "section": "s6",
+      "numeral": "5,454.0",
+      "sentence": "No AR3 contract has activated. Zero of the 22 AR3 contracts in the portfolio register are Live: fifteen (5,454.0 MW of contracted capacity, all offshore wind) are \"Pre-Start Date\""
+     },
+     {
+      "section": "s6",
+      "numeral": "234.6",
+      "sentence": "No AR3 contract has activated. Zero of the 22 AR3 contracts in the portfolio register are Live: fifteen (5,454.0 MW of contracted capacity, all offshore wind) are \"Pre-Start Date\""
+     },
+     {
+      "section": "s6",
+      "numeral": "86.2",
+      "sentence": "No AR3 contract has activated. Zero of the 22 AR3 contracts in the portfolio register are Live: fifteen (5,454.0 MW of contracted capacity, all offshore wind) are \"Pre-Start Date\""
+     },
+     {
+      "section": "s6",
+      "numeral": "40.5",
+      "sentence": "Table 2 reports what the deferral earned. Across the four plants with a registered BMU, the realized premium from each contract's scheduled delivery year to 9 July 2026 is \u00a340.5 m,"
+     },
+     {
+      "section": "s6",
+      "numeral": "62.4",
+      "sentence": "Table 2 reports what the deferral earned. Across the four plants with a registered BMU, the realized premium from each contract's scheduled delivery year to 9 July 2026 is \u00a340.5 m,"
+     },
+     {
+      "section": "s6",
+      "numeral": "17.1",
+      "sentence": "Table 2 reports what the deferral earned. Across the four plants with a registered BMU, the realized premium from each contract's scheduled delivery year to 9 July 2026 is \u00a340.5 m,"
+     },
+     {
+      "section": "s6",
+      "numeral": "133.50",
+      "sentence": "Table 3 is the paper's reference object: the realized moneyness of each vintage, year by year, on settled cash flows. In 2025 the generation-weighted indexed strike against the rea"
+     },
+     {
+      "section": "s6",
+      "numeral": "63.4",
+      "sentence": "| 2017 | 243 | 420 | 663 | 63.4 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "60.1",
+      "sentence": "| 2018 | 599 | 903 | 1,503 | 60.1 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "65.9",
+      "sentence": "| 2019 | 775 | 1,496 | 2,271 | 65.9 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "73.4",
+      "sentence": "| 2020 | 833 | 2,296 | 3,129 | 73.4 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "51.1",
+      "sentence": "| 2024 | 2,261 | 2,360 | 4,621 | 51.1 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "49.2",
+      "sentence": "| 2025 | 2,730 | 2,640 | 5,370 | 49.2 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "44.9",
+      "sentence": "| 2026* | 1,639 | 1,338 | 2,977 | 44.9 % |"
+     },
+     {
+      "section": "s6",
+      "numeral": "12.2",
+      "sentence": "Until 2020 the scheme was predominantly subsidy: top-ups were 60-73 % of portfolio revenue. The 2021-22 price shock inverted the contract. In 2022, the only net-payback year, gener"
+     },
+     {
+      "section": "s6",
+      "numeral": "17.2",
+      "sentence": "The rebound is a vintage effect, not a price effect. The 2024-25 baselines (\u00a372.52 and \u00a380.66/MWh) are unremarkable by post-crisis standards, yet nominal support set records in bot"
+     },
+     {
+      "section": "s6",
+      "numeral": "566.9",
+      "sentence": "The ratio rather than the level is the right metric because the price level moved so violently: the annual baseline ranges from \u00a335.26/MWh (2020) to \u00a3204.70/MWh (2022). Dividing by"
+     },
+     {
+      "section": "s6",
+      "numeral": "-6.6",
+      "sentence": "The CfD portfolio is only part of the exposed fleet. REPD (Q1 2026, operational, larger sites only) records 15,271 MW of onshore wind across 778 sites, 15,129 MW of offshore wind a"
+     },
+     {
+      "section": "s7",
+      "numeral": "30.4",
+      "sentence": "Section 6.7 bounds the hedge: CfD contracts cover part of a fleet of roughly 30.4 GW of large-site wind and 10.9 GW of large-site solar. Capacity outside the scheme earns the captu"
+     },
+     {
+      "section": "s7",
+      "numeral": "40.5",
+      "sentence": "The AR3 record is the cleanest publicly observable exercise of the CfD activation option we know of, and Section 6.1 prices it: \u00a340.5 m realized (bounded \u00a340.5-66.4 m), accruing at"
+     },
+     {
+      "section": "s7",
+      "numeral": "-6.6",
+      "sentence": "For credit analysis the implications run in both directions. Deferral demonstrates flexibility that standard modelling of \"contracted\" assets ignores: the asset is not a fixed-pric"
+     }
+    ]
+   },
+   "verdict_traceability": "OVERTURNED",
+   "headline_sum": {
+    "unrounded_sum_GBPm": 40.48165866301416,
+    "rounded_parts_sum_GBPm": 40.5,
+    "stated": 40.5,
+    "abs_diff": 0.018341336985841394,
+    "verdict": "SURVIVES"
+   },
+   "ar2_h1_2026_gap": [
+    {
+     "Allocation_round": "Allocation Round 2",
+     "year": 2026,
+     "gen_GWh": 5251.81358,
+     "gw_strike_nominal": 88.49629227739076,
+     "gw_capture_nominal": 83.76330716181418,
+     "topup_gap_GBP_MWh": 4.732985115576582,
+     "partial_year": "to mid-Jul"
+    }
+   ]
+  },
+  "A5": {
+   "attack": "A5",
+   "seed": 0,
+   "controls": {
+    "claim_false_episodes_2023": [
+     {
+      "series": "imrp_hourly",
+      "run_def": "span_midnight",
+      "threshold": "lt_zero",
+      "year": 2023,
+      "episodes": 7
+     },
+     {
+      "series": "imrp_hourly",
+      "run_def": "span_midnight",
+      "threshold": "le_zero",
+      "year": 2023,
+      "episodes": 8
+     },
+     {
+      "series": "imrp_hourly",
+      "run_def": "within_calendar_day",
+      "threshold": "lt_zero",
+      "year": 2023,
+      "episodes": 6
+     },
+     {
+      "series": "imrp_hourly",
+      "run_def": "within_calendar_day",
+      "threshold": "le_zero",
+      "year": 2023,
+      "episodes": 7
+     }
+    ],
+    "claim_false_max": 8,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_episodes_2023_abs": 0,
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "cells": 12,
+   "financing_years": [
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "imrp_hourly",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 0
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_hourly_from_volume_weighted_sp",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "span_midnight",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "lt_zero",
+     "year": 2019,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2017,
+     "episodes": 1
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2018,
+     "episodes": 0
+    },
+    {
+     "series": "mid_sp_runs_ge12",
+     "run_def": "within_calendar_day",
+     "threshold": "le_zero",
+     "year": 2019,
+     "episodes": 1
+    }
+   ],
+   "imrp_episodes_2017_2019": 0,
+   "mid_episodes_2017_2019": 16,
+   "episodes_2025_imrp_span_lt": 10,
+   "verdict": "WEAKENED"
+  },
+  "A6": {
+   "attack": "A6",
+   "seed": 0,
+   "controls": {
+    "claim_false_min_share_pct": -1.3877787807814368e-12,
+    "claim_false_cells": 513,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_min_share_pct": 98.4978115149801,
+    "claim_true_max_share_pct": 100.92153392997484,
+    "claim_true_cells": 513,
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "by_technology": {
+    "Offshore Wind": {
+     "cells": 513,
+     "min_share_pct": -466871.71884089086,
+     "max_share_pct": 289692.1768163182,
+     "range_pts": 756563.895657209,
+     "winning_cell": {
+      "Technology": "Offshore Wind",
+      "start": 2019,
+      "end": 2025,
+      "excl": "(2020, 2022)",
+      "baseline": "fleet_generation_weighted",
+      "trend": "theil_sen",
+      "n_years": 5,
+      "cr_trend": 3.1516981596017394e-06,
+      "conc_trend": -0.014714387370409365,
+      "share_pct": -466871.71884089086
+     },
+     "share_below_50_pct_of_cells": 0.18128654970760233,
+     "median_share_pct": 101.76216451544447,
+     "q25_share_pct": 81.49803160496464,
+     "q75_share_pct": 120.18215769512348,
+     "material_cells": 341,
+     "material_min_share_pct": 13.281673138780075,
+     "material_max_share_pct": 136.8131334320867,
+     "paper_cell_share_pct": 98.25791051908311,
+     "reported_in_paper": 98.0
+    },
+    "Onshore Wind": {
+     "cells": 513,
+     "min_share_pct": -24444.132953976412,
+     "max_share_pct": 10562.35397984542,
+     "range_pts": 35006.486933821834,
+     "winning_cell": {
+      "Technology": "Onshore Wind",
+      "start": 2020,
+      "end": 2026,
+      "excl": "(2021, 2022)",
+      "baseline": "fleet_generation_weighted",
+      "trend": "theil_sen",
+      "n_years": 5,
+      "cr_trend": 4.896377322177552e-05,
+      "conc_trend": -0.011968769825614307,
+      "share_pct": -24444.132953976412
+     },
+     "share_below_50_pct_of_cells": 0.08187134502923976,
+     "median_share_pct": 76.4104416559762,
+     "q25_share_pct": 66.94995177966405,
+     "q75_share_pct": 144.54339352849118,
+     "material_cells": 458,
+     "material_min_share_pct": -654.2722363138625,
+     "material_max_share_pct": 596.5008712383349,
+     "paper_cell_share_pct": 80.89070565052272,
+     "reported_in_paper": 81.0
+    }
+   },
+   "verdict": {
+    "Offshore Wind": "OVERTURNED",
+    "Onshore Wind": "OVERTURNED"
+   },
+   "verdict_overall": "OVERTURNED"
+  },
+  "A7": {
+   "attack": "A7",
+   "seed": 0,
+   "controls": {
+    "claim_false_range_at_5GWh": 0.0,
+    "claim_false_verdict": "OVERTURNED",
+    "claim_false_pass": true,
+    "claim_true_ranges": [
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     133.0,
+     70.0
+    ],
+    "claim_true_verdict": "SURVIVES",
+    "claim_true_pass": true
+   },
+   "admissible": true,
+   "cells_2025": [
+    {
+     "label": "Allocation Round 1",
+     "gen_GWh": 5600.413685,
+     "gap": 82.46650869738428
+    },
+    {
+     "label": "Allocation Round 2",
+     "gen_GWh": 9497.602581,
+     "gap": 11.68135641842936
+    },
+    {
+     "label": "Allocation Round 4",
+     "gen_GWh": 257.923944,
+     "gap": -2.9497132466449045
+    },
+    {
+     "label": "Allocation Round 5",
+     "gen_GWh": 4.680059,
+     "gap": 1.6093728693164024
+    },
+    {
+     "label": "Investment Contract",
+     "gen_GWh": 11815.956643,
+     "gap": 130.55054080744867
+    }
+   ],
+   "by_threshold": [
+    {
+     "threshold_GWh": 0,
+     "n_cells": 5,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 1,
+     "n_cells": 5,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 5,
+     "n_cells": 4,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 10,
+     "n_cells": 4,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 50,
+     "n_cells": 4,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 100,
+     "n_cells": 4,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 250,
+     "n_cells": 4,
+     "rng": 133.50025405409357,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 4 -2.95 (257.9 GWh)"
+    },
+    {
+     "threshold_GWh": 500,
+     "n_cells": 3,
+     "rng": 118.86918438901931,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 2 11.68 (9497.6 GWh)"
+    },
+    {
+     "threshold_GWh": 1000,
+     "n_cells": 3,
+     "rng": 118.86918438901931,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 2 11.68 (9497.6 GWh)"
+    },
+    {
+     "threshold_GWh": 2500,
+     "n_cells": 3,
+     "rng": 118.86918438901931,
+     "hi_cell": "Investment Contract 130.55 (11816.0 GWh)",
+     "lo_cell": "Allocation Round 2 11.68 (9497.6 GWh)"
+    }
+   ],
+   "reported_range": 133.5,
+   "gen_weighted_sd_gap": 52.96237725716531,
+   "verdict": "SURVIVES"
+  }
+ },
+ "pipeline_reproduction": {
+  "divide_by_2_MW_to_MWh": 40.48165866301418,
+  "no_divide_MWh_per_SP": 80.96331732602836,
+  "published_pipeline_sum_GBPm": 40.48165866301416,
+  "reproduction_gap_GBPm": 2.1316282072803006e-14
+ },
+ "withdrawal_sweep": {
+  "40.5": [
+   "manuscript/MANUSCRIPT.md",
+   "manuscript/response-to-reviewers.md",
+   "manuscript/cover-letter.md",
+   "BLOCKERS.md",
+   "results/v2_results.json",
+   "RESULTS.md",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ],
+  "66.4": [
+   "manuscript/MANUSCRIPT.md",
+   "manuscript/response-to-reviewers.md",
+   "manuscript/cover-letter.md",
+   "BLOCKERS.md",
+   "results/v2_results.json",
+   "RESULTS.md",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ],
+  "declined its contract": [
+   "manuscript/MANUSCRIPT.md",
+   "results/v2_results.json",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ],
+  "declined to start": [
+   "manuscript/MANUSCRIPT.md",
+   "results/v2_results.json",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ],
+  "never once triggered": [
+   "manuscript/MANUSCRIPT.md",
+   "manuscript/response-to-reviewers.md",
+   "results/v2_results.json",
+   "RESULTS.md",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ],
+  "98 %": [
+   "manuscript/MANUSCRIPT.md",
+   "manuscript/response-to-reviewers.md",
+   "BLOCKERS.md",
+   "results/v2_results.json",
+   "RESULTS.md"
+  ],
+  "81 %": [
+   "manuscript/MANUSCRIPT.md",
+   "manuscript/response-to-reviewers.md",
+   "BLOCKERS.md",
+   "results/v2_results.json",
+   "RESULTS.md"
+  ],
+  "traces to a named CSV": [
+   "manuscript/MANUSCRIPT.md",
+   "results/v2_results.json",
+   "attacks/ATTACK-REGISTER-V2.md"
+  ]
+ }
+}

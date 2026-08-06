@@ -1,0 +1,942 @@
+{
+ "rules": [
+  "min1",
+  "modal",
+  "intersect",
+  "mink6",
+  "mink23",
+  "mink55",
+  "mink63",
+  "mink86",
+  "mink144"
+ ],
+ "k_district": [
+  63,
+  86,
+  144
+ ],
+ "k_cell": [
+  6,
+  23,
+  55
+ ],
+ "controls": {
+  "overturned_case": {
+   "true_H": 0.75,
+   "H_max": 0.9342,
+   "H_min": 0.8408,
+   "grid": [
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2475,
+     "overdelivery_pct": 24.75,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2475,
+     "overdelivery_pct": 24.75,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2475,
+     "overdelivery_pct": 24.75,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8408,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2473,
+     "overdelivery_pct": 24.73,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2473,
+     "overdelivery_pct": 24.73,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2473,
+     "overdelivery_pct": 24.73,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2473,
+     "overdelivery_pct": 24.73,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8409,
+     "premium": 1.2474,
+     "overdelivery_pct": 24.74,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8411,
+     "premium": 1.2469,
+     "overdelivery_pct": 24.69,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8411,
+     "premium": 1.247,
+     "overdelivery_pct": 24.7,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8411,
+     "premium": 1.247,
+     "overdelivery_pct": 24.7,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8417,
+     "premium": 1.246,
+     "overdelivery_pct": 24.6,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8417,
+     "premium": 1.246,
+     "overdelivery_pct": 24.6,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8418,
+     "premium": 1.2458,
+     "overdelivery_pct": 24.58,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8418,
+     "premium": 1.2458,
+     "overdelivery_pct": 24.58,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8418,
+     "premium": 1.2459,
+     "overdelivery_pct": 24.59,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8419,
+     "premium": 1.2458,
+     "overdelivery_pct": 24.58,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8427,
+     "premium": 1.2444,
+     "overdelivery_pct": 24.44,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mean",
+     "H": 0.8427,
+     "premium": 1.2444,
+     "overdelivery_pct": 24.44,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mean",
+     "H": 0.8427,
+     "premium": 1.2444,
+     "overdelivery_pct": 24.44,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink63",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink144",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink86",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "min1",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "modal",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "intersect",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink23",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 250.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink6",
+     "lad_tol": 250.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "mink55",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "median",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    },
+    {
+     "membership": "within50km",
+     "lad_tol": 500.0,
+     "nca_tol": 500.0,
+     "statistic": "mode",
+     "H": 0.9342,
+     "premium": 1.1294,
+     "overdelivery_pct": 12.94,
+     "units": 2269.3
+    }
+   ]
+  },
+  "survives_case": {
+   "true_H": 0.8811,
+   "H_max": 0.9259,
+   "H_min": 0.9167
+  }
+ },
+ "control_overturned_pass": true,
+ "control_survives_pass": false,
+ "admissible": false,
+ "verdict": "INADMISSIBLE, claim UNTESTED",
+ "runtime_s": 477.9
+}

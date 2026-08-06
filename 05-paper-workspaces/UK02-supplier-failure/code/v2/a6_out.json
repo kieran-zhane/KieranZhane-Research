@@ -1,0 +1,46 @@
+{
+ "attack": "A6",
+ "admissible": false,
+ "controls": {
+  "OVERTURNED": {
+   "rate": 1.0,
+   "draws": 2000,
+   "counts": {
+    "OVERTURNED": 2000
+   },
+   "dgp": "51 failure months reassigned uniformly over the 120 months"
+  },
+  "SURVIVES": {
+   "rate": 0.6135,
+   "draws": 2000,
+   "counts": {
+    "WEAKENED": 773,
+    "SURVIVES": 1227
+   },
+   "corrected_p_below_1e10_rate": 0.9015,
+   "dgp": "26 of 51 failures inside a randomly chosen seven-month window"
+  }
+ },
+ "verdict": "WEAKENED",
+ "n_windows": 7260,
+ "n_paper_windows": 114,
+ "paper_window": {
+  "start": "2021-08",
+  "length": 7,
+  "k": 26,
+  "rate_ratio": 17.646808510638298,
+  "raw_p": 1.513120383833367e-19,
+  "corrected_114": 1.7249572375700383e-17,
+  "corrected_7260": 1.0985253986630243e-15
+ },
+ "argmin_full": {
+  "start": "2021-09",
+  "length": 3,
+  "k": 22,
+  "rate_ratio": 27.2992700729927,
+  "corrected_7260": 1.689821371338801e-17,
+  "is_paper_window": false
+ },
+ "argmin_114_is_paper_window": true,
+ "rr_ratio_argmin_over_reference": 1.5469805804565433
+}

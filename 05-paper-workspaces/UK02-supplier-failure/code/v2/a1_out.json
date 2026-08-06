@@ -1,0 +1,203 @@
+{
+ "attack": "A1",
+ "admissible": true,
+ "controls": {
+  "OVERTURNED": {
+   "dgp_covariate": "market_wholesale_cost_gbp",
+   "dgp_beta": 0.6481438751422781,
+   "target": "OVERTURNED",
+   "rate": 0.978,
+   "counts": {
+    "SURVIVES": 26,
+    "WEAKENED": 18,
+    "OVERTURNED": 1956
+   },
+   "draws": 2000
+  },
+  "SURVIVES": {
+   "dgp_covariate": "cap_squeeze_gbp",
+   "dgp_beta": -1.2598141491616728,
+   "target": "SURVIVES",
+   "rate": 0.965,
+   "counts": {
+    "SURVIVES": 1930,
+    "WEAKENED": 40,
+    "OVERTURNED": 30
+   },
+   "draws": 2000
+  }
+ },
+ "verdict": "SURVIVES",
+ "cells": {
+  "active_suppliers_soq|full|dummy=True": {
+   "aic": {
+    "gas_gbp_mwh": 129.597,
+    "elec_gbp_mwh": 127.628,
+    "market_wholesale_cost_gbp": 128.685,
+    "spark_central_gbp_mwh": 134.933,
+    "cap_wholesale_gbp": 146.138,
+    "momentum_gap6_gbp": 99.21,
+    "momentum_gap12_gbp": 98.397,
+    "cap_squeeze_gbp": 106.041
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 21.587,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 40
+  },
+  "active_suppliers_soq|cap_era|dummy=True": {
+   "aic": {
+    "gas_gbp_mwh": 101.387,
+    "elec_gbp_mwh": 99.293,
+    "market_wholesale_cost_gbp": 100.438,
+    "spark_central_gbp_mwh": 104.971,
+    "cap_wholesale_gbp": 116.174,
+    "momentum_gap6_gbp": 70.412,
+    "momentum_gap12_gbp": 69.767,
+    "cap_squeeze_gbp": 76.077
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 23.217,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 28
+  },
+  "active_suppliers|full|dummy=True": {
+   "aic": {
+    "gas_gbp_mwh": 141.792,
+    "elec_gbp_mwh": 140.054,
+    "market_wholesale_cost_gbp": 140.943,
+    "spark_central_gbp_mwh": 149.533,
+    "cap_wholesale_gbp": 162.106,
+    "momentum_gap6_gbp": 103.63,
+    "momentum_gap12_gbp": 101.771,
+    "cap_squeeze_gbp": 113.948
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 26.105,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 40
+  },
+  "active_suppliers|cap_era|dummy=True": {
+   "aic": {
+    "gas_gbp_mwh": 112.666,
+    "elec_gbp_mwh": 110.751,
+    "market_wholesale_cost_gbp": 111.76,
+    "spark_central_gbp_mwh": 118.402,
+    "cap_wholesale_gbp": 131.014,
+    "momentum_gap6_gbp": 73.884,
+    "momentum_gap12_gbp": 72.26,
+    "cap_squeeze_gbp": 82.856
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 27.895,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 28
+  },
+  "active_suppliers_soq|full|dummy=False": {
+   "aic": {
+    "gas_gbp_mwh": 131.566,
+    "elec_gbp_mwh": 128.827,
+    "market_wholesale_cost_gbp": 130.303,
+    "spark_central_gbp_mwh": 141.05,
+    "cap_wholesale_gbp": 168.014,
+    "momentum_gap6_gbp": 100.465,
+    "momentum_gap12_gbp": 99.643,
+    "cap_squeeze_gbp": 110.668
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 18.159,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 40
+  },
+  "active_suppliers_soq|cap_era|dummy=False": {
+   "aic": {
+    "gas_gbp_mwh": 101.387,
+    "elec_gbp_mwh": 99.293,
+    "market_wholesale_cost_gbp": 100.438,
+    "spark_central_gbp_mwh": 104.971,
+    "cap_wholesale_gbp": 116.174,
+    "momentum_gap6_gbp": 70.412,
+    "momentum_gap12_gbp": 69.767,
+    "cap_squeeze_gbp": 76.077
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 23.217,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 28
+  },
+  "active_suppliers|full|dummy=False": {
+   "aic": {
+    "gas_gbp_mwh": 144.399,
+    "elec_gbp_mwh": 141.891,
+    "market_wholesale_cost_gbp": 143.195,
+    "spark_central_gbp_mwh": 157.247,
+    "cap_wholesale_gbp": 186.219,
+    "momentum_gap6_gbp": 105.246,
+    "momentum_gap12_gbp": 103.254,
+    "cap_squeeze_gbp": 119.77
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 22.121,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 40
+  },
+  "active_suppliers|cap_era|dummy=False": {
+   "aic": {
+    "gas_gbp_mwh": 112.666,
+    "elec_gbp_mwh": 110.751,
+    "market_wholesale_cost_gbp": 111.76,
+    "spark_central_gbp_mwh": 118.402,
+    "cap_wholesale_gbp": 131.014,
+    "momentum_gap6_gbp": 73.884,
+    "momentum_gap12_gbp": 72.26,
+    "cap_squeeze_gbp": 82.856
+   },
+   "best_pure_level": "elec_gbp_mwh",
+   "delta_aic_level_minus_margin": 27.895,
+   "argmin_overall": "momentum_gap12_gbp",
+   "n": 28
+  }
+ },
+ "primary_cell_hr_per_sd": {
+  "gas_gbp_mwh": {
+   "hr_per_sd": 1.7482,
+   "p": 0.00212183345827462,
+   "aic": 129.597
+  },
+  "elec_gbp_mwh": {
+   "hr_per_sd": 1.7682,
+   "p": 0.0021328983644891626,
+   "aic": 127.628
+  },
+  "market_wholesale_cost_gbp": {
+   "hr_per_sd": 1.7583,
+   "p": 0.001999708094911011,
+   "aic": 128.685
+  },
+  "spark_central_gbp_mwh": {
+   "hr_per_sd": 1.5865,
+   "p": 0.007562839254745476,
+   "aic": 134.933
+  },
+  "cap_wholesale_gbp": {
+   "hr_per_sd": 0.3031,
+   "p": 0.027707927914963185,
+   "aic": 146.138
+  },
+  "momentum_gap6_gbp": {
+   "hr_per_sd": 2.3365,
+   "p": 4.0542243687448474e-17,
+   "aic": 99.21
+  },
+  "momentum_gap12_gbp": {
+   "hr_per_sd": 2.2984,
+   "p": 1.8555551318020464e-23,
+   "aic": 98.397
+  },
+  "cap_squeeze_gbp": {
+   "hr_per_sd": 0.3367,
+   "p": 4.923207741452042e-09,
+   "aic": 106.041
+  }
+ }
+}

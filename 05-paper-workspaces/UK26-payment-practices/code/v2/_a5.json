@@ -1,0 +1,206 @@
+{
+  "admissible": true,
+  "horizon_set": [
+    {
+      "h": 0,
+      "entity_events": 68,
+      "group_events": 55
+    },
+    {
+      "h": 183,
+      "entity_events": 63,
+      "group_events": 51
+    },
+    {
+      "h": 366,
+      "entity_events": 63,
+      "group_events": 51
+    },
+    {
+      "h": 549,
+      "entity_events": 62,
+      "group_events": 50
+    },
+    {
+      "h": 732,
+      "entity_events": 59,
+      "group_events": 48
+    },
+    {
+      "h": 915,
+      "entity_events": 49,
+      "group_events": 41
+    },
+    {
+      "h": 1098,
+      "entity_events": 46,
+      "group_events": 38
+    }
+  ],
+  "h_max_at_30_group_events": 1098,
+  "reached_1098": true,
+  "h_tested": 1098,
+  "controls": {
+    "trait_world": {
+      "h_used": 1098,
+      "diff_at_0": 0.2907386549548224,
+      "diff_at_h": 0.5337629349407094,
+      "ratio": 1.8358856858013954,
+      "sim_p_at_h": 0.0,
+      "newcombe_at_h": [
+        0.5337629349407094,
+        0.3750093753445204,
+        0.6683579228485215
+      ],
+      "k_at_h": 24,
+      "n_at_h": 38,
+      "share_at_h": 0.631578947368421,
+      "pooled_at_h": 0.09781601242771171,
+      "rr_at_h": 6.456805298980803
+    },
+    "signal_world": {
+      "h_used": 1098,
+      "diff_at_0": 0.7271022913184588,
+      "diff_at_h": -0.09781601242771171,
+      "ratio": -0.1345285437766141,
+      "sim_p_at_h": 1.0,
+      "newcombe_at_h": [
+        -0.09781601242771171,
+        -0.09993989451163944,
+        -0.005982505081356296
+      ],
+      "k_at_h": 0,
+      "n_at_h": 38,
+      "share_at_h": 0.0,
+      "pooled_at_h": 0.09781601242771171,
+      "rr_at_h": 0.0
+    },
+    "overturned_passes": true,
+    "survives_passes": true
+  },
+  "profile": [
+    {
+      "h": 0,
+      "k": 28,
+      "n": 55,
+      "share": 0.509090909090909,
+      "control_mean": 0.25613488878092444,
+      "control_pooled": 0.27289770868154123,
+      "risk_ratio_vs_pooled": 1.8655008557986617,
+      "newcombe_diff_vs_pooled": [
+        0.2361932004093678,
+        0.10783847308012817,
+        0.3633608611037188
+      ],
+      "simulation_p_one_sided": 0.0
+    },
+    {
+      "h": 183,
+      "k": 24,
+      "n": 51,
+      "share": 0.47058823529411764,
+      "control_mean": 0.2428976693068926,
+      "control_pooled": 0.25055513443617067,
+      "risk_ratio_vs_pooled": 1.8781823663406139,
+      "newcombe_diff_vs_pooled": [
+        0.22003310085794697,
+        0.0899498733661667,
+        0.35423563045442175
+      ],
+      "simulation_p_one_sided": 0.0003
+    },
+    {
+      "h": 366,
+      "k": 23,
+      "n": 51,
+      "share": 0.45098039215686275,
+      "control_mean": 0.2240188398221712,
+      "control_pooled": 0.2262758633087059,
+      "risk_ratio_vs_pooled": 1.9930556691395527,
+      "newcombe_diff_vs_pooled": [
+        0.22470452884815686,
+        0.0963755866700346,
+        0.35989923731340556
+      ],
+      "simulation_p_one_sided": 0.0001
+    },
+    {
+      "h": 549,
+      "k": 19,
+      "n": 50,
+      "share": 0.38,
+      "control_mean": 0.1972255475468144,
+      "control_pooled": 0.18967473001761456,
+      "risk_ratio_vs_pooled": 2.0034297661302087,
+      "newcombe_diff_vs_pooled": [
+        0.19032526998238544,
+        0.0689305223258307,
+        0.32884027218613965
+      ],
+      "simulation_p_one_sided": 0.0028
+    },
+    {
+      "h": 732,
+      "k": 12,
+      "n": 48,
+      "share": 0.25,
+      "control_mean": 0.17223640889942124,
+      "control_pooled": 0.17285668884042565,
+      "risk_ratio_vs_pooled": 1.4462847904647183,
+      "newcombe_diff_vs_pooled": [
+        0.07714331115957435,
+        -0.023680542179870798,
+        0.21500862613954108
+      ],
+      "simulation_p_one_sided": 0.1082
+    },
+    {
+      "h": 915,
+      "k": 10,
+      "n": 41,
+      "share": 0.24390243902439024,
+      "control_mean": 0.15882674829684662,
+      "control_pooled": 0.15764681129605387,
+      "risk_ratio_vs_pooled": 1.5471447663242108,
+      "newcombe_diff_vs_pooled": [
+        0.08625562772833636,
+        -0.01942535493128547,
+        0.2358062374268013
+      ],
+      "simulation_p_one_sided": 0.1034
+    },
+    {
+      "h": 1098,
+      "k": 7,
+      "n": 38,
+      "share": 0.18421052631578946,
+      "control_mean": 0.11478308272489549,
+      "control_pooled": 0.09781601242771171,
+      "risk_ratio_vs_pooled": 1.8832348788694009,
+      "newcombe_diff_vs_pooled": [
+        0.08639451388807776,
+        -0.005622874833716679,
+        0.236387040262564
+      ],
+      "simulation_p_one_sided": 0.1334
+    }
+  ],
+  "summary": {
+    "h_used": 1098,
+    "diff_at_0": 0.2361932004093678,
+    "diff_at_h": 0.08639451388807776,
+    "ratio": 0.36577900523105494,
+    "sim_p_at_h": 0.1334,
+    "newcombe_at_h": [
+      0.08639451388807776,
+      -0.005622874833716679,
+      0.236387040262564
+    ],
+    "k_at_h": 7,
+    "n_at_h": 38,
+    "share_at_h": 0.18421052631578946,
+    "pooled_at_h": 0.09781601242771171,
+    "rr_at_h": 1.8832348788694009
+  },
+  "verdict": "SURVIVES"
+}

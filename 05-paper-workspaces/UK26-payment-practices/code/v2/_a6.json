@@ -1,0 +1,88 @@
+{
+  "admissible": true,
+  "controls": {
+    "overturned_p_zero": 0.544246992536749,
+    "survives_p_zero": 0.00013123235253910048
+  },
+  "legs": [
+    {
+      "tag": "primary (field presence)",
+      "k_failed": 0,
+      "n_failed": 55,
+      "failed_wilson": [
+        0.0,
+        0.0,
+        0.06528490111708637
+      ],
+      "control_mean_rate": 0.01034492120467332,
+      "control_pooled_rate": 0.013379259931996146,
+      "control_pooled_k_n": [
+        1208,
+        90289
+      ],
+      "p_zero_under_mean_rate": 0.564432713016454,
+      "p_zero_under_pooled_rate": 0.4767198508488782,
+      "p_zero_poisson_binomial": 0.5633837147014187,
+      "newcombe_diff_vs_pooled": [
+        -0.013379259931996146,
+        -0.014149646975206317,
+        0.051909711014114325
+      ],
+      "control_rate_needed_for_p_below_0.05": 0.0530110549512538
+    },
+    {
+      "tag": "strict non-nil validity",
+      "k_failed": 0,
+      "n_failed": 51,
+      "failed_wilson": [
+        0.0,
+        0.0,
+        0.07004661989853143
+      ],
+      "control_mean_rate": 0.008106989257937895,
+      "control_pooled_rate": 0.008392176642008519,
+      "control_pooled_k_n": [
+        599,
+        71376
+      ],
+      "p_zero_under_mean_rate": 0.6602468432229303,
+      "p_zero_under_pooled_rate": 0.6506346223756595,
+      "p_zero_poisson_binomial": 0.6595971070708109,
+      "newcombe_diff_vs_pooled": [
+        -0.008392176642008519,
+        -0.009088374290693235,
+        0.06165739704157275
+      ],
+      "control_rate_needed_for_p_below_0.05": 0.0570479523604428
+    },
+    {
+      "tag": "group de-duplicated",
+      "k_failed": 0,
+      "n_failed": 49,
+      "failed_wilson": [
+        0.0,
+        6.938893903907228e-18,
+        0.07269781922049637
+      ],
+      "control_mean_rate": 0.010288630580943434,
+      "control_pooled_rate": 0.013533575461944275,
+      "control_pooled_k_n": [
+        1021,
+        75442
+      ],
+      "p_zero_under_mean_rate": 0.6024477762901446,
+      "p_zero_under_pooled_rate": 0.5129004728983002,
+      "p_zero_poisson_binomial": 0.6014350589194567,
+      "newcombe_diff_vs_pooled": [
+        -0.013533575461944275,
+        -0.01438319245609128,
+        0.05916864627061592
+      ],
+      "control_rate_needed_for_p_below_0.05": 0.059306014189697054
+    }
+  ],
+  "verdict": "OVERTURNED",
+  "falsification_fired": {
+    "p_zero_above_0.05": true
+  }
+}

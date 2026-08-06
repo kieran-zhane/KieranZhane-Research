@@ -1,0 +1,46 @@
+{
+  "n55": {
+    "critical_region": "k <= 19 or k >= 36",
+    "actual_size": 0.030028945411892466,
+    "quoted_mde": 0.685,
+    "quoted_mde_normal_fixed_point": 0.6848621766032741,
+    "exact_power_at_quoted_mde": 0.7394613303988703,
+    "exact_mde_at_80pct": 0.6974999999999782
+  },
+  "n49": {
+    "critical_region": "k <= 17 or k >= 32",
+    "actual_size": 0.04438416098714976,
+    "quoted_mde": 0.695,
+    "quoted_mde_normal_fixed_point": 0.695335832571832,
+    "exact_power_at_quoted_mde": 0.7881683969810146,
+    "exact_mde_at_80pct": 0.6979999999999782
+  },
+  "effective_n": {
+    "events": 55,
+    "independent_groups": 49,
+    "distinct_change_vectors": 52,
+    "exact_mde_at_events": 0.6974999999999782,
+    "exact_mde_at_groups": 0.6979999999999782,
+    "exact_mde_at_distinct_vectors": 0.6974999999999782
+  },
+  "group_block_permutation": {
+    "n_blocks": 49,
+    "n_events": 55,
+    "null_critical_counts": [
+      19.0,
+      36.0
+    ],
+    "mde_at_80pct_power": 0.7250000000000002,
+    "n_draws": 10000
+  },
+  "admissible": true,
+  "controls": {
+    "overturned_power_at_0.685_size_0.01": 0.5273961459774257,
+    "survives_power_at_0.70_size_0.05": 0.812506797784975
+  },
+  "falsification_fired": {
+    "exact_power_below_0.80": true,
+    "group_block_mde_above_0.71": true
+  },
+  "verdict": "OVERTURNED"
+}

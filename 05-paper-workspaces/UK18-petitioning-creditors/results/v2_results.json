@@ -1,0 +1,951 @@
+{
+ "paper": "UK-18 petitioning creditors",
+ "protocol": "adversarial protocol v2",
+ "register": "attacks/ATTACK-REGISTER-V2.md",
+ "seed": 0,
+ "run_date": "2026-08-06",
+ "manuscript_versus_results_check": {
+  "pooled_window": {
+   "jeffreys95": [
+    0.4963,
+    0.5343
+   ],
+   "day_clustered95": [
+    0.4942,
+    0.5255
+   ]
+  },
+  "by_year": {
+   "2022": {
+    "jeffreys95": [
+     0.2673,
+     0.3066
+    ],
+    "day_clustered95": [
+     0.2611,
+     0.2885
+    ],
+    "jeffreys_equals_pooled": false,
+    "cluster_equals_pooled": false
+   },
+   "2023": {
+    "jeffreys95": [
+     0.4963,
+     0.534
+    ],
+    "day_clustered95": [
+     0.4941,
+     0.5246
+    ],
+    "jeffreys_equals_pooled": false,
+    "cluster_equals_pooled": false
+   },
+   "2024": {
+    "jeffreys95": [
+     0.4897,
+     0.5289
+    ],
+    "day_clustered95": [
+     0.4878,
+     0.5194
+    ],
+    "jeffreys_equals_pooled": false,
+    "cluster_equals_pooled": false
+   },
+   "2025": {
+    "jeffreys95": [
+     0.5687,
+     0.609
+    ],
+    "day_clustered95": [
+     0.5678,
+     0.6042
+    ],
+    "jeffreys_equals_pooled": false,
+    "cluster_equals_pooled": false
+   },
+   "2026": {
+    "jeffreys95": [
+     0.572,
+     0.6076
+    ],
+    "day_clustered95": [
+     0.5718,
+     0.602
+    ],
+    "jeffreys_equals_pooled": false,
+    "cluster_equals_pooled": false
+   }
+  },
+  "manuscript_table2_2023_jeffreys_as_printed": [
+   0.496,
+   0.534
+  ],
+  "results_table2_2023_cluster_as_printed": [
+   0.494,
+   0.525
+  ],
+  "exact_reproductions_found": []
+ },
+ "attacks": {
+  "A-1_dominance_and_least_favourable_interval": {
+   "admissible": true,
+   "controls": {
+    "false_R1_daybatched": {
+     "label": "false_R1_daybatched",
+     "cells_admissible": 12,
+     "cells_band_on_scored_separately": 12,
+     "band_on_min_hmrc_lower_bound": 0.3332,
+     "band_on_min_R_2p5": 0.5097,
+     "min_hmrc_lower_bound": 0.4577,
+     "min_hmrc_lower_bound_cell": {
+      "estimator": "E1_year",
+      "uncertainty": "day_cluster_boot",
+      "homogeneity_band": false
+     },
+     "min_R_2p5": 0.8441,
+     "min_R_cell": {
+      "estimator": "E1_year",
+      "uncertainty": "day_cluster_boot",
+      "homogeneity_band": false
+     },
+     "R_point_spread": 0.0347,
+     "R_point_range": [
+      1.1405,
+      1.1752
+     ],
+     "verdict_least_favourable_interval": "SURVIVES",
+     "verdict_dominance": "OVERTURNED",
+     "required": "verdict_dominance=OVERTURNED",
+     "control_passes": true
+    },
+    "false_share40": {
+     "label": "false_share40",
+     "cells_admissible": 12,
+     "cells_band_on_scored_separately": 12,
+     "band_on_min_hmrc_lower_bound": 0.1774,
+     "band_on_min_R_2p5": 0.3021,
+     "min_hmrc_lower_bound": 0.2851,
+     "min_hmrc_lower_bound_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "normal",
+      "homogeneity_band": false
+     },
+     "min_R_2p5": 0.5842,
+     "min_R_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "normal",
+      "homogeneity_band": false
+     },
+     "R_point_spread": 0.0234,
+     "R_point_range": [
+      0.7576,
+      0.781
+     ],
+     "verdict_least_favourable_interval": "OVERTURNED",
+     "verdict_dominance": "OVERTURNED",
+     "required": "verdict_least_favourable_interval=OVERTURNED",
+     "control_passes": true
+    },
+    "true_R35": {
+     "label": "true_R35",
+     "cells_admissible": 12,
+     "cells_band_on_scored_separately": 12,
+     "band_on_min_hmrc_lower_bound": 0.4387,
+     "band_on_min_R_2p5": 1.0327,
+     "min_hmrc_lower_bound": 0.5682,
+     "min_hmrc_lower_bound_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "jeffreys_mc",
+      "homogeneity_band": false
+     },
+     "min_R_2p5": 2.0979,
+     "min_R_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "jeffreys_mc",
+      "homogeneity_band": false
+     },
+     "R_point_spread": 0.0481,
+     "R_point_range": [
+      2.8391,
+      2.8872
+     ],
+     "verdict_least_favourable_interval": "SURVIVES",
+     "verdict_dominance": "SURVIVES",
+     "required": "verdict_dominance=SURVIVES",
+     "control_passes": true
+    },
+    "true_share62": {
+     "label": "true_share62",
+     "cells_admissible": 12,
+     "cells_band_on_scored_separately": 12,
+     "band_on_min_hmrc_lower_bound": 0.3812,
+     "band_on_min_R_2p5": 1.0089,
+     "min_hmrc_lower_bound": 0.5095,
+     "min_hmrc_lower_bound_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "jeffreys_mc",
+      "homogeneity_band": false
+     },
+     "min_R_2p5": 2.2753,
+     "min_R_cell": {
+      "estimator": "E2_template",
+      "uncertainty": "jeffreys_mc",
+      "homogeneity_band": false
+     },
+     "R_point_spread": 0.1253,
+     "R_point_range": [
+      3.1935,
+      3.3188
+     ],
+     "verdict_least_favourable_interval": "SURVIVES",
+     "verdict_dominance": "SURVIVES",
+     "required": "verdict_least_favourable_interval=SURVIVES",
+     "control_passes": true
+    }
+   },
+   "band_on_subgrid_admissible": false,
+   "band_on_control_check": {
+    "true_R35": {
+     "statistic": "band_on_min_R_2p5",
+     "value": 1.0327,
+     "passes": false
+    },
+    "true_share62": {
+     "statistic": "band_on_min_hmrc_lower_bound",
+     "value": 0.3812,
+     "passes": false
+    }
+   },
+   "result": {
+    "label": "real",
+    "cells_admissible": 12,
+    "cells_band_on_scored_separately": 12,
+    "band_on_min_hmrc_lower_bound": 0.3853,
+    "band_on_min_R_2p5": 0.8127,
+    "min_hmrc_lower_bound": 0.4175,
+    "min_hmrc_lower_bound_cell": {
+     "estimator": "pool",
+     "uncertainty": "day_cluster_boot",
+     "homogeneity_band": false
+    },
+    "min_R_2p5": 0.9333,
+    "min_R_cell": {
+     "estimator": "pool",
+     "uncertainty": "day_cluster_boot",
+     "homogeneity_band": false
+    },
+    "R_point_spread": 0.2195,
+    "R_point_range": [
+     1.2034,
+     1.4229
+    ],
+    "verdict_least_favourable_interval": "OVERTURNED",
+    "verdict_dominance": "OVERTURNED"
+   },
+   "restricted_to_survey_estimators": {
+    "note": "same grid with the unweighted in-window pool dropped",
+    "min_hmrc_lower_bound": 0.4399,
+    "min_R_2p5": 1.0332,
+    "R_point_spread": 0.0669
+   },
+   "verdict_least_favourable_interval": "OVERTURNED",
+   "verdict_dominance_factor": "OVERTURNED"
+  },
+  "A-2_volume_decomposition_base_family": {
+   "admissible": true,
+   "controls": {
+    "false_nonhmrc_3x": {
+     "label": "false_nonhmrc_3x",
+     "n_bases": 81,
+     "n_bases_with_positive_delta": 81,
+     "min_recovery_share": 0.25,
+     "winning_base": {
+      "len": 3.0,
+      "start": "2022-04",
+      "end": "2022-06",
+      "annualised_base": 2784.0,
+      "base_hmrc_share": 0.4655,
+      "delta_total": 3600.0,
+      "recovery_share": 0.25
+     },
+     "quartiles": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "n_below_831": 81,
+     "n_below_874": 81,
+     "verdict": "OVERTURNED",
+     "required": "OVERTURNED",
+     "control_passes": true
+    },
+    "true_flat_nonhmrc": {
+     "label": "true_flat_nonhmrc",
+     "n_bases": 81,
+     "n_bases_with_positive_delta": 81,
+     "min_recovery_share": 1.0,
+     "winning_base": {
+      "len": 3.0,
+      "start": "2022-04",
+      "end": "2022-06",
+      "annualised_base": 2040.0,
+      "base_hmrc_share": 0.4118,
+      "delta_total": 2250.0,
+      "recovery_share": 1.0
+     },
+     "quartiles": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "n_below_831": 0,
+     "n_below_874": 0,
+     "verdict": "SURVIVES",
+     "required": "SURVIVES",
+     "control_passes": true
+    }
+   },
+   "result": {
+    "label": "real",
+    "n_bases": 81,
+    "n_bases_with_positive_delta": 81,
+    "min_recovery_share": 0.713,
+    "winning_base": {
+     "len": 3.0,
+     "start": "2023-05",
+     "end": "2023-07",
+     "annualised_base": 4936.0,
+     "base_hmrc_share": 0.5341,
+     "delta_total": 1945.0,
+     "recovery_share": 0.713
+    },
+    "quartiles": [
+     0.713,
+     0.7865,
+     0.8771,
+     0.9631,
+     1.2207
+    ],
+    "n_below_831": 31,
+    "n_below_874": 40,
+    "verdict": "OVERTURNED"
+   },
+   "verdict": "OVERTURNED"
+  },
+  "A-3_census_recall_against_external_frame": {
+   "admissible_recall_limbs": true,
+   "admissible_template_limb": false,
+   "controls": {
+    "false_delete25": {
+     "label": "false_delete25",
+     "n_query": 3682,
+     "register_name_coverage": 0.9823,
+     "order_recall": 0.6029,
+     "petition_recall_number_or_name": 0.7447,
+     "petition_recall_number_only": 0.4522,
+     "matched_chd_share": 0.4668,
+     "census_chd_share_ref_window": 0.5234,
+     "recall_chd": 0.6642,
+     "recall_rest": 0.8331,
+     "template_recall_gap_pp": 16.89,
+     "verdict_orders": "OVERTURNED",
+     "verdict_petitions": "OVERTURNED",
+     "verdict_template_gap": "OVERTURNED",
+     "required": "both limbs OVERTURNED, recall near 0.75",
+     "control_passes": true
+    },
+    "true_census_drawn_petitions": {
+     "label": "true_census_drawn_petitions",
+     "n_query": 2000,
+     "register_name_coverage": 0.8505,
+     "order_recall": 0.5535,
+     "petition_recall_number_or_name": 1.0,
+     "petition_recall_number_only": 1.0,
+     "matched_chd_share": 0.6825,
+     "census_chd_share_ref_window": 0.5229,
+     "recall_chd": 1.3051,
+     "recall_rest": 0.6655,
+     "template_recall_gap_pp": 63.96,
+     "verdict_orders": "OVERTURNED",
+     "verdict_petitions": "SURVIVES",
+     "verdict_template_gap": "OVERTURNED",
+     "required": "petition_recall_number_or_name >= 0.99",
+     "control_passes": true
+    },
+    "true_census_drawn_orders": {
+     "label": "true_census_drawn_orders",
+     "n_query": 2000,
+     "register_name_coverage": 0.877,
+     "order_recall": 1.0,
+     "petition_recall_number_or_name": 0.911,
+     "petition_recall_number_only": 0.6485,
+     "matched_chd_share": 0.5362,
+     "census_chd_share_ref_window": 0.5229,
+     "recall_chd": 0.9341,
+     "recall_rest": 0.8856,
+     "template_recall_gap_pp": 4.85,
+     "verdict_orders": "SURVIVES",
+     "verdict_petitions": "WEAKENED",
+     "verdict_template_gap": "SURVIVES",
+     "required": "order_recall >= 0.99",
+     "control_passes": true
+    },
+    "false_chd_delete25": {
+     "label": "false_chd_delete25",
+     "n_query": 3682,
+     "register_name_coverage": 0.9823,
+     "order_recall": 0.8009,
+     "petition_recall_number_or_name": 0.8645,
+     "petition_recall_number_only": 0.487,
+     "matched_chd_share": 0.4037,
+     "census_chd_share_ref_window": 0.4522,
+     "recall_chd": 0.7719,
+     "recall_rest": 0.9409,
+     "template_recall_gap_pp": 16.91,
+     "verdict_orders": "OVERTURNED",
+     "verdict_petitions": "OVERTURNED",
+     "verdict_template_gap": "OVERTURNED",
+     "required": "verdict_template_gap OVERTURNED",
+     "control_passes": true
+    }
+   },
+   "result": {
+    "label": "real",
+    "n_query": 3682,
+    "register_name_coverage": 0.9823,
+    "order_recall": 0.8009,
+    "petition_recall_number_or_name": 0.9682,
+    "petition_recall_number_only": 0.5883,
+    "matched_chd_share": 0.4698,
+    "census_chd_share_ref_window": 0.5229,
+    "recall_chd": 0.8699,
+    "recall_rest": 1.076,
+    "template_recall_gap_pp": 20.61,
+    "verdict_orders": "OVERTURNED",
+    "verdict_petitions": "SURVIVES",
+    "verdict_template_gap": "OVERTURNED",
+    "by_month": {
+     "2025-07": {
+      "n": 427,
+      "order_recall": 0.8852,
+      "petition_recall": 0.9602
+     },
+     "2025-08": {
+      "n": 300,
+      "order_recall": 0.8233,
+      "petition_recall": 0.96
+     },
+     "2025-09": {
+      "n": 318,
+      "order_recall": 0.8145,
+      "petition_recall": 0.9843
+     },
+     "2025-10": {
+      "n": 427,
+      "order_recall": 0.8056,
+      "petition_recall": 0.9883
+     },
+     "2025-11": {
+      "n": 328,
+      "order_recall": 0.753,
+      "petition_recall": 0.9421
+     },
+     "2025-12": {
+      "n": 254,
+      "order_recall": 0.7441,
+      "petition_recall": 0.9724
+     },
+     "2026-01": {
+      "n": 304,
+      "order_recall": 0.8191,
+      "petition_recall": 0.9704
+     },
+     "2026-02": {
+      "n": 257,
+      "order_recall": 0.7588,
+      "petition_recall": 0.9767
+     },
+     "2026-03": {
+      "n": 362,
+      "order_recall": 0.7652,
+      "petition_recall": 0.9475
+     },
+     "2026-04": {
+      "n": 416,
+      "order_recall": 0.8029,
+      "petition_recall": 0.9832
+     },
+     "2026-05": {
+      "n": 289,
+      "order_recall": 0.7958,
+      "petition_recall": 0.9619
+     }
+    }
+   },
+   "verdict_orders_census": "OVERTURNED",
+   "verdict_petition_census": "SURVIVES",
+   "verdict_template_gap": "INADMISSIBLE (claim-true control fails)",
+   "supplementary_by_window": {
+    "2022-07..2023-05": {
+     "n": 2645,
+     "order_recall": 0.8457
+    },
+    "2023-07..2024-05": {
+     "n": 3273,
+     "order_recall": 0.8466
+    },
+    "2024-07..2025-05": {
+     "n": 3678,
+     "order_recall": 0.8374
+    },
+    "2025-07..2026-05": {
+     "n": 3682,
+     "order_recall": 0.8009
+    },
+    "shared_panel": {
+     "rows": 55716,
+     "columns": [
+      "notice_id",
+      "notice_code",
+      "notice_category",
+      "event_type",
+      "company_name",
+      "company_number",
+      "published_date",
+      "content_snippet"
+     ]
+    }
+   }
+  },
+  "A-4_repeat_advertisement": {
+   "admissible": true,
+   "controls": {
+    "false_chd_dup15": {
+     "label": "false_chd_dup15",
+     "baseline_E2_window_share": 0.5407,
+     "baseline_rise_pp": 32.46,
+     "max_abs_share_move_pp": 2.722,
+     "max_abs_rise_move_pp": 1.384,
+     "repeat_share_at_365": 0.0939,
+     "verdict": "OVERTURNED",
+     "required": "OVERTURNED",
+     "control_passes": true
+    },
+    "true_unique_companies": {
+     "label": "true_unique_companies",
+     "baseline_E2_window_share": 0.5094,
+     "baseline_rise_pp": 31.01,
+     "max_abs_share_move_pp": 0.0,
+     "max_abs_rise_move_pp": 0.0,
+     "repeat_share_at_365": 0.0,
+     "verdict": "SURVIVES",
+     "required": "SURVIVES",
+     "control_passes": true
+    }
+   },
+   "result": {
+    "label": "real",
+    "baseline_E2_window_share": 0.5094,
+    "baseline_rise_pp": 31.01,
+    "max_abs_share_move_pp": 0.635,
+    "max_abs_rise_move_pp": 0.137,
+    "repeat_share_at_365": 0.0327,
+    "verdict": "WEAKENED",
+    "by_window": {
+     "30": {
+      "repeat_share_notices": 0.0112,
+      "repeat_share_by_template": {
+       "ChD_CompaniesCourt": 0.0061,
+       "BPC": 0.0154,
+       "HCJ_other": 0.0174,
+       "county_court": 0.0222,
+       "district_registry": 0.0061,
+       "scots_craving": 0.0097,
+       "company_address_frag": 0.0122,
+       "NI": 0.0071,
+       "other": 0.0457
+      },
+      "n_after": 24412,
+      "E2_window_share": 0.5116,
+      "share_move_pp": 0.216,
+      "rise_move_pp": -0.025,
+      "recovery_share_move_pp": -0.346
+     },
+     "60": {
+      "repeat_share_notices": 0.0163,
+      "repeat_share_by_template": {
+       "ChD_CompaniesCourt": 0.0075,
+       "BPC": 0.0241,
+       "HCJ_other": 0.028,
+       "county_court": 0.037,
+       "district_registry": 0.0122,
+       "scots_craving": 0.0152,
+       "company_address_frag": 0.0156,
+       "NI": 0.0071,
+       "other": 0.0629
+      },
+      "n_after": 24286,
+      "E2_window_share": 0.5134,
+      "share_move_pp": 0.397,
+      "rise_move_pp": 0.049,
+      "recovery_share_move_pp": -0.221
+     },
+     "90": {
+      "repeat_share_notices": 0.0183,
+      "repeat_share_by_template": {
+       "ChD_CompaniesCourt": 0.0085,
+       "BPC": 0.0275,
+       "HCJ_other": 0.0303,
+       "county_court": 0.0395,
+       "district_registry": 0.0305,
+       "scots_craving": 0.018,
+       "company_address_frag": 0.0172,
+       "NI": 0.0071,
+       "other": 0.0743
+      },
+      "n_after": 24235,
+      "E2_window_share": 0.5139,
+      "share_move_pp": 0.443,
+      "rise_move_pp": 0.137,
+      "recovery_share_move_pp": 0.077
+     },
+     "180": {
+      "repeat_share_notices": 0.0245,
+      "repeat_share_by_template": {
+       "ChD_CompaniesCourt": 0.0121,
+       "BPC": 0.0364,
+       "HCJ_other": 0.0403,
+       "county_court": 0.0568,
+       "district_registry": 0.0366,
+       "scots_craving": 0.0235,
+       "company_address_frag": 0.0211,
+       "NI": 0.0071,
+       "other": 0.0971
+      },
+      "n_after": 24083,
+      "E2_window_share": 0.5152,
+      "share_move_pp": 0.578,
+      "rise_move_pp": 0.107,
+      "recovery_share_move_pp": 0.143
+     },
+     "365": {
+      "repeat_share_notices": 0.0327,
+      "repeat_share_by_template": {
+       "ChD_CompaniesCourt": 0.0192,
+       "BPC": 0.0455,
+       "HCJ_other": 0.0497,
+       "county_court": 0.0765,
+       "district_registry": 0.0427,
+       "scots_craving": 0.0331,
+       "company_address_frag": 0.0284,
+       "NI": 0.0114,
+       "other": 0.1086
+      },
+      "n_after": 23881,
+      "E2_window_share": 0.5158,
+      "share_move_pp": 0.635,
+      "rise_move_pp": 0.092,
+      "recovery_share_move_pp": 0.605
+     }
+    }
+   },
+   "verdict": "WEAKENED"
+  },
+  "A-5_lender_ceiling": {
+   "admissible": true,
+   "derived_rule": {
+    "token_support_floor": 1.0,
+    "log10_lift_threshold": 1.099,
+    "n_candidate_tokens": 58688,
+    "n_selected_tokens": 29324,
+    "sample_tokens": [
+     "00741078",
+     "01254",
+     "01792243",
+     "01823753",
+     "01H",
+     "0200",
+     "020202",
+     "02H",
+     "03051103HOLD",
+     "03180318",
+     "032023",
+     "04098617",
+     "0413",
+     "0426",
+     "04288591",
+     "05482385",
+     "07885959",
+     "08020242",
+     "0807",
+     "08401793",
+     "08427406",
+     "08610586",
+     "09119075",
+     "09470396",
+     "0960",
+     "09623432",
+     "09982480",
+     "0VERST",
+     "0XA",
+     "1001010101",
+     "10027965",
+     "1006",
+     "100FP",
+     "100YGB",
+     "1010LEGAL",
+     "102320",
+     "10350010",
+     "1061",
+     "106GR",
+     "1089"
+    ]
+   },
+   "controls": {
+    "false_recode20_sic64191": {
+     "label": "false_recode20_sic64191",
+     "rules": {
+      "sic_64_65_66": {
+       "k": 41,
+       "point": 0.1294,
+       "normal95": [
+        0.0885,
+        0.1703
+       ],
+       "upper_over_446": 0.3818
+      },
+      "derived_token_set": {
+       "k": 25,
+       "point": 0.0792,
+       "normal95": [
+        0.044,
+        0.1143
+       ],
+       "upper_over_446": 0.2563
+      },
+      "union": {
+       "k": 43,
+       "point": 0.1347,
+       "normal95": [
+        0.0935,
+        0.176
+       ],
+       "upper_over_446": 0.3946
+      }
+     },
+     "max_point": 0.1347,
+     "max_upper": 0.176,
+     "max_upper_over_446": 0.3946,
+     "verdict": "OVERTURNED",
+     "required": "OVERTURNED",
+     "control_passes": true
+    },
+    "true_all_retail": {
+     "label": "true_all_retail",
+     "rules": {
+      "sic_64_65_66": {
+       "k": 0,
+       "point": 0.0,
+       "normal95": [
+        0.0,
+        0.0204
+       ],
+       "upper_over_446": 0.0457
+      },
+      "derived_token_set": {
+       "k": 0,
+       "point": 0.0,
+       "normal95": [
+        0.0,
+        0.0204
+       ],
+       "upper_over_446": 0.0457
+      },
+      "union": {
+       "k": 0,
+       "point": 0.0,
+       "normal95": [
+        0.0,
+        0.0204
+       ],
+       "upper_over_446": 0.0457
+      }
+     },
+     "max_point": 0.0,
+     "max_upper": 0.0204,
+     "max_upper_over_446": 0.0457,
+     "verdict": "SURVIVES",
+     "required": "SURVIVES and point <= 0.045",
+     "control_passes": true
+    }
+   },
+   "result": {
+    "label": "real",
+    "rules": {
+     "sic_64_65_66": {
+      "k": 22,
+      "point": 0.0689,
+      "normal95": [
+       0.0354,
+       0.1024
+      ],
+      "upper_over_446": 0.2296
+     },
+     "derived_token_set": {
+      "k": 18,
+      "point": 0.0562,
+      "normal95": [
+       0.0245,
+       0.0879
+      ],
+      "upper_over_446": 0.197
+     },
+     "union": {
+      "k": 24,
+      "point": 0.0742,
+      "normal95": [
+       0.0402,
+       0.1083
+      ],
+      "upper_over_446": 0.2428
+     }
+    },
+    "max_point": 0.0742,
+    "max_upper": 0.1083,
+    "max_upper_over_446": 0.2428,
+    "verdict": "OVERTURNED"
+   },
+   "verdict": "OVERTURNED"
+  },
+  "A-6_advertised_versus_presented": {
+   "admissible_direction_limb": true,
+   "admissible_year_limb": false,
+   "controls": {
+    "false_hmrc_lag60": {
+     "label": "false_hmrc_lag60",
+     "n_parsed": 219,
+     "verdict_direction_limb": "OVERTURNED",
+     "verdict_year_limb": "OVERTURNED",
+     "n_with_raw": 219,
+     "mean_lag_hmrc": 97.45,
+     "mean_lag_other": 36.5,
+     "median_lag_hmrc": 95.0,
+     "median_lag_other": 33.5,
+     "lag_diff_days": 60.95,
+     "lag_diff_day_clustered95": [
+      56.22,
+      65.33
+     ],
+     "share_2022_pub": 0.2609,
+     "share_2022_pres": 0.4,
+     "share_2025_pub": 0.8571,
+     "share_2025_pres": 0.8421,
+     "move_2022_pp": 13.91,
+     "move_2025_pp": -1.5,
+     "seasonal_cells": {
+      "12": {
+       "n_pub": 12,
+       "hmrc_pub": 0.4167,
+       "n_pres": 17,
+       "hmrc_pres": 0.4706
+      },
+      "01": {
+       "n_pub": 24,
+       "hmrc_pub": 0.6667,
+       "n_pres": 14,
+       "hmrc_pres": 0.5714
+      }
+     },
+     "verdict": "OVERTURNED",
+     "required": "OVERTURNED",
+     "control_passes_direction_limb": true,
+     "control_passes_year_limb": true
+    },
+    "true_constant_21": {
+     "label": "true_constant_21",
+     "n_parsed": 298,
+     "verdict_direction_limb": "SURVIVES",
+     "verdict_year_limb": "WEAKENED",
+     "n_with_raw": 298,
+     "mean_lag_hmrc": 21.0,
+     "mean_lag_other": 21.0,
+     "median_lag_hmrc": 21.0,
+     "median_lag_other": 21.0,
+     "lag_diff_days": 0.0,
+     "lag_diff_day_clustered95": [
+      0.0,
+      0.0
+     ],
+     "share_2022_pub": 0.2333,
+     "share_2022_pres": 0.2812,
+     "share_2025_pub": 0.661,
+     "share_2025_pres": 0.6615,
+     "move_2022_pp": 4.79,
+     "move_2025_pp": 0.05,
+     "seasonal_cells": {
+      "12": {
+       "n_pub": 17,
+       "hmrc_pub": 0.2941,
+       "n_pres": 27,
+       "hmrc_pres": 0.5556
+      },
+      "01": {
+       "n_pub": 33,
+       "hmrc_pub": 0.5152,
+       "n_pres": 28,
+       "hmrc_pres": 0.4643
+      }
+     },
+     "verdict": "WEAKENED",
+     "required": "SURVIVES",
+     "control_passes_direction_limb": true,
+     "control_passes_year_limb": false
+    }
+   },
+   "result": {
+    "label": "real",
+    "n_parsed": 219,
+    "verdict_direction_limb": "SURVIVES",
+    "verdict_year_limb": "OVERTURNED",
+    "n_with_raw": 219,
+    "mean_lag_hmrc": 37.45,
+    "mean_lag_other": 36.5,
+    "median_lag_hmrc": 35.0,
+    "median_lag_other": 33.5,
+    "lag_diff_days": 0.95,
+    "lag_diff_day_clustered95": [
+     -3.78,
+     5.33
+    ],
+    "share_2022_pub": 0.2609,
+    "share_2022_pres": 0.34,
+    "share_2025_pub": 0.8571,
+    "share_2025_pres": 0.8163,
+    "move_2022_pp": 7.91,
+    "move_2025_pp": -4.08,
+    "seasonal_cells": {
+     "12": {
+      "n_pub": 12,
+      "hmrc_pub": 0.4167,
+      "n_pres": 19,
+      "hmrc_pres": 0.5263
+     },
+     "01": {
+      "n_pub": 24,
+      "hmrc_pub": 0.6667,
+      "n_pres": 16,
+      "hmrc_pres": 0.625
+     }
+    },
+    "verdict": "OVERTURNED"
+   },
+   "verdict_direction": "SURVIVES",
+   "verdict_year_profile": "INADMISSIBLE (claim-true control fails)"
+  }
+ }
+}

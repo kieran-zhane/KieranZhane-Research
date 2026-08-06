@@ -1,0 +1,28 @@
+{
+ "controls": {
+  "overturned_case": {
+   "true_H": 0.7447,
+   "H_by_tiebreak": {
+    "highest": 1.0,
+    "lowest": 0.5081,
+    "mid": 0.9988
+   },
+   "tiebreak_spread": 0.4919
+  },
+  "survives_case": {
+   "true_H": 0.8496,
+   "H_by_tiebreak": {
+    "highest": 0.8506,
+    "lowest": 0.8338,
+    "mid": 0.8502
+   },
+   "tiebreak_spread": 0.0168
+  }
+ },
+ "control_overturned_pass": true,
+ "control_survives_pass": false,
+ "admissible": false,
+ "verdict_range": "INADMISSIBLE, claim UNTESTED",
+ "verdict_tiebreak": "INADMISSIBLE, claim UNTESTED",
+ "runtime_s": 15.5
+}

@@ -1,0 +1,989 @@
+{
+  "paper": "UK-8 scenario backtest",
+  "seed": 0,
+  "controls": {
+    "A2": {
+      "claim_false_verdict": "OVERTURNED",
+      "claim_false_pooled_rho": -0.5,
+      "claim_false_union_rho": 1.0,
+      "claim_false_block_p": 1.0,
+      "claim_true_verdict": "SURVIVES",
+      "claim_true_pooled_rho": -1.0,
+      "claim_true_union_rho": -1.0,
+      "claim_true_block_p": 0.041666666666666664,
+      "admissible": true
+    },
+    "A1": {
+      "claim_false_share_OVERTURNED": 1.0,
+      "claim_true_share_SURVIVES": 1.0,
+      "admissible": true
+    },
+    "A4": {
+      "claim_false_median_rho": -1.0,
+      "claim_false_verdict": "OVERTURNED",
+      "claim_true_median_rho": -0.05357142857142857,
+      "claim_true_verdict": "SURVIVES",
+      "admissible": true
+    },
+    "A7": {
+      "claim_false_median_rho": -0.3880288957688338,
+      "claim_false_verdict": "OVERTURNED",
+      "claim_true_median_rho": -0.0412796697626419,
+      "claim_true_verdict": "SURVIVES",
+      "admissible": true
+    },
+    "A5": {
+      "claim_false_ratios": {
+        "pre_support": 0.8994633677795001,
+        "EBRS": 0.8994633677795,
+        "EBDS": 0.8994633677794999,
+        "post_support": 0.8994633677795001
+      },
+      "claim_false_verdict": "OVERTURNED",
+      "claim_true_ratios": {
+        "pre_support": 1.0000000000000002,
+        "EBRS": 0.8950888200155925,
+        "EBDS": 0.8724333408102336,
+        "post_support": 0.9300979177686857
+      },
+      "claim_true_verdict": "SURVIVES",
+      "admissible": true,
+      "analyst_determination": "INADMISSIBLE. The registered claim-TRUE construction ('gap exactly zero in the pre-support sub-window') has an exact value of 1.000, which the registered verdict map sends to WEAKENED because SURVIVES requires ratio > 1.000 strictly. The implementation returns 1.0000000000000002, one ULP above the boundary, and therefore SURVIVES. The control's verdict is decided by floating-point rounding, not by the construction, so it does not show the attack capable of failing. Recorded for the ADJUDICATOR, who may rule the literal '>' either way. With the earlier sub-window derivation the same control returned WEAKENED.",
+      "claim_true_pre_support_minus_one": 2.220446049250313e-16
+    },
+    "A3": {
+      "claim_false_count": 1,
+      "claim_false_verdict": "OVERTURNED",
+      "claim_true_count": 0,
+      "claim_true_verdict": "SURVIVES",
+      "admissible": true
+    },
+    "A6": {
+      "claim_false_max_delta": 0.75,
+      "claim_false_verdict": "OVERTURNED",
+      "claim_true_delta": 0.0,
+      "claim_true_verdict": "SURVIVES",
+      "admissible": true
+    }
+  },
+  "attacks": {
+    "A2": {
+      "admissible": true,
+      "headline_pooled_rho": -0.32142857142857145,
+      "class_rho_headline": {
+        "T": 1.0,
+        "TP": 1.0,
+        "P": 1.0
+      },
+      "union_rho_headline": {
+        "P": 1.0,
+        "T": 1.0,
+        "TP": 1.0,
+        "P+T": -0.5,
+        "P+TP": -0.1,
+        "T+TP": 0.8,
+        "P+T+TP": -0.32142857142857145
+      },
+      "block_perm_n": 24,
+      "block_perm_p": 1.0,
+      "condition_1_union_ge_0.5": true,
+      "condition_2_blockp_gt_0.5_and_both_classes_positive": true,
+      "verdict": "OVERTURNED",
+      "grid_share_union_T_TP_positive": 0.7425120772946859,
+      "grid_median_union_T_TP": 0.5,
+      "grid_share_physical_positive": 0.6830917874396135,
+      "grid_median_physical": 0.5,
+      "grid_median_pooled": -0.1494507533647108,
+      "divider_columns": [
+        225.5,
+        400.0
+      ],
+      "bar_group_centres": [
+        94.0,
+        182.0,
+        269.0,
+        356.5,
+        444.0,
+        531.5,
+        619.0
+      ],
+      "grid_by_arm": {
+        "early_action_pp": {
+          "median_pooled": -0.1495,
+          "median_union_T_TP": 0.5,
+          "share_union_T_TP_positive": 0.7425,
+          "median_physical": 0.5,
+          "share_physical_positive": 0.6831
+        },
+        "late_action_pp": {
+          "median_pooled": -0.1495,
+          "median_union_T_TP": 0.5,
+          "share_union_T_TP_positive": 0.7425,
+          "median_physical": 0.5,
+          "share_physical_positive": 0.6831
+        },
+        "no_additional_action_pp": {
+          "median_pooled": 0.2078,
+          "median_union_T_TP": 0.4,
+          "share_union_T_TP_positive": 0.8039,
+          "median_physical": 0.5,
+          "share_physical_positive": 0.6831
+        }
+      }
+    },
+    "A1": {
+      "admissible": true,
+      "per_arm": {
+        "early_action_pp": {
+          "headline_rho": -0.3214285714285714,
+          "headline_exact_p": 0.4976190476190476,
+          "median_rho": -0.1494507533647108,
+          "share_positive": 0.38743961352657,
+          "defined_cells": 24840
+        },
+        "late_action_pp": {
+          "headline_rho": -0.3214285714285714,
+          "headline_exact_p": 0.4976190476190476,
+          "median_rho": -0.1494507533647108,
+          "share_positive": 0.38743961352657,
+          "defined_cells": 24840
+        },
+        "no_additional_action_pp": {
+          "headline_rho": 0.2142857142857142,
+          "headline_exact_p": 0.6615079365079365,
+          "median_rho": 0.2078052593617918,
+          "share_positive": 0.7504830917874397,
+          "defined_cells": 24840
+        }
+      },
+      "verdict": "OVERTURNED"
+    },
+    "A4": {
+      "admissible": true,
+      "cells": [
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2017Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.4286
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2017Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.3424
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2018Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.4643
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2018Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.4286
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.3929
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.4286
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2018Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": 0.2594
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2018Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": 0.1071
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": 0.0714
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": 0.1786
+        },
+        {
+          "base_year": 2018,
+          "win_start": "2019Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.5357
+        },
+        {
+          "base_year": 2018,
+          "win_start": "2019Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "arm": "late_action_pp",
+          "n": 7,
+          "rho": -0.0357
+        }
+      ],
+      "median_rho_all_late_action_values": -0.3676066893407276,
+      "median_rho_official_only": -0.4107142857142857,
+      "verdict": "OVERTURNED",
+      "verdict_official_only": "OVERTURNED",
+      "crisis_window_headline_for_comparison": -0.32142857142857145
+    },
+    "A5": {
+      "subwindows": {
+        "pre_support": [
+          "2021Q3",
+          "2021Q4",
+          "2022Q1",
+          "2022Q2",
+          "2022Q3"
+        ],
+        "EBRS": [
+          "2022Q4",
+          "2023Q1"
+        ],
+        "EBDS": [
+          "2023Q2",
+          "2023Q3",
+          "2023Q4",
+          "2024Q1"
+        ],
+        "post_support": [
+          "2024Q2",
+          "2024Q3",
+          "2024Q4"
+        ]
+      },
+      "ratios": {
+        "pre_support": 0.9002333925234883,
+        "EBRS": 0.8950888200155925,
+        "EBDS": 0.8724333408102336,
+        "post_support": 0.9300979177686857
+      },
+      "drop_pre_to_EBDS": 0.027800051713254725,
+      "poisson_did_by_subwindow": {
+        "pre_support": {
+          "coef": -0.1043950380507892,
+          "se": 0.08343467065738165,
+          "p": 0.21085461925214544,
+          "n": 709
+        },
+        "EBRS": {
+          "coef": -0.10714592937430523,
+          "se": 0.08331671033383946,
+          "p": 0.19844038133541286,
+          "n": 473
+        },
+        "EBDS": {
+          "coef": -0.13678092973507683,
+          "se": 0.06683043034546975,
+          "p": 0.04068889007153254,
+          "n": 630
+        },
+        "post_support": {
+          "coef": -0.06785431485575089,
+          "se": 0.058276042798091274,
+          "p": 0.2442780000366528,
+          "n": 552
+        }
+      },
+      "admissible_mechanical": true,
+      "analyst_admissible": false,
+      "analyst_note": "Mechanically the claim-TRUE control printed SURVIVES, but only because the reconstructed pre-support ratio came out 1.0000000000000002 rather than the construction's exact 1.000, which the registered map sends to WEAKENED. See controls.A5.analyst_determination. ANALYST determination: INADMISSIBLE, claim UNTESTED. The OVERTURNED below is not a verdict.",
+      "verdict_if_admissible": "OVERTURNED"
+    },
+    "A3": {
+      "admissible": true,
+      "files_scanned": [
+        "rank_correlations.csv",
+        "redteam_baseline_family_rho.csv",
+        "redteam_evidence.csv",
+        "redteam_exposure_weighted.csv",
+        "redteam_flagged_vs_rest.csv",
+        "redteam_leave_one_out.csv",
+        "redteam_mapping_grid.csv",
+        "redteam_rates_cbes.csv",
+        "redteam_rates_section.csv",
+        "redteam_referee_checks.csv",
+        "redteam_sector_pretrends.csv",
+        "redteam_window_grid.csv"
+      ],
+      "positive_rho_count": 8,
+      "max_positive_rho": 0.357,
+      "examples": [
+        "rank_correlations.csv:spearman_rho:=0.214",
+        "rank_correlations.csv:spearman_rho:=0.179",
+        "rank_correlations.csv:spearman_rho:=0.036",
+        "rank_correlations.csv:spearman_rho:=0.357",
+        "redteam_baseline_family_rho.csv:spearman_rho:=0.143",
+        "redteam_baseline_family_rho.csv:spearman_rho:=0.143",
+        "redteam_mapping_grid.csv:spearman_rho:=0.036",
+        "redteam_mapping_grid.csv:spearman_rho:=0.036"
+      ],
+      "verdict": "OVERTURNED"
+    },
+    "A7": {
+      "admissible": true,
+      "cells": [
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2017Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": 0.2941,
+          "ols_slope_log10": 1.0757
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2017Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": 0.4791,
+          "ols_slope_log10": 57.9009
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2018Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": 0.195,
+          "ols_slope_log10": 1.2394
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2018Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": 0.2301,
+          "ols_slope_log10": 39.1488
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": 0.2054,
+          "ols_slope_log10": 0.9173
+        },
+        {
+          "base_year": 2016,
+          "win_start": "2017Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": 0.1538,
+          "ols_slope_log10": 27.0408
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2018Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": -0.0052,
+          "ols_slope_log10": -0.5862
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2018Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": -0.3395,
+          "ols_slope_log10": -12.2182
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": -0.0939,
+          "ols_slope_log10": -1.686
+        },
+        {
+          "base_year": 2017,
+          "win_start": "2018Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": -0.2817,
+          "ols_slope_log10": -14.1033
+        },
+        {
+          "base_year": 2018,
+          "win_start": "2019Q1",
+          "win_end": "2019Q4",
+          "count_def": "official",
+          "n": 18,
+          "rho": 0.1084,
+          "ols_slope_log10": -1.6678
+        },
+        {
+          "base_year": 2018,
+          "win_start": "2019Q1",
+          "win_end": "2019Q4",
+          "count_def": "broad",
+          "n": 18,
+          "rho": -0.0774,
+          "ols_slope_log10": -5.7737
+        }
+      ],
+      "median_rho_all": 0.13106295149638802,
+      "median_rho_official_only": 0.15170278637770898,
+      "verdict": "SURVIVES",
+      "verdict_official_only": "SURVIVES",
+      "n_sections": 18
+    },
+    "A6": {
+      "admissible": true,
+      "gross_headline_rho": -0.32142857142857145,
+      "increment_LA_minus_NAA": [
+        16.97,
+        11.4,
+        25.89,
+        18.84,
+        1.78,
+        0.77,
+        0.08
+      ],
+      "increment_ordering_identical_to_gross": true,
+      "rho_LA_minus_NAA": -0.32142857142857145,
+      "delta_LA_minus_NAA": 0.0,
+      "rho_LA_minus_EA": 0.7142857142857143,
+      "delta_LA_minus_EA": 1.0357142857142858,
+      "verdict": "SURVIVES",
+      "grid_cells_compared": 12420,
+      "grid": {
+        "outcome_cells": 12420,
+        "predictor_cells_compared": 49680,
+        "LA_minus_NAA_max_abs_delta_unweighted": 0.0,
+        "LA_minus_NAA_max_abs_delta_weighted": 0.0,
+        "LA_minus_NAA_cells_exceeding_0.200": 0,
+        "LA_minus_EA_max_abs_delta_unweighted": 1.8,
+        "LA_minus_EA_median_abs_delta_unweighted": 0.6,
+        "LA_minus_EA_cells_exceeding_0.200": 20958,
+        "note": "Registered condition names the LA minus NAA predictor. LA minus EA is reported because the register asks for both.",
+        "LA_minus_EA_median_rho_unweighted": 0.4286,
+        "LA_minus_EA_share_positive_unweighted": 0.8161
+      },
+      "headline_exact_p_LA_minus_EA": 0.0881,
+      "increment_LA_minus_EA": [
+        -0.93,
+        -1.94,
+        6.04,
+        0.23,
+        0.23,
+        1.86,
+        0.62
+      ]
+    }
+  },
+  "documentary": {
+    "p22:In the Late Action scenario, carbon pric": "In the Late Action scenario, carbon prices remain at US$30 until 2030, and then rise steeply to over US$1,000 in 2050.",
+    "p21:[^.]*delayed by a decade[^.]*\\.": "Late Action (LA): The implementation of policy to drive the transition to a net-zero economy is assumed to be delayed by a decade under this scenario.",
+    "p39:[^.]*first five years of transition[^.]*": "\u00a3110 billion of losses over the period, of which around 40% is realised during the first five years of transition (Chart 4.",
+    "p42:[^.]*more concentrated in time in the la": "Though overall the losses across corporate sectors are similar in these two scenarios, they are significantly more concentrated in time in the late action scenario, and would therefore present a greater potential risk to banks\u2019 profitability and capital positions.",
+    "p42:Around a quarter of provisions in the NA": "Around a quarter of provisions in the NAA scenario are accounted for by the sectors which are most exposed to physical risks, including manufacturing, crop and animal production, and forestry and fishing.",
+    "p42:The sectors most affected by transition ": "The sectors most affected by transition risks account for around a third of banks\u2019 total provisions in the transition scenarios, despite these sectors only accounting for around 14% of banks\u2019 total corporate exposures.",
+    "p43:\\(a\\) Cumulative thirty year impairment ": "(a) Cumulative thirty year impairment rate on bank lending to selected sectors over the CBES scenarios, minus year 0 impairment rate.",
+    "p43:Impairments include both[^.]*\\.": "Impairments include both those that might have been expected in a hypothetical counterfactual scenario in which climate risks did not worsen further, and those related to climate risks materialising in the CBES scenario.",
+    "header_strings_in_text_layer": {
+      "Transition-vulnerable": false,
+      "Physical risk-vulnerable": false,
+      "Transition and physical risk-vulnerable": false
+    },
+    "pages_with_a_year_axis_chart": 0,
+    "n_pages": 78
+  },
+  "incidental": {
+    "reported_headline_p": 0.4821,
+    "exact_two_sided_permutation_p": 0.4976190476190476,
+    "note": "Methods section 5.3 states all rho p-values are exact permutation values over the 5040 orderings; the pipeline writes scipy's asymptotic value.",
+    "a3_scan_scope": "Registered A3 scan reads columns whose name matches 'rho'. redteam_evidence.csv and redteam_flagged_vs_rest.csv are long-format and hold exact-null probabilities and powers, not rho values, so nothing adjudicable is missed. Count of 8 stands.",
+    "reproduction": "run_v2.py re-run from a cold grid cache on the shared venv (numpy 2.4.6) reproduces the prior workspace-venv run (numpy 2.5.1) to the last floating-point digit on every adjudicated statistic."
+  },
+  "grid": {
+    "nominal_cells": 217728,
+    "defined_cells": 74520,
+    "undefined_cells": 143208
+  },
+  "claim_accuracy": {
+    "methods_vs_code_p_values": {
+      "claim": "Methods 5.3: 'All p-values for rho are exact permutation values over the 7! = 5040 orderings'",
+      "n_rows": 24,
+      "n_agreeing_with_exact": 0,
+      "rows": [
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "official, 2021Q3-2024Q4 [HEADLINE]",
+          "n": 7,
+          "rho": -0.321,
+          "p_written": 0.4821,
+          "p_exact": 0.4976,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "official, 2022Q2-2024Q4 (post-CIGA)",
+          "n": 7,
+          "rho": -0.5,
+          "p_written": 0.2532,
+          "p_exact": 0.2667,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "broad def, 2021Q3-2024Q4",
+          "n": 7,
+          "rho": -0.536,
+          "p_written": 0.2152,
+          "p_exact": 0.2,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "broad def, 2022Q2-2024Q4",
+          "n": 7,
+          "rho": -0.643,
+          "p_written": 0.1194,
+          "p_exact": 0.1095,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "official CVL-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.2,
+          "p_written": 0.704,
+          "p_exact": 0.7139,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "official compulsory-only, 2023Q1-2024Q4",
+          "n": 7,
+          "rho": -0.036,
+          "p_written": 0.9394,
+          "p_exact": 0.9063,
+          "agree": false
+        },
+        {
+          "predictor": "CBES late_action_pp",
+          "variant": "official administration-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.314,
+          "p_written": 0.5441,
+          "p_exact": 0.5639,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "official, 2021Q3-2024Q4 [HEADLINE]",
+          "n": 7,
+          "rho": -0.321,
+          "p_written": 0.4821,
+          "p_exact": 0.4976,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "official, 2022Q2-2024Q4 (post-CIGA)",
+          "n": 7,
+          "rho": -0.5,
+          "p_written": 0.2532,
+          "p_exact": 0.2667,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "broad def, 2021Q3-2024Q4",
+          "n": 7,
+          "rho": -0.536,
+          "p_written": 0.2152,
+          "p_exact": 0.2,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "broad def, 2022Q2-2024Q4",
+          "n": 7,
+          "rho": -0.643,
+          "p_written": 0.1194,
+          "p_exact": 0.1095,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "official CVL-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.2,
+          "p_written": 0.704,
+          "p_exact": 0.7139,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "official compulsory-only, 2023Q1-2024Q4",
+          "n": 7,
+          "rho": -0.036,
+          "p_written": 0.9394,
+          "p_exact": 0.9063,
+          "agree": false
+        },
+        {
+          "predictor": "CBES early_action_pp",
+          "variant": "official administration-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.314,
+          "p_written": 0.5441,
+          "p_exact": 0.5639,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "official, 2021Q3-2024Q4 [HEADLINE]",
+          "n": 7,
+          "rho": 0.214,
+          "p_written": 0.6445,
+          "p_exact": 0.6615,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "official, 2022Q2-2024Q4 (post-CIGA)",
+          "n": 7,
+          "rho": 0.179,
+          "p_written": 0.7017,
+          "p_exact": 0.6615,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "broad def, 2021Q3-2024Q4",
+          "n": 7,
+          "rho": -0.143,
+          "p_written": 0.7599,
+          "p_exact": 0.7131,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "broad def, 2022Q2-2024Q4",
+          "n": 7,
+          "rho": 0.036,
+          "p_written": 0.9394,
+          "p_exact": 0.9063,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "official CVL-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.029,
+          "p_written": 0.9572,
+          "p_exact": 0.9194,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "official compulsory-only, 2023Q1-2024Q4",
+          "n": 7,
+          "rho": 0.357,
+          "p_written": 0.4316,
+          "p_exact": 0.4444,
+          "agree": false
+        },
+        {
+          "predictor": "CBES no_additional_action_pp",
+          "variant": "official administration-only, 2021Q3-2024Q4",
+          "n": 6,
+          "rho": -0.257,
+          "p_written": 0.6228,
+          "p_exact": 0.6583,
+          "agree": false
+        },
+        {
+          "predictor": "ONS energy intensity 2019",
+          "variant": "official, 2021Q3-2024Q4 [HEADLINE]",
+          "n": 18,
+          "rho": -0.189,
+          "p_written": 0.4529,
+          "p_exact": null,
+          "agree": false
+        },
+        {
+          "predictor": "ONS energy intensity 2019",
+          "variant": "official, 2022Q2-2024Q4 (post-CIGA)",
+          "n": 18,
+          "rho": -0.166,
+          "p_written": 0.51,
+          "p_exact": null,
+          "agree": false
+        },
+        {
+          "predictor": "ONS energy intensity 2019",
+          "variant": "broad def, 2021Q3-2024Q4",
+          "n": 18,
+          "rho": -0.255,
+          "p_written": 0.3073,
+          "p_exact": null,
+          "agree": false
+        }
+      ]
+    },
+    "scoped_level_baseline_universal": {
+      "claim": "Manuscript 7.1 / RESULTS 12: 'Measured against pre-pandemic levels, every estimate is negative'",
+      "defined_level_baseline_late_action_count_cells": 12960,
+      "positive_cells": 2041,
+      "max_rho": 0.5501,
+      "example_positive_cells": [
+        {
+          "food": "C10",
+          "extraction": "B05-08",
+          "other_manuf": "C13-33 ex19",
+          "crop": "A01 ex 01.6/01.7",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2021Q3",
+          "win_end": "2023Q4",
+          "baseline": "avg2018_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        },
+        {
+          "food": "C10-12",
+          "extraction": "B05-08",
+          "other_manuf": "C13-33 ex19",
+          "crop": "A01",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2022Q3",
+          "win_end": "2023Q4",
+          "baseline": "avg2018_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        },
+        {
+          "food": "C10",
+          "extraction": "B05-08",
+          "other_manuf": "C13-32 ex19",
+          "crop": "A01",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2022Q2",
+          "win_end": "2023Q4",
+          "baseline": "avg2017_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        },
+        {
+          "food": "C10",
+          "extraction": "B05-08",
+          "other_manuf": "C13-32 ex19",
+          "crop": "A01 ex 01.6/01.7",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2022Q2",
+          "win_end": "2023Q4",
+          "baseline": "avg2017_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        },
+        {
+          "food": "C10-12",
+          "extraction": "B05-08",
+          "other_manuf": "C13-33 ex19",
+          "crop": "A01",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2022Q2",
+          "win_end": "2023Q4",
+          "baseline": "avg2018_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        },
+        {
+          "food": "C10-11",
+          "extraction": "B05-08",
+          "other_manuf": "C13-32 ex19",
+          "crop": "A01 ex 01.6/01.7",
+          "count_def": "official",
+          "margin": "compulsory_only",
+          "win_start": "2022Q3",
+          "win_end": "2023Q4",
+          "baseline": "avg2018_19",
+          "weighting": "exposure_weighted",
+          "rho": 0.5501
+        }
+      ],
+      "paper_own_mapping_grid_positives": {
+        "n": 2,
+        "rows": [
+          {
+            "food": "C10",
+            "extraction": "B06+B09",
+            "other_manuf": "C13-33 ex19",
+            "crop": "A01",
+            "variant": "broad headline",
+            "n": 7,
+            "spearman_rho": 0.0357
+          },
+          {
+            "food": "C10",
+            "extraction": "B06+B09",
+            "other_manuf": "C13-32 ex19",
+            "crop": "A01",
+            "variant": "broad headline",
+            "n": 7,
+            "spearman_rho": 0.0357
+          }
+        ]
+      },
+      "quoted_range_in_manuscript_7_1": "-0.04 to -0.71",
+      "derived_product_space_all": {
+        "cells": 12960,
+        "min": -0.9484,
+        "max": 0.5501,
+        "positive": 2041,
+        "share_positive": 0.1575
+      },
+      "derived_product_space_unweighted": {
+        "cells": 6480,
+        "min": -0.9429,
+        "max": 0.5429,
+        "positive": 944,
+        "share_positive": 0.1457
+      },
+      "derived_product_space_unweighted_margin_all": {
+        "cells": 2592,
+        "min": -0.8571,
+        "max": 0.25,
+        "positive": 30,
+        "share_positive": 0.0116
+      },
+      "positives_by_margin_unweighted": {
+        "compulsory_only": 720,
+        "cvl_only": 112,
+        "administration_only": 82,
+        "all": 30
+      },
+      "note": "The manuscript quotes -0.04 to -0.71 for a space it names as the product of four level baselines, nine windows, 36 mappings, seven deletions and four margins, but varied one dimension at a time. Enumerated jointly the range is wider and includes positive cells."
+    },
+    "repo_wide_sweep": {
+      "files_scanned": 50,
+      "hits": {
+        "abstract_unscoped_universal": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "manuscript/red-team/referee-2-econometrician.md",
+          "code/v2/run_v2_supplement.py",
+          "attacks/ATTACK-REGISTER-V2.md"
+        ],
+        "abstract_causal_because": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "code/v2/run_v2_supplement.py"
+        ],
+        "s31_net_of_counterfactual": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "code/v2/run_v2_supplement.py",
+          "attacks/V2-RUN.md",
+          "attacks/ATTACK-REGISTER-V2.md"
+        ],
+        "s31_transition_statistic_on_seven": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "code/v2/run_v2_supplement.py"
+        ],
+        "highlight_all_negative": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "code/v2/run_v2_supplement.py",
+          "attacks/ATTACK-REGISTER-V2.md"
+        ],
+        "highlight_shield": [
+          "manuscript/UK08.docx",
+          "manuscript/MANUSCRIPT.md",
+          "code/v2/run_v2_supplement.py",
+          "attacks/ATTACK-REGISTER-V2.md"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "OVERTURNED": [
+      "A2 risk-channel block pooling",
+      "A1 scenario-arm calendar misassignment",
+      "A4 pre-shock placebo window",
+      "A3 unscoped universal in the abstract"
+    ],
+    "SURVIVES": [
+      "A7 pre-shock placebo on the intensity gradient",
+      "A6 gross vs net predictor (LA minus NAA)"
+    ],
+    "INADMISSIBLE_UNTESTED": [
+      "A5 the abstract's causal because"
+    ],
+    "documentary_findings_no_attack_needed": [
+      "Methods 5.3 'all p-values are exact permutation values': false in 24 of 24 rows",
+      "Scoped level-baseline universal false: 2,041 of 12,960 product-space cells positive, max +0.5501; the paper's own redteam_mapping_grid.csv already holds two",
+      "Section 3.1 misdescribes Chart 4.4 as net of counterfactual (footnote p.43 says gross, minus year 0)",
+      "Section 3.1 applies the transition-sector provisions statistic to a set of which three sectors are the Bank's physical-risk group (p.42)",
+      "All four Part 0 sentences verbatim in MANUSCRIPT.md and UK08.docx"
+    ]
+  }
+}

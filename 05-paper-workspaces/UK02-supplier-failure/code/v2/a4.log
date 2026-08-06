@@ -1,0 +1,4 @@
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:106: RuntimeWarning: overflow encountered in exp
+  "hi": np.exp(beta + 1.959963984540054 * se)})
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:105: RuntimeWarning: overflow encountered in exp
+  "lo": np.exp(beta - 1.959963984540054 * se),

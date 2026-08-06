@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "n_corporate_groups",
+      "v2": "56",
+      "paper": "56",
+      "ok": true
+    },
+    {
+      "name": "primary avg_days",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    },
+    {
+      "name": "primary pct_late",
+      "v2": "28/55",
+      "paper": "28/55",
+      "ok": true
+    },
+    {
+      "name": "naive event cutoff avg_days",
+      "v2": "29/55",
+      "paper": "29/55",
+      "ok": true
+    },
+    {
+      "name": "naive event cutoff pct_late",
+      "v2": "29/55",
+      "paper": "29/55",
+      "ok": true
+    },
+    {
+      "name": "demeaned avg_days",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    },
+    {
+      "name": "demeaned pct_late",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    },
+    {
+      "name": "sector-matched only",
+      "v2": "22/43",
+      "paper": "22/43",
+      "ok": true
+    },
+    {
+      "name": "active controls avg_days",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    },
+    {
+      "name": "active controls pct_late",
+      "v2": "31/55",
+      "paper": "31/55",
+      "ok": true
+    },
+    {
+      "name": "strict-valid avg_days",
+      "v2": "26/51",
+      "paper": "26/51",
+      "ok": true
+    },
+    {
+      "name": "strict-valid pct_late",
+      "v2": "26/51",
+      "paper": "26/51",
+      "ok": true
+    },
+    {
+      "name": "group de-duplicated avg_days",
+      "v2": "26/49",
+      "paper": "26/49",
+      "ok": true
+    },
+    {
+      "name": "baseline-matched avg_days",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    },
+    {
+      "name": "baseline-matched pct_late",
+      "v2": "35/55",
+      "paper": "35/55",
+      "ok": true
+    },
+    {
+      "name": "pre-repair pool A avg_days",
+      "v2": "30/55",
+      "paper": "30/55",
+      "ok": true
+    }
+  ],
+  "n_ok": 16,
+  "n_checks": 16
+}

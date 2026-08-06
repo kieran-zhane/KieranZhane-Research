@@ -1,0 +1,40 @@
+UK-7 candidate spaces, derived programmatically from data/raw (SEED=0)
+========================================================================
+
+A1 benchmark: settled offshore CfD annual load factors (contracted MW > 50)
+  year  n     min     p10   median     max
+  2024   23  0.170  0.203  0.412  0.488
+  2025   24  0.195  0.231  0.429  0.489
+
+A1 second statistic: max(B1610 quantity)/registry generationCapacity over 20 AR3 BMUs, median = 0.221, max = 0.488
+
+A2 premium factorial, dimensions derived from raw date/capacity/price fields
+  window_start conventions      : 6  ['delivery_year_start', 'delivery_year_plus1', 'delivery_year_end', 'register_expected_start', 'first_material_output', 'earliest_metered']
+      delivery_year_start        -> ['2023-04-01', '2024-04-01']
+      delivery_year_plus1        -> ['2024-04-01', '2025-04-01']
+      delivery_year_end          -> ['2024-03-31', '2025-03-31']
+      register_expected_start    -> ['2023-06-30', '2024-04-01', '2024-12-31', '2026-07-31', '2026-08-31', '2026-09-30', '2026-11-30', '2027-01-01', '2027-01-31', '2027-03-30', '2027-03-31', '2027-04-01', '2027-07-01', '2028-03-29', '2028-06-30', '2030-10-31']
+      first_material_output      -> ['derived per plant: first day with output >= 1% of nameplate-day']
+      earliest_metered           -> ['2022-07-13']
+  Seagreen contracted MW        : 454.0
+  Seagreen registry gencap sum  : 1991.1
+  Seagreen observed peak MW     : 536.3
+  attribution candidates        : 4  contracted_over_repd_nameplate=0.422, unity=1.000, contracted_over_registry_gencap=0.228, contracted_over_observed_peak=0.847
+  carve-out candidates          : 3  ['none', 'zero_ge6h_episodes', 'zero_all_negative_hours']
+  indexation estimators         : 5  ['median', 'mean', 'q25', 'q75', 'desnz_dual_basis_1_over_0.717694']
+  price series                  : 3  ['imrp_hourly', 'mid_halfhourly_volume_weighted', 'imrp_daily_simple_mean']
+  B1610 quantity conventions    : 2  ['divide_by_2_MW_to_MWh', 'no_divide_MWh_per_SP']
+  TOTAL CELLS                   : 2160
+
+A3 vocabularies
+  register Allocation_Round values : ['Allocation Round 1', 'Allocation Round 2', 'Allocation Round 3', 'Allocation Round 4', 'Allocation Round 5', 'Allocation Round 6', 'Allocation Round 7', 'Bespoke', 'Investment Contract']
+  settlement Allocation_round values: ['Allocation Round 1', 'Allocation Round 2', 'Allocation Round 4', 'Allocation Round 5', 'Allocation Round 6', 'Investment Contract']
+  AR3 contracts in register        : 22
+  AR3 status counts                : {'Pre-Start Date': 15, 'Terminated': 4, 'Pre-MDD': 3}
+  earliest AR3 Expected_Start_Date : 2023-06-30 (all 22, incl. Terminated)
+  earliest Pre-Start Expected_Start: 2026-07-31  (snapshot 2026-07-16, gap 15 days)
+  control vintages for A3          : AR2 (n=16, must match) / AR7 (n=211, must not match)
+
+A5 episode-detector grid cells   : 12
+A6 decomposition admissible cells: 513 (of 576 enumerated; kept where >= 4 usable years and end > start)
+A7 volume thresholds (GWh)       : [0, 1, 5, 10, 50, 100, 250, 500, 1000, 2500]

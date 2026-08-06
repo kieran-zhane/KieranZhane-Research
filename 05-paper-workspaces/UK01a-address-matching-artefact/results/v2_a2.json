@@ -1,0 +1,312 @@
+{
+ "attack": "A2",
+ "claim": "C2",
+ "control_false": {
+  "result": {
+   "label": "control_false_shuffled_band",
+   "n": 150018,
+   "events": 1332,
+   "monotone_prob": 0.002,
+   "components": {
+    "A<B": 0.5944,
+    "B<0": 0.9277,
+    "0<D": 0.5079,
+    "D<E": 0.0742,
+    "E<F": 0.4184
+   },
+   "adjacent": {
+    "A_to_B": {
+     "est": 0.05566,
+     "se": 0.22442,
+     "z": 0.248,
+     "p": 0.8041,
+     "significant": false
+    },
+    "B_to_C": {
+     "est": 0.12202,
+     "se": 0.08323,
+     "z": 1.4659,
+     "p": 0.14267,
+     "significant": false
+    },
+    "C_to_D": {
+     "est": 0.0013,
+     "se": 0.07173,
+     "z": 0.0181,
+     "p": 0.98553,
+     "significant": false
+    },
+    "D_to_E": {
+     "est": -0.14681,
+     "se": 0.10167,
+     "z": -1.444,
+     "p": 0.14874,
+     "significant": false
+    },
+    "E_to_F": {
+     "est": -0.05014,
+     "se": 0.26343,
+     "z": -0.1903,
+     "p": 0.84904,
+     "significant": false
+    },
+    "n_significant": 0
+   },
+   "band_or": {
+    "A": 0.83721,
+    "B": 0.88514,
+    "D": 1.0013,
+    "E": 0.86458,
+    "F": 0.8223,
+    "G": 0.62453
+   }
+  },
+  "required": "monotone prob < 0.05",
+  "passes": true
+ },
+ "control_true": {
+  "result": {
+   "label": "control_true_simulated_ladder",
+   "n": 150018,
+   "events": 1369,
+   "monotone_prob": 0.9903,
+   "components": {
+    "A<B": 0.9904,
+    "B<0": 1.0,
+    "0<D": 1.0,
+    "D<E": 0.9999,
+    "E<F": 1.0
+   },
+   "adjacent": {
+    "A_to_B": {
+     "est": 0.6919,
+     "se": 0.28775,
+     "z": 2.4045,
+     "p": 0.016193,
+     "significant": true
+    },
+    "B_to_C": {
+     "est": 0.54205,
+     "se": 0.1034,
+     "z": 5.2423,
+     "p": 1.5855e-07,
+     "significant": true
+    },
+    "C_to_D": {
+     "est": 0.38338,
+     "se": 0.07203,
+     "z": 5.3224,
+     "p": 1.0241e-07,
+     "significant": true
+    },
+    "D_to_E": {
+     "est": 0.29475,
+     "se": 0.07879,
+     "z": 3.7411,
+     "p": 0.00018321,
+     "significant": true
+    },
+    "E_to_F": {
+     "est": 0.56185,
+     "se": 0.15607,
+     "z": 3.6001,
+     "p": 0.00031813,
+     "significant": true
+    },
+    "n_significant": 5
+   },
+   "band_or": {
+    "A": 0.29114,
+    "B": 0.58156,
+    "D": 1.46723,
+    "E": 1.97018,
+    "F": 3.45553,
+    "G": 0.83441
+   }
+  },
+  "sim_event_rate": 0.00913,
+  "required": "monotone prob >= 0.80",
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "M1": {
+   "label": "M1",
+   "n": 150018,
+   "events": 1332,
+   "monotone_prob": 0.7191,
+   "components": {
+    "A<B": 0.9919,
+    "B<0": 0.8419,
+    "0<D": 0.9924,
+    "D<E": 0.8967,
+    "E<F": 0.9696
+   },
+   "adjacent": {
+    "A_to_B": {
+     "est": 0.66586,
+     "se": 0.27965,
+     "z": 2.381,
+     "p": 0.017264,
+     "significant": true
+    },
+    "B_to_C": {
+     "est": 0.09862,
+     "se": 0.09903,
+     "z": 0.9959,
+     "p": 0.31932,
+     "significant": false
+    },
+    "C_to_D": {
+     "est": 0.19339,
+     "se": 0.08336,
+     "z": 2.32,
+     "p": 0.020343,
+     "significant": true
+    },
+    "D_to_E": {
+     "est": 0.13433,
+     "se": 0.10454,
+     "z": 1.285,
+     "p": 0.1988,
+     "significant": false
+    },
+    "E_to_F": {
+     "est": 0.3822,
+     "se": 0.20613,
+     "z": 1.8542,
+     "p": 0.063708,
+     "significant": false
+    },
+    "n_significant": 2
+   },
+   "band_or": {
+    "A": 0.46558,
+    "B": 0.90609,
+    "D": 1.21336,
+    "E": 1.38781,
+    "F": 2.03384,
+    "G": 1.55349
+   }
+  },
+  "M1s": {
+   "label": "M1s",
+   "n": 150018,
+   "events": 1247,
+   "monotone_prob": 0.7815,
+   "components": {
+    "A<B": 0.9963,
+    "B<0": 0.9338,
+    "0<D": 0.9763,
+    "D<E": 0.8976,
+    "E<F": 0.9675
+   },
+   "adjacent": {
+    "A_to_B": {
+     "est": 0.87448,
+     "se": 0.31935,
+     "z": 2.7383,
+     "p": 0.0061749,
+     "significant": true
+    },
+    "B_to_C": {
+     "est": 0.15157,
+     "se": 0.10331,
+     "z": 1.4672,
+     "p": 0.14233,
+     "significant": false
+    },
+    "C_to_D": {
+     "est": 0.17216,
+     "se": 0.0861,
+     "z": 1.9995,
+     "p": 0.045556,
+     "significant": true
+    },
+    "D_to_E": {
+     "est": 0.14021,
+     "se": 0.10807,
+     "z": 1.2975,
+     "p": 0.19447,
+     "significant": false
+    },
+    "E_to_F": {
+     "est": 0.38255,
+     "se": 0.21303,
+     "z": 1.7958,
+     "p": 0.072531,
+     "significant": false
+    },
+    "n_significant": 2
+   },
+   "band_or": {
+    "A": 0.35842,
+    "B": 0.85936,
+    "D": 1.18787,
+    "E": 1.36667,
+    "F": 2.00356,
+    "G": 1.49779
+   }
+  },
+  "M1x": {
+   "label": "M1x",
+   "n": 149774,
+   "events": 1141,
+   "monotone_prob": 0.6476,
+   "components": {
+    "A<B": 0.9907,
+    "B<0": 0.8323,
+    "0<D": 0.8734,
+    "D<E": 0.9356,
+    "E<F": 0.993
+   },
+   "adjacent": {
+    "A_to_B": {
+     "est": 0.67523,
+     "se": 0.28768,
+     "z": 2.3472,
+     "p": 0.018917,
+     "significant": true
+    },
+    "B_to_C": {
+     "est": 0.09602,
+     "se": 0.09815,
+     "z": 0.9783,
+     "p": 0.32791,
+     "significant": false
+    },
+    "C_to_D": {
+     "est": 0.09333,
+     "se": 0.08111,
+     "z": 1.1507,
+     "p": 0.24988,
+     "significant": false
+    },
+    "D_to_E": {
+     "est": 0.15028,
+     "se": 0.09973,
+     "z": 1.5069,
+     "p": 0.13183,
+     "significant": false
+    },
+    "E_to_F": {
+     "est": 0.5128,
+     "se": 0.20817,
+     "z": 2.4634,
+     "p": 0.013762,
+     "significant": true
+    },
+    "n_significant": 2
+   },
+   "band_or": {
+    "A": 0.46243,
+    "B": 0.90844,
+    "D": 1.09782,
+    "E": 1.27585,
+    "F": 2.13063,
+    "G": 1.17743
+   }
+  },
+  "verdict": "WEAKENED"
+ }
+}

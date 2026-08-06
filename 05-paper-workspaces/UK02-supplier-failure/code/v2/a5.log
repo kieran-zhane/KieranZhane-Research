@@ -1,0 +1,45 @@
+derived placebo space: 30 market placebos (9 numeric raw columns x 3 transforms) + 4 content-free time functions; margin comparator = cap_squeeze_gbp
+  eligible for the >=2 count (no cap allowance, not the margin): 31; non-retail reading: 25
+  files: ['ofgem_spark_dark_spreads.csv', 'ofgem_elec_day_ahead_monthly.csv', 'ofgem_gas_day_ahead_monthly.csv', 'ofgem_prepayment_cap_prices.csv']
+
+==========================================================================================
+A5 CONTROLS (run before any real-data adjudication)
+==========================================================================================
+  control OVERTURNED  returns OVERTURNED in 100.0% of 2000  (decoy flagged within 2.0 AIC in 90.6%)  {'OVERTURNED': 2000}
+  margin-only DGP beta/SD = -1.2598; expected events in 2021Q3-2022Q1 = 18.4 of 51 (observed 26)
+  control SURVIVES    returns SURVIVES   in 0.9% of 2000  {'SURVIVES': 19, 'WEAKENED': 1483, 'OVERTURNED': 498}
+
+  A5 ADMISSIBLE: False
+
+==========================================================================================
+A5 ON THE REAL DATA (winning and losing covariates printed)
+==========================================================================================
+  AIC(cap_squeeze_gbp) = 110.668; threshold = 112.668
+  covariates within 2.0 AIC and eligible (no cap allowance, not the margin): 9 of 31  -> OVERTURNED needs >= 2
+    WIN  spark_dark_spreads|Dark|mom12                                    AIC   94.223  p 1.3e-27  HR/SD 2.325
+    WIN  elec_day_ahead_monthly|Price|mom12                               AIC   96.320  p 1.22e-22  HR/SD 2.686
+    WIN  spark_dark_spreads|Power price (baseload)|mom12                  AIC   97.966  p 6.62e-20  HR/SD 2.684
+    WIN  gas_day_ahead_monthly|Price|mom6                                 AIC  101.416  p 2.23e-26  HR/SD 2.496
+    WIN  elec_day_ahead_monthly|Price|mom6                                AIC  102.398  p 1.62e-09  HR/SD 2.577
+    WIN  gas_day_ahead_monthly|Price|mom12                                AIC  102.520  p 9.99e-28  HR/SD 2.407
+    WIN  spark_dark_spreads|Power price (baseload)|mom6                   AIC  104.868  p 5.72e-08  HR/SD 2.536
+    WIN  spark_dark_spreads|Dark|mom6                                     AIC  107.547  p 9.8e-08  HR/SD 2.528
+    WIN  spark_dark_spreads|Spark (high efficiency)|mom12                 AIC  111.071  p 2.84e-05  HR/SD 2.553
+  content-free time functions within 2.0 AIC: none
+    time time|quarter_index|level                                         AIC  161.152  p 0.0189
+    time time|quarter_index_squared|level                                 AIC  166.025  p 0.147
+    time time|log_quarter_index|level                                     AIC  153.250  p 0.00306
+    time time|quarters_since_cap_start|level                              AIC  165.377  p 0.151
+  market placebos with p < 0.05: 21/30 = 70.0%  -> WEAKENED needs >= 50%
+  LOSING eligible covariates, five closest to the margin:
+    lose spark_dark_spreads|Dark|level                                    AIC  112.700  p 2.68e-12
+    lose spark_dark_spreads|Spark (central efficiency)|mom12              AIC  127.378  p 0.000225
+    lose spark_dark_spreads|Spark (high efficiency)|mom6                  AIC  128.391  p 0.000465
+    lose elec_day_ahead_monthly|Price|level                               AIC  128.827  p 0.000447
+    lose spark_dark_spreads|Power price (baseload)|level                  AIC  130.958  p 0.000715
+    ... worst: prepayment_cap_prices|Cheapest tariff - prepayment (all suppliers)|level AIC 167.614
+  the paper's own M4 covariate in this battery: spark_dark_spreads|Spark (central efficiency)|level AIC 141.050 p 0.00349
+  cap-era cell (n=28): AIC(margin) 76.077; eligible within 2.0 AIC: 8; market placebos p<0.05: 22/30
+
+A5 VERDICT: OVERTURNED
+wrote a5_out.json

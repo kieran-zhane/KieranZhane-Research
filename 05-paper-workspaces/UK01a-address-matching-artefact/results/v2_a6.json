@@ -1,0 +1,764 @@
+{
+ "attack": "A6",
+ "claim": "C4, C5",
+ "building_level_selection": {
+  "levels": {
+   "lvl_premises": {
+    "clusters": 101482,
+    "mean_cluster": 1.4783,
+    "max_deff_attainable": 1.4783
+   },
+   "lvl_reg_addr": {
+    "clusters": 101482,
+    "mean_cluster": 1.4783,
+    "max_deff_attainable": 1.4783
+   },
+   "lvl_addr_norm": {
+    "clusters": 94287,
+    "mean_cluster": 1.5911,
+    "max_deff_attainable": 1.5911
+   },
+   "lvl_postcode_number": {
+    "clusters": 101023,
+    "mean_cluster": 1.485,
+    "max_deff_attainable": 1.485
+   },
+   "lvl_postcode": {
+    "clusters": 60612,
+    "mean_cluster": 2.4751,
+    "max_deff_attainable": 2.4751
+   },
+   "lvl_sector": {
+    "clusters": 7537,
+    "mean_cluster": 19.9042,
+    "max_deff_attainable": 19.9042
+   },
+   "lvl_district": {
+    "clusters": 2231,
+    "mean_cluster": 67.2425,
+    "max_deff_attainable": 67.2425
+   },
+   "lvl_area": {
+    "clusters": 105,
+    "mean_cluster": 1428.7429,
+    "max_deff_attainable": 1428.7429
+   },
+   "lvl_local_authority": {
+    "clusters": 335,
+    "mean_cluster": 447.8149,
+    "max_deff_attainable": 447.8149
+   }
+  },
+  "rule": "finest ladder level with mean cluster size >= 3.5",
+  "chosen": "lvl_sector",
+  "deviation": "the registered building level, postcode plus primary street number, holds 1.485 firms per cluster in the primary sample, so a design effect of 3 is arithmetically unreachable there"
+ },
+ "control_false": {
+  "sigma_grid": [
+   {
+    "premises_p": 0.86573,
+    "building_p": 0.86805,
+    "premises_se": 0.25733,
+    "building_se": 0.2619,
+    "deff": 1.036,
+    "events": 1344,
+    "sigma": 0.25
+   },
+   {
+    "premises_p": 0.70481,
+    "building_p": 0.70938,
+    "premises_se": 0.2522,
+    "building_se": 0.25636,
+    "deff": 1.033,
+    "events": 1365,
+    "sigma": 0.5
+   },
+   {
+    "premises_p": 0.34667,
+    "building_p": 0.38081,
+    "premises_se": 0.28934,
+    "building_se": 0.31069,
+    "deff": 1.153,
+    "events": 1378,
+    "sigma": 0.75
+   },
+   {
+    "premises_p": 0.30565,
+    "building_p": 0.38379,
+    "premises_se": 0.28617,
+    "building_se": 0.3366,
+    "deff": 1.383,
+    "events": 1363,
+    "sigma": 1.0
+   },
+   {
+    "premises_p": 0.14015,
+    "building_p": 0.26332,
+    "premises_se": 0.29498,
+    "building_se": 0.38903,
+    "deff": 1.739,
+    "events": 1347,
+    "sigma": 1.5
+   },
+   {
+    "premises_p": 0.049969,
+    "building_p": 0.17254,
+    "premises_se": 0.31274,
+    "building_se": 0.44941,
+    "deff": 2.065,
+    "events": 1333,
+    "sigma": 2.0
+   },
+   {
+    "premises_p": 0.053955,
+    "building_p": 0.22717,
+    "premises_se": 0.29879,
+    "building_se": 0.4768,
+    "deff": 2.546,
+    "events": 1333,
+    "sigma": 2.5
+   },
+   {
+    "premises_p": 0.0093795,
+    "building_p": 0.11492,
+    "premises_se": 0.32571,
+    "building_se": 0.53674,
+    "deff": 2.716,
+    "events": 1330,
+    "sigma": 3.0
+   },
+   {
+    "premises_p": 0.038874,
+    "building_p": 0.43066,
+    "premises_se": 0.27531,
+    "building_se": 0.7216,
+    "deff": 6.87,
+    "events": 1337,
+    "sigma": 4.0
+   },
+   {
+    "premises_p": 0.11598,
+    "building_p": 0.5681,
+    "premises_se": 0.26916,
+    "building_se": 0.74112,
+    "deff": 7.582,
+    "events": 1343,
+    "sigma": 5.0
+   }
+  ],
+  "chosen": {
+   "premises_p": 0.038874,
+   "building_p": 0.43066,
+   "premises_se": 0.27531,
+   "building_se": 0.7216,
+   "deff": 6.87,
+   "events": 1337,
+   "sigma": 4.0
+  },
+  "rule": "smallest sigma on the grid with measured building-level deff >= 3",
+  "required": "band F significant (p<0.05) under premises clustering and not significant under building clustering",
+  "passes": true
+ },
+ "control_true": {
+  "result": {
+   "label": "control_true",
+   "n": 150018,
+   "events": 1327,
+   "levels": {
+    "lvl_premises": {
+     "n_clusters": 101482,
+     "max_cluster": 5,
+     "mean_cluster": 1.478,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00067888,
+      "ci_low": 0.25875,
+      "ci_high": 0.69571,
+      "se": 0.25231
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0028825,
+      "ci_low": 1.22246,
+      "ci_high": 2.64523,
+      "se": 0.19692
+     }
+    },
+    "lvl_reg_addr": {
+     "n_clusters": 101482,
+     "max_cluster": 5,
+     "mean_cluster": 1.478,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00067888,
+      "ci_low": 0.25875,
+      "ci_high": 0.69571,
+      "se": 0.25231
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0028825,
+      "ci_low": 1.22246,
+      "ci_high": 2.64523,
+      "se": 0.19692
+     }
+    },
+    "lvl_addr_norm": {
+     "n_clusters": 94287,
+     "max_cluster": 66,
+     "mean_cluster": 1.591,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00067691,
+      "ci_low": 0.25878,
+      "ci_high": 0.69563,
+      "se": 0.25225
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0028963,
+      "ci_low": 1.22222,
+      "ci_high": 2.64573,
+      "se": 0.19701
+     }
+    },
+    "lvl_postcode_number": {
+     "n_clusters": 101023,
+     "max_cluster": 16,
+     "mean_cluster": 1.485,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00067907,
+      "ci_low": 0.25875,
+      "ci_high": 0.69571,
+      "se": 0.25232
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0028827,
+      "ci_low": 1.22245,
+      "ci_high": 2.64524,
+      "se": 0.19692
+     }
+    },
+    "lvl_postcode": {
+     "n_clusters": 60612,
+     "max_cluster": 29,
+     "mean_cluster": 2.475,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00067857,
+      "ci_low": 0.25876,
+      "ci_high": 0.69569,
+      "se": 0.2523
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0028842,
+      "ci_low": 1.22243,
+      "ci_high": 2.64529,
+      "se": 0.19693
+     }
+    },
+    "lvl_sector": {
+     "n_clusters": 7537,
+     "max_cluster": 227,
+     "mean_cluster": 19.904,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00065786,
+      "ci_low": 0.25908,
+      "ci_high": 0.69484,
+      "se": 0.25168
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0027924,
+      "ci_low": 1.22399,
+      "ci_high": 2.64191,
+      "se": 0.19628
+     }
+    },
+    "lvl_district": {
+     "n_clusters": 2231,
+     "max_cluster": 977,
+     "mean_cluster": 67.242,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00066402,
+      "ci_low": 0.25898,
+      "ci_high": 0.69509,
+      "se": 0.25186
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.00295,
+      "ci_low": 1.22133,
+      "ci_high": 2.64767,
+      "se": 0.19739
+     }
+    },
+    "lvl_area": {
+     "n_clusters": 105,
+     "max_cluster": 6132,
+     "mean_cluster": 1428.743,
+     "A": {
+      "or": 0.42428,
+      "p": 0.00046489,
+      "ci_low": 0.26252,
+      "ci_high": 0.68573,
+      "se": 0.24494
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0012482,
+      "ci_low": 1.2592,
+      "ci_high": 2.56805,
+      "se": 0.18181
+     }
+    },
+    "lvl_local_authority": {
+     "n_clusters": 335,
+     "max_cluster": 3793,
+     "mean_cluster": 447.815,
+     "A": {
+      "or": 0.42428,
+      "p": 0.0011001,
+      "ci_low": 0.25354,
+      "ci_high": 0.71002,
+      "se": 0.2627
+     },
+     "F": {
+      "or": 1.79824,
+      "p": 0.0027141,
+      "ci_low": 1.22535,
+      "ci_high": 2.63897,
+      "se": 0.19571
+     }
+    }
+   },
+   "iid": {
+    "A": {
+     "or": 0.42428,
+     "p": 0.00049291,
+     "se": 0.24604
+    },
+    "F": {
+     "or": 1.79824,
+     "p": 0.0027174,
+     "se": 0.19573
+    }
+   }
+  },
+  "significant_by_level": {
+   "lvl_premises": true,
+   "lvl_reg_addr": true,
+   "lvl_addr_norm": true,
+   "lvl_postcode_number": true,
+   "lvl_postcode": true,
+   "lvl_sector": true,
+   "lvl_district": true,
+   "lvl_area": true,
+   "lvl_local_authority": true
+  },
+  "required": "band F significant at every ladder level",
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "ladder": {
+   "label": "M1 ladder",
+   "n": 150018,
+   "events": 1332,
+   "levels": {
+    "lvl_premises": {
+     "n_clusters": 101482,
+     "max_cluster": 5,
+     "mean_cluster": 1.478,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0055122,
+      "ci_low": 0.27135,
+      "ci_high": 0.79882,
+      "se": 0.27544
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00033783,
+      "ci_low": 1.37952,
+      "ci_high": 2.99851,
+      "se": 0.19806
+     }
+    },
+    "lvl_reg_addr": {
+     "n_clusters": 101482,
+     "max_cluster": 5,
+     "mean_cluster": 1.478,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0055122,
+      "ci_low": 0.27135,
+      "ci_high": 0.79882,
+      "se": 0.27544
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00033783,
+      "ci_low": 1.37952,
+      "ci_high": 2.99851,
+      "se": 0.19806
+     }
+    },
+    "lvl_addr_norm": {
+     "n_clusters": 94287,
+     "max_cluster": 66,
+     "mean_cluster": 1.591,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0055067,
+      "ci_low": 0.27137,
+      "ci_high": 0.79877,
+      "se": 0.27541
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00033803,
+      "ci_low": 1.3795,
+      "ci_high": 2.99855,
+      "se": 0.19807
+     }
+    },
+    "lvl_postcode_number": {
+     "n_clusters": 101023,
+     "max_cluster": 16,
+     "mean_cluster": 1.485,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0055125,
+      "ci_low": 0.27135,
+      "ci_high": 0.79882,
+      "se": 0.27544
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00033772,
+      "ci_low": 1.37954,
+      "ci_high": 2.99848,
+      "se": 0.19805
+     }
+    },
+    "lvl_postcode": {
+     "n_clusters": 60612,
+     "max_cluster": 29,
+     "mean_cluster": 2.475,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0054716,
+      "ci_low": 0.27148,
+      "ci_high": 0.79844,
+      "se": 0.2752
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00033749,
+      "ci_low": 1.37956,
+      "ci_high": 2.99842,
+      "se": 0.19804
+     }
+    },
+    "lvl_sector": {
+     "n_clusters": 7537,
+     "max_cluster": 227,
+     "mean_cluster": 19.904,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0057397,
+      "ci_low": 0.27066,
+      "ci_high": 0.80088,
+      "se": 0.27675
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00034545,
+      "ci_low": 1.37865,
+      "ci_high": 3.0004,
+      "se": 0.19838
+     }
+    },
+    "lvl_district": {
+     "n_clusters": 2231,
+     "max_cluster": 977,
+     "mean_cluster": 67.242,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0066486,
+      "ci_low": 0.26805,
+      "ci_high": 0.80865,
+      "se": 0.28168
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00032705,
+      "ci_low": 1.38078,
+      "ci_high": 2.99577,
+      "se": 0.19759
+     }
+    },
+    "lvl_area": {
+     "n_clusters": 105,
+     "max_cluster": 6132,
+     "mean_cluster": 1428.743,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0080344,
+      "ci_low": 0.26454,
+      "ci_high": 0.81939,
+      "se": 0.28841
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00021001,
+      "ci_low": 1.3973,
+      "ci_high": 2.96036,
+      "se": 0.19153
+     }
+    },
+    "lvl_local_authority": {
+     "n_clusters": 335,
+     "max_cluster": 3793,
+     "mean_cluster": 447.815,
+     "A": {
+      "or": 0.46558,
+      "p": 0.0052715,
+      "ci_low": 0.27212,
+      "ci_high": 0.79658,
+      "se": 0.27401
+     },
+     "F": {
+      "or": 2.03384,
+      "p": 0.00044961,
+      "ci_low": 1.36808,
+      "ci_high": 3.02359,
+      "se": 0.20231
+     }
+    }
+   },
+   "iid": {
+    "A": {
+     "or": 0.46558,
+     "p": 0.0014421,
+     "se": 0.23994
+    },
+    "F": {
+     "or": 2.03384,
+     "p": 0.00014352,
+     "se": 0.18672
+    }
+   }
+  },
+  "refilter": {
+   "register_pn_keys": 2472309,
+   "primary_paper_n": 150018,
+   "refiltered_n_rows": 140343,
+   "fit": {
+    "label": "refiltered_primary",
+    "n": 140343,
+    "events": 1126,
+    "levels": {
+     "lvl_premises": {
+      "n_clusters": 97779,
+      "max_cluster": 5,
+      "mean_cluster": 1.435,
+      "A": {
+       "or": 0.54668,
+       "p": 0.037485,
+       "ci_low": 0.30949,
+       "ci_high": 0.96563,
+       "se": 0.29027
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.003096,
+       "ci_low": 1.24312,
+       "ci_high": 2.92221,
+       "se": 0.21804
+      }
+     },
+     "lvl_reg_addr": {
+      "n_clusters": 97779,
+      "max_cluster": 5,
+      "mean_cluster": 1.435,
+      "A": {
+       "or": 0.54668,
+       "p": 0.037485,
+       "ci_low": 0.30949,
+       "ci_high": 0.96563,
+       "se": 0.29027
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.003096,
+       "ci_low": 1.24312,
+       "ci_high": 2.92221,
+       "se": 0.21804
+      }
+     },
+     "lvl_addr_norm": {
+      "n_clusters": 90760,
+      "max_cluster": 66,
+      "mean_cluster": 1.546,
+      "A": {
+       "or": 0.54668,
+       "p": 0.03749,
+       "ci_low": 0.30949,
+       "ci_high": 0.96565,
+       "se": 0.29028
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0030989,
+       "ci_low": 1.24307,
+       "ci_high": 2.92233,
+       "se": 0.21806
+      }
+     },
+     "lvl_postcode_number": {
+      "n_clusters": 97637,
+      "max_cluster": 5,
+      "mean_cluster": 1.437,
+      "A": {
+       "or": 0.54668,
+       "p": 0.037483,
+       "ci_low": 0.30949,
+       "ci_high": 0.96563,
+       "se": 0.29027
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0030951,
+       "ci_low": 1.24314,
+       "ci_high": 2.92217,
+       "se": 0.21804
+      }
+     },
+     "lvl_postcode": {
+      "n_clusters": 58614,
+      "max_cluster": 29,
+      "mean_cluster": 2.394,
+      "A": {
+       "or": 0.54668,
+       "p": 0.037351,
+       "ci_low": 0.30961,
+       "ci_high": 0.96525,
+       "se": 0.29007
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.003103,
+       "ci_low": 1.243,
+       "ci_high": 2.9225,
+       "se": 0.21809
+      }
+     },
+     "lvl_sector": {
+      "n_clusters": 7508,
+      "max_cluster": 213,
+      "mean_cluster": 18.692,
+      "A": {
+       "or": 0.54668,
+       "p": 0.036999,
+       "ci_low": 0.30994,
+       "ci_high": 0.96423,
+       "se": 0.28953
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0032418,
+       "ci_low": 1.24056,
+       "ci_high": 2.92825,
+       "se": 0.2191
+      }
+     },
+     "lvl_district": {
+      "n_clusters": 2230,
+      "max_cluster": 854,
+      "mean_cluster": 62.934,
+      "A": {
+       "or": 0.54668,
+       "p": 0.036961,
+       "ci_low": 0.30998,
+       "ci_high": 0.96412,
+       "se": 0.28947
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0031601,
+       "ci_low": 1.24198,
+       "ci_high": 2.92488,
+       "se": 0.21851
+      }
+     },
+     "lvl_area": {
+      "n_clusters": 105,
+      "max_cluster": 5642,
+      "mean_cluster": 1336.6,
+      "A": {
+       "or": 0.54668,
+       "p": 0.04487,
+       "ci_low": 0.30301,
+       "ci_high": 0.98627,
+       "se": 0.30107
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0035716,
+       "ci_low": 1.23506,
+       "ci_high": 2.94127,
+       "se": 0.22136
+      }
+     },
+     "lvl_local_authority": {
+      "n_clusters": 335,
+      "max_cluster": 3436,
+      "mean_cluster": 418.934,
+      "A": {
+       "or": 0.54668,
+       "p": 0.037444,
+       "ci_low": 0.30953,
+       "ci_high": 0.96551,
+       "se": 0.29021
+      },
+      "F": {
+       "or": 1.90595,
+       "p": 0.0037719,
+       "ci_low": 1.23191,
+       "ci_high": 2.94881,
+       "se": 0.22267
+      }
+     }
+    },
+    "iid": {
+     "A": {
+      "or": 0.54668,
+      "p": 0.017351,
+      "se": 0.25383
+     },
+     "F": {
+      "or": 1.90595,
+      "p": 0.0016484,
+      "se": 0.20494
+     }
+    }
+   },
+   "firms_lost_pct": 6.449
+  },
+  "refiltered_band_F": {
+   "or": 1.90595,
+   "p": 0.003096,
+   "ci_low": 1.24312,
+   "ci_high": 2.92221,
+   "se": 0.21804
+  },
+  "verdict": "SURVIVES"
+ }
+}

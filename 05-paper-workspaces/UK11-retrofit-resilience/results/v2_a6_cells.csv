@@ -1,0 +1,449 @@
+measure,snapshot,intensity,method,r
+Employment::Employment scale,2018,cum_eco_per1000,pearson,0.48082842584214236
+Employment::Employment scale,2018,cum_eco_per1000,spearman,0.5164409227919313
+Employment::Employment scale,2018,cum_eco_dec,pearson,0.8823938333814718
+Employment::Employment scale,2018,cum_eco_dec,spearman,0.8458360161014897
+Employment::Employment scale,2019,cum_eco_per1000,pearson,0.48142595820736006
+Employment::Employment scale,2019,cum_eco_per1000,spearman,0.4968672636658953
+Employment::Employment scale,2019,cum_eco_dec,pearson,0.8779636574725938
+Employment::Employment scale,2019,cum_eco_dec,spearman,0.8325451217080113
+Employment::Employment scale,2020,cum_eco_per1000,pearson,0.4952485183691356
+Employment::Employment scale,2020,cum_eco_per1000,spearman,0.48986549992197836
+Employment::Employment scale,2020,cum_eco_dec,pearson,0.8755580927013438
+Employment::Employment scale,2020,cum_eco_dec,spearman,0.8227891941815704
+Employment::Employment scale,2021,cum_eco_per1000,pearson,0.4980206405659132
+Employment::Employment scale,2021,cum_eco_per1000,spearman,0.47647275277659557
+Employment::Employment scale,2021,cum_eco_dec,pearson,0.8720480925872943
+Employment::Employment scale,2021,cum_eco_dec,spearman,0.8080747040144416
+Employment::Employment scale,2022,cum_eco_per1000,pearson,0.4964354358497274
+Employment::Employment scale,2022,cum_eco_per1000,spearman,0.474876395063371
+Employment::Employment scale,2022,cum_eco_dec,pearson,0.8725644038272616
+Employment::Employment scale,2022,cum_eco_dec,spearman,0.803228252857683
+Employment::Employment scale,2023,cum_eco_per1000,pearson,0.49510208981807025
+Employment::Employment scale,2023,cum_eco_per1000,spearman,0.4726960943257728
+Employment::Employment scale,2023,cum_eco_dec,pearson,0.8709900363336406
+Employment::Employment scale,2023,cum_eco_dec,spearman,0.8001473276390612
+Employment::Employment scale,2024,cum_eco_per1000,pearson,0.4977545510071386
+Employment::Employment scale,2024,cum_eco_per1000,spearman,0.4691632852995498
+Employment::Employment scale,2024,cum_eco_dec,pearson,0.8722731220611601
+Employment::Employment scale,2024,cum_eco_dec,spearman,0.7952100912077952
+Employment::Employment scale,2025,cum_eco_per1000,pearson,0.4893869883966951
+Employment::Employment scale,2025,cum_eco_per1000,spearman,0.4617978296244461
+Employment::Employment scale,2025,cum_eco_dec,pearson,0.8744782138821888
+Employment::Employment scale,2025,cum_eco_dec,spearman,0.78585279377202
+Employment::Rank of Employment Scale,2018,cum_eco_per1000,pearson,0.48931351525743927
+Employment::Rank of Employment Scale,2018,cum_eco_per1000,spearman,0.5171431486516906
+Employment::Rank of Employment Scale,2018,cum_eco_dec,pearson,0.5980679071979075
+Employment::Rank of Employment Scale,2018,cum_eco_dec,spearman,0.8447519785875224
+Employment::Rank of Employment Scale,2019,cum_eco_per1000,pearson,0.4735791342443658
+Employment::Rank of Employment Scale,2019,cum_eco_per1000,spearman,0.49762640089081395
+Employment::Rank of Employment Scale,2019,cum_eco_dec,pearson,0.5833785861235458
+Employment::Rank of Employment Scale,2019,cum_eco_dec,spearman,0.8314569178665117
+Employment::Rank of Employment Scale,2020,cum_eco_per1000,pearson,0.47362619971109193
+Employment::Rank of Employment Scale,2020,cum_eco_per1000,spearman,0.4905006294045886
+Employment::Rank of Employment Scale,2020,cum_eco_dec,pearson,0.5686460871172351
+Employment::Rank of Employment Scale,2020,cum_eco_dec,spearman,0.8217495741598646
+Employment::Rank of Employment Scale,2021,cum_eco_per1000,pearson,0.46823332971985704
+Employment::Rank of Employment Scale,2021,cum_eco_per1000,spearman,0.4771136646153853
+Employment::Rank of Employment Scale,2021,cum_eco_dec,pearson,0.5599573363334821
+Employment::Rank of Employment Scale,2021,cum_eco_dec,spearman,0.8069860347555483
+Employment::Rank of Employment Scale,2022,cum_eco_per1000,pearson,0.46598957222649784
+Employment::Rank of Employment Scale,2022,cum_eco_per1000,spearman,0.4755950424064378
+Employment::Rank of Employment Scale,2022,cum_eco_dec,pearson,0.5593474441809551
+Employment::Rank of Employment Scale,2022,cum_eco_dec,spearman,0.8021509194967327
+Employment::Rank of Employment Scale,2023,cum_eco_per1000,pearson,0.4658754714610312
+Employment::Rank of Employment Scale,2023,cum_eco_per1000,spearman,0.47326574801282356
+Employment::Rank of Employment Scale,2023,cum_eco_dec,pearson,0.553453081851427
+Employment::Rank of Employment Scale,2023,cum_eco_dec,spearman,0.7990732331583985
+Employment::Rank of Employment Scale,2024,cum_eco_per1000,pearson,0.46508726014060353
+Employment::Rank of Employment Scale,2024,cum_eco_per1000,spearman,0.4697234529730315
+Employment::Rank of Employment Scale,2024,cum_eco_dec,pearson,0.545918721338369
+Employment::Rank of Employment Scale,2024,cum_eco_dec,spearman,0.794187356768862
+Employment::Rank of Employment Scale,2025,cum_eco_per1000,pearson,0.4580151832248131
+Employment::Rank of Employment Scale,2025,cum_eco_per1000,spearman,0.46236169814537914
+Employment::Rank of Employment Scale,2025,cum_eco_dec,pearson,0.5485061881502024
+Employment::Rank of Employment Scale,2025,cum_eco_dec,spearman,0.7848781804843914
+IMD::IMD - Average rank,2018,cum_eco_per1000,pearson,0.6323731762261787
+IMD::IMD - Average rank,2018,cum_eco_per1000,spearman,0.6719715098733033
+IMD::IMD - Average rank,2018,cum_eco_dec,pearson,0.49027314213005013
+IMD::IMD - Average rank,2018,cum_eco_dec,spearman,0.6536736243964381
+IMD::IMD - Average rank,2019,cum_eco_per1000,pearson,0.6268233704786196
+IMD::IMD - Average rank,2019,cum_eco_per1000,spearman,0.6608724279987769
+IMD::IMD - Average rank,2019,cum_eco_dec,pearson,0.48407400446673726
+IMD::IMD - Average rank,2019,cum_eco_dec,spearman,0.6566821771785463
+IMD::IMD - Average rank,2020,cum_eco_per1000,pearson,0.6219892885138403
+IMD::IMD - Average rank,2020,cum_eco_per1000,spearman,0.6523969253225061
+IMD::IMD - Average rank,2020,cum_eco_dec,pearson,0.4773495650811847
+IMD::IMD - Average rank,2020,cum_eco_dec,spearman,0.658114196529819
+IMD::IMD - Average rank,2021,cum_eco_per1000,pearson,0.6092896432296545
+IMD::IMD - Average rank,2021,cum_eco_per1000,spearman,0.6382929892480723
+IMD::IMD - Average rank,2021,cum_eco_dec,pearson,0.4732910962073099
+IMD::IMD - Average rank,2021,cum_eco_dec,spearman,0.6531155129469982
+IMD::IMD - Average rank,2022,cum_eco_per1000,pearson,0.6057583180806976
+IMD::IMD - Average rank,2022,cum_eco_per1000,spearman,0.6332540514228505
+IMD::IMD - Average rank,2022,cum_eco_dec,pearson,0.4728487395773049
+IMD::IMD - Average rank,2022,cum_eco_dec,spearman,0.6485450698210783
+IMD::IMD - Average rank,2023,cum_eco_per1000,pearson,0.609880043772491
+IMD::IMD - Average rank,2023,cum_eco_per1000,spearman,0.6367452163348155
+IMD::IMD - Average rank,2023,cum_eco_dec,pearson,0.4709566844457226
+IMD::IMD - Average rank,2023,cum_eco_dec,spearman,0.6518162966856775
+IMD::IMD - Average rank,2024,cum_eco_per1000,pearson,0.6153576788633122
+IMD::IMD - Average rank,2024,cum_eco_per1000,spearman,0.6395224160434456
+IMD::IMD - Average rank,2024,cum_eco_dec,pearson,0.4683065022927356
+IMD::IMD - Average rank,2024,cum_eco_dec,spearman,0.6589944282458045
+IMD::IMD - Average rank,2025,cum_eco_per1000,pearson,0.614723744337238
+IMD::IMD - Average rank,2025,cum_eco_per1000,spearman,0.635259446880565
+IMD::IMD - Average rank,2025,cum_eco_dec,pearson,0.47204655030749193
+IMD::IMD - Average rank,2025,cum_eco_dec,spearman,0.657779268740693
+IMD::IMD - Average score,2018,cum_eco_per1000,pearson,0.7231518732141421
+IMD::IMD - Average score,2018,cum_eco_per1000,spearman,0.7155453332096349
+IMD::IMD - Average score,2018,cum_eco_dec,pearson,0.5598041623926729
+IMD::IMD - Average score,2018,cum_eco_dec,spearman,0.6969193875028575
+IMD::IMD - Average score,2019,cum_eco_per1000,pearson,0.7163331601106268
+IMD::IMD - Average score,2019,cum_eco_per1000,spearman,0.7026641131109799
+IMD::IMD - Average score,2019,cum_eco_dec,pearson,0.5535416489138806
+IMD::IMD - Average score,2019,cum_eco_dec,spearman,0.6988762097912132
+IMD::IMD - Average score,2020,cum_eco_per1000,pearson,0.7102004400192156
+IMD::IMD - Average score,2020,cum_eco_per1000,spearman,0.6942635688686148
+IMD::IMD - Average score,2020,cum_eco_dec,pearson,0.5458928653983607
+IMD::IMD - Average score,2020,cum_eco_dec,spearman,0.70067191652669
+IMD::IMD - Average score,2021,cum_eco_per1000,pearson,0.6966638927980326
+IMD::IMD - Average score,2021,cum_eco_per1000,spearman,0.679783677309901
+IMD::IMD - Average score,2021,cum_eco_dec,pearson,0.5414505000299779
+IMD::IMD - Average score,2021,cum_eco_dec,spearman,0.6958851547340256
+IMD::IMD - Average score,2022,cum_eco_per1000,pearson,0.6924943297103534
+IMD::IMD - Average score,2022,cum_eco_per1000,spearman,0.6745975963477182
+IMD::IMD - Average score,2022,cum_eco_dec,pearson,0.5406673715825937
+IMD::IMD - Average score,2022,cum_eco_dec,spearman,0.6912959712193183
+IMD::IMD - Average score,2023,cum_eco_per1000,pearson,0.6915801843934019
+IMD::IMD - Average score,2023,cum_eco_per1000,spearman,0.6775277228371027
+IMD::IMD - Average score,2023,cum_eco_dec,pearson,0.5363936691991961
+IMD::IMD - Average score,2023,cum_eco_dec,spearman,0.6943143161971279
+IMD::IMD - Average score,2024,cum_eco_per1000,pearson,0.6940542075750806
+IMD::IMD - Average score,2024,cum_eco_per1000,spearman,0.679061845912595
+IMD::IMD - Average score,2024,cum_eco_dec,pearson,0.5320949379134432
+IMD::IMD - Average score,2024,cum_eco_dec,spearman,0.7006012835882877
+IMD::IMD - Average score,2025,cum_eco_per1000,pearson,0.6927249459227715
+IMD::IMD - Average score,2025,cum_eco_per1000,spearman,0.673853554753572
+IMD::IMD - Average score,2025,cum_eco_dec,pearson,0.5361837809325207
+IMD::IMD - Average score,2025,cum_eco_dec,spearman,0.6989631997690886
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_per1000,pearson,0.7883961696279381
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_per1000,spearman,0.7414093670863597
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_dec,pearson,0.6250145065550642
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_dec,spearman,0.7295787369174425
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_per1000,pearson,0.7815480182543758
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_per1000,spearman,0.7240277417662103
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_dec,pearson,0.6207032536566138
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_dec,spearman,0.7271131466140032
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_per1000,pearson,0.7746718863358787
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_per1000,spearman,0.7156909085011537
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_dec,pearson,0.6132629094059295
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_dec,spearman,0.727950076571142
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_per1000,pearson,0.7614063063146804
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_per1000,spearman,0.7011120958369866
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_dec,pearson,0.6088695533625207
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_dec,spearman,0.7239644765427525
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_per1000,pearson,0.7565040060920463
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_per1000,spearman,0.6970194469714698
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_dec,pearson,0.607540647633075
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_dec,spearman,0.7206415176077782
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_per1000,pearson,0.7456083411805892
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_per1000,spearman,0.6987496164203714
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_dec,pearson,0.599423542789806
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_dec,spearman,0.7231408548705205
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_per1000,pearson,0.743241981421494
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_per1000,spearman,0.6976429550321835
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_dec,pearson,0.5934009005831309
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_dec,spearman,0.7269036500616036
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_per1000,pearson,0.7424718494352858
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_per1000,spearman,0.6924124812699121
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_dec,pearson,0.5979638672814414
+IMD::IMD - Proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_dec,spearman,0.7255687680550069
+IMD::IMD - Rank of average rank,2018,cum_eco_per1000,pearson,0.6250330964415559
+IMD::IMD - Rank of average rank,2018,cum_eco_per1000,spearman,0.6721579848683925
+IMD::IMD - Rank of average rank,2018,cum_eco_dec,pearson,0.476991697806754
+IMD::IMD - Rank of average rank,2018,cum_eco_dec,spearman,0.654003071254852
+IMD::IMD - Rank of average rank,2019,cum_eco_per1000,pearson,0.6192224479192522
+IMD::IMD - Rank of average rank,2019,cum_eco_per1000,spearman,0.6610047617747794
+IMD::IMD - Rank of average rank,2019,cum_eco_dec,pearson,0.47044336213535426
+IMD::IMD - Rank of average rank,2019,cum_eco_dec,spearman,0.656979698015165
+IMD::IMD - Rank of average rank,2020,cum_eco_per1000,pearson,0.6141398704380869
+IMD::IMD - Rank of average rank,2020,cum_eco_per1000,spearman,0.6525440629585367
+IMD::IMD - Rank of average rank,2020,cum_eco_dec,pearson,0.4636377465639984
+IMD::IMD - Rank of average rank,2020,cum_eco_dec,spearman,0.6583982991606552
+IMD::IMD - Rank of average rank,2021,cum_eco_per1000,pearson,0.6017348951906569
+IMD::IMD - Rank of average rank,2021,cum_eco_per1000,spearman,0.6383760363025922
+IMD::IMD - Rank of average rank,2021,cum_eco_dec,pearson,0.45983037736332233
+IMD::IMD - Rank of average rank,2021,cum_eco_dec,spearman,0.6533864265311178
+IMD::IMD - Rank of average rank,2022,cum_eco_per1000,pearson,0.5983077282731886
+IMD::IMD - Rank of average rank,2022,cum_eco_per1000,spearman,0.6333109534701066
+IMD::IMD - Rank of average rank,2022,cum_eco_dec,pearson,0.45945617118006143
+IMD::IMD - Rank of average rank,2022,cum_eco_dec,spearman,0.6488044140015519
+IMD::IMD - Rank of average rank,2023,cum_eco_per1000,pearson,0.6032710389724377
+IMD::IMD - Rank of average rank,2023,cum_eco_per1000,spearman,0.6368220162328985
+IMD::IMD - Rank of average rank,2023,cum_eco_dec,pearson,0.4579324550352772
+IMD::IMD - Rank of average rank,2023,cum_eco_dec,spearman,0.6520837394118387
+IMD::IMD - Rank of average rank,2024,cum_eco_per1000,pearson,0.6091889161822949
+IMD::IMD - Rank of average rank,2024,cum_eco_per1000,spearman,0.639577469415875
+IMD::IMD - Rank of average rank,2024,cum_eco_dec,pearson,0.45525188809813233
+IMD::IMD - Rank of average rank,2024,cum_eco_dec,spearman,0.6592403574410575
+IMD::IMD - Rank of average rank,2025,cum_eco_per1000,pearson,0.6084984615783096
+IMD::IMD - Rank of average rank,2025,cum_eco_per1000,spearman,0.6352969156970311
+IMD::IMD - Rank of average rank,2025,cum_eco_dec,pearson,0.4587992861646616
+IMD::IMD - Rank of average rank,2025,cum_eco_dec,spearman,0.6580177940817364
+IMD::IMD - Rank of average score,2018,cum_eco_per1000,pearson,0.6653631180374601
+IMD::IMD - Rank of average score,2018,cum_eco_per1000,spearman,0.7149889712465991
+IMD::IMD - Rank of average score,2018,cum_eco_dec,pearson,0.5106079619452548
+IMD::IMD - Rank of average score,2018,cum_eco_dec,spearman,0.694967479980455
+IMD::IMD - Rank of average score,2019,cum_eco_per1000,pearson,0.6572406596579398
+IMD::IMD - Rank of average score,2019,cum_eco_per1000,spearman,0.7021301897260421
+IMD::IMD - Rank of average score,2019,cum_eco_dec,pearson,0.5030305533472582
+IMD::IMD - Rank of average score,2019,cum_eco_dec,spearman,0.6969266156078752
+IMD::IMD - Rank of average score,2020,cum_eco_per1000,pearson,0.651259927718479
+IMD::IMD - Rank of average score,2020,cum_eco_per1000,spearman,0.6937800792071515
+IMD::IMD - Rank of average score,2020,cum_eco_dec,pearson,0.49489596653129087
+IMD::IMD - Rank of average score,2020,cum_eco_dec,spearman,0.698778079864911
+IMD::IMD - Rank of average score,2021,cum_eco_per1000,pearson,0.6383773391505019
+IMD::IMD - Rank of average score,2021,cum_eco_per1000,spearman,0.6791444815283022
+IMD::IMD - Rank of average score,2021,cum_eco_dec,pearson,0.4903760250489523
+IMD::IMD - Rank of average score,2021,cum_eco_dec,spearman,0.6939540685923041
+IMD::IMD - Rank of average score,2022,cum_eco_per1000,pearson,0.6345210053114517
+IMD::IMD - Rank of average score,2022,cum_eco_per1000,spearman,0.6739977299322908
+IMD::IMD - Rank of average score,2022,cum_eco_dec,pearson,0.48969613201422746
+IMD::IMD - Rank of average score,2022,cum_eco_dec,spearman,0.6893660407976149
+IMD::IMD - Rank of average score,2023,cum_eco_per1000,pearson,0.6370464232502326
+IMD::IMD - Rank of average score,2023,cum_eco_per1000,spearman,0.676922304549084
+IMD::IMD - Rank of average score,2023,cum_eco_dec,pearson,0.48689129668025644
+IMD::IMD - Rank of average score,2023,cum_eco_dec,spearman,0.6924170081582061
+IMD::IMD - Rank of average score,2024,cum_eco_per1000,pearson,0.6419765403912235
+IMD::IMD - Rank of average score,2024,cum_eco_per1000,spearman,0.6784871983634965
+IMD::IMD - Rank of average score,2024,cum_eco_dec,pearson,0.4832752224425944
+IMD::IMD - Rank of average score,2024,cum_eco_dec,spearman,0.698735440596914
+IMD::IMD - Rank of average score,2025,cum_eco_per1000,pearson,0.6410916145256297
+IMD::IMD - Rank of average score,2025,cum_eco_per1000,spearman,0.6732784432869614
+IMD::IMD - Rank of average score,2025,cum_eco_dec,pearson,0.48704098063392537
+IMD::IMD - Rank of average score,2025,cum_eco_dec,spearman,0.6971098498589839
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_per1000,pearson,0.7519884041103789
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_per1000,spearman,0.7421000507132234
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_dec,pearson,0.5767533460494361
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2018,cum_eco_dec,spearman,0.7270781324069329
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_per1000,pearson,0.7377715954937134
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_per1000,spearman,0.7248040634539279
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_dec,pearson,0.5684039574585731
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2019,cum_eco_dec,spearman,0.7246339509906947
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_per1000,pearson,0.7298131061361269
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_per1000,spearman,0.7165110008202209
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_dec,pearson,0.5591812351891292
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2020,cum_eco_dec,spearman,0.7255929186453738
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_per1000,pearson,0.7155069861158395
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_per1000,spearman,0.7014190589211072
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_dec,pearson,0.5540284336973624
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2021,cum_eco_dec,spearman,0.7214512626240764
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_per1000,pearson,0.71043060336042
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_per1000,spearman,0.697322841213933
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_dec,pearson,0.5527262512637723
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2022,cum_eco_dec,spearman,0.718092144080209
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_per1000,pearson,0.7037973417741042
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_per1000,spearman,0.6988917218561778
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_dec,pearson,0.5459808352523996
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2023,cum_eco_dec,spearman,0.7205603187224799
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_per1000,pearson,0.7045458291642621
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_per1000,spearman,0.697737482451148
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_dec,pearson,0.5402902140897997
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2024,cum_eco_dec,spearman,0.7243483294714544
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_per1000,pearson,0.7040052867993721
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_per1000,spearman,0.6923697458610627
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_dec,pearson,0.5447476879429609
+IMD::IMD - Rank of proportion of LSOAs in most deprived 10% nationally,2025,cum_eco_dec,spearman,0.7229682485888694
+IMD::IMD 2019 - Extent,2018,cum_eco_per1000,pearson,0.7624780016740381
+IMD::IMD 2019 - Extent,2018,cum_eco_per1000,spearman,0.7182557642865498
+IMD::IMD 2019 - Extent,2018,cum_eco_dec,pearson,0.6068491146336603
+IMD::IMD 2019 - Extent,2018,cum_eco_dec,spearman,0.73836287814378
+IMD::IMD 2019 - Extent,2019,cum_eco_per1000,pearson,0.7518384487660221
+IMD::IMD 2019 - Extent,2019,cum_eco_per1000,spearman,0.6963572564001621
+IMD::IMD 2019 - Extent,2019,cum_eco_dec,pearson,0.5999953266577913
+IMD::IMD 2019 - Extent,2019,cum_eco_dec,spearman,0.7331267133283166
+IMD::IMD 2019 - Extent,2020,cum_eco_per1000,pearson,0.7467155410431366
+IMD::IMD 2019 - Extent,2020,cum_eco_per1000,spearman,0.6870318452365658
+IMD::IMD 2019 - Extent,2020,cum_eco_dec,pearson,0.5922773002126026
+IMD::IMD 2019 - Extent,2020,cum_eco_dec,spearman,0.732686423055554
+IMD::IMD 2019 - Extent,2021,cum_eco_per1000,pearson,0.7348500658772859
+IMD::IMD 2019 - Extent,2021,cum_eco_per1000,spearman,0.6714646582362036
+IMD::IMD 2019 - Extent,2021,cum_eco_dec,pearson,0.5879291650006803
+IMD::IMD 2019 - Extent,2021,cum_eco_dec,spearman,0.7268248067244859
+IMD::IMD 2019 - Extent,2022,cum_eco_per1000,pearson,0.7303768543762886
+IMD::IMD 2019 - Extent,2022,cum_eco_per1000,spearman,0.6662597076338886
+IMD::IMD 2019 - Extent,2022,cum_eco_dec,pearson,0.5868400192540153
+IMD::IMD 2019 - Extent,2022,cum_eco_dec,spearman,0.7216131442194144
+IMD::IMD 2019 - Extent,2023,cum_eco_per1000,pearson,0.7273095587675871
+IMD::IMD 2019 - Extent,2023,cum_eco_per1000,spearman,0.669106175840587
+IMD::IMD 2019 - Extent,2023,cum_eco_dec,pearson,0.58163524182321
+IMD::IMD 2019 - Extent,2023,cum_eco_dec,spearman,0.7244708992434996
+IMD::IMD 2019 - Extent,2024,cum_eco_per1000,pearson,0.7283343115238942
+IMD::IMD 2019 - Extent,2024,cum_eco_per1000,spearman,0.6687975115105808
+IMD::IMD 2019 - Extent,2024,cum_eco_dec,pearson,0.5766615751246601
+IMD::IMD 2019 - Extent,2024,cum_eco_dec,spearman,0.7280067619695602
+IMD::IMD 2019 - Extent,2025,cum_eco_per1000,pearson,0.7255050255947398
+IMD::IMD 2019 - Extent,2025,cum_eco_per1000,spearman,0.6607192523250452
+IMD::IMD 2019 - Extent,2025,cum_eco_dec,pearson,0.5803240571527095
+IMD::IMD 2019 - Extent,2025,cum_eco_dec,spearman,0.723294338434465
+IMD::IMD 2019 - Local concentration,2018,cum_eco_per1000,pearson,0.5982822064034445
+IMD::IMD 2019 - Local concentration,2018,cum_eco_per1000,spearman,0.7468460078159112
+IMD::IMD 2019 - Local concentration,2018,cum_eco_dec,pearson,0.4524593593590455
+IMD::IMD 2019 - Local concentration,2018,cum_eco_dec,spearman,0.7296970459744329
+IMD::IMD 2019 - Local concentration,2019,cum_eco_per1000,pearson,0.5825113967425838
+IMD::IMD 2019 - Local concentration,2019,cum_eco_per1000,spearman,0.7287229520031966
+IMD::IMD 2019 - Local concentration,2019,cum_eco_dec,pearson,0.44223352548433814
+IMD::IMD 2019 - Local concentration,2019,cum_eco_dec,spearman,0.7271819935394969
+IMD::IMD 2019 - Local concentration,2020,cum_eco_per1000,pearson,0.5729446661991576
+IMD::IMD 2019 - Local concentration,2020,cum_eco_per1000,spearman,0.7194344636741331
+IMD::IMD 2019 - Local concentration,2020,cum_eco_dec,pearson,0.43151964689450917
+IMD::IMD 2019 - Local concentration,2020,cum_eco_dec,spearman,0.728722279470124
+IMD::IMD 2019 - Local concentration,2021,cum_eco_per1000,pearson,0.558272336175174
+IMD::IMD 2019 - Local concentration,2021,cum_eco_per1000,spearman,0.702626436447211
+IMD::IMD 2019 - Local concentration,2021,cum_eco_dec,pearson,0.4248198221335874
+IMD::IMD 2019 - Local concentration,2021,cum_eco_dec,spearman,0.7232856384670368
+IMD::IMD 2019 - Local concentration,2022,cum_eco_per1000,pearson,0.553860272211505
+IMD::IMD 2019 - Local concentration,2022,cum_eco_per1000,spearman,0.6971863269879702
+IMD::IMD 2019 - Local concentration,2022,cum_eco_dec,pearson,0.42365895245747864
+IMD::IMD 2019 - Local concentration,2022,cum_eco_dec,spearman,0.7185028102846961
+IMD::IMD 2019 - Local concentration,2023,cum_eco_per1000,pearson,0.5543120995414186
+IMD::IMD 2019 - Local concentration,2023,cum_eco_per1000,spearman,0.6977577767780667
+IMD::IMD 2019 - Local concentration,2023,cum_eco_dec,pearson,0.4198263043675386
+IMD::IMD 2019 - Local concentration,2023,cum_eco_dec,spearman,0.7207736366814548
+IMD::IMD 2019 - Local concentration,2024,cum_eco_per1000,pearson,0.5571718755614757
+IMD::IMD 2019 - Local concentration,2024,cum_eco_per1000,spearman,0.6962261987981323
+IMD::IMD 2019 - Local concentration,2024,cum_eco_dec,pearson,0.41541666252141785
+IMD::IMD 2019 - Local concentration,2024,cum_eco_dec,spearman,0.7242420014914972
+IMD::IMD 2019 - Local concentration,2025,cum_eco_per1000,pearson,0.5559460191080683
+IMD::IMD 2019 - Local concentration,2025,cum_eco_per1000,spearman,0.6883161306510097
+IMD::IMD 2019 - Local concentration,2025,cum_eco_dec,pearson,0.4190067640884416
+IMD::IMD 2019 - Local concentration,2025,cum_eco_dec,spearman,0.7210147287204021
+IMD::IMD 2019 - Rank of extent,2018,cum_eco_per1000,pearson,0.6827156734604709
+IMD::IMD 2019 - Rank of extent,2018,cum_eco_per1000,spearman,0.7177216446068277
+IMD::IMD 2019 - Rank of extent,2018,cum_eco_dec,pearson,0.533892380972197
+IMD::IMD 2019 - Rank of extent,2018,cum_eco_dec,spearman,0.7317930036120066
+IMD::IMD 2019 - Rank of extent,2019,cum_eco_per1000,pearson,0.6670073293456505
+IMD::IMD 2019 - Rank of extent,2019,cum_eco_per1000,spearman,0.6958752357114588
+IMD::IMD 2019 - Rank of extent,2019,cum_eco_dec,pearson,0.5241292014635589
+IMD::IMD 2019 - Rank of extent,2019,cum_eco_dec,spearman,0.7265429626690014
+IMD::IMD 2019 - Rank of extent,2020,cum_eco_per1000,pearson,0.660085590012463
+IMD::IMD 2019 - Rank of extent,2020,cum_eco_per1000,spearman,0.6864882930795574
+IMD::IMD 2019 - Rank of extent,2020,cum_eco_dec,pearson,0.5146623791048299
+IMD::IMD 2019 - Rank of extent,2020,cum_eco_dec,spearman,0.7262679965287077
+IMD::IMD 2019 - Rank of extent,2021,cum_eco_per1000,pearson,0.6476580877635091
+IMD::IMD 2019 - Rank of extent,2021,cum_eco_per1000,spearman,0.670128417835194
+IMD::IMD 2019 - Rank of extent,2021,cum_eco_dec,pearson,0.5092183360607218
+IMD::IMD 2019 - Rank of extent,2021,cum_eco_dec,spearman,0.7201642488619692
+IMD::IMD 2019 - Rank of extent,2022,cum_eco_per1000,pearson,0.6434509136471156
+IMD::IMD 2019 - Rank of extent,2022,cum_eco_per1000,spearman,0.6649722979010253
+IMD::IMD 2019 - Rank of extent,2022,cum_eco_dec,pearson,0.5081719878529269
+IMD::IMD 2019 - Rank of extent,2022,cum_eco_dec,spearman,0.7148987990324371
+IMD::IMD 2019 - Rank of extent,2023,cum_eco_per1000,pearson,0.6447971948048906
+IMD::IMD 2019 - Rank of extent,2023,cum_eco_per1000,spearman,0.6674864963934269
+IMD::IMD 2019 - Rank of extent,2023,cum_eco_dec,pearson,0.5044902119158218
+IMD::IMD 2019 - Rank of extent,2023,cum_eco_dec,spearman,0.7176442146007509
+IMD::IMD 2019 - Rank of extent,2024,cum_eco_per1000,pearson,0.6479313491092024
+IMD::IMD 2019 - Rank of extent,2024,cum_eco_per1000,spearman,0.6671475215368681
+IMD::IMD 2019 - Rank of extent,2024,cum_eco_dec,pearson,0.4997941455042167
+IMD::IMD 2019 - Rank of extent,2024,cum_eco_dec,spearman,0.721218477491776
+IMD::IMD 2019 - Rank of extent,2025,cum_eco_per1000,pearson,0.6451245077707918
+IMD::IMD 2019 - Rank of extent,2025,cum_eco_per1000,spearman,0.6589130934172668
+IMD::IMD 2019 - Rank of extent,2025,cum_eco_dec,pearson,0.5030596378761547
+IMD::IMD 2019 - Rank of extent,2025,cum_eco_dec,spearman,0.716439887593646
+IMD::IMD 2019 - Rank of local concentration,2018,cum_eco_per1000,pearson,0.6890412826892908
+IMD::IMD 2019 - Rank of local concentration,2018,cum_eco_per1000,spearman,0.7474101406668935
+IMD::IMD 2019 - Rank of local concentration,2018,cum_eco_dec,pearson,0.5268690967419589
+IMD::IMD 2019 - Rank of local concentration,2018,cum_eco_dec,spearman,0.7358692522577815
+IMD::IMD 2019 - Rank of local concentration,2019,cum_eco_per1000,pearson,0.6735622948715995
+IMD::IMD 2019 - Rank of local concentration,2019,cum_eco_per1000,spearman,0.7290783994499274
+IMD::IMD 2019 - Rank of local concentration,2019,cum_eco_dec,pearson,0.5166369150091715
+IMD::IMD 2019 - Rank of local concentration,2019,cum_eco_dec,spearman,0.733298444799732
+IMD::IMD 2019 - Rank of local concentration,2020,cum_eco_per1000,pearson,0.6642023327362097
+IMD::IMD 2019 - Rank of local concentration,2020,cum_eco_per1000,spearman,0.7199106779917077
+IMD::IMD 2019 - Rank of local concentration,2020,cum_eco_dec,pearson,0.5056692228699534
+IMD::IMD 2019 - Rank of local concentration,2020,cum_eco_dec,spearman,0.7346652129779757
+IMD::IMD 2019 - Rank of local concentration,2021,cum_eco_per1000,pearson,0.6496786349311193
+IMD::IMD 2019 - Rank of local concentration,2021,cum_eco_per1000,spearman,0.7035322773155923
+IMD::IMD 2019 - Rank of local concentration,2021,cum_eco_dec,pearson,0.4993878553185054
+IMD::IMD 2019 - Rank of local concentration,2021,cum_eco_dec,spearman,0.7293528096776778
+IMD::IMD 2019 - Rank of local concentration,2022,cum_eco_per1000,pearson,0.6448310453034762
+IMD::IMD 2019 - Rank of local concentration,2022,cum_eco_per1000,spearman,0.6979871315044932
+IMD::IMD 2019 - Rank of local concentration,2022,cum_eco_dec,pearson,0.49809063958972954
+IMD::IMD 2019 - Rank of local concentration,2022,cum_eco_dec,spearman,0.7245486961627102
+IMD::IMD 2019 - Rank of local concentration,2023,cum_eco_per1000,pearson,0.6418038645747044
+IMD::IMD 2019 - Rank of local concentration,2023,cum_eco_per1000,spearman,0.6989426326810553
+IMD::IMD 2019 - Rank of local concentration,2023,cum_eco_dec,pearson,0.49251184332907866
+IMD::IMD 2019 - Rank of local concentration,2023,cum_eco_dec,spearman,0.7269500063449498
+IMD::IMD 2019 - Rank of local concentration,2024,cum_eco_per1000,pearson,0.6430983807069183
+IMD::IMD 2019 - Rank of local concentration,2024,cum_eco_per1000,spearman,0.6975144707529881
+IMD::IMD 2019 - Rank of local concentration,2024,cum_eco_dec,pearson,0.4868059218564387
+IMD::IMD 2019 - Rank of local concentration,2024,cum_eco_dec,spearman,0.7304014854004376
+IMD::IMD 2019 - Rank of local concentration,2025,cum_eco_per1000,pearson,0.6413642541592637
+IMD::IMD 2019 - Rank of local concentration,2025,cum_eco_per1000,spearman,0.6896425754666627
+IMD::IMD 2019 - Rank of local concentration,2025,cum_eco_dec,pearson,0.49070949888966714
+IMD::IMD 2019 - Rank of local concentration,2025,cum_eco_dec,spearman,0.7271392767385644
+Income::Income scale,2018,cum_eco_per1000,pearson,0.46510567943030445
+Income::Income scale,2018,cum_eco_per1000,spearman,0.49126722620953217
+Income::Income scale,2018,cum_eco_dec,pearson,0.8770018933459085
+Income::Income scale,2018,cum_eco_dec,spearman,0.8279295635752701
+Income::Income scale,2019,cum_eco_per1000,pearson,0.46779216411648306
+Income::Income scale,2019,cum_eco_per1000,spearman,0.4724616631091911
+Income::Income scale,2019,cum_eco_dec,pearson,0.874539685753224
+Income::Income scale,2019,cum_eco_dec,spearman,0.814648606679373
+Income::Income scale,2020,cum_eco_per1000,pearson,0.485086791036066
+Income::Income scale,2020,cum_eco_per1000,spearman,0.4662138870213422
+Income::Income scale,2020,cum_eco_dec,pearson,0.8754163874742521
+Income::Income scale,2020,cum_eco_dec,spearman,0.8046731206605555
+Income::Income scale,2021,cum_eco_per1000,pearson,0.48978804028961664
+Income::Income scale,2021,cum_eco_per1000,spearman,0.4537315221530691
+Income::Income scale,2021,cum_eco_dec,pearson,0.8734848814885025
+Income::Income scale,2021,cum_eco_dec,spearman,0.7901869741053302
+Income::Income scale,2022,cum_eco_per1000,pearson,0.48842384719615534
+Income::Income scale,2022,cum_eco_per1000,spearman,0.45186008128009714
+Income::Income scale,2022,cum_eco_dec,pearson,0.8741611891806118
+Income::Income scale,2022,cum_eco_dec,spearman,0.78528499574247
+Income::Income scale,2023,cum_eco_per1000,pearson,0.4886854551020707
+Income::Income scale,2023,cum_eco_per1000,spearman,0.4496538678835511
+Income::Income scale,2023,cum_eco_dec,pearson,0.873957735372408
+Income::Income scale,2023,cum_eco_dec,spearman,0.7816872236376782
+Income::Income scale,2024,cum_eco_per1000,pearson,0.4922334535330559
+Income::Income scale,2024,cum_eco_per1000,spearman,0.44676075771956103
+Income::Income scale,2024,cum_eco_dec,pearson,0.8764527063685016
+Income::Income scale,2024,cum_eco_dec,spearman,0.7769420027668381
+Income::Income scale,2025,cum_eco_per1000,pearson,0.48261515356872364
+Income::Income scale,2025,cum_eco_per1000,spearman,0.4391748169624983
+Income::Income scale,2025,cum_eco_dec,pearson,0.8774617768900208
+Income::Income scale,2025,cum_eco_dec,spearman,0.767053741310275
+Income::Rank of Income Scale,2018,cum_eco_per1000,pearson,0.47396751989553854
+Income::Rank of Income Scale,2018,cum_eco_per1000,spearman,0.4921581186472538
+Income::Rank of Income Scale,2018,cum_eco_dec,pearson,0.5879459267415
+Income::Rank of Income Scale,2018,cum_eco_dec,spearman,0.8262853697631054
+Income::Rank of Income Scale,2019,cum_eco_per1000,pearson,0.45927681036003887
+Income::Rank of Income Scale,2019,cum_eco_per1000,spearman,0.47331738285539365
+Income::Rank of Income Scale,2019,cum_eco_dec,pearson,0.573868393687712
+Income::Rank of Income Scale,2019,cum_eco_dec,spearman,0.8129306049774776
+Income::Rank of Income Scale,2020,cum_eco_per1000,pearson,0.46045971774140276
+Income::Rank of Income Scale,2020,cum_eco_per1000,spearman,0.46679729817434096
+Income::Rank of Income Scale,2020,cum_eco_dec,pearson,0.5600661207520286
+Income::Rank of Income Scale,2020,cum_eco_dec,spearman,0.8029317486960388
+Income::Rank of Income Scale,2021,cum_eco_per1000,pearson,0.45582142959236116
+Income::Rank of Income Scale,2021,cum_eco_per1000,spearman,0.4542529254722136
+Income::Rank of Income Scale,2021,cum_eco_dec,pearson,0.5518832838342652
+Income::Rank of Income Scale,2021,cum_eco_dec,spearman,0.7883472706303633
+Income::Rank of Income Scale,2022,cum_eco_per1000,pearson,0.4534885634916445
+Income::Rank of Income Scale,2022,cum_eco_per1000,spearman,0.4524228967365977
+Income::Rank of Income Scale,2022,cum_eco_dec,pearson,0.5512771574190872
+Income::Rank of Income Scale,2022,cum_eco_dec,spearman,0.7834348795269432
+Income::Rank of Income Scale,2023,cum_eco_per1000,pearson,0.45390585323529825
+Income::Rank of Income Scale,2023,cum_eco_per1000,spearman,0.4500526509216312
+Income::Rank of Income Scale,2023,cum_eco_dec,pearson,0.5458069332443319
+Income::Rank of Income Scale,2023,cum_eco_dec,spearman,0.7798243820009274
+Income::Rank of Income Scale,2024,cum_eco_per1000,pearson,0.4535095768322437
+Income::Rank of Income Scale,2024,cum_eco_per1000,spearman,0.44710655914927566
+Income::Rank of Income Scale,2024,cum_eco_dec,pearson,0.5386245365020612
+Income::Rank of Income Scale,2024,cum_eco_dec,spearman,0.77512357906631
+Income::Rank of Income Scale,2025,cum_eco_per1000,pearson,0.4457437118015967
+Income::Rank of Income Scale,2025,cum_eco_per1000,spearman,0.4394532910615167
+Income::Rank of Income Scale,2025,cum_eco_dec,pearson,0.5407984192136027
+Income::Rank of Income Scale,2025,cum_eco_dec,spearman,0.7652434118645889

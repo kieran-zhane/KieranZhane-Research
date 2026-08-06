@@ -1,0 +1,30 @@
+{
+  "checks": [
+    {
+      "name": "pool C entity",
+      "ok": true
+    },
+    {
+      "name": "pool D entity",
+      "ok": true
+    },
+    {
+      "name": "pool C tenure>=4",
+      "ok": true
+    },
+    {
+      "name": "group de-duplicated",
+      "ok": true
+    },
+    {
+      "name": "second-stage excluded",
+      "ok": true
+    },
+    {
+      "name": "event date -30d",
+      "ok": true
+    }
+  ],
+  "n_ok": 6,
+  "n_checks": 6
+}

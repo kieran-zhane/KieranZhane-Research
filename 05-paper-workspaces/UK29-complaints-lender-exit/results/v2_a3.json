@@ -1,0 +1,137 @@
+{
+  "seed": 0,
+  "nrep": 200,
+  "control_F": {
+    "overturned": 200,
+    "need": 190,
+    "passes": true
+  },
+  "control_T": {
+    "survives": 100,
+    "need": 190,
+    "passes": false
+  },
+  "admissible": false,
+  "real": {
+    "cluster_sizes": {
+      "2": {
+        "0": 277,
+        "1": 38
+      },
+      "3": {
+        "0": 75,
+        "1": 203,
+        "2": 37
+      },
+      "4": {
+        "0": 19,
+        "1": 192,
+        "2": 35,
+        "3": 69
+      }
+    },
+    "exiter_membership": {
+      "2": {
+        "active securities": 0,
+        "amigo loans": 0,
+        "bamboo": 0,
+        "casheuronet": 0,
+        "curo transatlantic": 0,
+        "elevate credit international": 0,
+        "instant cash loans": 0,
+        "morses club": 0,
+        "myjar": 0,
+        "oakam": 0,
+        "provident personal credit": 0,
+        "wdfc": 0
+      },
+      "3": {
+        "active securities": 1,
+        "amigo loans": 1,
+        "bamboo": 1,
+        "casheuronet": 1,
+        "curo transatlantic": 1,
+        "elevate credit international": 1,
+        "instant cash loans": 1,
+        "morses club": 1,
+        "myjar": 1,
+        "oakam": 1,
+        "provident personal credit": 1,
+        "wdfc": 1
+      },
+      "4": {
+        "active securities": 1,
+        "amigo loans": 1,
+        "bamboo": 1,
+        "casheuronet": 1,
+        "curo transatlantic": 1,
+        "elevate credit international": 1,
+        "instant cash loans": 1,
+        "morses club": 1,
+        "myjar": 1,
+        "oakam": 1,
+        "provident personal credit": 1,
+        "wdfc": 1
+      }
+    },
+    "modal_cluster": {
+      "2": 0,
+      "3": 1,
+      "4": 1
+    },
+    "h0": {
+      "2": {
+        "or": 7.2664059456122185,
+        "ci": [
+          2.68810753877407,
+          19.642315124977745
+        ]
+      },
+      "3": {
+        "or": 6.9017195338197315,
+        "ci": [
+          2.3796963729928913,
+          20.016726950590325
+        ]
+      },
+      "4": {
+        "or": 6.876993957897787,
+        "ci": [
+          2.3900554460650842,
+          19.787426260267114
+        ]
+      }
+    },
+    "h4": {
+      "2": {
+        "or": 3.2162830252962857,
+        "ci": [
+          1.6299983286566953,
+          6.346311107775221
+        ]
+      },
+      "3": {
+        "or": 2.6800430214341926,
+        "ci": [
+          1.1285743643481643,
+          6.364339669266384
+        ]
+      },
+      "4": {
+        "or": 2.696705767224128,
+        "ci": [
+          1.1434878748845092,
+          6.359684396053923
+        ]
+      }
+    },
+    "cluster_only_or": {
+      "2": 9.746934146201871e+32,
+      "3": 1.2426638389449041e+33,
+      "4": 1.2602837028261678e+33
+    },
+    "unadjusted_h0": 6.501619394587024,
+    "unadjusted_h4": 3.1051214089477845,
+    "verdict": "SURVIVES"
+  }
+}

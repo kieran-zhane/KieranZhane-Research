@@ -1,0 +1,602 @@
+{
+ "attack": "A4",
+ "claim": "C3 label",
+ "flagged_addresses": 2767,
+ "control_addresses": 2741,
+ "target_companies": 76339,
+ "control_companies": 83556,
+ "top30": [
+  {
+   "token": "REALISATIONS",
+   "n_target": 440,
+   "n_control": 1,
+   "log_lift": 5.441045608449648
+  },
+  {
+   "token": "PPNL",
+   "n_target": 48,
+   "n_control": 0,
+   "log_lift": 3.936968211673374
+  },
+  {
+   "token": "CARILLION",
+   "n_target": 46,
+   "n_control": 0,
+   "log_lift": 3.895295515272806
+  },
+  {
+   "token": "INSOLVENCY",
+   "n_target": 31,
+   "n_control": 0,
+   "log_lift": 3.510883816362474
+  },
+  {
+   "token": "NCP",
+   "n_target": 29,
+   "n_control": 0,
+   "log_lift": 3.4463452952249027
+  },
+  {
+   "token": "OWNED",
+   "n_target": 26,
+   "n_control": 0,
+   "log_lift": 3.3409847795670764
+  },
+  {
+   "token": "MEZZ",
+   "n_target": 23,
+   "n_control": 0,
+   "log_lift": 3.223201743910693
+  },
+  {
+   "token": "ERNST",
+   "n_target": 20,
+   "n_control": 0,
+   "log_lift": 3.0896703512861703
+  },
+  {
+   "token": "PAYERISE",
+   "n_target": 19,
+   "n_control": 0,
+   "log_lift": 3.040880187116738
+  },
+  {
+   "token": "COMPOSITES",
+   "n_target": 18,
+   "n_control": 0,
+   "log_lift": 2.989586892729188
+  },
+  {
+   "token": "FINISHERS",
+   "n_target": 18,
+   "n_control": 0,
+   "log_lift": 2.989586892729188
+  },
+  {
+   "token": "DSBP",
+   "n_target": 16,
+   "n_control": 0,
+   "log_lift": 2.8783612576189634
+  },
+  {
+   "token": "HLT",
+   "n_target": 28,
+   "n_control": 1,
+   "log_lift": 2.719296562989276
+  },
+  {
+   "token": "PAINTS",
+   "n_target": 13,
+   "n_control": 0,
+   "log_lift": 2.684205243178006
+  },
+  {
+   "token": "79TH",
+   "n_target": 13,
+   "n_control": 0,
+   "log_lift": 2.684205243178006
+  },
+  {
+   "token": "TRAILERS",
+   "n_target": 12,
+   "n_control": 0,
+   "log_lift": 2.610097271024284
+  },
+  {
+   "token": "CHF",
+   "n_target": 12,
+   "n_control": 0,
+   "log_lift": 2.610097271024284
+  },
+  {
+   "token": "BENGAL",
+   "n_target": 12,
+   "n_control": 0,
+   "log_lift": 2.610097271024284
+  },
+  {
+   "token": "INLAND",
+   "n_target": 12,
+   "n_control": 0,
+   "log_lift": 2.610097271024284
+  },
+  {
+   "token": "MDC",
+   "n_target": 12,
+   "n_control": 0,
+   "log_lift": 2.610097271024284
+  },
+  {
+   "token": "BROOKSON",
+   "n_target": 24,
+   "n_control": 1,
+   "log_lift": 2.570876557871003
+  },
+  {
+   "token": "MUFG",
+   "n_target": 11,
+   "n_control": 0,
+   "log_lift": 2.5300545633507476
+  },
+  {
+   "token": "PARKRIDGE",
+   "n_target": 11,
+   "n_control": 0,
+   "log_lift": 2.5300545633507476
+  },
+  {
+   "token": "PAYE",
+   "n_target": 11,
+   "n_control": 0,
+   "log_lift": 2.5300545633507476
+  },
+  {
+   "token": "SHP",
+   "n_target": 11,
+   "n_control": 0,
+   "log_lift": 2.5300545633507476
+  },
+  {
+   "token": "STEPHENSONS",
+   "n_target": 10,
+   "n_control": 0,
+   "log_lift": 2.443043186361118
+  },
+  {
+   "token": "RESTRUCTURING",
+   "n_target": 10,
+   "n_control": 0,
+   "log_lift": 2.443043186361118
+  },
+  {
+   "token": "CHOPSTIX",
+   "n_target": 10,
+   "n_control": 0,
+   "log_lift": 2.443043186361118
+  },
+  {
+   "token": "REALISATION",
+   "n_target": 10,
+   "n_control": 0,
+   "log_lift": 2.443043186361118
+  },
+  {
+   "token": "YORKS",
+   "n_target": 10,
+   "n_control": 0,
+   "log_lift": 2.443043186361118
+  }
+ ],
+ "insolvency_tokens_in_top30": [
+  "REALISATIONS",
+  "INSOLVENCY",
+  "RESTRUCTURING",
+  "REALISATION"
+ ],
+ "n_insolvency_tokens": 4,
+ "share_flagged_addresses_hosting_top30_token": 0.133,
+ "share_flagged_addresses_hosting_insolvency_token": 0.0983,
+ "control_false": {
+  "top30": [
+   {
+    "token": "ICG",
+    "n_target": 43,
+    "n_control": 0,
+    "log_lift": 3.8032040943813032
+   },
+   {
+    "token": "COMPANION",
+    "n_target": 78,
+    "n_control": 1,
+    "log_lift": 3.6953151323701183
+   },
+   {
+    "token": "DOUGHTY",
+    "n_target": 28,
+    "n_control": 0,
+    "log_lift": 3.386310290449516
+   },
+   {
+    "token": "NEOS",
+    "n_target": 27,
+    "n_control": 0,
+    "log_lift": 3.351218970638246
+   },
+   {
+    "token": "HOLLYBROOK",
+    "n_target": 27,
+    "n_control": 0,
+    "log_lift": 3.351218970638246
+   },
+   {
+    "token": "GROUPING",
+    "n_target": 25,
+    "n_control": 0,
+    "log_lift": 3.277110998484524
+   },
+   {
+    "token": "DUCALES",
+    "n_target": 25,
+    "n_control": 0,
+    "log_lift": 3.277110998484524
+   },
+   {
+    "token": "CIS",
+    "n_target": 49,
+    "n_control": 1,
+    "log_lift": 3.237890285331243
+   },
+   {
+    "token": "CUSHMAN",
+    "n_target": 23,
+    "n_control": 0,
+    "log_lift": 3.1970682908109875
+   },
+   {
+    "token": "MHA",
+    "n_target": 23,
+    "n_control": 0,
+    "log_lift": 3.1970682908109875
+   },
+   {
+    "token": "IQVIA",
+    "n_target": 23,
+    "n_control": 0,
+    "log_lift": 3.1970682908109875
+   },
+   {
+    "token": "DLA",
+    "n_target": 21,
+    "n_control": 0,
+    "log_lift": 3.110056913821358
+   },
+   {
+    "token": "BRIDGEPOINT",
+    "n_target": 21,
+    "n_control": 0,
+    "log_lift": 3.110056913821358
+   },
+   {
+    "token": "CLOSERSTILL",
+    "n_target": 21,
+    "n_control": 0,
+    "log_lift": 3.110056913821358
+   },
+   {
+    "token": "DWF",
+    "n_target": 20,
+    "n_control": 0,
+    "log_lift": 3.063536898186465
+   },
+   {
+    "token": "TLNW",
+    "n_target": 20,
+    "n_control": 0,
+    "log_lift": 3.063536898186465
+   },
+   {
+    "token": "ENCYCLIS",
+    "n_target": 17,
+    "n_control": 0,
+    "log_lift": 2.9093862183592067
+   },
+   {
+    "token": "KEW",
+    "n_target": 35,
+    "n_control": 1,
+    "log_lift": 2.9093862183592067
+   },
+   {
+    "token": "BHP",
+    "n_target": 16,
+    "n_control": 0,
+    "log_lift": 2.852227804519258
+   },
+   {
+    "token": "LGC",
+    "n_target": 16,
+    "n_control": 0,
+    "log_lift": 2.852227804519258
+   },
+   {
+    "token": "CBRE",
+    "n_target": 15,
+    "n_control": 0,
+    "log_lift": 2.7916031827028234
+   },
+   {
+    "token": "HAVANA",
+    "n_target": 15,
+    "n_control": 0,
+    "log_lift": 2.7916031827028234
+   },
+   {
+    "token": "WAITE",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.727064661565252
+   },
+   {
+    "token": "AGGREGATOR",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.727064661565252
+   },
+   {
+    "token": "JERSEY",
+    "n_target": 42,
+    "n_control": 2,
+    "log_lift": 2.6816022874884946
+   },
+   {
+    "token": "BREEDON",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.6580717900783006
+   },
+   {
+    "token": "IOS",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.6580717900783006
+   },
+   {
+    "token": "KELLOGG",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.5839638179245785
+   },
+   {
+    "token": "BALGORES",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.5839638179245785
+   },
+   {
+    "token": "ALCUIN",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.5839638179245785
+   }
+  ],
+  "insolvency_tokens": [],
+  "required": "no insolvency-practice token in top 30",
+  "passes": true
+ },
+ "control_true": {
+  "addresses": [
+   {
+    "key": "WC2H 9JQ|71 75 SHELTON ST COVENT GARDEN",
+    "n_companies": 75522
+   },
+   {
+    "key": "EC1V 2NX|128 CITY RD",
+    "n_companies": 42556
+   },
+   {
+    "key": "N1 7GU|20 WENLOCK RD",
+    "n_companies": 20672
+   },
+   {
+    "key": "EC2A 4NE|3RD FLOOR 86 90 PAUL ST",
+    "n_companies": 19504
+   },
+   {
+    "key": "EC1V 2NX|124 CITY RD",
+    "n_companies": 16952
+   },
+   {
+    "key": "N1 7GU|20 22 WENLOCK RD",
+    "n_companies": 16186
+   }
+  ],
+  "top30": [
+   {
+    "token": "ZUNIKH",
+    "n_target": 32,
+    "n_control": 0,
+    "log_lift": 3.1051897824077868
+   },
+   {
+    "token": "TUTOR",
+    "n_target": 18,
+    "n_control": 0,
+    "log_lift": 2.553121200107747
+   },
+   {
+    "token": "TICKETS",
+    "n_target": 18,
+    "n_control": 0,
+    "log_lift": 2.553121200107747
+   },
+   {
+    "token": "LUCID",
+    "n_target": 17,
+    "n_control": 0,
+    "log_lift": 2.499053978837471
+   },
+   {
+    "token": "VIRAL",
+    "n_target": 16,
+    "n_control": 0,
+    "log_lift": 2.4418955649975222
+   },
+   {
+    "token": "KILDRUMMY",
+    "n_target": 16,
+    "n_control": 0,
+    "log_lift": 2.4418955649975222
+   },
+   {
+    "token": "COMPOSITES",
+    "n_target": 16,
+    "n_control": 0,
+    "log_lift": 2.4418955649975222
+   },
+   {
+    "token": "ALMAX",
+    "n_target": 15,
+    "n_control": 0,
+    "log_lift": 2.3812709431810872
+   },
+   {
+    "token": "FOCUSED",
+    "n_target": 15,
+    "n_control": 0,
+    "log_lift": 2.3812709431810872
+   },
+   {
+    "token": "PROMPT",
+    "n_target": 15,
+    "n_control": 0,
+    "log_lift": 2.3812709431810872
+   },
+   {
+    "token": "ARABIC",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.316732422043516
+   },
+   {
+    "token": "RAIF",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.316732422043516
+   },
+   {
+    "token": "SUPERNOVA",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.316732422043516
+   },
+   {
+    "token": "GETAWAYS",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.316732422043516
+   },
+   {
+    "token": "DRIP",
+    "n_target": 14,
+    "n_control": 0,
+    "log_lift": 2.316732422043516
+   },
+   {
+    "token": "LLC",
+    "n_target": 28,
+    "n_control": 1,
+    "log_lift": 2.282830870367835
+   },
+   {
+    "token": "SPARROW",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.247739550556565
+   },
+   {
+    "token": "DOLCE",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.247739550556565
+   },
+   {
+    "token": "GENTLE",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.247739550556565
+   },
+   {
+    "token": "PIONEERING",
+    "n_target": 13,
+    "n_control": 0,
+    "log_lift": 2.247739550556565
+   },
+   {
+    "token": "ECOMMERCE",
+    "n_target": 151,
+    "n_control": 10,
+    "log_lift": 2.2346674689892123
+   },
+   {
+    "token": "GULF",
+    "n_target": 40,
+    "n_control": 2,
+    "log_lift": 2.2236419989775045
+   },
+   {
+    "token": "TREASURES",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "BOT",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "BEDROCK",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "VOLUPOLIS",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "ALTUS",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "PROD",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "FRACTAL",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   },
+   {
+    "token": "PRESCIENT",
+    "n_target": 12,
+    "n_control": 0,
+    "log_lift": 2.173631578402843
+   }
+  ],
+  "formation_agent_tokens": [],
+  "insolvency_tokens": [],
+  "required": "formation-agent vocabulary present, insolvency vocabulary absent",
+  "passes": false
+ },
+ "admissible": false,
+ "verdict": "UNTESTED (attack inadmissible)"
+}

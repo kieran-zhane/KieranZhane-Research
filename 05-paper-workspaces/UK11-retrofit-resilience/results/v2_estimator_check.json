@@ -1,0 +1,56 @@
+{
+ "A1_A2_clean_controls": {
+  "hdfe_coef": 0.0754788399,
+  "lstsq_coef": 0.0754788399,
+  "abs_diff": 2.5202062658991053e-14,
+  "hdfe_se": 0.1913439727428495,
+  "lstsq_se": 0.19134397274387052,
+  "hdfe_absorbed": 341,
+  "lstsq_rank": 347,
+  "n": 1776,
+  "agree_to_1e-4": true
+ },
+ "A3_full_battery": {
+  "hdfe_coef": 0.1752881581,
+  "lstsq_coef": 0.1752881581,
+  "abs_diff": 7.57449658550513e-14,
+  "hdfe_se": 0.1731971317382575,
+  "lstsq_se": 0.17319713174647988,
+  "hdfe_absorbed": 341,
+  "lstsq_rank": 352,
+  "n": 1776,
+  "agree_to_1e-4": true
+ },
+ "A4_s21_full_battery": {
+  "hdfe_coef": 0.3436109224,
+  "lstsq_coef": 0.3436109224,
+  "abs_diff": 1.1102230246251565e-16,
+  "hdfe_se": 0.10049403227437738,
+  "lstsq_se": 0.10049403227496889,
+  "hdfe_absorbed": 349,
+  "lstsq_rank": 362,
+  "n": 2061,
+  "agree_to_1e-4": true
+ },
+ "A7_s21_battery_plus_prs": {
+  "hdfe_coef": 0.3449322991,
+  "lstsq_coef": 0.3449322991,
+  "abs_diff": 1.6653345369377348e-16,
+  "hdfe_se": 0.09074964413000015,
+  "lstsq_se": 0.09074964412961244,
+  "hdfe_absorbed": 349,
+  "lstsq_rank": 368,
+  "n": 2061,
+  "agree_to_1e-4": true
+ },
+ "fast_hdfe_vs_hdfe_clean_controls": {
+  "fast_coef": 0.07547883986039994,
+  "hdfe_coef": 0.07547883986040316,
+  "abs_diff_coef": 3.219646771412954e-15,
+  "fast_se": 0.1913439727428497,
+  "hdfe_se": 0.1913439727428495,
+  "abs_diff_se": 1.942890293094024e-16
+ },
+ "worst_abs_coef_diff": 7.57449658550513e-14,
+ "attacks_suspended": false
+}

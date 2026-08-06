@@ -1,0 +1,445 @@
+{
+  "fitting_routines_discovered": [
+    "Logit",
+    "cluster_fit",
+    "firth_logit",
+    "fit_case_control",
+    "fit_logit",
+    "logit_or",
+    "newton_logit",
+    "perm_beta"
+  ],
+  "a_for_loops_over_literals": [
+    {
+      "file": "02_headline.py",
+      "line": 130,
+      "target": "d",
+      "iter_src": "range(NPERM)",
+      "kind": "range",
+      "levels": null
+    },
+    {
+      "file": "03_attack.py",
+      "line": 162,
+      "target": "h",
+      "iter_src": "range(0, 5)",
+      "kind": "range",
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 212,
+      "target": "h",
+      "iter_src": "range(0, 4)",
+      "kind": "range",
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 300,
+      "target": "h",
+      "iter_src": "range(0, 5)",
+      "kind": "range",
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 370,
+      "target": "d",
+      "iter_src": "range(NB)",
+      "kind": "range",
+      "levels": null
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 397,
+      "target": "d",
+      "iter_src": "range(NB)",
+      "kind": "range",
+      "levels": null
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 466,
+      "target": "h",
+      "iter_src": "range(0, 5)",
+      "kind": "range",
+      "levels": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 491,
+      "target": "k_out",
+      "iter_src": "h4_keys",
+      "kind": "non_literal",
+      "levels": null
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 525,
+      "target": "(name, keys)",
+      "iter_src": "type_sets.items()",
+      "kind": "dict",
+      "levels": [
+        "admin_and_cva_only",
+        "drop_cessation_lapse",
+        "drop_provident",
+        "drop_amigo"
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 257,
+      "target": "d",
+      "iter_src": "range(ndraw)",
+      "kind": "range",
+      "levels": null
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 527,
+      "target": "h",
+      "iter_src": "(0, 4)",
+      "kind": "tuple",
+      "levels": [
+        0,
+        4
+      ]
+    }
+  ],
+  "b_fitter_keyword_defaults": [
+    {
+      "file": "02_headline.py",
+      "func": "fit_logit",
+      "arg": "cluster",
+      "default": "nk",
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "03_attack.py",
+      "func": "fit_case_control",
+      "arg": "ctrl",
+      "default": null,
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "func": "newton_logit",
+      "arg": "maxiter",
+      "default": 60,
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "func": "newton_logit",
+      "arg": "tol",
+      "default": 1e-09,
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "func": "firth_logit",
+      "arg": "maxiter",
+      "default": 200,
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "func": "firth_logit",
+      "arg": "tol",
+      "default": 1e-10,
+      "is_bool_or_literal": true
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "func": "perm_beta",
+      "arg": "ndraw",
+      "default": 2000,
+      "is_bool_or_literal": true
+    }
+  ],
+  "c_subsetting_constants": [
+    {
+      "file": "01_panel.py",
+      "line": 236,
+      "src": "r['event_period'] is not None",
+      "constants": [
+        null
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 174,
+      "src": "risk_z['event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 197,
+      "src": "risk_z['event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 198,
+      "src": "ev_rows['pctl'] >= 0.8",
+      "constants": [
+        0.8
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 204,
+      "src": "ev_rows['pctl'] >= 0.9",
+      "constants": [
+        0.9
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 55,
+      "src": "'nk' in pre",
+      "constants": [
+        "nk"
+      ]
+    },
+    {
+      "file": "02_headline.py",
+      "line": 125,
+      "src": "risk_z['event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 168,
+      "src": "len(case_idx) < 4",
+      "constants": [
+        4
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 216,
+      "src": "len(cases_u) < 4",
+      "constants": [
+        4
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 421,
+      "src": "controls['pctl'] >= 0.5",
+      "constants": [
+        0.5
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 86,
+      "src": "ctrl is None",
+      "constants": [
+        null
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 109,
+      "src": "ctrl is None",
+      "constants": [
+        null
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 126,
+      "src": "ctrl is None",
+      "constants": [
+        null
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 392,
+      "src": "controls['n_prior'] >= 2",
+      "constants": [
+        2
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 422,
+      "src": "cc.loc[i, 'pctl'] >= 0.5",
+      "constants": [
+        0.5
+      ]
+    },
+    {
+      "file": "03_attack.py",
+      "line": 394,
+      "src": "cc.loc[i, 'n_prior'] >= 2",
+      "constants": [
+        2
+      ]
+    },
+    {
+      "file": "04_support.py",
+      "line": 94,
+      "src": "d['pctl'] >= 0.8",
+      "constants": [
+        0.8
+      ]
+    },
+    {
+      "file": "04_support.py",
+      "line": 79,
+      "src": "lastobs['received'] >= 1000",
+      "constants": [
+        1000
+      ]
+    },
+    {
+      "file": "04_support.py",
+      "line": 80,
+      "src": "d['proxy_event'] == 0",
+      "constants": [
+        0
+      ]
+    },
+    {
+      "file": "04_support.py",
+      "line": 95,
+      "src": "d['proxy_event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "04_support.py",
+      "line": 98,
+      "src": "d['proxy_event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 556,
+      "src": "len(v['pre_indices']) > 4",
+      "constants": [
+        4
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 464,
+      "src": "len(v['pre_indices']) >= 5",
+      "constants": [
+        5
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 487,
+      "src": "len(v['pre_indices']) > 4",
+      "constants": [
+        4
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 530,
+      "src": "len(case_idx) < 4",
+      "constants": [
+        4
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 516,
+      "src": "EVENT_TYPE[k] in ('administration', 'cva_wind_down')",
+      "constants": [
+        [
+          "administration",
+          "cva_wind_down"
+        ]
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 519,
+      "src": "EVENT_TYPE[k] != 'cessation_lapse'",
+      "constants": [
+        "cessation_lapse"
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 627,
+      "src": "ctrl2['n_prior'] >= 2",
+      "constants": [
+        2
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 630,
+      "src": "cc.at[i, 'n_prior'] >= 2",
+      "constants": [
+        2
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 252,
+      "src": "df['event'] == 1",
+      "constants": [
+        1
+      ]
+    },
+    {
+      "file": "9x_redteam_fixes.py",
+      "line": 420,
+      "src": "g['event'] == 0",
+      "constants": [
+        0
+      ]
+    },
+    {
+      "file": "uk29lib.py",
+      "line": 167,
+      "src": "'received' in c",
+      "constants": [
+        "received"
+      ]
+    }
+  ]
+}

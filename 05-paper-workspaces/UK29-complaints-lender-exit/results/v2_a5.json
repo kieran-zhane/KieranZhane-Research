@@ -1,0 +1,43 @@
+{
+  "seed": 0,
+  "nrep": 200,
+  "nboot": 2000,
+  "control_F": {
+    "overturned": 200,
+    "need": 190,
+    "passes": true
+  },
+  "control_T": {
+    "survives": 199,
+    "need": 190,
+    "passes": true
+  },
+  "admissible": true,
+  "real": {
+    "rows_both": 1242,
+    "slope_fos_on_firm": -0.008006807784523316,
+    "slope_cluster_se": 0.054655261253805994,
+    "slope_ci": [
+      -0.11513111984198306,
+      0.09911750427293643
+    ],
+    "exiter_mean_residual_pp": 15.73703096029666,
+    "residual_ci_pp": [
+      10.283821500065775,
+      21.190240420527545
+    ],
+    "residual_clusters": 12,
+    "firm_side_gap_matched_pp": 17.177925367899455,
+    "firm_side_gap_matched_ci": [
+      4.981718812597172,
+      27.33144135914619
+    ],
+    "firm_side_gap_unmatched_pp": 16.22052455943479,
+    "matched_exiter_rows": 36,
+    "matched_comparator_rows": 272,
+    "fos_side_gap_matched_pp": 16.923178240969406,
+    "fos_matched_exiter_rows": 110,
+    "fos_matched_comparator_rows": 380,
+    "verdict": "SURVIVES"
+  }
+}

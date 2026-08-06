@@ -1,0 +1,37 @@
+==========================================================================================
+A1 CONTROLS (run before any real-data adjudication)
+==========================================================================================
+  control OVERTURNED  DGP=market_wholesale_cost_gbp    beta=+0.6481  returns OVERTURNED in 97.8% of 2000  breakdown={'SURVIVES': 26, 'WEAKENED': 18, 'OVERTURNED': 1956}
+  control SURVIVES    DGP=cap_squeeze_gbp              beta=-1.2598  returns SURVIVES in 96.5% of 2000  breakdown={'SURVIVES': 1930, 'WEAKENED': 40, 'OVERTURNED': 30}
+
+  A1 ADMISSIBLE: True
+
+==========================================================================================
+A1 ON THE REAL DATA (winning and losing cell printed beside every number)
+==========================================================================================
+
+--- panel: with cap-in-force dummy in EVERY model (parameter count 3 everywhere)
+  [active_suppliers_soq full    n=40]  AIC margin= 106.04 | best pure level=elec_gbp_mwh                127.63 | dAIC= +21.59 | overall argmin=momentum_gap12_gbp (98.40)
+  [active_suppliers_soq cap_era n=28]  AIC margin=  76.08 | best pure level=elec_gbp_mwh                 99.29 | dAIC= +23.22 | overall argmin=momentum_gap12_gbp (69.77)
+  [active_suppliers     full    n=40]  AIC margin= 113.95 | best pure level=elec_gbp_mwh                140.05 | dAIC= +26.11 | overall argmin=momentum_gap12_gbp (101.77)
+  [active_suppliers     cap_era n=28]  AIC margin=  82.86 | best pure level=elec_gbp_mwh                110.75 | dAIC= +27.89 | overall argmin=momentum_gap12_gbp (72.26)
+
+--- panel: with the dummy in NONE (parameter count 2 everywhere)
+  [active_suppliers_soq full    n=40]  AIC margin= 110.67 | best pure level=elec_gbp_mwh                128.83 | dAIC= +18.16 | overall argmin=momentum_gap12_gbp (99.64)
+  [active_suppliers_soq cap_era n=28]  AIC margin=  76.08 | best pure level=elec_gbp_mwh                 99.29 | dAIC= +23.22 | overall argmin=momentum_gap12_gbp (69.77)
+  [active_suppliers     full    n=40]  AIC margin= 119.77 | best pure level=elec_gbp_mwh                141.89 | dAIC= +22.12 | overall argmin=momentum_gap12_gbp (103.25)
+  [active_suppliers     cap_era n=28]  AIC margin=  82.86 | best pure level=elec_gbp_mwh                110.75 | dAIC= +27.89 | overall argmin=momentum_gap12_gbp (72.26)
+
+A1 VERDICT (registered rule, worse of the two matched-parameter panels): SURVIVES
+
+primary cell, per-SD hazard ratios (dummy panel):
+    momentum_gap12_gbp           HR/SD    2.298  p 1.86e-23  AIC   98.40
+    momentum_gap6_gbp            HR/SD    2.337  p 4.05e-17  AIC   99.21
+    cap_squeeze_gbp              HR/SD    0.337  p 4.92e-09  AIC  106.04
+    elec_gbp_mwh                 HR/SD    1.768  p 0.00213  AIC  127.63
+    market_wholesale_cost_gbp    HR/SD    1.758  p 0.002  AIC  128.69
+    gas_gbp_mwh                  HR/SD    1.748  p 0.00212  AIC  129.60
+    spark_central_gbp_mwh        HR/SD    1.587  p 0.00756  AIC  134.93
+    cap_wholesale_gbp            HR/SD    0.303  p 0.0277  AIC  146.14
+
+wrote a1_out.json

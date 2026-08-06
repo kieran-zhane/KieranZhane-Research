@@ -1,0 +1,128 @@
+{
+  "admissible": true,
+  "controls": {
+    "overturned_caught": true,
+    "overturned_findings": [
+      {
+        "assertion": "headline share",
+        "issue": "value mismatch",
+        "found": "0.554",
+        "expected": "0.545"
+      },
+      {
+        "assertion": "control rate",
+        "issue": "scope 'mean' value mismatch",
+        "found": "0.273",
+        "expected": "0.256",
+        "scope_used": "mean"
+      },
+      {
+        "assertion": "risk ratio",
+        "issue": "value mismatch",
+        "found": "2.10",
+        "expected": "1.87"
+      }
+    ],
+    "survives_findings": 0
+  },
+  "abstract_findings": [],
+  "n_assertions": 37,
+  "table_rows_reproducing": {
+    "ok": 14,
+    "n": 14
+  },
+  "D2_section62_scope": {
+    "text": [
+      1.96,
+      2.18
+    ],
+    "pooled_range": [
+      1.9199361702535003,
+      2.498489564262175
+    ],
+    "mean_range": [
+      2.0363209901170234,
+      2.601347538843671
+    ],
+    "consistent_with_pooled": false,
+    "consistent_with_mean": false,
+    "mixed_denominators": true
+  },
+  "D3_response_doc": {
+    "text_count": "twelve",
+    "text_range": [
+      0.51,
+      0.564
+    ],
+    "primary_metric_cut_count": 8,
+    "primary_metric_range": [
+      0.5098039215686274,
+      0.5454545454545454
+    ],
+    "0.564_belongs_to": [
+      "active controls late share"
+    ],
+    "endpoint_is_secondary_metric": true
+  },
+  "register_reconciliation": {
+    "insolvency_adjacent_total": 237,
+    "purged_from_pool": 186,
+    "insolvency_adjacent_failed_or_event": 48,
+    "insolvency_adjacent_in_cvl_census_removed": 3,
+    "absent_total": 532,
+    "absent_in_pool_C": 509,
+    "absent_not_in_pool_C": 23,
+    "residual_237": 0,
+    "residual_532": 0
+  },
+  "two_55_sets": {
+    "drift_eligible_n": 55,
+    "silence_group_n": 55,
+    "intersection": 48,
+    "identical": false,
+    "in_drift_not_silence": [
+      "00428672",
+      "00533033",
+      "05095978",
+      "11143010",
+      "11830440",
+      "SC013840",
+      "SC545400"
+    ],
+    "in_silence_not_drift": [
+      "00088456",
+      "01674987",
+      "02821207",
+      "04749739",
+      "06069233",
+      "06402509",
+      "OC383616"
+    ]
+  },
+  "twin_28_55": {
+    "late_share_drift": {
+      "k": 28,
+      "n": 55,
+      "statistic": "share exceeding matched-control median change in late share"
+    },
+    "group_silence": {
+      "k": 28,
+      "n": 55,
+      "statistic": "share of failed groups silent at the event"
+    },
+    "same_k_n": true,
+    "member_sets_identical": false
+  },
+  "D4": {
+    "pool_C_size": 9888,
+    "pool_C_absent_from_2026_07_register": 509,
+    "pool_C_in_any_gazette_notice": 0
+  },
+  "falsification_fired": {
+    "abstract_number_off_at_claimed_scope": false,
+    "two_55_sets_identical": false,
+    "register_residual_gt_3": false,
+    "pool_members_absent_from_register_gt_0": true
+  },
+  "verdict": "OVERTURNED"
+}

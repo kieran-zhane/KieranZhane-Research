@@ -1,0 +1,91 @@
+{
+ "attack": "A1 band-exclusion sentence",
+ "positive_control_false": {
+  "clean_controls": {
+   "mean_coef": -1.2767665146664313,
+   "mean_L_analytic": -1.6935882376844704,
+   "mean_draws_at_or_below_floor": 929.735,
+   "share_excluded": 0.0,
+   "share_not_excluded": 1.0
+  },
+  "full_battery": {
+   "mean_coef": -1.2760745379953466,
+   "mean_L_analytic": -1.695638401655319,
+   "mean_draws_at_or_below_floor": 927.895,
+   "share_excluded": 0.0,
+   "share_not_excluded": 1.0
+  },
+  "passes": true
+ },
+ "positive_control_true": {
+  "clean_controls": {
+   "mean_coef": -0.01186598776371282,
+   "mean_L_analytic": -0.4096105231756947,
+   "mean_draws_at_or_below_floor": 0.76,
+   "share_excluded": 0.82,
+   "share_not_excluded": 0.18
+  },
+  "full_battery": {
+   "mean_coef": -0.010338771697303399,
+   "mean_L_analytic": -0.4101643543474384,
+   "mean_draws_at_or_below_floor": 0.79,
+   "share_excluded": 0.82,
+   "share_not_excluded": 0.18
+  },
+  "passes": false
+ },
+ "admissible": false,
+ "step1_limits": {
+  "clean_controls_L_analytic": -0.2995553467155855,
+  "clean_controls_L_boot_pct": -0.2532912032394724,
+  "full_battery_L_analytic": -0.1641782201238499,
+  "full_battery_L_boot_pct": -0.14330101619750477
+ },
+ "B_star": 0.2995553467155855,
+ "real_exclusion_test": {
+  "clean_controls": {
+   "coef": 0.07547883986040001,
+   "se": 0.19134397274284973,
+   "L_analytic": -0.2995553467155855,
+   "L_boot_pct": -0.2532912032394724,
+   "boot_se": 0.18321230952436915,
+   "n_draws_at_or_below_floor": 0,
+   "excluded": true
+  },
+  "full_battery": {
+   "coef": 0.17528815808313616,
+   "se": 0.17319713173825818,
+   "L_analytic": -0.1641782201238499,
+   "L_boot_pct": -0.14330101619750477,
+   "boot_se": 0.17500074422675818,
+   "n_draws_at_or_below_floor": 0,
+   "excluded": true
+  }
+ },
+ "derived_s": [
+  0.37675185490519375,
+  0.5281445448227936,
+  0.587502842847396,
+  0.5961307816655368,
+  0.5982927870251814,
+  0.9493118953535904,
+  0.9938671209540034,
+  0.9968370175563295
+ ],
+ "n_s": 8,
+ "f_lo": 0.09949418400555039,
+ "f_lo_numerator": 2472012.0,
+ "f_lo_denominator": 24845794.0,
+ "n_f": 86,
+ "h_over_10": 5.80709379882366,
+ "n_grid_points": 688,
+ "min_floor": 0.21767629235120667,
+ "min_floor_at": {
+  "s": 0.37675185490519375,
+  "f": 0.099494
+ },
+ "share_of_space_with_floor_below_B_star": 0.005813953488372093,
+ "share_of_space_with_floor_below_0.87": 0.16715116279069767,
+ "interval_supported_statement": "the interval excludes every reclassification floor above 0.300 pp",
+ "verdict": "UNTESTED (attack inadmissible)"
+}

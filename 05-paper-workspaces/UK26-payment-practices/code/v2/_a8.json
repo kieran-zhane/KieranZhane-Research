@@ -1,0 +1,212 @@
+{
+  "phrase_leg": {
+    "admissible": true,
+    "controls": {
+      "complexity_world": {
+        "with_number": [
+          0,
+          12421,
+          0.0
+        ],
+        "without_number": [
+          30,
+          613,
+          0.048939641109298535
+        ],
+        "diff": -0.048939641109298535,
+        "ci": [
+          -0.0690041925704083,
+          -0.034489853395966795
+        ],
+        "abs_diff_gt_0.02_and_excludes_0": true
+      },
+      "independent_world": {
+        "with_number": [
+          26,
+          9348,
+          0.0027813436029097134
+        ],
+        "without_number": [
+          4,
+          3686,
+          0.0010851871947911015
+        ],
+        "diff": 0.001696156408118612,
+        "ci": [
+          -0.00022097547863398292,
+          0.003147490544239995
+        ],
+        "abs_diff_gt_0.02_and_excludes_0": false
+      }
+    },
+    "result": {
+      "with_number": [
+        29,
+        12450,
+        0.002329317269076305
+      ],
+      "without_number": [
+        1,
+        584,
+        0.0017123287671232876
+      ],
+      "diff": 0.0006169885019530175,
+      "ci": [
+        -0.007336962670713933,
+        0.002353713723624939
+      ],
+      "abs_diff_gt_0.02_and_excludes_0": false
+    },
+    "verdict": "SURVIVES"
+  },
+  "recovery_leg": {
+    "admissible": false,
+    "controls": {
+      "selective": {
+        "tag": "selective world",
+        "notices_without_number": 1666,
+        "exact_name_matches": 23,
+        "recovered_reporters": 22,
+        "recovered_in_control_pool": 21,
+        "detected_silence": [
+          20,
+          46
+        ],
+        "recovered_silence": [
+          16,
+          21
+        ],
+        "silence_share_diff": 0.3271221532091097,
+        "silence_share_diff_ci": [
+          0.07086751090592269,
+          0.5141565182274825
+        ],
+        "base": {
+          "k": 14,
+          "n": 36,
+          "share": 0.3888888888888889,
+          "control_pooled": 0.2639485704618508,
+          "risk_ratio_vs_pooled": 1.4733509948866956,
+          "newcombe_diff_vs_pooled": [
+            0.12494031842703812,
+            -0.016144977777088676,
+            0.2874453544067347
+          ],
+          "simulation_p_one_sided": 0.0528
+        },
+        "augmented": {
+          "k": 28,
+          "n": 55,
+          "share": 0.509090909090909,
+          "control_pooled": 0.2727907141090421,
+          "risk_ratio_vs_pooled": 1.8662325466379737,
+          "newcombe_diff_vs_pooled": [
+            0.23630019498186694,
+            0.10794550327515315,
+            0.3634678201331336
+          ],
+          "simulation_p_one_sided": 0.0
+        },
+        "fires_overturned": false,
+        "fires_weakened": true
+      },
+      "unselective": {
+        "tag": "unselective world",
+        "notices_without_number": 1666,
+        "exact_name_matches": 15,
+        "recovered_reporters": 14,
+        "recovered_in_control_pool": 13,
+        "detected_silence": [
+          30,
+          56
+        ],
+        "recovered_silence": [
+          8,
+          14
+        ],
+        "silence_share_diff": 0.0357142857142857,
+        "silence_share_diff_ci": [
+          -0.23938341274333852,
+          0.28607390417521056
+        ],
+        "base": {
+          "k": 21,
+          "n": 44,
+          "share": 0.4772727272727273,
+          "control_pooled": 0.2630627647391586,
+          "risk_ratio_vs_pooled": 1.8142922193719426,
+          "newcombe_diff_vs_pooled": [
+            0.21420996253356867,
+            0.07445009366137409,
+            0.35761812722962427
+          ],
+          "simulation_p_one_sided": 0.0017
+        },
+        "augmented": {
+          "k": 29,
+          "n": 57,
+          "share": 0.5087719298245614,
+          "control_pooled": 0.27398073135152506,
+          "risk_ratio_vs_pooled": 1.8569624488365666,
+          "newcombe_diff_vs_pooled": [
+            0.23479119847303637,
+            0.10859315819681314,
+            0.359881475024838
+          ],
+          "simulation_p_one_sided": 0.0002
+        },
+        "fires_overturned": false,
+        "fires_weakened": false
+      }
+    },
+    "result": {
+      "tag": "as filed",
+      "notices_without_number": 584,
+      "exact_name_matches": 3,
+      "recovered_reporters": 2,
+      "recovered_in_control_pool": 1,
+      "detected_silence": [
+        37,
+        68
+      ],
+      "recovered_silence": [
+        1,
+        2
+      ],
+      "silence_share_diff": -0.044117647058823484,
+      "silence_share_diff_ci": [
+        -0.46499333795401776,
+        0.37804738907696644
+      ],
+      "base": {
+        "k": 28,
+        "n": 55,
+        "share": 0.509090909090909,
+        "control_pooled": 0.27289770868154123,
+        "risk_ratio_vs_pooled": 1.8655008557986617,
+        "newcombe_diff_vs_pooled": [
+          0.2361932004093678,
+          0.10783847308012817,
+          0.3633608611037188
+        ],
+        "simulation_p_one_sided": 0.0
+      },
+      "augmented": {
+        "k": 29,
+        "n": 57,
+        "share": 0.5087719298245614,
+        "control_pooled": 0.2735174540866396,
+        "risk_ratio_vs_pooled": 1.8601077270315718,
+        "newcombe_diff_vs_pooled": [
+          0.23525447573792185,
+          0.10905644578319593,
+          0.3603447411696402
+        ],
+        "simulation_p_one_sided": 0.0002
+      },
+      "fires_overturned": false,
+      "fires_weakened": false
+    },
+    "verdict": "SURVIVES"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "admissible": false,
+  "controls": {
+    "size_world": {
+      "unmatched": {
+        "k": 11,
+        "n": 36,
+        "share": 0.3055555555555556,
+        "wilson": [
+          0.1800445159482992,
+          0.4685627285051034
+        ],
+        "control_mean": 0.25777531755183136,
+        "control_pooled": 0.256765574025167,
+        "pooled_controls": {
+          "k": 8264,
+          "n": 32185
+        },
+        "expected_under_control_rates": 9.279911431865928,
+        "risk_ratio_vs_mean": 1.1853561406014637,
+        "risk_ratio_vs_pooled": 1.190017613208562,
+        "newcombe_diff_vs_pooled": [
+          0.048789981530388604,
+          -0.07681286299943549,
+          0.211866153287678
+        ],
+        "simulation_p_one_sided": 0.3114
+      },
+      "matched": {
+        "k": 11,
+        "n": 36,
+        "share": 0.3055555555555556,
+        "wilson": [
+          0.1800445159482992,
+          0.4685627285051034
+        ],
+        "control_mean": 0.3692028156510429,
+        "control_pooled": 0.2192401533635413,
+        "pooled_controls": {
+          "k": 629,
+          "n": 2869
+        },
+        "expected_under_control_rates": 13.291301363437544,
+        "risk_ratio_vs_mean": 0.8276089525935674,
+        "risk_ratio_vs_pooled": 1.3937025260554674,
+        "newcombe_diff_vs_pooled": [
+          0.08631540219201428,
+          -0.04015021956283871,
+          0.24998929990177324
+        ],
+        "simulation_p_one_sided": 0.9031
+      },
+      "alpha": 1.25
+    },
+    "failure_world": {
+      "unmatched": {
+        "k": 17,
+        "n": 36,
+        "share": 0.4722222222222222,
+        "wilson": [
+          0.31986041515179053,
+          0.629940619770124
+        ],
+        "control_mean": 0.27153947709197973,
+        "control_pooled": 0.27419605406245146,
+        "pooled_controls": {
+          "k": 8825,
+          "n": 32185
+        },
+        "expected_under_control_rates": 9.775421175311271,
+        "risk_ratio_vs_mean": 1.7390555041183362,
+        "risk_ratio_vs_pooled": 1.722206484104501,
+        "newcombe_diff_vs_pooled": [
+          0.19802616815977075,
+          0.04558557386061504,
+          0.35581901381728576
+        ],
+        "simulation_p_one_sided": 0.0078
+      },
+      "matched": {
+        "k": 17,
+        "n": 36,
+        "share": 0.4722222222222222,
+        "wilson": [
+          0.31986041515179053,
+          0.629940619770124
+        ],
+        "control_mean": 0.26425889871889024,
+        "control_pooled": 0.2722202858138724,
+        "pooled_controls": {
+          "k": 781,
+          "n": 2869
+        },
+        "expected_under_control_rates": 9.513320353880049,
+        "risk_ratio_vs_mean": 1.7869681002665359,
+        "risk_ratio_vs_pooled": 1.7347062171005834,
+        "newcombe_diff_vs_pooled": [
+          0.2000019364083498,
+          0.04674027678991935,
+          0.3585272529867093
+        ],
+        "simulation_p_one_sided": 0.0049
+      }
+    },
+    "overturned_passes": false,
+    "survives_passes": true,
+    "constructibility": [
+      {
+        "alpha": 1.25,
+        "design_ratio": 1.6182328629752987,
+        "unmatched_rr": 1.190017613208562,
+        "matched_rr": 1.3937025260554674
+      },
+      {
+        "alpha": 2.0,
+        "design_ratio": 1.7366907698493568,
+        "unmatched_rr": 1.3104108138919426,
+        "matched_rr": 1.607282913165266
+      },
+      {
+        "alpha": 3.0,
+        "design_ratio": 1.7398878091574592,
+        "unmatched_rr": 1.311051366654446,
+        "matched_rr": 1.5833333333333333
+      },
+      {
+        "alpha": 4.0,
+        "design_ratio": 1.7416810383888237,
+        "unmatched_rr": 1.3100907721740545,
+        "matched_rr": 1.56775956284153
+      },
+      {
+        "alpha": 6.0,
+        "design_ratio": 1.7433390227844139,
+        "unmatched_rr": 1.3086525168740342,
+        "matched_rr": 1.5524891774891774
+      },
+      {
+        "alpha": 8.0,
+        "design_ratio": 1.7439137938432863,
+        "unmatched_rr": 1.3104108138919426,
+        "matched_rr": 1.5474649406688241
+      }
+    ]
+  },
+  "unmatched": {
+    "k": 15,
+    "n": 36,
+    "share": 0.4166666666666667,
+    "wilson": [
+      0.2714056205144606,
+      0.5779974842512834
+    ],
+    "control_mean": 0.2533240799080321,
+    "control_pooled": 0.2598415410905701,
+    "pooled_controls": {
+      "k": 8363,
+      "n": 32185
+    },
+    "expected_under_control_rates": 9.119666876689156,
+    "risk_ratio_vs_mean": 1.6447969210741247,
+    "risk_ratio_vs_pooled": 1.603541392642194,
+    "newcombe_diff_vs_pooled": [
+      0.15682512557609657,
+      0.011484147232240144,
+      0.3182262157556657
+    ],
+    "simulation_p_one_sided": 0.0217
+  },
+  "matched": {
+    "k": 15,
+    "n": 36,
+    "share": 0.4166666666666667,
+    "wilson": [
+      0.2714056205144606,
+      0.5779974842512834
+    ],
+    "control_mean": 0.2342798606306357,
+    "control_pooled": 0.2704775182990589,
+    "pooled_controls": {
+      "k": 776,
+      "n": 2869
+    },
+    "expected_under_control_rates": 8.434074982702885,
+    "risk_ratio_vs_mean": 1.778499720569584,
+    "risk_ratio_vs_pooled": 1.5404853951890034,
+    "newcombe_diff_vs_pooled": [
+      0.14618914836760777,
+      -1.2016268180203848e-05,
+      0.3083054558602956
+    ],
+    "simulation_p_one_sided": 0.0112
+  },
+  "n_dropped": 29,
+  "ratio_of_ratios": 0.9606770378722238,
+  "verdict": "OVERTURNED"
+}

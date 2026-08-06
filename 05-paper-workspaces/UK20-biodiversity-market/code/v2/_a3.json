@@ -1,0 +1,29 @@
+{
+ "controls": {
+  "overturned_case": {
+   "n_in_district": 388,
+   "agreement_all": 0.3557,
+   "n_level_identified": 267,
+   "units_level_identified": 118.7,
+   "agreement_level_identified": 0.1498,
+   "n_level_unidentified": 121,
+   "units_level_unidentified": 99.4,
+   "agreement_level_unidentified": 0.8099
+  },
+  "survives_case": {
+   "n_in_district": 267,
+   "agreement_all": 1.0,
+   "n_level_identified": 261,
+   "units_level_identified": 221.69,
+   "agreement_level_identified": 1.0,
+   "n_level_unidentified": 6,
+   "units_level_unidentified": 0.27,
+   "agreement_level_unidentified": 1.0
+  }
+ },
+ "control_overturned_pass": false,
+ "control_survives_pass": true,
+ "admissible": false,
+ "verdict": "INADMISSIBLE, claim UNTESTED",
+ "runtime_s": 8.9
+}

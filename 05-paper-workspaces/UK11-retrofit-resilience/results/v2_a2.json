@@ -1,0 +1,116 @@
+{
+ "attack": "A2 precise null and its interval",
+ "derived_space": {
+  "pre_determined": [
+   "hh_census2021",
+   "imd_avg_score",
+   "region"
+  ],
+  "control_sets": 7,
+  "raw_treatment_columns": [
+   "eco_flow",
+   "cum_eco_dec",
+   "eco_flow_per1000",
+   "cum_eco_per1000",
+   "cum_eco_per1000_lag"
+  ],
+  "harmonised_duplicates": {
+   "eco_flow_per1000": "eco_flow",
+   "cum_eco_per1000": "cum_eco_dec"
+  },
+  "distinct_treatments": [
+   "eco_flow",
+   "cum_eco_dec",
+   "cum_eco_per1000_lag"
+  ],
+  "windows": [
+   "2019-2022",
+   "2019-2023",
+   "2019-2024",
+   "2020-2023",
+   "2020-2024",
+   "2021-2024"
+  ],
+  "weights": [
+   "unweighted",
+   "hh_census2021"
+  ],
+  "n_cells": 252
+ },
+ "positive_control_false": {
+  "n_reps": 200,
+  "mean_max_negative_lower_limit": 3.286939986052048,
+  "min_max_negative_lower_limit": 2.4754529032599337,
+  "mean_literal_max_abs_L": 3.286939986052048,
+  "mean_share_cells_b_le_-0.87_and_p<0.05": 0.6581349206349207,
+  "share_reps_with_>=5pct_cells_firing": 1.0,
+  "mean_share_cells_significant_negative": 0.6596428571428572,
+  "share_reps_meeting_SURVIVES": 0.0,
+  "deepest_cell_rep0": {
+   "cset": "hh_census2021",
+   "treat": "cum_eco_dec",
+   "window": "2020-2023",
+   "weight": "hh_census2021"
+  },
+  "fires_overturn_condition": true
+ },
+ "positive_control_true": {
+  "n_reps": 200,
+  "mean_max_negative_lower_limit": 2.309269633153519,
+  "min_max_negative_lower_limit": 1.1487403637221336,
+  "mean_literal_max_abs_L": 2.309269633153519,
+  "mean_share_cells_b_le_-0.87_and_p<0.05": 0.009226190476190476,
+  "share_reps_with_>=5pct_cells_firing": 0.055,
+  "mean_share_cells_significant_negative": 0.024484126984126987,
+  "share_reps_meeting_SURVIVES": 0.0,
+  "deepest_cell_rep0": {
+   "cset": "region",
+   "treat": "eco_flow",
+   "window": "2021-2024",
+   "weight": "unweighted"
+  },
+  "returns_survives": false
+ },
+ "admissible": false,
+ "real": {
+  "n_cells": 252,
+  "min_L": -7.218492661773313,
+  "max_negative_lower_limit": 7.218492661773313,
+  "winning_cell": {
+   "cset": "hh_census2021",
+   "treat": "cum_eco_dec",
+   "window": "2021-2024",
+   "weight": "hh_census2021",
+   "coef": -4.998743210517553,
+   "se": 1.1325252302325306,
+   "p": 1.4263308655504403e-05,
+   "n": 1184,
+   "clusters": 296,
+   "n_fe_components": 1,
+   "L": -7.218492661773313,
+   "U": -2.778993759261793
+  },
+  "literal_max_abs_L": 7.218492661773313,
+  "literal_max_abs_L_cell": {
+   "cset": "hh_census2021",
+   "treat": "cum_eco_dec",
+   "window": "2021-2024",
+   "weight": "hh_census2021",
+   "coef": -4.998743210517553,
+   "se": 1.1325252302325306,
+   "p": 1.4263308655504403e-05,
+   "L": -7.218492661773313,
+   "U": -2.778993759261793
+  },
+  "share_cells_b_le_-0.87_and_p<0.05": 0.3253968253968254,
+  "share_cells_significant_negative": 0.38492063492063494,
+  "reported_cell": {
+   "coef": 0.07547883986040001,
+   "se": 0.19134397274284973,
+   "p": 0.69352147469584,
+   "L": -0.2995553467155855,
+   "U": 0.45051302643638547
+  }
+ },
+ "verdict": "UNTESTED (attack inadmissible)"
+}

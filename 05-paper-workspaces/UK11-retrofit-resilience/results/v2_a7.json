@@ -1,0 +1,54 @@
+{
+ "attack": "A7 the tenure hypothesis is refuted",
+ "n": 2061,
+ "sigma": 0.32742393438140976,
+ "lambda_star": -157.52468753164842,
+ "induced_coefficient_on_synthetic": 0.34398973584943293,
+ "calibration_within_0.02": true,
+ "synthetic_absorption_by_prs_x_year": 0.3435615129366216,
+ "admissibility_gate_0.10_met": true,
+ "positive_control_true_movement": 0.0003876973330864987,
+ "positive_control_true_passes": true,
+ "real_full_battery": 0.34361092240236313,
+ "real_plus_prs": 0.3449322991052522,
+ "real_movement": 0.0013213767028890655,
+ "derived_tenure_grid": {
+  "Total: All households": {
+   "degenerate": false,
+   "synthetic_absorption": 0.4804163797903622,
+   "real_movement": 0.0026345380570924615,
+   "real_coef_with_control": 0.34097638434527067
+  },
+  "Lives rent free": {
+   "degenerate": false,
+   "synthetic_absorption": 0.8289889651610935,
+   "real_movement": 0.006374284258233998,
+   "real_coef_with_control": 0.33723663814412913
+  },
+  "Owned": {
+   "degenerate": false,
+   "synthetic_absorption": 11.104175693587903,
+   "real_movement": 0.012900326471550316,
+   "real_coef_with_control": 0.35651124887391344
+  },
+  "Shared ownership": {
+   "degenerate": false,
+   "synthetic_absorption": 0.10936891322812961,
+   "real_movement": 0.007109123095361103,
+   "real_coef_with_control": 0.35072004549772423
+  },
+  "Social rented": {
+   "degenerate": false,
+   "synthetic_absorption": 1.4631402090767551,
+   "real_movement": 0.022036018334353202,
+   "real_coef_with_control": 0.3215749040680099
+  },
+  "Private rented": {
+   "degenerate": false,
+   "synthetic_absorption": 0.3435615129366216,
+   "real_movement": 0.0013213767028890655,
+   "real_coef_with_control": 0.3449322991052522
+  }
+ },
+ "verdict": "SURVIVES (register labels this configuration both OVERTURNED and SURVIVES)"
+}
