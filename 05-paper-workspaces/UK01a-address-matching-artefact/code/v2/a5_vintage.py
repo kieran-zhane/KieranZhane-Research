@@ -28,7 +28,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _v2common import PROC, RESULTS, dump, load_sample, primary, rng  # noqa: E402
-from _v2design import build_design, fit  # noqa: E402
+from _v2design import build_design, fit, keep_varying  # noqa: E402
 
 
 def attach_vintage(df: pd.DataFrame) -> pd.DataFrame:
@@ -49,11 +49,11 @@ def variant(d: pd.DataFrame, y: str, label: str, fe: str | None = None,
         D = pd.get_dummies(lev, prefix=fe, drop_first=True).astype(float)
         D.index = X.index
         X = pd.concat([X, D], axis=1)
-        X = X.loc[:, X.std() > 0]
+        X = keep_varying(X)
     if extra_terms:
         for t in extra_terms:
             X[t[0]] = t[1]
-        X = X.loc[:, X.std() > 0]
+        X = keep_varying(X)
     res = fit(X, yv)
     g = dd["premises_key"].astype("category").cat.codes.to_numpy()
     rc = fit(X, yv, groups=g, start=res.params)
@@ -87,7 +87,7 @@ def decade_interaction(d: pd.DataFrame, y: str, band_col: str = "band") -> dict:
             nm = f"{b}_x_dec{lv}"
             X[nm] = X[b].to_numpy(float) * ind
             added.append(nm)
-    X = X.loc[:, X.std() > 0]
+    X = keep_varying(X)
     added = [a for a in added if a in X.columns]
     res = fit(X, yv)
     g = dd["premises_key"].astype("category").cat.codes.to_numpy()

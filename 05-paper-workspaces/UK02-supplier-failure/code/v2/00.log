@@ -1,0 +1,18 @@
+census rows 2016Q1-2025Q4: 40; events 51
+  M2a SOQ (abstract 2.73)              HR   2.7299/  2.7299  p 4.923e-09/4.923e-09  AIC  106.041/ 106.041   maxabsdiff 6.76e-12
+  M2a EOQ                              HR   3.0333/  3.0333  p 1.157e-06/1.157e-06  AIC  113.948/ 113.948   maxabsdiff 5.30e-11
+  M2a+composition SOQ (AIC 91.3)       HR   5.6931/  5.6931  p 5.558e-06/5.558e-06  AIC   91.294/  91.294   maxabsdiff 3.73e-14
+  mom6 only SOQ (AIC 100.5)            HR   8.3817/  8.3817  p 1.951e-19/1.951e-19  AIC  100.465/ 100.465   maxabsdiff 4.90e-13
+MAX ABS DIFFERENCE statsmodels vs fast fitter: 5.295e-11
+
+interaction model, paper's spec (SOQ):
+    squeeze_500                            HR   3.117  p 0.0007899
+    entrant_share_soq                      HR   1.975  p 0.005046
+    squeeze_500:entrant_share_soq          HR   1.651  p 0.0001215
+    cap_in_force                           HR   6.477  p 0.000242
+    AIC 86.623
+
+register Part 2 re-derived: max|entrant_pool - max(0,N-40)|      = 0.0000000000
+                            max|entrant_pool_soq - max(0,Nsoq-40)| = 0.0000000000
+   quarters with entrant_pool_soq == 0: 16 of 40
+   distinct Total values in raw Ofgem census: 37 (range 10-70)

@@ -107,6 +107,61 @@ def pois_fit(X, y, log_off, want_se=True):
     return out
 
 
+def pois_fit_batch(X, Y, log_off, tol=1e-11, maxiter=100):
+    """Batched version of `pois_fit`: same IRLS, same HC0 sandwich, many y-vectors at once.
+
+    X is (n, k), Y is (B, n), log_off is (n,). Returns dict of arrays over the batch.
+    Validated against `pois_fit` in `00b_validate_batch.py`; it exists only so that A4 can
+    afford the register's literal 2,000 repetitions instead of a reduced count.
+    """
+    X = np.asarray(X, dtype=float)
+    Y = np.asarray(Y, dtype=float)
+    n, k = X.shape
+    B = Y.shape[0]
+    # P[n, i*k+j] = X[n,i]*X[n,j], so W @ P reshaped is the stack of X' diag(W) X
+    P = (X[:, :, None] * X[:, None, :]).reshape(n, k * k)
+    eta = np.log(np.maximum(Y, 0.0) + 0.1)
+    beta = np.zeros((B, k))
+    conv = np.zeros(B, dtype=bool)
+    act = np.arange(B)                       # rows still iterating; converged rows are at a
+    Ya, ea, ba = Y, eta, beta                # fixed point, so dropping them is exact
+    for _ in range(maxiter):
+        mu = np.exp(np.clip(ea, -50, 50))
+        z = ea - log_off + (Ya - mu) / mu
+        A = (mu @ P).reshape(len(act), k, k)
+        rhs = (mu * z) @ X
+        try:
+            new = np.linalg.solve(A, rhs[..., None])[..., 0]
+        except np.linalg.LinAlgError:
+            new = np.einsum("bij,bj->bi", np.linalg.pinv(A), rhs)
+        done = np.max(np.abs(new - ba), axis=1) < tol
+        beta[act] = new
+        eta[act] = new @ X.T + log_off
+        conv[act[done]] = True
+        keep = ~done
+        if not keep.any():
+            break
+        act = act[keep]
+        Ya, ea, ba = Y[act], eta[act], beta[act]
+    mu = np.exp(np.clip(eta, -50, 50))
+    llf = np.sum(Y * np.log(np.maximum(mu, 1e-300)) - mu - gammaln(Y + 1.0), axis=1)
+    aic = -2.0 * llf + 2.0 * k
+    A = (mu @ P).reshape(B, k, k)
+    M = (((Y - mu) ** 2) @ P).reshape(B, k, k)
+    with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
+        try:
+            Ainv = np.linalg.inv(A)
+        except np.linalg.LinAlgError:
+            Ainv = np.linalg.pinv(A)
+        V = Ainv @ M @ Ainv
+        se = np.sqrt(np.maximum(np.diagonal(V, axis1=1, axis2=2), 0.0))
+        zst = beta / se
+    from scipy.stats import norm
+    p = 2.0 * norm.sf(np.abs(zst))
+    return {"beta": beta, "se": se, "z": zst, "p": p, "aic": aic, "llf": llf,
+            "converged": conv}
+
+
 def design(df, cols, const=True):
     X = df[cols].to_numpy(dtype=float) if cols else np.empty((len(df), 0))
     if const:

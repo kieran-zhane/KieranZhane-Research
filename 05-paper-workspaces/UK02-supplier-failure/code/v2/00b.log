@@ -1,0 +1,8 @@
+compared 4000 fits on the A4 design in 2.4s
+  max abs diff p_res     7.372e-14
+  max abs diff beta_res  4.996e-14
+  max abs diff aic       5.684e-14
+  max abs diff se_res    2.365e-14
+MAX ABS DIFFERENCE scalar vs batched: 7.372e-14
+rejection decisions disagreeing over 3000 fits: 0
+batched throughput: 22.09 us per fit

@@ -28,7 +28,7 @@ import statsmodels.api as sm
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _v2common import RESULTS, dump, load_sample, primary, rng  # noqa: E402
-from _v2design import build_design, fit  # noqa: E402
+from _v2design import build_design, fit, keep_varying  # noqa: E402
 
 EVENT_RATE = 0.02258   # the paper's own pooled T1 event rate (Table 10)
 
@@ -42,7 +42,7 @@ def build_pooled(df: pd.DataFrame, y: str, s_vals: np.ndarray | None = None):
     X["S"] = s
     for b in band_cols:
         X[f"{b}_x_S"] = X[b].to_numpy(float) * s
-    X = X.loc[:, X.std() > 0]
+    X = keep_varying(X)
     return X, yv, d, [f"{b}_x_S" for b in band_cols if f"{b}_x_S" in X.columns]
 
 

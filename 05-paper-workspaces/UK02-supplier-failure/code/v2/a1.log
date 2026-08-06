@@ -1,8 +1,8 @@
 ==========================================================================================
 A1 CONTROLS (run before any real-data adjudication)
 ==========================================================================================
-  control OVERTURNED  DGP=market_wholesale_cost_gbp    beta=+0.6481  returns OVERTURNED in 97.8% of 2000  breakdown={'WEAKENED': 18, 'OVERTURNED': 1956, 'SURVIVES': 26}
-  control SURVIVES    DGP=cap_squeeze_gbp              beta=-1.2598  returns SURVIVES in 96.5% of 2000  breakdown={'WEAKENED': 40, 'OVERTURNED': 30, 'SURVIVES': 1930}
+  control OVERTURNED  DGP=market_wholesale_cost_gbp    beta=+0.6481  returns OVERTURNED in 97.8% of 2000  breakdown={'WEAKENED': 18, 'SURVIVES': 26, 'OVERTURNED': 1956}
+  control SURVIVES    DGP=cap_squeeze_gbp              beta=-1.2598  returns SURVIVES in 96.5% of 2000  breakdown={'WEAKENED': 40, 'SURVIVES': 1930, 'OVERTURNED': 30}
 
   A1 ADMISSIBLE: True
 

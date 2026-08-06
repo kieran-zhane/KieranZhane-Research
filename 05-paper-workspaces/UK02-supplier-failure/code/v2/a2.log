@@ -9,22 +9,4 @@ A2 CONTROLS (run before any real-data adjudication)
   "lo": np.exp(beta - 1.959963984540054 * se),
 /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:106: RuntimeWarning: overflow encountered in exp
   "hi": np.exp(beta + 1.959963984540054 * se)})
-  control OVERTURNED  returns OVERTURNED in 7.0% of 2000  breakdown={'SURVIVES': 3, 'WEAKENED': 1858, 'OVERTURNED': 139}
-  control SURVIVES    returns SURVIVES   in 4.3% of 2000  breakdown={'SURVIVES': 86, 'WEAKENED': 1903, 'OVERTURNED': 11}
-
-  A2 ADMISSIBLE: False
-
-==========================================================================================
-A2 ON THE REAL DATA
-==========================================================================================
-  (i)  additive AIC: composition (paper) 91.294 | free log(N_soq) placebo 91.484 | -40/N placebo 93.262
-       condition (a) placebo AIC <= 93.294: True
-       interaction with log(N_soq): HR 2.565 p 0.0195 | with -40/N: HR 2.175 p 0.00559
-  (ii) baselines with interaction p < 0.05: 14/37 = 37.8%  -> condition (b) (>=50%): False
-       WINNING baselines (p<0.05): [10, 11, 12, 13, 14, 17, 18, 20, 21, 22, 40, 43, 44, 62]
-       LOSING  baselines: [23, 24, 26, 27, 29, 31, 33, 48, 49, 51, 52, 53, 55, 56, 57, 58, 59, 61, 64, 65, 67, 68, 70]
-       paper's own b=40: p = 0.000121
-  (iii) cohort-content comparator (cumulative entries/N): interaction p = 6.52e-05  -> > 0.05: False
-
-A2 VERDICT: WEAKENED
-wrote a2_out.json
+  control OVERTURNED  returns OVERTURNED in 7.0% of 2000  breakdown={'WEAKENED': 1858, 'SURVIVES': 3, 'OVERTURNED': 139}

@@ -59,6 +59,19 @@ def build_design(df: pd.DataFrame, y: str, use_intensity: bool = False,
     return X, yv_s.to_numpy(), d
 
 
+def keep_varying(X):
+    """Drop zero-variance columns but never the intercept.
+
+    A plain `X.loc[:, X.std() > 0]` applied after `sm.add_constant` silently
+    removes `const`, because a constant column has zero variance. Every attack
+    that appends terms to the design must use this instead.
+    """
+    keep = X.std() > 0
+    if "const" in X.columns:
+        keep["const"] = True
+    return X.loc[:, keep]
+
+
 def fit(X, yv, groups=None, start=None):
     kw = {}
     if groups is not None:

@@ -1,7 +1,10 @@
 auxiliary regression allowance ~ trailing-6m cost: R2 = 0.513 (RESULTS.md: 0.513); cap-era quarters 28, events 43
 observed joint model: momentum HR 6.160 p 3e-09 | regulatory residual HR 0.895 (0.512-1.565) p 0.698   (RESULTS.md: 6.160 and 0.895, p = 0.70)
 effect grid (deciles of the momentum coefficient): theta x 1.8181; HR range 1.199 to 6.160
+residual SD 0.8802 per 500 GBP/yr; momentum SD 0.5287; corr(momentum, residual) = -0.6186
 
 ==========================================================================================
-A4 CONTROLS (200 repetitions x 500 draws per grid point)
+A4 CONTROLS (2000 repetitions, each 10 grid points x 2000 draws)
 ==========================================================================================
+    OVERTURNED rep 200/2000  running rate 1.000  (148s)
+    OVERTURNED rep 400/2000  running rate 1.000  (291s)

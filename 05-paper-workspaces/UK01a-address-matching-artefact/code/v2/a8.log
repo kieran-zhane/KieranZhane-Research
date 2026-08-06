@@ -1,0 +1,5 @@
+  band F: se=0.17496 observed OR=0.92056 MDE OR=1.63259
+  band E: se=0.07866 observed OR=1.08436 MDE OR=1.24654
+CONTROL FALSE: one tenth of the events
+CONTROL FALSE MDE=1.7371 pass=False
+CONTROL TRUE: 200 replicates at the computed MDE

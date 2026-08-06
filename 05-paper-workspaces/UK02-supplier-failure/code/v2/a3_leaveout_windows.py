@@ -53,6 +53,7 @@ def refit(y, s, L):
 
 
 def verdict(y, collect=False):
+    """Returns (verdict_full_reading, detail). detail carries the subfamily reading too."""
     sub, full5 = [], []
     for (s, L) in WINDOWS:
         r = refit(y, s, L)
@@ -64,19 +65,23 @@ def verdict(y, collect=False):
         if L <= 5 and r["ev"] >= 15:
             full5.append(r)
     if not sub:
-        return "OVERTURNED", {}
+        return "OVERTURNED", {"v_sub": "OVERTURNED"}
     covers = sum(1 for r in sub if r["lo"] <= 1.0 <= r["hi"]) / len(sub)
     minhr = min(r["hr"] for r in sub)
     bad5_full = [r for r in full5 if r["p"] > 0.05]
     bad5_sub = [r for r in sub if r["L"] <= 5 and r["ev"] >= 15 and r["p"] > 0.05]
-    if covers >= 0.25 or minhr < 1.00:
-        v = "OVERTURNED"
-    elif minhr < 1.20 or bad5_full:
-        v = "WEAKENED"
-    else:
-        v = "SURVIVES"
+
+    def adj(bad5):
+        if covers >= 0.25 or minhr < 1.00:
+            return "OVERTURNED"
+        if minhr < 1.20 or bad5:
+            return "WEAKENED"
+        return "SURVIVES"
+
+    v = adj(bad5_full)          # primary: "any window of length 5 or less" over all 414
     det = {"frac_ci_covers_1": covers, "min_hr": minhr, "n_sub": len(sub),
-           "n_bad5_full": len(bad5_full), "n_bad5_sub": len(bad5_sub)}
+           "n_bad5_full": len(bad5_full), "n_bad5_sub": len(bad5_sub),
+           "v_sub": adj(bad5_sub)}   # alternative: that clause read inside the subfamily
     if collect:
         det["subfamily"] = sub
         det["bad5_full"] = bad5_full
@@ -94,22 +99,34 @@ ctrl = {}
 
 lin_o = b_m2a * SQ * crisis
 mu_o = np.exp(LOGOFF + calibrate_intercept(LOGOFF, lin_o, 51.0) + lin_o)
-vs = [verdict(rng.poisson(mu_o).astype(float))[0] for _ in range(B)]
+res = [verdict(rng.poisson(mu_o).astype(float)) for _ in range(B)]
+vs = [r[0] for r in res]
+vsub = [r[1]["v_sub"] for r in res]
 r_o = float(np.mean([v == "OVERTURNED" for v in vs]))
-ctrl["OVERTURNED"] = {"rate": r_o, "draws": B, "counts": {v: int(vs.count(v)) for v in set(vs)},
+r_o_sub = float(np.mean([v == "OVERTURNED" for v in vsub]))
+ctrl["OVERTURNED"] = {"rate": r_o, "rate_subfamily_reading": r_o_sub, "draws": B,
+                      "counts": {v: int(vs.count(v)) for v in set(vs)},
                       "dgp": "margin acts only in 2021Q3-2022Q1, flat elsewhere"}
-print(f"  control OVERTURNED  {r_o:.1%} of {B}  {ctrl['OVERTURNED']['counts']}")
+print(f"  control OVERTURNED  {r_o:.1%} of {B}  {ctrl['OVERTURNED']['counts']}"
+      f"   [subfamily reading of the length<=5 clause: {r_o_sub:.1%}]")
 
 lin_s = float(np.log(1.665)) * SQ
 mu_s = np.exp(LOGOFF + calibrate_intercept(LOGOFF, lin_s, 51.0) + lin_s)
-vs = [verdict(rng.poisson(mu_s).astype(float))[0] for _ in range(B)]
+res = [verdict(rng.poisson(mu_s).astype(float)) for _ in range(B)]
+vs = [r[0] for r in res]
+vsub = [r[1]["v_sub"] for r in res]
 r_s = float(np.mean([v == "SURVIVES" for v in vs]))
-ctrl["SURVIVES"] = {"rate": r_s, "draws": B, "counts": {v: int(vs.count(v)) for v in set(vs)},
+r_s_sub = float(np.mean([v == "SURVIVES" for v in vsub]))
+ctrl["SURVIVES"] = {"rate": r_s, "rate_subfamily_reading": r_s_sub, "draws": B,
+                    "counts": {v: int(vs.count(v)) for v in set(vs)},
+                    "counts_subfamily_reading": {v: int(vsub.count(v)) for v in set(vsub)},
                     "dgp": "constant margin effect log(1.665) in all 40 quarters"}
-print(f"  control SURVIVES    {r_s:.1%} of {B}  {ctrl['SURVIVES']['counts']}")
+print(f"  control SURVIVES    {r_s:.1%} of {B}  {ctrl['SURVIVES']['counts']}"
+      f"   [subfamily reading: {r_s_sub:.1%} {ctrl['SURVIVES']['counts_subfamily_reading']}]")
 
 admissible = r_o >= 0.95 and r_s >= 0.95
-print(f"\n  A3 ADMISSIBLE: {admissible}")
+admissible_sub = r_o_sub >= 0.95 and r_s_sub >= 0.95
+print(f"\n  A3 ADMISSIBLE: {admissible}  (subfamily reading: {admissible_sub})")
 
 # ------------------------------------------------------------------ REAL DATA
 print("\n" + "=" * 90)
@@ -137,7 +154,12 @@ for r in det["bad5_full"][:5]:
           f"p {r['p']:.3g} [{r['ev']} events]")
 print(f"\nA3 VERDICT: {v}")
 
-json.dump({"attack": "A3", "admissible": bool(admissible), "controls": ctrl, "verdict": v,
+print(f"A3 VERDICT (subfamily reading of the length<=5 clause): {det['v_sub']}")
+
+json.dump({"attack": "A3", "admissible": bool(admissible),
+           "admissible_subfamily_reading": bool(admissible_sub),
+           "verdict_subfamily_reading": det["v_sub"],
+           "controls": ctrl, "verdict": v,
            "n_windows": len(WINDOWS), "n_subfamily": len(SUBFAM),
            "frac_ci_covers_1": det["frac_ci_covers_1"], "min_hr": det["min_hr"],
            "paper_window": pw, "least_favourable": sub[:5],

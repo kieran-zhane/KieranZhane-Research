@@ -2,18 +2,24 @@
 """A4 -- power of the regulatory-residual null that carries the paper's re-attribution.
 
 Registered condition (A4), minimum detectable HR per 500 GBP/yr at 80 pct power:
-  OVERTURNED if MDE HR > 1.50 (the abstract's "no hazard signal" is not licensed).
+  OVERTURNED if MDE HR > 1.50 (the abstract's "no hazard signal" is not licensed), or
+             equivalently if power at theta = 0.5 is below 0.80.
   WEAKENED   if MDE HR in [1.30, 1.50].
   SURVIVES   if MDE HR < 1.30.
-Controls: residual variance /10 must return MDE > 1.50; x10 must return MDE < 1.30.
+Controls: the residual series replaced by one of a tenth its variance must return
+OVERTURNED in >= 95 pct of 2,000 repetitions; ten times its variance must return SURVIVES
+in >= 95 pct. Each repetition is itself 10 grid points x 2,000 simulated panels, as
+registered. The fits use `pois_fit_batch`, shown equal to the paper's own estimator to
+7.4e-14 in `00b_validate_batch.py`.
 """
 import json
+import time
 
 import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-from common import SEED, load_census, pois_fit, calibrate_intercept, PROC
+from common import SEED, load_census, pois_fit, pois_fit_batch, calibrate_intercept, PROC
 
 rng = np.random.default_rng(SEED)
 d = load_census()
@@ -47,22 +53,21 @@ print(f"observed joint model: momentum HR {np.exp(B_MOM):.3f} p {obs['p'][1]:.3g
 GRID = [round(0.1 * i, 1) for i in range(1, 11)]      # derived as deciles of B_MOM
 print(f"effect grid (deciles of the momentum coefficient): theta x {B_MOM:.4f}; "
       f"HR range {np.exp(GRID[0]*B_MOM):.3f} to {np.exp(GRID[-1]*B_MOM):.3f}")
+print(f"residual SD {RES0.std(ddof=1):.4f} per 500 GBP/yr; momentum SD {MOM.std(ddof=1):.4f}; "
+      f"corr(momentum, residual) = {np.corrcoef(MOM, RES0)[0,1]:+.4f}")
 
 
 def power_curve(res, draws, gen):
-    """Rejection rate of the residual term at alpha=0.05, per grid point."""
+    """Rejection rate of the residual term at alpha = 0.05, per grid point."""
+    X = np.column_stack([ONE, MOM, res])
     out = {}
     for th in GRID:
-        b_res = th * B_MOM
-        lin = B_MOM * MOM + b_res * gen
+        lin = B_MOM * MOM + th * B_MOM * gen
         mu = np.exp(LOGOFF + calibrate_intercept(LOGOFF, lin, NEV) + lin)
-        rej = 0
-        for _ in range(draws):
-            y = rng.poisson(mu).astype(float)
-            f = pois_fit(np.column_stack([ONE, MOM, res]), y, LOGOFF)
-            if f["converged"] and np.isfinite(f["p"][2]) and f["p"][2] < 0.05:
-                rej += 1
-        out[th] = rej / draws
+        Y = rng.poisson(mu, size=(draws, len(mu))).astype(float)
+        f = pois_fit_batch(X, Y, LOGOFF)
+        ok = f["converged"] & np.isfinite(f["p"][:, 2])
+        out[th] = float(np.sum(ok & (f["p"][:, 2] < 0.05)) / draws)
     return out
 
 
@@ -78,32 +83,32 @@ def adjudicate(hr):
 
 
 # ------------------------------------------------------------------ CONTROLS FIRST
-# DEVIATION (recorded): the register asks for 2,000 repetitions of the whole MDE
-# computation, each itself 2,000 draws x 10 grid points = 4e7 fits per control. The closest
-# faithful version keeps the statistic and the thresholds unchanged and characterises its
-# repetition-to-repetition distribution with REPS repetitions of DRAWS draws per grid point.
-REPS, DRAWS = 200, 500
+REPS, DRAWS = 2000, 2000              # exactly as registered
 print("\n" + "=" * 90)
-print(f"A4 CONTROLS ({REPS} repetitions x {DRAWS} draws per grid point)")
+print(f"A4 CONTROLS ({REPS} repetitions, each 10 grid points x {DRAWS} draws)")
 print("=" * 90)
 ctrl = {}
 for tag, scale, want in [("OVERTURNED", 1.0 / np.sqrt(10.0), "OVERTURNED"),
                          ("SURVIVES", np.sqrt(10.0), "SURVIVES")]:
     r = RES0 * scale
     hrs, vs = [], []
-    for _ in range(REPS):
-        pc = power_curve(r, DRAWS, r)
-        th, hr = mde(pc)
+    t0 = time.time()
+    for i in range(REPS):
+        th, hr = mde(power_curve(r, DRAWS, r))
         hrs.append(hr)
         vs.append(adjudicate(hr))
+        if (i + 1) % 200 == 0:
+            print(f"    {tag} rep {i+1}/{REPS}  running rate "
+                  f"{np.mean([v == want for v in vs]):.3f}  ({time.time()-t0:.0f}s)", flush=True)
     rate = float(np.mean([v == want for v in vs]))
+    fin = [h for h in hrs if np.isfinite(h)]
     ctrl[tag] = {"rate": rate, "reps": REPS, "draws_per_point": DRAWS,
-                 "median_mde_hr": float(np.median(hrs)),
+                 "median_mde_hr": float(np.median(hrs)) if fin and len(fin) > REPS / 2 else None,
+                 "n_no_grid_point_reaches_80pct": int(sum(1 for h in hrs if not np.isfinite(h))),
                  "counts": {v: int(vs.count(v)) for v in set(vs)},
                  "dgp": f"regulatory residual scaled by {scale:.4f} (variance x{scale**2:.2f})"}
-    print(f"  control {tag:11s} variance x{scale**2:5.2f}  median MDE HR "
-          f"{np.median(hrs):.3f}  returns {want} in {rate:.1%} of {REPS}  "
-          f"{ctrl[tag]['counts']}")
+    print(f"  control {tag:11s} variance x{scale**2:5.2f}  returns {want} in {rate:.1%} of "
+          f"{REPS}  {ctrl[tag]['counts']}")
 
 admissible = ctrl["OVERTURNED"]["rate"] >= 0.95 and ctrl["SURVIVES"]["rate"] >= 0.95
 print(f"\n  A4 ADMISSIBLE: {admissible}")
@@ -113,10 +118,11 @@ print("\n" + "=" * 90)
 print("A4 ON THE REAL DESIGN (2,000 draws per grid point, as registered)")
 print("=" * 90)
 pc = power_curve(RES0, 2000, RES0)
-for th in GRID:
-    print(f"    theta {th:.1f}  ->  true HR per 500 GBP/yr {np.exp(th*B_MOM):7.3f}   "
-          f"power {pc[th]:.3f}{'   <-- first point at 80%' if pc[th] >= 0.80 and mde(pc)[0] == th else ''}")
 th, hr = mde(pc)
+for t_ in GRID:
+    mark = "   <-- first point at 80%" if th == t_ else ""
+    print(f"    theta {t_:.1f}  ->  true HR per 500 GBP/yr {np.exp(t_*B_MOM):7.3f}   "
+          f"power {pc[t_]:.3f}{mark}")
 v = adjudicate(hr)
 print(f"\n  minimum detectable HR at 80 pct power: {hr:.3f} (theta = {th})")
 print(f"  power at theta = 0.5 (the register's equivalent reading): {pc[0.5]:.3f} "
@@ -127,6 +133,7 @@ print(f"\nA4 VERDICT: {v}")
 
 json.dump({"attack": "A4", "admissible": bool(admissible), "controls": ctrl, "verdict": v,
            "aux_r2": float(aux.rsquared), "beta_mom": B_MOM,
+           "n_quarters": int(len(ce)), "n_events": int(NEV),
            "observed_residual_hr": float(np.exp(obs["beta"][2])),
            "observed_residual_ci": [float(obs["lo"][2]), float(obs["hi"][2])],
            "observed_residual_p": float(obs["p"][2]),

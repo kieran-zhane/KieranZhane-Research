@@ -1,0 +1,5 @@
+lodgement years 2012-2026, 2019+ share 0.7095
+CONTROL FALSE: synthetic band = deterministic function of lodgement year
+  control_false (a) year FE: n=150,018 ev=1332 F=0.00173 [0.00017,0.01761] p=7.7544e-08
+  control_false (b) 2019+: n=106,436 ev=922 F=1.09102 [0.65682,1.81225] p=0.73653
+  control_false (c) txn FE: n=150,018 ev=1332 F=1.20042 [0.7235,1.99173] p=0.47949
