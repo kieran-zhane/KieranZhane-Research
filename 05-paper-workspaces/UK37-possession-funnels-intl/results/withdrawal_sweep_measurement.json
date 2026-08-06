@@ -1866,8 +1866,8 @@
   "AUDIT": "attacks/, results/, code/ pipeline",
   "SOURCE": "data/"
  },
- "n_files_scanned": 187,
- "n_files_found": 192,
+ "n_files_scanned": 192,
+ "n_files_found": 197,
  "unreadable": [
   {
    "file": "data/raw/cbi-docs/cbi_2026q1_release.pdf",
@@ -4415,7 +4415,7 @@
    "manuscript/MANUSCRIPT.md": {
     "unit": "line",
     "n_tokens": 9,
-    "n_instances": 26,
+    "n_instances": 23,
     "n_hard": 0,
     "local_register_spans": [],
     "hits": [
@@ -4432,18 +4432,18 @@
        13,
        29,
        57,
-       77,
-       77,
-       123,
-       184,
-       262
+       75,
+       75,
+       121,
+       182,
+       256
       ],
       "lines_in_local_register": [],
       "contexts": [
        "series-specific branch, returning COLLAPSES on a panel false by construction",
-       "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals",
-       "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
-       "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis"
+       "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+       "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+       "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
       ]
      },
      {
@@ -4454,19 +4454,18 @@
       "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
-      "n": 5,
+      "n": 4,
       "lines": [
        13,
        27,
-       174,
-       202,
-       216
+       172,
+       198
       ],
       "lines_in_local_register": [],
       "contexts": [
        "ld; counts alone give 0.0470. The binding constraint is dispersion, 280.05 against an",
        "unts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against",
-       "sed standard error is 0.7860. The binding constraint is dispersion rather than thin co",
+       "2, against a realised 0.7860. The binding constraint is dispersion rather than thin co",
        "not the denominator floor is the binding constraint: the cell in which the denominato"
       ]
      },
@@ -4480,7 +4479,7 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 1,
       "lines": [
-       105
+       103
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4497,7 +4496,7 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 1,
       "lines": [
-       184
+       182
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4514,7 +4513,7 @@
       "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
       "n": 1,
       "lines": [
-       81
+       79
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4531,11 +4530,11 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       109
+       107
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "series, at `code/meas/meascore.py h_screen()`. Its signature accepts no segm"
+       "series, at `code/meas/meascore.py h_screen()`; its signature accepts no segm"
       ]
      },
      {
@@ -4548,7 +4547,7 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       184
+       182
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4565,11 +4564,11 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       210
+       206
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "dimension the estimand splits on, banks against non-banks, is the one the publisher never d"
+       "d the dimension it does split on, banks against non-banks, is the one the publisher never d"
       ]
      },
      {
@@ -4580,22 +4579,20 @@
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
-      "n": 7,
+      "n": 5,
       "lines": [
        33,
-       43,
-       65,
-       170,
-       178,
-       226,
-       268
+       168,
+       176,
+       220,
+       262
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "^ models the move as landing in a single period; the publisher's own note",
-       "oundary rather than complete in a single quarter. Two further quarters are",
-       "ere the move cannot be dated to a single quarter in the producer's own doc",
-       "bridge and so treat that gap as a single-year step. Subject to those, the"
+       "^ models the move as landing in a single period, but the relabelled popula",
+       "bridge and so treat that gap as a single-year step. Subject to those, the",
+       "log-linear trends differing by a single indicator for the post-bridge blo",
+       "45 of the 246 assembled rows, the single exception carrying fewer than two"
       ]
      }
     ]
@@ -4603,7 +4600,7 @@
    "manuscript/UK37.docx": {
     "unit": "paragraph",
     "n_tokens": 9,
-    "n_instances": 26,
+    "n_instances": 23,
     "n_hard": 0,
     "local_register_spans": [],
     "hits": [
@@ -4620,18 +4617,18 @@
        8,
        16,
        30,
-       40,
-       40,
-       63,
-       133,
-       172
+       39,
+       39,
+       62,
+       132,
+       169
       ],
       "lines_in_local_register": [],
       "contexts": [
        "series-specific branch, returning COLLAPSES on a panel false by construction",
-       "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals",
-       "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
-       "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis"
+       "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+       "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+       "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
       ]
      },
      {
@@ -4642,19 +4639,18 @@
       "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
-      "n": 5,
+      "n": 4,
       "lines": [
        8,
        15,
-       128,
-       142,
-       149
+       127,
+       140
       ],
       "lines_in_local_register": [],
       "contexts": [
        "ld; counts alone give 0.0470. The binding constraint is dispersion, 280.05 against an",
        "unts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against",
-       "sed standard error is 0.7860. The binding constraint is dispersion rather than thin co",
+       "2, against a realised 0.7860. The binding constraint is dispersion rather than thin co",
        "not the denominator floor is the binding constraint: the cell in which the denominato"
       ]
      },
@@ -4668,7 +4664,7 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 1,
       "lines": [
-       54
+       53
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4685,7 +4681,7 @@
       "conditional_because": "the operative list attaches an exception to this number",
       "n": 1,
       "lines": [
-       133
+       132
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4702,7 +4698,7 @@
       "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
       "n": 1,
       "lines": [
-       42
+       41
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4719,11 +4715,11 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       56
+       55
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "series, at code/meas/meascore.py h_screen(). Its signature accepts no segme"
+       "series, at code/meas/meascore.py h_screen(); its signature accepts no segme"
       ]
      },
      {
@@ -4736,7 +4732,7 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       133
+       132
       ],
       "lines_in_local_register": [],
       "contexts": [
@@ -4753,11 +4749,11 @@
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
       "n": 1,
       "lines": [
-       146
+       144
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "dimension the estimand splits on, banks against non-banks, is the one the publisher never d"
+       "d the dimension it does split on, banks against non-banks, is the one the publisher never d"
       ]
      },
      {
@@ -4768,22 +4764,20 @@
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
-      "n": 7,
+      "n": 5,
       "lines": [
        18,
-       23,
-       34,
-       126,
-       130,
-       154,
-       175
+       125,
+       129,
+       151,
+       172
       ],
       "lines_in_local_register": [],
       "contexts": [
-       "] models the move as landing in a single period; the publisher\u2019s own note",
-       "oundary rather than complete in a single quarter. Two further quarters are",
-       "ere the move cannot be dated to a single quarter in the producer\u2019s own doc",
-       "bridge and so treat that gap as a single-year step. Subject to those, the"
+       "] models the move as landing in a single period, but the relabelled popula",
+       "bridge and so treat that gap as a single-year step. Subject to those, the",
+       "log-linear trends differing by a single indicator for the post-bridge blo",
+       "45 of the 246 assembled rows, the single exception carrying fewer than two"
       ]
      }
     ]
@@ -13355,6 +13349,164 @@
      }
     ]
    },
+   "manuscript/MANUSCRIPT-pretrim.md": {
+    "unit": "line",
+    "n_tokens": 9,
+    "n_instances": 23,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "COLLAPSES",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 8,
+      "lines": [
+       13,
+       29,
+       57,
+       75,
+       75,
+       121,
+       182,
+       256
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 4,
+      "lines": [
+       13,
+       27,
+       172,
+       198
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.41044",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "presented as a firing",
+      "exception": "permitted ONLY inside M25's mandatory statement, as the observed maximum the detection floor exceeds",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       103
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "15 of 21",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "read as a reliability failure",
+      "exception": "permitted only as a near-threshold power rate on SYN-B",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       182
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.04",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 1 in full, the four-jurisdiction comparison: the England and Wales against Ireland matched-severity dispossession comparison at every perimete",
+      "exception": null,
+      "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
+      "n": 1,
+      "lines": [
+       79
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "H_screen",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       107
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "15 of 21",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       182
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "Banks against Non-Banks",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C30, C31, C32 and C33, the entire second full application and everything it implied: that the Central Bank of Ireland series admits the same estimand;",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       206
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 5,
+      "lines": [
+       33,
+       168,
+       176,
+       220,
+       262
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
    "manuscript/RED-TEAM-CERTIFICATION.md": {
     "unit": "line",
     "n_tokens": 66,
@@ -13989,6 +14141,272 @@
        51,
        55,
        99
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/trim1.md": {
+    "unit": "line",
+    "n_tokens": 3,
+    "n_instances": 3,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       9
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "COLLAPSES",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       11
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 1,
+      "lines": [
+       15
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/trim2.md": {
+    "unit": "line",
+    "n_tokens": 4,
+    "n_instances": 7,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "COLLAPSES",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 4,
+      "lines": [
+       21,
+       39,
+       39,
+       85
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.41044",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "presented as a firing",
+      "exception": "permitted ONLY inside M25's mandatory statement, as the observed maximum the detection floor exceeds",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       67
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "0.04",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D-Group 1 in full, the four-jurisdiction comparison: the England and Wales against Ireland matched-severity dispossession comparison at every perimete",
+      "exception": null,
+      "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
+      "n": 1,
+      "lines": [
+       43
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "H_screen",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S1 ...phrases",
+      "why": "",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       71
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/trim3.md": {
+    "unit": "line",
+    "n_tokens": 6,
+    "n_instances": 8,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "binding constraint",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 2,
+      "lines": [
+       42,
+       68
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "15 of 21",
+      "kind": "number",
+      "severity": "conditional",
+      "source": "S1 measurement_final.withdrawal_target_list.numbers",
+      "why": "read as a reliability failure",
+      "exception": "permitted only as a near-threshold power rate on SYN-B",
+      "conditional_because": "the operative list attaches an exception to this number",
+      "n": 1,
+      "lines": [
+       52
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "15 of 21",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S2 repair-round additions",
+      "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       52
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "COLLAPSES",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       52
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "Banks against Non-Banks",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C30, C31, C32 and C33, the entire second full application and everything it implied: that the Central Bank of Ireland series admits the same estimand;",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       76
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 2,
+      "lines": [
+       38,
+       46
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     }
+    ]
+   },
+   "manuscript/trim4.md": {
+    "unit": "line",
+    "n_tokens": 2,
+    "n_instances": 2,
+    "n_hard": 0,
+    "local_register_spans": [],
+    "hits": [
+     {
+      "token": "COLLAPSES",
+      "kind": "phrase",
+      "severity": "conditional",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
+      "exception": null,
+      "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
+      "n": 1,
+      "lines": [
+       49
+      ],
+      "lines_in_local_register": [],
+      "contexts": []
+     },
+     {
+      "token": "single",
+      "kind": "phrase",
+      "severity": "soft",
+      "source": "S3 round-3 withdrawn claims",
+      "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
+      "exception": null,
+      "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
+      "n": 1,
+      "lines": [
+       13
       ],
       "lines_in_local_register": [],
       "contexts": []
@@ -18677,11 +19095,6 @@
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "context": "literal linear trend and gives 292.76921. A derived grid over grain, se",
-    "why": "digit immediately before: part of a longer number"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
     "context": "r the segment specification and 292.76921 under the literal one. UNDERPO",
     "why": "digit immediately before: part of a longer number"
    },
@@ -18692,12 +19105,17 @@
    },
    {
     "file": "manuscript/UK37.docx",
-    "context": "literal linear trend and gives 292.76921. A derived grid over grain, se",
+    "context": "r the segment specification and 292.76921 under the literal one. UNDERPO",
     "why": "digit immediately before: part of a longer number"
    },
    {
     "file": "manuscript/UK37.docx",
-    "context": "r the segment specification and 292.76921 under the literal one. UNDERPO",
+    "context": "-bridge block, so 280.05281 and 292.76921 are close relatives rather tha",
+    "why": "digit immediately before: part of a longer number"
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "context": "literal linear trend and gives 292.76921. A derived grid over grain, se",
     "why": "digit immediately before: part of a longer number"
    }
   ],
@@ -18905,32 +19323,18 @@
     "text": "| **D38** | The event-floor limb of C29 as an empirical result | DROPPED AS UNTESTABLE. It is an arithmetic consequence of two registered constants and belongs in Methods, labelled structurally empty | any sentence asser"
    },
    {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 216,
+    "file": "manuscript/sec4_discussion.md",
+    "line": 7,
     "matched": 4,
     "of": 6,
     "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
    },
    {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
+    "file": "manuscript/sec4_discussion.md",
+    "line": 19,
     "matched": 4,
     "of": 6,
     "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 149,
-    "matched": 4,
-    "of": 6,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 4,
-    "of": 6,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
    },
    {
     "file": "manuscript/sec4_discussion.md",
@@ -18952,48 +19356,6 @@
     "matched": 6,
     "of": 6,
     "text": "| **D38** | The event-floor limb of C29 as an empirical result | DROPPED AS UNTESTABLE. It is an arithmetic consequence of two registered constants and belongs in Methods, labelled structurally empty | any sentence asser"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 149,
-    "matched": 4,
-    "of": 6,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 4,
-    "of": 6,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 7,
-    "matched": 4,
-    "of": 6,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 19,
-    "matched": 4,
-    "of": 6,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 216,
-    "matched": 4,
-    "of": 6,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
-    "matched": 4,
-    "of": 6,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
    }
   ],
   "any sentence asserting the width floor binds before the event floor as a finding": [
@@ -19006,17 +19368,31 @@
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 129,
+    "line": 127,
+    "matched": 6,
+    "of": 8,
+    "text": "This is a scope statement and not a finding, placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast $\\rho_{\\text{stable}}$ formed on this "
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 65,
+    "matched": 6,
+    "of": 8,
+    "text": "This is a scope statement and not a finding, placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast \u03c1stable formed on this panel\u2019s eight a"
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "line": 95,
     "matched": 6,
     "of": 8,
     "text": "This subsection is a scope statement and not a finding, and it is placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast $\\rho_{\\text{stab"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 66,
+    "line": 65,
     "matched": 6,
     "of": 8,
-    "text": "This subsection is a scope statement and not a finding, and it is placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast \u03c1stable formed on"
+    "text": "This is a scope statement and not a finding, placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast \u03c1stable formed on this panel\u2019s eight a"
    },
    {
     "file": "manuscript/sec2_methods.md",
@@ -19033,25 +19409,11 @@
     "text": "| **D38** | The event-floor limb of C29 as an empirical result | DROPPED AS UNTESTABLE. It is an arithmetic consequence of two registered constants and belongs in Methods, labelled structurally empty | any sentence asser"
    },
    {
-    "file": "manuscript/UK37.docx",
-    "line": 66,
-    "matched": 6,
-    "of": 8,
-    "text": "This subsection is a scope statement and not a finding, and it is placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast \u03c1stable formed on"
-   },
-   {
-    "file": "manuscript/sec2_methods.md",
-    "line": 95,
-    "matched": 6,
-    "of": 8,
-    "text": "This subsection is a scope statement and not a finding, and it is placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast $\\rho_{\\text{stab"
-   },
-   {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 129,
+    "line": 127,
     "matched": 6,
     "of": 8,
-    "text": "This subsection is a scope statement and not a finding, and it is placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast $\\rho_{\\text{stab"
+    "text": "This is a scope statement and not a finding, placed in Methods so that no later sentence has to carry it. The verdict binds one estimand and one only: the log of the stable contrast $\\rho_{\\text{stable}}$ formed on this "
    }
   ],
   "any count for the cell in which the event floor fails and the width floor passes": [
@@ -19113,101 +19475,101 @@
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 77,
-    "matched": 6,
+    "line": 75,
+    "matched": 5,
     "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
+    "text": "Three power floors are fixed before any interval is inspected ^\\[6,22\\]^ and evaluated in `variant()` before any interpretation: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on ev"
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 85,
+    "line": 83,
     "matched": 7,
     "of": 7,
     "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 186,
+    "line": 184,
     "matched": 5,
     "of": 7,
     "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 198,
+    "line": 194,
     "matched": 7,
     "of": 7,
     "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 202,
-    "matched": 6,
+    "line": 198,
+    "matched": 5,
     "of": 7,
     "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 216,
+    "line": 212,
     "matched": 6,
     "of": 7,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
+    "text": "A reader who doubts a ratio formed from thousands of events looks first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative table does not"
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
-    "matched": 6,
+    "line": 222,
+    "matched": 5,
     "of": 7,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
+    "text": "What the panel does not establish is how often this table's condition arises: it is a topic-specific assembly and not a sample of published statistics, so it licenses no statement about tables in general. The failures it"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 40,
-    "matched": 6,
+    "line": 39,
+    "matched": 5,
     "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in variant(): an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor re"
+    "text": "Three power floors are fixed before any interval is inspected [6,22] and evaluated in variant() before any interpretation: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every ad"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 44,
+    "line": 43,
     "matched": 7,
     "of": 7,
     "text": "On every panel k is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product \u03d5k2 is at least 1, therefore, a width floor pass already implies an event floor pass, and t"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 134,
+    "line": 133,
     "matched": 5,
     "of": 7,
     "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 140,
+    "line": 138,
     "matched": 7,
     "of": 7,
     "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 142,
-    "matched": 6,
+    "line": 140,
+    "matched": 5,
     "of": 7,
     "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 149,
+    "line": 147,
     "matched": 6,
     "of": 7,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
+    "text": "A reader who doubts a ratio formed from thousands of events looks first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative table does not"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 6,
+    "line": 152,
+    "matched": 5,
     "of": 7,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
+    "text": "What the panel does not establish is how often this table\u2019s condition arises: it is a topic-specific assembly and not a sample of published statistics, so it licenses no statement about tables in general. The failures it"
    },
    {
     "file": "manuscript/sec2_methods.md",
@@ -19257,6 +19619,132 @@
     "matched": 6,
     "of": 7,
     "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
+   },
+   {
+    "file": "manuscript/sec3_results.md",
+    "line": 56,
+    "matched": 5,
+    "of": 7,
+    "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
+   },
+   {
+    "file": "manuscript/sec3_results.md",
+    "line": 68,
+    "matched": 7,
+    "of": 7,
+    "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
+   },
+   {
+    "file": "manuscript/sec3_results.md",
+    "line": 72,
+    "matched": 6,
+    "of": 7,
+    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 39,
+    "matched": 5,
+    "of": 7,
+    "text": "Three power floors are fixed before any interval is inspected [6,22] and evaluated in variant() before any interpretation: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every ad"
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 43,
+    "matched": 7,
+    "of": 7,
+    "text": "On every panel k is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product \u03d5k2 is at least 1, therefore, a width floor pass already implies an event floor pass, and t"
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 133,
+    "matched": 5,
+    "of": 7,
+    "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 138,
+    "matched": 7,
+    "of": 7,
+    "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 140,
+    "matched": 5,
+    "of": 7,
+    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 147,
+    "matched": 6,
+    "of": 7,
+    "text": "A reader who doubts a ratio formed from thousands of events looks first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative table does not"
+   },
+   {
+    "file": "manuscript/UK37.docx",
+    "line": 152,
+    "matched": 5,
+    "of": 7,
+    "text": "What the panel does not establish is how often this table\u2019s condition arises: it is a topic-specific assembly and not a sample of published statistics, so it licenses no statement about tables in general. The failures it"
+   },
+   {
+    "file": "manuscript/sec4_discussion.md",
+    "line": 7,
+    "matched": 6,
+    "of": 7,
+    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
+   },
+   {
+    "file": "manuscript/sec4_discussion.md",
+    "line": 19,
+    "matched": 6,
+    "of": 7,
+    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
+   },
+   {
+    "file": "code/9v_visual_abstract_measurement.py",
+    "line": 155,
+    "matched": 5,
+    "of": 7,
+    "text": "b.set_title(\"B.  The width floor fails by a factor the counts cannot explain\","
+   },
+   {
+    "file": "code/9v_visual_abstract_measurement.py",
+    "line": 208,
+    "matched": 6,
+    "of": 7,
+    "text": "\"the event floor fails while the\\nwidth floor passes, which is \""
+   },
+   {
+    "file": "figures/visual_abstract_measurement.pdf",
+    "line": 38,
+    "matched": 5,
+    "of": 7,
+    "text": "B.  The width floor fails by a factor the counts cannot explain"
+   },
+   {
+    "file": "figures/visual_abstract_measurement.pdf",
+    "line": 60,
+    "matched": 5,
+    "of": 7,
+    "text": "That count of 100 is a marginal and not a count for the cell in which the event floor fails while the"
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "line": 43,
+    "matched": 6,
+    "of": 7,
+    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
+   },
+   {
+    "file": "manuscript/sec2_methods.md",
+    "line": 51,
+    "matched": 7,
+    "of": 7,
+    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
    },
    {
     "file": "SPEC-MEASUREMENT.md",
@@ -19280,116 +19768,53 @@
     "text": "| **D38** | The event-floor limb of C29 as an empirical result | DROPPED AS UNTESTABLE. It is an arithmetic consequence of two registered constants and belongs in Methods, labelled structurally empty | any sentence asser"
    },
    {
-    "file": "manuscript/sec3_results.md",
-    "line": 56,
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 75,
+    "matched": 5,
+    "of": 7,
+    "text": "Three power floors are fixed before any interval is inspected ^\\[6,22\\]^ and evaluated in `variant()` before any interpretation: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on ev"
+   },
+   {
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 83,
+    "matched": 7,
+    "of": 7,
+    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
+   },
+   {
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 184,
     "matched": 5,
     "of": 7,
     "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
    },
    {
-    "file": "manuscript/sec3_results.md",
-    "line": 68,
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 194,
     "matched": 7,
     "of": 7,
     "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
    },
    {
-    "file": "manuscript/sec3_results.md",
-    "line": 72,
-    "matched": 6,
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 198,
+    "matched": 5,
     "of": 7,
     "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
    },
    {
-    "file": "manuscript/UK37.docx",
-    "line": 40,
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 212,
     "matched": 6,
     "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in variant(): an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor re"
+    "text": "A reader who doubts a ratio formed from thousands of events looks first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative table does not"
    },
    {
-    "file": "manuscript/UK37.docx",
-    "line": 44,
-    "matched": 7,
-    "of": 7,
-    "text": "On every panel k is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product \u03d5k2 is at least 1, therefore, a width floor pass already implies an event floor pass, and t"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 134,
+    "file": "manuscript/MANUSCRIPT.md",
+    "line": 222,
     "matched": 5,
     "of": 7,
-    "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 140,
-    "matched": 7,
-    "of": 7,
-    "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 142,
-    "matched": 6,
-    "of": 7,
-    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 149,
-    "matched": 6,
-    "of": 7,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 6,
-    "of": 7,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 7,
-    "matched": 6,
-    "of": 7,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 19,
-    "matched": 6,
-    "of": 7,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "figures/visual_abstract_measurement.pdf",
-    "line": 38,
-    "matched": 5,
-    "of": 7,
-    "text": "B.  The width floor fails by a factor the counts cannot explain"
-   },
-   {
-    "file": "figures/visual_abstract_measurement.pdf",
-    "line": 60,
-    "matched": 5,
-    "of": 7,
-    "text": "That count of 100 is a marginal and not a count for the cell in which the event floor fails while the"
-   },
-   {
-    "file": "code/9v_visual_abstract_measurement.py",
-    "line": 155,
-    "matched": 5,
-    "of": 7,
-    "text": "b.set_title(\"B.  The width floor fails by a factor the counts cannot explain\","
-   },
-   {
-    "file": "code/9v_visual_abstract_measurement.py",
-    "line": 208,
-    "matched": 6,
-    "of": 7,
-    "text": "\"the event floor fails while the\\nwidth floor passes, which is \""
+    "text": "What the panel does not establish is how often this table's condition arises: it is a topic-specific assembly and not a sample of published statistics, so it licenses no statement about tables in general. The failures it"
    },
    {
     "file": "RESULTS.md",
@@ -19397,69 +19822,6 @@
     "matched": 5,
     "of": 7,
     "text": "in which the denominator floor fails while the width floor passes is empty on"
-   },
-   {
-    "file": "manuscript/sec2_methods.md",
-    "line": 43,
-    "matched": 6,
-    "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
-   },
-   {
-    "file": "manuscript/sec2_methods.md",
-    "line": 51,
-    "matched": 7,
-    "of": 7,
-    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 77,
-    "matched": 6,
-    "of": 7,
-    "text": "Three power floors are evaluated before any interpretation, in `variant()`: an event floor of 25 on every adjudicating numerator cell, a denominator floor of 500 on every adjudicating denominator cell, and a width floor "
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 85,
-    "matched": 7,
-    "of": 7,
-    "text": "On every panel $k$ is at least 1, since the claimed span is at least as long as the two segments it contains. Whenever the product $\\phi k^2$ is at least 1, therefore, a width floor pass already implies an event floor pa"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 186,
-    "matched": 5,
-    "of": 7,
-    "text": "The procedure also attributes its failures to the right floor. The power floor overrides a favourable truth at two different floors: the width-floor control fails exactly the width floor at 21 of 21 seeds with the event "
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 198,
-    "matched": 7,
-    "of": 7,
-    "text": "The panel fails for a different reason from the one diagnosed on sheet 1.7. The 222 are the rows whose counts alone are insufficient at Poisson dispersion, their median smaller endpoint year total is 27 events, 100 of th"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 202,
-    "matched": 6,
-    "of": 7,
-    "text": "The width floor and not the denominator floor is the binding constraint: the cell in which the denominator floor fails while the width floor passes is empty on evidence, the width floor is the sole failing floor for 146 "
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 216,
-    "matched": 6,
-    "of": 7,
-    "text": "A reader who doubts a published ratio formed from thousands of events will look first at the counts behind it, and here they are reassuring. That is the wrong check. Dispersion is the one quantity a large administrative "
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
-    "matched": 6,
-    "of": 7,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
    }
   ],
   "any reading of the integrity branch's non-firing as evidence about the segment": [
@@ -19472,7 +19834,14 @@
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 256,
+    "line": 250,
+    "matched": 4,
+    "of": 6,
+    "text": "The floors are functions of the decision rather than universal constants: the width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor, since framed as a"
+   },
+   {
+    "file": "manuscript/sec4_discussion.md",
+    "line": 47,
     "matched": 4,
     "of": 6,
     "text": "The floors are functions of the decision rather than universal constants. The width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor; framed as an equi"
@@ -19492,18 +19861,11 @@
     "text": "| **D36** | C9 in its original form, that the pre segment is not contaminated so the integrity branch does not fire | M9 OVERTURNED. The branch cannot detect the shift it reads against at those dates, so its non-firing i"
    },
    {
-    "file": "manuscript/sec4_discussion.md",
-    "line": 47,
-    "matched": 4,
-    "of": 6,
-    "text": "The floors are functions of the decision rather than universal constants. The width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor; framed as an equi"
-   },
-   {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 256,
+    "line": 250,
     "matched": 4,
     "of": 6,
-    "text": "The floors are functions of the decision rather than universal constants. The width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor; framed as an equi"
+    "text": "The floors are functions of the decision rather than universal constants: the width floor of 0.20 exists to separate 1.50 from 2.20, and a user whose decision needs less resolution faces a weaker floor, since framed as a"
    }
   ],
   "any sentence implying an admissible attack stands behind the C10 workbook figures": [
@@ -19555,28 +19917,14 @@
   "any statement that the demonstration set contains more than one real series": [
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
-    "matched": 3,
-    "of": 4,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 246,
+    "line": 240,
     "matched": 3,
     "of": 4,
     "text": "The second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap: 20 documents and 186 PDF pages were assembled, and 19 of 19 main quo"
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 3,
-    "of": 4,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 164,
+    "line": 161,
     "matched": 3,
     "of": 4,
     "text": "The second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap: 20 documents and 186 PDF pages were assembled, and 19 of 19 main quo"
@@ -19597,14 +19945,7 @@
    },
    {
     "file": "manuscript/UK37.docx",
-    "line": 155,
-    "matched": 3,
-    "of": 4,
-    "text": "What the panel does not establish is how often this table\u2019s condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/UK37.docx",
-    "line": 164,
+    "line": 161,
     "matched": 3,
     "of": 4,
     "text": "The second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap: 20 documents and 186 PDF pages were assembled, and 19 of 19 main quo"
@@ -19625,14 +19966,7 @@
    },
    {
     "file": "manuscript/MANUSCRIPT.md",
-    "line": 228,
-    "matched": 3,
-    "of": 4,
-    "text": "What the panel does not establish is how often this table's condition arises. Applied to the panel the screening primitive is reportable only as a count: 245 of 245 computed published series fail the width floor, with 22"
-   },
-   {
-    "file": "manuscript/MANUSCRIPT.md",
-    "line": 246,
+    "line": 240,
     "matched": 3,
     "of": 4,
     "text": "The second full application was attempted and is deleted on the documentation branch of the specification, on evidence rather than on a collection gap: 20 documents and 186 PDF pages were assembled, and 19 of 19 main quo"
@@ -22077,18 +22411,18 @@
      13,
      29,
      57,
-     77,
-     77,
-     123,
-     184,
-     262
+     75,
+     75,
+     121,
+     182,
+     256
     ],
     "lines_in_local_register": [],
     "contexts": [
      "series-specific branch, returning COLLAPSES on a panel false by construction",
-     "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals",
-     "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
-     "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis"
+     "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+     "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+     "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
     ]
    },
    {
@@ -22099,19 +22433,18 @@
     "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
-    "n": 5,
+    "n": 4,
     "lines": [
      13,
      27,
-     174,
-     202,
-     216
+     172,
+     198
     ],
     "lines_in_local_register": [],
     "contexts": [
      "ld; counts alone give 0.0470. The binding constraint is dispersion, 280.05 against an",
      "unts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against",
-     "sed standard error is 0.7860. The binding constraint is dispersion rather than thin co",
+     "2, against a realised 0.7860. The binding constraint is dispersion rather than thin co",
      "not the denominator floor is the binding constraint: the cell in which the denominato"
     ]
    },
@@ -22125,7 +22458,7 @@
     "conditional_because": "the operative list attaches an exception to this number",
     "n": 1,
     "lines": [
-     105
+     103
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22142,7 +22475,7 @@
     "conditional_because": "the operative list attaches an exception to this number",
     "n": 1,
     "lines": [
-     184
+     182
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22159,7 +22492,7 @@
     "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
     "n": 1,
     "lines": [
-     81
+     79
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22176,11 +22509,11 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     109
+     107
     ],
     "lines_in_local_register": [],
     "contexts": [
-     "series, at `code/meas/meascore.py h_screen()`. Its signature accepts no segm"
+     "series, at `code/meas/meascore.py h_screen()`; its signature accepts no segm"
     ]
    },
    {
@@ -22193,7 +22526,7 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     184
+     182
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22210,11 +22543,11 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     210
+     206
     ],
     "lines_in_local_register": [],
     "contexts": [
-     "dimension the estimand splits on, banks against non-banks, is the one the publisher never d"
+     "d the dimension it does split on, banks against non-banks, is the one the publisher never d"
     ]
    }
   ],
@@ -22232,18 +22565,18 @@
      8,
      16,
      30,
-     40,
-     40,
-     63,
-     133,
-     172
+     39,
+     39,
+     62,
+     132,
+     169
     ],
     "lines_in_local_register": [],
     "contexts": [
      "series-specific branch, returning COLLAPSES on a panel false by construction",
-     "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals",
-     "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
-     "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis"
+     "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+     "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+     "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
     ]
    },
    {
@@ -22254,19 +22587,18 @@
     "why": "The event-floor limb as an empirical result. Sweep targets: any sentence asserting the width floor binds before the event floor as a finding, 'binding",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
-    "n": 5,
+    "n": 4,
     "lines": [
      8,
      15,
-     128,
-     142,
-     149
+     127,
+     140
     ],
     "lines_in_local_register": [],
     "contexts": [
      "ld; counts alone give 0.0470. The binding constraint is dispersion, 280.05 against an",
      "unts alone would give 0.0470. The binding constraint is dispersion, at 280.05 against",
-     "sed standard error is 0.7860. The binding constraint is dispersion rather than thin co",
+     "2, against a realised 0.7860. The binding constraint is dispersion rather than thin co",
      "not the denominator floor is the binding constraint: the cell in which the denominato"
     ]
    },
@@ -22280,7 +22612,7 @@
     "conditional_because": "the operative list attaches an exception to this number",
     "n": 1,
     "lines": [
-     54
+     53
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22297,7 +22629,7 @@
     "conditional_because": "the operative list attaches an exception to this number",
     "n": 1,
     "lines": [
-     133
+     132
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22314,7 +22646,7 @@
     "conditional_because": "two significant digits below one; too little information to identify a claim on its own",
     "n": 1,
     "lines": [
-     42
+     41
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22331,11 +22663,11 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     56
+     55
     ],
     "lines_in_local_register": [],
     "contexts": [
-     "series, at code/meas/meascore.py h_screen(). Its signature accepts no segme"
+     "series, at code/meas/meascore.py h_screen(); its signature accepts no segme"
     ]
    },
    {
@@ -22348,7 +22680,7 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     133
+     132
     ],
     "lines_in_local_register": [],
     "contexts": [
@@ -22365,11 +22697,11 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
     "n": 1,
     "lines": [
-     146
+     144
     ],
     "lines_in_local_register": [],
     "contexts": [
-     "dimension the estimand splits on, banks against non-banks, is the one the publisher never d"
+     "d the dimension it does split on, banks against non-banks, is the one the publisher never d"
     ]
    }
   ],
