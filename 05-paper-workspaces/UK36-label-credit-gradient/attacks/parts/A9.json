@@ -1,0 +1,218 @@
+{
+ "attack": "A9",
+ "claim": "C9",
+ "statistic": {
+  "england_wales": {
+   "n_cells": 168,
+   "min": 0.8696,
+   "argmin": [
+    "S0",
+    "year_eq_2022",
+    "gas_off",
+    "declared"
+   ],
+   "printed": 1.0236,
+   "printed_cell": [
+    "S3",
+    "year_ge_2022",
+    "gas_off",
+    "declared"
+   ]
+  },
+  "scotland": {
+   "n_cells": 128,
+   "min": 0.5994,
+   "argmin": [
+    "S0",
+    "year_ge_2022",
+    "gas_on",
+    "declared"
+   ],
+   "printed": 0.6744,
+   "printed_cell": [
+    "S3",
+    "all_years",
+    "gas_on",
+    "declared"
+   ]
+  },
+  "france": {
+   "n_cells": 120,
+   "min": 0.9982,
+   "argmin": [
+    "S3",
+    "year_eq_2024",
+    "gas_on",
+    "only_poverty_z"
+   ],
+   "printed": 1.0473,
+   "printed_cell": [
+    "S3",
+    "year_eq_2024",
+    "gas_off",
+    "declared"
+   ]
+  },
+  "netherlands": {
+   "n_cells": 156,
+   "min": 0.7533,
+   "argmin": [
+    "S3",
+    "year_eq_2022",
+    "gas_off",
+    "only_income_z"
+   ],
+   "printed": 0.9413,
+   "printed_cell": [
+    "S3",
+    "year_ge_2022",
+    "gas_off",
+    "declared"
+   ]
+  }
+ },
+ "registered_threshold": "OVERTURNED if for any country the enumerated minimum is more than 0.02 below the printed least-favourable value, or the argmin cell is not the printed one; else SURVIVES",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "OVERTURNED",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": false,
+ "detail": {
+  "discovered_countries": [
+   "england_wales",
+   "france",
+   "netherlands",
+   "scotland"
+  ],
+  "discovered_pipeline_rungs": [
+   "A1_fuel_control",
+   "A1s_within_gas_expo",
+   "A2_deprivation",
+   "S0_year_fe_only",
+   "S3_both_confounds",
+   "S3s_within_gas_both_confounds",
+   "england_only_S3",
+   "ew_2022plus_S3",
+   "ew_pre2022_S3",
+   "fr_2024_only_S3",
+   "gas_subsample_S0_all_fuel_expo",
+   "nl_2022plus_S3",
+   "nl_live_codes_only_S3",
+   "nl_pre2022_S3",
+   "sc_2022plus_S3",
+   "sc_pre2022_S3"
+  ],
+  "discovered_windows": [
+   "year_eq_2024",
+   "year_ge_2022",
+   "year_lt_2022"
+  ],
+  "discovered_declared_depriv": {
+   "england_wales": [
+    "depriv_pctile"
+   ],
+   "scotland": [
+    "share_dz_most_deprived_quintile"
+   ],
+   "france": [
+    "income_z",
+    "poverty_z"
+   ],
+   "netherlands": [
+    "income_z",
+    "woz_z"
+   ]
+  },
+  "control_false": {
+   "england_wales": {
+    "n_cells": 224,
+    "min": 0.7956,
+    "argmin": [
+     "S3",
+     "year_eq_2024",
+     "gas_off",
+     "only_depriv_injected"
+    ],
+    "printed": 1.0236,
+    "printed_cell": [
+     "S3",
+     "year_ge_2022",
+     "gas_off",
+     "declared"
+    ]
+   }
+  },
+  "control_false_argmin_in_injected_dimension": true,
+  "control_true": {
+   "england_wales": {
+    "n_cells": 168,
+    "min": 0.9491,
+    "argmin": [
+     "S3",
+     "year_eq_2020",
+     "gas_off",
+     "declared"
+    ],
+    "printed": 1.0236,
+    "printed_cell": [
+     "S3",
+     "year_ge_2022",
+     "gas_off",
+     "declared"
+    ]
+   },
+   "scotland": {
+    "n_cells": 128,
+    "min": 0.3029,
+    "argmin": [
+     "S0",
+     "year_ge_2022",
+     "gas_on",
+     "declared"
+    ],
+    "printed": 0.6744,
+    "printed_cell": [
+     "S3",
+     "all_years",
+     "gas_on",
+     "declared"
+    ]
+   },
+   "france": {
+    "n_cells": 120,
+    "min": 1.0343,
+    "argmin": [
+     "S0",
+     "year_eq_2024",
+     "gas_on",
+     "declared"
+    ],
+    "printed": 1.0473,
+    "printed_cell": [
+     "S3",
+     "year_eq_2024",
+     "gas_off",
+     "declared"
+    ]
+   },
+   "netherlands": {
+    "n_cells": 156,
+    "min": 0.7737,
+    "argmin": [
+     "S3",
+     "year_eq_2022",
+     "gas_off",
+     "declared"
+    ],
+    "printed": 0.9413,
+    "printed_cell": [
+     "S3",
+     "year_ge_2022",
+     "gas_off",
+     "declared"
+    ]
+   }
+  }
+ }
+}

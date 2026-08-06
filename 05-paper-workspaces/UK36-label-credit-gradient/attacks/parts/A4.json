@@ -1,0 +1,76 @@
+{
+ "attack": "A4",
+ "claim": "C4",
+ "statistic": {
+  "scotland_within_gas_S3": 0.6744,
+  "max_pair_drop": 0.8522,
+  "argmax_pair": [
+   "East Dunbartonshire",
+   "Highland"
+  ],
+  "aberdeen_pair_drop": 0.6361,
+  "n_pairs": 435
+ },
+ "registered_threshold": "OVERTURNED if the maximum rate ratio over all pair-drops reaches 1.000 or above; WEAKENED if it reaches 0.900; else SURVIVES",
+ "verdict_real": "SURVIVES",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "control_false_built_as_registered": false,
+ "control_true_built_as_registered": true,
+ "admissible": false,
+ "detail": {
+  "real_scotland": {
+   "full": 0.6743639838778847,
+   "n_areas": 30,
+   "n_pairs": 435,
+   "max_pair_drop": 0.8521657985643433,
+   "argmax_pair": [
+    "East Dunbartonshire",
+    "Highland"
+   ],
+   "min_pair_drop": 0.5411547769035555,
+   "leave_one_out_max": 0.7537454674385221,
+   "aberdeen_pair_drop": 0.6361396817704682
+  },
+  "control_false": {
+   "full": 1.3264775754953975,
+   "n_areas": 30,
+   "n_pairs": 435,
+   "max_pair_drop": 1.8269471637819918,
+   "argmax_pair": [
+    "Highland",
+    "Perth and Kinross"
+   ],
+   "min_pair_drop": 0.9170619196511358,
+   "leave_one_out_max": 1.5884083876447603,
+   "c_star": 5.999999999994543,
+   "target_0.70_hit": false,
+   "aberdeen_pair_drop": 1.027862798689933
+  },
+  "control_true": {
+   "full": 0.6912149117520603,
+   "n_areas": 30,
+   "n_pairs": 435,
+   "max_pair_drop": 0.7008312006937242,
+   "argmax_pair": [
+    "Aberdeenshire",
+    "North Ayrshire"
+   ],
+   "min_pair_drop": 0.6811637256427516,
+   "leave_one_out_max": 0.6959300595917597
+  },
+  "england_wales_comparator": {
+   "full": 1.209379732332238,
+   "n_areas": 311,
+   "n_pairs": 48205,
+   "range_pair_drops": [
+    1.179392625261119,
+    1.2344412188599945
+   ],
+   "argmax_pair": [
+    "E08000033",
+    "E08000035"
+   ]
+  }
+ }
+}

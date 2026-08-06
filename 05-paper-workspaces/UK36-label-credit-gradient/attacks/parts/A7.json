@@ -1,0 +1,107 @@
+{
+ "attack": "A7",
+ "claim": "C7",
+ "statistic": {
+  "baseline": {
+   "rr": 1.1078,
+   "ci95": [
+    0.8823,
+    1.3909
+   ],
+   "n_obs": 1388,
+   "n_areas": 286
+  },
+  "live_prefix_only": {
+   "rr": 1.05,
+   "ci95": [
+    0.8721,
+    1.2641
+   ],
+   "n_obs": 1388,
+   "n_areas": 286
+  },
+  "balanced_panel": {
+   "rr": 0.8751,
+   "ci95": [
+    0.5778,
+    1.3253
+   ],
+   "n_obs": 370,
+   "n_areas": 37
+  },
+  "max_abs_log_diff": 0.2359,
+  "threshold_log_1.10": 0.0953
+ },
+ "registered_threshold": "OVERTURNED if any variant differs from baseline by more than log(1.10) in absolute log rate ratio, or flips interval coverage of 1; WEAKENED if the largest difference is in (log 1.05, log 1.10]",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "SURVIVES",
+ "control_true_verdict": "SURVIVES",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": false,
+ "detail": {
+  "control_false": {
+   "baseline": {
+    "rr": 1.1562,
+    "ci95": [
+     1.1227,
+     1.1907
+    ],
+    "n_obs": 1388,
+    "n_areas": 286
+   },
+   "live_prefix_only": {
+    "rr": 1.1309,
+    "ci95": [
+     1.0992,
+     1.1636
+    ],
+    "n_obs": 1388,
+    "n_areas": 286
+   },
+   "balanced_panel": {
+    "rr": 1.1952,
+    "ci95": [
+     1.1465,
+     1.2461
+    ],
+    "n_obs": 370,
+    "n_areas": 37
+   },
+   "max_abs_log_diff": 0.0332
+  },
+  "control_true": {
+   "baseline": {
+    "rr": 1.1723,
+    "ci95": [
+     1.142,
+     1.2034
+    ],
+    "n_obs": 1388,
+    "n_areas": 286
+   },
+   "live_prefix_only": {
+    "rr": 1.1377,
+    "ci95": [
+     1.1077,
+     1.1685
+    ],
+    "n_obs": 1388,
+    "n_areas": 286
+   },
+   "balanced_panel": {
+    "rr": 1.2067,
+    "ci95": [
+     1.1658,
+     1.2489
+    ],
+    "n_obs": 370,
+    "n_areas": 37
+   },
+   "max_abs_log_diff": 0.03
+  },
+  "defunct_prefixes": 7870,
+  "certificates_woning_on_defunct_prefixes": 483851,
+  "balanced_gemeenten": 37
+ }
+}

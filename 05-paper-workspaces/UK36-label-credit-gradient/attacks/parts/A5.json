@@ -1,0 +1,127 @@
+{
+ "attack": "A5",
+ "claim": "C5",
+ "statistic": {
+  "pre_2015_2019": {
+   "rr": 1.1918,
+   "ci95": [
+    1.1167,
+    1.2719
+   ],
+   "n_obs": 1556,
+   "n_areas": 312
+  },
+  "post_early_2022_2023": {
+   "rr": 1.0408,
+   "ci95": [
+    0.9607,
+    1.1277
+   ],
+   "n_obs": 623,
+   "n_areas": 312
+  },
+  "post_late_2024_2025": {
+   "rr": 1.0108,
+   "ci95": [
+    0.9289,
+    1.0999
+   ],
+   "n_obs": 623,
+   "n_areas": 312
+  },
+  "pre_incl_2020_2021": {
+   "rr": 1.1726,
+   "ci95": [
+    1.0985,
+    1.2516
+   ],
+   "n_obs": 2178,
+   "n_areas": 312
+  }
+ },
+ "registered_threshold": "OVERTURNED if either post window's point estimate exceeds the pre window's, or its 95pc lower bound is above 1.10; WEAKENED if either post point is within 0.02 of the pre point; else SURVIVES",
+ "verdict_real": "SURVIVES",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "OVERTURNED",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": false,
+ "detail": {
+  "control_false": {
+   "pre_2015_2019": {
+    "rr": 1.0901,
+    "ci95": [
+     1.0732,
+     1.1072
+    ],
+    "n_obs": 1556,
+    "n_areas": 312
+   },
+   "post_early_2022_2023": {
+    "rr": 1.4467,
+    "ci95": [
+     1.4178,
+     1.4761
+    ],
+    "n_obs": 623,
+    "n_areas": 312
+   },
+   "post_late_2024_2025": {
+    "rr": 1.4453,
+    "ci95": [
+     1.4189,
+     1.4723
+    ],
+    "n_obs": 623,
+    "n_areas": 312
+   },
+   "pre_incl_2020_2021": {
+    "rr": 1.0902,
+    "ci95": [
+     1.0734,
+     1.1073
+    ],
+    "n_obs": 2178,
+    "n_areas": 312
+   }
+  },
+  "control_true": {
+   "pre_2015_2019": {
+    "rr": 1.1868,
+    "ci95": [
+     1.1728,
+     1.201
+    ],
+    "n_obs": 1556,
+    "n_areas": 312
+   },
+   "post_early_2022_2023": {
+    "rr": 1.1468,
+    "ci95": [
+     1.1171,
+     1.1772
+    ],
+    "n_obs": 623,
+    "n_areas": 312
+   },
+   "post_late_2024_2025": {
+    "rr": 1.1808,
+    "ci95": [
+     1.1548,
+     1.2075
+    ],
+    "n_obs": 623,
+    "n_areas": 312
+   },
+   "pre_incl_2020_2021": {
+    "rr": 1.1873,
+    "ci95": [
+     1.1732,
+     1.2016
+    ],
+    "n_obs": 2178,
+    "n_areas": 312
+   }
+  }
+ }
+}

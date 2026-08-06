@@ -1,0 +1,134 @@
+{
+  "attack": "A4",
+  "claim": "C4",
+  "lexicon": [
+    "withdraw",
+    "terminat",
+    "cancel",
+    "laps",
+    "remov",
+    "expire",
+    "relinquish",
+    "surrender",
+    "revoke"
+  ],
+  "control_claim_false": {
+    "g": 0.6352,
+    "verdict": "OVERTURNED",
+    "failures": [
+      "g=0.6352 above 0.005"
+    ]
+  },
+  "control_claim_true": {
+    "g": 0.0,
+    "verdict": "SURVIVES",
+    "failures": []
+  },
+  "admissible": true,
+  "real": {
+    "g": 0.0,
+    "gb_scan": {
+      "register": "GB",
+      "n_rows": 11801,
+      "string_columns": [
+        "pid",
+        "customer",
+        "project_name",
+        "connection_site",
+        "plant_type",
+        "agreement",
+        "host_to",
+        "status",
+        "proj_no",
+        "snapshot"
+      ],
+      "distinct_values_per_column": {
+        "pid": 2198,
+        "customer": 1803,
+        "project_name": 2295,
+        "connection_site": 1719,
+        "plant_type": 91,
+        "agreement": 3,
+        "host_to": 4,
+        "status": 5,
+        "proj_no": 2377,
+        "snapshot": 7
+      },
+      "g": 0.0,
+      "matched_values": {},
+      "n_matched_rows": 0
+    },
+    "ie_scan": {
+      "register": "IE",
+      "n_rows": 28,
+      "string_columns": [
+        "status",
+        "name",
+        "applicant"
+      ],
+      "distinct_values_per_column": {
+        "status": 5,
+        "name": 28,
+        "applicant": 27
+      },
+      "g": 0.2143,
+      "matched_values": {
+        "status": {
+          "Lapsed": 4,
+          "Removed": 2
+        }
+      },
+      "n_matched_rows": 6
+    },
+    "us_scan": {
+      "register": "US",
+      "n_rows": 38000,
+      "string_columns": [
+        "q_id",
+        "entity",
+        "region",
+        "q_status",
+        "type_clean",
+        "project_type"
+      ],
+      "distinct_values_per_column": {
+        "q_id": 30125,
+        "entity": 57,
+        "region": 9,
+        "q_status": 5,
+        "type_clean": 49,
+        "project_type": 1
+      },
+      "g": 0.6352,
+      "matched_values": {
+        "q_status": {
+          "withdrawn": 24137
+        }
+      },
+      "n_matched_rows": 24137
+    },
+    "ie_status_set": [
+      "Contracted",
+      "Energised",
+      "Lapsed",
+      "Live",
+      "Removed"
+    ],
+    "us_q_status_set_all": [
+      "active",
+      "operational",
+      "suspended",
+      "unknown",
+      "withdrawn"
+    ],
+    "us_q_status_set_ex_residual": [
+      "active",
+      "operational",
+      "suspended",
+      "withdrawn"
+    ],
+    "failures": [],
+    "verdict": "SURVIVES"
+  },
+  "reported_verdict": "SURVIVES"
+}

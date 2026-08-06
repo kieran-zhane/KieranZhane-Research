@@ -1,0 +1,22 @@
+{
+  "attack": "A8",
+  "claim": "C8",
+  "implementable": false,
+  "countries_recovered_both": 0,
+  "countries_required": 18,
+  "n_estimation_countries": 24,
+  "recovered_counts": {
+    "household_debt_to_gdp": 0,
+    "residential_property_price_growth": 0
+  },
+  "caption_pages": {
+    "household_debt_to_gdp": [],
+    "residential_property_price_growth": []
+  },
+  "control_false_verdict": null,
+  "control_true_verdict": null,
+  "attack_admissible": false,
+  "verdict": null,
+  "outcome": "NOT IMPLEMENTABLE, C8 DROPPED",
+  "note": "The 2021-12-09 dashboard carries country labels and axis tick labels in its text layer; the per-country values are drawn as vector bars and are not present as text. Annex II is a prose description of the indicators and carries no country values. Neither document publishes household debt to GDP or 2015-2021 residential property price growth as a country-level series: the nearest items are household debt to gross disposable income (chart 2.10), an aggregate debt-to-GDP stacked bar (chart 2.5) and one-year and three-year price changes to 2021Q2 (chart 3.13)."
+}

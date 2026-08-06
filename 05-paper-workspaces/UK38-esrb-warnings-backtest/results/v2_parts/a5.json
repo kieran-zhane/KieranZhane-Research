@@ -1,0 +1,2157 @@
+{
+  "attack": "A5",
+  "claim": "C5",
+  "control_false_verdict": "OVERTURNED",
+  "control_false": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "95.7% of the level curve has beta > +0.58 with p < 0.05",
+      "2020Q1-start refit beta +0.881 p 0.0009"
+    ],
+    "weak_flags": [
+      "2021-cohort refit not estimable at n >= 20",
+      "98.9% of the rank curve has p < 0.05"
+    ],
+    "K": 10,
+    "conditioner_set": [
+      "eba_t0_share_pct",
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "n_specs_fitted": 93,
+    "n_specs_dropped_below_20": 83,
+    "share_level_hits": 0.957,
+    "share_rank_hits": 0.9892,
+    "level_hit_specs": [
+      [],
+      [
+        "eba_t0_share_pct"
+      ],
+      [
+        "eba_pre_share_pct"
+      ],
+      [
+        "d_pre_pp"
+      ],
+      [
+        "silc_2021"
+      ],
+      [
+        "boom_hpi_15_21"
+      ],
+      [
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_hh_debt_15_21"
+      ],
+      [
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "hh_debt_gdp_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "hh_debt_gdp_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ]
+    ],
+    "worst_level": {
+      "controls": [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      "n": 23,
+      "beta": 2.0186,
+      "se": 0.3788,
+      "p": 0.0001,
+      "rank_beta": 10.8256,
+      "rank_p": 0.00015
+    },
+    "min_level_p": {
+      "controls": [
+        "eba_t0_share_pct"
+      ],
+      "n": 24,
+      "beta": 1.1146,
+      "se": 0.2074,
+      "p": 4e-05,
+      "rank_beta": 8.1047,
+      "rank_p": 1e-05,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "min_rank_p": {
+      "controls": [
+        "eba_t0_share_pct"
+      ],
+      "n": 24,
+      "beta": 1.1146,
+      "se": 0.2074,
+      "p": 4e-05,
+      "rank_beta": 8.1047,
+      "rank_p": 1e-05,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "refit_2020_start": {
+      "controls": [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21",
+        "eba_pre_share_pct"
+      ],
+      "n": 24,
+      "beta": 0.8811,
+      "se": 0.2279,
+      "p": 0.0009,
+      "rank_beta": 6.7575,
+      "rank_p": 0.00379
+    },
+    "refit_2021_cohort": null
+  },
+  "control_true_verdict": "WEAKENED",
+  "control_true_seeds": [
+    "OVERTURNED",
+    "OVERTURNED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "OVERTURNED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "OVERTURNED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED"
+  ],
+  "control_true_seed0": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "66.7% of the level curve has beta > +0.58 with p < 0.05"
+    ],
+    "weak_flags": [
+      "2021-cohort refit not estimable at n >= 20",
+      "89.2% of the rank curve has p < 0.05"
+    ],
+    "K": 10,
+    "conditioner_set": [
+      "eba_t0_share_pct",
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "n_specs_fitted": 93,
+    "n_specs_dropped_below_20": 83,
+    "share_level_hits": 0.6667,
+    "share_rank_hits": 0.8925,
+    "level_hit_specs": [
+      [],
+      [
+        "eba_t0_share_pct"
+      ],
+      [
+        "eba_pre_share_pct"
+      ],
+      [
+        "d_pre_pp"
+      ],
+      [
+        "silc_2021"
+      ],
+      [
+        "boom_hpi_15_21"
+      ],
+      [
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_hh_debt_15_21"
+      ],
+      [
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "d_pre_pp"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "eba_pre_share_pct",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "d_pre_pp",
+        "policy_2021m12"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_t0_share_pct",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_t0_share_pct",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "silc_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "policy_2021m12"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "eba_pre_share_pct",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "eba_pre_share_pct",
+        "hh_debt_gdp_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "d_pre_pp",
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "d_pre_pp",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "hh_debt_gdp_2021"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "hh_debt_gdp_2021",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21",
+        "policy_2021m12"
+      ]
+    ],
+    "worst_level": {
+      "controls": [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      "n": 23,
+      "beta": 1.4253,
+      "se": 0.3395,
+      "p": 0.00062,
+      "rank_beta": 10.1885,
+      "rank_p": 0.00033,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "min_level_p": {
+      "controls": [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      "n": 23,
+      "beta": 1.4253,
+      "se": 0.3395,
+      "p": 0.00062,
+      "rank_beta": 10.1885,
+      "rank_p": 0.00033,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "min_rank_p": {
+      "controls": [
+        "eba_t0_share_pct"
+      ],
+      "n": 24,
+      "beta": 0.6055,
+      "se": 0.1639,
+      "p": 0.0015,
+      "rank_beta": 6.7388,
+      "rank_p": 0.00012,
+      "rank_p_100k": true
+    },
+    "refit_2020_start": {
+      "controls": [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21",
+        "eba_pre_share_pct"
+      ],
+      "n": 24,
+      "beta": 0.4868,
+      "se": 0.2592,
+      "p": 0.07501,
+      "rank_beta": 4.993,
+      "rank_p": 0.03601
+    },
+    "refit_2021_cohort": null
+  },
+  "attack_admissible": false,
+  "verdict": null,
+  "real": {
+    "verdict": "WEAKENED",
+    "triggers": [],
+    "weak_flags": [
+      "8.6% of the level curve clears the bar",
+      "2021-cohort refit not estimable at n >= 20",
+      "57.0% of the rank curve has p < 0.05"
+    ],
+    "K": 10,
+    "conditioner_set": [
+      "eba_t0_share_pct",
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "n_specs_fitted": 93,
+    "n_specs_dropped_below_20": 83,
+    "share_level_hits": 0.086,
+    "share_rank_hits": 0.5699,
+    "level_hit_specs": [
+      [],
+      [
+        "silc_2021"
+      ],
+      [
+        "boom_hpi_15_21"
+      ],
+      [
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      [
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      [
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ],
+      [
+        "silc_2021",
+        "boom_hpi_15_21",
+        "policy_2021m12"
+      ]
+    ],
+    "worst_level": {
+      "controls": [
+        "silc_2021",
+        "boom_hpi_15_21"
+      ],
+      "n": 23,
+      "beta": 1.0186,
+      "se": 0.3788,
+      "p": 0.01439,
+      "rank_beta": 8.3382,
+      "rank_p": 0.00481,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "min_level_p": {
+      "controls": [
+        "silc_2021",
+        "policy_2021m12"
+      ],
+      "n": 22,
+      "beta": 0.9811,
+      "se": 0.3535,
+      "p": 0.01248,
+      "rank_beta": 7.8567,
+      "rank_p": 0.00479,
+      "p_100k": true,
+      "rank_p_100k": true
+    },
+    "min_rank_p": {
+      "controls": [
+        "eba_pre_share_pct",
+        "d_pre_pp",
+        "boom_hpi_15_21"
+      ],
+      "n": 24,
+      "beta": 0.0509,
+      "se": 0.2098,
+      "p": 0.81321,
+      "rank_beta": 8.7785,
+      "rank_p": 0.00069,
+      "rank_p_100k": true
+    },
+    "refit_2020_start": {
+      "controls": [
+        "boom_hpi_15_21",
+        "d_hh_debt_15_21",
+        "eba_pre_share_pct"
+      ],
+      "n": 24,
+      "beta": -0.1189,
+      "se": 0.2279,
+      "p": 0.61383,
+      "rank_beta": 2.6455,
+      "rank_p": 0.31061
+    },
+    "refit_2021_cohort": null,
+    "curve": [
+      {
+        "controls": [],
+        "n": 24,
+        "beta": 1.0038,
+        "se": 0.4312,
+        "p": 0.02195,
+        "rank_beta": 8.0889,
+        "rank_p": 0.00476,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct"
+        ],
+        "n": 24,
+        "beta": 0.1146,
+        "se": 0.2074,
+        "p": 0.58962,
+        "rank_beta": 4.3027,
+        "rank_p": 0.00805
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct"
+        ],
+        "n": 24,
+        "beta": 0.0143,
+        "se": 0.2224,
+        "p": 0.95,
+        "rank_beta": 4.756,
+        "rank_p": 0.0511
+      },
+      {
+        "controls": [
+          "d_pre_pp"
+        ],
+        "n": 24,
+        "beta": 0.5689,
+        "se": 0.4165,
+        "p": 0.19209,
+        "rank_beta": 7.17,
+        "rank_p": 0.03935
+      },
+      {
+        "controls": [
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.9671,
+        "se": 0.3851,
+        "p": 0.01954,
+        "rank_beta": 8.3884,
+        "rank_p": 0.00334,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 1.0132,
+        "se": 0.4418,
+        "p": 0.02436,
+        "rank_beta": 8.036,
+        "rank_p": 0.00579,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.771,
+        "se": 0.5088,
+        "p": 0.14269,
+        "rank_beta": 7.6311,
+        "rank_p": 0.02015
+      },
+      {
+        "controls": [
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.4971,
+        "se": 0.4422,
+        "p": 0.27449,
+        "rank_beta": 5.6761,
+        "rank_p": 0.0616
+      },
+      {
+        "controls": [
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.97,
+        "se": 0.4389,
+        "p": 0.02776,
+        "rank_beta": 7.5164,
+        "rank_p": 0.00536,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct"
+        ],
+        "n": 24,
+        "beta": 0.0388,
+        "se": 0.2048,
+        "p": 0.85351,
+        "rank_beta": 4.5418,
+        "rank_p": 0.008
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp"
+        ],
+        "n": 24,
+        "beta": 0.0388,
+        "se": 0.2048,
+        "p": 0.85351,
+        "rank_beta": 5.0318,
+        "rank_p": 0.0114
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.1359,
+        "se": 0.2212,
+        "p": 0.54737,
+        "rank_beta": 3.4855,
+        "rank_p": 0.0391
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.1252,
+        "se": 0.2093,
+        "p": 0.55957,
+        "rank_beta": 4.2294,
+        "rank_p": 0.0097
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.1137,
+        "se": 0.2351,
+        "p": 0.63762,
+        "rank_beta": 4.3448,
+        "rank_p": 0.02105
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.0332,
+        "se": 0.2035,
+        "p": 0.87416,
+        "rank_beta": 3.2324,
+        "rank_p": 0.05995
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.1088,
+        "se": 0.2211,
+        "p": 0.63332,
+        "rank_beta": 4.3858,
+        "rank_p": 0.0072
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp"
+        ],
+        "n": 24,
+        "beta": 0.0388,
+        "se": 0.2048,
+        "p": 0.85351,
+        "rank_beta": 8.3199,
+        "rank_p": 0.00098,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.1079,
+        "se": 0.2169,
+        "p": 0.62227,
+        "rank_beta": 4.8786,
+        "rank_p": 0.04055
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0157,
+        "se": 0.2289,
+        "p": 0.9482,
+        "rank_beta": 4.7821,
+        "rank_p": 0.05665
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.1658,
+        "se": 0.2251,
+        "p": 0.47123,
+        "rank_beta": 5.9875,
+        "rank_p": 0.02415
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.1156,
+        "se": 0.2205,
+        "p": 0.61097,
+        "rank_beta": 2.6867,
+        "rank_p": 0.29784
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.1089,
+        "se": 0.2023,
+        "p": 0.59557,
+        "rank_beta": 3.5604,
+        "rank_p": 0.08325
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.5747,
+        "se": 0.3455,
+        "p": 0.11522,
+        "rank_beta": 6.9716,
+        "rank_p": 0.037,
+        "p_100k": true
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.558,
+        "se": 0.4311,
+        "p": 0.21614,
+        "rank_beta": 6.8203,
+        "rank_p": 0.05325
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.6744,
+        "se": 0.4575,
+        "p": 0.15654,
+        "rank_beta": 7.1675,
+        "rank_p": 0.0472
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.2373,
+        "se": 0.4186,
+        "p": 0.57647,
+        "rank_beta": 4.7027,
+        "rank_p": 0.19884
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.0234,
+        "se": 0.3786,
+        "p": 0.951,
+        "rank_beta": 4.2017,
+        "rank_p": 0.22544
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "boom_hpi_15_21"
+        ],
+        "n": 23,
+        "beta": 1.0186,
+        "se": 0.3788,
+        "p": 0.01439,
+        "rank_beta": 8.3382,
+        "rank_p": 0.00481,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 23,
+        "beta": 0.5777,
+        "se": 0.4289,
+        "p": 0.19694,
+        "rank_beta": 7.1899,
+        "rank_p": 0.0198
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": 0.6134,
+        "se": 0.4226,
+        "p": 0.16714,
+        "rank_beta": 6.0315,
+        "rank_p": 0.05005
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.9811,
+        "se": 0.3535,
+        "p": 0.01248,
+        "rank_beta": 7.8567,
+        "rank_p": 0.00479,
+        "p_100k": true,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.7609,
+        "se": 0.5439,
+        "p": 0.17654,
+        "rank_beta": 7.0556,
+        "rank_p": 0.03445
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.4994,
+        "se": 0.4565,
+        "p": 0.28839,
+        "rank_beta": 5.4594,
+        "rank_p": 0.0738
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.9607,
+        "se": 0.4503,
+        "p": 0.03444,
+        "rank_beta": 7.4578,
+        "rank_p": 0.00715,
+        "p_100k": true
+      },
+      {
+        "controls": [
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.0686,
+        "se": 0.5134,
+        "p": 0.89976,
+        "rank_beta": 4.3369,
+        "rank_p": 0.23134
+      },
+      {
+        "controls": [
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.6974,
+        "se": 0.601,
+        "p": 0.26044,
+        "rank_beta": 7.3335,
+        "rank_p": 0.0335
+      },
+      {
+        "controls": [
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.4076,
+        "se": 0.4311,
+        "p": 0.35678,
+        "rank_beta": 4.9614,
+        "rank_p": 0.0821
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "d_pre_pp"
+        ],
+        "n": 24,
+        "beta": 0.0266,
+        "se": 0.2076,
+        "p": 0.90035,
+        "rank_beta": 5.1176,
+        "rank_p": 0.02425
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.09,
+        "se": 0.2121,
+        "p": 0.66937,
+        "rank_beta": 3.6442,
+        "rank_p": 0.0373
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0509,
+        "se": 0.2098,
+        "p": 0.81321,
+        "rank_beta": 4.4925,
+        "rank_p": 0.00915
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.125,
+        "se": 0.2202,
+        "p": 0.58167,
+        "rank_beta": 4.2668,
+        "rank_p": 0.02575
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.0882,
+        "se": 0.2001,
+        "p": 0.66542,
+        "rank_beta": 3.4407,
+        "rank_p": 0.0624
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "eba_pre_share_pct",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.0912,
+        "se": 0.2154,
+        "p": 0.68037,
+        "rank_beta": 4.8913,
+        "rank_p": 0.00855
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.09,
+        "se": 0.2121,
+        "p": 0.66937,
+        "rank_beta": 4.3001,
+        "rank_p": 0.0256
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0509,
+        "se": 0.2098,
+        "p": 0.81316,
+        "rank_beta": 5.1849,
+        "rank_p": 0.0101
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.125,
+        "se": 0.2202,
+        "p": 0.58162,
+        "rank_beta": 4.8945,
+        "rank_p": 0.01575
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.0882,
+        "se": 0.2001,
+        "p": 0.66557,
+        "rank_beta": 3.9117,
+        "rank_p": 0.0576
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_pre_pp",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.0912,
+        "se": 0.2154,
+        "p": 0.68037,
+        "rank_beta": 5.3776,
+        "rank_p": 0.01615
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "silc_2021",
+          "boom_hpi_15_21"
+        ],
+        "n": 23,
+        "beta": 0.1832,
+        "se": 0.2232,
+        "p": 0.42278,
+        "rank_beta": 3.5268,
+        "rank_p": 0.0444
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "silc_2021",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 23,
+        "beta": 0.1158,
+        "se": 0.2418,
+        "p": 0.63807,
+        "rank_beta": 3.8189,
+        "rank_p": 0.039
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "silc_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": -0.0328,
+        "se": 0.2225,
+        "p": 0.88516,
+        "rank_beta": 2.274,
+        "rank_p": 0.19389
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "silc_2021",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.1615,
+        "se": 0.2486,
+        "p": 0.52867,
+        "rank_beta": 3.5105,
+        "rank_p": 0.0497
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.1671,
+        "se": 0.2437,
+        "p": 0.50207,
+        "rank_beta": 4.5446,
+        "rank_p": 0.01785
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.02,
+        "se": 0.2076,
+        "p": 0.92465,
+        "rank_beta": 3.2493,
+        "rank_p": 0.06445
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "boom_hpi_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.1032,
+        "se": 0.2204,
+        "p": 0.64967,
+        "rank_beta": 4.3002,
+        "rank_p": 0.01
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.1543,
+        "se": 0.2413,
+        "p": 0.53097,
+        "rank_beta": 2.8993,
+        "rank_p": 0.15889
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.0938,
+        "se": 0.2845,
+        "p": 0.75241,
+        "rank_beta": 5.0273,
+        "rank_p": 0.01695
+      },
+      {
+        "controls": [
+          "eba_t0_share_pct",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.0311,
+        "se": 0.2153,
+        "p": 0.88581,
+        "rank_beta": 3.2288,
+        "rank_p": 0.06025
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp",
+          "silc_2021"
+        ],
+        "n": 23,
+        "beta": 0.09,
+        "se": 0.2121,
+        "p": 0.66937,
+        "rank_beta": 7.3631,
+        "rank_p": 0.00303,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp",
+          "boom_hpi_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0509,
+        "se": 0.2098,
+        "p": 0.81321,
+        "rank_beta": 8.7785,
+        "rank_p": 0.00069,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.125,
+        "se": 0.2202,
+        "p": 0.58167,
+        "rank_beta": 8.3239,
+        "rank_p": 0.00151,
+        "rank_p_100k": true
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.0882,
+        "se": 0.2001,
+        "p": 0.66537,
+        "rank_beta": 6.3559,
+        "rank_p": 0.01355
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_pre_pp",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.0912,
+        "se": 0.2154,
+        "p": 0.68037,
+        "rank_beta": 6.3176,
+        "rank_p": 0.01545
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "silc_2021",
+          "boom_hpi_15_21"
+        ],
+        "n": 23,
+        "beta": 0.1511,
+        "se": 0.2213,
+        "p": 0.49933,
+        "rank_beta": 4.9269,
+        "rank_p": 0.0463
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "silc_2021",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 23,
+        "beta": 0.1773,
+        "se": 0.227,
+        "p": 0.44213,
+        "rank_beta": 5.5184,
+        "rank_p": 0.02685
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "silc_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": -0.0107,
+        "se": 0.2255,
+        "p": 0.9619,
+        "rank_beta": 3.1108,
+        "rank_p": 0.21799
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "silc_2021",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.0174,
+        "se": 0.2163,
+        "p": 0.93835,
+        "rank_beta": 2.6893,
+        "rank_p": 0.20774
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.2185,
+        "se": 0.2336,
+        "p": 0.36688,
+        "rank_beta": 6.1211,
+        "rank_p": 0.02615
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.1189,
+        "se": 0.2279,
+        "p": 0.61232,
+        "rank_beta": 2.6455,
+        "rank_p": 0.31543
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "boom_hpi_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.1085,
+        "se": 0.2073,
+        "p": 0.60447,
+        "rank_beta": 3.6259,
+        "rank_p": 0.08625
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0264,
+        "se": 0.256,
+        "p": 0.91875,
+        "rank_beta": 3.8434,
+        "rank_p": 0.19299
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.0203,
+        "se": 0.2444,
+        "p": 0.93545,
+        "rank_beta": 5.3462,
+        "rank_p": 0.0282
+      },
+      {
+        "controls": [
+          "eba_pre_share_pct",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.2207,
+        "se": 0.1914,
+        "p": 0.26594,
+        "rank_beta": 1.3136,
+        "rank_p": 0.51332
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "silc_2021",
+          "boom_hpi_15_21"
+        ],
+        "n": 23,
+        "beta": 0.6339,
+        "se": 0.3485,
+        "p": 0.08551,
+        "rank_beta": 6.8287,
+        "rank_p": 0.04945,
+        "p_100k": true
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "silc_2021",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 23,
+        "beta": 0.5376,
+        "se": 0.3863,
+        "p": 0.18689,
+        "rank_beta": 6.874,
+        "rank_p": 0.04355
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "silc_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": 0.3918,
+        "se": 0.3741,
+        "p": 0.31363,
+        "rank_beta": 4.8636,
+        "rank_p": 0.16529
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "silc_2021",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.1922,
+        "se": 0.2818,
+        "p": 0.50467,
+        "rank_beta": 4.3284,
+        "rank_p": 0.22119
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 24,
+        "beta": 0.6804,
+        "se": 0.489,
+        "p": 0.18234,
+        "rank_beta": 6.6541,
+        "rank_p": 0.07155
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.2132,
+        "se": 0.434,
+        "p": 0.63057,
+        "rank_beta": 4.0874,
+        "rank_p": 0.27044
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "boom_hpi_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.0283,
+        "se": 0.3812,
+        "p": 0.9404,
+        "rank_beta": 3.4541,
+        "rank_p": 0.31268
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": 0.0831,
+        "se": 0.5187,
+        "p": 0.87806,
+        "rank_beta": 4.2571,
+        "rank_p": 0.26684
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.2209,
+        "se": 0.4397,
+        "p": 0.61772,
+        "rank_beta": 4.8376,
+        "rank_p": 0.17359
+      },
+      {
+        "controls": [
+          "d_pre_pp",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.2073,
+        "se": 0.3547,
+        "p": 0.56497,
+        "rank_beta": 1.3359,
+        "rank_p": 0.70001
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021"
+        ],
+        "n": 23,
+        "beta": 0.6805,
+        "se": 0.4477,
+        "p": 0.14674,
+        "rank_beta": 6.9657,
+        "rank_p": 0.0311
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": 0.7076,
+        "se": 0.4338,
+        "p": 0.12249,
+        "rank_beta": 5.7429,
+        "rank_p": 0.0742
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "boom_hpi_15_21",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.9972,
+        "se": 0.3639,
+        "p": 0.01411,
+        "rank_beta": 7.6389,
+        "rank_p": 0.0077,
+        "p_100k": true
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 23,
+        "beta": -0.0095,
+        "se": 0.4491,
+        "p": 0.9831,
+        "rank_beta": 4.0371,
+        "rank_p": 0.22624
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.7338,
+        "se": 0.4754,
+        "p": 0.14619,
+        "rank_beta": 6.9861,
+        "rank_p": 0.0386
+      },
+      {
+        "controls": [
+          "silc_2021",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 22,
+        "beta": 0.5883,
+        "se": 0.3743,
+        "p": 0.13924,
+        "rank_beta": 5.0922,
+        "rank_p": 0.0736
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21"
+        ],
+        "n": 24,
+        "beta": -0.2616,
+        "se": 0.5571,
+        "p": 0.65452,
+        "rank_beta": 2.9379,
+        "rank_p": 0.43393
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "hh_debt_gdp_2021",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.6438,
+        "se": 0.6257,
+        "p": 0.31698,
+        "rank_beta": 6.5532,
+        "rank_p": 0.06255
+      },
+      {
+        "controls": [
+          "boom_hpi_15_21",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": 0.3415,
+        "se": 0.4379,
+        "p": 0.44893,
+        "rank_beta": 4.6461,
+        "rank_p": 0.0957
+      },
+      {
+        "controls": [
+          "hh_debt_gdp_2021",
+          "d_hh_debt_15_21",
+          "policy_2021m12"
+        ],
+        "n": 23,
+        "beta": -0.3658,
+        "se": 0.5738,
+        "p": 0.52502,
+        "rank_beta": 3.3037,
+        "rank_p": 0.38073
+      }
+    ]
+  }
+}

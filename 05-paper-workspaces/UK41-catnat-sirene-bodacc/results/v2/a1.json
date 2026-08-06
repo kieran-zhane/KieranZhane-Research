@@ -1,0 +1,79 @@
+{
+  "attack": "A1",
+  "claim": "C1",
+  "seed": 0,
+  "reps": 400,
+  "control_claim_false": {
+    "delta_frozen_recomputed": -3.4278174469255007,
+    "anchor": -3.4278174469255007,
+    "delta_perm": -3.4278174469255007,
+    "delta_perm_ci95": [
+      -3.8672880746292653,
+      -3.057239656493586
+    ],
+    "abs_diff_vs_anchor": 0.0,
+    "n_exposed_frozen": 365784,
+    "n_exposed_perm": 367048,
+    "n_exposed_covered_frozen": 365784,
+    "n_exposed_covered_perm": 365784,
+    "cells_frozen": 310,
+    "cells_perm": 310,
+    "verdict": "SURVIVES",
+    "required": "OVERTURNED",
+    "n_moved_to_missing_creation": 1264
+  },
+  "control_claim_true": {
+    "delta_frozen_recomputed": -0.10500939930084378,
+    "anchor": -0.10500939930084378,
+    "delta_perm": -0.04129684097534808,
+    "delta_perm_ci95": [
+      -0.7062073919459567,
+      0.5772810300810604
+    ],
+    "abs_diff_vs_anchor": 0.0637125583254957,
+    "n_exposed_frozen": 338245,
+    "n_exposed_perm": 367048,
+    "n_exposed_covered_frozen": 338245,
+    "n_exposed_covered_perm": 367048,
+    "cells_frozen": 309,
+    "cells_perm": 386,
+    "verdict": "SURVIVES",
+    "required": "SURVIVES",
+    "n_moved_to_missing_creation": 1747962
+  },
+  "admissible": false,
+  "reinstated_rows": 64,
+  "reinstatement_funnel": {
+    "census_rows": 43700154,
+    "commune_ok_and_creation_missing": 3417249,
+    "also_passing_closed_row_rules": 2900191,
+    "also_alive_after_2021_01_01": 64,
+    "closed_share_among_creation_missing": 1.0,
+    "closure_date_p50_among_creation_missing": 6927.0
+  },
+  "real": {
+    "delta_frozen_recomputed": -0.04034103162404469,
+    "anchor": -0.04034103162404469,
+    "delta_perm": -0.040340262291870335,
+    "delta_perm_ci95": [
+      -0.7034477249169148,
+      0.5760766335306502
+    ],
+    "abs_diff_vs_anchor": 7.693321743551529e-07,
+    "n_exposed_frozen": 367048,
+    "n_exposed_perm": 367055,
+    "n_exposed_covered_frozen": 367048,
+    "n_exposed_covered_perm": 367055,
+    "cells_frozen": 310,
+    "cells_perm": 314,
+    "verdict": "SURVIVES",
+    "reinstated_alive_exposed": 7,
+    "reinstated_alive_control": 24,
+    "reinstated_share_exposed": 1.907071147375734e-05,
+    "reinstated_share_control": 3.7460350560203935e-06,
+    "reinstated_event_rate_exposed_per_1000": 0.0,
+    "reinstated_event_rate_control_per_1000": 0.0
+  },
+  "threshold": "OVERTURNED if |Delta_perm - Delta_frozen| > 0.43 or the 95 pc interval on Delta_perm excludes -0.040; WEAKENED if the gap is in (0.20, 0.43]; else SURVIVES",
+  "verdict": "INADMISSIBLE"
+}

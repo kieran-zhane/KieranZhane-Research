@@ -482,3 +482,56 @@ Sample: core states FL, NC, SC (policies effective 2021-2025, claims 2022-2025);
 | api_cache_g1/g1_pol_TX_2022-10_p01_bb89b5e7eff5e772.csv.gz | 1,992,335 | dc92b6e050bc9700... | https://www.fema.gov/api/open/v3/NfipPolicies?%24filter=propertyState%20eq%20%27TX%27%20and%20policyEffectiveDate%20ge%20%272022-10-01T00%3A00%3A00.00 |
 | api_cache_g1/g1_pol_TX_2022-11_p00_c77950da3d1fd062.csv.gz | 4,881,590 | eb15fa8233eef4da... | https://www.fema.gov/api/open/v3/NfipPolicies?%24filter=propertyState%20eq%20%27TX%27%20and%20policyEffectiveDate%20ge%20%272022-11-01T00%3A00%3A00.00 |
 | api_cache_g1/g1_pol_TX_2022-12_p00_5ff62385f6075d44.csv.gz | 4,136,686 | 2182eef9f9af4a88... | https://www.fema.gov/api/open/v3/NfipPolicies?%24filter=propertyState%20eq%20%27TX%27%20and%20policyEffectiveDate%20ge%20%272022-12-01T00%3A00%3A00.00 |
+
+
+## v2 supplementary pull (ATT-5 back-fill test), retrieved 2026-08-06
+
+Source: OpenFEMA api/open/v3/NfipClaims, six states, loss years 2015-2021, four fields (rateMethod, dateOfLoss, yearOfLoss, censusGeoid). Public domain under the OpenFEMA Terms and Conditions.
+
+| file | bytes | sha256 | source URL |
+|---|---|---|---|
+| api_cache_v2/v2_clm_FL_2015_p00_38f3ca4a2bb60b00.csv.gz | 90,267 | 94c301d47594a10d... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_FL_2016_p00_3971e59e7b02aa8f.csv.gz | 400,678 | 996e57e7ee90cc02... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_FL_2017_p00_a4925ca5e64fac82.csv.gz | 1,428,430 | a044e5d009e22415... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_FL_2018_p00_3f28ac584bfd315a.csv.gz | 231,481 | 23d9b6fc9779738d... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_FL_2019_p00_4fdf6079ab6425f2.csv.gz | 54,284 | 90bacf336787c1b7... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_FL_2020_p00_9050f97727f05151.csv.gz | 456,431 | fa4e7e2002d820f9... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_FL_2021_p00_37edf0a7f04514fd.csv.gz | 42,671 | 1c1fe8d9a049ef02... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27FL%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+| api_cache_v2/v2_clm_MS_2015_p00_eca8fd1e64b498b4.csv.gz | 7,970 | ada24491e2a30788... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_MS_2016_p00_be35a608a531d0c5.csv.gz | 40,666 | da9324ab1179c25d... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_MS_2017_p00_e48348bcd80a589a.csv.gz | 31,554 | 9fd046c4ded40dcd... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_MS_2018_p00_bb60e5c42144d22a.csv.gz | 16,979 | c314e88ad9a183bd... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_MS_2019_p00_d293c12b62b4b52a.csv.gz | 29,437 | 546e7f8c5df1591c... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_MS_2020_p00_79498beea10a05d9.csv.gz | 64,451 | bf7bccf51d4c9175... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_MS_2021_p00_c6d8e25e5c7317ca.csv.gz | 36,360 | 08271c7e85caefe5... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27MS%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+| api_cache_v2/v2_clm_NC_2015_p00_12093541833fd037.csv.gz | 36,090 | 44ed04d76f6f68a1... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_NC_2016_p00_be43defddbb13435.csv.gz | 304,835 | bb8702a811a64e25... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_NC_2017_p00_05f28bc37a2a8caa.csv.gz | 12,378 | 1b52af406aa22e02... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_NC_2018_p00_909405575965b8ea.csv.gz | 752,509 | 975bb09cbacf42aa... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_NC_2019_p00_a89a5ac04c13df8c.csv.gz | 81,049 | ccb836440f181f38... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_NC_2020_p00_d7b25312fb6f06f0.csv.gz | 83,240 | 0ae3c15039669134... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_NC_2021_p00_3c423c2b32fcb079.csv.gz | 22,175 | cd6f57604bf93d37... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27NC%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+| api_cache_v2/v2_clm_PR_2015_p00_fcadfbb35c0f1fab.csv.gz | 123 | aa738ba5b4dbfc06... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_PR_2016_p00_adbdad92762ba90f.csv.gz | 792 | ec4e8f0a08694a8f... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_PR_2017_p00_8d36a38c13353073.csv.gz | 32,871 | 90e2844c16f9baac... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_PR_2018_p00_4653df38d1cf6f8d.csv.gz | 407 | bdb5644f43b37321... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_PR_2019_p00_62b33ac0d0c1c04b.csv.gz | 135 | 15fa418d0e59127a... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_PR_2020_p00_298d70c75a1b5e6c.csv.gz | 3,362 | 4502df5f51d4586f... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_PR_2021_p00_05f110085c97f8eb.csv.gz | 454 | 35f8d40af081314a... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27PR%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+| api_cache_v2/v2_clm_SC_2015_p00_751669929cf866bf.csv.gz | 258,618 | 36a2e94ca32c9a31... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_SC_2016_p00_2db595be31a1bf7c.csv.gz | 329,600 | 4ba20fefa2b9b6fc... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_SC_2017_p00_b3922ca89db5ec00.csv.gz | 116,759 | 384c9376e6bc9d14... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_SC_2018_p00_60e97af3ecc07f97.csv.gz | 77,062 | 20377ab9877161da... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_SC_2019_p00_25e144a6d21f5aa9.csv.gz | 10,378 | 1d3cb6c51b35be7d... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_SC_2020_p00_40f8f1d824f57b9b.csv.gz | 35,626 | d6c1147c07f24f8b... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_SC_2021_p00_dfec20bf354558f7.csv.gz | 12,659 | 723f0080c9f85b3e... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27SC%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+| api_cache_v2/v2_clm_TX_2015_p00_59fef0c5c2744314.csv.gz | 300,835 | f40e446ba4cafd6b... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202015&%24select=rat |
+| api_cache_v2/v2_clm_TX_2016_p00_50eafec537195976.csv.gz | 629,924 | 18e1a0501e5f79ad... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202016&%24select=rat |
+| api_cache_v2/v2_clm_TX_2017_p00_b6bfa691c4a5c9fd.csv.gz | 2,273,124 | bed7db26cfae50a1... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_TX_2017_p01_497c266111349dfd.csv.gz | 1,981,492 | c16c544b74986dbb... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202017&%24select=rat |
+| api_cache_v2/v2_clm_TX_2018_p00_4bd01811e52f8d4b.csv.gz | 148,903 | 3b9087ecf5ec00ec... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202018&%24select=rat |
+| api_cache_v2/v2_clm_TX_2019_p00_3d7d14b446cc0e8f.csv.gz | 635,954 | fd39549093cb8d1c... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202019&%24select=rat |
+| api_cache_v2/v2_clm_TX_2020_p00_8002aca4731c6924.csv.gz | 104,021 | 651cb7225c5550ff... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202020&%24select=rat |
+| api_cache_v2/v2_clm_TX_2021_p00_0a20324ddc2466c1.csv.gz | 115,535 | be5f31f1796194c8... | https://www.fema.gov/api/open/v3/NfipClaims?%24filter=state%20eq%20%27TX%27%20and%20yearOfLoss%20eq%202021&%24select=rat |
+
+v2 supplementary payload: 11,292,569 bytes across 43 pages. Rows by state and loss year: {"SC_2015": 5710, "SC_2016": 7265, "SC_2017": 2565, "SC_2018": 1698, "SC_2019": 227, "SC_2020": 781, "SC_2021": 277, "NC_2015": 796, "NC_2016": 6721, "NC_2017": 272, "NC_2018": 16520, "NC_2019": 1778, "NC_2020": 1821, "NC_2021": 484, "TX_2015": 6656, "TX_2016": 13928, "TX_2017": 93589, "TX_2018": 3280, "TX_2019": 13982, "TX_2020": 2286, "TX_2021": 2532, "MS_2015": 176, "MS_2016": 899, "MS_2017": 694, "MS_2018": 374, "MS_2019": 651, "MS_2020": 1410, "MS_2021": 794, "PR_2015": 2, "PR_2016": 17, "PR_2017": 734, "PR_2018": 8, "PR_2019": 2, "PR_2020": 77, "PR_2021": 9, "FL_2015": 1993, "FL_2016": 8838, "FL_2017": 31430, "FL_2018": 5100, "FL_2019": 1193, "FL_2020": 9992, "FL_2021": 933}

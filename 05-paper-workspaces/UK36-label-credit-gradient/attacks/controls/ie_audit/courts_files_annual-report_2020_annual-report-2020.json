@@ -1,0 +1,151 @@
+[{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Public Order","odp_category":"Public Order","incoming":9,"resolved":6}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Sexual Offences","odp_category":"Sexual Offences","incoming":441,"resolved":596}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Theft\/Fraud\/Robbery","odp_category":"Theft\/Fraud\/Robbery","incoming":516,"resolved":356}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":128,"resolved":243}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Firearms\/Weapon\/Possession Of Explosives\/Ammunition","odp_category":"Firearms\/Weapon\/Possession Of Explosives\/Ammunition","incoming":26,"resolved":36}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":42176,"resolved":32563}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Sexual","odp_category":"Sexual","incoming":3411,"resolved":3610}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Drugs","odp_category":"Drugs","incoming":764,"resolved":656}
+,{"jurisdiction":"Central Criminal Court","area_of_law":"Criminal","year":2020,"category":"Rape (Including Attempted Rape)","odp_category":"Rape (Including Attempted Rape)","incoming":1130,"resolved":527}
+,{"jurisdiction":"Central Criminal Court","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":92,"resolved":29}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Threaten To Kill","odp_category":"Threaten To Kill","incoming":0,"resolved":0}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Murder","odp_category":"Murder","incoming":13,"resolved":11}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Drugs","odp_category":"Drugs","incoming":3261,"resolved":2774}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Firearms","odp_category":"Firearms","incoming":979,"resolved":785}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Theft","odp_category":"Theft","incoming":4,"resolved":1}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Firearms\/Weapon\/Possession Of Explosives\/Ammunition","odp_category":"Firearms\/Weapon\/Possession Of Explosives\/Ammunition","incoming":26,"resolved":36}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Road Traffic","odp_category":"Road Traffic","incoming":30,"resolved":46}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Larceny\/Fraud\/Robbery","odp_category":"Larceny\/Fraud\/Robbery","incoming":35354,"resolved":23572}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Possession Of Firearms\/ Ammunition\/Explosive Substances","odp_category":"Possession Of Firearms\/ Ammunition\/Explosive Substances","incoming":14,"resolved":22}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":116,"resolved":97}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Assault","odp_category":"Assault","incoming":74,"resolved":88}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Manslaughter","odp_category":"Manslaughter","incoming":1,"resolved":2}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Murder","odp_category":"Murder","incoming":13,"resolved":11}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Larceny\/Fraud\/Robbery","odp_category":"Larceny\/Fraud\/Robbery","incoming":6277,"resolved":5954}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Road Traffic","odp_category":"Road Traffic","incoming":214056,"resolved":108632}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Other","odp_category":"Other","incoming":1370,"resolved":1397}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Public Order\/Assault","odp_category":"Public Order\/Assault","incoming":1291,"resolved":1321}
+,{"jurisdiction":"Central Criminal Court","area_of_law":"Criminal","year":2020,"category":"Murder (Including Attempted Murder)","odp_category":"Murder (Including Attempted Murder)","incoming":42,"resolved":29}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Sexual Offences","odp_category":"Sexual Offences","incoming":441,"resolved":596}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Assault","odp_category":"Assault","incoming":1881,"resolved":1469}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Road Traffic","odp_category":"Road Traffic","incoming":794,"resolved":894}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Larceny\/Fraud\/Robbery","odp_category":"Larceny\/Fraud\/Robbery","incoming":1432,"resolved":1557}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Road Traffic","odp_category":"Road Traffic","incoming":5925,"resolved":6622}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal Appeals","year":2020,"category":"Sexual","odp_category":"Sexual","incoming":17,"resolved":12}
+,{"jurisdiction":"Central Criminal Court","area_of_law":"Criminal","year":2020,"category":"Assault","odp_category":"Assault","incoming":73,"resolved":24}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Drugs\/Misuse Of Drugs","odp_category":"Drugs\/Misuse Of Drugs","incoming":36,"resolved":67}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Rape","odp_category":"Rape","incoming":131,"resolved":268}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Rape","odp_category":"Rape","incoming":131,"resolved":268}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":128,"resolved":243}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Public Order\/Assault","odp_category":"Public Order\/Assault","incoming":48823,"resolved":28751}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Murder","odp_category":"Murder","incoming":1,"resolved":1}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Criminal","year":2020,"category":"Road Traffic","odp_category":"Road Traffic","incoming":30,"resolved":46}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Assault","odp_category":"Assault","incoming":74,"resolved":88}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Drugs\/Misuse Of Drugs","odp_category":"Drugs\/Misuse Of Drugs","incoming":36,"resolved":67}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Manslaughter","odp_category":"Manslaughter","incoming":1,"resolved":2}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Public Order","odp_category":"Public Order","incoming":9,"resolved":6}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Other","odp_category":"Other","incoming":3358,"resolved":3139}
+,{"jurisdiction":"Special Criminal Court","area_of_law":"Criminal","year":2020,"category":"Membership Of Illegal Organisation","odp_category":"Membership Of Illegal Organisation","incoming":1,"resolved":1}
+,{"jurisdiction":"Court of Appeal","area_of_law":"Criminal","year":2020,"category":"Theft\/Fraud\/Robbery","odp_category":"Theft\/Fraud\/Robbery","incoming":516,"resolved":356}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Manslaughter","odp_category":"Manslaughter","incoming":9,"resolved":1}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Sexual","odp_category":"Sexual","incoming":1668,"resolved":1158}
+,{"jurisdiction":"Circuit Court","area_of_law":"Criminal","year":2020,"category":"Child Abuse","odp_category":"Child Abuse","incoming":48,"resolved":49}
+,{"jurisdiction":"District Court","area_of_law":"Criminal","year":2020,"category":"Drugs","odp_category":"Drugs","incoming":38635,"resolved":19206}
+,{"jurisdiction":"Central Criminal Court","area_of_law":"Criminal","year":2020,"category":"Sexual Offences","odp_category":"Sexual Offences","incoming":1574,"resolved":670}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Judicial Review (Other)","odp_category":"Judicial Review (Other)","incoming":38,"resolved":39}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Other","odp_category":"Other","incoming":2538,"resolved":1604}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Property (Other)","odp_category":"Property (Other)","incoming":152,"resolved":647}
+,{"jurisdiction":"District Court","area_of_law":"Family","year":2020,"category":"Maintenance","odp_category":"Maintenance","incoming":5055,"resolved":3926}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Domestic Violence","odp_category":"Domestic Violence","incoming":38,"resolved":38}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Nullity","odp_category":"Nullity","incoming":0,"resolved":1}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Examinership","odp_category":"Examinership","incoming":3,"resolved":4}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Judgments Marked In The Office","odp_category":"Judgments Marked In The Office","incoming":5839,"resolved":4237}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Judgment Mortgage Certs Issued","odp_category":"Judgment Mortgage Certs Issued","incoming":247,"resolved":247}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Article 40\/Habeas Corpus","odp_category":"Article 40\/Habeas Corpus","incoming":2,"resolved":1}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Family","odp_category":"Family","incoming":7,"resolved":6}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Insolvency (Corporate)","odp_category":"Insolvency (Corporate)","incoming":1,"resolved":2}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Personal Injury","odp_category":"Personal Injury","incoming":36,"resolved":42}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Proceeds Of Crime Act","odp_category":"Proceeds Of Crime Act","incoming":5,"resolved":3}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Other","odp_category":"Other","incoming":29,"resolved":39}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Personal Injury","odp_category":"Personal Injury","incoming":1045,"resolved":491}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Breach Of Contract","odp_category":"Breach Of Contract","incoming":231,"resolved":30}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"European Arrest Warrants","odp_category":"European Arrest Warrants","incoming":416,"resolved":85}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Judicial Separation","odp_category":"Judicial Separation","incoming":19,"resolved":22}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Adoption","odp_category":"Adoption","incoming":41,"resolved":35}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Personal Insolvency","odp_category":"Personal Insolvency","incoming":35,"resolved":35}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Probate: Local Registries","odp_category":"Probate: Local Registries","incoming":6325,"resolved":6669}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Commercial","odp_category":"Commercial","incoming":22,"resolved":22}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Company","odp_category":"Company","incoming":6,"resolved":12}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Extradition","odp_category":"Extradition","incoming":11,"resolved":6}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Commercial","odp_category":"Commercial","incoming":185,"resolved":133}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Chancery","odp_category":"Chancery","incoming":1552,"resolved":325}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Judicial Review (Other)","odp_category":"Judicial Review (Other)","incoming":558,"resolved":213}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Divorce","odp_category":"Divorce","incoming":5220,"resolved":3141}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Family Law (Other)","odp_category":"Family Law (Other)","incoming":242,"resolved":31}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Child Abduction","odp_category":"Child Abduction","incoming":21,"resolved":21}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Mental Health Applications","odp_category":"Mental Health Applications","incoming":125,"resolved":136}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Marriage Exemption","odp_category":"Marriage Exemption","incoming":457,"resolved":370}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Execution Orders Issued","odp_category":"Execution Orders Issued","incoming":908,"resolved":952}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Bail","odp_category":"Bail","incoming":19,"resolved":21}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Criminal","odp_category":"Criminal","incoming":10,"resolved":18}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Liquidated Debt","odp_category":"Liquidated Debt","incoming":13890,"resolved":5094}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Property (Possession)","odp_category":"Property (Possession)","incoming":272,"resolved":480}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Defamation","odp_category":"Defamation","incoming":161,"resolved":10}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Employment (Dismissal)","odp_category":"Employment (Dismissal)","incoming":2,"resolved":7}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Property (Other)","odp_category":"Property (Other)","incoming":33,"resolved":4}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Assault","odp_category":"Assault","incoming":164,"resolved":15}
+,{"jurisdiction":"District Court","area_of_law":"Family","year":2020,"category":"Family Law (Other)","odp_category":"Family Law (Other)","incoming":2225,"resolved":2172}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Judicial Separation","odp_category":"Judicial Separation","incoming":617,"resolved":273}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Nullity","odp_category":"Nullity","incoming":10,"resolved":5}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Litigious Enforcement","odp_category":"Litigious Enforcement","incoming":1954,"resolved":1954}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Licensing","odp_category":"Licensing","incoming":109,"resolved":109}
+,{"jurisdiction":"Supreme Court","area_of_law":"Supreme Court","year":2020,"category":"Appeals (Legacy)","odp_category":"Appeals (Legacy)","incoming":0,"resolved":8}
+,{"jurisdiction":"Supreme Court","area_of_law":"Supreme Court","year":2020,"category":"Applications For Leave","odp_category":"Applications For Leave","incoming":142,"resolved":158}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Judicial Review (Asylum-Related)","odp_category":"Judicial Review (Asylum-Related)","incoming":3,"resolved":40}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Security For Costs","odp_category":"Security For Costs","incoming":0,"resolved":0}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Small Claims","odp_category":"Small Claims","incoming":3557,"resolved":2707}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Other","odp_category":"Other","incoming":3095,"resolved":1568}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Personal Injury","odp_category":"Personal Injury","incoming":6682,"resolved":2556}
+,{"jurisdiction":"District Court","area_of_law":"Family","year":2020,"category":"Guardianship Custody And Access","odp_category":"Guardianship Custody And Access","incoming":8747,"resolved":7336}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Maintenance","odp_category":"Maintenance","incoming":1,"resolved":1}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Licensing","odp_category":"Licensing","incoming":12949,"resolved":12949}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Personal Insolvency","odp_category":"Personal Insolvency","incoming":2916,"resolved":3082}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Judgment Mortgage Certs Issued","odp_category":"Judgment Mortgage Certs Issued","incoming":340,"resolved":340}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Plenary","odp_category":"Plenary","incoming":8,"resolved":20}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Summary Judgment","odp_category":"Summary Judgment","incoming":16,"resolved":55}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Personal Injury","odp_category":"Personal Injury","incoming":10083,"resolved":5587}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Property (Possession)","odp_category":"Property (Possession)","incoming":55,"resolved":22}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Liquidated Debt","odp_category":"Liquidated Debt","incoming":585,"resolved":666}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Proceeds Of Crime","odp_category":"Proceeds Of Crime","incoming":35,"resolved":32}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Judicial Review (Asylum-Related)","odp_category":"Judicial Review (Asylum-Related)","incoming":355,"resolved":423}
+,{"jurisdiction":"District Court","area_of_law":"Family","year":2020,"category":"Domestic Violence","odp_category":"Domestic Violence","incoming":22970,"resolved":19383}
+,{"jurisdiction":"District Court","area_of_law":"Family","year":2020,"category":"Child Care","odp_category":"Child Care","incoming":13091,"resolved":10326}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Child Care","odp_category":"Child Care","incoming":112,"resolved":45}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Appeals To District Court","odp_category":"Appeals To District Court","incoming":103,"resolved":61}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Judgments Marked In The Office","odp_category":"Judgments Marked In The Office","incoming":720,"resolved":751}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Maintenance (Foreign)","odp_category":"Maintenance (Foreign)","incoming":97,"resolved":93}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Chancery","odp_category":"Chancery","incoming":47,"resolved":117}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Insolvency (Personal)","odp_category":"Insolvency (Personal)","incoming":10,"resolved":20}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Other","odp_category":"Other","incoming":752,"resolved":451}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Liquidated Debt","odp_category":"Liquidated Debt","incoming":1638,"resolved":1120}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Negligence","odp_category":"Negligence","incoming":210,"resolved":33}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Defamation","odp_category":"Defamation","incoming":156,"resolved":25}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Employment (Dismissal)","odp_category":"Employment (Dismissal)","incoming":3,"resolved":6}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Employment (Other)","odp_category":"Employment (Other)","incoming":1,"resolved":4}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Garda Compensation","odp_category":"Garda Compensation","incoming":117,"resolved":44}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Cohabitation","odp_category":"Cohabitation","incoming":9,"resolved":5}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Foreign Proceedings (Other)","odp_category":"Foreign Proceedings (Other)","incoming":96,"resolved":96}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Satisfaction Piece","odp_category":"Satisfaction Piece","incoming":37,"resolved":37}
+,{"jurisdiction":"Court Of Appeal","area_of_law":"Civil","year":2020,"category":"Contract","odp_category":"Contract","incoming":7,"resolved":13}
+,{"jurisdiction":"District Court","area_of_law":"Civil","year":2020,"category":"Property (Other)","odp_category":"Property (Other)","incoming":71,"resolved":115}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Employment (Other)","odp_category":"Employment (Other)","incoming":15,"resolved":10}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Regulation Of Professions","odp_category":"Regulation Of Professions","incoming":117,"resolved":44}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Habeas Corpus","odp_category":"Habeas Corpus","incoming":52,"resolved":30}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Bail","odp_category":"Bail","incoming":1898,"resolved":1829}
+,{"jurisdiction":"Circuit Court","area_of_law":"Family","year":2020,"category":"Dissolution Of Partnership","odp_category":"Dissolution Of Partnership","incoming":60,"resolved":12}
+,{"jurisdiction":"High Court","area_of_law":"Family","year":2020,"category":"Divorce","odp_category":"Divorce","incoming":46,"resolved":42}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"Care Representatives","odp_category":"Care Representatives","incoming":564,"resolved":422}
+,{"jurisdiction":"High Court","area_of_law":"Civil","year":2020,"category":"Probate: Principal Registry","odp_category":"Probate: Principal Registry","incoming":9362,"resolved":8340}
+,{"jurisdiction":"Circuit Court","area_of_law":"Civil","year":2020,"category":"District Court To Circuit Court ","odp_category":"District Court To Circuit Court ","incoming":787,"resolved":688}
+,{"jurisdiction":"Supreme Court","area_of_law":"Supreme Court","year":2020,"category":"Appeals (Current)","odp_category":"Appeals (Current)","incoming":40,"resolved":57}
+]

@@ -1,0 +1,65 @@
+{
+ "attack": "A2",
+ "claim": "C2",
+ "statistic": {
+  "S0": 0.9672,
+  "offgas_control": 1.2144,
+  "n_nongas_reversers": 2
+ },
+ "registered_threshold": "OVERTURNED if two or more of the six non-off-gas single-fuel controls reverse (S0 at or below 1.000 rising to at or above 1.150); WEAKENED if exactly one does; else SURVIVES",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "SURVIVES",
+ "control_true_verdict": "SURVIVES",
+ "admissible": false,
+ "detail": {
+  "fuel_categories": [
+   "community",
+   "electricity",
+   "lpg",
+   "mains_gas",
+   "oil",
+   "other",
+   "solid_biomass"
+  ],
+  "real": {
+   "S0": 0.9672,
+   "fsh_community": 0.9534,
+   "fsh_electricity": 1.0061,
+   "fsh_lpg": 1.197,
+   "fsh_mains_gas": 1.0755,
+   "fsh_oil": 1.2133,
+   "fsh_other": 0.9674,
+   "fsh_solid_biomass": 1.0884,
+   "offgas_share": 1.2144
+  },
+  "real_reversers": [
+   "fsh_lpg",
+   "fsh_oil"
+  ],
+  "control_false": {
+   "S0": 0.9474,
+   "fsh_community": 0.975,
+   "fsh_electricity": 0.9619,
+   "fsh_lpg": 0.9797,
+   "fsh_mains_gas": 0.976,
+   "fsh_oil": 0.9879,
+   "fsh_other": 0.9664,
+   "fsh_solid_biomass": 0.9907,
+   "offgas_share": 1.1658
+  },
+  "control_false_reversers": [],
+  "control_true": {
+   "S0": 0.5698,
+   "fsh_community": 0.5849,
+   "fsh_electricity": 0.7842,
+   "fsh_lpg": 1.0488,
+   "fsh_mains_gas": 0.8453,
+   "fsh_oil": 1.113,
+   "fsh_solid_biomass": 0.6631,
+   "offgas_share": 1.1976
+  },
+  "control_true_reversers": [],
+  "n_obs": 3424,
+  "n_areas": 312
+ }
+}

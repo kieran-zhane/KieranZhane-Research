@@ -1,0 +1,53 @@
+{
+  "attack": "A2",
+  "claim": "C2",
+  "cohort_n": 22279,
+  "footprint": [
+    "CAISO",
+    "PJM",
+    "ISO-NE",
+    "MISO"
+  ],
+  "footprint_n": 11079,
+  "control_claim_false": {
+    "w_in": 0.7458,
+    "w_out": 0.6755,
+    "delta": 0.0703,
+    "n_in": 10522,
+    "n_out": 11757,
+    "cap_in": 0.7715,
+    "cap_out": 0.7305,
+    "cap_delta": 0.041,
+    "verdict": "OVERTURNED",
+    "mask_regions": [
+      "CAISO",
+      "Southeast",
+      "West",
+      "SPP"
+    ]
+  },
+  "control_claim_true": {
+    "w_in": 0.712,
+    "w_out": 0.7054,
+    "delta": 0.0065,
+    "n_in": 11079,
+    "n_out": 11200,
+    "cap_in": 0.7584,
+    "cap_out": 0.7455,
+    "cap_delta": 0.0129,
+    "verdict": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "w_in": 0.7125,
+    "w_out": 0.7049,
+    "delta": 0.0076,
+    "n_in": 11079,
+    "n_out": 11200,
+    "cap_in": 0.7645,
+    "cap_out": 0.7409,
+    "cap_delta": 0.0236,
+    "verdict": "SURVIVES"
+  },
+  "reported_verdict": "SURVIVES"
+}

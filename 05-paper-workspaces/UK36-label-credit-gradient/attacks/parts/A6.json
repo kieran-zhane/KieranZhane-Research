@@ -1,0 +1,116 @@
+{
+ "attack": "A6",
+ "claim": "C6",
+ "statistic": {
+  "england_wales": {
+   "mde_analytic": 1.1007,
+   "mde_boot": 1.1259,
+   "n_clusters": 312
+  },
+  "scotland": {
+   "mde_analytic": 1.5754,
+   "mde_boot": 1.5413,
+   "n_clusters": 32
+  },
+  "france": {
+   "mde_analytic": 1.0841,
+   "mde_boot": 1.0876,
+   "n_clusters": 98
+  },
+  "netherlands": {
+   "mde_analytic": 1.3833,
+   "mde_boot": 1.3899,
+   "n_clusters": 286
+  }
+ },
+ "registered_threshold": "OVERTURNED if the French bootstrap MDE exceeds 1.15, or if the Scottish or Dutch bootstrap MDE falls below 1.15; WEAKENED if the French MDE lies in (1.084, 1.15]; else SURVIVES",
+ "verdict_real": "WEAKENED",
+ "control_false_verdict": "SURVIVES",
+ "control_true_verdict": "SURVIVES",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": false,
+ "detail": {
+  "real": {
+   "england_wales": {
+    "beta": 0.10643,
+    "se_analytic": 0.03425,
+    "se_boot": 0.04233,
+    "reps": 999,
+    "n_clusters": 312,
+    "mde_analytic": 1.10071,
+    "mde_boot": 1.12591,
+    "sym_boot_ci95": [
+     1.0299,
+     1.2013
+    ]
+   },
+   "scotland": {
+    "beta": 0.1112,
+    "se_analytic": 0.1622,
+    "se_boot": 0.15439,
+    "reps": 999,
+    "n_clusters": 32,
+    "mde_analytic": 1.57538,
+    "mde_boot": 1.54127,
+    "sym_boot_ci95": [
+     0.8048,
+     1.552
+    ]
+   },
+   "france": {
+    "beta": 0.05061,
+    "se_analytic": 0.02883,
+    "se_boot": 0.02997,
+    "reps": 999,
+    "n_clusters": 98,
+    "mde_analytic": 1.08415,
+    "mde_boot": 1.08761,
+    "sym_boot_ci95": [
+     0.9867,
+     1.1215
+    ]
+   },
+   "netherlands": {
+    "beta": 0.10143,
+    "se_analytic": 0.1158,
+    "se_boot": 0.11751,
+    "reps": 999,
+    "n_clusters": 286,
+    "mde_analytic": 1.38328,
+    "mde_boot": 1.38993,
+    "sym_boot_ci95": [
+     0.858,
+     1.4277
+    ]
+   }
+  },
+  "control_false_france_12_deps": {
+   "beta": 0.01307,
+   "se_analytic": 0.00936,
+   "se_boot": 0.0082,
+   "reps": 999,
+   "n_clusters": 12,
+   "mde_analytic": 1.02657,
+   "mde_boot": 1.02324,
+   "sym_boot_ci95": [
+    0.9939,
+    1.0328
+   ]
+  },
+  "control_true_france_replicated_x4": {
+   "beta": -0.0008,
+   "se_analytic": 0.00114,
+   "se_boot": 0.00114,
+   "reps": 999,
+   "n_clusters": 392,
+   "mde_analytic": 1.0032,
+   "mde_boot": 1.0032,
+   "sym_boot_ci95": [
+    0.9967,
+    1.0017
+   ]
+  },
+  "control_verdicts_use_the_french_clause_only": true
+ }
+}

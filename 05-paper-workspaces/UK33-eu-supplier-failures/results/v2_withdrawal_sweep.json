@@ -1,0 +1,611 @@
+{
+  "terms": {
+    "K1 overturned (name-level coverage)": [
+      "meets or exceeds the tally",
+      "191 dated and graded",
+      "complete[a-z]* census",
+      "exhaustive"
+    ],
+    "K3 untestable (attack A3 deleted)": [
+      "0\\.00139",
+      "regime-N honesty",
+      "is decisive",
+      "no cross-regime (incidence )?gradient"
+    ],
+    "K5 withdrawn (ES ordinal fact)": [
+      "lowest failure incidence",
+      "survives every harmonised cut",
+      "unambiguously lowest",
+      "0\\.6 to 0\\.8 per cent",
+      "one ordinal fact"
+    ],
+    "D3 imported UK-2 hazard ratios": [
+      "1\\.665",
+      "1\\.679"
+    ],
+    "D4 least-favourable cut": [
+      "-0\\.200",
+      "0\\.765"
+    ],
+    "D5 socialisation comparison": [
+      "10\\.56",
+      "2\\.12"
+    ],
+    "D8 novelty superlative": [
+      "first harmonised",
+      "Nature Energy"
+    ],
+    "D10 byte-identical reproducibility": [
+      "byte-identical"
+    ]
+  },
+  "hits": {
+    "K1 overturned (name-level coverage)": [
+      {
+        "file": "RESULTS.md",
+        "line": 175,
+        "match": "meets or exceeds the tally"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 258,
+        "match": "191 dated and graded"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 146,
+        "match": "exhaustive"
+      }
+    ],
+    "K3 untestable (attack A3 deleted)": [
+      {
+        "file": "RESULTS.md",
+        "line": 84,
+        "match": "0.00139"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 42,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 82,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 215,
+        "match": "is decisive"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 24,
+        "match": "0.00139"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 104,
+        "match": "0.00139"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 257,
+        "match": "0.00139"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 274,
+        "match": "0.00139"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 21,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 30,
+        "match": "is decisive"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 36,
+        "match": "no cross-regime gradient"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 113,
+        "match": "no cross-regime incidence gradient"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 17,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 213,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 235,
+        "match": "0.00139"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 306,
+        "match": "0.00139"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 199,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 304,
+        "match": "regime-N honesty"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 306,
+        "match": "is decisive"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 312,
+        "match": "no cross-regime incidence gradient"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 143,
+        "match": "0.00139"
+      },
+      {
+        "file": "results/v2_results.json",
+        "line": 341,
+        "match": "0.00139"
+      }
+    ],
+    "K5 withdrawn (ES ordinal fact)": [
+      {
+        "file": "RESULTS.md",
+        "line": 95,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 251,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 108,
+        "match": "unambiguously lowest"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 99,
+        "match": "0.6 to 0.8 per cent"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 95,
+        "match": "one ordinal fact"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 60,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 64,
+        "match": "unambiguously lowest"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 60,
+        "match": "one ordinal fact"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 322,
+        "match": "lowest failure incidence"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 320,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 388,
+        "match": "survives every harmonised cut"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 324,
+        "match": "unambiguously lowest"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "match": "One ordinal fact"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 320,
+        "match": "one ordinal fact"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 388,
+        "match": "One ordinal fact"
+      }
+    ],
+    "D3 imported UK-2 hazard ratios": [
+      {
+        "file": "RESULTS.md",
+        "line": 115,
+        "match": "1.665"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 255,
+        "match": "1.665"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 115,
+        "match": "1.679"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 255,
+        "match": "1.679"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 117,
+        "match": "1.665"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 117,
+        "match": "1.679"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 234,
+        "match": "1.665"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 282,
+        "match": "1.665"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 234,
+        "match": "1.679"
+      },
+      {
+        "file": "code/04_headline_attack.py",
+        "line": 282,
+        "match": "1.679"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 352,
+        "match": "1.665"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 352,
+        "match": "1.679"
+      },
+      {
+        "file": "references/VERIFICATION.md",
+        "line": 31,
+        "match": "1.665"
+      },
+      {
+        "file": "references/VERIFICATION.md",
+        "line": 31,
+        "match": "1.679"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 149,
+        "match": "1.665"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 149,
+        "match": "1.679"
+      }
+    ],
+    "D4 least-favourable cut": [
+      {
+        "file": "RESULTS.md",
+        "line": 74,
+        "match": "-0.200"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 78,
+        "match": "-0.200"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 90,
+        "match": "-0.200"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 249,
+        "match": "-0.200"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 74,
+        "match": "0.765"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 78,
+        "match": "0.765"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 91,
+        "match": "0.765"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 249,
+        "match": "0.765"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 119,
+        "match": "-0.200"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 119,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "match": "-0.200"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 296,
+        "match": "-0.200"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 302,
+        "match": "-0.200"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 312,
+        "match": "-0.200"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 386,
+        "match": "-0.200"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 296,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 300,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 302,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 312,
+        "match": "0.765"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 386,
+        "match": "0.765"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 134,
+        "match": "0.765"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 139,
+        "match": "0.765"
+      }
+    ],
+    "D5 socialisation comparison": [
+      {
+        "file": "RESULTS.md",
+        "line": 188,
+        "match": "10.56"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 188,
+        "match": "2.12"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 121,
+        "match": "10.56"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 121,
+        "match": "2.12"
+      },
+      {
+        "file": "data/raw/ember_european_wholesale_monthly.csv",
+        "line": 364,
+        "match": "2.12"
+      },
+      {
+        "file": "data/raw/ember_european_wholesale_monthly.csv",
+        "line": 914,
+        "match": "2.12"
+      },
+      {
+        "file": "data/raw/ember_european_wholesale_monthly.csv",
+        "line": 1534,
+        "match": "2.12"
+      },
+      {
+        "file": "data/raw/ember_european_wholesale_monthly.csv",
+        "line": 2603,
+        "match": "2.12"
+      },
+      {
+        "file": "data/raw/ember_european_wholesale_monthly.csv",
+        "line": 2902,
+        "match": "2.12"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 338,
+        "match": "10.56"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 376,
+        "match": "10.56"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 466,
+        "match": "10.56"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 338,
+        "match": "2.12"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 376,
+        "match": "2.12"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 466,
+        "match": "2.12"
+      },
+      {
+        "file": "results/g2_headline.json",
+        "line": 145,
+        "match": "10.56"
+      }
+    ],
+    "D8 novelty superlative": [
+      {
+        "file": "RESULTS.md",
+        "line": 148,
+        "match": "first harmonised"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 257,
+        "match": "first harmonised"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 107,
+        "match": "first harmonised"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 16,
+        "match": "Nature Energy"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 127,
+        "match": "first harmonised"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 64,
+        "match": "first harmonised"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 392,
+        "match": "Nature Energy"
+      },
+      {
+        "file": "references/VERIFICATION.md",
+        "line": 41,
+        "match": "Nature Energy"
+      },
+      {
+        "file": "references/verified.csv",
+        "line": 2,
+        "match": "Nature Energy"
+      }
+    ],
+    "D10 byte-identical reproducibility": [
+      {
+        "file": "RESULTS.md",
+        "line": 7,
+        "match": "byte-identical"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 239,
+        "match": "byte-identical"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 81,
+        "match": "byte-identical"
+      },
+      {
+        "file": "attacks/ATTACK-REGISTER-V2.md",
+        "line": 132,
+        "match": "Byte-identical"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 470,
+        "match": "byte-identical"
+      }
+    ]
+  },
+  "total": 110
+}

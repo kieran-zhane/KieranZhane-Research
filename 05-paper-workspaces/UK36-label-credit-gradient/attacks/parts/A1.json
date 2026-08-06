@@ -1,0 +1,194 @@
+{
+ "attack": "A1",
+ "claim": "C1",
+ "statistic": {
+  "england_wales": {
+   "S0_base": 0.9672,
+   "S0_cov": 0.9959,
+   "S0_cov_ub": 1.0837,
+   "S3_base": 1.1123,
+   "S3_cov": 1.1358,
+   "corr": -0.1046
+  },
+  "scotland": {
+   "S0_base": 0.9105,
+   "S0_cov": 0.9427,
+   "S0_cov_ub": 1.0431,
+   "S3_base": 1.1176,
+   "S3_cov": 1.1129,
+   "corr": 0.5558
+  },
+  "france": {
+   "S0_base": 1.0309,
+   "S0_cov": 1.0389,
+   "S0_cov_ub": 1.1181,
+   "S3_base": 1.0519,
+   "S3_cov": 1.0506,
+   "corr": 0.0436
+  },
+  "netherlands": {
+   "S0_base": 1.2094,
+   "S0_cov": 1.1709,
+   "S0_cov_ub": 1.5553,
+   "S3_base": 1.1068,
+   "S3_cov": 1.0777,
+   "corr": -0.2242
+  }
+ },
+ "registered_threshold": "OVERTURNED if in E&W or France the coverage-controlled S0 exceeds 1.000 by more than 0.02, or its 95pc upper bound is above 1.15; WEAKENED if the estimate moves by more than 0.02 without crossing those bounds; else SURVIVES",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "WEAKENED",
+ "control_true_verdict": "OVERTURNED",
+ "admissible": false,
+ "detail": {
+  "real": {
+   "england_wales": {
+    "S0_base": {
+     "rr": 0.9672,
+     "ci95": [
+      0.8872,
+      1.0546
+     ]
+    },
+    "S0_cov": {
+     "rr": 0.9959,
+     "ci95": [
+      0.9153,
+      1.0837
+     ]
+    },
+    "S3_base": {
+     "rr": 1.1123,
+     "ci95": [
+      1.0401,
+      1.1895
+     ]
+    },
+    "S3_cov": {
+     "rr": 1.1358,
+     "ci95": [
+      1.0615,
+      1.2154
+     ]
+    },
+    "corr_expo_logcov": -0.10463655347215778
+   },
+   "scotland": {
+    "S0_base": {
+     "rr": 0.9105,
+     "ci95": [
+      0.817,
+      1.0147
+     ]
+    },
+    "S0_cov": {
+     "rr": 0.9427,
+     "ci95": [
+      0.8518,
+      1.0431
+     ]
+    },
+    "S3_base": {
+     "rr": 1.1176,
+     "ci95": [
+      0.8132,
+      1.5359
+     ]
+    },
+    "S3_cov": {
+     "rr": 1.1129,
+     "ci95": [
+      0.881,
+      1.4058
+     ]
+    },
+    "corr_expo_logcov": 0.5557695783328676
+   },
+   "france": {
+    "S0_base": {
+     "rr": 1.0309,
+     "ci95": [
+      0.9402,
+      1.1304
+     ]
+    },
+    "S0_cov": {
+     "rr": 1.0389,
+     "ci95": [
+      0.9654,
+      1.1181
+     ]
+    },
+    "S3_base": {
+     "rr": 1.0519,
+     "ci95": [
+      0.9941,
+      1.1131
+     ]
+    },
+    "S3_cov": {
+     "rr": 1.0506,
+     "ci95": [
+      0.9951,
+      1.1092
+     ]
+    },
+    "corr_expo_logcov": 0.04356913745513186
+   },
+   "netherlands": {
+    "S0_base": {
+     "rr": 1.2094,
+     "ci95": [
+      0.9089,
+      1.6093
+     ]
+    },
+    "S0_cov": {
+     "rr": 1.1709,
+     "ci95": [
+      0.8816,
+      1.5553
+     ]
+    },
+    "S3_base": {
+     "rr": 1.1068,
+     "ci95": [
+      0.882,
+      1.3887
+     ]
+    },
+    "S3_cov": {
+     "rr": 1.0777,
+     "ci95": [
+      0.8637,
+      1.3446
+     ]
+    },
+    "corr_expo_logcov": -0.22420861103859302
+   }
+  },
+  "control_false": {
+   "b_star_on_log_cov": -14.0625,
+   "target_1.200_hit": true,
+   "S0_uncontrolled": 1.1997,
+   "S0_coverage_controlled": 1.0029,
+   "S0_cov_ci95": [
+    0.9966,
+    1.0092
+   ]
+  },
+  "control_true": {
+   "S0_uncontrolled": 1.2039,
+   "S0_coverage_controlled": 1.2032,
+   "S0_cov_ci95": [
+    1.1948,
+    1.2117
+   ]
+  },
+  "alternative_move_only_reading": {
+   "real": "OVERTURNED",
+   "control_false": "OVERTURNED",
+   "control_true": "SURVIVES"
+  }
+ }
+}

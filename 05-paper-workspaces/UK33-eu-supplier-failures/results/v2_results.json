@@ -1,0 +1,707 @@
+{
+  "paper": "UK-33",
+  "protocol": "adversarial v2",
+  "seed": 0,
+  "run_date": "2026-08-06",
+  "crisis_window": [
+    "2021-09-01",
+    "2022-06-30"
+  ],
+  "regimes": [
+    "CZ",
+    "DE",
+    "ES",
+    "FR",
+    "GB",
+    "NL"
+  ],
+  "attacks": {
+    "A1": {
+      "attack": "A1",
+      "claim": "K1",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "pooled_recall": 0.4,
+          "press_share": 0.0,
+          "named_share_DE": 0.3421
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "SURVIVES",
+        "passes": true,
+        "evidence": {
+          "pooled_recall": 1.0,
+          "press_share": 0.0,
+          "named_share_DE": 0.3421
+        }
+      },
+      "admissible": true,
+      "result": {
+        "attack": "A1",
+        "claim": "K1",
+        "pooled_recall": 0.6,
+        "pooled_numerator": 9,
+        "pooled_denominator": 15,
+        "press_share": 0.0,
+        "crisis_window_rows": 58,
+        "named_share_DE": 0.3421,
+        "DE_named_rows": 13,
+        "DE_official_bound": 38,
+        "per_jurisdiction": {
+          "NL": {
+            "external_names": [
+              "Naked Energy",
+              "B.V Fenor Energie",
+              "SEPA Green Energy",
+              "Anode Energie",
+              "Welkom Energie",
+              "EnergyXS"
+            ],
+            "external_n": 6,
+            "registry_crisis_n": 9,
+            "matched": [
+              "naked",
+              "sepa green",
+              "welkom"
+            ],
+            "matched_n": 3,
+            "unmatched_external": [
+              "anode",
+              "bv fenor",
+              "energyxs"
+            ],
+            "recall": 0.5
+          },
+          "CZ": {
+            "external_names": [
+              "Bohemia Energy Company",
+              "Kolibrik Energie",
+              "A-Plus Energie",
+              "Ray Energy",
+              "Microenergy"
+            ],
+            "external_n": 5,
+            "registry_crisis_n": 14,
+            "matched": [
+              "kolibrik",
+              "microenergy",
+              "ray"
+            ],
+            "matched_n": 3,
+            "unmatched_external": [
+              "aplus",
+              "bohemia energy company"
+            ],
+            "recall": 0.6
+          },
+          "BE-VL": {
+            "external_names": [
+              "Energiemaatschappij",
+              "Energy2Business",
+              "Watz"
+            ],
+            "external_n": 3,
+            "registry_crisis_n": 3,
+            "matched": [
+              "energy2business",
+              "watz"
+            ],
+            "matched_n": 2,
+            "unmatched_external": [
+              "energiemaatschappij"
+            ],
+            "recall": 0.6667
+          },
+          "FR": {
+            "external_names": [
+              "Hydroption"
+            ],
+            "external_n": 1,
+            "registry_crisis_n": 1,
+            "matched": [
+              "hydroption"
+            ],
+            "matched_n": 1,
+            "unmatched_external": [],
+            "recall": 1.0
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "status": "OVERTURNED"
+    },
+    "A2": {
+      "attack": "A2",
+      "claim": "K2",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "s_P": 0.0,
+          "margin": NaN,
+          "tau_RP": NaN,
+          "tau_RE": 1.0
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "SURVIVES",
+        "passes": true,
+        "evidence": {
+          "s_P": 1.0,
+          "margin": 0.9333,
+          "tau_RP": -1.0,
+          "tau_RE": 0.0667
+        },
+        "registered_assertion_abs_tau_RE_le_0.60": {
+          "tau_RE": 0.0667,
+          "holds": true
+        }
+      },
+      "admissible": true,
+      "result": {
+        "attack": "A2",
+        "claim": "K2",
+        "date_basis": "undated_in",
+        "s_P": 0.6766,
+        "s_L": 0.3234,
+        "s_sum": 1.0,
+        "tau_RP": -0.6,
+        "tau_RE": -0.0667,
+        "margin": 0.5333,
+        "var_L": 1.138154,
+        "var_P": 2.347091,
+        "var_R": 3.423088,
+        "cov_LP": 0.031078,
+        "F": {
+          "CZ": 14,
+          "DE": 7,
+          "ES": 3,
+          "FR": 1,
+          "GB": 27,
+          "NL": 9
+        },
+        "N": {
+          "CZ": 102.0,
+          "DE": 1411.0,
+          "ES": 397.0,
+          "FR": 25.0,
+          "GB": 49.0,
+          "NL": 19.0
+        },
+        "by_basis": {
+          "undated_in": {
+            "computable": true,
+            "var_L": 1.138153981643293,
+            "var_P": 2.347090866403978,
+            "var_R": 3.4230883835959562,
+            "cov_LP": 0.031078232225657088,
+            "s_P": 0.6765856953262038,
+            "s_L": 0.32341430467379645,
+            "s_sum": 1.0000000000000002,
+            "tau_RP": -0.6,
+            "tau_RE": -0.06666666666666667,
+            "margin": 0.5333333333333333,
+            "F": {
+              "CZ": 14,
+              "DE": 7,
+              "ES": 3,
+              "FR": 1,
+              "GB": 27,
+              "NL": 9
+            },
+            "N": {
+              "CZ": 102.0,
+              "DE": 1411.0,
+              "ES": 397.0,
+              "FR": 25.0,
+              "GB": 49.0,
+              "NL": 19.0
+            }
+          },
+          "as_recorded": {
+            "computable": false,
+            "F": {
+              "CZ": 14,
+              "DE": 0,
+              "ES": 3,
+              "FR": 1,
+              "GB": 27,
+              "NL": 9
+            },
+            "reason": "ln(F) undefined for at least one regime"
+          }
+        },
+        "verdict": "WEAKENED"
+      },
+      "status": "WEAKENED"
+    },
+    "A3": {
+      "attack": "A3",
+      "claim": "K3",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "max_tau": 0.8667,
+          "p_at_max_tau": 0.008333,
+          "sign_constancy": 0.75,
+          "n_admissible": 32
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "WEAKENED",
+        "passes": false,
+        "evidence": {
+          "max_tau": 0.0667,
+          "p_at_max_tau": 0.5,
+          "sign_constancy": 1.0,
+          "n_admissible": 32
+        },
+        "both_readings": {
+          "tau_0.067_on_every_exposure_variant": {
+            "rank_vector": {
+              "CZ": 1,
+              "DE": 5,
+              "ES": 4,
+              "FR": 6,
+              "GB": 2,
+              "NL": 3
+            },
+            "verdict": "WEAKENED",
+            "max_tau": 0.0667,
+            "p_at_max_tau": 0.5,
+            "sign_constancy": 1.0
+          },
+          "tau_0.067_on_primary_exposure_only": {
+            "rank_vector": {
+              "CZ": 1,
+              "DE": 2,
+              "ES": 3,
+              "FR": 6,
+              "GB": 5,
+              "NL": 4
+            },
+            "verdict": "OVERTURNED",
+            "max_tau": 0.8667,
+            "p_at_max_tau": 0.008333,
+            "sign_constancy": 1.0
+          }
+        },
+        "why_it_cannot_pass": "K3's registered WEAKENED rule fires if sign(tau) is constant across more than 0.90 of admissible cells. Any control that fixes one incidence vector in every cell has sign constancy 1.00 by construction, so the claim-true control returns WEAKENED for every possible choice of vector and can never return SURVIVES."
+      },
+      "admissible": false,
+      "result": null,
+      "status": "INADMISSIBLE"
+    },
+    "A4": {
+      "attack": "A4",
+      "claim": "K4",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "tau_EL": -0.7006,
+          "p_floor_true": 0.016667,
+          "tau_within": -1.0,
+          "n_withinpairs": 4
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "SURVIVES",
+        "passes": true,
+        "evidence": {
+          "tau_EL": 0.8563,
+          "p_floor_true": 0.016667,
+          "tau_within": -0.5,
+          "n_withinpairs": 4
+        }
+      },
+      "admissible": true,
+      "result": {
+        "attack": "A4",
+        "claim": "K4",
+        "tau_EL": 0.8563,
+        "reset_lag_groups": 3,
+        "group_sizes": {
+          "0.0": 1,
+          "6.0": 2,
+          "12.0": 3
+        },
+        "p_floor_true": 0.016667,
+        "p_floor_reported_in_record": 0.00139,
+        "tau_within": 0.5,
+        "n_withinpairs": 4,
+        "within_pairs": [
+          [
+            "CZ",
+            "DE",
+            "C"
+          ],
+          [
+            "CZ",
+            "FR",
+            "D"
+          ],
+          [
+            "DE",
+            "FR",
+            "C"
+          ],
+          [
+            "GB",
+            "NL",
+            "C"
+          ]
+        ],
+        "exposure": {
+          "CZ": 142.97,
+          "DE": 139.16,
+          "ES": 45.25,
+          "FR": 184.52,
+          "GB": 130.36,
+          "NL": 115.76
+        },
+        "reset_lag_months": {
+          "CZ": 12.0,
+          "DE": 12.0,
+          "ES": 0.0,
+          "FR": 12.0,
+          "GB": 6.0,
+          "NL": 6.0
+        },
+        "regime_coding_matches_exposure_file": true,
+        "verdict": "SURVIVES"
+      },
+      "status": "SURVIVES"
+    },
+    "A5": {
+      "attack": "A5",
+      "claim": "K5",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "leg_a_es_strictly_lowest": false,
+          "leg_b_q": 0.0333,
+          "leg_c_all_cells_es_lowest": false
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "SURVIVES",
+        "passes": true,
+        "evidence": {
+          "leg_a_es_strictly_lowest": true,
+          "leg_b_q": 1.0,
+          "leg_c_all_cells_es_lowest": true
+        }
+      },
+      "admissible": true,
+      "result": {
+        "attack": "A5",
+        "claim": "K5",
+        "date_basis": "undated_in",
+        "leg_a_es_strictly_lowest": false,
+        "absolute_counts": {
+          "CZ": 14,
+          "DE": 7,
+          "ES": 3,
+          "FR": 1,
+          "GB": 27,
+          "NL": 9
+        },
+        "leg_b_q": 0.2333,
+        "leg_c_all_cells_es_lowest": false,
+        "leg_c_cells": [
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity}",
+            "es_count": 0,
+            "es_incidence": 0.0,
+            "es_lowest": true
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity+gas}",
+            "es_count": 0,
+            "es_incidence": 0.0,
+            "es_lowest": true
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{gas}",
+            "es_count": 3,
+            "es_incidence": 0.007557,
+            "es_lowest": false
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity, electricity+gas}",
+            "es_count": 0,
+            "es_incidence": 0.0,
+            "es_lowest": true
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity, gas}",
+            "es_count": 3,
+            "es_incidence": 0.007557,
+            "es_lowest": false
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity+gas, gas}",
+            "es_count": 3,
+            "es_incidence": 0.007557,
+            "es_lowest": false
+          },
+          {
+            "source": "registry_gazette",
+            "fuel": "{electricity, electricity+gas, gas}",
+            "es_count": 3,
+            "es_incidence": 0.007557,
+            "es_lowest": false
+          },
+          {
+            "source": "cnmc_ceses_cal2021",
+            "fuel": "any",
+            "es_count": 22,
+            "es_incidence": 0.055416,
+            "es_lowest": false
+          }
+        ],
+        "cnmc_ceses_2021": 22,
+        "by_basis": {
+          "undated_in": {
+            "absolute_counts": {
+              "CZ": 14,
+              "DE": 7,
+              "ES": 3,
+              "FR": 1,
+              "GB": 27,
+              "NL": 9
+            },
+            "a_es_strictly_lowest": false,
+            "q": 0.2333,
+            "b_pass": false,
+            "c_pass": false,
+            "cnmc_ceses_2021": 22
+          },
+          "as_recorded": {
+            "absolute_counts": {
+              "CZ": 14,
+              "DE": 0,
+              "ES": 3,
+              "FR": 1,
+              "GB": 27,
+              "NL": 9
+            },
+            "a_es_strictly_lowest": false,
+            "q": 0.0,
+            "b_pass": false,
+            "c_pass": false,
+            "cnmc_ceses_2021": 22
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "status": "OVERTURNED"
+    },
+    "A6": {
+      "attack": "A6",
+      "claim": "K6",
+      "control_claim_false": {
+        "required": "OVERTURNED",
+        "returned": "OVERTURNED",
+        "passes": true,
+        "evidence": {
+          "n_sensitive": 0,
+          "min_tau_rank": 1.0,
+          "S_j": {
+            "CZ": 0.0,
+            "DE": 0.0,
+            "ES": 0.0,
+            "FR": 0.0,
+            "GB": 0.0,
+            "NL": 0.0
+          }
+        }
+      },
+      "control_claim_true": {
+        "required": "SURVIVES",
+        "returned": "SURVIVES",
+        "passes": true,
+        "evidence": {
+          "n_sensitive": 4,
+          "min_tau_rank": 0.8667,
+          "S_j": {
+            "CZ": 1.125,
+            "DE": 0.0,
+            "ES": 1.3333,
+            "FR": 0.0,
+            "GB": 0.4074,
+            "NL": 0.875
+          }
+        }
+      },
+      "admissible": true,
+      "result": {
+        "attack": "A6",
+        "claim": "K6",
+        "date_basis": "undated_in",
+        "counts": {
+          "i_as_recorded": {
+            "CZ": 14,
+            "DE": 7,
+            "ES": 3,
+            "FR": 1,
+            "GB": 27,
+            "NL": 9
+          },
+          "ii_admin_lag": {
+            "CZ": 14,
+            "DE": 7,
+            "ES": 3,
+            "FR": 1,
+            "GB": 27,
+            "NL": 9
+          },
+          "iii_widened": {
+            "CZ": 21,
+            "DE": 7,
+            "ES": 4,
+            "FR": 1,
+            "GB": 29,
+            "NL": 10
+          },
+          "iv_narrowed": {
+            "CZ": 10,
+            "DE": 7,
+            "ES": 3,
+            "FR": 1,
+            "GB": 18,
+            "NL": 8
+          }
+        },
+        "admin_shift_days": {
+          "CZ": 0,
+          "DE": 0,
+          "ES": 0,
+          "FR": 0,
+          "GB": 0,
+          "NL": 0
+        },
+        "admin_shift_notes": {
+          "CZ": "unshifted",
+          "DE": "no administrative semantics",
+          "ES": "unshifted",
+          "FR": "no administrative semantics",
+          "GB": "no administrative semantics",
+          "NL": "unshifted"
+        },
+        "S_j": {
+          "CZ": 0.7857,
+          "DE": 0.0,
+          "ES": 0.3333,
+          "FR": 0.0,
+          "GB": 0.4074,
+          "NL": 0.2222
+        },
+        "n_sensitive": 3,
+        "tau_rank_vs_as_recorded": {
+          "ii_admin_lag": 1.0,
+          "iii_widened": 1.0,
+          "iv_narrowed": 0.8667
+        },
+        "min_tau_rank": 0.8667,
+        "verdict": "SURVIVES"
+      },
+      "status": "SURVIVES"
+    }
+  },
+  "printed_rules": {
+    "event_definition_map": {
+      "SoLR": {
+        "narrow": true,
+        "broad": true
+      },
+      "cessation": {
+        "narrow": true,
+        "broad": true
+      },
+      "cessation_with_DPI": {
+        "narrow": true,
+        "broad": true
+      },
+      "customer_transfer": {
+        "narrow": true,
+        "broad": true
+      },
+      "disqualification_transfer": {
+        "narrow": true,
+        "broad": true
+      },
+      "grid_access_termination": {
+        "narrow": true,
+        "broad": true
+      },
+      "insolvency": {
+        "narrow": false,
+        "broad": true
+      },
+      "insolvency_liquidation": {
+        "narrow": true,
+        "broad": true
+      },
+      "licence_withdrawal": {
+        "narrow": true,
+        "broad": true
+      },
+      "special_administration": {
+        "narrow": false,
+        "broad": true
+      },
+      "supply_stop_balancing_group_termination": {
+        "narrow": true,
+        "broad": true
+      }
+    },
+    "confidence_total_order": [
+      "owned_census",
+      "register",
+      "register_snapshot",
+      "gazette",
+      "official_list+press",
+      "regulator_news",
+      "press"
+    ],
+    "narrow_rule": "NARROW = event types terminating the supplier's authorisation or supply relationship, so customers must be reassigned. BROAD = every distinct event_type. Excluded from NARROW: types whose token set lies inside {insolvency, special, administration}, under which the authorisation continues.",
+    "date_bases": {
+      "as_recorded": "dated rows inside the window",
+      "undated_in": "as_recorded plus rows with no event_date whose date_semantics states the crisis window"
+    }
+  },
+  "tally": {
+    "admissible": 5,
+    "inadmissible": 1,
+    "verdicts": {
+      "A1": "OVERTURNED",
+      "A2": "WEAKENED",
+      "A3": "INADMISSIBLE",
+      "A4": "SURVIVES",
+      "A5": "OVERTURNED",
+      "A6": "SURVIVES"
+    }
+  }
+}

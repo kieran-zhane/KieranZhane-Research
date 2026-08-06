@@ -1,0 +1,116 @@
+{
+ "attack": "A8",
+ "claim": "C8",
+ "statistic": {
+  "objects_enumerated": 12926,
+  "courts_files": 18,
+  "cso_cubes": 12908,
+  "hits": 5,
+  "hit_ids": [
+   "HSQ13",
+   "HFC15",
+   "HFC29",
+   "HFC2015",
+   "HFC2029"
+  ]
+ },
+ "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": true,
+ "detail": {
+  "real_hits": [
+   {
+    "source": "CSO PxStat",
+    "id": "HSQ13",
+    "geo_match": [
+     "Local Authority",
+     "Local Authority Loan Arrears"
+    ],
+    "concept_match": [
+     "Local Authority Loan Arrears"
+    ]
+   },
+   {
+    "source": "CSO PxStat",
+    "id": "HFC15",
+    "geo_match": [
+     "Region"
+    ],
+    "concept_match": [
+     "Type of Debt",
+     "Household Debt"
+    ]
+   },
+   {
+    "source": "CSO PxStat",
+    "id": "HFC29",
+    "geo_match": [
+     "Region"
+    ],
+    "concept_match": [
+     "Household Debt Burden and Fragility Medians"
+    ]
+   },
+   {
+    "source": "CSO PxStat",
+    "id": "HFC2015",
+    "geo_match": [
+     "Region"
+    ],
+    "concept_match": [
+     "Type of Debt",
+     "Household Debt"
+    ]
+   },
+   {
+    "source": "CSO PxStat",
+    "id": "HFC2029",
+    "geo_match": [
+     "Region"
+    ],
+    "concept_match": [
+     "Household Debt Burden and Fragility Medians"
+    ]
+   }
+  ],
+  "control_false_n_hits": 216,
+  "control_false_found_EBA02_and_CIA02": true,
+  "control_true_hits": [],
+  "courts_dataset_slugs": [
+   "courts-service-annual-report-2017",
+   "courts-service-annual-report-2018",
+   "courts-service-annual-report-2019",
+   "courts-service-annual-report-2020",
+   "courts-service-annual-report-2021",
+   "courts-service-annual-report-2022",
+   "courts-service-annual-report-2023",
+   "courts-service-annual-report-2024",
+   "courts-service-courthouses"
+  ],
+  "courts_files_enumerated": [
+   "/files/annual-report/2017/annual-report-2017.csv",
+   "/files/annual-report/2017/annual-report-2017.json",
+   "/files/annual-report/2018/annual-report-2018.csv",
+   "/files/annual-report/2018/annual-report-2018.json",
+   "/files/annual-report/2019/annual-report-2019.csv",
+   "/files/annual-report/2019/annual-report-2019.json",
+   "/files/annual-report/2020/annual-report-2020.csv",
+   "/files/annual-report/2020/annual-report-2020.json",
+   "/files/annual-report/2021/annual-report-2021.csv",
+   "/files/annual-report/2021/annual-report-2021.json",
+   "/files/annual-report/2022/annual-report-2022.csv",
+   "/files/annual-report/2022/annual-report-2022.json",
+   "/files/annual-report/2023/annual-report-2023.csv",
+   "/files/annual-report/2023/annual-report-2023.json",
+   "/files/annual-report/2024/annual-report-2024.csv",
+   "/files/annual-report/2024/annual-report-2024.json",
+   "/files/court-offices/court-offices.csv",
+   "/files/court-offices/court-offices.json"
+  ],
+  "statistic_labels_not_fetched_per_cube": true
+ }
+}

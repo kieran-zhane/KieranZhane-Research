@@ -1,0 +1,40 @@
+{
+ "attack": "A3",
+ "claim": "C3",
+ "statistic": {
+  "pi_at_32": 0.192,
+  "pi_at_98": 0.4,
+  "pi_at_286": 0.995
+ },
+ "registered_threshold": "OVERTURNED if pi at 32 clusters is below 0.50; WEAKENED if pi is in [0.50, 0.70); SURVIVES if 0.70 or above",
+ "verdict_real": "OVERTURNED",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "admissible": true,
+ "detail": {
+  "draws": 1000,
+  "real_pi": {
+   "32": 0.192,
+   "98": 0.4,
+   "286": 0.995
+  },
+  "control_false_pi": {
+   "32": 0.134,
+   "98": 0.234,
+   "286": 0.69
+  },
+  "control_true_pi": {
+   "32": 0.942,
+   "98": 1.0,
+   "286": 1.0
+  },
+  "ew_S3_full_sample": {
+   "rr": 1.1123,
+   "ci95": [
+    1.0401,
+    1.1895
+   ],
+   "n_areas": 312
+  }
+ }
+}

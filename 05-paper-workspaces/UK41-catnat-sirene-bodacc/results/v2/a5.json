@@ -1,0 +1,194 @@
+{
+  "attack": "A5",
+  "claim": "C5",
+  "seed": 0,
+  "reps": 400,
+  "threshold": "OVERTURNED if any computable cut yields Delta > +0.58 with an interval excluding zero; WEAKENED if Delta > +0.58 with an interval including zero; else SURVIVES",
+  "duration_source": {
+    "raw_acts": 247701,
+    "flood2023_acts_joined": 2181,
+    "acts_missing_date_fin": 0,
+    "duration_median": 11.0,
+    "duration_p90": 23.0
+  },
+  "communes_without_duration": 0,
+  "n_long": 335,
+  "n_short": 510,
+  "n_control_2016_2020_purge": 16140,
+  "n_control_dept_purge": 3702,
+  "n_departments_with_flood2023": 82,
+  "control_claim_false": {
+    "cuts": {
+      "a_long": {
+        "delta": 3.215268008789708,
+        "ci95": [
+          2.4078216939380095,
+          3.9964967916366936
+        ],
+        "n_communes": 335,
+        "n_exposed": 81382,
+        "events": 888
+      },
+      "a_short": {
+        "delta": -0.12067251988989204,
+        "ci95": [
+          -1.042954365149287,
+          0.5571096429586055
+        ],
+        "n_communes": 510,
+        "n_exposed": 285666,
+        "events": 2514
+      },
+      "b": {
+        "delta": 0.9849192022596629,
+        "ci95": [
+          0.1884884872008912,
+          1.5502120484353028
+        ],
+        "n_exposed": 367048,
+        "events": 3402,
+        "computable": true,
+        "n_control_communes": 16140
+      },
+      "c": {
+        "delta": 1.2050576778406195,
+        "ci95": [
+          0.5648242955817866,
+          1.886877647063178
+        ],
+        "n_exposed": 367048,
+        "events": 3402,
+        "computable": true,
+        "n_control_communes": 3702
+      }
+    },
+    "paired_long_minus_short": {
+      "delta": 3.3359405286796,
+      "ci95": [
+        2.253444289464438,
+        4.554108991745104
+      ]
+    },
+    "verdict": "OVERTURNED",
+    "cuts_firing": [
+      "a_long",
+      "b",
+      "c"
+    ],
+    "required": "OVERTURNED",
+    "n_planted": 242
+  },
+  "control_claim_true": {
+    "cuts": {
+      "a_long": {
+        "delta": -0.46026894511107774,
+        "ci95": [
+          -1.451342001944199,
+          0.4880706820439761
+        ],
+        "n_communes": 335,
+        "n_exposed": 103719,
+        "events": 807
+      },
+      "a_short": {
+        "delta": 0.1250585379598667,
+        "ci95": [
+          -0.7177274747852068,
+          0.8262626064367767
+        ],
+        "n_communes": 510,
+        "n_exposed": 263329,
+        "events": 2353
+      },
+      "b": {
+        "delta": 0.3256048891453027,
+        "ci95": [
+          -0.5103747496675423,
+          0.94901851418955
+        ],
+        "n_exposed": 367048,
+        "events": 3160,
+        "computable": true,
+        "n_control_communes": 16140
+      },
+      "c": {
+        "delta": 0.5457415684595318,
+        "ci95": [
+          -0.16995871747814423,
+          1.2103217263947885
+        ],
+        "n_exposed": 367048,
+        "events": 3160,
+        "computable": true,
+        "n_control_communes": 3702
+      }
+    },
+    "paired_long_minus_short": {
+      "delta": -0.5853274830709445,
+      "ci95": [
+        -1.8356926153115611,
+        0.6386547147192746
+      ]
+    },
+    "verdict": "SURVIVES",
+    "cuts_firing": [],
+    "required": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "cuts": {
+      "a_long": {
+        "delta": 0.24163747623951165,
+        "ci95": [
+          -0.6241760901136143,
+          0.9725786939894276
+        ],
+        "n_communes": 335,
+        "n_exposed": 81382,
+        "events": 646
+      },
+      "a_short": {
+        "delta": -0.12067251988989204,
+        "ci95": [
+          -1.042954365149287,
+          0.5571096429586055
+        ],
+        "n_communes": 510,
+        "n_exposed": 285666,
+        "events": 2514
+      },
+      "b": {
+        "delta": 0.3256048891453027,
+        "ci95": [
+          -0.5103747496675423,
+          0.94901851418955
+        ],
+        "n_exposed": 367048,
+        "events": 3160,
+        "computable": true,
+        "n_control_communes": 16140
+      },
+      "c": {
+        "delta": 0.5457415684595318,
+        "ci95": [
+          -0.16995871747814423,
+          1.2103217263947885
+        ],
+        "n_exposed": 367048,
+        "events": 3160,
+        "computable": true,
+        "n_control_communes": 3702
+      }
+    },
+    "paired_long_minus_short": {
+      "delta": 0.3623099961294037,
+      "ci95": [
+        -0.7953367269949332,
+        1.4796065944381545
+      ]
+    },
+    "verdict": "SURVIVES",
+    "cuts_firing": []
+  },
+  "verdict": "SURVIVES"
+}

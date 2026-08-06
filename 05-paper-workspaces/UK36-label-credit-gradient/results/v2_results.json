@@ -1,0 +1,1354 @@
+{
+ "paper": "UK-36",
+ "protocol": "ADVERSARIAL-PROTOCOL-V2",
+ "seed": 0,
+ "role": "ANALYST",
+ "delta_per_10pp": 0.1,
+ "precondition": {
+  "delta": 0.1,
+  "units": {
+   "england_wales": {
+    "min": 0.04674,
+    "mean": 0.167316,
+    "max": 0.594937,
+    "scale": "0-1 proportion",
+    "n_obs": 3424,
+    "n_areas": 312
+   },
+   "scotland": {
+    "min": 0.056051,
+    "mean": 0.149378,
+    "max": 0.505054,
+    "scale": "0-1 proportion",
+    "n_obs": 320,
+    "n_areas": 32
+   },
+   "france": {
+    "min": 0.076229,
+    "mean": 0.281021,
+    "max": 0.586661,
+    "scale": "0-1 proportion",
+    "n_obs": 290,
+    "n_areas": 98
+   },
+   "netherlands": {
+    "min": 0.000747,
+    "mean": 0.108937,
+    "max": 0.242326,
+    "scale": "0-1 proportion",
+    "n_obs": 1388,
+    "n_areas": 286
+   }
+  },
+  "rungs_register_definition": {
+   "england_wales": {
+    "S0": {
+     "rr": 0.9672,
+     "ci95": [
+      0.8872,
+      1.0546
+     ],
+     "n_obs": 3424,
+     "n_areas": 312
+    },
+    "A1": {
+     "rr": 1.2144,
+     "ci95": [
+      1.11,
+      1.3287
+     ],
+     "n_obs": 3424,
+     "n_areas": 312
+    },
+    "A2": {
+     "rr": 0.961,
+     "ci95": [
+      0.894,
+      1.033
+     ],
+     "n_obs": 3424,
+     "n_areas": 312
+    },
+    "S3": {
+     "rr": 1.1123,
+     "ci95": [
+      1.0401,
+      1.1895
+     ],
+     "n_obs": 3424,
+     "n_areas": 312
+    },
+    "gas_A1": {
+     "rr": 1.371,
+     "ci95": [
+      1.2618,
+      1.4896
+     ],
+     "n_obs": 3421,
+     "n_areas": 311
+    },
+    "gas_S3": {
+     "rr": 1.2094,
+     "ci95": [
+      1.1249,
+      1.3002
+     ],
+     "n_obs": 3421,
+     "n_areas": 311
+    }
+   },
+   "scotland": {
+    "S0": {
+     "rr": 0.9105,
+     "ci95": [
+      0.817,
+      1.0147
+     ],
+     "n_obs": 320,
+     "n_areas": 32
+    },
+    "A1": {
+     "rr": 0.9842,
+     "ci95": [
+      0.7815,
+      1.2393
+     ],
+     "n_obs": 320,
+     "n_areas": 32
+    },
+    "A2": {
+     "rr": 0.958,
+     "ci95": [
+      0.8207,
+      1.1182
+     ],
+     "n_obs": 320,
+     "n_areas": 32
+    },
+    "S3": {
+     "rr": 1.1176,
+     "ci95": [
+      0.8132,
+      1.5359
+     ],
+     "n_obs": 320,
+     "n_areas": 32
+    },
+    "gas_A1": {
+     "rr": 0.6128,
+     "ci95": [
+      0.39,
+      0.9628
+     ],
+     "n_obs": 300,
+     "n_areas": 30
+    },
+    "gas_S3": {
+     "rr": 0.6744,
+     "ci95": [
+      0.4488,
+      1.0133
+     ],
+     "n_obs": 300,
+     "n_areas": 30
+    }
+   },
+   "france": {
+    "S0": {
+     "rr": 1.0309,
+     "ci95": [
+      0.9402,
+      1.1304
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    },
+    "A1": {
+     "rr": 1.0202,
+     "ci95": [
+      0.9315,
+      1.1174
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    },
+    "A2": {
+     "rr": 1.0655,
+     "ci95": [
+      1.0071,
+      1.1273
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    },
+    "S3": {
+     "rr": 1.0519,
+     "ci95": [
+      0.9941,
+      1.1131
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    },
+    "gas_A1": {
+     "rr": 1.0147,
+     "ci95": [
+      0.907,
+      1.1352
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    },
+    "gas_S3": {
+     "rr": 1.0764,
+     "ci95": [
+      1.0131,
+      1.1436
+     ],
+     "n_obs": 290,
+     "n_areas": 98
+    }
+   },
+   "netherlands": {
+    "S0": {
+     "rr": 1.2094,
+     "ci95": [
+      0.9089,
+      1.6093
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    },
+    "A1": {
+     "rr": 1.2224,
+     "ci95": [
+      0.9473,
+      1.5772
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    },
+    "A2": {
+     "rr": 1.1042,
+     "ci95": [
+      0.8578,
+      1.4214
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    },
+    "S3": {
+     "rr": 1.1068,
+     "ci95": [
+      0.882,
+      1.3887
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    }
+   }
+  },
+  "coverage_corr": {
+   "england_wales": -0.1046,
+   "scotland": 0.5558,
+   "france": 0.0436,
+   "netherlands": -0.2242
+  },
+  "units_agree_across_samples": true,
+  "precondition_verdict": "PASS: all four samples store share_efg on 0-1, delta = 0.1 and the exposure enters as share*10"
+ },
+ "attacks": {
+  "A1": {
+   "attack": "A1",
+   "claim": "C1",
+   "statistic": {
+    "england_wales": {
+     "S0_base": 0.9672,
+     "S0_cov": 0.9959,
+     "S0_cov_ub": 1.0837,
+     "S3_base": 1.1123,
+     "S3_cov": 1.1358,
+     "corr": -0.1046
+    },
+    "scotland": {
+     "S0_base": 0.9105,
+     "S0_cov": 0.9427,
+     "S0_cov_ub": 1.0431,
+     "S3_base": 1.1176,
+     "S3_cov": 1.1129,
+     "corr": 0.5558
+    },
+    "france": {
+     "S0_base": 1.0309,
+     "S0_cov": 1.0389,
+     "S0_cov_ub": 1.1181,
+     "S3_base": 1.0519,
+     "S3_cov": 1.0506,
+     "corr": 0.0436
+    },
+    "netherlands": {
+     "S0_base": 1.2094,
+     "S0_cov": 1.1709,
+     "S0_cov_ub": 1.5553,
+     "S3_base": 1.1068,
+     "S3_cov": 1.0777,
+     "corr": -0.2242
+    }
+   },
+   "registered_threshold": "OVERTURNED if in E&W or France the coverage-controlled S0 exceeds 1.000 by more than 0.02, or its 95pc upper bound is above 1.15; WEAKENED if the estimate moves by more than 0.02 without crossing those bounds; else SURVIVES",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "WEAKENED",
+   "control_true_verdict": "OVERTURNED",
+   "admissible": false,
+   "detail": {
+    "real": {
+     "england_wales": {
+      "S0_base": {
+       "rr": 0.9672,
+       "ci95": [
+        0.8872,
+        1.0546
+       ]
+      },
+      "S0_cov": {
+       "rr": 0.9959,
+       "ci95": [
+        0.9153,
+        1.0837
+       ]
+      },
+      "S3_base": {
+       "rr": 1.1123,
+       "ci95": [
+        1.0401,
+        1.1895
+       ]
+      },
+      "S3_cov": {
+       "rr": 1.1358,
+       "ci95": [
+        1.0615,
+        1.2154
+       ]
+      },
+      "corr_expo_logcov": -0.10463655347215778
+     },
+     "scotland": {
+      "S0_base": {
+       "rr": 0.9105,
+       "ci95": [
+        0.817,
+        1.0147
+       ]
+      },
+      "S0_cov": {
+       "rr": 0.9427,
+       "ci95": [
+        0.8518,
+        1.0431
+       ]
+      },
+      "S3_base": {
+       "rr": 1.1176,
+       "ci95": [
+        0.8132,
+        1.5359
+       ]
+      },
+      "S3_cov": {
+       "rr": 1.1129,
+       "ci95": [
+        0.881,
+        1.4058
+       ]
+      },
+      "corr_expo_logcov": 0.5557695783328676
+     },
+     "france": {
+      "S0_base": {
+       "rr": 1.0309,
+       "ci95": [
+        0.9402,
+        1.1304
+       ]
+      },
+      "S0_cov": {
+       "rr": 1.0389,
+       "ci95": [
+        0.9654,
+        1.1181
+       ]
+      },
+      "S3_base": {
+       "rr": 1.0519,
+       "ci95": [
+        0.9941,
+        1.1131
+       ]
+      },
+      "S3_cov": {
+       "rr": 1.0506,
+       "ci95": [
+        0.9951,
+        1.1092
+       ]
+      },
+      "corr_expo_logcov": 0.04356913745513186
+     },
+     "netherlands": {
+      "S0_base": {
+       "rr": 1.2094,
+       "ci95": [
+        0.9089,
+        1.6093
+       ]
+      },
+      "S0_cov": {
+       "rr": 1.1709,
+       "ci95": [
+        0.8816,
+        1.5553
+       ]
+      },
+      "S3_base": {
+       "rr": 1.1068,
+       "ci95": [
+        0.882,
+        1.3887
+       ]
+      },
+      "S3_cov": {
+       "rr": 1.0777,
+       "ci95": [
+        0.8637,
+        1.3446
+       ]
+      },
+      "corr_expo_logcov": -0.22420861103859302
+     }
+    },
+    "control_false": {
+     "b_star_on_log_cov": -14.0625,
+     "target_1.200_hit": true,
+     "S0_uncontrolled": 1.1997,
+     "S0_coverage_controlled": 1.0029,
+     "S0_cov_ci95": [
+      0.9966,
+      1.0092
+     ]
+    },
+    "control_true": {
+     "S0_uncontrolled": 1.2039,
+     "S0_coverage_controlled": 1.2032,
+     "S0_cov_ci95": [
+      1.1948,
+      1.2117
+     ]
+    },
+    "alternative_move_only_reading": {
+     "real": "OVERTURNED",
+     "control_false": "OVERTURNED",
+     "control_true": "SURVIVES"
+    }
+   }
+  },
+  "A2": {
+   "attack": "A2",
+   "claim": "C2",
+   "statistic": {
+    "S0": 0.9672,
+    "offgas_control": 1.2144,
+    "n_nongas_reversers": 2
+   },
+   "registered_threshold": "OVERTURNED if two or more of the six non-off-gas single-fuel controls reverse (S0 at or below 1.000 rising to at or above 1.150); WEAKENED if exactly one does; else SURVIVES",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "SURVIVES",
+   "control_true_verdict": "SURVIVES",
+   "admissible": false,
+   "detail": {
+    "fuel_categories": [
+     "community",
+     "electricity",
+     "lpg",
+     "mains_gas",
+     "oil",
+     "other",
+     "solid_biomass"
+    ],
+    "real": {
+     "S0": 0.9672,
+     "fsh_community": 0.9534,
+     "fsh_electricity": 1.0061,
+     "fsh_lpg": 1.197,
+     "fsh_mains_gas": 1.0755,
+     "fsh_oil": 1.2133,
+     "fsh_other": 0.9674,
+     "fsh_solid_biomass": 1.0884,
+     "offgas_share": 1.2144
+    },
+    "real_reversers": [
+     "fsh_lpg",
+     "fsh_oil"
+    ],
+    "control_false": {
+     "S0": 0.9474,
+     "fsh_community": 0.975,
+     "fsh_electricity": 0.9619,
+     "fsh_lpg": 0.9797,
+     "fsh_mains_gas": 0.976,
+     "fsh_oil": 0.9879,
+     "fsh_other": 0.9664,
+     "fsh_solid_biomass": 0.9907,
+     "offgas_share": 1.1658
+    },
+    "control_false_reversers": [],
+    "control_true": {
+     "S0": 0.5698,
+     "fsh_community": 0.5849,
+     "fsh_electricity": 0.7842,
+     "fsh_lpg": 1.0488,
+     "fsh_mains_gas": 0.8453,
+     "fsh_oil": 1.113,
+     "fsh_solid_biomass": 0.6631,
+     "offgas_share": 1.1976
+    },
+    "control_true_reversers": [],
+    "n_obs": 3424,
+    "n_areas": 312
+   }
+  },
+  "A3": {
+   "attack": "A3",
+   "claim": "C3",
+   "statistic": {
+    "pi_at_32": 0.192,
+    "pi_at_98": 0.4,
+    "pi_at_286": 0.995
+   },
+   "registered_threshold": "OVERTURNED if pi at 32 clusters is below 0.50; WEAKENED if pi is in [0.50, 0.70); SURVIVES if 0.70 or above",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "admissible": true,
+   "detail": {
+    "draws": 1000,
+    "real_pi": {
+     "32": 0.192,
+     "98": 0.4,
+     "286": 0.995
+    },
+    "control_false_pi": {
+     "32": 0.134,
+     "98": 0.234,
+     "286": 0.69
+    },
+    "control_true_pi": {
+     "32": 0.942,
+     "98": 1.0,
+     "286": 1.0
+    },
+    "ew_S3_full_sample": {
+     "rr": 1.1123,
+     "ci95": [
+      1.0401,
+      1.1895
+     ],
+     "n_areas": 312
+    }
+   }
+  },
+  "A4": {
+   "attack": "A4",
+   "claim": "C4",
+   "statistic": {
+    "scotland_within_gas_S3": 0.6744,
+    "max_pair_drop": 0.8522,
+    "argmax_pair": [
+     "East Dunbartonshire",
+     "Highland"
+    ],
+    "aberdeen_pair_drop": 0.6361,
+    "n_pairs": 435
+   },
+   "registered_threshold": "OVERTURNED if the maximum rate ratio over all pair-drops reaches 1.000 or above; WEAKENED if it reaches 0.900; else SURVIVES",
+   "verdict_real": "SURVIVES",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": false,
+   "control_true_built_as_registered": true,
+   "admissible": false,
+   "detail": {
+    "real_scotland": {
+     "full": 0.6743639838778847,
+     "n_areas": 30,
+     "n_pairs": 435,
+     "max_pair_drop": 0.8521657985643433,
+     "argmax_pair": [
+      "East Dunbartonshire",
+      "Highland"
+     ],
+     "min_pair_drop": 0.5411547769035555,
+     "leave_one_out_max": 0.7537454674385221,
+     "aberdeen_pair_drop": 0.6361396817704682
+    },
+    "control_false": {
+     "full": 1.3264775754953975,
+     "n_areas": 30,
+     "n_pairs": 435,
+     "max_pair_drop": 1.8269471637819918,
+     "argmax_pair": [
+      "Highland",
+      "Perth and Kinross"
+     ],
+     "min_pair_drop": 0.9170619196511358,
+     "leave_one_out_max": 1.5884083876447603,
+     "c_star": 5.999999999994543,
+     "target_0.70_hit": false,
+     "aberdeen_pair_drop": 1.027862798689933
+    },
+    "control_true": {
+     "full": 0.6912149117520603,
+     "n_areas": 30,
+     "n_pairs": 435,
+     "max_pair_drop": 0.7008312006937242,
+     "argmax_pair": [
+      "Aberdeenshire",
+      "North Ayrshire"
+     ],
+     "min_pair_drop": 0.6811637256427516,
+     "leave_one_out_max": 0.6959300595917597
+    },
+    "england_wales_comparator": {
+     "full": 1.209379732332238,
+     "n_areas": 311,
+     "n_pairs": 48205,
+     "range_pair_drops": [
+      1.179392625261119,
+      1.2344412188599945
+     ],
+     "argmax_pair": [
+      "E08000033",
+      "E08000035"
+     ]
+    }
+   }
+  },
+  "A5": {
+   "attack": "A5",
+   "claim": "C5",
+   "statistic": {
+    "pre_2015_2019": {
+     "rr": 1.1918,
+     "ci95": [
+      1.1167,
+      1.2719
+     ],
+     "n_obs": 1556,
+     "n_areas": 312
+    },
+    "post_early_2022_2023": {
+     "rr": 1.0408,
+     "ci95": [
+      0.9607,
+      1.1277
+     ],
+     "n_obs": 623,
+     "n_areas": 312
+    },
+    "post_late_2024_2025": {
+     "rr": 1.0108,
+     "ci95": [
+      0.9289,
+      1.0999
+     ],
+     "n_obs": 623,
+     "n_areas": 312
+    },
+    "pre_incl_2020_2021": {
+     "rr": 1.1726,
+     "ci95": [
+      1.0985,
+      1.2516
+     ],
+     "n_obs": 2178,
+     "n_areas": 312
+    }
+   },
+   "registered_threshold": "OVERTURNED if either post window's point estimate exceeds the pre window's, or its 95pc lower bound is above 1.10; WEAKENED if either post point is within 0.02 of the pre point; else SURVIVES",
+   "verdict_real": "SURVIVES",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "OVERTURNED",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": false,
+   "detail": {
+    "control_false": {
+     "pre_2015_2019": {
+      "rr": 1.0901,
+      "ci95": [
+       1.0732,
+       1.1072
+      ],
+      "n_obs": 1556,
+      "n_areas": 312
+     },
+     "post_early_2022_2023": {
+      "rr": 1.4467,
+      "ci95": [
+       1.4178,
+       1.4761
+      ],
+      "n_obs": 623,
+      "n_areas": 312
+     },
+     "post_late_2024_2025": {
+      "rr": 1.4453,
+      "ci95": [
+       1.4189,
+       1.4723
+      ],
+      "n_obs": 623,
+      "n_areas": 312
+     },
+     "pre_incl_2020_2021": {
+      "rr": 1.0902,
+      "ci95": [
+       1.0734,
+       1.1073
+      ],
+      "n_obs": 2178,
+      "n_areas": 312
+     }
+    },
+    "control_true": {
+     "pre_2015_2019": {
+      "rr": 1.1868,
+      "ci95": [
+       1.1728,
+       1.201
+      ],
+      "n_obs": 1556,
+      "n_areas": 312
+     },
+     "post_early_2022_2023": {
+      "rr": 1.1468,
+      "ci95": [
+       1.1171,
+       1.1772
+      ],
+      "n_obs": 623,
+      "n_areas": 312
+     },
+     "post_late_2024_2025": {
+      "rr": 1.1808,
+      "ci95": [
+       1.1548,
+       1.2075
+      ],
+      "n_obs": 623,
+      "n_areas": 312
+     },
+     "pre_incl_2020_2021": {
+      "rr": 1.1873,
+      "ci95": [
+       1.1732,
+       1.2016
+      ],
+      "n_obs": 2178,
+      "n_areas": 312
+     }
+    }
+   }
+  },
+  "A6": {
+   "attack": "A6",
+   "claim": "C6",
+   "statistic": {
+    "england_wales": {
+     "mde_analytic": 1.1007,
+     "mde_boot": 1.1259,
+     "n_clusters": 312
+    },
+    "scotland": {
+     "mde_analytic": 1.5754,
+     "mde_boot": 1.5413,
+     "n_clusters": 32
+    },
+    "france": {
+     "mde_analytic": 1.0841,
+     "mde_boot": 1.0876,
+     "n_clusters": 98
+    },
+    "netherlands": {
+     "mde_analytic": 1.3833,
+     "mde_boot": 1.3899,
+     "n_clusters": 286
+    }
+   },
+   "registered_threshold": "OVERTURNED if the French bootstrap MDE exceeds 1.15, or if the Scottish or Dutch bootstrap MDE falls below 1.15; WEAKENED if the French MDE lies in (1.084, 1.15]; else SURVIVES",
+   "verdict_real": "WEAKENED",
+   "control_false_verdict": "SURVIVES",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": false,
+   "detail": {
+    "real": {
+     "england_wales": {
+      "beta": 0.10643,
+      "se_analytic": 0.03425,
+      "se_boot": 0.04233,
+      "reps": 999,
+      "n_clusters": 312,
+      "mde_analytic": 1.10071,
+      "mde_boot": 1.12591,
+      "sym_boot_ci95": [
+       1.0299,
+       1.2013
+      ]
+     },
+     "scotland": {
+      "beta": 0.1112,
+      "se_analytic": 0.1622,
+      "se_boot": 0.15439,
+      "reps": 999,
+      "n_clusters": 32,
+      "mde_analytic": 1.57538,
+      "mde_boot": 1.54127,
+      "sym_boot_ci95": [
+       0.8048,
+       1.552
+      ]
+     },
+     "france": {
+      "beta": 0.05061,
+      "se_analytic": 0.02883,
+      "se_boot": 0.02997,
+      "reps": 999,
+      "n_clusters": 98,
+      "mde_analytic": 1.08415,
+      "mde_boot": 1.08761,
+      "sym_boot_ci95": [
+       0.9867,
+       1.1215
+      ]
+     },
+     "netherlands": {
+      "beta": 0.10143,
+      "se_analytic": 0.1158,
+      "se_boot": 0.11751,
+      "reps": 999,
+      "n_clusters": 286,
+      "mde_analytic": 1.38328,
+      "mde_boot": 1.38993,
+      "sym_boot_ci95": [
+       0.858,
+       1.4277
+      ]
+     }
+    },
+    "control_false_france_12_deps": {
+     "beta": 0.01307,
+     "se_analytic": 0.00936,
+     "se_boot": 0.0082,
+     "reps": 999,
+     "n_clusters": 12,
+     "mde_analytic": 1.02657,
+     "mde_boot": 1.02324,
+     "sym_boot_ci95": [
+      0.9939,
+      1.0328
+     ]
+    },
+    "control_true_france_replicated_x4": {
+     "beta": -0.0008,
+     "se_analytic": 0.00114,
+     "se_boot": 0.00114,
+     "reps": 999,
+     "n_clusters": 392,
+     "mde_analytic": 1.0032,
+     "mde_boot": 1.0032,
+     "sym_boot_ci95": [
+      0.9967,
+      1.0017
+     ]
+    },
+    "control_verdicts_use_the_french_clause_only": true
+   }
+  },
+  "A7": {
+   "attack": "A7",
+   "claim": "C7",
+   "statistic": {
+    "baseline": {
+     "rr": 1.1078,
+     "ci95": [
+      0.8823,
+      1.3909
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    },
+    "live_prefix_only": {
+     "rr": 1.05,
+     "ci95": [
+      0.8721,
+      1.2641
+     ],
+     "n_obs": 1388,
+     "n_areas": 286
+    },
+    "balanced_panel": {
+     "rr": 0.8751,
+     "ci95": [
+      0.5778,
+      1.3253
+     ],
+     "n_obs": 370,
+     "n_areas": 37
+    },
+    "max_abs_log_diff": 0.2359,
+    "threshold_log_1.10": 0.0953
+   },
+   "registered_threshold": "OVERTURNED if any variant differs from baseline by more than log(1.10) in absolute log rate ratio, or flips interval coverage of 1; WEAKENED if the largest difference is in (log 1.05, log 1.10]",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "SURVIVES",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": false,
+   "detail": {
+    "control_false": {
+     "baseline": {
+      "rr": 1.1562,
+      "ci95": [
+       1.1227,
+       1.1907
+      ],
+      "n_obs": 1388,
+      "n_areas": 286
+     },
+     "live_prefix_only": {
+      "rr": 1.1309,
+      "ci95": [
+       1.0992,
+       1.1636
+      ],
+      "n_obs": 1388,
+      "n_areas": 286
+     },
+     "balanced_panel": {
+      "rr": 1.1952,
+      "ci95": [
+       1.1465,
+       1.2461
+      ],
+      "n_obs": 370,
+      "n_areas": 37
+     },
+     "max_abs_log_diff": 0.0332
+    },
+    "control_true": {
+     "baseline": {
+      "rr": 1.1723,
+      "ci95": [
+       1.142,
+       1.2034
+      ],
+      "n_obs": 1388,
+      "n_areas": 286
+     },
+     "live_prefix_only": {
+      "rr": 1.1377,
+      "ci95": [
+       1.1077,
+       1.1685
+      ],
+      "n_obs": 1388,
+      "n_areas": 286
+     },
+     "balanced_panel": {
+      "rr": 1.2067,
+      "ci95": [
+       1.1658,
+       1.2489
+      ],
+      "n_obs": 370,
+      "n_areas": 37
+     },
+     "max_abs_log_diff": 0.03
+    },
+    "defunct_prefixes": 7870,
+    "certificates_woning_on_defunct_prefixes": 483851,
+    "balanced_gemeenten": 37
+   }
+  },
+  "A8": {
+   "attack": "A8",
+   "claim": "C8",
+   "statistic": {
+    "objects_enumerated": 12926,
+    "courts_files": 18,
+    "cso_cubes": 12908,
+    "hits": 5,
+    "hit_ids": [
+     "HSQ13",
+     "HFC15",
+     "HFC29",
+     "HFC2015",
+     "HFC2029"
+    ]
+   },
+   "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": true,
+   "detail": {
+    "real_hits": [
+     {
+      "source": "CSO PxStat",
+      "id": "HSQ13",
+      "geo_match": [
+       "Local Authority",
+       "Local Authority Loan Arrears"
+      ],
+      "concept_match": [
+       "Local Authority Loan Arrears"
+      ]
+     },
+     {
+      "source": "CSO PxStat",
+      "id": "HFC15",
+      "geo_match": [
+       "Region"
+      ],
+      "concept_match": [
+       "Type of Debt",
+       "Household Debt"
+      ]
+     },
+     {
+      "source": "CSO PxStat",
+      "id": "HFC29",
+      "geo_match": [
+       "Region"
+      ],
+      "concept_match": [
+       "Household Debt Burden and Fragility Medians"
+      ]
+     },
+     {
+      "source": "CSO PxStat",
+      "id": "HFC2015",
+      "geo_match": [
+       "Region"
+      ],
+      "concept_match": [
+       "Type of Debt",
+       "Household Debt"
+      ]
+     },
+     {
+      "source": "CSO PxStat",
+      "id": "HFC2029",
+      "geo_match": [
+       "Region"
+      ],
+      "concept_match": [
+       "Household Debt Burden and Fragility Medians"
+      ]
+     }
+    ],
+    "control_false_n_hits": 216,
+    "control_false_found_EBA02_and_CIA02": true,
+    "control_true_hits": [],
+    "courts_dataset_slugs": [
+     "courts-service-annual-report-2017",
+     "courts-service-annual-report-2018",
+     "courts-service-annual-report-2019",
+     "courts-service-annual-report-2020",
+     "courts-service-annual-report-2021",
+     "courts-service-annual-report-2022",
+     "courts-service-annual-report-2023",
+     "courts-service-annual-report-2024",
+     "courts-service-courthouses"
+    ],
+    "courts_files_enumerated": [
+     "/files/annual-report/2017/annual-report-2017.csv",
+     "/files/annual-report/2017/annual-report-2017.json",
+     "/files/annual-report/2018/annual-report-2018.csv",
+     "/files/annual-report/2018/annual-report-2018.json",
+     "/files/annual-report/2019/annual-report-2019.csv",
+     "/files/annual-report/2019/annual-report-2019.json",
+     "/files/annual-report/2020/annual-report-2020.csv",
+     "/files/annual-report/2020/annual-report-2020.json",
+     "/files/annual-report/2021/annual-report-2021.csv",
+     "/files/annual-report/2021/annual-report-2021.json",
+     "/files/annual-report/2022/annual-report-2022.csv",
+     "/files/annual-report/2022/annual-report-2022.json",
+     "/files/annual-report/2023/annual-report-2023.csv",
+     "/files/annual-report/2023/annual-report-2023.json",
+     "/files/annual-report/2024/annual-report-2024.csv",
+     "/files/annual-report/2024/annual-report-2024.json",
+     "/files/court-offices/court-offices.csv",
+     "/files/court-offices/court-offices.json"
+    ],
+    "statistic_labels_not_fetched_per_cube": true
+   }
+  },
+  "A9": {
+   "attack": "A9",
+   "claim": "C9",
+   "statistic": {
+    "england_wales": {
+     "n_cells": 168,
+     "min": 0.8696,
+     "argmin": [
+      "S0",
+      "year_eq_2022",
+      "gas_off",
+      "declared"
+     ],
+     "printed": 1.0236,
+     "printed_cell": [
+      "S3",
+      "year_ge_2022",
+      "gas_off",
+      "declared"
+     ]
+    },
+    "scotland": {
+     "n_cells": 128,
+     "min": 0.5994,
+     "argmin": [
+      "S0",
+      "year_ge_2022",
+      "gas_on",
+      "declared"
+     ],
+     "printed": 0.6744,
+     "printed_cell": [
+      "S3",
+      "all_years",
+      "gas_on",
+      "declared"
+     ]
+    },
+    "france": {
+     "n_cells": 120,
+     "min": 0.9982,
+     "argmin": [
+      "S3",
+      "year_eq_2024",
+      "gas_on",
+      "only_poverty_z"
+     ],
+     "printed": 1.0473,
+     "printed_cell": [
+      "S3",
+      "year_eq_2024",
+      "gas_off",
+      "declared"
+     ]
+    },
+    "netherlands": {
+     "n_cells": 156,
+     "min": 0.7533,
+     "argmin": [
+      "S3",
+      "year_eq_2022",
+      "gas_off",
+      "only_income_z"
+     ],
+     "printed": 0.9413,
+     "printed_cell": [
+      "S3",
+      "year_ge_2022",
+      "gas_off",
+      "declared"
+     ]
+    }
+   },
+   "registered_threshold": "OVERTURNED if for any country the enumerated minimum is more than 0.02 below the printed least-favourable value, or the argmin cell is not the printed one; else SURVIVES",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "OVERTURNED",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": false,
+   "detail": {
+    "discovered_countries": [
+     "england_wales",
+     "france",
+     "netherlands",
+     "scotland"
+    ],
+    "discovered_pipeline_rungs": [
+     "A1_fuel_control",
+     "A1s_within_gas_expo",
+     "A2_deprivation",
+     "S0_year_fe_only",
+     "S3_both_confounds",
+     "S3s_within_gas_both_confounds",
+     "england_only_S3",
+     "ew_2022plus_S3",
+     "ew_pre2022_S3",
+     "fr_2024_only_S3",
+     "gas_subsample_S0_all_fuel_expo",
+     "nl_2022plus_S3",
+     "nl_live_codes_only_S3",
+     "nl_pre2022_S3",
+     "sc_2022plus_S3",
+     "sc_pre2022_S3"
+    ],
+    "discovered_windows": [
+     "year_eq_2024",
+     "year_ge_2022",
+     "year_lt_2022"
+    ],
+    "discovered_declared_depriv": {
+     "england_wales": [
+      "depriv_pctile"
+     ],
+     "scotland": [
+      "share_dz_most_deprived_quintile"
+     ],
+     "france": [
+      "income_z",
+      "poverty_z"
+     ],
+     "netherlands": [
+      "income_z",
+      "woz_z"
+     ]
+    },
+    "control_false": {
+     "england_wales": {
+      "n_cells": 224,
+      "min": 0.7956,
+      "argmin": [
+       "S3",
+       "year_eq_2024",
+       "gas_off",
+       "only_depriv_injected"
+      ],
+      "printed": 1.0236,
+      "printed_cell": [
+       "S3",
+       "year_ge_2022",
+       "gas_off",
+       "declared"
+      ]
+     }
+    },
+    "control_false_argmin_in_injected_dimension": true,
+    "control_true": {
+     "england_wales": {
+      "n_cells": 168,
+      "min": 0.9491,
+      "argmin": [
+       "S3",
+       "year_eq_2020",
+       "gas_off",
+       "declared"
+      ],
+      "printed": 1.0236,
+      "printed_cell": [
+       "S3",
+       "year_ge_2022",
+       "gas_off",
+       "declared"
+      ]
+     },
+     "scotland": {
+      "n_cells": 128,
+      "min": 0.3029,
+      "argmin": [
+       "S0",
+       "year_ge_2022",
+       "gas_on",
+       "declared"
+      ],
+      "printed": 0.6744,
+      "printed_cell": [
+       "S3",
+       "all_years",
+       "gas_on",
+       "declared"
+      ]
+     },
+     "france": {
+      "n_cells": 120,
+      "min": 1.0343,
+      "argmin": [
+       "S0",
+       "year_eq_2024",
+       "gas_on",
+       "declared"
+      ],
+      "printed": 1.0473,
+      "printed_cell": [
+       "S3",
+       "year_eq_2024",
+       "gas_off",
+       "declared"
+      ]
+     },
+     "netherlands": {
+      "n_cells": 156,
+      "min": 0.7737,
+      "argmin": [
+       "S3",
+       "year_eq_2022",
+       "gas_off",
+       "declared"
+      ],
+      "printed": 0.9413,
+      "printed_cell": [
+       "S3",
+       "year_ge_2022",
+       "gas_off",
+       "declared"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "summary": {
+  "admissible": [
+   "A3",
+   "A8"
+  ],
+  "inadmissible": [
+   "A1",
+   "A2",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "results_of_admissible_attacks": {
+   "A3": "OVERTURNED",
+   "A8": "OVERTURNED"
+  },
+  "claims_overturned": [
+   "C3",
+   "C8"
+  ],
+  "claims_dropped_for_want_of_an_admissible_attack": [
+   "C1",
+   "C2",
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C9"
+  ],
+  "claims_surviving": []
+ }
+}

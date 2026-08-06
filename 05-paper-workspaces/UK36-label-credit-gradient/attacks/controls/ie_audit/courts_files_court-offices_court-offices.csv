@@ -1,0 +1,95 @@
+﻿region,county,circuit,district_number,court_house,court_house_address,court_house_eircode,latitude,longitude,active_status
+Western,Donegal,Northern Circuit,2,An Clochan Liath,"An Clochan Liath District Court,Chapel Road, Dungloe, County Donegal",F94 R5DC,54.947741,-8.3692563,active
+North Midlands,Westmeath,Midland Circuit,9,Athlone,"Athlone Court Office, The Courthouse, Athlone, County Westmeath N37 FE44",N37 FE44,53.4333,-7.94536,active
+Western,Roscommon,NA,4,Ballaghaderreen,"Ballaghaderreen Courthouse, 1 New Street, Ballaghaderreen, County Roscommon.",F45 YY47,53.9,-8.59418,active
+Western,Donegal,NA,2,Ballyshannon,"Courts Service, The Courthouse, Portnason, Ballyshannon, County Donegal",F94 VP98,54.4988,-8.21556,active
+Western,Donegal,Northern Circuit,1,Buncrana,"Buncrana Courthouse, Lower Main Street, Buncrana, County Donegal.",F93 CY86,55.134,-7.46367,active
+Western,Donegal,NA,2,Na Gleanta,"Glenties community, Main Street, Glenties, Co. Donegal",F94 PDE7,54.7951,-8.29167,active
+Western,Leitrim,Northern Circuit,2,Carrick on Shannon,"Carrick on Shannon Court Office, The Courthouse Carrick on Shannon, Co Leitrim N41 Y0F9",N41 Y0F9,53.9447,-8.10083,active
+North Midlands,Monaghan,Northern Circuit,5,Carrickmacross,"THE COURTHOUSE, MARKET SQUARE,CARRICKMACROSS, CO. MONAGHAN, A81 NN20",A81 NN20,53.9783818,-6.7197991,active
+Western,Roscommon,NA,4,Castlerea,"Courts Service, The Courthouse, Barrack Street, Castlerea, County Roscommon.",F45 W578,53.767,-8.49579,active
+North Midlands,Cavan,Northern Circuit,5,Cavan,"Cavan Court Office, The Courthouse,Cavan, Co. Cavan H12 R6V2",H12 E0V3,53.99355,-7.362270413,active
+Western,Mayo,Western Circuit,3,Ballina,"Ballina District Court Office, The Courthouse, Ballina, Co. Mayo F26 X971",F26 X971,54.1121,-9.1693,active
+Western,Mayo,NA,3,Belmullet,"Belmullet Courthouse, Belmullet Civic Centre, Town Park, Belmullet, County Mayo",F26 V308,54.2226,-9.98836,active
+Western,Mayo,NA,3,Achill,"The Courthouse, Poll Raithni, Gob an Choire, Co. Mhaigh EO.",F28 H594,53.933712,-9.9189292,active
+Western,Mayo,Western Circuit,3,Castlebar,"Castlebar Court Office Spencer Street, Castlebar, Co Mayo F23 YA99",F23 YA99,53.8543,-9.29734,active
+Western,Galway,NA,4,Tuam,"Tuam Courthouse, Weir Road, Tuam, County Galway",H54 ND60,53.511893,-8.8459667,active
+Western,Galway,NA,4,Ballinasloe,"The Courthouse, Society Street, Ballinasloe, County Galway",H53 Y472,53.3311,-8.23593,active
+Western,Galway,NA,4,Loughrea,"Loughrea District Court Office, The Courthouse, Loughrea, Co. GalwayH62 XH34",H62 XH34,53.19810223,-8.575279713,active
+Western,Donegal,Northern Circuit,2,Donegal,"Donegal District Court Office Tirconaill Street, Donegal, Co Donegal F94 X263",F94 X263,54.6546,-8.121,active
+Western,Roscommon,NA,4,Harristown,"Harristown District Court, Castlerea Prison, Harristown, Castlerea, County Roscommon.",F45 NH30,53.7554,-8.4967,active
+Western,Donegal,Northern Circuit,1,Letterkenny,"Letterkenny Court Office The Courthouse, Letterkenny, Co. Donegal",F92 X32W,54.95362097,-7.733645439,active
+North Midlands,Longford,Midland Circuit,9,Longford,"Longford Court Office The Courthouse, Church Street LongfordN39 A5V2",N39 A5V2,53.7286,-7.81186,active
+Western,Sligo,Northern Circuit,2,Manorhamilton,"The Glens Centre, New Line, Manorhamilton, County Leitrim",F91 YK5R,54.3052,-8.1862,active
+North Midlands,Monaghan,Northern Circuit,5,Monaghan,"Monaghan Court Office, The Courthouse, Monaghan, Co. Monaghan H18 RH36",H18 RH36,54.2477,-6.98043,active
+North Midlands,Westmeath,Midland Circuit,9,Mullingar,"Mullingar Court Office Courthouse, Mount St, Mullingar N91 T973",N91 T973,53.5243,-7.35047,active
+Eastern,Laois,Midland Circuit,15,Portlaoise,"Portlaise Court Office, The Courthouse, Main St., Portloaise, Co. Laois R32 HPC3",R32 HPC3,53.0343,-7.31012,active
+North Midlands,Louth,NA,6,Ardee,"Fair Green, Ardee, Co. Louth, A92 RYT2",A92 RYT2,53.86157548,-6.542551517,active
+North Midlands,Louth,Eastern Circuit,6,Drogheda,"DROGHEDA COURTHOUSE,SAINT PATRICKSWELL LANE,DROGHEDA, CO. LOUTH",A92 P3YF,53.71476165,-6.356368661,active
+North Midlands,Louth,NA,6,Dundalk,"Dundalk Court Office The Courthouse, Dundalk, Co. Louth A91 XHP6",A91 XHP6,54.0045499,-6.401252747,active
+Western,Galway,NA,7,Cill Ronain,"Killeany, Kilronan, Co. Galway",H91 WC6H,53.1191,-9.66767,active
+Western,Galway,Western Circuit,7,Clifden,"The Courthouse, Galway Rd, Clifden, Co. Galway",H71 PY59,53.48924915,-10.01985289,active
+Western,Galway,Western Circuit,7,Doire,"Derrynea Courthouse, Casla, Connemara, Co. Galway",H91 V26E,53.289,-9.55216,active
+Western,Galway,Western Circuit,7,Galway,"Galway Court Office Courthouse, Woodquay, Galway H91 CDT6",H91 CDT6,53.27583182,-9.054880142,active
+Western,Galway,Western Circuit,7,Gort,"Gort District Court, District Court Office, The Courthouse, Market Square, Gort, County Galway",H91 W5F9,53.0673,-8.82934,active
+Southern,Tipperary,South Eastern Circuit,8,Nenagh,"Nenagh District Court Office, The Courthouse, Nenagh, Co. Tipperary E45 TY36",E45 TY36,52.865,-8.21075,active
+Southern,Tipperary,South Eastern Circuit,8,Thurles,"O'Donovan Rossa St, Thurles Townparks, Thurles, Co. Tipperary",E41 AH95,52.6805,-7.82506,active
+Western,Roscommon,Midland Circuit,4,Roscommon Racecourse Road,"Roscommon Courthouse, Racecourse Road, Roscommon.",F42 V584,53.6402,-8.21196,active
+Western,Sligo,Midland Circuit,2,Sligo,"Sligo Court Office, The Courthouse, Teeling Street, SligoF91 N227",F91 N227,54.2698,-8.48244,active
+Western,Roscommon,NA,4,Strokestown,"The Courthouse, Church Street, Strokestown, County Roscommon",F42 V094,53.777,-8.11898,active
+North Midlands,Meath,NA,10,Navan,"Kennedy House,Kennedy Road, Navan",C15 FR1W,53.65294312,-6.688941121,active
+North Midlands,Meath,Eastern Circuit,10,Trim,"Trim Court Office The Courthouse, Trim, Co.Meath C15 XYC4",C15 XYC4,53.55526211,-6.790999174,active
+Western,Clare,South Western Circuit,12,Ennis,"Ennis Court Office, The Courthouse, Bindon Street, Ennis, Co. Clare V96 CY9F",V95 ET3F,52.848735,-8.980427335,active
+Western,Clare,South Western Circuit,12,Kilrush,"The Courthouse, Moore Street, Kilrush, County Clare",V15 ED61,52.6375984,-9.4805544,active
+Southern,Limerick,South Western Circuit,13,Limerick Merchants Quay,"Limerick Court Office, The Courthouse Merchants Quay, Limerick V94 X79F",V94 X79F,52.6602,-8.63004,active
+Southern,Limerick,NA,13,Kilmallock,"Kilmallock Courthouse, Railway Road, Kilmallock, County Limerick",V35 PF75,52.3982,-8.58095,active
+Southern,Limerick,South Western Circuit,13,Limerick Mulgrave St,"Limerick Criminal Courts Office Mulgrave St, Limerick V94 EKK1",V94 EKK1,52.6677,-8.63537,active
+Southern,Limerick,South Western Circuit,13,Newcastlewest,"Newcastle West Courthouse, Bishop Street, Newcastle West, County Limerick",V42 H598,52.4532,-9.07137,active
+Western,Sligo,NA,2,Tubbercurry,"Teach Laighine, Humbert Street, Tubbercurry, County Sligo. F91 Y328",F91 Y328,54.0551,-8.73886,active
+North Midlands,Offaly,Midland Circuit,15,Tullamore,"Tullamore Court Office, The Courthouse, Tullamore, Co. Offaly R35 R7W9",R35 R7W9,53.2705,-7.50717,active
+Eastern,Wicklow,NA,16,Arklow,"Saint Anne's, 9 Parade Ground, Arklow, Co. Wicklow, Y14 VC43",Y14 VC43,52.7978926,-6.1595649,active
+Eastern,Wicklow,Eastern Circuit,16,Bray,"Bray District Court Office, Civiv Centre, Main Street, Bray, Co Wicklow A98 WK84",A98 WK84,53.2014,-6.10883,active
+Southern,Kerry,NA,17,Caherciveen,"The Courthouse, New Market St, Cahersiveen, Caherciveen, Co. Kerry",V23 A304,51.9483,-10.2318,active
+Southern,Kerry,NA,17,Dingle,"THE COURTHOUSE, AN MEAL, DAINGEAN U? CH?IS, CO. CHIARRA?",V92 A5RH,52.1403,-10.2779,active
+Southern,Kerry,NA,17,Kenmare,"Kenmare Courthouse, The Square, Kenmare, County Kerry.**on eircode their is the following eircodes for Courthouse V93 XVX6, V93 H68P, V93 KT1K & District Court V93 TO26",V93 P3FA,51.8808,-9.59494,active
+Southern,Kerry,South Western Circuit,17,Killarney,"Killarney Courthouse, Killarney, County Kerry.",V93 YE27,52.0597445,-9.5076102,active
+Southern,Kerry,South Western Circuit,17,Listowel,"Listowel Courthouse, Charles Street, Listowel, County Kerry.",V31 DD71,52.4493431,-9.4841011,active
+Southern,Kerry,South Western Circuit,17,Tralee,"Tralee Court Office, Centrepoint,John Joe Sheehy Road, Tralee, Co. KerryV92 P2FE",V92 P2FE,52.26985125,-9.703501995,active
+Southern,Cork,Cork Circuit,18,Bandon,"Bandon Courthouse, Emmet Row, Bandon, Co. Cork",P72 NH28,51.74702225,-8.738702571,active
+Southern,Cork,Cork Circuit,18,Bantry,"Bantry Courthouse, Bantry, Co. Cork",P75 EY11,51.6802435,-9.462446,active
+Southern,Cork,Cork Circuit,18,Clonakilty,"Clonakilty District Court Office, Block H, The Waterfront, Clarke Street, Clonakilty, Co. Cork",P85 YF96,51.6212371,-8.8965398,active
+Southern,Cork,Cork Circuit,18,Macroom,"The Courthouse, Barrack Ln, Gurteenroe, Macroom, Co. Cork",P12 KP68,51.9065081,-8.974199,active
+Southern,Cork,Cork Circuit,18,Skibbereen,"North St, Marsh, Skibbereen, Co. Cork",P81 F772,51.5531834,-9.2732332,active
+Southern,Cork,Cork Circuit,19,Cork - Anglesea,"Cork Criminal Court Office Anglesea Street, Cork T12 VY3F",T12 VY3F,51.8961288,-8.466210036,active
+Southern,Cork,Cork Circuit,19,Cork - Washington,"The Courthouse, Washington Street, Cork City",T12 C6CV,51.89795274,-8.478870392,active
+Southern,Cork,Cork Circuit,20,Midleton,"2-4 Oliver Plunkett Pl, Townparks, Midleton, Co. Cork",P25 F602,51.9164463,-8.1845948,active
+Southern,Cork,Cork Circuit,20,Youghal,"CORK COUNTY COUNCIL, MALL HOUSE, THE MALL,YOUGHAL, CO. CORK",P36 A660,51.9517487,-7.8547018,active
+Southern,Cork,Cork Circuit,20,Fermoy,"COURTHOUSE ROAD, FERMOY, CO. CORK",P61 RF38,52.1378336,-8.268609198,active
+Southern,Cork,Cork Circuit,20,Mallow,"MALLOW COURTHOUSE, WILLIAM O'BRIEN STREET, MALLOW, CO. CORK",P51 DP74,52.138036,-8.6523562,active
+Eastern,Waterford,South Eastern Circuit,21,Dungarvan,"THE COURTHOUSE, BRIDGE STREET, DUNGARVAN, CO. WATERFORD",X35 VH39,52.090695,-7.630678,active
+Southern,Tipperary,NA,21,Carrick On Suir,"The Courthouse, Greenside South, Carrick on Suir, County Tipperary.",E32 KT35,52.3481103,-7.4129229,active
+Southern,Tipperary,NA,21,Cashel,"Cashel Courthouse, Commandant P.J. Hogan Square, Cashel, County Tipperary",E25 PD28,52.5166294,-7.9008914,active
+Southern,Tipperary,South Eastern Circuit,21,Clonmel,Clonmel Court OfficeCourthouse Nelson Street Clonmel E91 P6P6,E91 P6P6,52.3529872,-7.708371,active
+Eastern,Carlow,South Eastern Circuit,22,Carlow,"Carlow Courthouse, Court Place, Co. Carlow",R93 W0H2,52.83913575,-6.930039253,active
+Eastern,Kilkenny,South Eastern Circuit,22,Kilkenny,"Kilkenny Court Office The Courthouse, Parliament Street, Kilkenny R95 TYF2",R95 TYF2,52.6542429,-7.264225,active
+Eastern,Wexford,NA,23,Gorey,"Gorey Civic Centre, The Avenue, Gorey corporation lands, Gorey, Co. Wexford, Y25 CD51",Y25 CD51,52.6731873,-6.3066937,active
+Eastern,Wexford,South Eastern Circuit,23,Wexford,"Wexford Court Office, The Courthouse, Belvedere Road, Wexford Y35 Y867",Y35 Y867,52.3393869,-6.4833674,active
+Eastern,Waterford,South Eastern Circuit,24,Waterford,"Waterford Court Office, The CourthouseCatherine Street, Waterford X91 XR1W",X91 XR1W,52.2574375,-7.1165332,active
+Eastern,Kildare,Eastern Circuit,25,Athy,"Emily Square, Athy, Co. Kildare",R14 XV56,52.9913714,-6.9941371,active
+Eastern,Kildare,Eastern Circuit,25,Naas,"Naas Court Office, The Courthouse, Main Street, Naas, Co.Kildare W91 FA4X",W91 FA4X,53.216772,-6.6754297,active
+Dublin,Dublin,Dublin Circuit,DMD,Aras Ui Dhalaigh,"Courts Service Stamp Office Aras Ui Dhalaigh, Inns Quay, Dublin 7, D07 N972",D07 N972,53.3460516,-6.2852941,active
+Dublin,Dublin,NA,DMD,Balbriggan,"5 St George's Square, Balbriggan, Co. Dublin, K32 Y884",K32 Y884,53.6081567,-6.1929242,active
+Dublin,Dublin,NA,DMD,Blanchardstown,"Blanchardstown District Court Office, Block 4 Grove Court Road, Blanchardstown D15 D15 NH94",D15 NH94,53.3912522,-6.4044422,active
+Dublin,Dublin,NA,DMD,Chancery Street,"Courthouse, Chancery Street, Dublin 7. D07 A599",D07 A599,53.3470253,-6.2837762,active
+Dublin,Dublin,NA,DMD,Children's Court,"District Court Children's Court Smithfield, Dublin 7D07 ER93",D07 ER93,53.347902,-6.2882436,active
+Dublin,Dublin,NA,DMD,Cloverhill,"Cloverhill District Court Office Cloverhill Road, Clondalkin, D 22 D22 T043",D22 T043,53.3428763,-6.3944226,active
+Dublin,Dublin,NA,DMD,Dolphin House,"District Court Family Law Office Dolphin House, Dublin 2D02 RR76",D02 RR76,53.3449233,-6.2770689,active
+Dublin,Dublin,NA,DMD,Dun Laoghaire,"Dun Laoghaire Courthouse, Corrig Avenue, Dun Laoghaire, Co. Dublin A96 E181",A96 E181,53.2899649,-6.1342974,active
+Dublin,Dublin,Dublin Circuit,DMD,Four Courts,"Four Courts Complex, Inns Quay, Dublin 7",D07 A78X,53.3453025,-6.2741482,active
+Dublin,Dublin,NA,DMD,Green Street,"Green Street Courthouse, Halston Street, Dublin 7",D07 W568,53.3498447,-6.2812729,active
+Dublin,Dublin,NA,NA,Legal Cost Adjudicators,"Legal Cost Adjudicators Office, 25/26 Merchants Hall & 27/30 Merchants House, Merchants Quay, Dublin 8",D08 K3KD,53.3450753,-6.2856931,active
+Dublin,Dublin,Dublin Circuit,NA,Phoenix House,"15/24 Phoenix Street, North Smithfield,?Dublin?7",D07 X028,53.3468559,-6.2880638,active
+Dublin,Dublin,NA,DMD,Tallaght,"Tallaght Disrtict Court Office, The Courthouse, Westpark, Tallaght, Dublin 24 D24 XC44",D24 XC44,53.2878584,-6.373623,active
+Dublin,Dublin,NA,NA,Chancery Place,"Chancery Place Courthouse, Chancery Place, Dublin 7",D07 A78X,53.3459728,-6.2838218,active
+Dublin,Dublin,Dublin Circuit,DMD,CCJ,"Criminal Courts of Justice, Parkgate Street, Dublin 8",D08 K6YH,53.3486569,-6.2958056,active
+Dublin,Dublin,NA,NA,Public Records Building,"Old Public Records Building, Inns Quay, Church Street, Dublin 7",D07 A78X,53.3459728,-6.2838218,active

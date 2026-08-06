@@ -1,0 +1,80 @@
+{
+  "attack": "A1",
+  "claim": "C1",
+  "cohort_n": 22279,
+  "control_claim_false": {
+    "n": 22279,
+    "fn": 0.7516,
+    "fn_by_region": {
+      "CAISO": 0.4828,
+      "ERCOT": 0.5011,
+      "ISO-NE": 0.7117,
+      "MISO": 0.4971,
+      "NYISO": 0.9055,
+      "PJM": 0.9018,
+      "SPP": 1.0,
+      "Southeast": 0.9756,
+      "West": 0.7169
+    },
+    "pi_corr": 0.2026,
+    "A_never_corr": 0.7647,
+    "A_comm_corr": 0.6945,
+    "pi_raw": 0.8941,
+    "A_never_raw": 0.7496,
+    "A_comm_raw": 0.3631,
+    "verdict": "OVERTURNED"
+  },
+  "control_claim_true": {
+    "n": 22279,
+    "fn": 0.0,
+    "fn_by_region": {
+      "CAISO": 0.0,
+      "ERCOT": 0.0,
+      "ISO-NE": 0.0,
+      "MISO": 0.0,
+      "NYISO": 0.0,
+      "PJM": 0.0,
+      "SPP": 0.0,
+      "Southeast": 0.0,
+      "West": 0.0
+    },
+    "pi_corr": 0.7164,
+    "A_never_corr": 0.9058,
+    "A_comm_corr": 0.2108,
+    "pi_raw": 0.7164,
+    "A_never_raw": 0.9058,
+    "A_comm_raw": 0.2108,
+    "verdict": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "n": 22279,
+    "fn": 0.5691,
+    "fn_by_region": {
+      "CAISO": 0.1638,
+      "ERCOT": 0.1111,
+      "ISO-NE": 0.5856,
+      "MISO": 0.0688,
+      "NYISO": 0.8259,
+      "PJM": 0.8395,
+      "SPP": 1.0,
+      "Southeast": 0.9604,
+      "West": 0.5055
+    },
+    "pi_corr": 0.2959,
+    "A_never_corr": 0.8404,
+    "A_comm_corr": 0.6533,
+    "pi_raw": 0.8234,
+    "A_never_raw": 0.7881,
+    "A_comm_raw": 0.3386,
+    "verdict": "OVERTURNED"
+  },
+  "reported_verdict": "OVERTURNED",
+  "supplementary_paper_flag": {
+    "definition": "ia_date notna OR q_status == operational (code/05_headline_attacks.py)",
+    "pi": 0.7164,
+    "A_never": 0.9058,
+    "A_comm": 0.2108,
+    "note": "registered commit_flag is ia_date notna only; see deviations"
+  }
+}

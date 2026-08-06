@@ -1,0 +1,289 @@
+{
+  "attack": "A5",
+  "claim": "C5",
+  "snapshots": [
+    "2023-02-14",
+    "2023-12-08",
+    "2024-06-01",
+    "2024-10-02",
+    "2024-12-25",
+    "2025-07-24",
+    "2026-07-17"
+  ],
+  "control_claim_false": {
+    "damaged_snapshot": "2024-10-02",
+    "snapshots": [
+      "2023-02-14",
+      "2023-12-08",
+      "2024-06-01",
+      "2024-10-02",
+      "2024-12-25",
+      "2025-07-24",
+      "2026-07-17"
+    ],
+    "cohorts": {
+      "2023-02-14": {
+        "n": 953,
+        "exit_share_h2": 0.1763,
+        "followup_years": 3.4196,
+        "detections_within_h2": 4
+      },
+      "2023-12-08": {
+        "n": 486,
+        "exit_share_h2": 0.2819,
+        "followup_years": 2.6064,
+        "detections_within_h2": 4
+      },
+      "2024-06-01": {
+        "n": 282,
+        "exit_share_h2": 0.3121,
+        "followup_years": 2.1246,
+        "detections_within_h2": 3
+      },
+      "2024-10-02": {
+        "n": 63,
+        "exit_share_h2": 0.0476,
+        "followup_years": 1.7878,
+        "detections_within_h2": 3
+      },
+      "2024-12-25": {
+        "n": 120,
+        "exit_share_h2": 0.0083,
+        "followup_years": 1.5578,
+        "detections_within_h2": 2
+      },
+      "2025-07-24": {
+        "n": 278,
+        "exit_share_h2": 0.0036,
+        "followup_years": 0.9802,
+        "detections_within_h2": 1
+      }
+    },
+    "excluded_cohorts_lt50": {},
+    "rho": 0.3085,
+    "dec2023_base_exit_share": 0.0864,
+    "dec2023_base_n": 486,
+    "leave_one_out": {
+      "2024-06-01": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2024-10-02": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2024-12-25": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2025-07-24": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      }
+    },
+    "loo_undefined": [
+      "2023-12-08"
+    ],
+    "tau": 0.0,
+    "n_reappearing": 411,
+    "share_reappearing": 0.187,
+    "verdict": "OVERTURNED"
+  },
+  "control_claim_false_all_snapshots": {
+    "2023-12-08": {
+      "rho": 0.1773,
+      "tau": 0.0,
+      "verdict": "OVERTURNED"
+    },
+    "2024-06-01": {
+      "rho": 0.2819,
+      "tau": 0.0,
+      "verdict": "OVERTURNED"
+    },
+    "2024-10-02": {
+      "rho": 0.3085,
+      "tau": 0.0,
+      "verdict": "OVERTURNED"
+    },
+    "2024-12-25": {
+      "rho": 0.323,
+      "tau": 0.0,
+      "verdict": "OVERTURNED"
+    },
+    "2025-07-24": {
+      "rho": 0.3191,
+      "tau": 0.0,
+      "verdict": "OVERTURNED"
+    }
+  },
+  "control_claim_true": {
+    "snapshots": [
+      "2023-02-14",
+      "2023-12-08",
+      "2024-06-01",
+      "2024-10-02",
+      "2024-12-25",
+      "2025-07-24",
+      "2026-07-17"
+    ],
+    "cohorts": {
+      "2023-02-14": {
+        "n": 135,
+        "exit_share_h2": 0.0889,
+        "followup_years": 3.4196,
+        "detections_within_h2": 4
+      },
+      "2023-12-08": {
+        "n": 127,
+        "exit_share_h2": 0.0866,
+        "followup_years": 2.6064,
+        "detections_within_h2": 4
+      },
+      "2024-06-01": {
+        "n": 148,
+        "exit_share_h2": 0.0946,
+        "followup_years": 2.1246,
+        "detections_within_h2": 3
+      },
+      "2024-10-02": {
+        "n": 130,
+        "exit_share_h2": 0.0769,
+        "followup_years": 1.7878,
+        "detections_within_h2": 3
+      },
+      "2024-12-25": {
+        "n": 160,
+        "exit_share_h2": 0.1125,
+        "followup_years": 1.5578,
+        "detections_within_h2": 2
+      },
+      "2025-07-24": {
+        "n": 148,
+        "exit_share_h2": 0.0946,
+        "followup_years": 0.9802,
+        "detections_within_h2": 1
+      }
+    },
+    "excluded_cohorts_lt50": {},
+    "rho": 0.0356,
+    "dec2023_base_exit_share": 0.0866,
+    "dec2023_base_n": 127,
+    "leave_one_out": {
+      "2024-06-01": {
+        "exit_share": 0.0866,
+        "n": 127,
+        "abs_change": 0.0
+      },
+      "2024-10-02": {
+        "exit_share": 0.0866,
+        "n": 127,
+        "abs_change": 0.0
+      },
+      "2024-12-25": {
+        "exit_share": 0.0866,
+        "n": 127,
+        "abs_change": 0.0
+      },
+      "2025-07-24": {
+        "exit_share": 0.0866,
+        "n": 127,
+        "abs_change": 0.0
+      }
+    },
+    "loo_undefined": [
+      "2023-12-08"
+    ],
+    "tau": 0.0,
+    "n_reappearing": 0,
+    "share_reappearing": 0.0,
+    "verdict": "WEAKENED"
+  },
+  "admissible": false,
+  "real": {
+    "snapshots": [
+      "2023-02-14",
+      "2023-12-08",
+      "2024-06-01",
+      "2024-10-02",
+      "2024-12-25",
+      "2025-07-24",
+      "2026-07-17"
+    ],
+    "cohorts": {
+      "2023-02-14": {
+        "n": 953,
+        "exit_share_h2": 0.0357,
+        "followup_years": 3.4196,
+        "detections_within_h2": 4
+      },
+      "2023-12-08": {
+        "n": 486,
+        "exit_share_h2": 0.0556,
+        "followup_years": 2.6064,
+        "detections_within_h2": 4
+      },
+      "2024-06-01": {
+        "n": 282,
+        "exit_share_h2": 0.0532,
+        "followup_years": 2.1246,
+        "detections_within_h2": 3
+      },
+      "2024-10-02": {
+        "n": 88,
+        "exit_share_h2": 0.0455,
+        "followup_years": 1.7878,
+        "detections_within_h2": 3
+      },
+      "2024-12-25": {
+        "n": 95,
+        "exit_share_h2": 0.0,
+        "followup_years": 1.5578,
+        "detections_within_h2": 2
+      },
+      "2025-07-24": {
+        "n": 278,
+        "exit_share_h2": 0.0036,
+        "followup_years": 0.9802,
+        "detections_within_h2": 1
+      }
+    },
+    "excluded_cohorts_lt50": {},
+    "rho": 0.0556,
+    "dec2023_base_exit_share": 0.0864,
+    "dec2023_base_n": 486,
+    "leave_one_out": {
+      "2024-06-01": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2024-10-02": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2024-12-25": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      },
+      "2025-07-24": {
+        "exit_share": 0.0864,
+        "n": 486,
+        "abs_change": 0.0
+      }
+    },
+    "loo_undefined": [
+      "2023-12-08"
+    ],
+    "tau": 0.0,
+    "n_reappearing": 1,
+    "share_reappearing": 0.0005,
+    "verdict": "OVERTURNED"
+  },
+  "reported_verdict": "INADMISSIBLE"
+}

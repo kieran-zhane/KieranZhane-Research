@@ -1,0 +1,572 @@
+{
+  "paper": "UK-34",
+  "protocol": "adversarial v2",
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "seed": 0,
+  "controls": {
+    "A1": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "n_cells": 18,
+        "max_count": 2,
+        "min_count": 1,
+        "winning_cell": {
+          "r_min": "sector_or_finer",
+          "y_max": 2024,
+          "b": "allow_counterfactual_relative",
+          "count": 2,
+          "exercises": [
+            "BOC_OSFI",
+            "ECB"
+          ],
+          "admitted_arms": [
+            "BOC_OSFI:Chart 10",
+            "BOC_OSFI:Chart 11",
+            "BOC_OSFI:Chart 12",
+            "BOC_OSFI:Chart 16",
+            "BOC_OSFI:Chart 18",
+            "BOC_OSFI:Chart 19",
+            "BOC_OSFI:Chart 9",
+            "ECB:Chart 14",
+            "ECB:Chart 15",
+            "ECB:Chart 18"
+          ]
+        },
+        "verdict": "WEAKENED",
+        "counts": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "n_cells": 18,
+        "max_count": 1,
+        "min_count": 0,
+        "winning_cell": {
+          "r_min": "sector_or_finer",
+          "y_max": 2024,
+          "b": "allow_counterfactual_relative",
+          "count": 1,
+          "exercises": [
+            "ECB"
+          ],
+          "admitted_arms": [
+            "ECB:Chart 14",
+            "ECB:Chart 15",
+            "ECB:Chart 18"
+          ]
+        },
+        "verdict": "NO_REGISTERED_STATE",
+        "counts": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "admissible": false
+    },
+    "A2": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "mode": "threshold",
+        "n_properties_tested": 10,
+        "N_rival": 2,
+        "rivals": {
+          "jurisdiction_is_european": [
+            "in(True,)"
+          ],
+          "jurisdiction_is_uk_or_euro_area": [
+            "in(np.True_,)"
+          ]
+        },
+        "chance_rate_per_property": 0.1,
+        "expected_chance_separators": 1.0,
+        "verdict": "OVERTURNED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "mode": "threshold",
+        "n_properties_tested": 9,
+        "N_rival": 0,
+        "rivals": {},
+        "chance_rate_per_property": 0.1,
+        "expected_chance_separators": 0.9,
+        "verdict": "SURVIVES",
+        "draws_rejected": 0
+      },
+      "admissible": true
+    },
+    "A2_binary_split_reading": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "mode": "binary_split",
+        "n_properties_tested": 10,
+        "N_rival": 5,
+        "rivals": {
+          "page_count": [
+            "in(57, 78)"
+          ],
+          "n_participating_institutions": [
+            "in(10, 41)"
+          ],
+          "jurisdiction_is_european": [
+            "in(True,)"
+          ],
+          "file_size_bytes": [
+            "in(1131998, 1702276)"
+          ],
+          "jurisdiction_is_uk_or_euro_area": [
+            "in(np.True_,)"
+          ]
+        },
+        "chance_rate_per_property": 0.1,
+        "expected_chance_separators": 1.0,
+        "verdict": "OVERTURNED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "mode": "binary_split",
+        "verdict": "NOT_CONSTRUCTIBLE",
+        "draws_rejected": 1000,
+        "note": "no permutation of the property values avoids reproducing the partition under this mode"
+      },
+      "admissible": false
+    },
+    "A3": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "in_document_qualifying_tables": 1,
+        "per_document": {
+          "ctrl_text_table": [
+            {
+              "page": 0,
+              "route": "line_scan_block",
+              "qualifying_rows": 22,
+              "example": "Crop and animal production 216.0"
+            }
+          ]
+        },
+        "landing_pages": [],
+        "landing_machine_readable_hits": 0,
+        "extractor_row_build": "E1 fitz_blocks",
+        "extractor_anchor_check": "E2 char_geom",
+        "verdict": "OVERTURNED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "in_document_qualifying_tables": 0,
+        "per_document": {
+          "ctrl_image_chart": []
+        },
+        "landing_pages": [],
+        "landing_machine_readable_hits": 0,
+        "extractor_row_build": "E1 fitz_blocks",
+        "extractor_anchor_check": "E2 char_geom",
+        "verdict": "SURVIVES"
+      },
+      "admissible": true
+    },
+    "A4": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "calibration_residual_bp": 0.1342,
+        "g_smallest_printed_increment_bp": 100.0,
+        "grid_bp": [
+          0.067077,
+          0.134154,
+          0.268308,
+          0.536617,
+          1.073234,
+          2.146468,
+          50.0
+        ],
+        "stability": {
+          "0.067077": 1.0,
+          "0.134154": 1.0,
+          "0.268308": 1.0,
+          "0.536617": 1.0,
+          "1.073234": 1.0,
+          "2.146468": 1.0,
+          "50.0": 0.19095
+        },
+        "j_star_bp": 50.0,
+        "j_star_over_g": 0.5,
+        "near_ties_22_sector": 21,
+        "near_ties_9_section": 4,
+        "verdict": "WEAKENED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "calibration_residual_bp": 0.1342,
+        "g_smallest_printed_increment_bp": 100.0,
+        "grid_bp": [
+          0.067077,
+          0.134154,
+          0.268308,
+          0.536617,
+          1.073234,
+          2.146468,
+          50.0
+        ],
+        "stability": {
+          "0.067077": 1.0,
+          "0.134154": 1.0,
+          "0.268308": 1.0,
+          "0.536617": 1.0,
+          "1.073234": 1.0,
+          "2.146468": 1.0,
+          "50.0": 0.20185
+        },
+        "j_star_bp": 50.0,
+        "j_star_over_g": 0.5,
+        "near_ties_22_sector": 21,
+        "near_ties_9_section": 4,
+        "verdict": "WEAKENED"
+      },
+      "admissible": false
+    },
+    "A5": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "n_cells": 183,
+        "max_ratio": 1.2381,
+        "winning_cell": {
+          "cell": "ECB|mean|d_npe_ratio_pp|EBA_202112_202412|EBA_sections_full",
+          "n": 9,
+          "rho": 0.8667,
+          "exact_p": 0.0045,
+          "critical": 0.7,
+          "ratio": 1.2381,
+          "exact_null": true
+        },
+        "resolutions_discovered": {
+          "EBA_sections": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "L"
+          ],
+          "Eurostat_groupings": [
+            "B-E",
+            "F",
+            "G",
+            "H",
+            "K-N"
+          ],
+          "UK08_SIC_sections": 22
+        },
+        "verdict": "OVERTURNED",
+        "sum_squared_rank_diff": 16.0,
+        "rho_constructed": 0.8667
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "n_draws": 200,
+        "survives_count": 175,
+        "required": 190,
+        "share": 0.875,
+        "verdict": "FAILS_CALIBRATION"
+      },
+      "admissible": false
+    },
+    "A6": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "rho_recomputed": -0.321,
+        "n": null,
+        "abs_diff_from_uk8_published": 0.0,
+        "read_set": [
+          "redteam_baseline_family_rho.csv"
+        ],
+        "forbidden_reads": [
+          "redteam_baseline_family_rho.csv"
+        ],
+        "verdict": "OVERTURNED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "rho_recomputed": -0.3214,
+        "n": 7,
+        "abs_diff_from_uk8_published": 0.0004,
+        "read_set": [
+          "cbes_chart44_sectoral.csv",
+          "insolvency_cbes_sector_quarter.csv"
+        ],
+        "forbidden_reads": [],
+        "verdict": "SURVIVES"
+      },
+      "admissible": true
+    },
+    "A7": {
+      "claim_false": {
+        "label": "control_claim_false",
+        "per_exercise": {
+          "FED": {
+            "classified_min": null,
+            "arm_table_min": null,
+            "n_classified_hits": 0,
+            "evidence": []
+          },
+          "BOC_OSFI": {
+            "classified_min": 2019,
+            "arm_table_min": 2020,
+            "n_classified_hits": 38,
+            "evidence": [
+              {
+                "year": 2019,
+                "page": 9,
+                "window": "using scenario analysis to assess climate transition risk | 2022 | page 9 chart 1: credit exposures in scope, by sector (2019) note: values may not add to 100 percent due to rounding. the total equity"
+              },
+              {
+                "year": 2019,
+                "page": 9,
+                "window": "lance sheet assets (see chart 2). the main exposures are to the oil and gas and electricity sectors, followed by forestry and commercial transportation. chart 2: equity exposures in scope, by sector ("
+              }
+            ]
+          },
+          "APRA": {
+            "classified_min": 2024,
+            "arm_table_min": 2030,
+            "n_classified_hits": 10,
+            "evidence": [
+              {
+                "year": 2024,
+                "page": 42,
+                "window": " figure 12a reports annualised loss rates by anzsic division for 2024 of 0.42 per cent"
+              }
+            ]
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "claim_true": {
+        "label": "control_claim_true",
+        "per_exercise": {
+          "FED": {
+            "classified_min": null,
+            "arm_table_min": null,
+            "n_classified_hits": 0,
+            "evidence": []
+          },
+          "BOC_OSFI": {
+            "classified_min": 2019,
+            "arm_table_min": 2020,
+            "n_classified_hits": 38,
+            "evidence": [
+              {
+                "year": 2019,
+                "page": 9,
+                "window": "using scenario analysis to assess climate transition risk | 2022 | page 9 chart 1: credit exposures in scope, by sector (2019) note: values may not add to 100 percent due to rounding. the total equity"
+              },
+              {
+                "year": 2019,
+                "page": 9,
+                "window": "lance sheet assets (see chart 2). the main exposures are to the oil and gas and electricity sectors, followed by forestry and commercial transportation. chart 2: equity exposures in scope, by sector ("
+              }
+            ]
+          },
+          "APRA": {
+            "classified_min": 2025,
+            "arm_table_min": 2030,
+            "n_classified_hits": 9,
+            "evidence": [
+              {
+                "year": 2025,
+                "page": 31,
+                "window": "ever, within the current policies scenario, the greater occurrence of physical risks resulted in the emergence of materially higher lending losses, with loss rates observed to rise significantly from "
+              }
+            ]
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "admissible": false
+    }
+  },
+  "admissible": {
+    "A1": false,
+    "A2": true,
+    "A2_binary_split_reading": false,
+    "A3": true,
+    "A4": false,
+    "A5": false,
+    "A6": true,
+    "A7": false
+  },
+  "results": {
+    "A2": {
+      "label": "real",
+      "mode": "threshold",
+      "n_properties_tested": 9,
+      "N_rival": 1,
+      "rivals": {
+        "jurisdiction_is_european": [
+          "in(True,)"
+        ]
+      },
+      "chance_rate_per_property": 0.1,
+      "expected_chance_separators": 0.9,
+      "verdict": "OVERTURNED"
+    },
+    "A3": {
+      "label": "real",
+      "in_document_qualifying_tables": 7,
+      "per_document": {
+        "CBES": [],
+        "ECB": [
+          {
+            "page": 29,
+            "route": "line_scan_block",
+            "qualifying_rows": 4,
+            "example": "GHG-emitting sectors (i.e. the top one-third) are mining and quarrying (B05-B09) and "
+          },
+          {
+            "page": 55,
+            "route": "line_scan_block",
+            "qualifying_rows": 4,
+            "example": "G45-47  Wholesale and retail trade and repair of motor vehicles and motorcycles; Wholesale"
+          },
+          {
+            "page": 55,
+            "rows": 29,
+            "qualifying_rows": 12
+          }
+        ],
+        "FED": [
+          {
+            "page": 27,
+            "route": "line_scan_block",
+            "qualifying_rows": 3,
+            "example": "To provide some scale of the portfolio coverage, table 7 shows the aggregate number of CRE"
+          },
+          {
+            "page": 36,
+            "route": "line_scan_block",
+            "qualifying_rows": 3,
+            "example": "distribution of PDs for both corporate and CRE loans shifts to the right in the Net Zero 2"
+          },
+          {
+            "page": 43,
+            "route": "line_scan_block",
+            "qualifying_rows": 3,
+            "example": "tion included active loans reportable in the FR Y-14Q, Schedule H.1 – Corporate Loan Data"
+          }
+        ],
+        "BOC_OSFI": [],
+        "APRA": [],
+        "ACPR": [
+          {
+            "page": 57,
+            "route": "line_scan_block",
+            "qualifying_rows": 4,
+            "example": "Crop and animal production, hunting and related service activities   A01 "
+          }
+        ]
+      },
+      "landing_pages": [
+        {
+          "pdf": "https://acpr.banque-france.fr/system/files/2025-02/20210602_as_exercice_pilote_english.pdf",
+          "parent": "https://acpr.banque-france.fr/system/files/2025-02/",
+          "status": "HTTPError",
+          "links": []
+        },
+        {
+          "pdf": "https://www.apra.gov.au/system/files/2022-11/Information%20Paper%20-%20Climate%20Vulnerability%20Assessment%20Results_0.pdf",
+          "parent": "https://www.apra.gov.au/system/files/2022-11/",
+          "status": "HTTPError",
+          "links": []
+        },
+        {
+          "pdf": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.climate_stress_test_report.20220708~2e3cc0999f.en.pdf",
+          "parent": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/",
+          "status": "HTTPError",
+          "links": []
+        },
+        {
+          "pdf": "https://www.bankofcanada.ca/wp-content/uploads/2021/11/BoC-OSFI-Using-Scenario-Analysis-to-Assess-Climate-Transition-Risk.pdf",
+          "parent": "https://www.bankofcanada.ca/wp-content/uploads/2021/11/",
+          "status": 200,
+          "links": []
+        },
+        {
+          "pdf": "https://www.federalreserve.gov/publications/files/csa-exercise-summary-20240509.pdf",
+          "parent": "https://www.federalreserve.gov/publications/files/",
+          "status": "HTTPError",
+          "links": []
+        }
+      ],
+      "landing_machine_readable_hits": 0,
+      "extractor_row_build": "E1 fitz_blocks",
+      "extractor_anchor_check": "E2 char_geom",
+      "verdict": "OVERTURNED",
+      "route_breakdown": {
+        "find_tables_only": 1,
+        "line_scan_block": 6
+      },
+      "note_evidence": "qualifying objects are the ECB annex NACE concordance (p56), the ACPR annex NACE concordance (p58) and five prose passages naming sectors with numeric codes; none is a machine-readable sectoral projection table. Verdict is as registered."
+    },
+    "A6": {
+      "label": "real",
+      "rho_recomputed": -0.3214,
+      "n": 7,
+      "abs_diff_from_uk8_published": 0.0004,
+      "read_set": [
+        "cbes_chart44_sectoral.csv",
+        "insolvency_cbes_sector_quarter.csv"
+      ],
+      "forbidden_reads": [],
+      "verdict": "SURVIVES"
+    }
+  },
+  "arm_table": {
+    "rows": 65,
+    "anchor_confirmed_E2": 48,
+    "extractor_build": "E1 fitz_blocks",
+    "extractor_anchor": "E2 char_geom",
+    "per_exercise_min_node_sector_or_finer": {
+      "ACPR": null,
+      "APRA": 2030,
+      "BOC_OSFI": 2020,
+      "CBES": null,
+      "ECB": 2024
+    }
+  },
+  "adjudication_note": "A1, A4, A5 and A7 failed the two-sided control gate; their real-data verdicts were computed but are not reported, per protocol v2 section 2."
+}
