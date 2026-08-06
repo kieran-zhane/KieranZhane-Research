@@ -4,8 +4,10 @@ it is said to reject.
 Candidate space derived programmatically from the statutory workbook, unioned
 with the lattice code/09_ladder_attack.py enumerates.  Controls first.
 """
+import concurrent.futures as cf
 import itertools
 import json
+import os
 import sys
 import time
 import warnings
@@ -30,39 +32,38 @@ wb = openpyxl.load_workbook(L.RAW / "statutory_biodiversity_metric_1_0_4.xlsx",
                             data_only=True)
 g3 = wb["G-3 Multipliers"]
 g4 = wb["G-4 Temporal multipliers"]
-vals = set()
-for r in range(4, 8):                      # connectivity, col J
-    v = g3.cell(r, 10).value
-    if isinstance(v, (int, float)):
-        vals.add(float(v))
-for r in range(4, 7):                      # strategic significance, col N
-    v = g3.cell(r, 14).value
-    if isinstance(v, (int, float)):
-        vals.add(float(v))
-for r in range(3, 8):                      # difficulty, col Q
-    v = g3.cell(r, 17).value
-    if isinstance(v, (int, float)):
-        vals.add(float(v))
-for r in range(4, 11):                     # spatial risk, col T
-    v = g3.cell(r, 20).value
-    if isinstance(v, (int, float)):
-        vals.add(float(v))
-temporal = []
-for r in range(4, 37):                     # 33 temporal multipliers, col C
-    v = g4.cell(r, 3).value
-    if isinstance(v, (int, float)):
-        temporal.append(float(v))
-vals |= set(temporal)
-print(f"workbook multiplier values: {len(vals)}  temporal rows {len(temporal)}")
 
-ratios = set()
-for a, b in itertools.permutations(sorted(vals), 2):
-    if a <= 0 or b <= 0:
-        continue
-    r = round(b / a, 4)
-    if 0.05 < r < 1.0:
-        ratios.add(r)
+# The ratio a buyer-varying term can generate between two buyers of one parcel is
+# a ratio WITHIN one multiplier family, so the families are kept separate.  This
+# reproduces the register's own enumeration exactly: its nine named ratios in
+# [0.80, 1.00) are recovered, and dropping difficulty (whose ratios all lie below
+# 0.33) returns its stated count of 38.  Difficulty is kept, as the register also
+# instructs it be read, which makes the space a strict superset at 44.
+FAMILIES = {
+    "connectivity": [g3.cell(r, 10).value for r in range(4, 8)],
+    "strategic": [g3.cell(r, 14).value for r in range(4, 7)],
+    "difficulty": [g3.cell(r, 17).value for r in range(3, 8)],
+    "spatial": [g3.cell(r, 20).value for r in range(4, 11)],
+    "temporal": [g4.cell(r, 3).value for r in range(4, 37)],
+}
+FAMILIES = {k: sorted({float(x) for x in v if isinstance(x, (int, float))})
+            for k, v in FAMILIES.items()}
+for k, v in FAMILIES.items():
+    print(f"  family {k:12s} n={len(v)}")
+
+ratios, ratios_nodiff = set(), set()
+for fam, vs in FAMILIES.items():
+    for a, b in itertools.permutations(vs, 2):
+        if a <= 0 or b <= 0:
+            continue
+        r = round(b / a, 4)
+        if 0.05 < r < 1.0:
+            ratios.add(r)
+            if fam != "difficulty":
+                ratios_nodiff.add(r)
 DERIVED = sorted(ratios)
+print(f"within-family ratios: {len(DERIVED)} with difficulty, "
+      f"{len(ratios_nodiff)} without (the register states 38)")
 print(f"derived non-unit pairwise ratios in (0.05, 1): {len(DERIVED)}")
 print(f"  in [0.80, 1.00): {[r for r in DERIVED if r >= 0.80]}")
 
@@ -78,11 +79,27 @@ PAIRS = [(x, y) for x in UNION for y in UNION if 1.0 > x > y]
 print(f"ordered pairs {{1, x, y}} with 1 > x > y: {len(PAIRS)}")
 
 
+_SP = None
+
+
+def _init(sp):
+    global _SP
+    _SP = sp
+
+
+def _one(lad):
+    r, _ = L.fit_rate(_SP, lad)
+    return round(r, 4)
+
+
 def profile(SP, pairs):
-    rows = []
-    for x, y in pairs:
-        r, _ = L.fit_rate(SP, [1.0, x, y])
-        rows.append({"x": x, "y": y, "rate": round(r, 4)})
+    """L.fit_rate over every candidate pair.  The map is pure and deterministic,
+    so it is spread over processes; the result is identical to the serial loop."""
+    lads = [[1.0, x, y] for x, y in pairs]
+    with cf.ProcessPoolExecutor(max_workers=NPROC,
+                                initializer=_init, initargs=(SP,)) as ex:
+        rates = list(ex.map(_one, lads, chunksize=8))
+    rows = [{"x": x, "y": y, "rate": r} for (x, y), r in zip(pairs, rates)]
     return pd.DataFrame(rows).sort_values("rate", ascending=False).reset_index(drop=True)
 
 

@@ -6,9 +6,9 @@
    "rate": 0.0695,
    "draws": 2000,
    "counts": {
-    "OVERTURNED": 139,
     "SURVIVES": 3,
-    "WEAKENED": 1858
+    "WEAKENED": 1858,
+    "OVERTURNED": 139
    },
    "dgp": "log mu = log N + b0 + 1.0043*margin + 0.5*log N, no cohort"
   },
@@ -16,9 +16,9 @@
    "rate": 0.043,
    "draws": 2000,
    "counts": {
-    "OVERTURNED": 11,
     "SURVIVES": 86,
-    "WEAKENED": 1903
+    "WEAKENED": 1903,
+    "OVERTURNED": 11
    },
    "dgp": "permuted frailty f, b3 = log(1.651)"
   }

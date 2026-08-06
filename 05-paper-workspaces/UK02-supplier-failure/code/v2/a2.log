@@ -1,7 +1,3 @@
-/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:105: RuntimeWarning: overflow encountered in exp
-  "lo": np.exp(beta - 1.959963984540054 * se),
-/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:106: RuntimeWarning: overflow encountered in exp
-  "hi": np.exp(beta + 1.959963984540054 * se)})
 A2 estimation frame: 39 quarters (2016Q2..2025Q4), 51 events (dropped 1 quarter with undefined entrant share, 0 events)
 derived baselines b: 37 distinct Total values, 10-70  (the pipeline's own 40 is member #18)
 
@@ -9,8 +5,12 @@ derived baselines b: 37 distinct Total values, 10-70  (the pipeline's own 40 is 
 A2 CONTROLS (run before any real-data adjudication)
 ==========================================================================================
   calibration: M2a margin beta +1.0043; interaction-model margin +1.1370, share +0.6807; registered b3 = log(1.651) = +0.5014
-  control OVERTURNED  returns OVERTURNED in 7.0% of 2000  breakdown={'OVERTURNED': 139, 'SURVIVES': 3, 'WEAKENED': 1858}
-  control SURVIVES    returns SURVIVES   in 4.3% of 2000  breakdown={'OVERTURNED': 11, 'SURVIVES': 86, 'WEAKENED': 1903}
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:105: RuntimeWarning: overflow encountered in exp
+  "lo": np.exp(beta - 1.959963984540054 * se),
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/common.py:106: RuntimeWarning: overflow encountered in exp
+  "hi": np.exp(beta + 1.959963984540054 * se)})
+  control OVERTURNED  returns OVERTURNED in 7.0% of 2000  breakdown={'SURVIVES': 3, 'WEAKENED': 1858, 'OVERTURNED': 139}
+  control SURVIVES    returns SURVIVES   in 4.3% of 2000  breakdown={'SURVIVES': 86, 'WEAKENED': 1903, 'OVERTURNED': 11}
 
   A2 ADMISSIBLE: False
 

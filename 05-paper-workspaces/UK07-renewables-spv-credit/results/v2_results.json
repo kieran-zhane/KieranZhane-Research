@@ -155,6 +155,16 @@
      "sp_within_1pc_of_peak": 32
     }
    },
+   "supplementary_peak_daily_lf": {
+    "settled_null_n": 14,
+    "settled_null_median": 0.9530806105408824,
+    "settled_null_min": 0.8499488920956594,
+    "settled_null_max": 0.9952336458333334,
+    "settled_share_ge_0p90": 0.7857142857142857,
+    "seagreen_best_day_raw_units": 20447.299,
+    "seagreen_peak_daily_lf_paper_convention": 0.39626548449612403,
+    "seagreen_peak_daily_lf_q_as_MWh": 0.7925309689922481
+   },
    "verdict": "OVERTURNED"
   },
   "A2": {
@@ -1133,59 +1143,58 @@
   "reproduction_gap_GBPm": 2.1316282072803006e-14
  },
  "withdrawal_sweep": {
-  "40.5": [
-   "manuscript/MANUSCRIPT.md",
-   "manuscript/response-to-reviewers.md",
-   "manuscript/cover-letter.md",
-   "BLOCKERS.md",
-   "results/v2_results.json",
-   "RESULTS.md",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ],
-  "66.4": [
-   "manuscript/MANUSCRIPT.md",
-   "manuscript/response-to-reviewers.md",
-   "manuscript/cover-letter.md",
-   "BLOCKERS.md",
-   "results/v2_results.json",
-   "RESULTS.md",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ],
-  "declined its contract": [
-   "manuscript/MANUSCRIPT.md",
-   "results/v2_results.json",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ],
-  "declined to start": [
-   "manuscript/MANUSCRIPT.md",
-   "results/v2_results.json",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ],
-  "never once triggered": [
-   "manuscript/MANUSCRIPT.md",
-   "manuscript/response-to-reviewers.md",
-   "results/v2_results.json",
-   "RESULTS.md",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ],
-  "98 %": [
-   "manuscript/MANUSCRIPT.md",
-   "manuscript/response-to-reviewers.md",
-   "BLOCKERS.md",
-   "results/v2_results.json",
-   "RESULTS.md"
-  ],
-  "81 %": [
-   "manuscript/MANUSCRIPT.md",
-   "manuscript/response-to-reviewers.md",
-   "BLOCKERS.md",
-   "results/v2_results.json",
-   "RESULTS.md"
-  ],
-  "traces to a named CSV": [
-   "manuscript/MANUSCRIPT.md",
-   "results/v2_results.json",
-   "attacks/ATTACK-REGISTER-V2.md"
-  ]
+  "text_files": {
+   "40.5": [
+    "BLOCKERS.md",
+    "RESULTS.md",
+    "manuscript/MANUSCRIPT.md",
+    "manuscript/cover-letter.md",
+    "manuscript/response-to-reviewers.md"
+   ],
+   "66.4": [
+    "BLOCKERS.md",
+    "RESULTS.md",
+    "manuscript/MANUSCRIPT.md",
+    "manuscript/cover-letter.md",
+    "manuscript/response-to-reviewers.md"
+   ],
+   "declined its contract": [
+    "manuscript/MANUSCRIPT.md"
+   ],
+   "declined to start": [
+    "manuscript/MANUSCRIPT.md"
+   ],
+   "never once triggered": [
+    "RESULTS.md",
+    "manuscript/MANUSCRIPT.md",
+    "manuscript/response-to-reviewers.md"
+   ],
+   "98 %": [
+    "BLOCKERS.md",
+    "RESULTS.md",
+    "manuscript/MANUSCRIPT.md",
+    "manuscript/response-to-reviewers.md"
+   ],
+   "81 %": [
+    "BLOCKERS.md",
+    "RESULTS.md",
+    "manuscript/MANUSCRIPT.md",
+    "manuscript/response-to-reviewers.md"
+   ],
+   "traces to a named CSV": [
+    "manuscript/MANUSCRIPT.md"
+   ]
+  },
+  "docx_counts": {
+   "40.5": 13,
+   "66.4": 6,
+   "declined its contract": 2,
+   "declined to start": 1,
+   "never once triggered": 2,
+   "98 %": 4,
+   "81 %": 4,
+   "traces to a named CSV": 1
+  },
+  "docx_note": "manuscript/UK07.docx is binary and is missed by a text grep; it must be rebuilt, not edited."
  }
 }

@@ -97,12 +97,11 @@
  },
  "withdrawal_sweep": {
   "A4_infeasible_ceiling": {
-   "n_hits": 44,
+   "n_hits_in_paper": 27,
+   "n_hits_in_v2_record": 17,
    "files": [
     "BLOCKERS.md",
     "RESULTS.md",
-    "attacks/ATTACK-REGISTER-V2.md",
-    "attacks/V2-RUN.md",
     "code/06_round2.py",
     "manuscript/MANUSCRIPT.md",
     "manuscript/red-team/round2-referee-2-econometrician.md",
@@ -243,94 +242,65 @@
      "file": "code/06_round2.py",
      "line": 666,
      "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 18,
-     "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 132,
-     "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "0\\.1696"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 149,
-     "pattern": "0\\.1696"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "7\\.3\\s*[x\u00d7]"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "2\\.5\\s*[x\u00d7]"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "1\\.7\\s*[x\u00d7]"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 154,
-     "pattern": "1\\.7\\s*[x\u00d7]"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "0\\.0468"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 151,
-     "pattern": "0\\.0468"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 49,
-     "pattern": "0\\.0372"
-    },
-    {
-     "file": "attacks/V2-RUN.md",
-     "line": 152,
-     "pattern": "0\\.0372"
-    },
-    {
-     "file": "attacks/ATTACK-REGISTER-V2.md",
-     "line": 82,
-     "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/ATTACK-REGISTER-V2.md",
-     "line": 356,
-     "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/ATTACK-REGISTER-V2.md",
-     "line": 360,
-     "pattern": "infeasible as (a )?treatment effect"
-    },
-    {
-     "file": "attacks/ATTACK-REGISTER-V2.md",
-     "line": 77,
-     "pattern": "0\\.1696"
-    },
-    {
-     "file": "attacks/ATTACK-REGISTER-V2.md",
-     "line": 361,
-     "pattern": "1\\.7\\s*[x\u00d7]"
     }
    ]
   }
+ },
+ "a4_robustness": {
+  "note": "the registered overturn condition m* <= 3.0 applied to the ceiling the paper itself publishes, not to the derived one",
+  "overturn_multiple": 3.0,
+  "margins": {
+   "landlord_all": {
+    "abs_coef": 0.4188412025676925,
+    "paper_ceiling_at_1x": 0.1695566292221344,
+    "m_star_on_paper_ceiling": 2.470214255197141,
+    "derived_ceiling_at_1x": 0.13684880376373973,
+    "m_star_on_derived_ceiling": 3.0606128153724583,
+    "table_a5_infeasible": true
+   },
+   "landlord_arrears_only": {
+    "abs_coef": 0.07578415158393974,
+    "paper_ceiling_at_1x": 0.12289185297702958,
+    "m_star_on_paper_ceiling": 0.6166735202381967,
+    "derived_ceiling_at_1x": 0.09918575964483999,
+    "m_star_on_derived_ceiling": 0.7640628236886454,
+    "table_a5_infeasible": false
+   },
+   "landlord_accelerated_s21": {
+    "abs_coef": 0.343610922402364,
+    "paper_ceiling_at_1x": 0.04677798530926087,
+    "m_star_on_paper_ceiling": 7.345569077647679,
+    "derived_ceiling_at_1x": 0.032873330200155745,
+    "m_star_on_derived_ceiling": 10.45257417822354,
+    "table_a5_infeasible": true
+   },
+   "mortgage": {
+    "abs_coef": 0.06436671433937508,
+    "paper_ceiling_at_1x": 0.0371746488886632,
+    "m_star_on_paper_ceiling": 1.7314679832525433,
+    "derived_ceiling_at_1x": 0.04218730874421714,
+    "m_star_on_derived_ceiling": 1.5257364419624941,
+    "table_a5_infeasible": true
+   }
+  },
+  "fires_on_paper_ceiling": {
+   "landlord_all": 2.470214255197141,
+   "mortgage": 1.7314679832525433
+  },
+  "fires_on_derived_ceiling": {
+   "mortgage": 1.5257364419624941
+  },
+  "verdict_independent_of_derivation_choices": true
+ },
+ "uk15_analogue": {
+  "claim": "section 6.2: the interval 'rules out all but a sixth of the conventional magnitude'",
+  "conventional_estimate": 1.759,
+  "achieved_lower_limit_abs": 0.2995553467155855,
+  "achieved_fraction_of_conventional": 0.1702986621464386,
+  "achieved_reciprocal": 5.8720367347343405,
+  "stated_bound_pp": 0.29316666666666663,
+  "stated_is_tighter_than_achieved": true,
+  "overstatement_factor": 1.0217919728786318
  },
  "attacks": {
   "A1": {

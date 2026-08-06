@@ -10,6 +10,13 @@ names another seed.
 The other five failed a positive control and their claims are UNTESTED, which
 is not the same as true.** Every number the abstract quotes reproduces exactly.
 
+The whole run was re-executed end to end from a cleared `__pycache__` and
+reproduces to the last printed digit, including the four estimator-check
+coefficients, `B_star = 0.2996`, the 252-cell sweep, all 80 DGPs, the four
+margins and the A7 calibration. Two checks were added after that re-run, in
+sections 0c and A4. Neither alters a registered attack: both evaluate a
+registered threshold against numbers the paper already publishes.
+
 | Attack | Target claim | Controls | Verdict |
 |---|---|---|---|
 | A1 | abstract: interval excludes the whole 0.87 to 3.88 pp band | FALSE pass, TRUE **fail** | UNTESTED |
@@ -50,6 +57,25 @@ ceilings `0.1696`, `0.0468`, `0.0372` and ratios 2.5x, 7.3x, 1.7x. The one
 documented overstatement is the abstract's "true effect of conventional
 magnitude": the simulation imposed `1.0` against a conventional estimate of
 `1.759`, that is 57 per cent of the magnitude the word names.
+
+A3's derived space also reproduces the paper's own hand-written Section R
+processes as special cases: the homogeneous DGP at `1.0` under `bfp_x_year`
+returns a full-battery mean of `-1.010` against the paper's `-0.98`, and the
+baseline-fuel-poverty-loaded DGP at `1.0` returns `-1.314` against the paper's
+`-1.31`. The v2 machinery is estimating the same object the paper estimated.
+
+## 0c. The UK-15 analogue on the interval side
+
+Batch A overturned UK-15 because its stated exclusion bound was tighter than
+its achieved interval supported. Section 6.2 here states the interval "rules
+out all but a sixth of the conventional magnitude". The achieved lower limit
+is `-0.29956` pp, which is `0.17030` of `1.759`, one fifth-point-872, not one
+sixth; a sixth would be `0.29317` pp. **The stated bound is tighter than the
+achieved interval supports, by 2.2 per cent.** UK-15's defect class, far
+smaller than UK-15's own 29 per cent, so a rounding correction rather than a
+finding: write "all but 0.300 pp, a fifth of the conventional magnitude" and
+the sentence is exact. The paper's larger exposure runs the other way, on the
+band side. See A1.
 
 ## A1. Band exclusion. INADMISSIBLE, claim UNTESTED
 
@@ -141,27 +167,43 @@ the population baseline, for every margin. `|b| = 20 x ceiling(1x)` returns
 not return "feasible" for any coefficient above 0.17 because its denominator
 was fixed at 1x.
 
-| Margin | \|b\| | paper ceiling | derived ceiling (1x) | m* | verdict |
-|---|---|---|---|---|---|
-| Landlord, pooled | 0.4188 | 0.1696 | 0.1368 | **3.06** | WEAKENED |
-| Landlord, arrears | 0.0758 | 0.1229 | 0.0992 | **0.76** | OVERTURNED |
-| Accelerated s.21 | 0.3436 | 0.0468 | 0.0329 | **10.45** | SURVIVES |
-| Mortgage | 0.0644 | 0.0372 | 0.0422 | **1.53** | OVERTURNED |
+`m*` is the smallest treated-baseline multiple at which the ceiling covers the
+coefficient. It is reported on the derived ceiling, as registered, and on the
+ceiling the paper itself publishes, which removes every derivation choice.
 
-The mortgage margin, labelled "infeasible" in Table A5 at 1.7x, is feasible at
-a treated baseline of **1.53x** the population mean, half the 3.0x multiple
-Section T itself adopts to withdraw the 245 per cent headline. The registered
-condition is explicit: the verdict is overturned as written if any of the three
-margins labelled infeasible returns `m* <= 3.0`. **OVERTURNED.** Landlord
-pooled at 3.06 sits one per cent above the overturn threshold; only s.21
-survives, at 10.45x. The mortgage figure is an upper bound, since TS054 has no
-mortgaged-owner split and a smaller denominator would lower `m*` further.
+| Margin | \|b\| | paper ceiling | derived ceiling (1x) | m* derived | m* paper | Table A5 |
+|---|---|---|---|---|---|---|
+| Landlord, pooled | 0.4188 | 0.1696 | 0.1368 | 3.06 | **2.47** | infeasible |
+| Landlord, arrears | 0.0758 | 0.1229 | 0.0992 | **0.76** | 0.62 | not flagged |
+| Accelerated s.21 | 0.3436 | 0.0468 | 0.0329 | 10.45 | 7.35 | infeasible |
+| Mortgage | 0.0644 | 0.0372 | 0.0422 | **1.53** | **1.73** | infeasible |
 
-**Repository sweep.** 32 surviving instances of the ceiling verdict and its
-numbers across 7 prose and code files: `RESULTS.md`, `manuscript/MANUSCRIPT.md`,
-`manuscript/response-to-reviewers.md`, `BLOCKERS.md`, `code/06_round2.py`,
-`manuscript/red-team/round2-referee-2-econometrician.md` and this register.
-File and line list in `results/v2_results.json`, `withdrawal_sweep`.
+The registered condition is explicit: the verdict is overturned as written if
+any of the three margins labelled infeasible returns `m* <= 3.0`. The mortgage
+margin returns **1.53**, half the 3.0x multiple Section T itself adopts to
+withdraw the 245 per cent headline. **OVERTURNED.** Only s.21 survives.
+
+**The overturn does not depend on the recomputation.** On the ceiling the
+paper publishes, *two* of the three flagged margins fire rather than one: the
+pooled landlord margin at **2.47** and mortgage at **1.73**. The paper prints
+these ratios itself, as 2.5x and 1.7x in section 6.5, and Section T of the
+same document adopts 3.0x as the plausible treated-baseline multiple. No
+recomputation was ever needed: "infeasible as treatment effects" is
+contradicted by two numbers already in the paper, read against a threshold the
+paper itself sets. The derived correction moves the pooled landlord margin the
+other way (2.47 to 3.06, across the threshold), because dividing by the
+tenure-consistent denominator outweighs multiplying by the tenure share. A4 is
+overturned on either ceiling, more decisively on the paper's own. The mortgage
+figure is an upper bound: TS054 has no mortgaged-owner split, and a smaller
+denominator would lower `m*` further.
+
+**Repository sweep.** 27 surviving instances of the ceiling verdict and its
+numbers across 6 prose and code files: `RESULTS.md`, `manuscript/MANUSCRIPT.md`,
+`manuscript/response-to-reviewers.md`, `BLOCKERS.md`, `code/06_round2.py` and
+`manuscript/red-team/round2-referee-2-econometrician.md`. A further 17 sit in
+`attacks/`, this file and the register, which quote the withdrawn numbers in
+order to document the withdrawal; they are counted separately rather than
+inflating the total. Files and lines in `results/v2_results.json`.
 
 ## A5. The 49 to 245 per cent range. INADMISSIBLE, claim UNTESTED
 
@@ -234,7 +276,7 @@ the registered 0.01. The registered configuration is met: a control shown to
 absorb a pure-tenure coefficient completely leaves the real one untouched.
 **The refutation is warranted.** What the paper did not have, and now does, is
 the demonstration that the control has power; without it the 0.001 movement
-carried no evidential weight, which is exactly what the register objected to.
+carried no evidential weight, which is what the register objected to.
 
 Derived TS054 grid, each category by year (synthetic absorption / real
 movement): private rented 0.344 / 0.0013; owned 11.10 / 0.0129; social rented
@@ -243,43 +285,40 @@ movement): private rented 0.344 / 0.0013; owned 11.10 / 0.0129; social rented
 synthetic coefficient leaves the real one within 0.022.
 
 Qualification to carry into the paper: the calibration scale is
-`lambda = -157.5`, so absorption is demonstrated in a world where the tenure
-channel loads about 157 times more strongly, with the opposite year profile,
-than least squares on the real data returns.
+`lambda = -157.5`, so absorption is shown in a world where the tenure channel
+loads about 157 times more strongly, with the opposite year profile, than
+least squares on the real data returns.
 
 ---
 
 ## Deviations from the register
 
-1. **A2 treatment count.** The literal column filter returns five columns, not
-   three. Harmonising every treatment to the claim's unit collapses them to
-   three distinct regressors (duplicates verified to 1e-10), giving the
-   registered 252 cells. Without harmonisation the coefficients are not on the
-   scale the 0.87 and 0.60 thresholds are stated in.
-2. **A2 `max_cells |L|`.** Read as the deepest *negative* lower limit, which is
-   what the register's own rationale requires ("the band-exclusion sentence
-   then fails in an admissible cell"); a positive lower limit excludes the
-   floor more strongly, not less. Both the literal `max |L|` and the deepest
-   negative limit are recorded; on the real sweep they coincide.
-3. **A2 controls over replications.** Adjudicated on the mean over the 200
-   replications, with the share of replications meeting the condition recorded
-   alongside; both readings give the same answer (0 of 200).
-4. **A1 `s` cardinality.** The register expects seven T4.4 scheme matrices; the
-   workbook parses **eight** (T4.4a to T4.4h). All eight used.
-5. **A6 measure filter.** The literal case-sensitive `"Scale"` test misses the
-   two columns named `Income scale` and `Employment scale ` that the register
-   names in prose. Matched case-insensitively, which adds candidates and is the
-   adversarial direction.
-6. **A6 snapshots.** `sorted(panel.year.unique())` returns nine values; ECO
-   delivery exists for eight of them (2018 to 2025). The eight with data used,
-   which is the count the register states.
-7. **A4 mortgage denominator.** The register names renter and PRS shares only.
-   TS054's nine-category classification carries no mortgaged-owner split, so
-   the owned share is used; this is the conservative direction for `m*`.
+1. **A2 treatment count.** The literal filter returns five columns, not three.
+   Harmonising to the claim's unit collapses them to three distinct regressors
+   (duplicates verified to 1e-10), giving the registered 252 cells.
+   Unharmonised, the coefficients are not on the scale the 0.87 and 0.60
+   thresholds are stated in.
+2. **A2 `max_cells |L|`.** Read as the deepest *negative* lower limit, which
+   the register's own rationale requires; a positive lower limit excludes the
+   floor more strongly, not less. Both recorded; on the real sweep they
+   coincide.
+3. **A2 controls over replications.** Adjudicated on the mean over 200
+   replications, share-of-replications recorded alongside. Both readings give
+   the same answer (0 of 200).
+4. **A1 `s` cardinality.** The register expects seven T4.4 scheme matrices;
+   the workbook parses **eight** (T4.4a to T4.4h). All eight used.
+5. **A6 measure filter.** The literal case-sensitive `"Scale"` test misses
+   `Income scale` and `Employment scale `, which the register names in prose.
+   Matched case-insensitively, which adds candidates and is the adversarial
+   direction.
+6. **A6 snapshots.** `panel.year.unique()` returns nine values; ECO delivery
+   exists for eight (2018 to 2025). The eight with data used, the count the
+   register states.
+7. **A4 mortgage denominator.** TS054's nine-category classification carries
+   no mortgaged-owner split, so the owned share is used. Conservative for
+   `m*`, and A4b shows the verdict does not turn on it.
 8. **A7 verdict labels collide.** The register assigns OVERTURNED and SURVIVES
-   to the same configuration (absorption > 0.25 with real movement < 0.01).
-   Recorded as SURVIVES for the claim under test, "the tenure hypothesis is
-   refuted", with the collision flagged here.
+   to the same configuration. Recorded as SURVIVES for the claim under test.
 9. **No control was adjusted.** Five attacks failed a control and are reported
    inadmissible rather than repaired.
 

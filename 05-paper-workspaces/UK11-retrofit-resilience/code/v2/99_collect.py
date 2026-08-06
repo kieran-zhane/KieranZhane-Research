@@ -9,7 +9,8 @@ import _common as C
 
 parts = {"estimator_check": "v2_estimator_check.json",
          "A1": "v2_a1.json", "A2": "v2_a2.json", "A3": "v2_a3.json",
-         "A4_A5": "v2_a4_a5.json", "A6": "v2_a6.json", "A7": "v2_a7.json"}
+         "A4_A5": "v2_a4_a5.json", "A6": "v2_a6.json", "A7": "v2_a7.json",
+         "A4_robustness": "v2_a4_robustness.json"}
 res = {}
 for k, f in parts.items():
     res[k] = json.load(open(os.path.join(C.RESULTS, f)))
@@ -72,11 +73,18 @@ for tag, pats in PATTERNS.items():
                     line = txt[:m.start()].count("\n") + 1
                     hits.append({"file": os.path.relpath(p, C.WS),
                                  "line": line, "pattern": pat})
-    sweep[tag] = {"n_hits": len(hits),
-                  "files": sorted({h["file"] for h in hits}),
-                  "hits": hits[:200]}
-    print(f"  withdrawal sweep {tag}: {len(hits)} surviving instances across "
-          f"{len(sweep[tag]['files'])} files")
+    # The v2 verification record itself quotes the withdrawn numbers in order
+    # to document the withdrawal. Those are not surviving instances of the
+    # claim, so they are counted separately rather than inflating the total.
+    paper = [h for h in hits if not h["file"].startswith("attacks/")]
+    record = [h for h in hits if h["file"].startswith("attacks/")]
+    sweep[tag] = {"n_hits_in_paper": len(paper),
+                  "n_hits_in_v2_record": len(record),
+                  "files": sorted({h["file"] for h in paper}),
+                  "hits": paper[:200]}
+    print(f"  withdrawal sweep {tag}: {len(paper)} surviving instances in the "
+          f"paper across {len(sweep[tag]['files'])} files "
+          f"({len(record)} further in the v2 record, excluded)")
     for f in sweep[tag]["files"]:
         print(f"    {f}")
 
@@ -86,6 +94,8 @@ out = {"paper": "UK-11 retrofit-resilience",
        "estimator_check": res["estimator_check"],
        "verdicts": verdicts,
        "withdrawal_sweep": sweep,
+       "a4_robustness": res["A4_robustness"]["a4_robustness"],
+       "uk15_analogue": res["A4_robustness"]["uk15_analogue"],
        "attacks": {k: res[k] for k in ["A1", "A2", "A3", "A4_A5", "A6", "A7"]}}
 json.dump(out, open(os.path.join(C.RESULTS, "v2_results.json"), "w"), indent=1)
 n_adm = sum(1 for v in verdicts.values() if v["admissible"])

@@ -47,15 +47,36 @@ def pipeline_reproduction() -> dict:
     return out
 
 
+def docx_body(path: Path) -> str:
+    """Extracted text of the journal-formatted .docx, which a text grep misses."""
+    import re
+    import zipfile
+    xml = zipfile.ZipFile(path).read("word/document.xml").decode("utf8")
+    return "".join(re.findall(r"<w:t[^>]*>(.*?)</w:t>", xml, flags=re.S))
+
+
 def withdrawal_sweep() -> dict:
+    """Repository-wide sweep for every withdrawn number and phrase.
+
+    The v2 run's own records (attacks/, results/, code/v2/) are excluded: they
+    quote the withdrawn strings in order to report them, so including them makes
+    the sweep report itself instead of the paper. The binary .docx is counted
+    separately because a text grep cannot see inside it.
+    """
     hits = {}
     for s in WITHDRAWN_STRINGS:
         r = subprocess.run(["grep", "-rIl", "--exclude-dir=.venv", "--exclude-dir=data",
-                            "--exclude-dir=v2", "-F", s, str(ROOT)],
+                            "--exclude-dir=v2", "--exclude-dir=attacks",
+                            "--exclude-dir=results", "-F", s, str(ROOT)],
                            capture_output=True, text=True)
-        files = [Path(x).relative_to(ROOT).as_posix() for x in r.stdout.split("\n") if x]
+        files = sorted(Path(x).relative_to(ROOT).as_posix()
+                       for x in r.stdout.split("\n") if x)
         hits[s] = files
-    return hits
+    body = docx_body(ROOT / "manuscript" / "UK07.docx")
+    return dict(text_files=hits,
+                docx_counts={s: body.count(s) for s in WITHDRAWN_STRINGS},
+                docx_note="manuscript/UK07.docx is binary and is missed by a text "
+                          "grep; it must be rebuilt, not edited.")
 
 
 def main() -> None:

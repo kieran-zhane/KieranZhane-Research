@@ -11,26 +11,30 @@
       "claim_true_pooled_rho": -1.0,
       "claim_true_union_rho": -1.0,
       "claim_true_block_p": 0.041666666666666664,
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     },
     "A1": {
       "claim_false_share_OVERTURNED": 1.0,
       "claim_true_share_SURVIVES": 1.0,
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     },
     "A4": {
       "claim_false_median_rho": -1.0,
       "claim_false_verdict": "OVERTURNED",
       "claim_true_median_rho": -0.05357142857142857,
       "claim_true_verdict": "SURVIVES",
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     },
     "A7": {
       "claim_false_median_rho": -0.3880288957688338,
       "claim_false_verdict": "OVERTURNED",
       "claim_true_median_rho": -0.0412796697626419,
       "claim_true_verdict": "SURVIVES",
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     },
     "A5": {
       "claim_false_ratios": {
@@ -48,22 +52,34 @@
       },
       "claim_true_verdict": "SURVIVES",
       "admissible": true,
-      "analyst_determination": "INADMISSIBLE. The registered claim-TRUE construction ('gap exactly zero in the pre-support sub-window') has an exact value of 1.000, which the registered verdict map sends to WEAKENED because SURVIVES requires ratio > 1.000 strictly. The implementation returns 1.0000000000000002, one ULP above the boundary, and therefore SURVIVES. The control's verdict is decided by floating-point rounding, not by the construction, so it does not show the attack capable of failing. Recorded for the ADJUDICATOR, who may rule the literal '>' either way. With the earlier sub-window derivation the same control returned WEAKENED.",
-      "claim_true_pre_support_minus_one": 2.220446049250313e-16
+      "registered_construction_exact": {
+        "pre_support_ratio": 1.0,
+        "reason": "'gap exactly zero in the pre-support sub-window' is a ratio of proportional rises of exactly 1.000",
+        "verdict_at_exact_value": "WEAKENED",
+        "verdict_required_for_admissibility": "SURVIVES",
+        "passes": false,
+        "value_the_reconstruction_produced": 1.0000000000000002,
+        "ulps_above_1.0": 1.0,
+        "verdict_at_produced_value": "SURVIVES",
+        "note": "The registered verdict map sends pre <= 1.000 to OVERTURNED or WEAKENED and requires pre > 1.000 strictly for SURVIVES, so the registered claim-TRUE construction lands on the boundary and maps to WEAKENED. The SURVIVES the code prints comes from the reconstruction landing one unit in the last place above 1.0. The control's verdict is decided by rounding, not by the construction, so it is not a demonstration that the attack can fail. Per protocol section 2 the control was not adjusted."
+      },
+      "analyst_admissible": false
     },
     "A3": {
       "claim_false_count": 1,
       "claim_false_verdict": "OVERTURNED",
       "claim_true_count": 0,
       "claim_true_verdict": "SURVIVES",
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     },
     "A6": {
       "claim_false_max_delta": 0.75,
       "claim_false_verdict": "OVERTURNED",
       "claim_true_delta": 0.0,
       "claim_true_verdict": "SURVIVES",
-      "admissible": true
+      "admissible": true,
+      "analyst_admissible": true
     }
   },
   "attacks": {
@@ -129,34 +145,36 @@
           "median_physical": 0.5,
           "share_physical_positive": 0.6831
         }
-      }
+      },
+      "analyst_admissible": true
     },
     "A1": {
       "admissible": true,
       "per_arm": {
         "early_action_pp": {
-          "headline_rho": -0.3214285714285714,
+          "headline_rho": -0.32142857142857145,
           "headline_exact_p": 0.4976190476190476,
           "median_rho": -0.1494507533647108,
           "share_positive": 0.38743961352657,
           "defined_cells": 24840
         },
         "late_action_pp": {
-          "headline_rho": -0.3214285714285714,
+          "headline_rho": -0.32142857142857145,
           "headline_exact_p": 0.4976190476190476,
           "median_rho": -0.1494507533647108,
           "share_positive": 0.38743961352657,
           "defined_cells": 24840
         },
         "no_additional_action_pp": {
-          "headline_rho": 0.2142857142857142,
+          "headline_rho": 0.21428571428571427,
           "headline_exact_p": 0.6615079365079365,
-          "median_rho": 0.2078052593617918,
+          "median_rho": 0.20780525936179184,
           "share_positive": 0.7504830917874397,
           "defined_cells": 24840
         }
       },
-      "verdict": "OVERTURNED"
+      "verdict": "OVERTURNED",
+      "analyst_admissible": true
     },
     "A4": {
       "admissible": true,
@@ -274,9 +292,11 @@
       "median_rho_official_only": -0.4107142857142857,
       "verdict": "OVERTURNED",
       "verdict_official_only": "OVERTURNED",
-      "crisis_window_headline_for_comparison": -0.32142857142857145
+      "crisis_window_headline_for_comparison": -0.32142857142857145,
+      "analyst_admissible": true
     },
     "A5": {
+      "admissible": true,
       "subwindows": {
         "pre_support": [
           "2021Q3",
@@ -334,10 +354,9 @@
           "n": 552
         }
       },
-      "admissible_mechanical": true,
+      "verdict_if_admissible": "OVERTURNED",
       "analyst_admissible": false,
-      "analyst_note": "Mechanically the claim-TRUE control printed SURVIVES, but only because the reconstructed pre-support ratio came out 1.0000000000000002 rather than the construction's exact 1.000, which the registered map sends to WEAKENED. See controls.A5.analyst_determination. ANALYST determination: INADMISSIBLE, claim UNTESTED. The OVERTURNED below is not a verdict.",
-      "verdict_if_admissible": "OVERTURNED"
+      "status": "INADMISSIBLE, claim UNTESTED"
     },
     "A3": {
       "admissible": true,
@@ -367,7 +386,8 @@
         "redteam_mapping_grid.csv:spearman_rho:=0.036",
         "redteam_mapping_grid.csv:spearman_rho:=0.036"
       ],
-      "verdict": "OVERTURNED"
+      "verdict": "OVERTURNED",
+      "analyst_admissible": true
     },
     "A7": {
       "admissible": true,
@@ -485,7 +505,8 @@
       "median_rho_official_only": 0.15170278637770898,
       "verdict": "SURVIVES",
       "verdict_official_only": "SURVIVES",
-      "n_sections": 18
+      "n_sections": 18,
+      "analyst_admissible": true
     },
     "A6": {
       "admissible": true,
@@ -515,20 +536,9 @@
         "LA_minus_EA_max_abs_delta_unweighted": 1.8,
         "LA_minus_EA_median_abs_delta_unweighted": 0.6,
         "LA_minus_EA_cells_exceeding_0.200": 20958,
-        "note": "Registered condition names the LA minus NAA predictor. LA minus EA is reported because the register asks for both.",
-        "LA_minus_EA_median_rho_unweighted": 0.4286,
-        "LA_minus_EA_share_positive_unweighted": 0.8161
+        "note": "Registered condition names the LA minus NAA predictor. LA minus EA is reported because the register asks for both."
       },
-      "headline_exact_p_LA_minus_EA": 0.0881,
-      "increment_LA_minus_EA": [
-        -0.93,
-        -1.94,
-        6.04,
-        0.23,
-        0.23,
-        1.86,
-        0.62
-      ]
+      "analyst_admissible": true
     }
   },
   "documentary": {
@@ -552,8 +562,35 @@
     "reported_headline_p": 0.4821,
     "exact_two_sided_permutation_p": 0.4976190476190476,
     "note": "Methods section 5.3 states all rho p-values are exact permutation values over the 5040 orderings; the pipeline writes scipy's asymptotic value.",
-    "a3_scan_scope": "Registered A3 scan reads columns whose name matches 'rho'. redteam_evidence.csv and redteam_flagged_vs_rest.csv are long-format and hold exact-null probabilities and powers, not rho values, so nothing adjudicable is missed. Count of 8 stands.",
-    "reproduction": "run_v2.py re-run from a cold grid cache on the shared venv (numpy 2.4.6) reproduces the prior workspace-venv run (numpy 2.5.1) to the last floating-point digit on every adjudicated statistic."
+    "a3_long_format_extra_positives": [
+      "redteam_evidence.csv:value:exact null P(rho <= -0.321)=0.249",
+      "redteam_evidence.csv:value:exact null P(rho <= -0.5)=0.133",
+      "redteam_evidence.csv:value:exact null P(rho <= -0.643)=0.055",
+      "redteam_evidence.csv:value:joint exact P(mean rho <= observed)=0.153",
+      "redteam_evidence.csv:value:power P(sample rho>0 | true rho_s=0.3)=0.740",
+      "redteam_evidence.csv:value:power P(sample rho>0 | true rho_s=0.5)=0.876",
+      "redteam_evidence.csv:value:power P(sample rho>0 | true rho_s=0.7)=0.963",
+      "redteam_evidence.csv:value:power P(sample rho>0 | true rho_s=0.9)=0.998",
+      "redteam_referee_checks.csv:referee_value:Sector Poisson-trend rho=0.143",
+      "redteam_referee_checks.csv:computed:Sector Poisson-trend rho=0.143",
+      "redteam_referee_checks.csv:referee_value:Sector linear-trend rho (degenerate scored max)=0.143",
+      "redteam_referee_checks.csv:computed:Sector linear-trend rho (degenerate scored max)=0.143",
+      "redteam_referee_checks.csv:referee_value:Exact null P(rho <= -0.321)=0.249",
+      "redteam_referee_checks.csv:computed:Exact null P(rho <= -0.321)=0.249",
+      "redteam_referee_checks.csv:referee_value:Exact null P(rho <= -0.5)=0.133",
+      "redteam_referee_checks.csv:computed:Exact null P(rho <= -0.5)=0.133",
+      "redteam_referee_checks.csv:referee_value:Exact null P(rho <= -0.643)=0.055",
+      "redteam_referee_checks.csv:computed:Exact null P(rho <= -0.643)=0.055",
+      "redteam_referee_checks.csv:referee_value:Joint permutation P(mean rho <= obs)=0.153",
+      "redteam_referee_checks.csv:computed:Joint permutation P(mean rho <= obs)=0.153",
+      "redteam_referee_checks.csv:referee_value:Power P(sample rho>0 | true rho_s=0.5)=0.870",
+      "redteam_referee_checks.csv:computed:Power P(sample rho>0 | true rho_s=0.5)=0.876",
+      "redteam_referee_checks.csv:referee_value:Power P(sample rho>0 | true rho_s=0.7)=0.965",
+      "redteam_referee_checks.csv:computed:Power P(sample rho>0 | true rho_s=0.7)=0.963",
+      "redteam_referee_checks.csv:referee_value:Mapping grid, broad: max rho=0.036",
+      "redteam_referee_checks.csv:computed:Mapping grid, broad: max rho=0.036",
+      "redteam_referee_checks.csv:computed:Rate-based backtest rho=0.036"
+    ]
   },
   "grid": {
     "nominal_cells": 217728,
@@ -891,36 +928,7 @@
             "spearman_rho": 0.0357
           }
         ]
-      },
-      "quoted_range_in_manuscript_7_1": "-0.04 to -0.71",
-      "derived_product_space_all": {
-        "cells": 12960,
-        "min": -0.9484,
-        "max": 0.5501,
-        "positive": 2041,
-        "share_positive": 0.1575
-      },
-      "derived_product_space_unweighted": {
-        "cells": 6480,
-        "min": -0.9429,
-        "max": 0.5429,
-        "positive": 944,
-        "share_positive": 0.1457
-      },
-      "derived_product_space_unweighted_margin_all": {
-        "cells": 2592,
-        "min": -0.8571,
-        "max": 0.25,
-        "positive": 30,
-        "share_positive": 0.0116
-      },
-      "positives_by_margin_unweighted": {
-        "compulsory_only": 720,
-        "cvl_only": 112,
-        "administration_only": 82,
-        "all": 30
-      },
-      "note": "The manuscript quotes -0.04 to -0.71 for a space it names as the product of four level baselines, nine windows, 36 mappings, seven deletions and four margins, but varied one dimension at a time. Enumerated jointly the range is wider and includes positive cells."
+      }
     },
     "repo_wide_sweep": {
       "files_scanned": 50,
@@ -965,25 +973,22 @@
     }
   },
   "summary": {
-    "OVERTURNED": [
-      "A2 risk-channel block pooling",
-      "A1 scenario-arm calendar misassignment",
-      "A4 pre-shock placebo window",
-      "A3 unscoped universal in the abstract"
-    ],
-    "SURVIVES": [
-      "A7 pre-shock placebo on the intensity gradient",
-      "A6 gross vs net predictor (LA minus NAA)"
-    ],
-    "INADMISSIBLE_UNTESTED": [
-      "A5 the abstract's causal because"
-    ],
-    "documentary_findings_no_attack_needed": [
-      "Methods 5.3 'all p-values are exact permutation values': false in 24 of 24 rows",
-      "Scoped level-baseline universal false: 2,041 of 12,960 product-space cells positive, max +0.5501; the paper's own redteam_mapping_grid.csv already holds two",
-      "Section 3.1 misdescribes Chart 4.4 as net of counterfactual (footnote p.43 says gross, minus year 0)",
-      "Section 3.1 applies the transition-sector provisions statistic to a set of which three sectors are the Bank's physical-risk group (p.42)",
-      "All four Part 0 sentences verbatim in MANUSCRIPT.md and UK08.docx"
-    ]
+    "verdicts": {
+      "A2": "OVERTURNED",
+      "A1": "OVERTURNED",
+      "A4": "OVERTURNED",
+      "A5": "INADMISSIBLE (claim UNTESTED)",
+      "A3": "OVERTURNED",
+      "A7": "SURVIVES",
+      "A6": "SURVIVES"
+    },
+    "admissible_attacks": 6,
+    "inadmissible_attacks": 1,
+    "counts": {
+      "overturned": 4,
+      "survives": 2,
+      "untested": 1
+    },
+    "headline": "The pooled seven-sector negative rho is a between-class artefact of pooling three risk-channel classes the chart prints separately, and the tested arm is the one whose stress the document schedules to begin in 2031, seven years after the window closes."
   }
 }

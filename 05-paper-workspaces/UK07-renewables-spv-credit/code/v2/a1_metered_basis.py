@@ -155,6 +155,30 @@ def run_real(b: pd.DataFrame, gen: pd.DataFrame, reg: pd.DataFrame,
             peak_over_nameplate_q_as_MWh=2 * pk / meta["nameplate_MW"],
             sp_within_1pc_of_peak=int((t >= 0.99 * pk).sum()))
 
+    # SUPPLEMENTARY, not part of the registered adjudication. The peak-daily-load-
+    # factor test reads the quantity convention: a real offshore farm has days at
+    # or near full output, so its best day benchmarks the units of the raw field.
+    dcap = gen[gen["Technology"].astype(str).str.contains("Offshore", na=False)].copy()
+    dcap["yr"] = dcap["Settlement_Date"].dt.year
+    capm = reg.set_index("CFD_ID")["Maximum_Contract_Capacity_MW"]
+    dd = (dcap[dcap["yr"] == 2025]
+          .groupby(["CfD_ID", "Settlement_Date"])["CFD_Generation_MWh"].sum().reset_index())
+    dd["cap"] = dd["CfD_ID"].map(capm)
+    dd = dd.dropna(subset=["cap"])
+    dd = dd[dd["cap"] > 300]
+    pk = dd.groupby("CfD_ID").apply(
+        lambda x: x["CFD_Generation_MWh"].max() / (x["cap"].iloc[0] * 24),
+        include_groups=False)
+    sg = b[b["plant"] == "Seagreen"].groupby("settlementDate")["q"].sum()
+    best_raw = float(sg.max())
+    peak_daily = dict(
+        settled_null_n=int(len(pk)), settled_null_median=float(pk.median()),
+        settled_null_min=float(pk.min()), settled_null_max=float(pk.max()),
+        settled_share_ge_0p90=float((pk >= 0.90).mean()),
+        seagreen_best_day_raw_units=best_raw,
+        seagreen_peak_daily_lf_paper_convention=best_raw * 0.5 / (1075.0 * 24),
+        seagreen_peak_daily_lf_q_as_MWh=best_raw / (1075.0 * 24))
+
     pipeline = lf[lf["convention"] == "divide_by_2_MW_to_MWh"]
     min_lf_registered = float(pipeline["lf_registered"].min())
     min_lf_most_generous = float(lf[lf["convention"] == "no_divide_MWh_per_SP"]
@@ -167,6 +191,7 @@ def run_real(b: pd.DataFrame, gen: pd.DataFrame, reg: pd.DataFrame,
         min_lf_pipeline_convention=min_lf_registered,
         min_lf_most_generous_variant=min_lf_most_generous,
         capacity_ratio=cr, plant_peaks=peaks,
+        supplementary_peak_daily_lf=peak_daily,
         verdict=v)
 
 

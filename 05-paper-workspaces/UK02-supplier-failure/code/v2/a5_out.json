@@ -15,9 +15,9 @@
    "rate": 0.0095,
    "draws": 2000,
    "counts": {
+    "OVERTURNED": 498,
     "SURVIVES": 19,
-    "WEAKENED": 1483,
-    "OVERTURNED": 498
+    "WEAKENED": 1483
    },
    "dgp": "margin-only Poisson DGP, observed SOQ offsets, 51 events"
   }

@@ -7,7 +7,7 @@ A5 CONTROLS (run before any real-data adjudication)
 ==========================================================================================
   control OVERTURNED  returns OVERTURNED in 100.0% of 2000  (decoy flagged within 2.0 AIC in 90.6%)  {'OVERTURNED': 2000}
   margin-only DGP beta/SD = -1.2598; expected events in 2021Q3-2022Q1 = 18.4 of 51 (observed 26)
-  control SURVIVES    returns SURVIVES   in 0.9% of 2000  {'SURVIVES': 19, 'WEAKENED': 1483, 'OVERTURNED': 498}
+  control SURVIVES    returns SURVIVES   in 0.9% of 2000  {'OVERTURNED': 498, 'SURVIVES': 19, 'WEAKENED': 1483}
 
   A5 ADMISSIBLE: False
 
