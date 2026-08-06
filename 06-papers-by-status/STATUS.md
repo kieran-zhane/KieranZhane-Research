@@ -1,91 +1,125 @@
 # Programme status index
 
-This is a by-status view layered over the paper workspaces at 05-paper-workspaces/. It does not move, rename or duplicate any pipeline; it only copies finished deliverables and adds short pointers, so that the programme's status can be read at a glance without opening every workspace. The source of truth for every claim below is 00-strategy/PROGRAMME-REPORT.md Section 2 (the per-paper dossiers) and the workspaces themselves; where the two ever disagree, the workspace and PROGRAMME-REPORT.md win.
+A by-status view over the paper workspaces at `05-paper-workspaces/`. It copies
+finished deliverables and adds pointers; it moves no pipeline and duplicates no
+analysis. Where this document and a workspace disagree, the workspace wins.
 
-Status current as of 23 July 2026: eighteen papers submission-ready (the first wave's nine plus nine second-wave papers, UK-15, UK-17, UK-19, UK-22, UK-16, UK-18, UK-20, UK-26 and UK-29), four papers in the Discontinued Papers folder (UK-4, UK-5 and UK-12 from the first wave, plus UK-27 from the second), two papers blocked on a user-side registration (UK-3 from the first wave, UK-24 from the second), one paper blocked by design (UK-1b), three papers across the first wave still queued or in pipeline (UK-6 and UK-9 queued on shared infrastructure, UK-10 in pipeline), nine second-wave papers parked at a MARGINAL Stage-0 verdict, and ten wave-3 papers (UK-33 through UK-42) with Stage-0 running as of 23 July 2026. The twenty next-wave candidates indexed as of 20 July have since been executed as UK-13 through UK-32; see the second-wave master index below. The ten wave-3 candidates selected from 04-research-proposals/WAVE3-INDEX.md on 23 July are indexed further below in their own wave-3 master index.
+Current as of 6 August 2026. This replaces the 23 July version, which sorted papers
+into Completed, Discontinued and Active Development. That split no longer carries
+the distinction that matters most.
 
-Running counts as of 23 July 2026: 47 papers named across the programme in total (13 from the first wave, UK-1a through UK-12; 4 in the methods trio plus UK-M4; 20 from the second wave, UK-13 through UK-32; and 10 from wave 3, UK-33 through UK-42). Of these, 18 are submission-ready, 4 are discontinued, 2 are blocked on a user-side registration (UK-3, UK-24), 1 is blocked by design (UK-1b), 3 are queued or in pipeline (UK-6, UK-9, UK-10), 9 are parked at a MARGINAL Stage-0 verdict, and 10, the wave-3 selection, have Stage-0 running with no verdict yet.
+## Why the folders changed
 
-## Master index
+The old structure asked whether a paper was finished. The useful question now is
+whether its claims were verified, and to which standard.
 
-| Paper | Status | Reason | Target journal (ladder) | Workspace |
-|---|---|---|---|---|
-| UK-1a | Submission-ready (G5 complete) | Address-matching artefact, verified and mechanism-corrected; retargeted once the paper's own honest framing showed it was not an energy result | Data & Policy (was Energy Economics, then Journal of Business and Economic Statistics) | [`05-paper-workspaces/UK01a-address-matching-artefact/`](../05-paper-workspaces/UK01a-address-matching-artefact/) |
-| UK-1b | Blocked by design; earliest 2027 to 2028 | Companies House drops dissolved firms rather than flagging them, so a survival panel must accrue forward from the snapshot cron that started July 2026 | Energy Economics, then Journal of Financial Stability, then Business Strategy and the Environment | [`05-paper-workspaces/UK01b-premises-survival/`](../05-paper-workspaces/UK01b-premises-survival/) |
-| UK-2 | Submission-ready (G5 complete, Revision 3) | Margin mechanism holds under adversarial testing; the cap-specific attribution does not, so the claim was broadened to backward-priced revenue rigidity | Energy Policy (retargeted from Energy Economics), then Utilities Policy | [`05-paper-workspaces/UK02-supplier-failure/`](../05-paper-workspaces/UK02-supplier-failure/) |
-| UK-3 | Unstarted; blocked on user registration | Needs Understanding Society microdata, which requires a UK Data Service registration (user action) | Ecological Economics, then Energy Economics, then Energy Policy | [`05-paper-workspaces/UK03-fuel-poverty-arrears/`](../05-paper-workspaces/UK03-fuel-poverty-arrears/) |
-| UK-4 | Withdrawn (17 July 2026) | All three identification strategies attempted failed a joint pre-trend test; the one surviving descriptive fact partly replicates prior published work | was Energy Economics, then Journal of Business and Finance, then Ecological Economics | [`05-paper-workspaces/UK04-green-redlining/`](../05-paper-workspaces/UK04-green-redlining/) |
-| UK-5 | Blocked by design (Stage 0 failed) | The 1 January 2009 Flood Re cutoff is not a resolvable running variable in the public EPC register; a documented infeasibility, not an abandoned effort | Journal of Financial Stability, then Journal of Business and Finance, then Energy Economics | [`05-paper-workspaces/UK05-flood-re-discontinuity/`](../05-paper-workspaces/UK05-flood-re-discontinuity/) |
-| UK-6 | Unstarted; queued on shared infrastructure | Waiting behind the shared Companies House and Gazette insolvency-event pipeline | International Review of Financial Analysis, then Journal of Banking and Finance, then Business Strategy and the Environment | [`05-paper-workspaces/UK06-tcfd-credit/`](../05-paper-workspaces/UK06-tcfd-credit/) |
-| UK-7 | Submission-ready (G5 complete, Revision 3) | Capture-price erosion and the Allocation Round 3 deferral premium are measured directly from public metered data; retitled to what is actually measured | Energy Economics, then Energy Policy, then Quantitative Finance | [`05-paper-workspaces/UK07-renewables-spv-credit/`](../05-paper-workspaces/UK07-renewables-spv-credit/) |
-| UK-8 | Submission-ready (G5 complete) | First backtest of a supervisory climate stress test's credit-loss projections against realised outcomes; the original robust-inversion headline did not survive sector-specific pre-trends, so the paper is rebuilt around the validation protocol and the negative result | Journal of Financial Stability, then Energy Economics, then Climate Policy | [`05-paper-workspaces/UK08-scenario-backtest/`](../05-paper-workspaces/UK08-scenario-backtest/) |
-| UK-9 | Unstarted; queued on shared infrastructure | Waiting behind the same shared Companies House and Gazette infrastructure as UK-6, plus UK-1b's snapshot panel for its survival margin | Journal of Financial Stability, then Business Strategy and the Environment, then Energy Economics | [`05-paper-workspaces/UK09-storms-small-firms/`](../05-paper-workspaces/UK09-storms-small-firms/) |
-| UK-10 | Pipeline in progress | Accounts expansion, Gazette CVL extension, benchmark construction and baseline models are all under active build | European Journal of Operational Research, then International Journal of Forecasting, then Decision Support Systems | [`05-paper-workspaces/UK10-britcredit-benchmark/`](../05-paper-workspaces/UK10-britcredit-benchmark/) |
-| UK-11 | Submission-ready (G5 complete, two red-team rounds) | The causal ECO-reduces-fuel-poverty claim collapsed under a full control battery; the paper is rebuilt around targeting, reclassification and an honest minimum-detectable-effect argument | Ecological Economics, then Energy Economics, then Energy Policy | [`05-paper-workspaces/UK11-retrofit-resilience/`](../05-paper-workspaces/UK11-retrofit-resilience/) |
-| UK-12 | Withdrawn (superseded, not revised) | The headline cross-area orthogonality result is an off-gas heating artefact and a Simpson's-paradox nation split; the novelty claim was also false | was Energy Economics, then Energy Policy, then Ecological Economics | [`05-paper-workspaces/UK12-epc-performance-gap/`](../05-paper-workspaces/UK12-epc-performance-gap/) |
-| UK-M1 | Submission-ready (G5 complete, three referees, revised) | Marginal conformal coverage conceals a class-conditional collapse in default-class coverage; the mechanism was corrected from concept shift to covariate shift of defaulters by a red-team-demanded experiment | European Journal of Operational Research | [`05-paper-workspaces/UKM1-conformal-credit/`](../05-paper-workspaces/UKM1-conformal-credit/) |
-| UK-M2 | Submission-ready (G5 complete, three referees, revised) | First released, versioned, multi-crisis regime out-of-distribution benchmark for credit default; ships as a licence-compliant build recipe rather than redistributed rows | International Journal of Forecasting (released build recipe) | [`05-paper-workspaces/UKM2-creditshift-benchmark/`](../05-paper-workspaces/UKM2-creditshift-benchmark/) |
-| UK-M3 | Submission-ready (G5 complete, three referees, revised) | Pre-specified explainability battery mapped to verbatim EBA and ECB clauses; adverse-action recourse survives a within-regime bootstrap far better than a real crisis regime retrain | European Journal of Operational Research | [`05-paper-workspaces/UKM3-xai-battery/`](../05-paper-workspaces/UKM3-xai-battery/) |
-| UK-M4 | Submission-ready (G5 complete; headline corrected twice under hostile re-analysis) | Final form is a diagnostic paper: four constraints bounding what a multistate model can establish on the public Freddie Mac panel (instrument change at 2014 and 2016, degenerate calibration-era support, estimator-dependent discrimination, in-distribution calibration failure) plus one narrow stable positive result; both retractions reported in the paper's appendices | International Journal of Forecasting, then European Journal of Operational Research | [`05-paper-workspaces/UKM4-mortgage-multistate/`](../05-paper-workspaces/UKM4-mortgage-multistate/) |
+In late July all ten wave-3 papers were verified independently and all ten failed.
+Across them, thirty-nine attacks were found to be structurally incapable of
+producing a result that contradicted the claim they were said to test. Every one had
+been pre-specified. Pre-specification was never the binding constraint; the defect
+was that a single process owned both a result and the attack on it.
+`00-strategy/ADVERSARIAL-PROTOCOL-V2.md` is the fix: it separates four roles and
+requires that every attack be shown capable of failing before its result is
+admitted.
 
-## Note on the methods trio and UK-M4
+That finding does not distinguish a paper verified to the current standard from one
+that has not been, and the old folder names hid the difference. These do not.
 
-UK-M1, UK-M2 and UK-M3 were completed as a three-paper methods track sharing one empirical backbone, the full Freddie Mac Single-Family Loan-Level Dataset (1999 to 2025, 48.6 million loans, 107 origination quarters, six vintage regimes). All three are submission-ready, red-teamed by three referees each, revised, and delivered as journal-formatted .docx files; per 00-strategy/PROGRAMME-REPORT.md, this trio is in fact the most strongly grounded output in the whole programme, resting on twenty-five years of real national-scale administrative loan records rather than on the smaller, messier UK joins. UK-M4 was added to the programme on 20 July 2026 as the ninth paper and the fourth in this methods lineage, moving from a single binary default label to a full multistate competing-risks framework (current, delinquent, cure, modification or forbearance, prepayment, foreclosure). It was completed on 22 July 2026: its original organising claim was overturned twice by the programme's own falsification steps, and the published form is a diagnostic paper whose appendices report both retractions. It is submission-ready alongside the other twelve.
+## The six tiers
 
-## Second-wave master index
+| Tier | Papers | What it means |
+|---|---|---|
+| 1 Submission Ready, v2 certified | 1 | Verified to the current standard, end to end |
+| 2 Submission Ready, v1 not reverified | 18 plus thesis | Passed the old gates; not known to be wrong, not verified to v2 |
+| 3 Claim Set Certified, manuscript pending | 6 | v2 certified claims, no manuscript written yet |
+| 4 Salvage Pending | 2 | Real certified findings, no publishable whole |
+| 5 Discontinued | 5 | Retired, each with its discovery documented |
+| 6 Blocked, Parked or Queued | 15 | Not in development and not close |
 
-The twenty next-wave candidates named in 04-research-proposals/NEXT-WAVE-INDEX.md (E1 through E7, CR-1 through CR-7, SUS-1 through SUS-6) were built out as UK-13 through UK-32. Nine are submission-ready, one is discontinued, nine are parked at a MARGINAL Stage-0 verdict, and one is blocked on a user-side registration. Ground truth for every row is each paper's own STAGE0.md and, where it exists, RESULTS.md; where this table and a workspace ever disagree, the workspace wins.
+Forty-seven papers in total, plus the doctoral integrative commentary.
 
-| Paper | Status | Reason | Target journal (ladder) | Workspace |
-|---|---|---|---|---|
-| UK-13 | Parked; Stage-0 MARGINAL | The Elexon B1610 metered-output archive is empty before 2019, so the 2017 and 2018 delivery years rest on declared availability alone without a user-side Elexon Portal unblock; about 20 per cent of obligation capacity falls outside the unit crosswalk | Energy Economics, then The Energy Journal, then Energy Policy | [`05-paper-workspaces/UK13-firmness-audit/`](../05-paper-workspaces/UK13-firmness-audit/) |
-| UK-14 | Parked; Stage-0 MARGINAL | Unit-level wind-forecast history exists for 2024 and 2025 only, the national forecast archive's timestamps are unreliable in three of the panel's years, and demand and solar coverage begin later than proposed | International Journal of Forecasting, then Applied Energy, then Wind Energy | [`05-paper-workspaces/UK14-neso-forecast-audit/`](../05-paper-workspaces/UK14-neso-forecast-audit/) |
-| UK-15 | Submission-ready (docx, visual abstract and response-to-reviewers on file; one red-team round) | The BUS-era deprivation concentration index is a genuine, well-powered null (+0.0173, minimum detectable effect 0.0255); the one non-zero arm, the property-value gradient, turns out to be the gas grid rather than wealth | Ecological Economics, then Energy Policy, then Energy Economics | [`05-paper-workspaces/UK15-heat-pump-incidence/`](../05-paper-workspaces/UK15-heat-pump-incidence/) |
-| UK-16 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team, 8 claims withdrawn) | The scope-consistent possession-compression factor (2.53, 2009 to 2025) collapses to 1.40 (1.22 least favourable) under a full attack; the surviving finding is that compression is confined to the regulated book (2.55 to 3.82 across cuts) while the non-regulated book shows no episode-level compression, pooled factor 0.98, parity with 2009 | Journal of Financial Stability, then Journal of Banking and Finance, then International Journal of Forecasting | [`05-paper-workspaces/UK16-arrears-without-possessions/`](../05-paper-workspaces/UK16-arrears-without-possessions/) |
-| UK-17 | Submission-ready (docx, visual abstract and response-to-reviewers on file; one red-team round) | The net-entry-share statistic named first is unidentified; the surviving headline is 9,091 extra Debt Relief Orders (plus 24.7 per cent) from the GBP90 fee's abolition, and a separate 58 per cent distress-overstatement claim was withdrawn | Journal of Banking and Finance, then Journal of Financial Stability, then Fiscal Studies | [`05-paper-workspaces/UK17-dro-fresh-start/`](../05-paper-workspaces/UK17-dro-fresh-start/) |
-| UK-18 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team, 6 claims withdrawn) | HMRC's 50.6 per cent petitioning-creditor share is not claimable at the least favourable interval (44.6 to 55.9 per cent), so no majority is claimed; the census is scoped throughout to advertised petitions, and HMRC remains the single largest petitioner by a factor of 1.35 | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Corporate Finance | [`05-paper-workspaces/UK18-petitioning-creditors/`](../05-paper-workspaces/UK18-petitioning-creditors/) |
-| UK-19 | Submission-ready (docx, visual abstract and response-to-reviewers on file; one red-team round) | The IFRS 9 stage-2 style share falls from 0.865 to 0.551 under a portfolio-composition attack and is reported as a bound, not a point; priced onto the 2025 book this is EUR 357.5 billion of stage-2 stock | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Financial Intermediation | [`05-paper-workspaces/UK19-ifrs9-stage-discretion/`](../05-paper-workspaces/UK19-ifrs9-stage-discretion/) |
-| UK-20 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team, 2 claims withdrawn) | The original spatial-displacement headline was a rural-urban composition artefact and was replaced; the redesigned statutory spatial risk multiplier survives weakened, H = 0.887 (0.834 to 0.906 across cuts), with the "at least 14.2 per cent over-delivery" hard floor withdrawn in favour of a range down to an assumption-free floor of about 9 per cent | Ecological Economics, then Land Use Policy, then Global Environmental Change, then People and Nature | [`05-paper-workspaces/UK20-biodiversity-market/`](../05-paper-workspaces/UK20-biodiversity-market/) |
-| UK-21 | Parked; Stage-0 MARGINAL | The regulator-to-Companies-House join passes fully, but the parsed-accounts solvency panel covers only 3 of 160 matched operators, and zero insolvency events exist among matched operators on current data | Energy Policy, then Journal of Financial Stability, then Energy Economics | [`05-paper-workspaces/UK21-decommissioning-solvency/`](../05-paper-workspaces/UK21-decommissioning-solvency/) |
-| UK-22 | Submission-ready (docx, visual abstract and response-to-reviewers on file; one red-team round) | The raw 15.52 per cent zombie-capacity share falls to the pre-specified verdict figure of 7.44 per cent once a capitalised-affiliate carve-out is applied; a supporting behavioural claim was withdrawn in full | Energy Policy, then Energy Economics, then Utilities Policy | [`05-paper-workspaces/UK22-zombie-queue/`](../05-paper-workspaces/UK22-zombie-queue/) |
-| UK-23 | Parked; Stage-0 MARGINAL | Grid-supply-point granularity for the Demand Flexibility Service collapses in later scheme years, narrowing the regional arm; credited volumes sit below the detection floor, which Stage 0 reads as confirming the design's own pre-registered honest-null framing | Energy Economics, then Applied Energy, then Energy Policy | [`05-paper-workspaces/UK23-dfs-validation/`](../05-paper-workspaces/UK23-dfs-validation/) |
-| UK-24 | Blocked on a user-side registration | Needs Ofgem Renewable Electricity Register SharePoint access (a named email request) for five compliance years of station-level REGO redemption data; only one open year, 2010 to 2011, is on disk | Energy Policy, then Ecological Economics, then Energy Economics | [`05-paper-workspaces/UK24-rego-matching-audit/`](../05-paper-workspaces/UK24-rego-matching-audit/) |
-| UK-25 | Parked; Stage-0 MARGINAL | Only eleven modern section 114 notices across seven authorities caps the design to a calibrated hazard with mandatory minimum-detectable-effect reporting; two of four research questions are not yet substantiated on disk | Journal of Financial Stability, then Journal of Banking and Finance, then European Journal of Operational Research | [`05-paper-workspaces/UK25-la-s114-distress/`](../05-paper-workspaces/UK25-la-s114-distress/) |
-| UK-26 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team, 8 claims withdrawn) | A precise null on disclosed deterioration in payment practices (0.545, every robustness cut spans one half); the surviving signal is that failed reporters go silent rather than file a deteriorating return, 28 of 55 failed groups silent at their first event against a pooled control rate of 0.273 | Journal of Financial Stability, then British Accounting Review, then International Review of Financial Analysis | [`05-paper-workspaces/UK26-payment-practices/`](../05-paper-workspaces/UK26-payment-practices/) |
-| UK-27 | Discontinued (retired at G2, on its second design) | A national deprivation concentration index and a redesigned slope index of inequality in remedial action were each independently overturned; the second's sign depends entirely on the clustering level used for its standard errors | was Global Environmental Change, then Ecological Economics, then Environmental Research Letters | [`05-paper-workspaces/UK27-storm-overflows-imd/`](../05-paper-workspaces/UK27-storm-overflows-imd/) |
-| UK-28 | Parked; Stage-0 MARGINAL | Funding data and the homes-better-protected outcome sit on two disjoint record sets with no shared key, so a scheme-level investment-per-household metric cannot be formed | Climate Policy | [`05-paper-workspaces/UK28-fcerm-incidence/`](../05-paper-workspaces/UK28-fcerm-incidence/) |
-| UK-29 | Submission-ready (docx, visual abstract and response-to-reviewers on file; G5 red team, 5 claims withdrawn) | Complaints intensity predicts verified lender exit, odds ratio 6.50, weakened under the least favourable pre-specified cut to 3.12 (interval 1.65 to 5.90), the abstract's honest carrier; a naive hazard based on disappearance from the published sheet inverts the gradient entirely | Journal of Banking and Finance, then International Review of Financial Analysis, then Journal of Financial Stability | [`05-paper-workspaces/UK29-complaints-lender-exit/`](../05-paper-workspaces/UK29-complaints-lender-exit/) |
-| UK-30 | Parked; Stage-0 MARGINAL | The external comparison against departmental spending does not cleanly exist at named-programme resolution; only 4 of 52 expenditure lines are separable, so the design must be rescoped | Climate Policy | [`05-paper-workspaces/UK30-green-gilt-additionality/`](../05-paper-workspaces/UK30-green-gilt-additionality/) |
-| UK-31 | Parked; Stage-0 MARGINAL | The only usable contiguous forecast archive is a single twelve-month window with a 28-month capture gap, so no cross-year drift claim is possible | Applied Energy | [`05-paper-workspaces/UK31-carbon-intensity-audit/`](../05-paper-workspaces/UK31-carbon-intensity-audit/) |
-| UK-32 | Parked; Stage-0 MARGINAL (16 of 17 conditions met) | The 2025 price wedge cannot yet be computed pending a government report not yet published, and the 2021 wedge is sensitive to the price-averaging convention used | Energy Economics | [`05-paper-workspaces/UK32-ets-carbon-wedge/`](../05-paper-workspaces/UK32-ets-carbon-wedge/) |
+## Tier 1. Submission ready, v2 certified
 
-See [`Active Development/PARKED.md`](Active%20Development/PARKED.md) for the fuller one-paragraph reason behind each MARGINAL and blocked verdict above, and [`05-paper-workspaces/UK27-storm-overflows-imd/DISCOVERY.md`](../05-paper-workspaces/UK27-storm-overflows-imd/DISCOVERY.md) for UK-27's full postmortem.
+**UK-37**, a measurement paper for the Statistical Journal of the IAOS. It reports
+that a published FCA and Bank of England table carries a regulated against
+non-regulated compression contrast of 5.6965 that cannot be read as it appears, the
+binding constraint being dispersion at 280.05 against an allowance of 18.13 rather
+than thin counts. It reaches no conclusion about conduct regulation in either
+direction and says so in the introduction.
 
-## Wave-3 master index
+It arrived here by losing a four-jurisdiction comparison, an interpretive reading, a
+second application, and a panel generalisation that turned out to point the opposite
+way from the thesis it was supporting. Two items remain before submission: four
+publisher sources named in text without citations, and nine references with no
+observed DOI.
 
-Ten candidates selected from four wave-3 scouts (credit international, energy international, climate global, and a replication scout generalising the programme's own verified findings), indexed at [`04-research-proposals/WAVE3-INDEX.md`](../04-research-proposals/WAVE3-INDEX.md) with full specifications in WAVE3-CREDIT-INTL.md, WAVE3-ENERGY-INTL.md, WAVE3-CLIMATE-GLOBAL.md and WAVE3-REPLICATION.md in the same directory, are now in development as UK-33 through UK-42. All ten are at Stage-0, running as of 23 July 2026; none has a Stage-0 verdict yet. Ground truth for each paper's design and pre-specified attack is its own README in [`Active Development/`](Active%20Development/) and, once Stage-0 completes, its own STAGE0.md in its workspace.
+## Tier 2. Submission ready under v1, not reverified
 
-| Paper | Status | Axis | Countries | Target journal (ladder) | Workspace |
-|---|---|---|---|---|---|
-| UK-33 | Stage-0 in progress | Energy | GB, NL, CZ, ES, DE, FR | Energy Economics, then Energy Policy, then Utilities Policy (Nature Energy ambition) | [`05-paper-workspaces/UK33-eu-supplier-failures/`](../05-paper-workspaces/UK33-eu-supplier-failures/) |
-| UK-34 | Stage-0 in progress | Climate | UK, euro area, US, Canada, Australia | Nature Climate Change (stretch), then Journal of Financial Stability, then Climate Policy | [`05-paper-workspaces/UK34-supervisor-climate-backtest/`](../05-paper-workspaces/UK34-supervisor-climate-backtest/) |
-| UK-35 | Stage-0 in progress | Measurement | England and Wales, Scotland, France, Netherlands | Nature Energy, then Energy Economics, then Energy Policy | [`05-paper-workspaces/UK35-epc-test-retest/`](../05-paper-workspaces/UK35-epc-test-retest/) |
-| UK-36 | Stage-0 in progress | Credit | England and Wales, Scotland, Ireland, France, Netherlands | Nature Energy, then Energy Economics, then Ecological Economics | [`05-paper-workspaces/UK36-label-credit-gradient/`](../05-paper-workspaces/UK36-label-credit-gradient/) |
-| UK-37 | Stage-0 in progress | Credit | Ireland, Spain, England and Wales, US | Journal of Financial Stability, then Journal of Banking and Finance, then Journal of Housing Economics | [`05-paper-workspaces/UK37-possession-funnels-intl/`](../05-paper-workspaces/UK37-possession-funnels-intl/) |
-| UK-38 | Stage-0 in progress | Climate and credit | 25+ European states | Journal of Financial Stability, then Journal of Banking and Finance, then International Journal of Forecasting | [`05-paper-workspaces/UK38-esrb-warnings-backtest/`](../05-paper-workspaces/UK38-esrb-warnings-backtest/) |
-| UK-39 | Stage-0 in progress | Methods | US, UK, France, Netherlands | International Journal of Forecasting, then Data and Policy, then Journal of Official Statistics | [`05-paper-workspaces/UK39-field-birthdays/`](../05-paper-workspaces/UK39-field-birthdays/) |
-| UK-40 | Stage-0 in progress | Climate | US | Journal of Financial Stability, then Journal of Banking and Finance, then Climate Policy | [`05-paper-workspaces/UK40-nfip-rr2-validation/`](../05-paper-workspaces/UK40-nfip-rr2-validation/) |
-| UK-41 | Stage-0 in progress | Climate and credit | France | Journal of Financial Stability, then Journal of Banking and Finance, then Global Environmental Change | [`05-paper-workspaces/UK41-catnat-sirene-bodacc/`](../05-paper-workspaces/UK41-catnat-sirene-bodacc/) |
-| UK-42 | Stage-0 in progress | Energy | GB, US, Ireland | Joule (ambition), then Nature Energy, then Energy Policy | [`05-paper-workspaces/UK42-queue-attrition-atlas/`](../05-paper-workspaces/UK42-queue-attrition-atlas/) |
+UK-1a, UK-2, UK-7, UK-8, UK-11, UK-15, UK-16, UK-17, UK-18, UK-19, UK-20, UK-22,
+UK-26, UK-29, UK-M1, UK-M2, UK-M3, UK-M4, plus INTEGRATIVE-THESIS.docx.
 
-Bench note: candidates not selected from the four wave-3 scouts are held, with their promotion conditions where the index states one, in [`Active Development/WAVE3-BENCH.md`](Active%20Development/WAVE3-BENCH.md). Three named promotions are pending user action: the free Fannie Mae Data Dynamics registration promotes bench candidate R1, the free ENTSO-E Transparency registration promotes bench candidate B5, and an independent second coder gates bench candidate R6. None of the three, nor any other bench item, gates any of the ten selected papers above.
+All eighteen are complete, red-teamed and delivered as journal-formatted .docx.
+None is known to be wrong. None has been verified to v2, and the wave-3 finding is
+why that matters. UK-15, UK-17, UK-19 and UK-22 carry a further caveat: they never
+had an independent red team at all.
 
-## The next-wave pipeline
+Two are worth a second look on their merits rather than on process. UK-16's
+possession-compression comparison is the same MLAR contrast UK-37 has since found
+unreadable across the 2016 perimeter move. UK-M2 ships as a licence-compliant build
+recipe and cannot be submitted honestly while the repository is private.
 
-The twenty next-wave candidates from three sector scans (energy, credit, sustainability), indexed at [`04-research-proposals/NEXT-WAVE-INDEX.md`](../04-research-proposals/NEXT-WAVE-INDEX.md) with full specifications in NEXT-WAVE-ENERGY.md, NEXT-WAVE-CREDIT.md and NEXT-WAVE-SUSTAINABILITY.md in the same directory, have now been executed as UK-13 through UK-32; see the second-wave master index above for their outcomes. Every candidate was verified against live, public data as of 20 July 2026, and none duplicated an existing proposal or a do-not-resurrect item drawn from this programme's own discontinued papers.
+## Tier 3. Claim set certified, manuscript pending
 
-## Folder guide
+| Paper | What it now is | Honest ladder |
+|---|---|---|
+| UK-33 | A 191-event seven-jurisdiction failure registry published with its 0.60 recall disclosed, plus three arithmetic warnings for anyone comparing European supplier-failure rates | Utilities Policy. Not Energy Economics |
+| UK-35 | A measurement-properties paper on the England and Wales EPC register: disagreement non-stationary and rising, between-month dispersion at least 6.4 times binomial, and the statutory band-C line the most exposed of six boundaries at 3.4 times the mean | Energy Policy, then Energy and Buildings |
+| UK-36 | A demonstration that cross-country replication counts in the energy-label credit literature are power statements rather than effect-size statements | ERSS, then Energy Policy. Two rungs down |
+| UK-39 | Register demonstrations that a naive pooled read manufactures a 71 to 99 point level shift at a documented schema event while a same-construct witness moves under 2 points, across 2.8 billion loan-months | Journal of Official Statistics. Not IJF |
+| UK-40 | What an open claims register can and cannot establish about a deployed modelled price | Climate Policy. Not JFS |
+| UK-42 | The LBNL interconnection agreement date is missing on 56.9 per cent of projects known to have executed one | ERSS or Energy Strategy Reviews, as a short communication |
 
-- [`Completed Papers/`](Completed%20Papers/): one subfolder per submission-ready paper (UK-1a, UK-2, UK-7, UK-8, UK-11, UK-M1, UK-M2, UK-M3, UK-M4 from the first wave; UK-15, UK-17, UK-19, UK-22, UK-16, UK-18, UK-20, UK-26, UK-29 from the second: eighteen in total), each holding a copy of the final .docx, the visual abstract, and the response to reviewers, plus a short README pointing back to the workspace. The doctoral integrative commentary (INTEGRATIVE-THESIS.docx) is copied at this folder's top level.
-- [`Discontinued Papers/`](Discontinued%20Papers/): one subfolder per discontinued paper (UK-4, UK-5, UK-12 from the first wave; UK-27 from the second), each holding a copy of the DISCOVERY.md written for that paper (also filed in the paper's own workspace) and a copy of any WITHDRAWN.md.
-- [`Active Development/`](Active%20Development/): one subfolder per paper still in development, parked, queued, or blocked (UK-10, UK-1b, UK-3, UK-6, UK-9 from the first wave), each with a short README; plus five subfolders that are now short pointers to Completed Papers (UK-M4 from the first wave; UK-16, UK-18, UK-20, UK-26, UK-29 from the second, following the same pointer format used for UK-M4); plus ten subfolders for the wave-3 selection (UK-33 through UK-42), each with a short README covering title, axis, countries, design, pre-specified attack and workspace link, all at Stage-0 as of 23 July 2026; plus PARKED.md, listing the nine second-wave papers parked at a MARGINAL Stage-0 verdict and UK-24, blocked on a user-side registration, each with its named reason; plus WAVE3-BENCH.md, listing the wave-3 candidates not selected and their promotion conditions.
+Two are blocked before drafting. UK-39 asserts event dates without retrievable
+sources and contradicts itself on the UPRN date. UK-36 has eight untested claims
+needing a repaired adversary pass.
+
+## Tier 4. Salvage pending
+
+**UK-38**, whose central proposition had no attack capable of failing it, but which
+carries a recomposition-robust deterioration contrast of about 0.9 percentage points
+on a constant-composition bank panel. **UK-41**, a well-powered null on 367,048
+establishments plus a quantified geocoding hazard, blocked on a withdrawal sweep
+that has not been run.
+
+## Tier 5. Discontinued
+
+UK-4, UK-5, UK-12, UK-27 and UK-34, each with its DISCOVERY.md.
+
+UK-34 is the newest and carries the most useful discovery of wave 3: no
+first-generation supervisory climate exercise publishes projection nodes arm by arm,
+and CBES publishes none, so the index the paper rested on could never have been
+built.
+
+## Tier 6. Blocked, parked or queued
+
+UK-1b blocked by design until 2027 or 2028. UK-3 and UK-24 blocked on user-side
+registrations that cannot be completed from this side. UK-6, UK-9 and UK-10 queued
+or in pipeline. Nine parked at a MARGINAL Stage-0 verdict: UK-13, UK-14, UK-21,
+UK-23, UK-25, UK-28, UK-30, UK-31, UK-32. See PARKED.md and WAVE3-BENCH.md.
+
+## The number that matters
+
+Forty-seven papers, nineteen finished manuscripts, and zero submitted. Exeter's PhD
+by Publication requires published works, not submission-ready files. Review cycles
+run six to eighteen months before a first decision. Every week a finished paper sits
+unsubmitted is subtracted from the only clock that counts, and no amount of further
+verification changes that arithmetic.
+
+## Governing documents
+
+- `00-strategy/ADVERSARIAL-PROTOCOL-V2.md`, the four roles and the two-sided control requirement
+- `00-strategy/WAVE3-VERIFICATION-FINDING.md`, the nine-of-nine failure and the thirty-nine unfailable attacks
+- `00-strategy/WAVE3-V2-OUTCOME.md`, the nine wave-3 adjudications and what each paper now is
+- `00-strategy/SUBMISSION-READINESS.md`, per-paper submission packs for tier 2
+- `00-strategy/PROGRAMME-REPORT.md`, what the programme learned and must not repeat
+- `05-paper-workspaces/PAPER-PROTOCOL.md`, stage gates and the manuscript standard
