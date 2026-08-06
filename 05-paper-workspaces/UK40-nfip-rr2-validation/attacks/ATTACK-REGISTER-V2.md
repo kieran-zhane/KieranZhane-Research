@@ -1,494 +1,435 @@
-# UK-40 attack register, protocol v2
+# UK-40 attack register, adversarial protocol v2, pass 2
 
 ADVERSARY register under `00-strategy/ADVERSARIAL-PROTOCOL-V2.md`, section 2 in
-particular. Registered 2026-08-06. Append-only after this line: amendments go at
-the foot with a date and a reason and never overwrite what is above.
+particular. Registered 2026-08-06. Append-only from this line: amendments go at the
+foot, dated, with a reason, and never overwrite what is above.
+
+## 0a. Collision notice, read this first
+
+A pass-1 register existed at this path when this pass began, written 2026-08-06 and
+committed in `f523e2b` ("Wave 3 v2 triage: 7 of 9 adjudicated"), together with
+`code/v2/att1.py` to `att6.py`, `results/v2_results.json` and `attacks/V2-RUN.md`.
+That pass registered, implemented and adjudicated nine papers inside one batch
+commit, which is the ownership pattern the protocol was written to break. This pass
+is a second, independent adversary.
+
+Nothing from pass 1 has been destroyed. It is preserved verbatim at
+`attacks/ATTACK-REGISTER-V2-PASS1-ARCHIVED.md` and its run log at
+`attacks/V2-RUN-PASS1-ARCHIVED.md`. The ANALYST must be told which register is
+binding before implementing anything.
+
+## 0b. Blindness declaration
+
+Read to write this register: `ADVERSARIAL-PROTOCOL-V2.md`, `WAVE3-VERIFICATION-FINDING.md`,
+`SPEC.md`, `STAGE0.md` (first 70 lines), `RESULTS.md` in full (explicitly permitted),
+`data/raw/MANIFEST.md` header, `06-papers-by-status/Active Development/UK-40/README.md`,
+and the UK-40 row of `00-strategy/PROGRAMME-REPORT.md`.
+
+Not opened: `code/` in any part, `code/v2/` in any part, `results/` in any part
+(including `attack.json`, `headline.json`, `support.json`, `v2_results.json`),
+`data/processed/`, `manuscript/MANUSCRIPT.md`, `00-strategy/WAVE3-V2-OUTCOME.md`,
+and `attacks/V2-RUN.md`. Nothing was computed.
+
+CONTAMINATION DISCLOSED. Before establishing that a pass-1 register existed, this
+adversary read the first 45 lines of `attacks/ATTACK-REGISTER-V2.md`, which included
+the opening four sentences of its diagnosis section. Reading stopped there. Section 1
+below was reasoned out from `RESULTS.md` and `SPEC.md`, but the reader should know
+that the general shape of pass 1's diagnosis (attacks that only remove data or
+variation, against a claim that is a null) was seen before section 1 was written. The
+six specific mechanisms, the pruning and every registered attack below were not seen.
 
 ---
 
-## 0. Blindness declaration
+## 1. Diagnosis: why six UK-40 attacks were structurally incapable of failing
 
-Read to write this register:
+The root error is one sentence long. **UK-40's abstract-carrying claim is a null, and
+every registered attack could only reduce power.** A null stated as "the bootstrap
+interval includes zero" is confirmed by anything that widens the interval. Every cut
+in the `RESULTS.md` attack table either removes claims, removes variation, or
+reweights toward balance. Each therefore pushes the reported statistic toward the
+verdict the paper wants, whatever the truth is. The attacks were pointed at the
+presumption the paper refutes rather than at the claim the paper makes.
 
-- `00-strategy/ADVERSARIAL-PROTOCOL-V2.md` in full
-- `00-strategy/WAVE3-VERIFICATION-FINDING.md` in full
-- `SPEC.md` in full
-- `STAGE0.md`, first 60 lines (verdict, access log, check 1 semantics)
-- `RESULTS.md` in full (explicitly permitted by the commissioning instruction)
-- `references/VERIFICATION.md` in full (reference-verification report)
-- `data/raw/MANIFEST.md`, header block and the list of cached claim windows
-- `05-paper-workspaces/UK37-possession-funnels-intl/attacks/ATTACK-REGISTER-MEASUREMENT.md`,
-  first 120 lines, for register form only
-- `manuscript/MANUSCRIPT.md` in full
+Below are the six specific tests and the distinct mechanism that made each one safe.
 
-Disclosure. `manuscript/MANUSCRIPT.md` is on neither the permitted nor the
-forbidden list in the commissioning instruction. It was opened because the claim
-inventory to be pruned lives there and nowhere else. It contains no number that
-`RESULTS.md`, which is permitted, does not also contain.
+**U1. Attack 1, reweighting to a pooled state by zone by era composition. A
+near-identity.** Finding 2 reports, from the same pipeline, that the two books differ
+by at most 0.023 across states, 0.040 across flood zones and 0.072 on a 0.3 per cent
+era cell, with exposure-weighted mean premium rates of 0.00308 and 0.00304. A
+reweighting on covariates that are already balanced has weights numerically close to
+one, so it returns the baseline statistic up to bootstrap noise. It duly did:
++0.0166 against a baseline +0.0161. Worse, it is aimed at the wrong variable.
+`RESULTS.md` states in the same paragraph that "the selection that matters is on the
+renewal margin and is not captured by these covariates". The attack therefore cannot
+detect the confound its own text names, and its verdict was fixed by the panel
+construction before it ran.
 
-Not opened: `code/` in any part, including `04_g2_headline.py`, `05_g2_attack.py`,
-`06_g2_support.py` and `g2lib.py`; `results/` in any part, including
-`attack.json`, `headline.json` and `support.json`; `data/processed/` in any part.
+**U2. Attack 1, the within-tract restriction. A non-binding filter.** The restriction
+takes claims from 50,462 and 1,852 to 50,413 and 1,832, removing 0.10 per cent of the
+RR2.0 claim mass and 1.08 per cent of the legacy mass. A filter that discards one
+claim in a thousand returns the unfiltered statistic by construction. It is presented
+as holding geography fixed at the finest level, but at a 20-contract minimum almost
+every retained tract already carries both regimes, so the operation is close to the
+identity on the analysis panel. Its capacity to move the number was bounded near zero
+before it was run.
 
-Nothing was computed. No file under `data/` was read for values.
+**U3. Attack 2, leave Hurricane Ian out. A verdict written into the specification as
+a disjunction.** `SPEC.md` requires that "the headline must survive the deletion of
+the single largest event or be stated as event-conditional". There is no outcome that
+contradicts that sentence. If the number survives, the claim stands; if it collapses,
+the claim is relabelled event-conditional and stands. A specification with an
+alternative branch that absorbs failure has no falsification condition, so no
+computation performed under it can fail. This is the same defect class as a verdict
+written as literals, moved up one level from the code into the register.
 
----
+**U4. Attack 2, leave all named events out. Power destruction used to test an
+absence.** The cut removes 96.7 per cent of RR2.0 claims (50,462 to 1,678) and 90.7
+per cent of legacy claims (1,852 to 172). The interval half-width widens from about
+0.023 to about 0.050. Since the claim under test is "the interval includes zero", the
+cut mechanically increases the probability of the verdict SURVIVES, and it would do so
+on a synthetic panel built so that RR2.0 discriminates far better. Both truth states
+return the same verdict, which is the definition of a non-discriminating test. The
+same mechanism makes U3's computation unfailable independently of U3's specification
+defect.
 
-## 1. Diagnosis: the six attacks that could not fail
+**U5. The two combination cuts. Dimension inflation.** "Reweight and leave Ian out"
+and "within-tract and leave Ian out" are presented as further attacks, taking the
+count from two to four applied cuts. They are compositions of a near-identity (U1 or
+U2) with an already-unfailable cut (U3 and U4). Composing an operation that cannot
+move the number with one that cannot fail adds no capacity to fail; it only adds
+rows. The combination row makes the mechanism visible: reweight-and-leave-Ian-out
+carries the largest positive point estimate in the whole table, +0.0460, and is still
+read as consistent with the null because its interval, [-0.0198, +0.1079], is the
+second widest. The more data an attack destroys, the safer the null becomes.
 
-The paper reports two pre-specified attacks in four applied cuts plus two
-combinations, and five construction sensitivities. Six of those tests were
-structurally incapable of returning a verdict against the claim they were said to
-test. The defect is not carelessness in any one of them. It is one root error
-repeated: **the attacks were written against the presumption the paper refutes,
-not against the claim the paper makes.** The paper's claim is a null. Every
-registered attack removes data or removes variation, which widens the interval,
-which preserves the null. A test whose only possible effect is to make the claimed
-interval wider cannot contradict a claim of the form "the interval includes zero".
+**U6. The least-favourable-cut selection. A hand-written candidate list, and a
+criterion that points the wrong way.** `RESULTS.md` selects the abstract's number
+under "the standing least-favourable-cut rule" as the leave-all-named-out cut,
+delta_AUC = -0.0134. Two defects. First, the candidate space is the nine rows written
+out in the table, not a set derived from the dimensions the pipeline varies. Those
+dimensions include at least cell minimum (10, 20, 50), geography (tract, block group),
+reweighting (on, off), event exclusion (none, Ian, all named, and the Helene, Milton
+and Debby leave-one-outs the pipeline computes for the calibration leg), state (six
+plus pooled) and window. A programmatic factorial over what the code actually varies
+is in the hundreds of cells; nine were reported and the winner was chosen among those
+nine. This is the defect the protocol names as the single most frequent in the
+programme. Second, "least favourable" was implemented as the minimum delta_AUC. For a
+paper whose claim is that RR2.0 delivers no gain, the minimum is the most favourable
+cut, not the least. The rule as applied selects the number that best supports the
+paper's own direction. A selection criterion aligned with the claim cannot produce
+evidence against it.
 
-**U1. Leave Hurricane Ian out.** Deletes 92.97 per cent of the RR2.0 claim mass
-and 86.45 per cent of the legacy mass, taking the arms from 50,462 / 1,852 to
-3,548 / 251. The bootstrap standard error rises from 0.0117 to roughly 0.032 by
-construction. A claim of the form "delta AUC is not distinguishable from zero"
-cannot be overturned by an operation that multiplies its standard error by
-approximately 2.8. Class: **information-destroying test of a null; the falsifying
-direction is unreachable by construction.**
+**Two further tests are decorative rather than unfailable, and are recorded here so
+they are not rebuilt.** The block-group row (+0.0054) and the min-10 and min-50 rows
+(+0.0158, +0.0174) are printed as "(point)" with no interval. A statistic with no
+interval cannot be compared against any threshold, so no falsification condition can
+be evaluated on it. Separately, the MDE of 0.033 is computed on the full panel and
+then used to licence an absence claim carried by the leave-all-named-out cut, which
+retains 3.3 per cent of the claims and cannot have anything like that power. Power
+computed on one sample does not licence a null asserted on another.
 
-**U2. Leave all named events out.** The same defect at greater severity: 1,678 /
-172 claims, and the paper's own text concedes the resulting point estimate is
-"not distinguishable from zero". This cut is then promoted to the abstract as the
-least-favourable cut. It is the cut with the widest interval, so it is the cut
-that is most certain to include zero. Class: **as U1, plus the falsification
-criterion selects on the statistic's own variance.**
-
-**U3 and U4. The two combinations (reweight plus leave-Ian-out; within-tract plus
-leave-Ian-out).** Each inherits U1's deletion in full and adds a restriction on
-top of it. They cannot fail for U1's reason, and they add no independent
-information because their non-event component was already shown, at U5 and U6, to
-move the statistic by less than 0.005. Class: **compositions of an unfailable test
-with a null operation.**
-
-**U5. Attack 1, reweighting to pooled state by zone by era.** The reweighting
-factors are `w_r(s) = pooled share / regime share`. The same attack reports that
-the largest standardised difference between the two books on those three
-dimensions is 0.023, 0.040 and 0.072, all far below the 0.10 imbalance threshold.
-When every share ratio is within a few per cent of unity, every weight is within a
-few per cent of one, and a weighted mean with weights within a few per cent of one
-returns approximately the unweighted mean. The attack's own diagnostic proves
-before the fact that its adjustment is a near-identity. It moved the statistic by
-0.0005. Class: **algebraic near-identity; the adjustment is provably bounded below
-the resolution of the thing it is adjusting.**
-
-**U6. Attack 1, within-tract restriction.** Restricting to tracts carrying both
-regimes at the 20-contract floor retains 9,726 of 10,802 legacy cells and 50,413
-of 50,462 RR2.0 claims. Forty-nine claims out of fifty thousand are removed. The
-statistic moves from +0.0161 to +0.0146. This is not a comparison holding
-geography fixed; it is the same panel under a different name. Class: **null
-restriction; the operation does not change the analysis population.**
-
-Three further defects are not attacks but are the same failure mode and must not
-be rebuilt.
-
-**Hand-written candidate set.** The least-favourable-cut rule is applied over the
-twelve rows of Table 5. The dimensions the pipeline actually varies are panel
-resolution (subcell, tract, block group), contract floor (10, 20, 50), window (W1,
-W1x), event deletion (none, Ian, all named), weighting (unweighted, reweighted)
-and geographic restriction (all, within-tract): 3 x 3 x 2 x 3 x 2 x 2 = 216
-candidate cuts. Twelve were reported and the extremum taken over those twelve.
-Protocol v2 rule one forbids exactly this. Note the direction: the truncation
-drops the cuts that would have raised the number, that is weakened the reversal,
-so the "least-favourable" cut as computed is the cut most favourable to the
-paper's thesis.
-
-**MDE as an algebraic identity.** `MDE = 2.802 x se`. Whenever the bootstrap
-interval includes zero, `|point| < 1.96 se < 2.802 se = MDE`. The sentence "the
-design could see a discrimination gain twice the observed point estimate and there
-is none" is therefore true of every null this pipeline can ever produce. It is a
-restatement of "the interval includes zero", not evidence about power.
-
-**A claim tested on four units and reported on six.** Table 6 reports Florida,
-North Carolina, South Carolina and one pooled row of Texas, Mississippi and Puerto
-Rico. The abstract, introduction and conclusion all say the statistic is negative
-in "every one of the six sampled states". Three of the six were never evaluated
-individually, and the stated reason for pooling them, that each carries few legacy
-claims, is the reason their individual estimates would have been the noisiest and
-therefore the most likely to be positive.
+**What this implies for pass 2.** Every attack registered below must be capable of
+moving the number in the direction that hurts the claim. For every null claim the
+registered attack is a power-increasing or bias-removing operation, not a
+data-removing one, because only such an operation can overturn an absence. Section 3
+enforces this with a claim-true control as well as a claim-false control, so that a
+test returning the same verdict on both is deleted rather than reported.
 
 ---
 
-## 2. Prune: what the paper stands on
+## 2. Pruning: what UK-40 should stand on
 
-Ninety-six claims is not a claim set, it is a narrative with numbers in it. Six
-claims are kept. Everything else is dropped now, at zero cost, rather than
-defended and lost later.
+The 96-claim inventory is a symptom. Below is the claim set this adversary judges
+defensible, and what goes before any testing. The organising judgement is that
+UK-40's robust result is a measurement-validity result about the phase-in, not a
+validation verdict on Risk Rating 2.0, and that the paper should be rebuilt around
+it. Finding 4 of `RESULTS.md` (regime status at loss is a renewal-timing selection
+margin) is not merely the paper's strongest result. It is also the reason the
+head-to-head meant to carry the abstract is confounded: a referee will ask, correctly,
+how a comparison of two books with claim frequencies of 67.1 and 1.39 per 1,000 can be
+read as a like-for-like discrimination contest. The paper cannot lead with both. It
+should lead with the selection result and report the head-to-head as a bounded
+negative.
 
-### Kept
+### Kept, six claims
 
-- **K1. Regime marker.** On NfipPolicies v3 and NfipClaims v3 the rateMethod value
-  `RE` identifies Risk Rating 2.0, first appears in the month of the published
-  new-business start, and no other code carries a material share of the
-  post-reform book.
-- **K2. The bounded discrimination null.** On the W1 overlap panel the difference
-  in exposure-weighted claim-class AUC between the two schedules is not
-  distinguishable from zero, and the design has power to detect a difference of
-  0.05.
-- **K3. The pooled positive is not a within-geography phenomenon.** Evaluated
-  within geographic units, the difference is at or below zero, and the positive
-  pooled value is an aggregation artefact. Reported per state, all six separately.
-- **K4. Both schedules rank the same event.** The discrimination each price
-  exhibits in the window is carried by coastal surge exposure realised in one
-  hurricane, and is not a stable ranking of risk within the same geography.
-- **K5. Neither schedule ranks the attritional layer.** On the RR2.0-only
-  calibration leg, attritional-claim discrimination does not exceed 0.64 in any
-  loss year 2022 to 2025 and the attritional loss ratio is flat across the price's
-  own quintiles.
-- **K6. The regime marker is a renewal-timing selection margin.** The claims-side
-  RR2.0 share exceeds the in-force exposure share in every month of 2022, so
-  regime status at loss time is not exogenous to risk.
+- **C1. Claims-side regime share exceeds in-force regime share in every month of the
+  2022 phase-in.** The measurement-validity core. Reported gaps: exposure share 3 per
+  cent in January rising to 82 per cent in December; claims share 79 per cent in
+  January rising to 97 per cent in the Ian month; mean absolute gap 0.51, claim
+  weighted 0.37.
+- **C2. The 48-fold RR2.0 to legacy claim-frequency gap is composition, not risk.**
+  Kept only in standardised form. The raw ratio is descriptive; the claim is that it
+  largely disappears under stratification.
+- **C3. Neither tariff ranks attritional loss.** Attritional claim-class AUC below
+  0.65 in every loss year 2022 to 2025 (reported 0.639, 0.566, 0.622, 0.538). This is
+  an RR2.0-book statement for 2023 to 2025 and needs no legacy comparator.
+- **C4. Within each regime the premium is monotone on realised loss across
+  exposure-weighted quintiles.** Reported RR2.0 0.518 to 13.845, legacy 0.007 to
+  0.229.
+- **C5. The pooled positive delta_AUC is an aggregation artefact.** Restated as a
+  decomposition claim, not as a per-state sign claim.
+- **C6. No pre-enumerated specification shows a significant RR2.0 discrimination
+  advantage in the 2022 overlap.** The negative result, scoped to the six states and
+  to the one deep loss year, with a per-cut MDE gate.
 
-### Dropped, with the reason
+### Dropped before testing, with reasons
 
-- The sign reversal (-0.0134) and its promotion to the abstract. 172 legacy
-  claims, an interval the paper concedes spans zero, and a least-favourable-cut
-  rule applied over a hand-written twelve-row list. The defensible statement is
-  "no cut produces a difference distinguishable from zero", with no sign claim.
-- The tilt statistic T, its two values, its bootstrap intervals and the
-  earned-premium reweighting of it. The paper already says it is unstable. A
-  statistic that is reported and then disclaimed is a liability with no asset side.
-- The 48-fold frequency ratio as a headline number. It is a ratio between two
-  books the paper elsewhere says are not comparable; it is arithmetic on K6, not
-  independent evidence.
-- The four novelty claims of Section 2.6 and the four contributions of the
-  introduction ("no prior study ...", "to our knowledge new", "the first out-of-
-  sample discrimination metric"). Unfalsifiable by any search that can be run, and
-  Section 2.3 already concedes FEMA ran a pre-deployment claims comparison.
-- The Dusseau juxtaposition as the paper's "sharpest claim" (Sections 2.3, 6.1,
-  abstract framing). `references/VERIFICATION.md` records that the cited article
-  carries the publisher's own notice of data and methodological errors under
-  post-publication review for a major correction. A headline contrast cannot rest
-  on a number under correction. Cite it once, factually, as prior work.
-- The W1x window sensitivity. Two additional legacy claims. Decorative.
-- The min-10 and min-50 floor sensitivities and the block-group sensitivity as
-  separate claims. Folded into K2's robustness statement, reported as a set.
-- The Simpson-effect methodological warning stated as a general lesson for "any
-  cross-state validation of an insurance price". Keep the finding (K3), drop the
-  generalisation to settings not evaluated.
-- Section 6.2's epistemic-limit result ("realised losses cannot yet validate a
-  modelled-risk price", "the effective number of independent loss events is of
-  order one"). This is the paper's most quotable passage and it is an argument,
-  not an estimate. Move to discussion, remove from the claim set, and stop
-  attaching numbers to it.
-- RQ3, the distributional and social-vulnerability arm of `SPEC.md`. Never built.
-  Remove from scope in the manuscript rather than leaving it in the research
-  questions.
-- The decile non-monotonicity detail in Section 5.7.
-- All statements of the form "this result holds independently of" (Sections 5.6,
-  6.4). Independence was not tested.
+- **RQ3 in its entirety.** `RESULTS.md` carries no SVI, income or social-vulnerability
+  result. The distributional arm was specified and not delivered. It is dropped from
+  the paper rather than gestured at.
+- **"Negative in every one of the six sampled states".** Three of the six rest on 30,
+  56 and 84 legacy claims. Sign consistency on arms that thin is not evidence. C5
+  replaces it.
+- **delta_AUC = -0.0134 as the abstract's number.** Selected by a mis-pointed rule
+  from a hand-written list, on 1,678 RR2.0 and 172 legacy claims, with an interval of
+  [-0.060, +0.040]. It is a point in a table, not an abstract sentence.
+- **The tilt statistic LR(Q5)/LR(Q1), 26.7 against 34.2.** `RESULTS.md` already calls
+  it numerically unstable with a bootstrap interval running to the hundreds. Report
+  the quintile vectors and delete the ratio.
+- **"Five loss years" as a description of the head-to-head.** The legacy book is
+  extinct from 2023 (0.1 per cent). The head-to-head is one loss year. The five-year
+  leg is RR2.0-only and must be described as such wherever it appears.
+- **The raw 48-fold gap, the loss ratios 7.26 against 0.12, and the 10.22 Ian-year
+  loss ratio, as claims.** These are window and composition artefacts. Context only.
+- **Any claim that the six states represent the national book.** The state frame was
+  pinned by hand after the inlinecount query load-shed. Scope every statement to FL,
+  NC, SC, TX, MS and PR.
+- **The novelty claim that no claims-side validation exists.** `SPEC.md` records the
+  actuarial-venue sweep (Variance, NAAJ) as outstanding. Downgrade to "we located none
+  in a search covering X", or run the sweep.
+- **Every remaining descriptive count, share and provenance line in the inventory.**
+  These are Methods and provenance, not claims, and should not be counted or defended
+  as claims. That reclassification is most of the reduction from 96.
 
-### Consequence for the target
+### Target ladder consequence
 
-The kept set does not support a Journal of Financial Stability paper about whether
-the largest climate repricing bought accuracy. It supports a measurement paper:
-what an open claims register can and cannot establish about a deployed modelled
-price, with a bounded null and one portable selection warning. That is a Climate
-Policy paper, one rung down, and it is the honest place on the ladder. If K6 fails
-ATT-5, the paper has no portable result and should be reported as a null with a
-data limitation.
+On C1 to C6 the paper is a measurement-validity and negative-validation paper on one
+loss year in six states. That is not a Journal of Financial Stability paper. The
+honest first target is Climate Policy, with an actuarial venue (Variance, North
+American Actuarial Journal) as a credible alternative given the object is a deployed
+rating plan. This follows the UK-37 precedent: narrower, honest, one rung down.
 
 ---
 
-## 3. Admissibility gate binding on every attack in this register
+## 3. Registered attacks
 
-Protocol v2 section 2 requires one control in which the claim is false. On the
-wave-3 record that is insufficient: an attack that returns OVERTURNED whatever it
-is fed is not an attack either. **Every attack here carries two controls and is
-inadmissible until both return as registered.**
+Binding on the ANALYST. The falsification condition is a number and may not be
+altered. Every attack carries two positive controls. **An attack whose claim-false
+control does not return OVERTURNED, or whose claim-true control does not return
+SURVIVES, is deleted from this register and its confound is reported as untestable.**
+Seed 0 throughout, `numpy.default_rng(0)`, tract-clustered bootstrap B=1000 unless
+stated. Where a maximum or minimum over a candidate set is taken, the candidate set
+must be enumerated programmatically from the dimensions the pipeline varies,
+discovered by inspecting the pipeline, and the winning cell printed beside the number.
 
-- **CONTROL-FALSE.** A construction in which the claim is false. The attack must
-  return OVERTURNED.
-- **CONTROL-TRUE.** A construction in which the claim is true. The attack must
-  return SURVIVES.
+### A1, attacking C1 (monthly claims-share versus exposure-share gap)
 
-Both run through the same code path as the real application with no parameter
-changed. Both verdicts are printed beside the real verdict in the results object,
-in fields `control_false_verdict` and `control_true_verdict`, with a boolean
-`attack_admissible` true only when the first is OVERTURNED and the second is
-SURVIVES. An attack returning the same verdict on both controls is deleted and its
-claim is reported as untestable, which protocol v2 calls an honest and publishable
-limitation. No control failure may be repaired by moving a threshold; the
-thresholds in this file are fixed.
+CONFOUND. The gap could be manufactured three ways that have nothing to do with
+renewal-timing selection: claims-side rateMethod misattribution (attribution is 95.7
+per cent, so 4.3 per cent of claims carry no regime and may be non-randomly legacy);
+the exposure denominator's day-count convention; and Florida's earlier renewal
+schedule generating a national composition gap that does not exist within any state.
 
-Seeds. Every synthetic construction is generated at SEED = 0. Where a control
-involves random draws the control verdict is the modal verdict over seeds 0 to 20
-inclusive and the per-seed verdicts are printed.
+COMPUTATION. For each calendar month m of 2022 compute
+`g(m) = share of that month's regime-attributed claims that are RR2.0` minus
+`share of in-force exposure in that month that is RR2.0`. Report the claim-weighted
+mean absolute gap `G = sum_m w(m)|g(m)| / sum_m w(m)`, with `w(m)` the month's claim
+count. Compute G in four variants: (V0) as published; (V1) excluding all Hurricane Ian
+claims and the September and October 2022 months; (V2) within state, computing g(m)
+separately for each of the six states and taking the exposure-weighted mean of the
+per-state G; (V3) exposure measured as contracts in force at month start rather than
+exposure-days, and with the 4.3 per cent unattributed claims assigned entirely to
+legacy (the assignment least favourable to the claim). Report
+`G_min = min(V0, V1, V2, V3)` and the count of months with `g(m) < 0` in each variant.
 
-Standing rule, binding on the ANALYST for every number this paper reports. Any
-extremum over cuts must be taken over the candidate space enumerated
-programmatically from the pipeline's own varied dimensions, and the winning cut
-printed beside the number. No candidate list may be written by hand.
+FALSIFICATION CONDITION. C1 is OVERTURNED if `G_min < 0.10`, or if any variant has
+`g(m) < 0` in three or more of the twelve months. C1 is WEAKENED if
+`0.10 <= G_min < 0.20`. Otherwise SURVIVES.
 
-Notation, inherited unchanged from `RESULTS.md` section "The statistic named
-before the attack": `r_k = P_k / C_k`; `x_k` is exposure in years; `s_c` is the
-exposure-weighted mean rate in cell `c`; `y_c` is the claim count; `X_c` is cell
-exposure; AUC is the exposure-weighted claim-class AUC of section 4.3; `D` is
-`AUC(RR2.0) - AUC(legacy)`; the interval is the 2.5th to 97.5th percentile of a
-tract-cluster bootstrap, B = 500, `numpy.random.default_rng(0)`.
+CONTROL, CLAIM FALSE (must return OVERTURNED). Permute `rateMethod` labels across
+contracts within tract by month, preserving the marginal regime share exactly and
+destroying any link between regime and risk. The true gap is zero by construction.
+The attack must return `G_min < 0.10`.
 
----
+CONTROL, CLAIM TRUE (must return SURVIVES). Synthetic book on the real tract frame:
+assign the highest-hazard 20 per cent of tracts a renewal date in the first quarter
+and the rest uniformly across the year, with claim hazard 10 times higher in the
+high-hazard tracts and a single September catastrophe. The gap is real and large by
+construction. The attack must return `G_min >= 0.20` with no negative months.
 
-## 4. The attacks
+### A2, attacking C2 (the 48-fold gap is composition)
 
-### ATT-1, for K2. Is the null an absence or a dead instrument?
+CONFOUND. The gap may be genuine excess risk within comparable cells rather than
+composition, in which case the paper's central interpretive move fails.
 
-**Confound.** Cell-level aggregation over a redacted register may destroy the
-within-cell price variation that carries any RR2.0 advantage, so the reported null
-may be a property of the estimator rather than of the price. The paper's answer,
-MDE = 2.802 x se, is an algebraic restatement of the null and carries no
-information about power. This attack measures power by injection through the
-actual pipeline.
+COMPUTATION. Directly standardise the RR2.0 to legacy claim-frequency ratio on the
+joint distribution of tract by loss-month by flood-zone group (A, V, X, other),
+restricted to strata containing at least 20 contracts of each regime. Weights are the
+pooled exposure-day distribution over retained strata. Report `R_std`, its
+tract-clustered bootstrap 95 per cent interval, and `S`, the share of total RR2.0
+exposure-days falling in retained strata.
 
-**Computation.**
-1. Take the built W1 tract-by-regime panel at the 20-contract floor, unchanged.
-2. Define an injected score for the RR2.0 arm only:
-   `s_c(lambda) = quantile_transform( (1 - lambda) * rank(s_c) + lambda * rank(y_c / X_c) )`,
-   where ranks are computed within the RR2.0 arm, are exposure-weighted average
-   ranks with ties averaged, and the quantile transform maps back onto the
-   observed distribution of `s_c` so that the score's marginal distribution is
-   unchanged. The legacy arm is untouched.
-3. For a target gain `D*`, solve for `lambda` by bisection on [0, 1] so that the
-   point estimate of `D` computed on the injected panel equals `D*` to within
-   0.002. Solve at `D* = 0.033`, `D* = 0.05` and `D* = 0.10`.
-4. At each solved `lambda`, run the identical tract-cluster bootstrap, B = 500,
-   `default_rng(0)`, and record whether the 95 per cent interval excludes zero.
-5. Print `lambda`, `D`, the interval and the exclusion flag for each `D*`.
+FALSIFICATION CONDITION. C2 is OVERTURNED if `R_std > 10`, or if `S < 0.30` (in which
+case the test is unrepresentative and the claim is not supported by it). C2 is
+WEAKENED if `3 < R_std <= 10` with `S >= 0.30`. C2 SURVIVES only if `R_std <= 3` and
+`S >= 0.30`.
 
-**Falsification condition.** OVERTURNED if the interval fails to exclude zero at
-`D* = 0.10`. WEAKENED if it excludes zero at `D* = 0.10` but not at `D* = 0.05`.
-SURVIVES if it excludes zero at `D* = 0.05`. K2's power sentence is then rewritten
-to whichever of 0.05 or 0.10 the design actually attains, or the claim is dropped.
+CONTROL, CLAIM FALSE (must return OVERTURNED). Synthetic panel on the real strata in
+which RR2.0 contracts carry 48 times the legacy hazard inside every stratum. `R_std`
+must return above 10.
 
-**CONTROL-FALSE** (claim false: the design has no power, so the reported null is
-uninformative). Run steps 1 to 5 unchanged on a 5 per cent seeded subsample of
-tracts, `default_rng(0)`, both arms subsampled together. Required verdict:
-OVERTURNED.
+CONTROL, CLAIM TRUE (must return SURVIVES). Synthetic panel in which hazard depends
+only on stratum, identical across regimes, but RR2.0 exposure is concentrated in the
+high-hazard strata so that the crude ratio is about 48. `R_std` must return at or
+below 3.
 
-**CONTROL-TRUE** (claim true: the design has power and there is no difference).
-Run steps 1 to 5 unchanged on a panel built by resampling the real tracts with
-replacement to ten times the tract count, each copy given a distinct tract
-identifier so bootstrap clusters remain genuine. Required verdict: SURVIVES.
+### A3, attacking C3 (neither tariff ranks attritional loss)
 
----
+CONFOUND. The low attritional AUC may be an artefact of the analysis geometry rather
+than of the price: cell aggregation destroying within-cell premium variation, the
+coverage denominator being the wrong normalisation, or attritional claims being too
+sparse per cell. `SPEC.md` names this risk explicitly ("redaction may make the
+effective analysis cell coarser than the pricing signal, biasing toward a null").
 
-### ATT-2, for K3. Is within-geography negativity real, or an artefact of the reporting partition?
+COMPUTATION. Enumerate programmatically the full factorial the pipeline varies:
+geography in {tract, block group}; cell minimum in {5, 10, 20, 50}; score in {premium
+rate on combined coverage, raw total premium, premium per 1,000 dollars of building
+coverage only, premium residualised on log combined coverage}; loss year in {2022,
+2023, 2024, 2025}. The enumeration must be built by inspecting the dimensions the
+pipeline actually varies, not by writing this list out, and the script must print the
+winning cell. Attritional claims are all claims with a null or blank `floodEvent`.
+Report `AUC_max`, the maximum attritional AUC over the factorial, the cell attaining
+it, and the number of loss years in which the factorial maximum reaches 0.70.
 
-**Confound.** The six-state claim is computed on four rows, three of the six
-states never being evaluated individually, and the geographic partition was chosen
-rather than derived. A different admissible partition may show the difference
-positive within geography, which would make K3 an artefact of the partition and
-would restore the pooled positive as a real within-geography effect.
+FALSIFICATION CONDITION. C3 is OVERTURNED if `AUC_max >= 0.70` in two or more loss
+years. C3 is WEAKENED if `AUC_max >= 0.70` in exactly one loss year, or if
+`AUC_max >= 0.65` in three or more. Otherwise SURVIVES.
 
-**Computation.**
-1. Enumerate the partition space programmatically: every geographic level the
-   panel keys support, namely state, county (`censusGeoid` characters 1 to 5) and
-   tract. No level is written by hand; the list is read from the panel's own key
-   columns.
-2. At each level, compute `D` for every unit holding at least 20 legacy claims and
-   at least 20 RR2.0 claims, with the identical AUC estimator, and the exposure
-   weight `W_u` of the unit.
-3. Report for each level: the number of qualifying units, the exposure-weighted
-   mean `Dbar = sum(W_u D_u) / sum(W_u)`, the count and exposure share of units
-   with `D_u > +0.010`, and the pooled `D` on the same units.
-4. Report all six states individually with per-state tract-cluster bootstrap
-   intervals. Puerto Rico, Mississippi and Texas are reported separately whatever
-   their claim counts; where a state falls below the 20-legacy-claim floor it is
-   reported as not estimable rather than pooled.
+CONTROL, CLAIM FALSE (must return OVERTURNED). Replace the score in the same pipeline
+with the cell's realised attritional claim rate plus Gaussian noise at signal-to-noise
+1. A score that is a noisy copy of the outcome must clear 0.70 in every year.
 
-**Falsification condition.** OVERTURNED if `Dbar > +0.010` at the county level, or
-if two or more of the six states have a point estimate `D > +0.010`. SURVIVES if
-`Dbar <= 0.000` at both state and county level and no more than one state exceeds
-+0.010. Otherwise WEAKENED.
+CONTROL, CLAIM TRUE (must return SURVIVES). Replace the score with independent uniform
+draws of the same shape. The factorial maximum must stay below 0.65. This control also
+tests the multiplicity discipline: a maximum over 128 cells drifts upward by chance,
+and if the noise control clears 0.65 the threshold is mis-set and must be raised
+before the attack is admissible.
 
-**CONTROL-FALSE** (claim false: RR2.0 genuinely out-ranks legacy inside every
-geography). Add a within-state rank boost to the RR2.0 score, solved by bisection
-per state so that each state's own `D` equals +0.040. Required verdict:
-OVERTURNED.
+### A4, attacking C4 (within-regime monotonicity)
 
-**CONTROL-TRUE** (claim true: legacy weakly ahead inside every geography while
-pooling manufactures a positive). Apply a within-state rank boost solved so each
-state's own `D` equals -0.020, and leave the cross-state composition untouched so
-the pooled estimate stays positive. Required verdict: SURVIVES.
+CONFOUND. Monotonicity across five quintiles may be a coastal flood-zone artefact
+driven by Hurricane Ian rather than a property of either tariff, since Ian is 97.89
+per cent of RR2.0 paid loss.
 
----
+COMPUTATION. For each regime, bootstrap the exposure-weighted quintile loss-ratio
+vector (B=1000, tract clusters, rng(0)) and report `M`, the fraction of replicates in
+which the five-element vector is monotone non-decreasing. Compute `M` in four cuts:
+all claims; excluding all named events; within flood-zone group A; within flood-zone
+group X. Report `M_min`, the minimum over the eight regime-by-cut combinations, and
+the combination attaining it.
 
-### ATT-3, for K4. Is the collapse without Ian a loss of skill, or a change of population?
+FALSIFICATION CONDITION. C4 is OVERTURNED if `M_min < 0.50`. C4 is WEAKENED if
+`0.50 <= M_min < 0.80`. Otherwise SURVIVES. If any cut retains fewer than 50 claims in
+a regime it is reported as underpowered and excluded from `M_min`, and that exclusion
+is printed.
 
-**Confound.** Deleting Ian claims deletes a geography as well as an event, chiefly
-south-west Florida. If the AUC fall is driven by which places remain rather than
-by which losses remain, then K4's reading, that both prices rank one event rather
-than risk, is wrong, and the correct reading is that the non-Ian sample is a
-different and less separable population.
+CONTROL, CLAIM FALSE (must return OVERTURNED). Permute quintile labels within regime,
+destroying any premium to loss ordering. `M` must fall below 0.50.
 
-**Computation.**
-1. Define `I` as the set of tracts with at least one Ian claim in the W1 panel.
-2. Compute `AUC(RR2.0)` and `AUC(legacy)` on three evaluation sets, holding the
-   scoring rule and the exposure weights fixed and using the same estimator each
-   time:
-   (a) all claims in tracts outside `I`;
-   (b) non-Ian claims in tracts inside `I`, exposure restricted to `I`;
-   (c) non-Ian claims everywhere, which is the paper's existing cut.
-3. Print all six AUCs, the claim counts behind each, and the differences.
+CONTROL, CLAIM TRUE (must return SURVIVES). Synthetic loss ratios generated strictly
+increasing across quintiles with multiplicative lognormal noise matched to the observed
+bootstrap dispersion. `M` must exceed 0.80.
 
-**Falsification condition.** OVERTURNED if `AUC(RR2.0)` on cut (b) is at or above
-0.750, that is if inside Ian's own geography the price still ranks non-Ian losses
-at close to its full-window level, which would make the collapse a population
-change. SURVIVES if `AUC(RR2.0)` on cut (b) is at or below 0.680. Otherwise
-WEAKENED.
+### A5, attacking C5 (the pooled positive is an aggregation artefact)
 
-**CONTROL-FALSE** (claim false: the price ranks attritional risk within Ian's
-geography). Replace `s_c` on the RR2.0 arm by the cell's realised non-Ian claim
-rate `y_c^{non-Ian} / X_c`, rank-transformed onto the observed score
-distribution. Required verdict: OVERTURNED.
+CONFOUND. The Simpson reading may itself be an artefact of the thin legacy arms in NC,
+SC and the pooled extras, or of unequal weighting, rather than a real between-state
+aggregation effect.
 
-**CONTROL-TRUE** (claim true: the price ranks Ian and nothing else). Replace `s_c`
-on the RR2.0 arm by the cell's realised Ian claim rate, rank-transformed the same
-way, with ties within the zero-Ian cells broken by `default_rng(0)` so the score
-carries no non-Ian information. Required verdict: SURVIVES.
+COMPUTATION. Define the aggregation gap `D = delta_AUC(pooled) - sum_s v(s) *
+delta_AUC(s)`, with `v(s)` the state's share of pooled exposure-days and
+`delta_AUC(s)` computed entirely within state s. Bootstrap `D` by resampling tract
+clusters within state (B=1000, rng(0)). Report `D`, its 95 per cent interval, and `D`
+recomputed with states weighted instead by legacy claim count, and with any state
+carrying fewer than 100 legacy claims dropped.
 
----
+FALSIFICATION CONDITION. C5 is OVERTURNED if the 95 per cent interval for `D` includes
+zero in the exposure-weighted specification, or if `D < 0.010` in any of the three
+weighting specifications. Otherwise SURVIVES.
 
-### ATT-4, for K5. Is "attritional" an event class or a labelling artefact?
+CONTROL, CLAIM FALSE (must return OVERTURNED). Synthetic panel in which every state
+shares one score distribution and one base rate, so pooling can create no aggregation
+effect. `D` must return below 0.010 with an interval spanning zero.
 
-**Confound.** Attritional is defined as `floodEvent` being null. Event labels are
-applied administratively and may be applied late, so the attritional set may be
-contaminated by unlabelled catastrophe claims, or may simply be the most recent
-claims. If so, K5's null is a property of the label rather than of the loss layer.
+CONTROL, CLAIM TRUE (must return SURVIVES). Synthetic panel in which base rates and
+score scales differ sharply by state while the within-state regime contrast is fixed at
+zero. `D` must return at or above 0.010 with an interval excluding zero.
 
-**Computation.**
-1. Diagnostic. Tabulate the share of claims with null `floodEvent` by `yearOfLoss`
-   and by `dateOfLoss` month across the pulled six-state claim rows, and print the
-   maximum month-on-month change in that share.
-2. Label-free redefinition. For each tract, form the distribution of claim counts
-   over calendar months in which it has any claim. A claim is **clustered** if its
-   own tract-month claim count is at or above the 90th percentile of that tract's
-   own claim-month distribution and that tract-month holds at least 5 claims;
-   otherwise it is **diffuse**. This definition uses no event label.
-3. Recompute the RR2.0 calibration-leg AUC on the diffuse class for each loss year
-   2022, 2023, 2024 and 2025, with the identical estimator, and recompute the
-   diffuse loss ratio across the price's own exposure-weighted quintiles.
-4. Print, per year, the diffuse AUC, the diffuse claim count, and the ratio of the
-   top-quintile to the bottom-quintile diffuse loss ratio.
+### A6, attacking C6 (no specification shows a significant RR2.0 advantage)
 
-**Falsification condition.** OVERTURNED if the diffuse AUC exceeds 0.700 in two or
-more of the four loss years. SURVIVES if it is at or below 0.660 in all four.
-Otherwise WEAKENED.
+CONFOUND. This is a null, so the confound that matters is masking, not inflation: the
+absence may be manufactured by low power or by a geometry that discards the signal.
+This attack is deliberately built to be power-increasing and bias-removing, because a
+data-removing cut cannot overturn an absence. This is the direct repair of U1 to U6.
 
-**CONTROL-FALSE** (claim false: the price ranks the diffuse layer). Replace `s_c`
-by the cell's realised diffuse claim rate, rank-transformed onto the observed
-score distribution, in every year. Required verdict: OVERTURNED.
+COMPUTATION. Enumerate programmatically the specification space the pipeline varies:
+geography in {tract, block group}; cell minimum in {5, 10, 20, 50}; weighting in
+{exposure-weighted, unweighted}; discriminand in {full AUC, partial AUC over the top
+score decile, lift at the top score decile}; window in {full W1, W1 restricted to
+January to June 2022 where both books are large}. The enumeration must be derived by
+inspecting the pipeline, and the winning cell printed. For every cell compute
+delta_AUC (or the cell's discriminand analogue, standardised to the AUC scale) with a
+tract-clustered bootstrap (B=1000, rng(0)) and its own per-cell MDE at 80 per cent
+power. Report `T_max`, the maximum point estimate over the space, `L(T_max)`, its
+bootstrap 95 per cent lower bound, and `MDE(cell)` for the reported cell.
 
-**CONTROL-TRUE** (claim true: the price ranks the clustered layer only). Replace
-`s_c` by the cell's realised clustered claim rate, rank-transformed the same way,
-ties broken by `default_rng(0)`. Required verdict: SURVIVES.
+FALSIFICATION CONDITION. C6 is OVERTURNED if `L(T_max) > 0` for any cell whose own MDE
+is at or below 0.033, or if `T_max >= 0.033` with `L(T_max) > -0.005`. C6 is WEAKENED
+if `T_max >= 0.033` with `L(T_max) <= -0.005`. Otherwise SURVIVES. Separate and
+binding: no cut whose own MDE exceeds 0.033 may carry an absence claim anywhere in the
+paper, and the ANALYST prints the per-cut MDE beside every reported delta_AUC so this
+is checkable.
+
+CONTROL, CLAIM FALSE (must return OVERTURNED). Replace the RR2.0 score with the cell's
+realised claim rate plus Gaussian noise at signal-to-noise 1, leaving the legacy score
+untouched, so RR2.0 genuinely discriminates far better. The attack must return
+`L(T_max) > 0` in at least one cell with MDE at or below 0.033.
+
+CONTROL, CLAIM TRUE (must return SURVIVES). Draw both regimes' scores independently
+from one common distribution fitted to the pooled premium rate, so no true difference
+exists. The attack must return SURVIVES. If it returns OVERTURNED, the maximum over the
+specification space is being inflated by multiplicity and the threshold must be raised
+until the noise control passes, before any real result is read.
 
 ---
 
-### ATT-5, for K6. Is the claims-side regime marker in force at loss, or back-filled?
+## 4. Confounds recorded as untestable, and therefore as limitations
 
-**Confound.** The whole of K6, and the regime attribution behind K2 to K5, assumes
-a claim's `rateMethod` records the rating method of the policy in force at the
-date of loss. If OpenFEMA instead refreshes that field from the policy's current
-or most recent rating method, then the exposure-share against claims-share
-divergence of Table 8 is manufactured by the refresh and is not a selection
-margin, and the January 2022 figure of 3 per cent of exposure against 79 per cent
-of claims is exactly what a back-fill would produce. This is the sharpest test
-available on this paper and it is decisive in both directions.
+Per protocol section 2, these are reported in the paper as honest limitations rather
+than attacked decoratively.
 
-**Computation.**
-1. Supplementary pull, six states, loss years 2015 to 2021 inclusive, `rateMethod`
-   and `dateOfLoss` and `yearOfLoss` and `censusGeoid` only, from
-   `api/open/v3/NfipClaims`, cached and hashed into `data/raw/MANIFEST.md` under
-   the standing byte cap and the polite-header rule. No policy pull is needed.
-2. No RR2.0-rated policy can exist before 1 October 2021, the published
-   new-business start, which `STAGE0.md` check 1 confirms empirically as the first
-   month in which the marker appears. Compute
-   `pre = 100 * (RE-coded claims with dateOfLoss before 2021-10-01) / (all
-   regime-coded claims with dateOfLoss before 2021-10-01)`, over the six states.
-3. Print `pre` for the pooled six states, by loss year 2015 to 2021, and by state.
-4. Print the same quantity restricted to loss years 2015 to 2019, which are four
-   years clear of any phase-in ambiguity.
-
-**Falsification condition.** OVERTURNED if `pre` exceeds 2.0 per cent on the
-pooled six-state 2015 to 2021 window, or exceeds 2.0 per cent on the 2015 to 2019
-window. SURVIVES if `pre` is at or below 0.5 per cent on both. Otherwise WEAKENED.
-If OVERTURNED, K6 is withdrawn and K2 to K5 are re-reported with an explicit
-statement that regime attribution on the claims side is not an in-force attribute,
-which is itself a publishable measurement finding about the register.
-
-**CONTROL-FALSE** (claim false: the marker is back-filled). Take the real
-supplementary claim rows and overwrite `rateMethod` with `RE` independently at
-probability 0.82, the December 2022 in-force RR2.0 exposure share, irrespective of
-loss date. Required verdict: OVERTURNED.
-
-**CONTROL-TRUE** (claim true: the marker is in force at loss). Take the same rows
-and overwrite `rateMethod` with `RE` independently at a probability equal to the
-in-force RR2.0 exposure share of the claim's own loss month, which is zero for
-every month before October 2021. Required verdict: SURVIVES.
+1. **The renewal and lapse margin itself.** The redacted register has no stable
+   property key, so no policy can be followed from legacy to RR2.0 and no lapse can be
+   distinguished from a non-renewal. The selection that drives C1 and C2 can be
+   measured in aggregate but cannot be modelled at the unit level on public data. No
+   attack in this register claims otherwise.
+2. **Property-level pricing signal below the block group.** `censusGeoid` rounds to 12
+   characters. If RR2.0's discrimination lives inside the block group, no public design
+   can see it. A3 and A6 bound how much of this is geometry by varying granularity and
+   cell minimum, but they cannot rule it out, and the paper must say the null is a null
+   at cell resolution.
+3. **One deep loss year.** The head-to-head is Ian-conditional by construction because
+   the legacy book is extinct from 2023. No attack can manufacture a second overlap
+   year. This is a scope limit, not a robustness question.
+4. **National representativeness.** The six-state frame was pinned by hand after a
+   failed count query. Nothing in this register licences a national statement.
 
 ---
 
-### ATT-6, for K1. Is `RE` the whole of Risk Rating 2.0?
+## 5. Amendment log
 
-**Confound.** The RR2.0 arm is defined as the single code `RE`, established
-empirically because the dictionary literal returns no rows. If the new engine
-writes any second code, or if a legacy-coded value is in fact a post-reform
-product, then every regime contrast in the paper is contaminated at the definition
-step.
+(Append only. Date, reason, and what changed.)
 
-**Computation.**
-1. Enumerate every distinct `rateMethod` value present in the pulled six-state
-   policy rows, with row counts by effective month from 2015-01 to 2025-12, and in
-   the pulled claim rows with counts by loss month. The value list is read from the
-   data, not written down.
-2. For each value compute its first effective month with at least 1,000 rows
-   nationally in the six-state pull, and its share of the 2023 effective cohort
-   and of the 2024 effective cohort.
-3. Flag as a candidate unmarked RR2.0 code any value whose first such month is on
-   or after 2021-10 and which holds at least 0.5 per cent of the 2023 effective
-   cohort. Flag as a candidate surviving-legacy anomaly any value in the documented
-   legacy list, other than `G`, holding at least 1.0 per cent of the 2024 effective
-   cohort.
-4. Recompute the 2022-cohort RR2.0 policy count under the definition `{RE}` and
-   under `{RE} union {candidate codes}` and print the percentage difference.
-
-**Falsification condition.** OVERTURNED if the two definitions differ by more than
-2.0 per cent of 2022-cohort policies, or if any candidate surviving-legacy anomaly
-is flagged. SURVIVES if the difference is at or below 0.5 per cent and no anomaly
-is flagged. Otherwise WEAKENED.
-
-**CONTROL-FALSE** (claim false: a second new-engine code exists). Relabel 5 per
-cent of `RE` rows, drawn at `default_rng(0)`, to a fabricated code `Z9` and set
-their effective months to draws from the observed post-2021-10 `RE` effective-month
-distribution. Required verdict: OVERTURNED.
-
-**CONTROL-TRUE** (claim true: `RE` is the whole of it). Relabel 5 per cent of `RE`
-rows, drawn at `default_rng(0)`, to the documented legacy code `1` and set their
-effective months to draws from the observed 2010 to 2025 effective-month
-distribution of code `1`, so no post-reform first appearance is created. Required
-verdict: SURVIVES.
-
----
-
-## 5. Claims registered as untestable
-
-None at registration. If any attack in section 4 fails its admissibility gate, its
-claim moves here, is deleted from the claim set, and the confound is reported in
-the manuscript as an untested limitation under protocol v2 section 2. The
-candidates most likely to land here are K2, whose falsifying direction is
-intrinsically hard to reach for a null, and K4, whose two controls are close
-together in construction.
-
----
-
-## 6. Amendments
-
-None.
+- 2026-08-06. Register opened, pass 2. Pass 1 preserved unmodified at
+  `ATTACK-REGISTER-V2-PASS1-ARCHIVED.md` and `V2-RUN-PASS1-ARCHIVED.md`.

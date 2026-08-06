@@ -708,4 +708,57 @@ Paper-level outcome, fixed here:
 
 ## 6. Amendments
 
-None. Append below this line with a date and a reason.
+Append below this line with a date and a reason.
+
+### Amendment 1, 2026-08-06. Two further unfailable mechanisms, named so they are not rebuilt
+
+Reason: a second ADVERSARY pass over the same record, run blind to `code/` and
+`results/`, reproduced U1 to U6 independently and found two further devices that are
+presented as checks and cannot return an adverse answer. Section 2 is not rewritten;
+these are recorded here as U8 and U9. Neither adds a claim and neither changes a
+falsification condition above.
+
+**U8. The serial-correlation-robust check: a threshold outside the attainable range,
+on a candidate set truncated to the two cases that cannot fail it.** `RESULTS.md`
+reports HAC Wald statistics of 10,086 and 51,090 against a chi-square(1) five per cent
+threshold of 3.841, on jumps of 17 and 44 residual standard deviations. A shift of
+that size cannot fail a Wald test at any HAC lag, and the paper says as much when it
+calls the conclusion p-independent. The check is run on the certificate and French
+registers only. The one register whose permutation p is conceded not to be
+serial-correlation-robust, the mortgage-performance leg, is excluded from the check by
+hand and routed to a different warrant. Mechanism: **a candidate set truncated to
+exclude the only case that could lower the answer**, which is the UK-35 defect class,
+combined with a threshold three to four orders of magnitude below the statistic.
+Disposition: no repair. The HAC statistics are already dropped as evidence at drop
+item 6 of section 3.3, and no attack in section 4 consumes them.
+
+**U9. The least-favourable-cut re-run: a factorial truncated in the dimension that
+would lower the number.** The rule is described as applied "mechanically over every
+dimension the pipeline varies" and yields 22 magnitude cells. Five registers by two
+estimators by three window half-widths is already 30, so the 22 cells are a
+hand-assembled non-rectangular set. The demonstration-field dimension is varied inside
+the Dutch register only, where all ten clean-set fields are swept; in the other four
+registers the demonstration field is fixed at one hand-named column. The candidate
+space is further restricted upstream by U4, because the phenomenon_linked and
+lifecycle_mechanical branches remove fields from the pool by documentary judgement
+before any minimum is taken. A minimum over a hand-restricted set is not a
+least-favourable cut. Mechanism: **a factorial truncating the dimension that would
+lower the number**, exactly the wave-3 finding's decisive instance, recommitted one
+level down inside the fix for it.
+Disposition: drop item 12 of section 3.3 already removes least-favourable values from
+the abstract. Adding to that, as a binding constraint on the ANALYST: **no attack in
+section 4 may report a minimum, maximum or least-favourable value over a set that was
+not enumerated programmatically from a directory listing, an API schema listing or a
+file header, and every such report prints the enumeration, its cardinality and the
+winning cell.** A1's witnesses and A6's release-change months are the only fixed lists
+in this register; both are single named columns rather than selected extrema, and both
+are covered by their own two-sided controls.
+
+**Consequence for admissibility.** No change. A1 to A12 stand as registered, with
+their thresholds unaltered. U8 and U9 are recorded because the two-sided control gate
+of section 1 would catch them and the register should say which mechanisms it is
+catching.
+
+**Housekeeping, not a protocol matter.** A byte-identical stale copy of this register
+sits beside it as `ATTACK-REGISTER-V2 2.md`, dated 2026-08-06 11:52. It is not a second
+register and must not be edited or cited. `ATTACK-REGISTER-V2.md` governs.

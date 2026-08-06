@@ -1,0 +1,9 @@
+{
+  "n_perm": 5000,
+  "beta_mean": 0.0047299187501286125,
+  "beta_sd": 0.18899133579693073,
+  "P_abs_beta_gt_058": 0.001,
+  "P_beta_gt_058": 0.0006,
+  "resid_sd": 0.3771879549260508,
+  "note": "the registered A5 CONTROL-TRUE asserts the warned effect is exactly zero; it is in fact a random draw with this sd"
+}

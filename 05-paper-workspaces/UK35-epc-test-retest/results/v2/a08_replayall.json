@@ -1,0 +1,559 @@
+{
+ "seed": 0,
+ "generated": "2026-08-06",
+ "script": "nl_build_pairs.py",
+ "design": "EP-Online daily mutation files, read from the shared capture archive, replayed against a complete-file baseline; each stuurcode-1 add on a BAG addressable-object key already carrying a certificate is an observed supersession. Events at or below the baseline's LaatstVerwerkteMutatievolgnummer are already in the baseline and are dropped before replay unless --replay-all is passed.",
+ "window": {
+  "from": "2026-06-30",
+  "to": "2026-07-29",
+  "days_requested": 30,
+  "days_captured": 30,
+  "days_absent": []
+ },
+ "archive": {
+  "root": "05-paper-workspaces/_shared-infrastructure/data/snapshots/ep_online/mutations",
+  "files_used": 30,
+  "bytes_used": 7572190,
+  "bytes_per_captured_day": 252406.3,
+  "verified_against_manifest": 30,
+  "not_in_manifest": [],
+  "sha256": {
+   "2026-06-30": {
+    "file": "2026-06-30.zip",
+    "bytes": 441668,
+    "sha256": "9719bfd6c61ca20df6afd24e25b1b3ef8432ffe1da9eee9eb36d411a7bb76e49"
+   },
+   "2026-07-01": {
+    "file": "2026-07-01.zip",
+    "bytes": 354380,
+    "sha256": "32102294542757cd78cdfb780c88d1e459ea9bad13ff2f43d53d2804cd559963"
+   },
+   "2026-07-02": {
+    "file": "2026-07-02.zip",
+    "bytes": 308634,
+    "sha256": "bdc685b5fe941c9c7426c27c03c4b4c0a90034eab1abfae9bcd79f5be2db1068"
+   },
+   "2026-07-03": {
+    "file": "2026-07-03.zip",
+    "bytes": 335990,
+    "sha256": "c7a4d5549262ee21c0f5d9b02493fb799e11c93d20820a333bf641bc6b6fa75b"
+   },
+   "2026-07-04": {
+    "file": "2026-07-04.zip",
+    "bytes": 25926,
+    "sha256": "39426812dbcb39aa666dd93d9af5f60ceef3a884638fc735a62fb7e3a4ea91fa"
+   },
+   "2026-07-05": {
+    "file": "2026-07-05.zip",
+    "bytes": 39670,
+    "sha256": "d19d52f144557069968ab517665b2c32ae69db963b0a7c29f55de172ae2e8fe9"
+   },
+   "2026-07-06": {
+    "file": "2026-07-06.zip",
+    "bytes": 352610,
+    "sha256": "017b5dafea3c9ed937dd0b8957b189ef304898c53fa7dcb64e5954d66969b510"
+   },
+   "2026-07-07": {
+    "file": "2026-07-07.zip",
+    "bytes": 360047,
+    "sha256": "89e663a283c338a588985f21a20c211191ae83887881e41ac5567a0890beb494"
+   },
+   "2026-07-08": {
+    "file": "2026-07-08.zip",
+    "bytes": 305662,
+    "sha256": "7d3f980a6f2c9eee9f7fa57b9d5bf6fbe99325a24b78cf8dcd7566acef4bfc78"
+   },
+   "2026-07-09": {
+    "file": "2026-07-09.zip",
+    "bytes": 407704,
+    "sha256": "a87d4e79c63cdfd0056e5985eceef63e01d23652224d917d98426948a479fce1"
+   },
+   "2026-07-10": {
+    "file": "2026-07-10.zip",
+    "bytes": 263240,
+    "sha256": "c15a1760c8493c7579c1aec24d474e1f83d55868e42ed730b734bcc5d54001d4"
+   },
+   "2026-07-11": {
+    "file": "2026-07-11.zip",
+    "bytes": 34917,
+    "sha256": "e3b1d9a536d1d2a9bdaae207e231facf4ff5fec75d76c57a1c6d2fd65b4f9813"
+   },
+   "2026-07-12": {
+    "file": "2026-07-12.zip",
+    "bytes": 27824,
+    "sha256": "69d333a060fc9221a04fc1767a62af7f394514cd09bb5e0f77b37633b1fd1a89"
+   },
+   "2026-07-13": {
+    "file": "2026-07-13.zip",
+    "bytes": 300656,
+    "sha256": "8de679f699fd49055cabbbee3f8258718ba116b4b19a91e44202953b543cfe84"
+   },
+   "2026-07-14": {
+    "file": "2026-07-14.zip",
+    "bytes": 358322,
+    "sha256": "7e6fce77504e0714b61155feff9929e78c0fa69074cddce0f3768ed7eed58687"
+   },
+   "2026-07-15": {
+    "file": "2026-07-15.zip",
+    "bytes": 311469,
+    "sha256": "7ec8de78a8ff23aee3765f125771e9a36eadabde9afab44d2649a8c8651cbc20"
+   },
+   "2026-07-16": {
+    "file": "2026-07-16.zip",
+    "bytes": 378603,
+    "sha256": "e19cd771eee2de6977d41291ec7b90af015410d6d33f55319dd703731514e0e5"
+   },
+   "2026-07-17": {
+    "file": "2026-07-17.zip",
+    "bytes": 343404,
+    "sha256": "a826c677e5cdb3d3f8e3d3e350bae6f6e4b9d7ee675f7e3bd992786ea1902a8d"
+   },
+   "2026-07-18": {
+    "file": "2026-07-18.zip",
+    "bytes": 33255,
+    "sha256": "26c3e315abb1bbd3323681e2ad1ff95021d707c795d743c5a6e3b92ae42f187b"
+   },
+   "2026-07-19": {
+    "file": "2026-07-19.zip",
+    "bytes": 40816,
+    "sha256": "d0e5b397dcf5ded26f1b94fa410cefc0e54fb6aae1d110202d8e109b4cd944af"
+   },
+   "2026-07-20": {
+    "file": "2026-07-20.zip",
+    "bytes": 283759,
+    "sha256": "5c7bcb0fb67a18192853443bc154a243ea233fcd95536bf11349ee52978bcf02"
+   },
+   "2026-07-21": {
+    "file": "2026-07-21.zip",
+    "bytes": 363442,
+    "sha256": "f192b5fe7244db59fdef4964ddebc461fc471717c25df61b63ad3285b399d160"
+   },
+   "2026-07-22": {
+    "file": "2026-07-22.zip",
+    "bytes": 334751,
+    "sha256": "cbe01967f7a1178aed0d348c86e6411293eb11523e42ad4f5137598958d5a633"
+   },
+   "2026-07-23": {
+    "file": "2026-07-23.zip",
+    "bytes": 318262,
+    "sha256": "5f967b2faf99de04de76e7de36e1982f17f487393d3d98f499d9c3bd2e07de42"
+   },
+   "2026-07-24": {
+    "file": "2026-07-24.zip",
+    "bytes": 298624,
+    "sha256": "607e5bc6b852d43f4f82ea813aa53322e82d0b6b13a294fa06752dd064ce350e"
+   },
+   "2026-07-25": {
+    "file": "2026-07-25.zip",
+    "bytes": 24681,
+    "sha256": "1145dca8ef96d409b405c9c40df6f404c5d9f24bf546b45a34e3f39230f3add4"
+   },
+   "2026-07-26": {
+    "file": "2026-07-26.zip",
+    "bytes": 28831,
+    "sha256": "f3e953b281364944d426f15ec744896221c8da737a9faa26a9cdb0670fef5442"
+   },
+   "2026-07-27": {
+    "file": "2026-07-27.zip",
+    "bytes": 260117,
+    "sha256": "7912c3cb76837c2c160442feb21036897614fe0560a5ec36b2fb151b7c8d37d9"
+   },
+   "2026-07-28": {
+    "file": "2026-07-28.zip",
+    "bytes": 308939,
+    "sha256": "c0b0bfb017d3faecce752ed193f9c2f68ae6ec2787687e0b78399accb64f5cdb"
+   },
+   "2026-07-29": {
+    "file": "2026-07-29.zip",
+    "bytes": 325987,
+    "sha256": "578ccb75240ce36eb58026eaf4a84350109ad5fa75867a6195adabe694c506ea"
+   }
+  }
+ },
+ "baseline": {
+  "path": "05-paper-workspaces/UK36-label-credit-gradient/data/raw/ep-online/v20260701_v4_csv.zip",
+  "bytes": 231152689,
+  "sha256": "0b6bccd8f2bee37a6a4e3b15a1f08a429f82e1909166440e7f63cf49e334f63f",
+  "publication_line": "PublicatieDatum;01-07-2026",
+  "sequence_line": "LaatstVerwerkteMutatievolgnummer;19743253",
+  "rows": 6185693
+ },
+ "anchor_filter_applied": false,
+ "baseline_to_window_sequence_gap": -8906,
+ "mutation_files": {
+  "2026-06-30": {
+   "file": "2026-06-30.zip",
+   "mutatiedatum": "20260630",
+   "adds": 5949,
+   "deletes": 2957,
+   "bytes": 441668
+  },
+  "2026-07-01": {
+   "file": "2026-07-01.zip",
+   "mutatiedatum": "20260701",
+   "adds": 4544,
+   "deletes": 2154,
+   "bytes": 354380
+  },
+  "2026-07-02": {
+   "file": "2026-07-02.zip",
+   "mutatiedatum": "20260702",
+   "adds": 3798,
+   "deletes": 1587,
+   "bytes": 308634
+  },
+  "2026-07-03": {
+   "file": "2026-07-03.zip",
+   "mutatiedatum": "20260703",
+   "adds": 4215,
+   "deletes": 2196,
+   "bytes": 335990
+  },
+  "2026-07-04": {
+   "file": "2026-07-04.zip",
+   "mutatiedatum": "20260704",
+   "adds": 294,
+   "deletes": 96,
+   "bytes": 25926
+  },
+  "2026-07-05": {
+   "file": "2026-07-05.zip",
+   "mutatiedatum": "20260705",
+   "adds": 467,
+   "deletes": 144,
+   "bytes": 39670
+  },
+  "2026-07-06": {
+   "file": "2026-07-06.zip",
+   "mutatiedatum": "20260706",
+   "adds": 4470,
+   "deletes": 2336,
+   "bytes": 352610
+  },
+  "2026-07-07": {
+   "file": "2026-07-07.zip",
+   "mutatiedatum": "20260707",
+   "adds": 4264,
+   "deletes": 2030,
+   "bytes": 360047
+  },
+  "2026-07-08": {
+   "file": "2026-07-08.zip",
+   "mutatiedatum": "20260708",
+   "adds": 3532,
+   "deletes": 1880,
+   "bytes": 305662
+  },
+  "2026-07-09": {
+   "file": "2026-07-09.zip",
+   "mutatiedatum": "20260709",
+   "adds": 5041,
+   "deletes": 2334,
+   "bytes": 407704
+  },
+  "2026-07-10": {
+   "file": "2026-07-10.zip",
+   "mutatiedatum": "20260710",
+   "adds": 3111,
+   "deletes": 1169,
+   "bytes": 263240
+  },
+  "2026-07-11": {
+   "file": "2026-07-11.zip",
+   "mutatiedatum": "20260711",
+   "adds": 414,
+   "deletes": 151,
+   "bytes": 34917
+  },
+  "2026-07-12": {
+   "file": "2026-07-12.zip",
+   "mutatiedatum": "20260712",
+   "adds": 285,
+   "deletes": 95,
+   "bytes": 27824
+  },
+  "2026-07-13": {
+   "file": "2026-07-13.zip",
+   "mutatiedatum": "20260713",
+   "adds": 3438,
+   "deletes": 1817,
+   "bytes": 300656
+  },
+  "2026-07-14": {
+   "file": "2026-07-14.zip",
+   "mutatiedatum": "20260714",
+   "adds": 4543,
+   "deletes": 1948,
+   "bytes": 358322
+  },
+  "2026-07-15": {
+   "file": "2026-07-15.zip",
+   "mutatiedatum": "20260715",
+   "adds": 3908,
+   "deletes": 1674,
+   "bytes": 311469
+  },
+  "2026-07-16": {
+   "file": "2026-07-16.zip",
+   "mutatiedatum": "20260716",
+   "adds": 4528,
+   "deletes": 2217,
+   "bytes": 378603
+  },
+  "2026-07-17": {
+   "file": "2026-07-17.zip",
+   "mutatiedatum": "20260717",
+   "adds": 4097,
+   "deletes": 1937,
+   "bytes": 343404
+  },
+  "2026-07-18": {
+   "file": "2026-07-18.zip",
+   "mutatiedatum": "20260718",
+   "adds": 375,
+   "deletes": 175,
+   "bytes": 33255
+  },
+  "2026-07-19": {
+   "file": "2026-07-19.zip",
+   "mutatiedatum": "20260719",
+   "adds": 518,
+   "deletes": 297,
+   "bytes": 40816
+  },
+  "2026-07-20": {
+   "file": "2026-07-20.zip",
+   "mutatiedatum": "20260720",
+   "adds": 3418,
+   "deletes": 1553,
+   "bytes": 283759
+  },
+  "2026-07-21": {
+   "file": "2026-07-21.zip",
+   "mutatiedatum": "20260721",
+   "adds": 4692,
+   "deletes": 2687,
+   "bytes": 363442
+  },
+  "2026-07-22": {
+   "file": "2026-07-22.zip",
+   "mutatiedatum": "20260722",
+   "adds": 4151,
+   "deletes": 2042,
+   "bytes": 334751
+  },
+  "2026-07-23": {
+   "file": "2026-07-23.zip",
+   "mutatiedatum": "20260723",
+   "adds": 4056,
+   "deletes": 1645,
+   "bytes": 318262
+  },
+  "2026-07-24": {
+   "file": "2026-07-24.zip",
+   "mutatiedatum": "20260724",
+   "adds": 3983,
+   "deletes": 1623,
+   "bytes": 298624
+  },
+  "2026-07-25": {
+   "file": "2026-07-25.zip",
+   "mutatiedatum": "20260725",
+   "adds": 272,
+   "deletes": 141,
+   "bytes": 24681
+  },
+  "2026-07-26": {
+   "file": "2026-07-26.zip",
+   "mutatiedatum": "20260726",
+   "adds": 342,
+   "deletes": 108,
+   "bytes": 28831
+  },
+  "2026-07-27": {
+   "file": "2026-07-27.zip",
+   "mutatiedatum": "20260727",
+   "adds": 3228,
+   "deletes": 1845,
+   "bytes": 260117
+  },
+  "2026-07-28": {
+   "file": "2026-07-28.zip",
+   "mutatiedatum": "20260728",
+   "adds": 3913,
+   "deletes": 2123,
+   "bytes": 308939
+  },
+  "2026-07-29": {
+   "file": "2026-07-29.zip",
+   "mutatiedatum": "20260729",
+   "adds": 3980,
+   "deletes": 2027,
+   "bytes": 325987
+  }
+ },
+ "baseline_last_processed_volgnummer": 19743253,
+ "records_dropped_as_already_in_baseline": 0,
+ "mutation_records": 138814,
+ "mutation_adds": 93826,
+ "mutation_deletes": 44988,
+ "volgnummer_first": 19734348,
+ "volgnummer_last": 19873161,
+ "volgnummer_gaps": 0,
+ "totaalbestand_rows": 6185693,
+ "distinct_keys_touched": 70397,
+ "supersession_pairs": 45837,
+ "adds_with_no_incumbent": 35567,
+ "pairs_arriving_as_delete_then_add": 40785,
+ "interval_band_histogram": {
+  "same day": 9284,
+  "negative": 3440,
+  "1826-3650": 22417,
+  "366-730": 1513,
+  "731-1825": 5412,
+  "1-365": 1945,
+  ">10y": 117
+ },
+ "restriction_ladder": [
+  {
+   "restriction": "all pairs with two valid bands and two valid dates",
+   "pairs": 44128,
+   "dwellings": 36979,
+   "disagree": 27884,
+   "rate": 0.631889,
+   "wilson95_lo": 0.627378,
+   "wilson95_hi": 0.636377,
+   "towards_A": 0.518514,
+   "towards_G": 0.113375,
+   "two_or_more_bands": 0.343727,
+   "symmetric_noise_floor_2x_towards_G": 0.226749
+  },
+  {
+   "restriction": "short interval, 1 to 730 days",
+   "pairs": 3458,
+   "dwellings": 3140,
+   "disagree": 2326,
+   "rate": 0.672643,
+   "wilson95_lo": 0.656819,
+   "wilson95_hi": 0.688084,
+   "towards_A": 0.594853,
+   "towards_G": 0.077791,
+   "two_or_more_bands": 0.409485,
+   "symmetric_noise_floor_2x_towards_G": 0.155581
+  },
+  {
+   "restriction": "+ same building class (W/U)",
+   "pairs": 3441,
+   "dwellings": 3123,
+   "disagree": 2310,
+   "rate": 0.671316,
+   "wilson95_lo": 0.655438,
+   "wilson95_hi": 0.686813,
+   "towards_A": 0.594304,
+   "towards_G": 0.077012,
+   "two_or_more_bands": 0.408021,
+   "symmetric_noise_floor_2x_towards_G": 0.154025
+  },
+  {
+   "restriction": "+ within method (identical Berekeningstype)",
+   "pairs": 703,
+   "dwellings": 608,
+   "disagree": 273,
+   "rate": 0.388336,
+   "wilson95_lo": 0.353008,
+   "wilson95_hi": 0.424877,
+   "towards_A": 0.334282,
+   "towards_G": 0.054054,
+   "two_or_more_bands": 0.197724,
+   "symmetric_noise_floor_2x_towards_G": 0.108108
+  },
+  {
+   "restriction": "+ characteristics identical (type, subtype, build year, area)",
+   "pairs": 458,
+   "dwellings": 411,
+   "disagree": 127,
+   "rate": 0.277293,
+   "wilson95_lo": 0.238276,
+   "wilson95_hi": 0.320014,
+   "towards_A": 0.255459,
+   "towards_G": 0.021834,
+   "two_or_more_bands": 0.117904,
+   "symmetric_noise_floor_2x_towards_G": 0.043668
+  },
+  {
+   "restriction": "+ both certificates existing-stock (Status Bestaand)",
+   "pairs": 361,
+   "dwellings": 343,
+   "disagree": 97,
+   "rate": 0.268698,
+   "wilson95_lo": 0.225582,
+   "wilson95_hi": 0.316685,
+   "towards_A": 0.246537,
+   "towards_G": 0.022161,
+   "two_or_more_bands": 0.119114,
+   "symmetric_noise_floor_2x_towards_G": 0.044321
+  }
+ ],
+ "headline_short_within_method_characteristics_identical": {
+  "restriction": "+ characteristics identical (type, subtype, build year, area)",
+  "pairs": 458,
+  "dwellings": 411,
+  "disagree": 127,
+  "rate": 0.277293,
+  "wilson95_lo": 0.238276,
+  "wilson95_hi": 0.320014,
+  "towards_A": 0.255459,
+  "towards_G": 0.021834,
+  "two_or_more_bands": 0.117904,
+  "symmetric_noise_floor_2x_towards_G": 0.043668
+ },
+ "variant_any_nta8800_release_characteristics_identical": {
+  "restriction": "short interval, same class, both NTA 8800 (any release), characteristics identical",
+  "pairs": 1120,
+  "dwellings": 1076,
+  "disagree": 602,
+  "rate": 0.5375,
+  "wilson95_lo": 0.508221,
+  "wilson95_hi": 0.566522,
+  "towards_A": 0.514286,
+  "towards_G": 0.023214,
+  "two_or_more_bands": 0.263393,
+  "symmetric_noise_floor_2x_towards_G": 0.046429
+ },
+ "threshold_flip_E_or_worse": {
+  "pairs": 458,
+  "flips": 30,
+  "share": 0.065502,
+  "wilson95_lo": 0.046264,
+  "wilson95_hi": 0.091968
+ },
+ "threshold_flip_C_or_better": {
+  "pairs": 458,
+  "flips": 36,
+  "share": 0.078603,
+  "wilson95_lo": 0.057315,
+  "wilson95_hi": 0.106901
+ },
+ "least_favourable_cut_existing_stock_only": {
+  "restriction": "+ both certificates existing-stock (Status Bestaand)",
+  "pairs": 361,
+  "dwellings": 343,
+  "disagree": 97,
+  "rate": 0.268698,
+  "wilson95_lo": 0.225582,
+  "wilson95_hi": 0.316685,
+  "towards_A": 0.246537,
+  "towards_G": 0.022161,
+  "two_or_more_bands": 0.119114,
+  "symmetric_noise_floor_2x_towards_G": 0.044321
+ },
+ "accrual_per_captured_day": {
+  "archive_bytes": 252406.3,
+  "supersession_pairs": 1527.9,
+  "all_pairs_two_valid_bands": 1470.93,
+  "short_interval_pairs": 115.27,
+  "within_method_pairs": 23.43,
+  "characteristics_identical_pairs": 15.27
+ },
+ "runtime_s": 109.0
+}

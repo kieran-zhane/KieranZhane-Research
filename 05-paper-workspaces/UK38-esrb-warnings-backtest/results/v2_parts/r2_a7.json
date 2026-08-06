@@ -1,0 +1,614 @@
+{
+  "attack": "A7",
+  "claim": "C7",
+  "control_false_verdict": "OVERTURNED",
+  "control_false_seeds": [
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED"
+  ],
+  "control_false_seed0": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "Holm conditioned leverage p 1.0000 > 0.05"
+    ],
+    "weak_flags": [],
+    "broad_reading_flags": [],
+    "K": 9,
+    "indicator_set": [
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "banking": {
+      "eba_pre_share_pct": {
+        "n": 24,
+        "spearman_rho": 0.0896,
+        "spearman_p": 0.67727,
+        "cond_beta_rank": 0.3887,
+        "cond_p": 0.28633,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 1.0
+      },
+      "d_pre_pp": {
+        "n": 24,
+        "spearman_rho": -0.1861,
+        "spearman_p": 0.38397,
+        "cond_beta_rank": -0.2482,
+        "cond_p": 0.2919,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 1.0
+      },
+      "silc_2021": {
+        "n": 23,
+        "spearman_rho": -0.529,
+        "spearman_p": 0.00944,
+        "cond_beta_rank": -0.5661,
+        "cond_p": 0.00946,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 0.07568
+      },
+      "boom_hpi_15_21": {
+        "n": 24,
+        "spearman_rho": 0.5739,
+        "spearman_p": 0.00336,
+        "cond_beta_rank": 0.5961,
+        "cond_p": 0.0045,
+        "family": "price_growth",
+        "cond_p_holm": 0.0405
+      },
+      "hh_debt_gdp_2021": {
+        "n": 24,
+        "spearman_rho": -0.3696,
+        "spearman_p": 0.07551,
+        "cond_beta_rank": -0.4134,
+        "cond_p": 0.05791,
+        "family": "leverage_level",
+        "cond_p_holm": 0.34746
+      },
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "spearman_rho": -0.1879,
+        "spearman_p": 0.37914,
+        "cond_beta_rank": -0.2413,
+        "cond_p": 0.29771,
+        "family": "leverage_change",
+        "cond_p_holm": 1.0
+      },
+      "dsr_2021q4": {
+        "n": 12,
+        "spearman_rho": 0.1469,
+        "spearman_p": 0.6488,
+        "cond_beta_rank": 0.0701,
+        "cond_p": 0.86975,
+        "family": "debt_service",
+        "cond_p_holm": 1.0
+      },
+      "policy_2021m12": {
+        "n": 23,
+        "spearman_rho": 0.4385,
+        "spearman_p": 0.03633,
+        "cond_beta_rank": 0.5837,
+        "cond_p": 0.03268,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 0.22876
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": -0.1321,
+        "spearman_p": 0.63874,
+        "cond_beta_rank": -0.3425,
+        "cond_p": 0.23955,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      }
+    },
+    "arrears": {
+      "eba_pre_share_pct": {
+        "n": 23,
+        "spearman_rho": -0.163,
+        "spearman_p": 0.45729,
+        "cond_beta_rank": -0.2185,
+        "cond_p": 0.62453,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 1.0
+      },
+      "d_pre_pp": {
+        "n": 23,
+        "spearman_rho": -0.0326,
+        "spearman_p": 0.88258,
+        "cond_beta_rank": -0.1079,
+        "cond_p": 0.67082,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 1.0
+      },
+      "silc_2021": {
+        "n": 23,
+        "spearman_rho": -0.2358,
+        "spearman_p": 0.27864,
+        "cond_beta_rank": -0.2206,
+        "cond_p": 0.33645,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 1.0
+      },
+      "boom_hpi_15_21": {
+        "n": 23,
+        "spearman_rho": 0.5306,
+        "spearman_p": 0.00919,
+        "cond_beta_rank": 0.5308,
+        "cond_p": 0.01353,
+        "family": "price_growth",
+        "cond_p_holm": 0.12177
+      },
+      "hh_debt_gdp_2021": {
+        "n": 23,
+        "spearman_rho": -0.2302,
+        "spearman_p": 0.29056,
+        "cond_beta_rank": -0.2825,
+        "cond_p": 0.21697,
+        "family": "leverage_level",
+        "cond_p_holm": 1.0
+      },
+      "d_hh_debt_15_21": {
+        "n": 23,
+        "spearman_rho": -0.041,
+        "spearman_p": 0.85251,
+        "cond_beta_rank": -0.0888,
+        "cond_p": 0.70561,
+        "family": "leverage_change",
+        "cond_p_holm": 1.0
+      },
+      "dsr_2021q4": {
+        "n": 11,
+        "spearman_rho": 0.1455,
+        "spearman_p": 0.66958,
+        "cond_beta_rank": -0.1932,
+        "cond_p": 0.65917,
+        "family": "debt_service",
+        "cond_p_holm": 1.0
+      },
+      "policy_2021m12": {
+        "n": 22,
+        "spearman_rho": 0.1742,
+        "spearman_p": 0.4382,
+        "cond_beta_rank": 0.3106,
+        "cond_p": 0.28402,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": 0.2607,
+        "spearman_p": 0.34798,
+        "cond_beta_rank": 0.1513,
+        "cond_p": 0.62049,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      }
+    }
+  },
+  "control_true_verdict": "OVERTURNED",
+  "control_true_seeds": [
+    "OVERTURNED",
+    "SURVIVES",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "SURVIVES",
+    "OVERTURNED",
+    "SURVIVES",
+    "OVERTURNED",
+    "SURVIVES",
+    "SURVIVES",
+    "OVERTURNED",
+    "SURVIVES",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "SURVIVES",
+    "OVERTURNED",
+    "OVERTURNED",
+    "SURVIVES",
+    "SURVIVES"
+  ],
+  "control_true_seed0": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "Holm conditioned leverage p 0.5339 > 0.05"
+    ],
+    "weak_flags": [],
+    "broad_reading_flags": [],
+    "K": 9,
+    "indicator_set": [
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "banking": {
+      "eba_pre_share_pct": {
+        "n": 24,
+        "spearman_rho": 0.0104,
+        "spearman_p": 0.9614,
+        "cond_beta_rank": 0.3537,
+        "cond_p": 0.33186,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 1.0
+      },
+      "d_pre_pp": {
+        "n": 24,
+        "spearman_rho": 0.0513,
+        "spearman_p": 0.81182,
+        "cond_beta_rank": -0.0081,
+        "cond_p": 0.97238,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 1.0
+      },
+      "silc_2021": {
+        "n": 23,
+        "spearman_rho": -0.2314,
+        "spearman_p": 0.28807,
+        "cond_beta_rank": -0.2108,
+        "cond_p": 0.35717,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 1.0
+      },
+      "boom_hpi_15_21": {
+        "n": 24,
+        "spearman_rho": -0.0809,
+        "spearman_p": 0.70718,
+        "cond_beta_rank": -0.1299,
+        "cond_p": 0.55924,
+        "family": "price_growth",
+        "cond_p_holm": 1.0
+      },
+      "hh_debt_gdp_2021": {
+        "n": 24,
+        "spearman_rho": -0.193,
+        "spearman_p": 0.36612,
+        "cond_beta_rank": -0.2473,
+        "cond_p": 0.26542,
+        "family": "leverage_level",
+        "cond_p_holm": 1.0
+      },
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "spearman_rho": 0.4146,
+        "spearman_p": 0.04396,
+        "cond_beta_rank": 0.4108,
+        "cond_p": 0.06674,
+        "family": "leverage_change",
+        "cond_p_holm": 0.53391
+      },
+      "dsr_2021q4": {
+        "n": 12,
+        "spearman_rho": -0.1399,
+        "spearman_p": 0.66463,
+        "cond_beta_rank": -0.3082,
+        "cond_p": 0.47057,
+        "family": "debt_service",
+        "cond_p_holm": 1.0
+      },
+      "policy_2021m12": {
+        "n": 23,
+        "spearman_rho": 0.3409,
+        "spearman_p": 0.11145,
+        "cond_beta_rank": 0.4748,
+        "cond_p": 0.0851,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 0.59569
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": -0.4857,
+        "spearman_p": 0.06643,
+        "cond_beta_rank": -0.6054,
+        "cond_p": 0.03733,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 0.33597
+      }
+    },
+    "arrears": {
+      "eba_pre_share_pct": {
+        "n": 24,
+        "spearman_rho": 0.0713,
+        "spearman_p": 0.74057,
+        "cond_beta_rank": -0.0706,
+        "cond_p": 0.88085,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 1.0
+      },
+      "d_pre_pp": {
+        "n": 24,
+        "spearman_rho": 0.0722,
+        "spearman_p": 0.73752,
+        "cond_beta_rank": 0.1739,
+        "cond_p": 0.49733,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 1.0
+      },
+      "silc_2021": {
+        "n": 24,
+        "spearman_rho": 0.1027,
+        "spearman_p": 0.63306,
+        "cond_beta_rank": 0.0744,
+        "cond_p": 0.75021,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 1.0
+      },
+      "boom_hpi_15_21": {
+        "n": 23,
+        "spearman_rho": -0.1887,
+        "spearman_p": 0.38844,
+        "cond_beta_rank": -0.1647,
+        "cond_p": 0.46947,
+        "family": "price_growth",
+        "cond_p_holm": 1.0
+      },
+      "hh_debt_gdp_2021": {
+        "n": 24,
+        "spearman_rho": 0.0409,
+        "spearman_p": 0.84962,
+        "cond_beta_rank": 0.0713,
+        "cond_p": 0.74916,
+        "family": "leverage_level",
+        "cond_p_holm": 1.0
+      },
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "spearman_rho": 0.4625,
+        "spearman_p": 0.02288,
+        "cond_beta_rank": 0.5823,
+        "cond_p": 0.00807,
+        "family": "leverage_change",
+        "cond_p_holm": 0.07263
+      },
+      "dsr_2021q4": {
+        "n": 11,
+        "spearman_rho": -0.2818,
+        "spearman_p": 0.40114,
+        "cond_beta_rank": -0.4227,
+        "cond_p": 0.36299,
+        "family": "debt_service",
+        "cond_p_holm": 1.0
+      },
+      "policy_2021m12": {
+        "n": 23,
+        "spearman_rho": 0.1561,
+        "spearman_p": 0.47689,
+        "cond_beta_rank": 0.2044,
+        "cond_p": 0.49266,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": -0.4179,
+        "spearman_p": 0.12117,
+        "cond_beta_rank": -0.4532,
+        "cond_p": 0.13724,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      }
+    }
+  },
+  "attack_admissible": false,
+  "verdict": null,
+  "real": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "Holm conditioned leverage p 0.1920 > 0.05"
+    ],
+    "weak_flags": [
+      "unadjusted leverage p 0.0213 < 0.05 but adjusted 0.1920 is not"
+    ],
+    "broad_reading_flags": [],
+    "K": 9,
+    "indicator_set": [
+      "eba_pre_share_pct",
+      "d_pre_pp",
+      "silc_2021",
+      "boom_hpi_15_21",
+      "hh_debt_gdp_2021",
+      "d_hh_debt_15_21",
+      "dsr_2021q4",
+      "policy_2021m12",
+      "mir_out_2021m12"
+    ],
+    "banking": {
+      "eba_pre_share_pct": {
+        "n": 24,
+        "spearman_rho": -0.6861,
+        "spearman_p": 0.00021,
+        "cond_beta_rank": -0.0278,
+        "cond_p": 0.88316,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 1.0
+      },
+      "d_pre_pp": {
+        "n": 24,
+        "spearman_rho": 0.413,
+        "spearman_p": 0.04485,
+        "cond_beta_rank": 0.1051,
+        "cond_p": 0.39228,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 1.0
+      },
+      "silc_2021": {
+        "n": 23,
+        "spearman_rho": -0.042,
+        "spearman_p": 0.849,
+        "cond_beta_rank": 0.2076,
+        "cond_p": 0.08271,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 0.57896
+      },
+      "boom_hpi_15_21": {
+        "n": 24,
+        "spearman_rho": 0.1365,
+        "spearman_p": 0.52471,
+        "cond_beta_rank": -0.0925,
+        "cond_p": 0.43138,
+        "family": "price_growth",
+        "cond_p_holm": 1.0
+      },
+      "hh_debt_gdp_2021": {
+        "n": 24,
+        "spearman_rho": 0.3426,
+        "spearman_p": 0.10124,
+        "cond_beta_rank": 0.1366,
+        "cond_p": 0.24427,
+        "family": "leverage_level",
+        "cond_p_holm": 1.0
+      },
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "spearman_rho": 0.529,
+        "spearman_p": 0.00786,
+        "cond_beta_rank": 0.2656,
+        "cond_p": 0.02133,
+        "family": "leverage_change",
+        "cond_p_holm": 0.19197
+      },
+      "dsr_2021q4": {
+        "n": 12,
+        "spearman_rho": 0.3846,
+        "spearman_p": 0.21702,
+        "cond_beta_rank": -0.2745,
+        "cond_p": 0.11613,
+        "family": "debt_service",
+        "cond_p_holm": 0.69677
+      },
+      "policy_2021m12": {
+        "n": 23,
+        "spearman_rho": -0.2833,
+        "spearman_p": 0.1903,
+        "cond_beta_rank": -0.0826,
+        "cond_p": 0.59704,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": -0.0214,
+        "spearman_p": 0.93958,
+        "cond_beta_rank": -0.3981,
+        "cond_p": 0.03877,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 0.31016
+      }
+    },
+    "arrears": {
+      "eba_pre_share_pct": {
+        "n": 24,
+        "spearman_rho": -0.4797,
+        "spearman_p": 0.01769,
+        "cond_beta_rank": -0.6402,
+        "cond_p": 0.09039,
+        "family": "not_scoreboard_outcome_level",
+        "cond_p_holm": 0.72311
+      },
+      "d_pre_pp": {
+        "n": 24,
+        "spearman_rho": 0.5636,
+        "spearman_p": 0.00413,
+        "cond_beta_rank": 0.5134,
+        "cond_p": 0.02299,
+        "family": "not_scoreboard_outcome_trend",
+        "cond_p_holm": 0.20691
+      },
+      "silc_2021": {
+        "n": 24,
+        "spearman_rho": -0.0313,
+        "spearman_p": 0.88472,
+        "cond_beta_rank": 0.1137,
+        "cond_p": 0.60551,
+        "family": "not_scoreboard_arrears_level",
+        "cond_p_holm": 1.0
+      },
+      "boom_hpi_15_21": {
+        "n": 23,
+        "spearman_rho": -0.0204,
+        "spearman_p": 0.92651,
+        "cond_beta_rank": -0.1478,
+        "cond_p": 0.43938,
+        "family": "price_growth",
+        "cond_p_holm": 1.0
+      },
+      "hh_debt_gdp_2021": {
+        "n": 24,
+        "spearman_rho": 0.3381,
+        "spearman_p": 0.10606,
+        "cond_beta_rank": 0.2639,
+        "cond_p": 0.20367,
+        "family": "leverage_level",
+        "cond_p_holm": 1.0
+      },
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "spearman_rho": 0.1869,
+        "spearman_p": 0.38189,
+        "cond_beta_rank": 0.0614,
+        "cond_p": 0.78253,
+        "family": "leverage_change",
+        "cond_p_holm": 1.0
+      },
+      "dsr_2021q4": {
+        "n": 11,
+        "spearman_rho": 0.7328,
+        "spearman_p": 0.01031,
+        "cond_beta_rank": 0.5247,
+        "cond_p": 0.10931,
+        "family": "debt_service",
+        "cond_p_holm": 0.76516
+      },
+      "policy_2021m12": {
+        "n": 23,
+        "spearman_rho": -0.0415,
+        "spearman_p": 0.8509,
+        "cond_beta_rank": 0.046,
+        "cond_p": 0.8649,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      },
+      "mir_out_2021m12": {
+        "n": 15,
+        "spearman_rho": 0.09,
+        "spearman_p": 0.74971,
+        "cond_beta_rank": -0.1361,
+        "cond_p": 0.62006,
+        "family": "rate_fixation_proxy",
+        "cond_p_holm": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "attack": "A2",
+  "claim": "C2",
+  "control_claim_false": {
+    "n": 367048,
+    "m_raw": 0.14964527800178723,
+    "x_raw": 0.14964527800178723,
+    "n_kept": 312121,
+    "n_dropped_stale": 54927,
+    "m_corrected": 0.0,
+    "x_corrected": 0.0,
+    "m_after_arrondissement_collapse_only": 0.0,
+    "m_after_stale_drop_only": 0.0,
+    "x_after_stale_drop_only": 0.0,
+    "verdict": "OVERTURNED",
+    "required": "OVERTURNED"
+  },
+  "control_claim_true": {
+    "n": 367048,
+    "m_raw": 0.12910573004075762,
+    "x_raw": 0.12910573004075762,
+    "n_kept": 366870,
+    "n_dropped_stale": 178,
+    "m_corrected": 0.12868318477934965,
+    "x_corrected": 0.12868318477934965,
+    "m_after_arrondissement_collapse_only": 0.12910573004075762,
+    "m_after_stale_drop_only": 0.12888026532008187,
+    "x_after_stale_drop_only": 0.12888026532008187,
+    "verdict": "SURVIVES",
+    "required": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "n": 367048,
+    "m_raw": 0.12404372180205314,
+    "x_raw": 0.05226019485189948,
+    "n_kept": 361954,
+    "n_dropped_stale": 5094,
+    "m_corrected": 0.11171585339573536,
+    "x_corrected": 0.0407731369179509,
+    "m_after_arrondissement_collapse_only": 0.12404372180205314,
+    "m_after_stale_drop_only": 0.12243945444173625,
+    "x_after_stale_drop_only": 0.0523531771917997,
+    "verdict": "SURVIVES",
+    "frozen_m": 0.12404372180205314,
+    "frozen_x": 0.05226019485189948
+  },
+  "threshold": "OVERTURNED if x_corrected < 0.030 or m_corrected < 0.080; WEAKENED if x_corrected in [0.030,0.040); else SURVIVES",
+  "verdict": "SURVIVES"
+}

@@ -1,0 +1,75 @@
+{
+ "attack": "A10",
+ "claim": "K10",
+ "seed": 0,
+ "deviation": "the 34-departement download (3,857,497 rows) does not carry numero_dpe_remplace; the replacement keys are taken from the dept-17 extract, the only file that publishes the column, and joined against the full download plus dept 17",
+ "join_universe_rows": 4006193,
+ "join_universe_distinct": 3857497,
+ "replacement_keys_available": 13797,
+ "control_false": {
+  "construction": "100 numero_dpe values drawn from the download itself",
+  "label": "control_false",
+  "links_tested": 100,
+  "links_resolved": 100,
+  "resolution_share": 1.0,
+  "probe_sample": 100,
+  "probes": {
+   "dpe03existant": {
+    "resolved": 100,
+    "attempted": 100,
+    "errors": []
+   },
+   "dpe-france": {
+    "resolved": 0,
+    "attempted": 100,
+    "errors": []
+   }
+  },
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "construction": "100 synthetic well-formed DPE numbers absent from the register",
+  "label": "control_true",
+  "links_tested": 100,
+  "links_resolved": 0,
+  "resolution_share": 0.0,
+  "probe_sample": 100,
+  "probes": {
+   "dpe03existant": {
+    "resolved": 0,
+    "attempted": 100,
+    "errors": []
+   },
+   "dpe-france": {
+    "resolved": 0,
+    "attempted": 100,
+    "errors": []
+   }
+  },
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "label": "real",
+  "links_tested": 13797,
+  "links_resolved": 0,
+  "resolution_share": 0.0,
+  "probe_sample": 100,
+  "probes": {
+   "dpe03existant": {
+    "resolved": 0,
+    "attempted": 100,
+    "errors": []
+   },
+   "dpe-france": {
+    "resolved": 0,
+    "attempted": 100,
+    "errors": []
+   }
+  },
+  "verdict": "SURVIVES"
+ },
+ "verdict": "SURVIVES"
+}

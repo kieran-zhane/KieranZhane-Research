@@ -1,0 +1,114 @@
+{
+  "attack": "A8",
+  "claim": "C8",
+  "implementable": false,
+  "countries_recovered_both": 0,
+  "countries_required": 18,
+  "n_estimation_countries": 24,
+  "recovered_counts": {
+    "d_hh_debt_15_21": 1,
+    "boom_hpi_15_21": 0
+  },
+  "recovered_values": {
+    "d_hh_debt_15_21": {
+      "LT": 0.0
+    },
+    "boom_hpi_15_21": {}
+  },
+  "caption_pages": {
+    "d_hh_debt_15_21": [
+      "rd_20211209_dashboard.pdf:1",
+      "rd_20211209_dashboard.pdf:14"
+    ],
+    "boom_hpi_15_21": [
+      "rd_20211209_annex2.pdf:5",
+      "rd_20211209_dashboard.pdf:1",
+      "rd_20211209_dashboard.pdf:21"
+    ]
+  },
+  "control_false_verdict": "OVERTURNED",
+  "control_false": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "d_hh_debt_15_21 vintage-to-current rank correlation 0.4011 < 0.90",
+      "boom_hpi_15_21 vintage-to-current rank correlation 0.7478 < 0.90"
+    ],
+    "weak_flags": [
+      "vintage-substituted beta +0.456 in [0.30, 0.58]"
+    ],
+    "n": 24,
+    "beta_warned": 0.4563,
+    "se": 0.1928,
+    "perm_p": 0.02827,
+    "rank_corr": {
+      "d_hh_debt_15_21": 0.4011,
+      "boom_hpi_15_21": 0.7478
+    },
+    "revisions": {
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "median_abs": 7.0,
+        "max_abs": 17.5
+      },
+      "boom_hpi_15_21": {
+        "n": 24,
+        "median_abs": 13.574999999999998,
+        "max_abs": 35.92
+      }
+    }
+  },
+  "control_true_verdict": "SURVIVES",
+  "control_true_seeds": [
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES",
+    "SURVIVES"
+  ],
+  "control_true_seed0": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "weak_flags": [],
+    "n": 24,
+    "beta_warned": -0.0298,
+    "se": 0.1998,
+    "perm_p": 0.88294,
+    "rank_corr": {
+      "d_hh_debt_15_21": 0.9719,
+      "boom_hpi_15_21": 0.9713
+    },
+    "revisions": {
+      "d_hh_debt_15_21": {
+        "n": 24,
+        "median_abs": 0.6500000000000001,
+        "max_abs": 6.199999999999999
+      },
+      "boom_hpi_15_21": {
+        "n": 24,
+        "median_abs": 3.3200000000000003,
+        "max_abs": 12.079999999999998
+      }
+    }
+  },
+  "attack_admissible": false,
+  "verdict": null,
+  "real": null,
+  "outcome": "NOT IMPLEMENTABLE, C8 DROPPED",
+  "note": "The 2021-12-09 dashboard prints country labels and axis tick labels in its text layer; the per-country values are drawn as vector bars and are not present as text. Annex II is a prose description of the indicators and carries no country values. Neither document publishes household debt to GDP or 2015-2021 residential property price growth as a country-level series: the nearest items are household debt to gross disposable income (chart 2.10), an aggregate debt-to-GDP stacked bar (chart 2.5) and over/undervaluation of residential property prices (chart 3.12), all as charts without numeric text."
+}

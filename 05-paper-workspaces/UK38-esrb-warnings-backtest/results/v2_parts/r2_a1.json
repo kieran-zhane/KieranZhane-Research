@@ -1,0 +1,537 @@
+{
+  "attack": "A1",
+  "claim": "C1",
+  "control_false_verdict": "OVERTURNED",
+  "control_false": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "act count 24 != 26",
+      "warned set differs on ['GB']",
+      "adoption year differs for ['SE']"
+    ],
+    "n_country_acts": 24,
+    "warned": [
+      "AT",
+      "BE",
+      "BG",
+      "CZ",
+      "DE",
+      "DK",
+      "FI",
+      "FR",
+      "HR",
+      "HU",
+      "IS",
+      "LI",
+      "LU",
+      "NL",
+      "NO",
+      "SE",
+      "SK"
+    ],
+    "n_warned": 17,
+    "controls": [
+      "CY",
+      "EE",
+      "ES",
+      "GB",
+      "GR",
+      "IE",
+      "IT",
+      "LT",
+      "LV",
+      "MT",
+      "PL",
+      "PT",
+      "RO",
+      "SI"
+    ],
+    "n_controls": 14,
+    "adoption_year": {
+      "SK": 2021,
+      "LI": 2021,
+      "HU": 2021,
+      "HR": 2021,
+      "BG": 2021,
+      "NO": 2019,
+      "IS": 2019,
+      "FR": 2019,
+      "DE": 2019,
+      "CZ": 2019,
+      "NL": 2016,
+      "LU": 2016,
+      "FI": 2016,
+      "DK": 2016,
+      "BE": 2016,
+      "AT": 2016,
+      "SE": 2019
+    },
+    "publication_mismatches": [],
+    "adoption_years_seen": [
+      2016,
+      2019,
+      2021
+    ],
+    "non_country_rre_acts": [
+      "ESRB/2026/3"
+    ],
+    "multi_country": {}
+  },
+  "control_false_deleted": 2,
+  "control_true_verdict": "SURVIVES",
+  "control_true": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "n_country_acts": 26,
+    "warned": [
+      "AT",
+      "BE",
+      "BG",
+      "CZ",
+      "DE",
+      "DK",
+      "FI",
+      "FR",
+      "GB",
+      "HR",
+      "HU",
+      "IS",
+      "LI",
+      "LU",
+      "NL",
+      "NO",
+      "SE",
+      "SK"
+    ],
+    "n_warned": 18,
+    "controls": [
+      "CY",
+      "EE",
+      "ES",
+      "GR",
+      "IE",
+      "IT",
+      "LT",
+      "LV",
+      "MT",
+      "PL",
+      "PT",
+      "RO",
+      "SI"
+    ],
+    "n_controls": 13,
+    "adoption_year": {
+      "AT": 2016,
+      "BE": 2016,
+      "DK": 2016,
+      "FI": 2016,
+      "LU": 2016,
+      "NL": 2016,
+      "SE": 2016,
+      "GB": 2016,
+      "CZ": 2019,
+      "DE": 2019,
+      "FR": 2019,
+      "IS": 2019,
+      "NO": 2019,
+      "BG": 2021,
+      "HR": 2021,
+      "HU": 2021,
+      "LI": 2021,
+      "SK": 2021
+    },
+    "publication_mismatches": [],
+    "adoption_years_seen": [
+      2016,
+      2019,
+      2021
+    ],
+    "non_country_rre_acts": [],
+    "multi_country": {}
+  },
+  "control_true_transforms": [
+    {
+      "blocks": 38,
+      "recased": 18,
+      "country_names_swapped": 4,
+      "order": "reversed"
+    },
+    {
+      "blocks": 138,
+      "recased": 8,
+      "country_names_swapped": 0,
+      "order": "reversed"
+    }
+  ],
+  "control_true_byte_identical_to_source": [
+    false,
+    false
+  ],
+  "plumbing_identity_roundtrip": "SURVIVES",
+  "control_true_discrimination_probe": {
+    "brittle_extractor_on_control_true": "OVERTURNED",
+    "brittle_extractor_on_real": "SURVIVES",
+    "alt_forms_in_rre_titles": {
+      "ESRB/2016/12": "Britain (UK)",
+      "ESRB/2019/10": "Czechia"
+    }
+  },
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "n_country_acts": 26,
+    "warned": [
+      "AT",
+      "BE",
+      "BG",
+      "CZ",
+      "DE",
+      "DK",
+      "FI",
+      "FR",
+      "GB",
+      "HR",
+      "HU",
+      "IS",
+      "LI",
+      "LU",
+      "NL",
+      "NO",
+      "SE",
+      "SK"
+    ],
+    "n_warned": 18,
+    "controls": [
+      "CY",
+      "EE",
+      "ES",
+      "GR",
+      "IE",
+      "IT",
+      "LT",
+      "LV",
+      "MT",
+      "PL",
+      "PT",
+      "RO",
+      "SI"
+    ],
+    "n_controls": 13,
+    "adoption_year": {
+      "SK": 2021,
+      "LI": 2021,
+      "HU": 2021,
+      "HR": 2021,
+      "BG": 2021,
+      "NO": 2019,
+      "IS": 2019,
+      "FR": 2019,
+      "DE": 2019,
+      "CZ": 2019,
+      "GB": 2016,
+      "SE": 2016,
+      "NL": 2016,
+      "LU": 2016,
+      "FI": 2016,
+      "DK": 2016,
+      "BE": 2016,
+      "AT": 2016
+    },
+    "publication_mismatches": [],
+    "adoption_years_seen": [
+      2016,
+      2019,
+      2021
+    ],
+    "non_country_rre_acts": [],
+    "multi_country": {}
+  },
+  "literal_isodate_year_reading": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "warned": [
+      "AT",
+      "BE",
+      "BG",
+      "CZ",
+      "DE",
+      "DK",
+      "FI",
+      "FR",
+      "GB",
+      "HR",
+      "HU",
+      "IS",
+      "LI",
+      "LU",
+      "NL",
+      "NO",
+      "SE",
+      "SK"
+    ]
+  },
+  "name_table": {
+    "n_names": 317,
+    "n_codes": 253,
+    "codes_with_alternatives": {
+      "AG": [
+        "Antigua & Barbuda",
+        "Antigua and Barbuda"
+      ],
+      "AQ": [
+        "ANTARCTICA",
+        "Antarctica"
+      ],
+      "AS": [
+        "American Samoa",
+        "Samoa (American)"
+      ],
+      "AX": [
+        "\u00c5LAND ISLANDS",
+        "\u00c5land Islands"
+      ],
+      "BA": [
+        "BOSNIA AND HERZEGOVINA",
+        "Bosnia & Herzegovina"
+      ],
+      "BL": [
+        "SAINT BARTH\u00c9LEMY",
+        "St Barthelemy"
+      ],
+      "BN": [
+        "Brunei",
+        "Brunei Darussalam"
+      ],
+      "BO": [
+        "BOLIVIA, PLURINATIONAL STATE OF",
+        "Bolivia"
+      ],
+      "BQ": [
+        "BONAIRE, SINT EUSTATIUS AND SABA",
+        "Caribbean NL"
+      ],
+      "BV": [
+        "BOUVET ISLAND",
+        "Bouvet Island"
+      ],
+      "CC": [
+        "COCOS (KEELING) ISLANDS",
+        "Cocos (Keeling) Islands"
+      ],
+      "CD": [
+        "CONGO, THE DEMOCRATIC REPUBLIC OF THE",
+        "Congo (Dem. Rep.)"
+      ],
+      "CF": [
+        "Central African Rep.",
+        "Central African Republic"
+      ],
+      "CG": [
+        "CONGO",
+        "Congo (Rep.)"
+      ],
+      "CI": [
+        "C\u00d4TE D'IVOIRE",
+        "C\u00f4te d\u2019Ivoire"
+      ],
+      "CW": [
+        "CURA\u00c7AO",
+        "Cura\u00e7ao"
+      ],
+      "CX": [
+        "CHRISTMAS ISLAND",
+        "Christmas Island"
+      ],
+      "CZ": [
+        "Czech Republic",
+        "Czechia"
+      ],
+      "FK": [
+        "Falkland Islands",
+        "Falkland Islands (MALVINAS)"
+      ],
+      "FM": [
+        "MICRONESIA, FEDERATED STATES OF",
+        "Micronesia"
+      ],
+      "GB": [
+        "Britain (UK)",
+        "United Kingdom"
+      ],
+      "GG": [
+        "GUERNSEY",
+        "Guernsey"
+      ],
+      "GS": [
+        "SOUTH GEORGIA AND THE SOUTH SANDWICH ISLANDS",
+        "South Georgia & the South Sandwich Islands"
+      ],
+      "HM": [
+        "HEARD ISLAND AND MCDONALD ISLANDS",
+        "Heard Island & McDonald Islands"
+      ],
+      "IR": [
+        "IRAN, ISLAMIC REPUBLIC OF",
+        "Iran"
+      ],
+      "JE": [
+        "JERSEY",
+        "Jersey"
+      ],
+      "KN": [
+        "Saint Kitts and Nevis",
+        "St Kitts & Nevis"
+      ],
+      "KP": [
+        "KOREA, DEMOCRATIC PEOPLE'S REPUBLIC OF",
+        "Korea (North)"
+      ],
+      "KR": [
+        "KOREA, REPUBLIC OF",
+        "Korea (South)"
+      ],
+      "LA": [
+        "LAO PEOPLE'S DEMOCRATIC REPUBLIC",
+        "Laos"
+      ],
+      "LC": [
+        "Saint Lucia",
+        "St Lucia"
+      ],
+      "MD": [
+        "MOLDOVA, REPUBLIC OF",
+        "Moldova"
+      ],
+      "MF": [
+        "SAINT MARTIN (FRENCH PART)",
+        "St Martin (French)"
+      ],
+      "MK": [
+        "NORTH MACEDONIA",
+        "North Macedonia"
+      ],
+      "MM": [
+        "Myanmar",
+        "Myanmar (Burma)"
+      ],
+      "MO": [
+        "Macao",
+        "Macau"
+      ],
+      "NF": [
+        "NORFOLK ISLAND",
+        "Norfolk Island"
+      ],
+      "PM": [
+        "SAINT PIERRE AND MIQUELON",
+        "St Pierre & Miquelon"
+      ],
+      "PS": [
+        "PALESTINIAN TERRITORY, OCCUPIED",
+        "Palestine"
+      ],
+      "RE": [
+        "R\u00c9UNION",
+        "R\u00e9union"
+      ],
+      "RU": [
+        "Russia",
+        "Russian Federation"
+      ],
+      "SH": [
+        "SAINT HELENA, ASCENSION AND TRISTAN DA CUNHA",
+        "St Helena"
+      ],
+      "SJ": [
+        "SVALBARD AND JAN MAYEN",
+        "Svalbard & Jan Mayen"
+      ],
+      "ST": [
+        "Sao Tome & Principe",
+        "Sao Tome and Principe"
+      ],
+      "SX": [
+        "SINT MAARTEN (DUTCH PART)",
+        "St Maarten (Dutch)"
+      ],
+      "SY": [
+        "SYRIAN ARAB REPUBLIC",
+        "Syria"
+      ],
+      "SZ": [
+        "Eswatini (Swaziland)",
+        "Swaziland"
+      ],
+      "TC": [
+        "Turks & Caicos Is",
+        "Turks and Caicos Islands"
+      ],
+      "TF": [
+        "FRENCH SOUTHERN TERRITORIES",
+        "French S. Terr."
+      ],
+      "TL": [
+        "East Timor",
+        "Timor-Leste"
+      ],
+      "TR": [
+        "Turkey",
+        "T\u00fcrkiye"
+      ],
+      "TT": [
+        "Trinidad & Tobago",
+        "Trinidad and Tobago"
+      ],
+      "TW": [
+        "TAIWAN, PROVINCE OF CHINA",
+        "Taiwan"
+      ],
+      "TZ": [
+        "TANZANIA, UNITED REPUBLIC OF",
+        "Tanzania"
+      ],
+      "UM": [
+        "US minor outlying islands",
+        "United States Minor Outlying Islands"
+      ],
+      "VA": [
+        "Holy See (Vatican City State)",
+        "Vatican City"
+      ],
+      "VC": [
+        "Saint Vincent and the Grenadines",
+        "St Vincent"
+      ],
+      "VE": [
+        "VENEZUELA, BOLIVARIAN REPUBLIC OF",
+        "Venezuela"
+      ],
+      "VG": [
+        "VIRGIN ISLANDS, BRITISH",
+        "Virgin Islands (UK)"
+      ],
+      "VI": [
+        "VIRGIN ISLANDS, U.S.",
+        "Virgin Islands (US)"
+      ],
+      "VN": [
+        "VIET NAM",
+        "Vietnam"
+      ],
+      "WF": [
+        "WALLIS AND FUTUNA",
+        "Wallis & Futuna"
+      ],
+      "WS": [
+        "Samoa",
+        "Samoa (western)"
+      ],
+      "XK": [
+        "Kosovo",
+        "Kosovo*"
+      ]
+    }
+  }
+}

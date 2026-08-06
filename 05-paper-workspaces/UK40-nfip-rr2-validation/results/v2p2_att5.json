@@ -1,0 +1,78 @@
+{
+  "attack": "A5",
+  "claim": "C5",
+  "control_false": {
+    "D": {
+      "exposure": 0.00015560744817860045,
+      "legacy_claims": 0.00012598912521353265,
+      "drop_thin_states": 0.00017562471448687037
+    },
+    "pooled_delta_auc": 0.002810433391558287,
+    "states_used": [
+      "FL",
+      "MS",
+      "NC",
+      "PR",
+      "SC",
+      "TX"
+    ],
+    "ci_exposure": [
+      -0.0005521185290887594,
+      0.0008890852175061731
+    ],
+    "interval_includes_zero": true,
+    "any_spec_below_0.010": true,
+    "D_exposure": 0.00015560744817860045,
+    "verdict": "OVERTURNED"
+  },
+  "control_true": {
+    "D": {
+      "exposure": 0.28214953203652315,
+      "legacy_claims": 0.2820849839935352,
+      "drop_thin_states": 0.28218495461647874
+    },
+    "pooled_delta_auc": 0.28400499032831106,
+    "states_used": [
+      "FL",
+      "MS",
+      "NC",
+      "PR",
+      "SC",
+      "TX"
+    ],
+    "ci_exposure": [
+      0.2728162500103006,
+      0.2910296026782686
+    ],
+    "interval_includes_zero": false,
+    "any_spec_below_0.010": false,
+    "D_exposure": 0.28214953203652315,
+    "verdict": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "D": {
+      "exposure": 0.04976048779438305,
+      "legacy_claims": 0.02847046135552505,
+      "drop_thin_states": 0.024306428307034667
+    },
+    "pooled_delta_auc": 0.01612452528679731,
+    "states_used": [
+      "FL",
+      "MS",
+      "NC",
+      "PR",
+      "SC",
+      "TX"
+    ],
+    "ci_exposure": [
+      0.02322566095753909,
+      0.07754574380346171
+    ],
+    "interval_includes_zero": false,
+    "any_spec_below_0.010": false,
+    "D_exposure": 0.04976048779438305,
+    "verdict": "SURVIVES"
+  },
+  "verdict": "SURVIVES"
+}

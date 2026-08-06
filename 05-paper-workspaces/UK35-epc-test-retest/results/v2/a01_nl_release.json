@@ -1,0 +1,119 @@
+{
+ "attack": "A1",
+ "claim": "K1",
+ "seed": 0,
+ "population": {
+  "source": "nl_repeat_pairs_2026-07-01_2026-07-29.csv",
+  "restriction": "short interval 1-730d, same building class, both NTA 8800 (any release), characteristics identical",
+  "pairs": 1108,
+  "cross_release_share": 0.666065,
+  "outcome_scale": "seven categories A to G, A-family collapsed"
+ },
+ "control_false": {
+  "construction": "cross-release exposure permuted across pairs, which preserves the exposure marginal exactly",
+  "per_seed_verdicts": [
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "OVERTURNED",
+   "WEAKENED",
+   "OVERTURNED",
+   "OVERTURNED"
+  ],
+  "modal_verdict": "OVERTURNED",
+  "seed0": {
+   "label": "control_false_seed0",
+   "n": 1108,
+   "crude_rr": 0.878034,
+   "rate_cross": 0.448509,
+   "rate_within": 0.510811,
+   "mh": {
+    "rr": 0.901612,
+    "lo": 0.820667,
+    "hi": 0.990541,
+    "strata": 74,
+    "se_log": 0.047994,
+    "strata_total": 104,
+    "strata_dropped_single_arm": 30,
+    "n_exposed": 738,
+    "n_unexposed": 370
+   },
+   "cluster_bootstrap": {
+    "p2_5": 0.806659,
+    "p97_5": 0.994058,
+    "median": 0.896755,
+    "reps_valid": 4000
+   },
+   "verdict": "OVERTURNED"
+  }
+ },
+ "control_true": {
+  "construction": "synth_pairs n=1108, cross 0.666, p_dis 0.60 cross vs 0.25 within, arms matched on gap/type/band",
+  "label": "control_true",
+  "n": 1108,
+  "crude_rr": 2.182667,
+  "rate_cross": 0.584011,
+  "rate_within": 0.267568,
+  "mh": {
+   "rr": 2.337478,
+   "lo": 1.921402,
+   "hi": 2.843655,
+   "strata": 96,
+   "se_log": 0.100011,
+   "strata_total": 126,
+   "strata_dropped_single_arm": 30,
+   "n_exposed": 738,
+   "n_unexposed": 370
+  },
+  "cluster_bootstrap": {
+   "p2_5": 1.99071,
+   "p97_5": 2.813163,
+   "median": 2.356217,
+   "reps_valid": 4000
+  },
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "label": "real",
+  "n": 1108,
+  "crude_rr": 2.677969,
+  "rate_cross": 0.593496,
+  "rate_within": 0.221622,
+  "mh": {
+   "rr": 1.110665,
+   "lo": 0.857039,
+   "hi": 1.439348,
+   "strata": 32,
+   "se_log": 0.132263,
+   "strata_total": 104,
+   "strata_dropped_single_arm": 72,
+   "n_exposed": 738,
+   "n_unexposed": 370
+  },
+  "cluster_bootstrap": {
+   "p2_5": 0.810231,
+   "p97_5": 1.566648,
+   "median": 1.114164,
+   "reps_valid": 4000
+  },
+  "verdict": "OVERTURNED"
+ },
+ "verdict": "OVERTURNED"
+}

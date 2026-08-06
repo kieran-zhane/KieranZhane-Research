@@ -1,0 +1,140 @@
+{
+ "attack": "A8",
+ "claim": "K8",
+ "seed": 0,
+ "structural_note": "CONTROL-TRUE as registered is the registered window path, which is also the real application; the true-side gate is therefore an identity and carries no information",
+ "control_false": {
+  "tag": "control_false_replay_all_from_2026-06-30",
+  "baseline_high_water_mark": 19743253,
+  "volgnummer_first": 19734348,
+  "volgnummer_last": 19873161,
+  "volgnummer_gaps": 0,
+  "records_dropped_as_already_in_baseline": 0,
+  "any_retained_at_or_below_high_water": true,
+  "pairs": 45837,
+  "payload_fields_compared": 10,
+  "identical_payload_pairs": 7357,
+  "self_pair_share": 0.16050352,
+  "certificate_identifier_available": false,
+  "same_survey_date_pairs": 10951,
+  "ladder_rungs_compared": 6,
+  "ladder_mismatches": [
+   "all pairs with two valid bands and two valid dates::pairs: 44128 vs 39613",
+   "all pairs with two valid bands and two valid dates::dwellings: 36979 vs 32919",
+   "all pairs with two valid bands and two valid dates::rate: 0.631889 vs 0.698382",
+   "all pairs with two valid bands and two valid dates::wilson95_lo: 0.627378 vs 0.693843",
+   "all pairs with two valid bands and two valid dates::wilson95_hi: 0.636377 vs 0.702882",
+   "short interval, 1 to 730 days::pairs: 3458 vs 3418",
+   "short interval, 1 to 730 days::dwellings: 3140 vs 3109",
+   "short interval, 1 to 730 days::rate: 0.672643 vs 0.673201",
+   "short interval, 1 to 730 days::wilson95_lo: 0.656819 vs 0.657289",
+   "short interval, 1 to 730 days::wilson95_hi: 0.688084 vs 0.688723",
+   "+ same building class (W/U)::pairs: 3441 vs 3401",
+   "+ same building class (W/U)::dwellings: 3123 vs 3092",
+   "+ same building class (W/U)::rate: 0.671316 vs 0.671861",
+   "+ same building class (W/U)::wilson95_lo: 0.655438 vs 0.655895",
+   "+ same building class (W/U)::wilson95_hi: 0.686813 vs 0.68744",
+   "+ within method (identical Berekeningstype)::pairs: 703 vs 676",
+   "+ within method (identical Berekeningstype)::dwellings: 608 vs 590",
+   "+ within method (identical Berekeningstype)::rate: 0.388336 vs 0.383136",
+   "+ within method (identical Berekeningstype)::wilson95_lo: 0.353008 vs 0.347247",
+   "+ within method (identical Berekeningstype)::wilson95_hi: 0.424877 vs 0.420346",
+   "+ characteristics identical (type, subtype, build year, area)::pairs: 458 vs 443",
+   "+ characteristics identical (type, subtype, build year, area)::dwellings: 411 vs 403",
+   "+ characteristics identical (type, subtype, build year, area)::rate: 0.277293 vs 0.275395",
+   "+ characteristics identical (type, subtype, build year, area)::wilson95_lo: 0.238276 vs 0.235862",
+   "+ characteristics identical (type, subtype, build year, area)::wilson95_hi: 0.320014 vs 0.31879",
+   "+ both certificates existing-stock (Status Bestaand)::pairs: 361 vs 350",
+   "+ both certificates existing-stock (Status Bestaand)::dwellings: 343 vs 336",
+   "+ both certificates existing-stock (Status Bestaand)::rate: 0.268698 vs 0.274286",
+   "+ both certificates existing-stock (Status Bestaand)::wilson95_lo: 0.225582 vs 0.230185",
+   "+ both certificates existing-stock (Status Bestaand)::wilson95_hi: 0.316685 vs 0.323287"
+  ],
+  "split_half": {
+   "first_half": {
+    "n": 293,
+    "rate": 0.242321,
+    "lo": 0.122438,
+    "hi": 0.503755
+   },
+   "second_half": {
+    "n": 165,
+    "rate": 0.339394,
+    "lo": 0.235632,
+    "hi": 0.461538
+   }
+  },
+  "halves_overlap": true,
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "tag": "control_true_and_real",
+  "baseline_high_water_mark": 19743253,
+  "volgnummer_first": 19743254,
+  "volgnummer_last": 19873161,
+  "volgnummer_gaps": 0,
+  "records_dropped_as_already_in_baseline": 0,
+  "any_retained_at_or_below_high_water": false,
+  "pairs": 41288,
+  "payload_fields_compared": 10,
+  "identical_payload_pairs": 3209,
+  "self_pair_share": 0.07772234,
+  "certificate_identifier_available": false,
+  "same_survey_date_pairs": 6656,
+  "ladder_rungs_compared": 6,
+  "ladder_mismatches": [],
+  "split_half": {
+   "first_half": {
+    "n": 278,
+    "rate": 0.23741,
+    "lo": 0.119991,
+    "hi": 0.530201
+   },
+   "second_half": {
+    "n": 165,
+    "rate": 0.339394,
+    "lo": 0.235632,
+    "hi": 0.461538
+   }
+  },
+  "halves_overlap": true,
+  "verdict": "OVERTURNED"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "OVERTURNED",
+ "attack_admissible": false,
+ "real": {
+  "tag": "control_true_and_real",
+  "baseline_high_water_mark": 19743253,
+  "volgnummer_first": 19743254,
+  "volgnummer_last": 19873161,
+  "volgnummer_gaps": 0,
+  "records_dropped_as_already_in_baseline": 0,
+  "any_retained_at_or_below_high_water": false,
+  "pairs": 41288,
+  "payload_fields_compared": 10,
+  "identical_payload_pairs": 3209,
+  "self_pair_share": 0.07772234,
+  "certificate_identifier_available": false,
+  "same_survey_date_pairs": 6656,
+  "ladder_rungs_compared": 6,
+  "ladder_mismatches": [],
+  "split_half": {
+   "first_half": {
+    "n": 278,
+    "rate": 0.23741,
+    "lo": 0.119991,
+    "hi": 0.530201
+   },
+   "second_half": {
+    "n": 165,
+    "rate": 0.339394,
+    "lo": 0.235632,
+    "hi": 0.461538
+   }
+  },
+  "halves_overlap": true,
+  "verdict": "OVERTURNED"
+ },
+ "verdict": "INADMISSIBLE"
+}

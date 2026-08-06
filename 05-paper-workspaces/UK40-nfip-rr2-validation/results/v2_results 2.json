@@ -1,0 +1,1557 @@
+{
+  "paper": "UK-40",
+  "protocol": "adversarial v2",
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "run_utc": "2026-08-06T11:14:51+00:00",
+  "seed": 0,
+  "python": "3.13.11",
+  "numpy": "2.4.6",
+  "pandas": "3.0.3",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "attacks": {
+    "ATT-1": {
+      "attack": "ATT-1",
+      "claim": "K2",
+      "control_false_verdict": "SURVIVES",
+      "control_true_verdict": "SURVIVES",
+      "attack_admissible": false,
+      "control_false": {
+        "tag": "control_false",
+        "cells": 973,
+        "tracts": 522,
+        "baseline_delta": 0.09345865769388928,
+        "targets": {
+          "0.033": {
+            "lambda": 0.0,
+            "delta_achieved": 0.09345865769388928,
+            "solved": false,
+            "ci_lo": 0.00950472542612249,
+            "ci_hi": 0.15119686951517392,
+            "se": 0.03651486136740127,
+            "excludes_zero": true
+          },
+          "0.05": {
+            "lambda": 0.0,
+            "delta_achieved": 0.09345865769388928,
+            "solved": false,
+            "ci_lo": 0.00950472542612249,
+            "ci_hi": 0.15119686951517392,
+            "se": 0.03651486136740127,
+            "excludes_zero": true
+          },
+          "0.1": {
+            "lambda": 0.015625,
+            "delta_achieved": 0.09834331771136084,
+            "solved": true,
+            "ci_lo": 0.01615075007117302,
+            "ci_hi": 0.15728460360943933,
+            "se": 0.036548178443231084,
+            "excludes_zero": true
+          }
+        },
+        "verdict": "SURVIVES"
+      },
+      "control_true": {
+        "tag": "control_true",
+        "cells": 206511,
+        "tracts": 109260,
+        "baseline_delta": 0.011800847421501559,
+        "targets": {
+          "0.033": {
+            "lambda": 0.0625,
+            "delta_achieved": 0.03426179962580911,
+            "solved": true,
+            "ci_lo": 0.025935156436223107,
+            "ci_hi": 0.041232765595843296,
+            "se": 0.003779910566520465,
+            "excludes_zero": true
+          },
+          "0.05": {
+            "lambda": 0.109375,
+            "delta_achieved": 0.05009955037561531,
+            "solved": true,
+            "ci_lo": 0.04173107716565847,
+            "ci_hi": 0.05711849032802897,
+            "se": 0.0038323024569446975,
+            "excludes_zero": true
+          },
+          "0.1": {
+            "lambda": 0.28125,
+            "delta_achieved": 0.09860675315075518,
+            "solved": true,
+            "ci_lo": 0.09030495180534759,
+            "ci_hi": 0.10616924522562463,
+            "se": 0.00409061216102636,
+            "excludes_zero": true
+          }
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": null,
+      "verdict": "INADMISSIBLE"
+    },
+    "ATT-2": {
+      "attack": "ATT-2",
+      "claim": "K3",
+      "control_false_verdict": "OVERTURNED",
+      "control_true_verdict": "SURVIVES",
+      "attack_admissible": true,
+      "control_false": {
+        "tag": "control_false",
+        "levels": {
+          "state": {
+            "level": "state",
+            "n_units": 4,
+            "dbar": 0.039734484338060004,
+            "n_pos": 4,
+            "expo_share_pos": 1.0,
+            "pooled_d": 0.05880171082907093
+          },
+          "county": {
+            "level": "county",
+            "n_units": 10,
+            "dbar": 0.005290813011862711,
+            "n_pos": 6,
+            "expo_share_pos": 0.42803752794159305,
+            "pooled_d": 0.025225920533430535
+          },
+          "tract": {
+            "level": "tract",
+            "n_units": 13,
+            "dbar": 0.0,
+            "n_pos": 0,
+            "expo_share_pos": 0.0,
+            "pooled_d": 0.020363169904380585
+          }
+        },
+        "states": {
+          "FL": {
+            "estimable": true,
+            "d": 0.03967855393083575,
+            "ci_lo": 0.011057538689157381,
+            "ci_hi": 0.06405300168752048,
+            "se": 0.013191479576244081,
+            "n_leg": 1682.0,
+            "n_rr2": 48338.0
+          },
+          "NC": {
+            "estimable": true,
+            "d": 0.039852247942084085,
+            "ci_lo": -0.16906619387524002,
+            "ci_hi": 0.1378869690474656,
+            "se": 0.0807925662873598,
+            "n_leg": 30.0,
+            "n_rr2": 320.0
+          },
+          "SC": {
+            "estimable": true,
+            "d": 0.041095607153719294,
+            "ci_lo": -0.0192298170302105,
+            "ci_hi": 0.09786627652146469,
+            "se": 0.030686582753176945,
+            "n_leg": 56.0,
+            "n_rr2": 1171.0
+          },
+          "TX": {
+            "estimable": true,
+            "d": 0.03951462204252287,
+            "ci_lo": -0.03970573005825133,
+            "ci_hi": 0.11898880241465562,
+            "se": 0.041629665834555754,
+            "n_leg": 66.0,
+            "n_rr2": 458.0
+          },
+          "MS": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 15.0,
+            "n_rr2": 127.0
+          },
+          "PR": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 3.0,
+            "n_rr2": 48.0
+          }
+        },
+        "n_states_exceeding": 4,
+        "pooled_d_all": 0.059560485658742945,
+        "verdict": "OVERTURNED",
+        "lambdas": {
+          "FL": {
+            "lambda": 0.140625,
+            "d_achieved": 0.03967855393083575,
+            "solved": true
+          },
+          "MS": {
+            "lambda": 0.59375,
+            "d_achieved": 0.03904195162358315,
+            "solved": true
+          },
+          "NC": {
+            "lambda": 0.1796875,
+            "d_achieved": 0.039852247942084085,
+            "solved": true
+          },
+          "PR": {
+            "lambda": 0.10239614011454651,
+            "d_achieved": 0.037433379816690704,
+            "solved": false
+          },
+          "SC": {
+            "lambda": 0.1875,
+            "d_achieved": 0.041095607153719294,
+            "solved": true
+          },
+          "TX": {
+            "lambda": 0.203125,
+            "d_achieved": 0.03951462204252287,
+            "solved": true
+          }
+        }
+      },
+      "control_true": {
+        "tag": "control_true",
+        "levels": {
+          "state": {
+            "level": "state",
+            "n_units": 4,
+            "dbar": -0.020061226918470926,
+            "n_pos": 0,
+            "expo_share_pos": 0.0,
+            "pooled_d": 0.006697270979833414
+          },
+          "county": {
+            "level": "county",
+            "n_units": 10,
+            "dbar": -0.03787855129592841,
+            "n_pos": 2,
+            "expo_share_pos": 0.061304571366391364,
+            "pooled_d": -0.009597389279558999
+          },
+          "tract": {
+            "level": "tract",
+            "n_units": 13,
+            "dbar": 0.0,
+            "n_pos": 0,
+            "expo_share_pos": 0.0,
+            "pooled_d": 0.019327542480485183
+          }
+        },
+        "states": {
+          "FL": {
+            "estimable": true,
+            "d": -0.01954319834515894,
+            "ci_lo": -0.04641076869809425,
+            "ci_hi": 0.003755750278373952,
+            "se": 0.012811368480596217,
+            "n_leg": 1682.0,
+            "n_rr2": 48338.0
+          },
+          "NC": {
+            "estimable": true,
+            "d": -0.020727597583316104,
+            "ci_lo": -0.22301706371422997,
+            "ci_hi": 0.08016354283920227,
+            "se": 0.08028512481251159,
+            "n_leg": 30.0,
+            "n_rr2": 320.0
+          },
+          "SC": {
+            "estimable": true,
+            "d": -0.018929165312647767,
+            "ci_lo": -0.09617706827099225,
+            "ci_hi": 0.041804380262021254,
+            "se": 0.03550416933974949,
+            "n_leg": 56.0,
+            "n_rr2": 1171.0
+          },
+          "TX": {
+            "estimable": true,
+            "d": -0.02100539541859192,
+            "ci_lo": -0.10270132373145477,
+            "ci_hi": 0.05941896265760535,
+            "se": 0.041596270841149925,
+            "n_leg": 66.0,
+            "n_rr2": 458.0
+          },
+          "MS": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 15.0,
+            "n_rr2": 127.0
+          },
+          "PR": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 3.0,
+            "n_rr2": 48.0
+          }
+        },
+        "n_states_exceeding": 0,
+        "pooled_d_all": 0.006737197277788209,
+        "verdict": "SURVIVES",
+        "lambdas": {
+          "FL": {
+            "lambda": -0.03125,
+            "d_achieved": -0.01954319834515894,
+            "solved": true
+          },
+          "MS": {
+            "lambda": 0.484375,
+            "d_achieved": -0.021159985924879887,
+            "solved": true
+          },
+          "NC": {
+            "lambda": 0.046875,
+            "d_achieved": -0.020727597583316104,
+            "solved": true
+          },
+          "PR": {
+            "lambda": -0.0625,
+            "d_achieved": -0.0187064903255465,
+            "solved": true
+          },
+          "SC": {
+            "lambda": -0.0546875,
+            "d_achieved": -0.018929165312647767,
+            "solved": true
+          },
+          "TX": {
+            "lambda": 0.0859375,
+            "d_achieved": -0.02100539541859192,
+            "solved": true
+          }
+        }
+      },
+      "real": {
+        "tag": "real",
+        "levels": {
+          "state": {
+            "level": "state",
+            "n_units": 4,
+            "dbar": -0.02753295715340313,
+            "n_pos": 0,
+            "expo_share_pos": 0.0,
+            "pooled_d": 0.016321932632209823
+          },
+          "county": {
+            "level": "county",
+            "n_units": 10,
+            "dbar": -0.048949499953051465,
+            "n_pos": 4,
+            "expo_share_pos": 0.3151428004196479,
+            "pooled_d": -0.002624281857779187
+          },
+          "tract": {
+            "level": "tract",
+            "n_units": 13,
+            "dbar": 0.0,
+            "n_pos": 0,
+            "expo_share_pos": 0.0,
+            "pooled_d": 0.019327542480485183
+          }
+        },
+        "states": {
+          "FL": {
+            "estimable": true,
+            "d": -0.008181903020237136,
+            "ci_lo": -0.03454655753038127,
+            "ci_hi": 0.015541463516434765,
+            "se": 0.01272549327869324,
+            "n_leg": 1682.0,
+            "n_rr2": 48338.0
+          },
+          "NC": {
+            "estimable": true,
+            "d": -0.03311326562980388,
+            "ci_lo": -0.24048184324540217,
+            "ci_hi": 0.07078051221294525,
+            "se": 0.0818799816214761,
+            "n_leg": 30.0,
+            "n_rr2": 320.0
+          },
+          "SC": {
+            "estimable": true,
+            "d": -0.00028343223408666685,
+            "ci_lo": -0.07661999014830391,
+            "ci_hi": 0.06346824248571042,
+            "se": 0.035265165089100235,
+            "n_leg": 56.0,
+            "n_rr2": 1171.0
+          },
+          "TX": {
+            "estimable": true,
+            "d": -0.06266050478726892,
+            "ci_lo": -0.14523366841913946,
+            "ci_hi": 0.017486702796458788,
+            "se": 0.04166738436265369,
+            "n_leg": 66.0,
+            "n_rr2": 458.0
+          },
+          "MS": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 15.0,
+            "n_rr2": 127.0
+          },
+          "PR": {
+            "estimable": false,
+            "reason": "below 20 legacy claims",
+            "n_leg": 3.0,
+            "n_rr2": 48.0
+          }
+        },
+        "n_states_exceeding": 0,
+        "pooled_d_all": 0.01612452528679742,
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES"
+    },
+    "ATT-3": {
+      "attack": "ATT-3",
+      "claim": "K4",
+      "ian_tracts": 1508,
+      "control_false_verdict": "OVERTURNED",
+      "control_true_verdict": "SURVIVES",
+      "attack_admissible": true,
+      "control_false": {
+        "tag": "control_false",
+        "cuts": {
+          "a_outside_I_all": {
+            "auc_rr2": 0.9659385283071582,
+            "auc_legacy": 0.7035844605175027,
+            "delta": 0.26235406778965553,
+            "claims_rr2": 1412.0,
+            "claims_legacy": 157.0,
+            "cells": 17832
+          },
+          "b_inside_I_nonIan": {
+            "auc_rr2": 0.9221249388147982,
+            "auc_legacy": 0.46342030298131737,
+            "delta": 0.4587046358334808,
+            "claims_rr2": 2136.0,
+            "claims_legacy": 94.0,
+            "cells": 2837
+          },
+          "c_nonIan_everywhere": {
+            "auc_rr2": 0.9579462115080347,
+            "auc_legacy": 0.6386954394352663,
+            "delta": 0.3192507720727684,
+            "claims_rr2": 3548.0,
+            "claims_legacy": 251.0,
+            "cells": 20669
+          }
+        },
+        "auc_b_rr2": 0.9221249388147982,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_true",
+        "cuts": {
+          "a_outside_I_all": {
+            "auc_rr2": 0.5083007522913787,
+            "auc_legacy": 0.7035844605175027,
+            "delta": -0.19528370822612395,
+            "claims_rr2": 1412.0,
+            "claims_legacy": 157.0,
+            "cells": 17832
+          },
+          "b_inside_I_nonIan": {
+            "auc_rr2": 0.6785767623380947,
+            "auc_legacy": 0.46342030298131737,
+            "delta": 0.21515645935677735,
+            "claims_rr2": 2136.0,
+            "claims_legacy": 94.0,
+            "cells": 2837
+          },
+          "c_nonIan_everywhere": {
+            "auc_rr2": 0.7112023924074591,
+            "auc_legacy": 0.6386954394352663,
+            "delta": 0.07250695297219278,
+            "claims_rr2": 3548.0,
+            "claims_legacy": 251.0,
+            "cells": 20669
+          }
+        },
+        "auc_b_rr2": 0.6785767623380947,
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "cuts": {
+          "a_outside_I_all": {
+            "auc_rr2": 0.6474611061485993,
+            "auc_legacy": 0.7035844605175027,
+            "delta": -0.056123354368903366,
+            "claims_rr2": 1412.0,
+            "claims_legacy": 157.0,
+            "cells": 17832
+          },
+          "b_inside_I_nonIan": {
+            "auc_rr2": 0.5262382293372209,
+            "auc_legacy": 0.46342030298131737,
+            "delta": 0.0628179263559035,
+            "claims_rr2": 2136.0,
+            "claims_legacy": 94.0,
+            "cells": 2837
+          },
+          "c_nonIan_everywhere": {
+            "auc_rr2": 0.649543157920696,
+            "auc_legacy": 0.6386954394352663,
+            "delta": 0.010847718485429647,
+            "claims_rr2": 3548.0,
+            "claims_legacy": 251.0,
+            "cells": 20669
+          }
+        },
+        "auc_b_rr2": 0.5262382293372209,
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES"
+    },
+    "ATT-4": {
+      "attack": "ATT-4",
+      "claim": "K5",
+      "label_diagnostic": {
+        "null_event_share_by_year": {
+          "2022": 0.0391,
+          "2023": 0.1794,
+          "2024": 0.021,
+          "2025": 0.683
+        },
+        "n_months": 48,
+        "max_month_on_month_change": 0.9779,
+        "max_change_month": "2023-08"
+      },
+      "control_false_verdict": "OVERTURNED",
+      "control_true_verdict": "WEAKENED",
+      "attack_admissible": false,
+      "control_false": {
+        "tag": "control_false",
+        "years": {
+          "2022": {
+            "diffuse_auc": 0.9347650448139007,
+            "diffuse_claims": 6473.0,
+            "clustered_claims": 43356.0,
+            "cells": 5966,
+            "q5_over_q1_diffuse_lr": null,
+            "quintile_diffuse_lr": [
+              0.0,
+              0.0,
+              0.00438,
+              0.06908,
+              1.82582
+            ]
+          },
+          "2023": {
+            "diffuse_auc": 0.9587042705002861,
+            "diffuse_claims": 6213.0,
+            "clustered_claims": 4802.0,
+            "cells": 7200,
+            "q5_over_q1_diffuse_lr": null,
+            "quintile_diffuse_lr": [
+              0.0,
+              0.0,
+              0.0,
+              0.00842,
+              0.87437
+            ]
+          },
+          "2024": {
+            "diffuse_auc": 0.9299188095800315,
+            "diffuse_claims": 18631.0,
+            "clustered_claims": 64172.0,
+            "cells": 7159,
+            "q5_over_q1_diffuse_lr": null,
+            "quintile_diffuse_lr": [
+              0.0,
+              0.0,
+              0.00978,
+              0.0894,
+              1.76655
+            ]
+          },
+          "2025": {
+            "diffuse_auc": 0.9587523236432759,
+            "diffuse_claims": 886.0,
+            "clustered_claims": 534.0,
+            "cells": 6762,
+            "q5_over_q1_diffuse_lr": null,
+            "quintile_diffuse_lr": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.05086
+            ]
+          }
+        },
+        "n_years_over_0700": 4,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_true",
+        "years": {
+          "2022": {
+            "diffuse_auc": 0.5368531498264485,
+            "diffuse_claims": 6473.0,
+            "clustered_claims": 43356.0,
+            "cells": 5966,
+            "q5_over_q1_diffuse_lr": 0.8156343911979893,
+            "quintile_diffuse_lr": [
+              0.51354,
+              0.41997,
+              0.24231,
+              0.68566,
+              0.41886
+            ]
+          },
+          "2023": {
+            "diffuse_auc": 0.42452525136350383,
+            "diffuse_claims": 6213.0,
+            "clustered_claims": 4802.0,
+            "cells": 7200,
+            "q5_over_q1_diffuse_lr": 0.3795911802689639,
+            "quintile_diffuse_lr": [
+              0.49146,
+              0.29024,
+              0.16771,
+              0.10786,
+              0.18655
+            ]
+          },
+          "2024": {
+            "diffuse_auc": 0.6720618853245116,
+            "diffuse_claims": 18631.0,
+            "clustered_claims": 64172.0,
+            "cells": 7159,
+            "q5_over_q1_diffuse_lr": 2.8643212768708275,
+            "quintile_diffuse_lr": [
+              0.30229,
+              0.5739,
+              0.50483,
+              0.52352,
+              0.86586
+            ]
+          },
+          "2025": {
+            "diffuse_auc": 0.5596947293830224,
+            "diffuse_claims": 886.0,
+            "clustered_claims": 534.0,
+            "cells": 6762,
+            "q5_over_q1_diffuse_lr": 2.3379216489426002,
+            "quintile_diffuse_lr": [
+              0.00812,
+              0.00647,
+              0.01443,
+              0.0119,
+              0.01898
+            ]
+          }
+        },
+        "n_years_over_0700": 0,
+        "verdict": "WEAKENED"
+      },
+      "real": null,
+      "verdict": "INADMISSIBLE"
+    },
+    "ATT-5": {
+      "attack": "ATT-5",
+      "claim": "K6",
+      "n_rows": 248494,
+      "control_false_verdict": "OVERTURNED",
+      "control_true_verdict": "OVERTURNED",
+      "control_true_strip_verdict": "SURVIVES",
+      "attack_admissible": false,
+      "control_false": {
+        "tag": "control_false",
+        "pooled_2015_2021": {
+          "n_regime_coded": 247933,
+          "n_RE": 224134,
+          "pre_pct": 90.40103576369422
+        },
+        "y2015_2019": {
+          "n_regime_coded": 227096,
+          "n_RE": 204563,
+          "pre_pct": 90.0777644696516
+        },
+        "by_loss_year": {
+          "2015": {
+            "n_regime_coded": 15333,
+            "n_RE": 13287,
+            "pre_pct": 86.65623165720994
+          },
+          "2016": {
+            "n_regime_coded": 37668,
+            "n_RE": 33267,
+            "pre_pct": 88.31634278432622
+          },
+          "2017": {
+            "n_regime_coded": 129282,
+            "n_RE": 117166,
+            "pre_pct": 90.62823904333163
+          },
+          "2018": {
+            "n_regime_coded": 26980,
+            "n_RE": 24561,
+            "pre_pct": 91.03409933283913
+          },
+          "2019": {
+            "n_regime_coded": 17833,
+            "n_RE": 16282,
+            "pre_pct": 91.30264117086301
+          },
+          "2020": {
+            "n_regime_coded": 16367,
+            "n_RE": 15359,
+            "pre_pct": 93.8412659619967
+          },
+          "2021": {
+            "n_regime_coded": 4470,
+            "n_RE": 4212,
+            "pre_pct": 94.22818791946308
+          }
+        },
+        "by_state": {
+          "FL": {
+            "n_regime_coded": 59246,
+            "n_RE": 53738,
+            "pre_pct": 90.70316983425042
+          },
+          "MS": {
+            "n_regime_coded": 4988,
+            "n_RE": 4582,
+            "pre_pct": 91.86046511627907
+          },
+          "NC": {
+            "n_regime_coded": 28309,
+            "n_RE": 25982,
+            "pre_pct": 91.7799992935109
+          },
+          "PR": {
+            "n_regime_coded": 849,
+            "n_RE": 752,
+            "pre_pct": 88.57479387514724
+          },
+          "SC": {
+            "n_regime_coded": 18500,
+            "n_RE": 16493,
+            "pre_pct": 89.15135135135135
+          },
+          "TX": {
+            "n_regime_coded": 136041,
+            "n_RE": 122587,
+            "pre_pct": 90.11033438448703
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_true",
+        "pooled_2015_2021": {
+          "n_regime_coded": 247924,
+          "n_RE": 115798,
+          "pre_pct": 46.707055387941466
+        },
+        "y2015_2019": {
+          "n_regime_coded": 227090,
+          "n_RE": 101924,
+          "pre_pct": 44.88264564710027
+        },
+        "by_loss_year": {
+          "2015": {
+            "n_regime_coded": 15333,
+            "n_RE": 4180,
+            "pre_pct": 27.261462205700123
+          },
+          "2016": {
+            "n_regime_coded": 37667,
+            "n_RE": 12677,
+            "pre_pct": 33.655454376509944
+          },
+          "2017": {
+            "n_regime_coded": 129277,
+            "n_RE": 61874,
+            "pre_pct": 47.861568569815205
+          },
+          "2018": {
+            "n_regime_coded": 26980,
+            "n_RE": 13943,
+            "pre_pct": 51.679021497405486
+          },
+          "2019": {
+            "n_regime_coded": 17833,
+            "n_RE": 9250,
+            "pre_pct": 51.870128413615205
+          },
+          "2020": {
+            "n_regime_coded": 16365,
+            "n_RE": 10802,
+            "pre_pct": 66.00672166208372
+          },
+          "2021": {
+            "n_regime_coded": 4469,
+            "n_RE": 3072,
+            "pre_pct": 68.7402103378832
+          }
+        },
+        "by_state": {
+          "FL": {
+            "n_regime_coded": 59243,
+            "n_RE": 28957,
+            "pre_pct": 48.87834849686883
+          },
+          "MS": {
+            "n_regime_coded": 4986,
+            "n_RE": 2760,
+            "pre_pct": 55.35499398315283
+          },
+          "NC": {
+            "n_regime_coded": 28309,
+            "n_RE": 15213,
+            "pre_pct": 53.739093574481615
+          },
+          "PR": {
+            "n_regime_coded": 848,
+            "n_RE": 296,
+            "pre_pct": 34.905660377358494
+          },
+          "SC": {
+            "n_regime_coded": 18499,
+            "n_RE": 7315,
+            "pre_pct": 39.54267798259365
+          },
+          "TX": {
+            "n_regime_coded": 136039,
+            "n_RE": 61257,
+            "pre_pct": 45.02899903704085
+          }
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true_strip": {
+        "tag": "control_true_strip",
+        "pooled_2015_2021": {
+          "n_regime_coded": 247935,
+          "n_RE": 0,
+          "pre_pct": 0.0
+        },
+        "y2015_2019": {
+          "n_regime_coded": 227098,
+          "n_RE": 0,
+          "pre_pct": 0.0
+        },
+        "by_loss_year": {
+          "2015": {
+            "n_regime_coded": 15333,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2016": {
+            "n_regime_coded": 37668,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2017": {
+            "n_regime_coded": 129284,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2018": {
+            "n_regime_coded": 26980,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2019": {
+            "n_regime_coded": 17833,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2020": {
+            "n_regime_coded": 16367,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "2021": {
+            "n_regime_coded": 4470,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          }
+        },
+        "by_state": {
+          "FL": {
+            "n_regime_coded": 59248,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "MS": {
+            "n_regime_coded": 4988,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "NC": {
+            "n_regime_coded": 28309,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "PR": {
+            "n_regime_coded": 849,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "SC": {
+            "n_regime_coded": 18500,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          },
+          "TX": {
+            "n_regime_coded": 136041,
+            "n_RE": 0,
+            "pre_pct": 0.0
+          }
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": null,
+      "verdict": "INADMISSIBLE"
+    },
+    "ATT-6": {
+      "attack": "ATT-6",
+      "claim": "K1",
+      "control_false_verdict": "OVERTURNED",
+      "control_true_verdict": "SURVIVES",
+      "attack_admissible": true,
+      "control_false": {
+        "tag": "control_false",
+        "codes": {
+          "(null)": {
+            "policy_rows": 1,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "1": {
+            "policy_rows": 899593,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1309,
+            "claim_first_loss_month": "2022-01"
+          },
+          "2": {
+            "policy_rows": 60323,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 105,
+            "claim_first_loss_month": "2022-01"
+          },
+          "5": {
+            "policy_rows": 5,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "6": {
+            "policy_rows": 601,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 1.0172762573534541e-05,
+            "share_2024_cohort": 5.637451280089016e-06,
+            "claim_rows": 5,
+            "claim_first_loss_month": "2022-09"
+          },
+          "7": {
+            "policy_rows": 1257928,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 256,
+            "claim_first_loss_month": "2022-01"
+          },
+          "8": {
+            "policy_rows": 1990,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-09"
+          },
+          "9": {
+            "policy_rows": 15,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "A": {
+            "policy_rows": 447,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "B": {
+            "policy_rows": 207568,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 180,
+            "claim_first_loss_month": "2022-01"
+          },
+          "E": {
+            "policy_rows": 176,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "F": {
+            "policy_rows": 1,
+            "first_month_any": "2021-09",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "G": {
+            "policy_rows": 26953,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2022-11",
+            "share_2023_cohort": 0.0021028553491292115,
+            "share_2024_cohort": 0.007993201233756212,
+            "claim_rows": 1384,
+            "claim_first_loss_month": "2022-04"
+          },
+          "I": {
+            "policy_rows": 215,
+            "first_month_any": "2022-04",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 5.086381286767271e-06,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 11,
+            "claim_first_loss_month": "2022-09"
+          },
+          "R": {
+            "policy_rows": 87908,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 27,
+            "claim_first_loss_month": "2022-01"
+          },
+          "RE": {
+            "policy_rows": 5719127,
+            "first_month_any": "2021-10",
+            "first_month_ge_1000": "2021-10",
+            "share_2023_cohort": 0.9478892970911712,
+            "share_2024_cohort": 0.9427009451891752,
+            "claim_rows": 147699,
+            "claim_first_loss_month": "2022-01"
+          },
+          "S": {
+            "policy_rows": 610,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-04"
+          },
+          "W": {
+            "policy_rows": 11934,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-05",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 15,
+            "claim_first_loss_month": "2022-06"
+          },
+          "Z9": {
+            "policy_rows": 301007,
+            "first_month_any": "2021-10",
+            "first_month_ge_1000": "2021-10",
+            "share_2023_cohort": 0.049992588415839284,
+            "share_2024_cohort": 0.04930021612578845,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          }
+        },
+        "new_candidates": [
+          "Z9"
+        ],
+        "legacy_anomalies": [],
+        "cohort_2023_rows": 1376224,
+        "cohort_2024_rows": 1419081,
+        "cohort_diff": {
+          "cohort_2022_policies": 2117226,
+          "n_RE": 1697831,
+          "n_union": 1786900,
+          "abs_diff": 89069,
+          "pct_of_2022_cohort": 4.2068725776086255,
+          "pct_of_RE": 5.2460462790466185
+        },
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "tag": "control_true",
+        "codes": {
+          "(null)": {
+            "policy_rows": 1,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "1": {
+            "policy_rows": 1200600,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1309,
+            "claim_first_loss_month": "2022-01"
+          },
+          "2": {
+            "policy_rows": 60323,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 105,
+            "claim_first_loss_month": "2022-01"
+          },
+          "5": {
+            "policy_rows": 5,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "6": {
+            "policy_rows": 601,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 1.0708087589097025e-05,
+            "share_2024_cohort": 5.9297912713472485e-06,
+            "claim_rows": 5,
+            "claim_first_loss_month": "2022-09"
+          },
+          "7": {
+            "policy_rows": 1257928,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 256,
+            "claim_first_loss_month": "2022-01"
+          },
+          "8": {
+            "policy_rows": 1990,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-09"
+          },
+          "9": {
+            "policy_rows": 15,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "A": {
+            "policy_rows": 447,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "B": {
+            "policy_rows": 207568,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 180,
+            "claim_first_loss_month": "2022-01"
+          },
+          "E": {
+            "policy_rows": 176,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "F": {
+            "policy_rows": 1,
+            "first_month_any": "2021-09",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "G": {
+            "policy_rows": 26953,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2022-11",
+            "share_2023_cohort": 0.0022135146773461993,
+            "share_2024_cohort": 0.00840770279886148,
+            "claim_rows": 1384,
+            "claim_first_loss_month": "2022-04"
+          },
+          "I": {
+            "policy_rows": 215,
+            "first_month_any": "2022-04",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 5.3540437945485124e-06,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 11,
+            "claim_first_loss_month": "2022-09"
+          },
+          "R": {
+            "policy_rows": 87908,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 27,
+            "claim_first_loss_month": "2022-01"
+          },
+          "RE": {
+            "policy_rows": 5719127,
+            "first_month_any": "2021-10",
+            "first_month_ge_1000": "2021-10",
+            "share_2023_cohort": 0.9977704231912702,
+            "share_2024_cohort": 0.9915863674098672,
+            "claim_rows": 147699,
+            "claim_first_loss_month": "2022-01"
+          },
+          "S": {
+            "policy_rows": 610,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-04"
+          },
+          "W": {
+            "policy_rows": 11934,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-05",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 15,
+            "claim_first_loss_month": "2022-06"
+          }
+        },
+        "new_candidates": [],
+        "legacy_anomalies": [],
+        "cohort_2023_rows": 1307423,
+        "cohort_2024_rows": 1349120,
+        "cohort_diff": {
+          "cohort_2022_policies": 2075516,
+          "n_RE": 1697831,
+          "n_union": 1697831,
+          "abs_diff": 0,
+          "pct_of_2022_cohort": 0.0,
+          "pct_of_RE": 0.0
+        },
+        "verdict": "SURVIVES"
+      },
+      "real": {
+        "tag": "real",
+        "codes": {
+          "(null)": {
+            "policy_rows": 1,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "1": {
+            "policy_rows": 899593,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1309,
+            "claim_first_loss_month": "2022-01"
+          },
+          "2": {
+            "policy_rows": 60323,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 105,
+            "claim_first_loss_month": "2022-01"
+          },
+          "5": {
+            "policy_rows": 5,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "6": {
+            "policy_rows": 601,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 1.0174773538611813e-05,
+            "share_2024_cohort": 5.635076661696059e-06,
+            "claim_rows": 5,
+            "claim_first_loss_month": "2022-09"
+          },
+          "7": {
+            "policy_rows": 1257928,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 256,
+            "claim_first_loss_month": "2022-01"
+          },
+          "8": {
+            "policy_rows": 1990,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-09"
+          },
+          "9": {
+            "policy_rows": 15,
+            "first_month_any": "2021-02",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "A": {
+            "policy_rows": 447,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "B": {
+            "policy_rows": 207568,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 180,
+            "claim_first_loss_month": "2022-01"
+          },
+          "E": {
+            "policy_rows": 176,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 1,
+            "claim_first_loss_month": "2022-09"
+          },
+          "F": {
+            "policy_rows": 1,
+            "first_month_any": "2021-09",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 0,
+            "claim_first_loss_month": null
+          },
+          "G": {
+            "policy_rows": 26953,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2022-11",
+            "share_2023_cohort": 0.002103271044338756,
+            "share_2024_cohort": 0.0079898343217023,
+            "claim_rows": 1384,
+            "claim_first_loss_month": "2022-04"
+          },
+          "I": {
+            "policy_rows": 215,
+            "first_month_any": "2022-04",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 5.087386769305906e-06,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 11,
+            "claim_first_loss_month": "2022-09"
+          },
+          "R": {
+            "policy_rows": 87908,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-01",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 27,
+            "claim_first_loss_month": "2022-01"
+          },
+          "RE": {
+            "policy_rows": 6020134,
+            "first_month_any": "2021-10",
+            "first_month_ge_1000": "2021-10",
+            "share_2023_cohort": 0.9978814667953533,
+            "share_2024_cohort": 0.992004530601636,
+            "claim_rows": 147699,
+            "claim_first_loss_month": "2022-01"
+          },
+          "S": {
+            "policy_rows": 610,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": null,
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 3,
+            "claim_first_loss_month": "2022-04"
+          },
+          "W": {
+            "policy_rows": 11934,
+            "first_month_any": "2021-01",
+            "first_month_ge_1000": "2021-05",
+            "share_2023_cohort": 0.0,
+            "share_2024_cohort": 0.0,
+            "claim_rows": 15,
+            "claim_first_loss_month": "2022-06"
+          }
+        },
+        "new_candidates": [],
+        "legacy_anomalies": [],
+        "cohort_2023_rows": 1375952,
+        "cohort_2024_rows": 1419679,
+        "cohort_diff": {
+          "cohort_2022_policies": 2117695,
+          "n_RE": 1787369,
+          "n_union": 1787369,
+          "abs_diff": 0,
+          "pct_of_2022_cohort": 0.0,
+          "pct_of_RE": 0.0
+        },
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES"
+    }
+  },
+  "summary": {
+    "admissible": [
+      "ATT-2",
+      "ATT-3",
+      "ATT-6"
+    ],
+    "inadmissible": [
+      "ATT-1",
+      "ATT-4",
+      "ATT-5"
+    ],
+    "verdicts": {
+      "ATT-1": "INADMISSIBLE",
+      "ATT-2": "SURVIVES",
+      "ATT-3": "SURVIVES",
+      "ATT-4": "INADMISSIBLE",
+      "ATT-5": "INADMISSIBLE",
+      "ATT-6": "SURVIVES"
+    }
+  },
+  "disclosures": {
+    "att5_backfill_observation": {
+      "what": "RE share among six-state claims whose dateOfLoss precedes 2021-10-01, the published RR2.0 new-business start. Produced by ATT-5's own CONTROL-TRUE, which is a no-op on this window because the in-force RR2.0 exposure share is 0.000000 in every month before 2021-10, so the control reproduces the real data.",
+      "status": "DISCLOSED DATA OBSERVATION, NOT A VERDICT. ATT-5 is INADMISSIBLE; K6 is not adjudicated here.",
+      "rows_pre_reform": 247935,
+      "regime_coded_pre_reform": 247924,
+      "n_RE": 115798,
+      "pct_of_all_pre_reform_rows": 46.705,
+      "pct_of_regime_coded_pre_reform": 46.707,
+      "earliest_RE_coded_loss_date": "2015-01-03",
+      "pct_by_loss_year": {
+        "2015": 27.261,
+        "2016": 33.655,
+        "2017": 47.859,
+        "2018": 51.679,
+        "2019": 51.87,
+        "2020": 65.999,
+        "2021": 68.725
+      },
+      "pct_by_state": {
+        "FL": 48.874,
+        "MS": 55.333,
+        "NC": 53.739,
+        "PR": 34.865,
+        "SC": 39.541,
+        "TX": 45.028
+      },
+      "code_counts": {
+        "RE": 115798,
+        "1": 66410,
+        "7": 41807,
+        "B": 11468,
+        "2": 4951,
+        "R": 3267,
+        "G": 2830,
+        "W": 937,
+        "8": 222,
+        "S": 116,
+        "A": 59,
+        "Q": 20
+      }
+    },
+    "att2_tract_level_degenerate": {
+      "what": "At tract level a tract-by-regime cell panel holds exactly one cell per arm, so the within-arm score is constant and the weighted AUC is 0.5 for both arms by construction.",
+      "max_cells_per_tract_regime": 1,
+      "share_tract_regime_with_one_cell": 1.0,
+      "consequence": "The tract row of the ATT-2 partition table is mechanical, not evidence. The falsification condition uses only the state and county levels, so the verdict is unaffected."
+    },
+    "att1_injection_one_sided": {
+      "what": "The registered blend s(lambda) with lambda in [0, 1] can only raise delta-AUC above the panel's own baseline, so a target below that baseline is unreachable.",
+      "control_false_baseline_delta": 0.0935,
+      "targets_unsolved": [
+        "0.033",
+        "0.05"
+      ],
+      "control_false_se": 0.0365
+    }
+  }
+}

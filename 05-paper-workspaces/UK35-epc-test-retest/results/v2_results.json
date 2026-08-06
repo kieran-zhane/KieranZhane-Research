@@ -1,0 +1,115 @@
+{
+ "paper": "UK-35",
+ "protocol": "adversarial v2",
+ "register": "attacks/ATTACK-REGISTER-V2.md with amendments 1 and 2",
+ "seed": 0,
+ "run": "2026-08-06",
+ "attacks": {
+  "A1": {
+   "claim": "K1",
+   "file": "results/v2/a01_nl_release.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "OVERTURNED"
+  },
+  "A2": {
+   "claim": "K2",
+   "file": "results/v2/a02_method_break.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "WEAKENED"
+  },
+  "A3": {
+   "claim": "K3",
+   "file": "results/v2/a03_trend.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "SURVIVES"
+  },
+  "A4": {
+   "claim": "K4",
+   "file": "results/v2/a04_placebo.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "OVERTURNED"
+  },
+  "A5": {
+   "claim": "K5",
+   "file": "results/v2/a05_least_favourable.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "OVERTURNED"
+  },
+  "A6": {
+   "claim": "K6",
+   "file": "results/v2/a06_bandc.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "SURVIVES"
+  },
+  "A7": {
+   "claim": "K7",
+   "file": "results/v2/a07_asymmetry.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "SURVIVES"
+  },
+  "A8": {
+   "claim": "K8",
+   "file": "results/v2/a08_replay.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "OVERTURNED",
+   "attack_admissible": false,
+   "verdict": "INADMISSIBLE"
+  },
+  "A9": {
+   "claim": "K9",
+   "file": "results/v2/a09_scotland.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "OVERTURNED"
+  },
+  "A10": {
+   "claim": "K10",
+   "file": "results/v2/a10_french_key.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "SURVIVES"
+  },
+  "A11": {
+   "claim": "K11",
+   "file": "results/v2/a11_between_month.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "SURVIVES"
+  },
+  "A12": {
+   "claim": "K12",
+   "file": "results/v2/a12_assessor_profile.json",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "attack_admissible": true,
+   "verdict": "OVERTURNED"
+  }
+ },
+ "tally": {
+  "OVERTURNED": 5,
+  "WEAKENED": 1,
+  "SURVIVES": 5,
+  "INADMISSIBLE": 1
+ },
+ "admissible": 11,
+ "inadmissible": [
+  "A8"
+ ]
+}

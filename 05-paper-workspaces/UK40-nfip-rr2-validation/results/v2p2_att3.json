@@ -1,0 +1,127 @@
+{
+  "attack": "A3",
+  "claim": "C3",
+  "factorial_cells": 128,
+  "dims": {
+    "geo": [
+      "tract",
+      "bg"
+    ],
+    "min_pol": [
+      5,
+      10,
+      20,
+      50
+    ],
+    "score": [
+      "rate",
+      "prem",
+      "bldrate",
+      "resid"
+    ],
+    "year": [
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "control_false": {
+    "per_year": {
+      "2022": {
+        "auc_max": 0.8724279032875235,
+        "cell": "bg/min50/rate",
+        "cells": 6006,
+        "attritional_claims": 963.0
+      },
+      "2023": {
+        "auc_max": 0.8224924343989778,
+        "cell": "bg/min50/resid",
+        "cells": 9297,
+        "attritional_claims": 1233.0
+      },
+      "2024": {
+        "auc_max": 0.7746028225616025,
+        "cell": "bg/min50/prem",
+        "cells": 9282,
+        "attritional_claims": 1387.0
+      },
+      "2025": {
+        "auc_max": 0.836148396067387,
+        "cell": "bg/min50/resid",
+        "cells": 8971,
+        "attritional_claims": 839.0
+      }
+    },
+    "n_years_ge_070": 4,
+    "n_years_ge_065": 4,
+    "n_cells_evaluated": 128,
+    "verdict": "OVERTURNED"
+  },
+  "control_true": {
+    "per_year": {
+      "2022": {
+        "auc_max": 0.5287981315582087,
+        "cell": "tract/min5/resid",
+        "cells": 8445,
+        "attritional_claims": 1217.0
+      },
+      "2023": {
+        "auc_max": 0.5309842194995259,
+        "cell": "tract/min20/resid",
+        "cells": 7200,
+        "attritional_claims": 1401.0
+      },
+      "2024": {
+        "auc_max": 0.5495148519590559,
+        "cell": "tract/min20/bldrate",
+        "cells": 7159,
+        "attritional_claims": 1657.0
+      },
+      "2025": {
+        "auc_max": 0.5591220627234391,
+        "cell": "tract/min10/prem",
+        "cells": 7850,
+        "attritional_claims": 1006.0
+      }
+    },
+    "n_years_ge_070": 0,
+    "n_years_ge_065": 0,
+    "n_cells_evaluated": 128,
+    "verdict": "SURVIVES"
+  },
+  "admissible": true,
+  "real": {
+    "per_year": {
+      "2022": {
+        "auc_max": 0.6555366802921332,
+        "cell": "bg/min50/rate",
+        "cells": 6006,
+        "attritional_claims": 963.0
+      },
+      "2023": {
+        "auc_max": 0.5718627588898559,
+        "cell": "bg/min50/rate",
+        "cells": 9297,
+        "attritional_claims": 1233.0
+      },
+      "2024": {
+        "auc_max": 0.6407664284426519,
+        "cell": "bg/min50/rate",
+        "cells": 9282,
+        "attritional_claims": 1387.0
+      },
+      "2025": {
+        "auc_max": 0.5524110157166681,
+        "cell": "bg/min10/rate",
+        "cells": 15793,
+        "attritional_claims": 984.0
+      }
+    },
+    "n_years_ge_070": 0,
+    "n_years_ge_065": 1,
+    "n_cells_evaluated": 128,
+    "verdict": "SURVIVES"
+  },
+  "verdict": "SURVIVES"
+}

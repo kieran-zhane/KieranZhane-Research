@@ -1,0 +1,38 @@
+{
+  "epoch_pin": {
+    "epoch": "1970-01-01",
+    "deb_days_min_date": "1982-08-15",
+    "deb_days_max_date": "2026-05-09",
+    "expected": [
+      "1982-08-15",
+      "2026-05-09"
+    ],
+    "ok": true
+  },
+  "s3_definition": "cell = NAF section (22 levels, X = unclassified) x age band at window start (0-5y, 5-15y, 15-30y, 30y+) x commune size band of the EXPOSURE commune (alive establishments at 2023-07-01: <100, 100-499, 500-4999, 5000+); direct standardisation of the control rate to the exposed cell distribution",
+  "reproduction": {
+    "n_exposed": 367048,
+    "cells_used": 310,
+    "excess_etab_per_1000": -0.04034103162404469,
+    "excess_siege_per_1000": -0.36089974458346047,
+    "wedge_per_1000": 0.3205587129594158,
+    "frozen": {
+      "n_exposed": 367048,
+      "cells_used": 310,
+      "excess_etab_per_1000": -0.04034103162404469,
+      "excess_siege_per_1000": -0.36089974458346047,
+      "wedge_per_1000": 0.3205587129594158
+    },
+    "ok": true
+  },
+  "bootstrap_check": {
+    "ci95": [
+      -0.7034588236880305,
+      0.5760987762870063
+    ],
+    "frozen_ci95": [
+      -0.7034588236880305,
+      0.5760987762870063
+    ]
+  }
+}

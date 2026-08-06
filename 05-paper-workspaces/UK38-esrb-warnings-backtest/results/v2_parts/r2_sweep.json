@@ -1,0 +1,588 @@
+{
+  "summary": {
+    "MDE_as_informativeness": {
+      "total": 33,
+      "by_file": {
+        "RESULTS.md": 4,
+        "STAGE0.md": 8,
+        "SPEC.md": 4,
+        "manuscript/MANUSCRIPT.md": 17
+      }
+    },
+    "MDE_0_58_vs_1_12": {
+      "total": 7,
+      "by_file": {
+        "RESULTS.md": 4,
+        "STAGE0.md": 1,
+        "manuscript/MANUSCRIPT.md": 2
+      }
+    },
+    "firstness": {
+      "total": 9,
+      "by_file": {
+        "STAGE0.md": 1,
+        "SPEC.md": 2,
+        "manuscript/MANUSCRIPT.md": 6
+      }
+    },
+    "finding6_binary": {
+      "total": 7,
+      "by_file": {
+        "RESULTS.md": 3,
+        "STAGE0.md": 1,
+        "manuscript/MANUSCRIPT.md": 3
+      }
+    },
+    "finding7_prophecy": {
+      "total": 11,
+      "by_file": {
+        "RESULTS.md": 2,
+        "STAGE0.md": 2,
+        "SPEC.md": 1,
+        "manuscript/MANUSCRIPT.md": 6
+      }
+    },
+    "finding4_intensity": {
+      "total": 7,
+      "by_file": {
+        "RESULTS.md": 3,
+        "manuscript/MANUSCRIPT.md": 4
+      }
+    },
+    "flagged_not_claimed": {
+      "total": 3,
+      "by_file": {
+        "RESULTS.md": 1,
+        "manuscript/MANUSCRIPT.md": 2
+      }
+    },
+    "berger_transfer": {
+      "total": 5,
+      "by_file": {
+        "manuscript/MANUSCRIPT.md": 5
+      }
+    },
+    "rose_spiegel_frankel": {
+      "total": 3,
+      "by_file": {
+        "manuscript/MANUSCRIPT.md": 3
+      }
+    },
+    "practice_implications": {
+      "total": 3,
+      "by_file": {
+        "RESULTS.md": 1,
+        "manuscript/MANUSCRIPT.md": 2
+      }
+    },
+    "dsr_and_mir_horse_race_rows": {
+      "total": 2,
+      "by_file": {
+        "RESULTS.md": 1,
+        "manuscript/MANUSCRIPT.md": 1
+      }
+    },
+    "appendixB_strata": {
+      "total": 4,
+      "by_file": {
+        "manuscript/MANUSCRIPT.md": 4
+      }
+    }
+  },
+  "hits": {
+    "MDE_as_informativeness": [
+      {
+        "file": "RESULTS.md",
+        "line": 74,
+        "text": "The null is informative. The conditioned design's MDE at 80 per cent power is"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 159,
+        "text": "MDE of 0.83 pp."
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 166,
+        "text": "p 0.266. The MDEs on the deterioration-share difference are +0.46 and +0.34, so a"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 233,
+        "text": "-0.02 pp (se 0.21, permutation p 0.92, MDE 0.58 pp against a realised spread of"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 104,
+        "text": "- Binary contingency, EBA (15 vs 9, control deterioration share 0.11): MDE"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 106,
+        "text": "SILC (15 vs 13, base 0.23): MDE +0.47. The binary design is honest but"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 109,
+        "text": "- Continuous, EBA (cross-country sd 1.12pp): MDE 1.32pp difference in mean"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 110,
+        "text": "change. SILC (sd 0.87pp): MDE 0.92pp. These MDEs are the size of the"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 114,
+        "text": "- Rank design at union coverage (n 29): minimum detectable Spearman rho 0.55."
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 120,
+        "text": "honest-null-with-MDE shape the scout pre-accepted."
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 128,
+        "text": "selection confounder and a feasible matching strategy are computed; the MDEs"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 132,
+        "text": "1. Binary-arm power. MDE of roughly +0.46 on the deterioration share means"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 21,
+        "text": "supervisor, honestly, with MDEs); this internationalises it across 25+ countries at"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 101,
+        "text": "binding: with about 30 countries this may be an honest-null-with-MDE paper, and"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 109,
+        "text": "- MDE reported for every null claim; exact small-sample rank inference (UK-2"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 133,
+        "text": "the MDE for the warned/unwarned difference and whether an honest null is"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "text": "Between 2016 and 2021 the European Systemic Risk Board issued 26 dated, country-specific residential real estate warnings and recommendations across 18 countrie"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 24,
+        "text": "The result is that the attack succeeds and the paper's headline changes. The unconditional contrast is real: warned countries' defaulted shares moved 1.00 perce"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 28,
+        "text": "Nor is the null the first cross-country null on pre-crisis vulnerability rankings. Rose and Spiegel tested more than sixty candidate indicators against the inci"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 46,
+        "text": "The canonical cross-country informative null belongs to Rose and Spiegel, who tested a very large set of candidate pre-crisis vulnerability indicators against t"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 66,
+        "text": "Four things are defensible as first, and nothing beyond them is claimed. First, the audit object: the first confrontation of a macroprudential authority's issue"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 163,
+        "text": "A null claim without a power statement is not a claim, and every null in this paper carries one. For a conditioned specification with estimated standard error $"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 165,
+        "text": "$$ \\mathrm{MDE} \\;=\\; \\left( z_{0.975} + z_{0.80} \\right)\\, \\widehat{\\mathrm{se}}(\\hat\\beta) \\;\\approx\\; 2.802 \\; \\widehat{\\mathrm{se}}(\\hat\\beta) . $$"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 169,
+        "text": "$$ \\mathrm{MDE}_{2} \\;=\\; 2.802 \\; s \\, \\sqrt{ \\frac{1}{n_1} + \\frac{1}{n_0} } . $$"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 171,
+        "text": "A null is called informative in this paper only when its minimum detectable effect is small relative to the realised cross-country dispersion of the outcome, so"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 173,
+        "text": "For rank designs the analogous quantity is the minimum detectable Spearman correlation, computed on the Fisher z scale as"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 229,
+        "text": "The null this leaves behind is informative, and the arithmetic is worth stating explicitly because it is the paper's defence against the Rose and Spiegel versus"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 286,
+        "text": "It is not a different result. Conditioned on the same three confounders as S3, on the rank scale with Freedman-Lane inference, the intensity design gives a perm"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 302,
+        "text": "No specification moves it, on either scale, with permutation p-values running from 0.126 to 0.596 across the whole table. The two-systems-agree robustness claim"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 308,
+        "text": "The minimum detectable differences in deterioration share at these group sizes are +0.46 and +0.34 respectively. A null in either table is therefore uninformati"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 372,
+        "text": "The sample is 24 countries on the primary leg. All inference here is exact or permutation-based and no asymptotic p-value is load-bearing, but no amount of corr"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 392,
+        "text": "That null is informative rather than merely unrejected. Its minimum detectable effect of 0.58 percentage points, 0.63 dropping the thin cells and 0.83 in the in"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 484,
+        "text": "The range is [-0.120, +0.120], reached by dropping Lithuania and Hungary respectively. No single country moves the estimate more than 0.14 percentage points fro"
+      }
+    ],
+    "MDE_0_58_vs_1_12": [
+      {
+        "file": "RESULTS.md",
+        "line": 75,
+        "text": "0.58 pp (drop-thin 0.63 pp), against a realised cross-country outcome spread of sd"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 76,
+        "text": "1.12 pp: the data can exclude a warned-country excess deterioration of half the"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 233,
+        "text": "-0.02 pp (se 0.21, permutation p 0.92, MDE 0.58 pp against a realised spread of"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 234,
+        "text": "1.12 pp), and the scoreboard's household-credit-growth indicator alone carries the"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 111,
+        "text": "realised cross-country spread, so a continuous null IS informative: it"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "text": "Between 2016 and 2021 the European Systemic Risk Board issued 26 dated, country-specific residential real estate warnings and recommendations across 18 countrie"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 229,
+        "text": "The null this leaves behind is informative, and the arithmetic is worth stating explicitly because it is the paper's defence against the Rose and Spiegel versus"
+      }
+    ],
+    "firstness": [
+      {
+        "file": "STAGE0.md",
+        "line": 82,
+        "text": "actually bites in the first cut is different and is recorded as a G2"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 64,
+        "text": "1. UK-8 (in-programme, submission-ready): first backtest of a supervisory climate"
+      },
+      {
+        "file": "SPEC.md",
+        "line": 131,
+        "text": "same for unwarned controls; (3) the first-cut warned x deterioration contingency"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 28,
+        "text": "Nor is the null the first cross-country null on pre-crisis vulnerability rankings. Rose and Spiegel tested more than sixty candidate indicators against the inci"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 42,
+        "text": "What none of this literature does is confront the issued acts with outcomes. The Board's February 2024 follow-up report re-assesses stock and cyclical vulnerabi"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 66,
+        "text": "Four things are defensible as first, and nothing beyond them is claimed. First, the audit object: the first confrontation of a macroprudential authority's issue"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 68,
+        "text": "Three things are not defensible and are not claimed. The mechanism half is not a discovery [10, 15, 16], and inside the Board's own lineage it was already known"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 113,
+        "text": "The second measurement system is a household survey rather than a bank return, and its independence from the first is the point. It is timed by survey year rath"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 362,
+        "text": "Lepers and Thiemann's analysis of pathways to macroprudential action and inaction across 17 European Union countries [19] makes the reason plain: the decision t"
+      }
+    ],
+    "finding6_binary": [
+      {
+        "file": "RESULTS.md",
+        "line": 161,
+        "text": "## Finding 6 - the binary designs are furniture, as the gate said"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 163,
+        "text": "Deterioration shares with Wilson 95 per cent intervals: any-rise, warned 8/15"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 164,
+        "text": "(0.53, [0.30, 0.75]) vs controls 1/9 (0.11, [0.02, 0.43]), Fisher p 0.080; at a"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 72,
+        "text": "deteriorated vs controls 3/13 (Fisher p 0.435); warned median +0.0pp vs"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 32,
+        "text": "Seven findings follow. Finding 1 is the headline and is stated with the attack already run. Finding 2 establishes what the warned set was actually selected on, "
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 304,
+        "text": "### 5.6 Finding 6: the binary designs are furniture, and we say so"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 306,
+        "text": "For completeness, and because the gate that opened this project specified them, the binary contingency designs are reported here and used nowhere. Counting any "
+      }
+    ],
+    "finding7_prophecy": [
+      {
+        "file": "RESULTS.md",
+        "line": 169,
+        "text": "## Finding 7 (RQ3) - the self-defeating-prophecy bound"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 173,
+        "text": "borrower-based measure in force by end-2022 (share 0.61, Wilson [0.39, 0.80]);"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 160,
+        "text": "- ESRB follow-up compliance reports digitised for the RQ3 self-defeating"
+      },
+      {
+        "file": "STAGE0.md",
+        "line": 161,
+        "text": "prophecy bounds."
+      },
+      {
+        "file": "SPEC.md",
+        "line": 36,
+        "text": "compliance reports), reported as bounds on a self-defeating-prophecy account,"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 32,
+        "text": "Seven findings follow. Finding 1 is the headline and is stated with the attack already run. Finding 2 establishes what the warned set was actually selected on, "
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 310,
+        "text": "### 5.7 Finding 7: the self-defeating-prophecy bound"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 314,
+        "text": "From the Board's own database of national macroprudential measures, whose borrower-based sheet carries 200 measures across 28 countries, 11 of the 18 warned cou"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 316,
+        "text": "Among warned countries the acting group shows no lower realised deterioration than the non-acting group. On the banking outcome the medians are +0.06 percentage"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 360,
+        "text": "Section 5.7 reports that 11 of 18 warned countries had a post-warning borrower-based measure in force by the end of 2022, and that the acting group shows no low"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 362,
+        "text": "Lepers and Thiemann's analysis of pathways to macroprudential action and inaction across 17 European Union countries [19] makes the reason plain: the decision t"
+      }
+    ],
+    "finding4_intensity": [
+      {
+        "file": "RESULTS.md",
+        "line": 142,
+        "text": "## Finding 4 - the warning-intensity rank design dies under the same conditioning"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 144,
+        "text": "Number of acts received (0 to 3) against the deterioration rank: rho +0.544"
+      },
+      {
+        "file": "RESULTS.md",
+        "line": 147,
+        "text": "the intensity design gives p 0.085. The intensity gradient is the same selection"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 32,
+        "text": "Seven findings follow. Finding 1 is the headline and is stated with the attack already run. Finding 2 establishes what the warned set was actually selected on, "
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 282,
+        "text": "### 5.4 Finding 4: the intensity design dies under the same conditioning"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 284,
+        "text": "A natural refinement of the binary design is a dose-response one. Countries received between zero and three acts across the three cohorts, and the number receiv"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 286,
+        "text": "It is not a different result. Conditioned on the same three confounders as S3, on the rank scale with Freedman-Lane inference, the intensity design gives a perm"
+      }
+    ],
+    "flagged_not_claimed": [
+      {
+        "file": "RESULTS.md",
+        "line": 88,
+        "text": "unstable across cuts, has no level-scale counterpart, and fails to replicate in the"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 12,
+        "text": "Between 2016 and 2021 the European Systemic Risk Board issued 26 dated, country-specific residential real estate warnings and recommendations across 18 countrie"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 231,
+        "text": "The standing least-favourable-cut rule applies in both directions, and we apply it in both. For the original positive claim the least favourable conditioned cut"
+      }
+    ],
+    "berger_transfer": [
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 26,
+        "text": "The claim this supports is narrower and older than it first appears, and we state it in the form it inherits. Berger, Davies and Flannery asked whether confiden"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 48,
+        "text": "The proposition the paper actually establishes has a still older template. Berger, Davies and Flannery tested whether confidential supervisory assessments of ba"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 68,
+        "text": "Three things are not defensible and are not claimed. The mechanism half is not a discovery [10, 15, 16], and inside the Board's own lineage it was already known"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 328,
+        "text": "This is the macroprudential analogue of Berger, Davies and Flannery's microprudential result [6], and the analogy is close enough to be worth spelling out. Thei"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 410,
+        "text": "[6] Berger, A. N., Davies, S. M., and Flannery, M. J. (2000). Comparing Market and Supervisory Assessments of Bank Performance: Who Knows What When? Journal of "
+      }
+    ],
+    "rose_spiegel_frankel": [
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 28,
+        "text": "Nor is the null the first cross-country null on pre-crisis vulnerability rankings. Rose and Spiegel tested more than sixty candidate indicators against the inci"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 46,
+        "text": "The canonical cross-country informative null belongs to Rose and Spiegel, who tested a very large set of candidate pre-crisis vulnerability indicators against t"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 229,
+        "text": "The null this leaves behind is informative, and the arithmetic is worth stating explicitly because it is the paper's defence against the Rose and Spiegel versus"
+      }
+    ],
+    "practice_implications": [
+      {
+        "file": "RESULTS.md",
+        "line": 191,
+        "text": "`data/raw/MANIFEST.md`. About 6.7 MB new at G1."
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 328,
+        "text": "This is the macroprudential analogue of Berger, Davies and Flannery's microprudential result [6], and the analogy is close enough to be worth spelling out. Thei"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 378,
+        "text": "### 6.7 Implications for macroprudential practice"
+      }
+    ],
+    "dsr_and_mir_horse_race_rows": [
+      {
+        "file": "RESULTS.md",
+        "line": 129,
+        "text": "| BIS household DSR 2021Q4 | +0.39 (12) | 0.215 | +0.73 (11) | 0.013 |"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 274,
+        "text": "| BIS household DSR 2021Q4 | +0.39 | 0.215 | 12 | +0.73 | 0.013 | 11 |"
+      }
+    ],
+    "appendixB_strata": [
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 256,
+        "text": "The starting-level strata make attack 2 visible without any modelling at all. Among the 13 countries starting below 1 per cent, the 10 warned move by a median o"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 486,
+        "text": "### Appendix B. Starting-level strata"
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 488,
+        "text": "Table A2 shows the outcome by starting-level stratum without any modelling, which is the visible form of attack 2."
+      },
+      {
+        "file": "manuscript/MANUSCRIPT.md",
+        "line": 490,
+        "text": "Table A2. Median change in the defaulted share 2021Q4 to 2025Q2 by 2021Q4 starting-level stratum, percentage points."
+      }
+    ]
+  }
+}

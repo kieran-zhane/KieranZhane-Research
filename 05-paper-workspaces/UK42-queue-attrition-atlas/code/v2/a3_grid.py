@@ -124,16 +124,35 @@ def build_grid(subs, ie_cells, horizons, us_override=None):
 
 
 def verdict_of(cells):
+    """Amendment 1 B2: the condition is two-sided. OVERTURNED if any retained
+    stage-matched cell has an interval lower bound strictly above 1.00, or if any
+    has an interval upper bound strictly below 1.00. The winning cut names the
+    direction it breached."""
     sm = [c for c in cells if c["stage"] == "from_signed_agreement"]
-    over = [c for c in sm if c["lo"] is not None and c["lo"] > 1.00]
+    over_hi = [c for c in sm if c["lo"] is not None and c["lo"] > 1.00]
+    over_lo = [c for c in sm if c["hi"] is not None and c["hi"] < 1.00]
+    over = over_hi + over_lo
     if over:
         v = "OVERTURNED"
     elif any(c["ratio"] is not None and c["ratio"] > 2.00 for c in cells):
         v = "WEAKENED"
     else:
         v = "SURVIVES"
-    best = max(sm, key=lambda c: (c["lo"] if c["lo"] is not None else -1)) if sm else None
-    return v, best, len(sm), len(over)
+    best = None
+    if sm:
+        b_hi = max(sm, key=lambda c: (c["lo"] if c["lo"] is not None else -1))
+        b_lo = min(sm, key=lambda c: (c["hi"] if c["hi"] is not None
+                                      else float("inf")))
+        cand = []
+        if b_hi["lo"] is not None:
+            cand.append((b_hi["lo"] - 1.00, "lower bound above 1.00", b_hi))
+        if b_lo["hi"] is not None:
+            cand.append((1.00 - b_lo["hi"], "upper bound below 1.00", b_lo))
+        margin, direction, cell = max(cand, key=lambda t: t[0])
+        best = dict(cell)
+        best["breach_direction"] = direction
+        best["margin_from_parity"] = r4(margin)
+    return v, best, len(sm), len(over), len(over_hi), len(over_lo)
 
 
 def synth_ie(k_exit, ie):
@@ -172,11 +191,14 @@ if __name__ == "__main__":
 
     print("-- controls first, before the real data --")
     cf_cells = build_grid(subs, synth_ie(0, ie), horizons)
-    vf, bf, nsm, nov = verdict_of(cf_cells)
+    vf, bf, nsm, nov, nhi, nlo = verdict_of(cf_cells)
     print(f"A3 control claim-false (synthetic IE 0/28): cells={len(cf_cells)} "
-          f"stage-matched={nsm} breaching={nov} -> {vf} (required OVERTURNED)")
+          f"stage-matched={nsm} breaching={nov} (lo>1: {nhi}, hi<1: {nlo}) "
+          f"-> {vf} (required OVERTURNED)")
     out["control_claim_false"] = {"verdict": vf, "n_cells": len(cf_cells),
                                   "n_stage_matched": nsm, "n_breaching": nov,
+                                  "n_breaching_lo_gt_1": nhi,
+                                  "n_breaching_hi_lt_1": nlo,
                                   "winning_cut": bf}
 
     gen = np.random.default_rng(SEED)
@@ -189,22 +211,26 @@ if __name__ == "__main__":
         return drawn[key]
 
     ct_cells = build_grid(subs, synth_ie(6, ie), horizons, us_override=override)
-    vt, bt, nsm2, nov2 = verdict_of(ct_cells)
+    vt, bt, nsm2, nov2, nhi2, nlo2 = verdict_of(ct_cells)
     n_pt2 = sum(1 for c in ct_cells if c["ratio"] is not None and c["ratio"] > 2.0)
     print(f"A3 control claim-true (synthetic IE 6/28, US ~ Bin(n, 6/28)): "
-          f"cells={len(ct_cells)} breaching lo>1: {nov2}; cells with point "
-          f"ratio>2: {n_pt2} -> {vt} (required SURVIVES)")
+          f"cells={len(ct_cells)} breaching {nov2} (lo>1: {nhi2}, hi<1: {nlo2}); "
+          f"cells with point ratio>2: {n_pt2} -> {vt} (required SURVIVES)")
     out["control_claim_true"] = {"verdict": vt, "n_cells": len(ct_cells),
-                                 "n_breaching": nov2, "n_point_ratio_gt2": n_pt2,
+                                 "n_breaching": nov2,
+                                 "n_breaching_lo_gt_1": nhi2,
+                                 "n_breaching_hi_lt_1": nlo2,
+                                 "n_point_ratio_gt2": n_pt2,
                                  "winning_cut": bt}
 
     admissible = (vf == "OVERTURNED" and vt == "SURVIVES")
     out["admissible"] = bool(admissible)
 
     cells = build_grid(subs, ie_real, horizons)
-    v, best, nsm3, nov3 = verdict_of(cells)
+    v, best, nsm3, nov3, nhi3, nlo3 = verdict_of(cells)
     out["real"] = {"verdict": v, "n_cells": len(cells), "n_stage_matched": nsm3,
-                   "n_breaching_lo_gt_1": nov3, "winning_cut": best,
+                   "n_breaching": nov3, "n_breaching_lo_gt_1": nhi3,
+                   "n_breaching_hi_lt_1": nlo3, "winning_cut": best,
                    "top10_stage_matched": sorted(
                        [c for c in cells if c["stage"] == "from_signed_agreement"],
                        key=lambda c: -(c["lo"] if c["lo"] is not None else -1))[:10]}
@@ -212,15 +238,17 @@ if __name__ == "__main__":
     # capacity-Wilson deviation, so it shows whether the verdict depends on it.
     proj = [c for c in cells if c["stage"] == "from_signed_agreement"
             and c["basis"] == "project"]
-    proj_over = [c for c in proj if c["lo"] is not None and c["lo"] > 1.00]
+    proj_over = [c for c in proj if (c["lo"] is not None and c["lo"] > 1.00)
+                 or (c["hi"] is not None and c["hi"] < 1.00)]
     out["real"]["project_basis_only"] = {
         "n_stage_matched": len(proj), "n_breaching": len(proj_over),
         "winning_cut": max(proj, key=lambda c: c["lo"]) if proj else None}
     adv = [c for c in proj if c["footprint"] == "iso_complete"
            and c["tech"] == "pooled" and c["h"] == 3.1 and c["ie_def"] == "strict"]
     out["real"]["adversary_expected_cell"] = adv[0] if adv else None
-    print(f"A3 REAL: cells={len(cells)} stage-matched={nsm3} with lower bound "
-          f"above 1.00: {nov3} -> {v}")
+    print(f"A3 REAL: cells={len(cells)} stage-matched={nsm3} breaching {nov3} "
+          f"(lower bound above 1.00: {nhi3}, upper bound below 1.00: {nlo3}) "
+          f"-> {v}")
     print("A3 winning cut:", best)
     print("A3 project-basis only: breaching "
           f"{len(proj_over)}/{len(proj)}; winner "

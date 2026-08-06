@@ -1,6 +1,7 @@
 {
  "paper": "UK-36",
  "protocol": "ADVERSARIAL-PROTOCOL-V2",
+ "register": "attacks/ATTACK-REGISTER-V2.md including AMENDMENT 1",
  "seed": 0,
  "role": "ANALYST",
  "delta_per_10pp": 0.1,
@@ -458,63 +459,309 @@
    "statistic": {
     "S0": 0.9672,
     "offgas_control": 1.2144,
-    "n_nongas_reversers": 2
+    "counted_set_size": 7,
+    "n_reversers_in_S": 2
    },
-   "registered_threshold": "OVERTURNED if two or more of the six non-off-gas single-fuel controls reverse (S0 at or below 1.000 rising to at or above 1.150); WEAKENED if exactly one does; else SURVIVES",
+   "registered_threshold": "counted set S = fuel categories excluding `unknown` and excluding any with |corr(share_f, offgas_share)| >= 0.95; OVERTURNED if two or more members of S reverse (S0 at or below 1.000 rising to at or above 1.150); WEAKENED if exactly one; else SURVIVES; A2 deleted and C2 dropped if len(S) < 3",
    "verdict_real": "OVERTURNED",
    "control_false_verdict": "SURVIVES",
    "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
    "admissible": false,
    "detail": {
-    "fuel_categories": [
+    "amendment": "AMENDMENT 1 A1.2, restated counted set",
+    "distinct_fuel_values": [
      "community",
      "electricity",
      "lpg",
      "mains_gas",
      "oil",
      "other",
-     "solid_biomass"
+     "solid_biomass",
+     "unknown"
     ],
+    "unknown_mean_share": 0.016255,
     "real": {
-     "S0": 0.9672,
-     "fsh_community": 0.9534,
-     "fsh_electricity": 1.0061,
-     "fsh_lpg": 1.197,
-     "fsh_mains_gas": 1.0755,
-     "fsh_oil": 1.2133,
-     "fsh_other": 0.9674,
-     "fsh_solid_biomass": 1.0884,
-     "offgas_share": 1.2144
+     "tag": "real",
+     "counted_set": [
+      "fsh_community",
+      "fsh_electricity",
+      "fsh_lpg",
+      "fsh_mains_gas",
+      "fsh_oil",
+      "fsh_other",
+      "fsh_solid_biomass"
+     ],
+     "excluded": [
+      {
+       "fuel": "unknown",
+       "reason": "missingness indicator, not a fuel",
+       "corr": -0.024817
+      }
+     ],
+     "table": [
+      {
+       "fuel": "community",
+       "mean_share": 0.003427,
+       "min_share": 0.0,
+       "max_share": 0.090485,
+       "corr_with_offgas_share": 0.13394
+      },
+      {
+       "fuel": "electricity",
+       "mean_share": 0.13733,
+       "min_share": 0.008055,
+       "max_share": 0.855932,
+       "corr_with_offgas_share": 0.657014
+      },
+      {
+       "fuel": "lpg",
+       "mean_share": 0.008929,
+       "min_share": 0.0,
+       "max_share": 0.149217,
+       "corr_with_offgas_share": 0.686628
+      },
+      {
+       "fuel": "mains_gas",
+       "mean_share": 0.788843,
+       "min_share": 0.0,
+       "max_share": 0.97791,
+       "corr_with_offgas_share": -0.916075
+      },
+      {
+       "fuel": "oil",
+       "mean_share": 0.039034,
+       "min_share": 0.0,
+       "max_share": 0.418977,
+       "corr_with_offgas_share": 0.843258
+      },
+      {
+       "fuel": "other",
+       "mean_share": 8e-06,
+       "min_share": 0.0,
+       "max_share": 0.015909,
+       "corr_with_offgas_share": 0.03889
+      },
+      {
+       "fuel": "solid_biomass",
+       "mean_share": 0.006173,
+       "min_share": 0.0,
+       "max_share": 0.092639,
+       "corr_with_offgas_share": 0.621141
+      },
+      {
+       "fuel": "unknown",
+       "mean_share": 0.016255,
+       "min_share": 0.0,
+       "max_share": 0.61828,
+       "corr_with_offgas_share": -0.024817
+      }
+     ],
+     "rr": {
+      "S0": 0.9672,
+      "fsh_community": 0.9534,
+      "fsh_electricity": 1.0061,
+      "fsh_lpg": 1.197,
+      "fsh_mains_gas": 1.0755,
+      "fsh_oil": 1.2133,
+      "fsh_other": 0.9674,
+      "fsh_solid_biomass": 1.0884,
+      "offgas_share": 1.2144,
+      "fsh_unknown": 0.9734
+     },
+     "reversers": [
+      "fsh_lpg",
+      "fsh_oil"
+     ],
+     "n_counted": 7,
+     "verdict": "OVERTURNED"
     },
-    "real_reversers": [
-     "fsh_lpg",
-     "fsh_oil"
-    ],
     "control_false": {
-     "S0": 0.9474,
-     "fsh_community": 0.975,
-     "fsh_electricity": 0.9619,
-     "fsh_lpg": 0.9797,
-     "fsh_mains_gas": 0.976,
-     "fsh_oil": 0.9879,
-     "fsh_other": 0.9664,
-     "fsh_solid_biomass": 0.9907,
-     "offgas_share": 1.1658
+     "tag": "control_false",
+     "counted_set": [
+      "fsh_community",
+      "fsh_electricity",
+      "fsh_lpg",
+      "fsh_mains_gas",
+      "fsh_oil",
+      "fsh_other",
+      "fsh_solid_biomass"
+     ],
+     "excluded": [
+      {
+       "fuel": "unknown",
+       "reason": "missingness indicator, not a fuel",
+       "corr": -0.024817
+      }
+     ],
+     "table": [
+      {
+       "fuel": "community",
+       "mean_share": 0.003423,
+       "min_share": -0.008705,
+       "max_share": 0.01678,
+       "corr_with_offgas_share": -0.240314
+      },
+      {
+       "fuel": "electricity",
+       "mean_share": 0.137895,
+       "min_share": -0.106372,
+       "max_share": 0.330007,
+       "corr_with_offgas_share": -0.232663
+      },
+      {
+       "fuel": "lpg",
+       "mean_share": 0.009023,
+       "min_share": -0.0368,
+       "max_share": 0.050565,
+       "corr_with_offgas_share": -0.237694
+      },
+      {
+       "fuel": "mains_gas",
+       "mean_share": 0.787661,
+       "min_share": 0.289463,
+       "max_share": 1.206504,
+       "corr_with_offgas_share": -0.242419
+      },
+      {
+       "fuel": "oil",
+       "mean_share": 0.039103,
+       "min_share": -0.145724,
+       "max_share": 0.211696,
+       "corr_with_offgas_share": -0.24104
+      },
+      {
+       "fuel": "other",
+       "mean_share": 9e-06,
+       "min_share": -0.000994,
+       "max_share": 0.000882,
+       "corr_with_offgas_share": -0.240838
+      },
+      {
+       "fuel": "solid_biomass",
+       "mean_share": 0.006163,
+       "min_share": -0.024031,
+       "max_share": 0.037664,
+       "corr_with_offgas_share": -0.241197
+      },
+      {
+       "fuel": "unknown",
+       "mean_share": 0.016255,
+       "min_share": 0.0,
+       "max_share": 0.61828,
+       "corr_with_offgas_share": -0.024817
+      }
+     ],
+     "rr": {
+      "S0": 0.9474,
+      "fsh_community": 0.975,
+      "fsh_electricity": 0.9619,
+      "fsh_lpg": 0.9797,
+      "fsh_mains_gas": 0.976,
+      "fsh_oil": 0.9879,
+      "fsh_other": 0.9664,
+      "fsh_solid_biomass": 0.9907,
+      "offgas_share": 1.1658,
+      "fsh_unknown": 0.9726
+     },
+     "reversers": [],
+     "n_counted": 7,
+     "verdict": "SURVIVES"
     },
-    "control_false_reversers": [],
     "control_true": {
-     "S0": 0.5698,
-     "fsh_community": 0.5849,
-     "fsh_electricity": 0.7842,
-     "fsh_lpg": 1.0488,
-     "fsh_mains_gas": 0.8453,
-     "fsh_oil": 1.113,
-     "fsh_solid_biomass": 0.6631,
-     "offgas_share": 1.1976
+     "tag": "control_true",
+     "counted_set": [
+      "fsh_community",
+      "fsh_electricity",
+      "fsh_lpg",
+      "fsh_mains_gas",
+      "fsh_oil",
+      "fsh_other",
+      "fsh_solid_biomass"
+     ],
+     "excluded": [
+      {
+       "fuel": "unknown",
+       "reason": "missingness indicator, not a fuel",
+       "corr": -0.024817
+      }
+     ],
+     "table": [
+      {
+       "fuel": "community",
+       "mean_share": 0.003427,
+       "min_share": 0.0,
+       "max_share": 0.090485,
+       "corr_with_offgas_share": 0.13394
+      },
+      {
+       "fuel": "electricity",
+       "mean_share": 0.13733,
+       "min_share": 0.008055,
+       "max_share": 0.855932,
+       "corr_with_offgas_share": 0.657014
+      },
+      {
+       "fuel": "lpg",
+       "mean_share": 0.008929,
+       "min_share": 0.0,
+       "max_share": 0.149217,
+       "corr_with_offgas_share": 0.686628
+      },
+      {
+       "fuel": "mains_gas",
+       "mean_share": 0.788843,
+       "min_share": 0.0,
+       "max_share": 0.97791,
+       "corr_with_offgas_share": -0.916075
+      },
+      {
+       "fuel": "oil",
+       "mean_share": 0.039034,
+       "min_share": 0.0,
+       "max_share": 0.418977,
+       "corr_with_offgas_share": 0.843258
+      },
+      {
+       "fuel": "other",
+       "mean_share": 8e-06,
+       "min_share": 0.0,
+       "max_share": 0.015909,
+       "corr_with_offgas_share": 0.03889
+      },
+      {
+       "fuel": "solid_biomass",
+       "mean_share": 0.006173,
+       "min_share": 0.0,
+       "max_share": 0.092639,
+       "corr_with_offgas_share": 0.621141
+      },
+      {
+       "fuel": "unknown",
+       "mean_share": 0.016255,
+       "min_share": 0.0,
+       "max_share": 0.61828,
+       "corr_with_offgas_share": -0.024817
+      }
+     ],
+     "rr": {
+      "S0": 0.5698,
+      "fsh_community": 0.5849,
+      "fsh_electricity": 0.7842,
+      "fsh_lpg": 1.0488,
+      "fsh_mains_gas": 0.8453,
+      "fsh_oil": 1.113,
+      "fsh_solid_biomass": 0.6631,
+      "offgas_share": 1.1976,
+      "fsh_unknown": 0.4311
+     },
+     "reversers": [],
+     "n_counted": 7,
+     "verdict": "SURVIVES"
     },
-    "control_true_reversers": [],
-    "n_obs": 3424,
-    "n_areas": 312
+    "attack_deleted_len_S_below_3": false,
+    "n_obs": 3424
    }
   },
   "A3": {
@@ -987,9 +1234,11 @@
    "attack": "A8",
    "claim": "C8",
    "statistic": {
-    "objects_enumerated": 12926,
+    "objects_enumerated": 12928,
     "courts_files": 18,
     "cso_cubes": 12908,
+    "decoys_injected": 2,
+    "decoys_flagged": [],
     "hits": 5,
     "hit_ids": [
      "HSQ13",
@@ -999,7 +1248,7 @@
      "HFC2029"
     ]
    },
-   "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES",
+   "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES; plus AMENDMENT A1.4: neither injected decoy may be flagged",
    "verdict_real": "OVERTURNED",
    "control_false_verdict": "OVERTURNED",
    "control_true_verdict": "SURVIVES",
@@ -1007,6 +1256,32 @@
    "control_true_built_as_registered": true,
    "admissible": true,
    "detail": {
+    "amendment": "AMENDMENT 1 A1.4, two injected decoy records",
+    "decoy_records": [
+     {
+      "source": "INJECTED DECOY",
+      "id": "DECOY_GEO_ONLY",
+      "dims": [
+       "County",
+       "Year"
+      ],
+      "labels": [
+       "Average dwelling floor area"
+      ]
+     },
+     {
+      "source": "INJECTED DECOY",
+      "id": "DECOY_CONCEPT_ONLY",
+      "dims": [
+       "State",
+       "Quarter"
+      ],
+      "labels": [
+       "Mortgage arrears over 90 days"
+      ]
+     }
+    ],
+    "conjunction_intact": true,
     "real_hits": [
      {
       "source": "CSO PxStat",
@@ -1075,26 +1350,6 @@
      "courts-service-annual-report-2023",
      "courts-service-annual-report-2024",
      "courts-service-courthouses"
-    ],
-    "courts_files_enumerated": [
-     "/files/annual-report/2017/annual-report-2017.csv",
-     "/files/annual-report/2017/annual-report-2017.json",
-     "/files/annual-report/2018/annual-report-2018.csv",
-     "/files/annual-report/2018/annual-report-2018.json",
-     "/files/annual-report/2019/annual-report-2019.csv",
-     "/files/annual-report/2019/annual-report-2019.json",
-     "/files/annual-report/2020/annual-report-2020.csv",
-     "/files/annual-report/2020/annual-report-2020.json",
-     "/files/annual-report/2021/annual-report-2021.csv",
-     "/files/annual-report/2021/annual-report-2021.json",
-     "/files/annual-report/2022/annual-report-2022.csv",
-     "/files/annual-report/2022/annual-report-2022.json",
-     "/files/annual-report/2023/annual-report-2023.csv",
-     "/files/annual-report/2023/annual-report-2023.json",
-     "/files/annual-report/2024/annual-report-2024.csv",
-     "/files/annual-report/2024/annual-report-2024.json",
-     "/files/court-offices/court-offices.csv",
-     "/files/court-offices/court-offices.json"
     ],
     "statistic_labels_not_fetched_per_cube": true
    }
@@ -1316,12 +1571,8251 @@
      }
     }
    }
+  },
+  "A10": {
+   "attack": "A10",
+   "claim": "C3",
+   "statistic": {
+    "fit_i_year_fe_cum": {
+     "rr": 1.1212,
+     "ci95": [
+      1.0639,
+      1.1816
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    },
+    "fit_ii_area_fe_cum": {
+     "rr": 1.2999,
+     "ci95": [
+      1.1607,
+      1.4558
+     ],
+     "k_params": 323,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": [
+      "offgas_share",
+      "depriv_pctile",
+      "nation",
+      "depriv_x_nation"
+     ]
+    },
+    "fit_iii_published": {
+     "rr": 1.1123,
+     "ci95": [
+      1.0401,
+      1.1895
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    }
+   },
+   "registered_threshold": "OVERTURNED if fit(ii) point < 1.000, or fit(ii) 95pc interval includes 1.000 while fit(i)'s excludes it; WEAKENED if fit(ii) point is more than 0.050 below fit(i) in rate-ratio units while fit(ii) interval still excludes 1.000; else SURVIVES",
+   "verdict_real": "SURVIVES",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": true,
+   "detail": {
+    "delta_per_10pp": 0.1,
+    "units": "share_efg and share_efg_cum on 0-1 proportion scale",
+    "precondition": {
+     "join_rate": 1.0,
+     "unmatched_areas": 0,
+     "between_area_sd_of_area_mean": 0.063133,
+     "mean_within_area_sd": 0.023158,
+     "within_to_between_ratio": 0.3668,
+     "identified_threshold": 0.2,
+     "identified": true
+    },
+    "control_false": {
+     "g_between": 0.181641,
+     "fit_i_achieved": 1.1998,
+     "fits": {
+      "i_year_fe_cum": {
+       "rr": 1.1998,
+       "ci95": [
+        1.1905,
+        1.2092
+       ],
+       "k_params": 16,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": []
+      },
+      "ii_area_fe_cum": {
+       "rr": 1.0266,
+       "ci95": [
+        0.9905,
+        1.064
+       ],
+       "k_params": 323,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": [
+        "offgas_share",
+        "depriv_pctile",
+        "nation",
+        "depriv_x_nation"
+       ]
+      },
+      "iii_year_fe_published": {
+       "rr": 1.2504,
+       "ci95": [
+        1.2383,
+        1.2626
+       ],
+       "k_params": 16,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": []
+      }
+     }
+    },
+    "control_true": {
+     "h_between": 0.182322,
+     "g_within": 0.151611,
+     "fit_ii_achieved": 1.2044,
+     "fits": {
+      "i_year_fe_cum": {
+       "rr": 1.2122,
+       "ci95": [
+        1.2014,
+        1.2231
+       ],
+       "k_params": 16,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": []
+      },
+      "ii_area_fe_cum": {
+       "rr": 1.2044,
+       "ci95": [
+        1.1601,
+        1.2504
+       ],
+       "k_params": 323,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": [
+        "offgas_share",
+        "depriv_pctile",
+        "nation",
+        "depriv_x_nation"
+       ]
+      },
+      "iii_year_fe_published": {
+       "rr": 1.2546,
+       "ci95": [
+        1.2402,
+        1.2691
+       ],
+       "k_params": 16,
+       "n_obs": 3424,
+       "absorbed_by_area_fe": []
+      }
+     }
+    }
+   },
+   "control_false_bisection_target_met": true,
+   "control_false_auxiliary_tolerance_met": false,
+   "control_false_auxiliary_miss": 0.0066,
+   "admissible_strict_construction_tolerances": false
+  },
+  "A11": {
+   "attack": "A11",
+   "claim": "C10",
+   "statistic": {
+    "england_wales": {
+     "n_cells": 168,
+     "n_excluding_one": 105,
+     "f": 0.625
+    },
+    "scotland": {
+     "n_cells": 128,
+     "n_excluding_one": 0,
+     "f": 0.0
+    },
+    "france": {
+     "n_cells": 120,
+     "n_excluding_one": 42,
+     "f": 0.35
+    },
+    "netherlands": {
+     "n_cells": 156,
+     "n_excluding_one": 2,
+     "f": 0.0128
+    }
+   },
+   "registered_threshold": "OVERTURNED if f >= 0.50 in England and Wales; WEAKENED if f in [0.35, 0.50) in England and Wales; SURVIVES if f < 0.35 in every country",
+   "verdict_real": "OVERTURNED",
+   "control_false_verdict": "OVERTURNED",
+   "control_true_verdict": "SURVIVES",
+   "control_false_built_as_registered": true,
+   "control_true_built_as_registered": true,
+   "admissible": true,
+   "detail": {
+    "amendment": "AMENDMENT 1 A11, new claim C10",
+    "cell_counts_match_A9": {
+     "england_wales": true,
+     "scotland": true,
+     "france": true,
+     "netherlands": true
+    },
+    "control_false_f": {
+     "england_wales": {
+      "n_cells": 168,
+      "n_excluding_one": 168,
+      "f": 1.0
+     }
+    },
+    "control_false_requires_f_above_0.90": true,
+    "control_true_f": {
+     "england_wales": {
+      "n_cells": 168,
+      "n_excluding_one": 16,
+      "f": 0.0952
+     }
+    },
+    "control_true_requires_f_below_0.10": true,
+    "cells": {
+     "england_wales": [
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8696,
+       "ci95": [
+        0.7824,
+        0.9665
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8759,
+       "ci95": [
+        0.7986,
+        0.9608
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.8863,
+       "ci95": [
+        0.8121,
+        0.9674
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9047,
+       "ci95": [
+        0.8282,
+        0.9883
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.905,
+       "ci95": [
+        0.8319,
+        0.9846
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9097,
+       "ci95": [
+        0.8406,
+        0.9844
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9106,
+       "ci95": [
+        0.8465,
+        0.9797
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9152,
+       "ci95": [
+        0.8483,
+        0.9874
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9159,
+       "ci95": [
+        0.8326,
+        1.0074
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9165,
+       "ci95": [
+        0.8544,
+        0.9832
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2025",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9176,
+       "ci95": [
+        0.8494,
+        0.9913
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9195,
+       "ci95": [
+        0.8461,
+        0.9992
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9225,
+       "ci95": [
+        0.8361,
+        1.0178
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2025",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9252,
+       "ci95": [
+        0.8632,
+        0.9916
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2025",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9268,
+       "ci95": [
+        0.8661,
+        0.9916
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9274,
+       "ci95": [
+        0.8209,
+        1.0477
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9281,
+       "ci95": [
+        0.8573,
+        1.0047
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9282,
+       "ci95": [
+        0.8305,
+        1.0374
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9321,
+       "ci95": [
+        0.8358,
+        1.0396
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9423,
+       "ci95": [
+        0.8549,
+        1.0385
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.9423,
+       "ci95": [
+        0.8491,
+        1.0458
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.961,
+       "ci95": [
+        0.894,
+        1.033
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9672,
+       "ci95": [
+        0.8872,
+        1.0546
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.974,
+       "ci95": [
+        0.9034,
+        1.0501
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9816,
+       "ci95": [
+        0.9076,
+        1.0616
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 0.982,
+       "ci95": [
+        0.9151,
+        1.0538
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9867,
+       "ci95": [
+        0.8988,
+        1.0832
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9904,
+       "ci95": [
+        0.9047,
+        1.0842
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9936,
+       "ci95": [
+        0.9218,
+        1.071
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9939,
+       "ci95": [
+        0.887,
+        1.1137
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0024,
+       "ci95": [
+        0.9286,
+        1.082
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2025",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0035,
+       "ci95": [
+        0.9241,
+        1.0898
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2025",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0047,
+       "ci95": [
+        0.9234,
+        1.0932
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0072,
+       "ci95": [
+        0.9357,
+        1.0842
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0089,
+       "ci95": [
+        0.9215,
+        1.1047
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0168,
+       "ci95": [
+        0.9466,
+        1.0921
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.017,
+       "ci95": [
+        0.9257,
+        1.1172
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0174,
+       "ci95": [
+        0.928,
+        1.1155
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0199,
+       "ci95": [
+        0.916,
+        1.1355
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0216,
+       "ci95": [
+        0.9409,
+        1.1092
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0227,
+       "ci95": [
+        0.9434,
+        1.1087
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.025,
+       "ci95": [
+        0.9475,
+        1.1089
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0254,
+       "ci95": [
+        0.9443,
+        1.1134
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0257,
+       "ci95": [
+        0.9516,
+        1.1056
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0356,
+       "ci95": [
+        0.9555,
+        1.1225
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0389,
+       "ci95": [
+        0.9457,
+        1.1412
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2025",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0424,
+       "ci95": [
+        0.9484,
+        1.1457
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0431,
+       "ci95": [
+        0.9653,
+        1.127
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0443,
+       "ci95": [
+        0.9504,
+        1.1475
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0479,
+       "ci95": [
+        0.9587,
+        1.1454
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0496,
+       "ci95": [
+        0.9531,
+        1.1558
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0497,
+       "ci95": [
+        0.9584,
+        1.1497
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0556,
+       "ci95": [
+        0.9717,
+        1.1467
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.061,
+       "ci95": [
+        0.9521,
+        1.1824
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0657,
+       "ci95": [
+        0.9887,
+        1.1488
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.0685,
+       "ci95": [
+        0.9815,
+        1.1631
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0696,
+       "ci95": [
+        0.9549,
+        1.1981
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0742,
+       "ci95": [
+        0.9735,
+        1.1853
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.075,
+       "ci95": [
+        0.9637,
+        1.199
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.088,
+       "ci95": [
+        0.953,
+        1.2423
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1046,
+       "ci95": [
+        0.9851,
+        1.2385
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1123,
+       "ci95": [
+        1.0401,
+        1.1895
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1147,
+       "ci95": [
+        1.0035,
+        1.2381
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1266,
+       "ci95": [
+        0.9944,
+        1.2765
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1338,
+       "ci95": [
+        1.062,
+        1.2105
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1386,
+       "ci95": [
+        1.0455,
+        1.24
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1434,
+       "ci95": [
+        1.0516,
+        1.2432
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1435,
+       "ci95": [
+        1.0136,
+        1.2902
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1485,
+       "ci95": [
+        0.9986,
+        1.3209
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.153,
+       "ci95": [
+        1.0717,
+        1.2405
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2025",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1547,
+       "ci95": [
+        1.0592,
+        1.2589
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2025",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.158,
+       "ci95": [
+        1.0612,
+        1.2637
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1592,
+       "ci95": [
+        1.0852,
+        1.2383
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1609,
+       "ci95": [
+        1.0296,
+        1.309
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1651,
+       "ci95": [
+        1.078,
+        1.2591
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1653,
+       "ci95": [
+        1.079,
+        1.2586
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1726,
+       "ci95": [
+        1.0985,
+        1.2516
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1729,
+       "ci95": [
+        1.066,
+        1.2905
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1758,
+       "ci95": [
+        1.0473,
+        1.3201
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1761,
+       "ci95": [
+        1.0705,
+        1.2921
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1796,
+       "ci95": [
+        1.1054,
+        1.2588
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1813,
+       "ci95": [
+        1.086,
+        1.285
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1827,
+       "ci95": [
+        1.0873,
+        1.2866
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.1909,
+       "ci95": [
+        1.1077,
+        1.2804
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2025",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.191,
+       "ci95": [
+        1.0952,
+        1.2953
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2025",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1966,
+       "ci95": [
+        1.0991,
+        1.3027
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1976,
+       "ci95": [
+        1.0995,
+        1.3046
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1997,
+       "ci95": [
+        1.0662,
+        1.35
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2037,
+       "ci95": [
+        1.0711,
+        1.3527
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.205,
+       "ci95": [
+        1.1217,
+        1.2945
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2078,
+       "ci95": [
+        1.1173,
+        1.3056
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2083,
+       "ci95": [
+        1.1319,
+        1.2899
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2094,
+       "ci95": [
+        1.1249,
+        1.3002
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2141,
+       "ci95": [
+        1.1091,
+        1.329
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2144,
+       "ci95": [
+        1.11,
+        1.3287
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.215,
+       "ci95": [
+        1.1267,
+        1.3103
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2156,
+       "ci95": [
+        1.1119,
+        1.329
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2183,
+       "ci95": [
+        1.1289,
+        1.3148
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2252,
+       "ci95": [
+        1.1229,
+        1.3367
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2254,
+       "ci95": [
+        1.1407,
+        1.3165
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2274,
+       "ci95": [
+        1.1223,
+        1.3424
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2281,
+       "ci95": [
+        1.1214,
+        1.3448
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2295,
+       "ci95": [
+        1.1319,
+        1.3356
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2025",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2302,
+       "ci95": [
+        1.1207,
+        1.3505
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2351,
+       "ci95": [
+        1.1366,
+        1.342
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2375,
+       "ci95": [
+        1.1463,
+        1.3361
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2422,
+       "ci95": [
+        1.1295,
+        1.3661
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2437,
+       "ci95": [
+        1.1447,
+        1.3513
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2469,
+       "ci95": [
+        1.1376,
+        1.3668
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2496,
+       "ci95": [
+        1.156,
+        1.3508
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2531,
+       "ci95": [
+        1.1478,
+        1.368
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.255,
+       "ci95": [
+        1.1202,
+        1.406
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2554,
+       "ci95": [
+        1.1186,
+        1.409
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2607,
+       "ci95": [
+        1.1554,
+        1.3756
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2614,
+       "ci95": [
+        1.1725,
+        1.3571
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2619,
+       "ci95": [
+        1.1695,
+        1.3615
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2641,
+       "ci95": [
+        1.1695,
+        1.3665
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2651,
+       "ci95": [
+        1.1601,
+        1.3795
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2668,
+       "ci95": [
+        1.1727,
+        1.3686
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2718,
+       "ci95": [
+        1.1621,
+        1.3917
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2733,
+       "ci95": [
+        1.1844,
+        1.3689
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2758,
+       "ci95": [
+        1.1775,
+        1.3824
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2767,
+       "ci95": [
+        1.1676,
+        1.3959
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2768,
+       "ci95": [
+        1.1561,
+        1.41
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2776,
+       "ci95": [
+        1.1648,
+        1.4014
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2805,
+       "ci95": [
+        1.1482,
+        1.4281
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2816,
+       "ci95": [
+        1.1643,
+        1.4107
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2828,
+       "ci95": [
+        1.1874,
+        1.386
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2020",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2834,
+       "ci95": [
+        1.1249,
+        1.4643
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2887,
+       "ci95": [
+        1.1913,
+        1.3941
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.2905,
+       "ci95": [
+        1.1837,
+        1.407
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2927,
+       "ci95": [
+        1.1778,
+        1.4188
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.293,
+       "ci95": [
+        1.1786,
+        1.4186
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.2953,
+       "ci95": [
+        1.1717,
+        1.432
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2025",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3028,
+       "ci95": [
+        1.1954,
+        1.4198
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3108,
+       "ci95": [
+        1.2105,
+        1.4193
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3144,
+       "ci95": [
+        1.2019,
+        1.4374
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3172,
+       "ci95": [
+        1.2119,
+        1.4318
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3201,
+       "ci95": [
+        1.2029,
+        1.4487
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3224,
+       "ci95": [
+        1.2182,
+        1.4356
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3226,
+       "ci95": [
+        1.2221,
+        1.4315
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3245,
+       "ci95": [
+        1.1947,
+        1.4683
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3342,
+       "ci95": [
+        1.233,
+        1.4437
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2021",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3443,
+       "ci95": [
+        1.1856,
+        1.5243
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_on",
+        "only_depriv_pctile"
+       ],
+       "rr": 1.3576,
+       "ci95": [
+        1.2474,
+        1.4775
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3601,
+       "ci95": [
+        1.2551,
+        1.4739
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3629,
+       "ci95": [
+        1.2403,
+        1.4976
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.363,
+       "ci95": [
+        1.2583,
+        1.4764
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2020",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3699,
+       "ci95": [
+        1.216,
+        1.5432
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.371,
+       "ci95": [
+        1.2618,
+        1.4896
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3859,
+       "ci95": [
+        1.2552,
+        1.5301
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.389,
+       "ci95": [
+        1.2593,
+        1.532
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2018",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.3999,
+       "ci95": [
+        1.2762,
+        1.5357
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.4267,
+       "ci95": [
+        1.2918,
+        1.5757
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2019",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4445,
+       "ci95": [
+        1.3214,
+        1.5791
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4463,
+       "ci95": [
+        1.3262,
+        1.5771
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4475,
+       "ci95": [
+        1.3202,
+        1.5871
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2021",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4658,
+       "ci95": [
+        1.3056,
+        1.6457
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2017",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.466,
+       "ci95": [
+        1.3328,
+        1.6126
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4868,
+       "ci95": [
+        1.3772,
+        1.6052
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2015",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.4956,
+       "ci95": [
+        1.3547,
+        1.6512
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2016",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.5251,
+       "ci95": [
+        1.3918,
+        1.6712
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2018",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.5344,
+       "ci95": [
+        1.4071,
+        1.6731
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2019",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.5711,
+       "ci95": [
+        1.4475,
+        1.7053
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.5718,
+       "ci95": [
+        1.4499,
+        1.7039
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2017",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.5848,
+       "ci95": [
+        1.4503,
+        1.7318
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2015",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.6367,
+       "ci95": [
+        1.4877,
+        1.8007
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2016",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.6448,
+       "ci95": [
+        1.5072,
+        1.795
+       ],
+       "excludes_one": true
+      }
+     ],
+     "scotland": [
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.5994,
+       "ci95": [
+        0.395,
+        0.9097
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6038,
+       "ci95": [
+        0.4322,
+        0.8434
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6052,
+       "ci95": [
+        0.4416,
+        0.8294
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6071,
+       "ci95": [
+        0.3908,
+        0.943
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6128,
+       "ci95": [
+        0.39,
+        0.9628
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6129,
+       "ci95": [
+        0.3688,
+        1.0184
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.6129,
+       "ci95": [
+        0.3688,
+        1.0184
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6302,
+       "ci95": [
+        0.376,
+        1.0561
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6381,
+       "ci95": [
+        0.3845,
+        1.059
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.6381,
+       "ci95": [
+        0.3845,
+        1.059
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6744,
+       "ci95": [
+        0.4488,
+        1.0133
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.6744,
+       "ci95": [
+        0.4488,
+        1.0133
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6823,
+       "ci95": [
+        0.4559,
+        1.0213
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.6823,
+       "ci95": [
+        0.4559,
+        1.0213
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.6859,
+       "ci95": [
+        0.4664,
+        1.0088
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.6859,
+       "ci95": [
+        0.4664,
+        1.0088
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 0.706,
+       "ci95": [
+        0.4837,
+        1.0303
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_on",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.706,
+       "ci95": [
+        0.4837,
+        1.0303
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.7198,
+       "ci95": [
+        0.5027,
+        1.0306
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.756,
+       "ci95": [
+        0.5292,
+        1.0802
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.7589,
+       "ci95": [
+        0.5647,
+        1.0197
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.7683,
+       "ci95": [
+        0.5649,
+        1.0451
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.7716,
+       "ci95": [
+        0.58,
+        1.0264
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_on",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.7718,
+       "ci95": [
+        0.5689,
+        1.047
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8755,
+       "ci95": [
+        0.7796,
+        0.9832
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8926,
+       "ci95": [
+        0.7771,
+        1.0252
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8973,
+       "ci95": [
+        0.7969,
+        1.0104
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9012,
+       "ci95": [
+        0.8207,
+        0.9897
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9024,
+       "ci95": [
+        0.7648,
+        1.0646
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9024,
+       "ci95": [
+        0.7648,
+        1.0646
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9034,
+       "ci95": [
+        0.8108,
+        1.0065
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9039,
+       "ci95": [
+        0.8141,
+        1.0036
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9095,
+       "ci95": [
+        0.8127,
+        1.0179
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9105,
+       "ci95": [
+        0.817,
+        1.0147
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9108,
+       "ci95": [
+        0.8166,
+        1.0158
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9143,
+       "ci95": [
+        0.8026,
+        1.0414
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9204,
+       "ci95": [
+        0.8204,
+        1.0327
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9236,
+       "ci95": [
+        0.7946,
+        1.0735
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9236,
+       "ci95": [
+        0.7946,
+        1.0735
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9288,
+       "ci95": [
+        0.7906,
+        1.0912
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9288,
+       "ci95": [
+        0.7906,
+        1.0912
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9316,
+       "ci95": [
+        0.7392,
+        1.1742
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9353,
+       "ci95": [
+        0.8236,
+        1.0621
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9432,
+       "ci95": [
+        0.8471,
+        1.0503
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9453,
+       "ci95": [
+        0.8321,
+        1.0739
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9465,
+       "ci95": [
+        0.7406,
+        1.2095
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9494,
+       "ci95": [
+        0.7751,
+        1.163
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9499,
+       "ci95": [
+        0.8554,
+        1.0549
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9504,
+       "ci95": [
+        0.8047,
+        1.1224
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9504,
+       "ci95": [
+        0.8047,
+        1.1224
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9509,
+       "ci95": [
+        0.8498,
+        1.064
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.953,
+       "ci95": [
+        0.8387,
+        1.0828
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9535,
+       "ci95": [
+        0.8421,
+        1.0796
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9558,
+       "ci95": [
+        0.8607,
+        1.0614
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.958,
+       "ci95": [
+        0.8207,
+        1.1182
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.958,
+       "ci95": [
+        0.8207,
+        1.1182
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9582,
+       "ci95": [
+        0.8237,
+        1.1146
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9582,
+       "ci95": [
+        0.8237,
+        1.1146
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9592,
+       "ci95": [
+        0.8054,
+        1.1423
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9592,
+       "ci95": [
+        0.8054,
+        1.1423
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9604,
+       "ci95": [
+        0.8463,
+        1.0899
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9611,
+       "ci95": [
+        0.7664,
+        1.2052
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9615,
+       "ci95": [
+        0.8118,
+        1.1388
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9615,
+       "ci95": [
+        0.8118,
+        1.1388
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9617,
+       "ci95": [
+        0.863,
+        1.0716
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9628,
+       "ci95": [
+        0.8011,
+        1.1571
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9628,
+       "ci95": [
+        0.8011,
+        1.1571
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9652,
+       "ci95": [
+        0.8663,
+        1.0755
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9655,
+       "ci95": [
+        0.8657,
+        1.0767
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9673,
+       "ci95": [
+        0.7769,
+        1.2043
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9678,
+       "ci95": [
+        0.83,
+        1.1284
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9678,
+       "ci95": [
+        0.83,
+        1.1284
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9709,
+       "ci95": [
+        0.8272,
+        1.1395
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9709,
+       "ci95": [
+        0.8272,
+        1.1395
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9842,
+       "ci95": [
+        0.7815,
+        1.2393
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9889,
+       "ci95": [
+        0.8719,
+        1.1215
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9897,
+       "ci95": [
+        0.7988,
+        1.2261
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.99,
+       "ci95": [
+        0.7369,
+        1.3299
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9903,
+       "ci95": [
+        0.8374,
+        1.1711
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.9903,
+       "ci95": [
+        0.8374,
+        1.1711
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 0.9925,
+       "ci95": [
+        0.8718,
+        1.1299
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.996,
+       "ci95": [
+        0.856,
+        1.1589
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 0.996,
+       "ci95": [
+        0.856,
+        1.1589
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9976,
+       "ci95": [
+        0.7596,
+        1.3102
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.0027,
+       "ci95": [
+        0.9043,
+        1.1118
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0326,
+       "ci95": [
+        0.7656,
+        1.3926
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0378,
+       "ci95": [
+        0.7793,
+        1.3821
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0529,
+       "ci95": [
+        0.7814,
+        1.4187
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0747,
+       "ci95": [
+        0.7992,
+        1.4452
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0761,
+       "ci95": [
+        0.768,
+        1.5078
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.0761,
+       "ci95": [
+        0.768,
+        1.5078
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0862,
+       "ci95": [
+        0.7604,
+        1.5515
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.0862,
+       "ci95": [
+        0.7604,
+        1.5515
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.0899,
+       "ci95": [
+        0.7714,
+        1.5401
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1031,
+       "ci95": [
+        0.8318,
+        1.4628
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1031,
+       "ci95": [
+        0.8318,
+        1.4628
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1053,
+       "ci95": [
+        0.8267,
+        1.478
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1104,
+       "ci95": [
+        0.7714,
+        1.5984
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1104,
+       "ci95": [
+        0.7714,
+        1.5984
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1125,
+       "ci95": [
+        0.7923,
+        1.5622
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1125,
+       "ci95": [
+        0.7923,
+        1.5622
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1149,
+       "ci95": [
+        0.7879,
+        1.5777
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1176,
+       "ci95": [
+        0.8132,
+        1.5359
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1176,
+       "ci95": [
+        0.8132,
+        1.5359
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1191,
+       "ci95": [
+        0.8175,
+        1.5322
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1191,
+       "ci95": [
+        0.8175,
+        1.5322
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1195,
+       "ci95": [
+        0.8162,
+        1.5355
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1195,
+       "ci95": [
+        0.8162,
+        1.5355
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.12,
+       "ci95": [
+        0.7776,
+        1.6131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.12,
+       "ci95": [
+        0.7776,
+        1.6131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1279,
+       "ci95": [
+        0.8252,
+        1.5416
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1295,
+       "ci95": [
+        0.817,
+        1.5615
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1335,
+       "ci95": [
+        0.8006,
+        1.6048
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1335,
+       "ci95": [
+        0.8006,
+        1.6048
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1413,
+       "ci95": [
+        0.8188,
+        1.5909
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1434,
+       "ci95": [
+        0.8145,
+        1.6051
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1434,
+       "ci95": [
+        0.8145,
+        1.6051
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1435,
+       "ci95": [
+        0.8014,
+        1.6315
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.1435,
+       "ci95": [
+        0.8014,
+        1.6315
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1446,
+       "ci95": [
+        0.7749,
+        1.6908
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1491,
+       "ci95": [
+        0.819,
+        1.6123
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1548,
+       "ci95": [
+        0.7866,
+        1.6953
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.162,
+       "ci95": [
+        0.8051,
+        1.6771
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_share_dz_most_deprived_quintile"
+       ],
+       "rr": 1.162,
+       "ci95": [
+        0.8051,
+        1.6771
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1783,
+       "ci95": [
+        0.8153,
+        1.7029
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1899,
+       "ci95": [
+        0.8125,
+        1.7425
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.1942,
+       "ci95": [
+        0.7927,
+        1.7989
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_mean_rank_pct"
+       ],
+       "rr": 1.2036,
+       "ci95": [
+        0.8251,
+        1.7558
+       ],
+       "excludes_one": false
+      }
+     ],
+     "france": [
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 0.9982,
+       "ci95": [
+        0.8977,
+        1.11
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 0.9982,
+       "ci95": [
+        0.8977,
+        1.11
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0048,
+       "ci95": [
+        0.9054,
+        1.1151
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0048,
+       "ci95": [
+        0.9054,
+        1.1151
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0048,
+       "ci95": [
+        0.9054,
+        1.1151
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0048,
+       "ci95": [
+        0.9054,
+        1.1151
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0049,
+       "ci95": [
+        0.9014,
+        1.1202
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0049,
+       "ci95": [
+        0.9014,
+        1.1202
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0088,
+       "ci95": [
+        0.9007,
+        1.1298
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0136,
+       "ci95": [
+        0.9225,
+        1.1136
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.014,
+       "ci95": [
+        0.9034,
+        1.1381
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0144,
+       "ci95": [
+        0.9128,
+        1.1272
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0144,
+       "ci95": [
+        0.9128,
+        1.1272
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0147,
+       "ci95": [
+        0.907,
+        1.1352
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0147,
+       "ci95": [
+        0.907,
+        1.1352
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0202,
+       "ci95": [
+        0.9315,
+        1.1174
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0202,
+       "ci95": [
+        0.9315,
+        1.1174
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0204,
+       "ci95": [
+        0.93,
+        1.1196
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0226,
+       "ci95": [
+        0.9148,
+        1.1432
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0257,
+       "ci95": [
+        0.9323,
+        1.1284
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.027,
+       "ci95": [
+        0.933,
+        1.1305
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.027,
+       "ci95": [
+        0.933,
+        1.1305
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0273,
+       "ci95": [
+        0.9401,
+        1.1226
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0273,
+       "ci95": [
+        0.9225,
+        1.144
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0273,
+       "ci95": [
+        0.9225,
+        1.144
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0302,
+       "ci95": [
+        0.9189,
+        1.155
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0302,
+       "ci95": [
+        0.9189,
+        1.155
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0306,
+       "ci95": [
+        0.9391,
+        1.1312
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0309,
+       "ci95": [
+        0.9402,
+        1.1304
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0309,
+       "ci95": [
+        0.9402,
+        1.1304
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.031,
+       "ci95": [
+        0.9404,
+        1.1303
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.031,
+       "ci95": [
+        0.9404,
+        1.1303
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0315,
+       "ci95": [
+        0.942,
+        1.1295
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0315,
+       "ci95": [
+        0.942,
+        1.1295
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0315,
+       "ci95": [
+        0.942,
+        1.1295
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0315,
+       "ci95": [
+        0.942,
+        1.1295
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0317,
+       "ci95": [
+        0.9255,
+        1.1499
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0317,
+       "ci95": [
+        0.9255,
+        1.1499
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0317,
+       "ci95": [
+        0.9255,
+        1.1499
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0317,
+       "ci95": [
+        0.9255,
+        1.1499
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0356,
+       "ci95": [
+        0.9321,
+        1.1507
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "only_poverty_z"
+       ],
+       "rr": 1.0356,
+       "ci95": [
+        0.9321,
+        1.1507
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0366,
+       "ci95": [
+        0.949,
+        1.1324
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0366,
+       "ci95": [
+        0.949,
+        1.1324
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.037,
+       "ci95": [
+        0.9484,
+        1.1338
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0395,
+       "ci95": [
+        0.9187,
+        1.1761
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0399,
+       "ci95": [
+        0.9417,
+        1.1482
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0399,
+       "ci95": [
+        0.9417,
+        1.1482
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.04,
+       "ci95": [
+        0.9476,
+        1.1414
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.04,
+       "ci95": [
+        0.9476,
+        1.1414
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0425,
+       "ci95": [
+        0.9495,
+        1.1445
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0425,
+       "ci95": [
+        0.9495,
+        1.1445
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0425,
+       "ci95": [
+        0.9495,
+        1.1445
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0425,
+       "ci95": [
+        0.9495,
+        1.1445
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.043,
+       "ci95": [
+        0.9247,
+        1.1765
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.044,
+       "ci95": [
+        0.9259,
+        1.1772
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.044,
+       "ci95": [
+        0.9259,
+        1.1772
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_poverty_rate_pct"
+       ],
+       "rr": 1.0454,
+       "ci95": [
+        0.9555,
+        1.1437
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_poverty_z"
+       ],
+       "rr": 1.0454,
+       "ci95": [
+        0.9555,
+        1.1437
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0473,
+       "ci95": [
+        0.9824,
+        1.1165
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.05,
+       "ci95": [
+        0.979,
+        1.1262
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.05,
+       "ci95": [
+        0.979,
+        1.1262
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.05,
+       "ci95": [
+        0.9341,
+        1.1803
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0501,
+       "ci95": [
+        0.988,
+        1.116
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0501,
+       "ci95": [
+        0.988,
+        1.116
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.051,
+       "ci95": [
+        0.9956,
+        1.1096
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0514,
+       "ci95": [
+        0.9982,
+        1.1075
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0514,
+       "ci95": [
+        0.9982,
+        1.1075
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0519,
+       "ci95": [
+        0.9941,
+        1.1131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0519,
+       "ci95": [
+        0.9941,
+        1.1131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0531,
+       "ci95": [
+        0.9987,
+        1.1106
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0531,
+       "ci95": [
+        0.9987,
+        1.1106
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0531,
+       "ci95": [
+        0.9987,
+        1.1106
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0531,
+       "ci95": [
+        0.9987,
+        1.1106
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0572,
+       "ci95": [
+        1.0006,
+        1.117
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0577,
+       "ci95": [
+        1.0037,
+        1.1145
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0577,
+       "ci95": [
+        1.0037,
+        1.1145
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0623,
+       "ci95": [
+        0.9955,
+        1.1336
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0631,
+       "ci95": [
+        1.0084,
+        1.1208
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0631,
+       "ci95": [
+        1.0084,
+        1.1208
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0633,
+       "ci95": [
+        1.0089,
+        1.1207
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0636,
+       "ci95": [
+        0.9974,
+        1.1341
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0636,
+       "ci95": [
+        0.9974,
+        1.1341
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0638,
+       "ci95": [
+        1.0005,
+        1.1311
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0638,
+       "ci95": [
+        1.0005,
+        1.1311
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0638,
+       "ci95": [
+        1.0005,
+        1.1311
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0638,
+       "ci95": [
+        1.0005,
+        1.1311
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0071,
+        1.1273
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0078,
+        1.1264
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0078,
+        1.1264
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0071,
+        1.1273
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0078,
+        1.1264
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0655,
+       "ci95": [
+        1.0078,
+        1.1264
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0676,
+       "ci95": [
+        0.9945,
+        1.1461
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0686,
+       "ci95": [
+        1.0127,
+        1.1276
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0686,
+       "ci95": [
+        1.0127,
+        1.1276
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0687,
+       "ci95": [
+        1.0129,
+        1.1275
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0697,
+       "ci95": [
+        1.0055,
+        1.1379
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0697,
+       "ci95": [
+        1.0055,
+        1.1379
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0764,
+       "ci95": [
+        1.0131,
+        1.1436
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0764,
+       "ci95": [
+        1.0131,
+        1.1436
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0767,
+       "ci95": [
+        1.0165,
+        1.1404
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0775,
+       "ci95": [
+        1.014,
+        1.1449
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0775,
+       "ci95": [
+        1.014,
+        1.1449
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.0868,
+       "ci95": [
+        1.0263,
+        1.1508
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0873,
+       "ci95": [
+        1.0013,
+        1.1807
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0873,
+       "ci95": [
+        1.0013,
+        1.1807
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0984,
+       "ci95": [
+        1.0209,
+        1.1816
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0984,
+       "ci95": [
+        1.0209,
+        1.1816
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.0984,
+       "ci95": [
+        1.0209,
+        1.1816
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.0984,
+       "ci95": [
+        1.0209,
+        1.1816
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.1019,
+       "ci95": [
+        1.0269,
+        1.1825
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.1019,
+       "ci95": [
+        1.0269,
+        1.1825
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1054,
+       "ci95": [
+        1.0189,
+        1.1992
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1054,
+       "ci95": [
+        1.0399,
+        1.175
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "only_median_std_living_eur"
+       ],
+       "rr": 1.1076,
+       "ci95": [
+        1.031,
+        1.1899
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "only_income_z"
+       ],
+       "rr": 1.1076,
+       "ci95": [
+        1.031,
+        1.1899
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1092,
+       "ci95": [
+        1.0362,
+        1.1872
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.1092,
+       "ci95": [
+        1.0362,
+        1.1872
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_on",
+        "declared"
+       ],
+       "rr": 1.114,
+       "ci95": [
+        1.0472,
+        1.185
+       ],
+       "excludes_one": true
+      }
+     ],
+     "netherlands": [
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 0.7533,
+       "ci95": [
+        0.465,
+        1.2205
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 0.7533,
+       "ci95": [
+        0.465,
+        1.2205
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 0.7885,
+       "ci95": [
+        0.5027,
+        1.2367
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 0.7885,
+       "ci95": [
+        0.5027,
+        1.2367
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.7976,
+       "ci95": [
+        0.4922,
+        1.2923
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8148,
+       "ci95": [
+        0.5145,
+        1.2905
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 0.8564,
+       "ci95": [
+        0.5044,
+        1.454
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 0.8564,
+       "ci95": [
+        0.5044,
+        1.454
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 0.8565,
+       "ci95": [
+        0.5147,
+        1.4252
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 0.8565,
+       "ci95": [
+        0.5147,
+        1.4252
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8687,
+       "ci95": [
+        0.5159,
+        1.4628
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 0.8887,
+       "ci95": [
+        0.6142,
+        1.2859
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 0.8887,
+       "ci95": [
+        0.6142,
+        1.2859
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 0.891,
+       "ci95": [
+        0.5724,
+        1.387
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 0.891,
+       "ci95": [
+        0.5724,
+        1.387
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.8994,
+       "ci95": [
+        0.6301,
+        1.2838
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 0.9113,
+       "ci95": [
+        0.6067,
+        1.3689
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 0.9113,
+       "ci95": [
+        0.6067,
+        1.3689
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 0.9257,
+       "ci95": [
+        0.6032,
+        1.4204
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 0.9257,
+       "ci95": [
+        0.6032,
+        1.4204
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9413,
+       "ci95": [
+        0.6112,
+        1.4497
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9643,
+       "ci95": [
+        0.5641,
+        1.6485
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 0.9888,
+       "ci95": [
+        0.6295,
+        1.5531
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 0.9991,
+       "ci95": [
+        0.7423,
+        1.3448
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 0.9991,
+       "ci95": [
+        0.7423,
+        1.3448
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0086,
+       "ci95": [
+        0.6425,
+        1.5834
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0132,
+       "ci95": [
+        0.646,
+        1.5892
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0132,
+       "ci95": [
+        0.646,
+        1.5892
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0186,
+       "ci95": [
+        0.7707,
+        1.3462
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0193,
+       "ci95": [
+        0.7471,
+        1.3906
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0208,
+       "ci95": [
+        0.6976,
+        1.4936
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0208,
+       "ci95": [
+        0.6976,
+        1.4936
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0262,
+       "ci95": [
+        0.7016,
+        1.501
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0266,
+       "ci95": [
+        0.6475,
+        1.6274
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0266,
+       "ci95": [
+        0.6475,
+        1.6274
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0268,
+       "ci95": [
+        0.7591,
+        1.3889
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0268,
+       "ci95": [
+        0.7591,
+        1.3889
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0297,
+       "ci95": [
+        0.7342,
+        1.4441
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2020",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0297,
+       "ci95": [
+        0.7342,
+        1.4441
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0298,
+       "ci95": [
+        0.6866,
+        1.5445
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0304,
+       "ci95": [
+        0.7825,
+        1.3567
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2019",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0304,
+       "ci95": [
+        0.7825,
+        1.3567
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0332,
+       "ci95": [
+        0.7982,
+        1.3373
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.037,
+       "ci95": [
+        0.8117,
+        1.3249
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.037,
+       "ci95": [
+        0.8117,
+        1.3249
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0392,
+       "ci95": [
+        0.8139,
+        1.3268
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0435,
+       "ci95": [
+        0.8123,
+        1.3404
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0435,
+       "ci95": [
+        0.8123,
+        1.3404
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0453,
+       "ci95": [
+        0.7961,
+        1.3726
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2017",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0453,
+       "ci95": [
+        0.7961,
+        1.3726
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.0465,
+       "ci95": [
+        0.7996,
+        1.3695
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0488,
+       "ci95": [
+        0.8041,
+        1.3679
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0488,
+       "ci95": [
+        0.8041,
+        1.3679
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0544,
+       "ci95": [
+        0.8289,
+        1.3412
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2017",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0544,
+       "ci95": [
+        0.8289,
+        1.3412
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0626,
+       "ci95": [
+        0.722,
+        1.5639
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_ge_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0626,
+       "ci95": [
+        0.722,
+        1.5639
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0644,
+       "ci95": [
+        0.792,
+        1.4305
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2019",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0644,
+       "ci95": [
+        0.792,
+        1.4305
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.0668,
+       "ci95": [
+        0.7515,
+        1.5145
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.0668,
+       "ci95": [
+        0.7515,
+        1.5145
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.0857,
+       "ci95": [
+        0.6861,
+        1.7179
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.0857,
+       "ci95": [
+        0.6861,
+        1.7179
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.087,
+       "ci95": [
+        0.6904,
+        1.7113
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1026,
+       "ci95": [
+        0.6921,
+        1.7566
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2023",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1026,
+       "ci95": [
+        0.6921,
+        1.7566
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1042,
+       "ci95": [
+        0.8578,
+        1.4214
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1064,
+       "ci95": [
+        0.8663,
+        1.4131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1064,
+       "ci95": [
+        0.8663,
+        1.4131
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1068,
+       "ci95": [
+        0.882,
+        1.3887
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1092,
+       "ci95": [
+        0.8122,
+        1.5147
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1094,
+       "ci95": [
+        0.8769,
+        1.4035
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1094,
+       "ci95": [
+        0.8769,
+        1.4035
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1118,
+       "ci95": [
+        0.8294,
+        1.4903
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1118,
+       "ci95": [
+        0.8294,
+        1.4903
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1119,
+       "ci95": [
+        0.7967,
+        1.5518
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1123,
+       "ci95": [
+        0.8195,
+        1.5098
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1132,
+       "ci95": [
+        0.8623,
+        1.4371
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1151,
+       "ci95": [
+        0.8743,
+        1.4222
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1151,
+       "ci95": [
+        0.8743,
+        1.4222
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.12,
+       "ci95": [
+        0.8946,
+        1.4022
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "all_years",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.12,
+       "ci95": [
+        0.8946,
+        1.4022
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1212,
+       "ci95": [
+        0.8587,
+        1.4639
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "all_years",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1212,
+       "ci95": [
+        0.8587,
+        1.4639
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1228,
+       "ci95": [
+        0.8423,
+        1.4967
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1246,
+       "ci95": [
+        0.855,
+        1.4792
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1264,
+       "ci95": [
+        0.8175,
+        1.552
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2016",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1264,
+       "ci95": [
+        0.8175,
+        1.552
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1272,
+       "ci95": [
+        0.863,
+        1.4723
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_lt_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1272,
+       "ci95": [
+        0.863,
+        1.4723
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1284,
+       "ci95": [
+        0.9073,
+        1.4035
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1295,
+       "ci95": [
+        0.8228,
+        1.5505
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2020",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1295,
+       "ci95": [
+        0.8228,
+        1.5505
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1301,
+       "ci95": [
+        0.7278,
+        1.7548
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1301,
+       "ci95": [
+        0.7278,
+        1.7548
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1312,
+       "ci95": [
+        0.8704,
+        1.4701
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1312,
+       "ci95": [
+        0.8704,
+        1.4701
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1322,
+       "ci95": [
+        0.7282,
+        1.7604
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1322,
+       "ci95": [
+        0.7282,
+        1.7604
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1343,
+       "ci95": [
+        0.9018,
+        1.4268
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1343,
+       "ci95": [
+        0.9018,
+        1.4268
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.135,
+       "ci95": [
+        0.9068,
+        1.4207
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.135,
+       "ci95": [
+        0.9068,
+        1.4207
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1354,
+       "ci95": [
+        0.73,
+        1.7658
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1376,
+       "ci95": [
+        0.9176,
+        1.4104
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1399,
+       "ci95": [
+        0.8464,
+        1.5351
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2018",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1399,
+       "ci95": [
+        0.8464,
+        1.5351
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1412,
+       "ci95": [
+        0.7513,
+        1.7335
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1416,
+       "ci95": [
+        0.7525,
+        1.7319
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2021",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1416,
+       "ci95": [
+        0.7525,
+        1.7319
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1418,
+       "ci95": [
+        0.92,
+        1.4171
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_lt_2022",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1418,
+       "ci95": [
+        0.92,
+        1.4171
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1518,
+       "ci95": [
+        0.7508,
+        1.767
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2024",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1518,
+       "ci95": [
+        0.7508,
+        1.767
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1526,
+       "ci95": [
+        0.8003,
+        1.6599
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1569,
+       "ci95": [
+        0.9374,
+        1.4277
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2018",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1569,
+       "ci95": [
+        0.9374,
+        1.4277
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.1583,
+       "ci95": [
+        0.8924,
+        1.5035
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.1583,
+       "ci95": [
+        0.8924,
+        1.5035
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1588,
+       "ci95": [
+        0.729,
+        1.842
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1588,
+       "ci95": [
+        0.8878,
+        1.5125
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2019",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1589,
+       "ci95": [
+        0.8413,
+        1.5965
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2017",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1636,
+       "ci95": [
+        0.8934,
+        1.5155
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1738,
+       "ci95": [
+        0.8505,
+        1.62
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1742,
+       "ci95": [
+        0.7536,
+        1.8294
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1742,
+       "ci95": [
+        0.7536,
+        1.8294
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.1779,
+       "ci95": [
+        0.8944,
+        1.5512
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2016",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.1779,
+       "ci95": [
+        0.8944,
+        1.5512
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.188,
+       "ci95": [
+        0.9664,
+        1.4605
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.188,
+       "ci95": [
+        0.9664,
+        1.4605
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2020",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.1953,
+       "ci95": [
+        0.8187,
+        1.7451
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.203,
+       "ci95": [
+        0.9597,
+        1.5081
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.203,
+       "ci95": [
+        0.9597,
+        1.5081
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2089,
+       "ci95": [
+        0.9093,
+        1.6073
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2094,
+       "ci95": [
+        0.9089,
+        1.6093
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_ge_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2146,
+       "ci95": [
+        0.8037,
+        1.8357
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "all_years",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2224,
+       "ci95": [
+        0.9473,
+        1.5772
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.2277,
+       "ci95": [
+        0.998,
+        1.5103
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.2277,
+       "ci95": [
+        0.998,
+        1.5103
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2293,
+       "ci95": [
+        0.9935,
+        1.5212
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_income"
+       ],
+       "rr": 1.2327,
+       "ci95": [
+        0.9689,
+        1.5682
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "only_income_z"
+       ],
+       "rr": 1.2327,
+       "ci95": [
+        0.9689,
+        1.5682
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A2",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2341,
+       "ci95": [
+        0.9585,
+        1.589
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_woz"
+       ],
+       "rr": 1.237,
+       "ci95": [
+        0.8184,
+        1.8699
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "only_woz_z"
+       ],
+       "rr": 1.237,
+       "ci95": [
+        0.8184,
+        1.8699
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2468,
+       "ci95": [
+        0.7843,
+        1.982
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_lt_2022",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2493,
+       "ci95": [
+        0.9778,
+        1.5963
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2505,
+       "ci95": [
+        0.9032,
+        1.7313
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S3",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.252,
+       "ci95": [
+        0.8169,
+        1.9187
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2016",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2648,
+       "ci95": [
+        0.9555,
+        1.6742
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2018",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2742,
+       "ci95": [
+        0.9831,
+        1.6515
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2021",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.281,
+       "ci95": [
+        0.8078,
+        2.0315
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2023",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.2919,
+       "ci95": [
+        0.7951,
+        2.0989
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3108,
+       "ci95": [
+        1.0153,
+        1.6923
+       ],
+       "excludes_one": true
+      },
+      {
+       "cell": [
+        "S0",
+        "year_eq_2024",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3112,
+       "ci95": [
+        0.8343,
+        2.0607
+       ],
+       "excludes_one": false
+      },
+      {
+       "cell": [
+        "A1",
+        "year_eq_2015",
+        "gas_off",
+        "declared"
+       ],
+       "rr": 1.3479,
+       "ci95": [
+        1.073,
+        1.6932
+       ],
+       "excludes_one": true
+      }
+     ]
+    }
+   }
   }
  },
  "summary": {
+  "attack_to_claim": {
+   "A1": "C1",
+   "A2": "C2",
+   "A3": "C3",
+   "A4": "C4",
+   "A5": "C5",
+   "A6": "C6",
+   "A7": "C7",
+   "A8": "C8",
+   "A9": "C9",
+   "A10": "C3",
+   "A11": "C10"
+  },
   "admissible": [
    "A3",
-   "A8"
+   "A8",
+   "A10",
+   "A11"
   ],
   "inadmissible": [
    "A1",
@@ -1334,9 +9828,24 @@
   ],
   "results_of_admissible_attacks": {
    "A3": "OVERTURNED",
-   "A8": "OVERTURNED"
+   "A8": "OVERTURNED",
+   "A10": "SURVIVES",
+   "A11": "OVERTURNED"
+  },
+  "claim_status": {
+   "C1": "DROPPED, no admissible attack",
+   "C2": "DROPPED, no admissible attack",
+   "C3": "OVERTURNED",
+   "C4": "DROPPED, no admissible attack",
+   "C5": "DROPPED, no admissible attack",
+   "C6": "DROPPED, no admissible attack",
+   "C7": "DROPPED, no admissible attack",
+   "C8": "OVERTURNED",
+   "C9": "DROPPED, no admissible attack",
+   "C10": "OVERTURNED"
   },
   "claims_overturned": [
+   "C10",
    "C3",
    "C8"
   ],

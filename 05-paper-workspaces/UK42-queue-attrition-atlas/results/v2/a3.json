@@ -92,6 +92,8 @@
     "n_cells": 5216,
     "n_stage_matched": 1760,
     "n_breaching": 614,
+    "n_breaching_lo_gt_1": 614,
+    "n_breaching_hi_lt_1": 0,
     "winning_cut": {
       "footprint": "region:MISO",
       "stage": "from_signed_agreement",
@@ -105,28 +107,34 @@
       "ie_p": 0.0,
       "ratio": Infinity,
       "lo": 7.647,
-      "hi": 1.4323386000382963e+17
+      "hi": 1.4323386000382963e+17,
+      "breach_direction": "lower bound above 1.00",
+      "margin_from_parity": 6.647
     }
   },
   "control_claim_true": {
     "verdict": "SURVIVES",
     "n_cells": 5216,
     "n_breaching": 0,
+    "n_breaching_lo_gt_1": 0,
+    "n_breaching_hi_lt_1": 0,
     "n_point_ratio_gt2": 0,
     "winning_cut": {
-      "footprint": "iso_complete",
+      "footprint": "region:PJM",
       "stage": "from_signed_agreement",
-      "tech": "Hydro",
-      "h": 3.1,
-      "basis": "project",
+      "tech": "Gas",
+      "h": 2.5,
+      "basis": "capacity",
       "ie_def": "strict",
-      "us_n": 38,
-      "us_k": 15,
-      "us_p": 0.3947,
+      "us_n": 41,
+      "us_k": 1,
+      "us_p": 0.0244,
       "ie_p": 0.2143,
-      "ratio": 1.8421,
-      "lo": 0.6474,
-      "hi": 5.4132
+      "ratio": 0.1138,
+      "lo": 0.0109,
+      "hi": 1.2333,
+      "breach_direction": "upper bound below 1.00",
+      "margin_from_parity": -0.2333
     }
   },
   "admissible": true,
@@ -134,7 +142,9 @@
     "verdict": "OVERTURNED",
     "n_cells": 5216,
     "n_stage_matched": 1760,
+    "n_breaching": 710,
     "n_breaching_lo_gt_1": 402,
+    "n_breaching_hi_lt_1": 308,
     "winning_cut": {
       "footprint": "region:MISO",
       "stage": "from_signed_agreement",
@@ -148,7 +158,9 @@
       "ie_p": 0.0617,
       "ratio": 15.8868,
       "lo": 4.0739,
-      "hi": 50.1656
+      "hi": 50.1656,
+      "breach_direction": "lower bound above 1.00",
+      "margin_from_parity": 3.0739
     },
     "top10_stage_matched": [
       {
@@ -304,7 +316,7 @@
     ],
     "project_basis_only": {
       "n_stage_matched": 880,
-      "n_breaching": 184,
+      "n_breaching": 323,
       "winning_cut": {
         "footprint": "region:Southeast",
         "stage": "from_signed_agreement",

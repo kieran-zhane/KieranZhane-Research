@@ -1,0 +1,389 @@
+{
+  "attack": "A9",
+  "claim": "K3",
+  "seed": 0,
+  "reps": 400,
+  "reference": 7.35,
+  "threshold": "OVERTURNED if any computable cell's point exceeds +7.35 with its interval excluding zero under both schemes; WEAKENED if it exceeds +7.35 with an interval covering zero; SURVIVES if every computable cell is +7.35 or less",
+  "control_set_sizes": {
+    "primary": 22910,
+    "purge1620": 16140,
+    "purgedept": 3702
+  },
+  "n_departments_with_flood2023": 82,
+  "ceased_legal_units": 13080910,
+  "universe_rows_with_ceased_parent": 4034922,
+  "control_claim_false": {
+    "cells": {
+      "primary|any": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": 10.344699457889572,
+        "p1_per_1000": 159.43691288332863,
+        "p0_per_1000": 149.09221342543904,
+        "n_exposed_covered": 367048,
+        "events_exposed": 58521,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          5.945070633232204,
+          14.488037098725934
+        ],
+        "ci_siren": [
+          9.16297945723731,
+          11.456155344377855
+        ]
+      },
+      "primary|restr": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": 0.6217568647488014,
+        "p1_per_1000": 97.40415422506048,
+        "p0_per_1000": 96.78239736031168,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35752,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          -3.3498629204679293,
+          4.824385994140836
+        ],
+        "ci_siren": [
+          -0.39111516117521433,
+          1.6478646195145974
+        ]
+      },
+      "purge1620|any": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": 12.17315953648318,
+        "p1_per_1000": 159.43691288332863,
+        "p0_per_1000": 147.26375334684545,
+        "n_exposed_covered": 367048,
+        "events_exposed": 58521,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          6.897999824254743,
+          16.15253104638492
+        ],
+        "ci_siren": [
+          10.821982715221585,
+          13.291851655822118
+        ]
+      },
+      "purge1620|restr": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": 2.674185924771005,
+        "p1_per_1000": 97.40415422506048,
+        "p0_per_1000": 94.72996830028947,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35752,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          -2.096313826088911,
+          6.754393607469655
+        ],
+        "ci_siren": [
+          1.5091885755964922,
+          3.7192238421784216
+        ]
+      },
+      "purgedept|any": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": 12.344653324338594,
+        "p1_per_1000": 159.43734726070502,
+        "p0_per_1000": 147.09269393636643,
+        "n_exposed_covered": 367047,
+        "events_exposed": 58521,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          6.7931570168460205,
+          17.546947074735353
+        ],
+        "ci_siren": [
+          10.962842865172878,
+          13.620307088246125
+        ]
+      },
+      "purgedept|restr": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": 2.3682407764824,
+        "p1_per_1000": 97.40441959749025,
+        "p0_per_1000": 95.03617882100784,
+        "n_exposed_covered": 367047,
+        "events_exposed": 35752,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          -2.5736399826113883,
+          7.2087979674679055
+        ],
+        "ci_siren": [
+          1.2088768945151136,
+          3.441157976647518
+        ]
+      }
+    },
+    "U_close": 17.546947074735353,
+    "U_close_cell": "purgedept|any|commune",
+    "cells_over_ref_excluding_zero": [
+      "primary|any",
+      "purge1620|any",
+      "purgedept|any"
+    ],
+    "cells_over_ref_covering_zero": [],
+    "n_computable": 6,
+    "verdict": "OVERTURNED",
+    "all_computable_cells_over_ref": false,
+    "seconds": 392.4,
+    "required": "OVERTURNED",
+    "n_planted_exposed": 4698
+  },
+  "control_claim_true": {
+    "cells": {
+      "primary|any": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": -2.405948558214549,
+        "p1_per_1000": 159.43691288332863,
+        "p0_per_1000": 161.84286144154316,
+        "n_exposed_covered": 367048,
+        "events_exposed": 58521,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          -6.962382235260897,
+          1.8087203190148664
+        ],
+        "ci_siren": [
+          -3.637136630592013,
+          -1.2935082912306657
+        ]
+      },
+      "primary|restr": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": 0.09713373740553866,
+        "p1_per_1000": 97.40415422506048,
+        "p0_per_1000": 97.30702048765494,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35752,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          -3.8472200166975155,
+          4.295576170879986
+        ],
+        "ci_siren": [
+          -0.9144939668707066,
+          1.133615283338014
+        ]
+      },
+      "purge1620|any": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": -0.5950415987792668,
+        "p1_per_1000": 159.43691288332863,
+        "p0_per_1000": 160.0319544821079,
+        "n_exposed_covered": 367048,
+        "events_exposed": 58521,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          -5.916842721889864,
+          3.416294306106945
+        ],
+        "ci_siren": [
+          -1.95810035222065,
+          0.4850046719415368
+        ]
+      },
+      "purge1620|restr": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": 2.160127010564672,
+        "p1_per_1000": 97.40415422506048,
+        "p0_per_1000": 95.2440272144958,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35752,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          -2.605145097166601,
+          6.207525175952476
+        ],
+        "ci_siren": [
+          1.0172356897114185,
+          3.2171483513477646
+        ]
+      },
+      "purgedept|any": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": -0.6636593255117951,
+        "p1_per_1000": 159.43734726070502,
+        "p0_per_1000": 160.1010065862168,
+        "n_exposed_covered": 367047,
+        "events_exposed": 58521,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          -6.308335358266842,
+          4.67822605315461
+        ],
+        "ci_siren": [
+          -2.197081847039931,
+          0.6146982362994072
+        ]
+      },
+      "purgedept|restr": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": 1.8558546261741027,
+        "p1_per_1000": 97.40441959749025,
+        "p0_per_1000": 95.54856497131614,
+        "n_exposed_covered": 367047,
+        "events_exposed": 35752,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          -3.089777641478225,
+          6.644288631755939
+        ],
+        "ci_siren": [
+          0.7143547751379247,
+          2.935095180556278
+        ]
+      }
+    },
+    "U_close": 6.644288631755939,
+    "U_close_cell": "purgedept|restr|commune",
+    "cells_over_ref_excluding_zero": [],
+    "cells_over_ref_covering_zero": [],
+    "n_computable": 6,
+    "verdict": "SURVIVES",
+    "all_computable_cells_over_ref": false,
+    "seconds": 274.1,
+    "required": "SURVIVES",
+    "n_planted": [
+      4698,
+      81029
+    ]
+  },
+  "admissible": true,
+  "real": {
+    "cells": {
+      "primary|any": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": -2.454716422322284,
+        "p1_per_1000": 146.63749700311675,
+        "p0_per_1000": 149.09221342543904,
+        "n_exposed_covered": 367048,
+        "events_exposed": 53823,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          -7.172030426825327,
+          1.8723024307615839
+        ],
+        "ci_siren": [
+          -3.652134300313455,
+          -1.3332661652236457
+        ]
+      },
+      "primary|restr": {
+        "computable": true,
+        "n_control_communes": 22910,
+        "delta_per_1000": 0.1313577888786277,
+        "p1_per_1000": 96.91375514919031,
+        "p0_per_1000": 96.78239736031168,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35572,
+        "n_control_rows": 6406750,
+        "ci_commune": [
+          -3.866603581534703,
+          4.340765634290343
+        ],
+        "ci_siren": [
+          -0.8544859431030376,
+          1.1640832238427665
+        ]
+      },
+      "purge1620|any": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": -0.6262563437286761,
+        "p1_per_1000": 146.63749700311675,
+        "p0_per_1000": 147.26375334684545,
+        "n_exposed_covered": 367048,
+        "events_exposed": 53823,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          -6.040626455944185,
+          3.3971125557693465
+        ],
+        "ci_siren": [
+          -1.9034906732969197,
+          0.5126815819287851
+        ]
+      },
+      "purge1620|restr": {
+        "computable": true,
+        "n_control_communes": 16140,
+        "delta_per_1000": 2.183786848900832,
+        "p1_per_1000": 96.91375514919031,
+        "p0_per_1000": 94.72996830028947,
+        "n_exposed_covered": 367048,
+        "events_exposed": 35572,
+        "n_control_rows": 4201987,
+        "ci_commune": [
+          -2.65746828129436,
+          6.2790526541901075
+        ],
+        "ci_siren": [
+          1.014789086205475,
+          3.246441299981053
+        ]
+      },
+      "purgedept|any": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": -0.45479742720003213,
+        "p1_per_1000": 146.63789650916638,
+        "p0_per_1000": 147.09269393636643,
+        "n_exposed_covered": 367047,
+        "events_exposed": 53823,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          -6.173230912289754,
+          4.753707036078646
+        ],
+        "ci_siren": [
+          -1.7765166373474888,
+          0.7775668888450595
+        ]
+      },
+      "purgedept|restr": {
+        "computable": true,
+        "n_control_communes": 3702,
+        "delta_per_1000": 1.8778403645460517,
+        "p1_per_1000": 96.9140191855539,
+        "p0_per_1000": 95.03617882100784,
+        "n_exposed_covered": 367047,
+        "events_exposed": 35572,
+        "n_control_rows": 2104749,
+        "ci_commune": [
+          -3.1239569460095677,
+          6.687743376922721
+        ],
+        "ci_siren": [
+          0.7330394975623781,
+          2.994579775535782
+        ]
+      }
+    },
+    "U_close": 6.687743376922721,
+    "U_close_cell": "purgedept|restr|commune",
+    "cells_over_ref_excluding_zero": [],
+    "cells_over_ref_covering_zero": [],
+    "n_computable": 6,
+    "verdict": "SURVIVES",
+    "all_computable_cells_over_ref": false,
+    "seconds": 334.7
+  },
+  "verdict": "SURVIVES"
+}

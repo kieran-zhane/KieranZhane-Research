@@ -1,0 +1,128 @@
+{
+  "amendment": "ATTACK-REGISTER-V2.md Amendment 1",
+  "seed": 0,
+  "A1_PC_FALSE_B": {
+    "n_eligible": 2602,
+    "n_blanked": 650,
+    "fn": 0.6762,
+    "pi_corr": 0.238,
+    "A_never_corr": 0.7871,
+    "verdict": "OVERTURNED",
+    "required": "OVERTURNED",
+    "pass": true
+  },
+  "A4_PC_FALSE_B": {
+    "n_rows": 11801,
+    "n_token_rows": 118,
+    "g": 0.01,
+    "verdict": "OVERTURNED",
+    "required": "OVERTURNED",
+    "failures": [
+      "g=0.01 above 0.005"
+    ],
+    "pass": true
+  },
+  "A5_PC_FALSE_B": {
+    "rho": 0.2109,
+    "tau": 0.0,
+    "verdict": "OVERTURNED",
+    "required": "OVERTURNED",
+    "rho_floor": 0.1,
+    "pass": true,
+    "designed": {
+      "2023-02-14": {
+        "n": 151,
+        "designed_exit_p": 0.02,
+        "realised_exit_share": 0.0199
+      },
+      "2023-12-08": {
+        "n": 164,
+        "designed_exit_p": 0.05,
+        "realised_exit_share": 0.061
+      },
+      "2024-06-01": {
+        "n": 148,
+        "designed_exit_p": 0.08,
+        "realised_exit_share": 0.0878
+      },
+      "2024-10-02": {
+        "n": 182,
+        "designed_exit_p": 0.12,
+        "realised_exit_share": 0.1429
+      },
+      "2024-12-25": {
+        "n": 181,
+        "designed_exit_p": 0.16,
+        "realised_exit_share": 0.1934
+      },
+      "2025-07-24": {
+        "n": 174,
+        "designed_exit_p": 0.2,
+        "realised_exit_share": 0.2241
+      }
+    },
+    "cohorts": {
+      "2023-02-14": {
+        "n": 151,
+        "exit_share_h2": 0.0132,
+        "followup_years": 3.4196,
+        "detections_within_h2": 4
+      },
+      "2023-12-08": {
+        "n": 164,
+        "exit_share_h2": 0.0427,
+        "followup_years": 2.6064,
+        "detections_within_h2": 4
+      },
+      "2024-06-01": {
+        "n": 148,
+        "exit_share_h2": 0.0743,
+        "followup_years": 2.1246,
+        "detections_within_h2": 3
+      },
+      "2024-10-02": {
+        "n": 182,
+        "exit_share_h2": 0.1429,
+        "followup_years": 1.7878,
+        "detections_within_h2": 3
+      },
+      "2024-12-25": {
+        "n": 181,
+        "exit_share_h2": 0.1934,
+        "followup_years": 1.5578,
+        "detections_within_h2": 2
+      },
+      "2025-07-24": {
+        "n": 174,
+        "exit_share_h2": 0.2241,
+        "followup_years": 0.9802,
+        "detections_within_h2": 1
+      }
+    },
+    "excluded_cohorts_lt50": {},
+    "dec2023_base_exit_share": 0.061,
+    "leave_one_out": {
+      "2024-06-01": {
+        "exit_share": 0.061,
+        "n": 164,
+        "abs_change": 0.0
+      },
+      "2024-10-02": {
+        "exit_share": 0.061,
+        "n": 164,
+        "abs_change": 0.0
+      },
+      "2024-12-25": {
+        "exit_share": 0.061,
+        "n": 164,
+        "abs_change": 0.0
+      },
+      "2025-07-24": {
+        "exit_share": 0.061,
+        "n": 164,
+        "abs_change": 0.0
+      }
+    }
+  },
+  "all_added_controls_pass": true
+}

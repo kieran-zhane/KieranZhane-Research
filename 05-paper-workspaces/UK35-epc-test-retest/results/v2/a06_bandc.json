@@ -1,0 +1,253 @@
+{
+ "attack": "A6",
+ "claim": "K6",
+ "seed": 0,
+ "population": {
+  "restriction": "gap 1-730d, within method, fabric strict",
+  "pairs": 207217
+ },
+ "adjudicated_on": "unweighted headline population; the register-reweighted profile is reported beside it",
+ "control_false": {
+  "construction": "uniform band marginal, symmetric one-band noise",
+  "cuts": {
+   "A|B": {
+    "flip_share": 0.04298,
+    "raw_share": 0.04298,
+    "wilson95_lo": 0.0421,
+    "wilson95_hi": 0.043878,
+    "n": 200000
+   },
+   "B|C": {
+    "flip_share": 0.04318,
+    "raw_share": 0.04318,
+    "wilson95_lo": 0.042298,
+    "wilson95_hi": 0.04408,
+    "n": 200000
+   },
+   "C|D": {
+    "flip_share": 0.04258,
+    "raw_share": 0.04258,
+    "wilson95_lo": 0.041704,
+    "wilson95_hi": 0.043474,
+    "n": 200000
+   },
+   "D|E": {
+    "flip_share": 0.04342,
+    "raw_share": 0.04342,
+    "wilson95_lo": 0.042536,
+    "wilson95_hi": 0.044322,
+    "n": 200000
+   },
+   "E|F": {
+    "flip_share": 0.04338,
+    "raw_share": 0.04338,
+    "wilson95_lo": 0.042496,
+    "wilson95_hi": 0.044282,
+    "n": 200000
+   },
+   "F|G": {
+    "flip_share": 0.043115,
+    "raw_share": 0.043115,
+    "wilson95_lo": 0.042234,
+    "wilson95_hi": 0.044014,
+    "n": 200000
+   }
+  },
+  "ranking": [
+   "D|E",
+   "E|F",
+   "B|C",
+   "F|G",
+   "A|B",
+   "C|D"
+  ],
+  "largest": "D|E",
+  "excess_exposure_E": 0.985306,
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "construction": "all mass on C and D, one-band noise",
+  "cuts": {
+   "A|B": {
+    "flip_share": 0.0,
+    "raw_share": 0.0,
+    "wilson95_lo": 0.0,
+    "wilson95_hi": 1.9e-05,
+    "n": 200000
+   },
+   "B|C": {
+    "flip_share": 0.07485,
+    "raw_share": 0.07485,
+    "wilson95_lo": 0.073705,
+    "wilson95_hi": 0.076011,
+    "n": 200000
+   },
+   "C|D": {
+    "flip_share": 0.15041,
+    "raw_share": 0.15041,
+    "wilson95_lo": 0.14885,
+    "wilson95_hi": 0.151983,
+    "n": 200000
+   },
+   "D|E": {
+    "flip_share": 0.07585,
+    "raw_share": 0.07585,
+    "wilson95_lo": 0.074698,
+    "wilson95_hi": 0.077018,
+    "n": 200000
+   },
+   "E|F": {
+    "flip_share": 0.0,
+    "raw_share": 0.0,
+    "wilson95_lo": 0.0,
+    "wilson95_hi": 1.9e-05,
+    "n": 200000
+   },
+   "F|G": {
+    "flip_share": 0.0,
+    "raw_share": 0.0,
+    "wilson95_lo": 0.0,
+    "wilson95_hi": 1.9e-05,
+    "n": 200000
+   }
+  },
+  "ranking": [
+   "C|D",
+   "D|E",
+   "B|C",
+   "A|B",
+   "E|F",
+   "F|G"
+  ],
+  "largest": "C|D",
+  "excess_exposure_E": 4.990378,
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real_unweighted": {
+  "cuts": {
+   "A|B": {
+    "flip_share": 0.009193,
+    "raw_share": 0.009193,
+    "wilson95_lo": 0.008791,
+    "wilson95_hi": 0.009613,
+    "n": 207217
+   },
+   "B|C": {
+    "flip_share": 0.039027,
+    "raw_share": 0.039027,
+    "wilson95_lo": 0.038201,
+    "wilson95_hi": 0.039869,
+    "n": 207217
+   },
+   "C|D": {
+    "flip_share": 0.143222,
+    "raw_share": 0.143222,
+    "wilson95_lo": 0.14172,
+    "wilson95_hi": 0.144737,
+    "n": 207217
+   },
+   "D|E": {
+    "flip_share": 0.117939,
+    "raw_share": 0.117939,
+    "wilson95_lo": 0.116558,
+    "wilson95_hi": 0.119335,
+    "n": 207217
+   },
+   "E|F": {
+    "flip_share": 0.039171,
+    "raw_share": 0.039171,
+    "wilson95_lo": 0.038345,
+    "wilson95_hi": 0.040015,
+    "n": 207217
+   },
+   "F|G": {
+    "flip_share": 0.004855,
+    "raw_share": 0.004855,
+    "wilson95_lo": 0.004565,
+    "wilson95_hi": 0.005163,
+    "n": 207217
+   }
+  },
+  "ranking": [
+   "C|D",
+   "D|E",
+   "E|F",
+   "B|C",
+   "A|B",
+   "F|G"
+  ],
+  "largest": "C|D",
+  "excess_exposure_E": 3.407046,
+  "verdict": "SURVIVES"
+ },
+ "real_register_reweighted": {
+  "cuts": {
+   "A|B": {
+    "flip_share": 0.01269,
+    "raw_share": 0.009193,
+    "wilson95_lo": 0.008791,
+    "wilson95_hi": 0.009613,
+    "n": 207217
+   },
+   "B|C": {
+    "flip_share": 0.050178,
+    "raw_share": 0.039027,
+    "wilson95_lo": 0.038201,
+    "wilson95_hi": 0.039869,
+    "n": 207217
+   },
+   "C|D": {
+    "flip_share": 0.133155,
+    "raw_share": 0.143222,
+    "wilson95_lo": 0.14172,
+    "wilson95_hi": 0.144737,
+    "n": 207217
+   },
+   "D|E": {
+    "flip_share": 0.070983,
+    "raw_share": 0.117939,
+    "wilson95_lo": 0.116558,
+    "wilson95_hi": 0.119335,
+    "n": 207217
+   },
+   "E|F": {
+    "flip_share": 0.018733,
+    "raw_share": 0.039171,
+    "wilson95_lo": 0.038345,
+    "wilson95_hi": 0.040015,
+    "n": 207217
+   },
+   "F|G": {
+    "flip_share": 0.002704,
+    "raw_share": 0.004855,
+    "wilson95_lo": 0.004565,
+    "wilson95_hi": 0.005163,
+    "n": 207217
+   }
+  },
+  "ranking": [
+   "C|D",
+   "D|E",
+   "B|C",
+   "E|F",
+   "A|B",
+   "F|G"
+  ],
+  "largest": "C|D",
+  "excess_exposure_E": 4.287356,
+  "verdict": "SURVIVES"
+ },
+ "band_marginal_first_certificate": {
+  "A": 0.00454,
+  "B": 0.08774,
+  "C": 0.20052,
+  "D": 0.41084,
+  "E": 0.21711,
+  "F": 0.06377,
+  "G": 0.01548
+ },
+ "verdict": "SURVIVES"
+}

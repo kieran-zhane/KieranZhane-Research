@@ -1,0 +1,281 @@
+{
+  "attack": "A3",
+  "claim": "C3",
+  "control_false_verdict": "OVERTURNED",
+  "control_false_seeds": [
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "WEAKENED"
+  ],
+  "control_false_seed0": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "HL sign flips in euro (-5.078 vs pooled +2.084)"
+    ],
+    "weak_flags": [
+      "non_euro subsample p 0.8889 > 0.10"
+    ],
+    "pooled": {
+      "hl_pp": 2.084,
+      "ci95": [
+        -10.566,
+        12.696
+      ],
+      "p": 0.80171,
+      "n_warned": 16,
+      "n_control": 12
+    },
+    "euro": {
+      "hl_pp": -5.078,
+      "ci95": [
+        -18.468,
+        8.893
+      ],
+      "p": 0.66072,
+      "n_warned": 9,
+      "n_control": 10
+    },
+    "non_euro": {
+      "hl_pp": 6.326,
+      "ci95": [
+        -22.204,
+        36.882
+      ],
+      "p": 0.88889,
+      "n_warned": 7,
+      "n_control": 2
+    },
+    "log_scale": {
+      "pooled": {
+        "hl_pp": 2.047,
+        "ci95": [
+          -9.664,
+          10.637
+        ],
+        "p": 0.80171,
+        "n_warned": 16,
+        "n_control": 12
+      },
+      "euro": {
+        "hl_pp": -5.178,
+        "ci95": [
+          -17.231,
+          9.012
+        ],
+        "p": 0.66072,
+        "n_warned": 9,
+        "n_control": 10
+      },
+      "non_euro": {
+        "hl_pp": 5.848,
+        "ci95": [
+          -20.11,
+          30.091
+        ],
+        "p": 0.88889,
+        "n_warned": 7,
+        "n_control": 2
+      }
+    },
+    "mir_n": 18,
+    "mir_beta_warned_pp": -2.0,
+    "mir_contrast_control_minus_warned_pp": 2.0,
+    "mir_se": 0.633,
+    "mir_perm_p_level": 0.00754,
+    "mir_perm_p_rank": 0.00422
+  },
+  "control_true_verdict": "WEAKENED",
+  "control_true_seeds": [
+    "WEAKENED",
+    "OVERTURNED",
+    "WEAKENED",
+    "SURVIVES",
+    "WEAKENED",
+    "WEAKENED",
+    "OVERTURNED",
+    "WEAKENED",
+    "SURVIVES",
+    "OVERTURNED",
+    "WEAKENED",
+    "WEAKENED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "OVERTURNED",
+    "WEAKENED",
+    "WEAKENED",
+    "WEAKENED",
+    "OVERTURNED"
+  ],
+  "control_true_seed0": {
+    "verdict": "WEAKENED",
+    "triggers": [],
+    "weak_flags": [
+      "non_euro subsample p 0.5000 > 0.10"
+    ],
+    "pooled": {
+      "hl_pp": -16.035,
+      "ci95": [
+        -25.986,
+        -6.064
+      ],
+      "p": 0.00123,
+      "n_warned": 16,
+      "n_control": 12
+    },
+    "euro": {
+      "hl_pp": -19.178,
+      "ci95": [
+        -32.568,
+        -5.207
+      ],
+      "p": 0.00299,
+      "n_warned": 9,
+      "n_control": 10
+    },
+    "non_euro": {
+      "hl_pp": -7.774,
+      "ci95": [
+        -36.304,
+        22.782
+      ],
+      "p": 0.5,
+      "n_warned": 7,
+      "n_control": 2
+    },
+    "log_scale": {
+      "pooled": {
+        "hl_pp": -14.159,
+        "ci95": [
+          -24.127,
+          -5.742
+        ],
+        "p": 0.00123,
+        "n_warned": 16,
+        "n_control": 12
+      },
+      "euro": {
+        "hl_pp": -17.886,
+        "ci95": [
+          -27.905,
+          -4.881
+        ],
+        "p": 0.00299,
+        "n_warned": 9,
+        "n_control": 10
+      },
+      "non_euro": {
+        "hl_pp": -7.688,
+        "ci95": [
+          -35.362,
+          19.628
+        ],
+        "p": 0.5,
+        "n_warned": 7,
+        "n_control": 2
+      }
+    },
+    "mir_n": 18,
+    "mir_beta_warned_pp": -3.96,
+    "mir_contrast_control_minus_warned_pp": 3.96,
+    "mir_se": 0.633,
+    "mir_perm_p_level": 6e-05,
+    "mir_perm_p_rank": 4e-05
+  },
+  "attack_admissible": false,
+  "verdict": null,
+  "real": {
+    "verdict": "WEAKENED",
+    "triggers": [],
+    "weak_flags": [
+      "non_euro subsample p 0.6667 > 0.10"
+    ],
+    "pooled": {
+      "hl_pp": -15.987,
+      "ci95": [
+        -26.665,
+        -3.466
+      ],
+      "p": 0.01302,
+      "n_warned": 16,
+      "n_control": 12
+    },
+    "euro": {
+      "hl_pp": -19.48,
+      "ci95": [
+        -31.11,
+        -5.283
+      ],
+      "p": 0.00567,
+      "n_warned": 9,
+      "n_control": 10
+    },
+    "non_euro": {
+      "hl_pp": -8.977,
+      "ci95": [
+        -41.687,
+        32.685
+      ],
+      "p": 0.66667,
+      "n_warned": 7,
+      "n_control": 2
+    },
+    "log_scale": {
+      "pooled": {
+        "hl_pp": -13.29,
+        "ci95": [
+          -23.671,
+          -2.901
+        ],
+        "p": 0.01302,
+        "n_warned": 16,
+        "n_control": 12
+      },
+      "euro": {
+        "hl_pp": -17.172,
+        "ci95": [
+          -27.857,
+          -4.388
+        ],
+        "p": 0.00567,
+        "n_warned": 9,
+        "n_control": 10
+      },
+      "non_euro": {
+        "hl_pp": -8.074,
+        "ci95": [
+          -35.385,
+          24.775
+        ],
+        "p": 0.66667,
+        "n_warned": 7,
+        "n_control": 2
+      }
+    },
+    "mir_n": 18,
+    "mir_beta_warned_pp": -1.997,
+    "mir_contrast_control_minus_warned_pp": 1.997,
+    "mir_se": 0.564,
+    "mir_perm_p_level": 0.00327,
+    "mir_perm_p_rank": 0.00509
+  }
+}

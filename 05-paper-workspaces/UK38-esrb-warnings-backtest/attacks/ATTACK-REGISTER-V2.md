@@ -582,4 +582,158 @@ values, an identity substitution. Must return SURVIVES.
 
 ## 6. Amendments
 
-None. Append below this line with date and reason.
+None at registration. Append below this line with date and reason.
+
+---
+
+## Amendment 1, 2026-08-06. Second ADVERSARY, independent audit of this register.
+
+**Why this exists.** A second ADVERSARY was commissioned on this paper without
+being told that a register already existed. The commission was to diagnose the
+four unfailable attacks, prune the 131 claims, and register attacks with
+two-sided controls. On finding sections 1 to 5 above already in place, dated
+today, the file was NOT overwritten, because protocol v2 makes the register
+append-only and because destroying an audit artefact is a worse failure than
+duplicating one. What follows is an independent audit of the register itself,
+appended. Sections 1 to 5 stand as registered.
+
+**Blindness of this amendment.** Read: `ADVERSARIAL-PROTOCOL-V2.md`,
+`WAVE3-VERIFICATION-FINDING.md`, `SPEC.md`, `STAGE0.md`, `RESULTS.md`,
+`data/raw/MANIFEST.md`, `references/VERIFICATION.md`, and sections 0 to 6 of
+this register. NOT read: `attacks/V2-RUN.md`, `results/` in any part including
+`v2_parts/`, `code/` in any part including `code/v2/`, `manuscript/`,
+`data/processed/`. No verdict from any run of A1 to A8 has been seen by the
+author of this amendment. Nothing below is a response to a result.
+
+### 1a. The four unfailable attacks, verified independently
+
+U1 to U4 were re-derived from `SPEC.md` and `RESULTS.md` alone and all four are
+confirmed. Two corrections of emphasis, and one sharpening:
+
+- **U2 is exact, not approximate, and the arithmetic is worth putting in the
+  paper.** The reported conditioned MDE of 0.58 pp equals
+  (z_0.975 + z_0.80) x se(beta_hat) = 2.8016 x 0.207 = 0.5799, where 0.207 is
+  the fitted S2 and S3 standard error printed in the same table. The drop-thin
+  MDE of 0.63 pp is the same identity at se 0.2249, and the arrears-side 0.83 pp
+  at se 0.2963. The benchmark it is compared against, 1.12 pp, is the
+  UNCONDITIONAL cross-country outcome dispersion and is not recomputed when
+  conditioners are added. So the left-hand side is a strictly decreasing
+  function of conditioner explanatory power and the right-hand side is held
+  fixed: "the null is informative" is produced by adding conditioners, not by
+  the data. `STAGE0.md` check 4 makes the point against the paper without
+  meaning to, since at Stage 0 the same formula on the unconditioned design
+  gave an MDE of 1.32 pp, larger than the same 1.12 pp benchmark, and therefore
+  a null that was NOT informative. The verdict flipped because the standard
+  error fell. This is the single cleanest documented instance of an attack that
+  cannot fail in the wave, and it should be reported as such.
+- **U1 is correctly identified and is the load-bearing one.** Both SPEC-level
+  attacks add conditioners that absorb the contrast. Absorption is monotone
+  towards zero, and zero is the retained claim. No output configuration of
+  either attack contradicts the claim the paper now makes. Note the tell in
+  `RESULTS.md`: "the contrast dying under conditioning IS the finding". An
+  attack whose success is the finding has stopped being an attack.
+- **U3 confirmed.** The candidate space is written in prose (six named
+  specifications, three named samples, two scales) and the one cut that runs
+  against the retained claim, rank-scale p 0.005 to 0.008, is disposed of in
+  adjectives ("unstable", "flagged, not claimed") with no registered number.
+- **U4 confirmed.** The arrears leg returns no contrast under any
+  specification, so its output is invariant to the banking leg. The same
+  computed result was read as refutation while the headline was positive and as
+  corroboration once it was null.
+- **The honourable mention should be counted as a fifth, and section 4 does not
+  yet make it failable.** The S3 jackknife range is adjudicated against the same
+  MDE, which is 2.8016 times the same fitted standard error. Leave-one-out
+  deviations in an n of 24 least squares fit are of order 1/n of the estimate
+  and cannot approach it. Amendment 1c fixes this.
+
+### 1b. The pruned claim set: concurred, no change
+
+C1 to C8 and every drop in section 2 are independently endorsed. In particular
+the drops of Finding 7 (endogenous adoption, 11 against 7 countries, no
+refuting computation exists), Finding 6, Finding 4 (its own minimum detectable
+rho of 0.61 exceeds the observed 0.544), and the four first-ness claims are
+correct and are exactly what protocol section 2 means by an honest limitation.
+No claim is added. No claim is restored.
+
+### 1c. Three admissibility defects in this register, and their repairs
+
+The register's own gate says an attack is inadmissible unless CONTROL-FALSE
+returns OVERTURNED and CONTROL-TRUE returns SURVIVES. Two of the eight
+CONTROL-TRUEs cannot return anything but SURVIVES, because they are algebraic
+identities. That is defect class U2 re-committed one level down, inside the fix
+for it, which is precisely the failure mode `WAVE3-VERIFICATION-FINDING.md`
+records for UK-35. They are repaired here, blind, before any verdict is read.
+
+**A1 CONTROL-TRUE is an identity round trip and does not satisfy the gate.**
+Comparing the extractor's output against itself returns SURVIVES on every
+possible input. REPLACED BY: run the extractor on a semantically equivalent but
+non-identical copy of `warnings_index.html` and `recommendations_index.html` in
+which (a) every occurrence of the phrase "residential real estate" inside act
+title text is re-cased to "Residential Real Estate", (b) the order of the act
+entries in document order is reversed, and (c) each country name appearing in an
+act title is replaced by an alternative valid form carried in the same ISO 3166
+table where one exists (for example the Czechia and Czech Republic pair, and the
+short and long forms of the Netherlands). The register's substance is unchanged,
+so the claim is true and the attack must return SURVIVES. It CAN return
+OVERTURNED: any case-sensitive, order-dependent or single-name-form matcher
+breaks under (a), (b) or (c), and an extractor that breaks is one that would
+have reported a spurious discrepancy against the pipeline. If this control
+returns OVERTURNED the extractor is repaired and A1 is re-run; the identity
+round trip is retained as a plumbing check only and no longer counts towards
+admissibility.
+
+**A8 CONTROL-TRUE is an identity substitution and does not satisfy the gate.**
+Substituting the current values as the vintage values forces the rank
+correlation to exactly 1.00 and beta_warned to exactly its S3 value, so SURVIVES
+is arithmetic. REPLACED BY: construct pseudo-vintage values by perturbing each
+current conditioner value with a country-level shock scaled so that the
+vintage-to-current Spearman rank correlation is 0.97, comfortably above the
+registered 0.90 threshold, with the mean perturbation equal in warned and
+control countries and no warned-specific shift. The claim, that the conditioning
+result is not a vintage artefact, is true by construction, so the attack must
+return SURVIVES. It CAN fail: if the S3 fit is fragile to revisions of this
+size, beta_warned crosses +0.58 pp with p below 0.05 under a neutral
+perturbation, and that outcome means C8 is unsupported and is reported as such.
+Modal verdict over seeds 0 to 20, per-seed verdicts printed. The registered
+not-implementable escape for A8 is unchanged and still binds first.
+
+**A5 gains a third computation, so that the jackknife becomes failable.**
+ADDED to A5 (iii): DERIVED leave-one-country-out. For every country in the S3
+estimation sample, refit S3 without it, record beta_warned and the
+Freedman-Lane permutation p at 20,000 draws SEED 0, and print the omitted
+country that maximises beta_warned beside the reported range. The winning cell
+is printed, never described. ADDED falsification condition, conjunctive with
+the conditions already registered for A5: OVERTURNED if any leave-one-out refit
+returns beta_warned above +0.58 pp with permutation p below 0.05. WEAKENED if
+any returns beta_warned above +0.58 pp with p in [0.05, 0.10]. The two controls
+already registered for A5 serve unchanged: under the +1.00 pp warned shift every
+leave-one-out refit clears the bar, so CONTROL-FALSE returns OVERTURNED; under
+the fitted-plus-permuted-residual panel none should, so CONTROL-TRUE returns
+SURVIVES. The absolute threshold replaces the comparison against the MDE, which
+was the identity described above.
+
+### 1d. Two noted weaknesses, deliberately NOT repaired
+
+Recorded rather than changed, because changing a registered threshold after the
+ANALYST has begun invites the appearance of moving the goalposts even when the
+amender is blind, and because neither is load-bearing.
+
+- **A3's second falsification limb is conjunctive.** It requires permutation p
+  above 0.10 AND a point estimate below 0.98 pp, so a large but imprecise
+  estimate cannot overturn C3. The threshold stands. C3 is hereby recorded as a
+  supporting descriptive claim that no other claim depends on, and the
+  manuscript may not use it to carry weight it has not been tested for.
+- **A4's "fewer than 15 countries survive at 80 per cent mass retention" limb
+  is an implementability trigger, not a falsification.** It is retained because
+  it errs against the paper: if the balanced panel cannot be built, C4 cannot be
+  sustained. The ADJUDICATOR records which limb fired.
+
+### 1e. Instruction to the ANALYST
+
+A1, A5 and A8 must be re-run under this amendment. Their previous admissibility
+determinations, whatever they were, do not carry: an attack whose CONTROL-TRUE
+was an identity has not been shown capable of failing, and section 3 makes
+inadmissibility fatal, not advisory. A2, A3, A4, A6 and A7 are unchanged. If any
+of the three repaired controls cannot be implemented as written, record why and
+return here for a further appended amendment; do not substitute a construction
+of your own choosing.

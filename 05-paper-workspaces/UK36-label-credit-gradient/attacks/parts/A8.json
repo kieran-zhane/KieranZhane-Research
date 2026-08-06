@@ -2,9 +2,11 @@
  "attack": "A8",
  "claim": "C8",
  "statistic": {
-  "objects_enumerated": 12926,
+  "objects_enumerated": 12928,
   "courts_files": 18,
   "cso_cubes": 12908,
+  "decoys_injected": 2,
+  "decoys_flagged": [],
   "hits": 5,
   "hit_ids": [
    "HSQ13",
@@ -14,7 +16,7 @@
    "HFC2029"
   ]
  },
- "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES",
+ "registered_threshold": "OVERTURNED on one or more object carrying both patterns; else SURVIVES; plus AMENDMENT A1.4: neither injected decoy may be flagged",
  "verdict_real": "OVERTURNED",
  "control_false_verdict": "OVERTURNED",
  "control_true_verdict": "SURVIVES",
@@ -22,6 +24,32 @@
  "control_true_built_as_registered": true,
  "admissible": true,
  "detail": {
+  "amendment": "AMENDMENT 1 A1.4, two injected decoy records",
+  "decoy_records": [
+   {
+    "source": "INJECTED DECOY",
+    "id": "DECOY_GEO_ONLY",
+    "dims": [
+     "County",
+     "Year"
+    ],
+    "labels": [
+     "Average dwelling floor area"
+    ]
+   },
+   {
+    "source": "INJECTED DECOY",
+    "id": "DECOY_CONCEPT_ONLY",
+    "dims": [
+     "State",
+     "Quarter"
+    ],
+    "labels": [
+     "Mortgage arrears over 90 days"
+    ]
+   }
+  ],
+  "conjunction_intact": true,
   "real_hits": [
    {
     "source": "CSO PxStat",
@@ -90,26 +118,6 @@
    "courts-service-annual-report-2023",
    "courts-service-annual-report-2024",
    "courts-service-courthouses"
-  ],
-  "courts_files_enumerated": [
-   "/files/annual-report/2017/annual-report-2017.csv",
-   "/files/annual-report/2017/annual-report-2017.json",
-   "/files/annual-report/2018/annual-report-2018.csv",
-   "/files/annual-report/2018/annual-report-2018.json",
-   "/files/annual-report/2019/annual-report-2019.csv",
-   "/files/annual-report/2019/annual-report-2019.json",
-   "/files/annual-report/2020/annual-report-2020.csv",
-   "/files/annual-report/2020/annual-report-2020.json",
-   "/files/annual-report/2021/annual-report-2021.csv",
-   "/files/annual-report/2021/annual-report-2021.json",
-   "/files/annual-report/2022/annual-report-2022.csv",
-   "/files/annual-report/2022/annual-report-2022.json",
-   "/files/annual-report/2023/annual-report-2023.csv",
-   "/files/annual-report/2023/annual-report-2023.json",
-   "/files/annual-report/2024/annual-report-2024.csv",
-   "/files/annual-report/2024/annual-report-2024.json",
-   "/files/court-offices/court-offices.csv",
-   "/files/court-offices/court-offices.json"
   ],
   "statistic_labels_not_fetched_per_cube": true
  }

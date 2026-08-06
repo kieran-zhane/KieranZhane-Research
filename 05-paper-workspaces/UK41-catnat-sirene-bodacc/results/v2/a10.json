@@ -1,0 +1,212 @@
+{
+  "attack": "A10",
+  "claim": "K4",
+  "seed": 0,
+  "reps": 400,
+  "threshold": "OVERTURNED if R < 0.50 or the paired interval excludes zero in all three cohorts; WEAKENED if R in [0.50,0.70); SURVIVES if R >= 0.70 and the interval covers zero in at least two cohorts",
+  "exposed_communes": {
+    "flood2023": 845,
+    "flood2022": 509,
+    "drought2022": 4813
+  },
+  "control_claim_false": {
+    "tag": "claim_false",
+    "cohorts": {
+      "flood2023": {
+        "delta_etab": -0.04034103162404469,
+        "delta_siege": -1.4755047965825758,
+        "omega": 1.4351637649585312,
+        "omega_paired_ci95": [
+          1.1964121032999393,
+          1.7696916754442853
+        ],
+        "omega_boot_se": 0.14951501026111266,
+        "covers_zero": false
+      },
+      "flood2022": {
+        "delta_etab": 0.18191986638116733,
+        "delta_siege": -1.2328788850603771,
+        "omega": 1.4147987514415445,
+        "omega_paired_ci95": [
+          1.1201610234665698,
+          1.8589113735981226
+        ],
+        "omega_boot_se": 0.19241234504750074,
+        "covers_zero": false
+      },
+      "drought2022": {
+        "delta_etab": 0.4394238401467295,
+        "delta_siege": -1.0219241795235336,
+        "omega": 1.4613480196702633,
+        "omega_paired_ci95": [
+          1.3253151856796588,
+          1.5933125036455411
+        ],
+        "omega_boot_se": 0.07287921617049474,
+        "covers_zero": false
+      }
+    },
+    "perm_null_flood2023": {
+      "n_misassigned_exposed": 45514,
+      "delta_siege_reconstructed": -1.4755047965825758,
+      "omega_null_mean": 0.3030791769518031,
+      "omega_null_ci95": [
+        0.2938222934127182,
+        0.31494274073021217
+      ],
+      "omega_observed": 1.4351637649585312,
+      "p_two_sided": 0.0,
+      "n_distinct_destinations": 1237,
+      "R_mean_null_over_observed": 0.21118090098976303
+    },
+    "n_cohorts_covering_zero": 0,
+    "R": 0.21118090098976303,
+    "verdict": "OVERTURNED",
+    "seconds": 95.9,
+    "required": "OVERTURNED",
+    "construction": {
+      "flood2023": {
+        "n_selected": 45514,
+        "n_event_rows_to_control": 397,
+        "n_eventfree_rows_to_exposed": 45117
+      },
+      "flood2022": {
+        "n_selected": 52016,
+        "n_event_rows_to_control": 532,
+        "n_eventfree_rows_to_exposed": 51484
+      },
+      "drought2022": {
+        "n_selected": 274883,
+        "n_event_rows_to_control": 2535,
+        "n_eventfree_rows_to_exposed": 272348
+      }
+    }
+  },
+  "control_claim_true": {
+    "tag": "claim_true",
+    "cohorts": {
+      "flood2023": {
+        "delta_etab": -0.04034103162404469,
+        "delta_siege": -0.12760737920170484,
+        "omega": 0.08726634757766015,
+        "omega_paired_ci95": [
+          -0.03912745052071734,
+          0.18817880759958652
+        ],
+        "omega_boot_se": 0.05892074774017641,
+        "covers_zero": true
+      },
+      "flood2022": {
+        "delta_etab": 0.18191986638116733,
+        "delta_siege": 0.07914439317734633,
+        "omega": 0.10277547320382101,
+        "omega_paired_ci95": [
+          -0.015099452018782357,
+          0.22040400285453587
+        ],
+        "omega_boot_se": 0.0599248561217841,
+        "covers_zero": true
+      },
+      "drought2022": {
+        "delta_etab": 0.4394238401467295,
+        "delta_siege": 0.4431499082021735,
+        "omega": -0.003726068055443954,
+        "omega_paired_ci95": [
+          -0.055952336217578905,
+          0.04688822170793157
+        ],
+        "omega_boot_se": 0.02612661611250154,
+        "covers_zero": true
+      }
+    },
+    "perm_null_flood2023": {
+      "n_misassigned_exposed": 45511,
+      "delta_siege_reconstructed": -0.12760737920170484,
+      "omega_null_mean": 0.07536150779422687,
+      "omega_null_ci95": [
+        0.05087808230809679,
+        0.09620298243053363
+      ],
+      "omega_observed": 0.08726634757766015,
+      "p_two_sided": 0.1475,
+      "n_distinct_destinations": 20162,
+      "R_mean_null_over_observed": 0.8635804051173459
+    },
+    "n_cohorts_covering_zero": 3,
+    "R": 0.8635804051173459,
+    "verdict": "SURVIVES",
+    "seconds": 113.6,
+    "required": "SURVIVES",
+    "construction": {
+      "flood2023": {
+        "n_selected": 45514,
+        "n_destinations": 23755
+      },
+      "flood2022": {
+        "n_selected": 52016,
+        "n_destinations": 23419
+      },
+      "drought2022": {
+        "n_selected": 274883,
+        "n_destinations": 27723
+      }
+    }
+  },
+  "admissible": true,
+  "real": {
+    "tag": "real",
+    "cohorts": {
+      "flood2023": {
+        "delta_etab": -0.04034103162404469,
+        "delta_siege": -0.36089974458346047,
+        "omega": 0.3205587129594158,
+        "omega_paired_ci95": [
+          -0.024971291717301364,
+          0.6428027126574118
+        ],
+        "omega_boot_se": 0.1746176774999696,
+        "covers_zero": true
+      },
+      "flood2022": {
+        "delta_etab": 0.18191986638116733,
+        "delta_siege": -0.16028980381302751,
+        "omega": 0.34220967019419485,
+        "omega_paired_ci95": [
+          -0.09222211421473939,
+          0.8359158261820483
+        ],
+        "omega_boot_se": 0.23182610041156865,
+        "covers_zero": true
+      },
+      "drought2022": {
+        "delta_etab": 0.4394238401467295,
+        "delta_siege": 0.7609980591368869,
+        "omega": -0.32157421899015737,
+        "omega_paired_ci95": [
+          -1.763592640710587,
+          0.4988499181794165
+        ],
+        "omega_boot_se": 0.6393866106338978,
+        "covers_zero": true
+      }
+    },
+    "perm_null_flood2023": {
+      "n_misassigned_exposed": 45530,
+      "delta_siege_reconstructed": -0.36089974458346047,
+      "omega_null_mean": 0.28678410210570926,
+      "omega_null_ci95": [
+        0.24936075559894225,
+        0.3238964111290359
+      ],
+      "omega_observed": 0.3205587129594158,
+      "p_two_sided": 0.0375,
+      "n_distinct_destinations": 8073,
+      "R_mean_null_over_observed": 0.894638300291708
+    },
+    "n_cohorts_covering_zero": 3,
+    "R": 0.894638300291708,
+    "verdict": "SURVIVES",
+    "seconds": 78.6
+  },
+  "verdict": "SURVIVES"
+}

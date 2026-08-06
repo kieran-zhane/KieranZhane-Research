@@ -1,0 +1,7 @@
+schema sizes {'dpe-france': 18, 'dpe03existant': 215, 'dpe02neuf': 208}
+[dpe-france] 18 fields (6s)
+[dpe03existant] 215 fields (90s)
+[dpe02neuf] 208 fields (176s)
+modal type_batiment appartement
+modal-subpopulation matrix done (309s)
+DONE 308.6

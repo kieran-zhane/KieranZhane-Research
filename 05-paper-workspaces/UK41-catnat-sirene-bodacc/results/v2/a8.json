@@ -1,0 +1,117 @@
+{
+  "attack": "A8",
+  "claim": "K2",
+  "seed": 0,
+  "reps": 400,
+  "threshold": "OVERTURNED if U_max > +1.50 per 1,000; WEAKENED if U_max in (+0.58, +1.50]; SURVIVES if U_max <= +0.58",
+  "firm_geometry": {
+    "f_share_exposed_rows_multicommune_siren": 0.1951243434101262,
+    "g_share_exposed_openings_from_multicommune_siren": 0.32341772151898734,
+    "n_exposed_rows": 367048,
+    "n_exposed_openings": 3160,
+    "n_distinct_exposed_sirens": 344182,
+    "mean_exposed_rows_per_siren": 1.066435781069318,
+    "max_exposed_rows_per_siren": 276,
+    "n_sirens_universe_multicommune": 2014575,
+    "definition": "multi-commune SIREN = more than one distinct commune among its establishments anywhere in the frozen universe"
+  },
+  "control_claim_false": {
+    "tag": "claim_false",
+    "delta_per_1000": 24.980340487403353,
+    "n_exposed_covered": 367048,
+    "events_exposed_covered": 11606,
+    "cells_used": 308,
+    "ci_a_commune": [
+      24.391051671765094,
+      25.572622620053252
+    ],
+    "ci_b_siren": [
+      11.069763107035655,
+      38.997594806459425
+    ],
+    "ci_c_twoway": [
+      12.341116230200004,
+      41.08175912640918
+    ],
+    "se_a_commune": 0.31135730200115896,
+    "se_b_siren": 7.536857839693166,
+    "se_c_twoway": 7.705446014377287,
+    "width_a": 1.181570948288158,
+    "width_b": 27.92783169942377,
+    "width_c": 28.740642896209177,
+    "U_max": 41.08175912640918,
+    "U_max_scheme": "c_twoway",
+    "verdict": "OVERTURNED",
+    "seconds": 280.6,
+    "required": "OVERTURNED",
+    "n_firms": 500,
+    "n_firms_hit": 16
+  },
+  "control_claim_true": {
+    "tag": "claim_true",
+    "delta_per_1000": 0.061473398010802524,
+    "n_exposed_covered": 367048,
+    "events_exposed_covered": 3176,
+    "cells_used": 310,
+    "ci_a_commune": [
+      -0.23406474732108593,
+      0.38605714191616836
+    ],
+    "ci_b_siren": [
+      -0.2462807866585365,
+      0.35975837174864067
+    ],
+    "ci_c_twoway": [
+      -0.5407774560843829,
+      0.5834468819614931
+    ],
+    "se_a_commune": 0.15661219129700207,
+    "se_b_siren": 0.15510497308690463,
+    "se_c_twoway": 0.2816797028165712,
+    "width_a": 0.6201218892372543,
+    "width_b": 0.6060391584071771,
+    "width_c": 1.124224338045876,
+    "U_max": 0.5834468819614931,
+    "U_max_scheme": "c_twoway",
+    "verdict": "WEAKENED",
+    "seconds": 310.5,
+    "required": "SURVIVES"
+  },
+  "admissible": false,
+  "real": {
+    "tag": "real",
+    "delta_per_1000": -0.04034103162404469,
+    "n_exposed_covered": 367048,
+    "events_exposed_covered": 3160,
+    "cells_used": 310,
+    "ci_a_commune": [
+      -0.7034588236880305,
+      0.5760987762870063
+    ],
+    "ci_b_siren": [
+      -0.4317399798388565,
+      0.3949229713401652
+    ],
+    "ci_c_twoway": [
+      -0.879364583013949,
+      0.8431406185634526
+    ],
+    "se_a_commune": 0.33563286884079724,
+    "se_b_siren": 0.21851574872992915,
+    "se_c_twoway": 0.44248098518051054,
+    "width_a": 1.2795575999750368,
+    "width_b": 0.8266629511790217,
+    "width_c": 1.7225052015774016,
+    "U_max": 0.8431406185634526,
+    "U_max_scheme": "c_twoway",
+    "verdict": "WEAKENED",
+    "seconds": 362.0,
+    "scheme_a_reproduces_frozen": true,
+    "frozen_ci": [
+      -0.7034588236880305,
+      0.5760987762870063
+    ]
+  },
+  "void": false,
+  "verdict": "INADMISSIBLE"
+}

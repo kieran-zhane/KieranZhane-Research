@@ -6,7 +6,7 @@
       "complete[a-z]* census",
       "exhaustive"
     ],
-    "K3 untestable (attack A3 deleted)": [
+    "K3 weakened; D1 absence-of-evidence framing withdrawn": [
       "0\\.00139",
       "regime-N honesty",
       "is decisive",
@@ -50,14 +50,9 @@
         "file": "RESULTS.md",
         "line": 258,
         "match": "191 dated and graded"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 146,
-        "match": "exhaustive"
       }
     ],
-    "K3 untestable (attack A3 deleted)": [
+    "K3 weakened; D1 absence-of-evidence framing withdrawn": [
       {
         "file": "RESULTS.md",
         "line": 84,
@@ -77,46 +72,6 @@
         "file": "RESULTS.md",
         "line": 215,
         "match": "is decisive"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 24,
-        "match": "0.00139"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 104,
-        "match": "0.00139"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 257,
-        "match": "0.00139"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 274,
-        "match": "0.00139"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 21,
-        "match": "regime-N honesty"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 30,
-        "match": "is decisive"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 36,
-        "match": "no cross-regime gradient"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 113,
-        "match": "no cross-regime incidence gradient"
       },
       {
         "file": "code/04_headline_attack.py",
@@ -162,11 +117,6 @@
         "file": "results/g2_headline.json",
         "line": 143,
         "match": "0.00139"
-      },
-      {
-        "file": "results/v2_results.json",
-        "line": 341,
-        "match": "0.00139"
       }
     ],
     "K5 withdrawn (ES ordinal fact)": [
@@ -193,21 +143,6 @@
       {
         "file": "RESULTS.md",
         "line": 95,
-        "match": "one ordinal fact"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 60,
-        "match": "survives every harmonised cut"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 64,
-        "match": "unambiguously lowest"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 60,
         "match": "one ordinal fact"
       },
       {
@@ -270,16 +205,6 @@
       {
         "file": "RESULTS.md",
         "line": 255,
-        "match": "1.679"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 117,
-        "match": "1.665"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 117,
         "match": "1.679"
       },
       {
@@ -375,16 +300,6 @@
         "match": "0.765"
       },
       {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 119,
-        "match": "-0.200"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 119,
-        "match": "0.765"
-      },
-      {
         "file": "manuscript/MANUSCRIPT.md",
         "line": 12,
         "match": "-0.200"
@@ -459,16 +374,6 @@
       {
         "file": "RESULTS.md",
         "line": 188,
-        "match": "2.12"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 121,
-        "match": "10.56"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 121,
         "match": "2.12"
       },
       {
@@ -554,11 +459,6 @@
         "match": "Nature Energy"
       },
       {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 127,
-        "match": "first harmonised"
-      },
-      {
         "file": "manuscript/MANUSCRIPT.md",
         "line": 64,
         "match": "first harmonised"
@@ -591,21 +491,31 @@
         "match": "byte-identical"
       },
       {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 81,
-        "match": "byte-identical"
-      },
-      {
-        "file": "attacks/ATTACK-REGISTER-V2.md",
-        "line": 132,
-        "match": "Byte-identical"
-      },
-      {
         "file": "manuscript/MANUSCRIPT.md",
         "line": 470,
         "match": "byte-identical"
       }
     ]
   },
-  "total": 110
+  "total": 88,
+  "by_file": {
+    "manuscript/MANUSCRIPT.md": 36,
+    "RESULTS.md": 29,
+    "code/04_headline_attack.py": 6,
+    "results/g2_headline.json": 6,
+    "data/raw/ember_european_wholesale_monthly.csv": 5,
+    "references/VERIFICATION.md": 3,
+    "SPEC.md": 2,
+    "references/verified.csv": 1
+  },
+  "in_v2_governance_documents_not_counted": {
+    "K1 overturned (name-level coverage)": 15,
+    "K3 weakened; D1 absence-of-evidence framing withdrawn": 61,
+    "K5 withdrawn (ES ordinal fact)": 43,
+    "D3 imported UK-2 hazard ratios": 34,
+    "D4 least-favourable cut": 52,
+    "D5 socialisation comparison": 34,
+    "D8 novelty superlative": 23,
+    "D10 byte-identical reproducibility": 21
+  }
 }

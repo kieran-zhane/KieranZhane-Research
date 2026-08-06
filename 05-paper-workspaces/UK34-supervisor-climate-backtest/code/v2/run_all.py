@@ -78,6 +78,22 @@ def main():
     if out["admissible"].get("A6"):
         out["results"]["A6"] = A.a6(False, "real")
 
+    # ---------------------------------------- sensitivity records (computed)
+    sens = {}
+    if out["admissible"].get("A2"):
+        pt2 = pt.copy()
+        pt2.loc["ECB", "publication_year"] = 2022
+        sens["A2_publication_year_corrected"] = A.a2(
+            pt2, "threshold", "sens_ECB_pubyear_2022")
+        sens["A2_binary_split_adverse_reading"] = A.a2(
+            pt, "binary_split", "sens_adverse_split_space")
+    out["sensitivity"] = sens
+
+    out["adjudication_note"] = (
+        "A1, A4, A5 and A7 failed the two-sided control gate; their real-data "
+        "verdicts were computed by the code but are not reported, per "
+        "protocol v2 section 2.")
+
     for k, v in out["results"].items():
         print(f"REAL {k}: {v['verdict']}")
 

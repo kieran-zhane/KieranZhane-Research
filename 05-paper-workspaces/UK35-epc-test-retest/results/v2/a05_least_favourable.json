@@ -1,0 +1,486 @@
+{
+ "attack": "A5",
+ "claim": "K5",
+ "seed": 0,
+ "floors": {
+  "min_kish_neff": 200,
+  "min_register_mass": 0.9
+ },
+ "control_true": {
+  "construction": "frozen toy pipeline, Amendment 1; analytic minimum 23.5840 pp",
+  "enumerated_windows": [
+   [
+    1,
+    90
+   ],
+   [
+    1,
+    365
+   ],
+   [
+    1,
+    730
+   ]
+  ],
+  "dimensions": {
+   "ch": [
+    "toy_char_none",
+    "toy_char_strict",
+    "toy_char_tolerant"
+   ],
+   "rw": [
+    "toy_reweight_band",
+    "toy_unweighted"
+   ]
+  },
+  "cells": 18,
+  "enumerated_minimum_pp": 23.584,
+  "winning_cut": "interval_1_730d|toy_char_tolerant|toy_unweighted",
+  "reference_pp": 23.584,
+  "shortfall_pp": 0.0,
+  "dimension_audit": [],
+  "verdict": "SURVIVES"
+ },
+ "control_false": {
+  "construction": "one additional interval window injected into the toy pipeline, worth 3.00 pp below the minimum",
+  "enumerated_windows": [
+   [
+    1,
+    90
+   ],
+   [
+    1,
+    365
+   ],
+   [
+    1,
+    730
+   ],
+   [
+    1,
+    1480
+   ]
+  ],
+  "dimensions": {
+   "ch": [
+    "toy_char_none",
+    "toy_char_strict",
+    "toy_char_tolerant"
+   ],
+   "rw": [
+    "toy_reweight_band",
+    "toy_unweighted"
+   ]
+  },
+  "cells": 24,
+  "enumerated_minimum_pp": 20.584,
+  "winning_cut": "interval_1_1480d|toy_char_tolerant|toy_unweighted",
+  "reference_pp": 23.584,
+  "shortfall_pp": 3.0,
+  "dimension_audit": [],
+  "verdict": "OVERTURNED"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "enumerated_interval_windows": [
+   [
+    1,
+    90
+   ],
+   [
+    1,
+    365
+   ],
+   [
+    1,
+    730
+   ],
+   [
+    91,
+    365
+   ],
+   [
+    366,
+    730
+   ]
+  ],
+  "windows_named_in_RESULTS_md": [
+   [
+    1,
+    90
+   ],
+   [
+    1,
+    365
+   ],
+   [
+    1,
+    730
+   ],
+   [
+    91,
+    365
+   ],
+   [
+    366,
+    730
+   ]
+  ],
+  "dimension_audit_set_difference": [],
+  "dimensions_by_script": {
+   "00_stage0.py:label@L120": [
+    "le1y",
+    "le2y",
+    "le2y_same_method"
+   ],
+   "00_stage0.py:ym@L285": [
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12"
+   ],
+   "02_ew_build.py:c@L297": [
+    "heat",
+    "roof",
+    "walls",
+    "windows"
+   ],
+   "03_fr_build.py:label@L120": [
+    "appart",
+    "maison"
+   ],
+   "04_headline.py:c@L171": [
+    "hen",
+    "per"
+   ],
+   "04_headline.py:kd@L217": [
+    "appart",
+    "maison"
+   ],
+   "05_attack.py:c@L221": [
+    "hen",
+    "per"
+   ],
+   "06_reliability.py:name@L59": [
+    "cohen",
+    "linear_weighted",
+    "quadratic_weighted"
+   ],
+   "06_reliability.py:c@L120": [
+    "hen",
+    "per"
+   ],
+   "07_reliability_extra.py:name@L227": [
+    "cohen",
+    "linear_weighted",
+    "quadratic_weighted"
+   ],
+   "07_reliability_extra.py:name@L347": [
+    "england_wales",
+    "france"
+   ],
+   "07_reliability_extra.py:reg@L440": [
+    "england_wales",
+    "france"
+   ],
+   "08_nl_totaalbestand_duplicates.py:f@L48": [
+    "BAGLigplaatsID",
+    "BAGStandplaatsID",
+    "BAGVerblijfsobjectID"
+   ],
+   "09_nl_mutation_pairs.py:f@L105": [
+    "BAGLigplaatsID",
+    "BAGStandplaatsID",
+    "BAGVerblijfsobjectID"
+   ],
+   "09_nl_mutation_pairs.py:f@L113": [
+    "BAGLigplaatsID",
+    "BAGStandplaatsID",
+    "BAGVerblijfsobjectID"
+   ],
+   "10_matched_inflow.py:c@L329": [
+    "hen",
+    "per"
+   ],
+   "9f_hero_figure.py:s@L235": [
+    "right",
+    "top"
+   ],
+   "9x_redteam_fixes.py:reg@L206": [
+    "england_wales",
+    "france"
+   ],
+   "9x_redteam_fixes.py:iv_name@L448": [
+    "interval_1_365d",
+    "interval_1_730d"
+   ],
+   "9x_redteam_fixes.py:win@L465": [
+    "2025-06"
+   ],
+   "9x_redteam_fixes.py:c@L543": [
+    "hen",
+    "per"
+   ],
+   "9x_redteam_fixes.py:name@L619": [
+    "plus_characteristics_headline",
+    "plus_surface_strict",
+    "within_era_key_ok"
+   ],
+   "9x_redteam_fixes.py:win@L782": [
+    "2024-06"
+   ],
+   "9x_redteam_fixes.py:iv_name@L787": [
+    "interval_1_365d",
+    "interval_1_730d"
+   ],
+   "9x_redteam_fixes.py:sc_name@L943": [
+    "seven_category",
+    "twelve_category"
+   ],
+   "9x_redteam_fixes.py:w@L1174": [
+    "2025-06"
+   ],
+   "9x_redteam_fixes.py:w@L1178": [
+    "2024-06"
+   ],
+   "9x_redteam_fixes.py:iv_name@L379": [
+    "interval_1_365d",
+    "interval_1_730d"
+   ],
+   "9x_redteam_fixes.py:tx_name@L450": [
+    "all_transaction_types",
+    "excl_retrofit_programme",
+    "rental_second_cert_only"
+   ],
+   "9x_redteam_fixes.py:iv_name@L726": [
+    "interval_1_365d",
+    "interval_1_730d"
+   ],
+   "9x_redteam_fixes.py:ch_name@L789": [
+    "characteristics_plus_same_version",
+    "characteristics_strict"
+   ],
+   "9x_redteam_fixes.py:st_name@L948": [
+    "all_statuses",
+    "existing_stock_only"
+   ],
+   "9x_redteam_fixes.py:ch_name@L381": [
+    "coarse_geometry_only",
+    "fabric_strict",
+    "fabric_tolerant",
+    "no_characteristics_match"
+   ],
+   "9x_redteam_fixes.py:ch_name@L728": [
+    "characteristics_plus_generator",
+    "characteristics_plus_same_version",
+    "characteristics_strict",
+    "characteristics_tolerant",
+    "no_characteristics_match",
+    "surface_only"
+   ],
+   "9x_redteam_fixes.py:rw_name@L953": [
+    "reweight_band",
+    "reweight_band_x_building_type",
+    "unweighted"
+   ],
+   "9x_redteam_fixes.py:tx_name@L385": [
+    "all_transaction_types",
+    "excl_retrofit_programme",
+    "marketed_sale_second_cert_only",
+    "rental_second_cert_only"
+   ],
+   "9x_redteam_fixes.py:ky_name@L735": [
+    "all_keys",
+    "appartement_only",
+    "maison_only"
+   ],
+   "9x_redteam_fixes.py:rw_name@L401": [
+    "reweight_band",
+    "reweight_band_x_property_type",
+    "unweighted"
+   ],
+   "9x_redteam_fixes.py:rw_name@L751": [
+    "reweight_band",
+    "reweight_band_x_type",
+    "unweighted"
+   ],
+   "nl_build_pairs.py:f@L174": [
+    "BAGLigplaatsID",
+    "BAGStandplaatsID",
+    "BAGVerblijfsobjectID"
+   ],
+   "nl_build_pairs.py:f@L182": [
+    "BAGLigplaatsID",
+    "BAGStandplaatsID",
+    "BAGVerblijfsobjectID"
+   ],
+   "nl_build_pairs.py:k@L463": [
+    "baseline_last_processed_volgnummer",
+    "mutation_records",
+    "volgnummer_gaps"
+   ]
+  },
+  "per_register_basis": {
+   "england_wales|stock": {
+    "cells": 240,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|fabric_strict|all_transaction_types|reweight_band_x_property_type",
+     "value_pp": 24.4128,
+     "n": 145731,
+     "kish_neff": 115083,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 30
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|fabric_strict|rental_second_cert_only|reweight_band",
+     "value_pp": 22.3966,
+     "n": 24983,
+     "kish_neff": 18463,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 210
+    },
+    "reported_tier1_pp": 25.6,
+    "shortfall_pp": 1.1872
+   },
+   "england_wales|matched_2026-06": {
+    "cells": 192,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|fabric_strict|all_transaction_types|reweight_band",
+     "value_pp": 37.673,
+     "n": 515,
+     "kish_neff": 474,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 21
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|fabric_tolerant|marketed_sale_second_cert_only|unweighted",
+     "value_pp": 25.7426,
+     "n": 202,
+     "kish_neff": 202,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 108
+    },
+    "reported_tier1_pp": 44.12,
+    "shortfall_pp": 6.447
+   },
+   "england_wales|matched_2025-06": {
+    "cells": 231,
+    "tier1_minimum": {
+     "winning_cut": "interval_366_730d|fabric_tolerant|all_transaction_types|unweighted",
+     "value_pp": 27.6119,
+     "n": 402,
+     "kish_neff": 402,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 25
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_91_365d|fabric_tolerant|rental_second_cert_only|unweighted",
+     "value_pp": 22.1429,
+     "n": 280,
+     "kish_neff": 280,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 140
+    },
+    "reported_tier1_pp": null,
+    "shortfall_pp": null
+   },
+   "france|stock": {
+    "cells": 267,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_plus_same_version|all_keys|unweighted",
+     "value_pp": 13.7282,
+     "n": 92853,
+     "kish_neff": 92853,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 55
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_plus_same_version|appartement_only|unweighted",
+     "value_pp": 12.1637,
+     "n": 70760,
+     "kish_neff": 70760,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 141
+    },
+    "reported_tier1_pp": 15.06,
+    "shortfall_pp": 1.3318
+   },
+   "france|matched_2026-06": {
+    "cells": 258,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_tolerant|all_keys|reweight_band",
+     "value_pp": 27.2182,
+     "n": 798,
+     "kish_neff": 750,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 46
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_strict|maison_only|reweight_band",
+     "value_pp": 19.3906,
+     "n": 320,
+     "kish_neff": 226,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 111
+    },
+    "reported_tier1_pp": 28.24,
+    "shortfall_pp": 1.0218
+   },
+   "france|matched_2024-06": {
+    "cells": 228,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_strict|all_keys|unweighted",
+     "value_pp": 15.3092,
+     "n": 3671,
+     "kish_neff": 3671,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 37
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|characteristics_strict|appartement_only|unweighted",
+     "value_pp": 14.4709,
+     "n": 3317,
+     "kish_neff": 3317,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 103
+    },
+    "reported_tier1_pp": null,
+    "shortfall_pp": null
+   },
+   "netherlands|matched": {
+    "cells": 36,
+    "tier1_minimum": {
+     "winning_cut": "interval_1_90d|seven_category|all_statuses|unweighted",
+     "value_pp": 21.9277,
+     "n": 415,
+     "kish_neff": 415,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 12
+    },
+    "tier2_minimum": {
+     "winning_cut": "interval_1_90d|seven_category|existing_stock_only|unweighted",
+     "value_pp": 22.1239,
+     "n": 339,
+     "kish_neff": 339,
+     "register_mass_covered": 1.0,
+     "candidates_considered": 9
+    },
+    "reported_tier1_pp": 24.15,
+    "shortfall_pp": 2.2223
+   }
+  },
+  "largest_shortfall_pp": 6.447,
+  "verdict": "OVERTURNED"
+ },
+ "verdict": "OVERTURNED"
+}

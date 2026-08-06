@@ -1,770 +1,1867 @@
 {
   "paper": "UK-41",
-  "protocol": "adversarial protocol v2, ANALYST run",
+  "protocol": "adversarial v2, round 2",
+  "register": "attacks/ATTACK-REGISTER-V2.md, AMENDMENT ROUND 2",
   "seed": 0,
-  "bootstrap_reps": 400,
-  "preflight": {
-    "epoch_pin": {
-      "epoch": "1970-01-01",
-      "deb_days_min_date": "1982-08-15",
-      "deb_days_max_date": "2026-05-09",
-      "expected": [
-        "1982-08-15",
-        "2026-05-09"
-      ],
-      "ok": true
+  "reps": 400,
+  "attacks": {
+    "A7": {
+      "attack": "A7",
+      "claim": "K1",
+      "seed": 0,
+      "threshold": "OVERTURNED if x_min < 0.030 or m_min < 0.080; WEAKENED if x_min in [0.030,0.040); SURVIVES if x_min >= 0.040 and m_min >= 0.080",
+      "window_note": "alive at the post-window start 2023-01-01 for all three cohorts, as in the round-1 wedge attack",
+      "rows_per_cohort": {
+        "flood2023": 367048,
+        "flood2022": 419484,
+        "drought2022": 2216798
+      },
+      "noseat_share_per_cohort": {
+        "flood2023": 0.0018253743379612476,
+        "flood2022": 0.0006627189594835559,
+        "drought2022": 0.0022789627201035005
+      },
+      "control_claim_false": {
+        "cells": {
+          "flood2023|A|C": {
+            "n": 256967,
+            "m": 0.040121883354672004,
+            "x": 0.0,
+            "n_dropped": 110081,
+            "n_noseat": 10310
+          },
+          "flood2023|A|D": {
+            "n": 367048,
+            "m": 0.04007650225583575,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 14710
+          },
+          "flood2023|B|C": {
+            "n": 246657,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 105681,
+            "n_noseat": 0
+          },
+          "flood2023|B|D": {
+            "n": 352338,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "flood2022|A|C": {
+            "n": 293183,
+            "m": 0.03989999420157376,
+            "x": 0.0,
+            "n_dropped": 126301,
+            "n_noseat": 11698
+          },
+          "flood2022|A|D": {
+            "n": 419484,
+            "m": 0.03978697638050557,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 16690
+          },
+          "flood2022|B|C": {
+            "n": 281485,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 121309,
+            "n_noseat": 0
+          },
+          "flood2022|B|D": {
+            "n": 402794,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "drought2022|A|C": {
+            "n": 1551346,
+            "m": 0.03979834285839522,
+            "x": 0.0,
+            "n_dropped": 665452,
+            "n_noseat": 61741
+          },
+          "drought2022|A|D": {
+            "n": 2216798,
+            "m": 0.0399192889925018,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 88493
+          },
+          "drought2022|B|C": {
+            "n": 1489605,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 638700,
+            "n_noseat": 0
+          },
+          "drought2022|B|D": {
+            "n": 2128305,
+            "m": 0.0,
+            "x": 0.0,
+            "n_dropped": 0,
+            "n_noseat": 0
+          }
+        },
+        "m_min": 0.0,
+        "m_min_cell": "flood2023|B|C",
+        "m_max": 0.040121883354672004,
+        "m_max_cell": "flood2023|A|C",
+        "x_min": 0.0,
+        "x_min_cell": "flood2023|A|C",
+        "x_max": 0.0,
+        "x_max_cell": "flood2023|A|C",
+        "verdict": "OVERTURNED",
+        "required": "OVERTURNED",
+        "construction": {
+          "flood2023": {
+            "share_arrondissement": 0.299909003727033,
+            "share_sibling_seat": 0.06062967241341732,
+            "share_noseat": 0.04007650225583575
+          },
+          "flood2022": {
+            "share_arrondissement": 0.3010865730278151,
+            "share_sibling_seat": 0.06005711779233534,
+            "share_noseat": 0.03978697638050557
+          },
+          "drought2022": {
+            "share_arrondissement": 0.3001861243108303,
+            "share_sibling_seat": 0.06009658976595973,
+            "share_noseat": 0.0399192889925018
+          }
+        }
+      },
+      "control_claim_true": {
+        "cells": {
+          "flood2023|A|C": {
+            "n": 366860,
+            "m": 0.12941449054135093,
+            "x": 0.12941449054135093,
+            "n_dropped": 188,
+            "n_noseat": 0
+          },
+          "flood2023|A|D": {
+            "n": 367048,
+            "m": 0.1293482051393823,
+            "x": 0.1293482051393823,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "flood2023|B|C": {
+            "n": 366860,
+            "m": 0.12941449054135093,
+            "x": 0.12941449054135093,
+            "n_dropped": 188,
+            "n_noseat": 0
+          },
+          "flood2023|B|D": {
+            "n": 367048,
+            "m": 0.1293482051393823,
+            "x": 0.1293482051393823,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "flood2022|A|C": {
+            "n": 419276,
+            "m": 0.12922991060780964,
+            "x": 0.12922991060780964,
+            "n_dropped": 208,
+            "n_noseat": 0
+          },
+          "flood2022|A|D": {
+            "n": 419484,
+            "m": 0.12916583230826445,
+            "x": 0.12916583230826445,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "flood2022|B|C": {
+            "n": 419276,
+            "m": 0.12922991060780964,
+            "x": 0.12922991060780964,
+            "n_dropped": 208,
+            "n_noseat": 0
+          },
+          "flood2022|B|D": {
+            "n": 419484,
+            "m": 0.12916583230826445,
+            "x": 0.12916583230826445,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "drought2022|A|C": {
+            "n": 2215706,
+            "m": 0.1296724384913883,
+            "x": 0.1296724384913883,
+            "n_dropped": 1092,
+            "n_noseat": 0
+          },
+          "drought2022|A|D": {
+            "n": 2216798,
+            "m": 0.12960856153785777,
+            "x": 0.12960856153785777,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "drought2022|B|C": {
+            "n": 2215706,
+            "m": 0.1296724384913883,
+            "x": 0.1296724384913883,
+            "n_dropped": 1092,
+            "n_noseat": 0
+          },
+          "drought2022|B|D": {
+            "n": 2216798,
+            "m": 0.12960856153785777,
+            "x": 0.12960856153785777,
+            "n_dropped": 0,
+            "n_noseat": 0
+          }
+        },
+        "m_min": 0.12916583230826445,
+        "m_min_cell": "flood2022|A|D",
+        "m_max": 0.1296724384913883,
+        "m_max_cell": "drought2022|A|C",
+        "x_min": 0.12916583230826445,
+        "x_min_cell": "flood2022|A|D",
+        "x_max": 0.1296724384913883,
+        "x_max_cell": "drought2022|A|C",
+        "verdict": "SURVIVES",
+        "required": "SURVIVES",
+        "construction": {
+          "flood2023": {
+            "share_sent": 0.12986039972973562
+          },
+          "flood2022": {
+            "share_sent": 0.1296616795873025
+          },
+          "drought2022": {
+            "share_sent": 0.13010116393103927
+          }
+        }
+      },
+      "admissible": true,
+      "real": {
+        "cells": {
+          "flood2023|A|C": {
+            "n": 362624,
+            "m": 0.11335708612777974,
+            "x": 0.04069780268266855,
+            "n_dropped": 4424,
+            "n_noseat": 670
+          },
+          "flood2023|A|D": {
+            "n": 367048,
+            "m": 0.11199080229288812,
+            "x": 0.040207275342734466,
+            "n_dropped": 0,
+            "n_noseat": 670
+          },
+          "flood2023|B|C": {
+            "n": 361954,
+            "m": 0.11171585339573536,
+            "x": 0.0407731369179509,
+            "n_dropped": 4424,
+            "n_noseat": 0
+          },
+          "flood2023|B|D": {
+            "n": 366378,
+            "m": 0.11036688884157891,
+            "x": 0.040280802886636206,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "flood2022|A|C": {
+            "n": 415050,
+            "m": 0.10641127574990965,
+            "x": 0.02759185640284303,
+            "n_dropped": 4434,
+            "n_noseat": 278
+          },
+          "flood2022|A|D": {
+            "n": 419484,
+            "m": 0.10528649483651344,
+            "x": 0.02730020692088375,
+            "n_dropped": 0,
+            "n_noseat": 278
+          },
+          "flood2022|B|C": {
+            "n": 414772,
+            "m": 0.10581234991754507,
+            "x": 0.027610349782531126,
+            "n_dropped": 4434,
+            "n_noseat": 0
+          },
+          "flood2022|B|D": {
+            "n": 419206,
+            "m": 0.10469315801777647,
+            "x": 0.02731831128371254,
+            "n_dropped": 0,
+            "n_noseat": 0
+          },
+          "drought2022|A|C": {
+            "n": 2189014,
+            "m": 0.11321901093368977,
+            "x": 0.03322317719301932,
+            "n_dropped": 27784,
+            "n_noseat": 5052
+          },
+          "drought2022|A|D": {
+            "n": 2216798,
+            "m": 0.11179999260194208,
+            "x": 0.03280677806457783,
+            "n_dropped": 0,
+            "n_noseat": 5052
+          },
+          "drought2022|B|C": {
+            "n": 2183962,
+            "m": 0.11116768515203103,
+            "x": 0.033300029945575974,
+            "n_dropped": 27784,
+            "n_noseat": 0
+          },
+          "drought2022|B|D": {
+            "n": 2211746,
+            "m": 0.10977119434148405,
+            "x": 0.03288171426556214,
+            "n_dropped": 0,
+            "n_noseat": 0
+          }
+        },
+        "m_min": 0.10469315801777647,
+        "m_min_cell": "flood2022|B|D",
+        "m_max": 0.11335708612777974,
+        "m_max_cell": "flood2023|A|C",
+        "x_min": 0.02730020692088375,
+        "x_min_cell": "flood2022|A|D",
+        "x_max": 0.0407731369179509,
+        "x_max_cell": "flood2023|B|C",
+        "verdict": "OVERTURNED"
+      },
+      "verdict": "OVERTURNED"
     },
-    "s3_definition": "cell = NAF section (22 levels, X = unclassified) x age band at window start (0-5y, 5-15y, 15-30y, 30y+) x commune size band of the EXPOSURE commune (alive establishments at 2023-07-01: <100, 100-499, 500-4999, 5000+); direct standardisation of the control rate to the exposed cell distribution",
-    "reproduction": {
-      "n_exposed": 367048,
-      "cells_used": 310,
-      "excess_etab_per_1000": -0.04034103162404469,
-      "excess_siege_per_1000": -0.36089974458346047,
-      "wedge_per_1000": 0.3205587129594158,
-      "frozen": {
+    "A8": {
+      "attack": "A8",
+      "claim": "K2",
+      "seed": 0,
+      "reps": 400,
+      "threshold": "OVERTURNED if U_max > +1.50 per 1,000; WEAKENED if U_max in (+0.58, +1.50]; SURVIVES if U_max <= +0.58",
+      "firm_geometry": {
+        "f_share_exposed_rows_multicommune_siren": 0.1951243434101262,
+        "g_share_exposed_openings_from_multicommune_siren": 0.32341772151898734,
+        "n_exposed_rows": 367048,
+        "n_exposed_openings": 3160,
+        "n_distinct_exposed_sirens": 344182,
+        "mean_exposed_rows_per_siren": 1.066435781069318,
+        "max_exposed_rows_per_siren": 276,
+        "n_sirens_universe_multicommune": 2014575,
+        "definition": "multi-commune SIREN = more than one distinct commune among its establishments anywhere in the frozen universe"
+      },
+      "control_claim_false": {
+        "tag": "claim_false",
+        "delta_per_1000": 24.980340487403353,
+        "n_exposed_covered": 367048,
+        "events_exposed_covered": 11606,
+        "cells_used": 308,
+        "ci_a_commune": [
+          24.391051671765094,
+          25.572622620053252
+        ],
+        "ci_b_siren": [
+          11.069763107035655,
+          38.997594806459425
+        ],
+        "ci_c_twoway": [
+          12.341116230200004,
+          41.08175912640918
+        ],
+        "se_a_commune": 0.31135730200115896,
+        "se_b_siren": 7.536857839693166,
+        "se_c_twoway": 7.705446014377287,
+        "width_a": 1.181570948288158,
+        "width_b": 27.92783169942377,
+        "width_c": 28.740642896209177,
+        "U_max": 41.08175912640918,
+        "U_max_scheme": "c_twoway",
+        "verdict": "OVERTURNED",
+        "seconds": 280.6,
+        "required": "OVERTURNED",
+        "n_firms": 500,
+        "n_firms_hit": 16
+      },
+      "control_claim_true": {
+        "tag": "claim_true",
+        "delta_per_1000": 0.061473398010802524,
+        "n_exposed_covered": 367048,
+        "events_exposed_covered": 3176,
+        "cells_used": 310,
+        "ci_a_commune": [
+          -0.23406474732108593,
+          0.38605714191616836
+        ],
+        "ci_b_siren": [
+          -0.2462807866585365,
+          0.35975837174864067
+        ],
+        "ci_c_twoway": [
+          -0.5407774560843829,
+          0.5834468819614931
+        ],
+        "se_a_commune": 0.15661219129700207,
+        "se_b_siren": 0.15510497308690463,
+        "se_c_twoway": 0.2816797028165712,
+        "width_a": 0.6201218892372543,
+        "width_b": 0.6060391584071771,
+        "width_c": 1.124224338045876,
+        "U_max": 0.5834468819614931,
+        "U_max_scheme": "c_twoway",
+        "verdict": "WEAKENED",
+        "seconds": 310.5,
+        "required": "SURVIVES"
+      },
+      "admissible": false,
+      "real": {
+        "tag": "real",
+        "delta_per_1000": -0.04034103162404469,
+        "n_exposed_covered": 367048,
+        "events_exposed_covered": 3160,
+        "cells_used": 310,
+        "ci_a_commune": [
+          -0.7034588236880305,
+          0.5760987762870063
+        ],
+        "ci_b_siren": [
+          -0.4317399798388565,
+          0.3949229713401652
+        ],
+        "ci_c_twoway": [
+          -0.879364583013949,
+          0.8431406185634526
+        ],
+        "se_a_commune": 0.33563286884079724,
+        "se_b_siren": 0.21851574872992915,
+        "se_c_twoway": 0.44248098518051054,
+        "width_a": 1.2795575999750368,
+        "width_b": 0.8266629511790217,
+        "width_c": 1.7225052015774016,
+        "U_max": 0.8431406185634526,
+        "U_max_scheme": "c_twoway",
+        "verdict": "WEAKENED",
+        "seconds": 362.0,
+        "scheme_a_reproduces_frozen": true,
+        "frozen_ci": [
+          -0.7034588236880305,
+          0.5760987762870063
+        ]
+      },
+      "void": false,
+      "verdict": "INADMISSIBLE"
+    },
+    "A9": {
+      "attack": "A9",
+      "claim": "K3",
+      "seed": 0,
+      "reps": 400,
+      "reference": 7.35,
+      "threshold": "OVERTURNED if any computable cell's point exceeds +7.35 with its interval excluding zero under both schemes; WEAKENED if it exceeds +7.35 with an interval covering zero; SURVIVES if every computable cell is +7.35 or less",
+      "control_set_sizes": {
+        "primary": 22910,
+        "purge1620": 16140,
+        "purgedept": 3702
+      },
+      "n_departments_with_flood2023": 82,
+      "ceased_legal_units": 13080910,
+      "universe_rows_with_ceased_parent": 4034922,
+      "control_claim_false": {
+        "cells": {
+          "primary|any": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": 10.344699457889572,
+            "p1_per_1000": 159.43691288332863,
+            "p0_per_1000": 149.09221342543904,
+            "n_exposed_covered": 367048,
+            "events_exposed": 58521,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              5.945070633232204,
+              14.488037098725934
+            ],
+            "ci_siren": [
+              9.16297945723731,
+              11.456155344377855
+            ]
+          },
+          "primary|restr": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": 0.6217568647488014,
+            "p1_per_1000": 97.40415422506048,
+            "p0_per_1000": 96.78239736031168,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35752,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              -3.3498629204679293,
+              4.824385994140836
+            ],
+            "ci_siren": [
+              -0.39111516117521433,
+              1.6478646195145974
+            ]
+          },
+          "purge1620|any": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": 12.17315953648318,
+            "p1_per_1000": 159.43691288332863,
+            "p0_per_1000": 147.26375334684545,
+            "n_exposed_covered": 367048,
+            "events_exposed": 58521,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              6.897999824254743,
+              16.15253104638492
+            ],
+            "ci_siren": [
+              10.821982715221585,
+              13.291851655822118
+            ]
+          },
+          "purge1620|restr": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": 2.674185924771005,
+            "p1_per_1000": 97.40415422506048,
+            "p0_per_1000": 94.72996830028947,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35752,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              -2.096313826088911,
+              6.754393607469655
+            ],
+            "ci_siren": [
+              1.5091885755964922,
+              3.7192238421784216
+            ]
+          },
+          "purgedept|any": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": 12.344653324338594,
+            "p1_per_1000": 159.43734726070502,
+            "p0_per_1000": 147.09269393636643,
+            "n_exposed_covered": 367047,
+            "events_exposed": 58521,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              6.7931570168460205,
+              17.546947074735353
+            ],
+            "ci_siren": [
+              10.962842865172878,
+              13.620307088246125
+            ]
+          },
+          "purgedept|restr": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": 2.3682407764824,
+            "p1_per_1000": 97.40441959749025,
+            "p0_per_1000": 95.03617882100784,
+            "n_exposed_covered": 367047,
+            "events_exposed": 35752,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              -2.5736399826113883,
+              7.2087979674679055
+            ],
+            "ci_siren": [
+              1.2088768945151136,
+              3.441157976647518
+            ]
+          }
+        },
+        "U_close": 17.546947074735353,
+        "U_close_cell": "purgedept|any|commune",
+        "cells_over_ref_excluding_zero": [
+          "primary|any",
+          "purge1620|any",
+          "purgedept|any"
+        ],
+        "cells_over_ref_covering_zero": [],
+        "n_computable": 6,
+        "verdict": "OVERTURNED",
+        "all_computable_cells_over_ref": false,
+        "seconds": 392.4,
+        "required": "OVERTURNED",
+        "n_planted_exposed": 4698
+      },
+      "control_claim_true": {
+        "cells": {
+          "primary|any": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": -2.405948558214549,
+            "p1_per_1000": 159.43691288332863,
+            "p0_per_1000": 161.84286144154316,
+            "n_exposed_covered": 367048,
+            "events_exposed": 58521,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              -6.962382235260897,
+              1.8087203190148664
+            ],
+            "ci_siren": [
+              -3.637136630592013,
+              -1.2935082912306657
+            ]
+          },
+          "primary|restr": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": 0.09713373740553866,
+            "p1_per_1000": 97.40415422506048,
+            "p0_per_1000": 97.30702048765494,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35752,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              -3.8472200166975155,
+              4.295576170879986
+            ],
+            "ci_siren": [
+              -0.9144939668707066,
+              1.133615283338014
+            ]
+          },
+          "purge1620|any": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": -0.5950415987792668,
+            "p1_per_1000": 159.43691288332863,
+            "p0_per_1000": 160.0319544821079,
+            "n_exposed_covered": 367048,
+            "events_exposed": 58521,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              -5.916842721889864,
+              3.416294306106945
+            ],
+            "ci_siren": [
+              -1.95810035222065,
+              0.4850046719415368
+            ]
+          },
+          "purge1620|restr": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": 2.160127010564672,
+            "p1_per_1000": 97.40415422506048,
+            "p0_per_1000": 95.2440272144958,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35752,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              -2.605145097166601,
+              6.207525175952476
+            ],
+            "ci_siren": [
+              1.0172356897114185,
+              3.2171483513477646
+            ]
+          },
+          "purgedept|any": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": -0.6636593255117951,
+            "p1_per_1000": 159.43734726070502,
+            "p0_per_1000": 160.1010065862168,
+            "n_exposed_covered": 367047,
+            "events_exposed": 58521,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              -6.308335358266842,
+              4.67822605315461
+            ],
+            "ci_siren": [
+              -2.197081847039931,
+              0.6146982362994072
+            ]
+          },
+          "purgedept|restr": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": 1.8558546261741027,
+            "p1_per_1000": 97.40441959749025,
+            "p0_per_1000": 95.54856497131614,
+            "n_exposed_covered": 367047,
+            "events_exposed": 35752,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              -3.089777641478225,
+              6.644288631755939
+            ],
+            "ci_siren": [
+              0.7143547751379247,
+              2.935095180556278
+            ]
+          }
+        },
+        "U_close": 6.644288631755939,
+        "U_close_cell": "purgedept|restr|commune",
+        "cells_over_ref_excluding_zero": [],
+        "cells_over_ref_covering_zero": [],
+        "n_computable": 6,
+        "verdict": "SURVIVES",
+        "all_computable_cells_over_ref": false,
+        "seconds": 274.1,
+        "required": "SURVIVES",
+        "n_planted": [
+          4698,
+          81029
+        ]
+      },
+      "admissible": true,
+      "real": {
+        "cells": {
+          "primary|any": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": -2.454716422322284,
+            "p1_per_1000": 146.63749700311675,
+            "p0_per_1000": 149.09221342543904,
+            "n_exposed_covered": 367048,
+            "events_exposed": 53823,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              -7.172030426825327,
+              1.8723024307615839
+            ],
+            "ci_siren": [
+              -3.652134300313455,
+              -1.3332661652236457
+            ]
+          },
+          "primary|restr": {
+            "computable": true,
+            "n_control_communes": 22910,
+            "delta_per_1000": 0.1313577888786277,
+            "p1_per_1000": 96.91375514919031,
+            "p0_per_1000": 96.78239736031168,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35572,
+            "n_control_rows": 6406750,
+            "ci_commune": [
+              -3.866603581534703,
+              4.340765634290343
+            ],
+            "ci_siren": [
+              -0.8544859431030376,
+              1.1640832238427665
+            ]
+          },
+          "purge1620|any": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": -0.6262563437286761,
+            "p1_per_1000": 146.63749700311675,
+            "p0_per_1000": 147.26375334684545,
+            "n_exposed_covered": 367048,
+            "events_exposed": 53823,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              -6.040626455944185,
+              3.3971125557693465
+            ],
+            "ci_siren": [
+              -1.9034906732969197,
+              0.5126815819287851
+            ]
+          },
+          "purge1620|restr": {
+            "computable": true,
+            "n_control_communes": 16140,
+            "delta_per_1000": 2.183786848900832,
+            "p1_per_1000": 96.91375514919031,
+            "p0_per_1000": 94.72996830028947,
+            "n_exposed_covered": 367048,
+            "events_exposed": 35572,
+            "n_control_rows": 4201987,
+            "ci_commune": [
+              -2.65746828129436,
+              6.2790526541901075
+            ],
+            "ci_siren": [
+              1.014789086205475,
+              3.246441299981053
+            ]
+          },
+          "purgedept|any": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": -0.45479742720003213,
+            "p1_per_1000": 146.63789650916638,
+            "p0_per_1000": 147.09269393636643,
+            "n_exposed_covered": 367047,
+            "events_exposed": 53823,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              -6.173230912289754,
+              4.753707036078646
+            ],
+            "ci_siren": [
+              -1.7765166373474888,
+              0.7775668888450595
+            ]
+          },
+          "purgedept|restr": {
+            "computable": true,
+            "n_control_communes": 3702,
+            "delta_per_1000": 1.8778403645460517,
+            "p1_per_1000": 96.9140191855539,
+            "p0_per_1000": 95.03617882100784,
+            "n_exposed_covered": 367047,
+            "events_exposed": 35572,
+            "n_control_rows": 2104749,
+            "ci_commune": [
+              -3.1239569460095677,
+              6.687743376922721
+            ],
+            "ci_siren": [
+              0.7330394975623781,
+              2.994579775535782
+            ]
+          }
+        },
+        "U_close": 6.687743376922721,
+        "U_close_cell": "purgedept|restr|commune",
+        "cells_over_ref_excluding_zero": [],
+        "cells_over_ref_covering_zero": [],
+        "n_computable": 6,
+        "verdict": "SURVIVES",
+        "all_computable_cells_over_ref": false,
+        "seconds": 334.7
+      },
+      "verdict": "SURVIVES"
+    },
+    "A10": {
+      "attack": "A10",
+      "claim": "K4",
+      "seed": 0,
+      "reps": 400,
+      "threshold": "OVERTURNED if R < 0.50 or the paired interval excludes zero in all three cohorts; WEAKENED if R in [0.50,0.70); SURVIVES if R >= 0.70 and the interval covers zero in at least two cohorts",
+      "exposed_communes": {
+        "flood2023": 845,
+        "flood2022": 509,
+        "drought2022": 4813
+      },
+      "control_claim_false": {
+        "tag": "claim_false",
+        "cohorts": {
+          "flood2023": {
+            "delta_etab": -0.04034103162404469,
+            "delta_siege": -1.4755047965825758,
+            "omega": 1.4351637649585312,
+            "omega_paired_ci95": [
+              1.1964121032999393,
+              1.7696916754442853
+            ],
+            "omega_boot_se": 0.14951501026111266,
+            "covers_zero": false
+          },
+          "flood2022": {
+            "delta_etab": 0.18191986638116733,
+            "delta_siege": -1.2328788850603771,
+            "omega": 1.4147987514415445,
+            "omega_paired_ci95": [
+              1.1201610234665698,
+              1.8589113735981226
+            ],
+            "omega_boot_se": 0.19241234504750074,
+            "covers_zero": false
+          },
+          "drought2022": {
+            "delta_etab": 0.4394238401467295,
+            "delta_siege": -1.0219241795235336,
+            "omega": 1.4613480196702633,
+            "omega_paired_ci95": [
+              1.3253151856796588,
+              1.5933125036455411
+            ],
+            "omega_boot_se": 0.07287921617049474,
+            "covers_zero": false
+          }
+        },
+        "perm_null_flood2023": {
+          "n_misassigned_exposed": 45514,
+          "delta_siege_reconstructed": -1.4755047965825758,
+          "omega_null_mean": 0.3030791769518031,
+          "omega_null_ci95": [
+            0.2938222934127182,
+            0.31494274073021217
+          ],
+          "omega_observed": 1.4351637649585312,
+          "p_two_sided": 0.0,
+          "n_distinct_destinations": 1237,
+          "R_mean_null_over_observed": 0.21118090098976303
+        },
+        "n_cohorts_covering_zero": 0,
+        "R": 0.21118090098976303,
+        "verdict": "OVERTURNED",
+        "seconds": 95.9,
+        "required": "OVERTURNED",
+        "construction": {
+          "flood2023": {
+            "n_selected": 45514,
+            "n_event_rows_to_control": 397,
+            "n_eventfree_rows_to_exposed": 45117
+          },
+          "flood2022": {
+            "n_selected": 52016,
+            "n_event_rows_to_control": 532,
+            "n_eventfree_rows_to_exposed": 51484
+          },
+          "drought2022": {
+            "n_selected": 274883,
+            "n_event_rows_to_control": 2535,
+            "n_eventfree_rows_to_exposed": 272348
+          }
+        }
+      },
+      "control_claim_true": {
+        "tag": "claim_true",
+        "cohorts": {
+          "flood2023": {
+            "delta_etab": -0.04034103162404469,
+            "delta_siege": -0.12760737920170484,
+            "omega": 0.08726634757766015,
+            "omega_paired_ci95": [
+              -0.03912745052071734,
+              0.18817880759958652
+            ],
+            "omega_boot_se": 0.05892074774017641,
+            "covers_zero": true
+          },
+          "flood2022": {
+            "delta_etab": 0.18191986638116733,
+            "delta_siege": 0.07914439317734633,
+            "omega": 0.10277547320382101,
+            "omega_paired_ci95": [
+              -0.015099452018782357,
+              0.22040400285453587
+            ],
+            "omega_boot_se": 0.0599248561217841,
+            "covers_zero": true
+          },
+          "drought2022": {
+            "delta_etab": 0.4394238401467295,
+            "delta_siege": 0.4431499082021735,
+            "omega": -0.003726068055443954,
+            "omega_paired_ci95": [
+              -0.055952336217578905,
+              0.04688822170793157
+            ],
+            "omega_boot_se": 0.02612661611250154,
+            "covers_zero": true
+          }
+        },
+        "perm_null_flood2023": {
+          "n_misassigned_exposed": 45511,
+          "delta_siege_reconstructed": -0.12760737920170484,
+          "omega_null_mean": 0.07536150779422687,
+          "omega_null_ci95": [
+            0.05087808230809679,
+            0.09620298243053363
+          ],
+          "omega_observed": 0.08726634757766015,
+          "p_two_sided": 0.1475,
+          "n_distinct_destinations": 20162,
+          "R_mean_null_over_observed": 0.8635804051173459
+        },
+        "n_cohorts_covering_zero": 3,
+        "R": 0.8635804051173459,
+        "verdict": "SURVIVES",
+        "seconds": 113.6,
+        "required": "SURVIVES",
+        "construction": {
+          "flood2023": {
+            "n_selected": 45514,
+            "n_destinations": 23755
+          },
+          "flood2022": {
+            "n_selected": 52016,
+            "n_destinations": 23419
+          },
+          "drought2022": {
+            "n_selected": 274883,
+            "n_destinations": 27723
+          }
+        }
+      },
+      "admissible": true,
+      "real": {
+        "tag": "real",
+        "cohorts": {
+          "flood2023": {
+            "delta_etab": -0.04034103162404469,
+            "delta_siege": -0.36089974458346047,
+            "omega": 0.3205587129594158,
+            "omega_paired_ci95": [
+              -0.024971291717301364,
+              0.6428027126574118
+            ],
+            "omega_boot_se": 0.1746176774999696,
+            "covers_zero": true
+          },
+          "flood2022": {
+            "delta_etab": 0.18191986638116733,
+            "delta_siege": -0.16028980381302751,
+            "omega": 0.34220967019419485,
+            "omega_paired_ci95": [
+              -0.09222211421473939,
+              0.8359158261820483
+            ],
+            "omega_boot_se": 0.23182610041156865,
+            "covers_zero": true
+          },
+          "drought2022": {
+            "delta_etab": 0.4394238401467295,
+            "delta_siege": 0.7609980591368869,
+            "omega": -0.32157421899015737,
+            "omega_paired_ci95": [
+              -1.763592640710587,
+              0.4988499181794165
+            ],
+            "omega_boot_se": 0.6393866106338978,
+            "covers_zero": true
+          }
+        },
+        "perm_null_flood2023": {
+          "n_misassigned_exposed": 45530,
+          "delta_siege_reconstructed": -0.36089974458346047,
+          "omega_null_mean": 0.28678410210570926,
+          "omega_null_ci95": [
+            0.24936075559894225,
+            0.3238964111290359
+          ],
+          "omega_observed": 0.3205587129594158,
+          "p_two_sided": 0.0375,
+          "n_distinct_destinations": 8073,
+          "R_mean_null_over_observed": 0.894638300291708
+        },
+        "n_cohorts_covering_zero": 3,
+        "R": 0.894638300291708,
+        "verdict": "SURVIVES",
+        "seconds": 78.6
+      },
+      "verdict": "SURVIVES"
+    }
+  },
+  "summary": {
+    "A7": {
+      "claim": "K1",
+      "control_claim_false": "OVERTURNED",
+      "control_claim_true": "SURVIVES",
+      "admissible": true,
+      "verdict": "OVERTURNED"
+    },
+    "A8": {
+      "claim": "K2",
+      "control_claim_false": "OVERTURNED",
+      "control_claim_true": "WEAKENED",
+      "admissible": false,
+      "verdict": "INADMISSIBLE"
+    },
+    "A9": {
+      "claim": "K3",
+      "control_claim_false": "OVERTURNED",
+      "control_claim_true": "SURVIVES",
+      "admissible": true,
+      "verdict": "SURVIVES"
+    },
+    "A10": {
+      "claim": "K4",
+      "control_claim_false": "OVERTURNED",
+      "control_claim_true": "SURVIVES",
+      "admissible": true,
+      "verdict": "SURVIVES"
+    }
+  },
+  "round1_preserved": {
+    "paper": "UK-41",
+    "protocol": "adversarial protocol v2, ANALYST run",
+    "seed": 0,
+    "bootstrap_reps": 400,
+    "preflight": {
+      "epoch_pin": {
+        "epoch": "1970-01-01",
+        "deb_days_min_date": "1982-08-15",
+        "deb_days_max_date": "2026-05-09",
+        "expected": [
+          "1982-08-15",
+          "2026-05-09"
+        ],
+        "ok": true
+      },
+      "s3_definition": "cell = NAF section (22 levels, X = unclassified) x age band at window start (0-5y, 5-15y, 15-30y, 30y+) x commune size band of the EXPOSURE commune (alive establishments at 2023-07-01: <100, 100-499, 500-4999, 5000+); direct standardisation of the control rate to the exposed cell distribution",
+      "reproduction": {
         "n_exposed": 367048,
         "cells_used": 310,
         "excess_etab_per_1000": -0.04034103162404469,
         "excess_siege_per_1000": -0.36089974458346047,
-        "wedge_per_1000": 0.3205587129594158
+        "wedge_per_1000": 0.3205587129594158,
+        "frozen": {
+          "n_exposed": 367048,
+          "cells_used": 310,
+          "excess_etab_per_1000": -0.04034103162404469,
+          "excess_siege_per_1000": -0.36089974458346047,
+          "wedge_per_1000": 0.3205587129594158
+        },
+        "ok": true
       },
-      "ok": true
+      "bootstrap_check": {
+        "ci95": [
+          -0.7034588236880305,
+          0.5760987762870063
+        ],
+        "frozen_ci95": [
+          -0.7034588236880305,
+          0.5760987762870063
+        ]
+      }
     },
-    "bootstrap_check": {
-      "ci95": [
-        -0.7034588236880305,
-        0.5760987762870063
-      ],
-      "frozen_ci95": [
-        -0.7034588236880305,
-        0.5760987762870063
-      ]
-    }
-  },
-  "attacks": {
-    "A1": {
-      "claim": "C1",
-      "admissible": false,
-      "verdict": "INADMISSIBLE",
-      "control_claim_false": "SURVIVES",
-      "control_claim_true": "SURVIVES",
-      "detail": {
-        "attack": "A1",
+    "attacks": {
+      "A1": {
         "claim": "C1",
-        "seed": 0,
-        "reps": 400,
-        "control_claim_false": {
-          "delta_frozen_recomputed": -3.4278174469255007,
-          "anchor": -3.4278174469255007,
-          "delta_perm": -3.4278174469255007,
-          "delta_perm_ci95": [
-            -3.8672880746292653,
-            -3.057239656493586
-          ],
-          "abs_diff_vs_anchor": 0.0,
-          "n_exposed_frozen": 365784,
-          "n_exposed_perm": 367048,
-          "n_exposed_covered_frozen": 365784,
-          "n_exposed_covered_perm": 365784,
-          "cells_frozen": 310,
-          "cells_perm": 310,
-          "verdict": "SURVIVES",
-          "required": "OVERTURNED",
-          "n_moved_to_missing_creation": 1264
-        },
-        "control_claim_true": {
-          "delta_frozen_recomputed": -0.10500939930084378,
-          "anchor": -0.10500939930084378,
-          "delta_perm": -0.04129684097534808,
-          "delta_perm_ci95": [
-            -0.7062073919459567,
-            0.5772810300810604
-          ],
-          "abs_diff_vs_anchor": 0.0637125583254957,
-          "n_exposed_frozen": 338245,
-          "n_exposed_perm": 367048,
-          "n_exposed_covered_frozen": 338245,
-          "n_exposed_covered_perm": 367048,
-          "cells_frozen": 309,
-          "cells_perm": 386,
-          "verdict": "SURVIVES",
-          "required": "SURVIVES",
-          "n_moved_to_missing_creation": 1747962
-        },
         "admissible": false,
-        "reinstated_rows": 64,
-        "reinstatement_funnel": {
-          "census_rows": 43700154,
-          "commune_ok_and_creation_missing": 3417249,
-          "also_passing_closed_row_rules": 2900191,
-          "also_alive_after_2021_01_01": 64,
-          "closed_share_among_creation_missing": 1.0,
-          "closure_date_p50_among_creation_missing": 6927.0
-        },
-        "real": {
-          "delta_frozen_recomputed": -0.04034103162404469,
-          "anchor": -0.04034103162404469,
-          "delta_perm": -0.040340262291870335,
-          "delta_perm_ci95": [
-            -0.7034477249169148,
-            0.5760766335306502
-          ],
-          "abs_diff_vs_anchor": 7.693321743551529e-07,
-          "n_exposed_frozen": 367048,
-          "n_exposed_perm": 367055,
-          "n_exposed_covered_frozen": 367048,
-          "n_exposed_covered_perm": 367055,
-          "cells_frozen": 310,
-          "cells_perm": 314,
-          "verdict": "SURVIVES",
-          "reinstated_alive_exposed": 7,
-          "reinstated_alive_control": 24,
-          "reinstated_share_exposed": 1.907071147375734e-05,
-          "reinstated_share_control": 3.7460350560203935e-06,
-          "reinstated_event_rate_exposed_per_1000": 0.0,
-          "reinstated_event_rate_control_per_1000": 0.0
-        },
-        "threshold": "OVERTURNED if |Delta_perm - Delta_frozen| > 0.43 or the 95 pc interval on Delta_perm excludes -0.040; WEAKENED if the gap is in (0.20, 0.43]; else SURVIVES",
-        "verdict": "INADMISSIBLE"
-      }
-    },
-    "A2": {
-      "claim": "C2",
-      "admissible": true,
-      "verdict": "SURVIVES",
-      "control_claim_false": "OVERTURNED",
-      "control_claim_true": "SURVIVES",
-      "detail": {
-        "attack": "A2",
-        "claim": "C2",
-        "control_claim_false": {
-          "n": 367048,
-          "m_raw": 0.14964527800178723,
-          "x_raw": 0.14964527800178723,
-          "n_kept": 312121,
-          "n_dropped_stale": 54927,
-          "m_corrected": 0.0,
-          "x_corrected": 0.0,
-          "m_after_arrondissement_collapse_only": 0.0,
-          "m_after_stale_drop_only": 0.0,
-          "x_after_stale_drop_only": 0.0,
-          "verdict": "OVERTURNED",
-          "required": "OVERTURNED"
-        },
-        "control_claim_true": {
-          "n": 367048,
-          "m_raw": 0.12910573004075762,
-          "x_raw": 0.12910573004075762,
-          "n_kept": 366870,
-          "n_dropped_stale": 178,
-          "m_corrected": 0.12868318477934965,
-          "x_corrected": 0.12868318477934965,
-          "m_after_arrondissement_collapse_only": 0.12910573004075762,
-          "m_after_stale_drop_only": 0.12888026532008187,
-          "x_after_stale_drop_only": 0.12888026532008187,
-          "verdict": "SURVIVES",
-          "required": "SURVIVES"
-        },
-        "admissible": true,
-        "real": {
-          "n": 367048,
-          "m_raw": 0.12404372180205314,
-          "x_raw": 0.05226019485189948,
-          "n_kept": 361954,
-          "n_dropped_stale": 5094,
-          "m_corrected": 0.11171585339573536,
-          "x_corrected": 0.0407731369179509,
-          "m_after_arrondissement_collapse_only": 0.12404372180205314,
-          "m_after_stale_drop_only": 0.12243945444173625,
-          "x_after_stale_drop_only": 0.0523531771917997,
-          "verdict": "SURVIVES",
-          "frozen_m": 0.12404372180205314,
-          "frozen_x": 0.05226019485189948
-        },
-        "threshold": "OVERTURNED if x_corrected < 0.030 or m_corrected < 0.080; WEAKENED if x_corrected in [0.030,0.040); else SURVIVES",
-        "verdict": "SURVIVES"
-      }
-    },
-    "A3": {
-      "claim": "C3",
-      "admissible": false,
-      "verdict": "INADMISSIBLE",
-      "control_claim_false": "OVERTURNED",
-      "control_claim_true": "OVERTURNED",
-      "detail": {
-        "control_claim_false": {
-          "tag": "claim_false",
-          "a3": {
-            "cohorts": {
-              "flood2023": {
-                "delta_etab": -0.04034103162404469,
-                "delta_siege": -0.13209349720411967,
-                "omega": 0.09175246558007498,
-                "omega_paired_ci95": [
-                  -0.03827441655226063,
-                  0.19684164123919748
-                ],
-                "omega_boot_se": 0.05851792826173372,
-                "covers_zero": true,
-                "n_exp_communes": 845
-              },
-              "flood2022": {
-                "delta_etab": 0.18191986638116733,
-                "delta_siege": 0.06062494636772768,
-                "omega": 0.12129492001343965,
-                "omega_paired_ci95": [
-                  0.007255618067360213,
-                  0.24014134871637674
-                ],
-                "omega_boot_se": 0.0606446729031762,
-                "covers_zero": false,
-                "n_exp_communes": 509
-              },
-              "drought2022": {
-                "delta_etab": 0.4394238401467295,
-                "delta_siege": 0.39868314510054825,
-                "omega": 0.040740695046181274,
-                "omega_paired_ci95": [
-                  -0.008565223645440885,
-                  0.09381286368717912
-                ],
-                "omega_boot_se": 0.02646304416210807,
-                "covers_zero": true,
-                "n_exp_communes": 4813
-              }
-            },
-            "perm_null_flood2023": {
-              "n_misassigned_exposed": 45514,
-              "delta_siege_reconstructed": -0.13209349720411967,
-              "omega_null_mean": 0.09138094845551926,
-              "omega_null_ci95": [
-                0.08943263320600156,
-                0.09354976845836835
-              ],
-              "omega_observed": 0.09175246558007498,
-              "p_two_sided": 0.34,
-              "n_distinct_destinations": 19693
-            },
-            "n_cohorts_covering_zero": 2,
-            "verdict": "OVERTURNED",
-            "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
-          },
-          "a4": {
-            "omega_flood2023_union_point": 0.09092011061466225,
-            "omega_drought2022_union_point": 0.04218486936455289,
-            "D_ci95": [
-              -0.062018893936557684,
-              0.15101568631793882
+        "verdict": "INADMISSIBLE",
+        "control_claim_false": "SURVIVES",
+        "control_claim_true": "SURVIVES",
+        "detail": {
+          "attack": "A1",
+          "claim": "C1",
+          "seed": 0,
+          "reps": 400,
+          "control_claim_false": {
+            "delta_frozen_recomputed": -3.4278174469255007,
+            "anchor": -3.4278174469255007,
+            "delta_perm": -3.4278174469255007,
+            "delta_perm_ci95": [
+              -3.8672880746292653,
+              -3.057239656493586
             ],
-            "D_se": 0.05593622519718772,
-            "sign_disagreement_share": 0.095,
-            "verdict": "OVERTURNED",
-            "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
-          },
-          "n_relabelled": {
-            "flood2023": 45514,
-            "flood2022": 52016,
-            "drought2022": 274883
-          }
-        },
-        "control_claim_true": {
-          "tag": "claim_true",
-          "a3": {
-            "cohorts": {
-              "flood2023": {
-                "delta_etab": -0.04034103162404469,
-                "delta_siege": -8.988355118778312,
-                "omega": 8.948014087154267,
-                "omega_paired_ci95": [
-                  8.100326732341562,
-                  9.652736398890537
-                ],
-                "omega_boot_se": 0.42577479651284794,
-                "covers_zero": false,
-                "n_exp_communes": 845
-              },
-              "flood2022": {
-                "delta_etab": 0.18191986638116733,
-                "delta_siege": -9.963499659443084,
-                "omega": 10.14541952582425,
-                "omega_paired_ci95": [
-                  9.156996763457686,
-                  10.968244154548564
-                ],
-                "omega_boot_se": 0.4546608108660092,
-                "covers_zero": false,
-                "n_exp_communes": 509
-              },
-              "drought2022": {
-                "delta_etab": 0.4394238401467295,
-                "delta_siege": 1.3137242842857049,
-                "omega": -0.8743004441389753,
-                "omega_paired_ci95": [
-                  -0.9656931367792823,
-                  -0.783520822489756
-                ],
-                "omega_boot_se": 0.04858551906072616,
-                "covers_zero": false,
-                "n_exp_communes": 4813
-              }
-            },
-            "perm_null_flood2023": {
-              "n_misassigned_exposed": 45514,
-              "delta_siege_reconstructed": -8.988355118778312,
-              "omega_null_mean": 8.946266602769287,
-              "omega_null_ci95": [
-                8.94104620738002,
-                8.951119202951908
-              ],
-              "omega_observed": 8.948014087154267,
-              "p_two_sided": 0.2725,
-              "n_distinct_destinations": 19683
-            },
-            "n_cohorts_covering_zero": 0,
-            "verdict": "OVERTURNED",
-            "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
-          },
-          "a4": {
-            "omega_flood2023_union_point": 8.932156587526885,
-            "omega_drought2022_union_point": -0.870498278183048,
-            "D_ci95": [
-              9.087236376371909,
-              10.572918915977866
-            ],
-            "D_se": 0.38934712994961984,
-            "sign_disagreement_share": 1.0,
+            "abs_diff_vs_anchor": 0.0,
+            "n_exposed_frozen": 365784,
+            "n_exposed_perm": 367048,
+            "n_exposed_covered_frozen": 365784,
+            "n_exposed_covered_perm": 365784,
+            "cells_frozen": 310,
+            "cells_perm": 310,
             "verdict": "SURVIVES",
-            "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
+            "required": "OVERTURNED",
+            "n_moved_to_missing_creation": 1264
           },
-          "n_relabelled": {
-            "flood2023": 45514,
-            "flood2022": 52016,
-            "drought2022": 274883
+          "control_claim_true": {
+            "delta_frozen_recomputed": -0.10500939930084378,
+            "anchor": -0.10500939930084378,
+            "delta_perm": -0.04129684097534808,
+            "delta_perm_ci95": [
+              -0.7062073919459567,
+              0.5772810300810604
+            ],
+            "abs_diff_vs_anchor": 0.0637125583254957,
+            "n_exposed_frozen": 338245,
+            "n_exposed_perm": 367048,
+            "n_exposed_covered_frozen": 338245,
+            "n_exposed_covered_perm": 367048,
+            "cells_frozen": 309,
+            "cells_perm": 386,
+            "verdict": "SURVIVES",
+            "required": "SURVIVES",
+            "n_moved_to_missing_creation": 1747962
+          },
+          "admissible": false,
+          "reinstated_rows": 64,
+          "reinstatement_funnel": {
+            "census_rows": 43700154,
+            "commune_ok_and_creation_missing": 3417249,
+            "also_passing_closed_row_rules": 2900191,
+            "also_alive_after_2021_01_01": 64,
+            "closed_share_among_creation_missing": 1.0,
+            "closure_date_p50_among_creation_missing": 6927.0
+          },
+          "real": {
+            "delta_frozen_recomputed": -0.04034103162404469,
+            "anchor": -0.04034103162404469,
+            "delta_perm": -0.040340262291870335,
+            "delta_perm_ci95": [
+              -0.7034477249169148,
+              0.5760766335306502
+            ],
+            "abs_diff_vs_anchor": 7.693321743551529e-07,
+            "n_exposed_frozen": 367048,
+            "n_exposed_perm": 367055,
+            "n_exposed_covered_frozen": 367048,
+            "n_exposed_covered_perm": 367055,
+            "cells_frozen": 310,
+            "cells_perm": 314,
+            "verdict": "SURVIVES",
+            "reinstated_alive_exposed": 7,
+            "reinstated_alive_control": 24,
+            "reinstated_share_exposed": 1.907071147375734e-05,
+            "reinstated_share_control": 3.7460350560203935e-06,
+            "reinstated_event_rate_exposed_per_1000": 0.0,
+            "reinstated_event_rate_control_per_1000": 0.0
+          },
+          "threshold": "OVERTURNED if |Delta_perm - Delta_frozen| > 0.43 or the 95 pc interval on Delta_perm excludes -0.040; WEAKENED if the gap is in (0.20, 0.43]; else SURVIVES",
+          "verdict": "INADMISSIBLE"
+        }
+      },
+      "A2": {
+        "claim": "C2",
+        "admissible": true,
+        "verdict": "SURVIVES",
+        "control_claim_false": "OVERTURNED",
+        "control_claim_true": "SURVIVES",
+        "detail": {
+          "attack": "A2",
+          "claim": "C2",
+          "control_claim_false": {
+            "n": 367048,
+            "m_raw": 0.14964527800178723,
+            "x_raw": 0.14964527800178723,
+            "n_kept": 312121,
+            "n_dropped_stale": 54927,
+            "m_corrected": 0.0,
+            "x_corrected": 0.0,
+            "m_after_arrondissement_collapse_only": 0.0,
+            "m_after_stale_drop_only": 0.0,
+            "x_after_stale_drop_only": 0.0,
+            "verdict": "OVERTURNED",
+            "required": "OVERTURNED"
+          },
+          "control_claim_true": {
+            "n": 367048,
+            "m_raw": 0.12910573004075762,
+            "x_raw": 0.12910573004075762,
+            "n_kept": 366870,
+            "n_dropped_stale": 178,
+            "m_corrected": 0.12868318477934965,
+            "x_corrected": 0.12868318477934965,
+            "m_after_arrondissement_collapse_only": 0.12910573004075762,
+            "m_after_stale_drop_only": 0.12888026532008187,
+            "x_after_stale_drop_only": 0.12888026532008187,
+            "verdict": "SURVIVES",
+            "required": "SURVIVES"
+          },
+          "admissible": true,
+          "real": {
+            "n": 367048,
+            "m_raw": 0.12404372180205314,
+            "x_raw": 0.05226019485189948,
+            "n_kept": 361954,
+            "n_dropped_stale": 5094,
+            "m_corrected": 0.11171585339573536,
+            "x_corrected": 0.0407731369179509,
+            "m_after_arrondissement_collapse_only": 0.12404372180205314,
+            "m_after_stale_drop_only": 0.12243945444173625,
+            "x_after_stale_drop_only": 0.0523531771917997,
+            "verdict": "SURVIVES",
+            "frozen_m": 0.12404372180205314,
+            "frozen_x": 0.05226019485189948
+          },
+          "threshold": "OVERTURNED if x_corrected < 0.030 or m_corrected < 0.080; WEAKENED if x_corrected in [0.030,0.040); else SURVIVES",
+          "verdict": "SURVIVES"
+        }
+      },
+      "A3": {
+        "claim": "C3",
+        "admissible": false,
+        "verdict": "INADMISSIBLE",
+        "control_claim_false": "OVERTURNED",
+        "control_claim_true": "OVERTURNED",
+        "detail": {
+          "control_claim_false": {
+            "tag": "claim_false",
+            "a3": {
+              "cohorts": {
+                "flood2023": {
+                  "delta_etab": -0.04034103162404469,
+                  "delta_siege": -0.13209349720411967,
+                  "omega": 0.09175246558007498,
+                  "omega_paired_ci95": [
+                    -0.03827441655226063,
+                    0.19684164123919748
+                  ],
+                  "omega_boot_se": 0.05851792826173372,
+                  "covers_zero": true,
+                  "n_exp_communes": 845
+                },
+                "flood2022": {
+                  "delta_etab": 0.18191986638116733,
+                  "delta_siege": 0.06062494636772768,
+                  "omega": 0.12129492001343965,
+                  "omega_paired_ci95": [
+                    0.007255618067360213,
+                    0.24014134871637674
+                  ],
+                  "omega_boot_se": 0.0606446729031762,
+                  "covers_zero": false,
+                  "n_exp_communes": 509
+                },
+                "drought2022": {
+                  "delta_etab": 0.4394238401467295,
+                  "delta_siege": 0.39868314510054825,
+                  "omega": 0.040740695046181274,
+                  "omega_paired_ci95": [
+                    -0.008565223645440885,
+                    0.09381286368717912
+                  ],
+                  "omega_boot_se": 0.02646304416210807,
+                  "covers_zero": true,
+                  "n_exp_communes": 4813
+                }
+              },
+              "perm_null_flood2023": {
+                "n_misassigned_exposed": 45514,
+                "delta_siege_reconstructed": -0.13209349720411967,
+                "omega_null_mean": 0.09138094845551926,
+                "omega_null_ci95": [
+                  0.08943263320600156,
+                  0.09354976845836835
+                ],
+                "omega_observed": 0.09175246558007498,
+                "p_two_sided": 0.34,
+                "n_distinct_destinations": 19693
+              },
+              "n_cohorts_covering_zero": 2,
+              "verdict": "OVERTURNED",
+              "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
+            },
+            "a4": {
+              "omega_flood2023_union_point": 0.09092011061466225,
+              "omega_drought2022_union_point": 0.04218486936455289,
+              "D_ci95": [
+                -0.062018893936557684,
+                0.15101568631793882
+              ],
+              "D_se": 0.05593622519718772,
+              "sign_disagreement_share": 0.095,
+              "verdict": "OVERTURNED",
+              "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
+            },
+            "n_relabelled": {
+              "flood2023": 45514,
+              "flood2022": 52016,
+              "drought2022": 274883
+            }
+          },
+          "control_claim_true": {
+            "tag": "claim_true",
+            "a3": {
+              "cohorts": {
+                "flood2023": {
+                  "delta_etab": -0.04034103162404469,
+                  "delta_siege": -8.988355118778312,
+                  "omega": 8.948014087154267,
+                  "omega_paired_ci95": [
+                    8.100326732341562,
+                    9.652736398890537
+                  ],
+                  "omega_boot_se": 0.42577479651284794,
+                  "covers_zero": false,
+                  "n_exp_communes": 845
+                },
+                "flood2022": {
+                  "delta_etab": 0.18191986638116733,
+                  "delta_siege": -9.963499659443084,
+                  "omega": 10.14541952582425,
+                  "omega_paired_ci95": [
+                    9.156996763457686,
+                    10.968244154548564
+                  ],
+                  "omega_boot_se": 0.4546608108660092,
+                  "covers_zero": false,
+                  "n_exp_communes": 509
+                },
+                "drought2022": {
+                  "delta_etab": 0.4394238401467295,
+                  "delta_siege": 1.3137242842857049,
+                  "omega": -0.8743004441389753,
+                  "omega_paired_ci95": [
+                    -0.9656931367792823,
+                    -0.783520822489756
+                  ],
+                  "omega_boot_se": 0.04858551906072616,
+                  "covers_zero": false,
+                  "n_exp_communes": 4813
+                }
+              },
+              "perm_null_flood2023": {
+                "n_misassigned_exposed": 45514,
+                "delta_siege_reconstructed": -8.988355118778312,
+                "omega_null_mean": 8.946266602769287,
+                "omega_null_ci95": [
+                  8.94104620738002,
+                  8.951119202951908
+                ],
+                "omega_observed": 8.948014087154267,
+                "p_two_sided": 0.2725,
+                "n_distinct_destinations": 19683
+              },
+              "n_cohorts_covering_zero": 0,
+              "verdict": "OVERTURNED",
+              "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
+            },
+            "a4": {
+              "omega_flood2023_union_point": 8.932156587526885,
+              "omega_drought2022_union_point": -0.870498278183048,
+              "D_ci95": [
+                9.087236376371909,
+                10.572918915977866
+              ],
+              "D_se": 0.38934712994961984,
+              "sign_disagreement_share": 1.0,
+              "verdict": "SURVIVES",
+              "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
+            },
+            "n_relabelled": {
+              "flood2023": 45514,
+              "flood2022": 52016,
+              "drought2022": 274883
+            }
+          },
+          "real": {
+            "tag": "real",
+            "a3": {
+              "cohorts": {
+                "flood2023": {
+                  "delta_etab": -0.04034103162404469,
+                  "delta_siege": -0.36089974458346047,
+                  "omega": 0.3205587129594158,
+                  "omega_paired_ci95": [
+                    -0.024971291717301364,
+                    0.6428027126574118
+                  ],
+                  "omega_boot_se": 0.1746176774999696,
+                  "covers_zero": true,
+                  "n_exp_communes": 845
+                },
+                "flood2022": {
+                  "delta_etab": 0.18191986638116733,
+                  "delta_siege": -0.16028980381302751,
+                  "omega": 0.34220967019419485,
+                  "omega_paired_ci95": [
+                    -0.09222211421473939,
+                    0.8359158261820483
+                  ],
+                  "omega_boot_se": 0.23182610041156865,
+                  "covers_zero": true,
+                  "n_exp_communes": 509
+                },
+                "drought2022": {
+                  "delta_etab": 0.4394238401467295,
+                  "delta_siege": 0.7609980591368869,
+                  "omega": -0.32157421899015737,
+                  "omega_paired_ci95": [
+                    -1.763592640710587,
+                    0.4988499181794165
+                  ],
+                  "omega_boot_se": 0.6393866106338978,
+                  "covers_zero": true,
+                  "n_exp_communes": 4813
+                }
+              },
+              "perm_null_flood2023": {
+                "n_misassigned_exposed": 45530,
+                "delta_siege_reconstructed": -0.36089974458346047,
+                "omega_null_mean": 0.28678410210570926,
+                "omega_null_ci95": [
+                  0.24936075559894225,
+                  0.3238964111290359
+                ],
+                "omega_observed": 0.3205587129594158,
+                "p_two_sided": 0.0375,
+                "n_distinct_destinations": 8073
+              },
+              "n_cohorts_covering_zero": 3,
+              "verdict": "OVERTURNED",
+              "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
+            },
+            "a4": {
+              "omega_flood2023_union_point": 0.32195202712258997,
+              "omega_drought2022_union_point": -0.3051744712090746,
+              "D_ci95": [
+                -0.22654683889755475,
+                1.9972161228530796
+              ],
+              "D_se": 0.6219088880263971,
+              "sign_disagreement_share": 0.61,
+              "verdict": "OVERTURNED",
+              "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
+            }
           }
-        },
-        "real": {
-          "tag": "real",
-          "a3": {
-            "cohorts": {
-              "flood2023": {
-                "delta_etab": -0.04034103162404469,
-                "delta_siege": -0.36089974458346047,
-                "omega": 0.3205587129594158,
-                "omega_paired_ci95": [
-                  -0.024971291717301364,
-                  0.6428027126574118
+        }
+      },
+      "A4": {
+        "claim": "C4",
+        "admissible": true,
+        "verdict": "OVERTURNED",
+        "control_claim_false": "OVERTURNED",
+        "control_claim_true": "SURVIVES",
+        "union_note": "A4 resamples one multinomial over the union of the two cohorts' exposed commune sets, so shared communes carry an identical weight in both cohorts and non-shared communes carry independent weights; the control arm is the same 22,910 communes resampled once per draw",
+        "overlap_flood2023_drought2022": 0
+      },
+      "A5": {
+        "claim": "C5",
+        "admissible": true,
+        "verdict": "SURVIVES",
+        "control_claim_false": "OVERTURNED",
+        "control_claim_true": "SURVIVES",
+        "detail": {
+          "attack": "A5",
+          "claim": "C5",
+          "seed": 0,
+          "reps": 400,
+          "threshold": "OVERTURNED if any computable cut yields Delta > +0.58 with an interval excluding zero; WEAKENED if Delta > +0.58 with an interval including zero; else SURVIVES",
+          "duration_source": {
+            "raw_acts": 247701,
+            "flood2023_acts_joined": 2181,
+            "acts_missing_date_fin": 0,
+            "duration_median": 11.0,
+            "duration_p90": 23.0
+          },
+          "communes_without_duration": 0,
+          "n_long": 335,
+          "n_short": 510,
+          "n_control_2016_2020_purge": 16140,
+          "n_control_dept_purge": 3702,
+          "n_departments_with_flood2023": 82,
+          "control_claim_false": {
+            "cuts": {
+              "a_long": {
+                "delta": 3.215268008789708,
+                "ci95": [
+                  2.4078216939380095,
+                  3.9964967916366936
                 ],
-                "omega_boot_se": 0.1746176774999696,
-                "covers_zero": true,
-                "n_exp_communes": 845
+                "n_communes": 335,
+                "n_exposed": 81382,
+                "events": 888
               },
-              "flood2022": {
-                "delta_etab": 0.18191986638116733,
-                "delta_siege": -0.16028980381302751,
-                "omega": 0.34220967019419485,
-                "omega_paired_ci95": [
-                  -0.09222211421473939,
-                  0.8359158261820483
+              "a_short": {
+                "delta": -0.12067251988989204,
+                "ci95": [
+                  -1.042954365149287,
+                  0.5571096429586055
                 ],
-                "omega_boot_se": 0.23182610041156865,
-                "covers_zero": true,
-                "n_exp_communes": 509
+                "n_communes": 510,
+                "n_exposed": 285666,
+                "events": 2514
               },
-              "drought2022": {
-                "delta_etab": 0.4394238401467295,
-                "delta_siege": 0.7609980591368869,
-                "omega": -0.32157421899015737,
-                "omega_paired_ci95": [
-                  -1.763592640710587,
-                  0.4988499181794165
+              "b": {
+                "delta": 0.9849192022596629,
+                "ci95": [
+                  0.1884884872008912,
+                  1.5502120484353028
                 ],
-                "omega_boot_se": 0.6393866106338978,
-                "covers_zero": true,
-                "n_exp_communes": 4813
+                "n_exposed": 367048,
+                "events": 3402,
+                "computable": true,
+                "n_control_communes": 16140
+              },
+              "c": {
+                "delta": 1.2050576778406195,
+                "ci95": [
+                  0.5648242955817866,
+                  1.886877647063178
+                ],
+                "n_exposed": 367048,
+                "events": 3402,
+                "computable": true,
+                "n_control_communes": 3702
               }
             },
-            "perm_null_flood2023": {
-              "n_misassigned_exposed": 45530,
-              "delta_siege_reconstructed": -0.36089974458346047,
-              "omega_null_mean": 0.28678410210570926,
-              "omega_null_ci95": [
-                0.24936075559894225,
-                0.3238964111290359
-              ],
-              "omega_observed": 0.3205587129594158,
-              "p_two_sided": 0.0375,
-              "n_distinct_destinations": 8073
+            "paired_long_minus_short": {
+              "delta": 3.3359405286796,
+              "ci95": [
+                2.253444289464438,
+                4.554108991745104
+              ]
             },
-            "n_cohorts_covering_zero": 3,
             "verdict": "OVERTURNED",
-            "threshold": "OVERTURNED if paired interval covers 0 in >=2 of 3 cohorts or p>0.10 for flood-2023"
-          },
-          "a4": {
-            "omega_flood2023_union_point": 0.32195202712258997,
-            "omega_drought2022_union_point": -0.3051744712090746,
-            "D_ci95": [
-              -0.22654683889755475,
-              1.9972161228530796
+            "cuts_firing": [
+              "a_long",
+              "b",
+              "c"
             ],
-            "D_se": 0.6219088880263971,
-            "sign_disagreement_share": 0.61,
+            "required": "OVERTURNED",
+            "n_planted": 242
+          },
+          "control_claim_true": {
+            "cuts": {
+              "a_long": {
+                "delta": -0.46026894511107774,
+                "ci95": [
+                  -1.451342001944199,
+                  0.4880706820439761
+                ],
+                "n_communes": 335,
+                "n_exposed": 103719,
+                "events": 807
+              },
+              "a_short": {
+                "delta": 0.1250585379598667,
+                "ci95": [
+                  -0.7177274747852068,
+                  0.8262626064367767
+                ],
+                "n_communes": 510,
+                "n_exposed": 263329,
+                "events": 2353
+              },
+              "b": {
+                "delta": 0.3256048891453027,
+                "ci95": [
+                  -0.5103747496675423,
+                  0.94901851418955
+                ],
+                "n_exposed": 367048,
+                "events": 3160,
+                "computable": true,
+                "n_control_communes": 16140
+              },
+              "c": {
+                "delta": 0.5457415684595318,
+                "ci95": [
+                  -0.16995871747814423,
+                  1.2103217263947885
+                ],
+                "n_exposed": 367048,
+                "events": 3160,
+                "computable": true,
+                "n_control_communes": 3702
+              }
+            },
+            "paired_long_minus_short": {
+              "delta": -0.5853274830709445,
+              "ci95": [
+                -1.8356926153115611,
+                0.6386547147192746
+              ]
+            },
+            "verdict": "SURVIVES",
+            "cuts_firing": [],
+            "required": "SURVIVES"
+          },
+          "admissible": true,
+          "real": {
+            "cuts": {
+              "a_long": {
+                "delta": 0.24163747623951165,
+                "ci95": [
+                  -0.6241760901136143,
+                  0.9725786939894276
+                ],
+                "n_communes": 335,
+                "n_exposed": 81382,
+                "events": 646
+              },
+              "a_short": {
+                "delta": -0.12067251988989204,
+                "ci95": [
+                  -1.042954365149287,
+                  0.5571096429586055
+                ],
+                "n_communes": 510,
+                "n_exposed": 285666,
+                "events": 2514
+              },
+              "b": {
+                "delta": 0.3256048891453027,
+                "ci95": [
+                  -0.5103747496675423,
+                  0.94901851418955
+                ],
+                "n_exposed": 367048,
+                "events": 3160,
+                "computable": true,
+                "n_control_communes": 16140
+              },
+              "c": {
+                "delta": 0.5457415684595318,
+                "ci95": [
+                  -0.16995871747814423,
+                  1.2103217263947885
+                ],
+                "n_exposed": 367048,
+                "events": 3160,
+                "computable": true,
+                "n_control_communes": 3702
+              }
+            },
+            "paired_long_minus_short": {
+              "delta": 0.3623099961294037,
+              "ci95": [
+                -0.7953367269949332,
+                1.4796065944381545
+              ]
+            },
+            "verdict": "SURVIVES",
+            "cuts_firing": []
+          },
+          "verdict": "SURVIVES"
+        }
+      },
+      "A6": {
+        "claim": "C6",
+        "admissible": true,
+        "verdict": "SURVIVES",
+        "control_claim_false": "OVERTURNED",
+        "control_claim_true": "SURVIVES",
+        "detail": {
+          "attack": "A6",
+          "claim": "C6",
+          "seed": 0,
+          "reps": 400,
+          "threshold": "OVERTURNED if Delta_restricted outside [-7.17, +1.87] or the 1 January share differs by more than 5.0 points; WEAKENED if inside but its own interval excludes -2.46; else SURVIVES",
+          "ul_rows": 29803585,
+          "ceased_legal_units": 13080910,
+          "universe_rows_with_ceased_parent": 4034922,
+          "control_claim_false": {
+            "delta_restricted": -15.333716283802424,
+            "delta_restricted_ci95": [
+              -18.577850816243263,
+              -12.208903447718257
+            ],
+            "p1_restricted_per_1000": 79.69226710227544,
+            "p0_restricted_per_1000": 95.02598338607785,
+            "n_exposed": 356283,
+            "events_exposed": 28393,
+            "delta_unrestricted": -25.934022157204375,
+            "p1_unrestricted_per_1000": 120.85336656534272,
+            "p0_unrestricted_per_1000": 146.7873887225471,
+            "jan1_share_exposed": 0.012773468345022992,
+            "jan1_share_control": 0.013196081085384885,
+            "jan1_share_control_cellstandardised": 0.015138102861072523,
+            "jan1_gap_points": -0.04226127403618926,
+            "jan1_gap_points_cellstandardised": -0.23646345160495302,
+            "monthstart_share_exposed": 0.11953643922151516,
+            "monthstart_share_control": 0.1173972499124176,
+            "monthstart_share_control_cellstandardised": 0.12304392701469866,
+            "monthstart_gap_points": 0.21391893090975667,
+            "n_closures_exposed": 43058,
+            "n_closures_control": 1004768,
             "verdict": "OVERTURNED",
-            "threshold": "OVERTURNED if D covers 0 or sign disagreement < 0.90"
-          }
+            "required": "OVERTURNED",
+            "n_redated": 10765
+          },
+          "control_claim_true": {
+            "delta_restricted": -0.18157371959361124,
+            "delta_restricted_ci95": [
+              -3.712245375954385,
+              3.3678686279193237
+            ],
+            "p1_restricted_per_1000": 79.69226710227544,
+            "p0_restricted_per_1000": 79.87384082186905,
+            "n_exposed": 356283,
+            "events_exposed": 28393,
+            "delta_unrestricted": -2.2275147557549584,
+            "p1_unrestricted_per_1000": 120.85336656534272,
+            "p0_unrestricted_per_1000": 123.08088132109768,
+            "jan1_share_exposed": 0.012773468345022992,
+            "jan1_share_control": 0.013235632577147726,
+            "jan1_share_control_cellstandardised": 0.015215759172491997,
+            "jan1_gap_points": -0.046216423212473365,
+            "jan1_gap_points_cellstandardised": -0.24422908274690044,
+            "monthstart_share_exposed": 0.11953643922151516,
+            "monthstart_share_control": 0.11745986327699781,
+            "monthstart_share_control_cellstandardised": 0.12308540043770816,
+            "monthstart_gap_points": 0.20765759445173504,
+            "n_closures_exposed": 43058,
+            "n_closures_control": 803815,
+            "verdict": "SURVIVES",
+            "required": "SURVIVES",
+            "n_redated": 211726
+          },
+          "admissible": true,
+          "real": {
+            "delta_restricted": 0.1313577888786277,
+            "delta_restricted_ci95": [
+              -3.866603581534703,
+              4.340765634290343
+            ],
+            "p1_restricted_per_1000": 96.91375514919031,
+            "p0_restricted_per_1000": 96.78239736031168,
+            "n_exposed": 367048,
+            "events_exposed": 35572,
+            "delta_unrestricted": -2.454716422322284,
+            "p1_unrestricted_per_1000": 146.63749700311675,
+            "p0_unrestricted_per_1000": 149.09221342543904,
+            "jan1_share_exposed": 0.013154227746502425,
+            "jan1_share_control": 0.013196081085384885,
+            "jan1_share_control_cellstandardised": 0.01508216907237591,
+            "jan1_gap_points": -0.004185333888245997,
+            "jan1_gap_points_cellstandardised": -0.1927941325873485,
+            "monthstart_share_exposed": 0.1199487208070899,
+            "monthstart_share_control": 0.1173972499124176,
+            "monthstart_share_control_cellstandardised": 0.12289623846913106,
+            "monthstart_gap_points": 0.25514708946723086,
+            "n_closures_exposed": 53823,
+            "n_closures_control": 1004768,
+            "verdict": "SURVIVES"
+          },
+          "frozen_delta_closure": -2.454716422322284,
+          "frozen_ci": [
+            -7.172030426825327,
+            1.8723024307615839
+          ],
+          "verdict": "SURVIVES"
         }
       }
     },
-    "A4": {
-      "claim": "C4",
-      "admissible": true,
-      "verdict": "OVERTURNED",
-      "control_claim_false": "OVERTURNED",
-      "control_claim_true": "SURVIVES",
-      "union_note": "A4 resamples one multinomial over the union of the two cohorts' exposed commune sets, so shared communes carry an identical weight in both cohorts and non-shared communes carry independent weights; the control arm is the same 22,910 communes resampled once per draw",
-      "overlap_flood2023_drought2022": 0
+    "claim_status": {
+      "C1": "DROPPED, no admissible test (A1 inadmissible)",
+      "C2": "SURVIVES",
+      "C3": "DROPPED, no admissible test (A3 inadmissible)",
+      "C4": "OVERTURNED",
+      "C5": "SURVIVES",
+      "C6": "SURVIVES"
     },
-    "A5": {
-      "claim": "C5",
-      "admissible": true,
-      "verdict": "SURVIVES",
-      "control_claim_false": "OVERTURNED",
-      "control_claim_true": "SURVIVES",
-      "detail": {
-        "attack": "A5",
-        "claim": "C5",
-        "seed": 0,
-        "reps": 400,
-        "threshold": "OVERTURNED if any computable cut yields Delta > +0.58 with an interval excluding zero; WEAKENED if Delta > +0.58 with an interval including zero; else SURVIVES",
-        "duration_source": {
-          "raw_acts": 247701,
-          "flood2023_acts_joined": 2181,
-          "acts_missing_date_fin": 0,
-          "duration_median": 11.0,
-          "duration_p90": 23.0
-        },
-        "communes_without_duration": 0,
-        "n_long": 335,
-        "n_short": 510,
-        "n_control_2016_2020_purge": 16140,
-        "n_control_dept_purge": 3702,
-        "n_departments_with_flood2023": 82,
-        "control_claim_false": {
-          "cuts": {
-            "a_long": {
-              "delta": 3.215268008789708,
-              "ci95": [
-                2.4078216939380095,
-                3.9964967916366936
-              ],
-              "n_communes": 335,
-              "n_exposed": 81382,
-              "events": 888
-            },
-            "a_short": {
-              "delta": -0.12067251988989204,
-              "ci95": [
-                -1.042954365149287,
-                0.5571096429586055
-              ],
-              "n_communes": 510,
-              "n_exposed": 285666,
-              "events": 2514
-            },
-            "b": {
-              "delta": 0.9849192022596629,
-              "ci95": [
-                0.1884884872008912,
-                1.5502120484353028
-              ],
-              "n_exposed": 367048,
-              "events": 3402,
-              "computable": true,
-              "n_control_communes": 16140
-            },
-            "c": {
-              "delta": 1.2050576778406195,
-              "ci95": [
-                0.5648242955817866,
-                1.886877647063178
-              ],
-              "n_exposed": 367048,
-              "events": 3402,
-              "computable": true,
-              "n_control_communes": 3702
-            }
-          },
-          "paired_long_minus_short": {
-            "delta": 3.3359405286796,
-            "ci95": [
-              2.253444289464438,
-              4.554108991745104
-            ]
-          },
-          "verdict": "OVERTURNED",
-          "cuts_firing": [
-            "a_long",
-            "b",
-            "c"
-          ],
-          "required": "OVERTURNED",
-          "n_planted": 242
-        },
-        "control_claim_true": {
-          "cuts": {
-            "a_long": {
-              "delta": -0.46026894511107774,
-              "ci95": [
-                -1.451342001944199,
-                0.4880706820439761
-              ],
-              "n_communes": 335,
-              "n_exposed": 103719,
-              "events": 807
-            },
-            "a_short": {
-              "delta": 0.1250585379598667,
-              "ci95": [
-                -0.7177274747852068,
-                0.8262626064367767
-              ],
-              "n_communes": 510,
-              "n_exposed": 263329,
-              "events": 2353
-            },
-            "b": {
-              "delta": 0.3256048891453027,
-              "ci95": [
-                -0.5103747496675423,
-                0.94901851418955
-              ],
-              "n_exposed": 367048,
-              "events": 3160,
-              "computable": true,
-              "n_control_communes": 16140
-            },
-            "c": {
-              "delta": 0.5457415684595318,
-              "ci95": [
-                -0.16995871747814423,
-                1.2103217263947885
-              ],
-              "n_exposed": 367048,
-              "events": 3160,
-              "computable": true,
-              "n_control_communes": 3702
-            }
-          },
-          "paired_long_minus_short": {
-            "delta": -0.5853274830709445,
-            "ci95": [
-              -1.8356926153115611,
-              0.6386547147192746
-            ]
-          },
-          "verdict": "SURVIVES",
-          "cuts_firing": [],
-          "required": "SURVIVES"
-        },
-        "admissible": true,
-        "real": {
-          "cuts": {
-            "a_long": {
-              "delta": 0.24163747623951165,
-              "ci95": [
-                -0.6241760901136143,
-                0.9725786939894276
-              ],
-              "n_communes": 335,
-              "n_exposed": 81382,
-              "events": 646
-            },
-            "a_short": {
-              "delta": -0.12067251988989204,
-              "ci95": [
-                -1.042954365149287,
-                0.5571096429586055
-              ],
-              "n_communes": 510,
-              "n_exposed": 285666,
-              "events": 2514
-            },
-            "b": {
-              "delta": 0.3256048891453027,
-              "ci95": [
-                -0.5103747496675423,
-                0.94901851418955
-              ],
-              "n_exposed": 367048,
-              "events": 3160,
-              "computable": true,
-              "n_control_communes": 16140
-            },
-            "c": {
-              "delta": 0.5457415684595318,
-              "ci95": [
-                -0.16995871747814423,
-                1.2103217263947885
-              ],
-              "n_exposed": 367048,
-              "events": 3160,
-              "computable": true,
-              "n_control_communes": 3702
-            }
-          },
-          "paired_long_minus_short": {
-            "delta": 0.3623099961294037,
-            "ci95": [
-              -0.7953367269949332,
-              1.4796065944381545
-            ]
-          },
-          "verdict": "SURVIVES",
-          "cuts_firing": []
-        },
-        "verdict": "SURVIVES"
+    "withdrawal_sweep_surviving_instances": {
+      "MDE bound 0.43": {
+        "RESULTS.md": 7,
+        "manuscript/MANUSCRIPT.md": 12
+      },
+      "least-favourable cut +0.48": {
+        "RESULTS.md": 3,
+        "manuscript/MANUSCRIPT.md": 6
+      },
+      "drought DiD +0.265": {
+        "RESULTS.md": 1,
+        "manuscript/MANUSCRIPT.md": 2
+      },
+      "seat-only protective reading": {
+        "RESULTS.md": 3,
+        "manuscript/MANUSCRIPT.md": 6
+      },
+      "the wedge as a result": {
+        "RESULTS.md": 3,
+        "SPEC.md": 3,
+        "STAGE0.md": 3,
+        "manuscript/MANUSCRIPT.md": 15
+      },
+      "never-ever cut +3.017": {
+        "RESULTS.md": 1,
+        "manuscript/MANUSCRIPT.md": 2
       }
-    },
-    "A6": {
-      "claim": "C6",
-      "admissible": true,
-      "verdict": "SURVIVES",
-      "control_claim_false": "OVERTURNED",
-      "control_claim_true": "SURVIVES",
-      "detail": {
-        "attack": "A6",
-        "claim": "C6",
-        "seed": 0,
-        "reps": 400,
-        "threshold": "OVERTURNED if Delta_restricted outside [-7.17, +1.87] or the 1 January share differs by more than 5.0 points; WEAKENED if inside but its own interval excludes -2.46; else SURVIVES",
-        "ul_rows": 29803585,
-        "ceased_legal_units": 13080910,
-        "universe_rows_with_ceased_parent": 4034922,
-        "control_claim_false": {
-          "delta_restricted": -15.333716283802424,
-          "delta_restricted_ci95": [
-            -18.577850816243263,
-            -12.208903447718257
-          ],
-          "p1_restricted_per_1000": 79.69226710227544,
-          "p0_restricted_per_1000": 95.02598338607785,
-          "n_exposed": 356283,
-          "events_exposed": 28393,
-          "delta_unrestricted": -25.934022157204375,
-          "p1_unrestricted_per_1000": 120.85336656534272,
-          "p0_unrestricted_per_1000": 146.7873887225471,
-          "jan1_share_exposed": 0.012773468345022992,
-          "jan1_share_control": 0.013196081085384885,
-          "jan1_share_control_cellstandardised": 0.015138102861072523,
-          "jan1_gap_points": -0.04226127403618926,
-          "jan1_gap_points_cellstandardised": -0.23646345160495302,
-          "monthstart_share_exposed": 0.11953643922151516,
-          "monthstart_share_control": 0.1173972499124176,
-          "monthstart_share_control_cellstandardised": 0.12304392701469866,
-          "monthstart_gap_points": 0.21391893090975667,
-          "n_closures_exposed": 43058,
-          "n_closures_control": 1004768,
-          "verdict": "OVERTURNED",
-          "required": "OVERTURNED",
-          "n_redated": 10765
-        },
-        "control_claim_true": {
-          "delta_restricted": -0.18157371959361124,
-          "delta_restricted_ci95": [
-            -3.712245375954385,
-            3.3678686279193237
-          ],
-          "p1_restricted_per_1000": 79.69226710227544,
-          "p0_restricted_per_1000": 79.87384082186905,
-          "n_exposed": 356283,
-          "events_exposed": 28393,
-          "delta_unrestricted": -2.2275147557549584,
-          "p1_unrestricted_per_1000": 120.85336656534272,
-          "p0_unrestricted_per_1000": 123.08088132109768,
-          "jan1_share_exposed": 0.012773468345022992,
-          "jan1_share_control": 0.013235632577147726,
-          "jan1_share_control_cellstandardised": 0.015215759172491997,
-          "jan1_gap_points": -0.046216423212473365,
-          "jan1_gap_points_cellstandardised": -0.24422908274690044,
-          "monthstart_share_exposed": 0.11953643922151516,
-          "monthstart_share_control": 0.11745986327699781,
-          "monthstart_share_control_cellstandardised": 0.12308540043770816,
-          "monthstart_gap_points": 0.20765759445173504,
-          "n_closures_exposed": 43058,
-          "n_closures_control": 803815,
-          "verdict": "SURVIVES",
-          "required": "SURVIVES",
-          "n_redated": 211726
-        },
-        "admissible": true,
-        "real": {
-          "delta_restricted": 0.1313577888786277,
-          "delta_restricted_ci95": [
-            -3.866603581534703,
-            4.340765634290343
-          ],
-          "p1_restricted_per_1000": 96.91375514919031,
-          "p0_restricted_per_1000": 96.78239736031168,
-          "n_exposed": 367048,
-          "events_exposed": 35572,
-          "delta_unrestricted": -2.454716422322284,
-          "p1_unrestricted_per_1000": 146.63749700311675,
-          "p0_unrestricted_per_1000": 149.09221342543904,
-          "jan1_share_exposed": 0.013154227746502425,
-          "jan1_share_control": 0.013196081085384885,
-          "jan1_share_control_cellstandardised": 0.01508216907237591,
-          "jan1_gap_points": -0.004185333888245997,
-          "jan1_gap_points_cellstandardised": -0.1927941325873485,
-          "monthstart_share_exposed": 0.1199487208070899,
-          "monthstart_share_control": 0.1173972499124176,
-          "monthstart_share_control_cellstandardised": 0.12289623846913106,
-          "monthstart_gap_points": 0.25514708946723086,
-          "n_closures_exposed": 53823,
-          "n_closures_control": 1004768,
-          "verdict": "SURVIVES"
-        },
-        "frozen_delta_closure": -2.454716422322284,
-        "frozen_ci": [
-          -7.172030426825327,
-          1.8723024307615839
-        ],
-        "verdict": "SURVIVES"
-      }
-    }
-  },
-  "claim_status": {
-    "C1": "DROPPED, no admissible test (A1 inadmissible)",
-    "C2": "SURVIVES",
-    "C3": "DROPPED, no admissible test (A3 inadmissible)",
-    "C4": "OVERTURNED",
-    "C5": "SURVIVES",
-    "C6": "SURVIVES"
-  },
-  "withdrawal_sweep_surviving_instances": {
-    "MDE bound 0.43": {
-      "RESULTS.md": 7,
-      "manuscript/MANUSCRIPT.md": 12
-    },
-    "least-favourable cut +0.48": {
-      "RESULTS.md": 3,
-      "manuscript/MANUSCRIPT.md": 6
-    },
-    "drought DiD +0.265": {
-      "RESULTS.md": 1,
-      "manuscript/MANUSCRIPT.md": 2
-    },
-    "seat-only protective reading": {
-      "RESULTS.md": 3,
-      "manuscript/MANUSCRIPT.md": 6
-    },
-    "the wedge as a result": {
-      "RESULTS.md": 3,
-      "SPEC.md": 3,
-      "STAGE0.md": 3,
-      "manuscript/MANUSCRIPT.md": 15
-    },
-    "never-ever cut +3.017": {
-      "RESULTS.md": 1,
-      "manuscript/MANUSCRIPT.md": 2
     }
   }
 }

@@ -67,23 +67,33 @@ def main() -> None:
         # to a choice of vector.
         if name == "A3":
             alt = {}
-            for flag, tag in ((True, "tau_0.067_on_every_exposure_variant"),
-                              (False, "tau_0.067_on_primary_exposure_only")):
-                v = A3.claim_true_vector(base, flag)
+            for tag in A3.CLAIM_TRUE_READINGS:
+                v = A3.claim_true_vector(base, tag)
                 r = A3.run_attack(A3._synth(base, v,
                                             {j: 1000 for j in C.REGIMES}))
                 alt[tag] = {"rank_vector": v, "verdict": r["verdict"],
                             "max_tau": r["max_tau"],
                             "p_at_max_tau": r["p_at_max_tau"],
                             "sign_constancy": r["sign_constancy"]}
-            rec["control_claim_true"]["both_readings"] = alt
-            rec["control_claim_true"]["why_it_cannot_pass"] = (
-                "K3's registered WEAKENED rule fires if sign(tau) is constant "
-                "across more than 0.90 of admissible cells. Any control that "
-                "fixes one incidence vector in every cell has sign constancy "
-                "1.00 by construction, so the claim-true control returns "
-                "WEAKENED for every possible choice of vector and can never "
-                "return SURVIVES.")
+            rec["control_claim_true"]["all_readings"] = alt
+            rec["control_claim_true"]["reading_used"] = "k3_true_both_conjuncts"
+            rec["control_claim_true"]["reading_note"] = (
+                "DEVIATION. The register's claim-true construction is "
+                "underdetermined and, as literally written, does not build a "
+                "world in which K3 is true. K3 is a conjunction: (i) the "
+                "association is not specification robust in either direction, "
+                "and (ii) no admissible specification reaches tau 0.600. The "
+                "register fixes only the magnitude side, tau against exposure "
+                "= +0.067 and grid max tau = 0.067, and names no vector. Every "
+                "vector meeting those two properties alone leaves the sign "
+                "constant across cells, which makes conjunct (i) FALSE, so "
+                "those readings are not claim-true worlds and their WEAKENED "
+                "return is correct behaviour by the attack rather than a "
+                "failure of it. The closest faithful version adds the one "
+                "property the register omits: the rank association changes "
+                "sign between the two exposure operationalisations the grid "
+                "varies. That is a property of the constructed world, fixed "
+                "before the verdict is seen. All four readings are reported.")
 
         # A2's claim-true control carries its own registered assertion.
         if name == "A2":

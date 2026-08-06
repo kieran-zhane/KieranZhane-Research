@@ -1,0 +1,4263 @@
+{
+ "A9": {
+  "attack": "A9",
+  "claim": "C9",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "WEAKENED",
+  "real": {
+   "new_by_rule": {
+    "N-a": 88,
+    "N-b": 74,
+    "N-c": 68
+   },
+   "disappearing_by_rule": {
+    "N-a": 67,
+    "N-b": 53,
+    "N-c": 35
+   },
+   "winning_rule": "N-c",
+   "n_new_min": 68,
+   "schema_size_old": 78,
+   "schema_size_new": 99,
+   "shared_names_under_N_b": 25
+  },
+  "detail": {
+   "control_false": {
+    "new_by_rule": {
+     "N-a": 10,
+     "N-b": 10,
+     "N-c": 10
+    },
+    "disappearing_by_rule": {
+     "N-a": 10,
+     "N-b": 10,
+     "N-c": 10
+    },
+    "winning_rule": "N-a",
+    "n_new_min": 10,
+    "schema_size_old": 100,
+    "schema_size_new": 100
+   },
+   "control_true": {
+    "new_by_rule": {
+     "N-a": 90,
+     "N-b": 90,
+     "N-c": 90
+    },
+    "disappearing_by_rule": {
+     "N-a": 53,
+     "N-b": 53,
+     "N-c": 35
+    },
+    "winning_rule": "N-a",
+    "n_new_min": 90,
+    "schema_size_old": 78,
+    "schema_size_new": 115
+   },
+   "normalisations": [
+    "N-a",
+    "N-b",
+    "N-c"
+   ]
+  }
+ },
+ "_seed": 0,
+ "A10": {
+  "attack": "A10",
+  "claim": "C10",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "OVERTURNED",
+  "real": {
+   "q": 9,
+   "d": 2,
+   "row_failures": [
+    {
+     "register": "freddie_sflld",
+     "event": "Release 25, September 2020: added disclosure of delinquency due to nat",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "freddie_sflld",
+     "event": "Release 21, October 2018: 'Disclose Estimated LTV to the performance d",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "freddie_sflld",
+     "event": "Release 24, April 2020: added columns for Removal UPB and Delinquent A",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "freddie_sflld",
+     "event": "Release 28, July 2021: inclusion of monthly modification cost in the p",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "hmda_lar",
+     "event": "2018 reporting expansion: 59 fields born at a stroke (computed, DC cen",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "uk_epc",
+     "event": "RdSAP 2012 (9.92) go-live for lodgements, 8 December 2014",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "uk_epc",
+     "event": "UPRN added to published extract November 2021, backfilled to all lodge",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "fr_dpe",
+     "event": "register re-versioning 1 July 2021: 22-field schema replaced by 230-fi",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    },
+    {
+     "register": "nl_ep_online",
+     "event": "NTA 8800 methodology switch 2021-01-01",
+     "fails": [
+      "no_quote",
+      "no_document_date"
+     ]
+    }
+   ],
+   "n_rows": 9,
+   "contradiction_registers": [
+    "freddie_sflld",
+    "uk_epc"
+   ],
+   "contradiction_examples": {
+    "freddie_sflld": [
+     {
+      "file": "RESULTS.md",
+      "line": 82,
+      "found": "2014-01",
+      "chronology": "2020-09",
+      "text": "| Freddie SFLLD | borrower_assistance_status_code | Release 25 (Sept 2020), backfill horizon 2014-01 | 2014-02 (local su"
+     },
+     {
+      "file": "RESULTS.md",
+      "line": 82,
+      "found": "2014-02",
+      "chronology": "2020-09",
+      "text": "| Freddie SFLLD | borrower_assistance_status_code | Release 25 (Sept 2020), backfill horizon 2014-01 | 2014-02 (local su"
+     },
+     {
+      "file": "RESULTS.md",
+      "line": 343,
+      "found": "2014-04",
+      "chronology": "2020-09",
+      "text": "values backfilled to fixed horizons (delinquency_due_to_disaster 2014-04,"
+     },
+     {
+      "file": "RESULTS.md",
+      "line": 344,
+      "found": "2016-11",
+      "chronology": "2020-09",
+      "text": "borrower_assistance_status_code 2014-01, payment_deferral_flag 2016-11); Release 21"
+     },
+     {
+      "file": "RESULTS.md",
+      "line": 344,
+      "found": "2014-01",
+      "chronology": "2020-09",
+      "text": "borrower_assistance_status_code 2014-01, payment_deferral_flag 2016-11); Release 21"
+     },
+     {
+      "file": "STAGE0.md",
+      "line": 43,
+      "found": "2016-11",
+      "chronology": "2020-09",
+      "text": "First populated reporting month: borrower_assistance_status_code 2014-01; payment_deferral_flag 2016-11; estimated_loan_"
+     }
+    ],
+    "uk_epc": [
+     {
+      "file": "RESULTS.md",
+      "line": 569,
+      "found": "2021-07",
+      "chronology": "2014-12",
+      "text": "mains_gas_flag, 2014-12) and 51,090 (DPE surface_habitable_logement, 2021-07) against a"
+     },
+     {
+      "file": "RESULTS.md",
+      "line": 367,
+      "found": "2020-09",
+      "chronology": "2021-11",
+      "text": "UPRNs from AddressBase in September 2020, an earlier and distinct fact; the backfill point"
+     },
+     {
+      "file": "SPEC.md",
+      "line": 26,
+      "found": "2020-11",
+      "chronology": "2021-11",
+      "text": "| UK EPC (E&W domestic) | UK | RdSAP schema vintages; UPRN release Nov 2020 | on disk (approx 20 GB, 2008-2026) | ON DIS"
+     },
+     {
+      "file": "SPEC.md",
+      "line": 42,
+      "found": "2021-07",
+      "chronology": "2021-11",
+      "text": "Reverse timing: a field is often born because of the phenomenon it records (CARES created forbearance recording because "
+     },
+     {
+      "file": "SPEC.md",
+      "line": 42,
+      "found": "2020-11",
+      "chronology": "2021-11",
+      "text": "Reverse timing: a field is often born because of the phenomenon it records (CARES created forbearance recording because "
+     },
+     {
+      "file": "SPEC.md",
+      "line": 42,
+      "found": "2021-01",
+      "chronology": "2021-11",
+      "text": "Reverse timing: a field is often born because of the phenomenon it records (CARES created forbearance recording because "
+     }
+    ]
+   },
+   "rows_with_any_quote_field": 0,
+   "files_swept": 42,
+   "event_dates_parsed": {
+    "freddie_sflld|Release 25, September 2020: added disclo": "2020-09",
+    "freddie_sflld|Release 21, October 2018: 'Disclose Esti": "2017-04",
+    "freddie_sflld|Release 24, April 2020: added columns fo": "2020-04",
+    "freddie_sflld|Release 28, July 2021: inclusion of mont": "2021-07",
+    "hmda_lar|2018 reporting expansion: 59 fields born": "2018",
+    "uk_epc|RdSAP 2012 (9.92) go-live for lodgements": "2014-12",
+    "uk_epc|UPRN added to published extract November": "2021-11",
+    "fr_dpe|register re-versioning 1 July 2021: 22-f": "2021-07",
+    "nl_ep_online|NTA 8800 methodology switch 2021-01-01": "2021-01"
+   }
+  },
+  "detail": {
+   "control_false": {
+    "q": 4,
+    "d": 1,
+    "row_failures": [
+     {
+      "register": "reg0",
+      "event": "event 0 March 2015",
+      "fails": [
+       "no_quote"
+      ]
+     },
+     {
+      "register": "reg1",
+      "event": "event 1 March 2016",
+      "fails": [
+       "no_quote"
+      ]
+     },
+     {
+      "register": "reg2",
+      "event": "event 2 March 2017",
+      "fails": [
+       "no_quote"
+      ]
+     },
+     {
+      "register": "reg3",
+      "event": "event 3 March 2018",
+      "fails": [
+       "no_quote"
+      ]
+     }
+    ],
+    "n_rows": 5,
+    "contradiction_registers": [
+     "reg4"
+    ],
+    "contradiction_examples": {
+     "reg4": [
+      {
+       "file": "file4.md",
+       "line": 1,
+       "found": "2020-11",
+       "chronology": "2019-03",
+       "text": "The field fld4 arrived in November 2020."
+      }
+     ]
+    }
+   },
+   "control_true": {
+    "q": 0,
+    "d": 0,
+    "row_failures": [],
+    "n_rows": 5,
+    "contradiction_registers": [],
+    "contradiction_examples": {}
+   },
+   "sweep_exclusions": [
+    "attacks",
+    "code/v2",
+    "v2_results.json",
+    "v2_prep_freddie.json",
+    "v2_prep_nl.json",
+    "v2_prep_epc.json",
+    "v2_prep_dpe.json"
+   ]
+  }
+ },
+ "A8": {
+  "attack": "A8",
+  "claim": "C8",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+   "n_forecasts": 70,
+   "eval": [
+    "201403",
+    "201912"
+   ],
+   "rmsfe_aware": 0.02604,
+   "rmsfe_naive": 0.02879,
+   "rmsfe_pct_increase": 10.58,
+   "mafe_pct_increase": 4.288,
+   "dm_newey_west_lag4": 1.1945,
+   "mde_constant_on_squared_error": 0.00021517887248604164,
+   "mde_bootstrap_power": 0.8,
+   "MDE_pc": 14.777,
+   "first_admissible_origin": "201606",
+   "reset_month": "201401",
+   "monitor_scan_origins": 71,
+   "origins_picking_2014": 43
+  },
+  "detail": {
+   "control_false": {
+    "n_forecasts": 70,
+    "eval": [
+     "201403",
+     "201912"
+    ],
+    "rmsfe_aware": 0.02604,
+    "rmsfe_naive": 0.03323,
+    "rmsfe_pct_increase": 27.616,
+    "mafe_pct_increase": 35.688,
+    "dm_newey_west_lag4": 2.6953,
+    "mde_constant_on_squared_error": 0.0002713695028405674,
+    "mde_bootstrap_power": 0.8,
+    "MDE_pc": 18.333,
+    "first_admissible_origin": "201606",
+    "reset_month": "201401",
+    "monitor_scan_origins": 71,
+    "origins_picking_2014": 43
+   },
+   "control_true": {
+    "n_forecasts": 70,
+    "eval": [
+     "201403",
+     "201912"
+    ],
+    "rmsfe_aware": 0.02604,
+    "rmsfe_naive": 0.02604,
+    "rmsfe_pct_increase": 0.0,
+    "mafe_pct_increase": 0.0,
+    "dm_newey_west_lag4": 0.0,
+    "mde_constant_on_squared_error": 6.103515625e-12,
+    "mde_bootstrap_power": 1.0,
+    "MDE_pc": 0.0,
+    "first_admissible_origin": "201606",
+    "reset_month": "201401",
+    "monitor_scan_origins": 71,
+    "origins_picking_2014": 43
+   },
+   "mde_convention": "noise from the stationary bootstrap of the demeaned loss differential, effect supplied as the added constant"
+  }
+ },
+ "A5": {
+  "attack": "A5",
+  "claim": "C5",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "OVERTURNED",
+  "real": {
+   "family_totals": {
+    "old": 2697082,
+    "new": 3488611
+   },
+   "shares": {
+    "EnergieIndex": {
+     "p_old": 0.491581,
+     "p_new": 0.0
+    },
+    "Energieklasse": {
+     "p_old": 1.0,
+     "p_new": 0.98305
+    },
+    "Energiebehoefte": {
+     "p_old": 0.0,
+     "p_new": 1.0
+    }
+   },
+   "populated_counts": {
+    "EnergieIndex": {
+     "old": 1325833,
+     "new": 0
+    },
+    "Energieklasse": {
+     "old": 2697082,
+     "new": 3429480
+    },
+    "Energiebehoefte": {
+     "old": 0,
+     "new": 3488611
+    }
+   },
+   "berekeningstype_distinct_values": 27,
+   "family_rule": "new = Berekeningstype starts with 'NTA 8800', old = everything else",
+   "pooled_artefact_reported_not_tested": {
+    "EnergieIndex_share_of_all_certificates": 0.214339
+   }
+  },
+  "detail": {
+   "control_false": {
+    "family_totals": {
+     "old": 499806,
+     "new": 500194
+    },
+    "shares": {
+     "EnergieIndex": {
+      "p_old": 0.600473,
+      "p_new": 0.299692
+     },
+     "Energieklasse": {
+      "p_old": 0.990144,
+      "p_new": 0.990206
+     },
+     "Energiebehoefte": {
+      "p_old": 0.0,
+      "p_new": 0.990094
+     }
+    },
+    "populated_counts": {
+     "EnergieIndex": {
+      "old": 300120,
+      "new": 149904
+     },
+     "Energieklasse": {
+      "old": 494880,
+      "new": 495295
+     },
+     "Energiebehoefte": {
+      "old": 0,
+      "new": 495239
+     }
+    }
+   },
+   "control_true": {
+    "family_totals": {
+     "old": 499806,
+     "new": 500194
+    },
+    "shares": {
+     "EnergieIndex": {
+      "p_old": 0.990056,
+      "p_new": 0.0
+     },
+     "Energieklasse": {
+      "p_old": 0.990144,
+      "p_new": 0.990206
+     },
+     "Energiebehoefte": {
+      "p_old": 0.0,
+      "p_new": 0.990094
+     }
+    },
+    "populated_counts": {
+     "EnergieIndex": {
+      "old": 494836,
+      "new": 0
+     },
+     "Energieklasse": {
+      "old": 494880,
+      "new": 495295
+     },
+     "Energiebehoefte": {
+      "old": 0,
+      "new": 495239
+     }
+    }
+   },
+   "control_rows": 1000000
+  }
+ },
+ "A6": {
+  "attack": "A6",
+  "claim": "C6",
+  "control_false_verdict": "SURVIVES",
+  "control_true_verdict": "OVERTURNED",
+  "attack_admissible": false,
+  "verdict": "INADMISSIBLE",
+  "real": {
+   "n_undocumented": 0,
+   "h": NaN,
+   "p_chance": 0.0001,
+   "undocumented_months": [],
+   "release_change_months": [
+    "2016-07",
+    "2017-11",
+    "2018-08",
+    "2021-01",
+    "2022-06",
+    "2023-07",
+    "2024-07",
+    "2026-06"
+   ],
+   "n_movements_ge_5pp": 23,
+   "n_documented": 23,
+   "movements": [
+    {
+     "column": "SoortOpname",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "Status",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "Gebouwsubtype",
+     "break_month": "2021-01",
+     "jump_pp": -16.344,
+     "supF": 910.1,
+     "documented": true
+    },
+    {
+     "column": "Postcode",
+     "break_month": "2021-02",
+     "jump_pp": -13.29,
+     "supF": 562.4,
+     "documented": true
+    },
+    {
+     "column": "BAGVerblijfsobjectID",
+     "break_month": "2021-02",
+     "jump_pp": -13.394,
+     "supF": 566.5,
+     "documented": true
+    },
+    {
+     "column": "BAGPandIDs",
+     "break_month": "2021-01",
+     "jump_pp": 86.364,
+     "supF": 21571.4,
+     "documented": true
+    },
+    {
+     "column": "Projectnaam",
+     "break_month": "2021-02",
+     "jump_pp": 13.29,
+     "supF": 562.5,
+     "documented": true
+    },
+    {
+     "column": "Projectobject",
+     "break_month": "2021-02",
+     "jump_pp": 13.27,
+     "supF": 565.7,
+     "documented": true
+    },
+    {
+     "column": "GebruiksoppervlakteThermischeZone",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "Compactheid",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "EnergieIndex",
+     "break_month": "2020-12",
+     "jump_pp": -53.156,
+     "supF": 1036.7,
+     "documented": true
+    },
+    {
+     "column": "EnergieIndexEMGForfaitair",
+     "break_month": "2020-12",
+     "jump_pp": -53.156,
+     "supF": 1036.7,
+     "documented": true
+    },
+    {
+     "column": "Energiebehoefte",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "PrimaireFossieleEnergie",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "PrimaireFossieleEnergieEMGForfaitair",
+     "break_month": "2021-01",
+     "jump_pp": 54.006,
+     "supF": 140.9,
+     "documented": true
+    },
+    {
+     "column": "AandeelHernieuwbareEnergie",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "AandeelHernieuwbareEnergieEMGForfaitair",
+     "break_month": "2021-01",
+     "jump_pp": 22.21,
+     "supF": 26.5,
+     "documented": true
+    },
+    {
+     "column": "Temperatuuroverschrijding",
+     "break_month": "2021-01",
+     "jump_pp": 97.633,
+     "supF": 38642.5,
+     "documented": true
+    },
+    {
+     "column": "Warmtebehoefte",
+     "break_month": "2021-01",
+     "jump_pp": 99.639,
+     "supF": 71311.5,
+     "documented": true
+    },
+    {
+     "column": "EisEnergiebehoefte",
+     "break_month": "2021-02",
+     "jump_pp": 10.905,
+     "supF": 1258.1,
+     "documented": true
+    },
+    {
+     "column": "EisPrimaireFossieleEnergie",
+     "break_month": "2021-02",
+     "jump_pp": 10.912,
+     "supF": 1264.7,
+     "documented": true
+    },
+    {
+     "column": "EisAandeelHernieuwbareEnergie",
+     "break_month": "2021-02",
+     "jump_pp": 10.912,
+     "supF": 1264.7,
+     "documented": true
+    },
+    {
+     "column": "EisTemperatuuroverschrijding",
+     "break_month": "2021-02",
+     "jump_pp": 22.073,
+     "supF": 978.6,
+     "documented": true
+    }
+   ],
+   "n_columns_scanned": 42
+  },
+  "detail": {
+   "control_false": {
+    "n_undocumented": 0,
+    "h": NaN,
+    "p_chance": 0.0001,
+    "undocumented_months": [],
+    "release_change_months": [
+     "2016-07",
+     "2017-11",
+     "2018-08",
+     "2021-01",
+     "2022-06",
+     "2023-07",
+     "2024-07",
+     "2026-06"
+    ]
+   },
+   "control_true": {
+    "n_undocumented": 1,
+    "h": 1.0,
+    "p_chance": 0.19,
+    "undocumented_months": [
+     "2016-07"
+    ],
+    "release_change_months": [
+     "2016-07",
+     "2017-11",
+     "2018-08",
+     "2021-01",
+     "2022-06",
+     "2023-07",
+     "2024-07",
+     "2026-06"
+    ]
+   },
+   "note": "The undocumented movement set is EMPTY: all movements of 5 pp or more sit within one month of the register's one chronology entry. The registered CONTROL-FALSE replaces the undocumented months, so it inherits cardinality zero and h is undefined; the registered CONTROL-TRUE supplies one month, at which the smallest attainable p_chance is 0.19, above the 0.10 overturn threshold. Neither control was adjusted. A6 is inadmissible and C6 is untestable in this register."
+  }
+ },
+ "A1": {
+  "attack": "A1",
+  "claim": "C1",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+   "per_register": {
+    "certificate": {
+     "D1_field_pp": 71.2102,
+     "D1_witness_pp": -1.8915,
+     "G_pp": 69.3187,
+     "verdict": "SURVIVES",
+     "field_window": [
+      "2011-12",
+      "2017-11"
+     ],
+     "n_pre": 35,
+     "n_post": 36
+    },
+    "french": {
+     "D1_field_pp": 97.8606,
+     "D1_witness_pp": -1.5133,
+     "G_pp": 96.3473,
+     "verdict": "SURVIVES",
+     "field_window": [
+      "2018-07",
+      "2024-06"
+     ],
+     "n_pre": 36,
+     "n_post": 36
+    },
+    "dutch": {
+     "D1_field_pp": 99.3376,
+     "D1_witness_pp": -1.3312,
+     "G_pp": 98.0064,
+     "verdict": "SURVIVES",
+     "field_window": [
+      "2018-01",
+      "2023-12"
+     ],
+     "n_pre": 36,
+     "n_post": 36
+    }
+   },
+   "definitions": {
+    "certificate": "mains_gas_flag == 'Y' share; witness mainheat_description matching r'mains\\s*gas|main\\s*gas'",
+    "french": "surface_habitable_logement populated share pooled by exact name over dpe-france, dpe03existant, dpe02neuf; witness either name",
+    "dutch": "Energiebehoefte populated share; witness Energieklasse populated share"
+   }
+  },
+  "detail": {
+   "control_false": {
+    "per_register": {
+     "certificate": {
+      "D1_field_pp": 74.9795,
+      "D1_witness_pp": 74.9796,
+      "G_pp": -0.0001,
+      "verdict": "OVERTURNED",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     },
+     "french": {
+      "D1_field_pp": 74.9795,
+      "D1_witness_pp": 74.9796,
+      "G_pp": -0.0001,
+      "verdict": "OVERTURNED",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     },
+     "dutch": {
+      "D1_field_pp": 74.9795,
+      "D1_witness_pp": 74.9796,
+      "G_pp": -0.0001,
+      "verdict": "OVERTURNED",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     }
+    }
+   },
+   "control_true": {
+    "per_register": {
+     "certificate": {
+      "D1_field_pp": 85.0164,
+      "D1_witness_pp": -0.6182,
+      "G_pp": 84.3982,
+      "verdict": "SURVIVES",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     },
+     "french": {
+      "D1_field_pp": 85.0164,
+      "D1_witness_pp": -0.6182,
+      "G_pp": 84.3982,
+      "verdict": "SURVIVES",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     },
+     "dutch": {
+      "D1_field_pp": 85.0164,
+      "D1_witness_pp": -0.6182,
+      "G_pp": 84.3982,
+      "verdict": "SURVIVES",
+      "field_window": [
+       "2012-01",
+       "2017-12"
+      ],
+      "n_pre": 36,
+      "n_post": 36
+     }
+    }
+   }
+  }
+ },
+ "A4": {
+  "attack": "A4",
+  "claim": "C4",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "OVERTURNED",
+  "real": {
+   "k": 2,
+   "survivors": [
+    "facteur_couverture_solaire_n1",
+    "cop_generateur_n1_ecs_n1"
+   ],
+   "candidates": {
+    "numero_dpe_immeuble_associe": {
+     "birth_quarter": "2022Q2",
+     "birth_quarter_in_modal": null,
+     "survives_composition_control": false
+    },
+    "facteur_couverture_solaire_n1": {
+     "birth_quarter": "2022Q1",
+     "birth_quarter_in_modal": "2022Q2",
+     "survives_composition_control": true
+    },
+    "cop_generateur_n1_ecs_n1": {
+     "birth_quarter": "2022Q1",
+     "birth_quarter_in_modal": "2022Q4",
+     "survives_composition_control": true
+    },
+    "surface_totale_capteurs_pv": {
+     "birth_quarter": "2025Q1",
+     "birth_quarter_in_modal": null,
+     "survives_composition_control": false
+    },
+    "nombre_module": {
+     "birth_quarter": "2025Q4",
+     "birth_quarter_in_modal": null,
+     "survives_composition_control": false
+    }
+   },
+   "n_fields_screened": 215,
+   "modal_type_batiment": "appartement",
+   "non_queryable_fields_excluded": 11,
+   "quarters": [
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2",
+    "2023Q3",
+    "2023Q4",
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2",
+    "2026Q3"
+   ]
+  },
+  "detail": {
+   "control_false": {
+    "k": 0,
+    "survivors": [],
+    "n_fields_screened": 200
+   },
+   "control_true": {
+    "k": 6,
+    "survivors": [
+     "silent00",
+     "silent01",
+     "silent02",
+     "silent03",
+     "silent04",
+     "silent05"
+    ],
+    "n_fields_screened": 206
+   }
+  }
+ },
+ "A7": {
+  "attack": "A7",
+  "claim": "C7",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+   "step_registers": {
+    "certificate": {
+     "sup_F_observed": 8102.046,
+     "sup_F_sorted": 8102.046,
+     "r": 1.0,
+     "argmax_observed": "2014-12",
+     "argmax_sorted_index": 35,
+     "n": 174
+    },
+    "french": {
+     "sup_F_observed": 262398.622,
+     "sup_F_sorted": 262398.622,
+     "r": 1.0,
+     "argmax_observed": "2021-07",
+     "argmax_sorted_index": 167,
+     "n": 229
+    },
+    "dutch": {
+     "sup_F_observed": 71311.497,
+     "sup_F_sorted": 71311.497,
+     "r": 1.0,
+     "argmax_observed": "2021-01",
+     "argmax_sorted_index": 54,
+     "n": 120
+    }
+   },
+   "reported_separately": {
+    "mortgage_performance": {
+     "sup_F_observed": 144.939,
+     "sup_F_sorted": 224.551,
+     "r": 0.645464,
+     "argmax_observed": "202004",
+     "argmax_sorted_index": 268,
+     "n": 316
+    }
+   },
+   "series_spans": {
+    "certificate": [
+     "2012-01",
+     "2026-06"
+    ],
+    "french": [
+     "2006-01",
+     "2026-08"
+    ],
+    "dutch": [
+     "2016-07",
+     "2026-06"
+    ],
+    "mortgage_performance": [
+     "199906",
+     "202509"
+    ]
+   }
+  },
+  "detail": {
+   "control_false": {
+    "step_registers": {
+     "certificate": {
+      "sup_F_observed": 93.638,
+      "sup_F_sorted": 224.897,
+      "r": 0.41636,
+      "argmax_observed": "2013-04",
+      "argmax_sorted_index": 62,
+      "n": 120
+     },
+     "french": {
+      "sup_F_observed": 50.445,
+      "sup_F_sorted": 256.686,
+      "r": 0.196522,
+      "argmax_observed": "2014-01",
+      "argmax_sorted_index": 47,
+      "n": 120
+     },
+     "dutch": {
+      "sup_F_observed": 84.627,
+      "sup_F_sorted": 236.07,
+      "r": 0.358484,
+      "argmax_observed": "2015-01",
+      "argmax_sorted_index": 40,
+      "n": 120
+     }
+    }
+   },
+   "control_true": {
+    "step_registers": {
+     "certificate": {
+      "sup_F_observed": 3.5399999999999995e+21,
+      "sup_F_sorted": 3.5399999999999995e+21,
+      "r": 1.0,
+      "argmax_observed": "2015-01",
+      "argmax_sorted_index": 60,
+      "n": 120
+     },
+     "french": {
+      "sup_F_observed": 3.5399999999999995e+21,
+      "sup_F_sorted": 3.5399999999999995e+21,
+      "r": 1.0,
+      "argmax_observed": "2015-01",
+      "argmax_sorted_index": 60,
+      "n": 120
+     },
+     "dutch": {
+      "sup_F_observed": 3.5399999999999995e+21,
+      "sup_F_sorted": 3.5399999999999995e+21,
+      "r": 1.0,
+      "argmax_observed": "2015-01",
+      "argmax_sorted_index": 60,
+      "n": 120
+     }
+    }
+   }
+  }
+ },
+ "A11": {
+  "attack": "A11",
+  "claim": "C11",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "OVERTURNED",
+  "real": {
+   "D1_union": {
+    "event_month": "2021-07",
+    "window": [
+     "2018-07",
+     "2024-06"
+    ],
+    "n_pre": 36,
+    "n_post": 36,
+    "pre_mean_pp": 99.996,
+    "post_mean_pp": 98.4827,
+    "d1_pp": -1.5133
+   },
+   "rel_med": 0.30475,
+   "relative_median_difference_by_month": {
+    "2021-07": 0.06269,
+    "2021-08": 0.30475,
+    "2021-09": 0.14701,
+    "2021-10": 0.13235
+   },
+   "median_old": {
+    "2021-06": 71.06,
+    "2021-07": 67.0,
+    "2021-08": 53.65,
+    "2021-09": 61.9,
+    "2021-10": 81.6
+   },
+   "median_new": {
+    "2021-06": null,
+    "2021-07": 71.2,
+    "2021-08": 70.0,
+    "2021-09": 71.0,
+    "2021-10": 70.8
+   },
+   "n_values_old": {
+    "2021-06": 194354,
+    "2021-07": 15747,
+    "2021-08": 4142,
+    "2021-09": 3909,
+    "2021-10": 178
+   },
+   "n_values_new": {
+    "2021-06": 0,
+    "2021-07": 75051,
+    "2021-08": 81147,
+    "2021-09": 116397,
+    "2021-10": 124521
+   }
+  },
+  "detail": {
+   "control_false": {
+    "rel_med": 0.96936,
+    "relative_median_difference_by_month": {
+     "2021-07": 0.96269,
+     "2021-08": 0.9534,
+     "2021-09": 0.95961,
+     "2021-10": 0.96936
+    }
+   },
+   "control_true": {
+    "rel_med": 0.0141,
+    "relative_median_difference_by_month": {
+     "2021-07": 0.0141,
+     "2021-08": 0.00143,
+     "2021-09": 0.0,
+     "2021-10": 0.0
+    }
+   },
+   "control_true_D1_union": 0.0
+  }
+ },
+ "A2": {
+  "attack": "A2",
+  "claim": "C2",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+   "pre2013": {
+    "n_vintages": 60,
+    "n_distinct_first_months": 1,
+    "b_months_per_origination_year": -0.0,
+    "ci95": [
+     -0.0,
+     -0.0
+    ],
+    "interval_excludes_zero": true,
+    "loan_age_months_min": 3,
+    "loan_age_months_max": 180
+   },
+   "all_vintages": {
+    "n_vintages": 107,
+    "n_distinct_first_months": 48,
+    "b_months_per_origination_year": 4.9255,
+    "ci95": [
+     4.3697,
+     5.4813
+    ],
+    "loan_age_months_min": 1,
+    "loan_age_months_max": 180
+   },
+   "vintages_without_any_population": [],
+   "n_vintages_enumerated": 107,
+   "field": "borrower_assistance_status_code",
+   "first_populated_month_by_vintage": {
+    "1999Q1": 201401,
+    "1999Q2": 201401,
+    "1999Q3": 201401,
+    "1999Q4": 201401,
+    "2000Q1": 201401,
+    "2000Q2": 201401,
+    "2000Q3": 201401,
+    "2000Q4": 201401,
+    "2001Q1": 201401,
+    "2001Q2": 201401,
+    "2001Q3": 201401,
+    "2001Q4": 201401,
+    "2002Q1": 201401,
+    "2002Q2": 201401,
+    "2002Q3": 201401,
+    "2002Q4": 201401,
+    "2003Q1": 201401,
+    "2003Q2": 201401,
+    "2003Q3": 201401,
+    "2003Q4": 201401,
+    "2004Q1": 201401,
+    "2004Q2": 201401,
+    "2004Q3": 201401,
+    "2004Q4": 201401,
+    "2005Q1": 201401,
+    "2005Q2": 201401,
+    "2005Q3": 201401,
+    "2005Q4": 201401,
+    "2006Q1": 201401,
+    "2006Q2": 201401,
+    "2006Q3": 201401,
+    "2006Q4": 201401,
+    "2007Q1": 201401,
+    "2007Q2": 201401,
+    "2007Q3": 201401,
+    "2007Q4": 201401,
+    "2008Q1": 201401,
+    "2008Q2": 201401,
+    "2008Q3": 201401,
+    "2008Q4": 201401,
+    "2009Q1": 201401,
+    "2009Q2": 201401,
+    "2009Q3": 201401,
+    "2009Q4": 201401,
+    "2010Q1": 201401,
+    "2010Q2": 201401,
+    "2010Q3": 201401,
+    "2010Q4": 201401,
+    "2011Q1": 201401,
+    "2011Q2": 201401,
+    "2011Q3": 201401,
+    "2011Q4": 201401,
+    "2012Q1": 201401,
+    "2012Q2": 201401,
+    "2012Q3": 201401,
+    "2012Q4": 201401,
+    "2013Q1": 201401,
+    "2013Q2": 201401,
+    "2013Q3": 201401,
+    "2013Q4": 201401,
+    "2014Q1": 201404,
+    "2014Q2": 201407,
+    "2014Q3": 201410,
+    "2014Q4": 201501,
+    "2015Q1": 201503,
+    "2015Q2": 201506,
+    "2015Q3": 201510,
+    "2015Q4": 201601,
+    "2016Q1": 201605,
+    "2016Q2": 201608,
+    "2016Q3": 201609,
+    "2016Q4": 201612,
+    "2017Q1": 201703,
+    "2017Q2": 201707,
+    "2017Q3": 201708,
+    "2017Q4": 201712,
+    "2018Q1": 201803,
+    "2018Q2": 201808,
+    "2018Q3": 201809,
+    "2018Q4": 201812,
+    "2019Q1": 201905,
+    "2019Q2": 201906,
+    "2019Q3": 201910,
+    "2019Q4": 202001,
+    "2020Q1": 202003,
+    "2020Q2": 202005,
+    "2020Q3": 202008,
+    "2020Q4": 202011,
+    "2021Q1": 202102,
+    "2021Q2": 202105,
+    "2021Q3": 202108,
+    "2021Q4": 202111,
+    "2022Q1": 202202,
+    "2022Q2": 202205,
+    "2022Q3": 202208,
+    "2022Q4": 202211,
+    "2023Q1": 202303,
+    "2023Q2": 202305,
+    "2023Q3": 202309,
+    "2023Q4": 202312,
+    "2024Q1": 202403,
+    "2024Q2": 202406,
+    "2024Q3": 202409,
+    "2024Q4": 202411,
+    "2025Q1": 202502,
+    "2025Q2": 202506,
+    "2025Q3": 202508
+   }
+  },
+  "detail": {
+   "control_false": {
+    "pre2013": {
+     "n_vintages": 15,
+     "n_distinct_first_months": 15,
+     "b_months_per_origination_year": 12.0,
+     "ci95": [
+      12.0,
+      12.0
+     ],
+     "interval_excludes_zero": true,
+     "loan_age_months_min": 60,
+     "loan_age_months_max": 60
+    },
+    "all_vintages": {
+     "n_vintages": 22,
+     "n_distinct_first_months": 22,
+     "b_months_per_origination_year": 12.0,
+     "ci95": [
+      12.0,
+      12.0
+     ],
+     "loan_age_months_min": 60,
+     "loan_age_months_max": 60
+    },
+    "vintages_without_any_population": [
+     "2021Q3",
+     "2022Q3",
+     "2023Q3",
+     "2024Q3",
+     "2025Q3"
+    ]
+   },
+   "control_true": {
+    "pre2013": {
+     "n_vintages": 15,
+     "n_distinct_first_months": 1,
+     "b_months_per_origination_year": 0.0,
+     "ci95": [
+      -0.0,
+      0.0
+     ],
+     "interval_excludes_zero": false,
+     "loan_age_months_min": 6,
+     "loan_age_months_max": 174
+    },
+    "all_vintages": {
+     "n_vintages": 27,
+     "n_distinct_first_months": 13,
+     "b_months_per_origination_year": 5.0037,
+     "ci95": [
+      3.7108,
+      6.2965
+     ],
+     "loan_age_months_min": 0,
+     "loan_age_months_max": 174
+    },
+    "vintages_without_any_population": []
+   }
+  }
+ },
+ "A12": {
+  "attack": "A12",
+  "claim": "C12",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "OVERTURNED",
+  "real": {
+   "j": 24,
+   "derived_set": [
+    "actual_loss_calculation",
+    "current_actual_upb",
+    "current_interest_rate",
+    "current_loan_delinquency_status",
+    "current_month_modification_cost",
+    "current_non_interest_bearing_upb",
+    "ddlpi",
+    "defect_settlement_date",
+    "delinquent_accrued_interest",
+    "interest_bearing_upb",
+    "interest_rate_step_indicator",
+    "legal_costs",
+    "loan_age",
+    "loan_sequence_number",
+    "maintenance_preservation_costs",
+    "mi_recoveries",
+    "miscellaneous_expenses",
+    "modification_flag",
+    "monthly_reporting_period",
+    "net_sale_proceeds",
+    "non_mi_recoveries",
+    "remaining_months_to_legal_maturity",
+    "taxes_and_insurance",
+    "total_expenses",
+    "zero_balance_code",
+    "zero_balance_effective_date",
+    "zero_balance_removal_upb"
+   ],
+   "coded_set": [
+    "cumulative_modification_cost",
+    "delinquent_accrued_interest",
+    "mi_recoveries",
+    "net_sale_proceeds",
+    "zero_balance_removal_upb"
+   ],
+   "symmetric_difference": [
+    "actual_loss_calculation",
+    "cumulative_modification_cost",
+    "current_actual_upb",
+    "current_interest_rate",
+    "current_loan_delinquency_status",
+    "current_month_modification_cost",
+    "current_non_interest_bearing_upb",
+    "ddlpi",
+    "defect_settlement_date",
+    "interest_bearing_upb",
+    "interest_rate_step_indicator",
+    "legal_costs",
+    "loan_age",
+    "loan_sequence_number",
+    "maintenance_preservation_costs",
+    "miscellaneous_expenses",
+    "modification_flag",
+    "monthly_reporting_period",
+    "non_mi_recoveries",
+    "remaining_months_to_legal_maturity",
+    "taxes_and_insurance",
+    "total_expenses",
+    "zero_balance_code",
+    "zero_balance_effective_date"
+   ],
+   "per_field": {
+    "loan_sequence_number": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "monthly_reporting_period": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "current_actual_upb": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "current_loan_delinquency_status": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "loan_age": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "remaining_months_to_legal_maturity": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "defect_settlement_date": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 158.5,
+     "n_vintages": 106
+    },
+    "modification_flag": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 156.5,
+     "n_vintages": 104
+    },
+    "zero_balance_code": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 0.0,
+     "iqr_cal": 159.5,
+     "n_vintages": 107
+    },
+    "zero_balance_effective_date": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 0.0,
+     "iqr_cal": 159.5,
+     "n_vintages": 107
+    },
+    "current_interest_rate": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "current_non_interest_bearing_upb": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    },
+    "ddlpi": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 159.5,
+     "n_vintages": 107
+    },
+    "mi_recoveries": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "net_sale_proceeds": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 155.5,
+     "n_vintages": 103
+    },
+    "non_mi_recoveries": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "total_expenses": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "legal_costs": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "maintenance_preservation_costs": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "taxes_and_insurance": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "miscellaneous_expenses": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 153.5,
+     "n_vintages": 103
+    },
+    "actual_loss_calculation": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 155.5,
+     "n_vintages": 103
+    },
+    "cumulative_modification_cost": {
+     "class": "ambiguous",
+     "iqr_age": 8.0,
+     "iqr_cal": 157.0,
+     "n_vintages": 105
+    },
+    "interest_rate_step_indicator": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 156.5,
+     "n_vintages": 104
+    },
+    "payment_deferral_flag": {
+     "class": "ambiguous",
+     "iqr_age": 129.0,
+     "iqr_cal": 27.0,
+     "n_vintages": 105
+    },
+    "estimated_loan_to_value": {
+     "class": "ambiguous",
+     "iqr_age": 139.5,
+     "iqr_cal": 19.5,
+     "n_vintages": 107
+    },
+    "zero_balance_removal_upb": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 0.0,
+     "iqr_cal": 159.5,
+     "n_vintages": 107
+    },
+    "delinquent_accrued_interest": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 3.0,
+     "iqr_cal": 155.5,
+     "n_vintages": 103
+    },
+    "delinquency_due_to_disaster": {
+     "class": "ambiguous",
+     "iqr_age": 101.5,
+     "iqr_cal": 59.0,
+     "n_vintages": 107
+    },
+    "borrower_assistance_status_code": {
+     "class": "ambiguous",
+     "iqr_age": 98.5,
+     "iqr_cal": 61.5,
+     "n_vintages": 107
+    },
+    "current_month_modification_cost": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 5.0,
+     "iqr_cal": 156.0,
+     "n_vintages": 105
+    },
+    "interest_bearing_upb": {
+     "class": "lifecycle_mechanical",
+     "iqr_age": 1.0,
+     "iqr_cal": 160.0,
+     "n_vintages": 107
+    }
+   },
+   "coded_set_named_verbatim": [
+    "mi_recoveries",
+    "net_sale_proceeds",
+    "zero_balance_removal_upb",
+    "delinquent_accrued_interest"
+   ],
+   "coded_set_kin_by_population_birth": [
+    "cumulative_modification_cost"
+   ],
+   "coded_set_source": "liquidation-outcome and cost fields first populated 2000-2001 (mi_recoveries, net_sale_proceeds, expenses, modification ",
+   "n_vintages": 107
+  },
+  "detail": {
+   "control_false": {
+    "j": 28,
+    "derived_set": [
+     "age_00",
+     "age_01",
+     "age_02",
+     "age_03",
+     "age_04",
+     "age_05",
+     "age_06",
+     "age_07",
+     "age_08",
+     "age_09",
+     "age_10",
+     "age_11",
+     "age_12",
+     "age_13"
+    ],
+    "coded_set": [
+     "cal_00",
+     "cal_01",
+     "cal_02",
+     "cal_03",
+     "cal_04",
+     "cal_05",
+     "cal_06",
+     "cal_07",
+     "cal_08",
+     "cal_09",
+     "cal_10",
+     "cal_11",
+     "cal_12",
+     "cal_13"
+    ]
+   },
+   "control_true": {
+    "j": 0,
+    "derived_set": [
+     "age_00",
+     "age_01",
+     "age_02",
+     "age_03",
+     "age_04",
+     "age_05",
+     "age_06",
+     "age_07",
+     "age_08",
+     "age_09",
+     "age_10",
+     "age_11",
+     "age_12",
+     "age_13"
+    ],
+    "coded_set": [
+     "age_00",
+     "age_01",
+     "age_02",
+     "age_03",
+     "age_04",
+     "age_05",
+     "age_06",
+     "age_07",
+     "age_08",
+     "age_09",
+     "age_10",
+     "age_11",
+     "age_12",
+     "age_13"
+    ]
+   }
+  }
+ },
+ "A3": {
+  "attack": "A3",
+  "claim": "C3",
+  "control_false_verdict": "OVERTURNED",
+  "control_true_verdict": "SURVIVES",
+  "attack_admissible": true,
+  "verdict": "WEAKENED",
+  "real": {
+   "m": 2,
+   "registers_with_power": [
+    "certificate",
+    "mortgage_performance",
+    "french",
+    "dutch"
+   ],
+   "per_register": {
+    "certificate": {
+     "n_candidates": 93,
+     "n_tested": 4,
+     "passes": false,
+     "power": true,
+     "fields": [
+      {
+       "event": "2014-12",
+       "field": "mains_gas_flag",
+       "passes": true,
+       "dated": {
+        "R-a": "2014-12",
+        "R-b": "2014-12",
+        "R-c": "2014-12"
+       }
+      },
+      {
+       "event": "2014-12",
+       "field": "photo_supply",
+       "passes": true,
+       "dated": {
+        "R-a": "2014-12",
+        "R-b": "2014-12",
+        "R-c": "2014-12"
+       }
+      },
+      {
+       "event": "2021-11",
+       "field": "uprn",
+       "passes": false,
+       "dated": {
+        "R-a": "2012-01",
+        "R-b": "2012-03",
+        "R-c": "2018-07"
+       }
+      },
+      {
+       "event": "2021-11",
+       "field": "uprn_source",
+       "passes": false,
+       "dated": {
+        "R-a": "2012-01",
+        "R-b": "2012-03",
+        "R-c": "2018-07"
+       }
+      }
+     ]
+    },
+    "mortgage_performance": {
+     "n_candidates": 21,
+     "n_tested": 6,
+     "passes": false,
+     "power": true,
+     "fields": [
+      {
+       "event": "2020-09",
+       "field": "delinquency_due_to_disaster",
+       "passes": false,
+       "dated": {
+        "R-a": "2020-04",
+        "R-b": "2020-04",
+        "R-c": "2020-04"
+       }
+      },
+      {
+       "event": "2020-09",
+       "field": "borrower_assistance_status_code",
+       "passes": false,
+       "dated": {
+        "R-a": "2020-04",
+        "R-b": "2020-04",
+        "R-c": "2020-04"
+       }
+      },
+      {
+       "event": "2020-09",
+       "field": "payment_deferral_flag",
+       "passes": false,
+       "dated": {
+        "R-a": "2020-10",
+        "R-b": "2020-07",
+        "R-c": "2020-10"
+       }
+      },
+      {
+       "event": "2018-10",
+       "field": "estimated_loan_to_value",
+       "passes": false,
+       "dated": {
+        "R-a": "2017-04",
+        "R-b": "2017-04",
+        "R-c": "2017-04"
+       }
+      },
+      {
+       "event": "2020-04",
+       "field": "zero_balance_removal_upb",
+       "passes": false,
+       "dated": {
+        "R-a": "1999-01",
+        "R-b": "1999-02",
+        "R-c": "2021-09"
+       }
+      },
+      {
+       "event": "2021-07",
+       "field": "current_month_modification_cost",
+       "passes": false,
+       "dated": {
+        "R-a": "2010-07",
+        "R-b": "2020-07",
+        "R-c": "2010-11"
+       }
+      }
+     ]
+    },
+    "french": {
+     "n_candidates": 217,
+     "n_tested": 1,
+     "passes": true,
+     "power": true,
+     "fields": [
+      {
+       "event": "2021-07",
+       "field": "surface_habitable_logement",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-07",
+        "R-b": "2021-07",
+        "R-c": "2021-07"
+       }
+      }
+     ]
+    },
+    "dutch": {
+     "n_candidates": 40,
+     "n_tested": 10,
+     "passes": true,
+     "power": true,
+     "fields": [
+      {
+       "event": "2021-01",
+       "field": "SoortOpname",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "Status",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "BAGPandIDs",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "GebruiksoppervlakteThermischeZone",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "Compactheid",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "Energiebehoefte",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "PrimaireFossieleEnergie",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "AandeelHernieuwbareEnergie",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "Temperatuuroverschrijding",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      },
+      {
+       "event": "2021-01",
+       "field": "Warmtebehoefte",
+       "passes": true,
+       "dated": {
+        "R-a": "2021-01",
+        "R-b": "2021-01",
+        "R-c": "2021-01"
+       }
+      }
+     ]
+    }
+   },
+   "binding_reading": "born_only",
+   "m_by_reading": {
+    "inclusive": 0,
+    "born_only": 2
+   },
+   "verdict_by_reading": {
+    "inclusive": "SURVIVES",
+    "born_only": "WEAKENED"
+   },
+   "event_dates_parsed": {
+    "certificate": [
+     "2014-12",
+     "2021-11"
+    ],
+    "mortgage_performance": [
+     "2020-09",
+     "2018-10",
+     "2020-04",
+     "2021-07"
+    ],
+    "french": "2021-07",
+    "dutch": "2021-01"
+   },
+   "attribution_sets": {
+    "french_inclusive_n": 221,
+    "dutch_born_n": 10,
+    "dutch_retired_n": 2
+   },
+   "hmda_scored": "no_power (two annual points, excluded from the denominator)"
+  },
+  "detail": {
+   "control_false": {
+    "m": 4
+   },
+   "control_true": {
+    "m": 0
+   },
+   "other_reading": {
+    "inclusive": {
+     "certificate": {
+      "n_candidates": 93,
+      "n_tested": 4,
+      "passes": false,
+      "power": true,
+      "fields": [
+       {
+        "event": "2014-12",
+        "field": "mains_gas_flag",
+        "passes": true,
+        "dated": {
+         "R-a": "2014-12",
+         "R-b": "2014-12",
+         "R-c": "2014-12"
+        }
+       },
+       {
+        "event": "2014-12",
+        "field": "photo_supply",
+        "passes": true,
+        "dated": {
+         "R-a": "2014-12",
+         "R-b": "2014-12",
+         "R-c": "2014-12"
+        }
+       },
+       {
+        "event": "2021-11",
+        "field": "uprn",
+        "passes": false,
+        "dated": {
+         "R-a": "2012-01",
+         "R-b": "2012-03",
+         "R-c": "2018-07"
+        }
+       },
+       {
+        "event": "2021-11",
+        "field": "uprn_source",
+        "passes": false,
+        "dated": {
+         "R-a": "2012-01",
+         "R-b": "2012-03",
+         "R-c": "2018-07"
+        }
+       }
+      ]
+     },
+     "mortgage_performance": {
+      "n_candidates": 21,
+      "n_tested": 6,
+      "passes": false,
+      "power": true,
+      "fields": [
+       {
+        "event": "2020-09",
+        "field": "delinquency_due_to_disaster",
+        "passes": false,
+        "dated": {
+         "R-a": "2020-04",
+         "R-b": "2020-04",
+         "R-c": "2020-04"
+        }
+       },
+       {
+        "event": "2020-09",
+        "field": "borrower_assistance_status_code",
+        "passes": false,
+        "dated": {
+         "R-a": "2020-04",
+         "R-b": "2020-04",
+         "R-c": "2020-04"
+        }
+       },
+       {
+        "event": "2020-09",
+        "field": "payment_deferral_flag",
+        "passes": false,
+        "dated": {
+         "R-a": "2020-10",
+         "R-b": "2020-07",
+         "R-c": "2020-10"
+        }
+       },
+       {
+        "event": "2018-10",
+        "field": "estimated_loan_to_value",
+        "passes": false,
+        "dated": {
+         "R-a": "2017-04",
+         "R-b": "2017-04",
+         "R-c": "2017-04"
+        }
+       },
+       {
+        "event": "2020-04",
+        "field": "zero_balance_removal_upb",
+        "passes": false,
+        "dated": {
+         "R-a": "1999-01",
+         "R-b": "1999-02",
+         "R-c": "2021-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "current_month_modification_cost",
+        "passes": false,
+        "dated": {
+         "R-a": "2010-07",
+         "R-b": "2020-07",
+         "R-c": "2010-11"
+        }
+       }
+      ]
+     },
+     "french": {
+      "n_candidates": 217,
+      "n_tested": 199,
+      "passes": false,
+      "power": true,
+      "fields": [
+       {
+        "event": "2021-07",
+        "field": "adresse_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "adresse_brut",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "adresse_complete_brut",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "appartement_non_visite",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "apport_interne_saison_chauffe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "apport_interne_saison_froide",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "apport_solaire_saison_chauffe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "apport_solaire_saison_froide",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "besoin_chauffage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "besoin_ecs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "besoin_ecs_batiment",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-02",
+         "R-b": "2026-08",
+         "R-c": "2023-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "besoin_ecs_logement",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-02",
+         "R-b": "2026-08",
+         "R-c": "2023-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "besoin_refroidissement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "categorie_enr",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "classe_altitude",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "classe_inertie_batiment",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "code_departement_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "code_insee_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "code_postal_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "code_postal_brut",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "code_region_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "complement_adresse_batiment",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-06",
+         "R-b": "2026-08",
+         "R-c": "2022-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "complement_adresse_logement",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-09",
+         "R-b": "2026-08",
+         "R-c": "2022-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "configuration_installation_chauffage_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "configuration_installation_chauffage_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "configuration_installation_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_ef_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_ef_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_ef_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_par_m2_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_5_usages_par_m2_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_auxiliaires_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_auxiliaires_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_ef_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_ef_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_ef_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_generateur_n1_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_generateur_n1_installation_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_generateur_n2_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_installation_chauffage_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_chauffage_installation_chauffage_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_eclairage_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_eclairage_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ecs_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ecs_ef_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ecs_ef_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ecs_ef_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ecs_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ef_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_ef_installation_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_refroidissement_annuel",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-12",
+         "R-b": "2022-01",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_refroidissement_ef",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "conso_refroidissement_ep",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "coordonnee_cartographique_x_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "coordonnee_cartographique_y_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cop_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-01",
+         "R-b": "2022-01",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_auxiliaires",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_chauffage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_chauffage_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_chauffage_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_chauffage_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_eclairage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_ecs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_ecs_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_ecs_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_ecs_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_refroidissement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_total_5_usages",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_total_5_usages_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_total_5_usages_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "cout_total_5_usages_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "date_derniere_modification_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "date_fin_validite_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "date_installation_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-12",
+         "R-c": "2021-12"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "date_reception_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "date_visite_diagnostiqueur",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_baies_vitrees",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_enveloppe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_murs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_planchers_bas",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_planchers_hauts",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_ponts_thermiques",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_portes",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_renouvellement_air",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_totales_batiment",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-02",
+         "R-b": "2026-08",
+         "R-c": "2023-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "deperditions_totales_logement",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-02",
+         "R-b": "2026-08",
+         "R-c": "2023-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "electricite_pv_autoconsommee",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-12",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_5_usages",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_5_usages_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_5_usages_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_5_usages_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_5_usages_par_m2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_auxiliaires",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_chauffage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_chauffage_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_chauffage_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_chauffage_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_eclairage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_ecs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_ecs_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_ecs_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_ecs_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "emission_ges_refroidissement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "etiquette_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "etiquette_ges",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "facteur_couverture_solaire_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-04",
+         "R-b": "2026-06",
+         "R-c": "2022-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "hauteur_sous_plafond",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "id_rnb",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "identifiant_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "indicateur_confort_ete",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "inertie_lourde",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "isolation_toiture",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "logement_traversant",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "methode_application_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "modele_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nom_commune_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nom_commune_brut",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nom_residence",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nom_rue_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nombre_appartement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nombre_logements_desservis_par_installation_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-12",
+         "R-c": "2021-12"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nombre_module",
+        "passes": false,
+        "dated": {
+         "R-a": "2023-12",
+         "R-b": "2024-10",
+         "R-c": "2022-08"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nombre_niveau_immeuble",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "nombre_niveau_logement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_dpe_immeuble_associe",
+        "passes": false,
+        "dated": {
+         "R-a": "2022-04",
+         "R-b": "2025-01",
+         "R-c": "2022-09"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_dpe_remplace",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_etage_appartement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_immatriculation_copropriete",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_rpls_logement",
+        "passes": false,
+        "dated": {
+         "R-a": "2024-11",
+         "R-b": "2024-11",
+         "R-c": "2023-08"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "numero_voie_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "periode_construction",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "periode_installation_generateur_froid",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-01",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "position_logement_dans_immeuble",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-01",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "presence_brasseur_air",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "presence_production_pv",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-12",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "production_ecs_solaire_installation_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "production_electricite_pv_kwhep_par_an",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "protection_solaire_exterieure",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-04",
+         "R-c": "2022-03"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "provenance_id_rnb",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_enveloppe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_menuiseries",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_murs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_plancher_bas",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_plancher_haut_comble_amenage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_plancher_haut_comble_perdu",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "qualite_isolation_plancher_haut_toit_terrasse",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2022-08"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "score_ban",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "statut_geocodage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_chauffee_installation_chauffage_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_chauffee_installation_chauffage_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_climatisee",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-01",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_habitable_desservie_par_installation_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_habitable_immeuble",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-12"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_habitable_logement",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_tertiaire_immeuble",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_totale_capteurs_pv",
+        "passes": false,
+        "dated": {
+         "R-a": "2023-10",
+         "R-b": "2024-10",
+         "R-c": "2022-02"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "surface_ventilee",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2026-02",
+         "R-c": "2021-12"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "systeme_production_electricite_origine_renouvelable",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-12",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_batiment",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_emetteur_installation_chauffage_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_emetteur_installation_chauffage_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_climatisation",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-12",
+         "R-b": "2021-12",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_generateur_n1_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_generateur_n1_installation_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_generateur_n2_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_n1",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_n2",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_n3",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_principale_chauffage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_energie_principale_ecs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_chauffage_principal",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2026-01",
+         "R-c": "2023-10"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_chauffage_principal_ecs",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2026-01",
+         "R-c": "2023-10"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_froid",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-01",
+         "R-c": "2022-01"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_n1_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_n1_installation_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_generateur_n2_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_chauffage",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_chauffage_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_chauffage_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_ecs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_installation_solaire_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "type_ventilation",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2026-02",
+         "R-c": "2021-12"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "typologie_logement",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2022-01",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "ubat_w_par_m2_k",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "usage_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "usage_generateur_n1_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "usage_generateur_n1_installation_n2",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "usage_generateur_n2_installation_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-10",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "ventilation_posterieure_2012",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "version_dpe",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "volume_stockage_generateur_n1_ecs_n1",
+        "passes": false,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-11",
+         "R-c": "2021-11"
+        }
+       },
+       {
+        "event": "2021-07",
+        "field": "zone_climatique",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-07",
+         "R-b": "2021-07",
+         "R-c": "2021-07"
+        }
+       }
+      ]
+     },
+     "dutch": {
+      "n_candidates": 40,
+      "n_tested": 12,
+      "passes": false,
+      "power": true,
+      "fields": [
+       {
+        "event": "2021-01",
+        "field": "SoortOpname",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "Status",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "BAGPandIDs",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "GebruiksoppervlakteThermischeZone",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "Compactheid",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "Energiebehoefte",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "PrimaireFossieleEnergie",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "AandeelHernieuwbareEnergie",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "Temperatuuroverschrijding",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "Warmtebehoefte",
+        "passes": true,
+        "dated": {
+         "R-a": "2021-01",
+         "R-b": "2021-01",
+         "R-c": "2021-01"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "EnergieIndex",
+        "passes": false,
+        "dated": {
+         "R-a": "2016-07",
+         "R-b": "2021-02",
+         "R-c": "2020-12"
+        }
+       },
+       {
+        "event": "2021-01",
+        "field": "EnergieIndexEMGForfaitair",
+        "passes": false,
+        "dated": {
+         "R-a": "2016-07",
+         "R-b": "2021-02",
+         "R-c": "2020-12"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

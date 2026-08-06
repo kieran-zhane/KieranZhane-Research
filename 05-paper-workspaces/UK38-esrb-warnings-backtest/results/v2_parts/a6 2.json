@@ -1,0 +1,133 @@
+{
+  "attack": "A6",
+  "claim": "C6",
+  "control_false_verdict": "OVERTURNED",
+  "control_false": {
+    "verdict": "OVERTURNED",
+    "triggers": [
+      "power at 0.58 pp is 0.604 < 0.70"
+    ],
+    "weak_flags": [],
+    "n": 24,
+    "reps": 1000,
+    "n_perm": 2000,
+    "rates": {
+      "0.00": {
+        "level": 0.044,
+        "rank": 0.082
+      },
+      "0.25": {
+        "level": 0.163,
+        "rank": 0.091
+      },
+      "0.50": {
+        "level": 0.47,
+        "rank": 0.182
+      },
+      "0.58": {
+        "level": 0.604,
+        "rank": 0.249
+      },
+      "0.75": {
+        "level": 0.831,
+        "rank": 0.362
+      },
+      "1.00": {
+        "level": 0.989,
+        "rank": 0.51
+      },
+      "1.50": {
+        "level": 1.0,
+        "rank": 0.593
+      }
+    },
+    "d80_pp": 0.75,
+    "power_at_058": 0.604,
+    "size_at_0": 0.044
+  },
+  "control_true_verdict": "SURVIVES",
+  "control_true": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "weak_flags": [],
+    "n": 240,
+    "reps": 1000,
+    "n_perm": 2000,
+    "rates": {
+      "0.00": {
+        "level": 0.044,
+        "rank": 0.175
+      },
+      "0.25": {
+        "level": 0.988,
+        "rank": 0.993
+      },
+      "0.50": {
+        "level": 1.0,
+        "rank": 1.0
+      },
+      "0.58": {
+        "level": 1.0,
+        "rank": 1.0
+      },
+      "0.75": {
+        "level": 1.0,
+        "rank": 1.0
+      },
+      "1.00": {
+        "level": 1.0,
+        "rank": 1.0
+      },
+      "1.50": {
+        "level": 1.0,
+        "rank": 1.0
+      }
+    },
+    "d80_pp": 0.25,
+    "power_at_058": 1.0,
+    "size_at_0": 0.044
+  },
+  "attack_admissible": true,
+  "verdict": "SURVIVES",
+  "real": {
+    "verdict": "SURVIVES",
+    "triggers": [],
+    "weak_flags": [],
+    "n": 24,
+    "reps": 1000,
+    "n_perm": 2000,
+    "rates": {
+      "0.00": {
+        "level": 0.072,
+        "rank": 0.051
+      },
+      "0.25": {
+        "level": 0.221,
+        "rank": 0.246
+      },
+      "0.50": {
+        "level": 0.699,
+        "rank": 0.594
+      },
+      "0.58": {
+        "level": 0.815,
+        "rank": 0.719
+      },
+      "0.75": {
+        "level": 0.984,
+        "rank": 0.894
+      },
+      "1.00": {
+        "level": 1.0,
+        "rank": 0.999
+      },
+      "1.50": {
+        "level": 1.0,
+        "rank": 1.0
+      }
+    },
+    "d80_pp": 0.58,
+    "power_at_058": 0.815,
+    "size_at_0": 0.072
+  }
+}

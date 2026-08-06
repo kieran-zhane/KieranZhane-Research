@@ -1,0 +1,218 @@
+{
+ "attack": "A11",
+ "claim": "K11",
+ "seed": 0,
+ "population": "England and Wales headline monthly series, month of second certificate",
+ "months_observed": 171,
+ "pooled_rate": 0.314699,
+ "control_false": {
+  "construction": "iid binomial at the pooled rate with the observed monthly counts",
+  "grid": {
+   "min_n_0|raw": {
+    "months": 171,
+    "between_sd_pp": 1.75631,
+    "mean_within_sd_pp": 1.61146,
+    "ratio": 1.08988
+   },
+   "min_n_0|detrended": {
+    "months": 171,
+    "between_sd_pp": 1.75274,
+    "mean_within_sd_pp": 1.61146,
+    "ratio": 1.08767
+   },
+   "min_n_100|raw": {
+    "months": 171,
+    "between_sd_pp": 1.75631,
+    "mean_within_sd_pp": 1.61146,
+    "ratio": 1.08988
+   },
+   "min_n_100|detrended": {
+    "months": 171,
+    "between_sd_pp": 1.75274,
+    "mean_within_sd_pp": 1.61146,
+    "ratio": 1.08767
+   },
+   "min_n_200|raw": {
+    "months": 169,
+    "between_sd_pp": 1.76145,
+    "mean_within_sd_pp": 1.58827,
+    "ratio": 1.10903
+   },
+   "min_n_200|detrended": {
+    "months": 169,
+    "between_sd_pp": 1.75851,
+    "mean_within_sd_pp": 1.58827,
+    "ratio": 1.10718
+   },
+   "min_n_500|raw": {
+    "months": 144,
+    "between_sd_pp": 1.61599,
+    "mean_within_sd_pp": 1.45968,
+    "ratio": 1.10708
+   },
+   "min_n_500|detrended": {
+    "months": 144,
+    "between_sd_pp": 1.59523,
+    "mean_within_sd_pp": 1.45968,
+    "ratio": 1.09287
+   },
+   "min_n_1000|raw": {
+    "months": 65,
+    "between_sd_pp": 1.12939,
+    "mean_within_sd_pp": 1.08435,
+    "ratio": 1.04153
+   },
+   "min_n_1000|detrended": {
+    "months": 65,
+    "between_sd_pp": 1.12224,
+    "mean_within_sd_pp": 1.08435,
+    "ratio": 1.03494
+   }
+  },
+  "minimum_ratio": 1.03494,
+  "argmin_cell": "min_n_1000|detrended",
+  "cells_evaluated": 10,
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "construction": "injected between-month sd of 10 percentage points",
+  "grid": {
+   "min_n_0|raw": {
+    "months": 171,
+    "between_sd_pp": 9.76338,
+    "mean_within_sd_pp": 1.5739,
+    "ratio": 6.20329
+   },
+   "min_n_0|detrended": {
+    "months": 171,
+    "between_sd_pp": 9.73503,
+    "mean_within_sd_pp": 1.5739,
+    "ratio": 6.18528
+   },
+   "min_n_100|raw": {
+    "months": 171,
+    "between_sd_pp": 9.76338,
+    "mean_within_sd_pp": 1.5739,
+    "ratio": 6.20329
+   },
+   "min_n_100|detrended": {
+    "months": 171,
+    "between_sd_pp": 9.73503,
+    "mean_within_sd_pp": 1.5739,
+    "ratio": 6.18528
+   },
+   "min_n_200|raw": {
+    "months": 169,
+    "between_sd_pp": 9.79695,
+    "mean_within_sd_pp": 1.54944,
+    "ratio": 6.32289
+   },
+   "min_n_200|detrended": {
+    "months": 169,
+    "between_sd_pp": 9.76583,
+    "mean_within_sd_pp": 1.54944,
+    "ratio": 6.30281
+   },
+   "min_n_500|raw": {
+    "months": 144,
+    "between_sd_pp": 9.58948,
+    "mean_within_sd_pp": 1.41517,
+    "ratio": 6.7762
+   },
+   "min_n_500|detrended": {
+    "months": 144,
+    "between_sd_pp": 9.58655,
+    "mean_within_sd_pp": 1.41517,
+    "ratio": 6.77413
+   },
+   "min_n_1000|raw": {
+    "months": 65,
+    "between_sd_pp": 9.95175,
+    "mean_within_sd_pp": 1.03793,
+    "ratio": 9.58812
+   },
+   "min_n_1000|detrended": {
+    "months": 65,
+    "between_sd_pp": 9.84965,
+    "mean_within_sd_pp": 1.03793,
+    "ratio": 9.48974
+   }
+  },
+  "minimum_ratio": 6.18528,
+  "argmin_cell": "min_n_0|detrended",
+  "cells_evaluated": 10,
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "grid": {
+   "min_n_0|raw": {
+    "months": 171,
+    "between_sd_pp": 11.49319,
+    "mean_within_sd_pp": 1.58781,
+    "ratio": 7.23837
+   },
+   "min_n_0|detrended": {
+    "months": 171,
+    "between_sd_pp": 10.10265,
+    "mean_within_sd_pp": 1.58781,
+    "ratio": 6.36261
+   },
+   "min_n_100|raw": {
+    "months": 171,
+    "between_sd_pp": 11.49319,
+    "mean_within_sd_pp": 1.58781,
+    "ratio": 7.23837
+   },
+   "min_n_100|detrended": {
+    "months": 171,
+    "between_sd_pp": 10.10265,
+    "mean_within_sd_pp": 1.58781,
+    "ratio": 6.36261
+   },
+   "min_n_200|raw": {
+    "months": 169,
+    "between_sd_pp": 11.55464,
+    "mean_within_sd_pp": 1.56348,
+    "ratio": 7.39034
+   },
+   "min_n_200|detrended": {
+    "months": 169,
+    "between_sd_pp": 10.1454,
+    "mean_within_sd_pp": 1.56348,
+    "ratio": 6.489
+   },
+   "min_n_500|raw": {
+    "months": 144,
+    "between_sd_pp": 12.02305,
+    "mean_within_sd_pp": 1.4447,
+    "ratio": 8.32217
+   },
+   "min_n_500|detrended": {
+    "months": 144,
+    "between_sd_pp": 10.06857,
+    "mean_within_sd_pp": 1.4447,
+    "ratio": 6.96931
+   },
+   "min_n_1000|raw": {
+    "months": 65,
+    "between_sd_pp": 10.69617,
+    "mean_within_sd_pp": 1.03513,
+    "ratio": 10.33317
+   },
+   "min_n_1000|detrended": {
+    "months": 65,
+    "between_sd_pp": 9.93613,
+    "mean_within_sd_pp": 1.03513,
+    "ratio": 9.59893
+   }
+  },
+  "minimum_ratio": 6.36261,
+  "argmin_cell": "min_n_0|detrended",
+  "cells_evaluated": 10,
+  "verdict": "SURVIVES"
+ },
+ "verdict": "SURVIVES"
+}

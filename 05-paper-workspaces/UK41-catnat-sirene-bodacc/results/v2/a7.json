@@ -1,0 +1,340 @@
+{
+  "attack": "A7",
+  "claim": "K1",
+  "seed": 0,
+  "threshold": "OVERTURNED if x_min < 0.030 or m_min < 0.080; WEAKENED if x_min in [0.030,0.040); SURVIVES if x_min >= 0.040 and m_min >= 0.080",
+  "window_note": "alive at the post-window start 2023-01-01 for all three cohorts, as in the round-1 wedge attack",
+  "rows_per_cohort": {
+    "flood2023": 367048,
+    "flood2022": 419484,
+    "drought2022": 2216798
+  },
+  "noseat_share_per_cohort": {
+    "flood2023": 0.0018253743379612476,
+    "flood2022": 0.0006627189594835559,
+    "drought2022": 0.0022789627201035005
+  },
+  "control_claim_false": {
+    "cells": {
+      "flood2023|A|C": {
+        "n": 256967,
+        "m": 0.040121883354672004,
+        "x": 0.0,
+        "n_dropped": 110081,
+        "n_noseat": 10310
+      },
+      "flood2023|A|D": {
+        "n": 367048,
+        "m": 0.04007650225583575,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 14710
+      },
+      "flood2023|B|C": {
+        "n": 246657,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 105681,
+        "n_noseat": 0
+      },
+      "flood2023|B|D": {
+        "n": 352338,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "flood2022|A|C": {
+        "n": 293183,
+        "m": 0.03989999420157376,
+        "x": 0.0,
+        "n_dropped": 126301,
+        "n_noseat": 11698
+      },
+      "flood2022|A|D": {
+        "n": 419484,
+        "m": 0.03978697638050557,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 16690
+      },
+      "flood2022|B|C": {
+        "n": 281485,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 121309,
+        "n_noseat": 0
+      },
+      "flood2022|B|D": {
+        "n": 402794,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "drought2022|A|C": {
+        "n": 1551346,
+        "m": 0.03979834285839522,
+        "x": 0.0,
+        "n_dropped": 665452,
+        "n_noseat": 61741
+      },
+      "drought2022|A|D": {
+        "n": 2216798,
+        "m": 0.0399192889925018,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 88493
+      },
+      "drought2022|B|C": {
+        "n": 1489605,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 638700,
+        "n_noseat": 0
+      },
+      "drought2022|B|D": {
+        "n": 2128305,
+        "m": 0.0,
+        "x": 0.0,
+        "n_dropped": 0,
+        "n_noseat": 0
+      }
+    },
+    "m_min": 0.0,
+    "m_min_cell": "flood2023|B|C",
+    "m_max": 0.040121883354672004,
+    "m_max_cell": "flood2023|A|C",
+    "x_min": 0.0,
+    "x_min_cell": "flood2023|A|C",
+    "x_max": 0.0,
+    "x_max_cell": "flood2023|A|C",
+    "verdict": "OVERTURNED",
+    "required": "OVERTURNED",
+    "construction": {
+      "flood2023": {
+        "share_arrondissement": 0.299909003727033,
+        "share_sibling_seat": 0.06062967241341732,
+        "share_noseat": 0.04007650225583575
+      },
+      "flood2022": {
+        "share_arrondissement": 0.3010865730278151,
+        "share_sibling_seat": 0.06005711779233534,
+        "share_noseat": 0.03978697638050557
+      },
+      "drought2022": {
+        "share_arrondissement": 0.3001861243108303,
+        "share_sibling_seat": 0.06009658976595973,
+        "share_noseat": 0.0399192889925018
+      }
+    }
+  },
+  "control_claim_true": {
+    "cells": {
+      "flood2023|A|C": {
+        "n": 366860,
+        "m": 0.12941449054135093,
+        "x": 0.12941449054135093,
+        "n_dropped": 188,
+        "n_noseat": 0
+      },
+      "flood2023|A|D": {
+        "n": 367048,
+        "m": 0.1293482051393823,
+        "x": 0.1293482051393823,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "flood2023|B|C": {
+        "n": 366860,
+        "m": 0.12941449054135093,
+        "x": 0.12941449054135093,
+        "n_dropped": 188,
+        "n_noseat": 0
+      },
+      "flood2023|B|D": {
+        "n": 367048,
+        "m": 0.1293482051393823,
+        "x": 0.1293482051393823,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "flood2022|A|C": {
+        "n": 419276,
+        "m": 0.12922991060780964,
+        "x": 0.12922991060780964,
+        "n_dropped": 208,
+        "n_noseat": 0
+      },
+      "flood2022|A|D": {
+        "n": 419484,
+        "m": 0.12916583230826445,
+        "x": 0.12916583230826445,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "flood2022|B|C": {
+        "n": 419276,
+        "m": 0.12922991060780964,
+        "x": 0.12922991060780964,
+        "n_dropped": 208,
+        "n_noseat": 0
+      },
+      "flood2022|B|D": {
+        "n": 419484,
+        "m": 0.12916583230826445,
+        "x": 0.12916583230826445,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "drought2022|A|C": {
+        "n": 2215706,
+        "m": 0.1296724384913883,
+        "x": 0.1296724384913883,
+        "n_dropped": 1092,
+        "n_noseat": 0
+      },
+      "drought2022|A|D": {
+        "n": 2216798,
+        "m": 0.12960856153785777,
+        "x": 0.12960856153785777,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "drought2022|B|C": {
+        "n": 2215706,
+        "m": 0.1296724384913883,
+        "x": 0.1296724384913883,
+        "n_dropped": 1092,
+        "n_noseat": 0
+      },
+      "drought2022|B|D": {
+        "n": 2216798,
+        "m": 0.12960856153785777,
+        "x": 0.12960856153785777,
+        "n_dropped": 0,
+        "n_noseat": 0
+      }
+    },
+    "m_min": 0.12916583230826445,
+    "m_min_cell": "flood2022|A|D",
+    "m_max": 0.1296724384913883,
+    "m_max_cell": "drought2022|A|C",
+    "x_min": 0.12916583230826445,
+    "x_min_cell": "flood2022|A|D",
+    "x_max": 0.1296724384913883,
+    "x_max_cell": "drought2022|A|C",
+    "verdict": "SURVIVES",
+    "required": "SURVIVES",
+    "construction": {
+      "flood2023": {
+        "share_sent": 0.12986039972973562
+      },
+      "flood2022": {
+        "share_sent": 0.1296616795873025
+      },
+      "drought2022": {
+        "share_sent": 0.13010116393103927
+      }
+    }
+  },
+  "admissible": true,
+  "real": {
+    "cells": {
+      "flood2023|A|C": {
+        "n": 362624,
+        "m": 0.11335708612777974,
+        "x": 0.04069780268266855,
+        "n_dropped": 4424,
+        "n_noseat": 670
+      },
+      "flood2023|A|D": {
+        "n": 367048,
+        "m": 0.11199080229288812,
+        "x": 0.040207275342734466,
+        "n_dropped": 0,
+        "n_noseat": 670
+      },
+      "flood2023|B|C": {
+        "n": 361954,
+        "m": 0.11171585339573536,
+        "x": 0.0407731369179509,
+        "n_dropped": 4424,
+        "n_noseat": 0
+      },
+      "flood2023|B|D": {
+        "n": 366378,
+        "m": 0.11036688884157891,
+        "x": 0.040280802886636206,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "flood2022|A|C": {
+        "n": 415050,
+        "m": 0.10641127574990965,
+        "x": 0.02759185640284303,
+        "n_dropped": 4434,
+        "n_noseat": 278
+      },
+      "flood2022|A|D": {
+        "n": 419484,
+        "m": 0.10528649483651344,
+        "x": 0.02730020692088375,
+        "n_dropped": 0,
+        "n_noseat": 278
+      },
+      "flood2022|B|C": {
+        "n": 414772,
+        "m": 0.10581234991754507,
+        "x": 0.027610349782531126,
+        "n_dropped": 4434,
+        "n_noseat": 0
+      },
+      "flood2022|B|D": {
+        "n": 419206,
+        "m": 0.10469315801777647,
+        "x": 0.02731831128371254,
+        "n_dropped": 0,
+        "n_noseat": 0
+      },
+      "drought2022|A|C": {
+        "n": 2189014,
+        "m": 0.11321901093368977,
+        "x": 0.03322317719301932,
+        "n_dropped": 27784,
+        "n_noseat": 5052
+      },
+      "drought2022|A|D": {
+        "n": 2216798,
+        "m": 0.11179999260194208,
+        "x": 0.03280677806457783,
+        "n_dropped": 0,
+        "n_noseat": 5052
+      },
+      "drought2022|B|C": {
+        "n": 2183962,
+        "m": 0.11116768515203103,
+        "x": 0.033300029945575974,
+        "n_dropped": 27784,
+        "n_noseat": 0
+      },
+      "drought2022|B|D": {
+        "n": 2211746,
+        "m": 0.10977119434148405,
+        "x": 0.03288171426556214,
+        "n_dropped": 0,
+        "n_noseat": 0
+      }
+    },
+    "m_min": 0.10469315801777647,
+    "m_min_cell": "flood2022|B|D",
+    "m_max": 0.11335708612777974,
+    "m_max_cell": "flood2023|A|C",
+    "x_min": 0.02730020692088375,
+    "x_min_cell": "flood2022|A|D",
+    "x_max": 0.0407731369179509,
+    "x_max_cell": "flood2023|B|C",
+    "verdict": "OVERTURNED"
+  },
+  "verdict": "OVERTURNED"
+}

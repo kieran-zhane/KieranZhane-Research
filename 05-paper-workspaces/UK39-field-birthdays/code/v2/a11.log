@@ -1,0 +1,8 @@
+{
+ "attack": "A11",
+ "claim": "C11",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "verdict": "OVERTURNED"
+}

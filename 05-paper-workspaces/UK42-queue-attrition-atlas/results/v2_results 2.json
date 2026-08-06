@@ -1,0 +1,1058 @@
+{
+  "paper": "UK-42",
+  "protocol": "adversarial v2",
+  "seed": 0,
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "attacks": {
+    "A1": {
+      "attack": "A1",
+      "claim": "C1",
+      "cohort_n": 22279,
+      "control_claim_false": {
+        "n": 22279,
+        "fn": 0.7516,
+        "fn_by_region": {
+          "CAISO": 0.4828,
+          "ERCOT": 0.5011,
+          "ISO-NE": 0.7117,
+          "MISO": 0.4971,
+          "NYISO": 0.9055,
+          "PJM": 0.9018,
+          "SPP": 1.0,
+          "Southeast": 0.9756,
+          "West": 0.7169
+        },
+        "pi_corr": 0.2026,
+        "A_never_corr": 0.7647,
+        "A_comm_corr": 0.6945,
+        "pi_raw": 0.8941,
+        "A_never_raw": 0.7496,
+        "A_comm_raw": 0.3631,
+        "verdict": "OVERTURNED"
+      },
+      "control_claim_true": {
+        "n": 22279,
+        "fn": 0.0,
+        "fn_by_region": {
+          "CAISO": 0.0,
+          "ERCOT": 0.0,
+          "ISO-NE": 0.0,
+          "MISO": 0.0,
+          "NYISO": 0.0,
+          "PJM": 0.0,
+          "SPP": 0.0,
+          "Southeast": 0.0,
+          "West": 0.0
+        },
+        "pi_corr": 0.7164,
+        "A_never_corr": 0.9058,
+        "A_comm_corr": 0.2108,
+        "pi_raw": 0.7164,
+        "A_never_raw": 0.9058,
+        "A_comm_raw": 0.2108,
+        "verdict": "SURVIVES"
+      },
+      "admissible": true,
+      "real": {
+        "n": 22279,
+        "fn": 0.5691,
+        "fn_by_region": {
+          "CAISO": 0.1638,
+          "ERCOT": 0.1111,
+          "ISO-NE": 0.5856,
+          "MISO": 0.0688,
+          "NYISO": 0.8259,
+          "PJM": 0.8395,
+          "SPP": 1.0,
+          "Southeast": 0.9604,
+          "West": 0.5055
+        },
+        "pi_corr": 0.2959,
+        "A_never_corr": 0.8404,
+        "A_comm_corr": 0.6533,
+        "pi_raw": 0.8234,
+        "A_never_raw": 0.7881,
+        "A_comm_raw": 0.3386,
+        "verdict": "OVERTURNED"
+      },
+      "reported_verdict": "OVERTURNED",
+      "supplementary_paper_flag": {
+        "definition": "ia_date notna OR q_status == operational (code/05_headline_attacks.py)",
+        "pi": 0.7164,
+        "A_never": 0.9058,
+        "A_comm": 0.2108,
+        "note": "registered commit_flag is ia_date notna only; see deviations"
+      }
+    },
+    "A2": {
+      "attack": "A2",
+      "claim": "C2",
+      "cohort_n": 22279,
+      "footprint": [
+        "CAISO",
+        "PJM",
+        "ISO-NE",
+        "MISO"
+      ],
+      "footprint_n": 11079,
+      "control_claim_false": {
+        "w_in": 0.7458,
+        "w_out": 0.6755,
+        "delta": 0.0703,
+        "n_in": 10522,
+        "n_out": 11757,
+        "cap_in": 0.7715,
+        "cap_out": 0.7305,
+        "cap_delta": 0.041,
+        "verdict": "OVERTURNED",
+        "mask_regions": [
+          "CAISO",
+          "Southeast",
+          "West",
+          "SPP"
+        ]
+      },
+      "control_claim_true": {
+        "w_in": 0.712,
+        "w_out": 0.7054,
+        "delta": 0.0065,
+        "n_in": 11079,
+        "n_out": 11200,
+        "cap_in": 0.7584,
+        "cap_out": 0.7455,
+        "cap_delta": 0.0129,
+        "verdict": "SURVIVES"
+      },
+      "admissible": true,
+      "real": {
+        "w_in": 0.7125,
+        "w_out": 0.7049,
+        "delta": 0.0076,
+        "n_in": 11079,
+        "n_out": 11200,
+        "cap_in": 0.7645,
+        "cap_out": 0.7409,
+        "cap_delta": 0.0236,
+        "verdict": "SURVIVES"
+      },
+      "reported_verdict": "SURVIVES"
+    },
+    "A3": {
+      "attack": "A3",
+      "claim": "C3",
+      "dimensions": {
+        "basis": [
+          "project",
+          "capacity"
+        ],
+        "footprints": [
+          "all_regions",
+          "iso_complete",
+          "region:CAISO",
+          "region:ERCOT",
+          "region:ISO-NE",
+          "region:MISO",
+          "region:NYISO",
+          "region:PJM",
+          "region:SPP",
+          "region:Southeast",
+          "region:West"
+        ],
+        "stages": [
+          "from_request",
+          "from_signed_agreement"
+        ],
+        "techs": [
+          "pooled",
+          "Battery",
+          "Coal",
+          "Diesel",
+          "Gas",
+          "Gas+Oil",
+          "Geothermal",
+          "Hydro",
+          "Nuclear",
+          "Offshore Wind",
+          "Oil",
+          "Other",
+          "Other Storage",
+          "Solar",
+          "Solar+Battery",
+          "Wind",
+          "Wind+Battery"
+        ],
+        "horizons": [
+          1.0,
+          2.0,
+          2.5,
+          3.0,
+          3.1,
+          3.5,
+          4.0,
+          5.0
+        ],
+        "ie_def": [
+          "strict",
+          "loose"
+        ]
+      },
+      "ie_real": {
+        "strict|project": {
+          "k": 2,
+          "n": 28,
+          "p": 0.0714,
+          "lo": 0.0198,
+          "hi": 0.2265
+        },
+        "strict|capacity": {
+          "k": 2,
+          "n": 28,
+          "p": 0.0617,
+          "lo": 0.0198,
+          "hi": 0.2265
+        },
+        "loose|project": {
+          "k": 6,
+          "n": 28,
+          "p": 0.2143,
+          "lo": 0.1021,
+          "hi": 0.3954
+        },
+        "loose|capacity": {
+          "k": 6,
+          "n": 28,
+          "p": 0.217,
+          "lo": 0.1021,
+          "hi": 0.3954
+        }
+      },
+      "control_claim_false": {
+        "verdict": "OVERTURNED",
+        "n_cells": 5216,
+        "n_stage_matched": 1760,
+        "n_breaching": 614,
+        "winning_cut": {
+          "footprint": "region:MISO",
+          "stage": "from_signed_agreement",
+          "tech": "Other",
+          "h": 1.0,
+          "basis": "capacity",
+          "ie_def": "strict",
+          "us_n": 90,
+          "us_k": 88,
+          "us_p": 0.9805,
+          "ie_p": 0.0,
+          "ratio": Infinity,
+          "lo": 7.647,
+          "hi": 1.4323386000382963e+17
+        }
+      },
+      "control_claim_true": {
+        "verdict": "SURVIVES",
+        "n_cells": 5216,
+        "n_breaching": 0,
+        "n_point_ratio_gt2": 0,
+        "winning_cut": {
+          "footprint": "iso_complete",
+          "stage": "from_signed_agreement",
+          "tech": "Hydro",
+          "h": 3.1,
+          "basis": "project",
+          "ie_def": "strict",
+          "us_n": 38,
+          "us_k": 15,
+          "us_p": 0.3947,
+          "ie_p": 0.2143,
+          "ratio": 1.8421,
+          "lo": 0.6474,
+          "hi": 5.4132
+        }
+      },
+      "admissible": true,
+      "real": {
+        "verdict": "OVERTURNED",
+        "n_cells": 5216,
+        "n_stage_matched": 1760,
+        "n_breaching_lo_gt_1": 402,
+        "winning_cut": {
+          "footprint": "region:MISO",
+          "stage": "from_signed_agreement",
+          "tech": "Other",
+          "h": 1.0,
+          "basis": "capacity",
+          "ie_def": "strict",
+          "us_n": 90,
+          "us_k": 88,
+          "us_p": 0.9805,
+          "ie_p": 0.0617,
+          "ratio": 15.8868,
+          "lo": 4.0739,
+          "hi": 50.1656
+        },
+        "top10_stage_matched": [
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 1.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 2.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 2.5,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 3.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 3.1,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 3.5,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 4.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "region:MISO",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 5.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 90,
+            "us_k": 88,
+            "us_p": 0.9805,
+            "ie_p": 0.0617,
+            "ratio": 15.8868,
+            "lo": 4.0739,
+            "hi": 50.1656
+          },
+          {
+            "footprint": "iso_complete",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 2.0,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 127,
+            "us_k": 120,
+            "us_p": 0.9418,
+            "ie_p": 0.0617,
+            "ratio": 15.2608,
+            "lo": 3.9328,
+            "hi": 49.1139
+          },
+          {
+            "footprint": "iso_complete",
+            "stage": "from_signed_agreement",
+            "tech": "Other",
+            "h": 2.5,
+            "basis": "capacity",
+            "ie_def": "strict",
+            "us_n": 127,
+            "us_k": 120,
+            "us_p": 0.9418,
+            "ie_p": 0.0617,
+            "ratio": 15.2608,
+            "lo": 3.9328,
+            "hi": 49.1139
+          }
+        ],
+        "project_basis_only": {
+          "n_stage_matched": 880,
+          "n_breaching": 184,
+          "winning_cut": {
+            "footprint": "region:Southeast",
+            "stage": "from_signed_agreement",
+            "tech": "Solar",
+            "h": 5.0,
+            "basis": "project",
+            "ie_def": "strict",
+            "us_n": 75,
+            "us_k": 64,
+            "us_p": 0.8533,
+            "ie_p": 0.0714,
+            "ratio": 11.9467,
+            "lo": 3.3391,
+            "hi": 46.2386
+          }
+        },
+        "adversary_expected_cell": {
+          "footprint": "iso_complete",
+          "stage": "from_signed_agreement",
+          "tech": "pooled",
+          "h": 3.1,
+          "basis": "project",
+          "ie_def": "strict",
+          "us_n": 2416,
+          "us_k": 853,
+          "us_p": 0.3531,
+          "ie_p": 0.0714,
+          "ratio": 4.9429,
+          "lo": 1.476,
+          "hi": 18.7936
+        }
+      },
+      "reported_verdict": "OVERTURNED"
+    },
+    "A4": {
+      "attack": "A4",
+      "claim": "C4",
+      "lexicon": [
+        "withdraw",
+        "terminat",
+        "cancel",
+        "laps",
+        "remov",
+        "expire",
+        "relinquish",
+        "surrender",
+        "revoke"
+      ],
+      "control_claim_false": {
+        "g": 0.6352,
+        "verdict": "OVERTURNED",
+        "failures": [
+          "g=0.6352 above 0.005"
+        ]
+      },
+      "control_claim_true": {
+        "g": 0.0,
+        "verdict": "SURVIVES",
+        "failures": []
+      },
+      "admissible": true,
+      "real": {
+        "g": 0.0,
+        "gb_scan": {
+          "register": "GB",
+          "n_rows": 11801,
+          "string_columns": [
+            "pid",
+            "customer",
+            "project_name",
+            "connection_site",
+            "plant_type",
+            "agreement",
+            "host_to",
+            "status",
+            "proj_no",
+            "snapshot"
+          ],
+          "distinct_values_per_column": {
+            "pid": 2198,
+            "customer": 1803,
+            "project_name": 2295,
+            "connection_site": 1719,
+            "plant_type": 91,
+            "agreement": 3,
+            "host_to": 4,
+            "status": 5,
+            "proj_no": 2377,
+            "snapshot": 7
+          },
+          "g": 0.0,
+          "matched_values": {},
+          "n_matched_rows": 0
+        },
+        "ie_scan": {
+          "register": "IE",
+          "n_rows": 28,
+          "string_columns": [
+            "status",
+            "name",
+            "applicant"
+          ],
+          "distinct_values_per_column": {
+            "status": 5,
+            "name": 28,
+            "applicant": 27
+          },
+          "g": 0.2143,
+          "matched_values": {
+            "status": {
+              "Lapsed": 4,
+              "Removed": 2
+            }
+          },
+          "n_matched_rows": 6
+        },
+        "us_scan": {
+          "register": "US",
+          "n_rows": 38000,
+          "string_columns": [
+            "q_id",
+            "entity",
+            "region",
+            "q_status",
+            "type_clean",
+            "project_type"
+          ],
+          "distinct_values_per_column": {
+            "q_id": 30125,
+            "entity": 57,
+            "region": 9,
+            "q_status": 5,
+            "type_clean": 49,
+            "project_type": 1
+          },
+          "g": 0.6352,
+          "matched_values": {
+            "q_status": {
+              "withdrawn": 24137
+            }
+          },
+          "n_matched_rows": 24137
+        },
+        "ie_status_set": [
+          "Contracted",
+          "Energised",
+          "Lapsed",
+          "Live",
+          "Removed"
+        ],
+        "us_q_status_set_all": [
+          "active",
+          "operational",
+          "suspended",
+          "unknown",
+          "withdrawn"
+        ],
+        "us_q_status_set_ex_residual": [
+          "active",
+          "operational",
+          "suspended",
+          "withdrawn"
+        ],
+        "failures": [],
+        "verdict": "SURVIVES"
+      },
+      "reported_verdict": "SURVIVES"
+    },
+    "A5": {
+      "attack": "A5",
+      "claim": "C5",
+      "snapshots": [
+        "2023-02-14",
+        "2023-12-08",
+        "2024-06-01",
+        "2024-10-02",
+        "2024-12-25",
+        "2025-07-24",
+        "2026-07-17"
+      ],
+      "control_claim_false": {
+        "damaged_snapshot": "2024-10-02",
+        "snapshots": [
+          "2023-02-14",
+          "2023-12-08",
+          "2024-06-01",
+          "2024-10-02",
+          "2024-12-25",
+          "2025-07-24",
+          "2026-07-17"
+        ],
+        "cohorts": {
+          "2023-02-14": {
+            "n": 953,
+            "exit_share_h2": 0.1763,
+            "followup_years": 3.4196,
+            "detections_within_h2": 4
+          },
+          "2023-12-08": {
+            "n": 486,
+            "exit_share_h2": 0.2819,
+            "followup_years": 2.6064,
+            "detections_within_h2": 4
+          },
+          "2024-06-01": {
+            "n": 282,
+            "exit_share_h2": 0.3121,
+            "followup_years": 2.1246,
+            "detections_within_h2": 3
+          },
+          "2024-10-02": {
+            "n": 63,
+            "exit_share_h2": 0.0476,
+            "followup_years": 1.7878,
+            "detections_within_h2": 3
+          },
+          "2024-12-25": {
+            "n": 120,
+            "exit_share_h2": 0.0083,
+            "followup_years": 1.5578,
+            "detections_within_h2": 2
+          },
+          "2025-07-24": {
+            "n": 278,
+            "exit_share_h2": 0.0036,
+            "followup_years": 0.9802,
+            "detections_within_h2": 1
+          }
+        },
+        "excluded_cohorts_lt50": {},
+        "rho": 0.3085,
+        "dec2023_base_exit_share": 0.0864,
+        "dec2023_base_n": 486,
+        "leave_one_out": {
+          "2024-06-01": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2024-10-02": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2024-12-25": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2025-07-24": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          }
+        },
+        "loo_undefined": [
+          "2023-12-08"
+        ],
+        "tau": 0.0,
+        "n_reappearing": 411,
+        "share_reappearing": 0.187,
+        "verdict": "OVERTURNED"
+      },
+      "control_claim_false_all_snapshots": {
+        "2023-12-08": {
+          "rho": 0.1773,
+          "tau": 0.0,
+          "verdict": "OVERTURNED"
+        },
+        "2024-06-01": {
+          "rho": 0.2819,
+          "tau": 0.0,
+          "verdict": "OVERTURNED"
+        },
+        "2024-10-02": {
+          "rho": 0.3085,
+          "tau": 0.0,
+          "verdict": "OVERTURNED"
+        },
+        "2024-12-25": {
+          "rho": 0.323,
+          "tau": 0.0,
+          "verdict": "OVERTURNED"
+        },
+        "2025-07-24": {
+          "rho": 0.3191,
+          "tau": 0.0,
+          "verdict": "OVERTURNED"
+        }
+      },
+      "control_claim_true": {
+        "snapshots": [
+          "2023-02-14",
+          "2023-12-08",
+          "2024-06-01",
+          "2024-10-02",
+          "2024-12-25",
+          "2025-07-24",
+          "2026-07-17"
+        ],
+        "cohorts": {
+          "2023-02-14": {
+            "n": 135,
+            "exit_share_h2": 0.0889,
+            "followup_years": 3.4196,
+            "detections_within_h2": 4
+          },
+          "2023-12-08": {
+            "n": 127,
+            "exit_share_h2": 0.0866,
+            "followup_years": 2.6064,
+            "detections_within_h2": 4
+          },
+          "2024-06-01": {
+            "n": 148,
+            "exit_share_h2": 0.0946,
+            "followup_years": 2.1246,
+            "detections_within_h2": 3
+          },
+          "2024-10-02": {
+            "n": 130,
+            "exit_share_h2": 0.0769,
+            "followup_years": 1.7878,
+            "detections_within_h2": 3
+          },
+          "2024-12-25": {
+            "n": 160,
+            "exit_share_h2": 0.1125,
+            "followup_years": 1.5578,
+            "detections_within_h2": 2
+          },
+          "2025-07-24": {
+            "n": 148,
+            "exit_share_h2": 0.0946,
+            "followup_years": 0.9802,
+            "detections_within_h2": 1
+          }
+        },
+        "excluded_cohorts_lt50": {},
+        "rho": 0.0356,
+        "dec2023_base_exit_share": 0.0866,
+        "dec2023_base_n": 127,
+        "leave_one_out": {
+          "2024-06-01": {
+            "exit_share": 0.0866,
+            "n": 127,
+            "abs_change": 0.0
+          },
+          "2024-10-02": {
+            "exit_share": 0.0866,
+            "n": 127,
+            "abs_change": 0.0
+          },
+          "2024-12-25": {
+            "exit_share": 0.0866,
+            "n": 127,
+            "abs_change": 0.0
+          },
+          "2025-07-24": {
+            "exit_share": 0.0866,
+            "n": 127,
+            "abs_change": 0.0
+          }
+        },
+        "loo_undefined": [
+          "2023-12-08"
+        ],
+        "tau": 0.0,
+        "n_reappearing": 0,
+        "share_reappearing": 0.0,
+        "verdict": "WEAKENED"
+      },
+      "admissible": false,
+      "reported_verdict": "INADMISSIBLE",
+      "real_withheld_inadmissible": {
+        "snapshots": [
+          "2023-02-14",
+          "2023-12-08",
+          "2024-06-01",
+          "2024-10-02",
+          "2024-12-25",
+          "2025-07-24",
+          "2026-07-17"
+        ],
+        "cohorts": {
+          "2023-02-14": {
+            "n": 953,
+            "exit_share_h2": 0.0357,
+            "followup_years": 3.4196,
+            "detections_within_h2": 4
+          },
+          "2023-12-08": {
+            "n": 486,
+            "exit_share_h2": 0.0556,
+            "followup_years": 2.6064,
+            "detections_within_h2": 4
+          },
+          "2024-06-01": {
+            "n": 282,
+            "exit_share_h2": 0.0532,
+            "followup_years": 2.1246,
+            "detections_within_h2": 3
+          },
+          "2024-10-02": {
+            "n": 88,
+            "exit_share_h2": 0.0455,
+            "followup_years": 1.7878,
+            "detections_within_h2": 3
+          },
+          "2024-12-25": {
+            "n": 95,
+            "exit_share_h2": 0.0,
+            "followup_years": 1.5578,
+            "detections_within_h2": 2
+          },
+          "2025-07-24": {
+            "n": 278,
+            "exit_share_h2": 0.0036,
+            "followup_years": 0.9802,
+            "detections_within_h2": 1
+          }
+        },
+        "excluded_cohorts_lt50": {},
+        "rho": 0.0556,
+        "dec2023_base_exit_share": 0.0864,
+        "dec2023_base_n": 486,
+        "leave_one_out": {
+          "2024-06-01": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2024-10-02": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2024-12-25": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          },
+          "2025-07-24": {
+            "exit_share": 0.0864,
+            "n": 486,
+            "abs_change": 0.0
+          }
+        },
+        "loo_undefined": [
+          "2023-12-08"
+        ],
+        "tau": 0.0,
+        "n_reappearing": 1,
+        "share_reappearing": 0.0005,
+        "verdict": "OVERTURNED"
+      }
+    }
+  },
+  "claims_overturned": [
+    "A1",
+    "A3"
+  ],
+  "withdrawal_sweep": {
+    "C3": {
+      "label": "C3 withdrawn, register Part 4",
+      "terms": [
+        "3.31",
+        "3.51",
+        "8.20",
+        "2.35",
+        "1.66",
+        "1.18",
+        "0.56",
+        "0.98",
+        "3.36",
+        "least favourable",
+        "least-favourable",
+        "not identified",
+        "overturn",
+        "design gap"
+      ],
+      "files_with_hits": 9,
+      "hits": {
+        "RESULTS.md": {
+          "3.31": 1,
+          "3.51": 1,
+          "2.35": 4,
+          "1.66": 3,
+          "1.18": 2,
+          "0.56": 3,
+          "least favourable": 1,
+          "least-favourable": 1,
+          "overturn": 7,
+          "design gap": 5
+        },
+        "code/05_headline_attacks.py": {
+          "2.35": 1,
+          "1.66": 1,
+          "least favourable": 2,
+          "least-favourable": 1,
+          "overturn": 3,
+          "design gap": 3
+        },
+        "manuscript/MANUSCRIPT.md": {
+          "3.31": 10,
+          "3.51": 3,
+          "8.20": 2,
+          "2.35": 8,
+          "1.66": 8,
+          "1.18": 7,
+          "0.56": 7,
+          "0.98": 8,
+          "3.36": 4,
+          "least favourable": 4,
+          "least-favourable": 3,
+          "not identified": 7,
+          "overturn": 17,
+          "design gap": 5
+        },
+        "results/attack.json": {
+          "2.35": 4,
+          "1.66": 2,
+          "1.18": 2,
+          "0.56": 2,
+          "least favourable": 1,
+          "overturn": 3,
+          "design gap": 1
+        },
+        "results/g2_run.log": {
+          "2.35": 2,
+          "1.66": 1,
+          "1.18": 1,
+          "0.56": 2,
+          "overturn": 2
+        },
+        "results/gb_panel.json": {
+          "0.98": 1
+        },
+        "results/headline.json": {
+          "8.20": 1,
+          "2.35": 4,
+          "1.66": 2,
+          "1.18": 2,
+          "0.56": 2,
+          "least favourable": 1,
+          "overturn": 3,
+          "design gap": 2
+        },
+        "results/support.json": {
+          "0.98": 3
+        },
+        "results/us_panel.json": {
+          "0.56": 1,
+          "0.98": 3
+        }
+      }
+    },
+    "C1": {
+      "label": "C1 overturned",
+      "terms": [
+        "71.6",
+        "0.716",
+        "90.6",
+        "0.906",
+        "21.1",
+        "0.211",
+        "never committed",
+        "never-committed",
+        "pre-commitment",
+        "precommitment"
+      ],
+      "files_with_hits": 7,
+      "hits": {
+        "RESULTS.md": {
+          "71.6": 1,
+          "90.6": 1,
+          "21.1": 4,
+          "pre-commitment": 3
+        },
+        "code/04_coding_crosswalk.py": {
+          "pre-commitment": 1
+        },
+        "code/05_headline_attacks.py": {
+          "pre-commitment": 1,
+          "precommitment": 1
+        },
+        "manuscript/MANUSCRIPT.md": {
+          "71.6": 3,
+          "0.716": 1,
+          "90.6": 4,
+          "0.906": 1,
+          "21.1": 7,
+          "0.211": 3,
+          "pre-commitment": 7
+        },
+        "results/coding_crosswalk.json": {
+          "pre-commitment": 1
+        },
+        "results/support.json": {
+          "0.716": 1,
+          "0.906": 1,
+          "0.211": 1,
+          "pre-commitment": 1,
+          "precommitment": 1
+        },
+        "results/us_panel.json": {
+          "0.211": 1
+        }
+      }
+    }
+  }
+}

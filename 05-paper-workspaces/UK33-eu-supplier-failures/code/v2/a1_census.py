@@ -77,6 +77,14 @@ def run_attack(bundle: dict) -> dict:
 
     pooled_recall = num_tot / den_tot if den_tot else float("nan")
     press_share = float((cw["confidence"] == "press").mean()) if len(cw) else 0.0
+    # Secondary, reported not adjudicated. The register scores press_share on
+    # crisis-window rows, and DE's undated rows are excluded from the window on
+    # the as-recorded basis. Every DE row is press-grade, so the same statistic
+    # on the basis that counts them is printed beside it. The verdict stays on
+    # the registered as-recorded basis.
+    cw_u = C.crisis_rows(reg, "undated_in")
+    press_share_undated_in = (float((cw_u["confidence"] == "press").mean())
+                              if len(cw_u) else 0.0)
 
     de_named = int((reg["jurisdiction"] == "DE").sum())
     named_share_de = de_named / DE_OFFICIAL_BOUND
@@ -89,7 +97,9 @@ def run_attack(bundle: dict) -> dict:
         "pooled_recall": round(pooled_recall, 4),
         "pooled_numerator": num_tot, "pooled_denominator": den_tot,
         "press_share": round(press_share, 4),
+        "press_share_undated_in_secondary": round(press_share_undated_in, 4),
         "crisis_window_rows": int(len(cw)),
+        "crisis_window_rows_undated_in": int(len(cw_u)),
         "named_share_DE": round(named_share_de, 4),
         "DE_named_rows": de_named, "DE_official_bound": DE_OFFICIAL_BOUND,
         "per_jurisdiction": per_j,

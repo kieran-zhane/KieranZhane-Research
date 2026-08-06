@@ -1,269 +1,253 @@
-# UK-41 v2 run log, ANALYST
+# UK-41 v2 run log, ANALYST, ROUND 2
 
-Run 2026-08-06 under adversarial protocol v2 against attacks/ATTACK-REGISTER-V2.md.
-Shared venv, SEED=0, 400 commune-cluster bootstrap draws, deterministic, no new
-downloads, no falsification condition altered. Python 3.13.11, numpy 2.4.6.
-Scripts: code/v2/{lib_v2,preflight,a1_universe,a2_misassign,a3a4_wedge,a5_null,
-a6_closure,consolidate}.py. Machine-readable output: results/v2_results.json and
-results/v2/*.json.
+Run 2026-08-06 against the AMENDMENT, ROUND 2 block of attacks/ATTACK-REGISTER-V2.md
+(attacks A7 to A10 on claims K1 to K4). Shared venv, SEED=0, 400 draws, deterministic,
+no new downloads, no falsification condition altered, no control adjusted after its
+verdict was seen. Python 3.13.11, numpy 2.4.6.
 
-## Preflight (register Part 2, common notes 1 and 2)
+Scripts: code/v2/{lib_r2,a7_misassign,a8_clustering,a9_closure,a10_wedge,
+consolidate_r2}.py. Machine-readable output: results/v2_results.json and
+results/v2/a7.json, a8.json, a9.json, a10.json.
 
-- Epoch pinned: all integer date columns are days since 1970-01-01. catnat_acts
-  deb_days minimum and maximum map to 1982-08-15 and 2026-05-09, as required.
-- S3 cell definition, taken verbatim from the headline script and not redefined:
-  NAF section (22 levels, X for unclassified) by age band at window start
-  (0 to 5y, 5 to 15y, 15 to 30y, 30y and over) by commune-size band of the
-  exposure commune (establishments alive 2023-07-01: under 100, 100 to 499,
-  500 to 4,999, 5,000 and over), with the control rate direct-standardised to the
-  exposed cell distribution and cells covered in both arms only.
-- Reproduction on the flood-2023 clean establishment cut: 310 populated cells,
-  367,048 exposed rows, Delta_etab -0.04034103, Delta_siege -0.36089974, wedge
-  +0.32055871, bootstrap interval -0.70346 to +0.57610. All identical to the
-  frozen values to machine precision, so the v2 machinery is the frozen estimand.
+The round-1 run log is preserved unchanged as attacks/V2-RUN-ROUND1.md. The round-1
+block of results/v2_results.json is preserved verbatim inside the new file under the
+key "round1_preserved". Nothing adjudicated in round 1 was overwritten.
+
+## Preflight
+
+Round 1's pins bind and were re-checked inside A8 rather than re-run separately, since
+the register makes reproduction of the frozen interval a void condition of A8 itself.
+Scheme (a) of A8 on the real flood-2023 clean cut returned Delta -0.04034103 per 1,000
+with a 95 per cent commune-cluster interval of -0.7034588 to +0.5760988, identical to
+the frozen values, so the run is not void and the round-2 machinery is the frozen
+estimand. Cell definition, epoch and the 310 populated cells are as recorded in
+V2-RUN-ROUND1.md.
+
+Second independent check: A7 cell flood2023 under handling B with C reproduces round
+1's A2 corrected values exactly, m 0.11172 and x 0.04077 on 361,954 rows.
 
 ## Verdict table
 
 | attack | claim | control claim-false (must OVERTURN) | control claim-true (must SURVIVE) | admissible | verdict on real data |
 |---|---|---|---|---|---|
-| A1 | C1 | SURVIVES | SURVIVES | NO | INADMISSIBLE |
-| A2 | C2 | OVERTURNED | SURVIVES | yes | SURVIVES |
-| A3 | C3 | OVERTURNED | OVERTURNED | NO | INADMISSIBLE |
-| A4 | C4 | OVERTURNED | SURVIVES | yes | OVERTURNED |
-| A5 | C5 | OVERTURNED | SURVIVES | yes | SURVIVES |
-| A6 | C6 | OVERTURNED | SURVIVES | yes | SURVIVES |
+| A7 | K1 misassignment band | OVERTURNED | SURVIVES | yes | OVERTURNED |
+| A8 | K2 the null and its bound | OVERTURNED | WEAKENED | NO | INADMISSIBLE |
+| A9 | K3 closure bound | OVERTURNED | SURVIVES | yes | SURVIVES |
+| A10 | K4 wedge is reassignment | OVERTURNED | SURVIVES | yes | SURVIVES |
 
-Claim status: C1 dropped (no admissible test), C2 survives, C3 dropped (no
-admissible test), C4 overturned, C5 survives, C6 survives.
+Claim status after round 2: K1 overturned, K2 dropped for want of an admissible test,
+K3 survives, K4 survives.
 
-## A1 against C1, universe filter
+## A7 against K1, misassignment band. ADMISSIBLE, OVERTURNED
 
-Both controls were built from the frozen universe and run before the real
-permissive build, as registered.
+Controls, both built and run before the real data on identical attack code.
 
-Claim-false control (40 per cent of exposed event-carrying rows moved into the
-missing-creation state, 1,264 rows): Delta_frozen -3.4278, Delta_perm -3.4278,
-gap 0.0000, verdict SURVIVES. Required OVERTURNED.
+Claim-false (every seat equal to its own commune except intra-city arrondissement
+siblings, plus 4 per cent no-seat rows; 30.0 per cent of rows placed on an
+arrondissement code, 5.9 per cent given a sibling seat, 4.0 per cent no seat):
+m_min 0.00000, x_min 0.00000, verdict OVERTURNED as required.
 
-Why it cannot fail: the reinstated rows are placed in the age-unknown band, which
-exists only in the exposed arm because only exposed rows were moved. The matched
-estimand keeps cells populated in both arms, so all 1,264 reinstated rows are
-uncovered and silently dropped. Covered exposed rows are 365,784 in both
-universes. The attack is structurally blind to outcome-dependent missingness
-confined to one arm, which is exactly the confound it was registered to test.
-Per register Part 3 the attack is deleted and C1 is dropped.
+Claim-true (13 per cent of seats sent to an out-of-department control commune, every
+code live, no no-seat rows): m_min 0.12917, x_min 0.12917, verdict SURVIVES as
+required. Attack admissible.
 
-Claim-true control (missingness completely at random at 7.84 per cent, 1,747,962
-rows): Delta_frozen -0.1050, Delta_perm -0.0413, gap 0.0637, SURVIVES as
-required.
+Real data, all 12 cells of the programmatic 2 x 2 x 3 factorial, printed in full:
 
-Recorded but not a verdict, since the attack is inadmissible: the register's
-premise that 7.84 per cent of rows are dropped for a missing creation date alone
-does not survive contact with the funnel. Of 43,700,154 census rows, 3,417,249
-have a valid commune and no creation date; 2,900,191 of those also pass the
-closed-row rules; 64 are still alive on 2021-01-01. Every missing-creation row is
-a closed establishment and the median closure date is 1988-12-19. The permissive
-universe therefore adds 64 rows, 7 in exposed communes and 24 in control
-communes, none carrying an opening event, and Delta_perm is -0.0403403 against
-Delta_frozen -0.0403410.
+| cohort | no-seat | code | rows | dropped | m | x |
+|---|---|---|---:|---:|---:|---:|
+| flood2023 | A | C | 362,624 | 4,424 | 0.11336 | 0.04070 |
+| flood2023 | A | D | 367,048 | 0 | 0.11199 | 0.04021 |
+| flood2023 | B | C | 361,954 | 4,424 | 0.11172 | 0.04077 |
+| flood2023 | B | D | 366,378 | 0 | 0.11037 | 0.04028 |
+| flood2022 | A | C | 415,050 | 4,434 | 0.10641 | 0.02759 |
+| flood2022 | A | D | 419,484 | 0 | 0.10529 | 0.02730 |
+| flood2022 | B | C | 414,772 | 4,434 | 0.10581 | 0.02761 |
+| flood2022 | B | D | 419,206 | 0 | 0.10469 | 0.02732 |
+| drought2022 | A | C | 2,189,014 | 27,784 | 0.11322 | 0.03322 |
+| drought2022 | A | D | 2,216,798 | 0 | 0.11180 | 0.03281 |
+| drought2022 | B | C | 2,183,962 | 27,784 | 0.11117 | 0.03330 |
+| drought2022 | B | D | 2,211,746 | 0 | 0.10977 | 0.03288 |
 
-## A2 against C2, misassignment share
+m band 0.10469 to 0.11336, minimum at flood2022 B D, maximum at flood2023 A C.
+x band 0.02730 to 0.04077, minimum at flood2022 A D, maximum at flood2023 B C.
 
-Claim-false control (15 per cent of rows in a Paris parent commune with the seat
-in a Paris arrondissement code): m_raw 0.1496, x_raw 0.1496, m_corrected 0.0000,
-x_corrected 0.0000, OVERTURNED as required.
-Claim-true control (13 per cent of seats sent to control communes in another
-department): m_corrected 0.1287, x_corrected 0.1287, SURVIVES as required.
-Attack admissible.
+Registered threshold: OVERTURNED if x_min < 0.030 or m_min < 0.080. x_min is 0.02730,
+so the claim is OVERTURNED. The m half of K1 holds comfortably in every cell, at
+0.1047 or more against a floor of 0.080; the control-set half does not, because the
+flood-2022 cohort puts only 2.73 to 2.76 per cent of seats inside the control set
+against a floor of 0.030. K1 as registered is a three-cohort band and it fails on one
+cohort, so the verdict is OVERTURNED and no narrower restatement is admissible in this
+round.
 
-Real data, 367,048 exposed flood-2023 clean rows alive at the window start:
-m_raw 0.12404, x_raw 0.05226 (both reproduce the frozen values exactly);
-5,094 rows dropped by the stale-code rule; m_corrected 0.11172,
-x_corrected 0.04077. Threshold: OVERTURNED below 0.030 on x or 0.080 on m,
-WEAKENED for x in [0.030, 0.040). Verdict SURVIVES, with x_corrected 0.0008
-above the WEAKENED boundary.
+No-seat shares, recorded because the frozen headline reports 0.00 per cent: flood2023
+0.183 per cent, flood2022 0.066 per cent, drought2022 0.228 per cent.
 
-Decomposition. The arrondissement collapse on its own changes m by nothing at
-all (0.12404 before and after), because no exposed row has an establishment and a
-seat in two arrondissements of the same city. The whole correction comes from
-step (ii): after collapsing, the parent codes 75056, 69123 and 13055 are
-themselves absent from commune_size.parquet, so 5,094 rows, of which 5,088 were
-misassigned, are dropped rather than merged. Applying (ii) to the raw codes
-instead gives m 0.12244 and x 0.05235. Both orderings are reported; the verdict
-uses the registered order.
+## A8 against K2, firm clustering. INADMISSIBLE, claim K2 dropped
 
-Note for the record, independent of the verdict: 0.183 per cent of exposed rows
-have no seat row at all and are counted inside the 12.40 per cent as "seat
-differs". The frozen headline reports that share as 0.00 per cent, which is
-wrong. Removing them leaves m at 12.22 per cent raw, still far above the 0.080
-threshold, so C2 is unaffected.
+Firm geometry, reported as registered. f, the share of exposed rows whose SIREN has
+establishments in more than one commune anywhere in the frozen universe, is 0.19512.
+g, the share of the 3,160 exposed openings contributed by such SIRENs, is 0.32342.
+There are 344,182 distinct exposed SIRENs over 367,048 exposed rows, a mean of 1.0664
+exposed rows per SIREN and a maximum of 276. So a third of the events sit on firms
+whose rows are split across resampling units, which is the confound the attack was
+registered to test, and it is not small.
 
-## A3 against C3, wedge magnitude. INADMISSIBLE
+Claim-false control (500 synthetic SIRENs spread uniformly over the 845 exposed
+communes, 15 of them carrying a post-window opening on every one of their rows):
+Delta +24.98034 per 1,000; interval (a) commune cluster +24.39105 to +25.57262, width
+1.182; (b) SIREN cluster +11.06976 to +38.99759, width 27.928; (c) two-way multiplier
++12.34112 to +41.08176, width 28.741. U_max +41.08176, verdict OVERTURNED as required.
+The control also does the job it was designed for: with firms spanning communes the
+commune-cluster interval is 24 times too narrow.
 
-Claim-false control (12.4 per cent of exposed rows relabelled to uniformly drawn
-control communes, true wedge zero): omegas +0.092, +0.121, +0.041; paired
-intervals cover zero in 2 of 3 cohorts; permutation p 0.34. OVERTURNED as
-required.
+Claim-true control (every row its own SIREN, so no firm spans communes, openings drawn
+independently at 8.61 per 1,000 exposed and 8.65 per 1,000 control): Delta +0.06147;
+(a) -0.23406 to +0.38606; (b) -0.24628 to +0.35976; (c) -0.54078 to +0.58345.
+U_max +0.58345 against a SURVIVES boundary of +0.58. Verdict WEAKENED where SURVIVES
+is required. THE ATTACK FAILS ITS CLAIM-TRUE CONTROL.
 
-Claim-true control (the event-carrying exposed rows sent out of the exposed arm,
-topped up at random to 12.4 per cent): omegas +8.948, +10.145 and -0.874, all
-three paired intervals exclude zero, but the permutation p is 0.2725 and the
-registered condition overturns on p above 0.10. Verdict OVERTURNED where
-SURVIVES is required.
+Why it fails, recorded because the diagnosis is the transferable output. The SURVIVES
+boundary of +0.58 was frozen from round 1's observed commune-cluster upper endpoint,
++0.57610, and not derived from the design. A8 then adds two resampling schemes that
+are, correctly, no narrower than the commune-cluster scheme. On a world built so that
+the claim is true, the two-way multiplier interval alone reaches +0.58345, three and a
+half thousandths of a unit above the boundary. The margin is small, and the realised
+synthetic excess of +0.06147 rather than the -0.04 the construction targets contributes
+about 0.10 of it, but the shape of the defect does not depend on that draw: a boundary
+set at an observed interval endpoint cannot be cleared by a procedure whose whole
+purpose is to widen the interval, so SURVIVES is close to unreachable for this attack
+whatever the data say. Re-drawing the control until it passed is exactly the adjustment
+protocol section 2 forbids, and it was not done.
 
-Why part (b) cannot return a small p on a true claim: under the claim-true
-construction every relabelled row is sent to a control commune, so permuting
-destinations among the misassigned rows never changes which rows leave the
-exposed arm. The only movement left is which control size band a row lands in.
-The null interval is +8.9410 to +8.9511 against an observed +8.948, so the
-p-value is a coin toss on rounding noise. An attack that returns OVERTURNED on a
-case built to make the claim true is non-discriminating. Per register Part 3 it
-is deleted and C3 is dropped.
+Consequence, per register Part 3R: the attack is deleted and K2 is dropped. There is no
+third round for that claim. The real-data numbers were computed by the same script and
+are recorded in results/v2/a8.json for the archive, marked as carrying no verdict:
+Delta -0.04034, (a) -0.70346 to +0.57610, (b) -0.43174 to +0.39492, (c) -0.87936 to
++0.84314. They are not a result and must not be quoted as one. What can be said is only
+that no admissible test of the bound on the insolvency null exists in this round.
 
-Diagnostics recorded for the ADVERSARY, not verdicts. Part (a) taken alone does
-pass both controls: it would return OVERTURNED on the claim-false case (2 of 3
-covering zero) and SURVIVES on the claim-true case (0 of 3). On the real data
-part (a) gives omega +0.3206 (-0.025 to +0.643) for flood-2023, +0.3422 (-0.092
-to +0.836) for flood-2022 and -0.3216 (-1.764 to +0.499) for drought-2022, so 3
-of 3 paired intervals cover zero. The destination-permutation null on the real
-data is centred at +0.2868 (+0.249 to +0.324) against an observed +0.3206, so 89
-per cent of the headline wedge is reproduced by reassigning the same 45,530 rows
-at random. Both diagnostics point the same way as U1 in the register: omega is
-large mostly because 12.4 per cent of rows change arm, not because the seat
-concept carries information. C3 has no admissible test and, on the sub-part that
-is discriminating, no support either.
+## A9 against K3, closure bound. ADMISSIBLE, SURVIVES
 
-## A4 against C4, wedge sign
+Control sets, enumerated programmatically: primary 22,910 communes; 2016 to 2020 CatNat
+purge 16,140; department purge 3,702, where 82 departments carry a flood-2023 certified
+commune. All three clear the pre-declared 2,000 floor, so all six cells are computable
+and the NOT COMPUTABLE escape is not invoked anywhere.
 
-Claim-false control: D interval -0.062 to +0.151, sign disagreement 0.095,
-OVERTURNED as required. Claim-true control (flood-2023 wedge about +9, drought
-mirror about -0.9): D interval +9.087 to +10.573, sign disagreement 1.000,
-SURVIVES as required. Attack admissible.
+Claim-false control (1.5 per cent of exposed establishments surviving the post window
+converted to post-window closures, exposed arm only): points primary any +10.345,
+purge1620 any +12.173, purgedept any +12.345, each above the +7.35 reference with both
+intervals excluding zero, so verdict OVERTURNED as required. Recorded against the
+register's descriptive sentence that every computable cell must fire: the three
+restricted-outcome cells do not, at +0.622, +2.674 and +2.368, because planting an
+establishment closure does not cease the parent legal unit, so the restricted outcome
+barely moves. Admissibility is judged on the registered verdict mapping, which is "any
+computable cell", and that mapping returns OVERTURNED.
 
-Real data: D = omega(flood-2023) minus omega(drought-2022) has a paired interval
-of -0.227 to +1.997, which includes zero, and the sign-disagreement share over
-the 400 draws is 0.61 against the 0.90 floor. Both branches of the falsification
-condition fire. Verdict OVERTURNED.
+Claim-true control (the identical 1.5 per cent conversion applied symmetrically in the
+exposed and the primary control arm): no cell exceeds +7.35, the largest being +2.160,
+verdict SURVIVES as required. Attack admissible.
 
-Bootstrap coupling, recorded as the register requires: the two exposed commune
-sets are disjoint (overlap 0 of 5,658 union communes), so one multinomial over
-the union gives shared communes an identical weight by construction and the two
-cohorts independent weights. The control arm is the same 22,910 communes
-resampled once per draw and shared across cohorts.
+Real data, all six cells with both bootstrap schemes, 12 intervals:
 
-## A5 against C5, the precise null
+| control set | outcome | Delta per 1,000 | commune-cluster 95 pc | SIREN-cluster 95 pc |
+|---|---|---:|---|---|
+| primary | any closure | -2.4547 | -7.172 to +1.872 | -3.652 to -1.333 |
+| primary | parent ceased | +0.1314 | -3.867 to +4.341 | -0.854 to +1.164 |
+| purge 2016-2020 | any closure | -0.6263 | -6.041 to +3.397 | -1.903 to +0.513 |
+| purge 2016-2020 | parent ceased | +2.1838 | -2.657 to +6.279 | +1.015 to +3.246 |
+| department purge | any closure | -0.4548 | -6.173 to +4.754 | -1.777 to +0.778 |
+| department purge | parent ceased | +1.8778 | -3.124 to +6.688 | +0.733 to +2.995 |
 
-Duration source. date_fin was re-read from catnat_gaspar_2026-07-08.csv inside
-gaspar.zip and joined on code_commune, lib_risque_jo and date_debut. 2,181
-flood-2023 acts joined, zero with a missing date_fin, median duration 11 days,
-p90 23 days. Of the 845 clean communes, 335 are long (maximum act duration 7 days
-or more) and 510 short; none is unclassified.
+Every computable point estimate is at or below the +7.35 reference, the range being
+-2.4547 to +2.1838, so the verdict is SURVIVES. U_close, the maximum upper endpoint
+over the 12 intervals, is +6.6877 per 1,000, at the department-purge restricted cell
+under the commune-cluster scheme. That is the number the manuscript quotes as the bound
+on the closure margin, with no direction attached to any point estimate.
 
-Claim-false control (+3.0 per 1,000 planted in long-duration communes only, 242
-event-free rows converted inside an 81,382-row stratum): Delta_long +3.215
-(+2.408 to +3.996),
-Delta_short -0.121,
-cut (b) +0.985 and cut (c) +1.205 also fire. OVERTURNED as required.
-Claim-true control (duration label permuted at random, nothing planted):
-Delta_long -0.460, Delta_short +0.125, cuts (b) and (c) unchanged, no cut above
-+0.58. SURVIVES as required. Attack admissible.
+Two observations recorded without a verdict attached, because no threshold was
+registered for them. The two outcome definitions straddle zero, from -2.4547 to
++2.1838, which is why K3 can only ever be a bound. The SIREN-cluster intervals are
+narrower than the commune-cluster ones on this margin, the opposite of the direction
+A8's confound predicts, so closure risk is more strongly clustered by commune than by
+firm.
 
-Real data, all four cuts computable:
+## A10 against K4, the wedge is arm reassignment. ADMISSIBLE, SURVIVES
 
-| cut | Delta per 1,000 | 95 per cent interval | scale |
-|---|---:|---|---|
-| (a) long duration, 7 days or more | +0.242 | -0.624 to +0.973 | 335 communes |
-| (a) short duration | -0.121 | -1.043 to +0.557 | 510 communes |
-| (b) controls purged of any 2016 to 2020 act | +0.326 | -0.510 to +0.949 | 16,140 controls |
-| (c) controls purged of flood-2023 departments | +0.546 | -0.170 to +1.210 | 3,702 controls |
+Claim-false control (destination drives the wedge: seat set to commune everywhere, an
+outcome-independent 12.4 per cent of exposed rows selected, then event-carrying rows
+sent to control communes and event-free rows to other exposed communes): observed omega
++1.43516, permutation null mean +0.30308 with a 2.5 to 97.5 range of +0.29382 to
++0.31494, R 0.2112, and the paired interval excludes zero in all three cohorts. Verdict
+OVERTURNED as required, on both limbs of the condition.
 
-Paired long minus short +0.362 (-0.795 to +1.480). Every computable cut is at or
-below the registered +0.58 bound and every interval covers zero. The pre-declared
-NOT COMPUTABLE escape was not invoked: cut (c) leaves 3,702 controls against the
-2,000 floor. Verdict SURVIVES.
+Claim-true control (the same outcome-independent 12.4 per cent selection, destinations
+drawn uniformly from the union of the 22,910 control and the 845 exposed communes):
+omega +0.08727, null mean +0.07536, R 0.8636, paired intervals cover zero in 3 of 3
+cohorts. Verdict SURVIVES as required. Attack admissible. This is the construction the
+register specified in place of round 1's outcome-dependent A3 claim-true build, and the
+substitution the register forbade was not made.
 
-## A6 against C6, closure margin
+Real data. 45,530 exposed rows carry a seat commune different from the establishment
+commune. Observed omega +0.32056 per 1,000. Permuting destinations across those rows,
+400 SEED=0 draws, gives a null mean of +0.28678 with a 2.5 to 97.5 range of +0.24936 to
++0.32390, so R is 0.8946 against a SURVIVES floor of 0.70. Paired commune-cluster
+intervals on omega: flood2023 +0.32056, -0.0250 to +0.6428; flood2022 +0.34221, -0.0922
+to +0.8359; drought2022 -0.32157, -1.7636 to +0.4988. Zero is covered in 3 of 3 cohorts
+against a floor of 2. Verdict SURVIVES.
 
-Claim-false control (20 per cent of exposed post-window closures re-dated to just
-before the window): Delta_restricted -15.334, far outside the frozen interval,
-OVERTURNED as required. Claim-true control (same share re-dated symmetrically in
-both arms): Delta_restricted -0.182, inside, its own interval covering -2.46,
-1 January gap -0.046 points, SURVIVES as required. Attack admissible.
+Read plainly: 89.5 per cent of the seat-join versus establishment-join discrepancy is
+reproduced by shuffling destinations at random across the same misassigned rows, and
+the discrepancy itself is indistinguishable from zero in every cohort. The seat address
+carries almost no information beyond the mechanical fact that rows change arms.
 
-Real data. Restricting closure to rows whose parent legal unit is also ceased in
-ul_slim (13,080,910 ceased legal units of 29,803,585, matching 4,034,922
-universe rows) gives Delta_restricted +0.131 (-3.867 to
-+4.341) against the frozen unrestricted -2.4547, which the run reproduces
-exactly. +0.131 is inside the frozen interval -7.17 to +1.87 and the restricted
-interval covers -2.46, so the WEAKENED branch does not fire either. Bulk-dating
-signature: 1 January closures are 1.315 per cent of exposed post-window closures
-and 1.320 per cent of matched control closures, a gap of -0.004 points against
-the 5.0-point threshold; month-start closures are 11.99 and 11.74 per cent, a gap
-of +0.255 points. Verdict SURVIVES.
+## Consequences for the paper
 
-## Deviations and implementation choices
+K1 is overturned, K2 has no admissible test, K3 and K4 survive. What is left is a
+bounded closure null and a negative measurement result about the seat join, plus the
+descriptive register geometry that A7 and A8 printed on the way through: an m band of
+10.5 to 11.3 per cent, an x band of 2.7 to 4.1 per cent, f 0.195 and g 0.323.
 
-1. A5 duration window. The register fixes the join keys but not which acts define
-   a commune's duration. Flood acts with an event start in calendar 2023 were
-   used, matching the cohort definition in 04_g1_panel.py. Noted because
-   07_g2_support.py's RQ4 audit selects acts from calendar 2022 through an
-   off-by-one-year window (win_days("post")[0] minus 365 to minus 1); that window
-   was not reproduced. RQ4 is dropped in any case.
-2. A1 control anchor. The registered condition names Delta_frozen = -0.040. In
-   the two controls the frozen universe is itself perturbed, so each control is
-   judged against its own recomputed Delta_frozen. The real run uses -0.040
-   exactly as registered.
-3. A6 matched control arm. "Matched control arm" is implemented as control-commune
-   rows inside cells covered by both arms, unweighted. The cell-standardised
-   variant is reported beside it (1 January gap -0.193 points) and does not change
-   the verdict.
-4. A3 and A4 controls were run in one pass over a single perturbed seat column.
-   The drought-2022 arm therefore carries the mirror-image relabelling that A4's
-   claim-true control requires. A3's verdict is unaffected: its p-value is
-   computed on flood-2023 only, and the drought interval excludes zero under
-   either relabelling.
-5. A2 applies (i) then (ii) in the registered order. Because the collapsed parent
-   codes are themselves absent from the live code list, step (ii) drops the
-   Paris, Lyon and Marseille rows rather than merging them. The alternative
-   ordering is reported alongside and does not change the verdict.
+Journal of Financial Stability and Global Environmental Change are both out of reach on
+that. The register's own ladder applies: Data and Policy, then Economics Letters, then
+IJDRR, with the French-language sweep in front of all three, and the register's Part 3R
+instruction stands, that the insolvency arm is retired with a dated note naming A8.
 
-## Live errors found outside the register
+The three out-of-register corrections registered in Part 3R are still outstanding and
+must be applied before any number leaves the workspace: the MDE of 0.43 replaced by an
+interval bound, the no-seat share of 0.00 per cent replaced by the cohort-specific
+figures above, and the RQ4 lag audit removed. The repository-wide withdrawal sweep has
+not been run in this round.
 
-- The reported MDE of 0.43 per 1,000 is not consistent with the design's own
-  inference. The bootstrap standard error of the headline excess is 0.3356 per
-  1,000, so a two-sided 80 per cent power MDE is 0.94 per 1,000, and the
-  bootstrap half-width is 0.64. Every sentence resting on 0.43 overstates
-  precision by roughly a factor of two. The bound on the null must be quoted from
-  the interval, +0.58.
-- The frozen headline reports "no siege row" at 0.00 per cent of exposed rows.
-  The true share is 0.183 per cent, and those rows are counted as "seat differs"
-  inside the 12.40 per cent.
-- The RQ4 administrative-lag audit computes its quantiles on 2022 flood acts, not
-  2023, through the off-by-one-year window noted above.
+## Deviations from the register
 
-## Withdrawal sweep (register Part 3)
-
-Surviving instances of dropped material, counted as matching lines:
-
-| phrase or number | RESULTS.md | SPEC.md | STAGE0.md | MANUSCRIPT.md |
-|---|---:|---:|---:|---:|
-| MDE bound 0.43 | 7 | 0 | 0 | 12 |
-| least-favourable cut +0.48 | 3 | 0 | 0 | 6 |
-| drought difference-in-differences +0.265 | 1 | 0 | 0 | 2 |
-| seat-only "protective" reading | 3 | 0 | 0 | 6 |
-| the wedge as a result | 3 | 3 | 3 | 15 |
-| never-ever control cut +3.017 | 1 | 0 | 0 | 2 |
-
-None of these documents has been rebuilt. With C1 and C3 dropped and C4
-overturned, the entire address-artefact arm and the MDE precision language must
-come out of RESULTS.md and the manuscript before either is quoted again.
-
-## What is left
-
-C2, C5 and C6 survive on attacks that pass a two-sided control. That is a data
-descriptor (how often the seat and establishment communes disagree, and how often
-the disagreement crosses a treatment boundary) plus a well-powered null (no
-detectable insolvency excess after certified flooding, upper bound +0.58 per
-1,000, agreeing on the broader administrative-closure margin). The wedge arm,
-which carried the paper's first-class result, has no admissible test and no
-support from the one sub-part of its attack that discriminates.
+1. A7 handling D. The register says a collapsed pair whose parent code is absent from
+   commune_size.parquet is treated as equal and retained. Implemented as: after the
+   arrondissement collapse, any row whose commune or seat code is absent from
+   commune_size.parquet is retained and treated as equal, not only rows that were
+   collapsed. Closest faithful reading, and the harsher one for the claim.
+2. A7 handling A. A row with no seat row has no seat code to test for presence, so
+   under handling A it is exempt from the code-presence rule and is counted as
+   differing, which is what handling A means. Without this, handling C would silently
+   delete the rows handling A exists to count.
+3. A7 window. The register does not name a per-cohort window, so all three cohorts are
+   evaluated alive at the post-window start of 2023-01-01, following round 1's wedge
+   attack.
+4. A7 claim-false control. The register does not fix what share of synthetic rows sit
+   on an arrondissement code. Set programmatically at 30 per cent and printed with the
+   result; the control's verdict does not depend on the value.
+5. A9 claim-false control. Verdict computed with the registered "any computable cell"
+   mapping, which returns OVERTURNED. The register's descriptive sentence that every
+   computable cell must fire does not hold, and is reported above rather than used as a
+   condition.
+6. A10 verdict mapping. The register leaves R at or above 0.70 with exactly one cohort
+   covering zero unmapped. The rule used is WEAKENED for that case. It did not arise:
+   3 of 3 cohorts covered zero in every run.
+7. A10 controls. The register names "the 845" exposed destinations, which is the
+   flood-2023 pool. Part (a) runs on three cohorts, so each cohort's control build uses
+   its own exposed commune pool. Part (b) is computed on flood-2023 as registered.
+8. A8 scheme (c). Implemented as one Poisson(1) draw per commune and one per SIREN,
+   shared across both arms, which is the two-way reading; the commune index runs over
+   the panel vocabulary and the SIREN index over the union of the two arms.
+9. Files. V2-RUN.md is this round-2 log. The round-1 log was copied to
+   V2-RUN-ROUND1.md before writing, and the round-1 results block is nested inside
+   results/v2_results.json, so no adjudicated record was destroyed.

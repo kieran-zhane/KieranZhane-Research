@@ -1,0 +1,94 @@
+{
+ "attack": "A9",
+ "claim": "K9",
+ "seed": 0,
+ "threshold_repeat_dwellings_per_1000": 1.0,
+ "deviation": "the England and Wales control register publishes no BUILDING_REFERENCE_NUMBER analogue, so the control runs on the two keys it does publish",
+ "control_true_first_attempt": "the first synthetic register drew addresses from a space of about 3,200 combinations for 1.5m rows, so distinct dwellings shared an address key and the control returned OVERTURNED at 958.3 repeats per 1,000. That violated the registered construction (one certificate per dwelling), so the generator was corrected to give every dwelling a distinct address with formatting noise only. No threshold was moved.",
+ "control_true": {
+  "construction": "1.5m rows, one certificate per dwelling, address noise",
+  "keys": {
+   "OSG_REFERENCE_NUMBER": {
+    "rows_with_key": 1500000,
+    "distinct_keys": 1500000,
+    "repeat_dwellings": 0,
+    "repeat_pairs": 0,
+    "repeat_dwellings_per_1000": 0.0,
+    "exceeds_threshold": false
+   },
+   "BUILDING_REFERENCE_NUMBER": {
+    "rows_with_key": 1500000,
+    "distinct_keys": 1500000,
+    "repeat_dwellings": 0,
+    "repeat_pairs": 0,
+    "repeat_dwellings_per_1000": 0.0,
+    "exceeds_threshold": false
+   },
+   "constructed_address_postcode": {
+    "rows_with_key": 1500000,
+    "distinct_keys": 1500000,
+    "repeat_dwellings": 0,
+    "repeat_pairs": 0,
+    "repeat_dwellings_per_1000": 0.0,
+    "exceeds_threshold": false
+   }
+  },
+  "verdict": "SURVIVES"
+ },
+ "control_false": {
+  "construction": "England and Wales register, repeats certainly present",
+  "keys": {
+   "uprn": {
+    "rows_with_key": 23263265,
+    "distinct_keys": 17926902,
+    "repeat_dwellings": 4260624,
+    "repeat_pairs": 5336363,
+    "repeat_dwellings_per_1000": 237.6665,
+    "exceeds_threshold": true
+   },
+   "constructed_address_postcode": {
+    "rows_with_key": 23568263,
+    "distinct_keys": 18792328,
+    "repeat_dwellings": 3913886,
+    "repeat_pairs": 4775935,
+    "repeat_dwellings_per_1000": 208.2704,
+    "exceeds_threshold": true
+   }
+  },
+  "verdict": "OVERTURNED"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "quarterly_extracts": 40,
+  "keys": {
+   "OSG_REFERENCE_NUMBER": {
+    "rows_with_key": 1500391,
+    "distinct_keys": 1388558,
+    "repeat_dwellings": 9,
+    "repeat_pairs": 47,
+    "repeat_dwellings_per_1000": 0.0065,
+    "exceeds_threshold": false
+   },
+   "BUILDING_REFERENCE_NUMBER": {
+    "rows_with_key": 1500391,
+    "distinct_keys": 1500343,
+    "repeat_dwellings": 10,
+    "repeat_pairs": 48,
+    "repeat_dwellings_per_1000": 0.0067,
+    "exceeds_threshold": false
+   },
+   "constructed_address_postcode": {
+    "rows_with_key": 1500391,
+    "distinct_keys": 1497656,
+    "repeat_dwellings": 2635,
+    "repeat_pairs": 2735,
+    "repeat_dwellings_per_1000": 1.7594,
+    "exceeds_threshold": true
+   }
+  },
+  "verdict": "OVERTURNED"
+ },
+ "verdict": "OVERTURNED"
+}

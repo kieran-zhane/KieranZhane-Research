@@ -1,0 +1,55 @@
+{
+  "attack": "A2",
+  "claim": "C2",
+  "strata_frame": {
+    "strata": 409239,
+    "claims_joined": 52860,
+    "claims_total": 52986
+  },
+  "control_false": {
+    "R_std": 47.79307122557984,
+    "S": 0.8040441739729289,
+    "crude_ratio": 86.76855128758896,
+    "strata_total": 409239,
+    "strata_retained": 64594,
+    "claims_rr2_retained": 48340.0,
+    "claims_leg_retained": 772.0,
+    "ci": [
+      44.638830951724366,
+      51.26718390449005
+    ],
+    "verdict": "OVERTURNED"
+  },
+  "control_true": {
+    "R_std": 0.8959824965377773,
+    "S": 0.7236998443314141,
+    "crude_ratio": 47.96706169314073,
+    "strata_total": 409239,
+    "strata_retained": 70723,
+    "claims_rr2_retained": 10405.0,
+    "claims_leg_retained": 237.0,
+    "ci": [
+      0.7909558858953633,
+      1.0356116690011998
+    ],
+    "verdict": "SURVIVES",
+    "tilt_d": 0.5176470588235295,
+    "crude_target": 48.99673084819438
+  },
+  "admissible": true,
+  "real": {
+    "R_std": 20.617590659630473,
+    "S": 0.8040441739729289,
+    "crude_ratio": 47.3068444967826,
+    "strata_total": 409239,
+    "strata_retained": 64594,
+    "claims_rr2_retained": 47046.0,
+    "claims_leg_retained": 1665.0,
+    "ci": [
+      17.877227581190102,
+      24.235594527346127
+    ],
+    "verdict": "OVERTURNED"
+  },
+  "verdict": "OVERTURNED"
+}

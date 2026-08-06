@@ -1,0 +1,351 @@
+{
+ "attack": "A7",
+ "claim": "K7",
+ "seed": 0,
+ "population": {
+  "headline_pairs_hash_ordering": 207217,
+  "strictly_positive_survey_gap": 106718
+ },
+ "control_false": {
+  "construction": "certificate order swapped with probability 0.5",
+  "label": "control_false",
+  "n": 106718,
+  "disagreements": 43032,
+  "rate": 0.403231,
+  "share_towards_A": 0.200669,
+  "share_towards_G": 0.202562,
+  "count_D_to_C": 8156,
+  "count_C_to_D": 8261,
+  "ratio_D_to_C_over_C_to_D": 0.98729,
+  "one_band_share_of_disagreements": 0.868307,
+  "matrix": [
+   [
+    556,
+    467,
+    163,
+    112,
+    7,
+    1,
+    0
+   ],
+   [
+    431,
+    12840,
+    1307,
+    1330,
+    39,
+    6,
+    4
+   ],
+   [
+    169,
+    1280,
+    16287,
+    8261,
+    699,
+    32,
+    4
+   ],
+   [
+    107,
+    1281,
+    8156,
+    22953,
+    6638,
+    385,
+    14
+   ],
+   [
+    9,
+    50,
+    682,
+    6672,
+    8593,
+    1941,
+    40
+   ],
+   [
+    1,
+    1,
+    35,
+    419,
+    1886,
+    1890,
+    167
+   ],
+   [
+    0,
+    0,
+    7,
+    12,
+    58,
+    159,
+    567
+   ]
+  ],
+  "bowker_chi2": 19.8529,
+  "bowker_df": 20,
+  "bowker_p": 0.46716689444647197,
+  "stuart_maxwell_chi2": 2.6964,
+  "stuart_maxwell_df": 6,
+  "stuart_maxwell_p": 0.8458719394814431,
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "construction": "synth_pairs, 6 to 1 up-down odds, one-band steps at 0.90",
+  "label": "control_true",
+  "n": 200000,
+  "disagreements": 61064,
+  "rate": 0.30532,
+  "share_towards_A": 0.260625,
+  "share_towards_G": 0.044695,
+  "count_D_to_C": 16908,
+  "count_C_to_D": 2456,
+  "ratio_D_to_C_over_C_to_D": 6.884365,
+  "one_band_share_of_disagreements": 0.909128,
+  "matrix": [
+   [
+    3751,
+    160,
+    21,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    5224,
+    14049,
+    874,
+    96,
+    0,
+    0,
+    0
+   ],
+   [
+    1543,
+    14303,
+    41271,
+    2456,
+    273,
+    0,
+    0
+   ],
+   [
+    0,
+    1909,
+    16908,
+    48371,
+    2841,
+    329,
+    0
+   ],
+   [
+    0,
+    0,
+    810,
+    7184,
+    20511,
+    1212,
+    145
+   ],
+   [
+    0,
+    0,
+    0,
+    315,
+    2855,
+    8034,
+    532
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    108,
+    966,
+    2949
+   ]
+  ],
+  "bowker_chi2": 33494.7964,
+  "bowker_df": 11,
+  "bowker_p": 0.0,
+  "stuart_maxwell_chi2": 31139.58,
+  "stuart_maxwell_df": 6,
+  "stuart_maxwell_p": 0.0,
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "label": "real",
+  "n": 106718,
+  "disagreements": 43032,
+  "rate": 0.403231,
+  "share_towards_A": 0.372805,
+  "share_towards_G": 0.030426,
+  "count_D_to_C": 15300,
+  "count_C_to_D": 1117,
+  "ratio_D_to_C_over_C_to_D": 13.697404,
+  "one_band_share_of_disagreements": 0.868307,
+  "matrix": [
+   [
+    556,
+    127,
+    15,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    771,
+    12840,
+    392,
+    24,
+    2,
+    0,
+    0
+   ],
+   [
+    317,
+    2195,
+    16287,
+    1117,
+    27,
+    4,
+    1
+   ],
+   [
+    216,
+    2587,
+    15300,
+    22953,
+    1124,
+    33,
+    0
+   ],
+   [
+    16,
+    87,
+    1354,
+    12186,
+    8593,
+    331,
+    6
+   ],
+   [
+    2,
+    7,
+    63,
+    771,
+    3496,
+    1890,
+    41
+   ],
+   [
+    0,
+    4,
+    10,
+    26,
+    92,
+    285,
+    567
+   ]
+  ],
+  "bowker_chi2": 31186.5093,
+  "bowker_df": 20,
+  "bowker_p": 0.0,
+  "stuart_maxwell_chi2": 29401.8742,
+  "stuart_maxwell_df": 6,
+  "stuart_maxwell_p": 0.0,
+  "verdict": "SURVIVES"
+ },
+ "diagnostic_original_ordering": {
+  "label": "original_sort_key",
+  "n": 106722,
+  "disagreements": 43102,
+  "rate": 0.403872,
+  "share_towards_A": 0.373559,
+  "share_towards_G": 0.030312,
+  "count_D_to_C": 15321,
+  "count_C_to_D": 1110,
+  "ratio_D_to_C_over_C_to_D": 13.802703,
+  "one_band_share_of_disagreements": 0.868057,
+  "matrix": [
+   [
+    555,
+    125,
+    15,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    777,
+    12825,
+    391,
+    24,
+    2,
+    0,
+    0
+   ],
+   [
+    320,
+    2201,
+    16251,
+    1110,
+    27,
+    4,
+    1
+   ],
+   [
+    217,
+    2591,
+    15321,
+    22939,
+    1122,
+    33,
+    0
+   ],
+   [
+    16,
+    88,
+    1358,
+    12211,
+    8591,
+    331,
+    6
+   ],
+   [
+    2,
+    7,
+    63,
+    776,
+    3497,
+    1893,
+    41
+   ],
+   [
+    0,
+    4,
+    11,
+    27,
+    92,
+    288,
+    566
+   ]
+  ],
+  "bowker_chi2": 31293.9161,
+  "bowker_df": 20,
+  "bowker_p": 0.0,
+  "stuart_maxwell_chi2": 29492.0132,
+  "stuart_maxwell_df": 6,
+  "stuart_maxwell_p": 0.0,
+  "verdict": "SURVIVES"
+ },
+ "verdict": "SURVIVES"
+}

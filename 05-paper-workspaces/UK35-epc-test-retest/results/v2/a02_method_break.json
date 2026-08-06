@@ -1,0 +1,355 @@
+{
+ "attack": "A2",
+ "claim": "K2",
+ "seed": 0,
+ "amendment": "falsification condition per Amendment 2, two registers",
+ "population": {
+  "england_wales": {
+   "restriction": "fabric_strict, gap 1-730d",
+   "pairs": 222029,
+   "cross_era": 14812
+  },
+  "france": {
+   "restriction": "characteristics strict, valid key, gap 1-730d",
+   "pairs": 127898,
+   "cross_era": 10274
+  }
+ },
+ "control_false": {
+  "label": "control_false",
+  "england_wales": {
+   "register": "england_wales",
+   "n": 222029,
+   "n_cross_era": 14812,
+   "crude_rr": 0.981166,
+   "mh_pooled": {
+    "rr": 0.978959,
+    "lo": 0.955827,
+    "hi": 1.002651,
+    "strata": 21,
+    "se_log": 0.012201,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 207217
+   },
+   "calendar_restricted_quarters": [
+    "2012Q2",
+    "2012Q3",
+    "2012Q4",
+    "2013Q1",
+    "2013Q2",
+    "2013Q3",
+    "2013Q4",
+    "2014Q1"
+   ],
+   "n_calendar_restricted": 222029,
+   "mh_calendar_restricted": {
+    "rr": 0.978959,
+    "lo": 0.955827,
+    "hi": 1.002651,
+    "strata": 21,
+    "se_log": 0.012201,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 207217
+   },
+   "clears_1": false
+  },
+  "france": {
+   "register": "france",
+   "n": 127898,
+   "n_cross_era": 10274,
+   "crude_rr": 1.028345,
+   "mh_pooled": {
+    "rr": 1.024395,
+    "lo": 0.986575,
+    "hi": 1.063665,
+    "strata": 21,
+    "se_log": 0.019193,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "calendar_restricted_quarters": [
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2"
+   ],
+   "n_calendar_restricted": 127898,
+   "mh_calendar_restricted": {
+    "rr": 1.024395,
+    "lo": 0.986575,
+    "hi": 1.063665,
+    "strata": 21,
+    "se_log": 0.019193,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "clears_1": false
+  },
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "label": "control_true",
+  "england_wales": {
+   "register": "england_wales",
+   "n": 222029,
+   "n_cross_era": 14812,
+   "crude_rr": 1.665041,
+   "mh_pooled": {
+    "rr": 1.667396,
+    "lo": 1.638159,
+    "hi": 1.697154,
+    "strata": 21,
+    "se_log": 0.009026,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 207217
+   },
+   "calendar_restricted_quarters": [
+    "2012Q2",
+    "2012Q3",
+    "2012Q4",
+    "2013Q1",
+    "2013Q2",
+    "2013Q3",
+    "2013Q4",
+    "2014Q1"
+   ],
+   "n_calendar_restricted": 222029,
+   "mh_calendar_restricted": {
+    "rr": 1.667396,
+    "lo": 1.638159,
+    "hi": 1.697154,
+    "strata": 21,
+    "se_log": 0.009026,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 207217
+   },
+   "clears_1": true
+  },
+  "france": {
+   "register": "france",
+   "n": 127898,
+   "n_cross_era": 10274,
+   "crude_rr": 1.650318,
+   "mh_pooled": {
+    "rr": 1.648854,
+    "lo": 1.613436,
+    "hi": 1.68505,
+    "strata": 21,
+    "se_log": 0.011079,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "calendar_restricted_quarters": [
+    "2021Q3",
+    "2021Q4",
+    "2022Q1",
+    "2022Q2",
+    "2022Q3",
+    "2022Q4",
+    "2023Q1",
+    "2023Q2"
+   ],
+   "n_calendar_restricted": 127898,
+   "mh_calendar_restricted": {
+    "rr": 1.648854,
+    "lo": 1.613436,
+    "hi": 1.68505,
+    "strata": 21,
+    "se_log": 0.011079,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "clears_1": true
+  },
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "label": "real",
+  "england_wales": {
+   "register": "england_wales",
+   "n": 222029,
+   "n_cross_era": 14812,
+   "crude_rr": 0.999073,
+   "mh_pooled": {
+    "rr": 0.9591,
+    "lo": 0.934212,
+    "hi": 0.984651,
+    "strata": 21,
+    "se_log": 0.013415,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 207217
+   },
+   "calendar_restricted_quarters": [
+    "2014Q4",
+    "2015Q1",
+    "2015Q2",
+    "2015Q3",
+    "2015Q4",
+    "2016Q1",
+    "2016Q2",
+    "2016Q3"
+   ],
+   "n_calendar_restricted": 89708,
+   "mh_calendar_restricted": {
+    "rr": 1.023283,
+    "lo": 0.991816,
+    "hi": 1.055748,
+    "strata": 21,
+    "se_log": 0.015936,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 14812,
+    "n_unexposed": 74896
+   },
+   "clears_1": false
+  },
+  "france": {
+   "register": "france",
+   "n": 127898,
+   "n_cross_era": 10274,
+   "crude_rr": 2.000631,
+   "mh_pooled": {
+    "rr": 1.17501,
+    "lo": 1.141221,
+    "hi": 1.209799,
+    "strata": 21,
+    "se_log": 0.014887,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "calendar_restricted_quarters": [
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "n_calendar_restricted": 47745,
+   "mh_calendar_restricted": {
+    "rr": 1.156884,
+    "lo": 1.118008,
+    "hi": 1.197112,
+    "strata": 21,
+    "se_log": 0.01744,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 37471
+   },
+   "clears_1": true
+  },
+  "verdict": "WEAKENED"
+ },
+ "diagnostic_single_boundary": {
+  "england_wales_rdsap10": {
+   "boundary": "RdSAP 10, 2025-06-15",
+   "register": "england_wales_rdsap10",
+   "n": 208658,
+   "n_cross_era": 1441,
+   "crude_rr": 1.607563,
+   "mh_pooled": {
+    "rr": 1.904369,
+    "lo": 1.816667,
+    "hi": 1.996304,
+    "strata": 19,
+    "se_log": 0.024055,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 2,
+    "n_exposed": 1441,
+    "n_unexposed": 207217
+   },
+   "calendar_restricted_quarters": [
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "n_calendar_restricted": 11346,
+   "mh_calendar_restricted": {
+    "rr": 1.101871,
+    "lo": 1.043008,
+    "hi": 1.164056,
+    "strata": 19,
+    "se_log": 0.028011,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 2,
+    "n_exposed": 1441,
+    "n_unexposed": 9905
+   },
+   "clears_1": true
+  },
+  "france_july_2024": {
+   "boundary": "DPE sub-era, 2024-07-01",
+   "register": "france_july_2024",
+   "n": 127898,
+   "n_cross_era": 10274,
+   "crude_rr": 2.000631,
+   "mh_pooled": {
+    "rr": 1.17501,
+    "lo": 1.141221,
+    "hi": 1.209799,
+    "strata": 21,
+    "se_log": 0.014887,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 117624
+   },
+   "calendar_restricted_quarters": [
+    "2024Q3",
+    "2024Q4",
+    "2025Q1",
+    "2025Q2",
+    "2025Q3",
+    "2025Q4",
+    "2026Q1",
+    "2026Q2"
+   ],
+   "n_calendar_restricted": 47745,
+   "mh_calendar_restricted": {
+    "rr": 1.156884,
+    "lo": 1.118008,
+    "hi": 1.197112,
+    "strata": 21,
+    "se_log": 0.01744,
+    "strata_total": 21,
+    "strata_dropped_single_arm": 0,
+    "n_exposed": 10274,
+    "n_unexposed": 37471
+   },
+   "clears_1": true
+  }
+ },
+ "verdict": "WEAKENED"
+}

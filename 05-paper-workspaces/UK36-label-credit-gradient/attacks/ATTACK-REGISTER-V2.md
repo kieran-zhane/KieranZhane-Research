@@ -493,3 +493,174 @@ success and a paper that does not survive is a finding.
 ## 6. Amendments
 
 None. Append below this line with date and reason.
+
+---
+
+## AMENDMENT 1, 2026-08-06. Second independent ADVERSARY pass.
+
+**Reason.** A second ADVERSARY was commissioned on the same brief and found this
+register already written by a first. Nothing above is altered. This amendment
+records where the second pass independently agreed, three defects it found in the
+register itself, and the claims and attacks it adds. Written under the same
+blindness: `code/v2/`, `attacks/parts/`, `attacks/v2_results.json` and
+`attacks/V2-RUN.md` were NOT opened, so nothing below is informed by any attack
+outcome. Read additionally: `data/processed/` header lines and the distinct values
+of the `fuel` column of `ew_epc_la_year_band_fuel.csv`, which are eight, namely
+community, electricity, lpg, mains_gas, oil, other, solid_biomass, unknown, against
+the seven buckets `RESULTS.md` describes. No value was read against any row key.
+
+### A1.1 Independent agreement on the diagnosis
+
+The second pass derived U1, U2 and U3 from `SPEC.md` and `RESULTS.md` before
+opening this file and reached the same three, by the same defect classes: the
+confound ladder has no falsification condition and its adverse output was promoted
+to the headline, the least favourable cut is a hand written candidate list whose
+claim is monotone safe, and the 99.9977 per cent vintage audit is a near identity
+on the untouched population. It also independently flagged the Findings 5 and 7a
+positive controls, recorded above as (a). Convergence of two blind passes is not
+proof, but it is the strongest evidence available here that the three are correctly
+identified.
+
+### A1.2 Defect in A2. One of the six controls is an affine transform of the treatment control.
+
+`offgas_share` is by construction one minus the mains gas share on known fuel
+denominators, so the `mains_gas` single fuel control in A2 is the off-gas control
+with the sign flipped. It will reverse whenever `offgas_share` reverses, by
+identity and not by evidence. A2 as registered therefore guarantees at least one
+reversal among its six non-off-gas controls, which forces WEAKENED at minimum and
+puts OVERTURNED one correlated category away. This is exactly the class U3 names,
+found inside the repair for U1.
+
+**Binding amendment to A2.** Before the seven fits, the ANALYST prints the distinct
+`fuel` values, the local authority by year share of each, and `corr(share_f,
+offgas_share)` for each. Any category with `corr <= -0.95` or `corr >= 0.95` against
+`offgas_share` is EXCLUDED from the counted set and the exclusion is printed with
+its correlation. `unknown` is excluded from the counted set in any case and its
+share is printed, because it is a missingness indicator and not a fuel. The
+falsification condition is restated on the surviving set S: C2 is OVERTURNED if two
+or more members of S reverse, WEAKENED if exactly one, otherwise SURVIVES. If
+`len(S) < 3`, A2 cannot discriminate fuel from its correlates, A2 is deleted and C2
+is dropped. Both controls of A2 are re-run under the restated condition.
+
+### A1.3 Defect in A9. The reporting is repaired; the claim is still monotone safe.
+
+A9 fixes how the minimum is found. It does not fix the sentence the minimum
+supports. "No country's conditional gradient survives its least favourable cut"
+remains true for any candidate space containing one null cell, and enlarging the
+space can only make it truer, so no enumeration can overturn it. A9's own
+falsification condition is about enumerator completeness, which is a claim about
+the code, not about the world. The substantive sentence needs a statistic that can
+move in both directions.
+
+**New claim C10, replacing the substantive least favourable cut sentence.** Over
+the cut space A9 enumerates, the share of cells in which the country's conditional
+95 per cent interval lies entirely above one is below one half in every country.
+C9 is retained unchanged as the reporting claim.
+
+### A1.4 Defect in A8. The CONTROL-TRUE is close to tautological.
+
+Restricting the enumeration to a resource the manifest already records as national
+only cannot return a hit, so that control tests almost nothing. It is retained and
+supplemented.
+
+**Binding amendment to A8.** Before flagging, the ANALYST injects two synthetic
+records into the enumerated catalogue: (i) dimensions `["County", "Year"]` with
+statistic label "Average dwelling floor area", geography matching and concept not;
+(ii) dimensions `["State", "Quarter"]` with statistic label "Mortgage arrears over
+90 days", concept matching and geography not. The attack must flag NEITHER. If it
+flags either, the conjunction is broken, A8 is deleted and C8 is dropped to a
+described search rather than an asserted absence.
+
+### A1.5 Consistency note on D7 and C4
+
+D7 withdraws the Scottish deprivation positive control and with it any Scottish
+null. C4 keeps a Scottish point claim. That is coherent and the rule is stated here
+so it is not read as an inconsistency: a null requires a fired positive control to
+license absence, a signed and interval-excluding estimate does not, because it
+carries its own evidence of detection. C4 therefore stands on A4 alone and no
+Scottish null is claimed anywhere.
+
+---
+
+### A10, on C3. The gradient is entirely between areas.
+
+**Confound.** `RESULTS.md` records the exposure as the stock as lodged share over
+the register's full window, time invariant within area. Year fixed effects
+therefore absorb none of it and every estimate in the paper, including the one
+surviving conditional gradient, is a cross sectional comparison of areas. Any area
+level determinant of distress correlated with the certificate stock's composition
+and not in the conditioner set is unaddressed by the whole ladder. No attack above
+touches this.
+
+**Precondition.** Build a time varying exposure for England and Wales from
+`ew_epc_la_year_band_fuel.csv`: `share_efg_cum(a,t) = sum_{ly<=t, band in {E,F,G}}
+n / sum_{ly<=t} n`, joined to `sample_ew.csv` on `local_authority` to `la_code`.
+Print the join rate and the count of unmatched areas. Print the between area
+standard deviation of the area mean of `share_efg_cum` and the mean over areas of
+its within area standard deviation. If the within to between ratio is below 0.20,
+the design has no within area identification, A10 is NOT IDENTIFIED, that is
+recorded as the finding, and C3 carries an explicit between areas only estimand in
+the abstract. This outcome is an honest limitation under protocol section 2 and is
+not a failure of the attack.
+
+**Computation.** Three Poisson QMLE fits on the England and Wales sample, all with
+`offset=log(households)`, cluster robust by `la_code`, and the S3 conditioner set:
+(i) `share_efg_cum` with year dummies only; (ii) `share_efg_cum` with year dummies
+and local authority dummies; (iii) the published time invariant `share_efg` with
+year dummies, for comparability. Report all three as `exp(beta * delta)` with 95
+per cent intervals, and print `delta` and the units as clause 4 requires.
+
+**Falsification condition.** C3 is OVERTURNED if fit (ii)'s point estimate is below
+1.000, or if fit (ii)'s 95 per cent interval includes 1.000 while fit (i)'s
+excludes it. WEAKENED if fit (ii)'s point estimate is more than 0.050 below fit
+(i)'s in rate ratio units while its interval still excludes 1.000. Otherwise
+SURVIVES.
+
+**CONTROL-FALSE.** Generate an England and Wales outcome from a purely between area
+process: `y ~ Poisson(households * exp(a + g * m_a + year effects))` where `m_a` is
+the area mean of `share_efg_cum` divided by `delta` and `g` is chosen by bisection
+on [0, 3] so that fit (i) on the synthetic outcome equals 1.200 +/- 0.005. The
+claim that the gradient is not purely between area is false by construction and
+area dummies must absorb it. The attack must return OVERTURNED and fit (ii) must
+land within 0.02 of 1.000.
+
+**CONTROL-TRUE.** Generate `y ~ Poisson(households * exp(a + g * w_at + h * m_a +
+year effects))` where `w_at = (share_efg_cum - area mean) / delta`, `h` set so the
+between component alone would give 1.200, and `g` chosen by bisection so that fit
+(ii) equals 1.200 +/- 0.005. The within area gradient is real by construction. The
+attack must return SURVIVES.
+
+---
+
+### A11, on C10. Robustness across the enumerated cut space.
+
+**Confound.** A minimum over a searched space is a selected order statistic and
+says nothing about the mass of the distribution. Reporting only the minimum makes
+"does not survive" and "survives almost everywhere" indistinguishable.
+
+**Computation.** Re-use A9's enumerated cells with no change to the enumerator. For
+each country compute `f = (number of cells whose 95 per cent cluster robust interval
+lies entirely above 1.000) / (number of cells enumerated)`. Print `f`, the two
+counts, and the full cell list per country.
+
+**Falsification condition.** C10 is OVERTURNED if `f >= 0.50` in England and Wales,
+since the E&W gradient is then robust across the space and the least favourable cut
+sentence is a selective summary. WEAKENED if `f` lies in [0.35, 0.50) in England and
+Wales. SURVIVES if `f < 0.35` in every country.
+
+**CONTROL-FALSE.** Re-run the enumeration on a synthetic England and Wales panel
+generated with a uniform `RR = 1.40` per ten percentage points in every year and
+stratum, SEED=0. Almost every cell must exclude one, `f` must exceed 0.90, and the
+attack must return OVERTURNED.
+
+**CONTROL-TRUE.** Re-run it on a synthetic England and Wales panel generated with
+`RR = 1.00`, SEED=0. `f` must fall below 0.10 and the attack must return SURVIVES.
+If `f` exceeds 0.35 under the null panel, the enumerated cells are not independent
+enough for a share to mean anything, A11 is deleted and C10 is dropped.
+
+---
+
+**Scope of the re-run this amendment forces.** A2 under the restated condition,
+A8 with the injected records, and the new A10 and A11. A1, A3, A4, A5, A6, A7 and
+A9 are untouched and are not re-run. If A2 or A8 now fails a control, C2 or C8 is
+dropped under section 5 and no further defence is attempted.

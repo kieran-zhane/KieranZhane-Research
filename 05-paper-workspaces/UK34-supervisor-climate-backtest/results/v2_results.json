@@ -180,6 +180,10 @@
         },
         "landing_pages": [],
         "landing_machine_readable_hits": 0,
+        "route_breakdown": {
+          "find_tables_only": 0,
+          "line_scan_block": 1
+        },
         "extractor_row_build": "E1 fitz_blocks",
         "extractor_anchor_check": "E2 char_geom",
         "verdict": "OVERTURNED"
@@ -192,6 +196,10 @@
         },
         "landing_pages": [],
         "landing_machine_readable_hits": 0,
+        "route_breakdown": {
+          "find_tables_only": 0,
+          "line_scan_block": 0
+        },
         "extractor_row_build": "E1 fitz_blocks",
         "extractor_anchor_check": "E2 char_geom",
         "verdict": "SURVIVES"
@@ -533,14 +541,13 @@
         }
       ],
       "landing_machine_readable_hits": 0,
-      "extractor_row_build": "E1 fitz_blocks",
-      "extractor_anchor_check": "E2 char_geom",
-      "verdict": "OVERTURNED",
       "route_breakdown": {
         "find_tables_only": 1,
         "line_scan_block": 6
       },
-      "note_evidence": "qualifying objects are the ECB annex NACE concordance (p56), the ACPR annex NACE concordance (p58) and five prose passages naming sectors with numeric codes; none is a machine-readable sectoral projection table. Verdict is as registered."
+      "extractor_row_build": "E1 fitz_blocks",
+      "extractor_anchor_check": "E2 char_geom",
+      "verdict": "OVERTURNED"
     },
     "A6": {
       "label": "real",
@@ -568,5 +575,44 @@
       "ECB": 2024
     }
   },
-  "adjudication_note": "A1, A4, A5 and A7 failed the two-sided control gate; their real-data verdicts were computed but are not reported, per protocol v2 section 2."
+  "sensitivity": {
+    "A2_publication_year_corrected": {
+      "label": "sens_ECB_pubyear_2022",
+      "mode": "threshold",
+      "n_properties_tested": 9,
+      "N_rival": 1,
+      "rivals": {
+        "jurisdiction_is_european": [
+          "in(True,)"
+        ]
+      },
+      "chance_rate_per_property": 0.1,
+      "expected_chance_separators": 0.9,
+      "verdict": "OVERTURNED"
+    },
+    "A2_binary_split_adverse_reading": {
+      "label": "sens_adverse_split_space",
+      "mode": "binary_split",
+      "n_properties_tested": 9,
+      "N_rival": 4,
+      "rivals": {
+        "page_count": [
+          "in(57, 78)"
+        ],
+        "n_participating_institutions": [
+          "in(10, 41)"
+        ],
+        "jurisdiction_is_european": [
+          "in(True,)"
+        ],
+        "file_size_bytes": [
+          "in(1131998, 1702276)"
+        ]
+      },
+      "chance_rate_per_property": 0.1,
+      "expected_chance_separators": 0.9,
+      "verdict": "OVERTURNED"
+    }
+  },
+  "adjudication_note": "A1, A4, A5 and A7 failed the two-sided control gate; their real-data verdicts were computed by the code but are not reported, per protocol v2 section 2."
 }

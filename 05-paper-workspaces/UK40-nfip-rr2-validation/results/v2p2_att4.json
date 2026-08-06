@@ -1,0 +1,234 @@
+{
+  "attack": "A4",
+  "claim": "C4",
+  "sigma_noise": {
+    "all/RR2": 1.5,
+    "all/legacy": 0.7,
+    "ex_named/RR2": 0.7,
+    "ex_named/legacy": 1.5,
+    "zone_A/RR2": 1.5,
+    "zone_A/legacy": 1.0,
+    "zone_X/RR2": 1.0,
+    "zone_X/legacy": 2.5
+  },
+  "target_bootstrap_dispersion": {
+    "all/RR2": 0.20203349109341864,
+    "all/legacy": 0.36392908141959834,
+    "ex_named/RR2": 0.25713323606523825,
+    "ex_named/legacy": 3.812188397165671,
+    "zone_A/RR2": 0.2367840178832235,
+    "zone_A/legacy": 0.9192796928480224,
+    "zone_X/RR2": 0.2516050218277484,
+    "zone_X/legacy": 2.4221322583950213
+  },
+  "control_false": {
+    "combos": {
+      "all/RR2": {
+        "M": 0.001,
+        "claims": 50462.0,
+        "cells": 9867,
+        "quintile_lr": [
+          9.1978,
+          7.1191,
+          6.3062,
+          8.5177,
+          5.2307
+        ]
+      },
+      "all/legacy": {
+        "M": 0.006,
+        "claims": 1852.0,
+        "cells": 10802,
+        "quintile_lr": [
+          0.0906,
+          0.1391,
+          0.1559,
+          0.1029,
+          0.1259
+        ]
+      },
+      "ex_named/RR2": {
+        "M": 0.0,
+        "claims": 1678.0,
+        "cells": 9867,
+        "quintile_lr": [
+          0.0619,
+          0.0192,
+          0.0529,
+          0.0421,
+          0.0295
+        ]
+      },
+      "ex_named/legacy": {
+        "M": 0.003,
+        "claims": 172.0,
+        "cells": 10802,
+        "quintile_lr": [
+          0.001,
+          0.0013,
+          0.0029,
+          0.0007,
+          0.0013
+        ]
+      },
+      "zone_A/RR2": {
+        "M": 0.002,
+        "claims": 42997.0,
+        "cells": 5256,
+        "quintile_lr": [
+          9.261,
+          8.5974,
+          15.529,
+          7.8439,
+          10.2458
+        ]
+      },
+      "zone_A/legacy": {
+        "M": 0.0,
+        "claims": 1477.0,
+        "cells": 5878,
+        "quintile_lr": [
+          0.2382,
+          0.0904,
+          0.259,
+          0.173,
+          0.1381
+        ]
+      },
+      "zone_X/RR2": {
+        "M": 0.0,
+        "claims": 4330.0,
+        "cells": 6979,
+        "quintile_lr": [
+          0.5927,
+          1.0181,
+          0.9622,
+          1.2302,
+          0.4935
+        ]
+      },
+      "zone_X/legacy": {
+        "M": 0.0,
+        "claims": 262.0,
+        "cells": 7989,
+        "quintile_lr": [
+          0.0057,
+          0.0116,
+          0.0838,
+          0.0294,
+          0.0055
+        ]
+      }
+    },
+    "M_min": 0.0,
+    "argmin": "ex_named/RR2",
+    "underpowered_excluded": [],
+    "verdict": "OVERTURNED"
+  },
+  "control_true": {
+    "combos": {
+      "all/RR2": {
+        "M": 0.826,
+        "claims": 50462.0,
+        "cells": 9867,
+        "quintile_lr": [
+          0.0717,
+          0.3528,
+          0.6465,
+          1.5849,
+          2.097
+        ]
+      },
+      "all/legacy": {
+        "M": 0.925,
+        "claims": 1852.0,
+        "cells": 10802,
+        "quintile_lr": [
+          0.0055,
+          0.0366,
+          0.1473,
+          0.5114,
+          0.709
+        ]
+      },
+      "ex_named/RR2": {
+        "M": 0.678,
+        "claims": 1678.0,
+        "cells": 9867,
+        "quintile_lr": [
+          0.0238,
+          0.1506,
+          0.2692,
+          0.5744,
+          0.6412
+        ]
+      },
+      "ex_named/legacy": {
+        "M": 0.013,
+        "claims": 172.0,
+        "cells": 10802,
+        "quintile_lr": [
+          0.0008,
+          0.0005,
+          0.0271,
+          0.0597,
+          0.0135
+        ]
+      },
+      "zone_A/RR2": {
+        "M": 0.63,
+        "claims": 42997.0,
+        "cells": 5256,
+        "quintile_lr": [
+          0.1153,
+          0.3812,
+          1.0144,
+          1.5428,
+          1.934
+        ]
+      },
+      "zone_A/legacy": {
+        "M": 0.658,
+        "claims": 1477.0,
+        "cells": 5878,
+        "quintile_lr": [
+          0.0057,
+          0.1811,
+          0.3436,
+          0.5866,
+          0.9318
+        ]
+      },
+      "zone_X/RR2": {
+        "M": 0.807,
+        "claims": 4330.0,
+        "cells": 6979,
+        "quintile_lr": [
+          0.0689,
+          0.1686,
+          0.2677,
+          0.4284,
+          0.7322
+        ]
+      },
+      "zone_X/legacy": {
+        "M": 0.112,
+        "claims": 262.0,
+        "cells": 7989,
+        "quintile_lr": [
+          0.0001,
+          0.0034,
+          0.003,
+          0.0536,
+          0.0255
+        ]
+      }
+    },
+    "M_min": 0.013,
+    "argmin": "ex_named/legacy",
+    "underpowered_excluded": [],
+    "verdict": "OVERTURNED"
+  },
+  "admissible": false,
+  "verdict": "INADMISSIBLE"
+}

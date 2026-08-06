@@ -1,0 +1,148 @@
+{
+ "attack": "A10",
+ "claim": "C3",
+ "statistic": {
+  "fit_i_year_fe_cum": {
+   "rr": 1.1212,
+   "ci95": [
+    1.0639,
+    1.1816
+   ],
+   "k_params": 16,
+   "n_obs": 3424,
+   "absorbed_by_area_fe": []
+  },
+  "fit_ii_area_fe_cum": {
+   "rr": 1.2999,
+   "ci95": [
+    1.1607,
+    1.4558
+   ],
+   "k_params": 323,
+   "n_obs": 3424,
+   "absorbed_by_area_fe": [
+    "offgas_share",
+    "depriv_pctile",
+    "nation",
+    "depriv_x_nation"
+   ]
+  },
+  "fit_iii_published": {
+   "rr": 1.1123,
+   "ci95": [
+    1.0401,
+    1.1895
+   ],
+   "k_params": 16,
+   "n_obs": 3424,
+   "absorbed_by_area_fe": []
+  }
+ },
+ "registered_threshold": "OVERTURNED if fit(ii) point < 1.000, or fit(ii) 95pc interval includes 1.000 while fit(i)'s excludes it; WEAKENED if fit(ii) point is more than 0.050 below fit(i) in rate-ratio units while fit(ii) interval still excludes 1.000; else SURVIVES",
+ "verdict_real": "SURVIVES",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "control_false_built_as_registered": true,
+ "control_true_built_as_registered": true,
+ "admissible": true,
+ "detail": {
+  "delta_per_10pp": 0.1,
+  "units": "share_efg and share_efg_cum on 0-1 proportion scale",
+  "precondition": {
+   "join_rate": 1.0,
+   "unmatched_areas": 0,
+   "between_area_sd_of_area_mean": 0.063133,
+   "mean_within_area_sd": 0.023158,
+   "within_to_between_ratio": 0.3668,
+   "identified_threshold": 0.2,
+   "identified": true
+  },
+  "control_false": {
+   "g_between": 0.181641,
+   "fit_i_achieved": 1.1998,
+   "fits": {
+    "i_year_fe_cum": {
+     "rr": 1.1998,
+     "ci95": [
+      1.1905,
+      1.2092
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    },
+    "ii_area_fe_cum": {
+     "rr": 1.0266,
+     "ci95": [
+      0.9905,
+      1.064
+     ],
+     "k_params": 323,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": [
+      "offgas_share",
+      "depriv_pctile",
+      "nation",
+      "depriv_x_nation"
+     ]
+    },
+    "iii_year_fe_published": {
+     "rr": 1.2504,
+     "ci95": [
+      1.2383,
+      1.2626
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    }
+   }
+  },
+  "control_true": {
+   "h_between": 0.182322,
+   "g_within": 0.151611,
+   "fit_ii_achieved": 1.2044,
+   "fits": {
+    "i_year_fe_cum": {
+     "rr": 1.2122,
+     "ci95": [
+      1.2014,
+      1.2231
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    },
+    "ii_area_fe_cum": {
+     "rr": 1.2044,
+     "ci95": [
+      1.1601,
+      1.2504
+     ],
+     "k_params": 323,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": [
+      "offgas_share",
+      "depriv_pctile",
+      "nation",
+      "depriv_x_nation"
+     ]
+    },
+    "iii_year_fe_published": {
+     "rr": 1.2546,
+     "ci95": [
+      1.2402,
+      1.2691
+     ],
+     "k_params": 16,
+     "n_obs": 3424,
+     "absorbed_by_area_fe": []
+    }
+   }
+  }
+ },
+ "control_false_bisection_target_met": true,
+ "control_false_auxiliary_tolerance_met": false,
+ "control_false_auxiliary_miss": 0.0066,
+ "admissible_strict_construction_tolerances": false
+}

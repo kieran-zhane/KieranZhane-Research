@@ -2,7 +2,135 @@
   "paper": "UK-42",
   "protocol": "adversarial v2",
   "seed": 0,
-  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "register": "attacks/ATTACK-REGISTER-V2.md plus Amendment 1",
+  "amendment1_added_controls": {
+    "amendment": "ATTACK-REGISTER-V2.md Amendment 1",
+    "seed": 0,
+    "A1_PC_FALSE_B": {
+      "n_eligible": 2602,
+      "n_blanked": 650,
+      "fn": 0.6762,
+      "pi_corr": 0.238,
+      "A_never_corr": 0.7871,
+      "verdict": "OVERTURNED",
+      "required": "OVERTURNED",
+      "pass": true
+    },
+    "A4_PC_FALSE_B": {
+      "n_rows": 11801,
+      "n_token_rows": 118,
+      "g": 0.01,
+      "verdict": "OVERTURNED",
+      "required": "OVERTURNED",
+      "failures": [
+        "g=0.01 above 0.005"
+      ],
+      "pass": true
+    },
+    "A5_PC_FALSE_B": {
+      "rho": 0.2109,
+      "tau": 0.0,
+      "verdict": "OVERTURNED",
+      "required": "OVERTURNED",
+      "rho_floor": 0.1,
+      "pass": true,
+      "designed": {
+        "2023-02-14": {
+          "n": 151,
+          "designed_exit_p": 0.02,
+          "realised_exit_share": 0.0199
+        },
+        "2023-12-08": {
+          "n": 164,
+          "designed_exit_p": 0.05,
+          "realised_exit_share": 0.061
+        },
+        "2024-06-01": {
+          "n": 148,
+          "designed_exit_p": 0.08,
+          "realised_exit_share": 0.0878
+        },
+        "2024-10-02": {
+          "n": 182,
+          "designed_exit_p": 0.12,
+          "realised_exit_share": 0.1429
+        },
+        "2024-12-25": {
+          "n": 181,
+          "designed_exit_p": 0.16,
+          "realised_exit_share": 0.1934
+        },
+        "2025-07-24": {
+          "n": 174,
+          "designed_exit_p": 0.2,
+          "realised_exit_share": 0.2241
+        }
+      },
+      "cohorts": {
+        "2023-02-14": {
+          "n": 151,
+          "exit_share_h2": 0.0132,
+          "followup_years": 3.4196,
+          "detections_within_h2": 4
+        },
+        "2023-12-08": {
+          "n": 164,
+          "exit_share_h2": 0.0427,
+          "followup_years": 2.6064,
+          "detections_within_h2": 4
+        },
+        "2024-06-01": {
+          "n": 148,
+          "exit_share_h2": 0.0743,
+          "followup_years": 2.1246,
+          "detections_within_h2": 3
+        },
+        "2024-10-02": {
+          "n": 182,
+          "exit_share_h2": 0.1429,
+          "followup_years": 1.7878,
+          "detections_within_h2": 3
+        },
+        "2024-12-25": {
+          "n": 181,
+          "exit_share_h2": 0.1934,
+          "followup_years": 1.5578,
+          "detections_within_h2": 2
+        },
+        "2025-07-24": {
+          "n": 174,
+          "exit_share_h2": 0.2241,
+          "followup_years": 0.9802,
+          "detections_within_h2": 1
+        }
+      },
+      "excluded_cohorts_lt50": {},
+      "dec2023_base_exit_share": 0.061,
+      "leave_one_out": {
+        "2024-06-01": {
+          "exit_share": 0.061,
+          "n": 164,
+          "abs_change": 0.0
+        },
+        "2024-10-02": {
+          "exit_share": 0.061,
+          "n": 164,
+          "abs_change": 0.0
+        },
+        "2024-12-25": {
+          "exit_share": 0.061,
+          "n": 164,
+          "abs_change": 0.0
+        },
+        "2025-07-24": {
+          "exit_share": 0.061,
+          "n": 164,
+          "abs_change": 0.0
+        }
+      }
+    },
+    "all_added_controls_pass": true
+  },
   "attacks": {
     "A1": {
       "attack": "A1",
@@ -82,6 +210,11 @@
         "A_never": 0.9058,
         "A_comm": 0.2108,
         "note": "registered commit_flag is ia_date notna only; see deviations"
+      },
+      "gates": {
+        "registered_claim_false": true,
+        "registered_claim_true": true,
+        "amendment_A1_PC_FALSE_B": true
       }
     },
     "A2": {
@@ -135,7 +268,17 @@
         "cap_delta": 0.0236,
         "verdict": "SURVIVES"
       },
-      "reported_verdict": "SURVIVES"
+      "reported_verdict": "SURVIVES",
+      "amendment_B4": {
+        "claim_false_delta": 0.0703,
+        "rule": "delete A2 and drop C2 if <= 0.05",
+        "triggered_deletion": false
+      },
+      "gates": {
+        "registered_claim_false": true,
+        "registered_claim_true": true,
+        "amendment_B4_precommitted_delete": true
+      }
     },
     "A3": {
       "attack": "A3",
@@ -231,6 +374,8 @@
         "n_cells": 5216,
         "n_stage_matched": 1760,
         "n_breaching": 614,
+        "n_breaching_lo_gt_1": 614,
+        "n_breaching_hi_lt_1": 0,
         "winning_cut": {
           "footprint": "region:MISO",
           "stage": "from_signed_agreement",
@@ -244,28 +389,34 @@
           "ie_p": 0.0,
           "ratio": Infinity,
           "lo": 7.647,
-          "hi": 1.4323386000382963e+17
+          "hi": 1.4323386000382963e+17,
+          "breach_direction": "lower bound above 1.00",
+          "margin_from_parity": 6.647
         }
       },
       "control_claim_true": {
         "verdict": "SURVIVES",
         "n_cells": 5216,
         "n_breaching": 0,
+        "n_breaching_lo_gt_1": 0,
+        "n_breaching_hi_lt_1": 0,
         "n_point_ratio_gt2": 0,
         "winning_cut": {
-          "footprint": "iso_complete",
+          "footprint": "region:PJM",
           "stage": "from_signed_agreement",
-          "tech": "Hydro",
-          "h": 3.1,
-          "basis": "project",
+          "tech": "Gas",
+          "h": 2.5,
+          "basis": "capacity",
           "ie_def": "strict",
-          "us_n": 38,
-          "us_k": 15,
-          "us_p": 0.3947,
+          "us_n": 41,
+          "us_k": 1,
+          "us_p": 0.0244,
           "ie_p": 0.2143,
-          "ratio": 1.8421,
-          "lo": 0.6474,
-          "hi": 5.4132
+          "ratio": 0.1138,
+          "lo": 0.0109,
+          "hi": 1.2333,
+          "breach_direction": "upper bound below 1.00",
+          "margin_from_parity": -0.2333
         }
       },
       "admissible": true,
@@ -273,7 +424,9 @@
         "verdict": "OVERTURNED",
         "n_cells": 5216,
         "n_stage_matched": 1760,
+        "n_breaching": 710,
         "n_breaching_lo_gt_1": 402,
+        "n_breaching_hi_lt_1": 308,
         "winning_cut": {
           "footprint": "region:MISO",
           "stage": "from_signed_agreement",
@@ -287,7 +440,9 @@
           "ie_p": 0.0617,
           "ratio": 15.8868,
           "lo": 4.0739,
-          "hi": 50.1656
+          "hi": 50.1656,
+          "breach_direction": "lower bound above 1.00",
+          "margin_from_parity": 3.0739
         },
         "top10_stage_matched": [
           {
@@ -443,7 +598,7 @@
         ],
         "project_basis_only": {
           "n_stage_matched": 880,
-          "n_breaching": 184,
+          "n_breaching": 323,
           "winning_cut": {
             "footprint": "region:Southeast",
             "stage": "from_signed_agreement",
@@ -476,7 +631,11 @@
           "hi": 18.7936
         }
       },
-      "reported_verdict": "OVERTURNED"
+      "reported_verdict": "OVERTURNED",
+      "gates": {
+        "registered_claim_false": true,
+        "registered_claim_true": true
+      }
     },
     "A4": {
       "attack": "A4",
@@ -610,7 +769,12 @@
         "failures": [],
         "verdict": "SURVIVES"
       },
-      "reported_verdict": "SURVIVES"
+      "reported_verdict": "SURVIVES",
+      "gates": {
+        "registered_claim_false": true,
+        "registered_claim_true": true,
+        "amendment_A4_PC_FALSE_B": true
+      }
     },
     "A5": {
       "attack": "A5",
@@ -705,7 +869,8 @@
         "tau": 0.0,
         "n_reappearing": 411,
         "share_reappearing": 0.187,
-        "verdict": "OVERTURNED"
+        "verdict": "OVERTURNED",
+        "status": "supplementary realism check, Amendment 1 B1, not licensing"
       },
       "control_claim_false_all_snapshots": {
         "2023-12-08": {
@@ -818,6 +983,11 @@
       },
       "admissible": false,
       "reported_verdict": "INADMISSIBLE",
+      "gates": {
+        "registered_claim_true": false,
+        "amendment_A5_PC_FALSE_B": true,
+        "registered_claim_false_supplementary_only": true
+      },
       "real_withheld_inadmissible": {
         "snapshots": [
           "2023-02-14",
@@ -905,6 +1075,13 @@
   "claims_overturned": [
     "A1",
     "A3"
+  ],
+  "claims_untested_inadmissible_attack": [
+    "C5"
+  ],
+  "claims_surviving": [
+    "C2",
+    "C4"
   ],
   "withdrawal_sweep": {
     "C3": {
@@ -1051,6 +1228,48 @@
         },
         "results/us_panel.json": {
           "0.211": 1
+        }
+      }
+    },
+    "C5": {
+      "label": "C5 untested, attack inadmissible, informational scan",
+      "terms": [
+        "8.6 per cent",
+        "8.6 pc",
+        "0.086",
+        "8.64",
+        "snapshot artefact"
+      ],
+      "files_with_hits": 9,
+      "hits": {
+        "RESULTS.md": {
+          "8.6 per cent": 2,
+          "0.086": 1
+        },
+        "code/05_headline_attacks.py": {
+          "0.086": 1
+        },
+        "code/run_00_stage0.log": {
+          "0.086": 1
+        },
+        "manuscript/MANUSCRIPT.md": {
+          "8.6 per cent": 3,
+          "0.086": 2
+        },
+        "results/g2_run.log": {
+          "0.086": 1
+        },
+        "results/gb_panel.json": {
+          "0.086": 2
+        },
+        "results/headline.json": {
+          "0.086": 1
+        },
+        "results/stage0.json": {
+          "0.086": 1
+        },
+        "results/support.json": {
+          "0.086": 1
         }
       }
     }

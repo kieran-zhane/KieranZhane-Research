@@ -413,3 +413,121 @@ manuscript, the figures directory and the released CSV artefacts, for its distin
 numbers and phrases, and prints every surviving instance. The numbers to sweep for if C3
 falls are 3.31, 3.51, 8.20, 2.35, 1.66, 1.18, 0.56, 0.98, 3.36, and the phrases least
 favourable, not identified, overturn and design gap.
+
+---
+
+## Amendment 1. Second ADVERSARY pass, 2026-08-06
+
+Appended, not overwritten. Nothing registered above is altered, relaxed or deleted. Every
+item below either adds a mandatory control or tightens a falsification condition. Where a
+control is added, the attack result is inadmissible until that control has been run and has
+returned the required verdict.
+
+Blind status of this pass: SPEC.md, STAGE0.md, RESULTS.md, the register above, the four
+released CSV headers, the Arrow schemas of data/processed/us_events.parquet and
+UK22-zombie-queue/data/processed/tec_panel.parquet. Not opened: code/v2/*.py, results/v2/*.json,
+attacks/V2-RUN.md, results/*.json, code/05_headline_attacks.py, code/01_us_panel.py,
+code/02_ie_panel.py, code/03_gb_panel.py, code/g2_common.py, results/g2_run.log.
+
+### A. Part 0 diagnosis, independently confirmed
+
+U1, U2, U3 and U4 are confirmed on re-derivation. U1 and U2 are the same defect in two
+instruments: each conditions the attacked population on not having experienced the counted
+event, so the attacked rate is bounded above by the naive rate with probability one and the
+ratio can only fall. U3 cancels a common factor and reports the residue as a test. U4 omits
+the one dimension, the Irish exit definition, whose other level the same document prints,
+and which raises rather than lowers the least favourable number. The fifth item, the
+commitment stage gradient, is confirmed as forced in two of its three orderings by nesting.
+No further unfailable attack was found in the v1 record.
+
+### B. Defects found in the attacks registered above, with mandatory fixes
+
+**B1. A5's claim-false control is not guaranteed to fire.** The GB exit rule tolerates a
+one-snapshot gap: a project whose last-seen snapshot is not the final snapshot is an exit,
+and a project that vanishes and reappears is not. Deleting a random 25 per cent of one
+intermediate snapshot's rows therefore manufactures gaps that the rule absorbs, and it can
+leave rho and tau inside their thresholds while the claim is false by construction. That is
+precisely a control that returns SURVIVES on a claim-false case, the failure mode this
+protocol exists to catch.
+
+REGISTERED, mandatory and additional to the control above. **A5-PC-FALSE-B, claim false,
+must return OVERTURNED.** Build a synthetic 7-snapshot panel with the columns of
+tec_panel (pid, status, snapshot are the only ones used): 1,000 projects, entry snapshot
+assigned at SEED=0 uniformly over snapshots 1 to 6, and exit probability made a function of
+entry snapshot by construction, 0.02, 0.05, 0.08, 0.12, 0.16 and 0.20 for entry snapshots 1
+to 6 respectively, exits realised at a SEED=0 draw at a uniform random later snapshot with
+no reappearance, no project reaching Built. The claim that the exit rate does not depend on
+the entry snapshot is false by construction with a spread of 0.18. Run A5 unchanged. It
+must return OVERTURNED on rho, which must be at least 0.10. If rho comes back below 0.05,
+A5 does not measure what it names, A5 is deleted from this register and C5 is reported as an
+untested confound under protocol section 2. The deletion control registered above is
+retained as a supplementary realism check and its verdict is reported, but it is no longer
+the control that licenses A5.
+
+**B2. A3's falsification condition is one-sided.** C3 asserts that every stage-matched
+interval contains one. A cell whose interval lies wholly below one contradicts that
+assertion just as a cell wholly above it does, and the registered condition tests only the
+upper direction, so half the ways the claim can be false cannot be reached.
+
+REGISTERED, tightening. **A3 is OVERTURNED if any retained stage-matched cell has an
+interval lower bound strictly above 1.00, or if any retained stage-matched cell has an
+interval upper bound strictly below 1.00.** The WEAKENED and SURVIVES bands are otherwise
+unchanged. The printed winning cut must now name which direction it breached. A3's
+claim-false control above continues to satisfy the upper direction; no second control is
+required, because a condition that fires on strictly more cases than the control exercises
+cannot thereby become unfailable.
+
+**B3. Two of A1's three OVERTURNED triggers are inert as written.** The correction step
+promotes a within-region random draw of never-committed rows to committed. A random draw
+carries the stratum's own withdrawal rate, so A_never_corr is unchanged in expectation and
+the trigger A_never_corr below 0.75 cannot fire under the registered correction. pi_corr is
+approximately 0.716 times one minus fn, so pi_corr below 0.60 is reached only at fn above
+about 0.16, inside the band the fn trigger already covers. The operative trigger is fn
+alone. This is recorded so that a SURVIVES verdict on A1 is not read as three independent
+tests passing when it is one.
+
+REGISTERED, mandatory and additional. **A1-PC-FALSE-B, claim false, must return OVERTURNED.**
+Blank ia_date on a SEED=0 random 25 per cent of cohort rows that carry it, restricted to
+rows with q_status not equal to withdrawn. Recording failure is now concentrated among
+non-withdrawers, which is the differential form of the confound and the form that actually
+biases A_never upward. Run A1 unchanged. fn must exceed 0.20 and the attack must return
+OVERTURNED. If it returns SURVIVES, A1 detects only uniform recording failure, A1 is
+deleted and C1's recording-artefact confound is reported as untested, with C1 cut back to
+the mixture weight alone.
+
+**B4. A2 needs a pre-committed consequence, not a return to the ADVERSARY.** The register
+says that if the derived top-four mask does not breach 0.05 the ADVERSARY must be returned
+to. Deciding a threshold after seeing that number is the discretion this protocol removes.
+
+REGISTERED, pre-committed. If A2's claim-false control returns a delta of at most 0.05, the
+attack is deleted from this register and C2 is dropped from the claim set and reported as an
+untested confound. The threshold of 0.05 is not to be moved.
+
+**B5. A4's controls prove sensitivity at 50 per cent and not at the 0.5 per cent threshold.**
+Substituting the US panel puts the lexicon token on a majority of rows, a hundred times the
+registered threshold. An exit flag present on a rare subset of GB rows, which is the failure
+mode that would actually falsify the crosswalk's decisive row, is untested.
+
+REGISTERED, mandatory and additional. **A4-PC-FALSE-B, claim false, must return OVERTURNED.**
+Take the real GB panel, add one string column whose value is the token Terminated on a
+SEED=0 random 1.0 per cent of project-snapshot rows and a neutral token elsewhere, leaving
+the Irish and US assertions on the real files. g must exceed 0.005 and the attack must
+return OVERTURNED. If it does not, the scanner does not read every string column as
+specified and A4 is deleted.
+
+### C. Pruning, confirmed with no additions to the kept set
+
+The five kept claims stand. C3 is expected to fall on its own registered evidence and that
+outcome is the paper's result, not its failure. C2, C4 and C5 are conditional on the
+controls added above; each carries a pre-committed drop consequence and none may be rescued
+by amending a threshold after a number is seen. If C1, C2 and C3 all fall, what remains is
+three released artefacts and a non-identification statement, which is a data note and not a
+paper, and that verdict is to be recorded rather than repaired.
+
+### D. Binding on the ANALYST
+
+An attack whose amended controls have not both been run is not reportable. The controls
+added here are drop-in substitutions on the same code path as the real run, per common
+implementation note 4 above. No falsification condition in this file may be moved in either
+direction by anyone other than the ADVERSARY, by a further appended amendment carrying a
+reason written before the number that prompted it was seen.

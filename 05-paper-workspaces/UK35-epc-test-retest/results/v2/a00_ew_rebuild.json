@@ -1,0 +1,12 @@
+{
+ "seed": 0,
+ "rows_pass2": 9596987,
+ "rows_after_dedup": 9544361,
+ "pairs": 5283737,
+ "sort_key": "uprn, lodgement day, inspection day, certificate hash",
+ "headline_n_hash": 207217,
+ "headline_rate_hash": 0.313985,
+ "headline_n_original": 207217,
+ "headline_rate_original": 0.314699,
+ "runtime_s": 313.7
+}

@@ -1,0 +1,1257 @@
+{
+ "attack": "A12",
+ "claim": "K12",
+ "seed": 0,
+ "flag_rule": "distinct in [100, 200000] and gini > 0.30 and date parse < 0.5 and numeric parse < 0.5 and geography share < 0.90",
+ "deviation": "the French side profiles the seventeen dpe03existant columns held on disk; the remaining published columns were never downloaded",
+ "control_false": {
+  "construction": "5,000 Zipf(1.2) assessor identifiers injected",
+  "flagged": [
+   "england_wales_panel_with_injected_assessor::scheme_reference"
+  ],
+  "profile": {
+   "england_wales_panel_with_injected_assessor": {
+    "uprn": {
+     "non_null": 400000,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "postcode": {
+     "non_null": 400000,
+     "distinct": 180,
+     "modal_frequency": 2353,
+     "gini": 0.0119,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "total_floor_area": {
+     "non_null": 400000,
+     "distinct": 1201,
+     "modal_frequency": 388,
+     "gini": 0.0324,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lodgement_date": {
+     "non_null": 400000,
+     "distinct": 90,
+     "modal_frequency": 4597,
+     "gini": 0.0081,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "scheme_reference": {
+     "non_null": 400000,
+     "distinct": 5000,
+     "modal_frequency": 71181,
+     "gini": 0.7708,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    }
+   }
+  },
+  "verdict": "OVERTURNED"
+ },
+ "control_true": {
+  "construction": "uprn, postcode, floor area, lodgement date only",
+  "flagged": [],
+  "profile": {
+   "nuisance_panel_no_assessor": {
+    "uprn": {
+     "non_null": 400000,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "postcode": {
+     "non_null": 400000,
+     "distinct": 180,
+     "modal_frequency": 2353,
+     "gini": 0.0119,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "total_floor_area": {
+     "non_null": 400000,
+     "distinct": 1201,
+     "modal_frequency": 388,
+     "gini": 0.0324,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lodgement_date": {
+     "non_null": 400000,
+     "distinct": 90,
+     "modal_frequency": 4597,
+     "gini": 0.0081,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    }
+   }
+  },
+  "verdict": "SURVIVES"
+ },
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "real": {
+  "flagged_columns": [
+   "england_wales::address3",
+   "england_wales::posttown",
+   "england_wales::local_authority_label",
+   "england_wales::floor_description",
+   "england_wales::hotwater_description",
+   "england_wales::lighting_description",
+   "england_wales::mainheat_description",
+   "england_wales::mainheatcont_description",
+   "england_wales::main_heating_controls",
+   "england_wales::roof_description",
+   "england_wales::walls_description",
+   "france_dpe03existant::type_generateur_chauffage_principal"
+  ],
+  "profile": {
+   "england_wales": {
+    "certificate_number": {
+     "non_null": 23568263,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "address1": {
+     "non_null": 23568202,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "address2": {
+     "non_null": 12113168,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "address3": {
+     "non_null": 2517931,
+     "distinct": 139314,
+     "modal_frequency": 34552,
+     "gini": 0.8032,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "postcode": {
+     "non_null": 23568263,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "posttown": {
+     "non_null": 23391527,
+     "distinct": 27181,
+     "modal_frequency": 2128414,
+     "gini": 0.9782,
+     "date_parse_rate": 0.0009,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0042,
+     "flagged": true
+    },
+    "address": {
+     "non_null": 23568258,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "constituency": {
+     "non_null": 23525642,
+     "distinct": 577,
+     "modal_frequency": 90835,
+     "gini": 0.0995,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "constituency_label": {
+     "non_null": 23476777,
+     "distinct": 577,
+     "modal_frequency": 90833,
+     "gini": 0.0993,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "local_authority": {
+     "non_null": 23525642,
+     "distinct": 320,
+     "modal_frequency": 466953,
+     "gini": 0.34,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "local_authority_label": {
+     "non_null": 23476777,
+     "distinct": 320,
+     "modal_frequency": 465663,
+     "gini": 0.34,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "built_form": {
+     "non_null": 23359056,
+     "distinct": 7,
+     "modal_frequency": 7391595,
+     "gini": 0.4701,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "co2_emiss_curr_per_floor_area": {
+     "non_null": 23356234,
+     "distinct": 2078,
+     "modal_frequency": 611573,
+     "gini": 0.9688,
+     "date_parse_rate": 0.0009,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.2902,
+     "flagged": false
+    },
+    "co2_emissions_current": {
+     "non_null": 23356234,
+     "distinct": 1036,
+     "modal_frequency": 558952,
+     "gini": 0.9423,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.2375,
+     "flagged": false
+    },
+    "co2_emissions_potential": {
+     "non_null": 23356234,
+     "distinct": 812,
+     "modal_frequency": 1221036,
+     "gini": 0.9589,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.2094,
+     "flagged": false
+    },
+    "construction_age_band": {
+     "non_null": 23568137,
+     "distinct": 268,
+     "modal_frequency": 3739231,
+     "gini": 0.9562,
+     "date_parse_rate": 0.6933,
+     "numeric_parse_rate": 0.6996,
+     "geography_share": 0.0933,
+     "flagged": false
+    },
+    "current_energy_efficiency": {
+     "non_null": 23568263,
+     "distinct": 243,
+     "modal_frequency": 1042561,
+     "gini": 0.8441,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9959,
+     "flagged": false
+    },
+    "current_energy_rating": {
+     "non_null": 23568263,
+     "distinct": 7,
+     "modal_frequency": 8705527,
+     "gini": 0.5244,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "energy_consumption_current": {
+     "non_null": 23568249,
+     "distinct": 3096,
+     "modal_frequency": 115018,
+     "gini": 0.895,
+     "date_parse_rate": 0.0323,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.3643,
+     "flagged": false
+    },
+    "energy_consumption_potential": {
+     "non_null": 23568249,
+     "distinct": 2616,
+     "modal_frequency": 191621,
+     "gini": 0.9227,
+     "date_parse_rate": 0.0023,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.4232,
+     "flagged": false
+    },
+    "energy_tariff": {
+     "non_null": 23568144,
+     "distinct": 9,
+     "modal_frequency": 15317969,
+     "gini": 0.734,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "environment_impact_current": {
+     "non_null": 23568249,
+     "distinct": 225,
+     "modal_frequency": 701516,
+     "gini": 0.7812,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9956,
+     "flagged": false
+    },
+    "environment_impact_potential": {
+     "non_null": 23568249,
+     "distinct": 244,
+     "modal_frequency": 1223282,
+     "gini": 0.8813,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9713,
+     "flagged": false
+    },
+    "extension_count": {
+     "non_null": 20519083,
+     "distinct": 5,
+     "modal_frequency": 13250545,
+     "gini": 0.6057,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "fixed_lighting_outlets_count": {
+     "non_null": 23566817,
+     "distinct": 436,
+     "modal_frequency": 2954837,
+     "gini": 0.9643,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9931,
+     "flagged": false
+    },
+    "flat_storey_count": {
+     "non_null": 22934615,
+     "distinct": 20,
+     "modal_frequency": 13308070,
+     "gini": 0.9042,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "flat_top_storey": {
+     "non_null": 23568263,
+     "distinct": 2,
+     "modal_frequency": 21032830,
+     "gini": 0.3924,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "floor_description": {
+     "non_null": 23568181,
+     "distinct": 513,
+     "modal_frequency": 8909747,
+     "gini": 0.9867,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "floor_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 21362860,
+     "gini": 0.7971,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "floor_height": {
+     "non_null": 23290681,
+     "distinct": 4972,
+     "modal_frequency": 3121005,
+     "gini": 0.9882,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0032,
+     "flagged": false
+    },
+    "floor_level": {
+     "non_null": 7096284,
+     "distinct": 4,
+     "modal_frequency": 2491796,
+     "gini": 0.2678,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "glazed_area": {
+     "non_null": 14163759,
+     "distinct": 5,
+     "modal_frequency": 13501234,
+     "gini": 0.7705,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "glazed_type": {
+     "non_null": 14163759,
+     "distinct": 9,
+     "modal_frequency": 6222354,
+     "gini": 0.6918,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "heat_loss_corridor": {
+     "non_null": 4718906,
+     "distinct": 4,
+     "modal_frequency": 2184307,
+     "gini": 0.3937,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "heating_cost_current": {
+     "non_null": 23568249,
+     "distinct": 13889,
+     "modal_frequency": 28188,
+     "gini": 0.9108,
+     "date_parse_rate": 0.5697,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.3567,
+     "flagged": false
+    },
+    "heating_cost_potential": {
+     "non_null": 23568249,
+     "distinct": 9376,
+     "modal_frequency": 44940,
+     "gini": 0.914,
+     "date_parse_rate": 0.4114,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.2205,
+     "flagged": false
+    },
+    "hot_water_cost_current": {
+     "non_null": 23568249,
+     "distinct": 2468,
+     "modal_frequency": 265492,
+     "gini": 0.9179,
+     "date_parse_rate": 0.0006,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.4068,
+     "flagged": false
+    },
+    "hot_water_cost_potential": {
+     "non_null": 23568249,
+     "distinct": 1505,
+     "modal_frequency": 486540,
+     "gini": 0.9113,
+     "date_parse_rate": 0.0001,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.6664,
+     "flagged": false
+    },
+    "hot_water_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 16629270,
+     "gini": 0.6366,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "hot_water_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 16846822,
+     "gini": 0.6484,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "hotwater_description": {
+     "non_null": 23568229,
+     "distinct": 187,
+     "modal_frequency": 17990172,
+     "gini": 0.9863,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "inspection_date": {
+     "non_null": 23568249,
+     "distinct": 5581,
+     "modal_frequency": 23735,
+     "gini": 0.3883,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lighting_cost_current": {
+     "non_null": 23568249,
+     "distinct": 1188,
+     "modal_frequency": 311293,
+     "gini": 0.9102,
+     "date_parse_rate": 0.0006,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.7896,
+     "flagged": false
+    },
+    "lighting_cost_potential": {
+     "non_null": 23568249,
+     "distinct": 1042,
+     "modal_frequency": 477689,
+     "gini": 0.924,
+     "date_parse_rate": 0.0004,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.8464,
+     "flagged": false
+    },
+    "lighting_description": {
+     "non_null": 23568249,
+     "distinct": 437,
+     "modal_frequency": 9164718,
+     "gini": 0.9413,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "lighting_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 5,
+     "modal_frequency": 13362512,
+     "gini": 0.4346,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lighting_env_eff": {
+     "non_null": 23568144,
+     "distinct": 5,
+     "modal_frequency": 13362512,
+     "gini": 0.4346,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lodgement_date": {
+     "non_null": 23568263,
+     "distinct": 5227,
+     "modal_frequency": 27258,
+     "gini": 0.3082,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "lodgement_datetime": {
+     "non_null": 23568263,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "low_energy_lighting": {
+     "non_null": 23564955,
+     "distinct": 335,
+     "modal_frequency": 10515759,
+     "gini": 0.931,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.3015,
+     "flagged": false
+    },
+    "low_energy_fixed_lighting_outlets_count": {
+     "non_null": 23563735,
+     "distinct": 401,
+     "modal_frequency": 2088893,
+     "gini": 0.9601,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9925,
+     "flagged": false
+    },
+    "main_fuel": {
+     "non_null": 23117223,
+     "distinct": 60,
+     "modal_frequency": 16325882,
+     "gini": 0.9566,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mainheat_description": {
+     "non_null": 23568211,
+     "distinct": 1921,
+     "modal_frequency": 17779283,
+     "gini": 0.9973,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "mainheat_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 18971137,
+     "gini": 0.7152,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mainheat_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 19000149,
+     "gini": 0.687,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mainheatc_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 13610856,
+     "gini": 0.5764,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mainheatc_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 13610856,
+     "gini": 0.5764,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mainheatcont_description": {
+     "non_null": 23568187,
+     "distinct": 112,
+     "modal_frequency": 11759447,
+     "gini": 0.9436,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "main_heating_controls": {
+     "non_null": 23568187,
+     "distinct": 112,
+     "modal_frequency": 11759447,
+     "gini": 0.9436,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "mains_gas_flag": {
+     "non_null": 15683910,
+     "distinct": 2,
+     "modal_frequency": 12793359,
+     "gini": 0.3157,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "mechanical_ventilation": {
+     "non_null": 20518987,
+     "distinct": 9,
+     "modal_frequency": 20303044,
+     "gini": 0.884,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "multi_glaze_proportion": {
+     "non_null": 23262095,
+     "distinct": 102,
+     "modal_frequency": 20717578,
+     "gini": 0.9647,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9902,
+     "flagged": false
+    },
+    "number_habitable_rooms": {
+     "non_null": 20519083,
+     "distinct": 99,
+     "modal_frequency": 4740881,
+     "gini": 0.9473,
+     "date_parse_rate": 0.0001,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9899,
+     "flagged": false
+    },
+    "number_heated_rooms": {
+     "non_null": 20519083,
+     "distinct": 86,
+     "modal_frequency": 4628244,
+     "gini": 0.9378,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "number_open_fireplaces": {
+     "non_null": 22440529,
+     "distinct": 44,
+     "modal_frequency": 20750428,
+     "gini": 0.973,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9773,
+     "flagged": false
+    },
+    "photo_supply": {
+     "non_null": 15454874,
+     "distinct": 100,
+     "modal_frequency": 15182090,
+     "gini": 0.9877,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "potential_energy_efficiency": {
+     "non_null": 23568249,
+     "distinct": 278,
+     "modal_frequency": 1545720,
+     "gini": 0.9205,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.9748,
+     "flagged": false
+    },
+    "potential_energy_rating": {
+     "non_null": 23568263,
+     "distinct": 7,
+     "modal_frequency": 12138661,
+     "gini": 0.6711,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "property_type": {
+     "non_null": 23568144,
+     "distinct": 5,
+     "modal_frequency": 14430088,
+     "gini": 0.5909,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "report_type": {
+     "non_null": 23568249,
+     "distinct": 2,
+     "modal_frequency": 20519083,
+     "gini": 0.3706,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "roof_description": {
+     "non_null": 23568019,
+     "distinct": 586,
+     "modal_frequency": 3476294,
+     "gini": 0.9701,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "roof_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 8167595,
+     "gini": 0.282,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "roof_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 8167595,
+     "gini": 0.282,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "secondheat_description": {
+     "non_null": 23568249,
+     "distinct": 43,
+     "modal_frequency": 14810408,
+     "gini": 0.9353,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "sheating_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 1,
+     "modal_frequency": 23568144,
+     "gini": 0.0,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "sheating_env_eff": {
+     "non_null": 23568144,
+     "distinct": 1,
+     "modal_frequency": 23568144,
+     "gini": 0.0,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "solar_water_heating_flag": {
+     "non_null": 20519083,
+     "distinct": 2,
+     "modal_frequency": 20390121,
+     "gini": 0.4937,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "tenure": {
+     "non_null": 22577879,
+     "distinct": 8,
+     "modal_frequency": 8873796,
+     "gini": 0.4731,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "total_floor_area": {
+     "non_null": 23568249,
+     "distinct": 2180,
+     "modal_frequency": 396205,
+     "gini": 0.9515,
+     "date_parse_rate": 0.0095,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.4587,
+     "flagged": false
+    },
+    "transaction_type": {
+     "non_null": 23543186,
+     "distinct": 20,
+     "modal_frequency": 8575691,
+     "gini": 0.7742,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "unheated_corridor_length": {
+     "non_null": 2988136,
+     "distinct": 13716,
+     "modal_frequency": 210913,
+     "gini": 0.9448,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0104,
+     "flagged": false
+    },
+    "walls_description": {
+     "non_null": 23568249,
+     "distinct": 736,
+     "modal_frequency": 5880670,
+     "gini": 0.9813,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    },
+    "walls_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 8349100,
+     "gini": 0.3477,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "walls_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 8349100,
+     "gini": 0.3477,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "wind_turbine_count": {
+     "non_null": 23326138,
+     "distinct": 8,
+     "modal_frequency": 23320850,
+     "gini": 0.8749,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "windows_description": {
+     "non_null": 23568100,
+     "distinct": 45,
+     "modal_frequency": 17921492,
+     "gini": 0.9532,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "windows_energy_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 11993645,
+     "gini": 0.5485,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "windows_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 11993645,
+     "gini": 0.5485,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "floor_env_eff": {
+     "non_null": 23568144,
+     "distinct": 6,
+     "modal_frequency": 21362860,
+     "gini": 0.7971,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "region": {
+     "non_null": 23525642,
+     "distinct": 11,
+     "modal_frequency": 3527071,
+     "gini": 0.2602,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "country": {
+     "non_null": 23568263,
+     "distinct": 3,
+     "modal_frequency": 22364754,
+     "gini": 0.6326,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "uprn": {
+     "non_null": 23263265,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "uprn_source": {
+     "non_null": 23263302,
+     "distinct": 2,
+     "modal_frequency": 21396013,
+     "gini": 0.4197,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    }
+   },
+   "france_dpe03existant": {
+    "numero_dpe": {
+     "non_null": 3857497,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "date_etablissement_dpe": {
+     "non_null": 3857497,
+     "distinct": 1846,
+     "modal_frequency": 5460,
+     "gini": 0.3456,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "date_visite_diagnostiqueur": {
+     "non_null": 3857497,
+     "distinct": 1856,
+     "modal_frequency": 9488,
+     "gini": 0.4118,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "etiquette_dpe": {
+     "non_null": 3857497,
+     "distinct": 7,
+     "modal_frequency": 1472390,
+     "gini": 0.4813,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "identifiant_ban": {
+     "non_null": 3855808,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "score_ban": {
+     "non_null": 3857497,
+     "distinct": 96,
+     "modal_frequency": 166670,
+     "gini": 0.5128,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0208,
+     "flagged": false
+    },
+    "type_batiment": {
+     "non_null": 3857497,
+     "distinct": 3,
+     "modal_frequency": 2370285,
+     "gini": 0.3932,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "code_departement_ban": {
+     "non_null": 3857497,
+     "distinct": 34,
+     "modal_frequency": 470946,
+     "gini": 0.4439,
+     "date_parse_rate": 0.2941,
+     "numeric_parse_rate": 0.9412,
+     "geography_share": 1.0,
+     "flagged": false
+    },
+    "version_dpe": {
+     "non_null": 3857497,
+     "distinct": 9,
+     "modal_frequency": 951139,
+     "gini": 0.4245,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.2222,
+     "flagged": false
+    },
+    "surface_habitable_logement": {
+     "non_null": 3761561,
+     "distinct": 6240,
+     "modal_frequency": 28041,
+     "gini": 0.8584,
+     "date_parse_rate": 0.0006,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.13,
+     "flagged": false
+    },
+    "complement_adresse_logement": {
+     "non_null": 2060565,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "numero_etage_appartement": {
+     "non_null": 3214027,
+     "distinct": 42,
+     "modal_frequency": 2962606,
+     "gini": 0.967,
+     "date_parse_rate": 0.0021,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.8095,
+     "flagged": false
+    },
+    "complement_adresse_batiment": {
+     "non_null": 2626059,
+     "distinct": ">200001",
+     "modal_frequency": null,
+     "gini": null,
+     "date_parse_rate": null,
+     "numeric_parse_rate": null,
+     "geography_share": null,
+     "flagged": false,
+     "reason": "cardinality above the flag window"
+    },
+    "periode_construction": {
+     "non_null": 3857497,
+     "distinct": 10,
+     "modal_frequency": 1149014,
+     "gini": 0.4545,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "annee_construction": {
+     "non_null": 2205479,
+     "distinct": 494,
+     "modal_frequency": 122026,
+     "gini": 0.881,
+     "date_parse_rate": 1.0,
+     "numeric_parse_rate": 1.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "type_energie_principale_chauffage": {
+     "non_null": 3857497,
+     "distinct": 15,
+     "modal_frequency": 1843764,
+     "gini": 0.8153,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": false
+    },
+    "type_generateur_chauffage_principal": {
+     "non_null": 865363,
+     "distinct": 145,
+     "modal_frequency": 109241,
+     "gini": 0.8722,
+     "date_parse_rate": 0.0,
+     "numeric_parse_rate": 0.0,
+     "geography_share": 0.0,
+     "flagged": true
+    }
+   }
+  },
+  "verdict": "OVERTURNED"
+ },
+ "verdict": "OVERTURNED"
+}

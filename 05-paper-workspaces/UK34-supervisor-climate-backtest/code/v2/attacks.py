@@ -327,9 +327,15 @@ def a3(doclist, vocab, do_landing, label="real"):
     land = a3_landing() if do_landing else []
     land_hits = sum(len(r["links"]) for r in land)
     v = "OVERTURNED" if (total >= 1 or land_hits >= 1) else "SURVIVES"
+    routes = {"find_tables_only": 0, "line_scan_block": 0}
+    for hs in per.values():
+        for h in hs:
+            routes["line_scan_block" if h.get("route") == "line_scan_block"
+                   else "find_tables_only"] += 1
     return {"label": label, "in_document_qualifying_tables": total,
             "per_document": per, "landing_pages": land,
             "landing_machine_readable_hits": land_hits,
+            "route_breakdown": routes,
             "extractor_row_build": "E1 fitz_blocks",
             "extractor_anchor_check": "E2 char_geom",
             "verdict": v}

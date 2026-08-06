@@ -762,4 +762,47 @@ initiating role, and a reason. A falsification condition may be amended only by
 the ADVERSARY, in the open, and never after the statistic it governs has been
 computed.
 
-(no amendments)
+### Amendment 1. 2026-08-06, ADVERSARY, before any statistic is computed. A5 CONTROL-TRUE replaced
+
+REASON. As registered, CONTROL-TRUE compares the enumerator against a reference
+the enumerator itself produced, so parts (a), (b) and (d) return SURVIVES as an
+identity and carry no information. Worse, part (c), the dimension audit, is NOT
+neutralised by the self-reference: it audits `code/` and `RESULTS.md`. If the
+live pipeline does omit an interval window, which is precisely the defect A5
+exists to detect, CONTROL-TRUE returns OVERTURNED, A5 is declared inadmissible
+under section 1, and its real verdict becomes unreportable exactly when the
+attack is working. A control that fails when its attack succeeds is a
+suppression mechanism, not a warrant.
+
+REPLACEMENT CONTROL-TRUE. Build a frozen toy pipeline of three scripts under
+`attacks/toy_pipeline/` that vary three cut dimensions with literal values
+written into loops the `ast` parser must find, and a toy RESULTS text that names
+only windows present in those loops. The analytic minimum over the toy factorial
+is known in closed form. The enumerator, unchanged, must recover it to within
+0.05 percentage points and return an empty dimension audit, so SURVIVES. The
+falsification thresholds of A5 are unchanged. CONTROL-FALSE is unchanged.
+
+### Amendment 2. 2026-08-06, ADVERSARY, before any statistic is computed. A2 de-entangled from A1
+
+REASON. As registered, A2's verdict counts A1's Netherlands arm among "the three
+registers". K2 is a claim about England and Wales and France only, so as written
+it could be recorded WEAKENED on the strength of the Netherlands plus one of its
+own two arms, and it becomes unadjudicable if A1 is ruled inadmissible. A claim
+may not borrow another claim's evidence, and two attacks may not share a
+falsification condition.
+
+REPLACEMENT FALSIFICATION CONDITION for A2, on this attack's two registers only.
+- OVERTURNED if neither England and Wales nor France returns a
+  calendar-restricted MH RR lower 95 per cent bound above 1.00.
+- WEAKENED if exactly one does.
+- SURVIVES if both do.
+The Netherlands result is printed beside these as A1's separate output and does
+not enter this verdict. CONTROL-FALSE is unchanged. CONTROL-TRUE is built for
+the two registers only, real arm sizes, cross-era disagreement probability 0.50
+against 0.30 within era, gaps and bands matched between arms.
+
+### Housekeeping note, 2026-08-06, ADVERSARY
+
+`attacks/ATTACK-REGISTER-V2 2.md` is a byte-identical stray copy of this file
+made by the file system, not a second register. It is left in place rather than
+deleted; the authority is `ATTACK-REGISTER-V2.md`.

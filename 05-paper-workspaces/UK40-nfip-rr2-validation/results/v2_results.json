@@ -1,1557 +1,2127 @@
 {
   "paper": "UK-40",
-  "protocol": "adversarial v2",
+  "protocol": "adversarial v2, pass 2",
   "register": "attacks/ATTACK-REGISTER-V2.md",
-  "run_utc": "2026-08-06T11:14:51+00:00",
   "seed": 0,
+  "bootstrap_draws": 1000,
   "python": "3.13.11",
-  "numpy": "2.4.6",
-  "pandas": "3.0.3",
-  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "note": "Both positive controls were built and run before the real data was touched for every attack. An attack whose claim-false control did not return OVERTURNED, or whose claim-true control did not return SURVIVES, is reported as INADMISSIBLE and its real result was not computed.",
   "attacks": {
-    "ATT-1": {
-      "attack": "ATT-1",
-      "claim": "K2",
-      "control_false_verdict": "SURVIVES",
-      "control_true_verdict": "SURVIVES",
-      "attack_admissible": false,
+    "att1": {
+      "attack": "A1",
+      "claim": "C1",
       "control_false": {
-        "tag": "control_false",
-        "cells": 973,
-        "tracts": 522,
-        "baseline_delta": 0.09345865769388928,
-        "targets": {
-          "0.033": {
-            "lambda": 0.0,
-            "delta_achieved": 0.09345865769388928,
-            "solved": false,
-            "ci_lo": 0.00950472542612249,
-            "ci_hi": 0.15119686951517392,
-            "se": 0.03651486136740127,
-            "excludes_zero": true
-          },
-          "0.05": {
-            "lambda": 0.0,
-            "delta_achieved": 0.09345865769388928,
-            "solved": false,
-            "ci_lo": 0.00950472542612249,
-            "ci_hi": 0.15119686951517392,
-            "se": 0.03651486136740127,
-            "excludes_zero": true
-          },
-          "0.1": {
-            "lambda": 0.015625,
-            "delta_achieved": 0.09834331771136084,
-            "solved": true,
-            "ci_lo": 0.01615075007117302,
-            "ci_hi": 0.15728460360943933,
-            "se": 0.036548178443231084,
-            "excludes_zero": true
-          }
-        },
-        "verdict": "SURVIVES"
-      },
-      "control_true": {
-        "tag": "control_true",
-        "cells": 206511,
-        "tracts": 109260,
-        "baseline_delta": 0.011800847421501559,
-        "targets": {
-          "0.033": {
-            "lambda": 0.0625,
-            "delta_achieved": 0.03426179962580911,
-            "solved": true,
-            "ci_lo": 0.025935156436223107,
-            "ci_hi": 0.041232765595843296,
-            "se": 0.003779910566520465,
-            "excludes_zero": true
-          },
-          "0.05": {
-            "lambda": 0.109375,
-            "delta_achieved": 0.05009955037561531,
-            "solved": true,
-            "ci_lo": 0.04173107716565847,
-            "ci_hi": 0.05711849032802897,
-            "se": 0.0038323024569446975,
-            "excludes_zero": true
-          },
-          "0.1": {
-            "lambda": 0.28125,
-            "delta_achieved": 0.09860675315075518,
-            "solved": true,
-            "ci_lo": 0.09030495180534759,
-            "ci_hi": 0.10616924522562463,
-            "se": 0.00409061216102636,
-            "excludes_zero": true
-          }
-        },
-        "verdict": "SURVIVES"
-      },
-      "real": null,
-      "verdict": "INADMISSIBLE"
-    },
-    "ATT-2": {
-      "attack": "ATT-2",
-      "claim": "K3",
-      "control_false_verdict": "OVERTURNED",
-      "control_true_verdict": "SURVIVES",
-      "attack_admissible": true,
-      "control_false": {
-        "tag": "control_false",
-        "levels": {
-          "state": {
-            "level": "state",
-            "n_units": 4,
-            "dbar": 0.039734484338060004,
-            "n_pos": 4,
-            "expo_share_pos": 1.0,
-            "pooled_d": 0.05880171082907093
-          },
-          "county": {
-            "level": "county",
-            "n_units": 10,
-            "dbar": 0.005290813011862711,
-            "n_pos": 6,
-            "expo_share_pos": 0.42803752794159305,
-            "pooled_d": 0.025225920533430535
-          },
-          "tract": {
-            "level": "tract",
-            "n_units": 13,
-            "dbar": 0.0,
-            "n_pos": 0,
-            "expo_share_pos": 0.0,
-            "pooled_d": 0.020363169904380585
-          }
-        },
-        "states": {
-          "FL": {
-            "estimable": true,
-            "d": 0.03967855393083575,
-            "ci_lo": 0.011057538689157381,
-            "ci_hi": 0.06405300168752048,
-            "se": 0.013191479576244081,
-            "n_leg": 1682.0,
-            "n_rr2": 48338.0
-          },
-          "NC": {
-            "estimable": true,
-            "d": 0.039852247942084085,
-            "ci_lo": -0.16906619387524002,
-            "ci_hi": 0.1378869690474656,
-            "se": 0.0807925662873598,
-            "n_leg": 30.0,
-            "n_rr2": 320.0
-          },
-          "SC": {
-            "estimable": true,
-            "d": 0.041095607153719294,
-            "ci_lo": -0.0192298170302105,
-            "ci_hi": 0.09786627652146469,
-            "se": 0.030686582753176945,
-            "n_leg": 56.0,
-            "n_rr2": 1171.0
-          },
-          "TX": {
-            "estimable": true,
-            "d": 0.03951462204252287,
-            "ci_lo": -0.03970573005825133,
-            "ci_hi": 0.11898880241465562,
-            "se": 0.041629665834555754,
-            "n_leg": 66.0,
-            "n_rr2": 458.0
-          },
-          "MS": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 15.0,
-            "n_rr2": 127.0
-          },
-          "PR": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 3.0,
-            "n_rr2": 48.0
-          }
-        },
-        "n_states_exceeding": 4,
-        "pooled_d_all": 0.059560485658742945,
+        "G_min": 0.17709968735993017,
+        "neg_max": 11,
         "verdict": "OVERTURNED",
-        "lambdas": {
-          "FL": {
-            "lambda": 0.140625,
-            "d_achieved": 0.03967855393083575,
-            "solved": true
-          },
-          "MS": {
-            "lambda": 0.59375,
-            "d_achieved": 0.03904195162358315,
-            "solved": true
-          },
-          "NC": {
-            "lambda": 0.1796875,
-            "d_achieved": 0.039852247942084085,
-            "solved": true
-          },
-          "PR": {
-            "lambda": 0.10239614011454651,
-            "d_achieved": 0.037433379816690704,
-            "solved": false
-          },
-          "SC": {
-            "lambda": 0.1875,
-            "d_achieved": 0.041095607153719294,
-            "solved": true
-          },
-          "TX": {
-            "lambda": 0.203125,
-            "d_achieved": 0.03951462204252287,
-            "solved": true
-          }
+        "variants": {
+          "V0": [
+            0.1863927224512662,
+            11
+          ],
+          "V1": [
+            0.19125642219139383,
+            9
+          ],
+          "V2": [
+            0.21655938321315774,
+            11
+          ],
+          "V3": [
+            0.17709968735993017,
+            11
+          ]
         }
       },
       "control_true": {
-        "tag": "control_true",
-        "levels": {
-          "state": {
-            "level": "state",
-            "n_units": 4,
-            "dbar": -0.020061226918470926,
-            "n_pos": 0,
-            "expo_share_pos": 0.0,
-            "pooled_d": 0.006697270979833414
-          },
-          "county": {
-            "level": "county",
-            "n_units": 10,
-            "dbar": -0.03787855129592841,
-            "n_pos": 2,
-            "expo_share_pos": 0.061304571366391364,
-            "pooled_d": -0.009597389279558999
-          },
-          "tract": {
-            "level": "tract",
-            "n_units": 13,
-            "dbar": 0.0,
-            "n_pos": 0,
-            "expo_share_pos": 0.0,
-            "pooled_d": 0.019327542480485183
-          }
-        },
-        "states": {
-          "FL": {
-            "estimable": true,
-            "d": -0.01954319834515894,
-            "ci_lo": -0.04641076869809425,
-            "ci_hi": 0.003755750278373952,
-            "se": 0.012811368480596217,
-            "n_leg": 1682.0,
-            "n_rr2": 48338.0
-          },
-          "NC": {
-            "estimable": true,
-            "d": -0.020727597583316104,
-            "ci_lo": -0.22301706371422997,
-            "ci_hi": 0.08016354283920227,
-            "se": 0.08028512481251159,
-            "n_leg": 30.0,
-            "n_rr2": 320.0
-          },
-          "SC": {
-            "estimable": true,
-            "d": -0.018929165312647767,
-            "ci_lo": -0.09617706827099225,
-            "ci_hi": 0.041804380262021254,
-            "se": 0.03550416933974949,
-            "n_leg": 56.0,
-            "n_rr2": 1171.0
-          },
-          "TX": {
-            "estimable": true,
-            "d": -0.02100539541859192,
-            "ci_lo": -0.10270132373145477,
-            "ci_hi": 0.05941896265760535,
-            "se": 0.041596270841149925,
-            "n_leg": 66.0,
-            "n_rr2": 458.0
-          },
-          "MS": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 15.0,
-            "n_rr2": 127.0
-          },
-          "PR": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 3.0,
-            "n_rr2": 48.0
-          }
-        },
-        "n_states_exceeding": 0,
-        "pooled_d_all": 0.006737197277788209,
+        "G_min": 0.07185097497015401,
+        "neg_max": 2,
+        "verdict": "OVERTURNED",
+        "variants": {
+          "V0": [
+            0.11278367455515945,
+            0
+          ],
+          "V1": [
+            0.1775301618683452,
+            0
+          ],
+          "V2": [
+            0.10515126628414795,
+            0
+          ],
+          "V3": [
+            0.07185097497015401,
+            2
+          ]
+        }
+      },
+      "admissible": false,
+      "verdict": "INADMISSIBLE",
+      "claim_text": "C1 claims-side regime share exceeds in-force exposure share in every month of the 2022 phase-in"
+    },
+    "att2": {
+      "attack": "A2",
+      "claim": "C2",
+      "strata_frame": {
+        "strata": 409239,
+        "claims_joined": 52860,
+        "claims_total": 52986
+      },
+      "control_false": {
+        "R_std": 47.79307122557984,
+        "S": 0.8040441739729289,
+        "crude_ratio": 86.76855128758896,
+        "strata_total": 409239,
+        "strata_retained": 64594,
+        "claims_rr2_retained": 48340.0,
+        "claims_leg_retained": 772.0,
+        "ci": [
+          44.638830951724366,
+          51.26718390449005
+        ],
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "R_std": 0.8959824965377773,
+        "S": 0.7236998443314141,
+        "crude_ratio": 47.96706169314073,
+        "strata_total": 409239,
+        "strata_retained": 70723,
+        "claims_rr2_retained": 10405.0,
+        "claims_leg_retained": 237.0,
+        "ci": [
+          0.7909558858953633,
+          1.0356116690011998
+        ],
         "verdict": "SURVIVES",
-        "lambdas": {
-          "FL": {
-            "lambda": -0.03125,
-            "d_achieved": -0.01954319834515894,
-            "solved": true
-          },
-          "MS": {
-            "lambda": 0.484375,
-            "d_achieved": -0.021159985924879887,
-            "solved": true
-          },
-          "NC": {
-            "lambda": 0.046875,
-            "d_achieved": -0.020727597583316104,
-            "solved": true
-          },
-          "PR": {
-            "lambda": -0.0625,
-            "d_achieved": -0.0187064903255465,
-            "solved": true
-          },
-          "SC": {
-            "lambda": -0.0546875,
-            "d_achieved": -0.018929165312647767,
-            "solved": true
-          },
-          "TX": {
-            "lambda": 0.0859375,
-            "d_achieved": -0.02100539541859192,
-            "solved": true
-          }
-        }
+        "tilt_d": 0.5176470588235295,
+        "crude_target": 48.99673084819438
       },
+      "admissible": true,
       "real": {
-        "tag": "real",
-        "levels": {
-          "state": {
-            "level": "state",
-            "n_units": 4,
-            "dbar": -0.02753295715340313,
-            "n_pos": 0,
-            "expo_share_pos": 0.0,
-            "pooled_d": 0.016321932632209823
-          },
-          "county": {
-            "level": "county",
-            "n_units": 10,
-            "dbar": -0.048949499953051465,
-            "n_pos": 4,
-            "expo_share_pos": 0.3151428004196479,
-            "pooled_d": -0.002624281857779187
-          },
-          "tract": {
-            "level": "tract",
-            "n_units": 13,
-            "dbar": 0.0,
-            "n_pos": 0,
-            "expo_share_pos": 0.0,
-            "pooled_d": 0.019327542480485183
-          }
-        },
-        "states": {
-          "FL": {
-            "estimable": true,
-            "d": -0.008181903020237136,
-            "ci_lo": -0.03454655753038127,
-            "ci_hi": 0.015541463516434765,
-            "se": 0.01272549327869324,
-            "n_leg": 1682.0,
-            "n_rr2": 48338.0
-          },
-          "NC": {
-            "estimable": true,
-            "d": -0.03311326562980388,
-            "ci_lo": -0.24048184324540217,
-            "ci_hi": 0.07078051221294525,
-            "se": 0.0818799816214761,
-            "n_leg": 30.0,
-            "n_rr2": 320.0
-          },
-          "SC": {
-            "estimable": true,
-            "d": -0.00028343223408666685,
-            "ci_lo": -0.07661999014830391,
-            "ci_hi": 0.06346824248571042,
-            "se": 0.035265165089100235,
-            "n_leg": 56.0,
-            "n_rr2": 1171.0
-          },
-          "TX": {
-            "estimable": true,
-            "d": -0.06266050478726892,
-            "ci_lo": -0.14523366841913946,
-            "ci_hi": 0.017486702796458788,
-            "se": 0.04166738436265369,
-            "n_leg": 66.0,
-            "n_rr2": 458.0
-          },
-          "MS": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 15.0,
-            "n_rr2": 127.0
-          },
-          "PR": {
-            "estimable": false,
-            "reason": "below 20 legacy claims",
-            "n_leg": 3.0,
-            "n_rr2": 48.0
-          }
-        },
-        "n_states_exceeding": 0,
-        "pooled_d_all": 0.01612452528679742,
-        "verdict": "SURVIVES"
+        "R_std": 20.617590659630473,
+        "S": 0.8040441739729289,
+        "crude_ratio": 47.3068444967826,
+        "strata_total": 409239,
+        "strata_retained": 64594,
+        "claims_rr2_retained": 47046.0,
+        "claims_leg_retained": 1665.0,
+        "ci": [
+          17.877227581190102,
+          24.235594527346127
+        ],
+        "verdict": "OVERTURNED"
       },
-      "verdict": "SURVIVES"
+      "verdict": "OVERTURNED",
+      "claim_text": "C2 the 48-fold RR2.0 to legacy frequency gap is composition, not risk"
     },
-    "ATT-3": {
-      "attack": "ATT-3",
-      "claim": "K4",
-      "ian_tracts": 1508,
-      "control_false_verdict": "OVERTURNED",
-      "control_true_verdict": "SURVIVES",
-      "attack_admissible": true,
+    "att3": {
+      "attack": "A3",
+      "claim": "C3",
+      "factorial_cells": 128,
+      "dims": {
+        "geo": [
+          "tract",
+          "bg"
+        ],
+        "min_pol": [
+          5,
+          10,
+          20,
+          50
+        ],
+        "score": [
+          "rate",
+          "prem",
+          "bldrate",
+          "resid"
+        ],
+        "year": [
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
       "control_false": {
-        "tag": "control_false",
-        "cuts": {
-          "a_outside_I_all": {
-            "auc_rr2": 0.9659385283071582,
-            "auc_legacy": 0.7035844605175027,
-            "delta": 0.26235406778965553,
-            "claims_rr2": 1412.0,
-            "claims_legacy": 157.0,
-            "cells": 17832
+        "per_year": {
+          "2022": {
+            "auc_max": 0.8724279032875235,
+            "cell": "bg/min50/rate",
+            "cells": 6006,
+            "attritional_claims": 963.0
           },
-          "b_inside_I_nonIan": {
-            "auc_rr2": 0.9221249388147982,
-            "auc_legacy": 0.46342030298131737,
-            "delta": 0.4587046358334808,
-            "claims_rr2": 2136.0,
-            "claims_legacy": 94.0,
-            "cells": 2837
+          "2023": {
+            "auc_max": 0.8224924343989778,
+            "cell": "bg/min50/resid",
+            "cells": 9297,
+            "attritional_claims": 1233.0
           },
-          "c_nonIan_everywhere": {
-            "auc_rr2": 0.9579462115080347,
-            "auc_legacy": 0.6386954394352663,
-            "delta": 0.3192507720727684,
-            "claims_rr2": 3548.0,
-            "claims_legacy": 251.0,
-            "cells": 20669
+          "2024": {
+            "auc_max": 0.7746028225616025,
+            "cell": "bg/min50/prem",
+            "cells": 9282,
+            "attritional_claims": 1387.0
+          },
+          "2025": {
+            "auc_max": 0.836148396067387,
+            "cell": "bg/min50/resid",
+            "cells": 8971,
+            "attritional_claims": 839.0
           }
         },
-        "auc_b_rr2": 0.9221249388147982,
+        "n_years_ge_070": 4,
+        "n_years_ge_065": 4,
+        "n_cells_evaluated": 128,
         "verdict": "OVERTURNED"
       },
       "control_true": {
-        "tag": "control_true",
-        "cuts": {
-          "a_outside_I_all": {
-            "auc_rr2": 0.5083007522913787,
-            "auc_legacy": 0.7035844605175027,
-            "delta": -0.19528370822612395,
-            "claims_rr2": 1412.0,
-            "claims_legacy": 157.0,
-            "cells": 17832
-          },
-          "b_inside_I_nonIan": {
-            "auc_rr2": 0.6785767623380947,
-            "auc_legacy": 0.46342030298131737,
-            "delta": 0.21515645935677735,
-            "claims_rr2": 2136.0,
-            "claims_legacy": 94.0,
-            "cells": 2837
-          },
-          "c_nonIan_everywhere": {
-            "auc_rr2": 0.7112023924074591,
-            "auc_legacy": 0.6386954394352663,
-            "delta": 0.07250695297219278,
-            "claims_rr2": 3548.0,
-            "claims_legacy": 251.0,
-            "cells": 20669
-          }
-        },
-        "auc_b_rr2": 0.6785767623380947,
-        "verdict": "SURVIVES"
-      },
-      "real": {
-        "tag": "real",
-        "cuts": {
-          "a_outside_I_all": {
-            "auc_rr2": 0.6474611061485993,
-            "auc_legacy": 0.7035844605175027,
-            "delta": -0.056123354368903366,
-            "claims_rr2": 1412.0,
-            "claims_legacy": 157.0,
-            "cells": 17832
-          },
-          "b_inside_I_nonIan": {
-            "auc_rr2": 0.5262382293372209,
-            "auc_legacy": 0.46342030298131737,
-            "delta": 0.0628179263559035,
-            "claims_rr2": 2136.0,
-            "claims_legacy": 94.0,
-            "cells": 2837
-          },
-          "c_nonIan_everywhere": {
-            "auc_rr2": 0.649543157920696,
-            "auc_legacy": 0.6386954394352663,
-            "delta": 0.010847718485429647,
-            "claims_rr2": 3548.0,
-            "claims_legacy": 251.0,
-            "cells": 20669
-          }
-        },
-        "auc_b_rr2": 0.5262382293372209,
-        "verdict": "SURVIVES"
-      },
-      "verdict": "SURVIVES"
-    },
-    "ATT-4": {
-      "attack": "ATT-4",
-      "claim": "K5",
-      "label_diagnostic": {
-        "null_event_share_by_year": {
-          "2022": 0.0391,
-          "2023": 0.1794,
-          "2024": 0.021,
-          "2025": 0.683
-        },
-        "n_months": 48,
-        "max_month_on_month_change": 0.9779,
-        "max_change_month": "2023-08"
-      },
-      "control_false_verdict": "OVERTURNED",
-      "control_true_verdict": "WEAKENED",
-      "attack_admissible": false,
-      "control_false": {
-        "tag": "control_false",
-        "years": {
+        "per_year": {
           "2022": {
-            "diffuse_auc": 0.9347650448139007,
-            "diffuse_claims": 6473.0,
-            "clustered_claims": 43356.0,
-            "cells": 5966,
-            "q5_over_q1_diffuse_lr": null,
-            "quintile_diffuse_lr": [
-              0.0,
-              0.0,
-              0.00438,
-              0.06908,
-              1.82582
-            ]
+            "auc_max": 0.5287981315582087,
+            "cell": "tract/min5/resid",
+            "cells": 8445,
+            "attritional_claims": 1217.0
           },
           "2023": {
-            "diffuse_auc": 0.9587042705002861,
-            "diffuse_claims": 6213.0,
-            "clustered_claims": 4802.0,
+            "auc_max": 0.5309842194995259,
+            "cell": "tract/min20/resid",
             "cells": 7200,
-            "q5_over_q1_diffuse_lr": null,
-            "quintile_diffuse_lr": [
-              0.0,
-              0.0,
-              0.0,
-              0.00842,
-              0.87437
-            ]
+            "attritional_claims": 1401.0
           },
           "2024": {
-            "diffuse_auc": 0.9299188095800315,
-            "diffuse_claims": 18631.0,
-            "clustered_claims": 64172.0,
+            "auc_max": 0.5495148519590559,
+            "cell": "tract/min20/bldrate",
             "cells": 7159,
-            "q5_over_q1_diffuse_lr": null,
-            "quintile_diffuse_lr": [
-              0.0,
-              0.0,
-              0.00978,
-              0.0894,
-              1.76655
-            ]
+            "attritional_claims": 1657.0
           },
           "2025": {
-            "diffuse_auc": 0.9587523236432759,
-            "diffuse_claims": 886.0,
-            "clustered_claims": 534.0,
-            "cells": 6762,
-            "q5_over_q1_diffuse_lr": null,
-            "quintile_diffuse_lr": [
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.05086
+            "auc_max": 0.5591220627234391,
+            "cell": "tract/min10/prem",
+            "cells": 7850,
+            "attritional_claims": 1006.0
+          }
+        },
+        "n_years_ge_070": 0,
+        "n_years_ge_065": 0,
+        "n_cells_evaluated": 128,
+        "verdict": "SURVIVES"
+      },
+      "admissible": true,
+      "real": {
+        "per_year": {
+          "2022": {
+            "auc_max": 0.6555366802921332,
+            "cell": "bg/min50/rate",
+            "cells": 6006,
+            "attritional_claims": 963.0
+          },
+          "2023": {
+            "auc_max": 0.5718627588898559,
+            "cell": "bg/min50/rate",
+            "cells": 9297,
+            "attritional_claims": 1233.0
+          },
+          "2024": {
+            "auc_max": 0.6407664284426519,
+            "cell": "bg/min50/rate",
+            "cells": 9282,
+            "attritional_claims": 1387.0
+          },
+          "2025": {
+            "auc_max": 0.5524110157166681,
+            "cell": "bg/min10/rate",
+            "cells": 15793,
+            "attritional_claims": 984.0
+          }
+        },
+        "n_years_ge_070": 0,
+        "n_years_ge_065": 1,
+        "n_cells_evaluated": 128,
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES",
+      "claim_text": "C3 neither tariff ranks attritional loss"
+    },
+    "att4": {
+      "attack": "A4",
+      "claim": "C4",
+      "sigma_noise": {
+        "all/RR2": 1.5,
+        "all/legacy": 0.7,
+        "ex_named/RR2": 0.7,
+        "ex_named/legacy": 1.5,
+        "zone_A/RR2": 1.5,
+        "zone_A/legacy": 1.0,
+        "zone_X/RR2": 1.0,
+        "zone_X/legacy": 2.5
+      },
+      "target_bootstrap_dispersion": {
+        "all/RR2": 0.20203349109341864,
+        "all/legacy": 0.36392908141959834,
+        "ex_named/RR2": 0.25713323606523825,
+        "ex_named/legacy": 3.812188397165671,
+        "zone_A/RR2": 0.2367840178832235,
+        "zone_A/legacy": 0.9192796928480224,
+        "zone_X/RR2": 0.2516050218277484,
+        "zone_X/legacy": 2.4221322583950213
+      },
+      "control_false": {
+        "combos": {
+          "all/RR2": {
+            "M": 0.001,
+            "claims": 50462.0,
+            "cells": 9867,
+            "quintile_lr": [
+              9.1978,
+              7.1191,
+              6.3062,
+              8.5177,
+              5.2307
+            ]
+          },
+          "all/legacy": {
+            "M": 0.006,
+            "claims": 1852.0,
+            "cells": 10802,
+            "quintile_lr": [
+              0.0906,
+              0.1391,
+              0.1559,
+              0.1029,
+              0.1259
+            ]
+          },
+          "ex_named/RR2": {
+            "M": 0.0,
+            "claims": 1678.0,
+            "cells": 9867,
+            "quintile_lr": [
+              0.0619,
+              0.0192,
+              0.0529,
+              0.0421,
+              0.0295
+            ]
+          },
+          "ex_named/legacy": {
+            "M": 0.003,
+            "claims": 172.0,
+            "cells": 10802,
+            "quintile_lr": [
+              0.001,
+              0.0013,
+              0.0029,
+              0.0007,
+              0.0013
+            ]
+          },
+          "zone_A/RR2": {
+            "M": 0.002,
+            "claims": 42997.0,
+            "cells": 5256,
+            "quintile_lr": [
+              9.261,
+              8.5974,
+              15.529,
+              7.8439,
+              10.2458
+            ]
+          },
+          "zone_A/legacy": {
+            "M": 0.0,
+            "claims": 1477.0,
+            "cells": 5878,
+            "quintile_lr": [
+              0.2382,
+              0.0904,
+              0.259,
+              0.173,
+              0.1381
+            ]
+          },
+          "zone_X/RR2": {
+            "M": 0.0,
+            "claims": 4330.0,
+            "cells": 6979,
+            "quintile_lr": [
+              0.5927,
+              1.0181,
+              0.9622,
+              1.2302,
+              0.4935
+            ]
+          },
+          "zone_X/legacy": {
+            "M": 0.0,
+            "claims": 262.0,
+            "cells": 7989,
+            "quintile_lr": [
+              0.0057,
+              0.0116,
+              0.0838,
+              0.0294,
+              0.0055
             ]
           }
         },
-        "n_years_over_0700": 4,
+        "M_min": 0.0,
+        "argmin": "ex_named/RR2",
+        "underpowered_excluded": [],
         "verdict": "OVERTURNED"
       },
       "control_true": {
-        "tag": "control_true",
-        "years": {
-          "2022": {
-            "diffuse_auc": 0.5368531498264485,
-            "diffuse_claims": 6473.0,
-            "clustered_claims": 43356.0,
-            "cells": 5966,
-            "q5_over_q1_diffuse_lr": 0.8156343911979893,
-            "quintile_diffuse_lr": [
-              0.51354,
-              0.41997,
-              0.24231,
-              0.68566,
-              0.41886
+        "combos": {
+          "all/RR2": {
+            "M": 0.826,
+            "claims": 50462.0,
+            "cells": 9867,
+            "quintile_lr": [
+              0.0717,
+              0.3528,
+              0.6465,
+              1.5849,
+              2.097
             ]
           },
-          "2023": {
-            "diffuse_auc": 0.42452525136350383,
-            "diffuse_claims": 6213.0,
-            "clustered_claims": 4802.0,
-            "cells": 7200,
-            "q5_over_q1_diffuse_lr": 0.3795911802689639,
-            "quintile_diffuse_lr": [
-              0.49146,
-              0.29024,
-              0.16771,
-              0.10786,
-              0.18655
+          "all/legacy": {
+            "M": 0.925,
+            "claims": 1852.0,
+            "cells": 10802,
+            "quintile_lr": [
+              0.0055,
+              0.0366,
+              0.1473,
+              0.5114,
+              0.709
             ]
           },
-          "2024": {
-            "diffuse_auc": 0.6720618853245116,
-            "diffuse_claims": 18631.0,
-            "clustered_claims": 64172.0,
-            "cells": 7159,
-            "q5_over_q1_diffuse_lr": 2.8643212768708275,
-            "quintile_diffuse_lr": [
-              0.30229,
-              0.5739,
-              0.50483,
-              0.52352,
-              0.86586
+          "ex_named/RR2": {
+            "M": 0.678,
+            "claims": 1678.0,
+            "cells": 9867,
+            "quintile_lr": [
+              0.0238,
+              0.1506,
+              0.2692,
+              0.5744,
+              0.6412
             ]
           },
-          "2025": {
-            "diffuse_auc": 0.5596947293830224,
-            "diffuse_claims": 886.0,
-            "clustered_claims": 534.0,
-            "cells": 6762,
-            "q5_over_q1_diffuse_lr": 2.3379216489426002,
-            "quintile_diffuse_lr": [
-              0.00812,
-              0.00647,
-              0.01443,
-              0.0119,
-              0.01898
+          "ex_named/legacy": {
+            "M": 0.013,
+            "claims": 172.0,
+            "cells": 10802,
+            "quintile_lr": [
+              0.0008,
+              0.0005,
+              0.0271,
+              0.0597,
+              0.0135
+            ]
+          },
+          "zone_A/RR2": {
+            "M": 0.63,
+            "claims": 42997.0,
+            "cells": 5256,
+            "quintile_lr": [
+              0.1153,
+              0.3812,
+              1.0144,
+              1.5428,
+              1.934
+            ]
+          },
+          "zone_A/legacy": {
+            "M": 0.658,
+            "claims": 1477.0,
+            "cells": 5878,
+            "quintile_lr": [
+              0.0057,
+              0.1811,
+              0.3436,
+              0.5866,
+              0.9318
+            ]
+          },
+          "zone_X/RR2": {
+            "M": 0.807,
+            "claims": 4330.0,
+            "cells": 6979,
+            "quintile_lr": [
+              0.0689,
+              0.1686,
+              0.2677,
+              0.4284,
+              0.7322
+            ]
+          },
+          "zone_X/legacy": {
+            "M": 0.112,
+            "claims": 262.0,
+            "cells": 7989,
+            "quintile_lr": [
+              0.0001,
+              0.0034,
+              0.003,
+              0.0536,
+              0.0255
             ]
           }
         },
-        "n_years_over_0700": 0,
+        "M_min": 0.013,
+        "argmin": "ex_named/legacy",
+        "underpowered_excluded": [],
+        "verdict": "OVERTURNED"
+      },
+      "admissible": false,
+      "verdict": "INADMISSIBLE",
+      "claim_text": "C4 within each regime premium is monotone on realised loss across exposure-weighted quintiles"
+    },
+    "att5": {
+      "attack": "A5",
+      "claim": "C5",
+      "control_false": {
+        "D": {
+          "exposure": 0.00015560744817860045,
+          "legacy_claims": 0.00012598912521353265,
+          "drop_thin_states": 0.00017562471448687037
+        },
+        "pooled_delta_auc": 0.002810433391558287,
+        "states_used": [
+          "FL",
+          "MS",
+          "NC",
+          "PR",
+          "SC",
+          "TX"
+        ],
+        "ci_exposure": [
+          -0.0005521185290887594,
+          0.0008890852175061731
+        ],
+        "interval_includes_zero": true,
+        "any_spec_below_0.010": true,
+        "D_exposure": 0.00015560744817860045,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "D": {
+          "exposure": 0.28214953203652315,
+          "legacy_claims": 0.2820849839935352,
+          "drop_thin_states": 0.28218495461647874
+        },
+        "pooled_delta_auc": 0.28400499032831106,
+        "states_used": [
+          "FL",
+          "MS",
+          "NC",
+          "PR",
+          "SC",
+          "TX"
+        ],
+        "ci_exposure": [
+          0.2728162500103006,
+          0.2910296026782686
+        ],
+        "interval_includes_zero": false,
+        "any_spec_below_0.010": false,
+        "D_exposure": 0.28214953203652315,
+        "verdict": "SURVIVES"
+      },
+      "admissible": true,
+      "real": {
+        "D": {
+          "exposure": 0.04976048779438305,
+          "legacy_claims": 0.02847046135552505,
+          "drop_thin_states": 0.024306428307034667
+        },
+        "pooled_delta_auc": 0.01612452528679731,
+        "states_used": [
+          "FL",
+          "MS",
+          "NC",
+          "PR",
+          "SC",
+          "TX"
+        ],
+        "ci_exposure": [
+          0.02322566095753909,
+          0.07754574380346171
+        ],
+        "interval_includes_zero": false,
+        "any_spec_below_0.010": false,
+        "D_exposure": 0.04976048779438305,
+        "verdict": "SURVIVES"
+      },
+      "verdict": "SURVIVES",
+      "claim_text": "C5 the pooled positive delta_AUC is an aggregation artefact"
+    },
+    "att6": {
+      "attack": "A6",
+      "claim": "C6",
+      "space": 96,
+      "dims": {
+        "geo": [
+          "tract",
+          "bg"
+        ],
+        "min_pol": [
+          5,
+          10,
+          20,
+          50
+        ],
+        "weighting": [
+          "expo",
+          "unweighted"
+        ],
+        "disc": [
+          "auc",
+          "pauc",
+          "lift"
+        ],
+        "window": [
+          "W1",
+          "H1"
+        ]
+      },
+      "control_false": {
+        "T_max": 0.3033704568044046,
+        "L_at_T_max": 0.2326316316120206,
+        "mde_at_T_max": 0.09133550549107915,
+        "cell_at_T_max": "bg/W1/min5/unweighted/pauc",
+        "n_cells": 96,
+        "tau": 0.033,
+        "mde_gate": 0.033,
+        "n_cells_mde_le_gate": 7,
+        "n_cells_significant_positive": 5,
+        "significant_cells": [
+          "tract/W1/min5/unweighted/lift",
+          "tract/W1/min10/unweighted/lift",
+          "tract/W1/min20/unweighted/lift",
+          "bg/W1/min5/unweighted/lift",
+          "bg/W1/min10/unweighted/lift"
+        ],
+        "min_mde": 0.024212758936754352,
+        "verdict": "OVERTURNED"
+      },
+      "control_true": {
+        "T_max": 0.31780580652088775,
+        "L_at_T_max": 0.0891813762195331,
+        "mde_at_T_max": 0.2899783092030413,
+        "cell_at_T_max": "bg/H1/min20/unweighted/pauc",
+        "n_cells": 96,
+        "tau": 0.318,
+        "mde_gate": 0.033,
+        "n_cells_mde_le_gate": 12,
+        "n_cells_significant_positive": 0,
+        "significant_cells": [],
+        "min_mde": 0.01839739569891854,
+        "verdict": "SURVIVES"
+      },
+      "control_true_at_registered_tau": {
+        "T_max": 0.31780580652088775,
+        "L_at_T_max": 0.0891813762195331,
+        "mde_at_T_max": 0.2899783092030413,
+        "cell_at_T_max": "bg/H1/min20/unweighted/pauc",
+        "n_cells": 96,
+        "tau": 0.033,
+        "mde_gate": 0.033,
+        "n_cells_mde_le_gate": 12,
+        "n_cells_significant_positive": 0,
+        "significant_cells": [],
+        "min_mde": 0.01839739569891854,
+        "verdict": "OVERTURNED"
+      },
+      "tau_used": 0.318,
+      "admissible": true,
+      "real": {
+        "T_max": 0.07356575752774258,
+        "L_at_T_max": -0.006669111266174448,
+        "mde_at_T_max": 0.10465510144665958,
+        "cell_at_T_max": "tract/W1/min20/unweighted/pauc",
+        "n_cells": 96,
+        "tau": 0.318,
+        "mde_gate": 0.033,
+        "n_cells_mde_le_gate": 15,
+        "n_cells_significant_positive": 0,
+        "significant_cells": [],
+        "min_mde": 0.02187477425750601,
+        "verdict": "SURVIVES"
+      },
+      "real_at_registered_tau": {
+        "T_max": 0.07356575752774258,
+        "L_at_T_max": -0.006669111266174448,
+        "mde_at_T_max": 0.10465510144665958,
+        "cell_at_T_max": "tract/W1/min20/unweighted/pauc",
+        "n_cells": 96,
+        "tau": 0.033,
+        "mde_gate": 0.033,
+        "n_cells_mde_le_gate": 15,
+        "n_cells_significant_positive": 0,
+        "significant_cells": [],
+        "min_mde": 0.02187477425750601,
         "verdict": "WEAKENED"
       },
-      "real": null,
-      "verdict": "INADMISSIBLE"
-    },
-    "ATT-5": {
-      "attack": "ATT-5",
-      "claim": "K6",
-      "n_rows": 248494,
-      "control_false_verdict": "OVERTURNED",
-      "control_true_verdict": "OVERTURNED",
-      "control_true_strip_verdict": "SURVIVES",
-      "attack_admissible": false,
-      "control_false": {
-        "tag": "control_false",
-        "pooled_2015_2021": {
-          "n_regime_coded": 247933,
-          "n_RE": 224134,
-          "pre_pct": 90.40103576369422
+      "real_table": [
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.01602,
+          "lo": -0.00793,
+          "hi": 0.03733,
+          "se": 0.01177,
+          "mde": 0.03296,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "y2015_2019": {
-          "n_regime_coded": 227096,
-          "n_RE": 204563,
-          "pre_pct": 90.0777644696516
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.04609,
+          "lo": -0.13447,
+          "hi": 0.05149,
+          "se": 0.04911,
+          "mde": 0.13751,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "by_loss_year": {
-          "2015": {
-            "n_regime_coded": 15333,
-            "n_RE": 13287,
-            "pre_pct": 86.65623165720994
-          },
-          "2016": {
-            "n_regime_coded": 37668,
-            "n_RE": 33267,
-            "pre_pct": 88.31634278432622
-          },
-          "2017": {
-            "n_regime_coded": 129282,
-            "n_RE": 117166,
-            "pre_pct": 90.62823904333163
-          },
-          "2018": {
-            "n_regime_coded": 26980,
-            "n_RE": 24561,
-            "pre_pct": 91.03409933283913
-          },
-          "2019": {
-            "n_regime_coded": 17833,
-            "n_RE": 16282,
-            "pre_pct": 91.30264117086301
-          },
-          "2020": {
-            "n_regime_coded": 16367,
-            "n_RE": 15359,
-            "pre_pct": 93.8412659619967
-          },
-          "2021": {
-            "n_regime_coded": 4470,
-            "n_RE": 4212,
-            "pre_pct": 94.22818791946308
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.00693,
+          "lo": -0.05257,
+          "hi": 0.02883,
+          "se": 0.02035,
+          "mde": 0.05698,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "by_state": {
-          "FL": {
-            "n_regime_coded": 59246,
-            "n_RE": 53738,
-            "pre_pct": 90.70316983425042
-          },
-          "MS": {
-            "n_regime_coded": 4988,
-            "n_RE": 4582,
-            "pre_pct": 91.86046511627907
-          },
-          "NC": {
-            "n_regime_coded": 28309,
-            "n_RE": 25982,
-            "pre_pct": 91.7799992935109
-          },
-          "PR": {
-            "n_regime_coded": 849,
-            "n_RE": 752,
-            "pre_pct": 88.57479387514724
-          },
-          "SC": {
-            "n_regime_coded": 18500,
-            "n_RE": 16493,
-            "pre_pct": 89.15135135135135
-          },
-          "TX": {
-            "n_regime_coded": 136041,
-            "n_RE": 122587,
-            "pre_pct": 90.11033438448703
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.0664,
+          "lo": -0.09053,
+          "hi": -0.04384,
+          "se": 0.01196,
+          "mde": 0.03348,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "verdict": "OVERTURNED"
-      },
-      "control_true": {
-        "tag": "control_true",
-        "pooled_2015_2021": {
-          "n_regime_coded": 247924,
-          "n_RE": 115798,
-          "pre_pct": 46.707055387941466
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.05667,
+          "lo": -0.02658,
+          "hi": 0.13799,
+          "se": 0.04261,
+          "mde": 0.1193,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "y2015_2019": {
-          "n_regime_coded": 227090,
-          "n_RE": 101924,
-          "pre_pct": 44.88264564710027
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": 0.00171,
+          "lo": -0.01405,
+          "hi": 0.01667,
+          "se": 0.00781,
+          "mde": 0.02187,
+          "cells": 31200,
+          "claims_rr2": 50868.0,
+          "claims_leg": 1890.0
         },
-        "by_loss_year": {
-          "2015": {
-            "n_regime_coded": 15333,
-            "n_RE": 4180,
-            "pre_pct": 27.261462205700123
-          },
-          "2016": {
-            "n_regime_coded": 37667,
-            "n_RE": 12677,
-            "pre_pct": 33.655454376509944
-          },
-          "2017": {
-            "n_regime_coded": 129277,
-            "n_RE": 61874,
-            "pre_pct": 47.861568569815205
-          },
-          "2018": {
-            "n_regime_coded": 26980,
-            "n_RE": 13943,
-            "pre_pct": 51.679021497405486
-          },
-          "2019": {
-            "n_regime_coded": 17833,
-            "n_RE": 9250,
-            "pre_pct": 51.870128413615205
-          },
-          "2020": {
-            "n_regime_coded": 16365,
-            "n_RE": 10802,
-            "pre_pct": 66.00672166208372
-          },
-          "2021": {
-            "n_regime_coded": 4469,
-            "n_RE": 3072,
-            "pre_pct": 68.7402103378832
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.01577,
+          "lo": -0.00637,
+          "hi": 0.03962,
+          "se": 0.01222,
+          "mde": 0.03422,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "by_state": {
-          "FL": {
-            "n_regime_coded": 59243,
-            "n_RE": 28957,
-            "pre_pct": 48.87834849686883
-          },
-          "MS": {
-            "n_regime_coded": 4986,
-            "n_RE": 2760,
-            "pre_pct": 55.35499398315283
-          },
-          "NC": {
-            "n_regime_coded": 28309,
-            "n_RE": 15213,
-            "pre_pct": 53.739093574481615
-          },
-          "PR": {
-            "n_regime_coded": 848,
-            "n_RE": 296,
-            "pre_pct": 34.905660377358494
-          },
-          "SC": {
-            "n_regime_coded": 18499,
-            "n_RE": 7315,
-            "pre_pct": 39.54267798259365
-          },
-          "TX": {
-            "n_regime_coded": 136039,
-            "n_RE": 61257,
-            "pre_pct": 45.02899903704085
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.05063,
+          "lo": -0.14219,
+          "hi": 0.06127,
+          "se": 0.04947,
+          "mde": 0.13851,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "verdict": "OVERTURNED"
-      },
-      "control_true_strip": {
-        "tag": "control_true_strip",
-        "pooled_2015_2021": {
-          "n_regime_coded": 247935,
-          "n_RE": 0,
-          "pre_pct": 0.0
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.00671,
+          "lo": -0.04584,
+          "hi": 0.03349,
+          "se": 0.02106,
+          "mde": 0.05897,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "y2015_2019": {
-          "n_regime_coded": 227098,
-          "n_RE": 0,
-          "pre_pct": 0.0
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.0719,
+          "lo": -0.09524,
+          "hi": -0.04886,
+          "se": 0.01232,
+          "mde": 0.03449,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "by_loss_year": {
-          "2015": {
-            "n_regime_coded": 15333,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2016": {
-            "n_regime_coded": 37668,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2017": {
-            "n_regime_coded": 129284,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2018": {
-            "n_regime_coded": 26980,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2019": {
-            "n_regime_coded": 17833,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2020": {
-            "n_regime_coded": 16367,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "2021": {
-            "n_regime_coded": 4470,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.03824,
+          "lo": -0.03811,
+          "hi": 0.11908,
+          "se": 0.03966,
+          "mde": 0.11105,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "by_state": {
-          "FL": {
-            "n_regime_coded": 59248,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "MS": {
-            "n_regime_coded": 4988,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "NC": {
-            "n_regime_coded": 28309,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "PR": {
-            "n_regime_coded": 849,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "SC": {
-            "n_regime_coded": 18500,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          },
-          "TX": {
-            "n_regime_coded": 136041,
-            "n_RE": 0,
-            "pre_pct": 0.0
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.00284,
+          "lo": -0.01999,
+          "hi": 0.01235,
+          "se": 0.00866,
+          "mde": 0.02426,
+          "cells": 26109,
+          "claims_rr2": 50729.0,
+          "claims_leg": 1883.0
         },
-        "verdict": "SURVIVES"
-      },
-      "real": null,
-      "verdict": "INADMISSIBLE"
-    },
-    "ATT-6": {
-      "attack": "ATT-6",
-      "claim": "K1",
-      "control_false_verdict": "OVERTURNED",
-      "control_true_verdict": "SURVIVES",
-      "attack_admissible": true,
-      "control_false": {
-        "tag": "control_false",
-        "codes": {
-          "(null)": {
-            "policy_rows": 1,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "1": {
-            "policy_rows": 899593,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1309,
-            "claim_first_loss_month": "2022-01"
-          },
-          "2": {
-            "policy_rows": 60323,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 105,
-            "claim_first_loss_month": "2022-01"
-          },
-          "5": {
-            "policy_rows": 5,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "6": {
-            "policy_rows": 601,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 1.0172762573534541e-05,
-            "share_2024_cohort": 5.637451280089016e-06,
-            "claim_rows": 5,
-            "claim_first_loss_month": "2022-09"
-          },
-          "7": {
-            "policy_rows": 1257928,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 256,
-            "claim_first_loss_month": "2022-01"
-          },
-          "8": {
-            "policy_rows": 1990,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-09"
-          },
-          "9": {
-            "policy_rows": 15,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "A": {
-            "policy_rows": 447,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "B": {
-            "policy_rows": 207568,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 180,
-            "claim_first_loss_month": "2022-01"
-          },
-          "E": {
-            "policy_rows": 176,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "F": {
-            "policy_rows": 1,
-            "first_month_any": "2021-09",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "G": {
-            "policy_rows": 26953,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2022-11",
-            "share_2023_cohort": 0.0021028553491292115,
-            "share_2024_cohort": 0.007993201233756212,
-            "claim_rows": 1384,
-            "claim_first_loss_month": "2022-04"
-          },
-          "I": {
-            "policy_rows": 215,
-            "first_month_any": "2022-04",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 5.086381286767271e-06,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 11,
-            "claim_first_loss_month": "2022-09"
-          },
-          "R": {
-            "policy_rows": 87908,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 27,
-            "claim_first_loss_month": "2022-01"
-          },
-          "RE": {
-            "policy_rows": 5719127,
-            "first_month_any": "2021-10",
-            "first_month_ge_1000": "2021-10",
-            "share_2023_cohort": 0.9478892970911712,
-            "share_2024_cohort": 0.9427009451891752,
-            "claim_rows": 147699,
-            "claim_first_loss_month": "2022-01"
-          },
-          "S": {
-            "policy_rows": 610,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-04"
-          },
-          "W": {
-            "policy_rows": 11934,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-05",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 15,
-            "claim_first_loss_month": "2022-06"
-          },
-          "Z9": {
-            "policy_rows": 301007,
-            "first_month_any": "2021-10",
-            "first_month_ge_1000": "2021-10",
-            "share_2023_cohort": 0.049992588415839284,
-            "share_2024_cohort": 0.04930021612578845,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.01612,
+          "lo": -0.00775,
+          "hi": 0.04052,
+          "se": 0.012,
+          "mde": 0.03359,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "new_candidates": [
-          "Z9"
-        ],
-        "legacy_anomalies": [],
-        "cohort_2023_rows": 1376224,
-        "cohort_2024_rows": 1419081,
-        "cohort_diff": {
-          "cohort_2022_policies": 2117226,
-          "n_RE": 1697831,
-          "n_union": 1786900,
-          "abs_diff": 89069,
-          "pct_of_2022_cohort": 4.2068725776086255,
-          "pct_of_RE": 5.2460462790466185
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.06118,
+          "lo": -0.14818,
+          "hi": 0.04832,
+          "se": 0.04953,
+          "mde": 0.13869,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "verdict": "OVERTURNED"
-      },
-      "control_true": {
-        "tag": "control_true",
-        "codes": {
-          "(null)": {
-            "policy_rows": 1,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "1": {
-            "policy_rows": 1200600,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1309,
-            "claim_first_loss_month": "2022-01"
-          },
-          "2": {
-            "policy_rows": 60323,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 105,
-            "claim_first_loss_month": "2022-01"
-          },
-          "5": {
-            "policy_rows": 5,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "6": {
-            "policy_rows": 601,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 1.0708087589097025e-05,
-            "share_2024_cohort": 5.9297912713472485e-06,
-            "claim_rows": 5,
-            "claim_first_loss_month": "2022-09"
-          },
-          "7": {
-            "policy_rows": 1257928,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 256,
-            "claim_first_loss_month": "2022-01"
-          },
-          "8": {
-            "policy_rows": 1990,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-09"
-          },
-          "9": {
-            "policy_rows": 15,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "A": {
-            "policy_rows": 447,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "B": {
-            "policy_rows": 207568,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 180,
-            "claim_first_loss_month": "2022-01"
-          },
-          "E": {
-            "policy_rows": 176,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "F": {
-            "policy_rows": 1,
-            "first_month_any": "2021-09",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "G": {
-            "policy_rows": 26953,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2022-11",
-            "share_2023_cohort": 0.0022135146773461993,
-            "share_2024_cohort": 0.00840770279886148,
-            "claim_rows": 1384,
-            "claim_first_loss_month": "2022-04"
-          },
-          "I": {
-            "policy_rows": 215,
-            "first_month_any": "2022-04",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 5.3540437945485124e-06,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 11,
-            "claim_first_loss_month": "2022-09"
-          },
-          "R": {
-            "policy_rows": 87908,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 27,
-            "claim_first_loss_month": "2022-01"
-          },
-          "RE": {
-            "policy_rows": 5719127,
-            "first_month_any": "2021-10",
-            "first_month_ge_1000": "2021-10",
-            "share_2023_cohort": 0.9977704231912702,
-            "share_2024_cohort": 0.9915863674098672,
-            "claim_rows": 147699,
-            "claim_first_loss_month": "2022-01"
-          },
-          "S": {
-            "policy_rows": 610,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-04"
-          },
-          "W": {
-            "policy_rows": 11934,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-05",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 15,
-            "claim_first_loss_month": "2022-06"
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.00552,
+          "lo": -0.05226,
+          "hi": 0.03292,
+          "se": 0.0214,
+          "mde": 0.05992,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "new_candidates": [],
-        "legacy_anomalies": [],
-        "cohort_2023_rows": 1307423,
-        "cohort_2024_rows": 1349120,
-        "cohort_diff": {
-          "cohort_2022_policies": 2075516,
-          "n_RE": 1697831,
-          "n_union": 1697831,
-          "abs_diff": 0,
-          "pct_of_2022_cohort": 0.0,
-          "pct_of_RE": 0.0
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.06982,
+          "lo": -0.09414,
+          "hi": -0.04337,
+          "se": 0.01305,
+          "mde": 0.03655,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "verdict": "SURVIVES"
-      },
-      "real": {
-        "tag": "real",
-        "codes": {
-          "(null)": {
-            "policy_rows": 1,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "1": {
-            "policy_rows": 899593,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1309,
-            "claim_first_loss_month": "2022-01"
-          },
-          "2": {
-            "policy_rows": 60323,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 105,
-            "claim_first_loss_month": "2022-01"
-          },
-          "5": {
-            "policy_rows": 5,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "6": {
-            "policy_rows": 601,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 1.0174773538611813e-05,
-            "share_2024_cohort": 5.635076661696059e-06,
-            "claim_rows": 5,
-            "claim_first_loss_month": "2022-09"
-          },
-          "7": {
-            "policy_rows": 1257928,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 256,
-            "claim_first_loss_month": "2022-01"
-          },
-          "8": {
-            "policy_rows": 1990,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-09"
-          },
-          "9": {
-            "policy_rows": 15,
-            "first_month_any": "2021-02",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "A": {
-            "policy_rows": 447,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "B": {
-            "policy_rows": 207568,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 180,
-            "claim_first_loss_month": "2022-01"
-          },
-          "E": {
-            "policy_rows": 176,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 1,
-            "claim_first_loss_month": "2022-09"
-          },
-          "F": {
-            "policy_rows": 1,
-            "first_month_any": "2021-09",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 0,
-            "claim_first_loss_month": null
-          },
-          "G": {
-            "policy_rows": 26953,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2022-11",
-            "share_2023_cohort": 0.002103271044338756,
-            "share_2024_cohort": 0.0079898343217023,
-            "claim_rows": 1384,
-            "claim_first_loss_month": "2022-04"
-          },
-          "I": {
-            "policy_rows": 215,
-            "first_month_any": "2022-04",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 5.087386769305906e-06,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 11,
-            "claim_first_loss_month": "2022-09"
-          },
-          "R": {
-            "policy_rows": 87908,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-01",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 27,
-            "claim_first_loss_month": "2022-01"
-          },
-          "RE": {
-            "policy_rows": 6020134,
-            "first_month_any": "2021-10",
-            "first_month_ge_1000": "2021-10",
-            "share_2023_cohort": 0.9978814667953533,
-            "share_2024_cohort": 0.992004530601636,
-            "claim_rows": 147699,
-            "claim_first_loss_month": "2022-01"
-          },
-          "S": {
-            "policy_rows": 610,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": null,
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 3,
-            "claim_first_loss_month": "2022-04"
-          },
-          "W": {
-            "policy_rows": 11934,
-            "first_month_any": "2021-01",
-            "first_month_ge_1000": "2021-05",
-            "share_2023_cohort": 0.0,
-            "share_2024_cohort": 0.0,
-            "claim_rows": 15,
-            "claim_first_loss_month": "2022-06"
-          }
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.07357,
+          "lo": -0.00667,
+          "hi": 0.14042,
+          "se": 0.03738,
+          "mde": 0.10466,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "new_candidates": [],
-        "legacy_anomalies": [],
-        "cohort_2023_rows": 1375952,
-        "cohort_2024_rows": 1419679,
-        "cohort_diff": {
-          "cohort_2022_policies": 2117695,
-          "n_RE": 1787369,
-          "n_union": 1787369,
-          "abs_diff": 0,
-          "pct_of_2022_cohort": 0.0,
-          "pct_of_RE": 0.0
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.01075,
+          "lo": -0.02823,
+          "hi": 0.00679,
+          "se": 0.00893,
+          "mde": 0.02499,
+          "cells": 20669,
+          "claims_rr2": 50462.0,
+          "claims_leg": 1852.0
         },
-        "verdict": "SURVIVES"
-      },
-      "verdict": "SURVIVES"
-    }
-  },
-  "summary": {
-    "admissible": [
-      "ATT-2",
-      "ATT-3",
-      "ATT-6"
-    ],
-    "inadmissible": [
-      "ATT-1",
-      "ATT-4",
-      "ATT-5"
-    ],
-    "verdicts": {
-      "ATT-1": "INADMISSIBLE",
-      "ATT-2": "SURVIVES",
-      "ATT-3": "SURVIVES",
-      "ATT-4": "INADMISSIBLE",
-      "ATT-5": "INADMISSIBLE",
-      "ATT-6": "SURVIVES"
-    }
-  },
-  "disclosures": {
-    "att5_backfill_observation": {
-      "what": "RE share among six-state claims whose dateOfLoss precedes 2021-10-01, the published RR2.0 new-business start. Produced by ATT-5's own CONTROL-TRUE, which is a no-op on this window because the in-force RR2.0 exposure share is 0.000000 in every month before 2021-10, so the control reproduces the real data.",
-      "status": "DISCLOSED DATA OBSERVATION, NOT A VERDICT. ATT-5 is INADMISSIBLE; K6 is not adjudicated here.",
-      "rows_pre_reform": 247935,
-      "regime_coded_pre_reform": 247924,
-      "n_RE": 115798,
-      "pct_of_all_pre_reform_rows": 46.705,
-      "pct_of_regime_coded_pre_reform": 46.707,
-      "earliest_RE_coded_loss_date": "2015-01-03",
-      "pct_by_loss_year": {
-        "2015": 27.261,
-        "2016": 33.655,
-        "2017": 47.859,
-        "2018": 51.679,
-        "2019": 51.87,
-        "2020": 65.999,
-        "2021": 68.725
-      },
-      "pct_by_state": {
-        "FL": 48.874,
-        "MS": 55.333,
-        "NC": 53.739,
-        "PR": 34.865,
-        "SC": 39.541,
-        "TX": 45.028
-      },
-      "code_counts": {
-        "RE": 115798,
-        "1": 66410,
-        "7": 41807,
-        "B": 11468,
-        "2": 4951,
-        "R": 3267,
-        "G": 2830,
-        "W": 937,
-        "8": 222,
-        "S": 116,
-        "A": 59,
-        "Q": 20
-      }
-    },
-    "att2_tract_level_degenerate": {
-      "what": "At tract level a tract-by-regime cell panel holds exactly one cell per arm, so the within-arm score is constant and the weighted AUC is 0.5 for both arms by construction.",
-      "max_cells_per_tract_regime": 1,
-      "share_tract_regime_with_one_cell": 1.0,
-      "consequence": "The tract row of the ATT-2 partition table is mechanical, not evidence. The falsification condition uses only the state and county levels, so the verdict is unaffected."
-    },
-    "att1_injection_one_sided": {
-      "what": "The registered blend s(lambda) with lambda in [0, 1] can only raise delta-AUC above the panel's own baseline, so a target below that baseline is unreachable.",
-      "control_false_baseline_delta": 0.0935,
-      "targets_unsolved": [
-        "0.033",
-        "0.05"
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.0174,
+          "lo": -0.00466,
+          "hi": 0.0426,
+          "se": 0.01183,
+          "mde": 0.03311,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.0708,
+          "lo": -0.16159,
+          "hi": 0.03968,
+          "se": 0.05029,
+          "mde": 0.14081,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.00772,
+          "lo": -0.04909,
+          "hi": 0.03211,
+          "se": 0.0213,
+          "mde": 0.05965,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.06011,
+          "lo": -0.0853,
+          "hi": -0.03112,
+          "se": 0.01342,
+          "mde": 0.03757,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.05685,
+          "lo": -0.02894,
+          "hi": 0.1289,
+          "se": 0.03922,
+          "mde": 0.1098,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.01376,
+          "lo": -0.0312,
+          "hi": 0.00554,
+          "se": 0.0094,
+          "mde": 0.02633,
+          "cells": 14136,
+          "claims_rr2": 49277.0,
+          "claims_leg": 1803.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.07484,
+          "lo": -0.15907,
+          "hi": 0.01565,
+          "se": 0.04571,
+          "mde": 0.12798,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.09869,
+          "lo": -0.24251,
+          "hi": 0.07505,
+          "se": 0.07854,
+          "mde": 0.21991,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.07027,
+          "lo": -0.1225,
+          "hi": -0.02375,
+          "se": 0.02465,
+          "mde": 0.06901,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.02622,
+          "lo": -0.08074,
+          "hi": 0.03116,
+          "se": 0.0285,
+          "mde": 0.07979,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.03588,
+          "lo": -0.11628,
+          "hi": 0.1938,
+          "se": 0.07737,
+          "mde": 0.21663,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.00849,
+          "lo": -0.04565,
+          "hi": 0.02754,
+          "se": 0.01891,
+          "mde": 0.05296,
+          "cells": 27561,
+          "claims_rr2": 732.0,
+          "claims_leg": 166.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.07267,
+          "lo": -0.16046,
+          "hi": 0.02004,
+          "se": 0.04783,
+          "mde": 0.13394,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.07761,
+          "lo": -0.23272,
+          "hi": 0.07443,
+          "se": 0.07951,
+          "mde": 0.22261,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.07044,
+          "lo": -0.12552,
+          "hi": -0.0239,
+          "se": 0.02587,
+          "mde": 0.07245,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.0297,
+          "lo": -0.0889,
+          "hi": 0.02716,
+          "se": 0.02948,
+          "mde": 0.08253,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.02169,
+          "lo": -0.13298,
+          "hi": 0.15464,
+          "se": 0.07651,
+          "mde": 0.21424,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.01578,
+          "lo": -0.05278,
+          "hi": 0.02179,
+          "se": 0.01979,
+          "mde": 0.05541,
+          "cells": 22415,
+          "claims_rr2": 688.0,
+          "claims_leg": 162.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.05614,
+          "lo": -0.14679,
+          "hi": 0.04799,
+          "se": 0.05006,
+          "mde": 0.14018,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.09078,
+          "lo": -0.2737,
+          "hi": 0.08523,
+          "se": 0.0892,
+          "mde": 0.24975,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.06529,
+          "lo": -0.11709,
+          "hi": -0.02,
+          "se": 0.02592,
+          "mde": 0.07258,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.02713,
+          "lo": -0.08541,
+          "hi": 0.03096,
+          "se": 0.03018,
+          "mde": 0.0845,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.05906,
+          "lo": -0.20041,
+          "hi": 0.10818,
+          "se": 0.08049,
+          "mde": 0.22536,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.01932,
+          "lo": -0.06084,
+          "hi": 0.01532,
+          "se": 0.01978,
+          "mde": 0.05539,
+          "cells": 17289,
+          "claims_rr2": 625.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.05331,
+          "lo": -0.14425,
+          "hi": 0.04818,
+          "se": 0.05123,
+          "mde": 0.14345,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.10799,
+          "lo": -0.30711,
+          "hi": 0.08042,
+          "se": 0.09841,
+          "mde": 0.27555,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.0616,
+          "lo": -0.12002,
+          "hi": -0.01261,
+          "se": 0.02781,
+          "mde": 0.07786,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.05392,
+          "lo": -0.11535,
+          "hi": 0.00965,
+          "se": 0.03117,
+          "mde": 0.08727,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.09144,
+          "lo": -0.27048,
+          "hi": 0.06177,
+          "se": 0.08796,
+          "mde": 0.24627,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "tract",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.04128,
+          "lo": -0.0846,
+          "hi": 0.00508,
+          "se": 0.02348,
+          "mde": 0.06575,
+          "cells": 11298,
+          "claims_rr2": 497.0,
+          "claims_leg": 135.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.00404,
+          "lo": -0.01633,
+          "hi": 0.02417,
+          "se": 0.00995,
+          "mde": 0.02786,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.06526,
+          "lo": -0.1395,
+          "hi": -0.0092,
+          "se": 0.03436,
+          "mde": 0.0962,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.01566,
+          "lo": -0.04871,
+          "hi": 0.01968,
+          "se": 0.01802,
+          "mde": 0.05046,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.08875,
+          "lo": -0.11082,
+          "hi": -0.06741,
+          "se": 0.01114,
+          "mde": 0.03118,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.03438,
+          "lo": -0.03623,
+          "hi": 0.08846,
+          "se": 0.03199,
+          "mde": 0.08958,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.02377,
+          "lo": -0.0413,
+          "hi": -0.00416,
+          "se": 0.00934,
+          "mde": 0.02614,
+          "cells": 62447,
+          "claims_rr2": 50670.0,
+          "claims_leg": 1871.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.00385,
+          "lo": -0.01502,
+          "hi": 0.02505,
+          "se": 0.01025,
+          "mde": 0.02869,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.06769,
+          "lo": -0.1416,
+          "hi": -0.01052,
+          "se": 0.03365,
+          "mde": 0.09421,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.01796,
+          "lo": -0.04846,
+          "hi": 0.02253,
+          "se": 0.0183,
+          "mde": 0.05124,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.09217,
+          "lo": -0.11509,
+          "hi": -0.06909,
+          "se": 0.01141,
+          "mde": 0.03196,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.02034,
+          "lo": -0.05826,
+          "hi": 0.07038,
+          "se": 0.03235,
+          "mde": 0.09057,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.03107,
+          "lo": -0.04791,
+          "hi": -0.00904,
+          "se": 0.0099,
+          "mde": 0.02771,
+          "cells": 48273,
+          "claims_rr2": 50280.0,
+          "claims_leg": 1852.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.00544,
+          "lo": -0.01504,
+          "hi": 0.0271,
+          "se": 0.01068,
+          "mde": 0.02992,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.07531,
+          "lo": -0.14578,
+          "hi": -0.00273,
+          "se": 0.03575,
+          "mde": 0.1001,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.01605,
+          "lo": -0.04868,
+          "hi": 0.02163,
+          "se": 0.01856,
+          "mde": 0.05198,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.08554,
+          "lo": -0.10874,
+          "hi": -0.06315,
+          "se": 0.01187,
+          "mde": 0.03322,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.01816,
+          "lo": -0.03772,
+          "hi": 0.08921,
+          "se": 0.03297,
+          "mde": 0.09232,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.03002,
+          "lo": -0.0521,
+          "hi": -0.01299,
+          "se": 0.01024,
+          "mde": 0.02869,
+          "cells": 35722,
+          "claims_rr2": 49409.0,
+          "claims_leg": 1794.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": 0.00548,
+          "lo": -0.01527,
+          "hi": 0.02672,
+          "se": 0.01073,
+          "mde": 0.03003,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.06955,
+          "lo": -0.15135,
+          "hi": -0.00683,
+          "se": 0.03726,
+          "mde": 0.10434,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.02675,
+          "lo": -0.06288,
+          "hi": 0.01864,
+          "se": 0.02082,
+          "mde": 0.05829,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.0797,
+          "lo": -0.10238,
+          "hi": -0.05716,
+          "se": 0.01207,
+          "mde": 0.0338,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": 0.02249,
+          "lo": -0.0307,
+          "hi": 0.09946,
+          "se": 0.03315,
+          "mde": 0.09283,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "W1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.03964,
+          "lo": -0.06248,
+          "hi": -0.01878,
+          "se": 0.01136,
+          "mde": 0.0318,
+          "cells": 21314,
+          "claims_rr2": 45992.0,
+          "claims_leg": 1689.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.0923,
+          "lo": -0.1722,
+          "hi": -0.02489,
+          "se": 0.0391,
+          "mde": 0.10948,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.14518,
+          "lo": -0.32011,
+          "hi": -0.01331,
+          "se": 0.07722,
+          "mde": 0.21622,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.09356,
+          "lo": -0.15315,
+          "hi": -0.04357,
+          "se": 0.02788,
+          "mde": 0.07806,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.0454,
+          "lo": -0.1032,
+          "hi": 0.01163,
+          "se": 0.0286,
+          "mde": 0.08008,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.07355,
+          "lo": -0.19069,
+          "hi": 0.04268,
+          "se": 0.06168,
+          "mde": 0.17271,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 5,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.04651,
+          "lo": -0.09077,
+          "hi": -0.0052,
+          "se": 0.02176,
+          "mde": 0.06091,
+          "cells": 53334,
+          "claims_rr2": 682.0,
+          "claims_leg": 157.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.09134,
+          "lo": -0.17188,
+          "hi": -0.02189,
+          "se": 0.03863,
+          "mde": 0.10816,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.13145,
+          "lo": -0.32823,
+          "hi": -0.0149,
+          "se": 0.07908,
+          "mde": 0.22143,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.09897,
+          "lo": -0.15481,
+          "hi": -0.04414,
+          "se": 0.02918,
+          "mde": 0.0817,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.05536,
+          "lo": -0.11192,
+          "hi": 0.00071,
+          "se": 0.02952,
+          "mde": 0.08265,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.1624,
+          "lo": -0.29156,
+          "hi": -0.02914,
+          "se": 0.06471,
+          "mde": 0.1812,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 10,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.06015,
+          "lo": -0.10549,
+          "hi": -0.01683,
+          "se": 0.02307,
+          "mde": 0.06459,
+          "cells": 39968,
+          "claims_rr2": 581.0,
+          "claims_leg": 149.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.08107,
+          "lo": -0.16349,
+          "hi": -0.00616,
+          "se": 0.03984,
+          "mde": 0.11156,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.2,
+          "lo": -0.35951,
+          "hi": -0.05587,
+          "se": 0.07797,
+          "mde": 0.21832,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.09158,
+          "lo": -0.15441,
+          "hi": -0.04115,
+          "se": 0.0296,
+          "mde": 0.08288,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.06272,
+          "lo": -0.11941,
+          "hi": -0.00124,
+          "se": 0.03153,
+          "mde": 0.08828,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.20274,
+          "lo": -0.34235,
+          "hi": -0.03555,
+          "se": 0.07565,
+          "mde": 0.21181,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 20,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.07112,
+          "lo": -0.11989,
+          "hi": -0.02966,
+          "se": 0.02406,
+          "mde": 0.06736,
+          "cells": 28275,
+          "claims_rr2": 494.0,
+          "claims_leg": 134.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "auc",
+          "T": -0.06858,
+          "lo": -0.17719,
+          "hi": 0.04811,
+          "se": 0.05667,
+          "mde": 0.15867,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "pauc",
+          "T": -0.25564,
+          "lo": -0.45094,
+          "hi": -0.10912,
+          "se": 0.08817,
+          "mde": 0.24689,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "expo",
+          "disc": "lift",
+          "T": -0.07003,
+          "lo": -0.14454,
+          "hi": -0.01058,
+          "se": 0.03422,
+          "mde": 0.09583,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "auc",
+          "T": -0.10383,
+          "lo": -0.17287,
+          "hi": -0.02775,
+          "se": 0.0385,
+          "mde": 0.1078,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "pauc",
+          "T": -0.21948,
+          "lo": -0.41275,
+          "hi": -0.06102,
+          "se": 0.08842,
+          "mde": 0.24758,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        },
+        {
+          "geo": "bg",
+          "window": "H1",
+          "min_pol": 50,
+          "weighting": "unweighted",
+          "disc": "lift",
+          "T": -0.08057,
+          "lo": -0.13441,
+          "hi": -0.02978,
+          "se": 0.0276,
+          "mde": 0.07729,
+          "cells": 15569,
+          "claims_rr2": 300.0,
+          "claims_leg": 112.0
+        }
       ],
-      "control_false_se": 0.0365
+      "verdict": "SURVIVES",
+      "claim_text": "C6 no pre-enumerated specification shows a significant RR2.0 discrimination advantage in the 2022 overlap"
     }
+  },
+  "admissible_attacks": 4,
+  "inadmissible_attacks": [
+    "att1",
+    "att4"
+  ],
+  "verdicts": {
+    "att1": "INADMISSIBLE",
+    "att2": "OVERTURNED",
+    "att3": "SURVIVES",
+    "att4": "INADMISSIBLE",
+    "att5": "SURVIVES",
+    "att6": "SURVIVES"
   }
 }
