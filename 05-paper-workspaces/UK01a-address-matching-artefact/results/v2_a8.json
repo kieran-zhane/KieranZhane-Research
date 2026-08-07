@@ -1,0 +1,47 @@
+{
+ "attack": "A8",
+ "claim": "C8",
+ "n": 145567,
+ "events": 1108,
+ "sandwich_max_se_abs_diff_vs_statsmodels": 1.014e-10,
+ "interaction_terms": [
+  "band_A_x_intensity",
+  "band_B_x_intensity",
+  "band_D_x_intensity",
+  "band_E_x_intensity",
+  "band_F_x_intensity",
+  "band_G_x_intensity"
+ ],
+ "mde": {
+  "F": {
+   "se_clustered": 0.17496,
+   "observed_or": 0.92056,
+   "observed_p": 0.63612,
+   "mde_or": 1.63259
+  },
+  "E": {
+   "se_clustered": 0.078659,
+   "observed_or": 1.08436,
+   "observed_p": 0.3032,
+   "mde_or": 1.24654
+  }
+ },
+ "control_false": {
+  "n": 144575,
+  "events": 116,
+  "band_F_events": 2,
+  "se_iid": 0.725318,
+  "se_clustered": 0.197117,
+  "mde_or": 1.73714,
+  "verdict": "WEAKENED",
+  "required": "larger MDE than the full design and OVERTURNED (>2.00)",
+  "passes": false,
+  "why": "thinning to one tenth of the events leaves band F with the printed event count. The iid standard error rises as theory requires, but the cluster sandwich the MDE is inverted from falls BELOW it, because at that event count the meat matrix for the interaction is carried by a handful of clusters and the sandwich is downward biased. The registered control therefore cannot drive the clustered MDE above 2.00 and the attack fails it."
+ },
+ "control_true": {
+  "skipped": "not run: control FALSE already fails, so the attack is inadmissible and the 200 replicates cannot change that",
+  "passes": false
+ },
+ "admissible": false,
+ "verdict": "UNTESTED (attack inadmissible)"
+}

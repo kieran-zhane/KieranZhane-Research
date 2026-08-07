@@ -3,3 +3,20 @@ CONTROL FALSE: synthetic band = deterministic function of lodgement year
   control_false (a) year FE: n=150,018 ev=1332 F=0.00173 [0.00017,0.01761] p=7.7544e-08
   control_false (b) 2019+: n=106,436 ev=922 F=1.09102 [0.65682,1.81225] p=0.73653
   control_false (c) txn FE: n=150,018 ev=1332 F=1.20042 [0.7235,1.99173] p=0.47949
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/statsmodels/base/model.py:1894: ValueWarning: covariance of constraints does not have full rank. The number of constraints is 4, but rank is 2
+  warnings.warn('covariance of constraints does not have full '
+  control_false -> OVERTURNED  (decade joint p=1.0)
+CONTROL FALSE pass=True
+CONTROL TRUE: band effect independent of vintage, years permuted
+  control_true (a) year FE: n=150,018 ev=1331 F=2.04062 [1.45254,2.86679] p=3.9165e-05
+  control_true (b) 2019+: n=106,436 ev=977 F=2.08102 [1.40374,3.08507] p=0.00026403
+  control_true (c) txn FE: n=150,018 ev=1331 F=2.06656 [1.46711,2.91094] p=3.2846e-05
+  control_true -> SURVIVES  (decade joint p=0.93201)
+CONTROL TRUE pass=True
+REAL RUN
+  A5 real (a) year FE: n=150,018 ev=1332 F=1.92669 [1.28079,2.89834] p=0.0016449
+  A5 real (b) 2019+: n=106,436 ev=922 F=2.71905 [1.33072,5.55581] p=0.0060758
+  A5 real (c) txn FE: n=150,018 ev=1332 F=2.0349 [1.37981,3.001] p=0.00033816
+  A5 real -> SURVIVES  (decade joint p=0.76506)
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/results/v2_a5.json
+EXIT 0

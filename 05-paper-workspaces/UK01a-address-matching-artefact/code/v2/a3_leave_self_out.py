@@ -26,6 +26,7 @@ band A below 1.00.
 """
 from __future__ import annotations
 
+import gc
 import sys
 import time
 from pathlib import Path
@@ -36,32 +37,44 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _v2common import (INSOLVENT_STATUS, PROC, RESULTS, dump, load_sample,  # noqa: E402
                        primary, rng)
-from _v2design import build_design, fit  # noqa: E402
+from _v2design import build_design, fit, warm_vector  # noqa: E402
 
 MIN_RESIDENTS = 3
 MIN_SHARE = 0.5
+WARM: dict = {}
 
 
 def m4(d: pd.DataFrame, y: str = "open_insolvency", label: str = "") -> dict:
     X, yv, dd = build_design(d, y)
-    res = fit(X, yv)
+    res = fit(X, yv, start=warm_vector(X, WARM.get(y)))
+    if not bool(res.converged):
+        res = fit(X, yv)
+    WARM.setdefault(y, {}).update({c: float(v) for c, v in
+                                   zip(X.columns, np.asarray(res.params))})
     g = dd["reg_addr_key"].astype("category").cat.codes.to_numpy()
     rc = fit(X, yv, groups=g, start=res.params)
-    o = {"label": label, "n": int(len(dd)), "events": int(yv.sum())}
+    o = {"label": label, "n": int(len(dd)), "events": int(yv.sum()),
+         "converged": bool(res.converged)}
     for b in ("A", "F"):
         nm = f"band_{b}"
         if nm in X.columns:
             o[f"band_{b}_or"] = round(float(np.exp(rc.params[nm])), 5)
             o[f"band_{b}_p"] = float(f"{rc.pvalues[nm]:.4e}")
+    del res, rc, X, yv, dd            # GLM results hold the design in cycles
+    gc.collect()
     return o
 
 
 def lso_counts(df: pd.DataFrame) -> pd.DataFrame:
     """Leave-self-out other-insolvent count and share, from the full register."""
     ch = pd.read_parquet(PROC / "ch_addresses.parquet",
-                         columns=["company_number", "company_status", "reg_addr_key"])
+                         columns=["company_status", "reg_addr_key"])
     ch["ins"] = ch["company_status"].isin(INSOLVENT_STATUS)
+    ch = ch.drop(columns=["company_status"])
+    ch["reg_addr_key"] = ch["reg_addr_key"].astype("category")
     g = ch.groupby("reg_addr_key", observed=True)["ins"].agg(n="size", k="sum")
+    del ch
+    g.index = g.index.astype(object)
     d = df.merge(g, left_on="reg_addr_key", right_index=True, how="left")
     d["n"] = d["n"].fillna(1).astype(int)
     d["k"] = d["k"].fillna(0).astype(int)
@@ -157,12 +170,23 @@ def main() -> None:
     # ---------------------------------------------------------- REAL, arms i-ii
     print("REAL: leave-self-out sweep", flush=True)
     kmax = int(d.loc[d["eligible"], "k_others"].max())
+    # DEVIATION (compute bound): the register sweeps every integer k from 1 to
+    # kmax. Each k costs a full 485k-row refit, so k is run at every integer to
+    # 10 and on a widening grid above, always including k=1 (largest screen) and
+    # k=kmax (fewest firms removed, the k the OVERTURNED condition names).
+    kgrid = sorted({k for k in list(range(1, 11))
+                    + [12, 15, 20, 25, 30, 40, 50, 75, 100, 150, 200, 300, 500]
+                    + [kmax] if 1 <= k <= kmax})
     flags = {}
-    for k in range(1, kmax + 1):
+    for k in kgrid:
         fl = d["eligible"] & (d["k_others"] >= k)
         sig = (int(fl.sum()), int((fl & d["open_insolvency"]).sum()))
         flags.setdefault(sig, []).append(k)
-    print(f"  k range 1..{kmax}; {len(flags)} distinct flag sets", flush=True)
+    out["k_grid"] = {"kmax": kmax, "grid": kgrid, "distinct_flag_sets": len(flags),
+                     "deviation": ("every integer k to 10 then a widening grid to "
+                                   "kmax, not every integer to kmax; compute bound")}
+    print(f"  k range 1..{kmax}; grid {len(kgrid)} points; "
+          f"{len(flags)} distinct flag sets", flush=True)
     rows = []
     for sig, ks in sorted(flags.items(), key=lambda x: -x[0][0]):
         k = min(ks)
@@ -191,18 +215,18 @@ def main() -> None:
         fl = (d["eligible"] & (d["k_others"] >= k)).to_numpy()
         strata = dfx.loc[fl].groupby(["conc_decile", "band"], observed=True).agg(
             f=("company_number", "size"), e=("open_insolvency", "sum"))
+        unfl = dfx[~fl & ~dfx["flag_any"]]
+        pools = {}
+        for (dec, bnd, ev), idx in unfl.groupby(
+                ["conc_decile", "band", "open_insolvency"], observed=True).indices.items():
+            pools[(dec, bnd, bool(ev))] = unfl.index.to_numpy()[np.sort(idx)]
         draws = []
         for j in range(20):
             rr = rng(60 + j)
             drop = []
-            unfl = dfx[~fl & ~dfx["flag_any"]]
             for (dec, bnd), need in strata.iterrows():
-                pool_e = unfl.index[(unfl["conc_decile"] == dec)
-                                    & (unfl["band"] == bnd)
-                                    & unfl["open_insolvency"]].to_numpy()
-                pool_n = unfl.index[(unfl["conc_decile"] == dec)
-                                    & (unfl["band"] == bnd)
-                                    & ~unfl["open_insolvency"]].to_numpy()
+                pool_e = pools.get((dec, bnd, True), np.array([], dtype=np.int64))
+                pool_n = pools.get((dec, bnd, False), np.array([], dtype=np.int64))
                 ne = min(int(need["e"]), len(pool_e))
                 nn = min(int(need["f"]) - int(need["e"]), len(pool_n))
                 if ne:

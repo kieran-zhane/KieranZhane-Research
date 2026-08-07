@@ -20,6 +20,7 @@ construction and the observed event rate; must return SURVIVES.
 """
 from __future__ import annotations
 
+import gc
 import sys
 from pathlib import Path
 
@@ -70,6 +71,8 @@ def variant(d: pd.DataFrame, y: str, label: str, fe: str | None = None,
     print(f"  {label}: n={o['n']:,} ev={o['events']} "
           f"F={o.get('F', {}).get('or')} [{o.get('F', {}).get('ci_low')},"
           f"{o.get('F', {}).get('ci_high')}] p={o.get('F', {}).get('p')}", flush=True)
+    del res, rc, X, yv, dd, ci
+    gc.collect()
     return o
 
 
@@ -97,10 +100,13 @@ def decade_interaction(d: pd.DataFrame, y: str, band_col: str = "band") -> dict:
     for i, nm in enumerate(added):
         R[i, cols.index(nm)] = 1.0
     w = rc.wald_test(R, scalar=True)
-    return {"decades": [int(x) for x in levels], "reference": int(ref),
-            "n_interactions": len(added),
-            "chi2": round(float(w.statistic), 4),
-            "p": float(f"{float(w.pvalue):.4e}")}
+    o = {"decades": [int(x) for x in levels], "reference": int(ref),
+         "n_interactions": len(added),
+         "chi2": round(float(w.statistic), 4),
+         "p": float(f"{float(w.pvalue):.4e}")}
+    del res, rc, X, yv, dd, R, w
+    gc.collect()
+    return o
 
 
 def run_all(d: pd.DataFrame, y: str, tag: str, band_col: str = "band") -> dict:

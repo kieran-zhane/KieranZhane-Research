@@ -82,6 +82,19 @@ def fit(X, yv, groups=None, start=None):
     return sm.GLM(yv, X, family=sm.families.Binomial()).fit(maxiter=200, **kw)
 
 
+def warm_vector(X, warm: dict | None):
+    """Align a {column name: coefficient} cache to X's columns for start_params.
+
+    IRLS converges to the same maximum from any feasible start, so warm-starting
+    a refit whose design differs only in dropped rows is an arithmetic no-op that
+    removes about three quarters of the iterations. Columns absent from the cache
+    start at zero.
+    """
+    if not warm:
+        return None
+    return np.array([float(warm.get(c, 0.0)) for c in X.columns], float)
+
+
 def fit_both(df, y, cluster_col="premises_key", **kw):
     """iid fit then the clustered refit, mirroring fit_logit's two-step."""
     X, yv, d = build_design(df, y, **kw)

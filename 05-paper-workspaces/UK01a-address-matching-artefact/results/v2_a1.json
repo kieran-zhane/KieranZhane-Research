@@ -1,0 +1,138 @@
+{
+ "attack": "A1",
+ "claim": "C1",
+ "control_false": {
+  "draws": 20,
+  "n_overturned": 19,
+  "required": ">=19",
+  "passes": true,
+  "joint_p": [
+   0.3947,
+   0.52059,
+   0.09038,
+   0.38396,
+   0.076767,
+   0.15034,
+   0.15635,
+   0.72595,
+   0.51221,
+   0.14642,
+   0.84444,
+   0.39247,
+   0.0002113,
+   0.088205,
+   0.094458,
+   0.87834,
+   0.16489,
+   0.21525,
+   0.41847,
+   0.33717
+  ]
+ },
+ "control_true": {
+  "s1_event_rate": 0.02242,
+  "s0_event_rate": 0.00888,
+  "intercept_shift": 0.5525,
+  "result": {
+   "label": "control_true",
+   "n": 485112,
+   "events": 8844,
+   "n_clusters": 109088,
+   "joint_wald_chi2": 55.355,
+   "joint_wald_df": 6,
+   "joint_wald_p": 3.9301e-10,
+   "interactions": {
+    "band_A_x_S": {
+     "or": 4.20512,
+     "ci_low": 2.44824,
+     "ci_high": 7.22272,
+     "p": 1.9485e-07
+    },
+    "band_B_x_S": {
+     "or": 1.05505,
+     "ci_low": 0.86023,
+     "ci_high": 1.29397,
+     "p": 0.60692
+    },
+    "band_D_x_S": {
+     "or": 0.96465,
+     "ci_low": 0.80911,
+     "ci_high": 1.15009,
+     "p": 0.68829
+    },
+    "band_E_x_S": {
+     "or": 1.01201,
+     "ci_low": 0.8192,
+     "ci_high": 1.25019,
+     "p": 0.91188
+    },
+    "band_F_x_S": {
+     "or": 0.31782,
+     "ci_low": 0.20141,
+     "ci_high": 0.50152,
+     "p": 8.4266e-07
+    },
+    "band_G_x_S": {
+     "or": 1.05612,
+     "ci_low": 0.62846,
+     "ci_high": 1.77479,
+     "p": 0.83667
+    }
+   },
+   "secs": 82.5,
+   "verdict": "SURVIVES"
+  },
+  "required": "SURVIVES with joint p < 0.001",
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "label": "A1 real",
+  "n": 485112,
+  "events": 10955,
+  "n_clusters": 109088,
+  "joint_wald_chi2": 24.3269,
+  "joint_wald_df": 6,
+  "joint_wald_p": 0.00045466,
+  "interactions": {
+   "band_A_x_S": {
+    "or": 4.57458,
+    "ci_low": 1.32027,
+    "ci_high": 15.85041,
+    "p": 0.016478
+   },
+   "band_B_x_S": {
+    "or": 2.0626,
+    "ci_low": 0.84966,
+    "ci_high": 5.00708,
+    "p": 0.10961
+   },
+   "band_D_x_S": {
+    "or": 1.11043,
+    "ci_low": 0.56152,
+    "ci_high": 2.19592,
+    "p": 0.76334
+   },
+   "band_E_x_S": {
+    "or": 0.75112,
+    "ci_low": 0.29959,
+    "ci_high": 1.88318,
+    "p": 0.54169
+   },
+   "band_F_x_S": {
+    "or": 0.17194,
+    "ci_low": 0.05872,
+    "ci_high": 0.50345,
+    "p": 0.0013184
+   },
+   "band_G_x_S": {
+    "or": 0.95148,
+    "ci_low": 0.15093,
+    "ci_high": 5.99809,
+    "p": 0.95778
+   }
+  },
+  "secs": 80.0,
+  "verdict": "SURVIVES"
+ }
+}

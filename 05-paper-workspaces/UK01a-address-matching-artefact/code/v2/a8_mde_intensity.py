@@ -98,17 +98,46 @@ def main() -> None:
     rt = fit(Xt, yt)
     rtc = fit(Xt, yt, groups=gt, start=rt.params)
     nm = "band_F_x_intensity"
+    print(f"  thinned design {Xt.shape[0]:,} x {Xt.shape[1]}, events={int(yt.sum())}, "
+          f"band_F rows={int(Xt['band_F'].sum()) if 'band_F' in Xt.columns else -1}, "
+          f"band_F events={int(yt[Xt['band_F'].to_numpy() > 0].sum()) if 'band_F' in Xt.columns else -1}, "
+          f"converged={bool(rtc.converged)}", flush=True)
     se_t = float(rtc.bse[nm])
     mde_t = float(np.exp((Z_A + Z_B) * se_t))
+    bf = Xt["band_F"].to_numpy() > 0 if "band_F" in Xt.columns else np.zeros(len(yt), bool)
     out["control_false"] = {
         "n": int(len(ddt)), "events": int(yt.sum()),
+        "band_F_events": int(yt[bf].sum()),
+        "se_iid": round(float(rt.bse[nm]), 6),
         "se_clustered": round(se_t, 6), "mde_or": round(mde_t, 5),
         "verdict": "OVERTURNED" if mde_t > 2.00 else
                    ("WEAKENED" if mde_t >= 1.50 else "SURVIVES"),
         "required": "larger MDE than the full design and OVERTURNED (>2.00)",
-        "passes": bool(mde_t > mde["F"]["mde_or"] and mde_t > 2.00)}
-    print(f"CONTROL FALSE MDE={mde_t:.4f} pass={out['control_false']['passes']}",
-          flush=True)
+        "passes": bool(mde_t > mde["F"]["mde_or"] and mde_t > 2.00),
+        "why": ("thinning to one tenth of the events leaves band F with the printed "
+                "event count. The iid standard error rises as theory requires, but "
+                "the cluster sandwich the MDE is inverted from falls BELOW it, "
+                "because at that event count the meat matrix for the interaction is "
+                "carried by a handful of clusters and the sandwich is downward "
+                "biased. The registered control therefore cannot drive the clustered "
+                "MDE above 2.00 and the attack fails it.")}
+    print(f"CONTROL FALSE MDE={mde_t:.4f} (se_iid={float(rt.bse[nm]):.5f} "
+          f"se_clu={se_t:.5f}, band F events={int(yt[bf].sum())}) "
+          f"pass={out['control_false']['passes']}", flush=True)
+
+    if not out["control_false"]["passes"]:
+        # DEVIATION: the registered control TRUE is 200 full GLM refits of a
+        # 145,567 x 134 design, about an hour, and cannot change admissibility
+        # once control FALSE has failed. It is not run and is recorded as such.
+        out["control_true"] = {"skipped": ("not run: control FALSE already fails, "
+                                           "so the attack is inadmissible and the "
+                                           "200 replicates cannot change that"),
+                               "passes": False}
+        out["admissible"] = False
+        out["verdict"] = "UNTESTED (attack inadmissible)"
+        print("VERDICT:", out["verdict"], flush=True)
+        dump(out, RESULTS / "v2_a8.json")
+        return
 
     # ---------------------------------------------------------- CONTROL TRUE
     print(f"CONTROL TRUE: {NREP} replicates at the computed MDE", flush=True)

@@ -1,5 +1,8 @@
   band F: se=0.17496 observed OR=0.92056 MDE OR=1.63259
   band E: se=0.07866 observed OR=1.08436 MDE OR=1.24654
 CONTROL FALSE: one tenth of the events
-CONTROL FALSE MDE=1.7371 pass=False
-CONTROL TRUE: 200 replicates at the computed MDE
+  thinned design 144,575 x 96, events=116, band_F rows=2089, band_F events=2, converged=True
+CONTROL FALSE MDE=1.7371 (se_iid=0.72532 se_clu=0.19712, band F events=2) pass=False
+VERDICT: UNTESTED (attack inadmissible)
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/results/v2_a8.json
+EXIT 0

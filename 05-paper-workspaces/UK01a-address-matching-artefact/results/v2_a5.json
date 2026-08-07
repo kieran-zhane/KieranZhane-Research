@@ -1,0 +1,241 @@
+{
+ "attack": "A5",
+ "claim": "C5",
+ "lodgement_year_levels": [
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "transaction_type_levels": [
+  "Mandatory issue (Marketed sale).",
+  "Mandatory issue (Non-marketed sale).",
+  "Mandatory issue (Property on construction).",
+  "Mandatory issue (Property to let).",
+  "Voluntary (No legal requirement for an EPC).",
+  "Voluntary re-issue (A valid EPC is already lodged)."
+ ],
+ "control_false": {
+  "result": {
+   "a_lodgement_year_FE": {
+    "label": "control_false (a) year FE",
+    "n": 150018,
+    "events": 1332,
+    "n_fe_levels": 14,
+    "A": {
+     "or": 2406710046381.8843,
+     "p": NaN,
+     "ci_low": NaN,
+     "ci_high": NaN
+    },
+    "F": {
+     "or": 0.00173,
+     "p": 7.7544e-08,
+     "ci_low": 0.00017,
+     "ci_high": 0.01761
+    }
+   },
+   "b_2019_onward": {
+    "label": "control_false (b) 2019+",
+    "n": 106436,
+    "events": 922,
+    "n_fe_levels": 0,
+    "F": {
+     "or": 1.09102,
+     "p": 0.73653,
+     "ci_low": 0.65682,
+     "ci_high": 1.81225
+    }
+   },
+   "c_transaction_type_FE": {
+    "label": "control_false (c) txn FE",
+    "n": 150018,
+    "events": 1332,
+    "n_fe_levels": 5,
+    "A": {
+     "or": 1.85669,
+     "p": 0.00041818,
+     "ci_low": 1.31661,
+     "ci_high": 2.61832
+    },
+    "F": {
+     "or": 1.20042,
+     "p": 0.47949,
+     "ci_low": 0.7235,
+     "ci_high": 1.99173
+    }
+   },
+   "band_x_decade": {
+    "decades": [
+     2010,
+     2020
+    ],
+    "reference": 2010,
+    "n_interactions": 4,
+    "chi2": 0.0,
+    "p": 1.0
+   },
+   "verdict": "OVERTURNED"
+  },
+  "required": "OVERTURNED",
+  "passes": true,
+  "band_year_crosstab_head": {
+   "2012": 4968,
+   "2013": 4288,
+   "2014": 4371,
+   "2015": 4751,
+   "2016": 6338
+  }
+ },
+ "control_true": {
+  "result": {
+   "a_lodgement_year_FE": {
+    "label": "control_true (a) year FE",
+    "n": 150018,
+    "events": 1331,
+    "n_fe_levels": 14,
+    "A": {
+     "or": 0.58441,
+     "p": 0.012967,
+     "ci_low": 0.38256,
+     "ci_high": 0.89276
+    },
+    "F": {
+     "or": 2.04062,
+     "p": 3.9165e-05,
+     "ci_low": 1.45254,
+     "ci_high": 2.86679
+    }
+   },
+   "b_2019_onward": {
+    "label": "control_true (b) 2019+",
+    "n": 106436,
+    "events": 977,
+    "n_fe_levels": 0,
+    "A": {
+     "or": 0.54463,
+     "p": 0.015824,
+     "ci_low": 0.33247,
+     "ci_high": 0.89219
+    },
+    "F": {
+     "or": 2.08102,
+     "p": 0.00026403,
+     "ci_low": 1.40374,
+     "ci_high": 3.08507
+    }
+   },
+   "c_transaction_type_FE": {
+    "label": "control_true (c) txn FE",
+    "n": 150018,
+    "events": 1331,
+    "n_fe_levels": 5,
+    "A": {
+     "or": 0.59635,
+     "p": 0.017715,
+     "ci_low": 0.38901,
+     "ci_high": 0.9142
+    },
+    "F": {
+     "or": 2.06656,
+     "p": 3.2846e-05,
+     "ci_low": 1.46711,
+     "ci_high": 2.91094
+    }
+   },
+   "band_x_decade": {
+    "decades": [
+     2010,
+     2020
+    ],
+    "reference": 2010,
+    "n_interactions": 6,
+    "chi2": 1.8612,
+    "p": 0.93201
+   },
+   "verdict": "SURVIVES"
+  },
+  "required": "SURVIVES",
+  "sim_event_rate": 0.00887,
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "a_lodgement_year_FE": {
+   "label": "A5 real (a) year FE",
+   "n": 150018,
+   "events": 1332,
+   "n_fe_levels": 14,
+   "A": {
+    "or": 0.47947,
+    "p": 0.0077887,
+    "ci_low": 0.27902,
+    "ci_high": 0.82393
+   },
+   "F": {
+    "or": 1.92669,
+    "p": 0.0016449,
+    "ci_low": 1.28079,
+    "ci_high": 2.89834
+   }
+  },
+  "b_2019_onward": {
+   "label": "A5 real (b) 2019+",
+   "n": 106436,
+   "events": 922,
+   "n_fe_levels": 0,
+   "A": {
+    "or": 0.52453,
+    "p": 0.025026,
+    "ci_low": 0.29832,
+    "ci_high": 0.92227
+   },
+   "F": {
+    "or": 2.71905,
+    "p": 0.0060758,
+    "ci_low": 1.33072,
+    "ci_high": 5.55581
+   }
+  },
+  "c_transaction_type_FE": {
+   "label": "A5 real (c) txn FE",
+   "n": 150018,
+   "events": 1332,
+   "n_fe_levels": 5,
+   "A": {
+    "or": 0.55987,
+    "p": 0.042048,
+    "ci_low": 0.32005,
+    "ci_high": 0.97937
+   },
+   "F": {
+    "or": 2.0349,
+    "p": 0.00033816,
+    "ci_low": 1.37981,
+    "ci_high": 3.001
+   }
+  },
+  "band_x_decade": {
+   "decades": [
+    2010,
+    2020
+   ],
+   "reference": 2010,
+   "n_interactions": 6,
+   "chi2": 3.3404,
+   "p": 0.76506
+  },
+  "verdict": "SURVIVES"
+ }
+}

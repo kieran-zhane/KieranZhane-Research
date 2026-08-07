@@ -1,3 +1,31 @@
 pooled n=485,112  S=1 share=0.6908
+  base design 485,112 x 144 (0 rows dropped), 109,088 address clusters
 CONTROL FALSE: 20 permutations of S with marginal fixed
-  perm0: joint p=0.3947 -> OVERTURNED
+  perm0: joint p=0.3947 -> OVERTURNED (102.5s)
+  perm1: joint p=0.52059 -> OVERTURNED (108.8s)
+  perm2: joint p=0.09038 -> OVERTURNED (94.3s)
+  perm3: joint p=0.38396 -> OVERTURNED (88.2s)
+  perm4: joint p=0.076767 -> OVERTURNED (95.1s)
+  perm5: joint p=0.15034 -> OVERTURNED (92.7s)
+  perm6: joint p=0.15635 -> OVERTURNED (96.6s)
+  perm7: joint p=0.72595 -> OVERTURNED (94.9s)
+  perm8: joint p=0.51221 -> OVERTURNED (99.7s)
+  perm9: joint p=0.14642 -> OVERTURNED (90.7s)
+  perm10: joint p=0.84444 -> OVERTURNED (86.5s)
+  perm11: joint p=0.39247 -> OVERTURNED (87.7s)
+  perm12: joint p=0.0002113 -> WEAKENED (87.9s)
+  perm13: joint p=0.088205 -> OVERTURNED (92.1s)
+  perm14: joint p=0.094458 -> OVERTURNED (87.7s)
+  perm15: joint p=0.87834 -> OVERTURNED (86.8s)
+  perm16: joint p=0.16489 -> OVERTURNED (85.1s)
+  perm17: joint p=0.21525 -> OVERTURNED (82.8s)
+  perm18: joint p=0.41847 -> OVERTURNED (80.9s)
+  perm19: joint p=0.33717 -> OVERTURNED (80.0s)
+CONTROL FALSE overturned 19/20 -> pass=True
+CONTROL TRUE: S=1 outcomes redrawn with a distorted band gradient
+  control_true: joint p=3.9301e-10 -> SURVIVES (82.5s)
+CONTROL TRUE pass=True
+REAL RUN
+  A1 real: joint p=0.00045466 -> SURVIVES (80.0s)
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/results/v2_a1.json
+EXIT 0

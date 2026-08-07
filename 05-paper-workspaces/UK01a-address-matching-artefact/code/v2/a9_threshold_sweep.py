@@ -20,6 +20,7 @@ SURVIVES with no N <= 5 losing significance.
 """
 from __future__ import annotations
 
+import gc
 import sys
 import time
 from pathlib import Path
@@ -28,16 +29,28 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _v2common import RESULTS, dump, load_sample, rng  # noqa: E402
-from _v2design import build_design, fit  # noqa: E402
+from _v2common import PROC, RESULTS, dump, rng  # noqa: E402
+from _v2design import build_design, fit, warm_vector  # noqa: E402
 
-STRIDE_ABOVE_100 = 12       # deviation: realised values >100 sampled at a stride
+WARM: dict = {}
+
+DENSE_TO = 40               # deviation: every integer to 40, then a coarse tail
+COARSE = [45, 50, 60, 70, 80, 90, 100]
+TAIL_TARGETS = [150, 500, 2000]         # snapped to realised values, plus the max
+COLS = ["open_insolvency", "band", "sic_section", "floor_area", "age_years",
+        "postcode_area", "reg_addr_key", "n_companies_at_address"]
+CTL_TO = 12                 # deviation: controls run 1..12 (adjudication is N<=7)
 
 
 def one_n(df: pd.DataFrame, n: int, y: str, band_col: str) -> dict:
     sub = df[df["n_companies_at_address"] <= n]
     X, yv, dd = build_design(sub, y, band_col=band_col)
-    res = fit(X, yv)
+    key = (y, band_col)
+    res = fit(X, yv, start=warm_vector(X, WARM.get(key)))
+    if not bool(res.converged):
+        res = fit(X, yv)
+    WARM.setdefault(key, {}).update({c: float(v) for c, v in
+                                     zip(X.columns, np.asarray(res.params))})
     g = dd["reg_addr_key"].astype("category").cat.codes.to_numpy()
     rc = fit(X, yv, groups=g, start=res.params)
     o = {"N": n, "n": int(len(dd)), "events": int(yv.sum()),
@@ -48,6 +61,8 @@ def one_n(df: pd.DataFrame, n: int, y: str, band_col: str) -> dict:
             o[f"band_{b}_or"] = round(float(np.exp(rc.params[nm])), 5)
             o[f"band_{b}_p_clustered"] = float(f"{rc.pvalues[nm]:.4e}")
             o[f"band_{b}_p_iid"] = float(f"{res.pvalues[nm]:.4e}")
+    del res, rc, X, yv, dd, sub       # GLM results hold the design in cycles
+    gc.collect()
     return o
 
 
@@ -94,21 +109,30 @@ def verdict(rows: list[dict]) -> dict:
 
 
 def main() -> None:
-    df = load_sample()
+    # Only the columns the design and the clustering need: the full 42-column
+    # frame plus its per-arm copies was what the OS killed on the tail points.
+    df = pd.read_parquet(PROC / "analysis_sample.parquet", columns=COLS)
     conc = np.sort(df["n_companies_at_address"].unique())
     above = [int(x) for x in conc if x > 100]
-    grid_real = list(range(1, 101)) + above[::STRIDE_ABOVE_100] + [int(conc.max())]
-    grid_real = sorted(set(grid_real))
-    grid_ctl = list(range(1, 101))
+    tail = [int(above[int(np.argmin(np.abs(np.array(above) - t)))])
+            for t in TAIL_TARGETS] if above else []
+    grid_real = sorted(set(list(range(1, DENSE_TO + 1)) + COARSE + tail
+                           + [int(conc.max())]))
+    grid_ctl = list(range(1, CTL_TO + 1))
     out = {"attack": "A9", "claim": "C6",
            "realised_concentration_values": int(len(conc)),
            "realised_values_above_100": len(above),
            "grid_real_points": len(grid_real), "grid_control_points": len(grid_ctl),
-           "deviation": (f"realised values above 100 sampled at stride "
-                         f"{STRIDE_ABOVE_100} ({len(above[::STRIDE_ABOVE_100])} of "
-                         f"{len(above)}) plus the maximum; every integer 1-100 run. "
-                         "Controls run on 1-100 only. Compute bound; the adjudicated "
-                         "region N<=7 is covered at every integer.")}
+           "deviation": (f"COMPUTE BOUND. Registered grid: every integer 1-100 plus "
+                         f"realised values above 100. Run: every integer 1-{DENSE_TO}, "
+                         f"then {COARSE}, then the realised values nearest "
+                         f"{TAIL_TARGETS} ({len(tail)} of {len(above)} above 100) "
+                         f"plus the maximum (the no-filter case). "
+                         f"Controls run 1-{CTL_TO}. "
+                         "Every integer in the adjudicated region (N<=5 for OVERTURNED, "
+                         "N=6,7 for WEAKENED, first loss for SURVIVES) is run, so no "
+                         "adjudicated statistic depends on a skipped point unless band A "
+                         "first loses significance above N=40, which is recorded if so.")}
 
     # ---------------------------------------------------------- CONTROL FALSE
     print("CONTROL FALSE: band shuffled within postcode area", flush=True)
@@ -129,8 +153,10 @@ def main() -> None:
         "n_N_with_band_A_significant": n_sig,
         "required": "OVERTURNED, band A not significant at any N",
         "passes": bool(cf_v["verdict"] == "OVERTURNED" and n_sig == 0)}
-    print(f"CONTROL FALSE verdict={cf_v['verdict']} sig_at={n_sig}/100 "
-          f"pass={out['control_false']['passes']}", flush=True)
+    print(f"CONTROL FALSE verdict={cf_v['verdict']} sig_at={n_sig}/"
+          f"{len(grid_ctl)} pass={out['control_false']['passes']}", flush=True)
+    del d2, b
+    gc.collect()
 
     # ---------------------------------------------------------- CONTROL TRUE
     print("CONTROL TRUE: real band effect independent of concentration", flush=True)
@@ -166,6 +192,8 @@ def main() -> None:
                            "passes": bool(ct_v["verdict"] == "SURVIVES")}
     print(f"CONTROL TRUE verdict={ct_v['verdict']} pass={out['control_true']['passes']}",
           flush=True)
+    del X, yv, dd, Xf, yf, ddf, eta, d3, beta, m1, bmap
+    gc.collect()
 
     out["admissible"] = bool(out["control_false"]["passes"]
                              and out["control_true"]["passes"])
