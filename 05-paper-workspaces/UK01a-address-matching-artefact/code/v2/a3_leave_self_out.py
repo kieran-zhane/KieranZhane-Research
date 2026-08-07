@@ -27,6 +27,8 @@ band A below 1.00.
 from __future__ import annotations
 
 import gc
+import json
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -35,33 +37,95 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _v2common import (INSOLVENT_STATUS, PROC, RESULTS, dump, load_sample,  # noqa: E402
+from _v2common import (INSOLVENT_STATUS, PROC, RESULTS, dump,  # noqa: E402
                        primary, rng)
-from _v2design import build_design, fit, warm_vector  # noqa: E402
+from _v2design import build_design, fit  # noqa: E402
 
 MIN_RESIDENTS = 3
 MIN_SHARE = 0.5
 WARM: dict = {}
+# Implementation note, not a change to the attack: the sample is read with the
+# thirteen columns the three arms touch rather than all forty-two. Every row of
+# the pipeline's own analysis sample is kept and build_design drops on the same
+# fields, so the designs are identical; this only keeps the resident frame and
+# its two working copies inside memory alongside a 485,112 x 144 design.
+COLS = ["premises_key", "company_number", "n_companies_at_address",
+        "asset_rating_band", "floor_area", "local_authority_label", "sic_section",
+        "postcode", "reg_addr_key", "band", "age_years", "postcode_area",
+        "open_insolvency"]
+
+
+CKPT = Path(__file__).resolve().parent / "a3_rows.jsonl"
+_CACHE: dict[str, dict] = {}
+
+
+def load_cache() -> None:
+    """Rows already computed by an earlier invocation, keyed by their label.
+
+    The first invocation of this attack was killed by the OS partway through the
+    sweep, after the baseline, both controls and seventeen of the twenty-four
+    flag sets. Every label is a deterministic description of one fit on one
+    deterministic subset, so a cached row is that fit's own output and is reused
+    rather than recomputed.
+    """
+    if not CKPT.exists():
+        return
+    for ln in CKPT.read_text().splitlines():
+        if not ln.strip():
+            continue
+        try:
+            r = json.loads(ln)
+        except json.JSONDecodeError:          # a line cut by a kill mid-write
+            continue
+        _CACHE[r["label"]] = r
 
 
 def m4(d: pd.DataFrame, y: str = "open_insolvency", label: str = "") -> dict:
+    """One M4 refit, clustered on the registered address key.
+
+    The design is materialised once as a float64 array and the frame is dropped
+    before the fit, the measure `a1_pooled_interaction.py` and `a9_tail.py` both
+    took: identical columns in identical order, so identical arithmetic, but a
+    485,112 x 144 design held as a frame with live copies is what the OS killed.
+    """
+    if label in _CACHE:
+        print(f"  [cached] {label}", flush=True)
+        return dict(_CACHE[label])
     X, yv, dd = build_design(d, y)
-    res = fit(X, yv, start=warm_vector(X, WARM.get(y)))
-    if not bool(res.converged):
-        res = fit(X, yv)
-    WARM.setdefault(y, {}).update({c: float(v) for c, v in
-                                   zip(X.columns, np.asarray(res.params))})
+    cols = list(X.columns)
+    A = np.empty((X.shape[0], len(cols)), dtype=np.float64, order="F")
+    for j, c in enumerate(cols):
+        A[:, j] = X[c].to_numpy(dtype=np.float64)
     g = dd["reg_addr_key"].astype("category").cat.codes.to_numpy()
-    rc = fit(X, yv, groups=g, start=res.params)
-    o = {"label": label, "n": int(len(dd)), "events": int(yv.sum()),
-         "converged": bool(res.converged)}
+    o = {"label": label, "n": int(len(dd)), "events": int(yv.sum())}
+    del X, dd
+    gc.collect()
+
+    warm = WARM.get(y)
+    start = np.array([float(warm.get(c, 0.0)) for c in cols]) if warm else None
+    res = fit(A, yv, start=start)
+    if not bool(res.converged):
+        res = fit(A, yv)
+    o["converged"] = bool(res.converged)
+    params = np.asarray(res.params, float).copy()
+    WARM.setdefault(y, {}).update({c: float(v) for c, v in zip(cols, params)})
+    del res                           # GLM results hold the design in cycles
+    gc.collect()
+    rc = fit(A, yv, groups=g, start=params)
+    par = np.asarray(rc.params, float).copy()
+    pv = np.asarray(rc.pvalues, float).copy()
+    del rc
+    gc.collect()
     for b in ("A", "F"):
         nm = f"band_{b}"
-        if nm in X.columns:
-            o[f"band_{b}_or"] = round(float(np.exp(rc.params[nm])), 5)
-            o[f"band_{b}_p"] = float(f"{rc.pvalues[nm]:.4e}")
-    del res, rc, X, yv, dd            # GLM results hold the design in cycles
+        if nm in cols:
+            j = cols.index(nm)
+            o[f"band_{b}_or"] = round(float(np.exp(par[j])), 5)
+            o[f"band_{b}_p"] = float(f"{pv[j]:.4e}")
+    del A, yv, g
     gc.collect()
+    with open(CKPT, "a") as fh:
+        fh.write(json.dumps(o) + "\n")
     return o
 
 
@@ -85,9 +149,70 @@ def lso_counts(df: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+def fit_row(label: str, spec: str) -> dict:
+    """A cached row, or one computed in a child process and read back.
+
+    One 477,678 x 136 fit peaks at about 8 GB of resident memory, measured by
+    `a3_probe.py` on the point that killed two runs of this script at exactly
+    the same place. A loop of such fits in one process is killed by the OS
+    however carefully the intermediates are dropped, because the peak is inside
+    the fit. Each fit therefore runs in its own process, which returns the
+    memory on exit, and writes its row to the checkpoint before it goes. Same
+    computation, same seeds, same order.
+    """
+    if label in _CACHE:
+        print(f"  [cached] {label}", flush=True)
+        return dict(_CACHE[label])
+    subprocess.run([sys.executable, str(Path(__file__).with_name("a3_worker.py")),
+                    spec], check=True)
+    load_cache()
+    if label not in _CACHE:
+        raise RuntimeError(f"worker produced no row for {label!r} (spec {spec!r})")
+    return dict(_CACHE[label])
+
+
+def placebo_drop(df: pd.DataFrame, d: pd.DataFrame, k: int, j: int):
+    """The event-count-matched removal set for target k, draw j.
+
+    Factored out of `main` unchanged so that one draw can be computed in its own
+    process. `rng(60 + j)` is re-seeded per draw and the strata frame is built
+    the same way from the same data, so a draw computed alone is bit-identical
+    to the same draw computed inside the original loop.
+    """
+    dfx = df.copy()
+    dfx["conc_decile"] = pd.qcut(dfx["n_companies_at_address"].rank(method="first"),
+                                 10, labels=False)
+    dfx["flag_any"] = (d["eligible"] & (d["k_others"] >= 1)).to_numpy()
+    fl = (d["eligible"] & (d["k_others"] >= k)).to_numpy()
+    strata = dfx.loc[fl].groupby(["conc_decile", "band"], observed=True).agg(
+        f=("company_number", "size"), e=("open_insolvency", "sum"))
+    unfl = dfx[~fl & ~dfx["flag_any"]]
+    pools = {}
+    for (dec, bnd, ev), idx in unfl.groupby(
+            ["conc_decile", "band", "open_insolvency"], observed=True).indices.items():
+        pools[(dec, bnd, bool(ev))] = unfl.index.to_numpy()[np.sort(idx)]
+    rr = rng(60 + j)
+    drop = []
+    for (dec, bnd), need in strata.iterrows():
+        pool_e = pools.get((dec, bnd, True), np.array([], dtype=np.int64))
+        pool_n = pools.get((dec, bnd, False), np.array([], dtype=np.int64))
+        ne = min(int(need["e"]), len(pool_e))
+        nn = min(int(need["f"]) - int(need["e"]), len(pool_n))
+        if ne:
+            drop.append(rr.choice(pool_e, ne, replace=False))
+        if nn > 0:
+            drop.append(rr.choice(pool_n, nn, replace=False))
+    drop = np.concatenate(drop) if drop else np.array([], dtype=int)
+    del strata, unfl, pools
+    gc.collect()
+    return dfx, drop
+
+
 def main() -> None:
     t0 = time.time()
-    df = load_sample()
+    load_cache()
+    print(f"{len(_CACHE)} rows already on the checkpoint", flush=True)
+    df = pd.read_parquet(PROC / "analysis_sample.parquet", columns=COLS)
     out = {"attack": "A3", "claim": "C3"}
     base = m4(df, label="M4 baseline")
     out["baseline"] = base
@@ -190,8 +315,7 @@ def main() -> None:
     rows = []
     for sig, ks in sorted(flags.items(), key=lambda x: -x[0][0]):
         k = min(ks)
-        fl = d["eligible"] & (d["k_others"] >= k)
-        rr = m4(df[~fl.to_numpy()], label=f"lso k>={k}")
+        rr = fit_row(f"lso k>={k}", f"lso:{k}")
         rr.update({"k": k, "k_equivalent_range": [min(ks), max(ks)],
                    "firms_removed": sig[0], "events_removed": sig[1]})
         rows.append(rr)
@@ -202,39 +326,15 @@ def main() -> None:
 
     # ---------------------------------------------------------- REAL, arm iii
     print("REAL: event-count-matched placebo", flush=True)
-    dfx = df.copy()
-    dfx["conc_decile"] = pd.qcut(dfx["n_companies_at_address"].rank(method="first"),
-                                 10, labels=False)
-    dfx["flag_any"] = (d["eligible"] & (d["k_others"] >= 1)).to_numpy()
     kmin_row = min(rows, key=lambda r: r["firms_removed"])
     kbestA = min(rows, key=lambda r: r["band_A_or"])
     targets = {"fewest_removed": kmin_row, "min_band_A": kbestA}
     placebo = {}
     for nm, row in targets.items():
         k = row["k"]
-        fl = (d["eligible"] & (d["k_others"] >= k)).to_numpy()
-        strata = dfx.loc[fl].groupby(["conc_decile", "band"], observed=True).agg(
-            f=("company_number", "size"), e=("open_insolvency", "sum"))
-        unfl = dfx[~fl & ~dfx["flag_any"]]
-        pools = {}
-        for (dec, bnd, ev), idx in unfl.groupby(
-                ["conc_decile", "band", "open_insolvency"], observed=True).indices.items():
-            pools[(dec, bnd, bool(ev))] = unfl.index.to_numpy()[np.sort(idx)]
         draws = []
         for j in range(20):
-            rr = rng(60 + j)
-            drop = []
-            for (dec, bnd), need in strata.iterrows():
-                pool_e = pools.get((dec, bnd, True), np.array([], dtype=np.int64))
-                pool_n = pools.get((dec, bnd, False), np.array([], dtype=np.int64))
-                ne = min(int(need["e"]), len(pool_e))
-                nn = min(int(need["f"]) - int(need["e"]), len(pool_n))
-                if ne:
-                    drop.append(rr.choice(pool_e, ne, replace=False))
-                if nn > 0:
-                    drop.append(rr.choice(pool_n, nn, replace=False))
-            drop = np.concatenate(drop) if drop else np.array([], dtype=int)
-            res = m4(dfx.drop(index=drop), label=f"placebo {nm} draw{j}")
+            res = fit_row(f"placebo {nm} draw{j}", f"placebo:{nm}:{k}:{j}")
             draws.append(res["band_A_or"])
             print(f"    placebo[{nm}] draw{j} A={res['band_A_or']} "
                   f"({time.time() - t0:.0f}s)", flush=True)

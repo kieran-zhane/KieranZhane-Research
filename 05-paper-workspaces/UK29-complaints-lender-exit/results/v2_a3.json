@@ -9,6 +9,16 @@
   "control_T": {
     "survives": 100,
     "need": 190,
+    "verdict_survives_only": 115,
+    "within_15pc_only": 182,
+    "verdict_counts": {
+      "WEAKENED": 84,
+      "SURVIVES": 115,
+      "OVERTURNED": 1
+    },
+    "median_unadjusted_or": 4.552205462033433,
+    "median_adjusted_or_k2": 4.547014467443653,
+    "share_unadjusted_le_4": 0.365,
     "passes": false
   },
   "admissible": false,

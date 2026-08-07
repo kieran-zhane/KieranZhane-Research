@@ -1,0 +1,6 @@
+CONTROL-F OVERTURNED 200/200 (need >=190)
+CONTROL-T SURVIVES+within15pc 100/200 (need >=190); verdict SURVIVES 115, within-15pc 182, verdicts {'WEAKENED': 84, 'SURVIVES': 115, 'OVERTURNED': 1}
+  median unadjusted OR in T panels 4.552; median k=2 adjusted 4.547; share unadjusted <= 4.00 0.365
+ADMISSIBLE: False
+real: {2: 7.266, 3: 6.902, 4: 6.877} -> SURVIVES
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a3.json

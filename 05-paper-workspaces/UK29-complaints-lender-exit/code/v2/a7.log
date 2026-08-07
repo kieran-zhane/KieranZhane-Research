@@ -1,0 +1,13 @@
+CONTROL-F arm a (scale sentence false: serial structure destroyed)
+  scale OVERTURNED 191/200 (need >=190)
+CONTROL-F arm b (flat profile: peak and decay sentences false)
+  peak OVERTURNED 187/200; decay not-SURVIVES 200/200 (need >=190)
+CONTROL-T arm a (true conditional scale effect, odds ratio 2.0)
+  scale SURVIVES 61/200 (need >=190); median recovered g 4.057 against a true 2.0
+CONTROL-T arm b (true profile peaking at h = 1)
+  peak SURVIVES 27/200; decay SURVIVES 0/200 (need >=190)
+ADMISSIBLE scale/peak/decay: False False False
+real: conditional scale OR 1.075 [0.381, 3.030] -> OVERTURNED
+real: h1-h0 +0.163 [-0.242, +0.764] -> OVERTURNED
+real: h0-h4 balanced +0.676 [-0.169, +1.550]; mixed-balanced +0.074 [+0.000, +0.329] -> OVERTURNED
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a7.json

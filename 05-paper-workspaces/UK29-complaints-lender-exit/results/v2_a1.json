@@ -1,0 +1,73 @@
+{
+  "seed": 0,
+  "nrep": 200,
+  "space_cells_real": 27256,
+  "control_F": {
+    "min_le_1p50": 200,
+    "need": 190,
+    "argmin_names_redrawn": 7,
+    "need_named": 180,
+    "diag_argmin_subset_of_redrawn": 7,
+    "diag_mean_overlap": 0.4924404761904762,
+    "diag_argmin_on_pctl_cut_cell": 142,
+    "min_median": 0.517822581054936,
+    "min_p90": 0.9231995593036652,
+    "passes": false
+  },
+  "control_T": {
+    "min_ge_3p12": 0,
+    "need": 190,
+    "min_median": 0.3670687582414216,
+    "min_p10": 0.06556959479720023,
+    "min_max": 1.6054393895209542,
+    "passes": false
+  },
+  "admissible": false,
+  "real": {
+    "cells": 27256,
+    "min": 0.12615582663621894,
+    "p05": 0.7976467352915365,
+    "median": 4.639591370478776,
+    "max": 23.474466570539565,
+    "argmin": {
+      "h": 2,
+      "typeset": "all",
+      "composition": "all",
+      "loo": null,
+      "nprior2": false,
+      "riskset": "risk_set",
+      "pool": "all",
+      "pctl_thresh": 0.9,
+      "estimator": "mle",
+      "events": 6,
+      "controls": 266,
+      "or": 0.12615582663621894
+    },
+    "share_ci_covering_1": 0.2863956560023481,
+    "n_ci_covering_1": 7806,
+    "n_cells_ge6": 27256,
+    "anchors": {
+      "h0_riskset_6.50": 6.5016,
+      "h4_casecontrol_3.12": 3.1243,
+      "h4_drop_amigo_2.63": 2.6331,
+      "h4_admin_cva_2.98": 2.9751,
+      "h0_bigbook_9.87": 9.8724
+    },
+    "min_excluding_pctl_cuts": {
+      "or": 2.0663780494195976,
+      "coord": {
+        "h": 4,
+        "typeset": "drop_amigo",
+        "loo": "instant cash loans",
+        "composition": "all",
+        "riskset": "risk_set",
+        "pool": "all",
+        "nprior2": false,
+        "estimator": "firth",
+        "events": 9,
+        "controls": 2625
+      },
+      "cells": 8496
+    }
+  }
+}

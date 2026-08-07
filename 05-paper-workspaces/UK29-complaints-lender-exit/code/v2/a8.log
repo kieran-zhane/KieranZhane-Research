@@ -1,0 +1,14 @@
+CONTROL-F (window parser corrupted: months=12 on a random 10pc)
+  exposure limb OVERTURNED on 18/200; movement >=15pc attributable to the corruption on 19/200 (need >=190 on the disjunction)
+CONTROL-T (window parser intact, firm_group permuted)
+  SURVIVES on all four limbs 0/200 (need >=190)
+ADMISSIBLE: False
+real verdict: WEAKENED [] ['drop_freq_label:0.240']
+  base                 h0=6.502 h4=3.124 rows=2647
+  months_forced_6      h0=6.893 h4=3.394 rows=2647
+  drop_freq_label      h0=6.443 h4=2.373 rows=2506
+  drop_twelve_month    h0=6.854 h4=3.333 rows=2553
+  per_month            h0=6.143 h4=2.949 rows=2647
+  loo move %: -9.61
+  crosswalk: {'median_jump_crosswalk_pp': 5.459, 'median_jump_other_pp': 5.033, 'n_crosswalk_boundaries': 502, 'n_other_boundaries': 1647, 'finding5_gap_all_pp': 16.221, 'finding5_gap_fraction_only_pp': 17.287, 'finding5_rows_all': [36, 2070], 'finding5_rows_fraction_only': [29, 1557]}
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a8.json

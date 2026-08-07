@@ -8,9 +8,9 @@
    "target": "OVERTURNED",
    "rate": 0.978,
    "counts": {
-    "WEAKENED": 18,
     "SURVIVES": 26,
-    "OVERTURNED": 1956
+    "OVERTURNED": 1956,
+    "WEAKENED": 18
    },
    "draws": 2000
   },
@@ -20,9 +20,9 @@
    "target": "SURVIVES",
    "rate": 0.965,
    "counts": {
-    "WEAKENED": 40,
     "SURVIVES": 1930,
-    "OVERTURNED": 30
+    "OVERTURNED": 30,
+    "WEAKENED": 40
    },
    "draws": 2000
   }

@@ -134,7 +134,10 @@ p_obs = (int((null_big[nb_ok] >= OBS_RESTRICTED).sum()) + 1.0) / (
     nb_ok.sum() + 1.0)
 print(f"CONTROL-F null: median restricted OR {med_big:.3f}, median naive "
       f"{med_all:.3f}, mean events {np.mean(null_n):.1f}; p(2.32) {p_obs:.4f}")
-ctrlF_pass = bool(med_big >= 2.00 or med_big <= 1.40 or True)
+# The register makes the step-2 simulation itself the false case and states
+# that admissibility rests on CONTROL-T, so CONTROL-F carries no separate
+# pass/fail; it is reported as informative or not.
+ctrlF_informative = bool(np.isfinite(med_big))
 
 
 def verdict(med, p):

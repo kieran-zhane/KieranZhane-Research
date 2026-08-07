@@ -30,6 +30,14 @@ for k, v in atk.items():
         "status": ("ADJUDICATED" if v.get("admissible") else "INADMISSIBLE, claim UNTESTED"),
     }
 
+# Verdicts from inadmissible attacks are not promoted anywhere in this payload.
+for k, v in atk.items():
+    if not v.get("admissible", False):
+        v["verdict"] = "NOT REPORTED (attack inadmissible; claim UNTESTED)"
+
+dcf = HERE / "doc_checks_out.json"
+doc_checks = json.load(open(dcf)) if dcf.exists() else None
+
 payload = {
     "paper": "UK-2 supplier failure",
     "protocol": "ADVERSARIAL-PROTOCOL-V2",
@@ -41,8 +49,20 @@ payload = {
         "specs_checked": ["M2a SOQ 2.7299", "M2a EOQ 3.0333",
                           "M2a+composition SOQ AIC 91.294", "mom6 only SOQ AIC 100.465"],
     },
+    "counts": {
+        "registered": len(summary),
+        "admissible": sum(1 for s in summary.values() if s["admissible"]),
+        "inadmissible_claim_untested": sum(1 for s in summary.values() if not s["admissible"]),
+        "certified": sum(1 for s in summary.values()
+                         if s["admissible"] and s["verdict_if_admissible"] == "SURVIVES"),
+        "weakened": sum(1 for s in summary.values()
+                        if s["admissible"] and s["verdict_if_admissible"] == "WEAKENED"),
+        "withdrawn": sum(1 for s in summary.values()
+                         if s["admissible"] and s["verdict_if_admissible"] == "OVERTURNED"),
+    },
     "summary": summary,
     "attacks": atk,
+    "document_checks": doc_checks,
 }
 json.dump(payload, open(OUT / "v2_results.json", "w"), indent=1, default=float)
 print(f"wrote {OUT / 'v2_results.json'}")

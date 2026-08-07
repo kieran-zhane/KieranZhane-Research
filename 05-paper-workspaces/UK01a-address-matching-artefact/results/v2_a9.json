@@ -1,0 +1,777 @@
+{
+ "attack": "A9",
+ "claim": "C6",
+ "provenance": "the sweep process was killed by the OS after N=150 and before it wrote its own artefact; rows to N=150 are its printed output in a9.log, the three remaining grid points are a9_tail.jsonl, and the verdict is the sweep's own verdict() applied to the assembled rows",
+ "columns_available": "N, n, events, band A odds ratio, band A clustered p, band F odds ratio for every point; band G and the iid p only for the three tail points",
+ "grid_real_points": 51,
+ "deviation": "COMPUTE BOUND. Registered grid: every integer 1-100 plus the realised values above 100. Run: every integer 1-40, then [45, 50, 60, 70, 80, 90, 100], then the realised values nearest [150, 500, 2000] plus the maximum (the no-filter case). Controls run 1-12. Every integer in the adjudicated region is run.",
+ "control_false": {
+  "verdict": {
+   "verdict": "OVERTURNED",
+   "N_le5_band_A_p_gt_0.05": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "N_le5_band_F_or_lt_1.380": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "first_N_losing_band_A_significance": 1,
+   "least_favourable_N_in_claimed_region": 5,
+   "least_favourable_band_A_p": 0.21188,
+   "least_favourable_band_F_or": 0.74767,
+   "band_F_min_in_claimed_region": 0.57323,
+   "N_with_max_band_F": 11,
+   "N_with_min_band_F": 1,
+   "n_grid_points": 12
+  },
+  "rows": [
+   {
+    "N": 1,
+    "n": 70952,
+    "events": 608,
+    "band_A_or": 1.42152,
+    "band_A_p_clustered": 0.14698,
+    "band_F_or": 0.57323,
+    "source": "a9.log"
+   },
+   {
+    "N": 2,
+    "n": 108996,
+    "events": 913,
+    "band_A_or": 1.31609,
+    "band_A_p_clustered": 0.17079,
+    "band_F_or": 0.6531,
+    "source": "a9.log"
+   },
+   {
+    "N": 3,
+    "n": 129198,
+    "events": 1094,
+    "band_A_or": 1.31828,
+    "band_A_p_clustered": 0.12172,
+    "band_F_or": 0.67886,
+    "source": "a9.log"
+   },
+   {
+    "N": 4,
+    "n": 141398,
+    "events": 1241,
+    "band_A_or": 1.28403,
+    "band_A_p_clustered": 0.14034,
+    "band_F_or": 0.75148,
+    "source": "a9.log"
+   },
+   {
+    "N": 5,
+    "n": 150018,
+    "events": 1332,
+    "band_A_or": 1.22723,
+    "band_A_p_clustered": 0.21188,
+    "band_F_or": 0.74767,
+    "source": "a9.log"
+   },
+   {
+    "N": 6,
+    "n": 156648,
+    "events": 1410,
+    "band_A_or": 1.18461,
+    "band_A_p_clustered": 0.29779,
+    "band_F_or": 0.7554,
+    "source": "a9.log"
+   },
+   {
+    "N": 7,
+    "n": 162339,
+    "events": 1484,
+    "band_A_or": 1.21718,
+    "band_A_p_clustered": 0.21486,
+    "band_F_or": 0.78719,
+    "source": "a9.log"
+   },
+   {
+    "N": 8,
+    "n": 166755,
+    "events": 1556,
+    "band_A_or": 1.22333,
+    "band_A_p_clustered": 0.18962,
+    "band_F_or": 0.8362,
+    "source": "a9.log"
+   },
+   {
+    "N": 9,
+    "n": 170832,
+    "events": 1594,
+    "band_A_or": 1.29047,
+    "band_A_p_clustered": 0.096243,
+    "band_F_or": 0.86497,
+    "source": "a9.log"
+   },
+   {
+    "N": 10,
+    "n": 174162,
+    "events": 1628,
+    "band_A_or": 1.30887,
+    "band_A_p_clustered": 0.073968,
+    "band_F_or": 0.86689,
+    "source": "a9.log"
+   },
+   {
+    "N": 11,
+    "n": 177363,
+    "events": 1686,
+    "band_A_or": 1.25961,
+    "band_A_p_clustered": 0.12527,
+    "band_F_or": 0.86929,
+    "source": "a9.log"
+   },
+   {
+    "N": 12,
+    "n": 180267,
+    "events": 1719,
+    "band_A_or": 1.24275,
+    "band_A_p_clustered": 0.14692,
+    "band_F_or": 0.79403,
+    "source": "a9.log"
+   }
+  ],
+  "n_N_with_band_A_significant": 0,
+  "required": "OVERTURNED, band A not significant at any N",
+  "passes": true
+ },
+ "control_true": {
+  "verdict": {
+   "verdict": "SURVIVES",
+   "N_le5_band_A_p_gt_0.05": [],
+   "N_le5_band_F_or_lt_1.380": [],
+   "first_N_losing_band_A_significance": null,
+   "least_favourable_N_in_claimed_region": 1,
+   "least_favourable_band_A_p": 0.0037171,
+   "least_favourable_band_F_or": 2.09276,
+   "band_F_min_in_claimed_region": 2.09276,
+   "N_with_max_band_F": 11,
+   "N_with_min_band_F": 6,
+   "n_grid_points": 12
+  },
+  "rows": [
+   {
+    "N": 1,
+    "n": 70952,
+    "events": 1098,
+    "band_A_or": 0.39847,
+    "band_A_p_clustered": 0.0037171,
+    "band_F_or": 2.09276,
+    "source": "a9.log"
+   },
+   {
+    "N": 2,
+    "n": 108996,
+    "events": 1693,
+    "band_A_or": 0.40724,
+    "band_A_p_clustered": 0.0001541,
+    "band_F_or": 2.14238,
+    "source": "a9.log"
+   },
+   {
+    "N": 3,
+    "n": 129198,
+    "events": 2077,
+    "band_A_or": 0.449,
+    "band_A_p_clustered": 2.3873e-05,
+    "band_F_or": 2.18685,
+    "source": "a9.log"
+   },
+   {
+    "N": 4,
+    "n": 141398,
+    "events": 2337,
+    "band_A_or": 0.43202,
+    "band_A_p_clustered": 1.7641e-06,
+    "band_F_or": 2.23369,
+    "source": "a9.log"
+   },
+   {
+    "N": 5,
+    "n": 150018,
+    "events": 2532,
+    "band_A_or": 0.45045,
+    "band_A_p_clustered": 1.1714e-06,
+    "band_F_or": 2.10695,
+    "source": "a9.log"
+   },
+   {
+    "N": 6,
+    "n": 156648,
+    "events": 2689,
+    "band_A_or": 0.46293,
+    "band_A_p_clustered": 5.6332e-07,
+    "band_F_or": 2.02538,
+    "source": "a9.log"
+   },
+   {
+    "N": 7,
+    "n": 162339,
+    "events": 2817,
+    "band_A_or": 0.45004,
+    "band_A_p_clustered": 9.3385e-08,
+    "band_F_or": 2.04185,
+    "source": "a9.log"
+   },
+   {
+    "N": 8,
+    "n": 166755,
+    "events": 2947,
+    "band_A_or": 0.42816,
+    "band_A_p_clustered": 6.7493e-09,
+    "band_F_or": 2.05787,
+    "source": "a9.log"
+   },
+   {
+    "N": 9,
+    "n": 170832,
+    "events": 3044,
+    "band_A_or": 0.42224,
+    "band_A_p_clustered": 1.4166e-09,
+    "band_F_or": 2.14198,
+    "source": "a9.log"
+   },
+   {
+    "N": 10,
+    "n": 174162,
+    "events": 3146,
+    "band_A_or": 0.41171,
+    "band_A_p_clustered": 1.5371e-10,
+    "band_F_or": 2.20258,
+    "source": "a9.log"
+   },
+   {
+    "N": 11,
+    "n": 177363,
+    "events": 3242,
+    "band_A_or": 0.43295,
+    "band_A_p_clustered": 2.3148e-10,
+    "band_F_or": 2.35919,
+    "source": "a9.log"
+   },
+   {
+    "N": 12,
+    "n": 180267,
+    "events": 3330,
+    "band_A_or": 0.42242,
+    "band_A_p_clustered": 3.9567e-11,
+    "band_F_or": 2.3404,
+    "source": "a9.log"
+   }
+  ],
+  "required": "SURVIVES, no N<=5 losing significance",
+  "passes": true
+ },
+ "admissible": true,
+ "real": {
+  "rows": [
+   {
+    "N": 1,
+    "n": 70952,
+    "events": 608,
+    "band_A_or": 0.46651,
+    "band_A_p_clustered": 0.043121,
+    "band_F_or": 1.64519,
+    "source": "a9.log"
+   },
+   {
+    "N": 2,
+    "n": 108996,
+    "events": 913,
+    "band_A_or": 0.39409,
+    "band_A_p_clustered": 0.0083721,
+    "band_F_or": 1.56638,
+    "source": "a9.log"
+   },
+   {
+    "N": 3,
+    "n": 129198,
+    "events": 1094,
+    "band_A_or": 0.47509,
+    "band_A_p_clustered": 0.014845,
+    "band_F_or": 1.58709,
+    "source": "a9.log"
+   },
+   {
+    "N": 4,
+    "n": 141398,
+    "events": 1241,
+    "band_A_or": 0.45367,
+    "band_A_p_clustered": 0.0070289,
+    "band_F_or": 1.87473,
+    "source": "a9.log"
+   },
+   {
+    "N": 5,
+    "n": 150018,
+    "events": 1332,
+    "band_A_or": 0.46558,
+    "band_A_p_clustered": 0.0055122,
+    "band_F_or": 2.03384,
+    "source": "a9.log"
+   },
+   {
+    "N": 6,
+    "n": 156648,
+    "events": 1410,
+    "band_A_or": 0.42114,
+    "band_A_p_clustered": 0.0013807,
+    "band_F_or": 1.97101,
+    "source": "a9.log"
+   },
+   {
+    "N": 7,
+    "n": 162339,
+    "events": 1484,
+    "band_A_or": 0.38352,
+    "band_A_p_clustered": 0.00038406,
+    "band_F_or": 1.88225,
+    "source": "a9.log"
+   },
+   {
+    "N": 8,
+    "n": 166755,
+    "events": 1556,
+    "band_A_or": 0.47891,
+    "band_A_p_clustered": 0.031767,
+    "band_F_or": 1.75001,
+    "source": "a9.log"
+   },
+   {
+    "N": 9,
+    "n": 170832,
+    "events": 1594,
+    "band_A_or": 0.63221,
+    "band_A_p_clustered": 0.20103,
+    "band_F_or": 1.71372,
+    "source": "a9.log"
+   },
+   {
+    "N": 10,
+    "n": 174162,
+    "events": 1628,
+    "band_A_or": 0.74569,
+    "band_A_p_clustered": 0.38265,
+    "band_F_or": 1.6804,
+    "source": "a9.log"
+   },
+   {
+    "N": 11,
+    "n": 177363,
+    "events": 1686,
+    "band_A_or": 0.70418,
+    "band_A_p_clustered": 0.27917,
+    "band_F_or": 1.45115,
+    "source": "a9.log"
+   },
+   {
+    "N": 12,
+    "n": 180267,
+    "events": 1719,
+    "band_A_or": 0.65123,
+    "band_A_p_clustered": 0.18709,
+    "band_F_or": 1.39924,
+    "source": "a9.log"
+   },
+   {
+    "N": 13,
+    "n": 183062,
+    "events": 1754,
+    "band_A_or": 0.6329,
+    "band_A_p_clustered": 0.15925,
+    "band_F_or": 1.42524,
+    "source": "a9.log"
+   },
+   {
+    "N": 14,
+    "n": 185568,
+    "events": 1792,
+    "band_A_or": 0.62413,
+    "band_A_p_clustered": 0.14586,
+    "band_F_or": 1.42443,
+    "source": "a9.log"
+   },
+   {
+    "N": 15,
+    "n": 187638,
+    "events": 1799,
+    "band_A_or": 0.62207,
+    "band_A_p_clustered": 0.1421,
+    "band_F_or": 1.43442,
+    "source": "a9.log"
+   },
+   {
+    "N": 16,
+    "n": 190006,
+    "events": 1822,
+    "band_A_or": 0.68464,
+    "band_A_p_clustered": 0.22157,
+    "band_F_or": 1.44998,
+    "source": "a9.log"
+   },
+   {
+    "N": 17,
+    "n": 192114,
+    "events": 1862,
+    "band_A_or": 0.63487,
+    "band_A_p_clustered": 0.14227,
+    "band_F_or": 1.39486,
+    "source": "a9.log"
+   },
+   {
+    "N": 18,
+    "n": 194130,
+    "events": 1913,
+    "band_A_or": 0.64044,
+    "band_A_p_clustered": 0.14887,
+    "band_F_or": 1.38647,
+    "source": "a9.log"
+   },
+   {
+    "N": 19,
+    "n": 196068,
+    "events": 1943,
+    "band_A_or": 0.88109,
+    "band_A_p_clustered": 0.72284,
+    "band_F_or": 1.39266,
+    "source": "a9.log"
+   },
+   {
+    "N": 20,
+    "n": 197888,
+    "events": 1970,
+    "band_A_or": 0.85714,
+    "band_A_p_clustered": 0.6672,
+    "band_F_or": 1.37461,
+    "source": "a9.log"
+   },
+   {
+    "N": 21,
+    "n": 199589,
+    "events": 1996,
+    "band_A_or": 0.86481,
+    "band_A_p_clustered": 0.68129,
+    "band_F_or": 1.36944,
+    "source": "a9.log"
+   },
+   {
+    "N": 22,
+    "n": 201393,
+    "events": 2008,
+    "band_A_or": 0.86153,
+    "band_A_p_clustered": 0.67294,
+    "band_F_or": 1.37929,
+    "source": "a9.log"
+   },
+   {
+    "N": 23,
+    "n": 203118,
+    "events": 2027,
+    "band_A_or": 0.83244,
+    "band_A_p_clustered": 0.60381,
+    "band_F_or": 1.37137,
+    "source": "a9.log"
+   },
+   {
+    "N": 24,
+    "n": 204534,
+    "events": 2054,
+    "band_A_or": 0.8106,
+    "band_A_p_clustered": 0.55358,
+    "band_F_or": 1.36497,
+    "source": "a9.log"
+   },
+   {
+    "N": 25,
+    "n": 206109,
+    "events": 2061,
+    "band_A_or": 0.83218,
+    "band_A_p_clustered": 0.59921,
+    "band_F_or": 1.33984,
+    "source": "a9.log"
+   },
+   {
+    "N": 26,
+    "n": 207903,
+    "events": 2104,
+    "band_A_or": 0.83031,
+    "band_A_p_clustered": 0.59323,
+    "band_F_or": 1.33099,
+    "source": "a9.log"
+   },
+   {
+    "N": 27,
+    "n": 209820,
+    "events": 2157,
+    "band_A_or": 0.75492,
+    "band_A_p_clustered": 0.42633,
+    "band_F_or": 1.24726,
+    "source": "a9.log"
+   },
+   {
+    "N": 28,
+    "n": 211724,
+    "events": 2163,
+    "band_A_or": 0.76113,
+    "band_A_p_clustered": 0.4369,
+    "band_F_or": 1.25282,
+    "source": "a9.log"
+   },
+   {
+    "N": 29,
+    "n": 213058,
+    "events": 2169,
+    "band_A_or": 0.7492,
+    "band_A_p_clustered": 0.4124,
+    "band_F_or": 1.2618,
+    "source": "a9.log"
+   },
+   {
+    "N": 30,
+    "n": 214288,
+    "events": 2204,
+    "band_A_or": 0.758,
+    "band_A_p_clustered": 0.43102,
+    "band_F_or": 1.29644,
+    "source": "a9.log"
+   },
+   {
+    "N": 31,
+    "n": 215621,
+    "events": 2206,
+    "band_A_or": 0.76557,
+    "band_A_p_clustered": 0.44685,
+    "band_F_or": 1.30628,
+    "source": "a9.log"
+   },
+   {
+    "N": 32,
+    "n": 217189,
+    "events": 2224,
+    "band_A_or": 0.75682,
+    "band_A_p_clustered": 0.42324,
+    "band_F_or": 1.32104,
+    "source": "a9.log"
+   },
+   {
+    "N": 33,
+    "n": 218773,
+    "events": 2240,
+    "band_A_or": 0.7609,
+    "band_A_p_clustered": 0.43157,
+    "band_F_or": 1.32615,
+    "source": "a9.log"
+   },
+   {
+    "N": 34,
+    "n": 220507,
+    "events": 2250,
+    "band_A_or": 0.79685,
+    "band_A_p_clustered": 0.4977,
+    "band_F_or": 1.33118,
+    "source": "a9.log"
+   },
+   {
+    "N": 35,
+    "n": 221977,
+    "events": 2292,
+    "band_A_or": 0.80566,
+    "band_A_p_clustered": 0.5195,
+    "band_F_or": 1.32521,
+    "source": "a9.log"
+   },
+   {
+    "N": 36,
+    "n": 223597,
+    "events": 2300,
+    "band_A_or": 0.81201,
+    "band_A_p_clustered": 0.53424,
+    "band_F_or": 1.32155,
+    "source": "a9.log"
+   },
+   {
+    "N": 37,
+    "n": 224744,
+    "events": 2336,
+    "band_A_or": 0.82374,
+    "band_A_p_clustered": 0.56889,
+    "band_F_or": 1.41852,
+    "source": "a9.log"
+   },
+   {
+    "N": 38,
+    "n": 226302,
+    "events": 2395,
+    "band_A_or": 0.78515,
+    "band_A_p_clustered": 0.47865,
+    "band_F_or": 1.32725,
+    "source": "a9.log"
+   },
+   {
+    "N": 39,
+    "n": 228096,
+    "events": 2484,
+    "band_A_or": 0.7625,
+    "band_A_p_clustered": 0.42797,
+    "band_F_or": 1.22332,
+    "source": "a9.log"
+   },
+   {
+    "N": 40,
+    "n": 229336,
+    "events": 2488,
+    "band_A_or": 0.73853,
+    "band_A_p_clustered": 0.37991,
+    "band_F_or": 1.23202,
+    "source": "a9.log"
+   },
+   {
+    "N": 45,
+    "n": 235015,
+    "events": 2612,
+    "band_A_or": 0.69939,
+    "band_A_p_clustered": 0.30018,
+    "band_F_or": 1.22316,
+    "source": "a9.log"
+   },
+   {
+    "N": 50,
+    "n": 240622,
+    "events": 2635,
+    "band_A_or": 0.69924,
+    "band_A_p_clustered": 0.29433,
+    "band_F_or": 1.1838,
+    "source": "a9.log"
+   },
+   {
+    "N": 60,
+    "n": 253231,
+    "events": 2840,
+    "band_A_or": 0.7322,
+    "band_A_p_clustered": 0.32687,
+    "band_F_or": 1.14308,
+    "source": "a9.log"
+   },
+   {
+    "N": 70,
+    "n": 263035,
+    "events": 3110,
+    "band_A_or": 0.71682,
+    "band_A_p_clustered": 0.27857,
+    "band_F_or": 1.12464,
+    "source": "a9.log"
+   },
+   {
+    "N": 80,
+    "n": 272121,
+    "events": 3284,
+    "band_A_or": 0.68148,
+    "band_A_p_clustered": 0.21812,
+    "band_F_or": 1.04206,
+    "source": "a9.log"
+   },
+   {
+    "N": 90,
+    "n": 279165,
+    "events": 3388,
+    "band_A_or": 0.68325,
+    "band_A_p_clustered": 0.21874,
+    "band_F_or": 1.03749,
+    "source": "a9.log"
+   },
+   {
+    "N": 100,
+    "n": 288996,
+    "events": 3605,
+    "band_A_or": 0.73243,
+    "band_A_p_clustered": 0.31947,
+    "band_F_or": 1.10341,
+    "source": "a9.log"
+   },
+   {
+    "N": 150,
+    "n": 323837,
+    "events": 5013,
+    "band_A_or": 1.46873,
+    "band_A_p_clustered": 0.43158,
+    "band_F_or": 1.00531,
+    "source": "a9.log"
+   },
+   {
+    "N": 500,
+    "n": 406271,
+    "events": 8895,
+    "n_clusters": 109025,
+    "band_A_or": 1.98819,
+    "band_A_p_clustered": 0.17249,
+    "band_A_p_iid": 5.3414e-40,
+    "band_F_or": 0.53978,
+    "band_F_p_clustered": 0.024686,
+    "band_F_p_iid": 5.5289e-05,
+    "band_G_or": 1.84328,
+    "band_G_p_clustered": 0.34416,
+    "band_G_p_iid": 9.0569e-10,
+    "converged": true,
+    "secs": 36.4,
+    "source": "a9_tail.jsonl"
+   },
+   {
+    "N": 2011,
+    "n": 450581,
+    "events": 10874,
+    "n_clusters": 109082,
+    "band_A_or": 2.48244,
+    "band_A_p_clustered": 0.095052,
+    "band_A_p_iid": 6.8441e-72,
+    "band_F_or": 0.48826,
+    "band_F_p_clustered": 0.01705,
+    "band_F_p_iid": 1.1623e-06,
+    "band_G_or": 1.6631,
+    "band_G_p_clustered": 0.435,
+    "band_G_p_iid": 1.7485e-07,
+    "converged": true,
+    "secs": 40.0,
+    "source": "a9_tail.jsonl"
+   },
+   {
+    "N": 9055,
+    "n": 485112,
+    "events": 10955,
+    "n_clusters": 109088,
+    "band_A_or": 2.5176,
+    "band_A_p_clustered": 0.091584,
+    "band_A_p_iid": 1.4971e-73,
+    "band_F_or": 0.64262,
+    "band_F_p_clustered": 0.1541,
+    "band_F_p_iid": 0.00029201,
+    "band_G_or": 1.7014,
+    "band_G_p_clustered": 0.41658,
+    "band_G_p_iid": 5.0644e-08,
+    "converged": true,
+    "secs": 44.2,
+    "source": "a9_tail.jsonl"
+   }
+  ],
+  "verdict": "SURVIVES",
+  "N_le5_band_A_p_gt_0.05": [],
+  "N_le5_band_F_or_lt_1.380": [],
+  "first_N_losing_band_A_significance": 9,
+  "least_favourable_N_in_claimed_region": 1,
+  "least_favourable_band_A_p": 0.043121,
+  "least_favourable_band_F_or": 1.64519,
+  "band_F_min_in_claimed_region": 1.56638,
+  "N_with_max_band_F": 5,
+  "N_with_min_band_F": 2011,
+  "n_grid_points": 51
+ }
+}

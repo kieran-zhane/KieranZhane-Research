@@ -1,0 +1,7 @@
+AR(1): rho=0.9999 sigma=0.6353 on 2332 transitions
+CONTROL-F null: median restricted OR 0.181, median naive 0.094, mean events 19.1; p(2.32) 0.0005
+CONTROL-T calibration: c=-3.75 gives mean 50.5 restricted events
+CONTROL-T: CI covers 2.32 on 49/200; p<=0.05 on 200/200 (need >=190 each)
+ADMISSIBLE: False
+real: SURVIVES null med 0.181 p 0.0005 | naive null median 0.094
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a4.json

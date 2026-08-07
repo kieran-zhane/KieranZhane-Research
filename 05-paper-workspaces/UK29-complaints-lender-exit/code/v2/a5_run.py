@@ -1,4 +1,9 @@
-"""A5: the uphold divergence as mechanical and unmatched. Controls first."""
+"""A5: the uphold divergence as mechanically induced and unmatched.
+
+Register: attacks/ATTACK-REGISTER-V2.md, Attack A5. Controls first; both
+control arms evaluate the FULL registered verdict (residual limb and matched
+firm-side gap limb), not the residual limb alone.
+"""
 
 import json
 import os
@@ -10,6 +15,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import v2lib as V  # noqa: E402
+import uk29lib as L  # noqa: E402
 
 NREP = 200
 NBOOT = 2000
@@ -19,6 +25,9 @@ cc = V.load_panel()
 fos = V.load_fos()
 ev, exrows, post = V.build_events(cc)
 exiter_firms = {cc.at[i, "nk"] for i in exrows}
+EX_IDX = []
+for _v in ev.values():
+    EX_IDX.extend(list(_v["pre_indices"])[-3:])
 
 
 def ols_period_fe(y, x, per, gcode, ng):
@@ -37,7 +46,7 @@ def ols_period_fe(y, x, per, gcode, ng):
     n, k = X.shape
     corr = (n - 1.0) / (n - k) * ng / (ng - 1.0)
     Vm = Xi @ B @ Xi * corr
-    return float(b[0]), float(np.sqrt(Vm[0, 0])), r, X, b
+    return float(b[0]), float(np.sqrt(Vm[0, 0])), r
 
 
 def limb1(df):
@@ -46,19 +55,18 @@ def limb1(df):
     y = df["fos_bc_upheld"].to_numpy(float)
     x = df["upheld_rate"].to_numpy(float)
     per = df["pidx"].to_numpy(int)
-    slope, sse, r, X, b = ols_period_fe(y, x, per, g, ng)
+    slope, sse, r = ols_period_fe(y, x, per, g, ng)
     isex = df["nk"].isin(exiter_firms).to_numpy()
     if isex.sum() == 0:
         return slope, sse, np.nan, (np.nan, np.nan), 0
     res = r[isex]
     gg = g[isex]
-    # firm-clustered interval on the exiters' mean residual
     uq = np.unique(gg)
     means = np.array([res[gg == u].mean() for u in uq])
     m = float(res.mean())
     se = float(means.std(ddof=1) / np.sqrt(len(uq))) if len(uq) > 1 else np.nan
-    lo, hi = m - 1.959963985 * se, m + 1.959963985 * se
-    return slope, sse, m * 100, (lo * 100, hi * 100), int(len(uq))
+    return slope, sse, m * 100, ((m - 1.959963985 * se) * 100,
+                                 (m + 1.959963985 * se) * 100), int(len(uq))
 
 
 def decile_bin(vals, n_active):
@@ -69,19 +77,16 @@ def decile_bin(vals, n_active):
     return np.clip(np.searchsorted(e, vals, "right") - 1, 0, len(e) - 2)
 
 
-def firm_side_gap(matched=True, exclude_count_form=False, seed=0):
+def firm_side_gap(d, matched=True, exclude_count_form=False, seed=0,
+                  nboot=NBOOT):
     """Exiters' last three pre-exit rows against same-period comparators,
     optionally restricted to the exiter row's own intensity decile."""
-    ex_idx = []
-    for v in ev.values():
-        ex_idx.extend(list(v["pre_indices"])[-3:])
-    ex = cc.loc[ex_idx].copy()
+    ex = d.loc[EX_IDX].copy()
+    pool = d[~d["nk"].isin(exiter_firms)].copy()
     if exclude_count_form:
         ex = ex[ex["upheld_src"] != "from_counts"]
-    ex = ex[ex["upheld_rate"].notna()]
-    pool = cc[~cc["nk"].isin(exiter_firms)].copy()
-    if exclude_count_form:
         pool = pool[pool["upheld_src"] != "from_counts"]
+    ex = ex[ex["upheld_rate"].notna()]
     pool = pool[pool["upheld_rate"].notna()]
     comp = []
     for t, g in ex.groupby("pidx"):
@@ -89,7 +94,7 @@ def firm_side_gap(matched=True, exclude_count_form=False, seed=0):
         if not len(pt):
             continue
         if matched:
-            allrows = cc[cc["pidx"] == t]
+            allrows = d[d["pidx"] == t]
             bins = decile_bin(allrows["pctl"].to_numpy(float), len(allrows))
             bmap = dict(zip(allrows.index, bins))
             want = {bmap[i] for i in g.index}
@@ -101,27 +106,27 @@ def firm_side_gap(matched=True, exclude_count_form=False, seed=0):
     rng = np.random.default_rng(seed)
     exf = ex["nk"].unique()
     cf = comp["nk"].unique()
-    bs = np.empty(NBOOT)
     exg = {f: ex.loc[ex["nk"] == f, "upheld_rate"].to_numpy() for f in exf}
     cg = {f: comp.loc[comp["nk"] == f, "upheld_rate"].to_numpy() for f in cf}
-    for d in range(NBOOT):
+    bs = np.empty(nboot)
+    for j in range(nboot):
         a = np.concatenate([exg[f] for f in rng.choice(exf, len(exf))])
         b = np.concatenate([cg[f] for f in rng.choice(cf, len(cf))])
-        bs[d] = np.median(b) - np.median(a)
+        bs[j] = np.median(b) - np.median(a)
     return gap * 100, (float(np.percentile(bs, 2.5) * 100),
                        float(np.percentile(bs, 97.5) * 100)), \
         int(len(ex)), int(len(comp))
 
 
-def fos_side_gap(seed=0):
+def fos_side_gap():
     f = fos.copy()
     f["share"] = f["bankcredit_new"] / f["total_new"]
     f = f[(f["share"] >= 0.9) & f["bankcredit_upheld"].notna()]
     ex_keys = set()
-    for key, (lab, yr, al) in __import__("uk29lib").FAILED_LENDERS.items():
-        m = __import__("uk29lib").alias_mask(f["business"].str.lower(), al)
+    for key, (lab, yr, al) in L.FAILED_LENDERS.items():
+        m = L.alias_mask(f["business"].str.lower(), al)
         sub = f[m]
-        sub = sub[sub["pidx"] < __import__("uk29lib").pidx(f"{yr}_h1")]
+        sub = sub[sub["pidx"] < L.pidx(f"{yr}_h1")]
         ex_keys |= set(sub.index)
     ex = f.loc[sorted(ex_keys)]
     pool = f.drop(index=sorted(ex_keys))
@@ -151,63 +156,91 @@ def verdict(resid, resid_ci, gap, gap_ci):
 
 
 # --------------------------------------------------------------- controls
-def synth_frame(rng, add_exiter_fos=0.0):
-    df = cc[cc["upheld_rate"].notna() & cc["fos_bc_upheld"].notna()].copy()
-    isex = df["nk"].isin(exiter_firms).to_numpy()
-    base = rng.normal(0.42, 0.18, len(df)).clip(0.01, 0.99)
+
+def synth_cc(rng, add_exiter_fos=0.0):
+    """fos = 0.75 - 0.6 * firm_rate + N(0, 0.08); exiters differ from the
+    market only in a firm rate 16 points lower. Real missingness kept."""
+    d = cc.copy()
+    isex = d["nk"].isin(exiter_firms).to_numpy()
+    base = rng.normal(0.42, 0.18, len(d)).clip(0.01, 0.99)
     base[isex] = np.clip(base[isex] - 0.16, 0.01, 0.99)
-    fosr = 0.75 - 0.6 * base + rng.normal(0, 0.08, len(df))
+    fosr = 0.75 - 0.6 * base + rng.normal(0, 0.08, len(d))
     fosr[isex] += add_exiter_fos
-    df["upheld_rate"] = base
-    df["fos_bc_upheld"] = np.clip(fosr, 0.0, 1.0)
-    return df
+    d["upheld_rate"] = np.where(cc["upheld_rate"].notna(), base, np.nan)
+    d["fos_bc_upheld"] = np.where(cc["fos_bc_upheld"].notna(),
+                                  np.clip(fosr, 0.0, 1.0), np.nan)
+    return d
 
 
-out = {"seed": 0, "nrep": NREP, "nboot": NBOOT}
-rng = np.random.default_rng(0)
-nF = 0
-for rep in range(NREP):
-    d = synth_frame(rng, 0.0)
-    sl, se, m, ci, nc = limb1(d)
-    if m < 5.0 or (ci[0] <= 0 <= ci[1]):
-        nF += 1
-print(f"CONTROL-F OVERTURNED {nF}/{NREP} (need >=190)")
-out["control_F"] = {"overturned": nF, "need": 190, "passes": bool(nF >= 190)}
+def run_attack(d, seed=0, nboot=NBOOT):
+    both = d[d["upheld_rate"].notna() & d["fos_bc_upheld"].notna()]
+    sl, sse, m, ci, nclu = limb1(both)
+    gap, gci, nex, ncomp = firm_side_gap(d, matched=True, seed=seed,
+                                         nboot=nboot)
+    return verdict(m, ci, gap, gci), m, ci, gap, gci, sl, sse, nclu, nex, ncomp
 
-rng = np.random.default_rng(1)
-nT = 0
-for rep in range(NREP):
-    d = synth_frame(rng, 0.20)
-    sl, se, m, ci, nc = limb1(d)
-    if m >= 15.0 and not (ci[0] <= 0 <= ci[1]):
-        nT += 1
-print(f"CONTROL-T SURVIVES(resid>=15pp) {nT}/{NREP} (need >=190)")
-out["control_T"] = {"survives": nT, "need": 190, "passes": bool(nT >= 190)}
-out["admissible"] = bool(out["control_F"]["passes"]
-                         and out["control_T"]["passes"])
-print("ADMISSIBLE:", out["admissible"])
 
-# ------------------------------------------------------------------- real
-d = cc[cc["upheld_rate"].notna() & cc["fos_bc_upheld"].notna()].copy()
-sl, sse, m, ci, nclu = limb1(d)
-gap_m, gap_ci, nex, ncomp = firm_side_gap(matched=True)
-gap_u, gap_uci, _, _ = firm_side_gap(matched=False)
-fg, nfe, nfc = fos_side_gap()
-out["real"] = {
-    "rows_both": int(len(d)),
-    "slope_fos_on_firm": sl, "slope_cluster_se": sse,
-    "slope_ci": [sl - 1.96 * sse, sl + 1.96 * sse],
-    "exiter_mean_residual_pp": m, "residual_ci_pp": list(ci),
-    "residual_clusters": nclu,
-    "firm_side_gap_matched_pp": gap_m, "firm_side_gap_matched_ci": list(gap_ci),
-    "firm_side_gap_unmatched_pp": gap_u,
-    "matched_exiter_rows": nex, "matched_comparator_rows": ncomp,
-    "fos_side_gap_matched_pp": fg, "fos_matched_exiter_rows": nfe,
-    "fos_matched_comparator_rows": nfc,
-    "verdict": verdict(m, ci, gap_m, gap_ci),
-}
-print("real:", {k: (round(v, 3) if isinstance(v, float) else v)
-                for k, v in out["real"].items()})
-with open(OUT, "w") as fh:
-    json.dump(out, fh, indent=2, default=str)
-print("wrote", OUT)
+def main():
+    out = {"seed": 0, "nrep": NREP, "nboot": NBOOT}
+
+    rng = np.random.default_rng(0)
+    nF = 0
+    residF = []
+    for rep in range(NREP):
+        d = synth_cc(rng, 0.0)
+        v, m, ci, gap, gci = run_attack(d, seed=rep)[:5]
+        residF.append(m)
+        nF += int(v == "OVERTURNED")
+    print(f"CONTROL-F OVERTURNED {nF}/{NREP} (need >=190); median residual "
+          f"{np.median(residF):.2f} pp")
+    out["control_F"] = {"overturned": nF, "need": 190,
+                        "median_residual_pp": float(np.median(residF)),
+                        "passes": bool(nF >= 190)}
+
+    rng = np.random.default_rng(1)
+    nT = 0
+    residT = []
+    for rep in range(NREP):
+        d = synth_cc(rng, 0.20)
+        v, m, ci, gap, gci = run_attack(d, seed=1000 + rep)[:5]
+        residT.append(m)
+        nT += int(v == "SURVIVES" and m >= 15.0 and not (ci[0] <= 0 <= ci[1]))
+    print(f"CONTROL-T SURVIVES and residual>=15pp {nT}/{NREP} (need >=190); "
+          f"median residual {np.median(residT):.2f} pp")
+    out["control_T"] = {"survives": nT, "need": 190,
+                        "median_residual_pp": float(np.median(residT)),
+                        "passes": bool(nT >= 190)}
+    out["admissible"] = bool(out["control_F"]["passes"]
+                             and out["control_T"]["passes"])
+    print("ADMISSIBLE:", out["admissible"])
+
+    # ------------------------------------------------------------------ real
+    both = cc[cc["upheld_rate"].notna() & cc["fos_bc_upheld"].notna()]
+    sl, sse, m, ci, nclu = limb1(both)
+    gap_m, gap_ci, nex, ncomp = firm_side_gap(cc, matched=True)
+    gap_u, gap_uci, _, _ = firm_side_gap(cc, matched=False)
+    fg, nfe, nfc = fos_side_gap()
+    out["real"] = {
+        "rows_both": int(len(both)),
+        "slope_fos_on_firm": sl, "slope_cluster_se": sse,
+        "slope_ci": [sl - 1.959963985 * sse, sl + 1.959963985 * sse],
+        "exiter_mean_residual_pp": m, "residual_ci_pp": list(ci),
+        "residual_clusters": nclu,
+        "firm_side_gap_matched_pp": gap_m,
+        "firm_side_gap_matched_ci": list(gap_ci),
+        "firm_side_gap_unmatched_pp": gap_u,
+        "firm_side_gap_unmatched_ci": list(gap_uci),
+        "matched_exiter_rows": nex, "matched_comparator_rows": ncomp,
+        "fos_side_gap_matched_pp": fg, "fos_matched_exiter_rows": nfe,
+        "fos_matched_comparator_rows": nfc,
+        "verdict": verdict(m, ci, gap_m, gap_ci),
+    }
+    print("real:", {k: (round(v, 3) if isinstance(v, float) else v)
+                    for k, v in out["real"].items()})
+    with open(OUT, "w") as fh:
+        json.dump(out, fh, indent=2, default=str)
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()

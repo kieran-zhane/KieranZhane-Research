@@ -1,0 +1,143 @@
+21 rows already on the checkpoint
+  [cached] M4 baseline
+baseline {'label': 'M4 baseline', 'n': 485112, 'events': 10955, 'converged': True, 'band_A_or': 2.5176, 'band_A_p': 0.091584, 'band_F_or': 0.64262, 'band_F_p': 0.1541}
+CONTROL FALSE: random address flag with the same size distribution
+  [cached] control_false_random_flag
+CONTROL FALSE band_A=2.42573 pass=True
+CONTROL TRUE: synthetic migrated register
+  [cached] control_true_after_removal
+  [cached] control_true_before_removal
+CONTROL TRUE recovery=1.000 bandA_after=0.45571 pass=True
+REAL: leave-self-out sweep
+  k range 1..647; grid 24 points; 24 distinct flag sets
+  [cached] lso k>=1
+  k=1    removed= 9,457 firms  8,000 events A=0.74976 F=1.17906 (3s)
+  [cached] lso k>=2
+  k=2    removed= 9,217 firms  7,968 events A=0.77337 F=1.15021 (3s)
+  [cached] lso k>=3
+  k=3    removed= 9,066 firms  7,896 events A=0.7509 F=1.18056 (3s)
+  [cached] lso k>=4
+  k=4    removed= 8,990 firms  7,840 events A=0.72727 F=1.13871 (3s)
+  [cached] lso k>=5
+  k=5    removed= 8,923 firms  7,790 events A=0.71695 F=1.13469 (3s)
+  [cached] lso k>=6
+  k=6    removed= 8,881 firms  7,760 events A=0.70278 F=1.13328 (3s)
+  [cached] lso k>=7
+  k=7    removed= 8,839 firms  7,725 events A=0.80298 F=1.1254 (3s)
+  [cached] lso k>=8
+  k=8    removed= 8,794 firms  7,693 events A=0.77234 F=1.09648 (3s)
+  [cached] lso k>=9
+  k=9    removed= 8,749 firms  7,657 events A=0.83762 F=1.09695 (3s)
+  [cached] lso k>=10
+  k=10   removed= 8,727 firms  7,647 events A=0.83515 F=1.0983 (3s)
+  [cached] lso k>=12
+  k=12   removed= 8,651 firms  7,591 events A=0.7896 F=1.00455 (3s)
+  [cached] lso k>=15
+  k=15   removed= 8,606 firms  7,564 events A=0.78302 F=0.99403 (3s)
+  [cached] lso k>=20
+  k=20   removed= 8,479 firms  7,459 events A=0.92091 F=0.99633 (3s)
+  [cached] lso k>=25
+  k=25   removed= 8,454 firms  7,434 events A=0.92691 F=0.99558 (3s)
+  [cached] lso k>=30
+  k=30   removed= 8,396 firms  7,379 events A=0.91089 F=0.98169 (3s)
+  [cached] lso k>=40
+  k=40   removed= 8,076 firms  7,095 events A=0.84212 F=0.95371 (3s)
+  [cached] lso k>=50
+  k=50   removed= 7,904 firms  6,969 events A=0.80362 F=0.97885 (3s)
+    worker lso:75: A=0.81233 F=0.96676 n=477,678 ev=4,374
+  k=75   removed= 7,434 firms  6,581 events A=0.81233 F=0.96676 (51s)
+    worker lso:100: A=1.3887 F=0.99307 n=478,209 ev=4,832
+  k=100  removed= 6,903 firms  6,123 events A=1.3887 F=0.99307 (97s)
+    worker lso:150: A=1.92042 F=0.87452 n=479,732 ev=6,205
+  k=150  removed= 5,380 firms  4,750 events A=1.92042 F=0.87452 (149s)
+    worker lso:200: A=1.52052 F=0.66969 n=480,876 ev=7,300
+  k=200  removed= 4,236 firms  3,655 events A=1.52052 F=0.66969 (204s)
+    worker lso:300: A=2.29442 F=0.56304 n=482,512 ev=8,809
+  k=300  removed= 2,600 firms  2,146 events A=2.29442 F=0.56304 (260s)
+    worker lso:500: A=2.26364 F=0.58935 n=482,919 ev=9,203
+  k=500  removed= 2,193 firms  1,752 events A=2.26364 F=0.58935 (316s)
+    worker lso:647: A=2.51766 F=0.64262 n=485,111 ev=10,955
+  k=647  removed=     1 firms      0 events A=2.51766 F=0.64262 (372s)
+REAL: event-count-matched placebo
+    worker placebo:fewest_removed:647:0: A=2.51759 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw0 A=2.51759 (428s)
+    worker placebo:fewest_removed:647:1: A=2.5176 F=0.64264 n=485,111 ev=10,955
+    placebo[fewest_removed] draw1 A=2.5176 (484s)
+    worker placebo:fewest_removed:647:2: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw2 A=2.5176 (540s)
+    worker placebo:fewest_removed:647:3: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw3 A=2.5176 (597s)
+    worker placebo:fewest_removed:647:4: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw4 A=2.5176 (653s)
+    worker placebo:fewest_removed:647:5: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw5 A=2.5176 (709s)
+    worker placebo:fewest_removed:647:6: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw6 A=2.5176 (765s)
+    worker placebo:fewest_removed:647:7: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw7 A=2.5176 (822s)
+    worker placebo:fewest_removed:647:8: A=2.5176 F=0.64264 n=485,111 ev=10,955
+    placebo[fewest_removed] draw8 A=2.5176 (878s)
+    worker placebo:fewest_removed:647:9: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw9 A=2.5176 (934s)
+    worker placebo:fewest_removed:647:10: A=2.51759 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw10 A=2.51759 (991s)
+    worker placebo:fewest_removed:647:11: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw11 A=2.5176 (1048s)
+    worker placebo:fewest_removed:647:12: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw12 A=2.5176 (1105s)
+    worker placebo:fewest_removed:647:13: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw13 A=2.5176 (1161s)
+    worker placebo:fewest_removed:647:14: A=2.51761 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw14 A=2.51761 (1218s)
+    worker placebo:fewest_removed:647:15: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw15 A=2.5176 (1274s)
+    worker placebo:fewest_removed:647:16: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw16 A=2.5176 (1331s)
+    worker placebo:fewest_removed:647:17: A=2.51757 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw17 A=2.51757 (1387s)
+    worker placebo:fewest_removed:647:18: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw18 A=2.5176 (1443s)
+    worker placebo:fewest_removed:647:19: A=2.5176 F=0.64262 n=485,111 ev=10,955
+    placebo[fewest_removed] draw19 A=2.5176 (1499s)
+    worker placebo:min_band_A:6:0: A=2.78367 F=0.76301 n=482,683 ev=9,647
+    placebo[min_band_A] draw0 A=2.78367 (1555s)
+    worker placebo:min_band_A:6:1: A=2.7746 F=0.77018 n=482,683 ev=9,647
+    placebo[min_band_A] draw1 A=2.7746 (1612s)
+    worker placebo:min_band_A:6:2: A=2.77641 F=0.76862 n=482,683 ev=9,647
+    placebo[min_band_A] draw2 A=2.77641 (1669s)
+    worker placebo:min_band_A:6:3: A=2.77482 F=0.76304 n=482,683 ev=9,647
+    placebo[min_band_A] draw3 A=2.77482 (1725s)
+    worker placebo:min_band_A:6:4: A=2.78311 F=0.76486 n=482,683 ev=9,647
+    placebo[min_band_A] draw4 A=2.78311 (1781s)
+    worker placebo:min_band_A:6:5: A=2.7811 F=0.77238 n=482,683 ev=9,647
+    placebo[min_band_A] draw5 A=2.7811 (1837s)
+    worker placebo:min_band_A:6:6: A=2.7888 F=0.76391 n=482,683 ev=9,647
+    placebo[min_band_A] draw6 A=2.7888 (1893s)
+    worker placebo:min_band_A:6:7: A=2.77771 F=0.77099 n=482,683 ev=9,647
+    placebo[min_band_A] draw7 A=2.77771 (1950s)
+    worker placebo:min_band_A:6:8: A=2.77894 F=0.76962 n=482,683 ev=9,647
+    placebo[min_band_A] draw8 A=2.77894 (2006s)
+    worker placebo:min_band_A:6:9: A=2.77384 F=0.76714 n=482,683 ev=9,647
+    placebo[min_band_A] draw9 A=2.77384 (2062s)
+    worker placebo:min_band_A:6:10: A=2.77947 F=0.77179 n=482,683 ev=9,647
+    placebo[min_band_A] draw10 A=2.77947 (2119s)
+    worker placebo:min_band_A:6:11: A=2.77399 F=0.76639 n=482,683 ev=9,647
+    placebo[min_band_A] draw11 A=2.77399 (2175s)
+    worker placebo:min_band_A:6:12: A=2.77876 F=0.76956 n=482,683 ev=9,647
+    placebo[min_band_A] draw12 A=2.77876 (2231s)
+    worker placebo:min_band_A:6:13: A=2.77741 F=0.76803 n=482,683 ev=9,647
+    placebo[min_band_A] draw13 A=2.77741 (2287s)
+    worker placebo:min_band_A:6:14: A=2.77601 F=0.76661 n=482,683 ev=9,647
+    placebo[min_band_A] draw14 A=2.77601 (2344s)
+    worker placebo:min_band_A:6:15: A=2.78228 F=0.77226 n=482,683 ev=9,647
+    placebo[min_band_A] draw15 A=2.78228 (2400s)
+    worker placebo:min_band_A:6:16: A=2.77795 F=0.77155 n=482,683 ev=9,647
+    placebo[min_band_A] draw16 A=2.77795 (2456s)
+    worker placebo:min_band_A:6:17: A=2.77584 F=0.77052 n=482,683 ev=9,647
+    placebo[min_band_A] draw17 A=2.77584 (2512s)
+    worker placebo:min_band_A:6:18: A=2.77567 F=0.76481 n=482,683 ev=9,647
+    placebo[min_band_A] draw18 A=2.77567 (2569s)
+    worker placebo:min_band_A:6:19: A=2.77437 F=0.76919 n=482,683 ev=9,647
+    placebo[min_band_A] draw19 A=2.77437 (2626s)
+VERDICT: SURVIVES
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/results/v2_a3.json

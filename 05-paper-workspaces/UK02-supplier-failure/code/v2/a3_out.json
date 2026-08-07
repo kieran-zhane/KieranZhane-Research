@@ -1,23 +1,32 @@
 {
  "attack": "A3",
  "admissible": false,
+ "admissible_subfamily_reading": false,
+ "verdict_subfamily_reading": "WEAKENED",
  "controls": {
   "OVERTURNED": {
    "rate": 0.9785,
+   "rate_subfamily_reading": 0.9785,
    "draws": 2000,
    "counts": {
     "WEAKENED": 17,
-    "OVERTURNED": 1957,
-    "SURVIVES": 26
+    "SURVIVES": 26,
+    "OVERTURNED": 1957
    },
    "dgp": "margin acts only in 2021Q3-2022Q1, flat elsewhere"
   },
   "SURVIVES": {
    "rate": 0.128,
+   "rate_subfamily_reading": 0.1515,
    "draws": 2000,
    "counts": {
-    "SURVIVES": 256,
     "WEAKENED": 254,
+    "SURVIVES": 256,
+    "OVERTURNED": 1490
+   },
+   "counts_subfamily_reading": {
+    "WEAKENED": 207,
+    "SURVIVES": 303,
     "OVERTURNED": 1490
    },
    "dgp": "constant margin effect log(1.665) in all 40 quarters"

@@ -1,0 +1,53 @@
+{
+ "attack": "A4",
+ "admissible": false,
+ "controls": {
+  "OVERTURNED": {
+   "rate": 1.0,
+   "reps": 2000,
+   "draws_per_point": 2000,
+   "median_mde_hr": null,
+   "n_no_grid_point_reaches_80pct": 2000,
+   "counts": {
+    "OVERTURNED": 2000
+   },
+   "dgp": "regulatory residual scaled by 0.3162 (variance x0.10)"
+  },
+  "SURVIVES": {
+   "rate": 0.0,
+   "reps": 2000,
+   "draws_per_point": 2000,
+   "median_mde_hr": 1.4385194760238917,
+   "n_no_grid_point_reaches_80pct": 0,
+   "counts": {
+    "WEAKENED": 2000
+   },
+   "dgp": "regulatory residual scaled by 3.1623 (variance x10.00)"
+  }
+ },
+ "verdict": "OVERTURNED",
+ "aux_r2": 0.5127801918976952,
+ "beta_mom": 1.8180722151882693,
+ "n_quarters": 28,
+ "n_events": 43,
+ "observed_residual_hr": 0.8951947802510601,
+ "observed_residual_ci": [
+  0.512088159544583,
+  1.5649135400854264
+ ],
+ "observed_residual_p": 0.6976449804622005,
+ "power_curve": {
+  "0.1": 0.1895,
+  "0.2": 0.227,
+  "0.3": 0.3635,
+  "0.4": 0.517,
+  "0.5": 0.708,
+  "0.6": 0.8465,
+  "0.7": 0.949,
+  "0.8": 0.988,
+  "0.9": 0.998,
+  "1.0": 0.9995
+ },
+ "mde_theta": 0.6,
+ "mde_hr": 2.976783422433563
+}

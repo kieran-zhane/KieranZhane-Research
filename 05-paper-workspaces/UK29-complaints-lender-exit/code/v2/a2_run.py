@@ -13,7 +13,7 @@ import a2core as C  # noqa: E402
 import v2lib as V  # noqa: E402
 
 NREP = 200
-NPROC = 5
+NPROC = 4
 OUT = os.path.join(V.RESULTS, "v2_a2.json")
 _G = {}
 
@@ -106,10 +106,21 @@ def main():
     rt = run("T", seeds[NREP:])
     nT = sum(1 for r in rt if r["verdict"] == "SURVIVES")
     print(f"  SURVIVES on {nT}/200 (need >=190)")
+    from collections import Counter
+    ctT = Counter(r["verdict"] for r in rt)
+    ctF = Counter(r["verdict"] for r in rf)
+    miss = [{"rep": r["rep"], "verdict": r["verdict"],
+             "null_med0": r.get("null_med0"), "p0": r.get("p0"),
+             "obs_or0": r.get("obs_or0")}
+            for r in rt if r["verdict"] != "SURVIVES"]
+    print("  control-T verdict counts:", dict(ctT))
+    print("  control-T misses:", miss)
+    out["control_F"]["verdict_counts"] = dict(ctF)
     out["control_T"] = {"survives": nT, "need": 190,
                         "median_null_med": float(np.median(
                             [r["null_med0"] for r in rt
                              if r["verdict"] != "NA"])),
+                        "verdict_counts": dict(ctT), "misses": miss,
                         "passes": bool(nT >= 190)}
     out["admissible"] = bool(out["control_F"]["passes"]
                              and out["control_T"]["passes"])
@@ -150,6 +161,20 @@ def main():
                     "verdict": C.verdict(med, p, floor)}
         print(f"  {tag}: obs {obs:.3f} null med {med:.3f} p {p:.4f} "
               f"-> {res[tag]['verdict']}")
+    # The paper's own risk set differs from the pseudo-exiter rule by one row
+    # (a roster row that is post-onset but not after its event return), so the
+    # paper-convention observed value is recorded beside the internal one.
+    cc0 = _G["cc"]
+    ev0, exr0, post0 = V.build_events(cc0)
+    risk = cc0.drop(index=post0).copy()
+    risk["event"] = 0
+    risk.loc[risk.index.isin(ev_rows), "event"] = 1
+    Xp, yp, gp, ngp = V.design(risk[risk["z"].notna()], ["z"])
+    res["h0"]["observed_or_paper_riskset"] = float(
+        V.fit_or(Xp, yp, gp, ngp, col=1)[0])
+    nvv = n0v[np.isfinite(n0v)]
+    res["h0"]["matched_p_paper_riskset"] = float(C.addone(
+        int((nvv >= res["h0"]["observed_or_paper_riskset"]).sum()), len(nvv)))
     out["real"] = res
     out["real"]["event_lagged_bins"] = lagged
     out["real"]["bin_widths"] = {str(t): widths[t] for t in widths}

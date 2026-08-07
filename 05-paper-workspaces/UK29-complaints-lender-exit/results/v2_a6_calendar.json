@@ -1,0 +1,229 @@
+{
+  "min_h4_gap_months": 25,
+  "h4_gaps_sorted": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    28,
+    29,
+    32,
+    43,
+    55
+  ],
+  "h4_range": [
+    25,
+    55
+  ],
+  "h0_gaps": {
+    "wonga": 1,
+    "casheuronet": 1,
+    "instant cash loans": 1,
+    "curo transatlantic": 1,
+    "elevate credit": 1,
+    "myjar": 5,
+    "provident personal credit": 1,
+    "active securities": 22,
+    "amigo": 4,
+    "morses club": 5,
+    "oakam": 19,
+    "bamboo": 1
+  },
+  "table1_h0_reproduces": true,
+  "table1_mismatches": {},
+  "control_F_fires_fixed_12m": 9,
+  "control_F_fires_to_23m": 11,
+  "control_F_need": 11,
+  "control_T_fires": false,
+  "admissible": true,
+  "verdict_C7_at_least_two_years": "SURVIVES",
+  "per_event": {
+    "wonga": {
+      "h0": {
+        "gap": 1,
+        "end": "2017-12",
+        "src": "window",
+        "period": "2017_h2",
+        "months": 6.0
+      }
+    },
+    "casheuronet": {
+      "h0": {
+        "gap": 1,
+        "end": "2018-12",
+        "src": "window",
+        "period": "2018_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2016-12",
+        "src": "window",
+        "period": "2016_h2",
+        "months": 12.0
+      }
+    },
+    "instant cash loans": {
+      "h0": {
+        "gap": 1,
+        "end": "2018-12",
+        "src": "window",
+        "period": "2018_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2016-12",
+        "src": "window",
+        "period": "2016_h2",
+        "months": 6.0
+      }
+    },
+    "curo transatlantic": {
+      "h0": {
+        "gap": 1,
+        "end": "2018-12",
+        "src": "window",
+        "period": "2018_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2016-12",
+        "src": "window",
+        "period": "2016_h2",
+        "months": 6.0
+      }
+    },
+    "elevate credit": {
+      "h0": {
+        "gap": 1,
+        "end": "2019-12",
+        "src": "window",
+        "period": "2019_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2017-12",
+        "src": "window",
+        "period": "2017_h2",
+        "months": 6.0
+      }
+    },
+    "myjar": {
+      "h0": {
+        "gap": 5,
+        "end": "2019-08",
+        "src": "window",
+        "period": "2019_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 32,
+        "end": "2017-05",
+        "src": "window",
+        "period": "2017_h1",
+        "months": 6.0
+      }
+    },
+    "provident personal credit": {
+      "h0": {
+        "gap": 1,
+        "end": "2020-12",
+        "src": "window",
+        "period": "2020_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2018-12",
+        "src": "window",
+        "period": "2018_h2",
+        "months": 12.0
+      }
+    },
+    "active securities": {
+      "h0": {
+        "gap": 22,
+        "end": "2020-03",
+        "src": "window",
+        "period": "2020_h1",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 43,
+        "end": "2018-06",
+        "src": "window",
+        "period": "2018_h1",
+        "months": 6.0
+      }
+    },
+    "amigo": {
+      "h0": {
+        "gap": 4,
+        "end": "2022-09",
+        "src": "window",
+        "period": "2022_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 28,
+        "end": "2020-09",
+        "src": "window",
+        "period": "2020_h2",
+        "months": 6.0
+      }
+    },
+    "morses club": {
+      "h0": {
+        "gap": 5,
+        "end": "2022-08",
+        "src": "window",
+        "period": "2022_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 29,
+        "end": "2020-08",
+        "src": "window",
+        "period": "2020_h2",
+        "months": 6.0
+      }
+    },
+    "oakam": {
+      "h0": {
+        "gap": 19,
+        "end": "2021-06",
+        "src": "window",
+        "period": "2021_h1",
+        "months": 12.0
+      },
+      "h4": {
+        "gap": 55,
+        "end": "2018-06",
+        "src": "window",
+        "period": "2018_h1",
+        "months": 6.0
+      }
+    },
+    "bamboo": {
+      "h0": {
+        "gap": 1,
+        "end": "2024-12",
+        "src": "window",
+        "period": "2024_h2",
+        "months": 6.0
+      },
+      "h4": {
+        "gap": 25,
+        "end": "2022-12",
+        "src": "window",
+        "period": "2022_h2",
+        "months": 6.0
+      }
+    }
+  }
+}

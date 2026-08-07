@@ -1,0 +1,165 @@
+{
+  "seed": 0,
+  "nrep": 200,
+  "control_F": {
+    "exposure_overturned": 18,
+    "movement_attributable": 19,
+    "disjunction": 19,
+    "need": 190,
+    "passes": false
+  },
+  "control_T": {
+    "survives": 0,
+    "need": 190,
+    "passes": false
+  },
+  "admissible": false,
+  "real": {
+    "exposure": {
+      "base": {
+        "or_h0": 6.501619394587022,
+        "or_h4": 3.1242693412685294,
+        "events_h0": 12,
+        "events_h4": 11,
+        "rows": 2647
+      },
+      "months_forced_6": {
+        "or_h0": 6.893332545781134,
+        "or_h4": 3.3942075595744194,
+        "events_h0": 12,
+        "events_h4": 11,
+        "rows": 2647
+      },
+      "drop_freq_label": {
+        "or_h0": 6.442915486651289,
+        "or_h4": 2.373037178506318,
+        "events_h0": 12,
+        "events_h4": 8,
+        "rows": 2506
+      },
+      "drop_twelve_month": {
+        "or_h0": 6.853881901112298,
+        "or_h4": 3.3331439109848335,
+        "events_h0": 12,
+        "events_h4": 8,
+        "rows": 2553
+      },
+      "per_month": {
+        "or_h0": 6.142661020589409,
+        "or_h4": 2.948970033206659,
+        "events_h0": 12,
+        "events_h4": 11,
+        "rows": 2647
+      }
+    },
+    "self_inclusion": {
+      "or_h0_base": 6.501619394587022,
+      "or_h0_loo": 5.876792094252284,
+      "pct_move": -9.610333401782077,
+      "event_z_shift": {
+        "wonga": {
+          "z_base": 1.5267958214115682,
+          "z_loo": 1.5465859538613633,
+          "pctl": 0.9618320610687023
+        },
+        "casheuronet": {
+          "z_base": 1.4050910203676454,
+          "z_loo": 1.4203695163344723,
+          "pctl": 0.9496402877697842
+        },
+        "instant cash loans": {
+          "z_base": 1.8334504979861301,
+          "z_loo": 1.8629106363023602,
+          "pctl": 1.0
+        },
+        "curo transatlantic": {
+          "z_base": 1.3969079716537607,
+          "z_loo": 1.4119784892463767,
+          "pctl": 0.9424460431654677
+        },
+        "elevate credit": {
+          "z_base": 1.2705944013624166,
+          "z_loo": 1.2815189398136402,
+          "pctl": 0.935064935064935
+        },
+        "myjar": {
+          "z_base": 1.0831496176187039,
+          "z_loo": 1.090874049465724,
+          "pctl": 0.8961038961038961
+        },
+        "provident personal credit": {
+          "z_base": 1.797834871269745,
+          "z_loo": 1.8242877806009763,
+          "pctl": 0.9931972789115646
+        },
+        "active securities": {
+          "z_base": 1.1788530749016182,
+          "z_loo": 1.1884871265968204,
+          "pctl": 0.9054054054054054
+        },
+        "amigo": {
+          "z_base": 0.6475460939989666,
+          "z_loo": 0.6509019752831969,
+          "pctl": 0.7681159420289855
+        },
+        "morses club": {
+          "z_base": 1.357773436534439,
+          "z_loo": 1.3719821495785423,
+          "pctl": 0.9710144927536232
+        },
+        "oakam": {
+          "z_base": -0.03934119443425695,
+          "z_loo": -0.03947777162508786,
+          "pctl": 0.35172413793103446
+        },
+        "bamboo": {
+          "z_base": 0.08112885827122696,
+          "z_loo": 0.0813970543639153,
+          "pctl": 0.49019607843137253
+        }
+      }
+    },
+    "period_width": {
+      "slope_z_on_active_firms": -0.027859202186612076,
+      "intercept": 5.133075686903984,
+      "active_firms_at_events": [
+        131,
+        139,
+        139,
+        139,
+        154,
+        154,
+        147,
+        148,
+        138,
+        138,
+        145,
+        153
+      ],
+      "or_h0_periods_ge100": 7.054378582481094,
+      "events_ge100": 12,
+      "rows_ge100": 2554
+    },
+    "crosswalk": {
+      "median_jump_crosswalk_pp": 5.458996447613126,
+      "median_jump_other_pp": 5.032859282752433,
+      "n_crosswalk_boundaries": 502,
+      "n_other_boundaries": 1647,
+      "finding5_gap_all_pp": 16.22052455943479,
+      "finding5_gap_fraction_only_pp": 17.28655341196609,
+      "finding5_rows_all": [
+        36,
+        2070
+      ],
+      "finding5_rows_fraction_only": [
+        29,
+        1557
+      ]
+    },
+    "verdict": "WEAKENED",
+    "breaches": [],
+    "near": [
+      "drop_freq_label:0.240"
+    ]
+  }
+}

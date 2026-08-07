@@ -31,7 +31,7 @@ import a7core as C  # noqa: E402
 import v2lib as V  # noqa: E402
 
 NREP = 200
-NPROC = 5
+NPROC = 4
 NBOOT = C.NBOOT
 PROFILE = [1.6, 2.1, 1.6, 1.4, 1.1]
 OUT = os.path.join(V.RESULTS, "v2_a7.json")

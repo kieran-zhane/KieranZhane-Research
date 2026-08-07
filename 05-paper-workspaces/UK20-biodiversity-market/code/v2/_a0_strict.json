@@ -1,0 +1,10 @@
+{
+ "a0_strict_files": [
+  "ladder.json",
+  "ladder_attack.json",
+  "ladder_supporting.json",
+  "redteam_fixes.json"
+ ],
+ "a0_strict_tokens": 142,
+ "a0_strict_unreconciled": []
+}

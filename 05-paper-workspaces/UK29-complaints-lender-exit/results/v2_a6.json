@@ -1,0 +1,1307 @@
+{
+  "seed": 0,
+  "reltol": 0.005,
+  "leaves": 901,
+  "control_F": {
+    "flagged": 7,
+    "need": 9,
+    "detail": [
+      {
+        "literal": "0.9",
+        "factor": 1.165012175283091,
+        "clean_matched": true,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "2.25",
+        "factor": 0.9894796849676719,
+        "clean_matched": true,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "4.7",
+        "factor": 0.8270931874483618,
+        "clean_matched": false,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "3",
+        "factor": 0.9836187406919618,
+        "clean_matched": true,
+        "perturbed_flagged": false
+      },
+      {
+        "literal": "2021",
+        "factor": 0.8513654651783107,
+        "clean_matched": true,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "95",
+        "factor": 0.9566254320855138,
+        "clean_matched": false,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "1",
+        "factor": 1.1740039952464785,
+        "clean_matched": true,
+        "perturbed_flagged": false
+      },
+      {
+        "literal": "0",
+        "factor": 1.1128776318473275,
+        "clean_matched": true,
+        "perturbed_flagged": false
+      },
+      {
+        "literal": "2023",
+        "factor": 1.0669452592021031,
+        "clean_matched": true,
+        "perturbed_flagged": true
+      },
+      {
+        "literal": "36.1",
+        "factor": 0.9096894279724449,
+        "clean_matched": false,
+        "perturbed_flagged": true
+      }
+    ],
+    "passes": false
+  },
+  "real": {
+    "abstract_literals": 37,
+    "abstract_unmatched": [
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "ific complaints returns (2,647 firm-period rows, 315 firms, 2016 H1 to 2025 H2) and the Financial Ombudsman Service's bu"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "tensity multiplies the odds of exit by 6.50 (firm-clustered 95 per cent interval 2.69 to 15.69; within-period permutatio"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": " for every event, the odds ratio falls to 3.12 (Firth 3.01; 95 per cent interval 1.65 to 5.90; coefficient permutation p"
+      },
+      {
+        "literal": "0.73",
+        "value": 0.73,
+        "nearest": 0.7262569832402235,
+        "nearest_path": "redteam_fixes.F7_sensitivity.leave_one_type_out.drop_amigo.h4.auc",
+        "rel": 0.005127420218871928,
+        "matched": false,
+        "display_ok": false,
+        "context": "owers the odds ratio to 2.63 and the ranking probability to 0.73. Dying lenders also fought their complaints: they uphel"
+      },
+      {
+        "literal": "25.5",
+        "value": 25.5,
+        "nearest": 25.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.instant cash loans.months_h4_end_to_exit_year_start",
+        "rel": 0.0196078431372549,
+        "matched": false,
+        "display_ok": false,
+        "context": "73. Dying lenders also fought their complaints: they upheld 25.5 per cent of the complaints they closed against 41.6 per"
+      },
+      {
+        "literal": "41.6",
+        "value": 41.6,
+        "nearest": 43.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.active securities.months_h4_end_to_exit_year_start",
+        "rel": 0.03365384615384612,
+        "matched": false,
+        "display_ok": false,
+        "context": " upheld 25.5 per cent of the complaints they closed against 41.6 per cent for the surviving market, while the ombudsman "
+      },
+      {
+        "literal": "56.9",
+        "value": 56.9,
+        "nearest": 55.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.oakam.months_h4_end_to_exit_year_start",
+        "rel": 0.03339191564147625,
+        "matched": false,
+        "display_ok": false,
+        "context": "r the surviving market, while the ombudsman upheld a median 56.9 per cent of cases against them versus 36.1 per cent els"
+      },
+      {
+        "literal": "36.1",
+        "value": 36.1,
+        "nearest": 36.0,
+        "nearest_path": "attack.attack2.per1000_vs_intensity_spearman.per_period[8].n",
+        "rel": 0.0027700831024931143,
+        "matched": true,
+        "display_ok": false,
+        "context": " upheld a median 56.9 per cent of cases against them versus 36.1 per cent elsewhere. A naive hazard on disappearance fro"
+      }
+    ],
+    "other_literals": 810,
+    "other_unmatched_count": 181,
+    "other_unmatched": [
+      {
+        "literal": "247",
+        "value": 247.0,
+        "nearest": 196.0,
+        "nearest_path": "attack.attack1.timing_ladder.0.case_indices[1]",
+        "rel": 0.20647773279352227,
+        "matched": false,
+        "display_ok": false,
+        "context": " home-collected credit division in 2021; Active Securities (247Moneybox) ceased in 2022; Amigo, Morses Club and Oakam wo"
+      },
+      {
+        "literal": "2026",
+        "value": 2026.0,
+        "nearest": 2025.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.bamboo.exit_year",
+        "rel": 0.0004935834155972359,
+        "matched": true,
+        "display_ok": false,
+        "context": "dress scheme, finalised in policy statement PS26/3 in March 2026 [2], industrialises complaint-driven redress across a m"
+      },
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "laints returns, with a dedicated Consumer Credit sheet from 2016 H1 carrying firm name, complaints received and closed, "
+      },
+      {
+        "literal": "2009",
+        "value": 2009.0,
+        "nearest": 2003.0,
+        "nearest_path": "redteam_fixes.F11_scale_surge_firth.rows",
+        "rel": 0.0029865604778496766,
+        "matched": true,
+        "display_ok": false,
+        "context": "ublishes half-yearly business-specific complaints data from 2009 H1, carrying new case volumes by product group and the "
+      },
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "t, 2,647 rows on 315 firms over 20 half-yearly periods from 2016 H1 to 2025 H2, with every complaint volume converted to"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": ", the headline: the odds ratio is 6.50 (firm-clustered Wald 95 per cent interval 2.69 to 15.69, $p = 3.1 \\times 10^{-5}$"
+      },
+      {
+        "literal": "3.1 \\times 10^{-5}",
+        "value": 3.1e-05,
+        "nearest": 3.130682744655916e-05,
+        "nearest_path": "headline.logit.wald_p",
+        "rel": 0.009897659566424527,
+        "matched": false,
+        "display_ok": false,
+        "context": "irm-clustered Wald 95 per cent interval 2.69 to 15.69, $p = 3.1 \\times 10^{-5}$; no draw of a 2,000-draw within-period p"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "he exit year for every event, the odds ratio falls to 3.12 (95 per cent interval 1.65 to 5.90; coefficient permutation p"
+      },
+      {
+        "literal": "25.5",
+        "value": 25.5,
+        "nearest": 25.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.instant cash loans.months_h4_end_to_exit_year_start",
+        "rel": 0.0196078431372549,
+        "matched": false,
+        "display_ok": false,
+        "context": "ivergence: in their last three pre-exit returns they upheld 25.5 per cent of complaints they closed against 41.6 per cen"
+      },
+      {
+        "literal": "41.6",
+        "value": 41.6,
+        "nearest": 43.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.active securities.months_h4_end_to_exit_year_start",
+        "rel": 0.03365384615384612,
+        "matched": false,
+        "display_ok": false,
+        "context": "they upheld 25.5 per cent of complaints they closed against 41.6 per cent for the surviving market, while the ombudsman "
+      },
+      {
+        "literal": "56.9",
+        "value": 56.9,
+        "nearest": 55.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.oakam.months_h4_end_to_exit_year_start",
+        "rel": 0.03339191564147625,
+        "matched": false,
+        "display_ok": false,
+        "context": "r the surviving market, while the ombudsman upheld a median 56.9 per cent of cases against them versus 36.1 per cent els"
+      },
+      {
+        "literal": "36.1",
+        "value": 36.1,
+        "nearest": 36.0,
+        "nearest_path": "attack.attack2.per1000_vs_intensity_spearman.per_period[8].n",
+        "rel": 0.0027700831024931143,
+        "matched": true,
+        "display_ok": false,
+        "context": " upheld a median 56.9 per cent of cases against them versus 36.1 per cent elsewhere. The firm rejecting complaints that "
+      },
+      {
+        "literal": "3.1",
+        "value": 3.1,
+        "nearest": 3.1242693412685405,
+        "nearest_path": "redteam_fixes.F6_balanced_ladder.ladder.4.or_per_sd",
+        "rel": 0.007828819764045295,
+        "matched": false,
+        "display_ok": false,
+        "context": "content, not as discovery of the mechanism. ## 3 Data ### 3.1 FCA firm-specific complaints returns The FCA publishes "
+      },
+      {
+        "literal": "2012",
+        "value": 2012.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.002982107355864811,
+        "matched": true,
+        "display_ok": false,
+        "context": "m-specific complaints data. Twenty-seven workbooks spanning 2012 H2 to 2025 H2 were downloaded directly from the FCA web"
+      },
+      {
+        "literal": "256",
+        "value": 256.0,
+        "nearest": 314.0,
+        "nearest_path": "headline.risk_set_firms",
+        "rel": 0.2265625,
+        "matched": false,
+        "display_ok": false,
+        "context": " website (open access, no registration; byte counts and SHA-256 hashes in the data manifest). A dedicated Consumer Credi"
+      },
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "ated Consumer Credit reporting sheet appears in 20 of them, 2016 H1 to 2025 H2, carrying firm name, group, complaints re"
+      },
+      {
+        "literal": "180,239",
+        "value": 180239.0,
+        "nearest": 94292.0,
+        "nearest_path": "attack.attack1.ppi_separation.exiter_pre_exit_total_new",
+        "rel": 0.47685018225800185,
+        "matched": false,
+        "display_ok": false,
+        "context": "cosmetic: the largest single observation in the record, the 180,239-complaint return of Instant Cash Loans, sits on a tw"
+      },
+      {
+        "literal": "1,000",
+        "value": 1000.0,
+        "nearest": 921.0,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.4.wins",
+        "rel": 0.079,
+        "matched": false,
+        "display_ok": false,
+        "context": "e FCA also publishes a contextualised complaints metric per 1,000 accounts for main-return product groups; it joins to 5"
+      },
+      {
+        "literal": "22.1",
+        "value": 22.1,
+        "nearest": 22.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.active securities.months_event_end_to_exit_year_start",
+        "rel": 0.004524886877828118,
+        "matched": true,
+        "display_ok": false,
+        "context": "ounts for main-return product groups; it joins to 585 rows (22.1 per cent of the panel, 67 firms) and its coverage turns"
+      },
+      {
+        "literal": "5.3",
+        "value": 5.3,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.005842833379172895,
+        "matched": false,
+        "display_ok": false,
+        "context": "overage turns out to be a finding in its own right (Section 5.3). Publication is threshold-selected: firms appear on th"
+      },
+      {
+        "literal": "500",
+        "value": 500.0,
+        "nearest": 525.0,
+        "nearest_path": "panel.uphold.rows_from_counts",
+        "rel": 0.05,
+        "matched": false,
+        "display_ok": false,
+        "context": "d: firms appear on the published sheet only above the FCA's 500-complaint main-return threshold. The risk set is therefo"
+      },
+      {
+        "literal": "3.2",
+        "value": 3.2,
+        "nearest": 3.1752726980540698,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.1.firth_wald_ci[0]",
+        "rel": 0.007727281858103258,
+        "matched": false,
+        "display_ok": false,
+        "context": "r is scoped to lenders large enough to be named there. ### 3.2 FOS business-specific complaints data The FOS publishes"
+      },
+      {
+        "literal": "2009",
+        "value": 2009.0,
+        "nearest": 2003.0,
+        "nearest_path": "redteam_fixes.F11_scale_surge_firth.rows",
+        "rel": 0.0029865604778496766,
+        "matched": true,
+        "display_ok": false,
+        "context": "olved cases in the half-year. Thirty-two workbooks spanning 2009 H1 to 2025 H1 were downloaded (2024 H2 is missing at so"
+      },
+      {
+        "literal": "2024",
+        "value": 2024.0,
+        "nearest": 2023.0,
+        "nearest_path": "panel.roster.oakam.exit_year",
+        "rel": 0.0004940711462450593,
+        "matched": true,
+        "display_ok": false,
+        "context": "-two workbooks spanning 2009 H1 to 2025 H1 were downloaded (2024 H2 is missing at source, returning HTTP 404 to open cli"
+      },
+      {
+        "literal": "404",
+        "value": 404.0,
+        "nearest": 346.0,
+        "nearest_path": "attack.attack1.timing_ladder.0.case_indices[2]",
+        "rel": 0.14356435643564355,
+        "matched": false,
+        "display_ok": false,
+        "context": "re downloaded (2024 H2 is missing at source, returning HTTP 404 to open clients; no bypass was attempted, and the FCA se"
+      },
+      {
+        "literal": "7,320",
+        "value": 7320.0,
+        "nearest": 6876.0,
+        "nearest_path": "attack.attack1.fos_afterlife.wonga.fos_bc_new_pre_exit",
+        "rel": 0.060655737704918035,
+        "matched": false,
+        "display_ok": false,
+        "context": "CA series covers that half-year). Stage-0 profiling counted 7,320 business-half-year rows across 697 named businesses; a"
+      },
+      {
+        "literal": "697",
+        "value": 697.0,
+        "nearest": 696.0,
+        "nearest_path": "panel.fos.businesses",
+        "rel": 0.0014347202295552368,
+        "matched": true,
+        "display_ok": false,
+        "context": "ge-0 profiling counted 7,320 business-half-year rows across 697 named businesses; after name normalisation and aggregati"
+      },
+      {
+        "literal": "84",
+        "value": 84.0,
+        "nearest": 83.0,
+        "nearest_path": "redteam_fixes.F10_window_sources.exiter_pre_exit_rows",
+        "rel": 0.011904761904761904,
+        "matched": false,
+        "display_ok": false,
+        "context": "ing periods the exact-normalised match rate runs from 55 to 84 per cent with a median of 61 per cent. The join attaches "
+      },
+      {
+        "literal": "61",
+        "value": 61.0,
+        "nearest": 55.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.oakam.months_h4_end_to_exit_year_start",
+        "rel": 0.09836065573770492,
+        "matched": false,
+        "display_ok": false,
+        "context": "sed match rate runs from 55 to 84 per cent with a median of 61 per cent. The join attaches ombudsman Banking and Credit "
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": "indings that use FOS data for the exiting lenders (Sections 5.2 and 5.5) use roster aliases directly rather than the gen"
+      },
+      {
+        "literal": "5.5",
+        "value": 5.5,
+        "nearest": 5.431165565873025,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.or_per_sd",
+        "rel": 0.012515351659450018,
+        "matched": false,
+        "display_ok": false,
+        "context": "that use FOS data for the exiting lenders (Sections 5.2 and 5.5) use roster aliases directly rather than the generic nam"
+      },
+      {
+        "literal": "3.3",
+        "value": 3.3,
+        "nearest": 3.3744088992757604,
+        "nearest_path": "redteam_fixes.F7_sensitivity.h4_leave_one_out.myjar.or",
+        "rel": 0.022548151295685017,
+        "matched": false,
+        "display_ok": false,
+        "context": "s the market comparators, not the exiter measurements. ### 3.3 The verified exit roster An exit event is one of 13 nam"
+      },
+      {
+        "literal": "2017",
+        "value": 2017.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.0004957858205255329,
+        "matched": true,
+        "display_ok": false,
+        "context": "---:|---:|---:|---:| | Wonga (WDFC UK / Wonga.com) | 2018 | 2017 H2 | 19,176 | 0.962 | 39.4 | 1 | | CashEuroNet UK (Quic"
+      },
+      {
+        "literal": "39.4",
+        "value": 39.4,
+        "nearest": 38.0,
+        "nearest_path": "attack.attack2.per1000_vs_intensity_spearman.per_period[9].n",
+        "rel": 0.035532994923857836,
+        "matched": false,
+        "display_ok": false,
+        "context": "a (WDFC UK / Wonga.com) | 2018 | 2017 H2 | 19,176 | 0.962 | 39.4 | 1 | | CashEuroNet UK (QuickQuid / Pounds to Pocket) |"
+      },
+      {
+        "literal": "18.1",
+        "value": 18.1,
+        "nearest": 18.177291203269366,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.1.wald_ci[1]",
+        "rel": 0.0042702322248267775,
+        "matched": true,
+        "display_ok": false,
+        "context": "uid / Pounds to Pocket) | 2019 | 2018 H2 | 16,661 | 0.950 | 18.1 | 1 | | Instant Cash Loans (Money Shop / Payday UK) | 2"
+      },
+      {
+        "literal": "9.4",
+        "value": 9.4,
+        "nearest": 9.650541636779776,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.3.wald_ci[1]",
+        "rel": 0.026653365614869754,
+        "matched": false,
+        "display_ok": false,
+        "context": "Money Shop / Payday UK) | 2019 | 2018 H2 | 45,396 | 1.000 | 9.4 | 1 | | CURO Transatlantic (WageDayAdvance) | 2019 | 201"
+      },
+      {
+        "literal": "18.4",
+        "value": 18.4,
+        "nearest": 18.324137723362906,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.1.firth_wald_ci[1]",
+        "rel": 0.004122949817233297,
+        "matched": true,
+        "display_ok": false,
+        "context": "lantic (WageDayAdvance) | 2019 | 2018 H2 | 16,345 | 0.942 | 18.4 | 1 | | Elevate Credit International (Sunny) | 2020 | 2"
+      },
+      {
+        "literal": "9.3",
+        "value": 9.3,
+        "nearest": 9.0,
+        "nearest_path": "headline.concentration.top_quintile.k",
+        "rel": 0.03225806451612911,
+        "matched": false,
+        "display_ok": false,
+        "context": "t International (Sunny) | 2020 | 2019 H2 | 10,753 | 0.935 | 9.3 | 1 | | MYJAR | 2020 | 2019 H2 | 6,825 | 0.896 | 19.4 | "
+      },
+      {
+        "literal": "19.4",
+        "value": 19.4,
+        "nearest": 19.240515448176524,
+        "nearest_path": "redteam_fixes.F5_headline_inference.cluster_boot_or_ci[1]",
+        "rel": 0.008220853186777056,
+        "matched": false,
+        "display_ok": false,
+        "context": ".935 | 9.3 | 1 | | MYJAR | 2020 | 2019 H2 | 6,825 | 0.896 | 19.4 | 5 | | Provident Personal Credit (home credit) | 2021 "
+      },
+      {
+        "literal": "43.9",
+        "value": 43.9,
+        "nearest": 43.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.active securities.months_h4_end_to_exit_year_start",
+        "rel": 0.020501138952163978,
+        "matched": false,
+        "display_ok": false,
+        "context": "al Credit (home credit) | 2021 | 2020 H2 | 41,060 | 0.993 | 43.9 | 1 | | Active Securities (247Moneybox) | 2022 | 2020 H"
+      },
+      {
+        "literal": "247",
+        "value": 247.0,
+        "nearest": 196.0,
+        "nearest_path": "attack.attack1.timing_ladder.0.case_indices[1]",
+        "rel": 0.20647773279352227,
+        "matched": false,
+        "display_ok": false,
+        "context": " 2020 H2 | 41,060 | 0.993 | 43.9 | 1 | | Active Securities (247Moneybox) | 2022 | 2020 H1 | 8,154 | 0.905 | 51.2 | 22 | "
+      },
+      {
+        "literal": "51.2",
+        "value": 51.2,
+        "nearest": 50.0,
+        "nearest_path": "support.s1_proxy_arm.events_ge_1000",
+        "rel": 0.023437500000000056,
+        "matched": false,
+        "display_ok": false,
+        "context": "Securities (247Moneybox) | 2022 | 2020 H1 | 8,154 | 0.905 | 51.2 | 22 | | Amigo Loans (guarantor) | 2023 | 2022 H2 | 2,3"
+      },
+      {
+        "literal": "9.1",
+        "value": 9.1,
+        "nearest": 9.0,
+        "nearest_path": "headline.concentration.top_quintile.k",
+        "rel": 0.01098901098901095,
+        "matched": false,
+        "display_ok": false,
+        "context": " Amigo Loans (guarantor) | 2023 | 2022 H2 | 2,360 | 0.768 | 9.1 | 4 | | Morses Club (home collected credit) | 2023 | 202"
+      },
+      {
+        "literal": "63.9",
+        "value": 63.9,
+        "nearest": 67.0,
+        "nearest_path": "panel.context_per1000.firms_ever_covered",
+        "rel": 0.048513302034428815,
+        "matched": false,
+        "display_ok": false,
+        "context": "(home collected credit) | 2023 | 2022 H2 | 11,729 | 0.971 | 63.9 | 5 | | Oakam | 2023 | 2021 H1 | 540.5 | 0.352 | 54.1 |"
+      },
+      {
+        "literal": "54.1",
+        "value": 54.1,
+        "nearest": 55.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.h4_gap_months_max",
+        "rel": 0.016635859519408477,
+        "matched": false,
+        "display_ok": false,
+        "context": "971 | 63.9 | 5 | | Oakam | 2023 | 2021 H1 | 540.5 | 0.352 | 54.1 | 19 | | Bamboo (near-prime) | 2025 | 2024 H2 | 1,106 |"
+      },
+      {
+        "literal": "2024",
+        "value": 2024.0,
+        "nearest": 2023.0,
+        "nearest_path": "panel.roster.oakam.exit_year",
+        "rel": 0.0004940711462450593,
+        "matched": true,
+        "display_ok": false,
+        "context": " 540.5 | 0.352 | 54.1 | 19 | | Bamboo (near-prime) | 2025 | 2024 H2 | 1,106 | 0.490 | 11.7 | 1 | The gap column carries"
+      },
+      {
+        "literal": "11.7",
+        "value": 11.7,
+        "nearest": 12.0,
+        "nearest_path": "attack.attack2.scale_vs_surge.events",
+        "rel": 0.025641025641025703,
+        "matched": false,
+        "display_ok": false,
+        "context": " | | Bamboo (near-prime) | 2025 | 2024 H2 | 1,106 | 0.490 | 11.7 | 1 | The gap column carries two disclosures a reader "
+      },
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "t by design choice. And Wonga first appears on the sheet in 2016 H2 although the sheet starts in 2016 H1, which leaves i"
+      },
+      {
+        "literal": "2016",
+        "value": 2016.0,
+        "nearest": 2018.0,
+        "nearest_path": "redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year",
+        "rel": 0.000992063492063492,
+        "matched": true,
+        "display_ok": false,
+        "context": "ppears on the sheet in 2016 H2 although the sheet starts in 2016 H1, which leaves it only three pre-exit returns; that o"
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": "at removes it from the two strictest timing cuts of Section 5.2. Two further audit facts about the event rows: all twelv"
+      },
+      {
+        "literal": "102",
+        "value": 102.0,
+        "nearest": 105.0,
+        "nearest_path": "attack.attack1.fos_afterlife.morses club.fos_bc_new_from_exit_year",
+        "rel": 0.029411764705882353,
+        "matched": false,
+        "display_ok": false,
+        "context": "erately not the exit definition. Stage-0 profiling measured 102 of 315 firms (32.4 per cent) disappearing from and later"
+      },
+      {
+        "literal": "32.4",
+        "value": 32.4,
+        "nearest": 32.0,
+        "nearest_path": "attack.attack2.per1000_vs_intensity_spearman.per_period[16].n",
+        "rel": 0.012345679012345635,
+        "matched": false,
+        "display_ok": false,
+        "context": "it definition. Stage-0 profiling measured 102 of 315 firms (32.4 per cent) disappearing from and later reappearing in th"
+      },
+      {
+        "literal": "5.4",
+        "value": 5.4,
+        "nearest": 5.431165565873025,
+        "nearest_path": "attack.attack1.timing_ladder.2.or_per_sd",
+        "rel": 0.005771401087597138,
+        "matched": false,
+        "display_ok": false,
+        "context": "lled proxy arm whose behaviour is itself a finding (Section 5.4). ### 3.4 Scope and measured limits Four limits are me"
+      },
+      {
+        "literal": "3.4",
+        "value": 3.4,
+        "nearest": 3.3744088992757604,
+        "nearest_path": "redteam_fixes.F7_sensitivity.h4_leave_one_out.myjar.or",
+        "rel": 0.007526794330658687,
+        "matched": false,
+        "display_ok": false,
+        "context": "arm whose behaviour is itself a finding (Section 5.4). ### 3.4 Scope and measured limits Four limits are measured rath"
+      },
+      {
+        "literal": "2024",
+        "value": 2024.0,
+        "nearest": 2023.0,
+        "nearest_path": "panel.roster.oakam.exit_year",
+        "rel": 0.0004940711462450593,
+        "matched": true,
+        "display_ok": false,
+        "context": "timates are conservative in that direction. Fourth, the FOS 2024 H2 workbook is missing at source; the FCA series covers"
+      },
+      {
+        "literal": "4.2",
+        "value": 4.2,
+        "nearest": 4.111270643104267,
+        "nearest_path": "redteam_fixes.F7_sensitivity.leave_one_type_out.drop_cessation_lapse.h4.or",
+        "rel": 0.02112603735612696,
+        "matched": false,
+        "display_ok": false,
+        "context": "s a firm's position in its own period's cross-section. ### 4.2 Event definition and estimator Let $\\tau_i$ denote the "
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "h 12 events, a positive class rate of 0.46 per cent (Wilson 95 per cent interval 0.26 to 0.79 per cent; the interval tre"
+      },
+      {
+        "literal": "0.26",
+        "value": 0.26,
+        "nearest": 0.25681468177592404,
+        "nearest_path": "support.s2_fca_uphold.exiter_wilson[1]",
+        "rel": 0.01225122393875374,
+        "matched": false,
+        "display_ok": false,
+        "context": "ve class rate of 0.46 per cent (Wilson 95 per cent interval 0.26 to 0.79 per cent; the interval treats rows as independe"
+      },
+      {
+        "literal": "5.3",
+        "value": 5.3,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.005842833379172895,
+        "matched": false,
+        "display_ok": false,
+        "context": "olume; it is not a per-account normalisation, which Section 5.3 shows cannot be constructed from the public record for t"
+      },
+      {
+        "literal": "4.3",
+        "value": 4.3,
+        "nearest": 4.111270643104267,
+        "nearest_path": "redteam_fixes.F7_sensitivity.leave_one_type_out.drop_cessation_lapse.h4.or",
+        "rel": 0.04389054811528672,
+        "matched": false,
+        "display_ok": false,
+        "context": "be constructed from the public record for these firms. ### 4.3 Inference and class-conditional evaluation With 12 even"
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": "tation is run at every rung of the timing ladder of Section 5.2, not only at the headline, and a firm-level variant that"
+      },
+      {
+        "literal": "0.05",
+        "value": 0.05,
+        "nearest": 0.04732535239976439,
+        "nearest_path": "support.s1_proxy_arm.top_quintile_flag.precision_wilson[1]",
+        "rel": 0.05349295200471227,
+        "matched": false,
+        "display_ok": false,
+        "context": "formula for a standardised covariate at two-sided $\\alpha = 0.05$ and 80 per cent power with $D$ events, $$\\mathrm{HR}_"
+      },
+      {
+        "literal": "80",
+        "value": 80.0,
+        "nearest": 83.0,
+        "nearest_path": "attack.attack2.per1000_coverage.exiter_pre_exit_rows",
+        "rel": 0.0375,
+        "matched": false,
+        "display_ok": false,
+        "context": "r a standardised covariate at two-sided $\\alpha = 0.05$ and 80 per cent power with $D$ events, $$\\mathrm{HR}_{\\min} = \\"
+      },
+      {
+        "literal": "4.4",
+        "value": 4.4,
+        "nearest": 4.65532147704492,
+        "nearest_path": "attack.attack2.scale_vs_surge.scale_alone.or",
+        "rel": 0.058027608419299874,
+        "matched": false,
+        "display_ok": false,
+        "context": "invisible to this design and are never claimed absent. ### 4.4 Pre-specified attacks The headline statistic was named "
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": "o predate public distress, only the 2023 exit year. Section 5.2 therefore reports the per-event calendar gaps and the es"
+      },
+      {
+        "literal": "1,000",
+        "value": 1000.0,
+        "nearest": 921.0,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.4.wins",
+        "rel": 0.079,
+        "matched": false,
+        "display_ok": false,
+        "context": "mines the headline against the FCA's own contextualised per-1,000-accounts metric where it exists; decomposes the covari"
+      },
+      {
+        "literal": "5.1",
+        "value": 5.1,
+        "nearest": 5.0,
+        "nearest_path": "panel.roster.curo transatlantic.fca_periods_observed",
+        "rel": 0.019607843137254832,
+        "matched": false,
+        "display_ok": false,
+        "context": "d to the least favourable surviving cut. ## 5 Results ### 5.1 The headline: complaints intensity leads verified exit "
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "-adjusted complaints intensity is 6.50 (firm-clustered Wald 95 per cent interval 2.69 to 15.69, $p = 3.1 \\times 10^{-5}$"
+      },
+      {
+        "literal": "3.1 \\times 10^{-5}",
+        "value": 3.1e-05,
+        "nearest": 3.130682744655916e-05,
+        "nearest_path": "headline.logit.wald_p",
+        "rel": 0.009897659566424527,
+        "matched": false,
+        "display_ok": false,
+        "context": "irm-clustered Wald 95 per cent interval 2.69 to 15.69, $p = 3.1 \\times 10^{-5}$). The permutation evidence is unambiguou"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "nt (two-sided p = 0.0005 under the add-one convention; null 95th percentile of the absolute coefficient 0.58, null maxim"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": " of 1,698 exiter-survivor pairs, AUC 0.846 (event bootstrap 95 per cent interval 0.72 to 0.95; permutation p = 0.0005; n"
+      },
+      {
+        "literal": "95",
+        "value": 95.0,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.010526315789473684,
+        "matched": false,
+        "display_ok": false,
+        "context": "al 0.72 to 0.95; permutation p = 0.0005; null median 0.502, 95th percentile 0.640, maximum 0.769). The pair convention h"
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": "rs of their periods; the case-control convention of Section 5.2 drops them and gives 1,394 of 1,647 pairs, the same 0.84"
+      },
+      {
+        "literal": "75.0",
+        "value": 75.0,
+        "nearest": 74.0,
+        "nearest_path": "redteam_fixes.F10_window_sources.exiter_pre_exit_by_source.window",
+        "rel": 0.013333333333333334,
+        "matched": false,
+        "display_ok": false,
+        "context": "he top complaints-intensity quintile of their event period, 75.0 per cent against a 20 per cent base rate (Wilson interv"
+      },
+      {
+        "literal": "46.8",
+        "value": 46.8,
+        "nearest": 50.0,
+        "nearest_path": "support.s4_mde.proxy_big_events.events",
+        "rel": 0.06837606837606844,
+        "matched": false,
+        "display_ok": false,
+        "context": "0 per cent against a 20 per cent base rate (Wilson interval 46.8 to 91.1 per cent), and eight of twelve in the top decil"
+      },
+      {
+        "literal": "91.1",
+        "value": 91.1,
+        "nearest": 94.0,
+        "nearest_path": "panel.exposure.months_12",
+        "rel": 0.03183315038419326,
+        "matched": false,
+        "display_ok": false,
+        "context": "nt against a 20 per cent base rate (Wilson interval 46.8 to 91.1 per cent), and eight of twelve in the top decile, 66.7 "
+      },
+      {
+        "literal": "66.7",
+        "value": 66.7,
+        "nearest": 67.0,
+        "nearest_path": "panel.context_per1000.firms_ever_covered",
+        "rel": 0.004497751124437738,
+        "matched": true,
+        "display_ok": false,
+        "context": "8 to 91.1 per cent), and eight of twelve in the top decile, 66.7 per cent against a 10 per cent base (Wilson 39.1 to 86."
+      },
+      {
+        "literal": "39.1",
+        "value": 39.1,
+        "nearest": 38.0,
+        "nearest_path": "attack.attack2.per1000_vs_intensity_spearman.per_period[9].n",
+        "rel": 0.028132992327365765,
+        "matched": false,
+        "display_ok": false,
+        "context": "op decile, 66.7 per cent against a 10 per cent base (Wilson 39.1 to 86.2 per cent). The minimum detectable ratio at 12 e"
+      },
+      {
+        "literal": "86.2",
+        "value": 86.2,
+        "nearest": 87.0,
+        "nearest_path": "attack.attack1.fos_afterlife.greenwood.fos_bc_new_pre_exit",
+        "rel": 0.009280742459396718,
+        "matched": false,
+        "display_ok": false,
+        "context": "e, 66.7 per cent against a 10 per cent base (Wilson 39.1 to 86.2 per cent). The minimum detectable ratio at 12 events is"
+      },
+      {
+        "literal": "5.2",
+        "value": 5.2,
+        "nearest": 5.2690329830903835,
+        "nearest_path": "redteam_fixes.F4_ladder_inference.2.firth_or",
+        "rel": 0.013275573671227558,
+        "matched": false,
+        "display_ok": false,
+        "context": ", and every claim in this paper is scoped accordingly. ### 5.2 Attack 1: reverse causality and wind-down mechanics. Out"
+      }
+    ],
+    "calendar": {
+      "h4_gaps": {
+        "casheuronet": 25,
+        "instant cash loans": 25,
+        "curo transatlantic": 25,
+        "elevate credit": 25,
+        "myjar": 32,
+        "provident personal credit": 25,
+        "active securities": 43,
+        "amigo": 28,
+        "morses club": 29,
+        "oakam": 55,
+        "bamboo": 25
+      },
+      "h0_gaps": {
+        "wonga": 1,
+        "casheuronet": 1,
+        "instant cash loans": 1,
+        "curo transatlantic": 1,
+        "elevate credit": 1,
+        "myjar": 5,
+        "provident personal credit": 1,
+        "active securities": 22,
+        "amigo": 4,
+        "morses club": 5,
+        "oakam": 19,
+        "bamboo": 1
+      },
+      "min_h4_gap_months": 25,
+      "min_h0_gap_months": 1,
+      "rows": [
+        {
+          "key": "wonga",
+          "h": 0,
+          "period": "2017_h2",
+          "end_year": 2017,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2018,
+          "gap_months": 1
+        },
+        {
+          "key": "casheuronet",
+          "h": 0,
+          "period": "2018_h2",
+          "end_year": 2018,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 1
+        },
+        {
+          "key": "casheuronet",
+          "h": 4,
+          "period": "2016_h2",
+          "end_year": 2016,
+          "end_month": 12,
+          "months": 12.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 25
+        },
+        {
+          "key": "instant cash loans",
+          "h": 0,
+          "period": "2018_h2",
+          "end_year": 2018,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 1
+        },
+        {
+          "key": "instant cash loans",
+          "h": 4,
+          "period": "2016_h2",
+          "end_year": 2016,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 25
+        },
+        {
+          "key": "curo transatlantic",
+          "h": 0,
+          "period": "2018_h2",
+          "end_year": 2018,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 1
+        },
+        {
+          "key": "curo transatlantic",
+          "h": 4,
+          "period": "2016_h2",
+          "end_year": 2016,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2019,
+          "gap_months": 25
+        },
+        {
+          "key": "elevate credit",
+          "h": 0,
+          "period": "2019_h2",
+          "end_year": 2019,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2020,
+          "gap_months": 1
+        },
+        {
+          "key": "elevate credit",
+          "h": 4,
+          "period": "2017_h2",
+          "end_year": 2017,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2020,
+          "gap_months": 25
+        },
+        {
+          "key": "myjar",
+          "h": 0,
+          "period": "2019_h2",
+          "end_year": 2019,
+          "end_month": 8,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2020,
+          "gap_months": 5
+        },
+        {
+          "key": "myjar",
+          "h": 4,
+          "period": "2017_h1",
+          "end_year": 2017,
+          "end_month": 5,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2020,
+          "gap_months": 32
+        },
+        {
+          "key": "provident personal credit",
+          "h": 0,
+          "period": "2020_h2",
+          "end_year": 2020,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2021,
+          "gap_months": 1
+        },
+        {
+          "key": "provident personal credit",
+          "h": 4,
+          "period": "2018_h2",
+          "end_year": 2018,
+          "end_month": 12,
+          "months": 12.0,
+          "end_src": "window",
+          "exit_year": 2021,
+          "gap_months": 25
+        },
+        {
+          "key": "active securities",
+          "h": 0,
+          "period": "2020_h1",
+          "end_year": 2020,
+          "end_month": 3,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2022,
+          "gap_months": 22
+        },
+        {
+          "key": "active securities",
+          "h": 4,
+          "period": "2018_h1",
+          "end_year": 2018,
+          "end_month": 6,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2022,
+          "gap_months": 43
+        },
+        {
+          "key": "amigo",
+          "h": 0,
+          "period": "2022_h2",
+          "end_year": 2022,
+          "end_month": 9,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 4
+        },
+        {
+          "key": "amigo",
+          "h": 4,
+          "period": "2020_h2",
+          "end_year": 2020,
+          "end_month": 9,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 28
+        },
+        {
+          "key": "morses club",
+          "h": 0,
+          "period": "2022_h2",
+          "end_year": 2022,
+          "end_month": 8,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 5
+        },
+        {
+          "key": "morses club",
+          "h": 4,
+          "period": "2020_h2",
+          "end_year": 2020,
+          "end_month": 8,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 29
+        },
+        {
+          "key": "oakam",
+          "h": 0,
+          "period": "2021_h1",
+          "end_year": 2021,
+          "end_month": 6,
+          "months": 12.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 19
+        },
+        {
+          "key": "oakam",
+          "h": 4,
+          "period": "2018_h1",
+          "end_year": 2018,
+          "end_month": 6,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2023,
+          "gap_months": 55
+        },
+        {
+          "key": "bamboo",
+          "h": 0,
+          "period": "2024_h2",
+          "end_year": 2024,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2025,
+          "gap_months": 1
+        },
+        {
+          "key": "bamboo",
+          "h": 4,
+          "period": "2022_h2",
+          "end_year": 2022,
+          "end_month": 12,
+          "months": 6.0,
+          "end_src": "window",
+          "exit_year": 2025,
+          "gap_months": 25
+        }
+      ]
+    },
+    "naming_floor": {
+      "disappearances_unverified": 153,
+      "restricted_ge_1000": 38,
+      "restricted_on_twelve_month_windows": 13,
+      "twelve_month_floor": 1000,
+      "six_month_floor": 500,
+      "claim_false_for_twelve_month_rows": true
+    },
+    "verdict": "OVERTURNED",
+    "named_checks": {
+      "bigbook_p_3.7e-07": {
+        "in_manuscript": true,
+        "in_RESULTS_md": false
+      },
+      "rowlevel_null_max_1.12": {
+        "in_manuscript": true,
+        "in_RESULTS_md": false
+      },
+      "fos_rows_6696": {
+        "in_manuscript": true,
+        "in_RESULTS_md": false
+      },
+      "fos_bc_uphold_2651": {
+        "in_manuscript": true,
+        "in_RESULTS_md": false
+      },
+      "nearest_leaf_for_each": [
+        {
+          "target": 3.7e-07,
+          "nearest": "attack.attack2.big_book.wald_p",
+          "abs_diff": 1.7708266634952283e-09
+        },
+        {
+          "target": 1.12,
+          "nearest": "headline.logit.perm_abs_beta_max",
+          "abs_diff": 0.001985394970020593
+        },
+        {
+          "target": 6696.0,
+          "nearest": "panel.fos.rows",
+          "abs_diff": 0.0
+        },
+        {
+          "target": 2651.0,
+          "nearest": "panel.fos.bc_uphold_rows",
+          "abs_diff": 0.0
+        }
+      ]
+    }
+  },
+  "control_T": {
+    "alt_dir": "/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results",
+    "alt_leaves": 901,
+    "abstract_flags": 8,
+    "other_flags": 181,
+    "new_abstract_flags": [],
+    "new_other_flags": [],
+    "nondeterminism_detected": false,
+    "passes": true
+  },
+  "admissible": false
+}

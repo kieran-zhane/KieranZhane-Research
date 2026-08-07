@@ -2,3 +2,210 @@
 ==============================================================================
 UK29 G1: panel assembly
 ==============================================================================
+FCA CC panel: 2647 firm-period rows (21 duplicate rows aggregated), 315 firms, 20 periods ['2016_h1', '2025_h2']
+Exposure: 2527 six-month rows, 94 twelve-month, 26 other (min 6.0, max 13.0); window-parsed 2506, freq-label 141, default 0
+Uphold rate: 2627 rows with a rate (2104 fraction-form, 525 derived from counts, 18 missing); values outside [0,1]: 0
+Count-form vintages: ['2021_h2', '2022_h1', '2022_h2', '2023_h2']
+Context per-1,000 metric: 585 rows (22.1%), 67 firms ever covered
+FOS: 6696 rows, 696 businesses, 32 periods; joined to FCA rows: 1432 with new cases, 1246 with ombudsman uphold
+
+Verified-exit roster (event period = last FCA observation whose window ends before the exit year):
+  Wonga (WDFC UK / Wonga.com)                  exit 2018 | obs  4 | event @ 2017_h2 | post-onset rows excluded 1
+  CashEuroNet UK / QuickQuid / Pounds to Pocke exit 2019 | obs  6 | event @ 2018_h2 | post-onset rows excluded 1
+  Instant Cash Loans / Money Shop / Payday UK  exit 2019 | obs  8 | event @ 2018_h2 | post-onset rows excluded 2
+  CURO Transatlantic / WageDayAdvance          exit 2019 | obs  5 | event @ 2018_h2 | post-onset rows excluded 0
+  Elevate Credit International / Sunny         exit 2020 | obs  7 | event @ 2019_h2 | post-onset rows excluded 0
+  MYJAR                                        exit 2020 | obs 10 | event @ 2019_h2 | post-onset rows excluded 3
+  Provident Personal Credit (home credit)      exit 2021 | obs  7 | event @ 2020_h2 | post-onset rows excluded 2
+  Greenwood Personal Credit                    exit 2021 | obs  0 | event @ None | post-onset rows excluded 0
+  Active Securities / 247Moneybox              exit 2022 | obs  7 | event @ 2020_h1 | post-onset rows excluded 0
+  Amigo Loans (guarantor)                      exit 2023 | obs 12 | event @ 2022_h2 | post-onset rows excluded 0
+  Morses Club (home collected credit)          exit 2023 | obs 12 | event @ 2022_h2 | post-onset rows excluded 2
+  Oakam                                        exit 2023 | obs  5 | event @ 2021_h1 | post-onset rows excluded 0
+  Bamboo (near-prime)                          exit 2025 | obs 13 | event @ 2024_h2 | post-onset rows excluded 2
+
+Events with a usable pre-exit observation: 12 of 13
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/processed/cc_panel.csv
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/processed/fos_panel.csv
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results/panel.json
+### 01_panel.py done in 6.4s
+### 02_headline.py
+==============================================================================
+UK29 G2 headline: verified-exit hazard on complaints intensity
+==============================================================================
+Risk set: 2634 firm-period rows, 314 firms; events: 12 (verified exits with a return ending before the exit year); 13 post-onset exiter rows excluded
+Positive class rate: 0.4556% (Wilson 95% 0.2608% to 0.7947%)
+
+Logit: event ~ z(log intensity within period)
+  beta = 1.8721, cluster se = 0.4496
+  ODDS RATIO PER 1 SD = 6.502 (Wald 95% 2.693 to 15.694), p = 3.13e-05
+  Permutation null (2000 draws, within-period label swap): two-sided p = 0.0000 (null beta 95th pct 0.583, max 1.118)
+
+Within-period AUC (P[exiting firm outranks same-period survivor] on intensity): 0.8463 over 1698 pairs
+  Permutation null: one-sided p = 0.0000 (null median 0.502, 95th pct 0.640, max 0.769)
+
+Top-quintile concentration: 9 of 12 exiting firms sat in the top complaints-intensity quintile of their event period: 75.0% (Wilson 95% 46.8% to 91.1%; base rate 20%)
+Top-decile concentration: 8 of 12: 66.7% (Wilson 95% 39.1% to 86.2%; base rate 10%)
+
+Companion, firm-reported uphold rate (deviation from period median):
+  alone: OR per +10pp = 0.714 (p = 0.030, 12 events on 2614 rows)
+  with z: z beta 1.814 (p 0.000), uphold OR per +10pp 0.682 (p 0.078)
+
+MDE (Schoenfeld, 12 events, standardised covariate): smallest detectable hazard ratio 2.245
+  Wonga (WDFC UK / Wonga.com)                @ 2017_h2: intensity    19176, z +1.53, pctl 0.962
+  CashEuroNet UK / QuickQuid / Pounds to Poc @ 2018_h2: intensity    16661, z +1.41, pctl 0.950
+  Instant Cash Loans / Money Shop / Payday U @ 2018_h2: intensity    45396, z +1.83, pctl 1.000
+  CURO Transatlantic / WageDayAdvance        @ 2018_h2: intensity    16345, z +1.40, pctl 0.942
+  Elevate Credit International / Sunny       @ 2019_h2: intensity    10753, z +1.27, pctl 0.935
+  MYJAR                                      @ 2019_h2: intensity     6825, z +1.08, pctl 0.896
+  Provident Personal Credit (home credit)    @ 2020_h2: intensity    41060, z +1.80, pctl 0.993
+  Active Securities / 247Moneybox            @ 2020_h1: intensity     8154, z +1.18, pctl 0.905
+  Amigo Loans (guarantor)                    @ 2022_h2: intensity     2360, z +0.65, pctl 0.768
+  Morses Club (home collected credit)        @ 2022_h2: intensity    11729, z +1.36, pctl 0.971
+  Oakam                                      @ 2021_h1: intensity      540, z -0.04, pctl 0.352
+  Bamboo (near-prime)                        @ 2024_h2: intensity     1106, z +0.08, pctl 0.490
+
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results/headline.json
+### 02_headline.py done in 11.8s
+### 03_attack.py
+==============================================================================
+UK29 G2 attack 1: reverse causality and wind-down mechanics
+==============================================================================
+h=0 (covariate 0 returns before the last pre-exit-year return): 12 events | OR/sd   6.61 (p 0.0000) | AUC 0.846 (perm p 0.0000) | mean pctl 0.847
+h=1 (covariate 1 returns before the last pre-exit-year return): 12 events | OR/sd   7.91 (p 0.0000) | AUC 0.862 (perm p 0.0000) | mean pctl 0.861
+h=2 (covariate 2 returns before the last pre-exit-year return): 12 events | OR/sd   5.43 (p 0.0000) | AUC 0.850 (perm p 0.0000) | mean pctl 0.841
+h=3 (covariate 3 returns before the last pre-exit-year return): 11 events | OR/sd   4.94 (p 0.0000) | AUC 0.833 (perm p 0.0000) | mean pctl 0.821
+h=4 (covariate 4 returns before the last pre-exit-year return): 11 events | OR/sd   3.12 (p 0.0004) | AUC 0.757 (perm p 0.0030) | mean pctl 0.742
+
+Event-time intensity percentile (0 = last pre-exit-year return):
+  t+0: n=12 mean 0.847 median 0.939 range [0.352, 1.000]
+  t-1: n=12 mean 0.861 median 0.929 range [0.416, 0.980]
+  t-2: n=12 mean 0.841 median 0.913 range [0.457, 0.974]
+  t-3: n=11 mean 0.821 median 0.899 range [0.518, 0.993]
+  t-4: n=11 mean 0.742 median 0.823 range [0.397, 0.986]
+  t-5: n= 7 mean 0.658 median 0.645 range [0.411, 0.912]
+uphold h=0: 12 events | mean dev -13.3pp | OR per +10pp 0.707 (p 0.0236)
+uphold h=1: 12 events | mean dev -12.8pp | OR per +10pp 0.716 (p 0.0002)
+uphold h=2: 12 events | mean dev -13.4pp | OR per +10pp 0.704 (p 0.0001)
+uphold h=3: 11 events | mean dev -14.0pp | OR per +10pp 0.692 (p 0.0019)
+
+Wind-down surge excluded by the timing rule (post-onset FCA rows):
+  Wonga (WDFC UK / Wonga.com)                post rows 1 | event intensity    19176 -> max post    24814 (x1.29)
+  CashEuroNet UK / QuickQuid / Pounds to Poc post rows 1 | event intensity    16661 -> max post    20611 (x1.24)
+  Instant Cash Loans / Money Shop / Payday U post rows 2 | event intensity    45396 -> max post    90120 (x1.99)
+  MYJAR                                      post rows 3 | event intensity     6825 -> max post     6243 (x0.91)
+  Provident Personal Credit (home credit)    post rows 2 | event intensity    41060 -> max post    32783 (x0.8)
+  Morses Club (home collected credit)        post rows 2 | event intensity    11729 -> max post     2591 (x0.22)
+  Bamboo (near-prime)                        post rows 2 | event intensity     1106 -> max post     1407 (x1.27)
+
+FOS afterlife tail (Banking and Credit new cases at the ombudsman): 94,277 pre-exit-year vs 29,517 in or after the exit year across the roster
+  Wonga (WDFC UK / Wonga.com)                pre     6,876 | from exit yr     6,876 (2 periods, last 2018_h2)
+  CashEuroNet UK / QuickQuid / Pounds to Poc pre    15,909 | from exit yr     4,712 (2 periods, last 2019_h2)
+  Instant Cash Loans / Money Shop / Payday U pre     4,865 | from exit yr     2,188 (2 periods, last 2019_h2)
+  CURO Transatlantic / WageDayAdvance        pre     3,476 | from exit yr       323 (1 periods, last 2019_h1)
+  Elevate Credit International / Sunny       pre     8,287 | from exit yr     2,802 (1 periods, last 2020_h1)
+  MYJAR                                      pre     4,205 | from exit yr     1,230 (2 periods, last 2020_h2)
+  Provident Personal Credit (home credit)    pre    21,491 | from exit yr    11,045 (2 periods, last 2021_h2)
+  Greenwood Personal Credit                  pre        87 | from exit yr       105 (1 periods, last 2021_h1)
+  Active Securities / 247Moneybox            pre     2,392 | from exit yr         0 (0 periods, last 2019_h2)
+  Amigo Loans (guarantor)                    pre    19,639 | from exit yr         0 (0 periods, last 2021_h1)
+  Morses Club (home collected credit)        pre     5,504 | from exit yr       105 (1 periods, last 2023_h1)
+  Oakam                                      pre       164 | from exit yr         0 (0 periods, last 2021_h1)
+  Bamboo (near-prime)                        pre     1,382 | from exit yr       131 (1 periods, last 2025_h1)
+
+PPI separation: exiters pre-exit at FOS: Banking and Credit 94,277 (100.0% of their total), PPI 14 (0.0%); market PPI share in the same periods 52.6%
+
+==============================================================================
+UK29 G2 attack 2: denominator and size
+==============================================================================
+FCA per-1,000-accounts metric: present for 0 of 12 event rows; 0 of 83 exiter pre-exit rows; 22.9% of control rows
+Where covered (19 periods with >=10 covered rows): within-period Spearman(raw intensity, per-1,000 rate) median 0.056 range [-0.104, 0.490]
+Covered subsample, proxy disappearance on z(per-1,000): OR/sd 0.861 (p 0.6313, 24 proxy events on 585 covered rows)
+
+Scale versus surge (12 events, 2003 rows, both need >=2 prior returns):
+  scale (persistent size): OR/sd 6.790 (p 0.0002)
+  surge (abnormal move):   OR/sd 6.316 (p 0.0036)
+  scale alone: OR/sd 4.655 (p 0.0001); surge alone: OR/sd 3.538 (p 0.0087)
+
+Big-book restriction (top half of the within-period intensity distribution): 10 of 12 events remain; AUC 0.869 (perm p 0.0000, 655 pairs); OR/sd 9.872 (p 0.0000)
+
+VERDICTS: attack 1 SURVIVES; attack 2 SURVIVES; overall SURVIVES
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results/attack.json
+### 03_attack.py done in 10.3s
+### 04_support.py
+==============================================================================
+UK29 G2 support
+==============================================================================
+S1 proxy arm: 165 disappearance events on 2647 rows (positive rate 6.23%, Wilson 5.37% to 7.22%); 11 of the 12 FCA-observable roster lenders have a firm key inside the proxy event set
+  all events:   OR/sd 0.605 (p 1.10e-09)
+  >=1000 cut:   50 events, OR/sd 2.316 (p 1.70e-07)
+  top-quintile flag on proxy labels: precision 2.95% (Wilson 1.82% to 4.73%, 16/543), recall 9.70% (Wilson 6.06% to 15.17%, 16/165); base rate 6.23%
+
+S2 FCA firm-reported uphold, exiters' last three pre-exit returns vs all other firms in the same periods:
+  exiters pooled 25.5% (Wilson 25.4% to 25.7%, n=423,377 closed complaints)
+  others  pooled 41.6% (Wilson 41.5% to 41.6%, n=5,676,336)
+  medians: exiter rows 27.2% vs other firms 41.2% (Mann-Whitney p 0.0000)
+
+S3 FOS ombudsman Banking-and-Credit uphold rate, exiter business-periods before the exit year vs all other businesses in the same periods:
+  exiters: median 56.9% mean 54.0% (n=110 business-periods)
+  others:  median 36.1% mean 37.5% (n=2147)
+  Mann-Whitney p 3.65e-20
+  Denominator caveat: FOS publishes the percentage upheld but not the resolved-case count per business, so no exact Wilson interval exists; the publication floor is 30 resolved cases per product group, so each business-period rate carries a binomial standard error of at most about 9.1 percentage points.
+
+S4 MDE (Schoenfeld, standardised covariate, alpha 0.05, power 0.80):
+  verified arm, 12 events: HR 2.25
+  proxy arm, 165 events: HR 1.24; >=1000 cut 50 events: HR 1.49
+  per-1,000 covered-subsample null (24 proxy events): HR 1.77; the observed OR 0.861 is inside the undetectable zone, so that null is 'no detectable effect below HR 1.77'
+
+Wrote /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results/support.json
+### 04_support.py done in 0.1s
+### 9x_redteam_fixes.py
+F1 separation: max event z 1.8335; 25 rows strictly above; panel max 2.6817
+F2 uphold: 2627 rows with a rate = 2102 fraction + 525 from counts; 2 labelled rows carry no rate after aggregation
+F3 medians: exiter rows 0.2721; control rows 0.4343; control firm-level 0.4119
+
+F4 ladder inference (this is the slow part)
+h=0: 12 ev | OR 6.61 CI [2.75, 15.90] permp 0.0005 | Firth 6.40 | AUC 0.846 CI [0.71, 0.95] permp 0.0005 | MDE 2.25
+h=1: 12 ev | OR 7.91 CI [3.45, 18.18] permp 0.0005 | Firth 7.63 | AUC 0.862 CI [0.75, 0.95] permp 0.0005 | MDE 2.25
+h=2: 12 ev | OR 5.43 CI [2.88, 10.25] permp 0.0005 | Firth 5.27 | AUC 0.850 CI [0.74, 0.94] permp 0.0005 | MDE 2.25
+h=3: 11 ev | OR 4.94 CI [2.53, 9.65] permp 0.0005 | Firth 4.79 | AUC 0.833 CI [0.73, 0.92] permp 0.0005 | MDE 2.33
+h=4: 11 ev | OR 3.12 CI [1.65, 5.90] permp 0.0015 | Firth 3.01 | AUC 0.757 CI [0.63, 0.87] permp 0.0040 | MDE 2.33
+
+F5 headline: OR 6.502 | firm-level perm p 0.0005 (null abs max 1.104) | Firth 6.282 CI [2.65, 14.87] | cluster boot CI [2.83, 19.24] (0 degenerate) | AUC 0.8463 CI [0.72, 0.95]
+
+F6 balanced ladder (constant 11-firm composition, Wonga excluded):
+  h=0: OR 6.05 (p 8.36e-05) AUC 0.837
+  h=1: OR 7.54 (p 4.73e-06) AUC 0.856
+  h=2: OR 5.33 (p 9.78e-07) AUC 0.849
+  h=3: OR 4.94 (p 2.89e-06) AUC 0.833
+  h=4: OR 3.12 (p 4.47e-04) AUC 0.757
+
+F7 h=4 leave-one-out: OR span [2.63, 3.60]; worst drop amigo (OR 2.63, p 4.7e-04, AUC 0.726); 10-event MDE 2.43
+F7 type sensitivity:
+  admin_and_cva_only     h0: 7 ev OR 13.83 (p 8.2e-13) AUC 0.954 | h4: 6 ev OR 2.98 (p 2.8e-03) AUC 0.783
+  drop_cessation_lapse   h0: 9 ev OR 12.38 (p 1.9e-09) AUC 0.938 | h4: 8 ev OR 4.11 (p 4.2e-04) AUC 0.839
+  drop_provident         h0: 11 ev OR 5.73 (p 6.1e-05) AUC 0.833 | h4: 10 ev OR 2.94 (p 1.4e-03) AUC 0.740
+  drop_amigo             h0: 11 ev OR 7.34 (p 3.7e-05) AUC 0.853 | h4: 10 ev OR 2.63 (p 4.7e-04) AUC 0.726
+
+F8 calendar gaps, h=4 return end to exit-year start: 25 to 55 months (median 25)
+  Wonga (WDFC UK / Wonga.com)              event end 2017-12 (  1m) | (no h4 row)
+  CashEuroNet UK / QuickQuid / Pounds to P event end 2018-12 (  1m) | h4 end 2016-12 ( 25m)
+  Instant Cash Loans / Money Shop / Payday event end 2018-12 (  1m) | h4 end 2016-12 ( 25m)
+  CURO Transatlantic / WageDayAdvance      event end 2018-12 (  1m) | h4 end 2016-12 ( 25m)
+  Elevate Credit International / Sunny     event end 2019-12 (  1m) | h4 end 2017-12 ( 25m)
+  MYJAR                                    event end 2019-08 (  5m) | h4 end 2017-05 ( 32m)
+  Provident Personal Credit (home credit)  event end 2020-12 (  1m) | h4 end 2018-12 ( 25m)
+  Active Securities / 247Moneybox          event end 2020-03 ( 22m) | h4 end 2018-06 ( 43m)
+  Amigo Loans (guarantor)                  event end 2022-09 (  4m) | h4 end 2020-09 ( 28m)
+  Morses Club (home collected credit)      event end 2022-08 (  5m) | h4 end 2020-08 ( 29m)
+  Oakam                                    event end 2021-06 ( 19m) | h4 end 2018-06 ( 55m)
+  Bamboo (near-prime)                      event end 2024-12 (  1m) | h4 end 2022-12 ( 25m)
+
+F9 group dependence: duplicated groups among the 12 events: none
+F10 windows: exiter pre-exit rows by source {'window': 74, 'freq_label': 9}; event rows {'window': 12}; Wonga first appears 2016_h2
+
+F11 scale/surge Firth: scale 6.46 (MLE 6.79), surge 6.45 (MLE 6.32) on 12 events
+
+Wrote results/redteam_fixes.json in 7.7s
+### 9x_redteam_fixes.py done in 7.7s
+CLEAN RE-RUN COMPLETE -> /private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk29_rerun/results

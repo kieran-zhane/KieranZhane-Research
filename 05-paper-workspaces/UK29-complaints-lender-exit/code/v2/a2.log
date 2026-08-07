@@ -1,0 +1,10 @@
+CONTROL-F (exit from lagged size alone)
+  OVERTURNED on 200/200 (need >=190)
+CONTROL-T (exit from the event-return covariate, lag broken)
+  SURVIVES on 189/200 (need >=190)
+  control-T verdict counts: {'SURVIVES': 189, 'WEAKENED': 11}
+  control-T misses: [{'rep': 3, 'verdict': 'WEAKENED', 'null_med0': 1.1316179943337854, 'p0': 0.005497251374312844, 'obs_or0': 3.59765596783265}, {'rep': 26, 'verdict': 'WEAKENED', 'null_med0': 1.1895030625524134, 'p0': 0.006496751624187906, 'obs_or0': 2.9457720849852946}, {'rep': 59, 'verdict': 'WEAKENED', 'null_med0': 1.0193579430833524, 'p0': 0.005997001499250375, 'obs_or0': 2.4507627249674315}, {'rep': 62, 'verdict': 'WEAKENED', 'null_med0': 1.228885084313086, 'p0': 0.018490754622688656, 'obs_or0': 2.6991707851347173}, {'rep': 75, 'verdict': 'WEAKENED', 'null_med0': 1.097677000229778, 'p0': 0.010994502748625687, 'obs_or0': 2.425033263677535}, {'rep': 95, 'verdict': 'WEAKENED', 'null_med0': 0.9966649586955492, 'p0': 0.006496751624187906, 'obs_or0': 2.3132677679241347}, {'rep': 138, 'verdict': 'WEAKENED', 'null_med0': 1.13473185410709, 'p0': 0.0074962518740629685, 'obs_or0': 2.5878537606894496}, {'rep': 146, 'verdict': 'WEAKENED', 'null_med0': 1.1029665648621347, 'p0': 0.009495252373813094, 'obs_or0': 2.652627763882774}, {'rep': 154, 'verdict': 'WEAKENED', 'null_med0': 1.0132390596155578, 'p0': 0.01199400299850075, 'obs_or0': 2.085051198320427}, {'rep': 188, 'verdict': 'WEAKENED', 'null_med0': 1.0228102949725009, 'p0': 0.012993503248375811, 'obs_or0': 2.3264559261497686}, {'rep': 198, 'verdict': 'WEAKENED', 'null_med0': 1.1461290294878548, 'p0': 0.00849575212393803, 'obs_or0': 2.694861612715304}]
+ADMISSIBLE: False
+  h0: obs 6.486 null med 2.684 p 0.0005 -> OVERTURNED
+  h4: obs 3.117 null med 2.625 p 0.2089 -> OVERTURNED
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a2.json

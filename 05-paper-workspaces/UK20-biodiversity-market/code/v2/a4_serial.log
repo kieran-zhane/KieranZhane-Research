@@ -1,0 +1,38 @@
+  family connectivity n=3
+  family strategic    n=3
+  family difficulty   n=4
+  family spatial      n=3
+  family temporal     n=33
+within-family ratios: 44 with difficulty, 38 without (the register states 38)
+  in [0.80, 1.00): [0.8075, 0.8368, 0.8672, 0.8696, 0.8986, 0.9091, 0.9312, 0.9565, 0.965]
+pipeline lattice parsed from code/09_ladder_attack.py: x [0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6], y [0.65, 0.6, 0.55, 0.5, 0.45, 0.4, 0.35], fixed fourth rung 0.25
+  the pipeline's own 1b grid holds 53 ordered pairs (the manuscript says 53)
+union with the pipeline's own lattice: 55 values
+  0.8696 in the paper's 53-pair grid: False
+  0.9091 in the paper's 53-pair grid: False
+  members of the paper's grid on a 0.05 lattice: 13 of 13
+ordered pairs {1, x, y} with 1 > x > y: 1485
+
+A4 POSITIVE CONTROLS
+      control OVERTURNED: true ladder {1, 0.8696, 0.75}: 250/1485 (31s)
+      control OVERTURNED: true ladder {1, 0.8696, 0.75}: 500/1485 (63s)
+      control OVERTURNED: true ladder {1, 0.8696, 0.75}: 750/1485 (102s)
+      control OVERTURNED: true ladder {1, 0.8696, 0.75}: 1000/1485 (145s)
+      control OVERTURNED: true ladder {1, 0.8696, 0.75}: 1250/1485 (185s)
+  [control OVERTURNED: true ladder {1, 0.8696, 0.75}] argmax (0.8696, 0.75) at 1.0000; statutory (0.75, 0.50) 0.8394 rank 228; runner-up (0.8696, 0.75) 1.0000; margin -0.1606
+    (232s)
+      control SURVIVES: true ladder {1, 0.75, 0.50}: 250/1485 (39s)
+      control SURVIVES: true ladder {1, 0.75, 0.50}: 500/1485 (80s)
+      control SURVIVES: true ladder {1, 0.75, 0.50}: 750/1485 (123s)
+      control SURVIVES: true ladder {1, 0.75, 0.50}: 1000/1485 (169s)
+      control SURVIVES: true ladder {1, 0.75, 0.50}: 1250/1485 (214s)
+  [control SURVIVES: true ladder {1, 0.75, 0.50}] argmax (0.75, 0.5) at 1.0000; statutory (0.75, 0.50) 1.0000 rank 1; runner-up (0.752, 0.5) 0.9909; margin 0.0091
+    (484s)
+
+  control OVERTURNED requires argmax = (0.8696, 0.75): PASS
+  control SURVIVES requires argmax = (0.75, 0.50) with margin > 0.0200: argmax (0.75, 0.5), margin 0.0091 -> FAIL
+  A4 ADMISSIBLE: False
+
+  A4 named-ratio verdict (grid-membership fact, control-free): OVERTURNED
+
+484.3s

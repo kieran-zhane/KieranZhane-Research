@@ -1,0 +1,528 @@
+{
+  "paper": "UK-29",
+  "protocol": "adversarial v2",
+  "seed": 0,
+  "register": "attacks/ATTACK-REGISTER-V2.md",
+  "attacks": {
+    "A1_least_favourable_derived_space": {
+      "admissible": false,
+      "control_F": {
+        "min_le_1.50": 200,
+        "need": 190,
+        "argmin_names_redrawn": 7,
+        "need_named": 180,
+        "argmin_on_percentile_cut_cell": 142
+      },
+      "control_T": {
+        "min_ge_3.12": 0,
+        "need": 190,
+        "median_minimum": 0.3670687582414216
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "cells": 27256,
+        "minimum": 0.12615582663621894,
+        "median": 4.639591370478776,
+        "share_ci_covering_1": 0.2863956560023481,
+        "argmin": {
+          "h": 2,
+          "typeset": "all",
+          "composition": "all",
+          "loo": null,
+          "nprior2": false,
+          "riskset": "risk_set",
+          "pool": "all",
+          "pctl_thresh": 0.9,
+          "estimator": "mle",
+          "events": 6,
+          "controls": 266,
+          "or": 0.12615582663621894
+        },
+        "min_excluding_percentile_cuts": 2.0663780494195976
+      },
+      "reproduction_anchors": {
+        "h0_riskset_6.50": 6.5016,
+        "h4_casecontrol_3.12": 3.1243,
+        "h4_drop_amigo_2.63": 2.6331,
+        "h4_admin_cva_2.98": 2.9751,
+        "h0_bigbook_9.87": 9.8724
+      }
+    },
+    "A2_size_matched_placebo": {
+      "admissible": false,
+      "control_F": {
+        "overturned": 200,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 189,
+        "need": 190,
+        "verdict_counts": {
+          "SURVIVES": 189,
+          "WEAKENED": 11
+        },
+        "miss_p_range": [
+          0.005497251374312844,
+          0.018490754622688656
+        ]
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "h0": {
+          "observed_or": 6.485646735337687,
+          "observed_or_paper_riskset": 6.501619394587024,
+          "null_median": 2.684410539506338,
+          "null_p95": 3.860488783639239,
+          "matched_p": 0.0004997501249375312,
+          "verdict": "OVERTURNED"
+        },
+        "h4": {
+          "observed_or": 3.11730430612886,
+          "null_median": 2.624822359883392,
+          "null_p95": 3.885607725081412,
+          "matched_p": 0.20889555222388806,
+          "verdict": "OVERTURNED"
+        }
+      }
+    },
+    "A3_segment_confound_kmeans": {
+      "admissible": false,
+      "control_F": {
+        "overturned": 200,
+        "need": 190
+      },
+      "control_T": {
+        "survives_and_within_15pc": 100,
+        "need": 190,
+        "verdict_counts": {
+          "WEAKENED": 84,
+          "SURVIVES": 115,
+          "OVERTURNED": 1
+        },
+        "median_unadjusted_or_on_true_panels": 4.552205462033433,
+        "share_true_panels_at_or_below_the_4.00_boundary": 0.365
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "h0_adjusted_or": {
+          "2": 7.2664059456122185,
+          "3": 6.9017195338197315,
+          "4": 6.876993957897787
+        },
+        "unadjusted_h0": 6.501619394587024,
+        "cluster_sizes_k2": {
+          "0": 277,
+          "1": 38
+        },
+        "all_twelve_exiters_in_one_cluster": true,
+        "cluster_only_or_separates": 9.746934146201871e+32
+      }
+    },
+    "A4_thousand_complaint_selection": {
+      "admissible": false,
+      "control_F": {
+        "null_median_restricted_or": 0.1807450647810942,
+        "null_mean_restricted_events": 19.1405,
+        "note": "the register makes this the false case; no separate pass criterion"
+      },
+      "control_T": {
+        "ci_covers_2.32": 49,
+        "p_le_0.05": 200,
+        "need": 190
+      },
+      "ar1": {
+        "rho": 0.9998698540871798,
+        "sigma": 0.6352609941031052,
+        "transitions": 2332
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "observed_restricted_or": 2.32,
+        "observed_naive_or": 0.605,
+        "null_median_restricted": 0.1807450647810942,
+        "null_p95_restricted": 0.25459189223799933,
+        "p_observed_vs_null": 0.0004997501249375312,
+        "verdict": "SURVIVES",
+        "limb2_null_median_naive": 0.09416711428759052,
+        "limb2_naive_le_0.70": true
+      }
+    },
+    "A5_uphold_divergence": {
+      "admissible": false,
+      "control_F": {
+        "overturned": 200,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 185,
+        "need": 190,
+        "breach_counts": {
+          "resid_lt_15": 1,
+          "resid_ci_covers_0": 0,
+          "gap_lt_10": 13,
+          "gap_ci_covers_0": 2,
+          "resid_lt_10": 0
+        },
+        "median_matched_gap_pp": 15.725591576437306
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "slope_fos_on_firm": -0.008006807784523316,
+        "slope_ci": [
+          -0.115129151432749,
+          0.09911553586370238
+        ],
+        "exiter_mean_residual_pp": 15.73703096029666,
+        "residual_ci_pp": [
+          10.283821500065775,
+          21.190240420527545
+        ],
+        "firm_side_gap_matched_pp": 17.177925367899455,
+        "firm_side_gap_matched_ci": [
+          4.981718812597172,
+          27.33144135914619
+        ],
+        "firm_side_gap_unmatched_pp": 16.22052455943479,
+        "fos_side_gap_matched_pp": 16.923178240969406,
+        "verdict": "SURVIVES"
+      }
+    },
+    "A6a_manuscript_numeric_sweep": {
+      "admissible": false,
+      "control_F": {
+        "perturbations_flagged": 7,
+        "need": 9,
+        "unflagged_literals": [
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "control_T": {
+        "clean_pipeline_rerun_leaves": 901,
+        "new_abstract_flags": [],
+        "new_other_flags": [],
+        "nondeterminism_detected": false
+      },
+      "verdict": "INADMISSIBLE",
+      "matcher_defect": "the register's relative-tolerance match ignores the per-cent versus fraction scale convention, so four abstract uphold figures flagged as unmatched are in fact stored as fractions in support.json",
+      "named_checks": {
+        "bigbook_p_3.7e-07": {
+          "in_manuscript": true,
+          "in_RESULTS_md": false
+        },
+        "rowlevel_null_max_1.12": {
+          "in_manuscript": true,
+          "in_RESULTS_md": false
+        },
+        "fos_rows_6696": {
+          "in_manuscript": true,
+          "in_RESULTS_md": false
+        },
+        "fos_bc_uphold_2651": {
+          "in_manuscript": true,
+          "in_RESULTS_md": false
+        },
+        "nearest_leaf_for_each": [
+          {
+            "target": 3.7e-07,
+            "nearest": "attack.attack2.big_book.wald_p",
+            "abs_diff": 1.7708266634952283e-09
+          },
+          {
+            "target": 1.12,
+            "nearest": "headline.logit.perm_abs_beta_max",
+            "abs_diff": 0.001985394970020593
+          },
+          {
+            "target": 6696.0,
+            "nearest": "panel.fos.rows",
+            "abs_diff": 0.0
+          },
+          {
+            "target": 2651.0,
+            "nearest": "panel.fos.bc_uphold_rows",
+            "abs_diff": 0.0
+          }
+        ]
+      }
+    },
+    "A6b_calendar_arithmetic": {
+      "admissible": true,
+      "control_F": {
+        "fires_when_displaced_to_a_23_month_gap": 11,
+        "need": 11,
+        "fixed_12_month_build_invalid_for_two_events": 9
+      },
+      "control_T": {
+        "fires_on_the_unmodified_panel": false,
+        "table1_h0_column_reproduces": true
+      },
+      "min_h4_gap_months": 25,
+      "h4_gap_range_months": [
+        25,
+        55
+      ],
+      "verdict": "SURVIVES"
+    },
+    "A7a_conditional_scale": {
+      "admissible": false,
+      "control_F": {
+        "overturned": 191,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 61,
+        "need": 190,
+        "median_recovered_g_against_a_true_2.0": 4.0570772027694435
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "conditional_scale_or": 1.074976500861602,
+        "conditional_scale_ci": [
+          0.38138604358259126,
+          3.029933834362786
+        ],
+        "joint_scale_or": 6.78987781283518,
+        "joint_surge_or": 6.31630347955791
+      }
+    },
+    "A7b_peak_at_h1": {
+      "admissible": false,
+      "control_F": {
+        "overturned": 187,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 27,
+        "need": 190
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "median": 0.1633579955479516,
+        "ci": [
+          -0.24199415703361155,
+          0.7640202628586676
+        ],
+        "draws": 1998
+      }
+    },
+    "A7c_decay_not_composition": {
+      "admissible": false,
+      "control_F": {
+        "not_survives": 200,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 0,
+        "need": 190
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "h0_minus_h4_balanced": {
+          "median": 0.6763340892905858,
+          "ci": [
+            -0.16900539643963478,
+            1.5496947019242686
+          ],
+          "draws": 1993
+        },
+        "mixed_minus_balanced_h0": {
+          "median": 0.07381741929560559,
+          "ci": [
+            0.0,
+            0.3292564695407197
+          ],
+          "draws": 1993
+        }
+      }
+    },
+    "A8_panel_build": {
+      "admissible": false,
+      "control_F": {
+        "exposure_overturned": 18,
+        "movement_attributable": 19,
+        "disjunction": 19,
+        "need": 190
+      },
+      "control_T": {
+        "survives": 0,
+        "need": 190,
+        "defect": "permuting firm_group changes no analysed quantity, so this control returns the real panel's own verdict and cannot certify the attack"
+      },
+      "verdict": "INADMISSIBLE",
+      "computed_not_adjudicated": {
+        "exposure": {
+          "base": {
+            "or_h0": 6.501619394587022,
+            "or_h4": 3.1242693412685294,
+            "rows": 2647
+          },
+          "months_forced_6": {
+            "or_h0": 6.893332545781134,
+            "or_h4": 3.3942075595744194,
+            "rows": 2647
+          },
+          "drop_freq_label": {
+            "or_h0": 6.442915486651289,
+            "or_h4": 2.373037178506318,
+            "rows": 2506
+          },
+          "drop_twelve_month": {
+            "or_h0": 6.853881901112298,
+            "or_h4": 3.3331439109848335,
+            "rows": 2553
+          },
+          "per_month": {
+            "or_h0": 6.142661020589409,
+            "or_h4": 2.948970033206659,
+            "rows": 2647
+          }
+        },
+        "leave_one_out_move_pc": -9.610333401782077,
+        "crosswalk": {
+          "median_jump_crosswalk_pp": 5.458996447613126,
+          "median_jump_other_pp": 5.032859282752433,
+          "n_crosswalk_boundaries": 502,
+          "n_other_boundaries": 1647,
+          "finding5_gap_all_pp": 16.22052455943479,
+          "finding5_gap_fraction_only_pp": 17.28655341196609,
+          "finding5_rows_all": [
+            36,
+            2070
+          ],
+          "finding5_rows_fraction_only": [
+            29,
+            1557
+          ]
+        },
+        "period_width_slope": -0.027859202186612076,
+        "verdict_if_admissible": "WEAKENED",
+        "near_misses": [
+          "drop_freq_label:0.240"
+        ]
+      }
+    }
+  },
+  "claims": {
+    "C1_least_favourable_cut_3.12": {
+      "attacks": [
+        "A1",
+        "A7a"
+      ],
+      "status": "UNTESTED",
+      "reason": "both attacks inadmissible"
+    },
+    "C2_headline_6.50_auc_0.85": {
+      "attacks": [
+        "A2",
+        "A3",
+        "A8"
+      ],
+      "status": "UNTESTED",
+      "reason": "all three attacks inadmissible"
+    },
+    "C3_0.605_inversion_and_2.32_lower_bound": {
+      "attacks": [
+        "A4"
+      ],
+      "status": "UNTESTED",
+      "reason": "attack inadmissible"
+    },
+    "C4_uphold_divergence_signature": {
+      "attacks": [
+        "A5"
+      ],
+      "status": "UNTESTED",
+      "reason": "attack inadmissible"
+    },
+    "C5_headline_is_not_book_size": {
+      "attacks": [
+        "A2",
+        "A3",
+        "A7a"
+      ],
+      "status": "UNTESTED",
+      "reason": "all three attacks inadmissible"
+    },
+    "C6_decay_not_composition_and_peak_at_h1": {
+      "attacks": [
+        "A7b",
+        "A7c"
+      ],
+      "status": "UNTESTED",
+      "reason": "both limbs inadmissible"
+    },
+    "C7_lead_of_at_least_two_years_for_every_event": {
+      "attacks": [
+        "A6b"
+      ],
+      "status": "CERTIFIED",
+      "reason": "minimum recomputed h = 4 gap 25 months against the registered floor of 24; controls pass"
+    },
+    "C8_every_manuscript_number_reproduces": {
+      "attacks": [
+        "A6a"
+      ],
+      "status": "UNTESTED",
+      "reason": "matcher control failed at 7 of 10"
+    },
+    "C9_panel_construction_not_load_bearing": {
+      "attacks": [
+        "A8"
+      ],
+      "status": "UNTESTED",
+      "reason": "attack inadmissible"
+    }
+  },
+  "documentation_contradictions": {
+    "least_favourable_description": {
+      "where": "Abstract, 5.2, 6.1",
+      "fact": "the abstract calls 3.12 the least favourable pre-specified robustness cut while Section 5.2 prints 2.98 (administrations and CVA, six events) and 2.63 (leave Amigo out) at the same h = 4 horizon",
+      "reproduced_here": {
+        "h4_all": 3.1243,
+        "h4_admin_cva": 2.9751,
+        "h4_drop_amigo": 2.6331
+      },
+      "needs_no_attack": true
+    },
+    "both_components_carry_independent_signal": {
+      "where": "5.3",
+      "fact": "in the equivalent basis logit = b z + g scale the conditional scale odds ratio is 1.075 with a firm-clustered interval covering 1.00, which is the algebra of the paper's own 6.79 and 6.32",
+      "needs_no_attack": true
+    },
+    "twice_the_six_month_naming_floor": {
+      "where": "5.4 parenthetical",
+      "fact": "15 of the 50 restricted disappearance events sit on twelve-month returns, whose naming floor is itself 1,000, so a final return of at least 1,000 sits AT the floor and not at or above twice it",
+      "needs_no_attack": true
+    }
+  },
+  "reproduction": {
+    "pipeline_rerun_from_raw": {
+      "objects": 5,
+      "leaves": 901,
+      "new_flags": 0,
+      "note": "clean re-run of 01 to 9x regenerates the stored objects"
+    },
+    "independent_reimplementation_anchors": {
+      "h0_riskset_6.50": 6.5016,
+      "h4_casecontrol_3.12": 3.1243,
+      "h4_drop_amigo_2.63": 2.6331,
+      "h4_admin_cva_2.98": 2.9751,
+      "h0_bigbook_9.87": 9.8724
+    },
+    "table1_h0_months_to_exit_year": true,
+    "h4_gap_range_months": [
+      25,
+      55
+    ]
+  },
+  "counts": {
+    "attack_limbs": 11,
+    "admissible": 1,
+    "inadmissible": 10,
+    "claims_certified": 1,
+    "claims_untested": 8,
+    "claims_withdrawn": 0
+  }
+}

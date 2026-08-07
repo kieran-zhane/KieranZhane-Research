@@ -5,21 +5,23 @@
   "control_F": {
     "overturned": 200,
     "need": 190,
+    "median_residual_pp": 0.04566847573346661,
     "passes": true
   },
   "control_T": {
-    "survives": 199,
+    "survives": 185,
     "need": 190,
-    "passes": true
+    "median_residual_pp": 17.252241807922793,
+    "passes": false
   },
-  "admissible": true,
+  "admissible": false,
   "real": {
     "rows_both": 1242,
     "slope_fos_on_firm": -0.008006807784523316,
     "slope_cluster_se": 0.054655261253805994,
     "slope_ci": [
-      -0.11513111984198306,
-      0.09911750427293643
+      -0.115129151432749,
+      0.09911553586370238
     ],
     "exiter_mean_residual_pp": 15.73703096029666,
     "residual_ci_pp": [
@@ -33,6 +35,10 @@
       27.33144135914619
     ],
     "firm_side_gap_unmatched_pp": 16.22052455943479,
+    "firm_side_gap_unmatched_ci": [
+      5.019100414794333,
+      24.73074469284246
+    ],
     "matched_exiter_rows": 36,
     "matched_comparator_rows": 272,
     "fos_side_gap_matched_pp": 16.923178240969406,

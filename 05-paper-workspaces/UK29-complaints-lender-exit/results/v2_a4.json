@@ -1,0 +1,35 @@
+{
+  "seed": 0,
+  "nsim": 2000,
+  "nrep": 200,
+  "ar1": {
+    "rho": 0.9998698540871798,
+    "sigma": 0.6352609941031052,
+    "transitions": 2332
+  },
+  "control_F": {
+    "null_median_restricted_or": 0.1807450647810942,
+    "null_median_naive_or": 0.09416711428759052,
+    "null_mean_restricted_events": 19.1405,
+    "informative": true,
+    "passes": true
+  },
+  "control_T": {
+    "c": -3.75,
+    "ci_covers_2.32": 49,
+    "p_le_0.05": 200,
+    "need": 190,
+    "passes": false
+  },
+  "admissible": false,
+  "real": {
+    "observed_restricted_or": 2.32,
+    "observed_naive_or": 0.605,
+    "null_median_restricted": 0.1807450647810942,
+    "null_p95_restricted": 0.25459189223799933,
+    "p_observed_vs_null": 0.0004997501249375312,
+    "verdict": "SURVIVES",
+    "limb2_null_median_naive": 0.09416711428759052,
+    "limb2_naive_le_0.70": true
+  }
+}

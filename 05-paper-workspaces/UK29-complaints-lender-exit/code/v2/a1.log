@@ -1,3 +1,7 @@
 CONTROL-F (claim false: 6 of 12 events redrawn uniformly)
   min<=1.50 on 200/200 (need >=190); argmin names redrawn subset 7/200 (need >=180)
+  [diag] argmin subset-of-redrawn 7/200, mean overlap 0.492, argmin sits on a percentile-cut cell 142/200
 CONTROL-T (claim true: log OR log(3.5) everywhere)
+  min>=3.12 on 0/200 (need >=190)
+ADMISSIBLE: False
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a1.json

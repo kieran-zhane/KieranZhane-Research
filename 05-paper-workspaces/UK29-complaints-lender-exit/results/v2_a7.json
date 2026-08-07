@@ -1,0 +1,89 @@
+{
+  "seed": 0,
+  "nrep": 200,
+  "nboot": 2000,
+  "profile": [
+    1.6,
+    2.1,
+    1.6,
+    1.4,
+    1.1
+  ],
+  "control_F": {
+    "arm_a_scale_overturned": 191,
+    "arm_b_peak_overturned": 187,
+    "arm_b_decay_not_survives": 200,
+    "need": 190,
+    "passes_scale": true,
+    "passes_peak": false,
+    "passes_decay": true
+  },
+  "control_T": {
+    "arm_a_scale_survives": 61,
+    "arm_a_median_g": 4.0570772027694435,
+    "arm_b_peak_survives": 27,
+    "arm_b_decay_survives": 0,
+    "need": 190,
+    "passes_scale": false,
+    "passes_peak": false,
+    "passes_decay": false
+  },
+  "admissible_scale": false,
+  "admissible_peak": false,
+  "admissible_decay": false,
+  "real": {
+    "scale_basis": {
+      "joint_scale_or": 6.78987781283518,
+      "joint_surge_or": 6.31630347955791,
+      "basis_z_or": 6.316303479557978,
+      "basis_z_ci": [
+        1.8288112887167491,
+        21.815093712523204
+      ],
+      "conditional_scale_or": 1.074976500861602,
+      "conditional_scale_ci": [
+        0.38138604358259126,
+        3.029933834362786
+      ],
+      "conditional_scale_beta": 0.07229880167707409,
+      "conditional_scale_se": 0.5287046030908632,
+      "events": 12,
+      "rows": 2003
+    },
+    "ladder_points": {
+      "h0": 6.611197000671833,
+      "h1": 7.914649890271516,
+      "h2": 5.431165565873017,
+      "h3": 4.941430363854929,
+      "h4": 3.124269341268543
+    },
+    "balanced_firms": 11,
+    "peak_diff_log_or_h1_minus_h0": {
+      "median": 0.1633579955479516,
+      "ci": [
+        -0.24199415703361155,
+        0.7640202628586676
+      ],
+      "draws": 1998
+    },
+    "decay_diff_log_or_h0_minus_h4_balanced": {
+      "median": 0.6763340892905858,
+      "ci": [
+        -0.16900539643963478,
+        1.5496947019242686
+      ],
+      "draws": 1993
+    },
+    "mixed_minus_balanced_h0": {
+      "median": 0.07381741929560559,
+      "ci": [
+        0.0,
+        0.3292564695407197
+      ],
+      "draws": 1993
+    },
+    "verdict_scale": "OVERTURNED",
+    "verdict_peak": "OVERTURNED",
+    "verdict_decay": "OVERTURNED"
+  }
+}

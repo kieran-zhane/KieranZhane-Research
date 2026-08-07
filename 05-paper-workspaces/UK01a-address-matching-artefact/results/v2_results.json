@@ -1,0 +1,324 @@
+{
+ "paper": "UK-1a registered-office artefact",
+ "protocol": "ADVERSARIAL-PROTOCOL-V2.md, blind register attacks/ATTACK-REGISTER-V2.md",
+ "role": "ANALYST",
+ "run_date": "2026-08-07",
+ "environment": {
+  "python": "_shared-credit-data/.venv/bin/python",
+  "seed": 0,
+  "estimator": "code/03_analysis.py::fit_logit and its rebuilt design"
+ },
+ "rule": "an attack whose two positive controls did not both return as registered is INADMISSIBLE and its claim is UNTESTED, not true",
+ "attacks": {
+  "A1": {
+   "claim": "C1",
+   "registered_condition": "OVERTURNED if joint clustered Wald p > 0.05; WEAKENED if p < 0.05 but the band A x S or band F x S interval covers 1.0; SURVIVES if p < 0.01 and both exclude 1.0",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "joint_clustered_wald_p": 0.00045466,
+    "band_A_x_S": {
+     "or": 4.57458,
+     "ci_low": 1.32027,
+     "ci_high": 15.85041,
+     "p": 0.016478
+    },
+    "band_F_x_S": {
+     "or": 0.17194,
+     "ci_low": 0.05872,
+     "ci_high": 0.50345,
+     "p": 0.0013184
+    },
+    "n": 485112,
+    "events": 10955,
+    "clusters": 109088
+   },
+   "verdict": "SURVIVES"
+  },
+  "A2": {
+   "claim": "C2",
+   "registered_condition": "OVERTURNED if M1 monotone probability < 0.50 or fewer than 2 of 5 adjacent contrasts significant; WEAKENED if 0.50 to 0.80; SURVIVES if >= 0.80 and >= 3 adjacent significant",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "M1_monotone_prob": 0.7191,
+    "M1_adjacent_significant": 2,
+    "M1s_monotone_prob": 0.7815,
+    "M1x_monotone_prob": 0.6476,
+    "M1x_adjacent_significant": 2
+   },
+   "verdict": "WEAKENED"
+  },
+  "A3": {
+   "claim": "C3",
+   "registered_condition": "OVERTURNED if leave-self-out band A stays above 1.50 at every k, or if at the k removing the fewest firms the movement lies inside the central 90 per cent of the placebo; WEAKENED if band A falls below 1.50 but stays above 1.00 at every k; SURVIVES if at some k band A < 1.00 and outside the placebo interval",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "k_grid": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     15,
+     20,
+     25,
+     30,
+     40,
+     50,
+     75,
+     100,
+     150,
+     200,
+     300,
+     500,
+     647
+    ],
+    "min_band_A_over_sweep": 0.70278,
+    "k_at_min": 6,
+    "k_fewest_removed": 647,
+    "placebo": {
+     "fewest_removed": {
+      "k": 647,
+      "p05": 2.517589,
+      "p95": 2.5176005,
+      "observed_band_A": 2.51766,
+      "inside_central_90": false
+     },
+     "min_band_A": {
+      "k": 6,
+      "p05": 2.7739825,
+      "p95": 2.7839264999999997,
+      "observed_band_A": 0.70278,
+      "inside_central_90": false
+     }
+    },
+    "baseline_band_A": 2.5176
+   },
+   "verdict": "SURVIVES"
+  },
+  "A4": {
+   "claim": "C3 (the label)",
+   "registered_condition": "OVERTURNED if no top-30 token by lift denotes insolvency practice; WEAKENED if 1 to 4 do; SURVIVES if at least 5 do and at least half the flagged addresses host one",
+   "control_false_passes": true,
+   "control_true_passes": false,
+   "admissible": false,
+   "statistic": {
+    "flagged_addresses": 2767,
+    "insolvency_tokens_in_top30": [
+     "REALISATIONS",
+     "INSOLVENCY",
+     "RESTRUCTURING",
+     "REALISATION"
+    ],
+    "share_flagged_hosting_insolvency_token": 0.0983,
+    "control_true_top30_head": [
+     "ZUNIKH",
+     "TUTOR",
+     "TICKETS",
+     "LUCID",
+     "VIRAL",
+     "KILDRUMMY",
+     "COMPOSITES",
+     "ALMAX"
+    ]
+   },
+   "verdict": "UNTESTED (attack inadmissible)"
+  },
+  "A5": {
+   "claim": "C5",
+   "registered_condition": "OVERTURNED if band F's clustered interval covers 1.0 in any of (a),(b),(c); WEAKENED if band F < 1.380 in any of them or the band-by-decade joint p < 0.01; SURVIVES if band F > 1.380 with p < 0.05 in all three",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "a_year_FE_band_F": {
+     "or": 1.92669,
+     "p": 0.0016449,
+     "ci_low": 1.28079,
+     "ci_high": 2.89834
+    },
+    "b_2019on_band_F": {
+     "or": 2.71905,
+     "p": 0.0060758,
+     "ci_low": 1.33072,
+     "ci_high": 5.55581
+    },
+    "c_txn_FE_band_F": {
+     "or": 2.0349,
+     "p": 0.00033816,
+     "ci_low": 1.37981,
+     "ci_high": 3.001
+    },
+    "band_x_decade_p": 0.76506
+   },
+   "verdict": "SURVIVES"
+  },
+  "A6": {
+   "claim": "C4, C5",
+   "registered_condition": "OVERTURNED if band F clustered p > 0.05 at any ladder level with >= 50 clusters or the refiltered band F < 1.380; WEAKENED if p > 0.01 at any such level, or the refilter loses > 20 per cent of firms and band F leaves 1.380 to 2.999; SURVIVES otherwise",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "band_F_p_by_level": {
+     "lvl_premises": 0.00033783,
+     "lvl_reg_addr": 0.00033783,
+     "lvl_addr_norm": 0.00033803,
+     "lvl_postcode_number": 0.00033772,
+     "lvl_postcode": 0.00033749,
+     "lvl_sector": 0.00034545,
+     "lvl_district": 0.00032705,
+     "lvl_area": 0.00021001,
+     "lvl_local_authority": 0.00044961
+    },
+    "band_F_or_by_level": {
+     "lvl_premises": 2.03384,
+     "lvl_reg_addr": 2.03384,
+     "lvl_addr_norm": 2.03384,
+     "lvl_postcode_number": 2.03384,
+     "lvl_postcode": 2.03384,
+     "lvl_sector": 2.03384,
+     "lvl_district": 2.03384,
+     "lvl_area": 2.03384,
+     "lvl_local_authority": 2.03384
+    },
+    "clusters_by_level": {
+     "lvl_premises": 101482,
+     "lvl_reg_addr": 101482,
+     "lvl_addr_norm": 94287,
+     "lvl_postcode_number": 101023,
+     "lvl_postcode": 60612,
+     "lvl_sector": 7537,
+     "lvl_district": 2231,
+     "lvl_area": 105,
+     "lvl_local_authority": 335
+    },
+    "refiltered_band_F": {
+     "or": 1.90595,
+     "p": 0.003096,
+     "ci_low": 1.24312,
+     "ci_high": 2.92221,
+     "se": 0.21804
+    },
+    "refiltered_n": 140343,
+    "firms_lost_pct": 6.449,
+    "control_false_building_level": "lvl_sector"
+   },
+   "verdict": "SURVIVES"
+  },
+  "A7": {
+   "claim": "C7",
+   "registered_condition": "OVERTURNED if the malformed share among extracted-but-unlinked numbers exceeds 20 per cent overall or differs by more than 10 points across event types; WEAKENED if the well-formed-only differential narrows by more than 10 points; SURVIVES if malformed < 5 per cent everywhere and narrowing < 5 points",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "malformed_share_overall_pct": 0.1215,
+    "malformed_spread_pp": 0.5608,
+    "differential_reported_pp": 47.9828,
+    "differential_well_formed_pp": 47.9963,
+    "narrowing_pp": -0.0135
+   },
+   "verdict": "SURVIVES"
+  },
+  "A8": {
+   "claim": "C8",
+   "registered_condition": "OVERTURNED if the minimum detectable band F x intensity odds ratio exceeds 2.00; WEAKENED between 1.50 and 2.00; SURVIVES below 1.50",
+   "control_false_passes": false,
+   "control_true_passes": false,
+   "admissible": false,
+   "statistic": {
+    "mde": {
+     "F": {
+      "se_clustered": 0.17496,
+      "observed_or": 0.92056,
+      "observed_p": 0.63612,
+      "mde_or": 1.63259
+     },
+     "E": {
+      "se_clustered": 0.078659,
+      "observed_or": 1.08436,
+      "observed_p": 0.3032,
+      "mde_or": 1.24654
+     }
+    },
+    "control_false_mde": 1.73714,
+    "control_false_band_F_events": 2
+   },
+   "verdict": "UNTESTED (attack inadmissible)"
+  },
+  "A9": {
+   "claim": "C6",
+   "registered_condition": "OVERTURNED if at any integer N <= 5 band A's clustered p > 0.05 or band F < 1.380; WEAKENED if band A first loses significance at N = 6 or 7; SURVIVES if band A holds p < 0.05 for every N <= 5 and the first loss is at N >= 8",
+   "control_false_passes": true,
+   "control_true_passes": true,
+   "admissible": true,
+   "statistic": {
+    "grid_points": 51,
+    "N_le5_band_A_p": {
+     "1": 0.043121,
+     "2": 0.0083721,
+     "3": 0.014845,
+     "4": 0.0070289,
+     "5": 0.0055122
+    },
+    "N_le5_band_F_or": {
+     "1": 1.64519,
+     "2": 1.56638,
+     "3": 1.58709,
+     "4": 1.87473,
+     "5": 2.03384
+    },
+    "first_N_losing_band_A_significance": 9,
+    "least_favourable_N_in_claimed_region": 1,
+    "least_favourable_band_A_p": 0.043121,
+    "band_F_min_in_claimed_region": 1.56638,
+    "N_with_max_band_F": 5
+   },
+   "verdict": "SURVIVES"
+  }
+ },
+ "summary": {
+  "admissible": [
+   "A1",
+   "A2",
+   "A3",
+   "A5",
+   "A6",
+   "A7",
+   "A9"
+  ],
+  "inadmissible": [
+   "A4",
+   "A8"
+  ],
+  "verdicts": {
+   "A1": "SURVIVES",
+   "A2": "WEAKENED",
+   "A3": "SURVIVES",
+   "A4": "UNTESTED (attack inadmissible)",
+   "A5": "SURVIVES",
+   "A6": "SURVIVES",
+   "A7": "SURVIVES",
+   "A8": "UNTESTED (attack inadmissible)",
+   "A9": "SURVIVES"
+  },
+  "counts": {
+   "SURVIVES": 6,
+   "WEAKENED": 1,
+   "OVERTURNED": 0,
+   "UNTESTED": 2
+  }
+ }
+}

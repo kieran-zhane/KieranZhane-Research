@@ -1,0 +1,14 @@
+leaves: 901 from 5 results objects
+manuscript literals: abstract 37, elsewhere 810
+CONTROL-F: 7/10 perturbed numbers flagged (need >=9)
+abstract unmatched/rounding-fail: 8; elsewhere 181; min h=4 gap 25 months -> OVERTURNED
+  ABSTRACT 2016  nearest 2018.0 (redteam_fixes.F8_calendar_gaps.per_event.wonga.exit_year) rel 0.000992
+  ABSTRACT 95  nearest 94.0 (panel.exposure.months_12) rel 0.0105
+  ABSTRACT 95  nearest 94.0 (panel.exposure.months_12) rel 0.0105
+  ABSTRACT 0.73  nearest 0.7262569832402235 (redteam_fixes.F7_sensitivity.leave_one_type_out.drop_amigo.h4.auc) rel 0.00513
+  ABSTRACT 25.5  nearest 25.0 (redteam_fixes.F8_calendar_gaps.per_event.instant cash loans.months_h4_end_to_exit_year_start) rel 0.0196
+  ABSTRACT 41.6  nearest 43.0 (redteam_fixes.F8_calendar_gaps.per_event.active securities.months_h4_end_to_exit_year_start) rel 0.0337
+  ABSTRACT 56.9  nearest 55.0 (redteam_fixes.F8_calendar_gaps.per_event.oakam.months_h4_end_to_exit_year_start) rel 0.0334
+  ABSTRACT 36.1  nearest 36.0 (attack.attack2.per1000_vs_intensity_spearman.per_period[8].n) rel 0.00277
+CONTROL-T: regenerated tree leaves 901; new abstract flags 0, new other flags 0
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/results/v2_a6.json

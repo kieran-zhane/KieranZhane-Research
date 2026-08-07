@@ -1,0 +1,294 @@
+{
+ "paper": "UK-20 biodiversity market, spatial risk multiplier",
+ "protocol": "ADVERSARIAL-PROTOCOL-V2, blind register attacks/ATTACK-REGISTER-V2.md",
+ "seed": 0,
+ "venv": "_shared-credit-data/.venv/bin/python",
+ "reproduction": {
+  "estimator_reproduces_ladder_json": true,
+  "geography_reproduces_ladder_attack_json": true,
+  "note": "code/v2/00_reproduce.py matches all 14 keys of results/ladder.json including H 0.88721, P 1.191821, 1687 resolved allocations, 1325.80 credited units; code/v2/02_geo_reproduce.py matches the neighbour degree 5.399, 188 sites in an NCA, 2.733 NCAs per district, in-district 367 at 0.9918, kappa 0.5451, imputed H 0.9062"
+ },
+ "A0_precondition_manuscript_vs_results": {
+  "kind": "check, no falsification condition",
+  "tokens_checked_permissive": 141,
+  "unreconciled_permissive": [],
+  "tokens_checked_strict": 142,
+  "unreconciled_strict": [],
+  "strict_files": [
+   "ladder.json",
+   "ladder_attack.json",
+   "ladder_supporting.json",
+   "redteam_fixes.json"
+  ],
+  "result": "clean: every numeric token in the abstract, tables and conclusion appears in one of the four registered results objects"
+ },
+ "A1_identifying_assumption_within_parcel": {
+  "admissible": true,
+  "control_overturned": {
+   "requirement": "infeasible credited-unit share >= 0.2500",
+   "observed": 0.9138,
+   "pass": true
+  },
+  "control_survives": {
+   "requirement": "infeasible < 0.1250 and dropped < 0.0500",
+   "observed_infeasible": 0.0,
+   "observed_dropped": 0.0,
+   "pass": true
+  },
+  "real": {
+   "statutory": {
+    "parcels": 207,
+    "share_parcels_infeasible": 0.2415,
+    "share_units_infeasible": 0.4961,
+    "share_units_dropped_by_best_density": 0.1243,
+    "multi_buyer_units": 839.6
+   },
+   "statutory x temporal": {
+    "parcels": 207,
+    "share_parcels_infeasible": 0.0242,
+    "share_units_infeasible": 0.1531,
+    "share_units_dropped_by_best_density": 0.0354,
+    "multi_buyer_units": 839.6
+   }
+  },
+  "thresholds": {
+   "infeasible_overturn": 0.25,
+   "dropped_overturn": 0.1,
+   "infeasible_survive": 0.125,
+   "dropped_survive": 0.05
+  },
+  "verdict": "OVERTURNED"
+ },
+ "A2_estimand_grid_and_tiebreak": {
+  "admissible": false,
+  "control_overturned": {
+   "requirement": "spread >= 0.0924 and highest >= 0.95",
+   "observed": {
+    "true_H": 0.7447,
+    "H_by_tiebreak": {
+     "highest": 1.0,
+     "lowest": 0.5081,
+     "mid": 0.9988
+    },
+    "tiebreak_spread": 0.4919
+   },
+   "pass": true
+  },
+  "control_survives": {
+   "requirement": "all three tie-breaks within 0.010 of 0.850 and spread < 0.0462",
+   "observed": {
+    "true_H": 0.8496,
+    "H_by_tiebreak": {
+     "highest": 0.8506,
+     "lowest": 0.8338,
+     "mid": 0.8502
+    },
+    "tiebreak_spread": 0.0168
+   },
+   "pass": false,
+   "failure": "lowest-feasible tie-break returns 0.8338 against a true 0.8496, off by 0.0158; 44 of 207 parcels take a different maximal-coverage density under that tie-break and 26.67 of 714.55 credited units land on the wrong rung"
+  },
+  "verdict_stated_range": "INADMISSIBLE, claim UNTESTED",
+  "verdict_tiebreak": "INADMISSIBLE, claim UNTESTED"
+ },
+ "A3_in_district_falsification": {
+  "admissible": false,
+  "control_overturned": {
+   "requirement": "agreement with rung 1.00 >= 0.9500, i.e. a demonstrated false pass",
+   "observed_all": 0.3557,
+   "observed_level_identified": 0.1498,
+   "observed_level_unidentified": 0.8099,
+   "pass": false
+  },
+  "control_survives": {
+   "requirement": ">= 0.9500 on the full set and on the level-identified subset",
+   "observed": 1.0,
+   "pass": true
+  },
+  "verdict": "INADMISSIBLE, claim UNTESTED",
+  "register_rider": "the register pre-registered this branch: 'if instead the test correctly returns near zero, A3 is inadmissible and T5 is exonerated, which is a real and reportable outcome'. The test detected the planted 0.50 on 85.0 per cent of level-identified in-district allocations and produced the alleged false pass only on the level-unidentified 121, at 0.8099"
+ },
+ "A4_ladder_candidate_space": {
+  "admissible": false,
+  "control_overturned": {
+   "requirement": "argmax = (0.8696, 0.75)",
+   "observed": [
+    0.8696,
+    0.75,
+    1.0
+   ],
+   "pass": true
+  },
+  "control_survives": {
+   "requirement": "argmax = (0.75, 0.50) with margin > 0.0200",
+   "observed_argmax": [
+    0.75,
+    0.5,
+    1.0
+   ],
+   "observed_margin": 0.0091,
+   "observed_runner_up": [
+    0.752,
+    0.5,
+    0.9909
+   ],
+   "pass": false,
+   "failure": "on a register generated from the true statutory ladder the statutory pair is the argmax at reproduction 1.0000 but the runner-up (0.752, 0.50) reaches 0.9909, a margin of 0.0091. The register's own enlargement of the candidate set placed ratios within rounding distance of 0.75, which makes its 0.0200 margin condition unsatisfiable by a true ladder"
+  },
+  "grid_fact_control_free": {
+   "paper_grid_ordered_pairs": 53,
+   "manuscript_claims": 53,
+   "paper_grid_distinct_values": [
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+   ],
+   "all_on_005_lattice": true,
+   "ratio_0_8696_in_paper_grid": false,
+   "ratio_0_9091_in_paper_grid": false,
+   "derived_workbook_ratios": 44,
+   "derived_ratios_in_080_100": [
+    0.8075,
+    0.8368,
+    0.8672,
+    0.8696,
+    0.8986,
+    0.9091,
+    0.9312,
+    0.9565,
+    0.965
+   ],
+   "verdict": "OVERTURNED",
+   "basis": "enumeration of the paper's own lattice, parsed from code/09_ladder_attack.py by AST; needs no estimator and therefore no positive control, exactly like A0"
+  },
+  "verdict_argmax": "INADMISSIBLE, claim UNTESTED",
+  "verdict_fourth_rung": "INADMISSIBLE, claim UNTESTED"
+ },
+ "A5_geography_imputed_cut": {
+  "admissible": false,
+  "membership_rules_derived": [
+   "min1",
+   "modal",
+   "intersect",
+   "mink6",
+   "mink23",
+   "mink55",
+   "mink63",
+   "mink86",
+   "mink144"
+  ],
+  "control_overturned": {
+   "requirement": "some cell with H > 0.9110 against a true H of 0.750",
+   "observed_max_H": 0.9342,
+   "true_H": 0.75,
+   "pass": true
+  },
+  "control_survives": {
+   "requirement": "every cell within 0.010 of the truth, spread < 0.0243",
+   "true_H": 0.8811,
+   "observed_H_min": 0.9167,
+   "observed_H_max": 0.9259,
+   "pass": false,
+   "failure": "with the exact NCA supplied for every development the grid still returns H 0.9167 to 0.9259 against a true 0.8811, a bias of 0.036 to 0.045 that comes from the recovery on that synthetic and not from the geography. The attack cannot separate a generous NCA set from the estimator's own level"
+  },
+  "verdict": "INADMISSIBLE, claim UNTESTED"
+ },
+ "A6_composition_mechanism": {
+  "admissible": true,
+  "control_overturned": {
+   "requirement": "between >= 100 per cent and reweighted H moves >= 0.0243",
+   "observed_between_pct": 100.0,
+   "observed_H_move": 0.0492,
+   "pass": true
+  },
+  "control_survives": {
+   "requirement": "between < 20 per cent and H move < 0.010",
+   "observed_between_pct": 6.73,
+   "observed_H_move": 0.0052,
+   "pass": true,
+   "sensitivity": "under the credited-unit reading of 'the observed overall resolution rate' the same control gives between 9.20 per cent and H move 0.0119, which fails the 0.010 arm. Both readings were computed and printed; the allocation-level reading is primary because the indicator is per allocation"
+  },
+  "real_between_gain_site_pct": 2.65,
+  "real_between_permitting_pct": 5.01,
+  "real_poststrat_registered_cells": {
+   "cells": [
+    "dest_ruc_cd",
+    "orig_ruc_cd",
+    "body_dec"
+   ],
+   "n_cells_register": 177,
+   "n_cells_resolved": 151,
+   "register_units_covered": 0.9645,
+   "H_unweighted": 0.8872,
+   "H_reweighted": 0.907,
+   "H_move": 0.0198,
+   "P_unweighted": 1.1918,
+   "P_reweighted": 1.1522,
+   "n_resolved": 1687
+  },
+  "real_poststrat_coarse_cells": {
+   "cells": [
+    "dest_ruc",
+    "orig_ruc",
+    "body_dec"
+   ],
+   "n_cells_register": 51,
+   "n_cells_resolved": 45,
+   "register_units_covered": 0.9936,
+   "H_unweighted": 0.8872,
+   "H_reweighted": 0.9006,
+   "H_move": 0.0133,
+   "P_unweighted": 1.1918,
+   "P_reweighted": 1.1649,
+   "n_resolved": 1687
+  },
+  "trigger": "composition-reweighted H = 0.9070 on the registered cells (gain-site RUC21 x permitting RUC21 x responsible-body decile) falls outside the manuscript's stated range 0.834 to 0.906. Margin above the boundary 0.0008 at full precision. The between component limb returns 2.65 and 5.01 per cent, far below the 50 per cent weakened threshold, so the decomposition limb alone would have returned SURVIVES",
+  "verdict": "OVERTURNED"
+ },
+ "withdrawal_sweep": {
+  "files_scanned": 17,
+  "total_surviving_instances": 272,
+  "counts": {
+   "0.887": 43,
+   "0.8872": 7,
+   "0.906": 38,
+   "0.9062": 7,
+   "0.834": 30,
+   "0.8343": 4,
+   "14.2 per cent": 30,
+   "19.2 per cent": 10,
+   "9.3 per cent": 18,
+   "1.19": 22,
+   "1.1918": 6,
+   "254.32": 7,
+   "99.2 per cent": 6,
+   "99.18": 3,
+   "53 candidate": 9,
+   "kappa 0.55": 3,
+   "0.5451": 2,
+   "1,687": 7,
+   "158 gain sites": 9,
+   "0.838 to 0.931": 11
+  }
+ },
+ "tally": {
+  "attacks_registered": 6,
+  "admissible": 2,
+  "inadmissible": 4,
+  "adjudicated_overturned": 3,
+  "adjudicated_survives": 0,
+  "adjudicated_weakened": 0,
+  "untested_because_the_attack_could_not_discriminate": 5,
+  "note": "A1 and A6 admissible and both OVERTURNED. A4's named-ratio claim is OVERTURNED on a control-free enumeration of the paper's own grid. A2 (two claims), A3 (one), A4's argmax and fourth-rung claims and A5 (one) are UNTESTED"
+ }
+}

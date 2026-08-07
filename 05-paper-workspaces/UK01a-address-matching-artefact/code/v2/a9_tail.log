@@ -1,0 +1,5 @@
+grid 51 points, 48 already computed, 3 to run: [500, 2011, 9055]
+  [TAIL] N=500     n=406,271 ev=  8895 A_OR=1.98819 A_p=0.17249 F_OR=0.53978 (36.4s)
+  [TAIL] N=2011    n=450,581 ev= 10874 A_OR=2.48244 A_p=0.095052 F_OR=0.48826 (40.0s)
+  [TAIL] N=9055    n=485,112 ev= 10955 A_OR=2.5176 A_p=0.091584 F_OR=0.64262 (44.2s)
+tail complete

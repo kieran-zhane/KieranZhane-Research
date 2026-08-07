@@ -6,5 +6,48 @@ residual SD 0.8802 per 500 GBP/yr; momentum SD 0.5287; corr(momentum, residual) 
 ==========================================================================================
 A4 CONTROLS (2000 repetitions, each 10 grid points x 2000 draws)
 ==========================================================================================
-    OVERTURNED rep 200/2000  running rate 1.000  (148s)
-    OVERTURNED rep 400/2000  running rate 1.000  (291s)
+    OVERTURNED rep 200/2000  running rate 1.000  (44s)
+    OVERTURNED rep 400/2000  running rate 1.000  (95s)
+    OVERTURNED rep 600/2000  running rate 1.000  (150s)
+    OVERTURNED rep 800/2000  running rate 1.000  (207s)
+    OVERTURNED rep 1000/2000  running rate 1.000  (259s)
+    OVERTURNED rep 1200/2000  running rate 1.000  (313s)
+    OVERTURNED rep 1400/2000  running rate 1.000  (370s)
+    OVERTURNED rep 1600/2000  running rate 1.000  (428s)
+    OVERTURNED rep 1800/2000  running rate 1.000  (481s)
+    OVERTURNED rep 2000/2000  running rate 1.000  (529s)
+  control OVERTURNED  variance x 0.10  returns OVERTURNED in 100.0% of 2000  {'OVERTURNED': 2000}
+    SURVIVES rep 200/2000  running rate 0.000  (123s)
+    SURVIVES rep 400/2000  running rate 0.000  (243s)
+    SURVIVES rep 600/2000  running rate 0.000  (371s)
+    SURVIVES rep 800/2000  running rate 0.000  (503s)
+    SURVIVES rep 1000/2000  running rate 0.000  (630s)
+    SURVIVES rep 1200/2000  running rate 0.000  (762s)
+    SURVIVES rep 1400/2000  running rate 0.000  (899s)
+    SURVIVES rep 1600/2000  running rate 0.000  (1048s)
+    SURVIVES rep 1800/2000  running rate 0.000  (1203s)
+    SURVIVES rep 2000/2000  running rate 0.000  (1275s)
+  control SURVIVES    variance x10.00  returns SURVIVES in 0.0% of 2000  {'WEAKENED': 2000}
+
+  A4 ADMISSIBLE: False
+
+==========================================================================================
+A4 ON THE REAL DESIGN (2,000 draws per grid point, as registered)
+==========================================================================================
+    theta 0.1  ->  true HR per 500 GBP/yr   1.199   power 0.190
+    theta 0.2  ->  true HR per 500 GBP/yr   1.439   power 0.227
+    theta 0.3  ->  true HR per 500 GBP/yr   1.725   power 0.363
+    theta 0.4  ->  true HR per 500 GBP/yr   2.069   power 0.517
+    theta 0.5  ->  true HR per 500 GBP/yr   2.482   power 0.708
+    theta 0.6  ->  true HR per 500 GBP/yr   2.977   power 0.847   <-- first point at 80%
+    theta 0.7  ->  true HR per 500 GBP/yr   3.570   power 0.949
+    theta 0.8  ->  true HR per 500 GBP/yr   4.282   power 0.988
+    theta 0.9  ->  true HR per 500 GBP/yr   5.136   power 0.998
+    theta 1.0  ->  true HR per 500 GBP/yr   6.160   power 1.000
+
+  minimum detectable HR at 80 pct power: 2.977 (theta = 0.6)
+  power at theta = 0.5 (the register's equivalent reading): 0.708 -> below 0.80: True
+  the paper's observed residual estimate: HR 0.895 (0.512-1.565), p 0.698
+
+A4 VERDICT: OVERTURNED
+wrote a4_out.json

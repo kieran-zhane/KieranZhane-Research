@@ -17,7 +17,7 @@ import a1core as A  # noqa: E402
 import v2lib as V  # noqa: E402
 
 NREP = 200
-NPROC = 8
+NPROC = 4
 OUT = os.path.join(V.RESULTS, "v2_a1.json")
 
 _G = {}
@@ -84,11 +84,24 @@ def main():
                 if r["argmin_keys"] is not None
                 and sorted(r["argmin_keys"]) == sorted(r["redraw"]))
     passF_min = int((mins_f <= 1.50).sum())
+    # diagnostics only: they change no pass criterion
+    subset = sum(1 for r in rf if r["argmin_keys"] is not None
+                 and set(r["argmin_keys"]) <= set(r["redraw"]))
+    ovl = float(np.mean([len(set(r["argmin_keys"]) & set(r["redraw"]))
+                         / max(1, len(r["argmin_keys"]))
+                         for r in rf if r["argmin_keys"] is not None]))
+    pcut = sum(1 for r in rf if r.get("argmin_coord")
+               and r["argmin_coord"].get("pctl_thresh") is not None)
     print(f"  min<=1.50 on {passF_min}/200 (need >=190); "
           f"argmin names redrawn subset {named}/200 (need >=180)")
+    print(f"  [diag] argmin subset-of-redrawn {subset}/200, mean overlap "
+          f"{ovl:.3f}, argmin sits on a percentile-cut cell {pcut}/200")
     out["control_F"] = {
         "min_le_1p50": passF_min, "need": 190,
         "argmin_names_redrawn": named, "need_named": 180,
+        "diag_argmin_subset_of_redrawn": subset,
+        "diag_mean_overlap": ovl,
+        "diag_argmin_on_pctl_cut_cell": pcut,
         "min_median": float(np.median(mins_f)),
         "min_p90": float(np.percentile(mins_f, 90)),
         "passes": bool(passF_min >= 190 and named >= 180)}

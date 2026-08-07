@@ -146,6 +146,10 @@ out["control_F"] = {"overturned": nF, "need": 190, "passes": bool(nF >= 190)}
 # ---------------------------------------------------------------- CONTROL-T
 rng = np.random.default_rng(1)
 nT = 0
+nT_verdict = 0
+nT_within15 = 0
+vT = []
+uT, aT = [], []
 for rep in range(NREP):
     perm = {k: dict(zip(firm_ids, rng.permutation(
         [labels[k][f] for f in firm_ids]))) for k in (2, 3, 4)}
@@ -153,11 +157,30 @@ for rep in range(NREP):
     e = synth_events(rng, "T", clp[2])
     vals = {k: fit_adj(e, k, clp[k])[:3] for k in (2, 3, 4)}
     u = unadj(e)
-    ok = verdict_of(vals) == "SURVIVES" and all(
-        abs(v[0] - u) / u <= 0.15 for v in vals.values())
-    nT += int(ok)
-print(f"CONTROL-T SURVIVES+within15pc {nT}/{NREP} (need >=190)")
-out["control_T"] = {"survives": nT, "need": 190, "passes": bool(nT >= 190)}
+    v = verdict_of(vals)
+    uT.append(u)
+    aT.append(vals[2][0])
+    w15 = all(abs(x[0] - u) / u <= 0.15 for x in vals.values())
+    nT_verdict += int(v == "SURVIVES")
+    nT_within15 += int(w15)
+    vT.append(v)
+    nT += int(v == "SURVIVES" and w15)
+from collections import Counter  # noqa: E402
+print(f"CONTROL-T SURVIVES+within15pc {nT}/{NREP} (need >=190); "
+      f"verdict SURVIVES {nT_verdict}, within-15pc {nT_within15}, "
+      f"verdicts {dict(Counter(vT))}")
+print(f"  median unadjusted OR in T panels {np.median(uT):.3f}; "
+      f"median k=2 adjusted {np.median(aT):.3f}; "
+      f"share unadjusted <= 4.00 {np.mean(np.array(uT) <= 4.0):.3f}")
+out["control_T"] = {"survives": nT, "need": 190,
+                    "verdict_survives_only": nT_verdict,
+                    "within_15pc_only": nT_within15,
+                    "verdict_counts": dict(Counter(vT)),
+                    "median_unadjusted_or": float(np.median(uT)),
+                    "median_adjusted_or_k2": float(np.median(aT)),
+                    "share_unadjusted_le_4": float(np.mean(
+                        np.array(uT) <= 4.0)),
+                    "passes": bool(nT >= 190)}
 out["admissible"] = bool(out["control_F"]["passes"]
                          and out["control_T"]["passes"])
 print(f"ADMISSIBLE: {out['admissible']}")

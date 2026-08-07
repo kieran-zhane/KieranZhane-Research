@@ -1,0 +1,172 @@
+{
+ "files_scanned": 17,
+ "counts": {
+  "0.887": 43,
+  "0.8872": 7,
+  "0.906": 38,
+  "0.9062": 7,
+  "0.834": 30,
+  "0.8343": 4,
+  "14.2 per cent": 30,
+  "19.2 per cent": 10,
+  "9.3 per cent": 18,
+  "1.19": 22,
+  "1.1918": 6,
+  "254.32": 7,
+  "99.2 per cent": 6,
+  "99.18": 3,
+  "53 candidate": 9,
+  "kappa 0.55": 3,
+  "0.5451": 2,
+  "1,687": 7,
+  "158 gain sites": 9,
+  "0.838 to 0.931": 11
+ },
+ "locations": {
+  "0.887": [
+   "RESULTS.md:99",
+   "RESULTS.md:103",
+   "RESULTS.md:164",
+   "RESULTS.md:244",
+   "RESULTS.md:248",
+   "RESULTS.md:267"
+  ],
+  "0.8872": [
+   "RESULTS.md:103",
+   "RESULTS.md:244",
+   "RESULTS.md:248",
+   "results/ladder.json:40",
+   "results/ladder_attack.json:215",
+   "results/ladder_attack.json:259"
+  ],
+  "0.906": [
+   "RESULTS.md:245",
+   "RESULTS.md:254",
+   "RESULTS.md:267",
+   "RESULTS.md:268",
+   "RESULTS.md:413",
+   "RESULTS.md:432"
+  ],
+  "0.9062": [
+   "RESULTS.md:245",
+   "RESULTS.md:254",
+   "results/ladder_attack.json:337",
+   "results/ladder_attack.json:351",
+   "results/ladder_attack.json:357",
+   "results/redteam_fixes.json:135"
+  ],
+  "0.834": [
+   "RESULTS.md:154",
+   "RESULTS.md:243",
+   "RESULTS.md:268",
+   "RESULTS.md:416",
+   "RESULTS.md:432",
+   "RESULTS.md:498"
+  ],
+  "0.8343": [
+   "RESULTS.md:243",
+   "results/ladder_attack.json:210",
+   "results/ladder_attack.json:346",
+   "results/redteam_fixes.json:134"
+  ],
+  "14.2 per cent": [
+   "RESULTS.md:256",
+   "RESULTS.md:258",
+   "RESULTS.md:263",
+   "RESULTS.md:414",
+   "RESULTS.md:417",
+   "RESULTS.md:473"
+  ],
+  "19.2 per cent": [
+   "RESULTS.md:257",
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:217",
+   "manuscript/MANUSCRIPT.md:266",
+   "manuscript/UK20.docx:2",
+   "manuscript/response-to-reviewers.md:72"
+  ],
+  "9.3 per cent": [
+   "RESULTS.md:250",
+   "RESULTS.md:260",
+   "RESULTS.md:325",
+   "RESULTS.md:478",
+   "RESULTS.md:484",
+   "RESULTS.md:501"
+  ],
+  "1.19": [
+   "RESULTS.md:104",
+   "RESULTS.md:125",
+   "RESULTS.md:244",
+   "RESULTS.md:416",
+   "RESULTS.md:493",
+   "RESULTS.md:495"
+  ],
+  "1.1918": [
+   "RESULTS.md:104",
+   "RESULTS.md:244",
+   "results/ladder.json:41",
+   "results/ladder_attack.json:342",
+   "results/redteam_fixes.json:118",
+   "results/redteam_fixes.json:119"
+  ],
+  "254.32": [
+   "RESULTS.md:105",
+   "manuscript/MANUSCRIPT.md:115",
+   "manuscript/MANUSCRIPT.md:123",
+   "manuscript/MANUSCRIPT.md:268",
+   "manuscript/UK20.docx:2"
+  ],
+  "99.2 per cent": [
+   "RESULTS.md:426",
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:280",
+   "manuscript/UK20.docx:2",
+   "manuscript/response-to-reviewers.md:166"
+  ],
+  "99.18": [
+   "RESULTS.md:177",
+   "manuscript/MANUSCRIPT.md:174",
+   "manuscript/UK20.docx:2"
+  ],
+  "53 candidate": [
+   "RESULTS.md:139",
+   "RESULTS.md:428",
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:143",
+   "manuscript/MANUSCRIPT.md:280",
+   "manuscript/UK20.docx:2"
+  ],
+  "kappa 0.55": [
+   "manuscript/MANUSCRIPT.md:199",
+   "manuscript/UK20.docx:2",
+   "manuscript/response-to-reviewers.md:132"
+  ],
+  "0.5451": [
+   "RESULTS.md:193",
+   "results/ladder_attack.json:93"
+  ],
+  "1,687": [
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:25",
+   "manuscript/MANUSCRIPT.md:69",
+   "manuscript/UK20.docx:2",
+   "manuscript/response-to-reviewers.md:96"
+  ],
+  "158 gain sites": [
+   "RESULTS.md:92",
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:25",
+   "manuscript/MANUSCRIPT.md:69",
+   "manuscript/MANUSCRIPT.md:115",
+   "manuscript/UK20.docx:2"
+  ],
+  "0.838 to 0.931": [
+   "manuscript/MANUSCRIPT.md:13",
+   "manuscript/MANUSCRIPT.md:115",
+   "manuscript/MANUSCRIPT.md:121",
+   "manuscript/MANUSCRIPT.md:266",
+   "manuscript/MANUSCRIPT.md:280",
+   "manuscript/UK20.docx:2"
+  ]
+ }
+}

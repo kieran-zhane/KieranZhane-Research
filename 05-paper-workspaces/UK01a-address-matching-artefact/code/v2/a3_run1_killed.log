@@ -1,0 +1,30 @@
+baseline {'label': 'M4 baseline', 'n': 485112, 'events': 10955, 'converged': True, 'band_A_or': 2.5176, 'band_A_p': 0.091584, 'band_F_or': 0.64262, 'band_F_p': 0.1541}
+CONTROL FALSE: random address flag with the same size distribution
+CONTROL FALSE band_A=2.42573 pass=True
+CONTROL TRUE: synthetic migrated register
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/statsmodels/genmod/families/links.py:198: RuntimeWarning: overflow encountered in exp
+  t = np.exp(-z)
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/statsmodels/genmod/families/links.py:198: RuntimeWarning: overflow encountered in exp
+  t = np.exp(-z)
+CONTROL TRUE recovery=1.000 bandA_after=0.45571 pass=True
+REAL: leave-self-out sweep
+  k range 1..647; grid 24 points; 24 distinct flag sets
+  k=1    removed= 9,457 firms  8,000 events A=0.74976 F=1.17906 (315s)
+  k=2    removed= 9,217 firms  7,968 events A=0.77337 F=1.15021 (335s)
+  k=3    removed= 9,066 firms  7,896 events A=0.7509 F=1.18056 (354s)
+  k=4    removed= 8,990 firms  7,840 events A=0.72727 F=1.13871 (378s)
+  k=5    removed= 8,923 firms  7,790 events A=0.71695 F=1.13469 (398s)
+  k=6    removed= 8,881 firms  7,760 events A=0.70278 F=1.13328 (419s)
+  k=7    removed= 8,839 firms  7,725 events A=0.80298 F=1.1254 (439s)
+  k=8    removed= 8,794 firms  7,693 events A=0.77234 F=1.09648 (459s)
+  k=9    removed= 8,749 firms  7,657 events A=0.83762 F=1.09695 (479s)
+  k=10   removed= 8,727 firms  7,647 events A=0.83515 F=1.0983 (496s)
+  k=12   removed= 8,651 firms  7,591 events A=0.7896 F=1.00455 (517s)
+  k=15   removed= 8,606 firms  7,564 events A=0.78302 F=0.99403 (538s)
+  k=20   removed= 8,479 firms  7,459 events A=0.92091 F=0.99633 (564s)
+  k=25   removed= 8,454 firms  7,434 events A=0.92691 F=0.99558 (583s)
+  k=30   removed= 8,396 firms  7,379 events A=0.91089 F=0.98169 (604s)
+  k=40   removed= 8,076 firms  7,095 events A=0.84212 F=0.95371 (628s)
+  k=50   removed= 7,904 firms  6,969 events A=0.80362 F=0.97885 (653s)
+/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-credit-data/.venv/lib/python3.13/site-packages/statsmodels/genmod/families/links.py:198: RuntimeWarning: overflow encountered in exp
+  t = np.exp(-z)
