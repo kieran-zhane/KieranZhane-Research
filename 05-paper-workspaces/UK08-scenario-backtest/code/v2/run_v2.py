@@ -424,10 +424,12 @@ def main():
         except Exception:
             pass
     n_pos, mx, where = _a3_count(frames)
+    # withdrawn claims (adjudication W1/W2), quoted here only as the A3
+    # attack's targets; do not reinstate in any live text
     abstract_scope = ("It was not positively informative: every point estimate "
-                      "is negative")
+                      "is negative")  # withdrawn
     results_scope = ("Measured against pre-pandemic levels, every estimate is "
-                     "negative")
+                     "negative")  # withdrawn
     v3 = ("OVERTURNED" if n_pos >= 1 else
           ("SURVIVES" if abstract_scope == results_scope else "WEAKENED"))
     OUT["attacks"]["A3"] = {"admissible": OUT["controls"]["A3"]["admissible"],

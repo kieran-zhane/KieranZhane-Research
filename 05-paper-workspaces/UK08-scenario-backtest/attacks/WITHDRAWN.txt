@@ -1,0 +1,35 @@
+# UK-8 withdrawn claims. Derived from attacks/V2-ADJUDICATION.md section 3
+# (W1-W9) and attacks/ENVELOPE-CHECK.md sections 1 and 3 (precision findings).
+# One literal pattern per line; the submission gate sweeps every live file for
+# these. Recorded 2026-08-07 by the repair pass.
+#
+# W1: the headline "not positively informative" family (overturned by A2/A4/A1)
+not positively informative
+no detectable positive information
+no positive information
+# W2: the unscoped universal (A3: eight positives in the paper's own files)
+every point estimate is negative
+# W5: contradicted by the paper's own Table A9 (broad mapping grid, 2 of 36)
+variant within level baselines is positive
+# W4: the one-dimension-at-a-time envelope published as a product-space bound
+across four level baselines, nine windows
+# W7: the chart labels only two of the seven sectors Transition-vulnerable
+for these transition-vulnerable sectors
+a third of scenario provisions
+# W6: wording belongs to Chart 4.3; Chart 4.4 bars are gross of counterfactual
+relative to a counterfactual with no additional climate-related headwinds
+# U1 (A5 inadmissible): the causal connective in the abstract and Highlight 5
+because targeted fiscal support shielded
+support shielded exactly the sectors
+# ENVELOPE-CHECK section 1: the Early Action rank identity is not carried by
+# the chart at the stated precision (four admissible orderings)
+rank-identical Early Action
+ranks the seven sectors identically
+# ENVELOPE-CHECK section 1: invariance was only ever proved for Late Action
+ranks are invariant to the
+# W9: the Late Action mechanism is scheduled from 2031, not 2021-2024
+materialised over 2021
+# W9: 0.898 is a ratio of growth factors; 21.0 is 39.7 per cent below 34.8
+rise was 10.2% lower
+# W8: the pipeline wrote asymptotic p-values while calling them exact
+are exact permutation values over the

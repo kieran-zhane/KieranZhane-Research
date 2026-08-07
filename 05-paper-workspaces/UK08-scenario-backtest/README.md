@@ -2,9 +2,9 @@
 
 **Working title:** *"The First Backtest, UK Edition: Did Climate Scenarios Predict the Energy Crisis's Credit Toll?"*
 
-**Pillar:** P1 (climate/transition → credit) · **Phase:** 2 · **Primary target:** Journal of Financial Stability
+**Pillar:** P1 (climate/transition → credit) · **Phase:** 2 · **Primary target:** Journal of Banking Regulation (set by the v2 adjudication ladder, 2026-08-06; formerly Journal of Financial Stability)
 
-**Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM WITH CORRECTIONS, Rev 2 applied), manuscript done, reference verification running
+**Stage gate:** Rev 5 repair applied 2026-08-07 — the v2 adjudication OVERTURNED the Rev 4 headline (pooling artefact; see `attacks/V2-ADJUDICATION.md` and `RESULTS.md` §13); manuscript reframed around the within-class result, the pre-shock placebo and the derived specification space
 
 ## Gap
 
@@ -21,7 +21,7 @@ Climate stress tests are never validated; the 2021–23 crisis is a realized dis
 
 ## Target journal ladder
 
-Journal of Financial Stability → Energy Economics → Climate Policy
+Journal of Banking Regulation → International Review of Financial Analysis → Journal of Financial Regulation and Compliance (per the v2 adjudication section 7; the pre-adjudication ladder was Journal of Financial Stability → Energy Economics → Climate Policy)
 
 ## Folder structure
 

@@ -1,0 +1,75 @@
+# UK-M1 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Sources: attacks/V2-RUN.md (A2 OVERTURNED; A4 inadmissible, mechanism clause
+# withdrawn; D1-D5) and attacks/ENVELOPE-CHECK.md (within-regime placebo;
+# envelope outside the published range at both ends; directional clause dropped).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "14 to 45 points", "across every regime boundary", "roughly 4.2 million
+#   loans", "the mechanism is covariate shift in P(x|Y=1)" - each is quoted
+#   verbatim inside analyst machine outputs that record the claim under attack
+#   (results/v2_results.json, results/envelope_check.json, code/v2/a9b.log),
+#   which cannot carry adjacent markers. The co-located forms listed below
+#   cover every prose occurrence of those claims; coverage was verified by
+#   grep at repair time and the rewrite eliminates every instance.
+
+# A2 OVERTURNED (V2-RUN.md): the published collapse range.
+14 to 45 percentage points
+14 to 45 pp
+14-45
+14 to 45 points at every regime boundary
+14 to 45 points (multi-seed
+
+# ENVELOPE-CHECK.md section 3: the directional clause. The placebo shows the
+# collapse with no macro movement at all, so direction was never the driver.
+in both macro directions
+in both macroeconomic directions
+both directions of macro movement
+either macro direction
+
+# ENVELOPE-CHECK.md sections 1 and 3: the regime-boundary causal framing.
+# The estimand is out-of-time vintage displacement, which regime shifts deepen.
+collapses across every regime boundary
+then collapses across every boundary
+collapses across every boundary,
+collapses across every boundary while
+at every regime boundary
+
+# V2-RUN.md A4 (inadmissible; the experiment cannot separate the hypotheses)
+# and ENVELOPE-CHECK.md section 1: the mechanism identification clause.
+the collapse is a covariate shift
+the mechanism is a covariate shift
+identifies the collapse as a covariate shift
+identifying the collapse as a covariate shift
+identifies the shift as a covariate shift
+covariate shift in the defaulters' own feature distribution
+
+# Composition assertions that rode on the withdrawn identification (V2-RUN.md
+# A4; register Part 3 U1 records the COVID version as untestable on this data).
+crisis defaulters are prime-looking loans
+defaulters being prime-looking loans
+GFC defaulters are prime-looking loans
+prime-looking borrowers who defaulted for pandemic reasons
+
+# V2-RUN.md D3: the panel is 5,350,000 loans (107 quarters at exactly 50,000),
+# not 4.2 million.
+roughly 4.2 million loans;
+about 4.2 million loans
+
+# V2-RUN.md D5 (with A1 untested): the abstract attributed the label-conditional
+# predictor's 0.90 to 0.99 marginal to split conformal, whose own crisis
+# marginal is 0.858 against 0.90.
+keep marginal coverage and over-cover after a shock
+marginal coverage across the 2008
+marginal coverage across every regime boundary
+
+# V2-RUN.md D1: contradicted by the eight-seed repetition the paper reports.
+multi-seed replication is left to future work
+
+# V2-RUN.md D2: the response letter's false environment claim.
+sklearn is unavailable

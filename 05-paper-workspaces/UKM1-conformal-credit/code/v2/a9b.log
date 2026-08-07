@@ -1,0 +1,93 @@
+CANDIDATE SPACE  UK-M1  --  abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_multiregime_coverage.py
+      sha256 538ed013cbdc44d0  109 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_gse_coverage.py
+      sha256 58b76e4d8748c0f2  184 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py
+      sha256 a1bd2e5d47b9ad73  136 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_seed  (8 levels, grid)
+      levels: ['0', '1', '2', '3', '4', '5', '6', '7']
+      from  run_referee_response.py:97 via module_literal (seeds)  ->  seeds = list(range(8))
+  D_horizon  (2 levels, grid)
+      levels: ['36', '60']
+      from  run_multiregime_coverage.py:53 via for_loop_levels (loop over `H`)  ->  for H in (36, 60):
+      from  run_gse_coverage.py:31 via module_literal (K_HORIZON)  ->  K_HORIZON = 60          # months
+      from  run_referee_response.py:33 via module_literal (H)  ->  H = 36
+  D_regime  (4 levels, grid)
+      levels: ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
+      from  run_multiregime_coverage.py:32 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+      from  run_referee_response.py:96 via module_literal (REGIMES)  ->  REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+  D_score  (2 levels, grid)
+      levels: ['lac', 'aps']
+      from  run_gse_coverage.py:106 via for_loop_levels (loop over `score`)  ->  for score in ("lac", "aps"):
+  D_alpha  (2 levels, stratum)
+      levels: ['0.1', '0.2']
+      from  run_multiregime_coverage.py:73 via for_loop_levels (loop over `alpha`)  ->  for alpha in (0.1, 0.2):
+      from  run_gse_coverage.py:96 via for_loop_levels (loop over `alpha`)  ->  for alpha in (0.1, 0.2):
+      from  run_referee_response.py:69 via for_loop_levels (loop over `alpha`)  ->  for alpha in (0.1, 0.2):
+
+ADMISSIBILITY
+  full product over grid dimensions             128
+  - rate_shock_unobservable_at_60m [degenerate]            16 excluded
+        every rate_shock vintage originates after 202009, the latest origination month fully observed for a 60-month outcome window (202509 minus 60 months), so the pipeline's own date <= cutoff filter leaves an empty test cell at this horizon.
+  = ADMISSIBLE CELLS                            112
+  x strata (2)                                 224 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 13 of 112 admissible cells (11.61%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:gamma: ACI step size of the online repair arm only; the abstract statistic is the static per-class threshold, no ACI cell exists
+  kw:indent: json.dumps pretty-printing width of a progress print; no statistical content whatsoever
+  kw:learning_rate: single literal 0.1 equal to the sklearn default; run_gse names it once, the other sources leave it implicit; never varied
+  kw:max_iter: fit budget: headline arm 300 iterations, multi-seed and spill refits 200; the envelope evaluates the headline estimator (max_iter=300) at every cell; recorded as a residual axis in the report rather than multiplied into the space
+  kw:random_state: sampling and fit seeds are all derived from the seed dimension already claimed from `seeds` (SEED + i + 1 offsets for the test draws, 100 + sd in the multi-seed arm); the fixed random_state=1 crisis draw of the repair arm is documentation defect D4, not a dimension
+  kw:score: the repair arms (ACI, Mondrian, weighted) hard-fix score='lac'; the score dimension of the abstract's per-class statistic is claimed from the split loop `for score in ("lac", "aps")`
+  levels:923682bea6: `for k in (0, 1)` iterates the two classes that JOINTLY form one per-class prediction set; both levels enter every cell, so the class index is not a specification choice
+  levels:a4148ca438: the evaluation panel list = the in-calibration control cell plus the four test regimes already claimed as D_regime; the control is the reference the collapse is measured from, reported separately, not a boundary the abstract's range quantifies over
+  name:FEATURES: the ten origination features are the fixed design matrix every cell shares; the pipeline never varies feature choice
+  name:REGIMES: claimed as D_regime via module_literal in run_referee_response
+  name:TEST_REGIMES: claimed as D_regime via module_literal; this key appears again as a loop iterable at other lines of the same file
+  name:by_regime: output containers keyed by result name, not specification knobs
+  name:results: output containers keyed by result name, not specification knobs
+  name:seeds: claimed as D_seed via module_literal; the `for sd in seeds` loop iterates the identical level set
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+========================================================================
+STRATUM D_alpha=0.1: 112 of 112 admissible cells evaluated (0 skipped)
+  minimum  gap = +5.68 pp  at  D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=aps
+  maximum  gap = +74.02 pp  at  D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac
+========================================================================
+STRATUM D_alpha=0.2: 112 of 112 admissible cells evaluated (0 skipped)
+  minimum  gap = +11.17 pp  at  D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=aps
+  maximum  gap = +77.08 pp  at  D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac
+
+seed-mean gaps at alpha 0.1, lac (abstract-parenthesis analogue):
+  gfc@36m                  mean covD=0.734  gap=16.6pp
+  post_gfc_calm@36m        mean covD=0.500  gap=40.0pp
+  covid_forbearance@36m    mean covD=0.391  gap=50.9pp
+  rate_shock@36m           mean covD=0.573  gap=32.7pp
+  gfc@60m                  mean covD=0.784  gap=11.6pp
+  post_gfc_calm@60m        mean covD=0.689  gap=21.1pp
+  covid_forbearance@60m    mean covD=0.620  gap=28.0pp
+control across seeds: {"36m": {"mean": 0.8937213832688754, "min": 0.8459016393442623, "max": 0.939799331103679}, "60m": {"mean": 0.9009873237823038, "min": 0.8619469026548673, "max": 0.9218181818181819}}
+
+-> results/envelope_check.json

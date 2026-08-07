@@ -1,0 +1,30 @@
+# UK-7 withdrawn claims. Derived from the v2 adjudication (attacks/V2-RUN.md
+# section 9) and the envelope check (attacks/ENVELOPE-CHECK.md), repair of
+# 2026-08-07. Each line is a literal case-insensitive pattern; the submission
+# gate sweeps every live file for them. Do not reinstate any of these.
+#
+# 1. The halved headline premium (B1610 unit error; corrected value 80.96)
+40.5 m
+40.5m
+# 2. The one-at-a-time bound, replaced by the 1,080-cell envelope
+40.5-66.4
+40.5 to 66.4
+bounded £40.5
+66.4 m
+66.4m
+# 3. A3: a vintage-wide choice cannot be asserted (13 of 22 could not start)
+declined its contract
+declines its contract
+declined to start
+vintage has declined
+# 4. A5: the zero must be series-specific
+never once triggered
+# 5. A4: the traceability claim as worded was false
+traces to a named CSV
+# 6. A6: the trend-share percentages are unstable and withdrawn
+98 % (offshore)
+98% (offshore)
+81 % (onshore)
+81% (onshore)
+98 per cent of the trend
+98 %/81 %

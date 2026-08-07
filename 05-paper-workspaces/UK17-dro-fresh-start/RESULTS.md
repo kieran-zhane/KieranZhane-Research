@@ -147,10 +147,33 @@ twelve-month post window:
 | 2022-07 | 21 | 40,911 | 5,014 | [417, 9,516] | +12.3 | yes |
 | 2023-01 | 15 | 43,320 | 2,605 | [-5,270, 9,084] | +6.0 | yes |
 
-Across all nine specifications the point excess ranges from 2,605 to 11,896, and
+Across all nine specifications the point excess runs from 2,605 to 11,896, and
 the shortest window cannot reject zero. That is the weakening, and it is real: a
 counterfactual fitted only to the fifteen months to March 2024 extrapolates the
 2023 recovery so steeply that it absorbs most of the step.
+
+SUPERSEDED AS AN ENVELOPE (v2 envelope check, 2026-08-07). The one-at-a-time
+range above is per-cell data, not a bound: the full product space derived from
+the analysis code by the shared tool (attacks/ENVELOPE-CHECK.md,
+results/envelope/product_space.json) holds 6,516 admissible cells, whose
+twelve-month excess runs from -1,605,906 (2023-01 start, cubic, no seasonality,
+working days on, announcement on, COVID drop, NSA, step 2023-10 only; a
+converged fit the registered retention rule keeps) to +38,908 (2022-07 start,
+cubic, two harmonics, SA series, working days off, step 2023-02). 1,844 cells
+sit below 2,605 and 1,971 above 11,896, 58.5 per cent of the space is outside
+the published range, 1,414 cells are non-positive, and the published minimum
+2,605 comes from a cell the registered dof rule rejects (n_F 15 < 2p 20). The
+median of the space is 9,259 with quartiles +1,230 and +12,753. The only
+examined family with a strictly positive floor is long-window linear (start
+2019-01 or earlier, trend order 1): [3,854, 20,297] over 1,920 cells, minimum
+at 2019-01 with month dummies, no working-day term, steps 2021-06 and 2023-10,
+maximum at 2018-01 on the SA series with COVID kept and step 2021-06. Long
+windows alone reach -57,047 (2018-01 cubic, COVID kept) and linear alone
+reaches -3,522 (2022-07, two harmonics, no steps). One-at-a-time trend orders
+four and five, admissible under the condition-number rule but not code-named
+levels, give 5,747 and 4,100; the model-free counterfactuals in 02 give 13,023.
+The manuscript now reports the location (median 9,259) and the family-
+conditional floor and no unconditional envelope.
 
 CORRECTION (see Red-team corrections, M2 and M3). This sweep holds the trend
 LINEAR throughout, so its range is the range attributable to the fit window alone.
@@ -213,29 +236,51 @@ month terms or the working-day term, gives 9,499 [7,766, 11,180], +26.1 per cent
 its raw twelve-month means move 2,766 to 3,824 per month, +38.2 per cent. Dropping
 the working-day control gives 8,857 [7,064, 10,805], +23.9 per cent.
 
-Verdict on attack one, restated after the red-team pass: the SIGN survives on every
-one of the eleven one-at-a-time perturbations and on the placebo distribution; the
-MAGNITUDE does not. The point excess runs 2,605 to 11,896 across the eleven, one of
-them cannot reject zero, and the least favourable that the sign diagnostic does not
-flag is 6,421 with a lower bound of 408.
+Verdict on attack one, restated a second time after the v2 envelope check: the
+sign holds on the long-window linear family (floor 3,854 over 1,920 cells) and
+the centre of the derived space sits at the headline (median 9,259, within 170
+of 9,091); the design has NO unconditional envelope, since its own registered
+rule retains cells from -1,605,906 to +38,908 and 1,414 non-positive cells. The
+earlier restatement, "the point excess runs 2,605 to 11,896 across the eleven,
+least favourable unflagged 6,421 with lower bound 408", is withdrawn as an
+envelope and survives only as per-cell data in the tables above.
 
 ---
 
-## Finding 3 (the attack, part two) - a contemporaneous distress shock: rejected decisively
+## Finding 3 (the attack, part two) - a contemporaneous distress shock: disfavoured, not decisively rejected (restated after v2 A4)
 
 If cost-of-living distress rose in 2024, take-up of every debt-relief route would
 have risen regardless of price. Three gateways the England and Wales fee abolition
 did not touch say otherwise.
 
-Breathing Space registrations are the sharpest control available: free before and
+Breathing Space registrations are the natural first control: free before and
 after, statutory, and entered through the same FCA-authorised debt adviser who
 initiates a DRO. Annual totals 70,787 (2022), 88,390 (2023), 89,020 (2024), 89,130
 (2025). Over the matched twelve-month windows, 89,352 before against 89,042 after,
 a ratio of 0.997 (95 per cent interval 0.987 to 1.006). Over the same windows DROs
-went 32,902 to 45,925, a ratio of 1.396. The difference-in-differences of DROs
+went 32,902 to 45,925, a ratio of 1.396. The RAW difference-in-differences of DROs
 against Breathing Space is 1.401 (95 per cent interval 1.377 to 1.425), against a
-minimum detectable ratio at 80 per cent power of 1.024. Demand for debt advice was
-flat to within 1 per cent while orders rose 40 per cent.
+minimum detectable ratio at 80 per cent power of 1.024.
+
+RESTATED after v2 attack A4 (results/v2/a4.json). The earlier reading, that
+demand for debt advice was flat while orders rose 40 per cent, is withdrawn as a
+decisive-control claim. The 1.401 divides a raw DRO ratio that still contains
+the pre-existing trend by a raw control ratio never asked about its own trend.
+On the shared trend-adjusted estimator, with the Breathing Space fit window
+chosen by the registered ramp test (9 of 23 starts pass, earliest 2021-06, 34
+fitted months), the control's own counterfactual ratio is B = 0.826, and B lies
+between 0.810 and 0.868 at all nine admissible windows, outside the registered
+flatness band [0.893, 1.12] everywhere: Breathing Space ran about 17 per cent
+short of its own trend (actual 89,042 against counterfactual 107,740), because
+the raw flatness is saturation, not stability. The trend-adjusted DiD*, the DRO
+counterfactual ratio 1.247 over B = 0.826, is 1.509 [1.402, 1.628] with a
+minimum detectable ratio of 1.113: larger than the raw 1.401 and excluding
+parity, but resting on a control that fails its own flatness test. The
+differential survives; the decisiveness does not. Comparators on the same
+estimator, for scale: Northern Ireland B = 2.090, DiD* = 0.597 [0.380, 0.871]
+(a series at twice its own trend as it recovers from a historic low; reported
+for scale, not inference); Scotland admits no quarterly fit window under the
+ramp test at all.
 
 Scotland, which has no DRO and whose nearest instrument is minimal-asset-process
 bankruptcy, moved the other way over the same twelve months: MAP bankruptcies 1,410
@@ -261,11 +306,17 @@ may be a common recovery from a historic low (Northern Ireland DROs fell from 51
 in 2019 to 168 in 2023). The series is too small to arbitrate: 227 orders in the
 post window give a minimum detectable differential of x1.33 at twelve months.
 
-Verdict on attack two: the demand-shock confound is rejected. Breathing Space and
-Scotland are decisive and both are large-sample. The Northern Ireland comparator
-supports the fee effect at the horizons where the fee is the only change and goes
-null at twelve months, which is a limitation on the twelve-month magnitude rather
-than a refutation of the effect.
+Verdict on attack two, restated after v2 A4: the demand-shock confound is
+DISFAVOURED, not decisively rejected, and the earlier sentence "Breathing Space
+and Scotland are decisive and both are large-sample" is withdrawn. No untreated
+gateway shows anything like the DRO rise, the raw differentials are large where
+the fee is the only change, and the trend-adjusted differential against the
+sharpest control excludes parity (1.509 [1.402, 1.628]); but none of the three
+comparators certifies its own flatness under the shared estimator, so none can
+do the decisive job the earlier draft assigned. The Northern Ireland comparator
+supports the fee effect at the horizons where the fee is the only change and
+goes null at twelve months, which is a statement about power as much as about
+Northern Ireland.
 
 ---
 
@@ -425,7 +476,7 @@ the overstatement factor is 1.13 with an interval of 0.68 to 2.98 that spans one
 What survives: composition moved sharply (DROs +9,091, own-petition bankruptcies
 -1,343, IVAs -6,264 against counterfactual), the level did not detectably move at
 all, and the design could not have detected a level distortion smaller than the
-9,627-order minimum detectable IVA offset. The RQ4 measurement-validity result is a
+9,628-order minimum detectable IVA offset. The RQ4 measurement-validity result is a
 null about levels and a live warning about instrument mix, not a factor of 2.4.
 
 The local geography is less stable than it looks: the Spearman correlation of local
@@ -514,13 +565,13 @@ unidentified in any case; every single-series interval is unaffected.
 | statistic named first | net-entry share of the surge |
 | its outcome | not identified, 95 per cent interval -89.1 to +111.1 per cent; reported, not repaired |
 | statistic that survives | 9,091 extra DROs in 12 months [7,409, 10,864], +24.7 per cent [19.24, 30.99] |
-| attack 1, trend and seasonality | sign survives all 11 one-at-a-time cuts; magnitude does not, range 2,605 to 11,896, one cut cannot reject zero, least favourable unflagged cut 6,421 [408, 11,391] |
-| placebo machinery | 3 of 6 intervals exclude zero at a nominal 5 per cent; nominal intervals are too narrow |
-| attack 2, common distress shock | rejected: Breathing Space x0.997, Scotland x0.916, fee-only Northern Ireland difference x2.174 |
+| attack 1, trend and seasonality | superseded one-at-a-time reading withdrawn; full derived space of 6,516 cells runs -1,605,906 to +38,908 with 1,414 non-positive; family-conditional floor 3,854 over the 1,920 long-window linear cells; space median 9,259 |
+| placebo machinery | 3 of 6 intervals exclude zero at a nominal 5 per cent; nominal intervals are too narrow; the 6 dates are hand-chosen Aprils out of 38 admissible months |
+| attack 2, common distress shock | disfavoured, not decisively rejected (v2 A4): raw Breathing Space x0.997 but B = 0.826 on the shared estimator; trend-adjusted DiD* 1.509 [1.402, 1.628]; Scotland x0.916 raw, no admissible window; fee-only Northern Ireland difference x2.174 |
 | ceiling confound | ceiling step -4.1 per cent; the fee carries the whole effect |
 | announcement confound | 600 orders deferred; 93.4 per cent of the headline retained |
 | measurement validity (Finding 8) | WITHDRAWN: published-total excess 1,786 [-7,355, +10,434], factor 1.13 [0.68, 2.98], both spanning the null |
-| overall | SURVIVES on sign and persistence, WEAKENED on magnitude, one claim WITHDRAWN |
+| overall | after v2: primary estimate exact and independently rebuilt; envelope replaced by the derived product space with no unconditional bound; decisive-control claim withdrawn; C1 placebo support, C3, C4 and C6 untested; see the protocol v2 section below |
 
 ---
 
@@ -535,10 +586,10 @@ correction to, or a withdrawal of, a claim made earlier in this file.
 
 ### M1 (WITHDRAWN) - the 58 per cent claim and the overstatement factor of 2.4
 
-The claim was that 58 per cent of the published rise in individual insolvency over
-the reform year is the fee rather than distress, and that an analyst reading the
-official series as a distress indicator overstates the change by a factor of about
-2.4. Both numbers arise from subtracting the GROSS DRO excess of 9,091 from the
+The withdrawn claim was that 58 per cent of the published rise in individual
+insolvency over the reform year is the fee rather than distress, and that an
+analyst reading the official series as a distress indicator overstates the change
+by a factor of about 2.4 (both withdrawn). Both numbers arise from subtracting the GROSS DRO excess of 9,091 from the
 published individual-insolvency total, which assumes the modelled offsets on
 own-petition bankruptcy (-1,343) and IVAs (-6,264) are exactly zero. Finding 0 of
 this file says they are not, and says the IVA offset cannot be priced at all.
@@ -553,7 +604,7 @@ the rise, and a factor of 1.08 [0.66, 2.69]. Full table in Finding 8 above.
 Withdrawn: the 58 per cent, the factor of 2.4, and every sentence that reads the
 published series as demonstrably distorted in level. Retained: the composition
 result, which is unaffected, and the warning that the design could not have
-detected a level distortion smaller than the 9,627-order minimum detectable IVA
+detected a level distortion smaller than the 9,628-order minimum detectable IVA
 offset.
 
 ### M2 (RELABELLED) - the admissibility rule is post hoc and is one-sided
@@ -568,7 +619,8 @@ It is also not independent of what it screens. Across the nine linear specificat
 the 12-month excess and the screening statistic correlate at Spearman 0.983
 (p < 0.0001) and Pearson 0.996; across the 11 one-at-a-time cells, Spearman 0.991
 and Pearson 0.996; across the 26 non-divergent cells of the full cross, Spearman
-0.994. Both quantities are monotone functions of the same extrapolated trend, so
+0.994, while the Pearson there falls to 0.644, so the one-sidedness is a rank
+property and the 0.996 is quoted only for the sets on which it holds. Both quantities are monotone functions of the same extrapolated trend, so
 the rule can only ever delete a specification whose counterfactual is steep, which
 is exactly a specification whose estimate is low. It cannot delete one that
 under-projects: 2022-01 is retained with an implied later effect of +20,186 over 15
@@ -612,12 +664,14 @@ plus quadratic and cubic on the primary window):
 The full cross is reported for completeness and is not a usable envelope: short
 windows cannot carry high-order trends. The 15-month window with a cubic trend
 leaves 3 residual degrees of freedom and its projection diverges to a 65-digit
-number, so 26 of 27 cells are point-estimable. The operative statement is the
-one-at-a-time envelope. The abstract now quotes the least favourable cut of it: the
-15-month window at +6.0 per cent with an interval spanning zero, and, among the
-cells the diagnostic does not flag, 6,421 orders at +16.3 per cent with a lower
-bound of 408. The 5,314 figure the abstract previously called the least favourable
-cut is withdrawn.
+number, so 26 of 27 cells are point-estimable. The 5,314 figure the abstract
+previously called the least favourable cut is withdrawn. SUPERSEDED 2026-08-07:
+the closing statement this correction originally carried, that the operative
+statement is the one-at-a-time envelope quoted in the abstract, is itself
+superseded by the v2 product-space check; the abstract now carries the
+whole-space extremes and the family-conditional floor (see the protocol v2
+section below), and no envelope defined by the eleven perturbations, and no
+diagnostic-defined least favourable cut, is quoted anywhere.
 
 ### Minor corrections, all confirmed
 
@@ -656,9 +710,59 @@ cut is withdrawn.
 
 ### What the corrections do not touch
 
-Findings 1, 3, 4, 5, 6 and 7 are unaffected. The persistence result (804 orders a
-month at 27 months), the three comparator rejections of a common distress shock,
-the ceiling and announcement checks, the channel decomposition, the cross-sectional
-substitution bound, the incidence result and the supply-side description are all
-computed from series and windows that none of the three material findings touches,
-and none of them was queried by the verification pass.
+Findings 1, 4, 5, 6 and 7 are unaffected by the red-team corrections above. The
+persistence result (804 orders a month at 27 months), the ceiling and
+announcement checks, the channel decomposition, the cross-sectional substitution
+bound, the incidence result and the supply-side description are all computed
+from series and windows that none of the three material findings touches, and
+none of them was queried by that verification pass. NOTE, added 2026-08-07: the
+sentence that previously closed this section, that Finding 3's three comparator
+rejections were among the untouched results, is superseded; the protocol v2
+round below overturned Finding 3's decisive-control reading and left four other
+claims untested.
+
+---
+
+## Protocol v2 reverification and the product-space envelope (2026-08-07)
+
+A second adversarial round ran under ADVERSARIAL-PROTOCOL-V2 (register at
+attacks/ATTACK-REGISTER-V2.md, run log at attacks/V2-RUN.md, envelope check at
+attacks/ENVELOPE-CHECK.md; outputs in results/v2/ and results/envelope/). Every
+attack was run unchanged on a claim-false and a claim-true synthetic control
+before the real series; an attack failing either gate is inadmissible and its
+claim is UNTESTED, which is not the same as true.
+
+| attack | claim | verdict |
+|---|---|---|
+| A1 derived one-at-a-time space (390 cells) | C2 envelope | admissible; SURVIVES its registered thresholds (min 4,100 at trend order 5, z 1/390), then superseded by the full product-space check below |
+| A2 post-window x trend-order cross | C3 persistence | inadmissible (claim-true control OVERTURNED at trend orders 4 and 5); C3 UNTESTED |
+| A3 deferral-netted fee window | C4 fee attribution | inadmissible (claim-true control gives R(3) = 0.870 < 1.00, structurally biased down); C4 UNTESTED |
+| A4 matched-estimator control | C5 distress shock | admissible; OVERTURNED (B = 0.826 outside [0.893, 1.12] at all nine windows) |
+| A5 deprivation-gradient power | C6 deprivation null | inadmissible (claim-true control WEAKENED: MDE_emp crosses between 2.58 and 3.32, above analytic 2.97); C6 UNTESTED |
+| A6 derived placebo space (38 months) | C1 placebo support | inadmissible (claim-true control WEAKENED: derived placebo max +20.3 on the no-step synthetic exceeds the 18.1 ceiling); placebo support UNTESTED |
+
+Mechanical: M-A withdrawal sweep found two live superseded 5,314 summary keys in
+results/attack.json, now renamed with superseded markers and regenerated by
+03_attack.py (values unchanged, 5,314.2 retained only as the 2019-01 per-cell
+datum and under superseded-marked keys); M-B methods-against-code PASS on every
+named target; M-C the minimum detectable IVA offset is 9,627.76 in
+headline.json, so 9,628 is the correct rounding, corrected in the three places
+that carried 9,627.
+
+The envelope check (ENVELOPE-CHECK.md) derived the full product space from the
+paper's own code with candidate_space.py: 13,824 combinations, 6,516 admissible
+under the registered retention rule, zero skips, 6,518 GLM fits. Its numbers are
+carried in Finding 2 above and in Sections 5.4 and 6.5 of the manuscript. The
+primary cell was independently rebuilt by hand-written IRLS on numpy alone:
+excess 9,090.9070, difference 4.5e-08 from the recorded value; 24.680687 per
+cent, difference 1.5e-10 (results/envelope/e0_primary_rebuild.json).
+
+Actions taken in the manuscript: the abstract and Section 5.4 replace the
+one-at-a-time envelope with the whole-space extremes, their winning cells, the
+space median and the family-conditional floor; Section 5.5 withdraws the
+decisive-control claim and reports B = 0.826 [0.810, 0.868 across windows],
+DiD* = 1.509 [1.402, 1.628], MDR 1.113, NI B = 2.090 with DiD* = 0.597
+[0.380, 0.871], Scotland no admissible window; Sections 5.3, 5.7, 5.8 and 5.4's
+placebo paragraph disclose the four UNTESTED claims and their control-gate
+failures; Section 6.5 carries the eighth limitation stating all of this
+together.

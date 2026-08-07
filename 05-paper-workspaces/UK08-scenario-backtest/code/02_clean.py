@@ -303,6 +303,23 @@ def digitise_cbes_chart44() -> None:
         "late_action_pp": np.round(series["late_action"], 2),
         "no_additional_action_pp": np.round(series["no_additional_action"], 2),
     })
+    # Precision statement carried beside the values (manuscript section 4.3;
+    # RESULTS.md section 13.8): the stated digitisation precision is +/-0.5 pp,
+    # and an arm's sector ORDERING is a fact of the chart only if the arm's
+    # minimum adjacent gap exceeds twice that precision. Late Action qualifies
+    # (min gap 2.01 pp); Early Action (0.77 pp) and No Additional Action
+    # (0.23 pp, one native pixel of the source raster) do not, so rank
+    # statistics for those two arms must be intervals over admissible
+    # readings, never points. Carrying this in the released file prevents
+    # downstream rank claims finer than the chart's own resolution.
+    out["digitisation_precision_pp"] = 0.5
+    for col, arm in [("early_action_pp", "early_action"),
+                     ("late_action_pp", "late_action"),
+                     ("no_additional_action_pp", "no_additional_action")]:
+        gap = round(float(np.min(np.diff(np.sort(out[col].to_numpy())))), 2)
+        out[f"min_adjacent_gap_pp_{arm}"] = gap
+        out[f"ordering_resolved_at_stated_precision_{arm}"] = (
+            gap >= 2 * 0.5)
     out.to_csv(os.path.join(PROC, "cbes_chart44_sectoral.csv"), index=False)
     print("cbes_chart44_sectoral.csv:")
     print(out.to_string(index=False))

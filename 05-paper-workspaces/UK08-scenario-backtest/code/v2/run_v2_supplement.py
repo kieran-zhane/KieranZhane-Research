@@ -222,14 +222,16 @@ def claim_accuracy(grid):
         "n": int(len(mgp)),
         "rows": mgp.to_dict("records")}
 
-    # (c) repository-wide sweep for the Part 0 sentences, .docx included
+    # (c) repository-wide sweep for the Part 0 sentences, .docx included.
+    # Every string below is a withdrawn claim (adjudication W1-W9 / U1),
+    # quoted here only as a sweep target; do not reinstate in any live text.
     targets = {
-        "abstract_unscoped_universal": "every point estimate is negative",
-        "abstract_causal_because": "because targeted fiscal support shielded",
-        "s31_net_of_counterfactual": "relative to a counterfactual with no additional climate-related headwinds",
-        "s31_transition_statistic_on_seven": "these transition-vulnerable sectors implied roughly a third of scenario provisions",
-        "highlight_all_negative": "All rank estimates negative",
-        "highlight_shield": "shielded exactly the sectors the scenarios flag",
+        "abstract_unscoped_universal": "every point estimate is negative",  # withdrawn
+        "abstract_causal_because": "because targeted fiscal support shielded",  # withdrawn
+        "s31_net_of_counterfactual": "relative to a counterfactual with no additional climate-related headwinds",  # withdrawn
+        "s31_transition_statistic_on_seven": "these transition-vulnerable sectors implied roughly a third of scenario provisions",  # withdrawn
+        "highlight_all_negative": "All rank estimates negative",  # withdrawn
+        "highlight_shield": "shielded exactly the sectors the scenarios flag",  # withdrawn
     }
     files = []
     for dirpath, dirnames, filenames in os.walk(ROOT):

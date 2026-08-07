@@ -195,8 +195,15 @@ print(f"     admissible specs: {len(adm_ok)}/{len(adm)}; their excess range "
       f"{min(sw_ex_adm):,.0f} to {max(sw_ex_adm):,.0f}, "
       f"lowest 95% lower bound {min(sw_lo_adm):,.0f}")
 out["attack1"]["admissible_specs"] = adm_ok
-out["attack1"]["admissible_excess_range"] = [float(min(sw_ex_adm)), float(max(sw_ex_adm))]
-out["attack1"]["admissible_min_lower_bound"] = float(min(sw_lo_adm))
+# The two summary keys below are SUPERSEDED: the 1(a2) sign rule was demoted to a
+# post hoc diagnostic by the red-team pass (RESULTS.md M2/M3), so a minimum taken
+# over the specs it retains is not a bound of anything. They are kept under
+# superseded-marked keys only so earlier runs remain comparable; the operative
+# figures live in results/redteam_fixes.json and results/envelope/product_space.json.
+out["attack1"]["admissible_excess_range_superseded_by_9x"] = [float(min(sw_ex_adm)), float(max(sw_ex_adm))]
+out["attack1"]["admissible_min_lower_bound_superseded_by_9x"] = float(min(sw_lo_adm))
+out["attack1"]["admissible_note"] = ("superseded: the sign rule is a post hoc diagnostic, not a filter; "
+                                     "see redteam_fixes.json (M2/M3) and envelope/product_space.json")
 
 # --- 1(b) placebo reform dates ------------------------------------------
 print("\n1(b) placebo reform dates (same machinery, fake 6-April reform):")
@@ -509,12 +516,15 @@ survive2 = (hi_bs < 1.10 and dd_bs > 1.20
             and hi_tot < 1.0)
 verdict = {
     "attack1_survived_every_spec": bool(survive1_all),
-    "attack1_survived_every_admissible_spec": bool(survive1_admissible),
+    "attack1_survived_every_admissible_spec_superseded_by_9x": bool(survive1_admissible),
     "attack1_survived_placebo_test": bool(survive1_placebo),
     "attack1_min_lower_bound_excess_all_specs": float(min(sw_lo)),
-    "attack1_min_lower_bound_excess_admissible": float(min(sw_lo_adm)),
+    "attack1_min_lower_bound_excess_admissible_superseded_by_9x": float(min(sw_lo_adm)),
+    "attack1_admissible_keys_note": ("superseded: the 1(a2) sign rule is a post hoc diagnostic "
+                                     "(RESULTS.md M2/M3); operative figures are in "
+                                     "redteam_fixes.json and envelope/product_space.json"),
     "attack1_excess_range_all_specs": [float(min(sw_ex)), float(max(sw_ex))],
-    "attack1_excess_range_admissible": [float(min(sw_ex_adm)), float(max(sw_ex_adm))],
+    "attack1_excess_range_admissible_superseded_by_9x": [float(min(sw_ex_adm)), float(max(sw_ex_adm))],
     "attack1_true_pct_vs_max_placebo_pct": [float(base["pct_excess_point"]),
                                             float(max(pl_pct))],
     "attack1_true_vs_placebo_z": out["attack1"]["true_vs_placebo_z"],
@@ -540,12 +550,18 @@ for k, v in verdict.items():
     print(f"   {k}: {v}")
 
 if survive1_admissible and survive1_placebo and survive2:
-    outcome = ("SURVIVES with a documented weakening: the headline is robust across "
-               "every admissible counterfactual and well outside the placebo "
-               "distribution, and both demand-shock controls reject a common shock; "
-               "but one inadmissible short-window specification cannot reject zero, "
-               "the Northern Ireland comparator is null at 12 months, and the "
-               "originally named net-entry statistic is not identified at all.")
+    outcome = ("SURVIVES on this script's own checks (sweep, placebo, raw comparator "
+               "ratios), with a documented weakening: one short-window specification "
+               "cannot reject zero, the Northern Ireland comparator is null at 12 "
+               "months, and the originally named net-entry statistic is not "
+               "identified at all. NOTE, added after later passes: the "
+               "admissibility-screened envelope this script computes is SUPERSEDED "
+               "(the 1(a2) sign rule is a post hoc diagnostic; see RESULTS.md M2/M3 "
+               "and envelope/product_space.json), and the raw-ratio comparator "
+               "reading was OVERTURNED as a decisive control by v2 attack A4: the "
+               "Breathing Space series runs 17 per cent below its own counterfactual "
+               "on the shared estimator (results/v2/a4.json), so these checks "
+               "disfavour a common shock without decisively rejecting it.")
 elif survive2:
     outcome = "WEAKENED"
 else:

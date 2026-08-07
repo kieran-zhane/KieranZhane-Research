@@ -1,10 +1,12 @@
 """UK-7 visual abstract.
 
-Rev 3 (G5 revision). Reframed per referee 3: the paper now leads with the
+Rev 4 (post-v2 repair). Reframed per referee 3: the paper leads with the
 activation option, so panel 3 carries the AR3 deferral premium rather than the
 capture-ratio story. Three steps: the market backdrop (capture ratios) ->
-the carve-outs that bite (two regimes) -> the vintage that declined its
-contract (AR3 premium).
+the carve-outs that bite (two regimes) -> the vintage whose contracts lie
+dormant (AR3 premium). The earlier "vintage declined its contract" wording was
+withdrawn at the v2 adjudication (A3): thirteen of the 22 contracts could not
+have started, so a vintage-wide choice cannot be asserted.
 
 Every number is read from the pipeline's analysis CSVs; nothing is hard-coded.
 Output: manuscript/visual_abstract.png at 300 dpi, figsize 12 x 6.75 in
@@ -64,7 +66,7 @@ boxes = [
 steps = [
     "1 · The backdrop: capture ratios fall",
     "2 · The carve-outs start to bite",
-    "3 · A vintage declines its contract",
+    "3 · A vintage's contracts lie dormant",
 ]
 axes = []
 for (x, y, w, h), label in zip(boxes, steps):
@@ -116,8 +118,12 @@ ax.annotate(f"{int(allneg[2025])} h", (2025, allneg[2025]), xytext=(0, 3),
 ax.annotate(f"{int(qual[2025])} h", (2025, qual[2025]), xytext=(0, 4),
             textcoords="offset points", ha="center", fontsize=8.5,
             color=ORANGE, fontweight="bold")
-ax.text(0.02, 0.62, "the six-hour rule never once\ntriggered in 2017-19, when the\n"
-        "AR2/AR3 deals were financed",
+# The unqualified "never once triggered" wording was withdrawn at the v2
+# adjudication (A5) and restated series-specific: the zero holds on the
+# contractual day-ahead series; an intraday index records episodes in 2017
+# and 2019.
+ax.text(0.02, 0.62, "zero day-ahead qualifying episodes\nin 2017-19, when the AR2/AR3\n"
+        "deals were financed",
         transform=ax.transAxes, fontsize=8.5, color=INK, va="top")
 
 # ---- step 3: the AR3 deferral premium --------------------------------------
@@ -131,7 +137,7 @@ for y in years3:
     ax.annotate(f"£{prem_by_year[y]:.1f}m", (y, prem_by_year[y]), xytext=(0, 3),
                 textcoords="offset points", ha="center", fontsize=8, color=INK)
 ax.text(0.02, 0.97,
-        f"zero of 22 AR3 contracts started.\n£{prem_total:.1f}m earned merchant while\n"
+        f"no AR3 contract active at 16 Jul 2026:\n£{prem_total:.2f}m earned merchant while\n"
         "the contracts lay dormant",
         transform=ax.transAxes, fontsize=8.5, color=INK, va="top")
 ax.set_xlabel("* 2026 partial, to 9 Jul", fontsize=8, color=MUTE)

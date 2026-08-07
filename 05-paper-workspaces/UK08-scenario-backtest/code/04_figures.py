@@ -117,19 +117,66 @@ SHORT = {
 }
 
 
+# The chart's three printed risk-channel classes (recovered from the raster by
+# code/v2/v2_chart_classes.py; dashed dividers on the chart itself). Marking
+# them is required: the pooled statistic crosses this printed structure, and
+# within every class the projected ordering matches the realised ordering
+# exactly at this specification (manuscript section 6.2).
+CLASS_OF = {
+    "Manufacturing (coke and petrol)": "Transition-vulnerable",
+    "Gas, steam, electricity and AC supply": "Transition-vulnerable",
+    "Petrol and gas extraction, mining and quarrying": "Transition & physical",
+    "Manufacturing (other)": "Transition & physical",
+    "Manufacturing (food)": "Physical-vulnerable",
+    "Crop and animal production": "Physical-vulnerable",
+    "Forestry and fishing": "Physical-vulnerable",
+}
+
+
+def exact_perm_p(x, y):
+    """Exact two-sided permutation p for Spearman rho (full enumeration,
+    permutations attaining the observed value counted in the tail)."""
+    from itertools import permutations
+    x = np.asarray(x, float)
+    y = np.asarray(y, float)
+    rho_obs = stats.spearmanr(x, y).statistic
+    n = len(x)
+    cnt = tot = 0
+    for perm in permutations(range(n)):
+        r = stats.spearmanr(x, y[list(perm)]).statistic
+        tot += 1
+        if abs(r) >= abs(rho_obs) - 1e-9:
+            cnt += 1
+    return rho_obs, cnt / tot
+
+
 def figure_2():
     chart = pd.read_csv(os.path.join(PROC, "cbes_chart44_sectoral.csv"))
     ex = pd.read_csv(os.path.join(PROC, "excess_by_cbes_sector.csv"))
     m = chart.merge(ex, on="cbes_sector")
     rest = ex.loc[ex["cbes_sector"] == "Rest of economy", "pct_excess"].iloc[0]
-    rho, p = stats.spearmanr(m["late_action_pp"], m["pct_excess"])
+    rho, p_exact = exact_perm_p(m["late_action_pp"], m["pct_excess"])
+
+    class_colour = {"Transition-vulnerable": BLUE,
+                    "Transition & physical": PURPLE,
+                    "Physical-vulnerable": VERMIL}
+    m["cls"] = m["cbes_sector"].map(CLASS_OF)
+    # within-class orderings, computed (not asserted): all three are +1 here
+    within = []
+    for cname, g in m.groupby("cls"):
+        within.append(stats.spearmanr(g["late_action_pp"],
+                                      g["pct_excess"]).statistic)
 
     fig, ax = plt.subplots(figsize=(6.4, 4.6))
-    ax.axhline(rest, color=BLUE, lw=1.0, ls="--")
+    ax.axhline(rest, color=GREY, lw=1.0, ls="--")
     ax.annotate(f"rest of economy: +{rest:.0f}%", xy=(20, rest - 4),
-                color=BLUE, fontsize=8)
-    ax.scatter(m["late_action_pp"], m["pct_excess"], s=55, color=VERMIL,
-               zorder=3, edgecolor="black", linewidth=0.4)
+                color=GREY, fontsize=8)
+    for cname, colour in class_colour.items():
+        g = m[m["cls"] == cname].sort_values("late_action_pp")
+        ax.plot(g["late_action_pp"], g["pct_excess"], color=colour, lw=1.0,
+                alpha=0.6, zorder=2)
+        ax.scatter(g["late_action_pp"], g["pct_excess"], s=55, color=colour,
+                   zorder=3, edgecolor="black", linewidth=0.4, label=cname)
     offsets = {"Manuf. (coke & petrol)": (0, 8, "center"),
                "Manuf. (food)": (10, -2, "left"),
                "Crop & animal prod.": (0, 8, "center"),
@@ -146,14 +193,21 @@ def figure_2():
     ax.set_xlabel("CBES Late Action scenario: projected change in cumulative\n"
                   "30-year bank impairment rate (percentage points, Chart 4.4)")
     ax.set_ylabel("Realised excess company insolvencies (official definition),\n"
-                  "2021Q3–2024Q4 vs 2019 baseline (%)")
-    ax.annotate(f"Spearman ρ = {rho:.2f} (n = 7, p = {p:.2f})",
-                xy=(0.97, 0.96), xycoords="axes fraction", ha="right",
-                fontsize=9, fontweight="bold")
+                  "2021Q3-2024Q4 vs 2019 baseline (%)")
+    ax.annotate(f"pooled Spearman ρ = {rho:.2f} (n = 7, exact p = {p_exact:.2f})\n"
+                f"within each printed class: ρ = {min(within):+.2f}",
+                xy=(0.97, 0.97), xycoords="axes fraction", ha="right",
+                va="top", fontsize=8.5)
+    ax.legend(frameon=False, loc="upper right", fontsize=7.5,
+              bbox_to_anchor=(0.98, 0.72),
+              title="risk-channel class (as printed on Chart 4.4)",
+              title_fontsize=7.5)
     fig.savefig(os.path.join(FIG, "Figure_2_backtest_scatter.png"), dpi=300,
                 bbox_inches="tight")
     plt.close(fig)
-    print("Figure_2_backtest_scatter.png written")
+    print("Figure_2_backtest_scatter.png written "
+          f"(pooled rho {rho:.3f}, exact p {p_exact:.3f}, "
+          f"within-class {[f'{w:+.2f}' for w in within]})")
 
 
 # ------------------------------------------------------------------ Figure 3

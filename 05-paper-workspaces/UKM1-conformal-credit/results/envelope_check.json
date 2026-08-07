@@ -1,0 +1,591 @@
+{
+ "space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-M1",
+  "claim": "abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_multiregime_coverage.py",
+    "sha256": "538ed013cbdc44d030dd2bf249f158d7880174b79932f9317bddbe6a5003ea99",
+    "audited": true,
+    "alias": "multi",
+    "n_lines": 109
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_gse_coverage.py",
+    "sha256": "58b76e4d8748c0f2e664c9884e300b6845fc9f34b0dae856a56d8b84695f7ccc",
+    "audited": true,
+    "alias": "gse",
+    "n_lines": 184
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py",
+    "sha256": "a1bd2e5d47b9ad7382d5cdd6a53524919571c361ca5fb98929816c39fcd66aa1",
+    "audited": true,
+    "alias": "ref",
+    "n_lines": 136
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_seed",
+    "role": "grid",
+    "n_levels": 8,
+    "levels": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py",
+      "lineno": 97,
+      "detail": "seeds",
+      "source_line": "seeds = list(range(8))"
+     }
+    ]
+   },
+   {
+    "name": "D_horizon",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     36,
+     60
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_multiregime_coverage.py",
+      "lineno": 53,
+      "detail": "loop over `H`",
+      "source_line": "for H in (36, 60):"
+     },
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_gse_coverage.py",
+      "lineno": 31,
+      "detail": "K_HORIZON",
+      "source_line": "K_HORIZON = 60          # months"
+     },
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py",
+      "lineno": 33,
+      "detail": "H",
+      "source_line": "H = 36"
+     }
+    ]
+   },
+   {
+    "name": "D_regime",
+    "role": "grid",
+    "n_levels": 4,
+    "levels": [
+     "gfc",
+     "post_gfc_calm",
+     "covid_forbearance",
+     "rate_shock"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_multiregime_coverage.py",
+      "lineno": 32,
+      "detail": "TEST_REGIMES",
+      "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
+     },
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py",
+      "lineno": 96,
+      "detail": "REGIMES",
+      "source_line": "REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
+     }
+    ]
+   },
+   {
+    "name": "D_score",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "lac",
+     "aps"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_gse_coverage.py",
+      "lineno": 106,
+      "detail": "loop over `score`",
+      "source_line": "for score in (\"lac\", \"aps\"):"
+     }
+    ]
+   },
+   {
+    "name": "D_alpha",
+    "role": "stratum",
+    "n_levels": 2,
+    "levels": [
+     0.1,
+     0.2
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_multiregime_coverage.py",
+      "lineno": 73,
+      "detail": "loop over `alpha`",
+      "source_line": "for alpha in (0.1, 0.2):"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_gse_coverage.py",
+      "lineno": 96,
+      "detail": "loop over `alpha`",
+      "source_line": "for alpha in (0.1, 0.2):"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM1-conformal-credit/code/run_referee_response.py",
+      "lineno": 69,
+      "detail": "loop over `alpha`",
+      "source_line": "for alpha in (0.1, 0.2):"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "rate_shock_unobservable_at_60m",
+    "kind": "degenerate",
+    "reason": "every rate_shock vintage originates after 202009, the latest origination month fully observed for a 60-month outcome window (202509 minus 60 months), so the pipeline's own date <= cutoff filter leaves an empty test cell at this horizon.",
+    "kind_meaning": "the design, estimator or denominator collapses (singular, zero, empty) under the pair",
+    "n_cells_excluded": 16
+   }
+  ],
+  "counts": {
+   "n_product": 128,
+   "n_admissible": 112,
+   "n_inadmissible": 16,
+   "n_strata": 2,
+   "n_admissible_x_strata": 224,
+   "n_star_cells": 13
+  },
+  "dismissed": {
+   "name:FEATURES": "the ten origination features are the fixed design matrix every cell shares; the pipeline never varies feature choice",
+   "name:results": "output containers keyed by result name, not specification knobs",
+   "name:by_regime": "output containers keyed by result name, not specification knobs",
+   "kw:random_state": "sampling and fit seeds are all derived from the seed dimension already claimed from `seeds` (SEED + i + 1 offsets for the test draws, 100 + sd in the multi-seed arm); the fixed random_state=1 crisis draw of the repair arm is documentation defect D4, not a dimension",
+   "kw:score": "the repair arms (ACI, Mondrian, weighted) hard-fix score='lac'; the score dimension of the abstract's per-class statistic is claimed from the split loop `for score in (\"lac\", \"aps\")`",
+   "kw:max_iter": "fit budget: headline arm 300 iterations, multi-seed and spill refits 200; the envelope evaluates the headline estimator (max_iter=300) at every cell; recorded as a residual axis in the report rather than multiplied into the space",
+   "kw:learning_rate": "single literal 0.1 equal to the sklearn default; run_gse names it once, the other sources leave it implicit; never varied",
+   "kw:gamma": "ACI step size of the online repair arm only; the abstract statistic is the static per-class threshold, no ACI cell exists",
+   "name:TEST_REGIMES": "claimed as D_regime via module_literal; this key appears again as a loop iterable at other lines of the same file",
+   "name:REGIMES": "claimed as D_regime via module_literal in run_referee_response",
+   "name:seeds": "claimed as D_seed via module_literal; the `for sd in seeds` loop iterates the identical level set",
+   "levels:923682bea6": "`for k in (0, 1)` iterates the two classes that JOINTLY form one per-class prediction set; both levels enter every cell, so the class index is not a specification choice",
+   "kw:indent": "json.dumps pretty-printing width of a progress print; no statistical content whatsoever",
+   "levels:a4148ca438": "the evaluation panel list = the in-calibration control cell plus the four test regimes already claimed as D_regime; the control is the reference the collapse is measured from, reported separately, not a boundary the abstract's range quantifies over"
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ },
+ "strata": {
+  "D_alpha=0.1": {
+   "claims": [
+    {
+     "paper": "UK-M1",
+     "claim": "abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)",
+     "n_cells_evaluated": 112,
+     "n_cells_admissible": 112,
+     "n_cells_in_product": 128,
+     "n_cells_skipped": 0,
+     "derived_by": "candidate_space.py v1.0",
+     "stratum": {
+      "D_alpha": 0.1
+     },
+     "extreme": "minimum",
+     "value": 5.675029868578263,
+     "winning_cell": {
+      "D_seed": 7,
+      "D_horizon": 60,
+      "D_regime": "gfc",
+      "D_score": "aps"
+     },
+     "winning_cell_label": "D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=aps"
+    },
+    {
+     "paper": "UK-M1",
+     "claim": "abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)",
+     "n_cells_evaluated": 112,
+     "n_cells_admissible": 112,
+     "n_cells_in_product": 128,
+     "n_cells_skipped": 0,
+     "derived_by": "candidate_space.py v1.0",
+     "stratum": {
+      "D_alpha": 0.1
+     },
+     "extreme": "maximum",
+     "value": 74.02255639097744,
+     "winning_cell": {
+      "D_seed": 2,
+      "D_horizon": 36,
+      "D_regime": "covid_forbearance",
+      "D_score": "lac"
+     },
+     "winning_cell_label": "D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac"
+    }
+   ],
+   "n_evaluated": 112,
+   "values": {
+    "D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=aps": 5.675029868578263,
+    "D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=lac": 6.90707022936865,
+    "D_seed=7 | D_horizon=36 | D_regime=gfc | D_score=aps": 7.025641025641027,
+    "D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=aps": 7.379995270749584,
+    "D_seed=5 | D_horizon=60 | D_regime=gfc | D_score=aps": 7.797397769516734,
+    "D_seed=5 | D_horizon=36 | D_regime=gfc | D_score=aps": 8.402777777777782,
+    "D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=lac": 8.470728793309446,
+    "D_seed=0 | D_horizon=36 | D_regime=gfc | D_score=aps": 8.89332003988036,
+    "D_seed=1 | D_horizon=60 | D_regime=gfc | D_score=aps": 8.95643848731451,
+    "D_seed=0 | D_horizon=60 | D_regime=gfc | D_score=aps": 9.185098952270089,
+    "D_seed=3 | D_horizon=60 | D_regime=gfc | D_score=aps": 9.410946196660486,
+    "D_seed=5 | D_horizon=60 | D_regime=gfc | D_score=lac": 9.911710037174725,
+    "D_seed=2 | D_horizon=36 | D_regime=gfc | D_score=aps": 10.040795512493627,
+    "D_seed=7 | D_horizon=36 | D_regime=gfc | D_score=lac": 10.307692307692307,
+    "D_seed=6 | D_horizon=60 | D_regime=gfc | D_score=aps": 10.457196174480988,
+    "D_seed=6 | D_horizon=60 | D_regime=gfc | D_score=lac": 11.017028224865877,
+    "D_seed=4 | D_horizon=60 | D_regime=gfc | D_score=aps": 11.13207547169811,
+    "D_seed=1 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 11.816283924843429,
+    "D_seed=7 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 12.033898305084744,
+    "D_seed=4 | D_horizon=36 | D_regime=gfc | D_score=aps": 12.171945701357467,
+    "D_seed=0 | D_horizon=60 | D_regime=gfc | D_score=lac": 12.235157159487775,
+    "D_seed=3 | D_horizon=60 | D_regime=gfc | D_score=lac": 12.680890538033395,
+    "D_seed=5 | D_horizon=36 | D_regime=gfc | D_score=lac": 12.718253968253968,
+    "D_seed=7 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 13.076923076923075,
+    "D_seed=1 | D_horizon=36 | D_regime=gfc | D_score=aps": 13.283582089552237,
+    "D_seed=0 | D_horizon=36 | D_regime=gfc | D_score=lac": 13.778664007976072,
+    "D_seed=6 | D_horizon=36 | D_regime=gfc | D_score=aps": 13.821721311475411,
+    "D_seed=5 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 13.929236499068908,
+    "D_seed=6 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 13.967774420946633,
+    "D_seed=3 | D_horizon=36 | D_regime=gfc | D_score=aps": 14.28003972194638,
+    "D_seed=0 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 14.500000000000002,
+    "D_seed=2 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 14.590163934426236,
+    "D_seed=5 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 14.907063197026027,
+    "D_seed=4 | D_horizon=60 | D_regime=gfc | D_score=lac": 15.448113207547177,
+    "D_seed=3 | D_horizon=36 | D_regime=gfc | D_score=lac": 15.521350546176759,
+    "D_seed=1 | D_horizon=60 | D_regime=gfc | D_score=lac": 15.753949258018196,
+    "D_seed=1 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 15.97701149425288,
+    "D_seed=3 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 16.19270346117867,
+    "D_seed=6 | D_horizon=36 | D_regime=gfc | D_score=lac": 17.04918032786885,
+    "D_seed=4 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 17.13326941514861,
+    "D_seed=7 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 17.77222777222778,
+    "D_seed=5 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 17.952755905511808,
+    "D_seed=7 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 17.964601769911503,
+    "D_seed=7 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 18.031290743155147,
+    "D_seed=6 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 18.398791540785496,
+    "D_seed=0 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 18.417266187050362,
+    "D_seed=0 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 18.640776699029125,
+    "D_seed=5 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 18.88086642599278,
+    "D_seed=2 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 18.92960462873674,
+    "D_seed=4 | D_horizon=36 | D_regime=gfc | D_score=lac": 18.959276018099548,
+    "D_seed=5 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 19.42271880819367,
+    "D_seed=1 | D_horizon=36 | D_regime=gfc | D_score=lac": 19.502487562189053,
+    "D_seed=7 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 20.04640371229699,
+    "D_seed=5 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 20.221518987341767,
+    "D_seed=3 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 20.39906103286385,
+    "D_seed=6 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 20.578512396694215,
+    "D_seed=2 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 20.972388955582232,
+    "D_seed=5 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 20.97893432465924,
+    "D_seed=4 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 21.447746883988493,
+    "D_seed=3 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 21.662269129287605,
+    "D_seed=4 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 21.66458072590739,
+    "D_seed=2 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 22.04633204633205,
+    "D_seed=2 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 22.292917166866744,
+    "D_seed=5 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 22.490974729241874,
+    "D_seed=0 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 22.892249527410215,
+    "D_seed=3 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 23.489242282507018,
+    "D_seed=6 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 23.64817001180638,
+    "D_seed=1 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 23.7160751565762,
+    "D_seed=7 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 24.07258064516129,
+    "D_seed=7 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 24.69026548672567,
+    "D_seed=2 | D_horizon=36 | D_regime=gfc | D_score=lac": 25.288118306986227,
+    "D_seed=0 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 25.339805825242724,
+    "D_seed=0 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 25.375000000000004,
+    "D_seed=1 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 25.836627140974965,
+    "D_seed=0 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 26.154776299879078,
+    "D_seed=5 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 26.220472440944885,
+    "D_seed=6 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 26.231884057971023,
+    "D_seed=7 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 27.58700696055685,
+    "D_seed=3 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 27.79342723004695,
+    "D_seed=2 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 27.89649415692822,
+    "D_seed=3 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 28.522427440633248,
+    "D_seed=4 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 28.72901678657075,
+    "D_seed=3 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 29.455782312925173,
+    "D_seed=1 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 29.607843137254907,
+    "D_seed=1 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 30.574712643678158,
+    "D_seed=4 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 30.740740740740748,
+    "D_seed=5 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 31.455696202531648,
+    "D_seed=6 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 32.068965517241374,
+    "D_seed=0 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 32.926239419588875,
+    "D_seed=6 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 34.40052700922266,
+    "D_seed=0 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 34.96402877697842,
+    "D_seed=7 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 35.96774193548388,
+    "D_seed=4 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 36.642685851318944,
+    "D_seed=4 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 36.68335419274092,
+    "D_seed=3 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 37.18875502008032,
+    "D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 37.55639097744361,
+    "D_seed=3 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 37.61904761904762,
+    "D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 37.75828460038987,
+    "D_seed=6 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 39.13793103448276,
+    "D_seed=6 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 40.09487666034156,
+    "D_seed=4 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 44.32330827067669,
+    "D_seed=0 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 44.82041587901702,
+    "D_seed=4 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 45.72390572390573,
+    "D_seed=3 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 47.028112449799195,
+    "D_seed=1 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 47.971014492753625,
+    "D_seed=6 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 49.39278937381405,
+    "D_seed=2 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 49.97425997425998,
+    "D_seed=1 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 50.78431372549019,
+    "D_seed=2 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 55.27545909849749,
+    "D_seed=4 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 61.61654135338346,
+    "D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 68.16764132553607,
+    "D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 74.02255639097744
+   }
+  },
+  "D_alpha=0.2": {
+   "claims": [
+    {
+     "paper": "UK-M1",
+     "claim": "abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)",
+     "n_cells_evaluated": 112,
+     "n_cells_admissible": 112,
+     "n_cells_in_product": 128,
+     "n_cells_skipped": 0,
+     "derived_by": "candidate_space.py v1.0",
+     "stratum": {
+      "D_alpha": 0.2
+     },
+     "extreme": "minimum",
+     "value": 11.165760227004029,
+     "winning_cell": {
+      "D_seed": 2,
+      "D_horizon": 60,
+      "D_regime": "gfc",
+      "D_score": "aps"
+     },
+     "winning_cell_label": "D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=aps"
+    },
+    {
+     "paper": "UK-M1",
+     "claim": "abstract: default-class coverage collapses across every boundary by 14 to 45 points (0.90 target)",
+     "n_cells_evaluated": 112,
+     "n_cells_admissible": 112,
+     "n_cells_in_product": 128,
+     "n_cells_skipped": 0,
+     "derived_by": "candidate_space.py v1.0",
+     "stratum": {
+      "D_alpha": 0.2
+     },
+     "extreme": "maximum",
+     "value": 77.07602339181288,
+     "winning_cell": {
+      "D_seed": 1,
+      "D_horizon": 36,
+      "D_regime": "covid_forbearance",
+      "D_score": "lac"
+     },
+     "winning_cell_label": "D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac"
+    }
+   ],
+   "n_evaluated": 112,
+   "values": {
+    "D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=aps": 11.165760227004029,
+    "D_seed=0 | D_horizon=36 | D_regime=gfc | D_score=aps": 11.754735792622139,
+    "D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=aps": 13.357228195937875,
+    "D_seed=5 | D_horizon=60 | D_regime=gfc | D_score=aps": 13.666356877323427,
+    "D_seed=7 | D_horizon=36 | D_regime=gfc | D_score=aps": 13.7948717948718,
+    "D_seed=4 | D_horizon=60 | D_regime=gfc | D_score=aps": 14.433962264150946,
+    "D_seed=0 | D_horizon=60 | D_regime=gfc | D_score=aps": 14.528521536670546,
+    "D_seed=6 | D_horizon=36 | D_regime=gfc | D_score=aps": 15.194672131147547,
+    "D_seed=5 | D_horizon=36 | D_regime=gfc | D_score=aps": 15.962301587301598,
+    "D_seed=7 | D_horizon=60 | D_regime=gfc | D_score=lac": 16.463560334528083,
+    "D_seed=3 | D_horizon=60 | D_regime=gfc | D_score=aps": 16.5491651205937,
+    "D_seed=1 | D_horizon=60 | D_regime=gfc | D_score=aps": 17.410244135950215,
+    "D_seed=6 | D_horizon=60 | D_regime=gfc | D_score=lac": 17.50874737578727,
+    "D_seed=4 | D_horizon=36 | D_regime=gfc | D_score=aps": 17.606837606837612,
+    "D_seed=6 | D_horizon=60 | D_regime=gfc | D_score=aps": 17.625379052950784,
+    "D_seed=2 | D_horizon=36 | D_regime=gfc | D_score=aps": 18.398776134625194,
+    "D_seed=3 | D_horizon=60 | D_regime=gfc | D_score=lac": 18.65955473098331,
+    "D_seed=4 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 19.50143815915628,
+    "D_seed=2 | D_horizon=60 | D_regime=gfc | D_score=lac": 19.796642232206196,
+    "D_seed=7 | D_horizon=36 | D_regime=gfc | D_score=lac": 19.948717948717952,
+    "D_seed=6 | D_horizon=36 | D_regime=gfc | D_score=lac": 20.112704918032787,
+    "D_seed=5 | D_horizon=60 | D_regime=gfc | D_score=lac": 20.264869888475843,
+    "D_seed=3 | D_horizon=36 | D_regime=gfc | D_score=aps": 20.566037735849065,
+    "D_seed=7 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 20.959040959040966,
+    "D_seed=0 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 21.000000000000007,
+    "D_seed=1 | D_horizon=36 | D_regime=gfc | D_score=aps": 21.442786069651742,
+    "D_seed=2 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 21.755062680810035,
+    "D_seed=0 | D_horizon=60 | D_regime=gfc | D_score=lac": 22.44470314318976,
+    "D_seed=6 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 23.10171198388722,
+    "D_seed=1 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 23.319415448851778,
+    "D_seed=4 | D_horizon=60 | D_regime=gfc | D_score=lac": 23.608490566037744,
+    "D_seed=5 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 23.947858472998142,
+    "D_seed=7 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 24.067796610169502,
+    "D_seed=1 | D_horizon=60 | D_regime=gfc | D_score=lac": 24.159885112494017,
+    "D_seed=5 | D_horizon=36 | D_regime=gfc | D_score=lac": 24.3452380952381,
+    "D_seed=0 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 24.96402877697842,
+    "D_seed=6 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 25.115810674723072,
+    "D_seed=4 | D_horizon=36 | D_regime=gfc | D_score=lac": 25.349421820010065,
+    "D_seed=7 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 25.754245754245765,
+    "D_seed=0 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 26.79611650485437,
+    "D_seed=3 | D_horizon=60 | D_regime=post_gfc_calm | D_score=aps": 26.95977549111319,
+    "D_seed=5 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 27.08798017348204,
+    "D_seed=0 | D_horizon=36 | D_regime=gfc | D_score=lac": 28.205383848454645,
+    "D_seed=5 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 28.977135980746095,
+    "D_seed=3 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 29.178403755868555,
+    "D_seed=5 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 29.212598425196855,
+    "D_seed=2 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 29.339735894357744,
+    "D_seed=3 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 29.672591206735266,
+    "D_seed=6 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 29.940968122786305,
+    "D_seed=1 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 30.574712643678165,
+    "D_seed=5 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 30.744878957169462,
+    "D_seed=5 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 31.265822784810133,
+    "D_seed=7 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 31.276102088167058,
+    "D_seed=4 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 31.486097794822633,
+    "D_seed=6 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 31.59386068476978,
+    "D_seed=0 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 31.98487712665407,
+    "D_seed=3 | D_horizon=36 | D_regime=gfc | D_score=lac": 32.08540218470706,
+    "D_seed=1 | D_horizon=36 | D_regime=gfc | D_score=lac": 32.33830845771145,
+    "D_seed=2 | D_horizon=36 | D_regime=gfc | D_score=lac": 32.371239163692,
+    "D_seed=6 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 32.700922266139656,
+    "D_seed=7 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 32.74336283185841,
+    "D_seed=6 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 33.10344827586207,
+    "D_seed=0 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 33.10679611650486,
+    "D_seed=4 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 33.23741007194245,
+    "D_seed=4 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 33.69211514392992,
+    "D_seed=0 | D_horizon=60 | D_regime=covid_forbearance | D_score=aps": 34.17170495767836,
+    "D_seed=1 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 34.488517745302715,
+    "D_seed=3 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 35.75117370892019,
+    "D_seed=3 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 36.33245382585753,
+    "D_seed=2 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 37.65765765765766,
+    "D_seed=7 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 37.66129032258065,
+    "D_seed=2 | D_horizon=60 | D_regime=post_gfc_calm | D_score=lac": 37.66634522661524,
+    "D_seed=5 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 38.002406738868835,
+    "D_seed=4 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 38.249158249158256,
+    "D_seed=7 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 40.324825986078885,
+    "D_seed=7 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 40.707964601769916,
+    "D_seed=3 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 41.90476190476191,
+    "D_seed=1 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 41.95402298850575,
+    "D_seed=1 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 42.156862745098046,
+    "D_seed=6 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 42.31884057971015,
+    "D_seed=6 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 42.428842504743834,
+    "D_seed=1 | D_horizon=36 | D_regime=rate_shock | D_score=aps": 43.24110671936759,
+    "D_seed=6 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 43.44827586206897,
+    "D_seed=2 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 43.625450180072036,
+    "D_seed=2 | D_horizon=36 | D_regime=post_gfc_calm | D_score=aps": 44.6076794657763,
+    "D_seed=7 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 44.66753585397654,
+    "D_seed=0 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 45.17533252720678,
+    "D_seed=5 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 45.4275092936803,
+    "D_seed=5 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 45.748031496063,
+    "D_seed=5 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 45.822784810126585,
+    "D_seed=4 | D_horizon=60 | D_regime=covid_forbearance | D_score=lac": 47.146282973621105,
+    "D_seed=0 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 48.16546762589928,
+    "D_seed=0 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 49.625,
+    "D_seed=4 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 49.96245306633292,
+    "D_seed=3 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 50.28112449799198,
+    "D_seed=6 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 53.434535104364336,
+    "D_seed=4 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 53.872180451127825,
+    "D_seed=4 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 53.90572390572391,
+    "D_seed=3 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 54.010554089709764,
+    "D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 55.56390977443609,
+    "D_seed=2 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 57.09137709137709,
+    "D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=aps": 57.582846003898645,
+    "D_seed=2 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 60.300500834724545,
+    "D_seed=7 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 60.64516129032258,
+    "D_seed=3 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 60.952380952380956,
+    "D_seed=0 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 61.663516068052935,
+    "D_seed=1 | D_horizon=36 | D_regime=post_gfc_calm | D_score=lac": 63.72549019607844,
+    "D_seed=1 | D_horizon=36 | D_regime=rate_shock | D_score=lac": 66.42951251646905,
+    "D_seed=3 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 68.35341365461848,
+    "D_seed=4 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 68.53383458646617,
+    "D_seed=2 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 72.10526315789474,
+    "D_seed=1 | D_horizon=36 | D_regime=covid_forbearance | D_score=lac": 77.07602339181288
+   }
+  }
+ },
+ "published_bound_pp": [
+  14.0,
+  45.0
+ ],
+ "seed_mean_gaps_a0.1_lac": {
+  "gfc@36m": {
+   "mean_cov": 0.7335937211934466,
+   "mean_gap_pp": 16.640627880655344,
+   "n_seeds": 8
+  },
+  "post_gfc_calm@36m": {
+   "mean_cov": 0.5004366904154256,
+   "mean_gap_pp": 39.95633095845744,
+   "n_seeds": 8
+  },
+  "covid_forbearance@36m": {
+   "mean_cov": 0.39095466106380505,
+   "mean_gap_pp": 50.904533893619494,
+   "n_seeds": 8
+  },
+  "rate_shock@36m": {
+   "mean_cov": 0.572578989778219,
+   "mean_gap_pp": 32.742101022178105,
+   "n_seeds": 8
+  },
+  "gfc@60m": {
+   "mean_cov": 0.7844691906902435,
+   "mean_gap_pp": 11.553080930975657,
+   "n_seeds": 8
+  },
+  "post_gfc_calm@60m": {
+   "mean_cov": 0.6893547338771774,
+   "mean_gap_pp": 21.064526612282265,
+   "n_seeds": 8
+  },
+  "covid_forbearance@60m": {
+   "mean_cov": 0.620054832483619,
+   "mean_gap_pp": 27.9945167516381,
+   "n_seeds": 8
+  }
+ },
+ "control_covD_a0.1_lac_across_seeds": {
+  "36m": {
+   "mean": 0.8937213832688754,
+   "min": 0.8459016393442623,
+   "max": 0.939799331103679
+  },
+  "60m": {
+   "mean": 0.9009873237823038,
+   "min": 0.8619469026548673,
+   "max": 0.9218181818181819
+  }
+ }
+}

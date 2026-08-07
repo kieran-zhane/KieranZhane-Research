@@ -1,21 +1,27 @@
-"""Visual abstract for UK-8: predicted vs realised sector ranking slopegraph.
+"""Visual abstract for UK-8: predicted vs realised sector ranking slopegraph,
+coloured by the chart's three PRINTED risk-channel classes.
 
-Reads ONLY the processed pipeline outputs (no hard-coded statistics):
+Reads ONLY processed pipeline outputs and the verified v2 results object
+(no hard-coded statistics):
   data/processed/cbes_chart44_sectoral.csv     (authors' digitisation of BoE CBES Chart 4.4)
   data/processed/excess_by_cbes_sector.csv      (realised excess insolvencies, official definition)
-  data/processed/redteam_baseline_family_rho.csv (baseline-family bound; the pre-trend flip)
-  data/processed/redteam_rates_cbes.csv          (insolvency rates per active company)
+  data/processed/v2_chart44_classes.json        (printed classes, recovered from the raster)
+  results/v2_results.json                       (pre-shock placebo median, A4)
 
-The headline correlation, the sector-pre-trend flip and the rate-based correlation are all
-computed/loaded from the processed outputs at run time, so the figure cannot drift from the
-pipeline. The Rev 4 framing is the honest negative result (no positive information; sign not
-robust), not the withdrawn "inversion" claim.
+The pooled correlation, its exact permutation p, the within-class correlations
+and the placebo median are all computed/loaded at run time, so the figure
+cannot drift from the pipeline. The Rev 5 framing is the adjudicated one: the
+pooled negative is an artefact of crossing the three printed classes, within
+which the projected ordering is exactly right at this specification, and the
+same pooled negative appears in pre-shock windows (attacks/V2-ADJUDICATION.md).
 
 Output: manuscript/visual_abstract.png (300 dpi).
 
 Run:  .venv/bin/python manuscript/visual-abstract.py   (from the workspace root)
 """
 
+import json
+from itertools import permutations
 from pathlib import Path
 
 import matplotlib
@@ -41,20 +47,33 @@ assert len(df) == 7, f"expected 7 CBES sectors, got {len(df)}"
 df["rank_pred"] = df["late_action_pp"].rank(ascending=False).astype(int)
 df["rank_real"] = df["pct_excess"].rank(ascending=False).astype(int)
 
-rho, p = spearmanr(df["late_action_pp"], df["pct_excess"])
+rho, _asym_p = spearmanr(df["late_action_pp"], df["pct_excess"])
 
-# The bound on the sign, read from the pipeline (never hard-coded).
-family = pd.read_csv(PROCESSED / "redteam_baseline_family_rho.csv")
-flip_rho = float(
-    family.loc[family["baseline"].str.contains("Poisson", case=False), "spearman_rho"].iloc[0]
-)
+# exact two-sided permutation p (full enumeration, boundary in the tail)
+_y = df["pct_excess"].to_numpy()
+_x = df["late_action_pp"].to_numpy()
+_cnt = _tot = 0
+for _perm in permutations(range(7)):
+    _r = spearmanr(_x, _y[list(_perm)]).statistic
+    _tot += 1
+    if abs(_r) >= abs(rho) - 1e-9:
+        _cnt += 1
+p_exact = _cnt / _tot
 
-# Rate-based correlation, computed from the processed rate table.
-rates = pd.read_csv(PROCESSED / "redteam_rates_cbes.csv")
-rates = rates[rates["cbes_sector"] != "Rest of economy"]
-rate_df = cbes.merge(rates[["cbes_sector", "pct_excess_rate"]], on="cbes_sector", how="inner")
-assert len(rate_df) == 7, f"expected 7 CBES sectors for rates, got {len(rate_df)}"
-rate_rho, _ = spearmanr(rate_df["late_action_pp"], rate_df["pct_excess_rate"])
+# the printed classes, recovered from the raster (never a hand list)
+classes = json.loads((PROCESSED / "v2_chart44_classes.json").read_text())
+CLASS_IDX = dict(zip(classes["sector_order"], classes["class_index_by_bar"]))
+CLASS_NAME = {0: "Transition-vulnerable", 1: "Transition & physical",
+              2: "Physical-vulnerable"}
+df["cls"] = df["cbes_sector"].map(CLASS_IDX)
+within = {}
+for c, g in df.groupby("cls"):
+    within[c] = spearmanr(g["late_action_pp"], g["pct_excess"]).statistic
+
+# pre-shock placebo median (A4), from the verified v2 results object
+v2 = json.loads((ROOT / "results" / "v2_results.json").read_text())
+assert v2["paper"].startswith("UK-8"), "results object belongs to another paper"
+placebo_median = float(v2["attacks"]["A4"]["median_rho_all_late_action_values"])
 
 DISPLAY = {
     "Petrol and gas extraction, mining and quarrying": "Oil & gas extraction, mining",
@@ -66,13 +85,8 @@ DISPLAY = {
     "Forestry and fishing": "Forestry & fishing",
 }
 
-# Okabe-Ito accents on the four sectors that carry the anatomy; grey otherwise.
-ACCENT = {
-    "Manufacturing (food)": "#D55E00",
-    "Crop and animal production": "#E69F00",
-    "Petrol and gas extraction, mining and quarrying": "#0072B2",
-    "Manufacturing (other)": "#009E73",
-}
+# Okabe-Ito, one colour per PRINTED class.
+CLASS_COLOUR = {0: "#0072B2", 1: "#009E73", 2: "#D55E00"}
 GREY = "#999999"
 INK = "#1a1a1a"
 MUTED = "#555555"
@@ -82,15 +96,13 @@ fig, ax = plt.subplots(figsize=(10.0, 6.4))
 
 for _, r in df.iterrows():
     sector = r["cbes_sector"]
-    color = ACCENT.get(sector, GREY)
-    emphasised = sector in ACCENT
-    lw = 2.6 if emphasised else 1.8
+    color = CLASS_COLOUR[r["cls"]]
     ax.plot(
         [0, 1],
         [r["rank_pred"], r["rank_real"]],
         color=color,
-        lw=lw,
-        zorder=3 if emphasised else 2,
+        lw=2.2,
+        zorder=3,
         solid_capstyle="round",
     )
     ax.plot(
@@ -103,8 +115,6 @@ for _, r in df.iterrows():
         markeredgewidth=2,
         zorder=4,
     )
-    weight = "bold" if emphasised else "normal"
-    label_color = INK if emphasised else MUTED
     ax.text(
         -0.04,
         r["rank_pred"],
@@ -112,8 +122,7 @@ for _, r in df.iterrows():
         ha="right",
         va="center",
         fontsize=10.5,
-        color=label_color,
-        fontweight=weight,
+        color=INK,
     )
     ax.text(
         1.04,
@@ -122,9 +131,19 @@ for _, r in df.iterrows():
         ha="left",
         va="center",
         fontsize=10.5,
-        color=label_color,
-        fontweight=weight,
+        color=INK,
     )
+
+# class legend, in the printed order
+handles = [plt.Line2D([0], [0], color=CLASS_COLOUR[c], lw=2.2, marker="o",
+                      ms=7, markeredgecolor="white", markeredgewidth=1.5,
+                      label=f"{CLASS_NAME[c]}  (within-class ρ = {within[c]:+.2f})")
+           for c in (0, 1, 2)]
+ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, -0.16),
+          frameon=False, fontsize=8.5, ncol=3, columnspacing=1.2,
+          handletextpad=0.5,
+          title="risk-channel classes as printed on Chart 4.4",
+          title_fontsize=8.5)
 
 # column headers, anchored over the label columns to avoid collision at the centre
 ax.text(
@@ -149,13 +168,13 @@ ax.set_ylim(7.6, -0.9)  # rank 1 at top
 ax.axis("off")
 
 fig.suptitle(
-    "Backtesting a supervisory climate stress test: the sector ranking\ncarried no positive information about the energy crisis",
+    "Backtesting a supervisory climate stress test: pooling across the chart's\nprinted risk-channel classes manufactures the negative verdict",
     x=0.5, y=0.985, fontsize=14.5, fontweight="bold", color=INK,
 )
 ax.set_title(
-    f"Spearman ρ = {rho:.2f} (n = 7, p = {p:.2f}), not significant. The negative sign is not robust: "
-    f"it reverses to\n{flip_rho:+.2f} under sector-specific pre-trend counterfactuals and to "
-    f"{rate_rho:+.2f} on insolvency rates per active company.",
+    f"Pooled Spearman ρ = {rho:.2f} (n = 7, exact p = {p_exact:.2f}), but within every printed class the projected ordering\n"
+    f"matches the realised ordering exactly (ρ = {min(within.values()):+.2f}), and the same pooled negative appears in\n"
+    f"pre-shock placebo windows with no energy shock (median {placebo_median:+.2f}): the pooled sign is unidentified.",
     fontsize=10.5, color=MUTED, pad=24,
 )
 
@@ -172,10 +191,10 @@ fig.text(
     color=MUTED,
 )
 
-fig.subplots_adjust(left=0.24, right=0.76, top=0.82, bottom=0.12)
+fig.subplots_adjust(left=0.24, right=0.76, top=0.72, bottom=0.15)
 fig.savefig(OUT, dpi=300, facecolor="white")
 print(f"wrote {OUT}")
-print(f"headline Spearman rho = {rho:.3f}, p = {p:.4f}")
-print(f"sector pre-trend (Poisson) rho = {flip_rho:+.3f}")
-print(f"rate-based rho = {rate_rho:+.3f}")
-print(df[["cbes_sector", "late_action_pp", "rank_pred", "pct_excess", "rank_real"]].to_string(index=False))
+print(f"pooled Spearman rho = {rho:.3f}, exact permutation p = {p_exact:.4f}")
+print("within-class rho:", {CLASS_NAME[c]: round(v, 3) for c, v in within.items()})
+print(f"pre-shock placebo median (A4) = {placebo_median:+.3f}")
+print(df[["cbes_sector", "cls", "late_action_pp", "rank_pred", "pct_excess", "rank_real"]].to_string(index=False))

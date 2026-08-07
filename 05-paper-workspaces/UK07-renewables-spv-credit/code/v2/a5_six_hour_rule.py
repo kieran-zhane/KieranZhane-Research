@@ -1,4 +1,6 @@
 """A5. "The six-hour rule never once triggered while those deals were financed".
+(The quoted claim is the attack target; its unqualified wording was withdrawn at
+repair, 2026-08-07, and restated series-specific in the manuscript.)
 
 Falsification condition (A5): OVERTURNED if any cell using the contractually
 specified series (hourly IMRP) returns one or more qualifying episodes in

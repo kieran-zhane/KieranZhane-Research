@@ -1,0 +1,19 @@
+[H=36] cutoff 202209; observable test regimes ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
+  seed 0: ctrl covD=0.918 gfc covD=0.762
+  seed 1: ctrl covD=0.865 gfc covD=0.705
+  seed 2: ctrl covD=0.846 gfc covD=0.647
+  seed 3: ctrl covD=0.888 gfc covD=0.745
+  seed 4: ctrl covD=0.883 gfc covD=0.710
+  seed 5: ctrl covD=0.923 gfc covD=0.773
+  seed 6: ctrl covD=0.887 gfc covD=0.730
+  seed 7: ctrl covD=0.940 gfc covD=0.797
+[H=60] cutoff 202009; observable test regimes ['gfc', 'post_gfc_calm', 'covid_forbearance']
+  seed 0: ctrl covD=0.916 gfc covD=0.778
+  seed 1: ctrl covD=0.862 gfc covD=0.742
+  seed 2: ctrl covD=0.921 gfc covD=0.831
+  seed 3: ctrl covD=0.878 gfc covD=0.773
+  seed 4: ctrl covD=0.892 gfc covD=0.746
+  seed 5: ctrl covD=0.922 gfc covD=0.801
+  seed 6: ctrl covD=0.900 gfc covD=0.790
+  seed 7: ctrl covD=0.917 gfc covD=0.815
+DONE in 18.3s; 288 cell records -> results/envelope_cov_table.json

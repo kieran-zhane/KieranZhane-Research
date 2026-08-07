@@ -226,6 +226,7 @@ def main() -> dict:
     out = dict(attack="A2", seed=SEED, controls=ctl, admissible=admissible)
     if not admissible:
         out["verdict"] = "INADMISSIBLE"
+        # the quoted bound was withdrawn at repair (2026-08-07); see attacks/ENVELOPE-CHECK.md
         out["result"] = "attack deleted; claim 'bounded GBP 40.5-66.4 m' recorded UNTESTED"
         return out
 

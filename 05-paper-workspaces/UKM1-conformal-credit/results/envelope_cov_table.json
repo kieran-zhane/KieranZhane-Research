@@ -1,0 +1,2048 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "horizons": [
+  36,
+  60
+ ],
+ "alphas": [
+  0.1,
+  0.2
+ ],
+ "scores": [
+  "lac",
+  "aps"
+ ],
+ "regimes": [
+  "gfc",
+  "post_gfc_calm",
+  "covid_forbearance",
+  "rate_shock"
+ ],
+ "table": {
+  "0|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 331,
+   "cov_default": 0.918429003021148,
+   "cov_nondefault": 0.898810123014355,
+   "marginal": 0.89894
+  },
+  "0|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 2006,
+   "cov_default": 0.7622133599202393,
+   "cov_nondefault": 0.9260268303617616,
+   "marginal": 0.92055
+  },
+  "0|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 556,
+   "cov_default": 0.5503597122302158,
+   "cov_nondefault": 0.9822353811991118,
+   "marginal": 0.9782333333333333
+  },
+  "0|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 529,
+   "cov_default": 0.45179584120982985,
+   "cov_nondefault": 0.9934085520673942,
+   "marginal": 0.9886333333333334
+  },
+  "0|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 800,
+   "cov_default": 0.64625,
+   "cov_nondefault": 0.982652027027027,
+   "marginal": 0.9781666666666666
+  },
+  "0|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 331,
+   "cov_default": 0.7885196374622356,
+   "cov_nondefault": 0.8001167730375083,
+   "marginal": 0.80004
+  },
+  "0|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 2006,
+   "cov_default": 0.5179461615154536,
+   "cov_nondefault": 0.8263441045625409,
+   "marginal": 0.8160333333333334
+  },
+  "0|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 556,
+   "cov_default": 0.3183453237410072,
+   "cov_nondefault": 0.9281845097907274,
+   "marginal": 0.9225333333333333
+  },
+  "0|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 529,
+   "cov_default": 0.1833648393194707,
+   "cov_nondefault": 0.953372231844092,
+   "marginal": 0.9465833333333333
+  },
+  "0|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 800,
+   "cov_default": 0.30375,
+   "cov_nondefault": 0.9076182432432433,
+   "marginal": 0.8995666666666666
+  },
+  "0|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 331,
+   "cov_default": 0.918429003021148,
+   "cov_nondefault": 0.8997362540014898,
+   "marginal": 0.89986
+  },
+  "0|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 2006,
+   "cov_default": 0.8110667996011964,
+   "cov_nondefault": 0.8986964168707108,
+   "marginal": 0.8957666666666667
+  },
+  "0|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 556,
+   "cov_default": 0.7158273381294964,
+   "cov_nondefault": 0.8973151201130476,
+   "marginal": 0.8956333333333333
+  },
+  "0|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 529,
+   "cov_default": 0.6710775047258979,
+   "cov_nondefault": 0.8972104050713793,
+   "marginal": 0.8952166666666667
+  },
+  "0|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 800,
+   "cov_default": 0.755,
+   "cov_nondefault": 0.8978547297297297,
+   "marginal": 0.89595
+  },
+  "0|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 331,
+   "cov_default": 0.7945619335347432,
+   "cov_nondefault": 0.8003382391431275,
+   "marginal": 0.8003
+  },
+  "0|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 2006,
+   "cov_default": 0.6824526420737786,
+   "cov_nondefault": 0.7994964996378936,
+   "marginal": 0.7955833333333333
+  },
+  "0|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 556,
+   "cov_default": 0.5503597122302158,
+   "cov_nondefault": 0.7977928806944351,
+   "marginal": 0.7955
+  },
+  "0|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 529,
+   "cov_default": 0.48015122873345933,
+   "cov_nondefault": 0.797817423618234,
+   "marginal": 0.7950166666666667
+  },
+  "0|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 800,
+   "cov_default": 0.59,
+   "cov_nondefault": 0.7978716216216216,
+   "marginal": 0.7951
+  },
+  "1|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 304,
+   "cov_default": 0.8651315789473685,
+   "cov_nondefault": 0.9003139085640696,
+   "marginal": 0.9001
+  },
+  "1|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 2010,
+   "cov_default": 0.7049751243781095,
+   "cov_nondefault": 0.9308673909294706,
+   "marginal": 0.9233
+  },
+  "1|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 510,
+   "cov_default": 0.39215686274509803,
+   "cov_nondefault": 0.979341065725332,
+   "marginal": 0.97435
+  },
+  "1|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 513,
+   "cov_default": 0.21832358674463936,
+   "cov_nondefault": 0.9953267100374872,
+   "marginal": 0.9886833333333334
+  },
+  "1|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.42028985507246375,
+   "cov_nondefault": 0.9888084265964451,
+   "marginal": 0.9816166666666667
+  },
+  "1|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 304,
+   "cov_default": 0.743421052631579,
+   "cov_nondefault": 0.8017345460399228,
+   "marginal": 0.80138
+  },
+  "1|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 2010,
+   "cov_default": 0.4766169154228856,
+   "cov_nondefault": 0.8353509225728574,
+   "marginal": 0.8233333333333334
+  },
+  "1|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 510,
+   "cov_default": 0.1627450980392157,
+   "cov_nondefault": 0.9589174651201883,
+   "marginal": 0.95215
+  },
+  "1|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 513,
+   "cov_default": 0.029239766081871343,
+   "cov_nondefault": 0.9890732428934053,
+   "marginal": 0.9808666666666667
+  },
+  "1|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.13570487483530963,
+   "cov_nondefault": 0.9542884151179082,
+   "marginal": 0.9439333333333333
+  },
+  "1|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 304,
+   "cov_default": 0.8782894736842105,
+   "cov_nondefault": 0.8998510946555055,
+   "marginal": 0.89972
+  },
+  "1|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 2010,
+   "cov_default": 0.7671641791044777,
+   "cov_nondefault": 0.8988446283842042,
+   "marginal": 0.8944333333333333
+  },
+  "1|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 510,
+   "cov_default": 0.6039215686274509,
+   "cov_nondefault": 0.8967893763657757,
+   "marginal": 0.8943
+  },
+  "1|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 513,
+   "cov_default": 0.5224171539961013,
+   "cov_nondefault": 0.8961285659051558,
+   "marginal": 0.8929333333333334
+  },
+  "1|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.6416337285902504,
+   "cov_nondefault": 0.8971826944177175,
+   "marginal": 0.89395
+  },
+  "1|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 304,
+   "cov_default": 0.7730263157894737,
+   "cov_nondefault": 0.7997223116548615,
+   "marginal": 0.79956
+  },
+  "1|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 2010,
+   "cov_default": 0.5855721393034826,
+   "cov_nondefault": 0.7991377823762718,
+   "marginal": 0.7919833333333334
+  },
+  "1|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 510,
+   "cov_default": 0.3784313725490196,
+   "cov_nondefault": 0.7972768532526475,
+   "marginal": 0.7937166666666666
+  },
+  "1|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 513,
+   "cov_default": 0.22417153996101363,
+   "cov_nondefault": 0.7963588683241717,
+   "marginal": 0.7914666666666667
+  },
+  "1|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.3675889328063241,
+   "cov_nondefault": 0.7973531844499586,
+   "marginal": 0.7919166666666667
+  },
+  "2|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 305,
+   "cov_default": 0.8459016393442623,
+   "cov_nondefault": 0.8999899386256163,
+   "marginal": 0.89966
+  },
+  "2|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 1961,
+   "cov_default": 0.6471188169301377,
+   "cov_nondefault": 0.9270662830165923,
+   "marginal": 0.9179166666666667
+  },
+  "2|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 599,
+   "cov_default": 0.34724540901502504,
+   "cov_nondefault": 0.9798488240938704,
+   "marginal": 0.9735333333333334
+  },
+  "2|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.15977443609022557,
+   "cov_nondefault": 0.988380305374319,
+   "marginal": 0.9810333333333333
+  },
+  "2|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 777,
+   "cov_default": 0.40025740025740025,
+   "cov_nondefault": 0.9729328132651166,
+   "marginal": 0.9655166666666667
+  },
+  "2|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 305,
+   "cov_default": 0.7672131147540984,
+   "cov_nondefault": 0.8013482241674212,
+   "marginal": 0.80114
+  },
+  "2|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 1961,
+   "cov_default": 0.47628760836308004,
+   "cov_nondefault": 0.8325264046589362,
+   "marginal": 0.8208833333333333
+  },
+  "2|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 599,
+   "cov_default": 0.19699499165275458,
+   "cov_nondefault": 0.9490412619316173,
+   "marginal": 0.9415333333333333
+  },
+  "2|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.07894736842105263,
+   "cov_nondefault": 0.96739422882895,
+   "marginal": 0.9595166666666667
+  },
+  "2|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 777,
+   "cov_default": 0.22908622908622908,
+   "cov_nondefault": 0.9221417354743934,
+   "marginal": 0.9131666666666667
+  },
+  "2|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 305,
+   "cov_default": 0.9180327868852459,
+   "cov_nondefault": 0.8998289566354764,
+   "marginal": 0.89994
+  },
+  "2|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 1961,
+   "cov_default": 0.7995920448750637,
+   "cov_nondefault": 0.8986715829011527,
+   "marginal": 0.8954333333333333
+  },
+  "2|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 599,
+   "cov_default": 0.6210350584307178,
+   "cov_nondefault": 0.8963653810541911,
+   "marginal": 0.8936166666666666
+  },
+  "2|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.5244360902255639,
+   "cov_nondefault": 0.895775879464586,
+   "marginal": 0.8924833333333333
+  },
+  "2|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 777,
+   "cov_default": 0.6795366795366795,
+   "cov_nondefault": 0.8969488205595799,
+   "marginal": 0.8941333333333333
+  },
+  "2|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 305,
+   "cov_default": 0.7573770491803279,
+   "cov_nondefault": 0.8003018412315123,
+   "marginal": 0.80004
+  },
+  "2|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 1961,
+   "cov_default": 0.6160122386537481,
+   "cov_nondefault": 0.7984286428091456,
+   "marginal": 0.7924666666666667
+  },
+  "2|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 599,
+   "cov_default": 0.35392320534223703,
+   "cov_nondefault": 0.796989949664147,
+   "marginal": 0.7925666666666666
+  },
+  "2|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.24436090225563908,
+   "cov_nondefault": 0.7966301204008879,
+   "marginal": 0.7917333333333333
+  },
+  "2|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 777,
+   "cov_default": 0.42342342342342343,
+   "cov_nondefault": 0.7974097901153269,
+   "marginal": 0.7925666666666666
+  },
+  "3|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 303,
+   "cov_default": 0.8877887788778878,
+   "cov_nondefault": 0.8992695736161136,
+   "marginal": 0.8992
+  },
+  "3|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 2014,
+   "cov_default": 0.7447864945382324,
+   "cov_nondefault": 0.9281205808298555,
+   "marginal": 0.9219666666666667
+  },
+  "3|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 588,
+   "cov_default": 0.5238095238095238,
+   "cov_nondefault": 0.9794822594762,
+   "marginal": 0.9750166666666666
+  },
+  "3|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 498,
+   "cov_default": 0.42971887550200805,
+   "cov_nondefault": 0.9892776713387785,
+   "marginal": 0.9846333333333334
+  },
+  "3|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 758,
+   "cov_default": 0.6147757255936676,
+   "cov_nondefault": 0.9776172310185341,
+   "marginal": 0.9730333333333333
+  },
+  "3|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 303,
+   "cov_default": 0.7524752475247525,
+   "cov_nondefault": 0.7972915870173249,
+   "marginal": 0.79702
+  },
+  "3|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 2014,
+   "cov_default": 0.4791459781529295,
+   "cov_nondefault": 0.8276825440623599,
+   "marginal": 0.8159833333333333
+  },
+  "3|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 588,
+   "cov_default": 0.19047619047619047,
+   "cov_nondefault": 0.9437992324782872,
+   "marginal": 0.9364166666666667
+  },
+  "3|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 498,
+   "cov_default": 0.11646586345381527,
+   "cov_nondefault": 0.9627743605256966,
+   "marginal": 0.95575
+  },
+  "3|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 758,
+   "cov_default": 0.2598944591029024,
+   "cov_nondefault": 0.9114310793018466,
+   "marginal": 0.9032
+  },
+  "3|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 303,
+   "cov_default": 0.8712871287128713,
+   "cov_nondefault": 0.9003561583194156,
+   "marginal": 0.90018
+  },
+  "3|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 2014,
+   "cov_default": 0.7571996027805362,
+   "cov_nondefault": 0.8991480702238471,
+   "marginal": 0.8943833333333333
+  },
+  "3|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 588,
+   "cov_default": 0.6054421768707483,
+   "cov_nondefault": 0.8975291186965596,
+   "marginal": 0.8946666666666667
+  },
+  "3|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 498,
+   "cov_default": 0.5281124497991968,
+   "cov_nondefault": 0.8968606097274041,
+   "marginal": 0.8938
+  },
+  "3|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 758,
+   "cov_default": 0.683377308707124,
+   "cov_nondefault": 0.8978427466999763,
+   "marginal": 0.8951333333333333
+  },
+  "3|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 303,
+   "cov_default": 0.7491749174917491,
+   "cov_nondefault": 0.7999476829587299,
+   "marginal": 0.79964
+  },
+  "3|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 2014,
+   "cov_default": 0.5943396226415094,
+   "cov_nondefault": 0.799089435380954,
+   "marginal": 0.7922166666666667
+  },
+  "3|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 588,
+   "cov_default": 0.38095238095238093,
+   "cov_nondefault": 0.797818622500505,
+   "marginal": 0.7937333333333333
+  },
+  "3|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 498,
+   "cov_default": 0.2971887550200803,
+   "cov_nondefault": 0.7970656448522738,
+   "marginal": 0.7929166666666667
+  },
+  "3|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 758,
+   "cov_default": 0.4366754617414248,
+   "cov_nondefault": 0.7979305222646096,
+   "marginal": 0.7933666666666667
+  },
+  "4|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 309,
+   "cov_default": 0.883495145631068,
+   "cov_nondefault": 0.8994385301161176,
+   "marginal": 0.89934
+  },
+  "4|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 1989,
+   "cov_default": 0.7104072398190046,
+   "cov_nondefault": 0.9268069848821775,
+   "marginal": 0.9196333333333333
+  },
+  "4|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 594,
+   "cov_default": 0.44276094276094274,
+   "cov_nondefault": 0.9797663535669797,
+   "marginal": 0.97445
+  },
+  "4|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.28383458646616544,
+   "cov_nondefault": 0.9867996233268312,
+   "marginal": 0.9805666666666667
+  },
+  "4|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 799,
+   "cov_default": 0.5331664580725908,
+   "cov_nondefault": 0.9773821388152227,
+   "marginal": 0.9714666666666667
+  },
+  "4|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 309,
+   "cov_default": 0.8122977346278317,
+   "cov_nondefault": 0.80048700972007,
+   "marginal": 0.80056
+  },
+  "4|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 1989,
+   "cov_default": 0.5465057817998994,
+   "cov_nondefault": 0.8292565203151127,
+   "marginal": 0.8198833333333333
+  },
+  "4|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 594,
+   "cov_default": 0.2609427609427609,
+   "cov_nondefault": 0.9508635491364509,
+   "marginal": 0.9440333333333333
+  },
+  "4|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.11466165413533834,
+   "cov_nondefault": 0.9705051456245376,
+   "marginal": 0.9629166666666666
+  },
+  "4|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 799,
+   "cov_default": 0.30037546933667086,
+   "cov_nondefault": 0.9286160706744818,
+   "marginal": 0.92025
+  },
+  "4|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 309,
+   "cov_default": 0.912621359223301,
+   "cov_nondefault": 0.8997806443822826,
+   "marginal": 0.89986
+  },
+  "4|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 1989,
+   "cov_default": 0.7782805429864253,
+   "cov_nondefault": 0.8997259140507835,
+   "marginal": 0.8957
+  },
+  "4|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 594,
+   "cov_default": 0.5925925925925926,
+   "cov_nondefault": 0.8973672692993974,
+   "marginal": 0.89435
+  },
+  "4|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.4567669172932331,
+   "cov_nondefault": 0.8969866146498957,
+   "marginal": 0.8930833333333333
+  },
+  "4|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 799,
+   "cov_default": 0.6833541927409261,
+   "cov_nondefault": 0.8976875390618402,
+   "marginal": 0.8948333333333334
+  },
+  "4|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 309,
+   "cov_default": 0.8187702265372169,
+   "cov_nondefault": 0.799581413133163,
+   "marginal": 0.7997
+  },
+  "4|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 1989,
+   "cov_default": 0.6239316239316239,
+   "cov_nondefault": 0.7988657323611039,
+   "marginal": 0.7930666666666667
+  },
+  "4|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 594,
+   "cov_default": 0.4175084175084175,
+   "cov_nondefault": 0.7974783691882975,
+   "marginal": 0.7937166666666666
+  },
+  "4|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 532,
+   "cov_default": 0.26127819548872183,
+   "cov_nondefault": 0.7974204614246317,
+   "marginal": 0.7926666666666666
+  },
+  "4|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 799,
+   "cov_default": 0.46307884856070086,
+   "cov_nondefault": 0.79826354284556,
+   "marginal": 0.7938
+  },
+  "5|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 297,
+   "cov_default": 0.9225589225589226,
+   "cov_nondefault": 0.8991408969277508,
+   "marginal": 0.89928
+  },
+  "5|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 2016,
+   "cov_default": 0.7728174603174603,
+   "cov_nondefault": 0.9248758278145696,
+   "marginal": 0.9197666666666666
+  },
+  "5|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 632,
+   "cov_default": 0.5854430379746836,
+   "cov_nondefault": 0.9240163050801778,
+   "marginal": 0.92045
+  },
+  "5|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 508,
+   "cov_default": 0.6377952755905512,
+   "cov_nondefault": 0.8511060310630001,
+   "marginal": 0.8493
+  },
+  "5|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 807,
+   "cov_default": 0.6902106567534076,
+   "cov_nondefault": 0.9358032199753349,
+   "marginal": 0.9325
+  },
+  "5|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 297,
+   "cov_default": 0.8080808080808081,
+   "cov_nondefault": 0.8008168521014828,
+   "marginal": 0.80086
+  },
+  "5|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 2016,
+   "cov_default": 0.5565476190476191,
+   "cov_nondefault": 0.829487444812362,
+   "marginal": 0.8203166666666667
+  },
+  "5|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 632,
+   "cov_default": 0.34177215189873417,
+   "cov_nondefault": 0.8770549791133271,
+   "marginal": 0.8714166666666666
+  },
+  "5|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 508,
+   "cov_default": 0.3425196850393701,
+   "cov_nondefault": 0.8110166072749277,
+   "marginal": 0.80705
+  },
+  "5|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 807,
+   "cov_default": 0.34572490706319703,
+   "cov_nondefault": 0.8670450897910226,
+   "marginal": 0.8600333333333333
+  },
+  "5|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 297,
+   "cov_default": 0.9023569023569024,
+   "cov_nondefault": 0.8991610164376396,
+   "marginal": 0.89918
+  },
+  "5|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 2016,
+   "cov_default": 0.8159722222222222,
+   "cov_nondefault": 0.8992653145695364,
+   "marginal": 0.8964666666666666
+  },
+  "5|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 632,
+   "cov_default": 0.6977848101265823,
+   "cov_nondefault": 0.8997776579975745,
+   "marginal": 0.89765
+  },
+  "5|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 508,
+   "cov_default": 0.7204724409448819,
+   "cov_nondefault": 0.9019700127748269,
+   "marginal": 0.9004333333333333
+  },
+  "5|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 807,
+   "cov_default": 0.7509293680297398,
+   "cov_nondefault": 0.8999881742773639,
+   "marginal": 0.8979833333333334
+  },
+  "5|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 297,
+   "cov_default": 0.8080808080808081,
+   "cov_nondefault": 0.7990060962114963,
+   "marginal": 0.79906
+  },
+  "5|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 2016,
+   "cov_default": 0.6403769841269841,
+   "cov_nondefault": 0.7988238134657837,
+   "marginal": 0.7935
+  },
+  "5|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 632,
+   "cov_default": 0.4873417721518987,
+   "cov_nondefault": 0.7997069128149845,
+   "marginal": 0.7964166666666667
+  },
+  "5|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 508,
+   "cov_default": 0.5078740157480315,
+   "cov_nondefault": 0.8015531500033618,
+   "marginal": 0.7990666666666667
+  },
+  "5|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 807,
+   "cov_default": 0.5291201982651796,
+   "cov_nondefault": 0.7993174868650009,
+   "marginal": 0.7956833333333333
+  },
+  "6|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 300,
+   "cov_default": 0.8866666666666667,
+   "cov_nondefault": 0.9009859154929577,
+   "marginal": 0.9009
+  },
+  "6|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 1952,
+   "cov_default": 0.7295081967213115,
+   "cov_nondefault": 0.9213065049614112,
+   "marginal": 0.9150666666666667
+  },
+  "6|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 580,
+   "cov_default": 0.5086206896551724,
+   "cov_nondefault": 0.9746045102659038,
+   "marginal": 0.9701
+  },
+  "6|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 527,
+   "cov_default": 0.4060721062618596,
+   "cov_nondefault": 0.980982967060683,
+   "marginal": 0.9759333333333333
+  },
+  "6|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.5559947299077734,
+   "cov_nondefault": 0.9697675596293108,
+   "marginal": 0.9645333333333334
+  },
+  "6|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 300,
+   "cov_default": 0.84,
+   "cov_nondefault": 0.8004426559356137,
+   "marginal": 0.80068
+  },
+  "6|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 1952,
+   "cov_default": 0.5988729508196722,
+   "cov_nondefault": 0.8139126240352812,
+   "marginal": 0.8069166666666666
+  },
+  "6|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 580,
+   "cov_default": 0.36551724137931035,
+   "cov_nondefault": 0.9196061932009424,
+   "marginal": 0.91425
+  },
+  "6|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 527,
+   "cov_default": 0.2656546489563567,
+   "cov_nondefault": 0.944865737393439,
+   "marginal": 0.9389
+  },
+  "6|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.37681159420289856,
+   "cov_nondefault": 0.8969294913995375,
+   "marginal": 0.89035
+  },
+  "6|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 300,
+   "cov_default": 0.8766666666666667,
+   "cov_nondefault": 0.8997183098591549,
+   "marginal": 0.89958
+  },
+  "6|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 1952,
+   "cov_default": 0.7617827868852459,
+   "cov_nondefault": 0.8990146085997794,
+   "marginal": 0.89455
+  },
+  "6|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 580,
+   "cov_default": 0.5793103448275863,
+   "cov_nondefault": 0.8967687647256816,
+   "marginal": 0.8937
+  },
+  "6|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 527,
+   "cov_default": 0.4990512333965844,
+   "cov_nondefault": 0.8960536714139189,
+   "marginal": 0.8925666666666666
+  },
+  "6|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.6376811594202898,
+   "cov_nondefault": 0.8977566212589254,
+   "marginal": 0.8944666666666666
+  },
+  "6|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 300,
+   "cov_default": 0.81,
+   "cov_nondefault": 0.7988933601609658,
+   "marginal": 0.79896
+  },
+  "6|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 1952,
+   "cov_default": 0.6480532786885246,
+   "cov_nondefault": 0.7992867971334069,
+   "marginal": 0.7943666666666667
+  },
+  "6|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 580,
+   "cov_default": 0.4689655172413793,
+   "cov_nondefault": 0.796634129922585,
+   "marginal": 0.7934666666666667
+  },
+  "6|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 527,
+   "cov_default": 0.3757115749525617,
+   "cov_nondefault": 0.7961932305415903,
+   "marginal": 0.7925
+  },
+  "6|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 759,
+   "cov_default": 0.47299077733860345,
+   "cov_nondefault": 0.7980790331020746,
+   "marginal": 0.7939666666666667
+  },
+  "7|36|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 299,
+   "cov_default": 0.939799331103679,
+   "cov_nondefault": 0.8988149131808213,
+   "marginal": 0.89906
+  },
+  "7|36|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 1950,
+   "cov_default": 0.796923076923077,
+   "cov_nondefault": 0.9272868217054263,
+   "marginal": 0.92305
+  },
+  "7|36|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 565,
+   "cov_default": 0.6530973451327433,
+   "cov_nondefault": 0.9741734668124842,
+   "marginal": 0.97115
+  },
+  "7|36|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 496,
+   "cov_default": 0.5403225806451613,
+   "cov_nondefault": 0.988303307340683,
+   "marginal": 0.9846
+  },
+  "7|36|0.1|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 767,
+   "cov_default": 0.7196870925684485,
+   "cov_nondefault": 0.9744905711343339,
+   "marginal": 0.9712333333333333
+  },
+  "7|36|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 299,
+   "cov_default": 0.8361204013377926,
+   "cov_nondefault": 0.8000241443834128,
+   "marginal": 0.80024
+  },
+  "7|36|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 1950,
+   "cov_default": 0.6005128205128205,
+   "cov_nondefault": 0.8286821705426357,
+   "marginal": 0.8212666666666667
+  },
+  "7|36|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 565,
+   "cov_default": 0.3929203539823009,
+   "cov_nondefault": 0.9291494910406326,
+   "marginal": 0.9241
+  },
+  "7|36|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 496,
+   "cov_default": 0.1935483870967742,
+   "cov_nondefault": 0.9577339338531864,
+   "marginal": 0.9514166666666667
+  },
+  "7|36|0.2|lac|rate_shock": {
+   "n": 60000,
+   "n_def": 767,
+   "cov_default": 0.3533246414602347,
+   "cov_nondefault": 0.920230277041514,
+   "marginal": 0.9129833333333334
+  },
+  "7|36|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 299,
+   "cov_default": 0.9464882943143813,
+   "cov_nondefault": 0.9007263435343353,
+   "marginal": 0.901
+  },
+  "7|36|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 1950,
+   "cov_default": 0.8297435897435897,
+   "cov_nondefault": 0.8996382428940568,
+   "marginal": 0.8973666666666666
+  },
+  "7|36|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 565,
+   "cov_default": 0.720353982300885,
+   "cov_nondefault": 0.8980230503911837,
+   "marginal": 0.89635
+  },
+  "7|36|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 496,
+   "cov_default": 0.6592741935483871,
+   "cov_nondefault": 0.8970657434794299,
+   "marginal": 0.8951
+  },
+  "7|36|0.1|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 767,
+   "cov_default": 0.7796610169491526,
+   "cov_nondefault": 0.8980804619046815,
+   "marginal": 0.8965666666666666
+  },
+  "7|36|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 299,
+   "cov_default": 0.8528428093645485,
+   "cov_nondefault": 0.8007685962053077,
+   "marginal": 0.80108
+  },
+  "7|36|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 1950,
+   "cov_default": 0.662051282051282,
+   "cov_nondefault": 0.7994315245478036,
+   "marginal": 0.7949666666666667
+  },
+  "7|36|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 565,
+   "cov_default": 0.4725663716814159,
+   "cov_nondefault": 0.7978800370152267,
+   "marginal": 0.7948166666666666
+  },
+  "7|36|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 496,
+   "cov_default": 0.42338709677419356,
+   "cov_nondefault": 0.796887604194676,
+   "marginal": 0.7938
+  },
+  "7|36|0.2|aps|rate_shock": {
+   "n": 60000,
+   "n_def": 767,
+   "cov_default": 0.559322033898305,
+   "cov_nondefault": 0.7978491719143045,
+   "marginal": 0.7948
+  },
+  "0|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 559,
+   "cov_default": 0.9159212880143113,
+   "cov_nondefault": 0.8970692340365284,
+   "marginal": 0.89728
+  },
+  "0|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4295,
+   "cov_default": 0.7776484284051223,
+   "cov_nondefault": 0.9122520420070012,
+   "marginal": 0.9026166666666666
+  },
+  "0|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1030,
+   "cov_default": 0.6466019417475728,
+   "cov_nondefault": 0.9586060708835001,
+   "marginal": 0.95325
+  },
+  "0|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 827,
+   "cov_default": 0.5707376058041113,
+   "cov_nondefault": 0.9723015564531121,
+   "marginal": 0.9667666666666667
+  },
+  "0|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 559,
+   "cov_default": 0.7924865831842576,
+   "cov_nondefault": 0.7968892214963289,
+   "marginal": 0.79684
+  },
+  "0|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4295,
+   "cov_default": 0.5755529685681025,
+   "cov_nondefault": 0.8068755048918409,
+   "marginal": 0.7903166666666667
+  },
+  "0|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1030,
+   "cov_default": 0.46893203883495144,
+   "cov_nondefault": 0.8868746820417162,
+   "marginal": 0.8797
+  },
+  "0|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 827,
+   "cov_default": 0.3482466747279323,
+   "cov_nondefault": 0.9155865005999357,
+   "marginal": 0.9077666666666667
+  },
+  "0|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 559,
+   "cov_default": 0.8944543828264758,
+   "cov_nondefault": 0.9002447361501588,
+   "marginal": 0.90018
+  },
+  "0|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4295,
+   "cov_default": 0.8081490104772991,
+   "cov_nondefault": 0.8991831971995332,
+   "marginal": 0.8926666666666667
+  },
+  "0|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1030,
+   "cov_default": 0.7135922330097088,
+   "cov_nondefault": 0.8959131761912837,
+   "marginal": 0.8927833333333334
+  },
+  "0|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 827,
+   "cov_default": 0.6384522370012092,
+   "cov_nondefault": 0.8946140976458858,
+   "marginal": 0.8910833333333333
+  },
+  "0|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 559,
+   "cov_default": 0.7996422182468694,
+   "cov_nondefault": 0.8009748993750127,
+   "marginal": 0.80096
+  },
+  "0|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4295,
+   "cov_default": 0.6547147846332946,
+   "cov_nondefault": 0.7999640965801993,
+   "marginal": 0.7895666666666666
+  },
+  "0|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1030,
+   "cov_default": 0.5320388349514563,
+   "cov_nondefault": 0.7965066983211803,
+   "marginal": 0.7919666666666667
+  },
+  "0|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 827,
+   "cov_default": 0.45828295042321643,
+   "cov_nondefault": 0.795903537086171,
+   "marginal": 0.79125
+  },
+  "1|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 565,
+   "cov_default": 0.8619469026548673,
+   "cov_nondefault": 0.8983513704864974,
+   "marginal": 0.89794
+  },
+  "1|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4178,
+   "cov_default": 0.7424605074198181,
+   "cov_nondefault": 0.9067751065888001,
+   "marginal": 0.8953333333333333
+  },
+  "1|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 958,
+   "cov_default": 0.662839248434238,
+   "cov_nondefault": 0.9403475492022628,
+   "marginal": 0.9359166666666666
+  },
+  "1|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 870,
+   "cov_default": 0.5942528735632184,
+   "cov_nondefault": 0.9397260273972603,
+   "marginal": 0.9347166666666666
+  },
+  "1|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 565,
+   "cov_default": 0.7716814159292036,
+   "cov_nondefault": 0.7987660564377466,
+   "marginal": 0.79846
+  },
+  "1|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4178,
+   "cov_default": 0.5584011488750599,
+   "cov_nondefault": 0.7929848446848913,
+   "marginal": 0.77665
+  },
+  "1|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 958,
+   "cov_default": 0.4551148225469729,
+   "cov_nondefault": 0.8685681379357068,
+   "marginal": 0.8619666666666667
+  },
+  "1|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 870,
+   "cov_default": 0.38045977011494253,
+   "cov_nondefault": 0.8714189074919668,
+   "marginal": 0.8643
+  },
+  "1|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 565,
+   "cov_default": 0.904424778761062,
+   "cov_nondefault": 0.9003135430363103,
+   "marginal": 0.90036
+  },
+  "1|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4178,
+   "cov_default": 0.8104356151268549,
+   "cov_nondefault": 0.8999677546487048,
+   "marginal": 0.8937333333333334
+  },
+  "1|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 958,
+   "cov_default": 0.7818371607515657,
+   "cov_nondefault": 0.8972257037363233,
+   "marginal": 0.8953833333333333
+  },
+  "1|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 870,
+   "cov_default": 0.7402298850574712,
+   "cov_nondefault": 0.8985117537628953,
+   "marginal": 0.8962166666666667
+  },
+  "1|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 565,
+   "cov_default": 0.7699115044247787,
+   "cov_nondefault": 0.7996156569232326,
+   "marginal": 0.79928
+  },
+  "1|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4178,
+   "cov_default": 0.6258975586404979,
+   "cov_nondefault": 0.8001504783060442,
+   "marginal": 0.7880166666666667
+  },
+  "1|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 958,
+   "cov_default": 0.5668058455114823,
+   "cov_nondefault": 0.7981267572236713,
+   "marginal": 0.7944333333333333
+  },
+  "1|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 870,
+   "cov_default": 0.4942528735632184,
+   "cov_nondefault": 0.7980551327583291,
+   "marginal": 0.79365
+  },
+  "2|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 532,
+   "cov_default": 0.9210526315789473,
+   "cov_nondefault": 0.9023611223417158,
+   "marginal": 0.90256
+  },
+  "2|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4229,
+   "cov_default": 0.8309292977063135,
+   "cov_nondefault": 0.9106704201108102,
+   "marginal": 0.90505
+  },
+  "2|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1037,
+   "cov_default": 0.7107039537126326,
+   "cov_nondefault": 0.9574309312619779,
+   "marginal": 0.9531666666666667
+  },
+  "2|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 833,
+   "cov_default": 0.6770708283313326,
+   "cov_nondefault": 0.963205841093853,
+   "marginal": 0.9592333333333334
+  },
+  "2|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 532,
+   "cov_default": 0.8157894736842105,
+   "cov_nondefault": 0.8006387967979299,
+   "marginal": 0.8008
+  },
+  "2|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4229,
+   "cov_default": 0.6020335776779381,
+   "cov_nondefault": 0.805400656255043,
+   "marginal": 0.7910666666666667
+  },
+  "2|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1037,
+   "cov_default": 0.42333654773384766,
+   "cov_nondefault": 0.8938317249800722,
+   "marginal": 0.8857
+  },
+  "2|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 833,
+   "cov_default": 0.3637454981992797,
+   "cov_nondefault": 0.9062315141886524,
+   "marginal": 0.8987
+  },
+  "2|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 532,
+   "cov_default": 0.9135338345864662,
+   "cov_nondefault": 0.8997331608312444,
+   "marginal": 0.89988
+  },
+  "2|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4229,
+   "cov_default": 0.8262000472925042,
+   "cov_nondefault": 0.8996431837334815,
+   "marginal": 0.8944666666666666
+  },
+  "2|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1037,
+   "cov_default": 0.7540983606557377,
+   "cov_nondefault": 0.8959347387344606,
+   "marginal": 0.8934833333333333
+  },
+  "2|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 833,
+   "cov_default": 0.6902761104441777,
+   "cov_nondefault": 0.8958879104906451,
+   "marginal": 0.8930333333333333
+  },
+  "2|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 532,
+   "cov_default": 0.8157894736842105,
+   "cov_nondefault": 0.8010430985687718,
+   "marginal": 0.8012
+  },
+  "2|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4229,
+   "cov_default": 0.6883423977299598,
+   "cov_nondefault": 0.8000932384214018,
+   "marginal": 0.7922166666666667
+  },
+  "2|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1037,
+   "cov_default": 0.5824493731918997,
+   "cov_nondefault": 0.7970591727015247,
+   "marginal": 0.79335
+  },
+  "2|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 833,
+   "cov_default": 0.5066026410564226,
+   "cov_nondefault": 0.7976236753595755,
+   "marginal": 0.7935833333333333
+  },
+  "3|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 531,
+   "cov_default": 0.8775894538606404,
+   "cov_nondefault": 0.9010895712466394,
+   "marginal": 0.90084
+  },
+  "3|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4312,
+   "cov_default": 0.7731910946196661,
+   "cov_nondefault": 0.908095101278552,
+   "marginal": 0.8984
+  },
+  "3|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1069,
+   "cov_default": 0.6651075771749299,
+   "cov_nondefault": 0.95140079075529,
+   "marginal": 0.9463
+  },
+  "3|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 852,
+   "cov_default": 0.6220657276995305,
+   "cov_nondefault": 0.949939135727328,
+   "marginal": 0.9452833333333334
+  },
+  "3|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 531,
+   "cov_default": 0.7890772128060264,
+   "cov_nondefault": 0.8004406800218319,
+   "marginal": 0.80032
+  },
+  "3|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4312,
+   "cov_default": 0.613404452690167,
+   "cov_nondefault": 0.7946236172963654,
+   "marginal": 0.7816
+  },
+  "3|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1069,
+   "cov_default": 0.5032740879326474,
+   "cov_nondefault": 0.8763638831854202,
+   "marginal": 0.8697166666666667
+  },
+  "3|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 852,
+   "cov_default": 0.4424882629107981,
+   "cov_nondefault": 0.886352877527558,
+   "marginal": 0.88005
+  },
+  "3|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 531,
+   "cov_default": 0.896421845574388,
+   "cov_nondefault": 0.8999979785320099,
+   "marginal": 0.89996
+  },
+  "3|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4312,
+   "cov_default": 0.8058905380333952,
+   "cov_nondefault": 0.8994756500502802,
+   "marginal": 0.89275
+  },
+  "3|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1069,
+   "cov_default": 0.7380729653882133,
+   "cov_nondefault": 0.8962854864163173,
+   "marginal": 0.8934666666666666
+  },
+  "3|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 852,
+   "cov_default": 0.6960093896713615,
+   "cov_nondefault": 0.8965476432001082,
+   "marginal": 0.8937
+  },
+  "3|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 531,
+   "cov_default": 0.7815442561205274,
+   "cov_nondefault": 0.8000566011037216,
+   "marginal": 0.79986
+  },
+  "3|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4312,
+   "cov_default": 0.634508348794063,
+   "cov_nondefault": 0.7998491596035052,
+   "marginal": 0.7879666666666667
+  },
+  "3|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1069,
+   "cov_default": 0.5304022450888681,
+   "cov_nondefault": 0.7977465171132341,
+   "marginal": 0.7929833333333334
+  },
+  "3|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 852,
+   "cov_default": 0.5082159624413145,
+   "cov_nondefault": 0.7974572259417055,
+   "marginal": 0.79335
+  },
+  "4|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 547,
+   "cov_default": 0.8921389396709324,
+   "cov_nondefault": 0.9003296058884193,
+   "marginal": 0.90024
+  },
+  "4|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4240,
+   "cov_default": 0.7455188679245283,
+   "cov_nondefault": 0.9098278335724533,
+   "marginal": 0.8982166666666667
+  },
+  "4|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1043,
+   "cov_default": 0.6855225311601151,
+   "cov_nondefault": 0.9433655036721679,
+   "marginal": 0.9388833333333333
+  },
+  "4|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 834,
+   "cov_default": 0.5335731414868106,
+   "cov_nondefault": 0.9699320555724572,
+   "marginal": 0.9638666666666666
+  },
+  "4|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 547,
+   "cov_default": 0.7952468007312614,
+   "cov_nondefault": 0.8022364669484157,
+   "marginal": 0.80216
+  },
+  "4|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4240,
+   "cov_default": 0.5639150943396226,
+   "cov_nondefault": 0.8045552367288379,
+   "marginal": 0.78755
+  },
+  "4|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1043,
+   "cov_default": 0.4851390220517737,
+   "cov_nondefault": 0.8700917617924928,
+   "marginal": 0.8634
+  },
+  "4|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 834,
+   "cov_default": 0.328537170263789,
+   "cov_nondefault": 0.9209512219855999,
+   "marginal": 0.9127166666666666
+  },
+  "4|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 547,
+   "cov_default": 0.8829981718464351,
+   "cov_nondefault": 0.8992376600004044,
+   "marginal": 0.89906
+  },
+  "4|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4240,
+   "cov_default": 0.7886792452830189,
+   "cov_nondefault": 0.899264705882353,
+   "marginal": 0.89145
+  },
+  "4|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1043,
+   "cov_default": 0.7286673058485139,
+   "cov_nondefault": 0.897213223196567,
+   "marginal": 0.8942833333333333
+  },
+  "4|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 834,
+   "cov_default": 0.6127098321342925,
+   "cov_nondefault": 0.8945847277152419,
+   "marginal": 0.8906666666666667
+  },
+  "4|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 547,
+   "cov_default": 0.8043875685557587,
+   "cov_nondefault": 0.7988393019634805,
+   "marginal": 0.7989
+  },
+  "4|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4240,
+   "cov_default": 0.6556603773584906,
+   "cov_nondefault": 0.7991929698708752,
+   "marginal": 0.78905
+  },
+  "4|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1043,
+   "cov_default": 0.6049856184084372,
+   "cov_nondefault": 0.7970894041420018,
+   "marginal": 0.79375
+  },
+  "4|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 834,
+   "cov_default": 0.4676258992805755,
+   "cov_nondefault": 0.7949836054490755,
+   "marginal": 0.7904333333333333
+  },
+  "5|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 550,
+   "cov_default": 0.9218181818181819,
+   "cov_nondefault": 0.9013953488372093,
+   "marginal": 0.90162
+  },
+  "5|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4304,
+   "cov_default": 0.8008828996282528,
+   "cov_nondefault": 0.9127765010054582,
+   "marginal": 0.90475
+  },
+  "5|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1074,
+   "cov_default": 0.7057728119180633,
+   "cov_nondefault": 0.9444218171944473,
+   "marginal": 0.94015
+  },
+  "5|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 831,
+   "cov_default": 0.6750902527075813,
+   "cov_nondefault": 0.9532694485287904,
+   "marginal": 0.9494166666666667
+  },
+  "5|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 550,
+   "cov_default": 0.7981818181818182,
+   "cov_nondefault": 0.8006066734074823,
+   "marginal": 0.80058
+  },
+  "5|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4304,
+   "cov_default": 0.5973513011152416,
+   "cov_nondefault": 0.8046358804941108,
+   "marginal": 0.7897666666666666
+  },
+  "5|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1074,
+   "cov_default": 0.4925512104283054,
+   "cov_nondefault": 0.8669008587041374,
+   "marginal": 0.8602
+  },
+  "5|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 831,
+   "cov_default": 0.41997593261131166,
+   "cov_nondefault": 0.8856495800165627,
+   "marginal": 0.8792
+  },
+  "5|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 550,
+   "cov_default": 0.9036363636363637,
+   "cov_nondefault": 0.8986450960566229,
+   "marginal": 0.8987
+  },
+  "5|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4304,
+   "cov_default": 0.8220260223048327,
+   "cov_nondefault": 0.8987719046251077,
+   "marginal": 0.8932666666666667
+  },
+  "5|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1074,
+   "cov_default": 0.7607076350093109,
+   "cov_nondefault": 0.8972779418253403,
+   "marginal": 0.8948333333333334
+  },
+  "5|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 831,
+   "cov_default": 0.7111913357400722,
+   "cov_nondefault": 0.8968885734083726,
+   "marginal": 0.8943166666666666
+  },
+  "5|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 550,
+   "cov_default": 0.8090909090909091,
+   "cov_nondefault": 0.7988068756319515,
+   "marginal": 0.79892
+  },
+  "5|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4304,
+   "cov_default": 0.6633364312267658,
+   "cov_nondefault": 0.7985133582303936,
+   "marginal": 0.7888166666666667
+  },
+  "5|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1074,
+   "cov_default": 0.5605214152700186,
+   "cov_nondefault": 0.7981027050877372,
+   "marginal": 0.79385
+  },
+  "5|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 831,
+   "cov_default": 0.5102286401925391,
+   "cov_nondefault": 0.7977657219151921,
+   "marginal": 0.7937833333333333
+  },
+  "6|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 540,
+   "cov_default": 0.9,
+   "cov_nondefault": 0.8987868985038415,
+   "marginal": 0.8988
+  },
+  "6|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4287,
+   "cov_default": 0.7898297177513413,
+   "cov_nondefault": 0.9097876617665536,
+   "marginal": 0.9012166666666667
+  },
+  "6|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 993,
+   "cov_default": 0.716012084592145,
+   "cov_nondefault": 0.9338553053027607,
+   "marginal": 0.93025
+  },
+  "6|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 847,
+   "cov_default": 0.6635182998819362,
+   "cov_nondefault": 0.9217453045492198,
+   "marginal": 0.9181
+  },
+  "6|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 540,
+   "cov_default": 0.825925925925926,
+   "cov_nondefault": 0.8024666397088557,
+   "marginal": 0.80272
+  },
+  "6|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4287,
+   "cov_default": 0.6249125262421273,
+   "cov_nondefault": 0.7966004343689983,
+   "marginal": 0.7843333333333333
+  },
+  "6|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 993,
+   "cov_default": 0.5488418932527693,
+   "cov_nondefault": 0.8486620231497958,
+   "marginal": 0.8437
+  },
+  "6|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 847,
+   "cov_default": 0.48406139315230223,
+   "cov_nondefault": 0.8407012323973425,
+   "marginal": 0.8356666666666667
+  },
+  "6|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 540,
+   "cov_default": 0.8981481481481481,
+   "cov_nondefault": 0.8998382531338456,
+   "marginal": 0.89982
+  },
+  "6|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4287,
+   "cov_default": 0.7954280382551902,
+   "cov_nondefault": 0.8992335720567911,
+   "marginal": 0.8918166666666667
+  },
+  "6|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 993,
+   "cov_default": 0.7603222557905337,
+   "cov_nondefault": 0.8985544087989561,
+   "marginal": 0.8962666666666667
+  },
+  "6|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 847,
+   "cov_default": 0.6942148760330579,
+   "cov_nondefault": 0.9002079353540818,
+   "marginal": 0.8973
+  },
+  "6|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 540,
+   "cov_default": 0.7888888888888889,
+   "cov_nondefault": 0.7990699555196118,
+   "marginal": 0.79896
+  },
+  "6|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4287,
+   "cov_default": 0.6237462094704922,
+   "cov_nondefault": 0.8001543625365714,
+   "marginal": 0.78755
+  },
+  "6|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 993,
+   "cov_default": 0.5689828801611279,
+   "cov_nondefault": 0.8003796159777653,
+   "marginal": 0.79655
+  },
+  "6|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 847,
+   "cov_default": 0.500590318772137,
+   "cov_nondefault": 0.8027995198891011,
+   "marginal": 0.7985333333333333
+  },
+  "7|60|0.1|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 545,
+   "cov_default": 0.9174311926605505,
+   "cov_nondefault": 0.8988575472651906,
+   "marginal": 0.89906
+  },
+  "7|60|0.1|lac|gfc": {
+   "n": 60000,
+   "n_def": 4185,
+   "cov_default": 0.8152927120669056,
+   "cov_nondefault": 0.91126041386724,
+   "marginal": 0.9045666666666666
+  },
+  "7|60|0.1|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1001,
+   "cov_default": 0.7222777222777222,
+   "cov_nondefault": 0.9538636248072001,
+   "marginal": 0.95
+  },
+  "7|60|0.1|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 862,
+   "cov_default": 0.6241299303944315,
+   "cov_nondefault": 0.9704927457810545,
+   "marginal": 0.9655166666666667
+  },
+  "7|60|0.2|lac|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 545,
+   "cov_default": 0.8275229357798165,
+   "cov_nondefault": 0.7987261146496816,
+   "marginal": 0.79904
+  },
+  "7|60|0.2|lac|gfc": {
+   "n": 60000,
+   "n_def": 4185,
+   "cov_default": 0.6353643966547192,
+   "cov_nondefault": 0.8003941592761802,
+   "marginal": 0.7888833333333334
+  },
+  "7|60|0.2|lac|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1001,
+   "cov_default": 0.5424575424575424,
+   "cov_nondefault": 0.8827098764385837,
+   "marginal": 0.8770333333333333
+  },
+  "7|60|0.2|lac|covid_forbearance": {
+   "n": 60000,
+   "n_def": 862,
+   "cov_default": 0.39675174013921116,
+   "cov_nondefault": 0.9089248875511515,
+   "marginal": 0.9015666666666666
+  },
+  "7|60|0.1|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 545,
+   "cov_default": 0.9155963302752294,
+   "cov_nondefault": 0.9005965018703872,
+   "marginal": 0.90076
+  },
+  "7|60|0.1|aps|gfc": {
+   "n": 60000,
+   "n_def": 4185,
+   "cov_default": 0.8432497013142174,
+   "cov_nondefault": 0.899363970258891,
+   "marginal": 0.89545
+  },
+  "7|60|0.1|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1001,
+   "cov_default": 0.7692307692307693,
+   "cov_nondefault": 0.8967609620502043,
+   "marginal": 0.8946333333333333
+  },
+  "7|60|0.1|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 862,
+   "cov_default": 0.6995359628770301,
+   "cov_nondefault": 0.8952957489262403,
+   "marginal": 0.8924833333333333
+  },
+  "7|60|0.2|aps|pre_gfc_control": {
+   "n": 50000,
+   "n_def": 545,
+   "cov_default": 0.8110091743119267,
+   "cov_nondefault": 0.800161763219088,
+   "marginal": 0.80028
+  },
+  "7|60|0.2|aps|gfc": {
+   "n": 60000,
+   "n_def": 4185,
+   "cov_default": 0.6664277180406213,
+   "cov_nondefault": 0.7987996058407238,
+   "marginal": 0.7895666666666666
+  },
+  "7|60|0.2|aps|post_gfc_calm": {
+   "n": 60000,
+   "n_def": 1001,
+   "cov_default": 0.5904095904095904,
+   "cov_nondefault": 0.7962677333514128,
+   "marginal": 0.7928333333333333
+  },
+  "7|60|0.2|aps|covid_forbearance": {
+   "n": 60000,
+   "n_def": 862,
+   "cov_default": 0.4872389791183295,
+   "cov_nondefault": 0.7948865365754676,
+   "marginal": 0.7904666666666667
+  }
+ }
+}

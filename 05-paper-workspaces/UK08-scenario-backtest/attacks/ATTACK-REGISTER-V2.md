@@ -569,3 +569,28 @@ running the rest.
 ---
 
 *Append-only from 2026-08-06. Amendments below this line, with reasons and timestamps.*
+
+### Amendment 1, 2026-08-07 (repair pass, recording the ANALYST's machinery finding)
+
+A defect in the batch-B attack machinery itself, found by the envelope check
+(attacks/ENVELOPE-CHECK.md section 4) and fixed before any envelope number was
+accepted. `v2_common.build_grid` passed the rate denominator to
+`Panel.expected_vec` pre-summed over quarters; that function consumes the
+quarter x sector exposure matrix, so with the pre-summed vector every sector's
+expected count collapsed to the all-sector aggregate and the grid's 2,160
+rates cells per arm were garbage (LA rates headline read +0.1429 against the
+paper's published +0.0357). The paper's own pipeline (`03b_redteam.py`
+section 6, Table 6) is and was correct; the defect lived only in the v2 grid.
+Fixed at the call site in `v2_common.py` on 2026-08-07; acceptance test in
+`envelope_check.py` reproduces Table 6 to the decimal (food +59.5, crop +48.1,
+extraction +33.3, forestry +9.3, other +15.3, coke +11.1, utilities +2.0) and
+the LA rates rho equals the published +0.0357.
+
+Ripples on the V2-RUN.md A1 grid aggregates, reported in both directions:
+LA and EA median rho -0.1495 to -0.2000, share positive 0.387 to 0.333;
+NAA median +0.2078 to +0.1786, share positive 0.750 to 0.727. No adjudicated
+verdict changes: A1's registered conditions still fire on the corrected grid,
+and under every ordering admissible at the stated digitisation precision
+(ENVELOPE-CHECK.md section 1); A2's within-class rates values were the
+adjudicator's own independent rebuild; A4, A3, A7 and A6 never touched the
+grid's rates cells.

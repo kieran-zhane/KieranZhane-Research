@@ -1,4 +1,14 @@
-# UK-17 response to reviewers (round 1)
+# UK-17 response to reviewers
+
+This memorandum records two verification rounds. Round 1 below is the original
+referee and verifier round and is reported as it was answered at the time, with
+supersession notes where round 2 later moved the ground. Round 2, reported in
+its own section after the round 1 record, is a second adversarial pass under the
+programme's protocol v2, whose two decisive results, the replacement of the
+robustness envelope by a derived specification space and the withdrawal of the
+decisive-control claim, define the manuscript now enclosed.
+
+## Round 1
 
 The draft titled "The Price of a Fresh Start: Abolishing a GBP90 Fee and the Take-Up of
 Statutory Debt Relief in England and Wales" was read by two referees, an applied
@@ -25,15 +35,18 @@ of a kind a reader is entitled to see next to the surviving numbers.
 The two referee reports and the verification pass converge on one criticism: the paper
 defended a magnitude it had not earned. It reported a robustness envelope that swept one
 dimension, screened that envelope with a rule that was correlated with what it screened,
-and then carried a derived measurement claim built on an arithmetic that its own Table 2
-contradicted. Each of those three moves made the headline look tighter than the design can
-support.
+and then carried a derived measurement claim that assumed the counterfactual offsets on
+own-petition bankruptcies and individual voluntary arrangements were zero, an assumption
+its own Table 2, where both series come in below counterfactual, contradicts. Each of
+those three moves made the headline look tighter than the design can support.
 
-The paper is revised so that the sign claim and the persistence claim carry the argument,
-and the magnitude claim is stated as a range with its least favourable cut quoted in the
-abstract. The estimate of 9,091 excess orders over twelve months, 24.7 per cent above
-counterfactual, 758 orders a month, is retained as the primary specification and is
-unchanged. What is withdrawn is every statement that made it appear invariant.
+The paper was revised in round 1 so that the sign claim and the persistence claim carry
+the argument, with the magnitude stated as a range whose least favourable cut was quoted
+in the abstract. Round 2 note: that round 1 treatment is itself superseded; the abstract
+now carries the derived specification space of Section 5.4 and no one-at-a-time range at
+all, per the round 2 section below. The estimate of 9,091 excess orders over twelve
+months, 24.7 per cent above counterfactual, 758 orders a month, is retained as the
+primary specification and is unchanged through both rounds.
 
 ## Point-by-point
 
@@ -73,8 +86,8 @@ statement about power as much as about the series.
 
 Finding. The rule that discarded a counterfactual whose forward projection implies a price
 cut to zero reduced take-up was described as pre-committed, pre-specified and checkable
-before the excess is seen. It is none of those, and it is not independent of what it
-screens.
+before the excess is seen, three descriptions withdrawn under this item. It is none of
+those, and it is not independent of what it screens.
 
 Re-test. Confirmed on both counts. The rule appears in no design document: it is absent
 from `SPEC.md` and from `STAGE0.md`, and it was introduced in `code/03_attack.py` at
@@ -125,11 +138,14 @@ and cubic on the primary window:
 | one-at-a-time, unflagged | 6,421 to 11,896 | 408 | 0 of 9 |
 | one-at-a-time, all eleven | 2,605 to 11,896 | -5,270 | 1 of 11 |
 
-The abstract now quotes the least favourable cut of the operative envelope, the fifteen-month
-fit window at +6.0 per cent with an interval of -5,270 to +9,084 that cannot reject zero,
-and, among the cells the diagnostic does not flag, 6,421 orders at +16.3 per cent with a
-lower bound of 408. The 5,314 figure the abstract previously called the least favourable
-cut is withdrawn.
+At the close of round 1 the abstract quoted the least favourable cut of that restated
+envelope, the fifteen-month fit window at +6.0 per cent with an interval of -5,270 to
++9,084 that cannot reject zero, and, among the cells the diagnostic does not flag, 6,421
+orders at +16.3 per cent with a lower bound of 408. The 5,314 figure the abstract
+previously called the least favourable cut was withdrawn then. Round 2 note: the
+one-at-a-time envelope restated in this action was itself superseded by the derived
+product space, and the abstract no longer quotes any one-at-a-time range or any
+diagnostic-defined cell; see the round 2 section.
 
 ### Minor 1. The placebo count, and what it implies for every interval in the paper
 
@@ -170,11 +186,12 @@ discover.
 
 ### Minor 4. "Stated beside every appearance of the gross figure" was false
 
-Confirmed. Sections 5.2, 5.3, 5.7, 5.11, 6.1 and the conclusion quoted the gross figure
-alone, and in the revised manuscript the gross count still appears 26 times against 8 for
-the net count. The claim is deleted rather than repaired, and Section 5.1 now states
-accurately where the net figure is reported, in Sections 5.1, 5.11 and 6.2, and instructs
-the reader to carry it wherever the gross count appears.
+Confirmed. The headline, persistence, ceiling, published-total and discussion sections
+and the conclusion quoted the gross figure alone, and in the revised manuscript the gross
+count still appears far more often than the net count of 1,161 orders. The claim is
+deleted rather than repaired, and the manuscript now states accurately where the net
+figure is reported, in its net-entry, published-total and discussion sections, and
+instructs the reader to carry it wherever the gross count appears.
 
 ### Minor 5. The local-authority coherence check did not check the panel
 
@@ -213,13 +230,15 @@ One further claim is deleted rather than withdrawn, because it was a statement a
 manuscript rather than about the data: that the net figure is stated beside every
 appearance of the gross figure. See Minor 4.
 
-Nothing else in the paper is withdrawn. Findings 1, 3, 4, 5, 6 and 7 of the results file
-are untouched by all eight corrections and none of them was queried by the verification
-pass: the persistence result at 804 orders a month twenty-seven months on, the three
-comparator rejections of a common distress shock, the ceiling and announcement checks, the
-channel decomposition, the cross-sectional substitution bound, the incidence result and the
-supply-side description are all computed from series and windows that the three material
-findings do not touch.
+Nothing else was withdrawn in round 1. Findings 1, 4, 5, 6 and 7 of the results file are
+untouched by all eight corrections: the persistence result at 804 orders a month
+twenty-seven months on, the ceiling and announcement checks, the channel decomposition,
+the cross-sectional substitution bound, the incidence result and the supply-side
+description are all computed from series and windows that the three material findings do
+not touch. Round 2 note: the closing item this list originally carried, the three
+comparator rejections of a common distress shock, is superseded; round 2 overturned the
+decisive-control reading of Finding 3, and the round 1 restated envelope was replaced by
+the derived specification space, both per the round 2 section below.
 
 ## Where the fix pass found the verification pass wrong
 
@@ -236,7 +255,7 @@ substantive point is unaffected, because the one-sidedness of the rule follows f
 rank ordering and not from linearity, but a reader given 0.996 as a property of the whole
 grid would have been given a number the artefacts do not support.
 
-The full cross is not a usable envelope and we decline to report it as one. Taking the
+The full cross is not a usable envelope and we declined to report it as one. Taking the
 correction to its literal conclusion would make the twenty-seven-cell cross the robustness
 statement. It cannot be. Short windows cannot carry high-order trends: the fifteen-month
 window with a cubic trend leaves three residual degrees of freedom and its projection
@@ -244,28 +263,101 @@ diverges to a sixty-five-digit number, so only 26 of 27 cells are point-estimabl
 those 26 the excess runs from -23,661 to +38,793 with a lowest bound of -72,627 and nine
 cannot reject zero; and the diagnostic retains a cell implying +544 per cent. The cross is
 computed, released in the results file and described in Section 5.4, with the reason it is
-uninformative stated rather than quoted as a range. The operative envelope is the eleven
-one-at-a-time perturbations.
+uninformative stated rather than quoted as a range. Round 2 note: round 1 closed this item
+by declaring the eleven one-at-a-time perturbations the operative envelope; that
+declaration is withdrawn, because round 2 established that no one-at-a-time set is an
+envelope of this design at all.
 
 The 1,161 figure is not an arithmetic error. The finding was raised as a table that does
 not add, and it does not, but the re-test located the gap exactly, at 324 orders, and
 established that it is a property of the estimator rather than a mistake in the number. The
 correction is a disclosure, not a re-estimation, and the reported figure stands.
 
+## Round 2: adversarial reverification under protocol v2
+
+After the round 1 revision, the paper went through a second adversarial pass under the
+programme's protocol v2. Six attacks were registered against the paper's six claims, and
+every attack had to classify a claim-false and a claim-true synthetic control correctly
+before its result on the real series could count; an attack failing either gate is
+inadmissible and its claim is recorded untested, which is not the same as true. The
+register, run log and envelope check are archived in the project's attacks folder, and
+the outputs in its results folder.
+
+Two attacks were admissible, and both moved the paper.
+
+First, the envelope. The v2 pass derived the specification dimensions from the estimation
+code itself and showed that the round 1 envelope, eleven one-at-a-time perturbations, was
+a minimum and maximum over a hand-reachable sliver of the design: the code varies nine
+dimensions, whose admissible product is 6,516 specifications, of which a one-at-a-time
+star reaches 24, or 0.37 per cent. Across the full space the twelve-month excess runs
+from -1,605,906 orders, at a fifteen-month window from January 2023 with a cubic trend
+and no seasonality terms, a cell the registered retention rule keeps, to +38,908, at a
+twenty-one-month window from July 2022 with a cubic trend on the seasonally adjusted
+series; 58.5 per cent of the space lies outside the round 1 range of 2,605 to 11,896,
+1,414 cells give a non-positive excess, and the round 1 minimum of 2,605 comes from a
+cell the registered rule rejects as under-identified. The manuscript's abstract and
+Section 5.4 now report the whole-space extremes with their winning specifications, the
+space median of 9,259, within 170 orders of the headline, and the only examined family
+with a strictly positive floor, fit windows starting January 2019 or earlier with a
+linear trend, 1,920 cells running 3,854 to 20,297. No unconditional envelope is claimed
+anywhere, because the design does not have one. The primary cell itself was rebuilt
+independently, by a hand-written iteratively reweighted least squares loop sharing no
+code with the pipeline, and reproduces to 4.5e-08 on 9,090.9 excess orders and 24.68 per
+cent.
+
+Second, the decisive control. The round 1 manuscript called the Breathing Space
+comparison decisive at a difference-in-differences of 1.401. The v2 attack put the
+control on the same trend-adjusted estimator as the treated series and the claim failed:
+the control comes in at 0.826 of its own counterfactual at the registered fit window,
+between 0.810 and 0.868 at all nine admissible windows, so it cannot certify that advice
+demand was flat; its raw flatness is saturation. The trend-adjusted differential is
+1.509 with an interval of 1.402 to 1.628 against a minimum detectable ratio of 1.113, so
+the differential survives while the decisiveness does not. Section 5.5 now reports the
+comparison in exactly those terms, reports Northern Ireland on the same estimator at
+2.090 times its own counterfactual with a differential of 0.597 and an interval of 0.380
+to 0.871, reported for scale and not inference, and reports that Scotland admits no fit
+window under the ramp test. The claim that a common distress shock is decisively
+rejected is withdrawn; the manuscript now says the confound is disfavoured and by how
+much.
+
+Four attacks failed a validation gate and were inadmissible, so four claims are untested
+rather than confirmed, and the manuscript now says so in its Section 6.5: the
+twenty-seven-month persistence figure is certified only on the linear family, because
+twenty-seven-month polynomial extrapolations swallowed even a synthetic true shift; the
+fee-only window comparison is not deferral-netted, and netting it on the paper's own
+numbers removes the margin while the netted version fails a true-claim control at 0.870
+against parity, so Section 5.7 now rests the fee attribution on the joint model alone;
+the deprivation instrument's empirical minimum detectable gradient is nearer 3.2 than
+the analytic 2.97 per cent per standard deviation, disclosed in Section 5.8; and the six
+placebo dates are hand-chosen Aprils out of 38 admissible months, disclosed in Section
+5.4. None of the four claims was shown wrong; none is described as adversarially
+certified.
+
+Three mechanical findings were also closed: two summary keys in the attack script's
+output that still presented the round 1 envelope's superseded 5,314 lower bound as
+current now carry explicit superseded markers, with values unchanged; every named
+methods statement was verified against the code and passed; and the minimum detectable
+IVA offset, stored as 9,627.76, is now rounded 9,628 everywhere, correcting three stale
+roundings.
+
 ## Standing
 
-The paper is materially weaker than the version the referees read, and we regard that as
-the correct outcome rather than a concession. Its surviving claims are that a GBP90 fee
-gated roughly a quarter of the caseload of a statutory relief instrument, that the shift is
-a permanent level change still running at 804 orders a month after twenty-seven months,
-that three untreated gateways reject a common distress shock, and that the composition of
-the official insolvency series moved sharply across the reform while its total did not
-detectably move at all. Its magnitude is specification-dependent across a range we now
-report in full, its intervals are demonstrably too narrow on machinery that returns
-intervals excluding zero on three of six known nulls, and its net-entry margin is not
-identified on published data.
+The paper is materially weaker than the version the referees read, weaker again than the
+round 1 revision, and we regard that as the correct outcome rather than a concession. Its
+surviving claims are that a GBP90 fee gated roughly a quarter of the caseload of a
+statutory relief instrument, 9,091 orders against the primary counterfactual with the
+derived specification space centred at 9,259; that the shift is a permanent level change
+still running at 804 orders a month after twenty-seven months on the linear family, and
+untested beyond that family; that a common distress shock is disfavoured by three
+comparators and decisively rejected by none of them; and that the composition of the
+official insolvency series moved sharply across the reform while its total did not
+detectably move at all. Its magnitude has no unconditional envelope and is bounded
+between 3,854 and 20,297 only on the long-window linear family; its intervals are
+demonstrably too narrow on machinery that returns intervals excluding zero on three of
+six known nulls; and its net-entry margin is not identified on published data.
 
-We would welcome a further round. We note that the six withdrawals were generated by
-attacking the paper's own defences with the paper's own estimator, before submission rather
-than after, and that the artefacts supporting every correction are released alongside the
-manuscript.
+We would welcome a further round. We note that every withdrawal in both rounds was
+generated by attacking the paper's own defences with the paper's own estimator or its
+own code, before submission rather than after, and that the artefacts supporting every
+correction, including the full per-cell product space and both synthetic control runs
+for every v2 attack, are released alongside the manuscript.

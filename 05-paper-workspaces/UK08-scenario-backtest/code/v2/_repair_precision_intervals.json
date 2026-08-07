@@ -1,0 +1,351 @@
+{
+ "stated_precision_pp": 0.5,
+ "variants": {
+  "early_action_pp": {
+   "official_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.5,
+     -0.4286,
+     -0.3929,
+     -0.3214
+    ],
+    "rho_min": -0.5,
+    "rho_max": -0.3214,
+    "exact_p_min": 0.2667,
+    "exact_p_at_min_rho": 0.2667,
+    "exact_p_at_max_rho": 0.4976
+   },
+   "official_postciga": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.5714,
+     -0.5357,
+     -0.5
+    ],
+    "rho_min": -0.5714,
+    "rho_max": -0.5,
+    "exact_p_min": 0.2,
+    "exact_p_at_min_rho": 0.2,
+    "exact_p_at_max_rho": 0.2667
+   },
+   "official_postpub": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.5714,
+     -0.5357,
+     -0.5
+    ],
+    "rho_min": -0.5714,
+    "rho_max": -0.5,
+    "exact_p_min": 0.2,
+    "exact_p_at_min_rho": 0.2,
+    "exact_p_at_max_rho": 0.2667
+   },
+   "broad_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.6786,
+     -0.6071,
+     -0.5357
+    ],
+    "rho_min": -0.6786,
+    "rho_max": -0.5357,
+    "exact_p_min": 0.0881,
+    "exact_p_at_min_rho": 0.0881,
+    "exact_p_at_max_rho": 0.2357
+   },
+   "broad_postciga": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.6786,
+     -0.6429,
+     -0.6071
+    ],
+    "rho_min": -0.6786,
+    "rho_max": -0.6071,
+    "exact_p_min": 0.0881,
+    "exact_p_at_min_rho": 0.0881,
+    "exact_p_at_max_rho": 0.1667
+   },
+   "broad_postpub": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.5714,
+     -0.5357,
+     -0.5,
+     -0.4643
+    ],
+    "rho_min": -0.5714,
+    "rho_max": -0.4643,
+    "exact_p_min": 0.2,
+    "exact_p_at_min_rho": 0.2,
+    "exact_p_at_max_rho": 0.2667
+   },
+   "official_cvl_only": {
+    "n": 6,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.6,
+     -0.4286,
+     -0.3714,
+     -0.2
+    ],
+    "rho_min": -0.6,
+    "rho_max": -0.2,
+    "exact_p_min": 0.2417,
+    "exact_p_at_min_rho": 0.2417,
+    "exact_p_at_max_rho": 0.7139
+   },
+   "official_comp_2023on": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.1429,
+     -0.0357,
+     0.0714
+    ],
+    "rho_min": -0.1429,
+    "rho_max": 0.0714,
+    "exact_p_min": 0.7131,
+    "exact_p_at_min_rho": 0.7131,
+    "exact_p_at_max_rho": 0.9063
+   },
+   "official_admin": {
+    "n": 6,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.3143,
+     -0.2571,
+     -0.0857,
+     -0.0286
+    ],
+    "rho_min": -0.3143,
+    "rho_max": -0.0286,
+    "exact_p_min": 0.4972,
+    "exact_p_at_min_rho": 0.4972,
+    "exact_p_at_max_rho": 0.9194
+   },
+   "official_rates_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.1429,
+     -0.1071,
+     0.0,
+     0.0357
+    ],
+    "rho_min": -0.1429,
+    "rho_max": 0.0357,
+    "exact_p_min": 0.7131,
+    "exact_p_at_min_rho": 0.7131,
+    "exact_p_at_max_rho": 0.9635
+   }
+  },
+  "no_additional_action_pp": {
+   "official_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.0714,
+     0.1786,
+     0.2143,
+     0.3214
+    ],
+    "rho_min": 0.0714,
+    "rho_max": 0.3214,
+    "exact_p_min": 0.4976,
+    "exact_p_at_min_rho": 0.9063,
+    "exact_p_at_max_rho": 0.4976
+   },
+   "official_postciga": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.0,
+     0.0357,
+     0.1786,
+     0.2143
+    ],
+    "rho_min": 0.0,
+    "rho_max": 0.2143,
+    "exact_p_min": 0.5948,
+    "exact_p_at_min_rho": 1.0,
+    "exact_p_at_max_rho": 0.5948
+   },
+   "official_postpub": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.0,
+     0.0357,
+     0.1786,
+     0.2143
+    ],
+    "rho_min": 0.0,
+    "rho_max": 0.2143,
+    "exact_p_min": 0.5948,
+    "exact_p_at_min_rho": 1.0,
+    "exact_p_at_max_rho": 0.5948
+   },
+   "broad_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.2143,
+     -0.1429,
+     -0.0714
+    ],
+    "rho_min": -0.2143,
+    "rho_max": -0.0714,
+    "exact_p_min": 0.5948,
+    "exact_p_at_min_rho": 0.5948,
+    "exact_p_at_max_rho": 0.9063
+   },
+   "broad_postciga": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     -0.1071,
+     -0.0714,
+     0.0,
+     0.0357
+    ],
+    "rho_min": -0.1071,
+    "rho_max": 0.0357,
+    "exact_p_min": 0.8397,
+    "exact_p_at_min_rho": 0.8397,
+    "exact_p_at_max_rho": 0.9635
+   },
+   "broad_postpub": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.0,
+     0.0357,
+     0.0714,
+     0.1071
+    ],
+    "rho_min": 0.0,
+    "rho_max": 0.1071,
+    "exact_p_min": 0.8397,
+    "exact_p_at_min_rho": 1.0,
+    "exact_p_at_max_rho": 0.8397
+   },
+   "official_cvl_only": {
+    "n": 6,
+    "n_orderings": 2,
+    "rho_set": [
+     -0.0286,
+     0.2
+    ],
+    "rho_min": -0.0286,
+    "rho_max": 0.2,
+    "exact_p_min": 0.7139,
+    "exact_p_at_min_rho": 0.9194,
+    "exact_p_at_max_rho": 0.7139
+   },
+   "official_comp_2023on": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.0357,
+     0.1429,
+     0.25,
+     0.3571
+    ],
+    "rho_min": 0.0357,
+    "rho_max": 0.3571,
+    "exact_p_min": 0.4444,
+    "exact_p_at_min_rho": 0.9635,
+    "exact_p_at_max_rho": 0.4444
+   },
+   "official_admin": {
+    "n": 6,
+    "n_orderings": 2,
+    "rho_set": [
+     -0.3143,
+     -0.2571
+    ],
+    "rho_min": -0.3143,
+    "rho_max": -0.2571,
+    "exact_p_min": 0.4972,
+    "exact_p_at_min_rho": 0.4972,
+    "exact_p_at_max_rho": 0.6583
+   },
+   "official_rates_full": {
+    "n": 7,
+    "n_orderings": 4,
+    "rho_set": [
+     0.4286,
+     0.4643,
+     0.5714,
+     0.6071
+    ],
+    "rho_min": 0.4286,
+    "rho_max": 0.6071,
+    "exact_p_min": 0.1667,
+    "exact_p_at_min_rho": 0.3024,
+    "exact_p_at_max_rho": 0.1667
+   }
+  }
+ },
+ "late_action_points": {
+  "official_full": {
+   "rho": -0.3214,
+   "n": 7,
+   "exact_p": 0.4976
+  },
+  "official_postciga": {
+   "rho": -0.5,
+   "n": 7,
+   "exact_p": 0.2667
+  },
+  "official_postpub": {
+   "rho": -0.5,
+   "n": 7,
+   "exact_p": 0.2667
+  },
+  "broad_full": {
+   "rho": -0.5357,
+   "n": 7,
+   "exact_p": 0.2357
+  },
+  "broad_postciga": {
+   "rho": -0.6429,
+   "n": 7,
+   "exact_p": 0.1389
+  },
+  "broad_postpub": {
+   "rho": -0.5,
+   "n": 7,
+   "exact_p": 0.2667
+  },
+  "official_cvl_only": {
+   "rho": -0.2,
+   "n": 6,
+   "exact_p": 0.7139
+  },
+  "official_comp_2023on": {
+   "rho": -0.0357,
+   "n": 7,
+   "exact_p": 0.9635
+  },
+  "official_admin": {
+   "rho": -0.3143,
+   "n": 6,
+   "exact_p": 0.5639
+  },
+  "official_rates_full": {
+   "rho": 0.0357,
+   "n": 7,
+   "exact_p": 0.9635
+  }
+ }
+}

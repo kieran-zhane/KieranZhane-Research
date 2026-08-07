@@ -406,8 +406,17 @@ def build_grid(data, verbose=True, subsets=None):
                             if not defined:
                                 continue
                             if den == "rates_per_active_company":
+                                # 2026-08-07 envelope-check fix: pass the
+                                # quarter x sector exposure MATRIX, as
+                                # Panel.expected_vec is written to consume.
+                                # The previous .sum(axis=0) collapsed the
+                                # sector dimension, so expected became the
+                                # all-sector aggregate broadcast over every
+                                # sector; 03b_redteam.py section 6 (Table 6)
+                                # is and was correct, the grid's rates cells
+                                # were not. See attacks/ENVELOPE-CHECK.md.
                                 actw = np.array([act_s.loc[int(q[:4])].to_numpy(float)
-                                                 for q in win]).sum(axis=0) / 4.0
+                                                 for q in win]) / 4.0
                                 pct, keep = pct_excess_vec(panel, win, widx,
                                                            baseline, act19, actw)
                             else:

@@ -1,0 +1,17 @@
+# UK-17 withdrawn strings, curated 2026-08-07 for submission_gate.py check 4.
+# One identifying phrase per withdrawn claim. Per-cell data (5,314 as the
+# 2019-01 lower bound, 58.2 as the labelled Table 12 row, 1.401 as the raw
+# ratio) are deliberately NOT listed: the register rules them legitimate data
+# wherever they appear as data.
+8,212 to 11,896
+factor of about 2.4
+58 per cent of the published rise
+pre-committed
+excess ranges from 2,605 to 11,896
+Scotland are decisive
+debt advice was flat
+least favourable unflagged
+least favourable that survives
+operative envelope
+9,627-order
+9,627 orders

@@ -200,7 +200,7 @@ def fig4_strike_vs_reference() -> None:
     hi = float(ar3["gw_strike_nominal_GBP_MWh"].max())
     ax.add_patch(plt.Rectangle((2023.0, lo), 3.5, hi - lo, facecolor=MUTED, alpha=0.18,
                                edgecolor="none", zorder=1))
-    ax.annotate(f"AR3: awarded 2019, never activated\n(indexed strike £{lo:.0f}-{hi:.0f}/MWh)",
+    ax.annotate(f"AR3: awarded 2019, not activated by Jul 2026\n(indexed strike £{lo:.0f}-{hi:.0f}/MWh)",
                 xy=(2023.4, (lo + hi) / 2), xytext=(2017.1, 71), color=MUTED, fontsize=7,
                 fontweight="bold", zorder=5,
                 arrowprops=dict(arrowstyle="->", color=MUTED, lw=0.8,
@@ -259,8 +259,9 @@ def fig5_six_hour_episodes() -> None:
     ax.grid(axis="x", visible=False)
     fig.text(0.01, 0.01, u"AR2/AR3 lose difference payments only when the reference price is "
              u"negative for ≥6 consecutive hours; AR4+ lose them in any negative hour.\nNo "
-             u"qualifying episode occurred in 2017-2019, when the AR2/AR3 deals were financed. "
-             u"Source: LCCC IMRP actuals (hourly).", color=MUTED, fontsize=7)
+             u"qualifying episode occurred on the contractual day-ahead series in 2017-2019, "
+             u"when the AR2/AR3 deals were financed. Source: LCCC IMRP actuals (hourly).",
+             color=MUTED, fontsize=7)
     fig.tight_layout(rect=(0, 0.045, 1, 1))
     fig.savefig(FIG / "Figure_5_six_hour_episodes.png")
     plt.close(fig)
@@ -323,10 +324,14 @@ def fig7_decomposition() -> None:
     axes[0].set_ylabel("Contribution to capture ratio")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, fontsize=7.2, bbox_to_anchor=(0.5, 0.10))
+    # The 98%/81% trend shares were withdrawn at the v2 adjudication (A6): the
+    # share is a ratio of two fitted trends with a small denominator and is not
+    # stable across admissible estimation choices. The figure now states the
+    # qualitative decomposition only.
     fig.text(0.01, 0.01, "Exact identity: capture ratio = mean(relative day price) + "
-             "N x cov(generation weight, relative price). The price term is flat; the "
-             "concentration\nterm carries 98% (offshore) and 81% (onshore) of the 2019-2025 "
-             "trend (2022 excluded as a gas-crisis outlier). Source: LCCC settlement record.",
+             "N x cov(generation weight, relative price). The price term is flat at about "
+             "0.985;\nthe concentration term does the moving over 2019-2025 (2022 excluded "
+             "as a gas-crisis outlier). Source: LCCC settlement record.",
              color=MUTED, fontsize=7)
     fig.tight_layout(rect=(0, 0.145, 1, 1))
     fig.savefig(FIG / "Figure_7_decomposition.png")

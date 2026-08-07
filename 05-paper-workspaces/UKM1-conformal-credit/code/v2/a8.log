@@ -1,0 +1,29 @@
+panel 5,350,000 rows; regimes {'post_gfc_calm': 2200000, 'pre_gfc': 1199999, 'gfc': 800001, 'rate_shock': 600000, 'covid_forbearance': 400000, 'post_rate_shock': 150000}
+
+[H=36m] early block 200112: 599,999 rows (rate 0.739%); late 200201-200412: 600,000 rows (rate 0.464%)
+  cell pre_control            n=50,000 n_def=  398 covD@.1=0.879 covD@.2=0.781 maxDP=200410
+  cell exchangeable_oot       n=60,000 n_def=  428 covD@.1=0.893 covD@.2=0.780 maxDP=200407
+  cell placebo_vintage_oot    n=60,000 n_def=  283 covD@.1=0.774 covD@.2=0.580 maxDP=200710
+  cell real_gfc_boundary      n=60,000 n_def=2,010 covD@.1=0.643 covD@.2=0.418 maxDP=201110
+  [a=0.1] T_placebo=+10.55pp T_exch=-1.31pp T_real_gfc=+23.66pp tol=16.12pp
+  [a=0.2] T_placebo=+20.19pp T_exch=+0.10pp T_real_gfc=+36.30pp tol=19.53pp
+  vintage 1999 (pre_gfc ) n_def=  307 covD=0.876
+  vintage 2000 (pre_gfc ) n_def=  552 covD=0.924
+  vintage 2001 (pre_gfc ) n_def=  416 covD=0.887
+  vintage 2002 (pre_gfc ) n_def=  369 covD=0.846
+  vintage 2003 (pre_gfc ) n_def=  202 covD=0.693
+  vintage 2004 (pre_gfc ) n_def=  292 covD=0.726
+  vintage 2005 (gfc     ) n_def=  500 covD=0.654
+  vintage 2006 (gfc     ) n_def=1,492 covD=0.647
+  vintage 2007 (gfc     ) n_def=3,468 covD=0.658
+  vintage 2008 (gfc     ) n_def=2,407 covD=0.576
+
+[H=60m] early block 200012: 400,000 rows (rate 1.246%); late 200201-200212: 200,001 rows (rate 0.917%)
+  cell pre_control            n=50,000 n_def=  608 covD@.1=0.914 covD@.2=0.789 maxDP=200508
+  cell exchangeable_oot       n=50,000 n_def=  600 covD@.1=0.915 covD@.2=0.800 maxDP=200510
+  cell placebo_vintage_oot    n=60,000 n_def=  544 covD@.1=0.858 covD@.2=0.724 maxDP=200710
+  cell real_gfc_boundary      n=60,000 n_def=4,178 covD@.1=0.604 covD@.2=0.371 maxDP=201307
+  [a=0.1] T_placebo=+5.60pp T_exch=-0.05pp T_real_gfc=+31.08pp tol=10.32pp
+  [a=0.2] T_placebo=+6.52pp T_exch=-1.05pp T_real_gfc=+41.82pp tol=13.96pp
+
+DONE in 5.6s -> results/placebo_within_regime.json

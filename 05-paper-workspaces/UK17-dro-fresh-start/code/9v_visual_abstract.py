@@ -5,9 +5,10 @@ Nothing here is the pre-red-team position; where a headline was weakened both th
 naive and the corrected value are drawn so that the correction is the visual point,
 and no withdrawn claim is illustrated as a quantity.
 
-  A  the robustness envelope   as published (superseded) against the restated envelope
-                               once trend order enters: lowest bound 5,314 -> 408
-                               (results/redteam_fixes.json, m3_two_dimensional_sweep)
+  A  the specification space   the withdrawn one-at-a-time envelope against the full
+                               derived product space (6,516 cells, no unconditional
+                               bound) and the long-window linear family floor
+                               (results/envelope/product_space.json)
   B  the sign diagnostic       its screening statistic tracks the estimate it screens
                                at Spearman 0.983, so it deletes only low estimates
                                (results/redteam_fixes.json, m2_admissibility)
@@ -64,48 +65,60 @@ fig.suptitle("Abolishing a GBP90 debt relief order fee: the position after adver
 
 # --------------------------------------------------------------------------- A
 a = ax[0, 0]
-m3 = rt["m3_two_dimensional_sweep"]
-env_pub = m3["envelope_linear_only_admissible"]
-env_ok = m3["envelope_one_at_a_time_admissible"]
-env_all = m3["envelope_one_at_a_time"]
+ps = json.loads((RES / "envelope" / "product_space.json").read_text())
+pc = ps["published_comparison"]
+cuts = {c["cut"]: c for c in ps["subspace_cuts_labelled"]}
+fam = cuts["long windows AND linear"]
+med = pc["quantiles"]["0.5"]
 wide = rt["minor_wider_envelope"]
 
+XLO, XHI = -8600, 23800
 rows = [
-    ("primary\nspecification", None, wide["excess_point"],
+    ("primary\nspecification", "interval", wide["excess_point"],
      wide["wider_envelope_excess"][0], wide["wider_envelope_excess"][1], INK),
-    ("as published:\nlinear only, unflagged", env_pub, None,
-     env_pub["excess_min"], env_pub["excess_max"], ACC),
-    ("restated: unflagged,\n11 one-at-a-time", env_ok, None,
-     env_ok["excess_min"], env_ok["excess_max"], MID),
-    ("restated: all 11\none-at-a-time", env_all, None,
-     env_all["excess_min"], env_all["excess_max"], MID),
+    ("one-at-a-time sweep,\nwithdrawn as an envelope", "bar", None,
+     pc["published"]["min"], pc["published"]["max"], ACC),
+    ("long-window linear family,\n1,920 cells, all positive", "bar", None,
+     fam["min"], fam["max"], MID),
+    ("full derived space,\n6,516 cells", "offscale", None,
+     pc["true_min"], pc["true_max"], ACC),
 ]
 ys = [3, 2, 1, 0]
-for y, (lab, env, pt, lo, hi, col) in zip(ys, rows):
-    if pt is not None:
+for y, (lab, kind, pt, lo, hi, col) in zip(ys, rows):
+    if kind == "interval":
         a.plot([lo, hi], [y, y], color=col, lw=1.4, solid_capstyle="butt")
         for e in (lo, hi):
             a.plot([e, e], [y - 0.11, y + 0.11], color=col, lw=1.4)
         a.plot([pt], [y], marker="o", ms=5.5, color=col, zorder=5)
-    else:
+    elif kind == "bar":
         a.plot([lo, hi], [y, y], color=col, lw=7.5, solid_capstyle="butt", alpha=0.92)
-        bound = env["lowest_lo95"]
-        a.plot([bound, lo], [y, y], color=col, lw=1.0, ls=":")
-        a.plot([bound, bound], [y - 0.16, y + 0.16], color=col, lw=1.4)
-        a.text(bound, y - 0.32, f"{bound:,.0f}", ha="center", va="top",
-               fontsize=7.5, color=col, bbox=PLATE, zorder=6)
+        for e in (lo, hi):
+            a.text(e, y - 0.32, f"{e:,.0f}", ha="center", va="top",
+                   fontsize=7.5, color=col, bbox=PLATE, zorder=6)
+    else:
+        a.plot([XLO, XHI], [y, y], color=col, lw=7.5, solid_capstyle="butt", alpha=0.45)
+        a.plot([XLO + 380], [y], marker="<", ms=7, color=col, zorder=6)
+        a.plot([XHI - 380], [y], marker=">", ms=7, color=col, zorder=6)
+        a.text(XLO + 900, y - 0.34, f"min {lo:,.0f}, off scale", ha="left",
+               va="top", fontsize=7.5, color=col, bbox=PLATE, zorder=6)
+        a.text(XHI - 900, y - 0.34, f"max {hi:+,.0f}, off scale", ha="right",
+               va="top", fontsize=7.5, color=col, bbox=PLATE, zorder=6)
+        a.plot([med, med], [y - 0.20, y + 0.20], color=INK, lw=1.6, zorder=7)
+        a.text(med, y + 0.28, f"median {med:,.0f}", ha="center", va="bottom",
+               fontsize=7.5, color=INK, bbox=PLATE, zorder=7)
 
 a.axvline(0, color=INK, lw=0.9)
 a.set_yticks(ys)
 a.set_yticklabels([r[0] for r in rows], fontsize=8)
 a.set_ylim(-1.05, 4.25)
-a.set_xlim(-8600, 15200)
+a.set_xlim(XLO, XHI)
 a.set_xlabel("excess debt relief orders, 12 months from April 2024", fontsize=8.5)
-a.set_title("A. Envelope restated: the lowest bound falls from 5,314 to 408", loc="left")
-a.text(15100, 4.18,
-       "bars: point range across specifications\ndotted: lowest 95 per cent lower bound",
+a.set_title("A. No unconditional envelope: the derived space runs off both ends", loc="left")
+a.text(XHI - 100, 4.18,
+       "bars: point-estimate range across specification cells\n"
+       "derived space: 1,414 of 6,516 cells non-positive",
        ha="right", va="top", fontsize=7, color=MID)
-a.text(env_pub["excess_max"] + 350, 2, "superseded", ha="left", va="center",
+a.text(pc["published"]["max"] + 400, 2, "withdrawn", ha="left", va="center",
        fontsize=7.5, color=ACC)
 
 # --------------------------------------------------------------------------- B
@@ -166,7 +179,8 @@ c.set_xlabel("placebo excess, per cent above counterfactual", fontsize=8.5)
 c.set_title("C. Three of six placebo reforms exclude zero", loc="left")
 c.text(-16.2, -1.15,
        "accent marks an interval excluding zero: a realised false-positive rate of\n"
-       "3 in 6 at a nominal 5 per cent, so every nominal interval here understates",
+       "3 in 6 at a nominal 5 per cent, so every nominal interval here understates;\n"
+       "the six dates are hand-chosen Aprils out of 38 admissible fake-reform months",
        ha="left", va="center", fontsize=7.5, color=INK, bbox=PLATE, zorder=6)
 
 # --------------------------------------------------------------------------- D
@@ -210,17 +224,18 @@ d.text(-14200, -1.05,
        ha="left", va="center", fontsize=7.5, color=INK, bbox=PLATE, zorder=6)
 
 fig.tight_layout(rect=[0, 0.03, 1, 0.945], h_pad=2.4, w_pad=2.6)
-fig.text(0.5, 0.008,
+fig.text(0.5, 0.004,
          "Insolvency Service and MHCLG open data, 2015-01 to 2026-06. Quasi-Poisson "
-         "interrupted time series, HAC(6), seeded 4,000-draw bootstrap, SEED = 0. "
-         "Six claims withdrawn after adversarial verification of 63.",
-         ha="center", fontsize=7.5, color=MID)
+         "interrupted time series, HAC(6), seeded bootstrap, SEED = 0.\n"
+         "Round 1 withdrew six claims; round 2 replaced the envelope with the "
+         "derived space and withdrew the decisive-control claim.",
+         ha="center", va="bottom", fontsize=7.5, color=MID)
 
 out = FIG / "visual_abstract.png"
 fig.savefig(out, dpi=220)
 print("wrote", out)
-print("panel A superseded lowest bound:", env_pub["lowest_lo95"],
-      "-> restated:", env_ok["lowest_lo95"], "/", env_all["lowest_lo95"])
+print("panel A space:", pc["true_min"], "to", pc["true_max"], "median", med,
+      "family", fam["min"], "to", fam["max"])
 print("panel B spearman:", m2["spearman_excess_vs_screening"])
 print("panel C significant placebos:", rt["minor_placebo_false_positives"]["which"])
 print("panel D total excess:", tot["excess"], tot["excess_ci95"], "MDE", mde_tot)

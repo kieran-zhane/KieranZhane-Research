@@ -12,12 +12,15 @@
    LCCC mapping entirely; their BMUs were identified from the **Elexon BM Unit
    registry** (`leadPartyName`/`bmUnitName`) — a public, verifiable source, but a
    name-based identification, not an LCCC-certified mapping.
-2. **Seagreen's premium rests on one stated assumption.** Its AR3 contract covers
-   454 MW of a 1,075 MW plant (REPD), so output is pro-rated 0.422. Nothing in the
-   public data says which MWh are contracted. Reported as a bound
-   (£40.5 m pro-rata → £66.4 m if all Seagreen output were AR3-contracted) rather
-   than a point estimate. Sofia/Dogger Bank A/Dogger Bank B need no assumption
-   (contracted MW = nameplate MW).
+2. **Seagreen's premium rests on one stated attribution convention, and the
+   one-dimensional bound of earlier revisions is withdrawn (v2/envelope,
+   2026-08-07).** Its AR3 contract covers 454 MW of a 1,075 MW plant (REPD), so
+   output is pro-rated 0.422 under the stated convention; nothing in the public
+   data says which MWh are contracted. The manuscript now reports the full
+   admissible convention envelope instead of a bound: £0 m to £242.28 m across
+   1,080 cells, stated-convention figure £80.96 m at the 39th percentile, winning
+   cells in MANUSCRIPT Table A8 and attacks/ENVELOPE-CHECK.md. Sofia/Dogger Bank
+   A/Dogger Bank B need no attribution assumption (contracted MW = nameplate MW).
 3. **AR3 indexed strikes are constructed, not observed.** AR3 never activated, so no
    indexed strike exists in the settlement record. The CPI path is identified from
    contracts that did activate (median factor across 17–50 units/year, sd ≤ 0.028)
@@ -33,8 +36,10 @@
 5. **The concentration/covariance term does not identify the mechanical channel.**
    `N·cov(w,r)` conflates a changing output profile with prices responding to that
    output. The decomposition establishes that the wind trend runs through the
-   output–price covariance (98 %/81 %), *not* that the trend is arithmetic. No
-   causal separation is available from these data.
+   output–price covariance, *not* that the trend is arithmetic; the Rev 3
+   trend-share percentages are withdrawn (v2 A6: the share is unstable across
+   admissible estimation choices). No causal separation is available from these
+   data.
 6. **Dogger Bank C cannot be observed at all.** No BMU is registered with Elexon
    (verified against the full 3,035-BMU registry) and REPD records it Under
    Construction, so its 1,200 MW contributes exactly zero to every AR3 output and

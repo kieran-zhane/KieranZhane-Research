@@ -3,8 +3,10 @@
 Falsification condition (A4): the traceability claim ("every number in the text
 traces to a named CSV in the analysis folder") is OVERTURNED if three or more
 distinct numerals in the abstract, section 6 or section 7 fail to match any CSV
-value to 0.01; WEAKENED if one or two fail. Separately the GBP 40.5 m headline is
-WEAKENED if the unrounded sum differs from 40.5 by more than GBP 0.05 m.
+value to 0.01; WEAKENED if one or two fail. Separately the GBP 40.5 m headline
+(withdrawn at repair 2026-08-07: it carried the halved B1610 unit and is
+superseded by GBP 80.96 m; this script tests the Rev 3 text as run) is WEAKENED
+if the unrounded sum differs from 40.5 by more than GBP 0.05 m.
 
 Controls: a manuscript copy with exactly three numerals shifted by 0.1 (must flag
 exactly those three, OVERTURNED); a synthetic text printed straight out of the

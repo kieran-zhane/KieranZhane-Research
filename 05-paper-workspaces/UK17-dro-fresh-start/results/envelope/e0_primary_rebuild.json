@@ -1,0 +1,15 @@
+{
+  "n_fit": 96,
+  "n_params": 18,
+  "phi": 12.55949291285588,
+  "actual": 45925.0,
+  "counterfactual_point": 36834.09296594131,
+  "excess_point": 9090.907034058691,
+  "pct_excess_point": 24.680686565200904,
+  "recorded_excess": 9090.907034103577,
+  "recorded_pct": 24.68068656535285,
+  "abs_diff_excess": 4.4885382521897554e-08,
+  "abs_diff_pct": 1.5194601132861862e-10,
+  "match": true,
+  "method": "pure-numpy Poisson IRLS; no paper module imported"
+}

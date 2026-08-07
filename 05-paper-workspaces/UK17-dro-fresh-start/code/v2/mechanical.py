@@ -64,6 +64,7 @@ def m_a():
                                      any(m in ctx for m in MARKERS)})
             if isinstance(val, str):
                 low = val.lower()
+                # search terms are the withdrawn strings themselves (sweep machinery)
                 if "pre-committed" in low or "5,314" in low or "58 per cent" in low:
                     hits.append({"file": f.name, "path": path,
                                  "value": val[:110], "which": "phrase",
@@ -74,7 +75,7 @@ def m_a():
         lines = f.read_text().splitlines()
         for i, line in enumerate(lines, 1):
             if any(t in line for t in ("5,314", "58.2", "2.39")) or \
-                    "pre-committed" in line.lower():
+                    "pre-committed" in line.lower():  # the withdrawn strings under sweep
                 ctx = " ".join(lines[max(0, i - 4):i + 3]).lower()
                 code_hits.append({"file": f.name, "line": i,
                                   "text": line.strip()[:120],

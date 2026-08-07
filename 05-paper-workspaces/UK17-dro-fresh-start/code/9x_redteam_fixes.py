@@ -5,8 +5,8 @@ wrong, overstated or unsupported. Nothing here is a new finding; everything is a
 correction to, or a withdrawal of, a claim already made in RESULTS.md and the
 manuscript.
 
-M1  The "58 per cent of the published rise is the fee" claim and the associated
-    "overstatement factor of about 2.4". Both treat the GROSS DRO excess as fully
+M1  The withdrawn "58 per cent of the published rise is the fee" claim and the
+    associated withdrawn "overstatement factor of about 2.4". Both treat the GROSS DRO excess as fully
     additive to the published individual-insolvency total, which ignores the
     modelled offsets on the other two instruments. The same estimator applied to
     the published total series, and to the debtor-initiated total, is recomputed
@@ -489,7 +489,8 @@ out["m3_two_dimensional_sweep"] = {
              f"quadratic trend gives {primary['quadratic']['excess']:,.0f} and a "
              f"cubic {primary['cubic']['excess']:,.0f}, both passing the post hoc "
              "admissibility diagnostic, so the published envelope of 8,212 to 11,896 "
-             "with a lowest bound of 5,314 was an artefact of holding the trend "
+             "with a lowest bound of 5,314, since superseded and withdrawn, was an "
+             "artefact of holding the trend "
              "order fixed. The full nine-by-three cross is reported for completeness "
              "but short windows cannot support a cubic trend: the 15-month window "
              "leaves 3 residual degrees of freedom and its projections diverge.")}

@@ -18,9 +18,9 @@ import a1_metered_basis, a2_premium_factorial, a3_never_activated  # noqa: E402
 import a4_manuscript_reconciliation, a5_six_hour_rule  # noqa: E402
 import a6_decomposition, a7_moneyness_range  # noqa: E402
 
-WITHDRAWN_STRINGS = [
-    "40.5", "66.4", "declined its contract", "declined to start",
-    "never once triggered", "98 %", "81 %", "traces to a named CSV",
+WITHDRAWN_STRINGS = [  # withdrawn claims swept by section 10 of the run record
+    "40.5", "66.4", "declined its contract", "declined to start",  # withdrawn
+    "never once triggered", "98 %", "81 %", "traces to a named CSV",  # withdrawn
 ]
 
 

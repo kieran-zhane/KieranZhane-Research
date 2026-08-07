@@ -1,0 +1,594 @@
+{
+ "part1": {
+  "stated_precision_pp": 0.5,
+  "cross_digitisation_agreement_pp": 0.2,
+  "realised_headline_pct_excess": {
+   "Manufacturing (coke and petrol)": 14.2857,
+   "Gas, steam, electricity and AC supply": 10.2041,
+   "Petrol and gas extraction, mining and quarrying": 36.2637,
+   "Manufacturing (other)": 13.8883,
+   "Manufacturing (food)": 92.6108,
+   "Crop and animal production": 61.6541,
+   "Forestry and fishing": 33.3333
+  },
+  "realised_rates_pct_excess": {
+   "Manufacturing (coke and petrol)": 11.1111,
+   "Gas, steam, electricity and AC supply": 2.0421,
+   "Petrol and gas extraction, mining and quarrying": 33.3333,
+   "Manufacturing (other)": 15.2595,
+   "Manufacturing (food)": 59.4804,
+   "Crop and animal production": 48.0828,
+   "Forestry and fishing": 9.3178
+  },
+  "arms": {
+   "early_action_pp": {
+    "values": [
+     29.93,
+     20.4,
+     39.39,
+     38.46,
+     13.81,
+     8.38,
+     7.61
+    ],
+    "adjacent_gaps_sorted": [
+     0.77,
+     5.43,
+     6.59,
+     9.53,
+     8.53,
+     0.93
+    ],
+    "min_gap": 0.77,
+    "by_e": {
+     "0.2": {
+      "n_orderings": 1,
+      "pooled_rho_headline_set": [
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     "0.5": {
+      "n_orderings": 4,
+      "pooled_rho_headline_set": [
+       -0.5,
+       -0.4286,
+       -0.3929,
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       -0.1429,
+       -0.1071,
+       0.0,
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        -1.0,
+        1.0
+       ],
+       [
+        0.5,
+        1.0
+       ]
+      ]
+     },
+     "1.0": {
+      "n_orderings": 4,
+      "pooled_rho_headline_set": [
+       -0.5,
+       -0.4286,
+       -0.3929,
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       -0.1429,
+       -0.1071,
+       0.0,
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        -1.0,
+        1.0
+       ],
+       [
+        0.5,
+        1.0
+       ]
+      ]
+     }
+    }
+   },
+   "late_action_pp": {
+    "values": [
+     29.0,
+     18.46,
+     45.43,
+     38.69,
+     14.04,
+     10.24,
+     8.23
+    ],
+    "adjacent_gaps_sorted": [
+     2.01,
+     3.8,
+     4.42,
+     10.54,
+     9.69,
+     6.74
+    ],
+    "min_gap": 2.01,
+    "by_e": {
+     "0.2": {
+      "n_orderings": 1,
+      "pooled_rho_headline_set": [
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     "0.5": {
+      "n_orderings": 1,
+      "pooled_rho_headline_set": [
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     "1.0": {
+      "n_orderings": 1,
+      "pooled_rho_headline_set": [
+       -0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.0357
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     }
+    }
+   },
+   "no_additional_action_pp": {
+    "values": [
+     12.03,
+     7.06,
+     19.54,
+     19.85,
+     12.26,
+     9.47,
+     8.15
+    ],
+    "adjacent_gaps_sorted": [
+     1.09,
+     1.32,
+     2.56,
+     0.23,
+     7.28,
+     0.31
+    ],
+    "min_gap": 0.23,
+    "by_e": {
+     "0.2": {
+      "n_orderings": 4,
+      "pooled_rho_headline_set": [
+       0.0714,
+       0.1786,
+       0.2143,
+       0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.4286,
+       0.4643,
+       0.5714,
+       0.6071
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        -1.0,
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     "0.5": {
+      "n_orderings": 4,
+      "pooled_rho_headline_set": [
+       0.0714,
+       0.1786,
+       0.2143,
+       0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.4286,
+       0.4643,
+       0.5714,
+       0.6071
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        -1.0,
+        1.0
+       ],
+       [
+        1.0
+       ]
+      ]
+     },
+     "1.0": {
+      "n_orderings": 12,
+      "pooled_rho_headline_set": [
+       -0.0357,
+       0.0,
+       0.0714,
+       0.1071,
+       0.1429,
+       0.1786,
+       0.2143,
+       0.25,
+       0.3214
+      ],
+      "pooled_rho_rates_set": [
+       0.2857,
+       0.3214,
+       0.3929,
+       0.4286,
+       0.4643,
+       0.5357,
+       0.5714,
+       0.6071
+      ],
+      "within_class_sets": [
+       [
+        1.0
+       ],
+       [
+        -1.0,
+        1.0
+       ],
+       [
+        0.5,
+        1.0
+       ]
+      ]
+     }
+    }
+   }
+  }
+ },
+ "part1_grid_under_perturbation": {
+  "early_action_pp": [
+   {
+    "ordering": [
+     "Crop and animal production",
+     "Forestry and fishing",
+     "Manufacturing (food)",
+     "Gas, steam, electricity and AC supply",
+     "Manufacturing (coke and petrol)",
+     "Petrol and gas extraction, mining and quarrying",
+     "Manufacturing (other)"
+    ],
+    "headline_rho": -0.5,
+    "n_cells": 24840,
+    "median_rho": -0.2571,
+    "share_positive": 0.258
+   },
+   {
+    "ordering": [
+     "Crop and animal production",
+     "Forestry and fishing",
+     "Manufacturing (food)",
+     "Gas, steam, electricity and AC supply",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (other)",
+     "Petrol and gas extraction, mining and quarrying"
+    ],
+    "headline_rho": -0.3929,
+    "n_cells": 24840,
+    "median_rho": -0.2319,
+    "share_positive": 0.324
+   },
+   {
+    "ordering": [
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (food)",
+     "Gas, steam, electricity and AC supply",
+     "Manufacturing (coke and petrol)",
+     "Petrol and gas extraction, mining and quarrying",
+     "Manufacturing (other)"
+    ],
+    "headline_rho": -0.4286,
+    "n_cells": 24840,
+    "median_rho": -0.2571,
+    "share_positive": 0.2557
+   },
+   {
+    "ordering": [
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (food)",
+     "Gas, steam, electricity and AC supply",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (other)",
+     "Petrol and gas extraction, mining and quarrying"
+    ],
+    "headline_rho": -0.3214,
+    "n_cells": 24840,
+    "median_rho": -0.2,
+    "share_positive": 0.3333
+   }
+  ],
+  "late_action_pp": [
+   {
+    "ordering": [
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (food)",
+     "Gas, steam, electricity and AC supply",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (other)",
+     "Petrol and gas extraction, mining and quarrying"
+    ],
+    "headline_rho": -0.3214,
+    "n_cells": 24840,
+    "median_rho": -0.2,
+    "share_positive": 0.3333
+   }
+  ],
+  "no_additional_action_pp": [
+   {
+    "ordering": [
+     "Gas, steam, electricity and AC supply",
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (food)",
+     "Petrol and gas extraction, mining and quarrying",
+     "Manufacturing (other)"
+    ],
+    "headline_rho": 0.2143,
+    "n_cells": 24840,
+    "median_rho": 0.1786,
+    "share_positive": 0.7265
+   },
+   {
+    "ordering": [
+     "Gas, steam, electricity and AC supply",
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (food)",
+     "Manufacturing (other)",
+     "Petrol and gas extraction, mining and quarrying"
+    ],
+    "headline_rho": 0.3214,
+    "n_cells": 24840,
+    "median_rho": 0.2585,
+    "share_positive": 0.7731
+   },
+   {
+    "ordering": [
+     "Gas, steam, electricity and AC supply",
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (food)",
+     "Manufacturing (coke and petrol)",
+     "Petrol and gas extraction, mining and quarrying",
+     "Manufacturing (other)"
+    ],
+    "headline_rho": 0.0714,
+    "n_cells": 24840,
+    "median_rho": 0.1429,
+    "share_positive": 0.6366
+   },
+   {
+    "ordering": [
+     "Gas, steam, electricity and AC supply",
+     "Forestry and fishing",
+     "Crop and animal production",
+     "Manufacturing (food)",
+     "Manufacturing (coke and petrol)",
+     "Manufacturing (other)",
+     "Petrol and gas extraction, mining and quarrying"
+    ],
+    "headline_rho": 0.1786,
+    "n_cells": 24840,
+    "median_rho": 0.2,
+    "share_positive": 0.6997
+   }
+  ]
+ },
+ "part2": {
+  "counts": {
+   "n_product": 72576,
+   "n_admissible": 24840,
+   "n_inadmissible": 47736,
+   "n_strata": 3,
+   "n_admissible_x_strata": 74520,
+   "n_star_cells": 23
+  },
+  "strata": {
+   "early_action_pp": {
+    "n_evaluated": 24840,
+    "n_admissible": 24840,
+    "n_skipped": 0,
+    "min": -1.0,
+    "min_cell": "count_def=official | margin=cvl_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-32 ex19 | crop=A01",
+    "max": 0.9428571428571428,
+    "max_cell": "count_def=official | margin=compulsory_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2025Q4 | weighting=unweighted | denominator=counts | food=C10-11 | extraction=B05-08 | other_manuf=C13-33 ex19 | crop=A01",
+    "median": -0.2,
+    "share_positive": 0.3333333333333333,
+    "n_positive": 8280,
+    "headline_cell_rho": -0.32142857142857145,
+    "star": {
+     "base_cell": "count_def=official | margin=all | baseline=flat2019 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "n_star_cells_evaluated": 23,
+     "n_product_cells_evaluated": 24840,
+     "star_share_of_space": 0.000925925925925926,
+     "star_min": -0.7142857142857143,
+     "star_min_cell": "count_def=official | margin=all | baseline=avg2017_19 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "star_max": 0.14285714285714285,
+     "star_max_cell": "count_def=official | margin=all | baseline=lin_trend_maxexcess | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min": -1.0,
+     "true_min_cell": "count_def=official | margin=cvl_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-32 ex19 | crop=A01",
+     "true_max": 0.9428571428571428,
+     "true_max_cell": "count_def=official | margin=compulsory_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2025Q4 | weighting=unweighted | denominator=counts | food=C10-11 | extraction=B05-08 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min_outside_star": true,
+     "true_max_outside_star": true,
+     "min_understated_by": 0.2857142857142857,
+     "max_understated_by": 0.8
+    },
+    "s71_slice_level_counts_unweighted": {
+     "n": 6480,
+     "min": -0.9428571428571428,
+     "min_cell": "count_def=official | margin=administration_only | baseline=avg2018_19 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01 ex 01.6/01.7",
+     "max": 0.5428571428571428,
+     "max_cell": "count_def=official | margin=administration_only | baseline=avg2017_19 | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10 | extraction=B06+B09 | other_manuf=C13-33 ex19 | crop=A01",
+     "n_positive": 944,
+     "n_positive_official": 914
+    }
+   },
+   "late_action_pp": {
+    "n_evaluated": 24840,
+    "n_admissible": 24840,
+    "n_skipped": 0,
+    "min": -1.0,
+    "min_cell": "count_def=official | margin=cvl_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-32 ex19 | crop=A01",
+    "max": 0.9428571428571428,
+    "max_cell": "count_def=official | margin=compulsory_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2025Q4 | weighting=unweighted | denominator=counts | food=C10-11 | extraction=B05-08 | other_manuf=C13-33 ex19 | crop=A01",
+    "median": -0.2,
+    "share_positive": 0.3333333333333333,
+    "n_positive": 8280,
+    "headline_cell_rho": -0.32142857142857145,
+    "star": {
+     "base_cell": "count_def=official | margin=all | baseline=flat2019 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "n_star_cells_evaluated": 23,
+     "n_product_cells_evaluated": 24840,
+     "star_share_of_space": 0.000925925925925926,
+     "star_min": -0.7142857142857143,
+     "star_min_cell": "count_def=official | margin=all | baseline=avg2017_19 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "star_max": 0.14285714285714285,
+     "star_max_cell": "count_def=official | margin=all | baseline=lin_trend_maxexcess | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min": -1.0,
+     "true_min_cell": "count_def=official | margin=cvl_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-32 ex19 | crop=A01",
+     "true_max": 0.9428571428571428,
+     "true_max_cell": "count_def=official | margin=compulsory_only | baseline=lin_trend_drop | win_start=2021Q3 | win_end=2025Q4 | weighting=unweighted | denominator=counts | food=C10-11 | extraction=B05-08 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min_outside_star": true,
+     "true_max_outside_star": true,
+     "min_understated_by": 0.2857142857142857,
+     "max_understated_by": 0.8
+    },
+    "s71_slice_level_counts_unweighted": {
+     "n": 6480,
+     "min": -0.9428571428571428,
+     "min_cell": "count_def=official | margin=administration_only | baseline=avg2018_19 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01 ex 01.6/01.7",
+     "max": 0.5428571428571428,
+     "max_cell": "count_def=official | margin=administration_only | baseline=avg2017_19 | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10 | extraction=B06+B09 | other_manuf=C13-33 ex19 | crop=A01",
+     "n_positive": 944,
+     "n_positive_official": 914
+    }
+   },
+   "no_additional_action_pp": {
+    "n_evaluated": 24840,
+    "n_admissible": 24840,
+    "n_skipped": 0,
+    "min": -0.8630238089976487,
+    "min_cell": "count_def=official | margin=administration_only | baseline=avg2017_19 | win_start=2021Q3 | win_end=2023Q4 | weighting=exposure_weighted | denominator=counts | food=C10 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01 ex 01.6/01.7",
+    "max": 0.9782888305068265,
+    "max_cell": "count_def=official | margin=administration_only | baseline=lin_trend_drop | win_start=2022Q2 | win_end=2025Q4 | weighting=exposure_weighted | denominator=counts | food=C10 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+    "median": 0.17857142857142858,
+    "share_positive": 0.7265297906602255,
+    "n_positive": 18047,
+    "headline_cell_rho": 0.21428571428571427,
+    "star": {
+     "base_cell": "count_def=official | margin=all | baseline=flat2019 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "n_star_cells_evaluated": 23,
+     "n_product_cells_evaluated": 24840,
+     "star_share_of_space": 0.000925925925925926,
+     "star_min": -0.32142857142857145,
+     "star_min_cell": "count_def=official | margin=all | baseline=avg2017_19 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "star_max": 0.5714285714285714,
+     "star_max_cell": "count_def=official | margin=all | baseline=flat2019 | win_start=2021Q3 | win_end=2024Q4 | weighting=unweighted | denominator=rates_per_active_company | food=C10-12 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min": -0.8630238089976487,
+     "true_min_cell": "count_def=official | margin=administration_only | baseline=avg2017_19 | win_start=2021Q3 | win_end=2023Q4 | weighting=exposure_weighted | denominator=counts | food=C10 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01 ex 01.6/01.7",
+     "true_max": 0.9782888305068265,
+     "true_max_cell": "count_def=official | margin=administration_only | baseline=lin_trend_drop | win_start=2022Q2 | win_end=2025Q4 | weighting=exposure_weighted | denominator=counts | food=C10 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01",
+     "true_min_outside_star": true,
+     "true_max_outside_star": true,
+     "min_understated_by": 0.5415952375690773,
+     "max_understated_by": 0.40686025907825507
+    },
+    "s71_slice_level_counts_unweighted": {
+     "n": 6480,
+     "min": -0.7714285714285715,
+     "min_cell": "count_def=official | margin=administration_only | baseline=avg2017_19 | win_start=2021Q3 | win_end=2023Q4 | weighting=unweighted | denominator=counts | food=C10 | extraction=B05-09 | other_manuf=C13-33 ex19 | crop=A01 ex 01.6/01.7",
+     "max": 0.8571428571428571,
+     "max_cell": "count_def=official | margin=compulsory_only | baseline=flat2019 | win_start=2021Q3 | win_end=2025Q4 | weighting=unweighted | denominator=counts | food=C10-12 | extraction=B05-08 | other_manuf=C13-32 ex19 | crop=A01",
+     "n_positive": 3738,
+     "n_positive_official": 3130
+    }
+   }
+  }
+ }
+}

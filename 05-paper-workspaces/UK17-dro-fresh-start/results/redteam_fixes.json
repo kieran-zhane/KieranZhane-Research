@@ -946,7 +946,7 @@
       "admissible": true,
       "point_estimable": true
     },
-    "note": "the published sweep varied one dimension only, the fit-window start, and held the trend linear; on the same 96-month primary window a quadratic trend gives 7,687 and a cubic 6,421, both passing the post hoc admissibility diagnostic, so the published envelope of 8,212 to 11,896 with a lowest bound of 5,314 was an artefact of holding the trend order fixed. The full nine-by-three cross is reported for completeness but short windows cannot support a cubic trend: the 15-month window leaves 3 residual degrees of freedom and its projections diverge."
+    "note": "the published sweep varied one dimension only, the fit-window start, and held the trend linear; on the same 96-month primary window a quadratic trend gives 7,687 and a cubic 6,421, both passing the post hoc admissibility diagnostic, so the published envelope of 8,212 to 11,896 with a lowest bound of 5,314, since superseded and withdrawn, was an artefact of holding the trend order fixed. The full nine-by-three cross is reported for completeness but short windows cannot support a cubic trend: the 15-month window leaves 3 residual degrees of freedom and its projections diverge."
   },
   "minor_placebo_false_positives": {
     "n_placebos": 6,

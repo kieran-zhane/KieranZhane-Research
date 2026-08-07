@@ -155,16 +155,22 @@ def clean_bmu_registry() -> pd.DataFrame:
 def clean_b1610() -> pd.DataFrame:
     """Half-hourly metered output per BMU -> hourly MWh per plant.
 
-    B1610 `quantity` is the metered output level in MW for the settlement
-    period; energy over a half-hour SP is quantity/2 MWh. Negative values
-    (station import while not generating) are retained as recorded.
+    B1610 `quantity` is metered energy in MWh per half-hour settlement period,
+    NOT average power in MW. An earlier revision divided by 2 on the MW
+    premise; that reading is withdrawn (unit error, corrected 2026-08-07; see
+    attacks/ENVELOPE-CHECK.md Part 1). The unit is pinned by the field's own
+    ceiling: Seagreen's plant-level simultaneous maximum is 536.27 raw units,
+    0.9977 of the 537.5 MWh a 1,075 MW plant exports in half an hour, with
+    zero periods above it in four years, and per-BMU maxima sit at 0.95-0.98
+    of generationCapacity x 0.5. Negative values (station import while not
+    generating) are retained as recorded.
     """
     df = pd.read_csv(RAW / "elexon_b1610_ar3.csv")
     df["settlementDate"] = pd.to_datetime(df["settlementDate"])
     df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
     df = df.dropna(subset=["quantity"])
     df = df.drop_duplicates(subset=["bmUnit", "settlementDate", "settlementPeriod"])
-    df["mwh"] = df["quantity"] / 2.0
+    df["mwh"] = df["quantity"]
     # SP -> hour index (SP 1-2 = hour 1, ...), matching the hourly IMRP convention
     df["hour_idx"] = ((df["settlementPeriod"] - 1) // 2) + 1
     df.to_parquet(PROC / "b1610_ar3.parquet", index=False)

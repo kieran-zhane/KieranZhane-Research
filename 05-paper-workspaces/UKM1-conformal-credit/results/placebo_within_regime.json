@@ -1,0 +1,392 @@
+{
+  "seed": 0,
+  "crisis_calendar_start": 200712,
+  "arms": {
+    "36": {
+      "H": 36,
+      "early_max_date": 200112,
+      "late_span": [
+        200201,
+        200412
+      ],
+      "n_blocks": {
+        "train": 300000,
+        "calib": 60000,
+        "control": 50000,
+        "exch": 60000
+      },
+      "cal_default_rate": 0.007233333333333333,
+      "cells": {
+        "pre_control": {
+          "n": 50000,
+          "n_def": 398,
+          "default_rate": 0.00796,
+          "auc": 0.8568214545571695,
+          "max_default_period": 200410,
+          "a0.1": {
+            "cov_default": 0.8793969849246231,
+            "cov_nondefault": 0.8999032297084795,
+            "marginal": 0.89974,
+            "wilson_default": [
+              0.8437220592226837,
+              0.9078178510305106
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.7814070351758794,
+            "cov_nondefault": 0.8019031490665699,
+            "marginal": 0.80174,
+            "wilson_default": [
+              0.7382176597788038,
+              0.819215916038135
+            ]
+          }
+        },
+        "exchangeable_oot": {
+          "n": 60000,
+          "n_def": 428,
+          "default_rate": 0.0071333333333333335,
+          "auc": 0.8593990324125177,
+          "max_default_period": 200407,
+          "a0.1": {
+            "cov_default": 0.8925233644859814,
+            "cov_nondefault": 0.8990801047471967,
+            "marginal": 0.8990333333333334,
+            "wilson_default": [
+              0.8596116196447288,
+              0.9184514479244912
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.780373831775701,
+            "cov_nondefault": 0.7992848989458134,
+            "marginal": 0.79915,
+            "wilson_default": [
+              0.738753129688519,
+              0.8170062042894952
+            ]
+          }
+        },
+        "placebo_vintage_oot": {
+          "n": 60000,
+          "n_def": 283,
+          "default_rate": 0.004716666666666667,
+          "auc": 0.8597095274643755,
+          "max_default_period": 200710,
+          "a0.1": {
+            "cov_default": 0.773851590106007,
+            "cov_nondefault": 0.9679655709429476,
+            "marginal": 0.96705,
+            "wilson_default": [
+              0.721632390263713,
+              0.8187355340540986
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.5795053003533569,
+            "cov_nondefault": 0.9149153507376458,
+            "marginal": 0.9133333333333333,
+            "wilson_default": [
+              0.5213032466351247,
+              0.6355777636506915
+            ]
+          }
+        },
+        "real_gfc_boundary": {
+          "n": 60000,
+          "n_def": 2010,
+          "default_rate": 0.0335,
+          "auc": 0.7665156370243968,
+          "max_default_period": 201110,
+          "a0.1": {
+            "cov_default": 0.6427860696517413,
+            "cov_nondefault": 0.9619244697361614,
+            "marginal": 0.9512333333333334,
+            "wilson_default": [
+              0.6215832869961008,
+              0.6634440954951539
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.418407960199005,
+            "cov_nondefault": 0.8937920331091568,
+            "marginal": 0.8778666666666667,
+            "wilson_default": [
+              0.39701773944961627,
+              0.4401094705553813
+            ]
+          }
+        }
+      },
+      "calib_defaults_in_crisis_calendar": 0.0,
+      "placebo_defaults_in_crisis_calendar": 0.0,
+      "T": {
+        "0.1": {
+          "T_placebo_pp": 10.554539481861614,
+          "T_exchangeable_pp": -1.3126379561358203,
+          "T_real_gfc_pp": 23.661091527288182,
+          "tol_pp": 16.119893559821254
+        },
+        "0.2": {
+          "T_placebo_pp": 20.19017348225225,
+          "T_exchangeable_pp": 0.10332034001784285,
+          "T_real_gfc_pp": 36.29990749768744,
+          "tol_pp": 19.5272773274898
+        }
+      },
+      "vintage_curve_a0.1": [
+        {
+          "orig_year": 1999,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 307,
+          "cov_default_a0.1": 0.8762214983713354,
+          "wilson": [
+            0.8346664430373782,
+            0.9084773317984223
+          ]
+        },
+        {
+          "orig_year": 2000,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 552,
+          "cov_default_a0.1": 0.9239130434782609,
+          "wilson": [
+            0.8987473734058428,
+            0.9432191148886642
+          ]
+        },
+        {
+          "orig_year": 2001,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 416,
+          "cov_default_a0.1": 0.8870192307692307,
+          "wilson": [
+            0.8529897675238214,
+            0.9139661510892935
+          ]
+        },
+        {
+          "orig_year": 2002,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 369,
+          "cov_default_a0.1": 0.8455284552845529,
+          "wilson": [
+            0.8051114579916787,
+            0.8788250984440839
+          ]
+        },
+        {
+          "orig_year": 2003,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 202,
+          "cov_default_a0.1": 0.693069306930693,
+          "wilson": [
+            0.6263547976515437,
+            0.7525773521179878
+          ]
+        },
+        {
+          "orig_year": 2004,
+          "regime": "pre_gfc",
+          "n": 60000,
+          "n_def": 292,
+          "cov_default_a0.1": 0.726027397260274,
+          "wilson": [
+            0.6721851194575775,
+            0.7739995956061593
+          ]
+        },
+        {
+          "orig_year": 2005,
+          "regime": "gfc",
+          "n": 60000,
+          "n_def": 500,
+          "cov_default_a0.1": 0.654,
+          "wilson": [
+            0.6112721337613813,
+            0.6943794837311005
+          ]
+        },
+        {
+          "orig_year": 2006,
+          "regime": "gfc",
+          "n": 60000,
+          "n_def": 1492,
+          "cov_default_a0.1": 0.6474530831099196,
+          "wilson": [
+            0.6228597016157447,
+            0.6712890906093144
+          ]
+        },
+        {
+          "orig_year": 2007,
+          "regime": "gfc",
+          "n": 60000,
+          "n_def": 3468,
+          "cov_default_a0.1": 0.6577277970011534,
+          "wilson": [
+            0.6417694703189131,
+            0.6733370714081058
+          ]
+        },
+        {
+          "orig_year": 2008,
+          "regime": "gfc",
+          "n": 60000,
+          "n_def": 2407,
+          "cov_default_a0.1": 0.5758205234732031,
+          "wilson": [
+            0.555971014774798,
+            0.5954283969493068
+          ]
+        }
+      ]
+    },
+    "60": {
+      "H": 60,
+      "early_max_date": 200012,
+      "late_span": [
+        200201,
+        200212
+      ],
+      "n_blocks": {
+        "train": 250000,
+        "calib": 50000,
+        "control": 50000,
+        "exch": 50000
+      },
+      "cal_default_rate": 0.01216,
+      "cells": {
+        "pre_control": {
+          "n": 50000,
+          "n_def": 608,
+          "default_rate": 0.01216,
+          "auc": 0.8419772592621008,
+          "max_default_period": 200508,
+          "a0.1": {
+            "cov_default": 0.9144736842105263,
+            "cov_nondefault": 0.9007734045999352,
+            "marginal": 0.90094,
+            "wilson_default": [
+              0.8895589084010532,
+              0.9341837073347844
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.7894736842105263,
+            "cov_nondefault": 0.8005142533203757,
+            "marginal": 0.80038,
+            "wilson_default": [
+              0.7553008913564894,
+              0.8200114116971114
+            ]
+          }
+        },
+        "exchangeable_oot": {
+          "n": 50000,
+          "n_def": 600,
+          "default_rate": 0.012,
+          "auc": 0.8438884446693656,
+          "max_default_period": 200510,
+          "a0.1": {
+            "cov_default": 0.915,
+            "cov_nondefault": 0.9012348178137651,
+            "marginal": 0.9014,
+            "wilson_default": [
+              0.8899595737201066,
+              0.9347600216174788
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.8,
+            "cov_nondefault": 0.7996153846153846,
+            "marginal": 0.79962,
+            "wilson_default": [
+              0.7661296927308742,
+              0.8300531472721997
+            ]
+          }
+        },
+        "placebo_vintage_oot": {
+          "n": 60000,
+          "n_def": 544,
+          "default_rate": 0.009066666666666667,
+          "auc": 0.8771909120634933,
+          "max_default_period": 200710,
+          "a0.1": {
+            "cov_default": 0.8584558823529411,
+            "cov_nondefault": 0.9598863024757804,
+            "marginal": 0.9589666666666666,
+            "wilson_default": [
+              0.8266443197297326,
+              0.8852402834110291
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.7242647058823529,
+            "cov_nondefault": 0.9010192411194833,
+            "marginal": 0.8994166666666666,
+            "wilson_default": [
+              0.68523738693376,
+              0.7601468263132807
+            ]
+          }
+        },
+        "real_gfc_boundary": {
+          "n": 60000,
+          "n_def": 4178,
+          "default_rate": 0.06963333333333334,
+          "auc": 0.7432777742608965,
+          "max_default_period": 201307,
+          "a0.1": {
+            "cov_default": 0.6036381043561513,
+            "cov_nondefault": 0.9760488696212962,
+            "marginal": 0.9501166666666667,
+            "wilson_default": [
+              0.5887171881522668,
+              0.61836860868901
+            ]
+          },
+          "a0.2": {
+            "cov_default": 0.37123025370990903,
+            "cov_nondefault": 0.9274300455017735,
+            "marginal": 0.8887,
+            "wilson_default": [
+              0.35670474103321936,
+              0.38599235203697235
+            ]
+          }
+        }
+      },
+      "calib_defaults_in_crisis_calendar": 0.0,
+      "placebo_defaults_in_crisis_calendar": 0.0,
+      "T": {
+        "0.1": {
+          "T_placebo_pp": 5.60178018575852,
+          "T_exchangeable_pp": -0.052631578947370805,
+          "T_real_gfc_pp": 31.083557985437505,
+          "tol_pp": 10.322076261502765
+        },
+        "0.2": {
+          "T_placebo_pp": 6.52089783281734,
+          "T_exchangeable_pp": -1.0526315789473717,
+          "T_real_gfc_pp": 41.82434305006173,
+          "tol_pp": 13.961995972014273
+        }
+      }
+    }
+  },
+  "reference_batchA_a2": {
+    "control_36m": 0.918429003021148,
+    "gfc_36m": 0.7691542288557214,
+    "D_min_pp_36m_vs_control": 14.927477416542667,
+    "control_60m": 0.9159212880143113,
+    "gfc_60m": 0.7704643370033509,
+    "D_min_pp_60m_vs_control": 14.545695101096035
+  }
+}

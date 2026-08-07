@@ -561,6 +561,7 @@
   "incidental": {
     "reported_headline_p": 0.4821,
     "exact_two_sided_permutation_p": 0.4976190476190476,
+    "note_status": "records a claim WITHDRAWN by the adjudication (W8); repaired in Rev 5, exact permutation values now computed",
     "note": "Methods section 5.3 states all rho p-values are exact permutation values over the 5040 orderings; the pipeline writes scipy's asymptotic value.",
     "a3_long_format_extra_positives": [
       "redteam_evidence.csv:value:exact null P(rho <= -0.321)=0.249",
@@ -599,6 +600,7 @@
   },
   "claim_accuracy": {
     "methods_vs_code_p_values": {
+      "claim_status": "the quoted Methods sentence was WITHDRAWN (W8) and is recorded here as the attacked claim; do not reinstate",
       "claim": "Methods 5.3: 'All p-values for rho are exact permutation values over the 7! = 5040 orderings'",
       "n_rows": 24,
       "n_agreeing_with_exact": 0,

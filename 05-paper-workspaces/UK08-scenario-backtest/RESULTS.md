@@ -1,23 +1,33 @@
-# RESULTS — UK-8: The First Backtest, UK Edition
+# RESULTS — UK-8: CBES scenario backtest
 
-**Rev 4 — post-red-team computations, 2026-07-16.** Sources: `audit/AUDIT.md`
-(Rev 2), the three Journal of Financial Stability referee reports in
-`manuscript/red-team/`, and the binding ruling in `05-paper-workspaces/ADJUDICATIONS.md`
-§A11. Verdict: unanimous major revision, no desk-reject.
+**Rev 5 — v2 adjudication and envelope repair, 2026-08-07.** Sources: the v2
+adversarial reverification (`attacks/V2-ADJUDICATION.md`, 2026-08-06), the
+envelope and precision measurement (`attacks/ENVELOPE-CHECK.md`, 2026-08-07),
+and, for the Rev 4 layer they amend, `audit/AUDIT.md`, the three referee
+reports in `manuscript/red-team/`, and `05-paper-workspaces/ADJUDICATIONS.md`
+§A11. **Read §13 first: it carries the adjudicated headline, the exact
+permutation p-values, the within-class decomposition, the pre-shock placebo,
+the precision intervals and the derived-space envelope.**
 **Status: G2 results-real.** Every number below was computed by the listed command on
 data downloaded by `code/01_download.py` (provenance: `data/raw/MANIFEST.md`).
 Pipeline: `01_download.py → 02_clean.py → 03_analysis.py → 03b_redteam.py →
-04_figures.py`, run with `.venv/bin/python` (pinned `requirements.txt`).
+04_figures.py`, run with `.venv/bin/python` (pinned `requirements.txt`); Rev 5
+additions computed by `code/v2/envelope_check.py`, `code/v2/envelope_followup.py`,
+`code/v2/raster_resolution.py` and `code/v2/repair_precision_intervals.py`.
 
-> ### The headline claim of Rev 2 and Rev 3 does not survive. Read §3 first.
+> ### The Rev 4 headline was OVERTURNED by the v2 adjudication. Read §13 first.
 >
-> The rank inversion is **not** robust to sector-specific pre-trend baselines: under
-> the sector analogue of this pipeline's own fourth baseline, **ρ flips to +0.14**.
-> It is also **not** robust to using rates per active company rather than counts
-> (**ρ = +0.04**). The defensible claim is now bounded: *the CBES Late Action sectoral
-> ranking was **not positively informative** about near-term realised insolvency
-> stress; every estimate relative to pre-pandemic **levels** is negative, none is
-> significant, and the sign does not survive **trend** or **rate** counterfactuals.*
+> Rev 4 read the pooled Late Action correlation (**ρ = −0.321**) as evidence the
+> CBES ranking carried no information. The v2 adjudication overturned that
+> reading: the pooled figure is an artefact of crossing the chart's three
+> printed risk-channel classes (within every class the projected ordering is
+> exactly right at the headline specification, ρ = +1.000 on all three outcome
+> measures), the same pooled negative appears in pre-shock placebo windows with
+> no energy shock (median −0.368), and over the full derived space of 24,840
+> admissible specifications the statistic spans −1.0000 to +0.9429 with both
+> signs nominally significant. The pooled sign is unidentified; the paper now
+> leads with the within-class result, the placebo, and the specification space.
+> The Rev 4 claim sentences are withdrawn; see `attacks/WITHDRAWN.txt`.
 
 **Rev 4 changes** (vs Rev 2/3), all required by §A11:
 1. Sector-specific pre-trend baselines computed — the decisive test (§3.2). ρ flips.
@@ -148,7 +158,7 @@ By CBES Chart 4.4 sector, official definition
 | Gas, steam, electricity & AC supply | 245 | 270 | +10.2% | +15.1% |
 | Rest of economy | 53,256 | 71,803 | **+34.8%** | +32.7% |
 
-## 3. Backtest: did the CBES/NGFS sectoral ranking predict the realised toll? **It was not positively informative — but the inversion is bounded, not robust.**
+## 3. Backtest: the pooled statistic and its variants (Rev 4 layer; the adjudicated reading of every number in this section is §13)
 
 Command: `.venv/bin/python code/03_analysis.py` and `code/03b_redteam.py` →
 `data/processed/rank_correlations.csv`, `redteam_*.csv`.
@@ -222,7 +232,10 @@ Command: `03b_redteam.py` → `data/processed/redteam_evidence.csv`. Exact permu
 over all 5040 orderings; power by 200,000-draw Gaussian-copula simulation.
 
 - **Exact null: P(ρ ≤ −0.321) = 0.249.** The headline arises by chance one time in
-  four. P(ρ ≤ −0.5) = 0.133; P(ρ ≤ −0.643) = 0.055.
+  four. P(ρ ≤ −0.5) = 0.133; P(ρ ≤ −0.643) = 0.069. (Rev 5 correction: the Rev 4
+  print of 0.055 for the last tail was the strict tail, an artefact of a
+  floating-point boundary comparison; permutations attaining the boundary value
+  belong in the tail, as they are counted in the other two tails. See §13.2.)
 - **The six Late Action variants are not six pieces of evidence** — same seven sectors,
   nested windows, overlapping records. Exact joint permutation (labels permuted once,
   jointly, preserving dependence): **P(all six ρ < 0 | null) = 0.157**; P(mean ρ ≤
@@ -303,9 +316,12 @@ high projected rank. This is a robustness the paper may claim.
 
 ### 3.8 Scenario scope — "never positive" is FALSE as previously written
 
-Early Action ranks the seven sectors identically to Late Action, so its ρs are
-identical throughout. **No Additional Action is positive in three official variants:
-+0.214 (headline), +0.179 (post-CIGA), +0.357 (compulsory-only)** — see §7.1.
+Early Action's digitised point values imply the same ordering as Late Action, so
+its point ρs coincide throughout; at the stated ±0.5 pp precision that identity
+is withdrawn (four admissible Early Action orderings; §13.4). **No Additional
+Action is positive in three official variants at the digitised point values:
++0.214 (headline), +0.179 (post-CIGA), +0.357 (compulsory-only)** — see §7.1;
+the precision-admissible intervals for those variants are in §13.4.
 
 ## 4. The powered flagged-vs-rest test (referee 1 M2(iii)) — **it is not significant**
 
@@ -324,9 +340,10 @@ petrol C19 + other C13–33 = C; utilities D35 = D). The descriptive contrast:
 | Flagged (CBES sectors) | 5,712.0 | 6,910 | **+21.0%** |
 | Rest of economy | 53,182.5 | 71,678 | **+34.8%** |
 
-Ratio of ratios = 0.898: the flagged group's proportional rise was **10.2% lower**.
-Both referee-asserted values (+21%, +34.8%) reproduce exactly. But the test's
-inference, which no referee ran:
+Ratio of growth factors = 1.210 / 1.348 = 0.898. (Rev 5 wording fix, per
+adjudication W9: 0.898 is a ratio of growth factors, and +21.0% is 39.7% below
++34.8%; the Rev 4 gloss conflated the two.) Both referee-asserted values (+21%,
++34.8%) reproduce exactly. But the test's inference, which no referee ran:
 
 | specification | flagged × post | se | p |
 |---|---|---|---|
@@ -405,10 +422,12 @@ on counts.
 
 ### 7.1 "Never positive across all computed variants" — **false; deleted**
 Contradicted by this pipeline's own output. **No Additional Action is positive in
-three official variants: +0.214 (headline), +0.179 (post-CIGA), +0.357
-(compulsory-only 2023Q1–2024Q4).** The correct scope is *"never positive for the
-transition scenarios (Late Action and its rank-identical Early Action twin), within
-level-type baselines"* — and even that carries an exact joint p ≈ 0.16 (§3.3).
+three official variants at the digitised point values: +0.214 (headline), +0.179
+(post-CIGA), +0.357 (compulsory-only 2023Q1–2024Q4).** Rev 5 note: even the
+narrower scope Rev 4 substituted is withdrawn twice over — the Early Action
+point-identity does not survive the stated digitisation precision (§13.4), and
+Table A9's own broad mapping grid contains 2 positive cells of 36 (§3.6) — and
+the joint formulation carries an exact p ≈ 0.16 (§3.3).
 
 ### 7.2 "−0.64 under a broader count definition" — **conflates definition with window**
 −0.643 is broad **and** post-CIGA. The correct 2×2 (Late Action, official/broad ×
@@ -567,28 +586,190 @@ cd UK08-scenario-backtest
   values before digitising. No such request has been made from this workspace, and
   making one is outside an analysis pipeline's remit. See `BLOCKERS.md`.
 
-## 12. What Rev 4 means for the claim
+## 12. What Rev 4 meant for the claim — WITHDRAWN, superseded by §13
 
-The defensible statement, with every clause backed by a number in this file:
+The Rev 4 "defensible statement" that stood here is withdrawn in full. Its
+"−0.04 to −0.71" range was a 23-cell one-dimension-at-a-time star through the
+headline cell published as a product-space bound; the true range of the same
+statistic over the derived product space is −1.0000 to +0.9429 (§13.5), the
+star's readout being [−0.7143, +0.1429]. Its "no positive information" reading
+was overturned by the within-class decomposition (§13.3) and the pre-shock
+placebo (§13.6). The adjudicated statement of what the paper now claims is
+§13.1. Do not quote this section; it is retained as audit trail only.
 
-> The CBES Late Action sectoral ranking — the NGFS Delayed Transition scenario as
-> operationalised by the Bank — carried **no detectable positive information** about
-> which UK sectors would suffer near-term insolvency stress in the first realised
-> energy shock. Measured against pre-pandemic **levels**, every estimate is negative
-> (ρ = −0.32 headline; −0.04 to −0.71 across 4 baselines, 9 windows, 36 sector
-> mappings, 7 leave-one-out deletions and 4 procedure margins) and **none is
-> significant** (exact null P(ρ ≤ −0.32) = 0.25; joint p ≈ 0.16 across variants). The
-> design **can** reject a strongly informative ranking (power 0.96 at true ρs = 0.7)
-> but **cannot distinguish an uninformative ranking from an anti-informative one**.
-> The negative sign is **not robust**: it reverses to **+0.14** under sector-specific
-> pre-trend counterfactuals and to **+0.04** on insolvency rates per active company.
-> The aggregate flagged-vs-rest contrast (+21% vs +34.8%) points the same way but is
-> **not significant** (p = 0.058 at best; p > 0.38 once overdispersion, rates or
-> sector trends are allowed for).
+## 13. Rev 5: the v2 adjudication and envelope repair (2026-08-07)
 
-What is **not** bounded, and is what the paper should lead with (§A11 points 1–2): the
-validation protocol itself, the exact reconciliation to published statistics, the
-machine-readable CBES sectoral dataset, and the endogenous-policy blind spot — that
-governments shield precisely the sectors scenarios flag, so a gross-of-policy ranking
-systematically misorders net-of-policy outcomes, and a realised outcome can only ever
-test the net-of-policy version.
+Sources: `attacks/V2-ADJUDICATION.md` (adjudicator's independent rebuild, SEED 0),
+`attacks/ENVELOPE-CHECK.md` (analyst's envelope and precision measurement),
+`code/v2/_envelope_check_out.json`, `code/v2/_raster_resolution_out.json`,
+`code/v2/_repair_precision_intervals.json`. Commands:
+`envelope_check.py`, `envelope_followup.py`, `raster_resolution.py`,
+`repair_precision_intervals.py` (all in `code/v2/`).
+
+### 13.1 The adjudicated headline
+
+> Pooled across the seven published sectors the Late Action ranking correlates
+> negatively with realised excess insolvency (Spearman ρ = −0.321, n = 7, exact
+> p = 0.498), but that pooled figure is an artefact of combining the three
+> risk-channel classes the chart prints separately: within each class the
+> projected ordering matches the realised ordering exactly at the headline
+> specification (ρ = +1.000 in all three, on official counts, on the broad
+> definition and on rates per active company), and the same pooled negative
+> appears in pre-shock windows containing no energy shock (median −0.368), so
+> it is not a property of the energy crisis. Over the full derived space of
+> 24,840 admissible specifications the statistic spans −1.0000 to +0.9429 and
+> both signs reach nominal significance: the pooled sign is unidentified.
+
+Adjudication verdicts: A2, A1, A4, A3 OVERTURNED the Rev 4 claims; A7 and A6
+SURVIVES; A5 inadmissible (causal "because" is UNTESTED and removed). Ladder:
+Journal of Banking Regulation (below Journal of Financial Stability), per the
+adjudication section 7.
+
+### 13.2 Exact permutation p-values (change 5)
+
+The pipeline's parenthetical p-values in §3 were scipy's asymptotic values;
+Methods now computes exact two-sided permutation values (full enumeration,
+5,040 orderings at n = 7, 720 at n = 6, boundary-attaining permutations counted
+in the tail). Asymptotic → exact, at the printed precision:
+
+| variant | ρ | asymptotic (Rev 4) | exact (Rev 5) |
+|---|---|---|---|
+| LA official headline | −0.321 | 0.482 | **0.498** |
+| LA official post-CIGA / post-publication | −0.500 | 0.253 | **0.267** |
+| LA broad | −0.536 | 0.215 | **0.236** |
+| LA broad post-CIGA | −0.643 | 0.119 | **0.139** |
+| LA CVL-only (n=6) | −0.200 | 0.704 | **0.714** |
+| LA administration-only (n=6) | −0.314 | 0.544 | **0.564** |
+| LA compulsory-only | −0.036 | 0.939 | **0.964** |
+| LA rates per active company | +0.036 | 0.94 | **0.964** |
+| Trend baselines (both +0.143 variants) | +0.143 | 0.76 | **0.783** |
+| Linear trend, degenerate dropped (n=6) | −0.371 | — | **0.497** |
+| 2019 seasonal-matched | −0.179 | — | **0.713** |
+| 2018–19 average | −0.536 | — | **0.236** |
+| 2017–19 average | −0.714 | — | **0.088** |
+
+The Pearson r = −0.438 keeps its asymptotic p = 0.326 and is labelled
+asymptotic; 18-section gradient p-values remain asymptotic and are labelled.
+Tail convention fix: P(ρ ≤ −0.643) = 0.069 (was printed 0.055, the strict
+tail; §3.3).
+
+### 13.3 Within-class decomposition (A2, adjudicator's independent rebuild)
+
+The chart prints three classes (recovered from the raster by
+`code/v2/v2_chart_classes.py`, dashed dividers at columns 225.5 and 400.0):
+Transition-vulnerable = {coke & petroleum C19, utilities D35}; Transition and
+physical = {extraction B05–09, other manufacturing C13–33 ex 19}; Physical =
+{food C10–12, crop A01, forestry & fishing A02–03}. At the headline
+specification, within-class ρ = **+1.000 in all three classes on all three
+outcome measures** (official counts, broad counts, rates per active company).
+Block-stratified exact permutation over all 24 within-class relabellings:
+**p = 1.000** — the observed configuration maximises the pooled ρ, so no
+within-class reshuffling could make the pooled figure less negative.
+Transition-exposed union (n=4): +0.800 official, +1.000 rates. The only
+negative unions mix physical with transition sectors (−0.500 and −0.100).
+Scope over the derived LA space: transition union positive in **82.0%** of
+cells (exactly +1 in 18.7%); physical class positive in **67.7%** (+1 in
+35.1%).
+
+### 13.4 Digitisation precision: intervals for EA and NAA (envelope part 1)
+
+Stated precision ±0.5 pp; cross-digitisation agreement 0.2 pp; native raster
+resolution **4.99 px per pp** (712×567 raster, least squares over 21 bars; the
+page 43 text layer has no numeric bar values). Minimum adjacent gaps: LA
+**2.01 pp** (10 px) → single admissible ordering, all LA rank statistics are
+exact points under the stated error model (an algebraic invariance, not a
+Monte Carlo result). EA **0.77 pp** (4 px) and NAA **0.23 pp / 0.31 pp**
+(1 px / 2 px, rows 395 vs 396 and 357 vs 359) → four admissible orderings each
+at ±0.5 pp (NAA also four at ±0.2 pp; twelve at ±1.0 pp, sign no longer
+determined). Consequences: EA and NAA rank statistics are quoted only as
+intervals over admissible readings (`_repair_precision_intervals.json`):
+
+| variant | Early Action | No Additional Action |
+|---|---|---|
+| official, 2021Q3–2024Q4 | [−0.500, −0.321], min exact p 0.267 | [+0.071, +0.321], min exact p 0.498 |
+| official, 2022Q2–2024Q4 | [−0.571, −0.500], 0.200 | [0.000, +0.214], 0.595 |
+| official, 2022Q3–2024Q4 | [−0.571, −0.500], 0.200 | [0.000, +0.214], 0.595 |
+| broad, 2021Q3–2024Q4 | [−0.679, −0.536], 0.088 | [−0.214, −0.071], 0.595 |
+| broad, 2022Q2–2024Q4 | [−0.679, −0.607], 0.088 | [−0.107, +0.036], 0.840 |
+| official CVL-only (n=6) | [−0.600, −0.200], 0.242 | [−0.029, +0.200], 0.714 |
+| official compulsory-only 2023Q1–2024Q4 | [−0.143, +0.071], 0.713 | [+0.036, +0.357], 0.444 |
+| official rates per active company | [−0.143, +0.036], 0.713 | [+0.429, +0.607], 0.167 |
+
+The calendar-matched NAA arm (LA transition scheduled from 2031; tested window
+wholly inside the delay decade) is therefore **positive under every admissible
+reading on the headline specification** (counts +0.07 to +0.32; rates +0.43 to
++0.61; grid medians +0.14 to +0.26; share of grid cells positive 0.637 to
+0.773) but carries **no quotable point value**; its EA point-identity with LA
+is likewise a property of the point read only. A1's registered falsification
+conditions fire under all four NAA orderings; EA pooled stays negative under
+all four of its orderings; no adjudicated verdict is precision-sensitive.
+
+### 13.5 The derived-space envelope (envelope part 2; shared tool candidate_space.py v1.0)
+
+Twelve dimensions derived from the paper's own code by AST inspection (arm as
+stratum): count definition (2) × margin (4) × baseline (7) × window start (3)
+× window end (3) × weighting (2) × denominator (2) × food (3) × extraction (3)
+× other manufacturing (2) × crop (2) = 72,576 product cells per arm; 24,840
+admissible (exclusions are impossibilities: margin sub-counts definition-free,
+rates defined only for flat-2019, rates denominator unpublished for 2025);
+**all 24,840 evaluated per arm, zero skipped**; 74,520 cell-strata, matching
+the v2 run's defined count exactly. Late Action stratum:
+
+| quantity | value | winning cell |
+|---|---|---|
+| TRUE MIN | **−1.0000** (n=5, exact p 0.017) | official, cvl_only, lin_trend_drop, 2021Q3–2023Q4, unweighted, counts, C10–12, B05–09, C13–32 ex19, A01 |
+| TRUE MAX | **+0.9429** (n=6, exact p 0.017) | official, compulsory_only, lin_trend_drop, 2021Q3–2025Q4, unweighted, counts, C10–11, B05–08, C13–33 ex19, A01 |
+| median | −0.2000; 8,280 of 24,840 positive (33.3%) | |
+
+n=7-only cells (16,704): **[−0.9484, +0.7559]**, median −0.1429, 37.9%
+positive; min (exact p 0.0028) at official, cvl_only, avg2018_19,
+2022Q2–2024Q4, exposure-weighted; max (exact p 0.048) at broad, poisson_trend,
+2022Q2–2025Q4, exposure-weighted, food C10. Both signs reach nominal
+significance inside the space. The Rev 4 star: 23 of 24,840 cells (0.09%),
+readout [−0.7143, +0.1429]; the published "−0.04 to −0.71" was that star's
+readout; true extremes outside it by 0.29 (min) and 0.80 (max), the portfolio
+defect exhibited on this paper. Named slices: the §7.1-sentence slice (4 level
+baselines × 9 windows × 36 mappings × 4 margins × 2 definitions, unweighted
+counts; 6,480 cells) runs **[−0.9429, +0.5429]** with 944 positive, 914 of
+them official (min at official, administration_only, avg2018_19,
+2021Q3–2024Q4, crop A01 ex 01.6/01.7; max at official, administration_only,
+avg2017_19, 2021Q3–2023Q4, food C10, extraction B06+B09); the margin=all
+continuity slice (2,592 cells) runs **[−0.8571, +0.2500]** with 30 positive,
+all broad, none official. Other strata: NAA [−0.8630, +0.9783], median
++0.1786, 72.7% positive; EA cell-identical to LA at the point read. LA
+rates-only slice (corrected machinery): [−0.7780, +0.5501], median −0.2000,
+27.5% positive.
+
+### 13.6 Pre-shock placebo (A4) and the gradient contrast (A7)
+
+A4 (pooled LA statistic): six derived pre-shock windows (baseline year b,
+start Q1 of b+1, end ≤ 2019Q4, ≥ 4 quarters) × two count definitions = twelve
+values; **median −0.3676** (official-only −0.4107), range −0.5357 to +0.2594;
+at least as negative as the crisis-window −0.321. A7 (18-section intensity
+gradient, same windows): **median +0.1311** (official-only +0.1517), range
+−0.3395 to +0.4791 — nothing resembling the crisis-window −0.189 appears
+pre-shock. The pooled statistic is a standing pre-2020 feature; the gradient
+is crisis-specific.
+
+### 13.7 v2 machinery defect, found and fixed (recorded in the register appendix)
+
+`v2_common.build_grid` passed the rate denominator pre-summed to
+`Panel.expected_vec`, collapsing every sector's expected count to the
+all-sector aggregate; 2,160 rates cells per arm were garbage (LA rates
+headline read +0.1429 instead of the published +0.0357). Fixed at the call
+site 2026-08-07; acceptance test reproduces Table 6 to the decimal (food
++59.5, crop +48.1, extraction +33.3, forestry +9.3, other +15.3, coke +11.1,
+utilities +2.0) and LA rates ρ = +0.0357. Corrected A1 grid aggregates:
+LA/EA median −0.2000 (was −0.1495), share positive 0.333 (was 0.387); NAA
+median +0.1786 (was +0.2078), share 0.727 (was 0.750). No adjudicated verdict
+changes. The paper's own pipeline (`03b_redteam.py`, Table 6) was always
+correct.
+
+### 13.8 Released dataset precision statement
+
+`data/processed/cbes_chart44_sectoral.csv` now carries the precision beside
+the values (columns `digitisation_precision_pp` = 0.5,
+`min_adjacent_gap_pp` and `ordering_resolved_at_stated_precision` per arm), so
+the machine-readable release cannot seed rank claims finer than the chart's
+resolution (1–2 native pixels on the NAA pairs). Mirrored in
+`02_clean.py::digitise_cbes_chart44` so the pipeline reproduces the release.

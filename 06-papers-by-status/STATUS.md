@@ -9,8 +9,8 @@ Current as of 7 August 2026, reorganised around what happens next to each paper.
 
 | Folder | Papers | Meaning |
 |---|---|---|
-| 1 To submit | 1 | Verified under protocol v2 and cleared for a portal |
-| 2 To revise | 26 plus thesis | Real certified findings, cannot go as written |
+| 1 To submit | 7 | Verified under protocol v2 and cleared for a portal |
+| 2 To revise | 20 plus thesis | Real certified findings, cannot go as written |
 | 3 Not submitting, complete | 5 | Work finished, retired, discovery documented |
 | 4 Not submitting, incomplete | 15 | Never finished, blocked, parked or queued |
 
@@ -53,14 +53,29 @@ whose independent recomputation returned no substantive discrepancy: the adjudic
 rebuilt it with its own IRLS logit and CR1 sandwich and every table reproduced to the
 printed digits.
 
+## Batch 1 of the structured revision programme, 7 August 2026
+
+A separate, later effort from the cheapest-three repair above: six batches of about four papers
+each, moving through the 23 papers that were in `2 To revise` once the cheapest three had already
+moved out. Batch 1 processed UK-M1, UK-7, UK-17 and UK-8, all four gate green. UK-M1, UK-7 and UK-8
+moved here to `1 To submit`; UK-17 stayed in `2 To revise` on its own record's stated precondition,
+an independent repair-verification pass still to run. UK-M1's within-regime placebo result is
+programme-relevant beyond its own paper: it is the third of three sibling papers in the
+conformal-credit family to fail this test, and the record states plainly that UK-M2, UK-M3 and
+UK-M4's own repairs should reuse the same reframe. Full detail in
+`00-strategy/REVISION-PROGRESS.md`, now the running record for this programme and worth reading
+before starting batch 2.
+
 ## The number that matters
 
-Forty-seven papers, nineteen finished manuscripts, **one cleared for submission, and
+Forty-seven papers, nineteen finished manuscripts, **seven cleared for submission, and
 zero submitted.** Exeter's PhD by Publication requires published works. Review cycles
 run six to eighteen months before a first decision.
 
 ## Governing documents
 
+- `00-strategy/REVISION-PROGRESS.md`, the batch-by-batch record of the six-batch structured
+  revision programme, updated after every batch
 - `00-strategy/ADVERSARIAL-PROTOCOL-V2.md`, the four roles and the two-sided control requirement
 - `00-strategy/V1-REVERIFY-BATCH-A.md` and `V1-REVERIFY-BATCH-B.md`, the eighteen reverifications
 - `00-strategy/WAVE3-V2-OUTCOME.md`, the nine wave-3 adjudications
