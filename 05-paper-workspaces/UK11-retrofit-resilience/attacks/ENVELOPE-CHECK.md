@@ -111,10 +111,17 @@ Two independent checks, both exact.
 | **min b** | **−4.9987** (se 1.1325, p 1.4e−05) | `hh_census2021` · `cum_eco_dec` · 2021–2024 · hh-weighted |
 | max b | +2.7123 | `imd_avg_score` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
 | **min L** (deepest effect admitted) | **−7.2185** | `hh_census2021` · `cum_eco_dec` · 2021–2024 · hh-weighted |
-| max U | +4.2451 | `hh_census2021`+`imd_avg_score` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
+| max U | +4.2451 | `imd_avg_score` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted (the same cell as max b) |
 
 Cells evaluated **252 of 252** admissible (252 in the product, 0 not computable).
 97 of 252 are significantly negative at 5%; 92 have b ≤ −0.87.
+
+Correction, this pass. The max-U row previously named
+`hh_census2021`+`imd_avg_score` as the winning control set. That cell returns
+U = +4.0853, not +4.2451. The value was right and the cell was not; the winning
+cell is `imd_avg_score` alone, read from `wide/U/max/winning_cell` in
+`envelope_check.json`. Appendix Table A8 of the manuscript already carried the
+correct cell, so the manuscript needed no change.
 
 ### (b) §5.2's own definition of clean controls — region and IMD both present, 72 cells
 
@@ -123,10 +130,17 @@ Cells evaluated **252 of 252** admissible (252 in the product, 0 not computable)
 | **min b** | **−1.3814** (se 0.4658, **p = 0.0033**) | `imd_avg_score`+`region` · `cum_eco_dec` · **2021–2024** · hh-weighted |
 | max b | +1.0807 | `hh_census2021`+`imd_avg_score`+`region` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
 | **min L** | **−2.2944** | `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 · hh-weighted |
-| max U | +1.9885 | as max b |
+| max U | +1.9885 | `hh_census2021`+`imd_avg_score`+`region` · `cum_eco_dec` · 2019–2022 · hh-weighted |
 
 Cells evaluated **72 of 72**. 8 of 72 significantly negative; 8 with b ≤ −0.87;
 19 with L ≤ −0.87.
+
+Correction, this pass. The max-U row previously read "as max b". It is not the
+max-b cell: max b sits at `cum_eco_per1000_lag` and returns U = +1.9177, while
++1.9885 is reached at the same control set with `cum_eco_dec`, whose point
+estimate is the slightly smaller +1.0502 with the wider standard error 0.4787.
+The value was right and the cell was not. Appendix Table A8 of the manuscript
+already carried the correct cell, so the manuscript needed no change.
 
 ### (c) Tightest reading — §5.2's controls *and* the paper's headline lagged cumulative stock, 24 cells
 

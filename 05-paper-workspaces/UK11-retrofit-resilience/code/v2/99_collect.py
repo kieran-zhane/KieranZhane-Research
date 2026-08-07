@@ -17,12 +17,13 @@ for k, f in parts.items():
 
 A = res["A4_A5"]
 verdicts = {
-    "A1": {"claim": "abstract: the interval excludes the entire 0.87 to 3.88 pp "
-                    "reclassification band (0 of 999 draws)",
+    "A1": {"claim": "abstract: the band-exclusion reading of the headline "
+                    "interval against the 0.87 to 3.88 pp band, with the "
+                    "bootstrap draw count offered beside it",
            "admissible": res["A1"]["admissible"],
            "verdict": res["A1"]["verdict"]},
-    "A2": {"claim": "abstract: precise null +0.08 pp, p = 0.69, 95 per cent CI "
-                    "[-0.30, +0.45] on pre-determined controls",
+    "A2": {"claim": "abstract: the headline null +0.08 pp, p = 0.69, 95 per "
+                    "cent CI [-0.30, +0.45] on pre-determined controls",
            "admissible": res["A2"]["admissible"],
            "verdict": res["A2"]["verdict"]},
     "A3": {"claim": "abstract: adversarial simulation recovers a true effect of "
@@ -30,11 +31,11 @@ verdicts = {
                     "reproduces the collapse",
            "admissible": res["A3"]["admissible"],
            "verdict": res["A3"]["verdict"]},
-    "A4": {"claim": "section 6.5 / Table A5: the surviving positive possession "
-                    "coefficients are infeasible as treatment effects",
+    "A4": {"claim": "section 6.5 / Table A5: the feasibility-ceiling disposal "
+                    "of the surviving positive possession coefficients",
            "admissible": A["A4"]["admissible"], "verdict": A["A4"]["verdict"]},
     "A5": {"claim": "abstract: detection would require treated claims to fall "
-                    "49 to 245 per cent of plausible baselines",
+                    "by 49 to 245% of plausible baselines",
            "admissible": A["A5"]["admissible"], "verdict": A["A5"]["verdict"]},
     "A6": {"claim": "abstract: delivery is strongly targeted, r = 0.70 with "
                     "deprivation",

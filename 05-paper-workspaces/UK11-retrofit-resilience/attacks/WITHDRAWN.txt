@@ -1,0 +1,45 @@
+# UK-11 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# This list supersedes the gate's own heuristic harvest, and is a superset of
+# it: the two strings the harvest found are the first two entries. Each entry
+# is sourced to the adjudication that withdrew it.
+#
+# NOT listed, deliberately, with the reason:
+#   "0 of 999"  - the bootstrap draw count is RETAINED as a covariance check
+#                 (V2-ADJUDICATION item 2 drops it as an EXCLUSION test, not as
+#                 a record). The compound exclusion claim is listed instead.
+#   "245%"      - the re-based 49 to 245% range over plausible treated
+#                 baselines is the CORRECTED claim and stands. What was
+#                 withdrawn is the flat headline, listed below in its own words.
+
+# V2-ADJUDICATION.md item 3 (A4 OVERTURNED; retained for s.21 only, in the
+# singular "infeasible as a treatment effect", which is not this string).
+infeasible as treatment effects
+
+# ATTACK-REGISTER-V2.md A-prior-5 and section T of RESULTS.md: the flat
+# "245 per cent" headline computed at the all-tenure population mean.
+245 per cent
+
+# ENVELOPE-CHECK.md section 9: the band-exclusion result, in each of the
+# forms the paper used to state it.
+registers less than the minimum mechanical reclassification
+lies clear of the 0.87 pp reclassification floor
+rules out any reduction deeper than 0.300 pp
+excludes the entire 0.87 to 3.88 pp reclassification band
+holds for the cumulative stock, the treatment used throughout
+lies entirely above the reclassification band
+
+# ENVELOPE-CHECK.md section 9: "precise null" as a description of the
+# specification family. Accurate of the single published cell only.
+precise null
+
+# V2-ADJUDICATION.md, round-2 R2 minor 3 and R3: the Figure 4 x-axis label.
+published headline
+
+# RESULTS.md section H and A7.2: the +0.585 baseline-fuel-poverty reading.
+signature of convergence

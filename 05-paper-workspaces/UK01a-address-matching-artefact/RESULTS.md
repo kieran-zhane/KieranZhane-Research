@@ -445,8 +445,9 @@ premises (1.48 firms/premises); pseudo-R² = 0.166.**
 **M1 survives clustering**, and this is itself a result. Because the filtered
 sample averages ~1.5 firms per premises, premises clustering barely moves its
 precision: band F stays at OR 2.03 (p = 3.4e-4) and band A at 0.47 (p = 5.5e-3).
-Contrast M4 (§4.3), where clustering inflates the naive band-A interval by two
-orders of magnitude. A premises-clustered standard error, the correct default
+Contrast M4 (§4.3), where premises clustering widens the naive band-A
+interval until it covers 1.0 (0.861 to 7.359, p = 0.092) and every band term
+loses conventional significance. A premises-clustered standard error, the correct default
 for any premises-level regressor, is therefore a **cheap diagnostic that flags
 the artefact loudly**: it collapses the contaminated model and leaves the clean
 one intact.
@@ -764,8 +765,20 @@ manuscript. Machine-readable outputs in `results/v2_a5.json`, `results/v2_a6.jso
 | Latest certificate lodged 2019+ | 106,436 (922 ev.) | 2.719 | 1.331 to 5.556 | 0.0061 |
 | Transaction-type FE (5 levels) | 150,018 | 2.035 | 1.380 to 3.001 | 0.00034 |
 
-Band × lodgement-decade joint test p = 0.765. No interval covers 1.0; no point estimate
-falls below 1.380. The gradient is not a certificate-vintage artefact.
+Band × lodgement-decade joint test p = 0.765. Across these three variants taken one at a
+time, no interval covers 1.0 and no point estimate falls below 1.380.
+
+**That sentence is about three variants and is not a bound over specifications, and §4.8
+measures the difference.** Over the 360 admissible specifications enumerated from the
+pipeline's own code, 153 of the band F intervals cover 1.0 and five band F point estimates
+fall below 1.380, all five of them carrying lodgement-year fixed effects, the very control
+this row is about. The lowest is **1.273** (premises-clustered 95% CI 0.644 to 2.519,
+p = 0.49) at N = 1 with the open-insolvency outcome, lodgement-year fixed effects and the
+postcode + primary-number concentration key. What the vintage arms do establish, and what §4.8 establishes more
+strongly than three one-at-a-time variants can, is **direction**: band F exceeds 1 with
+lodgement-year fixed effects at every concentration cut in the space. The direction of the
+gradient is not a certificate-vintage artefact; its magnitude and its precision are not
+bounded by these three rows.
 
 **(b) Clustering ladder and refilter (A6).** Nine levels enumerated from the parsed
 address columns. Band F's point estimate is 2.03384 at every level; only the covariance
@@ -775,7 +788,11 @@ level clears 50 clusters (sparsest: postcode area, 105). Standard error moves on
 concentration filter has run, within-cluster dependence has almost nowhere to live. Refilter:
 concentration recomputed register-wide at postcode + primary street number, primary sample
 reselected at N ≤ 5, n = **140,343** (6.45% of firms lost), 1,126 events, band F **1.906**
-(1.243 to 2.922), p = 0.0031, band A 0.547 (p = 0.037). Inside the reported interval.
+(1.243 to 2.922), p = 0.0031, band A 0.547 (p = 0.037). That point estimate is inside the
+interval M1 reports in §4.2, which is a statement about this one refilter variant and not a
+bound over specifications; the concentration key it changes is one of the seven dimensions
+crossed in §4.8, where band F falls to 1.273 once that key is taken together with the N = 1
+threshold and lodgement-year fixed effects.
 
 **(c) Threshold grid, hole filled (A9).** 51 points: every integer 1 to 40, then 45, 50, 60,
 70, 80, 90, 100, then the realised values nearest 150, 500 and 2,000, plus the maximum
@@ -791,6 +808,73 @@ p = 0.043**, and **band F is at its maximum over all 51 points at exactly the ch
 detectable band F × intensity interaction odds ratio is **1.633** (band E 1.247). The attack
 that was to supply the power warrant failed its own control and is inadmissible, so C8 is
 UNTESTED and §4.5's null carries no warrant beyond this number.
+
+### 4.8 The specification envelope: 360 admissible cells, not one
+
+Measured 2026-08-07 by `_shared-tools/candidate_space.py` v1.0; full record, including the
+parsed sources with their sha256 and the 27 dismissed constructs, in
+`attacks/ENVELOPE-CHECK.md`, which is the authority for everything in this section. Every
+cell is fitted through the paper's own estimator (`code/v2/_v2design.py`, which rebuilds
+`code/03_analysis.py::fit_logit`); the base cell returns the published row to every
+published digit (band F 2.03384, 1.3795 to 2.9985, p = 3.378e-4; band A 0.46558; n =
+150,018, 1,332 events, 101,482 premises clusters).
+
+Seven dimensions were read off the pipeline by AST extraction, never supplied by hand:
+concentration cut N at each realised value from 1 to 5, either open-insolvency definition,
+either missing-SIC rule, sector intensity off or on, the band × intensity interaction off or
+on, three certificate-vintage settings (none, lodgement-year FE, transaction-type FE), and
+both concentration keys (`reg_addr_key`, postcode + primary number). **480 product, 120
+inadmissible (the interaction is undefined without the intensity column), 360 admissible,
+360 evaluated, 0 skipped**; the 360 produce 240 distinct fits, because with intensity on the
+missing-SIC switch drops the same rows either way.
+
+**Whole certified space, 360 cells.** Winning cell beside every extreme:
+
+| | value (premises-clustered 95% CI, p) | winning cell |
+|---|---|---|
+| band F **minimum** | **1.273** (0.644 to 2.519, p = 0.49); n = 62,331, 500 events | N = 1, open insolvency, SIC-missing category, no intensity, no interaction, lodgement-year FE, postcode + primary-number key |
+| band F maximum | 2.133 (1.420 to 3.206, p = 2.7e-4); n = 145,567, 1,108 events | N = 5, open insolvency, sector intensity (no section FE), no vintage FE, `reg_addr_key` |
+| band A minimum | 0.165 (0.044 to 0.613, p = 7.1e-3); n = 69,659, 459 events | N = 1, terminal insolvency, band × intensity interaction, transaction-type FE, `reg_addr_key` |
+| band A **maximum** | **0.726** (0.379 to 1.389, p = 0.33); n = 128,895, 887 events | N = 4, open insolvency, sector intensity (no section FE), transaction-type FE, postcode + primary-number key |
+
+**Holding the defended cut N ≤ 5 fixed, 72 cells.**
+
+| | value (premises-clustered 95% CI, p) | winning cell |
+|---|---|---|
+| band F minimum | 1.811 (1.148 to 2.858, p = 0.011) | N = 5, terminal insolvency, lodgement-year FE, postcode + primary-number key |
+| band F maximum | 2.133 (1.420 to 3.206, p = 2.7e-4) | N = 5, open insolvency, sector intensity, no vintage FE, `reg_addr_key` |
+| band A minimum | 0.358 (0.193 to 0.665, p = 1.2e-3) | N = 5, terminal insolvency, no intensity, no vintage FE, `reg_addr_key`, which is the cell §4.2's robustness table publishes as M1s |
+| band A maximum | 0.714 (0.379 to 1.347, p = 0.30) | N = 5, open insolvency, sector intensity, transaction-type FE, postcode + primary-number key |
+
+**What survives and what does not.** Band F exceeds 1 and band A falls below 1 at **every
+one of the 360 cells**, without exception, so the direction of the endpoint gradient is
+measured over the whole space rather than asserted from one-at-a-time variants. The
+magnitude and the precision do not: the headline 2.034 sits at the **94th percentile** of
+the 360 values (20 cells exceed it, 339 fall below); **153 of 360** band F intervals cover
+1.0 and **125 of 360** band A intervals do; **5 of 360** band F point estimates fall below
+the published interval floor of 1.380, all five carrying lodgement-year fixed effects; and
+band F falls below 1.906, the lowest value published anywhere in §4.2 or §4.7 (the M1r
+refilter), in **259 of 360** cells. At N ≤ 5 no band F interval covers 1.0 (0 of 72), but band A's covers it in
+**28 of 72**, and in 4 of the 18 cells that additionally hold the paper's own SIC rule and
+`reg_addr_key`, where band A still reaches 0.677 (0.378 to 1.215, p = 0.19).
+
+**A one-at-a-time star would have missed the corner.** The star through the published cell
+touches 11 of 360 cells (3.06%): band F [1.566, 2.133] against the true [1.273, 2.133], band
+A [0.358, 0.574] against the true [0.165, 0.726].
+
+**The 360 is a floor on the space, not the whole of it.** `D_threshold` is runtime-derived;
+three published arms (the 2019-onward vintage restriction, M4b's dormant exclusion, M1x's
+IP-signature exclusion) are on/off sample switches with no enumerable level set. Probed at
+the certified extremes they push the range **further out, not back**: the 2019-onward
+restriction raises the band A maximum from 0.726 to **0.763**. The cluster ladder of §4.7(b)
+is an interval axis, not a specification dimension, and was dismissed with a written reason
+rather than omitted. Verdict recorded in `attacks/ENVELOPE-CHECK.md` §4: **WEAKENED**, the
+direction surviving and the published magnitude and precision not.
+
+**Where this landed in the manuscript.** Section 7.3 carries the range with the winning
+cells; Section 7.6 narrows the vintage claim to direction and its Table 13 note points at
+the wider range; Section 10 states the direction claim with the least favourable cell beside
+it. The response letter's Referee 2 MAJOR 2 reply is narrowed to match.
 
 ---
 

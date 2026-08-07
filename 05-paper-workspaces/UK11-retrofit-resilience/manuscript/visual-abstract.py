@@ -5,9 +5,10 @@ band, so these statistics can neither exclude nor confirm pure definitional
 reclassification.
 
 REV 5 WITHDRAWAL. The Rev 4 visual abstract asserted that the clean-controls
-interval lay BELOW the reclassification floor, i.e. that the published local
-rate registers less than the minimum mechanical reclassification local delivery
-would produce. That was a claim about a family of specifications made from ONE
+interval lay BELOW the reclassification floor. WITHDRAWN, in these words: the
+published local rate registers less than the minimum mechanical
+reclassification local delivery would produce. WITHDRAWN because it was a
+claim about a family of specifications made from ONE
 cell of it. Deriving the family from code/v2/a2_interval.py by AST inspection
 gives 252 admissible cells; over the 72 that satisfy the paper's own definition
 of clean controls the coefficient runs -1.3814 (se 0.4658, p 0.0033) to +1.0807

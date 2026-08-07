@@ -97,13 +97,15 @@ out["entrant_pool_identity"] = {"max_abs_dev_eoq": d1, "max_abs_dev_soq": d2,
 print("\n" + "=" * 90)
 print("2. WITHDRAWAL SWEEP, REPOSITORY-WIDE")
 print("=" * 90)
+# Every key names a claim that is WITHDRAWN. The wording is quoted here only so the
+# sweep can find survivors of it; none of it may be reinstated in any document.
 WITHDRAWN = {
-    "causal 'kills' working title": r"When the Spark Spread Kills",
-    "early-warning / predictive framing": r"Predicting Energy-Supplier Failure from Public Market Data",
-    "'kills unhedged retailers'": r"kills unhedged retailers",
-    "'precise null' for a 0.51-1.57 interval": r"precise null",
-    "'a precise zero' for the same interval": r"a precise zero",
-    "cap-caused title": r"How a Lagging Retail Price Cap Concentrated Supplier Insolvency",
+    "withdrawn, causal 'kills' working title": r"When the Spark Spread Kills",
+    "withdrawn, early-warning / predictive framing": r"Predicting Energy-Supplier Failure from Public Market Data",
+    "withdrawn, 'kills unhedged retailers'": r"kills unhedged retailers",
+    "withdrawn, 'precise null' for a 0.51-1.57 interval": r"precise null",
+    "withdrawn, 'a precise zero' for the same interval": r"a precise zero",
+    "withdrawn, cap-caused title": r"How a Lagging Retail Price Cap Concentrated Supplier Insolvency",
 }
 SKIP = {".venv", ".git", "__pycache__", "figures", "data/raw/sources", "data/raw/everviz"}
 hits = {}

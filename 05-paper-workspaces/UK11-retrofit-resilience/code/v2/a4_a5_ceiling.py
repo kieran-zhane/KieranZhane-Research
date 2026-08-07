@@ -1,4 +1,5 @@
-"""A4 (feasibility ceiling) and A5 (the 49 to 245 per cent range).
+"""A4 (feasibility ceiling) and A5 (the required-fall range as a share of
+the treated baseline).
 
 Run together, as the register requires, so the tenure and multiple grids are
 shared and cannot diverge again.
@@ -137,7 +138,7 @@ a4_verdict = ("UNTESTED (attack inadmissible)" if not a4_admissible else
 print(f"  A4 VERDICT (paper's Table A5 verdict as written): {a4_verdict}")
 
 # ==========================================================================
-# A5. The 49 to 245 per cent range, recomputed consistently
+# A5. The required-fall range as a share of baseline, recomputed consistently
 # ==========================================================================
 def required_fall(m, mde):
     return mde / (SHARE_100 * MARGINS[m]["tenure"])
@@ -199,10 +200,12 @@ out = {"shared": {"share_treated_per_100_measures": SHARE_100,
                   "denom_shares_TS054": {"renter": DEN_RENT, "prs": DEN_PRS,
                                          "owned": DEN_OWN},
                   "multiples": [round(m, 2) for m in MULTIPLES]},
-       "A4": {"attack": "A4 infeasible as treatment effects",
+       "A4": {"attack": "A4 the feasibility-ceiling disposal of the "
+                        "surviving positive possession coefficients",
               "positive_controls": ctrl, "admissible": a4_admissible,
               "margins": a4, "verdict": a4_verdict},
-       "A5": {"attack": "A5 the 49 to 245 per cent range",
+       "A5": {"attack": "A5 the required-fall range as a share of the "
+                        "treated baseline",
               "positive_control_false_pct_at_1x": a5_false_pct1,
               "positive_control_false_passes": a5_false_ok,
               "positive_control_true_min_pct": float(min(a5_true_pcts)),

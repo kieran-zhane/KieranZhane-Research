@@ -60,12 +60,12 @@
  },
  "verdicts": {
   "A1": {
-   "claim": "abstract: the interval excludes the entire 0.87 to 3.88 pp reclassification band (0 of 999 draws)",
+   "claim": "abstract: the band-exclusion reading of the headline interval against the 0.87 to 3.88 pp band, with the bootstrap draw count offered beside it",
    "admissible": false,
    "verdict": "UNTESTED (attack inadmissible)"
   },
   "A2": {
-   "claim": "abstract: precise null +0.08 pp, p = 0.69, 95 per cent CI [-0.30, +0.45] on pre-determined controls",
+   "claim": "abstract: the headline null +0.08 pp, p = 0.69, 95 per cent CI [-0.30, +0.45] on pre-determined controls",
    "admissible": false,
    "verdict": "UNTESTED (attack inadmissible)"
   },
@@ -75,12 +75,12 @@
    "verdict": "UNTESTED (attack inadmissible)"
   },
   "A4": {
-   "claim": "section 6.5 / Table A5: the surviving positive possession coefficients are infeasible as treatment effects",
+   "claim": "section 6.5 / Table A5: the feasibility-ceiling disposal of the surviving positive possession coefficients",
    "admissible": true,
    "verdict": "OVERTURNED"
   },
   "A5": {
-   "claim": "abstract: detection would require treated claims to fall 49 to 245 per cent of plausible baselines",
+   "claim": "abstract: detection would require treated claims to fall by 49 to 245% of plausible baselines",
    "admissible": false,
    "verdict": "UNTESTED (attack inadmissible)"
   },
@@ -98,7 +98,7 @@
  "withdrawal_sweep": {
   "A4_infeasible_ceiling": {
    "n_hits_in_paper": 15,
-   "n_hits_in_v2_record": 29,
+   "n_hits_in_v2_record": 33,
    "files": [
     "RESULTS.md",
     "code/06_round2.py",
@@ -108,57 +108,57 @@
    "hits": [
     {
      "file": "RESULTS.md",
-     "line": 114,
+     "line": 216,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "RESULTS.md",
-     "line": 136,
+     "line": 238,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "RESULTS.md",
-     "line": 936,
+     "line": 1057,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "RESULTS.md",
-     "line": 969,
+     "line": 1090,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "RESULTS.md",
-     "line": 917,
+     "line": 1038,
      "pattern": "0\\.1696"
     },
     {
      "file": "RESULTS.md",
-     "line": 922,
+     "line": 1043,
      "pattern": "0\\.1696"
     },
     {
      "file": "RESULTS.md",
-     "line": 919,
+     "line": 1040,
      "pattern": "0\\.0468"
     },
     {
      "file": "RESULTS.md",
-     "line": 920,
+     "line": 1041,
      "pattern": "0\\.0372"
     },
     {
      "file": "manuscript/response-to-reviewers.md",
-     "line": 16,
+     "line": 34,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "manuscript/response-to-reviewers.md",
-     "line": 26,
+     "line": 44,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
      "file": "manuscript/response-to-reviewers.md",
-     "line": 108,
+     "line": 126,
      "pattern": "infeasible as (a )?treatment effect"
     },
     {
@@ -178,7 +178,7 @@
     },
     {
      "file": "code/06_round2.py",
-     "line": 681,
+     "line": 710,
      "pattern": "infeasible as (a )?treatment effect"
     }
    ]
@@ -333,7 +333,7 @@
    "verdict": "UNTESTED (attack inadmissible)"
   },
   "A2": {
-   "attack": "A2 precise null and its interval",
+   "attack": "A2 the headline null and its interval",
    "derived_space": {
     "pre_determined": [
      "hh_census2021",
@@ -1424,7 +1424,7 @@
     ]
    },
    "A4": {
-    "attack": "A4 infeasible as treatment effects",
+    "attack": "A4 the feasibility-ceiling disposal of the surviving positive possession coefficients",
     "positive_controls": {
      "landlord_all": {
       "false_m_star": 0.5,
@@ -1517,7 +1517,7 @@
     "verdict": "OVERTURNED"
    },
    "A5": {
-    "attack": "A5 the 49 to 245 per cent range",
+    "attack": "A5 the required-fall range as a share of the treated baseline",
     "positive_control_false_pct_at_1x": 30.491529239760755,
     "positive_control_false_passes": true,
     "positive_control_true_min_pct": 508.1921539960126,

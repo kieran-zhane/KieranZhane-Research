@@ -1,4 +1,9 @@
-"""A2. The precise null and its interval. Target: the abstract.
+"""A2. The headline null and its interval. Target: the abstract.
+
+The claim under test was written in Rev 4 as a "precise null". That
+description is WITHDRAWN in Rev 5: it is accurate of the single published
+cell and not of the family this file enumerates. The label below therefore
+names the cell, not the withdrawn description.
 
 Registered space, enumerated from the panel's own columns:
   PRE_DETERMINED = {region, imd_avg_score, hh_census2021}
@@ -238,7 +243,7 @@ else:
 print(f"    A2 VERDICT: {verdict}")
 
 out = {
-    "attack": "A2 precise null and its interval",
+    "attack": "A2 the headline null and its interval",
     "derived_space": {
         "pre_determined": PRE_DETERMINED,
         "control_sets": len(CONTROL_SETS),

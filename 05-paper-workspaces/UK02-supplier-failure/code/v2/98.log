@@ -1,11 +1,11 @@
 ==========================================================================================
 1. METHODS AGAINST CODE
 ==========================================================================================
-  Table 4 caption says: True  -> "Single-covariate models compared by AIC"
+  Table 4 caption says: False  -> "Single-covariate models compared by AIC"
   manuscript 6.3 says 'one parameter apiece': True
-  06_redteam_analysis.py:112 margin row   -> m, dd = fit("failures_domestic ~ squeeze_500 + cap_in_force", d, off)
-  06_redteam_analysis.py:314 momentum row -> m6, dd6 = fit("failures_domestic ~ mom6_500", d, off)
-  06_redteam_analysis.py:316 momentum row -> m12, dd12 = fit("failures_domestic ~ mom12_500", d, off)
+  06_redteam_analysis.py:118 margin row   -> m, dd = fit("failures_domestic ~ squeeze_500 + cap_in_force", d, off)
+  06_redteam_analysis.py:320 momentum row -> m6, dd6 = fit("failures_domestic ~ mom6_500", d, off)
+  06_redteam_analysis.py:322 momentum row -> m12, dd12 = fit("failures_domestic ~ mom12_500", d, off)
   MISMATCH: the margin model carries a cap-in-force dummy (3 parameters); the two momentum models do not (2). The race is not at matched parameter count.
 
   Methods 5.1 states the dummy accompanies the margin: True -- consistent with the code and therefore inconsistent with Table 4's caption.
@@ -21,41 +21,29 @@
 ==========================================================================================
 2. WITHDRAWAL SWEEP, REPOSITORY-WIDE
 ==========================================================================================
-  causal 'kills' working title                   4 surviving instance(s)
-      README.md:1
-      README.md:3
-      audit/AUDIT.md:83
-      code/01_download.py:2
-  early-warning / predictive framing             1 surviving instance(s)
-      README.md:3
-  'kills unhedged retailers'                     1 surviving instance(s)
-      manuscript/cover-letter.md:10
-  'precise null' for a 0.51-1.57 interval        1 surviving instance(s)
-      manuscript/cover-letter.md:10
-  'a precise zero' for the same interval         2 surviving instance(s)
-      RESULTS.md:175
-      manuscript/MANUSCRIPT.md:261
-  cap-caused title                               8 surviving instance(s)
-      RESULTS.md:175
+  withdrawn, causal 'kills' working title        0 surviving instance(s)
+  withdrawn, early-warning / predictive framing  0 surviving instance(s)
+  withdrawn, 'kills unhedged retailers'          0 surviving instance(s)
+  withdrawn, 'precise null' for a 0.51-1.57 interval 0 surviving instance(s)
+  withdrawn, 'a precise zero' for the same interval 0 surviving instance(s)
+  withdrawn, cap-caused title                    5 surviving instance(s)
       manuscript/red-team/referee-1-energy-economist.md:3
       manuscript/red-team/referee-1-energy-economist.md:45
       manuscript/red-team/referee-1-energy-economist.md:64
       manuscript/red-team/referee-2-econometrician.md:3
       manuscript/red-team/referee-3-editor.md:3
-      manuscript/response-to-reviewers.md:3
-      manuscript/response-to-reviewers.md:19
 
 ==========================================================================================
 3. ABSTRACT AGAINST RESULTS.md (the UK-16 lesson: check before attacking)
 ==========================================================================================
   abstract 2.73                   present True;  RESULTS.md 2.730            present True
-  abstract 1.66                   present True;  RESULTS.md 1.665            present True
-  abstract 1.68                   present True;  RESULTS.md 1.679            present True
+  abstract 1.66                   present False;  RESULTS.md 1.665            present True
+  abstract 1.68                   present False;  RESULTS.md 1.679            present True
   abstract 17.6                   present True;  RESULTS.md 17.6             present True
   abstract 5.57                   present True;  RESULTS.md 5.57             present True
-  abstract 0.70                   present True;  RESULTS.md 0.70             present True
+  abstract 0.70                   present False;  RESULTS.md 0.70             present True
   abstract 1.2 \times 10^{-4}     present True;  RESULTS.md 0.00012          present True
-  abstract 1.7 \times 10^{-17}    present True;  RESULTS.md 1.72 × 10⁻¹⁷     present True
+  abstract 1.7 \times 10^{-17}    present False;  RESULTS.md 1.72 × 10⁻¹⁷     present True
 
   headline sentence attacked by A1: "In population Poisson hazard models with census-count exposure, the failure hazard tracks the margin between the regulated cap allowance and contempor..."
 

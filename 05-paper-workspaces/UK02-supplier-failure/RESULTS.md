@@ -132,7 +132,7 @@ Referee 2's expectations (1.66/1.68, p < 0.001): **AGREE**. This is one deletion
 | 2021 Q1 to 2022 Q4 | 3.605 | 0.779 to 16.676 | 0.101 | 22 |
 | 2021 Q3 to 2023 Q2 | 1.863 | 0.405 to 8.568 | 0.424 | 24 |
 
-**What the manuscript may claim: a stable sign across every admissible deletion. What it may not claim: that the gradient "survives excluding the crisis window entirely".** That word claimed robustness across the family and the family does not deliver it. The abstract, Highlight 4, §1, §6.2, §8 and the conclusion are rewritten accordingly; the cover letter too.
+**What the manuscript may claim: a stable sign across every admissible deletion. What it must not claim, because the wording is withdrawn: that the gradient "survives excluding the crisis window entirely".** That word claimed robustness across the family and the family does not deliver it. The abstract, Highlight 4, §1, §6.2, §8 and the conclusion are rewritten accordingly; the cover letter too.
 
 ## 6. Early-warning claim re-scoped: the lagged signal is within-episode only (`06_redteam_analysis.py` §R5)
 
@@ -329,3 +329,22 @@ Auto-checked by `code/06_redteam_analysis.py` (prints mine vs theirs, flags auto
 - **Entry years**: Wikipedia infoboxes via MediaWiki API (28 unique suppliers parsed; CC BY-SA, attribute in the data-availability statement).
 - **Licence hygiene**: archived third-party HTML under `data/raw/sources/` is for local verification only and is gitignored (`.gitignore`); Ofgem data is OGL v3.
 - Non-domestic-only failures (CNG, MA Energy, Xcel, National Gas and Power, Uttily) retained in `supplier_failures.csv` flagged `domestic_supplier=False`, excluded from the domestic analysis.
+
+## 15. Manuscript metadata: abstract length (`_shared-tools/submission_gate.py --check abstract`)
+
+Recorded here so the count stated to the editor in `manuscript/response-to-reviewers.md` can be
+checked against this ledger rather than taken on trust. Counted on the abstract of
+`manuscript/MANUSCRIPT.md` and on the abstract of the built `manuscript/UK02.docx`, which carries
+four inline equations as OMML objects.
+
+| Counting convention | MANUSCRIPT.md | UK02.docx |
+|---|---:|---:|
+| Whitespace-separated tokens (every symbol inside an inline equation counted separately in the markdown) | 315 | 303 |
+| Hyphenated compounds split into their parts | 333 | 319 |
+| Each inline equation counted as one word, which is how Word counts it | 303 | 303 |
+
+The markdown and the .docx agree at 303 because each OMML equation object occupies exactly one
+token in Word. No abstract word limit for Energy Policy is recorded in
+`03-journals/SUBMISSION-FACTS.md`; that is an absence in this programme's own notes and is not a
+statement by the journal. The response letter therefore reports the count and asks the editor for
+a limit rather than asserting one.

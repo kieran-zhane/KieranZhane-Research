@@ -174,7 +174,7 @@ ax.set_ylabel("failures per 100 supplier-months")
 ax.text(0.02, 0.99,
         f"HR {hr_lo:.2f} to {hr_hi:.2f} per £500/yr shortfall\n"
         f"33 crisis deletions, headline specification:\nHR above 1.6; 7 of 33 at p >= 0.05\n"
-        f"All 6,632 specifications: least-favourable\nidentified estimate 1.53",
+        f"All 6,632 specifications: least-favourable\nidentified estimate 1.50, at the signed form,\ncap dummy out, 2020 Q4 to 2022 Q1 deleted",
         transform=ax.transAxes, fontsize=7.4, color=PURP, fontweight="bold",
         ha="left", va="top")
 ax.annotate("same margin,\ndifferent outcome", xy=(-950, 3.0),

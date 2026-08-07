@@ -67,7 +67,7 @@
   ]
  },
  "A4": {
-  "attack": "A4 infeasible as treatment effects",
+  "attack": "A4 the feasibility-ceiling disposal of the surviving positive possession coefficients",
   "positive_controls": {
    "landlord_all": {
     "false_m_star": 0.5,
@@ -160,7 +160,7 @@
   "verdict": "OVERTURNED"
  },
  "A5": {
-  "attack": "A5 the 49 to 245 per cent range",
+  "attack": "A5 the required-fall range as a share of the treated baseline",
   "positive_control_false_pct_at_1x": 30.491529239760755,
   "positive_control_false_passes": true,
   "positive_control_true_min_pct": 508.1921539960126,

@@ -605,38 +605,41 @@ for tag, (ctrls, fes) in boot_specs.items():
     print(f"    draws below zero: {b['n_draws_below_zero']} of {len(reps)} "
           f"({100 * b['share_draws_below_zero']:.1f}%)")
 res["S_band_exclusion"] = band_res
-# v2 adjudication item 2. The verdict is stated off the ANALYTIC interval,
-# not off a bootstrap draw count. The draw count is retained above as a
-# covariance check only and is NOT a second exclusion test.
-res["S_band_exclusion_verdict"] = (
-    "The published local rate registers LESS than the MINIMUM mechanical "
-    "reclassification from local delivery, and the result is read off the "
-    "analytic interval rather than a bootstrap draw count: the deepest "
+# REV 5. The band-EXCLUSION verdict this block used to write is WITHDRAWN, and
+# the key that carried it is renamed so that no re-run can put the withdrawn
+# wording back into a processed output. The Rev 4 verdict read the two
+# analytic intervals below as though they bounded the whole specification
+# family. They do not: they are two cells of the 252 the analysis code
+# enumerates, and over the 72 that meet section 5.2's own definition of clean
+# controls the family contains the band (attacks/ENVELOPE-CHECK.md section 9,
+# attacks/envelope_check.json). What is written now is the two-cell record and
+# nothing more. Do not restate these two numbers as a bound over
+# specifications, and do not reinstate the withdrawn wording.
+res["S_band_two_cell_record"] = (
+    "A record of two cells, not a bound over specifications. The deepest "
     f"effect the clean-controls interval admits is "
     f"{band_res['clean_controls']['deepest_effect_admitted_pp']:.3f} pp and "
     f"the deepest the full battery admits is "
     f"{band_res['full_battery']['deepest_effect_admitted_pp']:.3f} pp, both "
-    f"shallower than the band floor of {band_lo:.2f} pp, so every "
-    f"reclassification floor above "
-    f"{band_res['clean_controls']['deepest_effect_admitted_pp']:.3f} pp lies "
-    f"outside both intervals, which includes the {band_lo:.2f} pp floor and "
-    "every cell above it. This is "
-    "an out-of-sample confirmation of the §5.1 transmission model (the "
-    "small-area model predicts LA rates from static attributes constrained "
-    "to regional totals, so an authority's own delivery has no direct "
-    "pathway into its own published rate), and it is conditional on the "
-    "battery not over-absorbing, which section Q establishes.")
+    f"shallower than the band floor of {band_lo:.2f} pp. These are two cells "
+    "of the 252 the analysis code enumerates, and the enumeration in "
+    "attacks/envelope_check.json shows the family reaching well beyond the "
+    "floor in both directions, so the band can be neither excluded nor "
+    "confirmed and this design cannot bound the metric effect. The earlier "
+    "reading of these same two numbers as an out-of-sample confirmation of "
+    "the section 5.1 transmission model is withdrawn: that argument now "
+    "rests on the published methodology of the small-area model alone.")
 res["S_falsifiability_note"] = (
     "Band CONTAINMENT, as used in Rev 3 §6.4, is near-unfalsifiable: the "
     "band spans a factor of 4.5 and its FLOOR IS A GRID CHOICE (s = 0.3, "
     "f = 0.5, the lowest cell of the sensitivity grid), not a computed "
     "bound. With s = 0.2 or f = 0.3 the floor falls toward ~0.3 and almost "
-    "any conventional estimate in this literature would be 'inside'. "
-    "EXCLUSION is the falsifiable direction and is the result the paper "
-    "should lead with. Note the asymmetry is honest in both directions: a "
-    "LOWER floor would make exclusion HARDER to establish, so the exclusion "
-    "result is not an artefact of a conveniently high grid floor — it is "
-    "established at the floor the grid actually produces.")
+    "any conventional estimate in this literature would be 'inside'. Rev 4 "
+    "concluded from this that the opposite direction was the falsifiable one "
+    "and should be led with. That conclusion is WITHDRAWN in Rev 5: a "
+    "direction is only falsifiable from a statistic that holds over the "
+    "specification family, and neither direction does. Both are now reported "
+    "as unavailable, which is the paper's result rather than a caveat on it.")
 flag("r2_A7_bootstrap_draws_below_band_floor",
      band_res["full_battery"]["n_draws_at_or_below_band_floor"], 0, 0,
      " draws")

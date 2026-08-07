@@ -17,10 +17,10 @@
    },
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a3_leaveout_windows.py",
-    "sha256": "337355ec7b43be0e8b4659ad101db83b7ef843164815d4e831af02178492d702",
+    "sha256": "845a9424a5ca4e9ff40f29705011b8193237d45bcb8afea589f607f7f8f0af0f",
     "audited": true,
     "alias": "a3",
-    "n_lines": 169
+    "n_lines": 170
    },
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py",
@@ -1988,7 +1988,7 @@
      {
       "extractor": "data_derived",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a3_leaveout_windows.py",
-      "lineno": 32,
+      "lineno": 33,
       "detail": "A3's contiguous (start, length) deletion enumeration recomputed from the 40-quarter panel, plus its L=0 member (no deletion), which is the abstract's own cell [runtime-derived, limitation L3]",
       "source_line": "WINDOWS = [(s, L) for L in range(1, 13) for s in range(0, n - L + 1)]"
      }

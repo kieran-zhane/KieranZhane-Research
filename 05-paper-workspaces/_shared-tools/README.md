@@ -4,6 +4,7 @@
 |---|---|
 | [`candidate_space.py`](#candidate_spacepy--derive-the-candidate-space-never-accept-one) | Derives the specification space from a paper's own code and returns true extremes with their winning cells |
 | `embed_figures.py` + `md_to_docx.py` | Turn `MANUSCRIPT.md` into the submission `.docx` |
+| [`submission_gate.py`](#submission_gatepy--the-gate-a-paper-passes-before-it-is-submitted) | Runs every mechanical pre-submission check over a workspace and exits non-zero on any failure |
 
 ---
 
@@ -283,3 +284,137 @@ someone clicked it.
 (converting from a temporary copy; the author's source is never mutated), and the
 self-check then extracts every URL from the source and asserts it is present in the
 output. A corrupted URL fails the build rather than shipping.
+
+---
+
+# `submission_gate.py` — the gate a paper passes before it is submitted
+
+## The defect it removes
+
+Papers in this programme go through repair passes. Each pass closes several defects
+and opens two or three more, and each verifier rediscovers the check list by hand,
+imperfectly. Nothing was written down as code, so nothing was repeatable, and a
+property that held on one pass silently broke on the next. **UK-11's abstract word
+count was verified exactly correct on one pass and was off by one on the next.** That
+is a test that should have failed automatically. Now it does.
+
+Every check below is mechanical, scripted, and reports the offending **file and
+line**. Nothing in this file re-runs an estimator or reads a source: it checks
+documents against documents, and it says so.
+
+## Usage
+
+```bash
+PY="../_shared-credit-data/.venv/bin/python"
+
+$PY submission_gate.py ../UK11-retrofit-resilience              # every check
+$PY submission_gate.py ../UK11-retrofit-resilience --check abstract   # one check
+$PY submission_gate.py ../UK11-retrofit-resilience --json out.json    # machine-readable
+$PY submission_gate.py --list                                   # ids, conventions, blind spots
+```
+
+Exit status is **1 if any check fails**, 0 otherwise, so it drops straight into a
+pre-commit hook or a release script. Every check is independently runnable with
+`--check <id>` (repeatable) so a repairer can iterate on one without waiting for
+the rest. Dependencies are stdlib plus `python-docx`. No network, no installs.
+
+## The eight checks
+
+| id | What must hold |
+|---|---|
+| `abstract` | The count stated in `response-to-reviewers.md` and `cover-letter.md` equals the real count in `MANUSCRIPT.md` **and** in the `.docx`, under a named convention. Any word cap asserted to an editor must have a source in `03-journals/SUBMISSION-FACTS.md`. |
+| `numbers` | Every numeric token in both letters traces to `MANUSCRIPT.md` or `RESULTS.md`. Referee quotations are exempt only if the reply block also gives a current figure that does trace. |
+| `xrefs` | Every `Section n.n`, `Table n` and `Figure n` in the manuscript and both letters resolves, and the named target carries the numbers and the vocabulary the citing sentence attributes to it. |
+| `withdrawal` | No withdrawn claim survives anywhere live: `code/`, `data/processed/`, `results/`, `figures/`, `RESULTS.md`, `README.md`, `BLOCKERS.md`, both letters and the extracted `.docx` body. `attacks/`, `manuscript/red-team/` and `audit/` are audit trail and pass. |
+| `envelope` | Every extreme in `attacks/ENVELOPE-CHECK.md` appears in the manuscript **with its winning cell**, and no sentence offers a single cell's interval as a bound over specifications. |
+| `subspace` | No statistic computed on a named sub-space is attached to the whole space. |
+| `docx` | Superscript citation runs match the marker count; zero content footnotes; one author block; references in first-appearance order and before any appendix; Times New Roman, black; title indent 2.00 cm and abstract 1.00 cm; zero em and en dashes; hyphens preserved. |
+| `style` | British spelling; no bold or italic emphasis in body prose. |
+
+## The conventions it commits you to
+
+Every check has to decide something on the reader's behalf. Those decisions are
+printed with the results (`--list` shows them alone) rather than buried:
+
+- **Word count.** Three conventions are computed and all three reported: *whitespace*
+  (every symbol inside an inline equation counted separately), *hyphen-split* (the
+  same after splitting hyphenated compounds), and *eq-as-one* (each inline equation
+  counted as one word, which is how Word counts it). A stated count passes if it
+  equals **any** of the three, and the run names which. The `.docx` count restores
+  each OMML object **in place**: `python-docx` drops equations from paragraph text,
+  so `($r = 0.70$)` collapses to `()` and the abstract silently loses a word, while
+  adding the equation count back at the end over-counts because the brackets already
+  carry a token.
+- **Number tracing.** A number traces if its magnitude matches one in the manuscript
+  or `RESULTS.md`, exactly or after rounding either value to the other's printed
+  precision. Sign is ignored. Percent and proportion are **not** equated.
+- **Structural numbers** are exempt: section, table, figure, equation, appendix and
+  page numbers; reference markers in both source spellings; referee labels
+  (`MAJOR n`, `Rn`, `Rev n`); source-line references (`L198`); list enumerations;
+  bare calendar years; numbers welded into identifiers (`SHA-256`, `ECO4`).
+- **Withdrawn strings** are read from the paper's own `attacks/` files — an explicit
+  `attacks/WITHDRAWN.txt` or fenced list if one exists, otherwise quoted prose on
+  lines carrying a withdrawal keyword. The derived list is printed so it can be
+  audited. **Write the explicit file**: the fallback is a heuristic. Backticked spans
+  are deliberately not harvested, because on those lines they are column names
+  (`imd_avg_score`) that occur thousands of times in live code and would drown the
+  sweep.
+- **Withdrawal marker exemption.** A hit in a live file passes only if the hit line
+  or either neighbouring line carries an explicit marker: *withdrawn, retired,
+  superseded, no longer, earlier draft, do not reinstate, not licensed, overturned*.
+- **Cross-reference support** is numeric and lexical, not semantic. A number in the
+  citing sentence must appear in one of the targets that sentence cites; at least two
+  distinctive content words must appear in the target. The lexical arm runs only on
+  sentences carrying four or more distinctive words, because below that it has no
+  discriminating power.
+- **Sub-space tracing** needs two decimal places. A one-decimal `1.6` in prose cannot
+  identify a four-decimal `1.6062`, and matching them would put a false statement in
+  the finding rather than a defect in the paper.
+
+## What it does NOT check
+
+Printed at the foot of every run, because **a green gate is not a clearance**:
+
+1. Whether any claim is **true of the data**. Nothing here re-runs an estimator.
+2. Whether a **reference exists** or says what it is cited for.
+3. Whether a cited section **means** what the citing sentence says. Only numeric and
+   lexical support are tested.
+4. **Text baked into figure PNG pixels.** The sweep reads figure-generating code and
+   captions; it cannot read a raster. A withdrawn label rendered into a PNG by code
+   that has since been fixed will not be caught — this has already happened once in
+   this programme (UK-11 Figure 4). Rebuild figures from source and diff the bytes.
+5. **Paraphrase.** The withdrawal sweep is literal-string.
+6. Whether an asserted word cap is **correct**, only that a source exists.
+7. Whether the envelope's derived space is **complete**. That is `candidate_space.py`'s
+   job, and it is the check the envelope's authority rests on.
+8. Sub-space attribution stated **in words with no number** ("robust throughout").
+9. Whether every referee point was **answered**.
+10. Data provenance, licences, checksums, reproducibility.
+11. Journal-specific formatting beyond the house style: line numbering, anonymisation,
+    title-page separation, figure resolution, declarations, ORCID, CRediT.
+12. Equation fidelity in the `.docx`. OMML objects are counted, not read.
+
+## Tests
+
+```bash
+$PY tests/test_submission_gate_mutations.py [workspace]
+```
+
+A gate that passes everything is worthless and a gate that fails everything is
+noise, so neither a green run nor a red one tells you it works. The mutation test
+does: it copies a real workspace, injects **one known defect of each kind** — a wrong
+stated word count, an unsourced cap, an invented figure in the cover letter, a
+dangling cross-reference, a withdrawn claim reinstated in `RESULTS.md`, a dropped
+envelope extreme, a sub-space extreme quantified over the whole space, an American
+spelling, a citation marker added without rebuilding the `.docx`, an em dash injected
+into the `.docx` — and requires the corresponding check to produce a finding at a
+file and line that was not there before. It writes nothing inside the real workspace.
+All ten are currently caught; exit status is non-zero if any is missed.
+
+## Authoring rule
+
+> A paper is not submitted until `submission_gate.py` exits 0 on its workspace, and
+> the **checks it does not perform** have been cleared by a human who has read that
+> list. Adding a check is cheap. Loosening one to make a paper pass is how the
+> defect gets back in: if a check fires on something you believe is fine, that is a
+> finding about the check, and it belongs in this README.

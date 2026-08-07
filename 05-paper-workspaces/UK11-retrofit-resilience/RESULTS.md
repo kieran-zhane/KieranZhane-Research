@@ -233,7 +233,7 @@ that does not touch the inference; see Section R).
 > | Attack | Claim | Status |
 > |---|---|---|
 > | A1 | band exclusion | **UNTESTED** (true-world control fails at 0.820) |
-> | A2 | precise null and its interval | **UNTESTED** (0 of 200 reps meet SURVIVES) |
+> | A2 | the headline null and its interval | **UNTESTED** (0 of 200 reps meet SURVIVES) |
 > | A3 | only a zero-effect process | **UNTESTED** (false-world control fails) |
 > | A4 | positives infeasible as treatment effects | **OVERTURNED**, withdrawn for 2 of 3 margins |
 > | A5 | the 49–245% range | **UNTESTED** (threshold unreachable on its own grid) |
@@ -514,9 +514,10 @@ placebos. "Clean pre-trends" is withdrawn.
   *Rev 4:* regenerated with the corrected `hdfe()` dof (two CIs are ~0.3%
   narrower; nothing else moves). *Rev 5 (2026-08-07): the label fix declared
   in Rev 4 had never reached the PNG.* `code/04_figures.py` L198 still
-  hard-coded `"LA + year FE\n(published headline)"`, so the rendered figure,
-  and the copy embedded in `manuscript/UK11.docx`, still carried the
-  withdrawn label. The source line is now `"(conventional estimate)"` with a
+  hard-coded the withdrawn tick label
+  `"LA + year FE\n(published headline)"`, so the rendered figure, and the
+  copy embedded in `manuscript/UK11.docx`, still carried that withdrawn
+  string. The source line is now `"(conventional estimate)"` with a
   do-not-reinstate comment, and both the PNG and the .docx are rebuilt from
   it. Nothing has been published; the Rev 3 label read as a
   prior-publication claim (round-2 R2 Minor 3, R3).
@@ -1019,7 +1020,7 @@ Rev 5 box at the top of this file.
 
 **The v2 conditions were the right instinct and the wrong shelter.** (1) The withdrawn sentence was conditioned on the **cumulative-stock** treatment because on the **annual flow**, inside the paper's own control space over 2019–2024, the four cells return lower limits of **−1.012, −0.979, −0.928 and −0.899**, all below the 0.87 floor (`results/v2_a2_cells.csv`). That concession varied the **treatment** while holding the **window** at 2019–2024. Varying the window instead, on the cumulative stock, breaks the claim on **both** cumulative definitions: at 2021–2024 the clean-controls coefficient is −0.963 (p 0.005) unweighted and −1.188 (p 0.002) hh-weighted on the lagged stock, and −1.3814 (p 0.0033) on the contemporaneous stock. The retreat to "it holds for the cumulative stock, the treatment used throughout" is therefore also withdrawn. (2) The band's floor rests on an **unpublished** pre-treatment share `f`; that remains true and is now the surviving point rather than a caveat on an exclusion.
 
-### Containment is near-unfalsifiable; exclusion is the falsifiable result (stated against our own interest)
+### Containment is near-unfalsifiable, and so, it turns out, is exclusion (stated against our own interest)
 
 Rev 3 deployed the band in its **containment** direction (§6.4: "the −1.76 headline lies inside the band"). **That use is weak and close to irrefutable.** The band spans a factor of **4.5**, and **its floor is a grid choice** (s = 0.3, f = 0.5 — the lowest cell of a sensitivity grid we chose), not a computed bound. With s = 0.2 or f = 0.3 the floor drops toward ~0.3, and then essentially any conventional estimate in this literature would be "inside" it. Containment is demoted to an illustrative magnitude comparison.
 
@@ -1183,3 +1184,42 @@ Rev 3 declined to sign the levy's distributional effect, citing the need for con
 **The sign is robust to the pass-through assumption; only the magnitude moves.** This is the levy counterpart of Table 2's delivery gradient, and it converts §6.6's two-arms paragraph from rhetoric to arithmetic: the indicator nets a **regressive** levy arm against a **progressively-targeted** delivery arm and reports the difference as progress.
 
 **Caveats, stated:** (1) Family Spending is **UK**; the ECO levy is **GB**-wide and the fuel-poverty outcome is **England**-only. (2) These are **band calculations under two bracketing assumptions**, not an estimated incidence model — actual supplier pass-through by tariff type and payment method is not published. (3) This signs the **levy arm only**. (4) Decile means are gross-of-levy, so the shares are first-order approximations. **The NET distributional effect (delivery benefits minus levy incidence by decile) remains uncomputable** and is not claimed — benefit incidence at household level is unavailable in open data. R1 explicitly permits the net effect to remain uncomputed; it is the levy side alone that was computable and should have been computed.
+
+---
+
+# Rev 5 — figures asserted outside the manuscript, recorded here so they trace
+
+## W1. Estimation size of the accelerated (s.21) possession rows
+
+The accelerated-claims rows of Section P2, and the Table A5 column built from
+them, are estimated on **N = 2,061 authority-years across 295 clusters**, not on
+the 296 clusters the fuel-poverty panel uses. The missing cluster is
+**E06000053 (Isles of Scilly)**, which contributes no accelerated-claims
+observation in any year of the window: counting non-null `accel_claims` rows in
+`data/processed/analysis_panel.csv` over 2019 to 2025 returns 2,061 rows across
+295 of the 296 authorities, with E06000053 the only authority absent
+throughout, which is consistent with the possessions coverage note in Appendix
+Table A4. Read from
+`data/processed/round2_summary.json`, key
+`P_tenure_channel/landlord_accelerated_s21/full_battery/{n, n_clusters}`, and
+identical across all four columns of the P2 table. The manuscript reports the
+coefficients rather than the per-row cluster count, so this record is where the
+figure lives; round-2 R2 minor 6 asked for it.
+
+## W2. Abstract length, computed from the manuscript
+
+Counted from the `## Abstract` block of `manuscript/MANUSCRIPT.md` at Rev 5:
+
+| Convention | Count |
+|---|---|
+| Whitespace split, hyphenated compounds counted once | **250** |
+| Whitespace split, hyphenated compounds split at the hyphen | 258 |
+| Whitespace split, the one inline equation counted as a single word | **248** |
+| `manuscript/UK11.docx`, as Word counts it (OMML object in place) | **248** |
+
+The two figures the response letter states to the editor are the 250 and the
+248. The Rev 4 response letter asserted **251** and **249** for those same two
+conventions. Both were one word too high; Rev 5 states 250 and 248, and the
+letter records the correction. No word cap is asserted: `03-journals/SUBMISSION-FACTS.md` carries no
+abstract limit for Ecological Economics, and the letter says so rather than
+citing one.

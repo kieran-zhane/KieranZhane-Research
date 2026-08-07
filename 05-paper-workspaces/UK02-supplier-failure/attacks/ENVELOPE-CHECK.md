@@ -262,3 +262,28 @@ significance count with the cell beside each), §7.1, §8, §9, the Table C2 cap
 code statement, `manuscript/response-to-reviewers.md` (a new addendum item 4) and
 `manuscript/visual-abstract.py` were brought into line. `manuscript/UK02.docx` was rebuilt and
 passes the G4 self-check. No number in this file was changed by that pass.
+
+---
+
+## Correction to the required edit above, 2026-08-07
+
+The recommended abstract sentence in the block above attaches 1.53 to the whole 6,632-cell
+space. That attribution is wrong and is not what the manuscript now says. 1.53 is the extreme
+of one restricted cut only, the 210 identified fits that keep the cap-in-force dummy and stay
+inside the 33-member deletion family. Read the four cuts off the table in section 4 above and
+off `code/v2/a7.log`:
+
+- whole space, 6,039 identified fits: 1.5013 (1.02 to 2.22), p 0.041, at SOQ, signed form,
+  dummy out, Poisson, deletion of 2020 Q4 to 2022 Q1, 34 quarters and 21 failures;
+- the same cell is the extreme of the 398 identified fits inside the 33-member deletion family;
+- cap dummy in, 2,998 identified fits: 1.5140 (1.07 to 2.15), p 0.020, at SOQ, clipped form,
+  Poisson, deletion of 2020 Q1 to 2022 Q2;
+- cap dummy in and inside the 33, 210 identified fits: 1.5281 (1.16 to 2.02), p 0.0028, at SOQ,
+  clipped form, Poisson, deletion of 2021 Q3 to 2022 Q2;
+- cap dummy in and signed form, 1,498 identified fits: 1.6062 (1.22 to 2.11), p 0.00066, at SOQ,
+  Poisson, deletion of 2020 Q1 to 2022 Q1.
+
+The manuscript, both letters and the graphical abstract now quote 1.50 with its cell wherever
+the 6,632 is named, and quote 1.53 only under its own restriction, which is named beside it.
+The block above is kept as written so the record of what this pass recommended is intact; it is
+not the wording to copy.

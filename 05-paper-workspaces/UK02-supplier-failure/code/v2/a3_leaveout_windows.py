@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""A3 -- "survives excluding the crisis window entirely" over the full deletion space.
+"""A3 -- tests the now withdrawn claim "survives excluding the crisis window entirely"
+over the full deletion space. The quoted wording is retired and must not be reinstated.
 
 Registered condition (A3), over the derived subfamily (length 3 to 8 containing 2021Q4):
   OVERTURNED if >= 25 pct of subfamily windows return a 95 pct CI containing 1.0, or if

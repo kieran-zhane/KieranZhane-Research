@@ -31,12 +31,12 @@
   "construction": "pool = cq.loc[mask, \"net_entry\"].cumsum().clip(lower=0)"
  },
  "withdrawal_sweep": {
-  "causal 'kills' working title": [],
-  "early-warning / predictive framing": [],
-  "'kills unhedged retailers'": [],
-  "'precise null' for a 0.51-1.57 interval": [],
-  "'a precise zero' for the same interval": [],
-  "cap-caused title": [
+  "withdrawn, causal 'kills' working title": [],
+  "withdrawn, early-warning / predictive framing": [],
+  "withdrawn, 'kills unhedged retailers'": [],
+  "withdrawn, 'precise null' for a 0.51-1.57 interval": [],
+  "withdrawn, 'a precise zero' for the same interval": [],
+  "withdrawn, cap-caused title": [
    "manuscript/red-team/referee-1-energy-economist.md:3",
    "manuscript/red-team/referee-1-energy-economist.md:45",
    "manuscript/red-team/referee-1-energy-economist.md:64",
