@@ -654,3 +654,185 @@ in the sequence that introduced none.
 **Not submission ready.** One item stands: `response-to-reviewers.md` line 89. It is one
 sentence, it needs an adjudicated choice between rewording the reply and amending the
 abstract, and nothing else in either deliverable is outstanding.
+
+---
+
+# CLOSE-OUT, 2026-08-07. Final verifier, no repairs made by this pass.
+
+Every check scripted. The close-out report was treated as a claim to be tested, not as
+evidence. Objects: `manuscript/MANUSCRIPT.md`, `manuscript/UK01a.docx` (unzipped, parsed as
+XML, and independently rebuilt from source into a scratch path for comparison),
+`manuscript/response-to-reviewers.md`, `manuscript/cover-letter.md`, `README.md`,
+`RESULTS.md`, `BLOCKERS.md`, `manuscript/red-team/`, `attacks/`, `code/`, `code/v2/`,
+`data/processed/`, `results/`, `_shared-tools/md_to_docx.py`.
+
+## C0. Every defect recorded in the three previous passes is closed
+
+| Pass | Item | State |
+|---|---|---|
+| 1 | §2 `code/03_analysis.py` asserts the untested label and direction | CLOSED. Explicit UNTESTED/WITHDRAWN block at lines 86 to 97; `M4x1` and `top3_band_a` marked WITHDRAWN at 601 to 613 and 649 to 662 |
+| 1 | §3a title and keywords assert reverse causality | CLOSED. Title is "insolvent co-registrants"; keyword "co-registrant screening"; "reverse causality" absent from title, keywords, abstract and cover letter |
+| 1 | §3b placebo quoted at its most favourable draw | CLOSED. Zero bare 2.789; every instance reads "between 2.774 and 2.789 over twenty draws" |
+| 1 | 6a cover letter states the headline against the wrong band | CLOSED. Line 11 reads "than firms at the band C reference" |
+| 1 | 6b cover letter hyphens stripped | CLOSED. 16 hyphens; title character-identical to the manuscript |
+| 1 | 6c abstract over length | CLOSED. 250 words against a cap of 250 |
+| 1 | 6d §7.6 quotes iid p-values unlabelled | CLOSED. "address-clustered $p = 0.636$ against $p = 0.621$ iid" |
+| 1 | 6e orphan subsection 2.2 | CLOSED. 2.1 Roadmap; 49 numbered headings, zero dangling references |
+| 2 | S4 line 117 states 232 words | CLOSED. States 250, which is the measured count |
+| 2 | S6 abstract grew to 319 | CLOSED |
+| 2 | S8 superscript pass exists only in this workspace | CLOSED at source. `_shared-tools/md_to_docx.py` now carries the pass and its self-check |
+| 3 | T8 line 89 claims the abstract foregrounds the threshold path | CLOSED. See C1 |
+| 3 | T4 residues: `RESULTS.md` L319 "owner-occupied"; `code/03_analysis.py` L531 "~3.5pp" | Unchanged, both re-inspected, both audit trail or comment rather than output, both pass as the third pass ruled |
+| 3 | T9 Box 1 item 7 against the abstract | Observation, unchanged, not a blocker |
+
+## C1. Line 89 is now true of the abstract as it stands
+
+Read against the abstract rather than against the report. Every clause holds.
+
+- The quoted sentence is present verbatim in `MANUSCRIPT.md` line 11 **and is the final
+  sentence**, tested by sentence-splitting the abstract rather than by substring search.
+  Present and final in the .docx abstract paragraph too.
+- "takes the abstract to exactly 250 words": measured 250 in both files. C2.
+- "the cap referee 3 set": `red-team/referee-3-editor.md` item 6 reads "Rewrite at ≤250 ...
+  Keep the final checklist sentence." Both halves of that item are met; the protocol clause
+  survives in the same sentence.
+- "The clustering diagnostic is stated in the abstract and in Section 1": abstract carries
+  "an artefact of unclustered standard errors, collapsing under address clustering while the
+  filtered model survives"; Section 1 carries the cluster-robust paragraph and contribution
+  three.
+- "Section 1's fourth contribution reports the full path, which is Section 7.5, Table 12 and
+  Figure 4c": contribution four reads "reports the full threshold path"; §7.5 is titled "The
+  threshold path from M1 to M4"; Table 12 exists with the N = 4 row; Figure 4 panel (c) is
+  the threshold path with band G shown.
+- "The visual abstract has been regenerated to carry the clustered-inference message":
+  `visual-abstract.py` reads premises-clustered terms and refuses to plot without them;
+  line 131 of the same letter states it; manuscript line 19 describes it the same way.
+
+Referee 2's MINOR 9 asked for panel 4c "in the abstract's final sentence alongside the
+checklist". That is the slot the sentence occupies.
+
+## C2. The stated word count equals the real count, in both files, and is within cap
+
+- `MANUSCRIPT.md` abstract: **250** whitespace-delimited tokens, 1,709 characters.
+- `UK01a.docx` abstract paragraph: **250** tokens, 1,709 characters, and identical to the
+  markdown after normalising the converter's smart apostrophes.
+- `response-to-reviewers.md` line 117 states 250. Cap 250. PASS, with zero headroom.
+
+Independently confirmed that nothing else in the abstract moved: the third pass recorded 247
+tokens / 1,687 characters; the sentence swap is +3 tokens and +22 characters exactly, giving
+250 / 1,709. The arithmetic closes, so the edit reached one sentence and no other.
+
+One correction to the close-out's own notes: on the alternative convention where hyphens
+split, the abstract counts **263**, not 260. No cap is stated on that convention, and no
+deliverable quotes it, so nothing turns on it, but the figure in the report is stale.
+
+## C3. Both required disclaimer sentences present verbatim
+
+"rather than as a monotone ordering across every band" and "the direction of migration is not
+measured here" are present in the markdown abstract and in the .docx abstract paragraph.
+"large and wrong-signed", "from 2.518 to 0.703" and "between 2.774 and 2.789 over twenty
+draws" likewise.
+
+## C4. The .docx
+
+Zip intact (`testzip` returns None), 20 entries, all XML parts well formed.
+
+- **58** runs carrying `w:vertAlign="superscript"`, parsed from `word/document.xml` rather
+  than taken from the converter's self-report. All 58 match the `[n]` or `[n,m]` citation
+  shape; zero non-citation superscript runs; 46 distinct numbers spanning 1 to 46 with no gap.
+- Zero `footnoteReference`, zero `endnoteReference`; `word/footnotes.xml` and
+  `word/comments.xml` contain no text node with content. No content footnotes.
+- One author block: "Kieran Zhane" / "Independent Author" / "kieranzhane@gmail.com", each
+  exactly once in the whole body, each its own centred paragraph directly under the title.
+- References: 46 entries numbered 1 to 46 sequentially; first-appearance order recomputed on
+  the .docx body alone, **zero violations**; none cited and unlisted, none listed and uncited;
+  References heading precedes the Appendix heading.
+- House style: one font (Times New Roman), one colour (000000), two type sizes (32
+  half-points once for the title, 24 for everything else), title centred at 1134 twips (2 cm),
+  abstract at 567 twips (1 cm) justified, 174 justified paragraphs. 58 bold runs (55 headings
+  plus the 3 author-block lines), 33 italic runs, all in the reference list.
+- Dashes: **zero** em, en, figure and horizontal-bar dashes in `document.xml` and in the
+  extracted body. The 13 U+2212 were each traced to an enclosing `m:oMath`: mathematical
+  minus signs, not dashes. Hyphens preserved, 609 U+002D in the body.
+- 95 OMML equations, 2 `oMathPara`, 5 images, 18 tables, 156 rows.
+- **Currency proved rather than assumed.** The documented one-step build was run from the
+  current markdown into a scratch path and compared: 1,038 paragraphs, paragraph text
+  **identical**, superscript run list **identical**. The shipped .docx is a faithful render of
+  the current source. Of 165 markdown prose paragraphs, the 11 that do not appear verbatim are
+  the front-matter Status line the converter replaces with the author block, the two display
+  equations rendered as OMML, and the nine Box 1 items whose number prefix is Word list
+  numbering; all nine and both equations were confirmed present once the prefix and the LaTeX
+  are accounted for. Zero substantive .docx paragraphs are absent from the markdown.
+
+## C5. Numbers and reference markers in both letters
+
+- `response-to-reviewers.md` cites [3], [4], [5], [10], [11], [18], [19], [27], [28], [29],
+  [30], [44]; all resolve to entries in the 46-entry list. `cover-letter.md` cites none.
+- Every `Section n.n`, `Table n`, `Figure n` and `Box n` reference in both letters resolves
+  against the 49 numbered headings, 14 tables, 5 figures and 1 box that exist. Zero dangling.
+- Numeric tokens, reference and structural numbers excluded: 224 in the response letter, 10
+  in the cover letter. **Every one is present in the current `MANUSCRIPT.md`** on the strict
+  test, not merely somewhere in the audit trail. The two the third pass logged as referee
+  quotations (0.761%, 81.9%) were re-inspected: both are inside verbatim restatements of
+  referee 1's own items, each immediately followed by the current figure (0.888%, 81.88%).
+
+## C6. No withdrawn claim outside an audit-trail document
+
+Twenty-nine probes streamed line by line over every `.md`, `.py`, `.json`, `.csv`, `.txt` and
+`.log` in the workspace, `code/`, `code/v2/`, `data/processed/` and `results/` included, plus
+the extracted .docx body. Every hit outside the audit trail was opened and read in place:
+
+- `README.md`: all 7 hits inside "Withdrawn claims (do not reinstate)".
+- `code/03_analysis.py`: all 15 inside the UNTESTED/WITHDRAWN block or the WITHDRAWN M4x1
+  and `top3_band_a` markers.
+- `data/processed/03_analysis_stats.json`: the M4x1 label carries "[WITHDRAWN, retained for
+  reproducibility only]"; the `n = 148594` model is labelled "Rev 1 spec: listwise SIC
+  deletion; superseded".
+- `MANUSCRIPT.md` and the .docx: 5 hits, being the literature-gap sentence at line 45 (which
+  the same sentence group qualifies with "the direction is read from statute and guidance
+  rather than estimated"), the corrected wording "owner-operated rather than owner-occupied"
+  at 213, the §6.3 withdrawal of the A/B account, and the §6.4 withdrawal paragraph.
+- `response-to-reviewers.md`: all 14 inside replies that state the withdrawal, or inside the
+  verbatim restatement of a referee's own heading.
+
+`RESULTS.md`, `attacks/*` and `red-team/*` hits are audit trail and pass.
+
+## C7. New defects introduced by this pass: none found
+
+The pass touched four things and each was checked in place.
+
+1. Abstract final sentence. Both protected sentences verbatim, every headline number
+   retained, both files agree, cap met exactly, and the character arithmetic proves no other
+   sentence moved.
+2. `response-to-reviewers.md` lines 89 and 117. Both now true of the file. Every other claim
+   about the abstract in either letter (lines 37, 53, 97, 119) was re-tested and holds.
+3. .docx rebuild. Identical to a fresh build of the current source; the full G4 inventory
+   reproduces.
+4. `README.md` build block. **This was the one change carrying real risk, and it is correct.**
+   `_shared-tools/md_to_docx.py` does now carry a superscript pass (raise at line 411,
+   self-check at 826) and its self-check emits exactly the string the README names, "58
+   in-text citation group(s) superscripted". Running the documented one-step build reproduces
+   the shipped document exactly and reports PASS on every G4 item. The retained local script
+   does exit "document.xml already carries superscript runs; refusing to run twice" (line 95),
+   which is what the README now describes it as. Had the README been left at two steps, the
+   next rebuild would have halted on that guard and read as a build failure.
+
+Also re-tested and clean: zero em and en dashes in all four deliverables; all 24 Python files
+parse; `results/` carries only the eleven small v2 JSON objects, nothing added.
+
+## C8. Verdict
+
+All seven checks hold.
+
+**SUBMISSION READY.** The blocker the third pass left is closed, and closed the harder way:
+the paper answers referee 2 in the slot the referee named rather than narrowing the reply to
+fit what the abstract already said. Every defect recorded across the three previous passes is
+closed, and this is the second consecutive pass to introduce none.
+
+This is the first paper in the programme to reach submission readiness by repair rather than
+rebuild, and the claim is real: it was tested against the files, not against the report that
+claimed it.
+
+One operational note for whoever files it. The abstract sits at exactly 250 of 250. There is
+no headroom. Any later addition breaks the cap, and the words will have to come out of an
+unprotected sentence, because the two disclaimers and the placebo range are the repair.

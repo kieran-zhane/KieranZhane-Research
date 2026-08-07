@@ -1,0 +1,2231 @@
+{
+ "paper": "UK-2",
+ "statistic": "margin hazard ratio per 500 GBP/yr of decrease",
+ "fitter_validation_worst_rel_diff": 3.629131576925656e-06,
+ "space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-2",
+  "claim": "margin hazard ratio per 500 GBP/yr of decrease",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+    "sha256": "4fdc4612f9667840ea5384db95c1887b9554ca780668eb5a2c0e60a43f2bcafd",
+    "audited": true,
+    "alias": "r6",
+    "n_lines": 525
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a3_leaveout_windows.py",
+    "sha256": "337355ec7b43be0e8b4659ad101db83b7ef843164815d4e831af02178492d702",
+    "audited": true,
+    "alias": "a3",
+    "n_lines": 169
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py",
+    "sha256": "80987871eca1aa7e7d402e964a0ccee7d407736dae3f88a6923cc1f5d24662d9",
+    "audited": true,
+    "alias": "a1",
+    "n_lines": 166
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_offset",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "active_suppliers_soq",
+     "active_suppliers"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 117,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 124,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 136,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 154,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 190,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 196,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 204,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 221,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 277,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 316,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 344,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 355,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 390,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 397,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 421,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 434,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 473,
+      "detail": "loop over `off`",
+      "source_line": "for off, tag in OFFS:"
+     }
+    ]
+   },
+   {
+    "name": "D_margin_form",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "squeeze_500",
+     "squeeze_clip_500"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 62,
+      "detail": "cq['quarter'] = ... in load()",
+      "source_line": "cq[\"quarter\"] = pd.PeriodIndex(cq[\"quarter\"], freq=\"Q\")"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 64,
+      "detail": "cq['cap_in_force'] = ... in load()",
+      "source_line": "cq[\"cap_in_force\"] = cq[\"cap_in_force\"].fillna(False).astype(int)"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 66,
+      "detail": "cq['squeeze_500'] = ... in load()",
+      "source_line": "cq[\"squeeze_500\"] = (-cq[\"cap_squeeze_gbp\"].fillna(0)) / 500.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 68,
+      "detail": "cq['squeeze_clip_500'] = ... in load()",
+      "source_line": "cq[\"squeeze_clip_500\"] = np.where(cq[\"squeeze_500\"] > 0, cq[\"squeeze_500\"], 0.0)"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 69,
+      "detail": "cq['surplus_500'] = ... in load()",
+      "source_line": "cq[\"surplus_500\"] = np.where(cq[\"squeeze_500\"] < 0, -cq[\"squeeze_500\"], 0.0)"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 70,
+      "detail": "cq['gas_50gbp'] = ... in load()",
+      "source_line": "cq[\"gas_50gbp\"] = cq[\"gas_gbp_mwh\"] / 50.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 71,
+      "detail": "cq['cost_500'] = ... in load()",
+      "source_line": "cq[\"cost_500\"] = cq[\"market_wholesale_cost_gbp\"] / 500.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 72,
+      "detail": "cq['allow_500'] = ... in load()",
+      "source_line": "cq[\"allow_500\"] = cq[\"cap_wholesale_gbp\"].fillna(0) / 500.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 73,
+      "detail": "cq['mom6_500'] = ... in load()",
+      "source_line": "cq[\"mom6_500\"] = cq[\"momentum_gap6_gbp\"] / 500.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 74,
+      "detail": "cq['mom12_500'] = ... in load()",
+      "source_line": "cq[\"mom12_500\"] = cq[\"momentum_gap12_gbp\"] / 500.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 79,
+      "detail": "cq['entrant_share_soq'] = ... in load()",
+      "source_line": "cq[\"entrant_share_soq\"] = (cq[\"entrant_pool_soq\"] / cq[\"active_suppliers_soq\"]) * 10.0"
+     },
+     {
+      "extractor": "assigned_subscript_keys|select:the margin covariate columns load() constructs",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 80,
+      "detail": "cq['in_crisis'] = ... in load()",
+      "source_line": "cq[\"in_crisis\"] = ((cq[\"quarter\"] >= CRISIS[0]) & (cq[\"quarter\"] <= CRISIS[1])).astype(int)"
+     }
+    ]
+   },
+   {
+    "name": "D_dummy",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     true,
+     false
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py",
+      "lineno": 135,
+      "detail": "loop over `wd`",
+      "source_line": "for wd in (True, False):"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py",
+      "lineno": 68,
+      "detail": "loop over `wd`",
+      "source_line": "for wd in (True, False):"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py",
+      "lineno": 72,
+      "detail": "loop over `wd`",
+      "source_line": "for wd in (True, False):"
+     }
+    ]
+   },
+   {
+    "name": "D_family",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "poisson",
+     1.0
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "off_level",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 84,
+      "detail": "fit(family=) defaults to None -> level 'poisson'",
+      "source_line": "def fit(formula, data, offset_col, family=None, cov=\"HC0\", cov_kwds=None):"
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py",
+      "lineno": 179,
+      "detail": "alpha=",
+      "source_line": "family=sm.families.NegativeBinomial(alpha=1.0))"
+     }
+    ]
+   },
+   {
+    "name": "D_deletion",
+    "role": "grid",
+    "n_levels": 415,
+    "levels": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      11,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      19,
+      1
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      22,
+      1
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      24,
+      1
+     ],
+     [
+      25,
+      1
+     ],
+     [
+      26,
+      1
+     ],
+     [
+      27,
+      1
+     ],
+     [
+      28,
+      1
+     ],
+     [
+      29,
+      1
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      31,
+      1
+     ],
+     [
+      32,
+      1
+     ],
+     [
+      33,
+      1
+     ],
+     [
+      34,
+      1
+     ],
+     [
+      35,
+      1
+     ],
+     [
+      36,
+      1
+     ],
+     [
+      37,
+      1
+     ],
+     [
+      38,
+      1
+     ],
+     [
+      39,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      10,
+      2
+     ],
+     [
+      11,
+      2
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      2
+     ],
+     [
+      19,
+      2
+     ],
+     [
+      20,
+      2
+     ],
+     [
+      21,
+      2
+     ],
+     [
+      22,
+      2
+     ],
+     [
+      23,
+      2
+     ],
+     [
+      24,
+      2
+     ],
+     [
+      25,
+      2
+     ],
+     [
+      26,
+      2
+     ],
+     [
+      27,
+      2
+     ],
+     [
+      28,
+      2
+     ],
+     [
+      29,
+      2
+     ],
+     [
+      30,
+      2
+     ],
+     [
+      31,
+      2
+     ],
+     [
+      32,
+      2
+     ],
+     [
+      33,
+      2
+     ],
+     [
+      34,
+      2
+     ],
+     [
+      35,
+      2
+     ],
+     [
+      36,
+      2
+     ],
+     [
+      37,
+      2
+     ],
+     [
+      38,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      3
+     ],
+     [
+      11,
+      3
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      3
+     ],
+     [
+      18,
+      3
+     ],
+     [
+      19,
+      3
+     ],
+     [
+      20,
+      3
+     ],
+     [
+      21,
+      3
+     ],
+     [
+      22,
+      3
+     ],
+     [
+      23,
+      3
+     ],
+     [
+      24,
+      3
+     ],
+     [
+      25,
+      3
+     ],
+     [
+      26,
+      3
+     ],
+     [
+      27,
+      3
+     ],
+     [
+      28,
+      3
+     ],
+     [
+      29,
+      3
+     ],
+     [
+      30,
+      3
+     ],
+     [
+      31,
+      3
+     ],
+     [
+      32,
+      3
+     ],
+     [
+      33,
+      3
+     ],
+     [
+      34,
+      3
+     ],
+     [
+      35,
+      3
+     ],
+     [
+      36,
+      3
+     ],
+     [
+      37,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      4
+     ],
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ],
+     [
+      11,
+      4
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      13,
+      4
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      15,
+      4
+     ],
+     [
+      16,
+      4
+     ],
+     [
+      17,
+      4
+     ],
+     [
+      18,
+      4
+     ],
+     [
+      19,
+      4
+     ],
+     [
+      20,
+      4
+     ],
+     [
+      21,
+      4
+     ],
+     [
+      22,
+      4
+     ],
+     [
+      23,
+      4
+     ],
+     [
+      24,
+      4
+     ],
+     [
+      25,
+      4
+     ],
+     [
+      26,
+      4
+     ],
+     [
+      27,
+      4
+     ],
+     [
+      28,
+      4
+     ],
+     [
+      29,
+      4
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      31,
+      4
+     ],
+     [
+      32,
+      4
+     ],
+     [
+      33,
+      4
+     ],
+     [
+      34,
+      4
+     ],
+     [
+      35,
+      4
+     ],
+     [
+      36,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      7,
+      5
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      10,
+      5
+     ],
+     [
+      11,
+      5
+     ],
+     [
+      12,
+      5
+     ],
+     [
+      13,
+      5
+     ],
+     [
+      14,
+      5
+     ],
+     [
+      15,
+      5
+     ],
+     [
+      16,
+      5
+     ],
+     [
+      17,
+      5
+     ],
+     [
+      18,
+      5
+     ],
+     [
+      19,
+      5
+     ],
+     [
+      20,
+      5
+     ],
+     [
+      21,
+      5
+     ],
+     [
+      22,
+      5
+     ],
+     [
+      23,
+      5
+     ],
+     [
+      24,
+      5
+     ],
+     [
+      25,
+      5
+     ],
+     [
+      26,
+      5
+     ],
+     [
+      27,
+      5
+     ],
+     [
+      28,
+      5
+     ],
+     [
+      29,
+      5
+     ],
+     [
+      30,
+      5
+     ],
+     [
+      31,
+      5
+     ],
+     [
+      32,
+      5
+     ],
+     [
+      33,
+      5
+     ],
+     [
+      34,
+      5
+     ],
+     [
+      35,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      1,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      6
+     ],
+     [
+      13,
+      6
+     ],
+     [
+      14,
+      6
+     ],
+     [
+      15,
+      6
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      17,
+      6
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      19,
+      6
+     ],
+     [
+      20,
+      6
+     ],
+     [
+      21,
+      6
+     ],
+     [
+      22,
+      6
+     ],
+     [
+      23,
+      6
+     ],
+     [
+      24,
+      6
+     ],
+     [
+      25,
+      6
+     ],
+     [
+      26,
+      6
+     ],
+     [
+      27,
+      6
+     ],
+     [
+      28,
+      6
+     ],
+     [
+      29,
+      6
+     ],
+     [
+      30,
+      6
+     ],
+     [
+      31,
+      6
+     ],
+     [
+      32,
+      6
+     ],
+     [
+      33,
+      6
+     ],
+     [
+      34,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      6,
+      7
+     ],
+     [
+      7,
+      7
+     ],
+     [
+      8,
+      7
+     ],
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      7
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      14,
+      7
+     ],
+     [
+      15,
+      7
+     ],
+     [
+      16,
+      7
+     ],
+     [
+      17,
+      7
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      19,
+      7
+     ],
+     [
+      20,
+      7
+     ],
+     [
+      21,
+      7
+     ],
+     [
+      22,
+      7
+     ],
+     [
+      23,
+      7
+     ],
+     [
+      24,
+      7
+     ],
+     [
+      25,
+      7
+     ],
+     [
+      26,
+      7
+     ],
+     [
+      27,
+      7
+     ],
+     [
+      28,
+      7
+     ],
+     [
+      29,
+      7
+     ],
+     [
+      30,
+      7
+     ],
+     [
+      31,
+      7
+     ],
+     [
+      32,
+      7
+     ],
+     [
+      33,
+      7
+     ],
+     [
+      0,
+      8
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      6,
+      8
+     ],
+     [
+      7,
+      8
+     ],
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      10,
+      8
+     ],
+     [
+      11,
+      8
+     ],
+     [
+      12,
+      8
+     ],
+     [
+      13,
+      8
+     ],
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      18,
+      8
+     ],
+     [
+      19,
+      8
+     ],
+     [
+      20,
+      8
+     ],
+     [
+      21,
+      8
+     ],
+     [
+      22,
+      8
+     ],
+     [
+      23,
+      8
+     ],
+     [
+      24,
+      8
+     ],
+     [
+      25,
+      8
+     ],
+     [
+      26,
+      8
+     ],
+     [
+      27,
+      8
+     ],
+     [
+      28,
+      8
+     ],
+     [
+      29,
+      8
+     ],
+     [
+      30,
+      8
+     ],
+     [
+      31,
+      8
+     ],
+     [
+      32,
+      8
+     ],
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      9
+     ],
+     [
+      11,
+      9
+     ],
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      14,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      19,
+      9
+     ],
+     [
+      20,
+      9
+     ],
+     [
+      21,
+      9
+     ],
+     [
+      22,
+      9
+     ],
+     [
+      23,
+      9
+     ],
+     [
+      24,
+      9
+     ],
+     [
+      25,
+      9
+     ],
+     [
+      26,
+      9
+     ],
+     [
+      27,
+      9
+     ],
+     [
+      28,
+      9
+     ],
+     [
+      29,
+      9
+     ],
+     [
+      30,
+      9
+     ],
+     [
+      31,
+      9
+     ],
+     [
+      0,
+      10
+     ],
+     [
+      1,
+      10
+     ],
+     [
+      2,
+      10
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      5,
+      10
+     ],
+     [
+      6,
+      10
+     ],
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ],
+     [
+      12,
+      10
+     ],
+     [
+      13,
+      10
+     ],
+     [
+      14,
+      10
+     ],
+     [
+      15,
+      10
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      19,
+      10
+     ],
+     [
+      20,
+      10
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      24,
+      10
+     ],
+     [
+      25,
+      10
+     ],
+     [
+      26,
+      10
+     ],
+     [
+      27,
+      10
+     ],
+     [
+      28,
+      10
+     ],
+     [
+      29,
+      10
+     ],
+     [
+      30,
+      10
+     ],
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      7,
+      11
+     ],
+     [
+      8,
+      11
+     ],
+     [
+      9,
+      11
+     ],
+     [
+      10,
+      11
+     ],
+     [
+      11,
+      11
+     ],
+     [
+      12,
+      11
+     ],
+     [
+      13,
+      11
+     ],
+     [
+      14,
+      11
+     ],
+     [
+      15,
+      11
+     ],
+     [
+      16,
+      11
+     ],
+     [
+      17,
+      11
+     ],
+     [
+      18,
+      11
+     ],
+     [
+      19,
+      11
+     ],
+     [
+      20,
+      11
+     ],
+     [
+      21,
+      11
+     ],
+     [
+      22,
+      11
+     ],
+     [
+      23,
+      11
+     ],
+     [
+      24,
+      11
+     ],
+     [
+      25,
+      11
+     ],
+     [
+      26,
+      11
+     ],
+     [
+      27,
+      11
+     ],
+     [
+      28,
+      11
+     ],
+     [
+      29,
+      11
+     ],
+     [
+      0,
+      12
+     ],
+     [
+      1,
+      12
+     ],
+     [
+      2,
+      12
+     ],
+     [
+      3,
+      12
+     ],
+     [
+      4,
+      12
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      7,
+      12
+     ],
+     [
+      8,
+      12
+     ],
+     [
+      9,
+      12
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      12,
+      12
+     ],
+     [
+      13,
+      12
+     ],
+     [
+      14,
+      12
+     ],
+     [
+      15,
+      12
+     ],
+     [
+      16,
+      12
+     ],
+     [
+      17,
+      12
+     ],
+     [
+      18,
+      12
+     ],
+     [
+      19,
+      12
+     ],
+     [
+      20,
+      12
+     ],
+     [
+      21,
+      12
+     ],
+     [
+      22,
+      12
+     ],
+     [
+      23,
+      12
+     ],
+     [
+      24,
+      12
+     ],
+     [
+      25,
+      12
+     ],
+     [
+      26,
+      12
+     ],
+     [
+      27,
+      12
+     ],
+     [
+      28,
+      12
+     ]
+    ],
+    "runtime_derived": true,
+    "provenance": [
+     {
+      "extractor": "data_derived",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a3_leaveout_windows.py",
+      "lineno": 32,
+      "detail": "A3's contiguous (start, length) deletion enumeration recomputed from the 40-quarter panel, plus its L=0 member (no deletion), which is the abstract's own cell [runtime-derived, limitation L3]",
+      "source_line": "WINDOWS = [(s, L) for L in range(1, 13) for s in range(0, n - L + 1)]"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "precap_deleted_dummy_is_singular",
+    "kind": "degenerate",
+    "reason": "deleting quarters 0 to 11 deletes every pre-cap quarter, so cap_in_force is identically 1 on the retained sample and the dummy column duplicates the intercept: the design is singular. A3's own refit() drops the column there, which makes dummy True and False one specification rather than two.",
+    "kind_meaning": "the design, estimator or denominator collapses (singular, zero, empty) under the pair",
+    "n_cells_excluded": 8
+   }
+  ],
+  "counts": {
+   "n_product": 6640,
+   "n_admissible": 6632,
+   "n_inadmissible": 8,
+   "n_strata": 1,
+   "n_admissible_x_strata": 6632,
+   "n_star_cells": 419
+  },
+  "dismissed": {
+   "name:CRISIS": "the two endpoint quarters of the paper's own crisis deletion. That deletion is the (start=22, length=3) member of D_deletion, which ranges over every contiguous window the pipeline builds.",
+   "name:OFFS": "the (column, label) pairs D_offset already enumerates; the same dimension at its module-level definition site.",
+   "name:spec_hrs": "a results dictionary the script fills as it goes; its keys label printed rows, they are not levels of anything.",
+   "kw:data": "the frames passed as data= to smf.glm: d, no_crisis, no_q4, cap_era (plus R11's simulation frames). Each margin-gradient sample among them is a contiguous deletion D_deletion already carries -- none = (0,0), no_crisis = (22,3), no_q4 = (23,1), cap_era = (0,12) -- so claiming them again would double-count one dimension. pre_cap is not a level of the margin gradient at all: squeeze_500 is identically 0 before the cap, so the gradient is undefined there, and the pipeline never fits it.",
+   "levels:ab18689ce8": "the five market covariates load() lags. Two judgements. The LAGS (_l1, _l2) are a different estimand: the manuscript reports them as L1b and L2b, one- and two-quarter-AHEAD associations, in Table C1 under their own labels, never as the contemporaneous margin gradient the abstract quotes. The three non-margin members (gas_50gbp, mom6_500, mom12_500) are rival covariates entered ALONGSIDE the margin in joint models. The manuscript declines to quote those coefficients as a gradient on stated collinearity grounds: of the price-level joint model it says they 'are not a gradient and are never quoted as one', and of the margin-plus-momentum model that the mu-weighted correlation is 0.94 to 0.95 so 'its coefficients are likewise not quoted as a contrast'. They are therefore not levels of the published statistic. This dismissal is NOT neutral: main() refits each of them and prints the numbers, and the momentum-adjusted margin gradients fall BELOW the margin-only value. A reader who rejects the manuscript's scoping should read those printed cells as part of the space.",
+   "levels:007c98037d": "the two lagged formulas (squeeze_500_l1, squeeze_500_l2) re-fitted under HAC inference. Lagged estimand, dismissed with the lag family above; and HAC changes the interval, not the coefficient.",
+   "levels:58ac822855": "the two formulas fed to the moving-block bootstrap, M2a and L1b. M2a is the base cell of this space; L1b is the lagged estimand dismissed above. The bootstrap resamples one specification, it does not add one.",
+   "kw:cov_type": "HC0 against HAC. The covariance estimator changes the standard error and therefore the published interval; it leaves the coefficient, and so the hazard ratio this space ranges over, exactly unchanged. Recorded as a stated gap: this space bounds the point estimate, not the interval.",
+   "kw:cov_kwds": "the HAC bandwidth (maxlags=4, use_correction=True). Same judgement as kw:cov_type: it moves the interval, never the coefficient.",
+   "levels:edd6c0024f": "range(B) with B = 2000: the Monte Carlo replicate index of the control batteries. Replicates of one specification, not levels.",
+   "levels:c43b125d70": "the six quarters R9 prints as a hazard-dispersion table. A display slice of the panel, not a sample the model is fitted on.",
+   "kw:tol": "the relative tolerance of cmp(), which compares a computed number against a referee's expected value. A print-time agreement threshold, not an estimation choice.",
+   "kw:freq": "pandas period frequency strings ('M', 'Q') used to build the date index. A calendar type, not a specification.",
+   "kw:subset": "the column lists passed to dropna(subset=...): the pipeline's own missing-data rule, applied identically in every cell here.",
+   "cmp:tag": "tag == 'EOQ' selects which referee value to print. The two tags are the two levels of D_offset, already enumerated.",
+   "name:PAPERWIN": "the paper's own deletion expressed as (start, length). It is the (22,3) level of D_deletion, and naming it separately is how one member of a family gets mistaken for the family.",
+   "levels:f9ea3e3869": "the tuple ('s','L','hr','p','ev') of dictionary keys A3 writes to its JSON output. Field names of a results record.",
+   "cmp:v": "v == 'OVERTURNED' / 'SURVIVES', the verdict strings of the adversarial protocol. Outcomes of a test, not levels of a model.",
+   "name:LEVEL": "A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.",
+   "name:BACKWARD": "A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.",
+   "name:PURE_LEVEL": "A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.",
+   "name:COVS": "A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.",
+   "name:PRIMARY": "A1's base cell, one point of offset x sample. Both coordinates are enumerated here; this module exists so a base cell is not mistaken for a space.",
+   "levels:dc9af42e9e": "A1's own offset loop over the same two exposure columns as D_offset. One dimension, a second site.",
+   "levels:a8cef75a08": "A1's sample switch, 'full' against 'cap_era'. Both are levels of D_deletion here: full = (0,0) and cap_era = (0,12), the deletion of the twelve pre-cap quarters.",
+   "levels:30150e6c47": "A1's two control data-generating processes, run before adjudication to show the test can return each verdict. Validation runs, not specifications of the estimate."
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ },
+ "extremes": {
+  "claims": [
+   {
+    "paper": "UK-2",
+    "claim": "margin hazard ratio per 500 GBP/yr of decrease",
+    "n_cells_evaluated": 6393,
+    "n_cells_admissible": 6632,
+    "n_cells_in_product": 6640,
+    "n_cells_skipped": 239,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.15634762558936482,
+    "winning_cell": {
+     "D_offset": "active_suppliers_soq",
+     "D_margin_form": "squeeze_clip_500",
+     "D_dummy": true,
+     "D_family": "poisson",
+     "D_deletion": [
+      22,
+      12
+     ]
+    },
+    "winning_cell_label": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)"
+   },
+   {
+    "paper": "UK-2",
+    "claim": "margin hazard ratio per 500 GBP/yr of decrease",
+    "n_cells_evaluated": 6393,
+    "n_cells_admissible": 6632,
+    "n_cells_in_product": 6640,
+    "n_cells_skipped": 239,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 3469.2330699908434,
+    "winning_cell": {
+     "D_offset": "active_suppliers",
+     "D_margin_form": "squeeze_clip_500",
+     "D_dummy": false,
+     "D_family": 1.0,
+     "D_deletion": [
+      21,
+      6
+     ]
+    },
+    "winning_cell_label": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)"
+   }
+  ],
+  "min": {
+   "value": 0.15634762558936482,
+   "winning_cell": {
+    "D_offset": "active_suppliers_soq",
+    "D_margin_form": "squeeze_clip_500",
+    "D_dummy": true,
+    "D_family": "poisson",
+    "D_deletion": [
+     22,
+     12
+    ]
+   },
+   "winning_cell_label": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)"
+  },
+  "max": {
+   "value": 3469.2330699908434,
+   "winning_cell": {
+    "D_offset": "active_suppliers",
+    "D_margin_form": "squeeze_clip_500",
+    "D_dummy": false,
+    "D_family": 1.0,
+    "D_deletion": [
+     21,
+     6
+    ]
+   },
+   "winning_cell_label": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)"
+  },
+  "n_cells_evaluated": 6393,
+  "n_cells_admissible": 6632,
+  "n_cells_in_product": 6640,
+  "n_cells_skipped": 239,
+  "skipped_reasons": {
+   "margin covariate has no variation on the retained sample": 168,
+   "the fit did not converge on the retained sample": 71
+  },
+  "star_comparison": {
+   "base_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)",
+   "n_star_cells_evaluated": 409,
+   "n_product_cells_evaluated": 6393,
+   "star_share_of_space": 0.06397622399499453,
+   "star_min": 1.0276093853005497,
+   "star_min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
+   "star_max": 5.471382565958053,
+   "star_max_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
+   "true_min": 0.15634762558936482,
+   "true_min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
+   "true_max": 3469.2330699908434,
+   "true_max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.8712617597111849,
+   "max_understated_by": 3463.761687424885
+  }
+ },
+ "views": {
+  "FULL derived space": {
+   "n": 6393,
+   "min": 0.15634762558936482,
+   "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
+   "min_window": "drop 2021Q3..2024Q2 (12q)",
+   "max": 3469.2330699908434,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
+   "max_window": "drop 2021Q2..2022Q3 (6q)",
+   "n_below_1.0": 90,
+   "n_below_1.6": 246
+  },
+  "PAPER'S OWN SCOPE: signed + Poisson + dummy, deletions in A3's 33-member subfamily or none": {
+   "n": 68,
+   "min": 1.610256400210916,
+   "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(17, 8)",
+   "min_window": "drop 2020Q2..2022Q1 (8q)",
+   "max": 5.822923722005036,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
+   "max_window": "drop 2021Q4..2022Q3 (4q)",
+   "n_below_1.0": 0,
+   "n_below_1.6": 0
+  },
+  "signed + Poisson + dummy, over A3's FULL 414-window deletion enumeration (+ none)": {
+   "n": 810,
+   "min": 1.0276093853005497,
+   "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
+   "min_window": "drop 2021Q3..2024Q2 (12q)",
+   "max": 5.822923722005036,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
+   "max_window": "drop 2021Q4..2022Q3 (4q)",
+   "n_below_1.0": 0,
+   "n_below_1.6": 6
+  },
+  "signed form only, every family / dummy / deletion": {
+   "n": 3281,
+   "min": 0.34265135600224483,
+   "min_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=1.0 | D_deletion=(22, 12)",
+   "min_window": "drop 2021Q3..2024Q2 (12q)",
+   "max": 7.441881754963152,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=poisson | D_deletion=(23, 4)",
+   "max_window": "drop 2021Q4..2022Q3 (4q)",
+   "n_below_1.0": 63,
+   "n_below_1.6": 195
+  },
+  "A3's 33-member crisis-deletion subfamily only, every form and family": {
+   "n": 504,
+   "min": 0.4300797317538096,
+   "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 8)",
+   "min_window": "drop 2021Q3..2023Q2 (8q)",
+   "max": 3469.2330699908434,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
+   "max_window": "drop 2021Q2..2022Q3 (6q)",
+   "n_below_1.0": 15,
+   "n_below_1.6": 85
+  },
+  "no deletion at all (the headline sample), every form and family": {
+   "n": 16,
+   "min": 2.7298799093002852,
+   "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)",
+   "min_window": "no deletion",
+   "max": 4.834309040513844,
+   "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(0, 0)",
+   "max_window": "no deletion",
+   "n_below_1.0": 0,
+   "n_below_1.6": 0
+  }
+ },
+ "adjusted_specs_outside_space": {
+  "gas_50gbp": 9.417694904476917,
+  "mom6_500": 1.1910063141255651,
+  "mom12_500": 0.7147406278919711,
+  "surplus_500": 2.528878533623987,
+  "entrant_share_soq": 5.69310016257292
+ }
+}

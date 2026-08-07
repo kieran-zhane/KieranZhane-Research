@@ -86,7 +86,7 @@ MINOR 7 (VOA clerical scoring would convert bounds into rates). Encouraged but n
 
 MINOR 8 (footnote reconciling 1,332 primary and the estimation events). Resolved by the Major 3 fix: the estimation sample now equals the primary sample (1,332 events), so no reconciliation is needed; the point is stated in Section 5.5.
 
-MINOR 9 (Figure 4c is the best exhibit; advertise it). Addressed. The abstract and Section 1 foreground the threshold path and the clustering diagnostic, and the visual abstract has been regenerated to carry the clustered-inference message (see below).
+MINOR 9 (Figure 4c is the best exhibit; advertise it). Adopted, in the position the referee asked for. The abstract's final sentence now advertises the path alongside the protocol, as asked: "We report the threshold path and a concentration-audit protocol for register-to-premises joins." That addition takes the abstract to exactly 250 words, the cap referee 3 set, which is why the sentence names the path rather than describing it. The clustering diagnostic is stated in the abstract and in Section 1, and Section 1's fourth contribution reports the full path, which is Section 7.5, Table 12 and Figure 4c. The visual abstract has been regenerated to carry the clustered-inference message (see below).
 
 MINOR 10 (A+ definition). Fixed. Section 3.2 defines A+ as an asset rating of zero or below.
 
@@ -114,7 +114,7 @@ MINOR 4 (multi-premises resolution rule unstated). Fixed. Section 5.5 states the
 
 MINOR 5 (M4b uses admin SIC codes only; add an accounts-category variant). Acknowledged, not added. M4b excludes dormant and non-trading firms by administrative SIC code (Table 13); an accounts-category-based dormant exclusion (the 7.16% filing dormant accounts) was not run as a separate model in this revision. Since M4b already changes nothing (band F 2.031), the robustness point stands; the additional variant is noted as available.
 
-MINOR 6 (abstract over length). Fixed. The abstract is 247 words, within the 250-word limit, with the corrected mechanism and the clustering result stated once each.
+MINOR 6 (abstract over length). Fixed. The abstract is 250 words, at the 250-word limit, with the corrected mechanism and the clustering result stated once each. (It reached the limit exactly because referee 2's MINOR 9 asked for the threshold path in the final sentence; both requests are met, with no headroom left.)
 
 MINOR 7 (highlights do not mention the checklist). Resolved by restructuring for the venue: the Elsevier-style highlights are replaced by a Data & Policy impact statement, and the audit protocol (Box 1) and the clustering diagnostic are stated in the abstract and Section 9.
 

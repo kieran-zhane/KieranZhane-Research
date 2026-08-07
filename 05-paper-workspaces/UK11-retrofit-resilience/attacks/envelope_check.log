@@ -1,0 +1,284 @@
+CANDIDATE SPACE  UK-11  --  clean-controls coefficient and its 95% interval, over every pre-determined control set the code derives
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/a2_interval.py
+      sha256 12d474f4187f8433  291 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/_common.py
+      sha256 d6f1e8232820e8b3  255 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/_sweep.py
+      sha256 13a4cf7c0b0a720f  118 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/06_round2.py
+      sha256 595223c55c55b792  1216 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/03_analysis.py
+      sha256 08688701635f196b  334 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/05_redteam.py
+      sha256 9ee64901a98905f9  994 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: candidate_space's static resolver raises TypeError, not DiscoveryError, on this file: module-level `hdr = None` (line 914) is used as `range(hdr + 1, ...)` at lines 639 and 925, so the audit scanner cannot run over it. Added for the record and for limitation L1; its constructs were scanned by hand with the resolver patched and none is a specification of the clean-controls coefficient.
+
+DIMENSIONS DISCOVERED
+  D_controls  (7 levels, grid)  [runtime-derived, L3]
+      levels: ["('hh_census2021',)", "('imd_avg_score',)", "('region',)", "('hh_census2021', 'imd_...", "('hh_census2021', 'regi...", "('imd_avg_score', 'regi...", "('hh_census2021', 'imd_..."]
+      from  a2_interval.py:78 via data_derived (CONTROL_SETS as a2_interval.py builds it: every non-empty subset of the panel columns its PRE_DETERMINED rule selects. Choosing a set containing 'region' also switches the fixed effects from LA+year to LA+region-by-year, exactly as build_cell() does. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_treatment  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['eco_flow', 'cum_eco_dec', 'cum_eco_per1000_lag']
+      from  a2_interval.py:78 via data_derived (TREATMENTS as a2_interval.py builds it: the panel columns beginning cum_eco or eco_flow, harmonised to 100 measures per 1,000 households and de-duplicated at 1e-10 by its own numerical test. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_window  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['(np.int64(2019), np.int...', '(np.int64(2019), np.int...', '(np.int64(2019), np.int...', '(np.int64(2020), np.int...', '(np.int64(2020), np.int...', '(np.int64(2021), np.int...']
+      from  a2_interval.py:78 via data_derived (WINDOWS as a2_interval.py builds it: every (a, b) pair of LILEE data years present in the panel with b - a >= 3. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_weight  (2 levels, grid)
+      levels: ['None', 'hh_census2021']
+      from  a2_interval.py:43 via module_literal (WEIGHTS)  ->  WEIGHTS = [None, "hh_census2021"]
+
+ADMISSIBILITY
+  full product over grid dimensions             252
+  = ADMISSIBLE CELLS                            252
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 15 of 252 admissible cells (5.95%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  03_analysis.py:122: the pivot value columns of the delivery panel; input reshaping
+  03_analysis.py:202: the LILEE data years, over which D_window already ranges
+  03_analysis.py:207: the alignment axis of two frames; a pandas argument
+  03_analysis.py:272: the bootstrap replication loop
+  03_analysis.py:320: the event-study year dummies with 2021 omitted as the base year; an event-study normalisation in a different design
+  03_analysis.py:71: the two columns renamed when the 2019 cross-section is built
+  06_round2.py:1014: the three phrasings of the regional-constraint sentence searched for in the methodology documents
+  06_round2.py:1125: a fixed ten-row loop over published income deciles for the levy incidence table
+  06_round2.py:232: the two ends of one interval being printed, not a level set
+  06_round2.py:258: the specification ladder printed in the variance-retained diagnostic. Three of its four rows are control sets already in D_controls; the fourth adds baseline fuel poverty by year, which Section 5.2 designates treatment-exposed and therefore not a control fixed before delivery, so it is outside this estimand
+  06_round2.py:344: two design-matrix blocks concatenated for the Monte Carlo calibration, not alternative specifications
+  06_round2.py:396: the three adversarial data-generating processes of the Monte Carlo, which test the null rather than estimate it
+  06_round2.py:406: the Monte Carlo replication loop
+  06_round2.py:541: the pairs-cluster bootstrap replication loop; a resampling count, not a specification
+  06_round2.py:558: the two bootstrap targets. Clean controls is the cell in D_controls; full battery carries the treatment-exposed baseline fuel-poverty term and is outside this estimand
+  06_round2.py:661: the possession-claim outcomes; a different outcome and a different claim from the LILEE fuel-poverty rate
+  06_round2.py:71: the LILEE data years, over which D_window already ranges
+  06_round2.py:734: a local-authority code map fixing two 2019 boundary merges; a concordance, not a specification
+  06_round2.py:813: the dilution feasibility multiples of A4, which scale a required effect rather than estimate this coefficient
+  06_round2.py:871: spreadsheet tab names read from the published statistics workbook; an input location, not a specification
+  06_round2.py:934: energy-efficiency search terms used to machine-read the small-area methodology PDFs
+  06_round2.py:950: a spelt-number lookup used to parse those PDFs
+  06_round2.py:951: the six publication editions whose methodology documents are machine-read for the static-predictor claim
+  06_round2.py:953: the small-area model's own predictor list, read out of the methodology documents as evidence, not entered as controls
+  _common.py:191: the three Census TS054 tenure shares built for the possessions designs of A7; tenure enters no LILEE clean-controls specification in any file
+  a2_interval.py:177: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:258: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:264: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:73: the itertools.product that forms this very space: its four arguments are D_controls, D_treatment, D_window and D_weight, each claimed as a dimension here
+  kw:subset: the dropna() column lists of each frame. They follow from the treatment and control set already claimed as D_treatment and D_controls; they are not an independent choice
+  name:EFF_TERMS: energy-efficiency search terms for reading the small-area methodology PDFs
+  name:YEARS: the LILEE data years, over which D_window already ranges
+  name:out: the output record written to results/v2_a2.json; a serialisation dict, not a specification choice
+  name:outcomes: the possession-claim outcomes; a different outcome and a different claim from the LILEE rate
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 6 source(s) parsed, 1 not audited (L5), 3 runtime-derived dimension(s) (L3).
+
+UK-11 clean-controls COEFFICIENT b (pp per 100 measures per 1,000 households)
+-----------------------------------------------------------------------------
+  MINIMUM  -4.99874
+      winning cell:  D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  MAXIMUM  2.71234
+      winning cell:  D_controls=('imd_avg_score',) | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  LEAST-FAVOURABLE (min)  -4.99874
+      winning cell:  D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  cells evaluated 252 of 252 admissible (252 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+      star touches 15 of 252 evaluated cells (5.95%)
+      star range   [-1.40408, 0.805908]
+      TRUE range   [-4.99874, 2.71234]
+      *** the true minimum lies OUTSIDE the star, lower by 3.59466
+          at D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+      *** the true maximum lies OUTSIDE the star, higher by 1.90643
+          at D_controls=('imd_avg_score',) | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+
+UK-11 clean-controls interval LOWER LIMIT L = b - 1.96 se
+---------------------------------------------------------
+  MINIMUM  -7.21849
+      winning cell:  D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  MAXIMUM  1.18343
+      winning cell:  D_controls=('hh_census2021', 'imd_avg_score') | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  LEAST-FAVOURABLE (min)  -7.21849
+      winning cell:  D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  cells evaluated 252 of 252 admissible (252 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+      star touches 15 of 252 evaluated cells (5.95%)
+      star range   [-2.00115, 0.0702427]
+      TRUE range   [-7.21849, 1.18343]
+      *** the true minimum lies OUTSIDE the star, lower by 5.21734
+          at D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+      *** the true maximum lies OUTSIDE the star, higher by 1.11318
+          at D_controls=('hh_census2021', 'imd_avg_score') | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+
+UK-11 clean-controls interval UPPER LIMIT U = b + 1.96 se
+---------------------------------------------------------
+  MINIMUM  -2.77899
+      winning cell:  D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  MAXIMUM  4.24511
+      winning cell:  D_controls=('imd_avg_score',) | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  LEAST-FAVOURABLE (max)  4.24511
+      winning cell:  D_controls=('imd_avg_score',) | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  cells evaluated 252 of 252 admissible (252 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+      star touches 15 of 252 evaluated cells (5.95%)
+      star range   [-0.807017, 1.54157]
+      TRUE range   [-2.77899, 4.24511]
+      *** the true minimum lies OUTSIDE the star, lower by 1.97198
+          at D_controls=('hh_census2021',) | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+      *** the true maximum lies OUTSIDE the star, higher by 2.70354
+          at D_controls=('imd_avg_score',) | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+
+
+CANDIDATE SPACE  UK-11  --  clean-controls coefficient and its 95% interval, restricted to the specification the manuscript names
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/a2_interval.py
+      sha256 12d474f4187f8433  291 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/_common.py
+      sha256 d6f1e8232820e8b3  255 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/v2/_sweep.py
+      sha256 13a4cf7c0b0a720f  118 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/06_round2.py
+      sha256 595223c55c55b792  1216 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/03_analysis.py
+      sha256 08688701635f196b  334 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK11-retrofit-resilience/code/05_redteam.py
+      sha256 9ee64901a98905f9  994 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: candidate_space's static resolver raises TypeError, not DiscoveryError, on this file: module-level `hdr = None` (line 914) is used as `range(hdr + 1, ...)` at lines 639 and 925, so the audit scanner cannot run over it. Added for the record and for limitation L1; its constructs were scanned by hand with the resolver patched and none is a specification of the clean-controls coefficient.
+
+DIMENSIONS DISCOVERED
+  D_controls  (7 levels, grid)  [runtime-derived, L3]
+      levels: ["('hh_census2021',)", "('imd_avg_score',)", "('region',)", "('hh_census2021', 'imd_...", "('hh_census2021', 'regi...", "('imd_avg_score', 'regi...", "('hh_census2021', 'imd_..."]
+      from  a2_interval.py:78 via data_derived (CONTROL_SETS as a2_interval.py builds it: every non-empty subset of the panel columns its PRE_DETERMINED rule selects. Choosing a set containing 'region' also switches the fixed effects from LA+year to LA+region-by-year, exactly as build_cell() does. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_treatment  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['eco_flow', 'cum_eco_dec', 'cum_eco_per1000_lag']
+      from  a2_interval.py:78 via data_derived (TREATMENTS as a2_interval.py builds it: the panel columns beginning cum_eco or eco_flow, harmonised to 100 measures per 1,000 households and de-duplicated at 1e-10 by its own numerical test. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_window  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['(np.int64(2019), np.int...', '(np.int64(2019), np.int...', '(np.int64(2019), np.int...', '(np.int64(2020), np.int...', '(np.int64(2020), np.int...', '(np.int64(2021), np.int...']
+      from  a2_interval.py:78 via data_derived (WINDOWS as a2_interval.py builds it: every (a, b) pair of LILEE data years present in the panel with b - a >= 3. [runtime-derived, limitation L3])  ->  def build_cell(cset, treat, window, weight):
+  D_weight  (2 levels, grid)
+      levels: ['None', 'hh_census2021']
+      from  a2_interval.py:43 via module_literal (WEIGHTS)  ->  WEIGHTS = [None, "hh_census2021"]
+
+ADMISSIBILITY
+  full product over grid dimensions             252
+  - not_the_clean_controls_specification [out_of_universe]           180 excluded
+        Section 5.2 defines the clean-controls specification as region-by-year fixed effects together with IMD-by-year. A control set omitting either term estimates a specification the published claim does not name, so it lies outside this estimand.
+  = ADMISSIBLE CELLS                             72
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 15 of 72 admissible cells (20.83%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  03_analysis.py:122: the pivot value columns of the delivery panel; input reshaping
+  03_analysis.py:202: the LILEE data years, over which D_window already ranges
+  03_analysis.py:207: the alignment axis of two frames; a pandas argument
+  03_analysis.py:272: the bootstrap replication loop
+  03_analysis.py:320: the event-study year dummies with 2021 omitted as the base year; an event-study normalisation in a different design
+  03_analysis.py:71: the two columns renamed when the 2019 cross-section is built
+  06_round2.py:1014: the three phrasings of the regional-constraint sentence searched for in the methodology documents
+  06_round2.py:1125: a fixed ten-row loop over published income deciles for the levy incidence table
+  06_round2.py:232: the two ends of one interval being printed, not a level set
+  06_round2.py:258: the specification ladder printed in the variance-retained diagnostic. Three of its four rows are control sets already in D_controls; the fourth adds baseline fuel poverty by year, which Section 5.2 designates treatment-exposed and therefore not a control fixed before delivery, so it is outside this estimand
+  06_round2.py:344: two design-matrix blocks concatenated for the Monte Carlo calibration, not alternative specifications
+  06_round2.py:396: the three adversarial data-generating processes of the Monte Carlo, which test the null rather than estimate it
+  06_round2.py:406: the Monte Carlo replication loop
+  06_round2.py:541: the pairs-cluster bootstrap replication loop; a resampling count, not a specification
+  06_round2.py:558: the two bootstrap targets. Clean controls is the cell in D_controls; full battery carries the treatment-exposed baseline fuel-poverty term and is outside this estimand
+  06_round2.py:661: the possession-claim outcomes; a different outcome and a different claim from the LILEE fuel-poverty rate
+  06_round2.py:71: the LILEE data years, over which D_window already ranges
+  06_round2.py:734: a local-authority code map fixing two 2019 boundary merges; a concordance, not a specification
+  06_round2.py:813: the dilution feasibility multiples of A4, which scale a required effect rather than estimate this coefficient
+  06_round2.py:871: spreadsheet tab names read from the published statistics workbook; an input location, not a specification
+  06_round2.py:934: energy-efficiency search terms used to machine-read the small-area methodology PDFs
+  06_round2.py:950: a spelt-number lookup used to parse those PDFs
+  06_round2.py:951: the six publication editions whose methodology documents are machine-read for the static-predictor claim
+  06_round2.py:953: the small-area model's own predictor list, read out of the methodology documents as evidence, not entered as controls
+  _common.py:191: the three Census TS054 tenure shares built for the possessions designs of A7; tenure enters no LILEE clean-controls specification in any file
+  a2_interval.py:177: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:258: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:264: a literal list of RESULT FIELD NAMES comprehended over to build a JSON record; the levels are output columns, not specifications
+  a2_interval.py:73: the itertools.product that forms this very space: its four arguments are D_controls, D_treatment, D_window and D_weight, each claimed as a dimension here
+  kw:subset: the dropna() column lists of each frame. They follow from the treatment and control set already claimed as D_treatment and D_controls; they are not an independent choice
+  name:EFF_TERMS: energy-efficiency search terms for reading the small-area methodology PDFs
+  name:YEARS: the LILEE data years, over which D_window already ranges
+  name:out: the output record written to results/v2_a2.json; a serialisation dict, not a specification choice
+  name:outcomes: the possession-claim outcomes; a different outcome and a different claim from the LILEE rate
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 6 source(s) parsed, 1 not audited (L5), 3 runtime-derived dimension(s) (L3).
+
+UK-11 clean-controls COEFFICIENT b, manuscript definition of the specification
+------------------------------------------------------------------------------
+  MINIMUM  -1.38135
+      winning cell:  D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  MAXIMUM  1.08073
+      winning cell:  D_controls=('hh_census2021', 'imd_avg_scor... | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  LEAST-FAVOURABLE (min)  -1.38135
+      winning cell:  D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  cells evaluated 72 of 72 admissible (252 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+      star touches 10 of 72 evaluated cells (13.89%)
+      star range   [-0.963262, 0.805908]
+      TRUE range   [-1.38135, 1.08073]
+      *** the true minimum lies OUTSIDE the star, lower by 0.41809
+          at D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+      *** the true maximum lies OUTSIDE the star, higher by 0.274826
+          at D_controls=('hh_census2021', 'imd_avg_scor... | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+
+UK-11 clean-controls interval LOWER LIMIT L, manuscript definition of the specification
+---------------------------------------------------------------------------------------
+  MINIMUM  -2.29437
+      winning cell:  D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  MAXIMUM  0.24374
+      winning cell:  D_controls=('hh_census2021', 'imd_avg_scor... | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+  LEAST-FAVOURABLE (min)  -2.29437
+      winning cell:  D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+  cells evaluated 72 of 72 admissible (252 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+      star touches 10 of 72 evaluated cells (13.89%)
+      star range   [-1.62537, 0.0702427]
+      TRUE range   [-2.29437, 0.24374]
+      *** the true minimum lies OUTSIDE the star, lower by 0.668995
+          at D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_dec | D_window=(np.int64(2021), np.int64(2024)) | D_weight=hh_census2021
+      *** the true maximum lies OUTSIDE the star, higher by 0.173497
+          at D_controls=('hh_census2021', 'imd_avg_scor... | D_treatment=cum_eco_per1000_lag | D_window=(np.int64(2019), np.int64(2022)) | D_weight=hh_census2021
+
+
+PUBLISHED CELL REPRODUCED  D_controls=('imd_avg_score', 'region') | D_treatment=cum_eco_per1000_lag | D_window=(2019, 2024) | D_weight=None
+  b = +0.0755  se = 0.1913  p = 0.6935  95% CI [-0.2996, +0.4505]  N = 1776  clusters = 296

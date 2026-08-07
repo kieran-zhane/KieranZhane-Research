@@ -1,0 +1,262 @@
+FITTER VALIDATION against the paper's own statsmodels fitter
+  active_suppliers_soq  squeeze_500       alpha=0.0  HR   2.7299 vs   2.7299   SE 0.17168 vs 0.17168
+  active_suppliers_soq  squeeze_500       alpha=1.0  HR   2.8521 vs   2.8521   SE 0.21419 vs 0.21419
+  active_suppliers_soq  squeeze_clip_500  alpha=0.0  HR   3.3053 vs   3.3053   SE 0.20257 vs 0.20257
+  active_suppliers_soq  squeeze_clip_500  alpha=1.0  HR   3.6662 vs   3.6662   SE 0.28740 vs 0.28740
+  active_suppliers      squeeze_500       alpha=0.0  HR   3.0333 vs   3.0333   SE 0.22819 vs 0.22819
+  active_suppliers      squeeze_500       alpha=1.0  HR   3.2327 vs   3.2327   SE 0.24004 vs 0.24004
+  active_suppliers      squeeze_clip_500  alpha=0.0  HR   3.7559 vs   3.7559   SE 0.26855 vs 0.26855
+  active_suppliers      squeeze_clip_500  alpha=1.0  HR   4.3296 vs   4.3296   SE 0.31447 vs 0.31447
+  worst relative difference: 3.63e-06  (statsmodels stops on a deviance tolerance of 1e-8; this fitter iterates to 1e-11 on beta)
+
+CANDIDATE SPACE  UK-2  --  margin hazard ratio per 500 GBP/yr of decrease
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/06_redteam_analysis.py
+      sha256 4fdc4612f9667840  525 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a3_leaveout_windows.py
+      sha256 337355ec7b43be0e  169 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a1_price_level_race.py
+      sha256 80987871eca1aa7e  166 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_offset  (2 levels, grid)
+      levels: ['active_suppliers_soq', 'active_suppliers']
+      from  06_redteam_analysis.py:117 via for_loop_levels (loop over `off`)  ->  for off, tag in OFFS:
+      from  06_redteam_analysis.py:124 via for_loop_levels (loop over `off`)  ->  for off, tag in OFFS:
+      from  06_redteam_analysis.py:136 via for_loop_levels (loop over `off`)  ->  for off, tag in OFFS:
+      from  06_redteam_analysis.py:154 via for_loop_levels (loop over `off`)  ->  for off, tag in OFFS:
+      from  ... and 13 further call sites
+  D_margin_form  (2 levels, grid)
+      levels: ['squeeze_500', 'squeeze_clip_500']
+      from  06_redteam_analysis.py:62 via assigned_subscript_keys|select:the margin covariate columns load() constructs (cq['quarter'] = ... in load())  ->  cq["quarter"] = pd.PeriodIndex(cq["quarter"], freq="Q")
+      from  06_redteam_analysis.py:64 via assigned_subscript_keys|select:the margin covariate columns load() constructs (cq['cap_in_force'] = ... in load())  ->  cq["cap_in_force"] = cq["cap_in_force"].fillna(False).astype(int)
+      from  06_redteam_analysis.py:66 via assigned_subscript_keys|select:the margin covariate columns load() constructs (cq['squeeze_500'] = ... in load())  ->  cq["squeeze_500"] = (-cq["cap_squeeze_gbp"].fillna(0)) / 500.0
+      from  06_redteam_analysis.py:68 via assigned_subscript_keys|select:the margin covariate columns load() constructs (cq['squeeze_clip_500'] = ... in load())  ->  cq["squeeze_clip_500"] = np.where(cq["squeeze_500"] > 0, cq["squeeze_500"], 0.0)
+      from  ... and 8 further call sites
+  D_dummy  (2 levels, grid)
+      levels: ['True', 'False']
+      from  a1_price_level_race.py:135 via for_loop_levels (loop over `wd`)  ->  for wd in (True, False):
+      from  a1_price_level_race.py:68 via for_loop_levels (loop over `wd`)  ->  for wd in (True, False):
+      from  a1_price_level_race.py:72 via for_loop_levels (loop over `wd`)  ->  for wd in (True, False):
+  D_family  (2 levels, grid)
+      levels: ['poisson', '1.0']
+      from  06_redteam_analysis.py:84 via off_level (fit(family=) defaults to None -> level 'poisson')  ->  def fit(formula, data, offset_col, family=None, cov="HC0", cov_kwds=None):
+      from  06_redteam_analysis.py:179 via keyword_literals (alpha=)  ->  family=sm.families.NegativeBinomial(alpha=1.0))
+  D_deletion  (415 levels, grid)  [runtime-derived, L3]
+      levels: ['(0, 0)', '(0, 1)', '(1, 1)', '(2, 1)', '(3, 1)', '(4, 1)', '(5, 1)', '(6, 1)', '(7, 1)', '(8, 1)', '(9, 1)', '(10, 1)', '(11, 1)', '(12, 1)', '(13, 1)', '(14, 1)', '(15, 1)', '(16, 1)', '(17, 1)', '(18, 1)', '(19, 1)', '(20, 1)', '(21, 1)', '(22, 1)', '(23, 1)', '(24, 1)', '(25, 1)', '(26, 1)', '(27, 1)', '(28, 1)', '(29, 1)', '(30, 1)', '(31, 1)', '(32, 1)', '(33, 1)', '(34, 1)', '(35, 1)', '(36, 1)', '(37, 1)', '(38, 1)', '(39, 1)', '(0, 2)', '(1, 2)', '(2, 2)', '(3, 2)', '(4, 2)', '(5, 2)', '(6, 2)', '(7, 2)', '(8, 2)', '(9, 2)', '(10, 2)', '(11, 2)', '(12, 2)', '(13, 2)', '(14, 2)', '(15, 2)', '(16, 2)', '(17, 2)', '(18, 2)', '(19, 2)', '(20, 2)', '(21, 2)', '(22, 2)', '(23, 2)', '(24, 2)', '(25, 2)', '(26, 2)', '(27, 2)', '(28, 2)', '(29, 2)', '(30, 2)', '(31, 2)', '(32, 2)', '(33, 2)', '(34, 2)', '(35, 2)', '(36, 2)', '(37, 2)', '(38, 2)', '(0, 3)', '(1, 3)', '(2, 3)', '(3, 3)', '(4, 3)', '(5, 3)', '(6, 3)', '(7, 3)', '(8, 3)', '(9, 3)', '(10, 3)', '(11, 3)', '(12, 3)', '(13, 3)', '(14, 3)', '(15, 3)', '(16, 3)', '(17, 3)', '(18, 3)', '(19, 3)', '(20, 3)', '(21, 3)', '(22, 3)', '(23, 3)', '(24, 3)', '(25, 3)', '(26, 3)', '(27, 3)', '(28, 3)', '(29, 3)', '(30, 3)', '(31, 3)', '(32, 3)', '(33, 3)', '(34, 3)', '(35, 3)', '(36, 3)', '(37, 3)', '(0, 4)', '(1, 4)', '(2, 4)', '(3, 4)', '(4, 4)', '(5, 4)', '(6, 4)', '(7, 4)', '(8, 4)', '(9, 4)', '(10, 4)', '(11, 4)', '(12, 4)', '(13, 4)', '(14, 4)', '(15, 4)', '(16, 4)', '(17, 4)', '(18, 4)', '(19, 4)', '(20, 4)', '(21, 4)', '(22, 4)', '(23, 4)', '(24, 4)', '(25, 4)', '(26, 4)', '(27, 4)', '(28, 4)', '(29, 4)', '(30, 4)', '(31, 4)', '(32, 4)', '(33, 4)', '(34, 4)', '(35, 4)', '(36, 4)', '(0, 5)', '(1, 5)', '(2, 5)', '(3, 5)', '(4, 5)', '(5, 5)', '(6, 5)', '(7, 5)', '(8, 5)', '(9, 5)', '(10, 5)', '(11, 5)', '(12, 5)', '(13, 5)', '(14, 5)', '(15, 5)', '(16, 5)', '(17, 5)', '(18, 5)', '(19, 5)', '(20, 5)', '(21, 5)', '(22, 5)', '(23, 5)', '(24, 5)', '(25, 5)', '(26, 5)', '(27, 5)', '(28, 5)', '(29, 5)', '(30, 5)', '(31, 5)', '(32, 5)', '(33, 5)', '(34, 5)', '(35, 5)', '(0, 6)', '(1, 6)', '(2, 6)', '(3, 6)', '(4, 6)', '(5, 6)', '(6, 6)', '(7, 6)', '(8, 6)', '(9, 6)', '(10, 6)', '(11, 6)', '(12, 6)', '(13, 6)', '(14, 6)', '(15, 6)', '(16, 6)', '(17, 6)', '(18, 6)', '(19, 6)', '(20, 6)', '(21, 6)', '(22, 6)', '(23, 6)', '(24, 6)', '(25, 6)', '(26, 6)', '(27, 6)', '(28, 6)', '(29, 6)', '(30, 6)', '(31, 6)', '(32, 6)', '(33, 6)', '(34, 6)', '(0, 7)', '(1, 7)', '(2, 7)', '(3, 7)', '(4, 7)', '(5, 7)', '(6, 7)', '(7, 7)', '(8, 7)', '(9, 7)', '(10, 7)', '(11, 7)', '(12, 7)', '(13, 7)', '(14, 7)', '(15, 7)', '(16, 7)', '(17, 7)', '(18, 7)', '(19, 7)', '(20, 7)', '(21, 7)', '(22, 7)', '(23, 7)', '(24, 7)', '(25, 7)', '(26, 7)', '(27, 7)', '(28, 7)', '(29, 7)', '(30, 7)', '(31, 7)', '(32, 7)', '(33, 7)', '(0, 8)', '(1, 8)', '(2, 8)', '(3, 8)', '(4, 8)', '(5, 8)', '(6, 8)', '(7, 8)', '(8, 8)', '(9, 8)', '(10, 8)', '(11, 8)', '(12, 8)', '(13, 8)', '(14, 8)', '(15, 8)', '(16, 8)', '(17, 8)', '(18, 8)', '(19, 8)', '(20, 8)', '(21, 8)', '(22, 8)', '(23, 8)', '(24, 8)', '(25, 8)', '(26, 8)', '(27, 8)', '(28, 8)', '(29, 8)', '(30, 8)', '(31, 8)', '(32, 8)', '(0, 9)', '(1, 9)', '(2, 9)', '(3, 9)', '(4, 9)', '(5, 9)', '(6, 9)', '(7, 9)', '(8, 9)', '(9, 9)', '(10, 9)', '(11, 9)', '(12, 9)', '(13, 9)', '(14, 9)', '(15, 9)', '(16, 9)', '(17, 9)', '(18, 9)', '(19, 9)', '(20, 9)', '(21, 9)', '(22, 9)', '(23, 9)', '(24, 9)', '(25, 9)', '(26, 9)', '(27, 9)', '(28, 9)', '(29, 9)', '(30, 9)', '(31, 9)', '(0, 10)', '(1, 10)', '(2, 10)', '(3, 10)', '(4, 10)', '(5, 10)', '(6, 10)', '(7, 10)', '(8, 10)', '(9, 10)', '(10, 10)', '(11, 10)', '(12, 10)', '(13, 10)', '(14, 10)', '(15, 10)', '(16, 10)', '(17, 10)', '(18, 10)', '(19, 10)', '(20, 10)', '(21, 10)', '(22, 10)', '(23, 10)', '(24, 10)', '(25, 10)', '(26, 10)', '(27, 10)', '(28, 10)', '(29, 10)', '(30, 10)', '(0, 11)', '(1, 11)', '(2, 11)', '(3, 11)', '(4, 11)', '(5, 11)', '(6, 11)', '(7, 11)', '(8, 11)', '(9, 11)', '(10, 11)', '(11, 11)', '(12, 11)', '(13, 11)', '(14, 11)', '(15, 11)', '(16, 11)', '(17, 11)', '(18, 11)', '(19, 11)', '(20, 11)', '(21, 11)', '(22, 11)', '(23, 11)', '(24, 11)', '(25, 11)', '(26, 11)', '(27, 11)', '(28, 11)', '(29, 11)', '(0, 12)', '(1, 12)', '(2, 12)', '(3, 12)', '(4, 12)', '(5, 12)', '(6, 12)', '(7, 12)', '(8, 12)', '(9, 12)', '(10, 12)', '(11, 12)', '(12, 12)', '(13, 12)', '(14, 12)', '(15, 12)', '(16, 12)', '(17, 12)', '(18, 12)', '(19, 12)', '(20, 12)', '(21, 12)', '(22, 12)', '(23, 12)', '(24, 12)', '(25, 12)', '(26, 12)', '(27, 12)', '(28, 12)']
+      from  a3_leaveout_windows.py:32 via data_derived (A3's contiguous (start, length) deletion enumeration recomputed from the 40-quarter panel, plus its L=0 member (no deletion), which is the abstract's own cell [runtime-derived, limitation L3])  ->  WINDOWS = [(s, L) for L in range(1, 13) for s in range(0, n - L + 1)]
+
+ADMISSIBILITY
+  full product over grid dimensions           6,640
+  - precap_deleted_dummy_is_singular [degenerate]             8 excluded
+        deleting quarters 0 to 11 deletes every pre-cap quarter, so cap_in_force is identically 1 on the retained sample and the dummy column duplicates the intercept: the design is singular. A3's own refit() drops the column there, which makes dummy True and False one specification rather than two.
+  = ADMISSIBLE CELLS                          6,632
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 419 of 6,632 admissible cells (6.32%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  cmp:tag: tag == 'EOQ' selects which referee value to print. The two tags are the two levels of D_offset, already enumerated.
+  cmp:v: v == 'OVERTURNED' / 'SURVIVES', the verdict strings of the adversarial protocol. Outcomes of a test, not levels of a model.
+  kw:cov_kwds: the HAC bandwidth (maxlags=4, use_correction=True). Same judgement as kw:cov_type: it moves the interval, never the coefficient.
+  kw:cov_type: HC0 against HAC. The covariance estimator changes the standard error and therefore the published interval; it leaves the coefficient, and so the hazard ratio this space ranges over, exactly unchanged. Recorded as a stated gap: this space bounds the point estimate, not the interval.
+  kw:data: the frames passed as data= to smf.glm: d, no_crisis, no_q4, cap_era (plus R11's simulation frames). Each margin-gradient sample among them is a contiguous deletion D_deletion already carries -- none = (0,0), no_crisis = (22,3), no_q4 = (23,1), cap_era = (0,12) -- so claiming them again would double-count one dimension. pre_cap is not a level of the margin gradient at all: squeeze_500 is identically 0 before the cap, so the gradient is undefined there, and the pipeline never fits it.
+  kw:freq: pandas period frequency strings ('M', 'Q') used to build the date index. A calendar type, not a specification.
+  kw:subset: the column lists passed to dropna(subset=...): the pipeline's own missing-data rule, applied identically in every cell here.
+  kw:tol: the relative tolerance of cmp(), which compares a computed number against a referee's expected value. A print-time agreement threshold, not an estimation choice.
+  levels:007c98037d: the two lagged formulas (squeeze_500_l1, squeeze_500_l2) re-fitted under HAC inference. Lagged estimand, dismissed with the lag family above; and HAC changes the interval, not the coefficient.
+  levels:30150e6c47: A1's two control data-generating processes, run before adjudication to show the test can return each verdict. Validation runs, not specifications of the estimate.
+  levels:58ac822855: the two formulas fed to the moving-block bootstrap, M2a and L1b. M2a is the base cell of this space; L1b is the lagged estimand dismissed above. The bootstrap resamples one specification, it does not add one.
+  levels:a8cef75a08: A1's sample switch, 'full' against 'cap_era'. Both are levels of D_deletion here: full = (0,0) and cap_era = (0,12), the deletion of the twelve pre-cap quarters.
+  levels:ab18689ce8: the five market covariates load() lags. Two judgements. The LAGS (_l1, _l2) are a different estimand: the manuscript reports them as L1b and L2b, one- and two-quarter-AHEAD associations, in Table C1 under their own labels, never as the contemporaneous margin gradient the abstract quotes. The three non-margin members (gas_50gbp, mom6_500, mom12_500) are rival covariates entered ALONGSIDE the margin in joint models. The manuscript declines to quote those coefficients as a gradient on stated collinearity grounds: of the price-level joint model it says they 'are not a gradient and are never quoted as one', and of the margin-plus-momentum model that the mu-weighted correlation is 0.94 to 0.95 so 'its coefficients are likewise not quoted as a contrast'. They are therefore not levels of the published statistic. This dismissal is NOT neutral: main() refits each of them and prints the numbers, and the momentum-adjusted margin gradients fall BELOW the margin-only value. A reader who rejects the manuscript's scoping should read those printed cells as part of the space.
+  levels:c43b125d70: the six quarters R9 prints as a hazard-dispersion table. A display slice of the panel, not a sample the model is fitted on.
+  levels:dc9af42e9e: A1's own offset loop over the same two exposure columns as D_offset. One dimension, a second site.
+  levels:edd6c0024f: range(B) with B = 2000: the Monte Carlo replicate index of the control batteries. Replicates of one specification, not levels.
+  levels:f9ea3e3869: the tuple ('s','L','hr','p','ev') of dictionary keys A3 writes to its JSON output. Field names of a results record.
+  name:BACKWARD: A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.
+  name:COVS: A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.
+  name:CRISIS: the two endpoint quarters of the paper's own crisis deletion. That deletion is the (start=22, length=3) member of D_deletion, which ranges over every contiguous window the pipeline builds.
+  name:LEVEL: A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.
+  name:OFFS: the (column, label) pairs D_offset already enumerates; the same dimension at its module-level definition site.
+  name:PAPERWIN: the paper's own deletion expressed as (start, length). It is the (22,3) level of D_deletion, and naming it separately is how one member of a family gets mistaken for the family.
+  name:PRIMARY: A1's base cell, one point of offset x sample. Both coordinates are enumerated here; this module exists so a base cell is not mistaken for a space.
+  name:PURE_LEVEL: A1's price-level racing family. Those covariates are raced against the margin on a dAIC statistic, which is a different claim with its own derived space (tests/test_uk02_a1_space.py, 30 admissible cells). None of them is a level of the margin hazard ratio: the margin term here is D_margin_form.
+  name:spec_hrs: a results dictionary the script fills as it goes; its keys label printed rows, they are not levels of anything.
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).
+
+==============================================================================
+margin hazard ratio per 500 GBP/yr of decrease
+----------------------------------------------
+  MINIMUM  0.156348
+      winning cell:  D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+  MAXIMUM  3469.23
+      winning cell:  D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)
+  LEAST-FAVOURABLE (min)  0.156348
+      winning cell:  D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+  cells evaluated 6,393 of 6,632 admissible (6,640 in the full product; 239 not computable on the data)
+      skipped x168: margin covariate has no variation on the retained sample
+      skipped x71: the fit did not converge on the retained sample
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)
+      star touches 409 of 6393 evaluated cells (6.40%)
+      star range   [1.02761, 5.47138]
+      TRUE range   [0.156348, 3469.23]
+      *** the true minimum lies OUTSIDE the star, lower by 0.871262
+          at D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+      *** the true maximum lies OUTSIDE the star, higher by 3463.76
+          at D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)
+
+==============================================================================
+THE PUBLISHED CELLS, LOCATED INSIDE THE DERIVED SPACE
+==============================================================================
+  abstract 2.73 (SOQ, signed, no deletion)   HR   2.730 ( 1.950-   3.822) p 4.92e-09 [40q 51ev]
+  EOQ 3.03                                   HR   3.033 ( 1.939-   4.744) p 1.16e-06 [40q 51ev]
+  clipped SOQ 3.31                           HR   3.305 ( 2.222-   4.916) p 3.6e-09 [40q 51ev]
+  clipped EOQ 3.76                           HR   3.756 ( 2.219-   6.358) p 8.32e-07 [40q 51ev]
+  ex-crisis SOQ 1.66 (drop 2021Q3-2022Q1)    HR   1.665 ( 1.232-   2.248) p 0.00089 [37q 25ev]
+  ex-crisis EOQ 1.68                         HR   1.679 ( 1.235-   2.283) p 0.000949 [37q 25ev]
+
+==============================================================================
+EXTREMES BY SUB-SPACE (every one reported with its winning cell)
+==============================================================================
+
+  FULL derived space  [6393 cells]
+     min    0.1563   at D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+                        drop 2021Q3..2024Q2 (12q)
+     max 3469.2331   at D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)
+                        drop 2021Q2..2022Q3 (6q)
+     cells below HR 1.0: 90 of 6393 (1.4%);  below 1.6: 246 (3.8%)
+
+  PAPER'S OWN SCOPE: signed + Poisson + dummy, deletions in A3's 33-member subfamily or none  [68 cells]
+     min    1.6103   at D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(17, 8)
+                        drop 2020Q2..2022Q1 (8q)
+     max    5.8229   at D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)
+                        drop 2021Q4..2022Q3 (4q)
+     cells below HR 1.0: 0 of 68 (0.0%);  below 1.6: 0 (0.0%)
+
+  signed + Poisson + dummy, over A3's FULL 414-window deletion enumeration (+ none)  [810 cells]
+     min    1.0276   at D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+                        drop 2021Q3..2024Q2 (12q)
+     max    5.8229   at D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)
+                        drop 2021Q4..2022Q3 (4q)
+     cells below HR 1.0: 0 of 810 (0.0%);  below 1.6: 6 (0.7%)
+
+  signed form only, every family / dummy / deletion  [3281 cells]
+     min    0.3427   at D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=1.0 | D_deletion=(22, 12)
+                        drop 2021Q3..2024Q2 (12q)
+     max    7.4419   at D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=poisson | D_deletion=(23, 4)
+                        drop 2021Q4..2022Q3 (4q)
+     cells below HR 1.0: 63 of 3281 (1.9%);  below 1.6: 195 (5.9%)
+
+  A3's 33-member crisis-deletion subfamily only, every form and family  [504 cells]
+     min    0.4301   at D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 8)
+                        drop 2021Q3..2023Q2 (8q)
+     max 3469.2331   at D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)
+                        drop 2021Q2..2022Q3 (6q)
+     cells below HR 1.0: 15 of 504 (3.0%);  below 1.6: 85 (16.9%)
+
+  no deletion at all (the headline sample), every form and family  [16 cells]
+     min    2.7299   at D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)
+                        no deletion
+     max    4.8343   at D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(0, 0)
+                        no deletion
+     cells below HR 1.0: 0 of 16 (0.0%);  below 1.6: 0 (0.0%)
+
+==============================================================================
+DETAIL AT THE DECISIVE CELLS
+==============================================================================
+  TRUE MINIMUM over the space
+     HR 0.1563 (2.21e-06 to 1.1e+04) p = 0.745   [28 quarters, 24 failures]   drop 2021Q3..2024Q2 (12q)
+     D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+  TRUE MAXIMUM over the space
+     HR 3469 (70.6 to 1.7e+05) p = 4.08e-05   [34 quarters, 24 failures]   drop 2021Q2..2022Q3 (6q)
+     D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)
+  minimum inside A3's own 33-window subfamily
+     HR 0.4301 (5.31e-06 to 3.48e+04) p = 0.884   [32 quarters, 24 failures]   drop 2021Q3..2023Q2 (8q)
+     D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 8)
+  minimum, signed+Poisson+dummy over all 414 deletions
+     HR 1.028 (0.162 to 6.5) p = 0.977   [28 quarters, 24 failures]   drop 2021Q3..2024Q2 (12q)
+     D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)
+  minimum, paper's own scope inside the 33
+     HR 1.61 (1.24 to 2.1) p = 0.000408   [32 quarters, 20 failures]   drop 2020Q2..2022Q1 (8q)
+     D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(17, 8)
+
+  SIGNIFICANCE OVER THE SAME SUB-SPACES
+    A3's 33, SOQ + signed + Poisson + dummy (the paper's own family)
+       7 of 33 return p >= 0.05; 7 of 33 have a 95% CI covering 1.0
+    A3's 33, every form / family / dummy / offset
+       106 of 504 return p >= 0.05; 106 of 504 have a 95% CI covering 1.0
+
+==============================================================================
+THE LEAST-FAVOURABLE *IDENTIFIED* CUT (cells whose 95% CI excludes 1.0)
+==============================================================================
+
+  FULL derived space: 6039 cells return a CI excluding 1.0
+     min   1.5013 (1.02 to 2.22)  p 0.041
+         D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=False | D_family=poisson | D_deletion=(19, 6)
+         drop 2020Q4..2022Q1 (6q)  [34q 21ev]
+     max 3469.2331   D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)  drop 2021Q2..2022Q3 (6q)
+
+  A3's 33-window subfamily: 398 cells return a CI excluding 1.0
+     min   1.5013 (1.02 to 2.22)  p 0.041
+         D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=False | D_family=poisson | D_deletion=(19, 6)
+         drop 2020Q4..2022Q1 (6q)  [34q 21ev]
+     max 3469.2331   D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)  drop 2021Q2..2022Q3 (6q)
+
+  dummy IN, as Methods 5.1 requires (every form/family/offset/deletion): 2998 cells return a CI excluding 1.0
+     min   1.5140 (1.07 to 2.15)  p 0.0203
+         D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(16, 10)
+         drop 2020Q1..2022Q2 (10q)  [30q 19ev]
+     max 836.8204   D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=1.0 | D_deletion=(21, 6)  drop 2021Q2..2022Q3 (6q)
+
+  dummy IN and signed form (both of the paper's own requirements): 1498 cells return a CI excluding 1.0
+     min   1.6062 (1.22 to 2.11)  p 0.000661
+         D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(16, 9)
+         drop 2020Q1..2022Q1 (9q)  [31q 19ev]
+     max   5.8229   D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)  drop 2021Q4..2022Q3 (4q)
+
+  dummy IN, inside A3's 33-window subfamily: 210 cells return a CI excluding 1.0
+     min   1.5281 (1.16 to 2.02)  p 0.00276
+         D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 4)
+         drop 2021Q3..2022Q2 (4q)  [36q 25ev]
+     max 836.8204   D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=1.0 | D_deletion=(21, 6)  drop 2021Q2..2022Q3 (6q)
+
+==============================================================================
+CELLS OUTSIDE THE SPACE, COMPUTED SO THE EXCLUSION IS CHECKABLE
+==============================================================================
+  M2a + gas_50gbp            margin HR    9.418 (2.871-30.898)
+  M2a + mom6_500             margin HR    1.191 (0.732-1.938)
+  M2a + mom12_500            margin HR    0.715 (0.383-1.335)
+  M2a + surplus_500          margin HR    2.529 (1.565-4.086)
+  M2a + entrant_share_soq    margin HR    5.693 (2.688-12.058)
+  These adjusted fits are OUTSIDE the space by the manuscript's own scoping (Sections 5.3 and 6.2 decline to quote joint coefficients as a gradient). Two of them sit BELOW the margin-only 2.73, so the exclusion is not conservative and is reported here rather than buried: a reader who admits them takes the minimum lower still.
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK02-supplier-failure/code/v2/a7_out.json
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).

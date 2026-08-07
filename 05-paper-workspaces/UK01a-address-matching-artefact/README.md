@@ -113,17 +113,18 @@ producing command. Limits in [`BLOCKERS.md`](BLOCKERS.md); provenance in
 [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md). The v2 attack register, run log and adjudication
 are in [`attacks/`](attacks/).
 
-**Manuscript build is two steps, not one.** The shared converter has no superscript handling,
-and the source cannot ask for it (`^[n]^` is pandoc inline-footnote syntax), so a plain rebuild
-silently drops all 58 superscript citation runs. Always run both:
+**Manuscript build is one step.** The shared converter now raises the citation markers itself,
+so the separate post-build pass this README used to require is no longer part of the build:
 
 ```
 python _shared-tools/md_to_docx.py manuscript/MANUSCRIPT.md manuscript/UK01a.docx
-python manuscript/_superscript_citations.py manuscript/UK01a.docx   # must report 58
 ```
 
-The second pass refuses to run twice on the same file, so it is safe to repeat after a rebuild
-and impossible to double-apply.
+Its self-check must report **58 in-text citation group(s) superscripted** against 46 reference
+entries; anything else means the markers were dropped or over-applied, and the .docx is not
+submittable. `manuscript/_superscript_citations.py` is retained only as the standalone fallback
+for a converter that lacks the pass; it refuses to run on a document that already carries
+superscript runs, so it cannot double-apply to a current build.
 
 ## Bugs found and fixed (material enough to report in the paper)
 
