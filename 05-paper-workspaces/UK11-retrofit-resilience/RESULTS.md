@@ -43,27 +43,39 @@ that does not touch the inference; see Section R).
 > - Adversarial Monte Carlo on the **real treatment paths**: a true
 >   homogeneous −1.0 survives the battery at **−0.98**; a true effect
 >   proportional to baseline FP (the worst case for collinearity) survives at
->   **−1.31**. **Only the zero-effect DGP reproduces the observed collapse**
->   (Section R).
+>   **−1.31**; and, added after the v2 adjudication, a true homogeneous effect
+>   at the **conventional magnitude itself (−1.759)** survives at **−1.765 to
+>   −1.771** across four calibrated confounder structures
+>   (`results/v2_a3.json`, 200 reps each, seed 0). **Only the zero-effect DGP
+>   reproduces the observed collapse** (Section R). The Rev 4 abstract's
+>   phrase "a true effect of conventional magnitude" described a run that
+>   imposed −1.0; it now describes a run that imposes −1.759.
 >
-> **The band is now used in its FALSIFIABLE direction** (§A7.3). The
-> full-battery CI **EXCLUDES the entire 0.87–3.88 pp band**: **0 of 999**
-> pairs-cluster bootstrap draws reach the band's floor (same for the clean
-> spec). The published local rate registers **less than the minimum
-> mechanical reclassification** local delivery would produce — an
-> out-of-sample confirmation of the §5.1 transmission model (Section S).
-> Band *containment*, as used in Rev 3 §6.4, is near-unfalsifiable and is
-> demoted: the floor is a grid choice, not a computed bound.
+> **The band is now used in its FALSIFIABLE direction** (§A7.3), and after the
+> v2 adjudication it is stated on the interval rather than on a bootstrap
+> count: the deepest effect the clean-controls interval admits is **0.300 pp**
+> (full battery 0.164 pp), so every reclassification floor above 0.300 pp is
+> outside it, including the 0.87 pp floor of the Section J grid. The published
+> local rate registers **less than the minimum mechanical reclassification**
+> local delivery would produce — an out-of-sample confirmation of the §5.1
+> transmission model (Section S) — for the **cumulative-stock** treatment and
+> not for the annual flow. Band *containment*, as used in Rev 3 §6.4, is
+> near-unfalsifiable and is demoted: the floor is a grid choice, not a
+> computed bound.
 >
-> **The buried positives are resolved** (§A6). Under the full battery,
+> **The buried positives are reported and are NOT disposed of by the ceiling**
+> (§A6, as corrected by the v2 adjudication). Under the full battery,
 > `landlord_all` (+0.419, p = 0.018) and `landlord_accelerated_s21`
 > (+0.344, p = 0.0007) **survive and are positive**; only the arrears margin
 > collapses. The Rev 3 flag `K_arrears_survives_full_battery=False` was
 > **true but partial**, and the manuscript generalised it to the whole table.
-> Both survivors exceed the **dilution feasibility ceiling** (0.170
-> claims/1,000) by 2.5× and 7.3×, so they are **infeasible as treatment
-> effects** and are evidence of residual confounding (Section P). **But the
-> tenure channel does NOT explain them** — see the correction to §A6 below.
+> Measured against the **dilution feasibility ceiling** at the population
+> baseline (0.170 claims/1,000 pooled landlord) the survivors sit at 2.47×,
+> 7.35× and 1.73×; since Section T itself adopts a treated baseline of 3× the
+> population mean, only the s.21 margin at 7.35× is disposed of, and the
+> infeasibility verdict is **WITHDRAWN for the pooled landlord and mortgage
+> margins** (Section P). **The tenure channel does NOT explain them either**
+> — see the correction to §A6 below.
 >
 > **The levy side is now SIGNED** (§A6 / round-2 R1 MAJOR 6): the ECO levy is
 > **regressive under both bracketing pass-through assumptions** (Section V).
@@ -91,14 +103,49 @@ that does not touch the inference; see Section R).
 > (+0.419 → +0.417).
 >
 > **Neither branch of §A6's disjunction is what the data show.** The
-> coefficient is not a tenure artefact (the control does nothing), but it is
-> also not a creditable second finding: it is **7.3× the dilution feasibility
-> ceiling**, so no causal channel reaching ~5.8% of an area's stock could
-> produce it. The honest statement is narrower and less satisfying than
-> either option §A6 anticipated: **the surviving positives are infeasible as
-> treatment effects, and the specific confounder proposed to explain them is
-> not the explanation.** They remain unexplained residual confounding. This
-> is reported, not resolved — Section P.
+> coefficient is not a tenure artefact (the control does nothing, and the v2
+> A7 attack shows that control completely absorbs a calibrated pure-tenure
+> coefficient of the same size, 0.3440 → 0.0004, before leaving the real one
+> at 0.0013), but it is also not a creditable second finding: the s.21 margin
+> is **7.35× the dilution feasibility ceiling**. For the pooled landlord
+> (2.47×) and mortgage (1.73×) margins that disposal **does not hold** at the
+> 3× treated baseline Section T adopts, and it is withdrawn there. The honest
+> statement is narrower and less satisfying than either option §A6
+> anticipated: **the s.21 margin is infeasible as a treatment effect, the
+> pooled landlord and mortgage margins cannot be ruled out on feasibility
+> grounds, and the specific confounder proposed to explain any of them is not
+> the explanation.** They remain unexplained. This is reported, not resolved
+> — Section P.
+
+> ### v2 adjudication (2026-08-06) — what is tested and what is not
+>
+> `attacks/V2-ADJUDICATION.md` is binding on this file. Its result: **one
+> claim certified, one overturned, five untested, plus two abstract clauses
+> that failed on this workspace's own record with no attack at all.** An
+> independent rebuild (statsmodels OLS on explicit dummies, LA-clustered, from
+> the raw workbooks) reproduced **every load-bearing number exactly** — the
+> conventional −1.7587 (se 0.3148), the clean-controls +0.0755, the full
+> battery +0.1753, 56.74% retention, r = 0.6967, the ceilings and their
+> ratios, and the 5.807% treated share. Nothing in the arithmetic is wrong.
+>
+> | Attack | Claim | Status |
+> |---|---|---|
+> | A1 | band exclusion | **UNTESTED** (true-world control fails at 0.820) |
+> | A2 | precise null and its interval | **UNTESTED** (0 of 200 reps meet SURVIVES) |
+> | A3 | only a zero-effect process | **UNTESTED** (false-world control fails) |
+> | A4 | positives infeasible as treatment effects | **OVERTURNED**, withdrawn for 2 of 3 margins |
+> | A5 | the 49–245% range | **UNTESTED** (threshold unreachable on its own grid) |
+> | A6 | strongly targeted, r = 0.70 | **UNTESTED** (true-world control fails at 0.254) |
+> | A7 | the tenure hypothesis is refuted | **CERTIFIED** |
+>
+> **Six of seven registered claims therefore carry no admissible test, and the
+> one certified claim is a supporting one.** UNTESTED is not the same as
+> false and not the same as true. The repairs applied to this file, the
+> manuscript, `BLOCKERS.md`, `manuscript/response-to-reviewers.md`,
+> `manuscript/visual-abstract.py` and `code/06_round2.py` are items 1 to 9 of
+> the adjudication's required-changes table; `code/v2/a4_a5_ceiling.py` was
+> corrected for the T4.3 column slice and the England-only TS054 denominator
+> (m\* moves under 1%, no verdict moves).
 
 All numbers below were computed by the pipeline in `code/` running on the raw
 files listed in `data/raw/MANIFEST.md` (Sections A–N on 15–16 July 2026;
@@ -568,7 +615,7 @@ Independently recomputed — **not adopted from R2**:
 
 ## J. Definitional-channel calibration (R1 MAJOR 3, R3 MAJOR 5)
 
-The paper's central adjective ('partly by definition') quantified for the first time, from published inputs, with stated assumptions.
+The paper's central adjective ('partly by definition') quantified for the first time, from published delivery totals plus two share parameters that are **not** published (the ECO band-crossing share `s`, entered as a labelled grant-scheme analogue, and the pre-treatment LILEE share `f`, entered as a grid), with stated assumptions.
 
 **Inputs computed (not assumed):**
 
@@ -662,10 +709,16 @@ R1's band (~1–3 pp) **AGREES** with my computed 0.87–3.88 pp on substance, t
 > now gets an explicit exported verdict under
 > `K_full_battery_verdict_by_margin`. The surviving positives are
 > interpreted — not buried and not celebrated — in **Section P**: all three
-> exceed the dilution feasibility ceiling and are **infeasible as treatment
-> effects**. Note that no one lied and the pipeline did exactly what it was
-> told: a true statement about a subset became a false statement about the
-> set. That is the programme-level lesson.
+> exceed the dilution feasibility ceiling at the population baseline, but
+> after the v2 A4 overturn only **s.21 (7.35×)** clears the 3× treated
+> baseline this file adopts in Section T, so **only s.21 is infeasible as a
+> treatment effect**; pooled landlord (2.47×) and mortgage (1.73×) are
+> unexplained rather than disposed of. Note that no one lied and the pipeline
+> did exactly what it was told: a true statement about a subset became a false
+> statement about the set. That is the programme-level lesson, and the v2
+> overturn is the same lesson at one remove — a disposal computed at one
+> baseline was reported as if it held at every baseline the same file calls
+> plausible.
 
 ### K5. CS-style onset design on possessions (R3 MAJOR 4.3)
 
@@ -738,7 +791,7 @@ N = 1,776; 296 clusters; 341 absorbed parameters across **9 FE components**.
 
 **The null stands on clean controls alone, with 91% of the full battery's precision** (se 0.1913 vs 0.1732). **This is the Rev 4 headline.** The full battery is retained with its baseline-FP arm explicitly flagged as treatment-exposed.
 
-**What the CI admits, stated plainly.** The clean-controls interval still admits effects to ≈ **−0.30 pp** per 100 measures/1,000 hh — about **a sixth of the conventional estimate**. The paper's abstract claim that naive evaluation "recovers targeting rather than any effect" overstates this: what the design establishes is *non-separability* plus a null **quoted with its interval**. A rigorously defended null is quoted with its CI wherever it is claimed (§A7.7).
+**What the CI admits, stated plainly.** The clean-controls interval still admits effects to **−0.29956 pp** per 100 measures/1,000 hh — **all but 0.300 pp, a fifth of the conventional estimate** (0.29956 / 1.759 = 1/5.87; a sixth would be 0.29317, which the interval does not support, v2 adjudication item 4). The paper's abstract claim that naive evaluation "recovers targeting rather than any effect" overstates this: what the design establishes is *non-separability* plus a null **quoted with its interval**. A rigorously defended null is quoted with its CI wherever it is claimed (§A7.7).
 
 ## Q. The null is not a no-variation artefact (§A7.1)
 
@@ -792,15 +845,28 @@ Would the battery kill a *true* effect of the conventional estimate's magnitude?
 
 **A true homogeneous effect of −1 survives the battery essentially undamaged (−0.98). A true effect concentrated in high-baseline authorities — the configuration most collinear with the controls, i.e. the worst case — survives at −1.31, with its magnitude intact. Only the zero-effect DGP reproduces the observed pattern.** The observed collapse is therefore **evidence of absence** of an LA-level association, not absence of evidence.
 
+### R2 (v2 item 1). The conventional magnitude itself, −1.759, imposed
+
+The Rev 4 abstract said the simulation "recovers a true effect of conventional magnitude". **It imposed −1.0 against a conventional −1.759 — 57% of the magnitude the word names**, which §6.2 of the manuscript stated plainly and the abstract did not. No attack was needed to find this. It is repaired by running the magnitude, not by softening the word (`code/v2/a3_monte_carlo.py`, 200 reps per DGP, seed 0, nuisance recalibrated by least squares per confounder structure; `results/v2_a3.json`):
+
+| Confounder structure in the DGP | σ(ε) | full battery, mean over 200 reps | share inside the observed interval |
+|---|---|---|---|
+| baseline FP × year | 1.0344 | **−1.7693** | 0.000 |
+| region × year | 0.6757 | **−1.7658** | 0.000 |
+| IMD × year | 1.1843 | **−1.7708** | 0.000 |
+| baseline FP and region × year | 0.5717 | **−1.7647** | 0.000 |
+
+**A true homogeneous effect at the conventional magnitude survives the full battery at −1.765 to −1.771 under every confounder structure, and none of the four lands inside the observed interval in a single replication.** The abstract's sentence is now true of a run the paper cites. The v2 machinery reproduces the paper's own Section R processes as special cases (homogeneous −1.0 under bfp × year returns −1.010 against the paper's −0.98; baseline-FP-loaded returns −1.314 against −1.31), so this is the same object estimated twice, not two different exercises.
+
 ### The one DISAGREE, stated honestly
 
 **R2's zero-effect DGP produces a TWFE of −0.838; mine produces −2.214.** Neither hits the observed TWFE (−1.759): R2's undershoots it by about half, mine overshoots by about a quarter. This is a **calibration difference in an unobserved object** — the strength of the convergence-on-baseline channel — not a substantive disagreement. Mine is calibrated by least squares on the real outcome rather than by assumption, which is why it loads that channel more heavily.
 
 **It does not touch the inference.** What discriminates the DGPs is the *full-battery* coefficient, and there both implementations agree closely (R2 +0.011, mine −0.008, observed +0.175). If anything my calibration is **the more adversarial of the two**: a stronger convergence channel gives the battery more to absorb and gives a true effect more opportunity to be destroyed — and a true −1.0 still survives it at −0.98. Recorded as `R_disagreement_with_r2`.
 
-## S. The band-EXCLUSION result — the paper's strongest missing sentence (§A7.3)
+## S. The band-EXCLUSION result, stated on the interval (§A7.3, v2 item 2)
 
-If the LA-published rate mechanically registered local band-crossings, **the LA-level coefficient could not be smaller in magnitude than the band's floor**. Test it by pairs-cluster bootstrap (B = 999, authorities resampled with replacement and **re-labelled as distinct clusters**, seed 11):
+If the LA-published rate mechanically registered local band-crossings, **the LA-level coefficient could not be smaller in magnitude than the band's floor**. Read it off the analytic interval, with a pairs-cluster bootstrap (B = 999, authorities resampled with replacement and **re-labelled as distinct clusters**, seed 11) as a check on the covariance rather than as a second test:
 
 | | **Full battery** | **Clean controls** |
 |---|---|---|
@@ -808,8 +874,19 @@ If the LA-published rate mechanically registered local band-crossings, **the LA-
 | Bootstrap se | **0.1750** | 0.1832 |
 | Bootstrap percentile CI | **[−0.143, +0.557]** | [−0.253, +0.465] |
 | Draws below zero | 135 / 999 (13.5%) | 331 / 999 (33.1%) |
-| **Draws at or below the band floor (−0.87)** | **0 / 999** | **0 / 999** |
-| **CI excludes the ENTIRE 0.87–3.88 band?** | **YES** | **YES** |
+| Draws at or below the band floor (−0.87) | 0 / 999 | 0 / 999 |
+| **Deepest effect the interval admits (analytic)** | **0.164 pp** | **0.300 pp** |
+
+**v2 correction (adjudication item 2).** The draw-count row is retained as a
+record but is **no longer used as an exclusion test**: under a true zero at the
+paper's own calibrated σ, 18.0% of replications put at least one draw at or
+below the floor, so `0 of 999` is not reproducible in worlds where the claim is
+true (`results/v2_a1.json`). What the bootstrap establishes here is that its
+standard errors bracket the analytic ones (0.1832 vs 0.1913 clean; 0.1750 vs
+0.1732 battery), i.e. the covariance check. **The exclusion is stated on the
+interval instead: B\* = 0.2996 pp is the deepest effect any of the four limits
+admits, so every reclassification floor above 0.300 pp lies outside** —
+including the 0.87 pp grid floor.
 
 | Quantity | Computed | R2 stated | Verdict |
 |---|---|---|---|
@@ -818,6 +895,8 @@ If the LA-published rate mechanically registered local band-crossings, **the LA-
 | Share of draws below zero | **13.5%** | 13.8% | **AGREE** |
 
 **The data REJECT the hypothesis that the published local rate registers even the minimum mechanical reclassification from local delivery.** The local rate registers **less than** minimum mechanical reclassification. This is an **out-of-sample confirmation of the §5.1 transmission model** — the small-area model predicts LA rates from static attributes constrained to regional totals, so an authority's own delivery has no direct pathway into its own published rate — and it is conditional on the battery not over-absorbing, which **Section Q establishes**. The analytic and bootstrap inferences bracket each other (0.173 vs 0.175), so the result does not depend on the hand-rolled vcov.
+
+**Two v2 conditions on that sentence.** (1) It is a statement about the **cumulative-stock** treatment. On the **annual flow**, inside the paper's own control space (region × year FE + IMD × year) over 2019–2024, the four cells of the v2 A2 sweep return lower limits of **−1.012, −0.979, −0.928 and −0.899**, all below the 0.87 floor: the flow point estimates are small (−0.24 to −0.40) but their SEs are 0.29–0.35 against 0.19 for the stock, so it is interval width and not effect size that crosses the floor (`results/v2_a2_cells.csv`). Carried into §6.4. (2) The band's floor rests on an **unpublished** pre-treatment share `f`; the abstract and §1 now say so, as §6.4 always did.
 
 ### Containment is near-unfalsifiable; exclusion is the falsifiable result (stated against our own interest)
 
@@ -833,16 +912,28 @@ Wording (round-2 R2 Minor 3, R3): **"statistically indistinguishable from pure d
 
 Under the paper's own dilution model, the **largest area-level effect any treated-household change can generate** is bounded by (treated share of stock) × (treated households' claim rate) — attained when every treated household's claim risk goes to zero. 100 measures/1,000 hh treats **58.07 homes per 1,000 households = 5.81% of the stock** (Section J).
 
-| Margin | population baseline (/1,000) | **feasibility ceiling** (/1,000) | full-battery \|b\| | **× ceiling** | infeasible as a treatment effect? |
+| Margin | population baseline (/1,000) | **feasibility ceiling** (/1,000) | full-battery \|b\| | **m\* = × ceiling** | infeasible at the 3× treated baseline? |
 |---|---|---|---|---|---|
-| **Landlord (pooled)** | 2.92 | **0.1696** | 0.4188 | **2.5×** | **YES** |
-| Landlord, arrears-only | 2.12 | 0.1229 | 0.0758 | 0.6× | no (and it collapses anyway) |
-| **Accelerated (s.21)** | 0.81 | 0.0468 | 0.3436 | **7.3×** | **YES** |
-| **Mortgage** | 0.64 | 0.0372 | 0.0644 | **1.7×** | **YES** |
+| **Landlord (pooled)** | 2.92 | **0.1696** | 0.4188 | **2.47×** | **NO — WITHDRAWN (v2 A4)** |
+| Landlord, arrears-only | 2.12 | 0.1229 | 0.0758 | 0.62× | no (and it collapses anyway) |
+| **Accelerated (s.21)** | 0.81 | 0.0468 | 0.3436 | **7.35×** | **YES — retained** |
+| **Mortgage** | 0.64 | 0.0372 | 0.0644 | **1.73×** | **NO — WITHDRAWN (v2 A4)** |
 
 **Ceiling at the population baseline: 0.1696 claims/1,000** — R2 stated ~0.17. **AGREE.**
 
-**The three significant positives exceed the feasible magnitude by multiples.** A retrofit programme reaching ~5.8% of an area's stock **cannot** move an area-level claim rate by that much through *any* causal channel. They are therefore **infeasible as treatment effects** and are evidence of **residual confounding**. This is stronger than Rev 3's "fragile", and it applies the paper's evidential-symmetry principle in the one place Rev 3 did not. The same logic disposes of the CS mortgage ATT (−0.131, p < 0.001), which is 3.5× its own ceiling.
+> **v2 A4 is ADMISSIBLE and OVERTURNED (adjudication item 3).** The ceiling
+> scales with the treated group's own baseline, and **Section T of this same
+> file adopts 3× the population mean as R1's case**, using it to withdraw the
+> 245% headline. A coefficient below 3× the 1× ceiling is therefore feasible at
+> a baseline this workspace already treats as plausible. Two of the three
+> margins Rev 4 labelled infeasible fire on that test **on the ceiling the
+> paper itself publishes**: pooled landlord at **2.47** and mortgage at
+> **1.73**. On the ANALYST's independently derived ceiling (tenure-consistent
+> denominators, England-only TS054) they are **3.08** and **1.52**. Either way
+> the verdict moves. **The infeasibility disposal is WITHDRAWN for the pooled
+> landlord and mortgage margins and RETAINED for s.21 only, at 7.35.**
+
+**What that leaves.** A programme reaching ~5.8% of an area's stock cannot move an area-level claim rate by 7.35× the ceiling through *any* causal channel, so the **s.21** margin remains **infeasible as a treatment effect** and is residual confounding. The **pooled landlord (+0.419, p = 0.018)** and **mortgage (+0.064, p = 0.027)** coefficients are **not** disposed of by this arithmetic: they survive the battery, they are positive, they cannot be ruled out on feasibility grounds at a plausible treated baseline, and P2 shows tenure composition does not explain them either. They are **unexplained** — reported, not resolved, and not claimed as effects in either direction. The CS mortgage ATT (−0.131, p < 0.001) is 3.5× its own ceiling and stays outside the 3× test.
 
 ### P2. The tenure channel — TESTED, and it does NOT explain them
 
@@ -859,9 +950,23 @@ Under the paper's own dilution model, the **largest area-level effect any treate
 
 **Neither branch of §A6.3's disjunction is what the data show.** §A6 (adopting round-2 R2's resolution) proposed that the surviving positives are "most plausibly tenure composition". **They are not.** The control that was supposed to absorb them does nothing — the coefficient moves by 0.001 and becomes *more* significant. Controlling social rented share × year as well moves it only to +0.319.
 
-**But it is not a creditable second finding either**, because P1 stands independently: at **7.3× the feasibility ceiling**, no causal channel can produce it.
+**But s.21 is not a creditable second finding either**, because P1 stands independently *for that margin*: at **7.35× the feasibility ceiling**, no causal channel can produce it.
 
-**The honest statement is narrower and less satisfying than either option §A6 anticipated:** the surviving positives are **infeasible as treatment effects**, and **the specific confounder proposed to explain them is not the explanation**. They remain **unexplained residual confounding** — plausibly differential post-2022 cost-of-living and eviction dynamics in high-delivery areas, which this design cannot separate. Reported, not resolved. The renoviction/displacement margin belongs in the future-work agenda as a live question, **not** as a finding this paper has evidence for in either direction.
+> **v2 A7 is ADMISSIBLE and the refutation is CERTIFIED (adjudication item 7),
+> with the power demonstration the register asked for.** A control that does
+> nothing proves nothing unless it can be shown to do something. Building a
+> synthetic outcome in which the tenure channel is the only channel, scaled so
+> the induced full-battery coefficient matches the observed **+0.3436**
+> (achieved +0.3440), adding private-rented-share × year drives it to
+> **+0.0004** — complete absorption — against the **0.0013** by which the same
+> control moves the real coefficient (200 reps, seed 0, `results/v2_a7.json`).
+> Every other TS054 category with power over the synthetic coefficient leaves
+> the real one within 0.022. **Qualification to carry into the paper: the
+> calibration scale is λ = −157.5**, so absorption is shown in a world where
+> the tenure channel loads ~157× more strongly, with the opposite year profile,
+> than least squares on the real data returns.
+
+**The honest statement is narrower and less satisfying than either option §A6 anticipated:** the **s.21** margin is **infeasible as a treatment effect**, the **pooled landlord and mortgage** margins are **not disposed of** by the ceiling (v2 A4, P1 above), and **the specific confounder proposed to explain any of them is not the explanation**. They remain **unexplained** — plausibly differential post-2022 cost-of-living and eviction dynamics in high-delivery areas, which this design cannot separate. Reported, not resolved. The renoviction/displacement margin belongs in the future-work agenda as a live question, **not** as a finding this paper has evidence for in either direction.
 
 ## T. Re-basing the 245% arithmetic (§A7.6; round-2 R1 and R2 concur)
 

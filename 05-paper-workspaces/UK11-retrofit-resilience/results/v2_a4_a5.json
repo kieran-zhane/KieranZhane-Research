@@ -4,13 +4,13 @@
   "tenure_shares_T4.3": {
    "Owner-occupied": 0.698720248396861,
    "Rented (private)": 0.14244697400364112,
-   "Rented (social)": 0.15883277759949793,
-   "Unknown": 0.020468841410434924
+   "Rented (social)": 0.1588327775994979,
+   "Unknown": 0.02046924488268878
   },
   "denom_shares_TS054": {
-   "renter": 0.37328772871776983,
-   "prs": 0.20269873531886404,
-   "owned": 0.6156989075325491
+   "renter": 0.3755121649537147,
+   "prs": 0.20459400736122246,
+   "owned": 0.6131173623817969
   },
   "multiples": [
    1.0,
@@ -100,13 +100,13 @@
     "full_battery_coef": 0.4188412025676925,
     "p": 0.017922566366773696,
     "tenure_share": 0.301279751603139,
-    "denom_share": 0.37328772871776983,
+    "denom_share": 0.3755121649537147,
     "population_rate": 2.919819019566748,
-    "tenure_consistent_baseline_1x": 7.821899288241334,
+    "tenure_consistent_baseline_1x": 7.775564394635904,
     "effective_treated_share": 0.01749559777245721,
     "paper_ceiling_at_1x": 0.1695566292221344,
-    "derived_ceiling_at_1x": 0.13684880376373973,
-    "m_star_exact": 3.0606128153724583,
+    "derived_ceiling_at_1x": 0.1360381471023895,
+    "m_star_exact": 3.0788511273418804,
     "m_star_grid": 3.1,
     "table_a5_infeasible": true,
     "margin_verdict": "WEAKENED"
@@ -115,13 +115,13 @@
     "full_battery_coef": 0.07578415158393974,
     "p": 0.5648202053585405,
     "tenure_share": 0.301279751603139,
-    "denom_share": 0.37328772871776983,
+    "denom_share": 0.3755121649537147,
     "population_rate": 2.116236748266813,
-    "tenure_consistent_baseline_1x": 5.669183810397443,
+    "tenure_consistent_baseline_1x": 5.635601042452669,
     "effective_treated_share": 0.01749559777245721,
     "paper_ceiling_at_1x": 0.12289185297702958,
-    "derived_ceiling_at_1x": 0.09918575964483999,
-    "m_star_exact": 0.7640628236886454,
+    "derived_ceiling_at_1x": 0.09859820904479245,
+    "m_star_exact": 0.768615904062837,
     "m_star_grid": 1.0,
     "table_a5_infeasible": false,
     "margin_verdict": "OVERTURNED"
@@ -130,13 +130,13 @@
     "full_battery_coef": 0.343610922402364,
     "p": 0.0007168035218159119,
     "tenure_share": 0.14244697400364112,
-    "denom_share": 0.20269873531886404,
+    "denom_share": 0.20459400736122246,
     "population_rate": 0.8055317673486979,
-    "tenure_consistent_baseline_1x": 3.9740345004201494,
+    "tenure_consistent_baseline_1x": 3.9372207316242913,
     "effective_treated_share": 0.008272029393977394,
     "paper_ceiling_at_1x": 0.04677798530926087,
-    "derived_ceiling_at_1x": 0.032873330200155745,
-    "m_star_exact": 10.45257417822354,
+    "derived_ceiling_at_1x": 0.03256880562257332,
+    "m_star_exact": 10.5503077510527,
     "m_star_grid": null,
     "table_a5_infeasible": true,
     "margin_verdict": "SURVIVES"
@@ -145,13 +145,13 @@
     "full_battery_coef": 0.06436671433937508,
     "p": 0.026952124161537583,
     "tenure_share": 0.698720248396861,
-    "denom_share": 0.6156989075325491,
+    "denom_share": 0.6131173623817969,
     "population_rate": 0.640159263420089,
-    "tenure_consistent_baseline_1x": 1.0397277883528595,
+    "tenure_consistent_baseline_1x": 1.0441055867888678,
     "effective_treated_share": 0.04057534021577939,
     "paper_ceiling_at_1x": 0.0371746488886632,
-    "derived_ceiling_at_1x": 0.04218730874421714,
-    "m_star_exact": 1.5257364419624941,
+    "derived_ceiling_at_1x": 0.04236493940515428,
+    "m_star_exact": 1.5193392282190772,
     "m_star_grid": 1.6,
     "table_a5_infeasible": true,
     "margin_verdict": "OVERTURNED"
@@ -161,56 +161,56 @@
  },
  "A5": {
   "attack": "A5 the 49 to 245 per cent range",
-  "positive_control_false_pct_at_1x": 30.310905364263526,
+  "positive_control_false_pct_at_1x": 30.491529239760755,
   "positive_control_false_passes": true,
-  "positive_control_true_min_pct": 505.18175607105877,
+  "positive_control_true_min_pct": 508.1921539960126,
   "positive_control_true_passes": false,
   "admissible": false,
   "margins": {
    "landlord_all": {
     "mde": 0.4148011140095385,
     "required_fall_per1000_of_tenure": 23.70888490946833,
-    "pct_at_1x": 303.1090536426352,
-    "pct_at_3x": 101.03635121421175,
-    "pct_at_5x": 60.621810728527045,
+    "pct_at_1x": 304.9152923976076,
+    "pct_at_3x": 101.63843079920252,
+    "pct_at_5x": 60.9830584795215,
     "paper_pct_at_1x": 244.6386885092601,
     "detectable_below_100pct_at_mult_le_3": false
    },
    "landlord_arrears_only": {
     "mde": 0.2606074388252562,
     "required_fall_per1000_of_tenure": 14.895600722801401,
-    "pct_at_1x": 262.74682954330126,
-    "pct_at_3x": 87.58227651443374,
-    "pct_at_5x": 52.549365908660256,
+    "pct_at_1x": 264.3125482196782,
+    "pct_at_3x": 88.10418273989275,
+    "pct_at_5x": 52.862509643935645,
     "paper_pct_at_1x": 212.06242115493845,
     "detectable_below_100pct_at_mult_le_3": true
    },
    "landlord_accelerated_s21": {
     "mde": 0.2532530630655002,
     "required_fall_per1000_of_tenure": 30.61559032296063,
-    "pct_at_1x": 770.3906526157194,
-    "pct_at_3x": 256.7968842052398,
-    "pct_at_5x": 154.0781305231439,
+    "pct_at_1x": 777.5939529387331,
+    "pct_at_3x": 259.19798431291105,
+    "pct_at_5x": 155.51879058774662,
     "paper_pct_at_1x": 541.3936948998153,
     "detectable_below_100pct_at_mult_le_3": false
    },
    "mortgage": {
     "mde": 0.0806489171533442,
     "required_fall_per1000_of_tenure": 1.9876337875284298,
-    "pct_at_1x": 191.16867028025158,
-    "pct_at_3x": 63.72289009341719,
-    "pct_at_5x": 38.23373405605032,
+    "pct_at_1x": 190.36712499943323,
+    "pct_at_3x": 63.455708333144415,
+    "pct_at_5x": 38.07342499988665,
     "paper_pct_at_1x": 216.94600907969553,
     "detectable_below_100pct_at_mult_le_3": true
    }
   },
   "consistent_landlord_range": [
-   60.621810728527045,
-   303.1090536426352
+   60.9830584795215,
+   304.9152923976076
   ],
   "consistent_pooled_range": [
-   38.23373405605032,
-   770.3906526157194
+   38.07342499988665,
+   777.5939529387331
   ],
   "verdict": "UNTESTED (attack inadmissible)"
  }

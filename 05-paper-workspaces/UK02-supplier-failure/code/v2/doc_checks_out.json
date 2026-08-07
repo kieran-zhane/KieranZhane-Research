@@ -1,6 +1,6 @@
 {
  "table4_parameter_count_mismatch": {
-  "caption_claims_single_covariate": true,
+  "caption_claims_single_covariate": false,
   "text_claims_one_parameter_apiece": true,
   "margin_line": "code/06_redteam_analysis.py:112",
   "momentum6_line": "code/06_redteam_analysis.py:314",
@@ -31,36 +31,19 @@
   "construction": "pool = cq.loc[mask, \"net_entry\"].cumsum().clip(lower=0)"
  },
  "withdrawal_sweep": {
-  "causal 'kills' working title": [
-   "README.md:1",
-   "README.md:3",
-   "audit/AUDIT.md:83",
-   "code/01_download.py:2"
-  ],
-  "early-warning / predictive framing": [
-   "README.md:3"
-  ],
-  "'kills unhedged retailers'": [
-   "manuscript/cover-letter.md:10"
-  ],
-  "'precise null' for a 0.51-1.57 interval": [
-   "manuscript/cover-letter.md:10"
-  ],
-  "'a precise zero' for the same interval": [
-   "RESULTS.md:175",
-   "manuscript/MANUSCRIPT.md:261"
-  ],
+  "causal 'kills' working title": [],
+  "early-warning / predictive framing": [],
+  "'kills unhedged retailers'": [],
+  "'precise null' for a 0.51-1.57 interval": [],
+  "'a precise zero' for the same interval": [],
   "cap-caused title": [
-   "RESULTS.md:175",
    "manuscript/red-team/referee-1-energy-economist.md:3",
    "manuscript/red-team/referee-1-energy-economist.md:45",
    "manuscript/red-team/referee-1-energy-economist.md:64",
    "manuscript/red-team/referee-2-econometrician.md:3",
-   "manuscript/red-team/referee-3-editor.md:3",
-   "manuscript/response-to-reviewers.md:3",
-   "manuscript/response-to-reviewers.md:19"
+   "manuscript/red-team/referee-3-editor.md:3"
   ]
  },
  "withdrawal_sweep_clean": false,
- "abstract_figures_traceable": true
+ "abstract_figures_traceable": false
 }

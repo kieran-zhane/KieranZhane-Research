@@ -1,0 +1,205 @@
+# UK-1a, adversarial protocol v2: REPAIR VERIFICATION
+
+Written 2026-08-07 by the VERIFIER, who made none of the repairs under review.
+Target journal Data and Policy. Every check below was scripted rather than read for.
+
+Objects checked: `manuscript/MANUSCRIPT.md`, `manuscript/UK01a.docx` (unpacked to
+`word/document.xml` and text-extracted paragraph by paragraph), `README.md`,
+`RESULTS.md`, `manuscript/cover-letter.md`, `manuscript/response-to-reviewers.md`,
+`attacks/ATTACK-REGISTER-V2.md`, `code/*.py`, `code/v2/*.py`,
+`manuscript/visual-abstract.py`, `figures/`, `results/v2_a3.json`, `results/v2_a5.json`,
+`results/v2_a6.json`, `results/v2_a8.json`, `results/v2_a9.json`,
+`results/v2_results.json`, `data/processed/03_analysis_stats.json`.
+
+**Verdict: NOT submission ready.** All eleven required changes were made, in both the
+markdown and the .docx, and the arithmetic reproduces. Three things block the portal: a
+withdrawn claim survives in the pipeline the paper promises to archive with a DOI, the
+title and keywords still assert a direction the repaired abstract now disclaims, and the
+cover letter states the headline odds ratio against the wrong reference band.
+
+---
+
+## 1. Required changes (V2-ADJUDICATION section 10): 11 of 11 made
+
+Each probe was run against the markdown and against the extracted .docx text
+independently; both counts had to agree.
+
+| # | Required | md | docx | Result |
+|---|---|---|---|---|
+| 1 | drop "precisely estimated" | 0 | 0 | MADE. Replaced by "a large and wrong-signed effect" |
+| 2 | abstract "monotone" becomes an endpoint statement | 1 | 1 | MADE. "from band A to band F, rather than as a monotone ordering across every band" |
+| 3 | IP label and migration direction restated, A3 substituted | 4 | 4 | MADE. "2.518 to 0.703" in abstract, impact statement, section 1, contribution 2, conclusion; "the direction of migration is not measured here" present; section 6.2 carries both limits; Figure 5 caption points to 6.2 |
+| 4 | withdraw the three-address decomposition | 0 | 0 | MADE. No "M4x1" and no "three addresses out of 2.7 million" anywhere in the manuscript; the Table 7 row is gone; the withdrawal is recorded in place at the end of 6.4; A3 leave-self-out substituted in contribution 2 and the conclusion |
+| 5 | withdraw "points away from an energy-operating-cost channel" | 0 | 0 | MADE. MDE 1.633 and band E 1.247 printed in 7.6, null called underpowered, echoed in the conclusion |
+| 6 | 51-point grid, N = 4 row, band F maximal at N = 5, N = 1 least favourable | 1 | 1 | MADE. Table 12 N = 4 row 141,398 / 1,241 / 0.454 (0.007) / 1.875; "band F is at its maximum over all fifty-one grid points at exactly the chosen N = 5"; "p = 0.043" at N = 1; "evidence-based rather than tuned" gone |
+| 7 | section 6: band A nowhere distinguishable from 1.0 | 1 | 1 | MADE. Section 6 opens with 2.518 (p 0.092) to 0.703 (p 0.357) and states the mechanism rests on point estimates against a placebo |
+| 8 | README: remove Rev 1 numbers and stale status line | 0 | n/a | MADE. "G2 (results-real)" gone, status now G5 with v2 repairs; 2.62 / 0.53 / 1e-77 / 148,594 / "Attenuation is monotone" survive only inside an explicit "Withdrawn claims (do not reinstate)" section |
+| 9 | new robustness rows: A5 vintage, A6 ladder and refilter, A3 screen | yes | yes | MADE. Table 13 rows M1v1/M1v2/M1v3/M1r; new Table 10 with nine clustering levels; section 6.4 carries the leave-self-out sweep and placebo |
+| 10 | register amendment to A3's second trigger | yes | n/a | MADE. `ATTACK-REGISTER-V2.md` section 5, Amendment 1, re-specifies the trigger at the k minimising band A and excludes removals under 100 firms or zero events; verdict unchanged |
+| 11 | Table 8 band A rate 0.705 | 2 | 2 | MADE. "0.706" appears nowhere outside the RESULTS.md correction note |
+
+## 2. Withdrawal sweep: one failure
+
+The whole workspace was walked for the distinctive numbers and phrases of every withdrawn
+claim, the .docx included. Clean in `MANUSCRIPT.md`, `UK01a.docx`, `README.md`,
+`RESULTS.md`, `cover-letter.md`, `response-to-reviewers.md`, `code/04_figures.py`,
+`manuscript/visual-abstract.py` and both regenerated figures. Hits in
+`manuscript/red-team/referee-*.md` are the historical referee reports quoting the draft
+they reviewed, and hits in `code/v2/a2_monotone.py` are the docstring of the attack on the
+claim: both are audit trail and pass.
+
+**FAILURE. `code/03_analysis.py` asserts the untested label and the untested direction as
+measured, with no withdrawal marker.**
+
+- line 87: "the outcome moved the regressor (reverse causality), not the reverse."
+- lines 496 to 502: "The corrected mechanism, **measured here**: ... (b) the peak stratum
+  is insolvency practitioners' offices (reverse causality: failed firms' registered
+  addresses migrate to the practitioner on appointment), not formation agents".
+- lines 610 to 612 still fit `M4x1 open insolvency, ALL T1 minus the 3 largest band-A IP
+  addresses` from a hand-written `top3_band_a` list, with no note that the row is
+  withdrawn. `RESULTS.md` marks the row WITHDRAWN; the code that produces it does not.
+
+This is the defect the adjudication raised against `README.md` in its section 7, in the
+same words: withdrawal under protocol v2 is repository-wide, and the manuscript's Data and
+code availability section promises "A versioned public archive of the code with a citable
+DOI will accompany the submission". As things stand that archive contradicts the abstract.
+No file in `code/` contains the string "withdrawn" in any case.
+
+## 3. No new claims: two unlicensed assertions
+
+The certified set is C1, C3's channel, C4, C5, C6, C7. C2 is WEAKENED. C3's institutional
+label, C3's temporal order and C8 are UNTESTED.
+
+**3a. The title and the keywords assert C3's temporal order, which the abstract now
+disclaims.** Title: "how address concentration **and reverse causality** invert effect
+estimates in firm-to-premises data linkage". Keywords: "registered office; **reverse
+causality**; corporate insolvency". Nine lines below, the abstract says "the direction of
+migration is not measured here", and section 6.2 says "the direction is not measured", and
+the conclusion says "we do not claim it as measured". The register's own note on C3 reads:
+the paper "may not say the direction was measured here". The repair created the
+contradiction by adding the disclaimer without touching the title; the adjudication's
+change list did not name the title, so this is a residual rather than a missed item, but a
+referee reads the title first and the disclaimer fourth. The cover letter carries the same
+title.
+
+**3b. The placebo is quoted at its most favourable draw.** A3's event-matched placebo at
+k = 6 is twenty draws running 2.77384 to 2.78880 (p05 2.77398, p95 2.78393,
+`results/v2_a3.json`). Section 6.4 states this correctly: "leaves band A between 2.774 and
+2.789". The abstract, the impact statement, section 1, contribution 2, the conclusion,
+`README.md` and the cover letter instead say the placebo "moves it to **2.789**", which is
+the maximum of the twenty draws stated as the value. The direction of the error is against
+the paper's own interest in honesty and in favour of its contrast: the conservative
+endpoint is 2.774. Five instances in the manuscript, one in README, one in the cover
+letter.
+
+Nothing else got stronger by losing a neighbour. The abstract was checked sentence by
+sentence; sentences 2, 4, 7 and 8 are the repaired ones and each is inside its licence.
+"We measure the channel" is C3's channel, certified. "The inversion is not driven by these
+mega-agents" is Table 6, certified. "It collapses under address clustering while the
+filtered model survives" is C4, certified.
+
+## 4. Style and build: clean
+
+- **Dashes.** Zero em dashes and zero en dashes in `MANUSCRIPT.md`, in the .docx text, in
+  `README.md`, `cover-letter.md`, `response-to-reviewers.md`, `ATTACK-REGISTER-V2.md`,
+  `visual-abstract.py` and `04_figures.py`. The thirteen U+2212 in the .docx are all
+  mathematical minus signs inside exponents and OMML. `RESULTS.md` holds seven U+2212, five
+  of them negative numbers in the composition table and two used as label separators; it is
+  the audit trail, not a submission file.
+- **Fonts and colour.** `word/document.xml` names exactly one font, Times New Roman, and
+  exactly one colour, 000000.
+- **Layout.** Title centred, 32 half-points (16pt), indent 1134 twips (2cm). Author block
+  Kieran Zhane / Independent Author / kieranzhane@gmail.com, centred, 12pt. Abstract
+  justified at indent 567 twips (1cm). Body 12pt justified throughout (174 justified
+  paragraphs); every non-body size in the file is 24 half-points except the title.
+- **Emphasis.** 55 bold runs in the .docx, all 55 of them headings, listed and checked one
+  by one. 33 italic runs, all journal and book titles inside the reference list. Zero
+  italic and zero bold spans in the markdown body.
+- **References.** 46 entries, numbered 1 to 46 sequentially. 58 in-text bracket groups
+  containing 68 individual markers over 46 distinct numbers, and first-appearance order
+  verified with zero violations. No number cited and unlisted, none listed and uncited.
+  The reference list precedes the appendix. 58 `vertAlign="superscript"` runs in the .docx,
+  matching the 58 bracket groups exactly.
+- **Footnotes.** Zero `footnoteReference` and zero `endnoteReference` in the document part;
+  `word/footnotes.xml` carries separators only, no content.
+- **Build parity.** 93 OMML equations, 5 images, 18 tables. All 55 markdown headings, all
+  89 long body paragraphs and all 156 table rows are present in the .docx (the three
+  apparent misses are LaTeX and list-marker rendering, checked individually). 15,672 words
+  in the .docx body.
+- **British spelling.** No American variants. The only flags a broad screen raised are
+  "toward" (five times, acceptable in British usage though "towards" is the house
+  preference) and "licence/license", which is used correctly in both parts of speech.
+
+## 5. Arithmetic: no error found
+
+Recomputed or matched against the results objects, not against the prose:
+
+- Table 6, all six strata: rates 0.857, 0.916, 1.333, 1.795, 4.945, 0.250; event shares
+  5.5, 6.6, 5.8, 14.9, 66.0, 1.1; A/B shares; IP-address event counts. All agree.
+- Table 8, all eight rows recomputed from n and events. Band A 20 of 2,835 = 0.7055,
+  printed 0.705, correct. n sums to 150,018 and events to 1,332, matching the stated
+  sample.
+- Table 9 (M1), Table 11 (M4) and all ten rows of Table 13 agree with
+  `03_analysis_stats.json`, clustered p-values included.
+- Table 10, nine clustering levels: odds ratios, intervals, p-values and cluster counts all
+  agree with `v2_a6.json`. Band F standard errors run 0.19153 to 0.20231 against 0.18672
+  iid, printed as "0.1915 and 0.2023 against 0.1867 iid". Correct. Refilter n 140,343, band
+  F 1.90595 (1.24312 to 2.92221), p 0.003096, printed 1.906 (1.243 to 2.922), 0.0031.
+- Table 12 against the 51-point sweep in `v2_a9.json`, including the new N = 4 row
+  (141,398 firms, 1,241 events, band A 0.45367 p 0.0070289, band F 1.87473). Section 7.5's
+  p-values at N = 6, 7, 8 and the first loss at N = 9 all agree; band F is in fact maximal
+  at N = 5 over all 51 points; N = 1 is in fact the least favourable at p 0.043121.
+- Section 6.4 against `v2_a3.json`: k = 6 removes 8,881 firms and 7,760 events, leaving
+  476,231 and 3,195; band A 0.70278 at p 0.35677; k = 647 removes one firm and no events.
+  All arithmetic consistent (485,112 minus 8,881; 10,955 minus 7,760).
+- MDE 1.63259 and 1.24654 from `v2_a8.json`, printed 1.633 and 1.247.
+- A5: 1.92669 / 2.71905 / 2.03490 and band by decade p 0.76506, printed 1.927 / 2.719 /
+  2.035 / 0.765. n 106,436 and 922 events on the 2019-onward arm.
+- Abstract's 60.5% is the complement of the 39.46% in the concentration descriptives.
+- A/B tilt 23.5 against 20.1, printed as "about 3.4 percentage points". Correct.
+
+No contradiction was found between the abstract and the results object. The one arithmetic
+error in the repository is not in the manuscript; see 6a.
+
+## 6. Other problems introduced or left standing
+
+**6a. `cover-letter.md` line 11 states the headline against the wrong reference band.**
+"firms at the most efficient premises appear 2.52 times more likely to be in an open
+insolvency process than **firms at the least efficient**". 2.518 is band A against band C,
+the reference, as the manuscript correctly says ("than firms at band C premises"). Band A
+against band F is 2.518 / 0.643 = 3.92. This is the second sentence the editor reads.
+
+**6b. `cover-letter.md` has had legitimate hyphens stripped along with the dashes.** "firm
+to premises", "premises level", "mid sized", "wrong signed", "well known", "address
+clustered", "office holder", "sole authored". The consequence is that the title as
+enclosed, "The registered office artefact: ... in firm to premises data linkage", no longer
+matches the manuscript title, "The registered-office artefact: ... in firm-to-premises data
+linkage". The house rule bans em and en dashes, not hyphens.
+
+**6c. The abstract is 313 words.** Flagged by the repairer and left. If the portal caps at
+250 the cut will re-touch the two new disclaimers, which are the most load-bearing
+sentences in the repair, so it should be done deliberately rather than at submission time.
+
+**6d. Section 7.6 quotes iid p-values for the M6 interactions.** "band F by intensity odds
+ratio 0.921, p = 0.621; band E 1.084, p = 0.311" are the iid values; the clustered ones are
+0.636 and 0.303. Both are null and nothing turns on the difference, but this is a paper
+whose thesis is that iid inference is the error, and the sentence does not say which
+inference it is using. Two characters of prose fix it.
+
+**6e. Section 2 has a subsection 2.2 with no 2.1.**
+
+## 7. What has to happen before the portal
+
+1. Strike the three assertions in `code/03_analysis.py` (lines 87 and 496 to 502) and mark
+   the M4x1 fit withdrawn where it is computed, or delete it.
+2. Decide the title. Either drop "reverse causality" from the title and keywords, or state
+   in the abstract that it names the institutional reading rather than a measured
+   direction. It cannot stand unqualified next to a disclaimer.
+3. Replace "moves it to 2.789" with the range, "to between 2.774 and 2.789", in all seven
+   places outside section 6.4.
+4. Fix the cover letter's reference band, restore its hyphens, and align its title.
+5. Optional and cheap: 6c, 6d, 6e.
+
+Items 1 to 4 are text edits. No recomputation is required and no number in the paper
+changes. On the evidence of section 5, the manuscript's arithmetic is sound and the
+adjudicated repairs are real; what is missing is the last mile of the withdrawal.

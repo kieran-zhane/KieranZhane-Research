@@ -24,7 +24,7 @@ Rev 3 (post-red-team) additions:
     over the whole 2016-2025 sample, for the momentum horse race (referees 1 and 3).
   - census_quarterly gains market_wholesale_cost_gbp / cap_wholesale_gbp (for the
     cost-vs-allowance reparameterisation and the margin-restriction test) and
-    entrant_pool (depletion-of-susceptibles proxy).
+    entrant_pool (an exact function of the exposure count; see the note below).
 """
 import pathlib
 import re
@@ -206,7 +206,10 @@ agg = pq.groupby("quarter").agg(gas_gbp_mwh=("gas_gbp_mwh", "mean"),
                                 momentum_gap12_gbp=("momentum_gap12_gbp", "mean")).reset_index()
 cq = cq.merge(agg, on="quarter", how="left")
 
-# --- Rev 3: depletion-of-susceptibles proxy (referee 1 MAJOR 2).
+# --- Rev 3: entrant-pool covariate (referee 1 MAJOR 2). NOTE: this equals
+# max(0, active_suppliers - 40) exactly on every row, so as a share it is
+# max(0, 1 - 40/N) -- a deterministic function of the exposure count N that
+# already enters the models as the offset log N. It carries NO cohort content.
 # The portal's entries/exits series does not name the firms, so we cannot know which
 # exits were entrants. PROXY: cumulative net entries since 2016Q1 (entries are positive,
 # exits negative in the portal series), floored at 0 = the stock of post-2015 net

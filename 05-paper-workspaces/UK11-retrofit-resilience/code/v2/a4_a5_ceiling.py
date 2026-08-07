@@ -20,12 +20,18 @@ t43 = pd.read_excel(os.path.join(C.RAW, "hee_detailed_tables_2025ed_mar2026.xlsx
 hdr = next(i for i in range(len(t43)) if str(t43.iloc[i, 0]).strip() == "Scheme")
 eco = next(i for i in range(hdr, len(t43))
            if "Energy Company Obligation" in str(t43.iloc[i, 0]))
+# Columns 2 to 14 are the installation years 2013 to 2025. Column 15 is the
+# published row total and column 16 the valid percentage: summing from column 2
+# to the end double-counts the row and adds its own percentage, which is the
+# defect the v2 adjudication records (printed denominator 5,073,272 against a
+# published 2,536,586). The shares are unaffected; the denominator is not.
+YCOLS = slice(2, 15)
 block = {}
 for i in range(eco + 1, eco + 7):
     lab = str(t43.iloc[i, 1]).strip()
     if lab in ("nan", ""):
         break
-    block[lab] = float(pd.to_numeric(t43.iloc[i, 2:], errors="coerce").sum())
+    block[lab] = float(pd.to_numeric(t43.iloc[i, YCOLS], errors="coerce").sum())
 known = sum(v for k, v in block.items()
             if k in ("Owner-occupied", "Rented (private)", "Rented (social)"))
 TEN = {k: v / known for k, v in block.items() if k != "Total"}
@@ -38,6 +44,10 @@ print(f"    owner {OWNER:.4f}, private rented {PRS_T:.4f}, "
 
 # ---- DENOM_SHARE from Census TS054, computed ------------------------------
 ten = pd.read_csv(os.path.join(C.RAW, "ons_census2021_ts054_tenure_la.csv"))
+# The Nomis extract carries the 22 Welsh unitary authorities as well as the 296
+# English districts. The outcome panel is England only, so the denominator must
+# be too: England 23,436,053 households against 24,783,164 for England and Wales.
+ten = ten[ten["GEOGRAPHY_CODE"].astype(str).str.startswith("E")]
 tot = ten.groupby("C2021_TENURE_9_NAME")["OBS_VALUE"].sum()
 allhh = float(tot["Total: All households"])
 DEN_RENT = float(tot["Private rented"] + tot["Social rented"]) / allhh

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""01_download.py — UK-2 'When the Spark Spread Kills'
+"""01_download.py -- UK-2 backward-priced revenue rigidity and supplier failure
 
 Downloads the REAL public datasets used by the paper:
 

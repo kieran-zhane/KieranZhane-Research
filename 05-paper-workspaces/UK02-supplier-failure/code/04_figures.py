@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""04_figures.py — paper figures (300 dpi PNG, colour-blind-safe, single y-axis per panel).
+"""04_figures.py -- paper figures (300 dpi PNG, colour-blind-safe, single y-axis per panel).
 
 Palette: Okabe-Ito subset, CVD-validated by code/05_palette_check.py (Machado
 protan/deutan simulation; per-figure minima reported in RESULTS.md section 6).
@@ -51,7 +51,7 @@ ax = axes[0]
 ax.bar(p["t"], p["n_failures"], width=26, color=BAR, zorder=3)
 ax.set_ylabel("failures per month")
 ax.set_title("a  Domestic supplier failures (SoLR appointments + Bulb special administration)")
-ax.annotate("Bulb\n(1.6–1.7m customers)", xy=(pd.Timestamp("2021-11-15"), 9),
+ax.annotate("Bulb\n(1.6 to 1.7m customers)", xy=(pd.Timestamp("2021-11-15"), 9),
             xytext=(pd.Timestamp("2023-02-01"), 7.6),
             arrowprops=dict(arrowstyle="-", lw=0.6, color="0.3"), fontsize=7.5, color="0.15")
 ax.annotate("Rebel /\nTomato", xy=(pd.Timestamp("2025-04-01"), 1),
@@ -109,7 +109,7 @@ ax.set_ylabel("survival probability (no SoLR / administration)")
 ax.set_ylim(0, 1.02)
 ax.set_xlim(0, 30)
 ax.legend(frameon=False, fontsize=7.2, loc="lower left")
-ax.set_title("Kaplan–Meier survival of GB domestic energy suppliers by entry cohort")
+ax.set_title("Kaplan-Meier survival of GB domestic energy suppliers by entry cohort")
 ax.text(0.99, 0.42, "log-rank $\\chi^2$=12.6, p=0.002\nnamed subsample: 29 suppliers, 9 failures",
         transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="0.3")
 fig.savefig(FIG / "Figure_2.png", bbox_inches="tight")
@@ -144,7 +144,7 @@ ax.axvline(0, color="0.4", lw=0.7, ls=":")
 ax.fill_between(grid, ci[:, 0], ci[:, 1], color=PURP, alpha=0.2, lw=0)
 ax.plot(grid, mean_h, color=PURP, lw=1.8, label="Poisson fit, M2a (95% CI)")
 ax.scatter(cap_era["cap_squeeze_gbp"], cap_era["hazard_100sm"], s=24, color=BAR, zorder=3,
-           label="quarter (2019 Q1–2025 Q4)")
+           label="quarter (2019 Q1 to 2025 Q4)")
 # label the four quarters that carry the argument, incl. the equal-squeeze counterexamples
 LAB = {"2021Q3": (5, 4), "2021Q4": (6, 2), "2022Q1": (7, -2), "2022Q3": (7, -3)}
 for _, r in cap_era.iterrows():
@@ -152,7 +152,7 @@ for _, r in cap_era.iterrows():
     if key in LAB:
         ax.annotate(key, (r["cap_squeeze_gbp"], r["hazard_100sm"]),
                     textcoords="offset points", xytext=LAB[key], fontsize=7, color="0.25")
-ax.annotate("same squeeze depth,\n14 vs 2 vs 1 failures:\nthe susceptible pool differs",
+ax.annotate("same squeeze depth,\n14 vs 2 vs 1 failures:\nsomething other than\nthe margin differs",
             xy=(-950, 1.9), xytext=(-420, 3.6), fontsize=6.8, color="0.25",
             ha="left", arrowprops=dict(arrowstyle="-", lw=0.5, color="0.45"))
 ax.set_xlabel("cap wholesale allowance − market wholesale cost (£/year, typical customer)")

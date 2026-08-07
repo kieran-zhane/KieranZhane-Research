@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""visual-abstract.py — three-panel visual abstract for UK-2.
+"""visual-abstract.py -- three-panel visual abstract for UK-2.
 
 Panels: (1) monthly failure timeline -> (2) the backward-priced margin, with a
 cap-free momentum benchmark overlaid to show the cap is one instance of the
 mechanism -> (3) the SOQ hazard gradient, annotated with the composition finding
-(same margin, different outcome as the susceptible pool depletes).
+(same margin, different outcome; the covariate available is a function of exposure).
 
 EVERY number shown is read from the processed pipeline outputs
 (data/processed/) or refit in-script with the identical specification to
@@ -73,7 +73,7 @@ m2a_soq, hr_soq = fit_m2a(cq, "active_suppliers_soq")
 m2a_eoq, hr_eoq = fit_m2a(cq, "active_suppliers")
 hr_lo, hr_hi = sorted([hr_soq, hr_eoq])
 
-# M2a excluding the crisis window entirely (2021Q3-2022Q1), refit SOQ + EOQ
+# M2a under the paper's own crisis deletion (2021Q3-2022Q1), refit SOQ + EOQ
 crisis = [pd.Period(q, "Q") for q in ("2021Q3", "2021Q4", "2022Q1")]
 cq_excl = cq[~cq["quarter"].isin(crisis)]
 _, hr_excl_soq = fit_m2a(cq_excl, "active_suppliers_soq")
@@ -91,10 +91,10 @@ fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.95))
 fig.subplots_adjust(left=0.055, right=0.985, top=0.68, bottom=0.16, wspace=0.42)
 
 fig.text(0.5, 0.965,
-         "Backward-priced revenue rigidity and energy-supplier failure: Great Britain, 2016–2025",
+         "Backward-priced revenue rigidity and energy-supplier failure: Great Britain, 2016 to 2025",
          ha="center", va="top", fontsize=12.5, fontweight="bold", color="0.1")
 fig.text(0.5, 0.895,
-         f"A verified census of {n_dom} domestic failures. Half fell in seven months (Aug 2021–Feb 2022), "
+         f"A verified census of {n_dom} domestic failures. Half fell in seven months (Aug 2021 to Feb 2022), "
          f"on the margin trough, not the price peak.",
          ha="center", va="top", fontsize=9, color="0.32")
 fig.text(0.5, 0.845,
@@ -171,12 +171,12 @@ ax.set_title("3  Hazard rises with the margin (SOQ)", fontsize=9.5,
              fontweight="bold", loc="left")
 ax.set_xlabel("cap wholesale allowance − market wholesale cost (£/yr)")
 ax.set_ylabel("failures per 100 supplier-months")
-ax.text(0.30, 0.97,
-        f"HR {hr_lo:.2f}–{hr_hi:.2f} per £500/yr shortfall\n"
-        f"survives excluding crisis: {hr_excl_lo:.2f}–{hr_excl_hi:.2f}",
+ax.text(0.02, 0.99,
+        f"HR {hr_lo:.2f} to {hr_hi:.2f} per £500/yr shortfall\n"
+        f"33 crisis deletions: HR stays above 1.6,\n7 of the 33 at p >= 0.05",
         transform=ax.transAxes, fontsize=8, color=PURP, fontweight="bold",
         ha="left", va="top")
-ax.annotate("same margin, depleted\nsusceptible pool", xy=(-950, 3.0),
+ax.annotate("same margin,\ndifferent outcome", xy=(-950, 3.0),
             xytext=(-560, 7.6), fontsize=7.2, color="0.4", ha="left",
             arrowprops=dict(arrowstyle="-", lw=0.7, color="0.55"))
 ax.text(0.98, 0.52, "shortfall ←   → surplus", transform=ax.transAxes,

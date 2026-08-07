@@ -105,9 +105,16 @@
 12. **The surviving positive possession coefficients remain unexplained.**
     §A6 hypothesised tenure composition; Section P2 **tested and refuted**
     it (private-rented-share × year moves the s.21 coefficient from +0.344
-    to +0.345). The feasibility ceiling (Section P1) establishes that they
-    **cannot** be treatment effects — 7.3× the ceiling for s.21 — so they are
-    residual confounding, but *which* confounder is not identified. The
+    to +0.345, while completely absorbing a calibrated pure-tenure
+    coefficient of the same size, 0.3440 → 0.0004; v2 A7, CERTIFIED). The
+    feasibility ceiling (Section P1) establishes that **s.21 cannot** be a
+    treatment effect — 7.35× the ceiling, above the 3× treated baseline
+    Section T adopts — so that margin is residual confounding, but *which*
+    confounder is not identified. **For the pooled landlord (2.47×) and
+    mortgage (1.73×) margins the ceiling disposal is WITHDRAWN** (v2 A4,
+    OVERTURNED): at a plausible treated baseline they cannot be ruled out as
+    treatment effects on feasibility grounds, and they are not claimed as
+    effects either. They are simply unexplained. The
     leading candidate the data cannot separate is differential post-2022
     cost-of-living / eviction dynamics in high-delivery areas. Testing it
     needs either household-level linkage (UKHLS, blocker 1) or an

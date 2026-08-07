@@ -13,10 +13,13 @@ inside the band"). Both are superseded:
     year FE + IMD x year), not on the full battery, because baseline fuel
     poverty x year is treatment-exposed (55.3% of stock predates the 2019
     "baseline"). The "+0.585 = convergence signature" reading is withdrawn.
-  * The band is used in its FALSIFIABLE direction: the null's confidence
-    interval EXCLUDES the entire 0.87-3.88 pp band (0 of 999 pairs-cluster
-    bootstrap draws reach its floor), so the local rate registers LESS than the
-    minimum mechanical reclassification.
+  * The band is used in its FALSIFIABLE direction, and (v2 adjudication item
+    2) stated on the interval rather than on a bootstrap draw count: the
+    deepest effect the clean-controls interval admits is 0.300 pp, below the
+    0.87 pp floor, so the local rate registers LESS than the minimum
+    mechanical reclassification. The band's floor rests on a pre-treatment
+    fuel-poverty share published at no geography, and the statement holds for
+    the cumulative-stock treatment.
 
 Three panels, every number read at runtime from the processed pipeline outputs
 (analysis_summary.json, redteam_summary.json, round2_summary.json). Nothing is
@@ -27,8 +30,8 @@ hard-coded or simulated.
            region x year FE and is a precise null on clean controls
            (+0.08, p = 0.69); the full battery agrees (Section 6.2).
   Panel 3  The clean-controls null against the pure-reclassification band: the
-           conventional estimate sits inside the band, the null lies entirely
-           above it (Section 6.4, round2 S).
+           conventional estimate sits inside the band, the deepest effect the
+           null's interval admits is above its floor (Section 6.4, round2 S).
 
 Output: manuscript/visual_abstract.png at 300 dpi.
 Run:    .venv/bin/python manuscript/visual-abstract.py
@@ -89,8 +92,9 @@ excl = r2["S_band_exclusion"]["clean_controls"]
 n_draws_floor = excl["n_draws_at_or_below_band_floor"]
 boot_B = excl["bootstrap_B"]
 band_floor_tested = excl["band_floor_tested_pp"]               # -0.871...
-assert excl["ci_excludes_entire_band"], "clean-controls CI no longer excludes the band"
-assert n_draws_floor == 0, "some bootstrap draws now reach the band floor"
+assert excl["ci_excludes_entire_band"], "clean-controls CI no longer clears the band floor"
+# the bootstrap draw count is retained as a covariance check only, not as an
+# exclusion test (v2 A1: it is not reproducible under a true zero)
 # the entire clean-controls interval must sit above the (sign-flipped) band floor
 assert clean_ci[0] > -band_lo, "clean-controls CI lower bound no longer clears the band floor"
 
@@ -192,9 +196,9 @@ ax.set_ylabel("Effect on official fuel-poverty rate\n"
               "(pp per +100 ECO measures/1,000 hh)", fontsize=8.5)
 ax.set_title("3 | Below the reclassification floor", loc="left", pad=8)
 ax.text(0.5, 0.045,
-        f"The null excludes the entire band: {n_draws_floor} of {boot_B} bootstrap\n"
-        "draws reach it. The published local rate registers\n"
-        "LESS than minimum mechanical reclassification.",
+        f"The deepest effect the null's interval admits is "
+        f"{abs(clean_ci[0]):.3f} pp,\nbelow the {band_lo:.2f} pp floor. The published local "
+        "rate registers\nLESS than minimum mechanical reclassification.",
         transform=ax.transAxes, ha="center", fontsize=8.1, color=INK)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7)
@@ -221,4 +225,4 @@ print(f"  panel 1: quintiles {qmeans.round(1).tolist()}, ratio {ratio:.2f}")
 print(f"  panel 2: {[round(c,3) for c in coefs]} (clean-controls headline = {clean_coef:+.4f}, p={clean['p']:.3f})")
 print(f"  panel 3: band {band_lo:.3f}-{band_hi:.3f}, conventional {conventional:+.3f}, "
       f"clean null {clean_coef:+.4f} CI [{clean_ci[0]:.3f},{clean_ci[1]:.3f}], "
-      f"draws at floor {n_draws_floor}/{boot_B}")
+      f"deepest admitted {abs(clean_ci[0]):.4f} pp")

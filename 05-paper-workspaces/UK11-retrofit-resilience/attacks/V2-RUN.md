@@ -155,11 +155,23 @@ because the control licensing that reading did not fire.
 ## A4. "Infeasible as treatment effects". ADMISSIBLE. OVERTURNED
 
 Ceiling rebuilt from two derived quantities instead of one chosen one.
-`TENURE_SHARE` computed from HEE 2025 ed T4.3 ECO block over 5,073,272
+`TENURE_SHARE` computed from HEE 2025 ed T4.3 ECO block over **2,536,586**
 households of known tenure: owner **0.6987**, private rented **0.1424**,
 social rented **0.1588**, renter **0.3013**. `DENOM_SHARE` computed from
-Census TS054: renter **0.3733**, PRS **0.2027**, owned **0.6157**. 51-point
-multiple grid, 1.0x to 6.0x.
+Census TS054, England only: renter **0.3755**, PRS **0.2046**, owned
+**0.6131**. 51-point multiple grid, 1.0x to 6.0x.
+
+**Corrections applied after adjudication (items 8 and 9).** As first run this
+section printed a known-tenure denominator of 5,073,272, exactly twice the
+published 2,536,586, because `a4_a5_ceiling.py` summed T4.3 from column 2 to
+the end and so included each row's own total and its valid percentage. The
+error cancelled in the ratio and every tenure share above is unchanged to eight
+decimals, but the printed denominator was wrong and is corrected here and in
+the code. The TS054 denominators were computed over England and Wales; the
+outcome panel is England only, and the file's 22 Welsh authorities are now
+dropped (England 23,436,053 households against 24,783,164 for England and
+Wales). The shares above are the corrected England-only values; the `m*`
+column below is the corrected re-run. Neither correction moves a verdict.
 
 **Controls.** `|b| = 0.5 x ceiling(1x)` returns `m* = 0.50 < 1.0`, feasible at
 the population baseline, for every margin. `|b| = 20 x ceiling(1x)` returns
@@ -173,14 +185,19 @@ ceiling the paper itself publishes, which removes every derivation choice.
 
 | Margin | \|b\| | paper ceiling | derived ceiling (1x) | m* derived | m* paper | Table A5 |
 |---|---|---|---|---|---|---|
-| Landlord, pooled | 0.4188 | 0.1696 | 0.1368 | 3.06 | **2.47** | infeasible |
-| Landlord, arrears | 0.0758 | 0.1229 | 0.0992 | **0.76** | 0.62 | not flagged |
-| Accelerated s.21 | 0.3436 | 0.0468 | 0.0329 | 10.45 | 7.35 | infeasible |
-| Mortgage | 0.0644 | 0.0372 | 0.0422 | **1.53** | **1.73** | infeasible |
+| Landlord, pooled | 0.4188 | 0.1696 | 0.1360 | 3.08 | **2.47** | infeasible |
+| Landlord, arrears | 0.0758 | 0.1229 | 0.0986 | **0.77** | 0.62 | not flagged |
+| Accelerated s.21 | 0.3436 | 0.0468 | 0.0326 | 10.55 | 7.35 | infeasible |
+| Mortgage | 0.0644 | 0.0372 | 0.0424 | **1.52** | **1.73** | infeasible |
+
+(Derived-ceiling column on the England-only denominator. Before the item 9
+correction it read 3.06, 0.76, 10.45 and 1.53 on England and Wales; every
+move is under 1 per cent and no verdict changes. The `m* paper` column does
+not use TS054 and is unchanged.)
 
 The registered condition is explicit: the verdict is overturned as written if
 any of the three margins labelled infeasible returns `m* <= 3.0`. The mortgage
-margin returns **1.53**, half the 3.0x multiple Section T itself adopts to
+margin returns **1.52**, half the 3.0x multiple Section T itself adopts to
 withdraw the 245 per cent headline. **OVERTURNED.** Only s.21 survives.
 
 **The overturn does not depend on the recomputation.** On the ceiling the

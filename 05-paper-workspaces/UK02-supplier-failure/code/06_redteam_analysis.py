@@ -69,7 +69,7 @@ def load():
     for c in ["gas_50gbp", "squeeze_500", "squeeze_clip_500", "mom6_500", "mom12_500"]:
         cq[c + "_l1"] = cq[c].shift(1)
         cq[c + "_l2"] = cq[c].shift(2)
-    # frail-cohort share of the at-risk pool, in units of 10 percentage points
+    # entrant-pool share of the at-risk pool = max(0, 1 - 40/N), a function of N
     cq["entrant_share_soq"] = (cq["entrant_pool_soq"] / cq["active_suppliers_soq"]) * 10.0
     cq["in_crisis"] = ((cq["quarter"] >= CRISIS[0]) & (cq["quarter"] <= CRISIS[1])).astype(int)
     return cq
@@ -387,7 +387,7 @@ for off, tag in OFFS:
     line(f"cap-era: momentum + regulatory residual [{tag}] -> reg. residual", mr, "allow_resid_500")
 
 print("\n  FAIREST RACE: both benchmarks given the composition control that section R9 shows")
-print("  the data demand (frail-cohort share). Non-nested comparison by AIC:")
+print("  the data demand (entrant-pool share). Non-nested comparison by AIC:")
 for off, tag in OFFS:
     a, _ = fit("failures_domestic ~ squeeze_500 + entrant_share_soq + cap_in_force", d, off)
     b, _ = fit("failures_domestic ~ mom6_500 + entrant_share_soq + cap_in_force", d, off)
@@ -423,8 +423,8 @@ print(f"  raw failure counts at the same squeeze depth: 2021Q4 = {n_q4}, 2022Q3 
 print("  (referee 1 quotes ~13x: that is the EOQ hazard ratio; on the SOQ convention the")
 print("   gap is smaller because the EOQ denominator already nets out 2021Q4's own failures.)")
 
-print("\n  Depletion / composition test: add the entrant-pool share (frail-cohort share of")
-print("  the at-risk pool, SOQ) to M2a. If depletion explains 2022, the squeeze should weaken.")
+print("\n  Composition test: add the entrant-pool share (an exact function of the")
+print("  at-risk count N, SOQ) to M2a. This relaxes the offset unit exposure elasticity.")
 for off, tag in OFFS:
     m, dd = fit("failures_domestic ~ squeeze_500 + cap_in_force + entrant_share_soq", d, off)
     line(f"M2a + entrant share [{tag}] -> squeeze", m, "squeeze_500")
@@ -432,7 +432,7 @@ for off, tag in OFFS:
     print(f"      AIC with composition control: {m.aic:.1f}")
 mbase, _ = fit("failures_domestic ~ squeeze_500 + cap_in_force", d, "active_suppliers_soq")
 print(f"      (M2a baseline AIC [SOQ]: {mbase.aic:.1f})")
-# interaction: does the squeeze bite harder when the pool is frail?
+# interaction: margin by exposure (the share is a function of N, not of frailty)
 mi, _ = fit("failures_domestic ~ squeeze_500 * entrant_share_soq + cap_in_force",
             d, "active_suppliers_soq")
 print("    interaction squeeze x entrant share [SOQ]:")

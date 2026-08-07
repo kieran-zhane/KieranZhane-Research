@@ -3,9 +3,9 @@
 
 Two panels, identical model, identical log-odds scale. Left: the naive address
 join (M4) with its inverted efficiency-insolvency gradient. Right: the same
-specification after the registered-office concentration filter (M1), monotone
-A to F. Every plotted value is read from data/processed/03_analysis_stats.json;
-nothing is hard-coded.
+specification after the registered-office concentration filter (M1), running the
+expected way from band A to band F at the endpoints. Every plotted value is read
+from data/processed/03_analysis_stats.json; nothing is hard-coded.
 
 Run:  .venv/bin/python manuscript/visual-abstract.py
 Writes: manuscript/visual_abstract.png (300 dpi)
@@ -170,7 +170,7 @@ def main() -> None:
                  transform=axes[0].transAxes, fontsize=8.0, color=COL_NAIVE,
                  ha="left", va="bottom")
     axes[1].text(0.03, 0.93,
-                 "monotone A to F\nsurvives clustering",
+                 "A to F endpoints\nsurvive clustering",
                  transform=axes[1].transAxes, fontsize=8.0, color=COL_FILTER,
                  ha="left", va="top")
 

@@ -322,10 +322,11 @@ def fig5(s3: dict) -> None:
     """Rev 2 headline: event rate by registered-office concentration.
 
     The inverted U is the corrected mechanism. The 101-1000 stratum
-    (insolvency practitioners' offices: failed firms' registered addresses
-    migrate there on liquidation -- reverse causality) carries the inversion;
-    the 1001+ mega-agents, the population the paper's title leads with, have
-    the LOWEST event rate in the table.
+    (addresses whose other residents are already in an insolvency process)
+    carries the inversion; the 1001+ mega-agents, the population the paper's
+    title leads with, have the LOWEST event rate in the table. The institutional
+    label on those addresses is untested (v2 adjudication) and is not asserted
+    on the figure.
     """
     curve = s3["mechanism"]["event_rate_by_concentration_T1"]
     ip = s3["mechanism"]["ip_screen"]
@@ -346,10 +347,9 @@ def fig5(s3: dict) -> None:
         ax.text(i, r_ + 0.09, f"{r_:.2f}%", ha="center", fontsize=9,
                 fontweight="bold")
     ax.annotate(
-        "insolvency practitioners' offices:\nfailed firms' registered addresses\n"
-        "migrate here ON liquidation\n(reverse causality; "
+        "addresses whose OTHER residents\nare already insolvent\n("
         f"{curve['101-1000']['events_at_ip_addresses']:,} of "
-        f"{curve['101-1000']['events']:,} events\nat IP-signature addresses)",
+        f"{curve['101-1000']['events']:,} events\nat majority-insolvent addresses)",
         (labs.index("101-1000"), rates[labs.index("101-1000")]),
         textcoords="offset points", xytext=(-160, -12), fontsize=7.5,
         color=OKABE_ITO["vermillion"],
@@ -370,7 +370,7 @@ def fig5(s3: dict) -> None:
         "Figure 5. The corrected mechanism: event rate by registered-office "
         "concentration\nis an inverted U "
         f"({ip['t1_events_at_ip_pct']}% of unfiltered T1 events sit at "
-        "IP-signature addresses)",
+        "majority-insolvent (IP-signature) addresses)",
         loc="left", fontsize=10, fontweight="bold")
     fig.tight_layout()
     fig.savefig(FIGS / "Figure_5_event_rate_by_concentration.png")

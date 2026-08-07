@@ -6,6 +6,8 @@
 
 **Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM G2 WITH CORRECTIONS, Rev 2 applied), manuscript done, reference verification running
 
+**Adversarial protocol v2 (adjudicated 2026-08-06, `attacks/V2-ADJUDICATION.md`):** every load-bearing number reproduced exactly against an independent rebuild. Of seven registered attacks, one is certified (A7, the tenure refutation), one is admissible and overturned (A4, the feasibility disposal: withdrawn for the pooled landlord and mortgage margins, retained for s.21), and five failed a positive control, so their claims are UNTESTED rather than true. Two abstract clauses failed on the workspace's own record with no attack. Required changes 1 to 9 were applied on 2026-08-07: the conventional-magnitude simulation is now run at −1.759, the band statement is made on the interval (0.300 pp) rather than on a bootstrap draw count and is qualified to the cumulative-stock treatment, "a sixth" is corrected to "a fifth", the unpublished pre-treatment share is disclosed in the abstract and introduction, and the tenure refutation carries its power demonstration.
+
 ## Gap
 
 The efficiency-arrears correlation (Guin–Korhonen, BoE) is correlational; no causal evidence links retrofit subsidies to credit outcomes anywhere. ECO scheme waves and eligibility rules (benefits-receipt × EPC D–G bands) create fuzzy discontinuities; delivery statistics are published sub-regionally, and retrofits are visible in the EPC register via certificate updates.

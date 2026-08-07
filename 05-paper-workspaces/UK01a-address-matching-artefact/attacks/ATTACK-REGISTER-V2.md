@@ -437,3 +437,39 @@ to sentences rather than to tables.
 
 An attack whose two controls do not both return as specified is inadmissible and its
 claim is recorded UNTESTED, not SURVIVES.
+
+---
+
+## 5. Amendments
+
+Appended after the fact, with reasons, never overwriting the text above.
+
+### Amendment 1, 2026-08-07. A3's second OVERTURNED trigger.
+
+**Raised by.** The ADJUDICATOR, `attacks/V2-ADJUDICATION.md` section 6, on independent
+recomputation. Recorded by the REPAIRER.
+
+**The defect.** A3's second OVERTURNED trigger reads: "also OVERTURNED if at the k that
+removes the fewest firms the observed band A movement lies inside the central 90 per cent
+of the placebo distribution". In this data the k that removes the fewest firms is
+k = 647, which removes **one firm and no events**. Its placebo also removes one firm. The
+twenty placebo draws run 2.517589 to 2.5176005 and the observed band A is 2.51766, outside
+the central 90 per cent by six parts in a hundred thousand. The trigger did not fire, so the
+recorded SURVIVES verdict stands unchanged. But at that k neither arm of the comparison does
+any work, and the trigger was decided on the fifth decimal place of an odds ratio. As
+written it is a coin toss on numerical noise, in either direction.
+
+**Amendment.** The second OVERTURNED trigger is evaluated at **the k that minimises band A**
+(here k = 6, removing 8,881 firms and 7,760 events). If that k is not unique, use the
+smallest such k. A k whose removal set is empty or trivial, fewer than 100 firms or zero
+events, is excluded from the trigger entirely and reported as non-informative rather than as
+a pass.
+
+**Effect on the recorded verdict.** None. Under the amended trigger the k = 6 comparison is
+evaluated: placebo 2.7738 to 2.7888, observed 0.70278, far outside. A3 remains **SURVIVES**,
+and now rests on a comparison that could have failed.
+
+**What this amendment does not do.** It does not revisit A3's first OVERTURNED trigger, its
+controls, its admissibility or its verdict, and it does not apply retrospectively to any
+other attack. The k = 647 numbers stay on the record in `V2-RUN.md` and are not to be cited
+as evidence either way.

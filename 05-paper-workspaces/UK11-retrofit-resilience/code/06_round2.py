@@ -578,15 +578,30 @@ for tag, (ctrls, fes) in boot_specs.items():
         "n_draws_below_zero": int((reps < 0).sum()),
         "share_draws_below_zero": float((reps < 0).sum() / len(reps)),
         "band_floor_tested_pp": float(-band_lo),
-        "ci_excludes_entire_band": bool(n_below_floor == 0)}
+        # v2 adjudication item 2. The exclusion is read off the ANALYTIC
+        # interval: B_star, the deepest effect the interval admits, against the
+        # band floor. The bootstrap draw count is retained as a record and as a
+        # covariance check (its se against the analytic se) but is no longer the
+        # exclusion test, because under a true zero at this design's calibrated
+        # sigma 18 per cent of replications put at least one draw at or below
+        # the floor, so "0 of B" is not reproducible in true-by-construction
+        # worlds (attacks/V2-ADJUDICATION.md, A1).
+        "deepest_effect_admitted_pp": float(
+            abs(analytic["coef"] - 1.96 * analytic["se"])
+            if analytic["coef"] - 1.96 * analytic["se"] < 0 else 0.0),
+        "ci_excludes_entire_band": bool(
+            analytic["coef"] - 1.96 * analytic["se"] > -band_lo)}
     b = band_res[tag]
     print(f"\n  {tag}: analytic b={analytic['coef']:+.4f} "
           f"(se {analytic['se']:.4f}); bootstrap se {b['bootstrap_se']:.4f}, "
           f"percentile CI [{b['percentile_ci95'][0]:+.3f}, "
           f"{b['percentile_ci95'][1]:+.3f}]")
-    print(f"    draws at or below the band floor ({-band_lo:+.2f}): "
-          f"{n_below_floor} of {len(reps)}  -> CI excludes the entire band? "
+    print(f"    deepest effect the analytic interval admits: "
+          f"{b['deepest_effect_admitted_pp']:.4f} pp against a band floor of "
+          f"{band_lo:.2f} -> interval clears the floor? "
           f"{b['ci_excludes_entire_band']}")
+    print(f"    (covariance check only) draws at or below the floor "
+          f"({-band_lo:+.2f}): {n_below_floor} of {len(reps)}")
     print(f"    draws below zero: {b['n_draws_below_zero']} of {len(reps)} "
           f"({100 * b['share_draws_below_zero']:.1f}%)")
 res["S_band_exclusion"] = band_res
@@ -643,8 +658,19 @@ outcomes = [("landlord_claims_per1000", "landlord_all"),
 #   (treated share of stock) x (treated households' own claim rate),
 # attained when every treated household's claim risk goes to zero (or, with
 # the opposite sign, doubles). At the population baseline claim rate this is
-# a hard ceiling on |b| for a genuine treatment effect.
-print("\n  P1. Dilution feasibility ceiling per margin:")
+# a ceiling on |b| for a genuine treatment effect.
+#
+# v2 adjudication (attack A4, ADMISSIBLE, OVERTURNED). The ceiling SCALES with
+# the treated group's own baseline, and Section T of RESULTS.md adopts 3x the
+# population mean as the plausible treated baseline. A coefficient is therefore
+# only infeasible if it exceeds the 1x ceiling by MORE than that multiple. The
+# earlier test compared against the 1x ceiling alone, which declared infeasible
+# two margins that are feasible at a baseline this workspace calls plausible:
+# pooled landlord (2.47x) and mortgage (1.73x). Only s.21 (7.35x) clears 3x.
+TREATED_BASELINE_MULT = 3.0
+print("\n  P1. Dilution feasibility ceiling per margin "
+      f"(infeasibility requires |b| > {TREATED_BASELINE_MULT:.0f}x the 1x "
+      "ceiling, the treated baseline Section T adopts):")
 ceil_tab = {}
 for var, lab in outcomes:
     dd = pos.dropna(subset=[var, X])
@@ -657,13 +683,17 @@ for var, lab in outcomes:
         "feasibility_ceiling_claims_per1000": float(ceiling),
         "full_battery_coef": k6["coef"], "full_battery_p": k6["p"],
         "coef_over_ceiling": float(ratio),
+        "treated_baseline_multiple_assumed": TREATED_BASELINE_MULT,
         "significant_at_5pct": bool(k6["p"] < 0.05),
-        "infeasible_as_treatment_effect": bool(k6["p"] < 0.05
-                                               and abs(k6["coef"]) > ceiling)}
+        "infeasible_at_1x_baseline_SUPERSEDED": bool(k6["p"] < 0.05
+                                                     and abs(k6["coef"]) > ceiling),
+        "infeasible_as_treatment_effect": bool(
+            k6["p"] < 0.05
+            and abs(k6["coef"]) > TREATED_BASELINE_MULT * ceiling)}
     print(f"    {lab}: baseline {base_mean:.2f}/1,000 -> ceiling "
           f"{ceiling:.4f}/1,000; full-battery |b| = {abs(k6['coef']):.4f} "
-          f"= {ratio:.1f}x the ceiling "
-          f"{'(INFEASIBLE as a treatment effect)' if ceil_tab[lab]['infeasible_as_treatment_effect'] else ''}")
+          f"= {ratio:.2f}x the ceiling "
+          f"{'(INFEASIBLE as a treatment effect)' if ceil_tab[lab]['infeasible_as_treatment_effect'] else '(feasible at the 3x treated baseline; not disposed of)'}")
 res["P_dilution_feasibility_ceiling"] = ceil_tab
 res["P_ceiling_at_population_baseline"] = float(
     share_treated * ceil_tab["landlord_all"]["population_baseline_claims_per1000"])

@@ -1,26 +1,28 @@
-# UK-2 — When the Spark Spread Kills
+# UK-2, backward-priced revenue rigidity and energy-supplier failure
 
-**Working title:** *"When the Spark Spread Kills: Predicting Energy-Supplier Failure from Public Market Data"*
+**Title:** Backward-Priced Revenue Rigidity and Energy-Supplier Failure in Great Britain: Evidence from a Verified Census of 56 Failures, 2016 to 2025
 
-**Pillar:** P1/P2 (climate/transition → credit; methods) · **Phase:** 1 · **Primary target:** Energy Economics
+**Pillar:** P1/P2 (climate/transition to credit; methods) · **Phase:** 1 · **Primary target:** Energy Policy
 
-**Stage gate:** G3 in progress — G2 confirmed (audit: CONFIRM WITH CORRECTIONS, Rev 2 applied), manuscript agent running
+**Stage gate:** revised against the adversarial-protocol-v2 adjudication (`attacks/V2-ADJUDICATION.md`); the eight required changes are applied.
+
+Note on the earlier framing. This paper was previously carried under a causal working title and an early-warning, predictive framing, and targeted at Energy Economics. All three were withdrawn: the design is an observational population-hazard association, the only lagged content is within-episode (Section 6.5 of the manuscript), and the target is Energy Policy.
 
 ## Gap
 
-The ~30 GB supplier failures of 2021–22 exist only as case studies; no predictive early-warning literature links public market data to supplier distress — price forecasters and credit economists don't co-author.
+The ~30 GB supplier failures of 2021 to 2022 exist only as case studies. There is no peer-reviewed estimate of the failure-hazard gradient in the cap's wholesale-allowance shortfall, no formal test of whether the margin or the price level is the state variable, and no citable verified event census with a defensible at-risk denominator.
 
 ## Lead datasets and access status
 
 | Dataset | Access status |
 |---|---|
-| Ofgem licensed-supplier register (2015–2025 census) | Open |
-| Elexon settlement data (spark-spread / cap-vs-wholesale features) | Open (API key required for some endpoints — see protocol) |
+| Ofgem licensed-supplier register (2015 to 2025 census) | Open |
+| Elexon settlement data (spark-spread / cap-vs-wholesale features) | Open (API key required for some endpoints, see protocol) |
 | Companies House supplier accounts (iXBRL) | Open |
 
 ## Target journal ladder
 
-Energy Economics → International Journal of Forecasting → IRFA
+Energy Policy, then Utilities Policy, then The Energy Journal
 
 ## Folder structure
 
@@ -38,7 +40,7 @@ UK02-supplier-failure/
 └── RESULTS.md      # every computed result with the command that produced it
 ```
 
-Note: this workspace also carries its own `requirements.txt` (pinned venv) and `.venv/` per the pipeline agent's build — see the shared stack note at the workspace root [`requirements.txt`](../requirements.txt).
+Note: this workspace also carries its own `requirements.txt` (pinned venv) and `.venv/` per the pipeline agent's build, see the shared stack note at the workspace root [`requirements.txt`](../requirements.txt).
 
 ## Governing documents
 

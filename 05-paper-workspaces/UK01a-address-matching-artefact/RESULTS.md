@@ -1,7 +1,23 @@
-# UK-1a — RESULTS (Rev 2, post-red-team)
+# UK-1a, RESULTS (Rev 2, post-red-team)
 
 **Paper:** *The registered-office artefact: how a firm-to-premises address join inverts effect estimates* (methods paper; energy application is the demonstration)
 **Stage gate:** G3 → **Rev 2** (post-red-team) · run 2026-07-18 · every number below was computed on this machine by the command shown.
+
+> **v2 adjudication, 2026-08-07.** Independent recomputation (`attacks/V2-ADJUDICATION.md`)
+> reproduced every value in this file that it rebuilt, to the printed digits. Three claims
+> below are **withdrawn** and are retained only as history; each is marked WITHDRAWN in
+> place. They are:
+> (a) the three-address decomposition (M4x1), withdrawn because the candidate list was
+> hand-selected on the outcome and on the coefficient it was used to move (protocol v2
+> rule 1). Its replacement is the leave-self-out screen recorded in §4.3a below;
+> (b) "the M6 null points away from an energy-operating-cost channel" (§4.5), withdrawn
+> because the null is underpowered: the minimum detectable band F by intensity interaction
+> is 1.633;
+> (c) the certified institutional label on the IP-signature addresses and the temporal
+> direction of address migration, both **untested** rather than false. The label rests on
+> statute and guidance, not on any measurement in this workspace, and one register snapshot
+> carries no address history.
+> One arithmetic correction: §4.1 band A rate is 0.705%, not 0.706% (20 of 2,835 = 0.7055).
 
 Environment: `.venv` (Python 3.13.11), `requirements.txt` pinned.
 Full pipeline:
@@ -16,13 +32,13 @@ Full pipeline:
 Machine-readable outputs (every figure in this document is drawn from them):
 `data/processed/01_epc_stats.json`, `02_match_stats.json`, `03_analysis_stats.json`.
 
-> **Rev 2 (post-red-team) — what changed and what survived.** Three G5 referees
+> **Rev 2 (post-red-team), what changed and what survived.** Three G5 referees
 > and the supervisor (ADJUDICATIONS §A13) reproduced the sign reversal exactly;
 > it is real. But three findings changed the paper materially and are now
 > implemented in the pipeline:
 > 1. **Inference.** The EPC band is assigned at the *premises* level and
 >    thousands of firms share one premises, so iid standard errors are wrong by
->    construction — the exact error the paper is about. **Every logit now carries
+>    construction, the exact error the paper is about. **Every logit now carries
 >    cluster-robust standard errors** at the premises and registered-address
 >    level. Under clustering the naive model's headline collapses (**M4 band A:
 >    p ≈ 1e-77 → p = 0.080**) while the filtered model **M1 survives** (band F
@@ -30,39 +46,45 @@ Machine-readable outputs (every figure in this document is drawn from them):
 > 2. **Mechanism.** The Rev 1 story ("agent offices are well-rated A/B buildings
 >    full of high-insolvency shells") is **falsified** and withdrawn. The event
 >    rate by registered-office concentration is a **non-monotone inverted U**
->    (0.86 / 0.92 / 1.33 / 1.79 / **4.95** / **0.25** % for 1 / 2–5 / 6–20 /
->    21–100 / 101–1000 / 1001+ firms per address), driven by **insolvency
->    practitioners' offices** in the 101–1000 band: a failed firm's registered
+>    (0.86 / 0.92 / 1.33 / 1.79 / **4.95** / **0.25** % for 1 / 2 to 5 / 6 to 20 /
+>    21 to 100 / 101 to 1000 / 1001+ firms per address), driven by **insolvency
+>    practitioners' offices** in the 101 to 1000 band: a failed firm's registered
 >    office is migrated to its liquidator on appointment, so the address is
->    insolvent *by construction of the field* — **reverse causality**, the
->    outcome moving the regressor. **74.1%** of unfiltered events sit at
->    majority-insolvent addresses; dropping the **3 largest band-A IP offices**
->    (3 of 2.7 M) flips M4 band A from **2.62 → 0.52**. The A/B tilt of agent
->    buildings is a mere **3.4 pp** — far too weak to reverse a sign.
+>    insolvent *by construction of the field*. **74.1%** of unfiltered events sit
+>    at majority-insolvent addresses. A **leave-self-out screen** defined only on
+>    a firm's co-registrants moves M4 band A from **2.518 → 0.703**, where an
+>    event-matched removal of the same 8,881 firms and 7,760 events from
+>    unflagged addresses moves it to **2.789** (§4.3a). The A/B tilt of agent
+>    buildings is a mere **3.4 pp**, far too weak to reverse a sign.
+>    *(v2: the "insolvency practitioners' offices" label and the temporal
+>    direction of migration are **untested**, not certified; the three-address
+>    decomposition that stood here is **withdrawn**. See the banner above.)*
 > 3. **Selection & disclosure.** Listwise deletion on missing SIC was selection
 >    on the outcome (dropped 201 of 1,332 primary events, 199 in liquidation);
 >    missing SIC is now an **explicit category** and the events are retained.
 >    Band G's erratic converged path (**0.83 → 3.32**, p = 6e-27 across the
 >    threshold) is now reported, not concealed.
 >
-> **Headline (corrected).** The EPC×Companies House join is dominated by a
+> **Headline (corrected).** The EPC x Companies House join is dominated by a
 > measurement problem, not a data-availability problem. 60.54% of UK companies
 > register at an address shared with ≥1 other company, and one address hosts
 > **75,522** of them. Matching EPC premises to registered offices without a
-> concentration screen **inverts** the efficiency–distress gradient — but the
-> inversion is produced by insolvency practitioners' mid-tail offices (reverse
-> causality), *not* by the mega-agents the title's number names, which have the
-> **lowest** event rate and barely enter the estimate. With a ≤5 screen, firms
-> at F-rated premises show **2.03×** the odds of an open insolvency process
-> relative to band C (premises-clustered 95% CI **1.38–3.00**, p = 3.4e-4), with
-> a gradient that is monotone A→F in the endpoints. That estimate is an
+> concentration screen **inverts** the efficiency-distress gradient, but the
+> inversion is produced by mid-tail addresses whose other residents are already
+> insolvent, *not* by the mega-agents the title's number names, which have the
+> **lowest** event rate and barely enter the estimate. (v2: the institutional
+> label on those addresses, and the direction of migration, are untested.) With
+> a ≤5 screen, firms at F-rated premises show **2.03×** the odds of an open
+> insolvency process relative to band C (premises-clustered 95% CI
+> **1.38 to 3.00**, p = 3.4e-4), with a gradient that runs A to F at the
+> endpoints. That estimate is an
 > **association among survivors**, not a hazard: the register carries no
 > dissolved companies, so the survival design the paper was specified around is
 > **not identified** with the data in hand.
 
 ---
 
-## 1. EPC register parsed — `code/01_parse_epc.py`
+## 1. EPC register parsed, `code/01_parse_epc.py`
 
 **Unit of observation (the documented rule).** A certificate is one lodged
 assessment; a premises can hold many over time. The analytical unit is
@@ -77,10 +99,10 @@ Deduplication, in order, each counted:
 
 | Step | Rule | Rows dropped | Rows after |
 |---|---|---:|---:|
-| — | raw rows, `certificates-{2012..2026}.csv` | — | **1,302,387** |
+|  | raw rows, `certificates-{2012..2026}.csv` |  | **1,302,387** |
 | D1 | duplicate `certificate_number` → keep latest `lodgement_datetime` | **0** | 1,302,387 |
 | D2 | duplicate premises × `inspection_date` → keep latest `lodgement_datetime` (collapses re-issues and clerical re-lodgements of the *same* assessment) | **67,017** | **1,235,370** |
-| D3 | *nothing further collapsed* — two certificates for one premises on **different** inspection dates are two observations by design | 0 | 1,235,370 |
+| D3 | *nothing further collapsed*, two certificates for one premises on **different** inspection dates are two observations by design | 0 | 1,235,370 |
 
 D1 = 0 is itself a finding: the annual files do not overlap.
 
@@ -109,13 +131,13 @@ D1 = 0 is itself a finding: the annual files do not overlap.
 **Band distribution, 985,276 premises:** C 326,773 · D 254,640 · B 190,063 ·
 E 127,893 · A 39,643 · G 24,433 · F 19,194 · A+ 2,637.
 
-**Floor area by band (m², median | mean)** — worse-rated premises are smaller:
+**Floor area by band (m², median | mean)**, worse-rated premises are smaller:
 A 372 | 1,777 · A+ 512 | 2,096 · B 226 | 916 · C 188 | 605 · D 176 | 497 ·
 E 159 | 430 · F 160 | 424 · G 134 | 377.
 
 ---
 
-## 2. The central identification problem — `code/02_match.py`
+## 2. The central identification problem, `code/02_match.py`
 
 ### 2.1 Registered-office concentration (task 3b)
 
@@ -154,7 +176,7 @@ Two measurement findings fall out:
 
 1. **The `CareOf` field is useless as an agent flag.** It is populated for
    0.4498% of companies, and for **1 of the 75,522** companies at Shelton
-   Street. Filers instead write "C/O" into the address text — 2.7811% of
+   Street. Filers instead write "C/O" into the address text, 2.7811% of
    companies, six times more, still far too few to identify agents. **Agent
    status must be inferred from concentration, not from a field.**
 2. **String-level concentration understates the truth.** The same building
@@ -163,7 +185,7 @@ Two measurement findings fall out:
    WC2H 9JQ) is the better measure of true building-level hosting; the
    address-key figures below are therefore **conservative**.
 
-**Exclusion-rule sensitivity — share of all companies at addresses hosting > N:**
+**Exclusion-rule sensitivity, share of all companies at addresses hosting > N:**
 
 | N | Addresses > N | Companies there | % of companies | % retained if dropped |
 |---:|---:|---:|---:|---:|
@@ -182,15 +204,15 @@ Two measurement findings fall out:
 ### 2.2 Match rates (task 3a)
 
 Blocking on exact normalised postcode throughout. **UPRN cannot be used for
-this join** — Companies House publishes no UPRN and no open UPRN↔company
+this join**, Companies House publishes no UPRN and no open UPRN↔company
 crosswalk exists (AddressBase is licensed); UPRN serves premises identity only.
 
 | Tier | Rule | Pairs | Distinct premises | % of 985,274 matchable | Distinct companies | % of 5,734,779 register |
 |---|---|---:|---:|---:|---:|---:|
 | **T1 exact** | normalised address strings identical | 485,517 | **109,183** | **11.0815%** | **485,112** | **8.4591%** |
 | T2 number | same street number + ≥1 shared alphabetic token | 1,815,202 | 134,412 | 13.6421% | 868,338 | 15.1416% |
-| T1 ∪ T2 | — | 2,300,719 | 224,487 | 22.7842% | 1,298,385 | 22.6405% |
-| *(bound)* | premises whose postcode hosts ≥1 company | — | 846,253 | 85.8901% | — | — |
+| T1 ∪ T2 |  | 2,300,719 | 224,487 | 22.7842% | 1,298,385 | 22.6405% |
+| *(bound)* | premises whose postcode hosts ≥1 company |  | 846,253 | 85.8901% |  |, |
 
 **T2 is rejected as a premises-level match, on evidence.** Two diagnostics:
 
@@ -219,7 +241,7 @@ EPC `THIRD FLOOR 167 169 GREAT PORTLAND ST` against registered office
 Multiplicity: a matched premises hosts a mean of **10.25** companies (median 1,
 max **30,608**; 54.77% host exactly 1). A matched company maps to a mean **1.77**
 premises (max 100; 78.90% map to 1). *(Rev 2 corrects the Rev 1 draft's stale
-§2.2 figures — mean 8.31, max 30,610, 1.57/72 — against the shipped
+§2.2 figures, mean 8.31, max 30,610, 1.57/72, against the shipped
 `02_match_stats.json`; the manuscript quotes none of them, but the audit trail
 claims every number is the shown command's output, so they are regenerated.)*
 
@@ -242,7 +264,7 @@ building.
 
 Estimation sample after requiring band, floor area, age and postcode area:
 **150,018** (all 1,332 events retained). **Rev 2 no longer deletes on missing
-SIC** — the Rev 1 draft required a non-missing SIC and so dropped 1,424 firms
+SIC**, the Rev 1 draft required a non-missing SIC and so dropped 1,424 firms
 carrying **201** of the 1,332 primary events (a 14.1% event rate, **199** of
 them in Liquidation): companies in liquidation disproportionately carry no SIC
 in the snapshot, so the deletion was **selection on the outcome inside a paper
@@ -251,7 +273,7 @@ about selection**. Missing SIC now enters every model as an explicit
 superseded Rev 1 estimation sample was 148,594 / 1,131 events; both M1 specs are
 reported in §4.2.)
 
-### 2.4 The matched sample is selected — characterised, not assumed away (task 3c)
+### 2.4 The matched sample is selected, characterised, not assumed away (task 3c)
 
 | | All register | Matched (any tier) | Matched T1 | **PRIMARY (T1 & ≤5)** |
 |---|---:|---:|---:|---:|
@@ -269,7 +291,7 @@ T1-matched firm sits at an address shared with **52** companies, against 2 on
 the register. EPC premises are commercial buildings, and agent offices are
 commercial buildings with certificates.
 
-**Sector composition (% of group) — the selection is systematic:**
+**Sector composition (% of group), the selection is systematic:**
 
 | Section | All register | Matched T1 | **PRIMARY** | Shift |
 |---|---:|---:|---:|---:|
@@ -284,13 +306,13 @@ commercial buildings with certificates.
 
 The primary sample is **shops, pubs, restaurants and hotels**: businesses whose
 registered office is their trading premises because they *have* customer-facing
-premises. Professional services and IT — which use accountants' addresses or
-operate from home — are systematically under-represented. It is also younger
+premises. Professional services and IT, which use accountants' addresses or
+operate from home, are systematically under-represented. It is also younger
 (median 5.00 vs 5.86 years), more micro-entity (33.12% vs 32.43%), less dormant
 (7.16% vs 11.42%) and less likely to file full accounts (1.31% vs 1.51%).
 
 **Every estimate below is conditional on this selection.** The paper's estimand
-is the efficiency–distress gradient among owner-occupied, premises-based small
+is the efficiency-distress gradient among owner-occupied, premises-based small
 firms, not among UK companies at large.
 
 **A bug worth recording.** SIC 99999 is Companies House's *"Dormant Company"*
@@ -303,7 +325,7 @@ extraterritorial bodies (99000) number 248.
 
 ---
 
-## 3. Insolvency linkage and the observation window — `code/03_analysis.py`
+## 3. Insolvency linkage and the observation window, `code/03_analysis.py`
 
 ### 3.1 Gazette → register link rates (task 4)
 
@@ -322,17 +344,17 @@ These reproduce the shared-infrastructure figures exactly.
 Two structural facts, both measured here:
 
 1. **The window is bounded and non-uniform.** Winding-up and administration span
-   2022–2024; **both CVL notice types cover 2023 only**. CVL is the modal SME
-   insolvency route, so a 2022–2024 hazard using all event types would show
+   2022 to 2024; **both CVL notice types cover 2023 only**. CVL is the modal SME
+   insolvency route, so a 2022 to 2024 hazard using all event types would show
    mechanically near-zero CVL hazard in 2022 and 2024. Two internally
    consistent windows are therefore used: **A** = 2023, all four event types;
-   **B** = 2022–2024, winding-up + administration only.
+   **B** = 2022 to 2024, winding-up + administration only.
 2. **The register carries no dissolved companies.** `dissolution_date` is
    populated for **0 of 5,734,779** rows and no "Dissolved" status exists. The
    snapshot is the **only** source of registered addresses, and the address is
    the only way to link an EPC premises to a company. Therefore **every firm
    dissolved before 2026-07-01 is structurally absent from both the risk set
-   and the event count.** Firms that failed in 2022–2024 and completed
+   and the event count.** Firms that failed in 2022 to 2024 and completed
    liquidation are gone; those still visible are those whose proceedings remain
    open in July 2026.
 
@@ -348,7 +370,7 @@ and the estimates below are conservative with respect to the sign.
 
 **This is not fixable with the data in hand** and is not worked around. It
 requires either monthly register snapshots accumulated from now on
-(`_shared-infrastructure/BLOCKERS.md` §5 — Companies House publishes no historic
+(`_shared-infrastructure/BLOCKERS.md` §5, Companies House publishes no historic
 Basic snapshot) or the CH filing-history/streaming API. See `BLOCKERS.md` §1.
 
 **Consequence for the paper:** the specified discrete-time hazard / survival
@@ -357,13 +379,13 @@ cross-sectional association between premises efficiency and an **open
 insolvency process** on the 2026 register, conditional on covariates and on the
 sample selection of §2.4.
 
-### 3.3 Class imbalance (task 5) — insolvency is a rare event
+### 3.3 Class imbalance (task 5), insolvency is a rare event
 
 | Outcome | n | Events | Rate | Ratio |
 |---|---:|---:|---:|---|
 | open insolvency (register status, 2026-07-01) | 150,018 | 1,332 | **0.888%** | 1 in 113 |
 | open insolvency, strict (terminal only) | 150,018 | 1,247 | 0.831% | 1 in 120 |
-| Gazette winding-up/admin 2022–2024 | 150,018 | 263 | 0.175% | 1 in 570 |
+| Gazette winding-up/admin 2022 to 2024 | 150,018 | 263 | 0.175% | 1 in 570 |
 | Gazette notice 2023 (all types) | 150,018 | 113 | **0.075%** | **1 in 1,328** |
 
 The Gazette-linked outcomes are **underpowered by construction**: after
@@ -379,7 +401,7 @@ notice.
 | Band | n | Events | Rate |
 |---|---:|---:|---:|
 | A+ | 101 | 0 | 0.000% |
-| A | 2,835 | 20 | 0.706% |
+| A | 2,835 | 20 | 0.705% |
 | B | 27,219 | 213 | 0.783% |
 | C | 55,176 | 422 | 0.765% |
 | D | 40,797 | 396 | 0.971% |
@@ -387,7 +409,7 @@ notice.
 | **F** | 2,175 | 35 | **1.609%** |
 | G | 2,332 | 31 | 1.329% |
 
-### 4.2 The core question (task 5) — M1, and why it survives clustering
+### 4.2 The core question (task 5), M1, and why it survives clustering
 
 Logit; reference band **C**; controls SIC section, log floor area (m²), firm age
 (years), postcode area (105 levels). Band **A+ pooled into A** (101 firms, 0
@@ -401,36 +423,36 @@ cluster-robust** at the premises level (and, identically here, the
 registered-address level). The band regressor is constant within premises, so
 **the clustered column is the inference; the iid p is shown only for contrast.**
 
-**M1 — open insolvency, primary sample. n = 150,018; 1,332 events; 101,482
+**M1, open insolvency, primary sample. n = 150,018; 1,332 events; 101,482
 premises (1.48 firms/premises); pseudo-R² = 0.166.**
 
 | Term | Odds ratio | 95% CI (premises-clustered) | p (clustered) | p (iid) |
 |---|---:|---|---:|---:|
-| band A | **0.466** | 0.271 – 0.799 | **0.0055** | 0.0014 |
-| band B | 0.906 | 0.746 – 1.100 | 0.319 | 0.263 |
+| band A | **0.466** | 0.271 to 0.799 | **0.0055** | 0.0014 |
+| band B | 0.906 | 0.746 to 1.100 | 0.319 | 0.263 |
 | band C | *reference* | | | |
-| band D | **1.213** | 1.030 – 1.429 | **0.0203** | 0.0082 |
-| band E | **1.388** | 1.140 – 1.689 | **0.0011** | 0.00019 |
-| **band F** | **2.034** | **1.380 – 2.999** | **0.00034** | 0.00014 |
-| band G | 1.553 | 0.983 – 2.454 | 0.059 | 0.029 |
-| log floor area (m²) | 1.176 | 1.113 – 1.243 | 8.8e-9 | 3.9e-12 |
-| age (years) | 1.045 | 1.043 – 1.048 | 1.8e-213 | 5.0e-229 |
+| band D | **1.213** | 1.030 to 1.429 | **0.0203** | 0.0082 |
+| band E | **1.388** | 1.140 to 1.689 | **0.0011** | 0.00019 |
+| **band F** | **2.034** | **1.380 to 2.999** | **0.00034** | 0.00014 |
+| band G | 1.553 | 0.983 to 2.454 | 0.059 | 0.029 |
+| log floor area (m²) | 1.176 | 1.113 to 1.243 | 8.8e-9 | 3.9e-12 |
+| age (years) | 1.045 | 1.043 to 1.048 | 1.8e-213 | 5.0e-229 |
 
-**M1 survives clustering** — and this is itself a result. Because the filtered
+**M1 survives clustering**, and this is itself a result. Because the filtered
 sample averages ~1.5 firms per premises, premises clustering barely moves its
 precision: band F stays at OR 2.03 (p = 3.4e-4) and band A at 0.47 (p = 5.5e-3).
 Contrast M4 (§4.3), where clustering inflates the naive band-A interval by two
-orders of magnitude. A premises-clustered standard error — the correct default
-for any premises-level regressor — is therefore a **cheap diagnostic that flags
+orders of magnitude. A premises-clustered standard error, the correct default
+for any premises-level regressor, is therefore a **cheap diagnostic that flags
 the artefact loudly**: it collapses the contaminated model and leaves the clean
 one intact.
 
 **The gradient is monotone A→F in the endpoints.** Band G (2,332 firms, 31
 events) is now reported honestly: its OR is 1.55 but its clustered interval
 includes 1 (p = 0.059), and its path across the exclusion threshold is erratic
-(§4.3) — it is **not** a clean part of the monotone gradient and is not presented
+(§4.3), it is **not** a clean part of the monotone gradient and is not presented
 as one. Larger and older firms are more likely to be in an open insolvency
-process — consistent with larger/older firms taking longer to liquidate, the
+process, consistent with larger/older firms taking longer to liquidate, the
 survivorship channel of §3.2.
 
 Robustness (full output in `03_analysis_stats.json` → `models`; band F p is
@@ -448,92 +470,100 @@ premises-clustered):
 **The reverse-causality channel of §4.3 leaks through the ≤5 filter too.** 244
 primary firms sit at IP-signature addresses, carrying 191 events (14.3% of M1's
 events). **M1x** removes them: the endpoints are robust (band A 0.46, band F
-2.13, both still significant) but the middle of the gradient weakens — **band D
+2.13, both still significant) but the middle of the gradient weakens, **band D
 falls to 1.10 (p = 0.25), losing significance**, and band G to 1.18 (p = 0.48).
 "Monotone A through F" is therefore an endpoint statement; the interior of the
 gradient is partly the same IP channel that drives M4. (M1x conditions on an
 outcome-derived address property, so it is a diagnostic, not the recommended
 estimator; the ≤5 screen remains the recommendation.)
 
-### 4.3 The identification problem, quantified as a result — M4
+### 4.3 The identification problem, quantified as a result, M4
 
-**M4 — the identical model on all T1 matches, with no concentration filter.
+**M4, the identical model on all T1 matches, with no concentration filter.
 n = 485,112; 10,955 events (2.258%, ~2.5× the primary rate).** Inference is
 premises-clustered (109,088 clusters); the iid column is shown only to expose
 the collapse.
 
 | Term | Odds ratio | 95% CI (clustered) | p (clustered) | p (iid) |
 |---|---:|---|---:|---:|
-| **band A** | **2.518** | 0.861 – 7.359 | **0.092** | **1.5e-73** |
-| band B | 1.817 | 0.839 – 3.936 | 0.130 | 7.8e-92 |
-| band D | 1.469 | 0.846 – 2.550 | 0.172 | 5.6e-42 |
-| band E | 1.174 | 0.584 – 2.362 | 0.653 | 3.0e-05 |
-| **band F** | **0.643** | 0.350 – 1.180 | 0.154 | 0.00029 |
-| band G | 1.701 | 0.472 – 6.133 | 0.417 | 5.1e-08 |
+| **band A** | **2.518** | 0.861 to 7.359 | **0.092** | **1.5e-73** |
+| band B | 1.817 | 0.839 to 3.936 | 0.130 | 7.8e-92 |
+| band D | 1.469 | 0.846 to 2.550 | 0.172 | 5.6e-42 |
+| band E | 1.174 | 0.584 to 2.362 | 0.653 | 3.0e-05 |
+| **band F** | **0.643** | 0.350 to 1.180 | 0.154 | 0.00029 |
+| band G | 1.701 | 0.472 to 6.133 | 0.417 | 5.1e-08 |
 
-**The gradient inverts — but the "overwhelming significance" was an iid
+**The gradient inverts, but the "overwhelming significance" was an iid
 artefact.** Without the exclusion rule, band A premises appear *2.5× more*
 insolvency-prone than band C and band F *less* so, the opposite of M1. Under iid
 standard errors this is reported at p ≈ 1e-73 (and at **p = 4.5e-78** on the
-exact Rev 1 specification the referee refit — M4r1: listwise SIC deletion, band
+exact Rev 1 specification the referee refit, M4r1: listwise SIC deletion, band
 A OR 2.62). **But the band is one number per premises, and one matched premises
 hosts up to 30,608 companies sharing a single certificate.** Premises-clustered,
 every M4 band term loses conventional significance: **band A p = 0.092**
-(0.080 on the Rev 1 spec — the referee's number), band F p = 0.15. Treating
+(0.080 on the Rev 1 spec, the referee's number), band F p = 0.15. Treating
 tens of thousands of replicates of one building's certificate (up to 30,608 at a
 single premises) as independent observations is exactly the error the paper is
 about; the naive model commits it in its own inference. The *inversion* survives (the point estimate is real, present in raw
 unadjusted rates); the *precision* does not.
 
 **Any study that joins EPC to Companies House on address without a concentration
-screen recovers this artefact.** The screen — and the premises-clustered SE that
-exposes it — is the paper's central methodological contribution.
+screen recovers this artefact.** The screen, and the premises-clustered SE that
+exposes it, is the paper's central methodological contribution.
 
 #### The corrected mechanism: an inverted U driven by insolvency practitioners
 
 The Rev 1 draft attributed the inversion to "agent offices … well-rated A/B
 buildings hosting high-insolvency shells." **The red team falsified this, and the
 pipeline now confirms the correct mechanism.** The event rate by registered-office
-concentration is **not monotone in concentration — it is an inverted U**
+concentration is **not monotone in concentration, it is an inverted U**
 (`mechanism.event_rate_by_concentration_T1`, over all 485,112 T1 firms):
 
 | Companies at reg. address | n | Events | **Event rate** | Share of T1 events | A/B-band share | Events at IP-signature addr. |
 |---|---:|---:|---:|---:|---:|---:|
 | 1 | 70,952 | 608 | 0.86% | 5.5% | 19.3% | 0 |
-| 2–5 | 79,066 | 724 | 0.92% | 6.6% | 20.8% | 191 |
-| 6–20 | 47,870 | 638 | 1.33% | 5.8% | 26.5% | 338 |
-| 21–100 | 91,108 | 1,635 | 1.79% | 14.9% | 23.9% | 1,211 |
-| **101–1,000** | 146,103 | 7,225 | **4.95%** | **66.0%** | 21.9% | **6,383** |
+| 2 to 5 | 79,066 | 724 | 0.92% | 6.6% | 20.8% | 191 |
+| 6 to 20 | 47,870 | 638 | 1.33% | 5.8% | 26.5% | 338 |
+| 21 to 100 | 91,108 | 1,635 | 1.79% | 14.9% | 23.9% | 1,211 |
+| **101 to 1,000** | 146,103 | 7,225 | **4.95%** | **66.0%** | 21.9% | **6,383** |
 | **1,001+** | 50,013 | 125 | **0.25%** | 1.1% | 24.4% | 0 |
 
 Two facts sink the Rev 1 story. First, the **mega-agent stratum (1,001+ companies
 per address) has the *lowest* event rate in the table (0.25%)** and contributes
-just 1.1% of events — formation-agent shells are overwhelmingly young, live
-companies, not insolvent ones. The address the title names (71–75 Shelton Street,
+just 1.1% of events, formation-agent shells are overwhelmingly young, live
+companies, not insolvent ones. The address the title names (71 to 75 Shelton Street,
 75,522 companies) has **zero** T1 matches and enters no regression; the largest
-concentration in any estimation sample is 9,055 (86–90 Paul St, band **D**). The
+concentration in any estimation sample is 9,055 (86 to 90 Paul St, band **D**). The
 population the title leads with is the *least* relevant to the artefact.
 
-Second, the stratum carrying **66% of the inversion (101–1,000)** is dominated by
+Second, the stratum carrying **66% of the inversion (101 to 1,000)** is dominated by
 a different institution: **insolvency practitioners' offices**. When a liquidator
 or administrator is appointed, the failed company's registered office is routinely
 migrated to the practitioner's own office, so those addresses accumulate a
 resident population that is **insolvent by construction of the address field**.
 Screening the full register for addresses hosting ≥3 companies of which ≥50% are
 in an open insolvency status flags **2,767 addresses** (76,339 companies), and
-**8,123 of the 10,955 unfiltered T1 events (74.1%) sit at them** — 6,383 of them
-in the 101–1,000 stratum alone. (The registered-office-migration rule is inferred
+**8,123 of the 10,955 unfiltered T1 events (74.1%) sit at them**, 6,383 of them
+in the 101 to 1,000 stratum alone. (The registered-office-migration rule is inferred
 here from the data; the manuscript's Section 2 must add and cite the insolvency
-institution — a company's registered office being changed to the office-holder's
-premises on appointment — no external citation was added to `verified.csv` for a
+institution, a company's registered office being changed to the office-holder's
+premises on appointment, no external citation was added to `verified.csv` for a
 Rev-2 computation.) This is **reverse causality**: the outcome moves the
 regressor. It is not linkage error of any classical kind (the string match is
-correct and the address is genuinely current) — a *stronger* and previously
+correct and the address is genuinely current), a *stronger* and previously
 undocumented failure mode than the Rev 1 story.
+
+> **v2 status of the two sentences above.** The institutional label
+> ("insolvency practitioners' offices") and the temporal direction ("the outcome
+> moves the regressor") are **UNTESTED**, which is not the same as false. The
+> attack designed to certify the label was ruled inadmissible on its own control,
+> and the direction is not measurable in this workspace at all: one snapshot at
+> 2026-07-01, no address history, no dissolution date. What *is* certified is the
+> channel, by §4.3a. The manuscript states both limits where the label appears.
 
 **The A/B tilt the Rev 1 mechanism required is trivially small.** Addresses
 hosting >5 companies are only **23.5%** A/B-banded against **20.1%** for the ≤5
-primary sample — a **3.4 pp** difference, far too weak to reverse a sign. The
+primary sample, a **3.4 pp** difference, far too weak to reverse a sign. The
 inversion is not a diffuse property of agent buildings; it is a handful of IP
 offices whose residents are insolvent by construction.
 
@@ -543,16 +573,55 @@ offices whose residents are insolvent by construction.
 |---|---:|---:|---:|---:|---:|
 | M4 all T1 (Rev 2) | 485,112 | 10,955 | **2.518** | 0.643 | 1.701 |
 | M4r1 all T1 (Rev 1 spec; referee's refit) | 476,437 | 10,625 | **2.621** | 0.625 | 1.564 |
-| **M4x1** − 3 largest **band-A** IP offices (3 of 2.7 M) | 484,567 | 10,461 | **0.522** | 0.640 | 1.798 |
+| **M4x1** − 3 largest **band-A** IP offices (3 of 2.7 M), **WITHDRAWN** | 484,567 | 10,461 | 0.522 | 0.640 | 1.798 |
 | **M4x2** − all 2,767 IP-signature addresses | 475,789 | 2,832 | **0.761** | 1.164 | 1.466 |
 
-The three largest band-A IP offices — **26 Stroudley Rd, Brighton** (265 matched
-firms, 263 in open insolvency; band A); **Riverside House, Irwell St, Manchester**;
-**340 Deansgate, Manchester** — are enough on their own: dropping **those three
-addresses** moves M4 band A from **2.62 → 0.52** (M4x1), back below the filtered
-estimate. Removing *all* IP-signature addresses (M4x2) drops band A to 0.76, and
-the band-F "protection" (0.64) disappears entirely (1.16, n.s.) — 74% of the
-events leave with them. The inversion is these offices.
+**WITHDRAWN (v2, 2026-08-07): the M4x1 three-address decomposition.** The row
+reproduces exactly on independent recomputation and the arithmetic is not in
+dispute: dropping 26 Stroudley Rd, Brighton (265 matched firms, 263 in open
+insolvency; band A), Riverside House, Irwell St, Manchester and 340 Deansgate,
+Manchester moves M4 band A from 2.518 to 0.522. The inference is withdrawn
+because the three addresses were selected on band A, on an outcome-defined
+signature and on size, and then reported to move the band A coefficient. A
+hand-written candidate list of that kind is inadmissible under protocol v2
+rule 1 whatever it returns. Do not quote M4x1 as evidence. Its replacement is
+§4.3a below. Removing *all* IP-signature addresses (M4x2) drops band A to 0.76
+and the band-F "protection" (0.64) disappears entirely (1.16, n.s.), but 74% of
+the events leave with them by construction of the screen, so M4x2 is a
+diagnostic decomposition rather than evidence about the channel.
+
+#### 4.3a The leave-self-out screen and its event-matched placebo (v2, A3)
+
+Referee 1's "natural refinement", named in the manuscript and never run before
+the v2 round. For firm *i* at address *a*, count the companies at *a* other than
+*i* in an open insolvency status; flag *i* when that count is at least *k* and is
+at least half of the other residents, with at least three residents. The flag
+never uses the focal firm's own status, so it cannot remove a firm on account of
+its own event. Swept over every integer *k* to the observed maximum of 647,
+collapsed to the 24 distinct flag sets the grid produces
+(`results/v2_a3.json`, `code/v2/a3_leaveout_windows.py`):
+
+| k | n | Events | band A OR (p, address-clustered) | band F OR | Firms removed | Events removed |
+|---:|---:|---:|---|---:|---:|---:|
+| 1 | 475,655 | 2,955 | 0.750 (0.465) | 1.179 | 9,457 | 8,000 |
+| **6 (minimum)** | 476,231 | 3,195 | **0.703** (0.357) | 1.133 | 8,881 | 7,760 |
+| 50 | 477,208 | 3,986 | 0.804 (0.517) | 0.979 | | |
+| 100 | 478,209 | 4,832 | 1.389 (0.472) | 0.993 | | |
+| 647 | 485,111 | 10,955 | 2.518 (0.092) | 0.643 | 1 | 0 |
+
+Band A is below 1.00 at every *k* from 1 to 75; above *k* = 100 the screen
+empties and the coefficient returns to its baseline. **Event-matched placebo at
+k = 6:** removing the same number of firms and events from *unflagged* addresses,
+matched on companies-per-address decile and EPC band, 20 draws, SEED=0, leaves
+band A between **2.774 and 2.789**. An event-matched removal of the same size
+from anywhere else moves band A *away* from 1.0. The observed 0.703 is nowhere
+near that distribution.
+
+Read with the qualification the numbers carry: **under address clustering band A
+is nowhere individually distinguishable from 1.0 across the whole sweep**, from
+2.518 (p = 0.092) to 0.703 (p = 0.357). The channel claim rests on the contrast
+between the screened removal and the matched placebo, not on interval
+separation, and the manuscript now says so in §6.
 
 **Threshold sensitivity, now with band G and clustered p**
 (`threshold_sensitivity_band_gradient`; p_c = premises-clustered):
@@ -571,42 +640,42 @@ events leave with them. The inversion is these offices.
 
 **The path is not smoothly monotone, and the Rev 1 narrative about it is
 corrected on two points.** (i) Band A attenuates toward 1 through N ≤ 100 and
-then *jumps* to 2.52 only when the deep tail (the 101–1,000 IP hubs) enters — the
+then *jumps* to 2.52 only when the deep tail (the 101 to 1,000 IP hubs) enters, the
 inversion requires the hubs, it is not a gradual drift. (ii) **Band G is erratic
 and is now shown, not hidden.** Rev 1's §5.1 presented band G's swing as a *cured*
 non-convergence artefact and Rev 1's threshold table omitted the band; but the
 shipped, fully **converged** path still swings (here 1.24 → 3.45; on the Rev 1
 listwise-SIC specification the referee refit, **0.83 → 3.32, p = 6e-27** at
-N ≤ 100). The convergence guard fixed silent non-convergence — it did not and
+N ≤ 100). The convergence guard fixed silent non-convergence, it did not and
 could not fix the G path, which is a genuine, converged feature of the data (the
-11–100 stratum's G-rate is high, consistent with G-rated buildings hosting IP and
+11 to 100 stratum's G-rate is high, consistent with G-rated buildings hosting IP and
 agent operations). **N ≤ 5 remains well-evidenced** (any N ≤ 5 gives the same
 qualitative answer for bands A and F), but the attenuation is *toward 1 with
 instability where hub addresses enter*, not the smooth monotone descent Rev 1
 claimed.
 
-### 4.4 Gazette-event outcomes — null, and underpowered
+### 4.4 Gazette-event outcomes, null, and underpowered
 
-**M2 — Gazette notice 2023 (window A, all event types). n = 150,018; 113 events.**
+**M2, Gazette notice 2023 (window A, all event types). n = 150,018; 113 events.**
 No band coefficient approaches significance (band A OR 0.565, p = 0.44; band F
-OR 0.631, p = 0.65; clustered CIs are wider still). **M3 — winding-up/admin
-2022–2024 (window B). n = 150,018; 263 events.** Likewise null (band A OR 0.490,
+OR 0.631, p = 0.65; clustered CIs are wider still). **M3, winding-up/admin
+2022 to 2024 (window B). n = 150,018; 263 events.** Likewise null (band A OR 0.490,
 p = 0.17; band F OR 0.509, p = 0.35).
 
 These are honest nulls on 113 and 263 events after survivorship attrition, not
 evidence against the M1 association. In both, log floor area and age remain
 significant, confirming the models are estimating something. (M2's F-band
-interval spans two orders of magnitude on 4 events at F — a quasi-separated Wald
+interval spans two orders of magnitude on 4 events at F, a quasi-separated Wald
 interval; a Firth-penalised refit is the appropriate robustness for the Gazette
 outcomes and is noted for the manuscript.)
 
-### 4.5 The 2022–23 energy shock — NOT IDENTIFIED
+### 4.5 The 2022 to 23 energy shock, NOT IDENTIFIED
 
 The specified design (efficiency × sector energy intensity, diff-in-diff around
 the shock) **cannot be estimated**: the Gazette sample begins **2022-01-01** and
 the energy shock began in 2021 Q4. **There is no pre-shock period in the data**,
 so there is no pre-trend and no difference to difference. Extending the Gazette
-pull back to ~2015 is costed at 3–6 overnight windows in
+pull back to ~2015 is costed at 3 to 6 overnight windows in
 `_shared-infrastructure/docs/SCALE-PLAN.md` §3.
 
 What *is* computable is a cross-sectional association, using ONS energy
@@ -614,27 +683,32 @@ intensity by SIC section (2019, TJ per £m; UK-8 artefact, 20 sections; 97.03%
 of the primary sample carries an intensity value):
 
 - **M5** (no section FE, so the main effect is identified; n = 145,567):
-  `log_intensity` OR **1.087** (95% CI 1.033–1.144, p = 0.00125; premises-clustered
-  p = 0.00125 — unchanged, since the primary sample is ~1.5 firms/premises). Firms
+  `log_intensity` OR **1.087** (95% CI 1.033 to 1.144, p = 0.00125; premises-clustered
+  p = 0.00125, unchanged, since the primary sample is ~1.5 firms/premises). Firms
   in more energy-intensive sectors are more likely to be in an open insolvency
   process. Sector composition is **not** absorbed here, and the intensity variable
-  is itself section-level (20 sections — too few to cluster the *intensity* main
+  is itself section-level (20 sections, too few to cluster the *intensity* main
   effect on), so this is indicative only.
 - **M6** (section FE retained; intensity is a section-level regressor and is
   therefore **collinear with section FE**, so its main effect is absorbed and
   deliberately omitted; n = 145,567): all six band × intensity interactions are
   null (band F × intensity OR 0.921, p = 0.621; band E × 1.084, p = 0.311).
-  **No evidence that the efficiency–distress gradient is steeper in
-  energy-intensive sectors.** The null points *away* from an energy-operating-cost
-  channel for the surviving band-F association and toward band F as a proxy for
-  building quality, location, landlord type or premises vintage; the association
-  is reported, not interpreted causally (§3.2, §4.6 tenure caveat).
+  **No measured steepening of the efficiency-distress gradient in
+  energy-intensive sectors.** WITHDRAWN (v2, 2026-08-07): the earlier reading,
+  that "the null points *away* from an energy-operating-cost channel and toward
+  band F as a proxy for building quality, location, landlord type or premises
+  vintage", is withdrawn. The null is underpowered: the minimum detectable band F
+  by intensity interaction odds ratio in this design is **1.633** (band E 1.247),
+  from the clustered standard error of the fitted interaction, so a 63%
+  steepening could not reliably have been detected. Report the null as
+  underpowered and do not read a channel off it. The association itself is
+  reported, not interpreted causally (§3.2, §4.6 tenure caveat).
 
 An earlier specification that included both `log_intensity` and section FE
-returned z = 0.00 with CI [0, ∞] — the collinearity signature. It was diagnosed
+returned z = 0.00 with CI [0, ∞], the collinearity signature. It was diagnosed
 and removed rather than reported.
 
-### 4.6 Non-domestic MEES — descriptive break, design not identified
+### 4.6 Non-domestic MEES, descriptive break, design not identified
 
 F/G share of certificates lodged for **"Property to let"** transactions
 (570,405 of 1,235,370 certificates = 46.17%):
@@ -671,6 +745,49 @@ April 2018 boundary** and roughly halves again across April 2023 (1.048% →
 
 **Reported as a descriptive compositional break, not a causal estimate.**
 
+### 4.7 v2 additions: robustness the Rev 2 round declined or never ran
+
+Three results computed in the adversarial v2 round, all admissible, all now in the
+manuscript. Machine-readable outputs in `results/v2_a5.json`, `results/v2_a6.json`,
+`results/v2_a9.json`; scripts in `code/v2/`.
+
+**(a) Certificate vintage (A5).** Declined at Rev 2 on the ground that neither control
+"was part of the recomputed pipeline". Run:
+
+| Variant | n | band F OR | 95% CI | p |
+|---|---:|---:|---|---:|
+| Lodgement-year FE (14 levels) | 150,018 | 1.927 | 1.281 to 2.898 | 0.0016 |
+| Latest certificate lodged 2019+ | 106,436 (922 ev.) | 2.719 | 1.331 to 5.556 | 0.0061 |
+| Transaction-type FE (5 levels) | 150,018 | 2.035 | 1.380 to 3.001 | 0.00034 |
+
+Band × lodgement-decade joint test p = 0.765. No interval covers 1.0; no point estimate
+falls below 1.380. The gradient is not a certificate-vintage artefact.
+
+**(b) Clustering ladder and refilter (A6).** Nine levels enumerated from the parsed
+address columns. Band F's point estimate is 2.03384 at every level; only the covariance
+moves. Clustered p from **2.1e-4** (postcode area) to **4.5e-4** (local authority); every
+level clears 50 clusters (sparsest: postcode area, 105). Standard error moves only between
+**0.1915 and 0.2023**, against **0.1867** iid, M1 is insensitive because, once the
+concentration filter has run, within-cluster dependence has almost nowhere to live. Refilter:
+concentration recomputed register-wide at postcode + primary street number, primary sample
+reselected at N ≤ 5, n = **140,343** (6.45% of firms lost), 1,126 events, band F **1.906**
+(1.243 to 2.922), p = 0.0031, band A 0.547 (p = 0.037). Inside the reported interval.
+
+**(c) Threshold grid, hole filled (A9).** 51 points: every integer 1 to 40, then 45, 50, 60,
+70, 80, 90, 100, then the realised values nearest 150, 500 and 2,000, plus the maximum
+(9,055 = no filter). N = 4, never run before, gives band A 0.454 (p = 0.0070), band F 1.875,
+n = 141,398, 1,241 events. Band A clustered p at N = 1..5 is 0.043, 0.0084, 0.0148, 0.0070,
+0.0055; it holds at N = 6 (0.0014), 7 (0.00038) and 8 (0.032) and **first loses significance
+at N = 9** (p = 0.201). Two facts against the paper's own interest, both now printed in §7.5
+of the manuscript: the least favourable point inside the claimed-stable region is **N = 1 at
+p = 0.043**, and **band F is at its maximum over all 51 points at exactly the chosen N = 5**
+(2.034, against 1.875 at N = 4, 1.971 at N = 6 and 1.566 at N = 2).
+
+**(d) Power for the M6 null (A8, inadmissible).** Recorded, not adjudicated: the minimum
+detectable band F × intensity interaction odds ratio is **1.633** (band E 1.247). The attack
+that was to supply the power warrant failed its own control and is inadmissible, so C8 is
+UNTESTED and §4.5's null carries no warrant beyond this number.
+
 ---
 
 ## 5. Figures
@@ -681,7 +798,7 @@ All 300 dpi, Okabe-Ito colour-blind-safe palette, SI units, produced by
 **`figures/Figure_1_matching_funnel.png`**
 > **Figure 1. Matching funnel: EPC non-domestic premises to Companies House firms.**
 > Real N surviving each stage. Panel A, premises side: 1,302,387 certificates
-> lodged 2012–2026 → 1,235,370 after deduplication to premises × certificate-date
+> lodged 2012 to 2026 → 1,235,370 after deduplication to premises × certificate-date
 > → 985,276 distinct premises → 985,274 with a usable postcode and address →
 > 109,183 (11.1%) matched to at least one company on an exact normalised address
 > → 101,567 (10.3%) surviving the registered-office concentration filter. Panel
@@ -695,7 +812,7 @@ All 300 dpi, Okabe-Ito colour-blind-safe palette, SI units, produced by
 > **Figure 2. EPC asset-rating band composition by SIC section**, primary matched
 > sample (exact address match; registered address hosting ≤5 companies).
 > Horizontal bars give the within-section percentage of matched premises in each
-> band A–G; sections are ordered by combined D–G share (worst-rated first) and
+> band A to G; sections are ordered by combined D to G share (worst-rated first) and
 > those with fewer than 500 matched premises are omitted. n per section in the
 > label. Companies House administrative SIC codes are shown as their own
 > categories (Dormant 99999; Residents property management 98000; Non-trading
@@ -704,14 +821,14 @@ All 300 dpi, Okabe-Ito colour-blind-safe palette, SI units, produced by
 **`figures/Figure_3_regoffice_concentration.png`**
 > **Figure 3. The registered-office problem: Companies House records an agent's
 > address, not the trading premises.** (a) Complementary CDF of companies per
-> registered address (log–log), over 2,732,427 distinct addresses holding
+> registered address (log to log), over 2,732,427 distinct addresses holding
 > 5,633,517 companies; the distribution is extreme-tailed, maximum 75,522 at one
 > address; dashed line marks the N=5 exclusion rule. (b) Share of all companies
 > sitting at addresses hosting more than N companies: 60.5% share with at least
 > one other firm, 40.9% at addresses hosting >5, 23.0% at addresses hosting >100.
 > (c) The twelve largest hosting addresses, all formation-agent or
 > registered-office-service premises. Because one building can appear under
-> several normalised strings (71–75 Shelton Street appears twice), these are
+> several normalised strings (71 to 75 Shelton Street appears twice), these are
 > conservative; postcode-level concentration reaches 88,424 companies in
 > WC2H 9JQ.
 
@@ -722,27 +839,27 @@ All 300 dpi, Okabe-Ito colour-blind-safe palette, SI units, produced by
 > Wilson 95% intervals and n per band. (b) Adjusted odds ratios versus band C
 > from M1 (logit, n=150,018, 1,332 events; controls SIC section, log floor area,
 > age, postcode area), with **premises-clustered 95% CIs**, log scale: band F
-> 2.03 (1.38–3.00), band A 0.47. (c) Sensitivity to the exclusion rule: band A,
+> 2.03 (1.38 to 3.00), band A 0.47. (c) Sensitivity to the exclusion rule: band A,
 > band F **and band G** odds ratios as the threshold N is relaxed from 1 to no
-> filter (band G shown as a dotted line — its converged path is erratic and is
+> filter (band G shown as a dotted line, its converged path is erratic and is
 > reported, not omitted). The A and F gradient is stable for N≤5; band A
 > attenuates toward 1 and then jumps to 2.52 only when the deep-tail IP hubs
 > enter (no-filter). The y-axis is scaled to the data so the no-filter inversion
 > point is not clipped.
 
-**`figures/Figure_5_event_rate_by_concentration.png`** *(new — Rev 2 headline)*
+**`figures/Figure_5_event_rate_by_concentration.png`** *(new, Rev 2 headline)*
 > **Figure 5. The corrected mechanism: event rate by registered-office
 > concentration is an inverted U.** Share of T1-matched firms in an open
 > insolvency process, by the number of companies registered at the firm's
 > registered address (all 485,112 T1 firms). The rate rises 0.86% → 4.95% from
-> singletons to the 101–1,000 band, then **collapses to 0.25% at 1,001+** — the
+> singletons to the 101 to 1,000 band, then **collapses to 0.25% at 1,001+**, the
 > mega-agent stratum (the address class the title's "75,522 companies" names) has
-> the *lowest* rate and contributes 1.1% of events. The 101–1,000 peak
+> the *lowest* rate and contributes 1.1% of events. The 101 to 1,000 peak
 > (vermillion) carries 66% of events and is dominated by **insolvency
 > practitioners' offices**: a failed firm's registered office is migrated to its
 > liquidator on appointment, so 6,383 of that band's 7,225 events sit at
 > majority-insolvent ("IP-signature") addresses. Across all strata, **74.1% of
-> unfiltered T1 events sit at IP-signature addresses** — reverse causality (the
+> unfiltered T1 events sit at IP-signature addresses**, reverse causality (the
 > outcome moves the regressor), not linkage error. This figure replaces the Rev 1
 > "well-rated agent buildings" story, whose A/B tilt (3.4 pp) is far too weak to
 > reverse a sign.
@@ -754,13 +871,13 @@ All 300 dpi, Okabe-Ito colour-blind-safe palette, SI units, produced by
 | Item | Status | What would unblock it |
 |---|---|---|
 | **Firm-level survival / discrete-time hazard** | **Not identified.** The register carries 0 dissolved companies, and it is the only source of addresses. Risk set and events are both conditioned on survival to 2026-07-01; link rates differ 79.5% (winding-up) vs 31.5% (CVL), so the selection is non-random. | Monthly Basic snapshots accumulated from now on, or CH filing-history/streaming API. `BLOCKERS.md` §1. |
-| **2022–23 energy-shock diff-in-diff** | **Not identified — no pre-period.** Gazette sample starts 2022-01-01; the shock began 2021 Q4. | Gazette pull back to ~2015: 3–6 overnight fair-use windows, `SCALE-PLAN.md` §3. `BLOCKERS.md` §4. |
+| **2022 to 23 energy-shock diff-in-diff** | **Not identified, no pre-period.** Gazette sample starts 2022-01-01; the shock began 2021 Q4. | Gazette pull back to ~2015: 3 to 6 overnight fair-use windows, `SCALE-PLAN.md` §3. `BLOCKERS.md` §4. |
 | **MEES 2018/2023 causal effect on firm distress** | **Not identified.** Certificates observed, tenancies not; landlord vs occupier unobservable; the F/G collapse is equally consistent with compliance, non-lodgement, or re-assessment. Descriptive break reported instead. | Tenancy/lease data (not open); VOA occupancy. `BLOCKERS.md` §3, §5. |
-| **Balance-sheet covariates (turnover, employees, net assets, leverage)** | **Not computed.** Only two single-month accounts files exist locally; overlap with the primary sample is 6,709 firms (**4.47%**). Size proxied by EPC floor area (100% coverage). | Full ~110 GiB iXBRL corpus: ~20 h laptop or ~£5–20 cloud, `SCALE-PLAN.md` §1. `BLOCKERS.md` §6. |
+| **Balance-sheet covariates (turnover, employees, net assets, leverage)** | **Not computed.** Only two single-month accounts files exist locally; overlap with the primary sample is 6,709 firms (**4.47%**). Size proxied by EPC floor area (100% coverage). | Full ~110 GiB iXBRL corpus: ~20 h laptop or ~£5 to 20 cloud, `SCALE-PLAN.md` §1. `BLOCKERS.md` §6. |
 | **Match precision as a rate** | **Not quantified.** 50-pair audit samples per tier are exported and were inspected qualitatively (yielding the floor-mismatch diagnostic), but no scored precision rate is claimed. The floor test gives a lower bound on T2 mismatch (81.88%) and confirms T1 at 0.00%. | Clerical review against an occupancy source (VOA) or manual scoring of a powered sample. `BLOCKERS.md` §3. |
 | **Trade-credit / payment-practices channel (RQ3)** | **Not attempted.** The payment-practices reporting dataset was not retrieved in this build. | Retrieve the Payment Practices Reporting dataset (open). |
 | **UPRN-based matching** | **Impossible with open data.** CH publishes no UPRN; AddressBase is licensed. 90.31% of certificates carry a UPRN that has no company-side counterpart. | AddressBase Premium licence, or a CH UPRN field that does not exist. `BLOCKERS.md` §2. |
-| **Band G precision / stability** | Imprecise (2,332 firms, 31 events; M1 OR 1.55, premises-clustered CI 0.98–2.45, p = 0.059 — includes 1) **and unstable**: its converged path across the exclusion threshold swings (0.83 → 3.32 on the Rev 1 spec, p = 6e-27). Now reported in the band tables and Figure 4c, not omitted. | Nothing available: G is 2.5% of premises. Report as imprecise and unstable, not as part of the monotone gradient. |
+| **Band G precision / stability** | Imprecise (2,332 firms, 31 events; M1 OR 1.55, premises-clustered CI 0.98 to 2.45, p = 0.059, includes 1) **and unstable**: its converged path across the exclusion threshold swings (0.83 → 3.32 on the Rev 1 spec, p = 6e-27). Now reported in the band tables and Figure 4c, not omitted. | Nothing available: G is 2.5% of premises. Report as imprecise and unstable, not as part of the monotone gradient. |
 | **Northern Ireland / Scotland premises** | Out of scope of the register used (England & Wales non-domestic EPC). Scottish EPCs are a separate register. | Scottish EPC register + NI EPC register. |
 
 ---
