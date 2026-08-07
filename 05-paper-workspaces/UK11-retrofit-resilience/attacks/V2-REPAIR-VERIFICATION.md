@@ -505,3 +505,223 @@ fabricated. The docx rebuild lost nothing and removed 86 en dashes. The §7.2 in
 
 Items 1 and 2 are blockers. Item 3 is disclosed and known. None of the four reopens a finding,
 a results object or the target journal.
+
+---
+
+# UK-11 envelope-repair verification pass
+
+Verified 2026-08-07 by the ENVELOPE VERIFIER, who made none of these repairs. Every check was
+scripted against `attacks/envelope_check.json` (read as the artefact of record, never transcribed
+from a table), `manuscript/MANUSCRIPT.md`, the unzipped XML of `manuscript/UK11.docx`, both letters,
+`RESULTS.md`, `README.md`, a walk of the whole workspace excluding `.venv/`, `__pycache__/` and
+`manuscript/red-team/`, and the rendered `figures/Figure_4.png`, `figures/Figure_5.png` and
+`manuscript/visual_abstract.png` read as images.
+
+**Verdict: NOT submission ready.** Four of the seven checks hold outright. The withdrawal itself is
+real, complete in the manuscript and the docx, and correct to the last digit against the artefact.
+Three checks fail, and two of the three failures are in `response-to-reviewers.md`, which has now
+produced a defect on every pass of this paper.
+
+## The seven checks
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Envelope finding stated in manuscript and docx with winning cell; no single cell's interval presented as a family bound | **PASS** |
+| 2 | Every defect in this file, all dated passes, still closed | **PASS** on substance, one ordered correction not made |
+| 3 | Withdrawal sweep, whole workspace including code/, data/processed/, figures, docx | **FAIL** |
+| 4 | Every number and reference marker in both letters matches the manuscript | **FAIL** |
+| 5 | Abstract count as stated equals real count; asserted cap sourced | **FAIL** on the count, PASS on the cap |
+| 6 | Docx integrity and house style | **PASS** |
+| 7 | No new defect introduced | **FAIL** |
+
+## I. Check 1. The envelope finding, re-derived not re-read
+
+Recomputed every published extreme from `all_cells` in `attacks/envelope_check.json` rather than
+from any table. The 252-cell product, the 72-cell narrow family (both `imd_avg_score` and `region`
+present) and the 24-cell tightest reading all reproduce, and every figure the manuscript prints is
+exact:
+
+- Published cell +0.0755, se 0.1913, p 0.6935, [-0.2996, +0.4505], N 1,776, 296 clusters.
+- 252 cells: min b -4.9987 (se 1.1325, p 1.43e-05), max b +2.7123, min L -7.2185, max U +4.2451.
+  97 significantly negative, 92 with b at or below -0.87.
+- 72 cells: min b -1.3814 (se 0.4658, p 0.0033), max b +1.0807 (se 0.4270, p 0.0119),
+  min L -2.2944, max U +1.9885. 8 significantly negative, 8 with b at or below -0.87,
+  19 with L at or below -0.87.
+- 24 cells: min b -1.1884 (se 0.3803, p 0.0020), min L -1.9338, 4 significantly negative, all four
+  at or beyond -0.87.
+- Window profile, star comparisons (15 of 252 at 5.95%, range [-1.4041, +0.8059], true min outside
+  by 3.5947; 10 of 72 at 13.9%, range [-0.9633, +0.8059], outside by 0.4181): all exact.
+
+The finding is carried in the abstract, Highlights 3 and 4, section 1, section 6.2, the Figure 5
+caption and new Appendix Table A8 Panels A, B and C, and all of it is present in the docx. Winning
+cells are given in section 1, section 6.2 and Table A8 Panel A.
+
+**The repair used artefact-verified cells where `ENVELOPE-CHECK.md` itself is wrong, and it was
+right to.** Independently confirmed both attribution errors that document still carries:
+
+- §4(a) attributes max U = +4.2451 to `hh_census2021`+`imd_avg_score` · lagged cumulative stock ·
+  2019-2022 · hh-weighted. That cell's U is **+4.0853**; it is the max-**L** cell (L = +1.1834).
+  The true max-U cell is `imd_avg_score` alone at the same treatment, window and weighting.
+- §4(b) attributes max U = +1.9885 to "as max b". U at the max-b cell is **+1.9177**. The true
+  max-U cell is `hh_census2021`+`imd_avg_score`+`region` · **contemporaneous** cumulative stock ·
+  2019-2022 · hh-weighted.
+
+Table A8 rows for max U print the corrected cells in both panels. `ENVELOPE-CHECK.md` is unedited
+and is the nominated current authority for that folder, so those two rows should be corrected there
+too; nothing downstream depends on them.
+
+Scanned all four deliverables for bound-over-specifications language ("excludes the band or floor",
+"lies clear or outside or below", "rules out", "bounds the effect", "registers less than"). Every
+surviving occurrence sits inside an explicit withdrawal or an "earlier draft" attribution. No
+sentence in the manuscript, the docx, the cover letter or the response presents a single cell's
+interval as a bound over specifications.
+
+## II. Check 6. The docx
+
+The second blocker of pass 3 is genuinely cleared and the rebuild is clean throughout.
+
+- **85 superscript citation runs** (`w:vertAlign w:val="superscript"`), was 0. All 85 are `[n]` or
+  `[n,m]` markers, 65 distinct strings, none anything else. All 64 reference-list labels are plain.
+- 64 reference entries, contiguous [1] to [64], first-appearance order exactly 1, 2, 3, ..., 64
+  with zero descents, nothing cited-unlisted, nothing listed-uncited. References at paragraph 459,
+  Appendix at 524, so the list precedes the appendix.
+- 0 `w:footnoteReference` in the body; `footnotes.xml` carries only ids 0 and -1. No content
+  footnotes. `comments.xml` empty.
+- One author block, paragraphs 1 to 3, no duplicate.
+- Every `w:rFonts` is Times New Roman (1,569 of 1,569); every `w:color` is 000000 (1,569 of 1,569).
+  One run at sz 32 (16pt), the title, centred at `w:ind` 1134 twips = 2.00 cm. Abstract at 567
+  twips = 1.00 cm, justified. All other 1,568 runs at sz 24 = 12pt. Headings 12pt bold left.
+- 0 bold runs outside headings. 57 italic runs, every one inside a reference entry on a journal or
+  book title, which is Harvard style and not body emphasis; 0 italic runs outside the list.
+- **0 em dashes and 0 en dashes** in the docx text and in the raw XML including attributes; 834
+  hyphens and 178 U+2212 minus signs preserved. U+2011, U+2012 and U+2015 all zero. `MANUSCRIPT.md`
+  is likewise 0 and 0, with 1,114 hyphens and 161 minus signs.
+- 5 figures embedded, all five byte-identical by SHA-256 to the regenerated PNGs in `figures/`.
+  19 native tables, 122 OMML equations, 3 `m:oMathPara`.
+- The docx abstract differs from the markdown abstract by exactly one character, a U+00A0 where the
+  markdown has a space. Nothing else.
+
+## III. Check 2. Prior defects, re-tested
+
+All re-tested by script. Pass 1: "no larger in magnitude", "0.300 pp only" and "admits effects no
+larger" are 0 in the manuscript, the docx and the response; "the one that clears significance" is 0;
+the amended `S_band_exclusion_verdict` still carries no "999", no "draws" and no "zero of"; the
+reference order holds. Pass 2: response markers [60] and [61] resolve correctly at L50, L126, L141
+and L142; the only two surviving "+0.076" in the manuscript are at L337 and L616 and are both the
+arrears full-battery coefficient (stored 0.0757842), correctly left alone. Pass 3: the Figure 4
+blocker is fixed at source (`code/04_figures.py` L202, with a do-not-reinstate comment at L198 to
+L199), the PNG was regenerated and reads "(conventional estimate)" on the plot, confirmed by reading
+the image, and the corrected PNG is the one embedded in the docx; `RESULTS.md` no longer asserts the
+false Rev 4 fix and now records that it never reached the source.
+
+**One ordered correction was not made.** Pass 3 §VI item 1 required correcting *two* sentences after
+the artefact fix. `RESULTS.md` was corrected. `manuscript/response-to-reviewers.md` L93 was not:
+it still reads, in the round-2 R2 reply, "3 (Figure 4 'published headline' label): the caption
+already reads 'conventional estimate'; no 'published headline' string remains." That sentence is now
+true of the artefact, so it is no longer a false statement to a referee, which is why check 2 is not
+failed outright. But L118 of the same letter now tells the same referees that the Rev 4 fix was
+"having never reached the rendered file". A referee reading L93 and then L118 is told both that the
+Rev 4 reply was accurate and that it was not. One deliverable, two accounts of the same event.
+
+## IV. Check 3. Withdrawal sweep. FAIL, three live pipeline survivors
+
+The deliverables are clean. `code/04_figures.py`, `manuscript/visual-abstract.py` and the three
+rendered images are clean and now read their family numbers from `attacks/envelope_check.json` at
+draw time, with two assertion guards at `visual-abstract.py` L116 and L117 that abort the build if
+the family stops being 72 cells or stops reaching the band floor. Panel 3 reads "The family overlaps
+the band". Figure 5 shows the family box crossing the band. All correct.
+
+But **the withdrawn exclusion is still generated, in its own voice, by live pipeline source**, and
+a re-run reproduces it into two processed outputs. None of this appears in the repair report's
+`not_fixed` list.
+
+1. `code/06_round2.py` L611 to L628 writes `S_band_exclusion_verdict`: "The published local rate
+   registers LESS than the MINIMUM mechanical reclassification from local delivery ... so every
+   reclassification floor above 0.300 pp lies outside both intervals, which includes the 0.87 pp
+   floor and every cell above it." Lands at `data/processed/round2_summary.json` L311.
+2. `code/06_round2.py` L629 to L639 writes `S_falsifiability_note`: "EXCLUSION is the falsifiable
+   direction and is the result the paper should lead with ... the exclusion result is not an
+   artefact of a conveniently high grid floor." Lands at `round2_summary.json` L312. The repair
+   struck the mirror of this paragraph in `RESULTS.md` and left its source untouched.
+3. `code/v2/a1_band.py` L215 to L217 writes `interval_supported_statement`: "the interval excludes
+   every reclassification floor above {B_star} pp". Lands at `results/v2_a1.json` L89 and
+   `results/v2_results.json` L332.
+
+This is the same failure mode and the same file that pass 1 §2 caught and pass 2 §A.3 closed for the
+"0 of 999" wording. That earlier fix still holds; the file has simply drifted again against the
+newly withdrawn claim. These are not audit-trail documents and they are not attack-code labels
+recording a claim under test: they are the pipeline asserting a withdrawn finding as its own verdict.
+
+Legitimately left alone: `attacks/ATTACK-REGISTER-V2.md`, `V2-RUN.md`, `V2-ADJUDICATION.md`, this
+file, `code/v2/a2_interval.py` and `99_collect.py` and the objects they write (attack labels naming
+the claim under test), and `manuscript/red-team/`. `RESULTS.md` carries the withdrawn wording only
+inside the Rev 5 box under "What was claimed", inside strikethrough, or in quoted historical tables.
+
+## V. Checks 4, 5 and 7. The abstract count
+
+**The abstract is 250 words, not 251.** Counted three ways, and the docx agrees independently:
+
+| Convention | Count |
+|---|---|
+| Whitespace split, hyphenated compounds once (the letter's stated convention) | **250** |
+| Inline equation `$r = 0.70$` as one token (the letter's second convention, and how Word counts) | **248** |
+| `UK11.docx` abstract paragraph, whitespace split | **248** |
+
+`manuscript/response-to-reviewers.md` states **251** at L103 and again at L118, and **249** at L103.
+Both are one too high, in both conventions, in a submission deliverable. The repair report's own
+notes say 250 and 248, so the report and the artefact it produced disagree with the letter it wrote.
+
+This is worse than an off-by-one, because of what the letter does with the number. L118 answers
+round-2 R3's request for an abstract of 250 words or fewer with "the abstract is now 251 words",
+and L103 says the abstract "is therefore written to 251 words so that the question does not arise
+under the commonly cited figure". The letter reports the paper one word **over** a cap it is in fact
+one word **under**. An editor checking the count will find the paper compliant and the memo wrong.
+
+That is check 4 failed and check 5 failed on the count. It is also check 7 failed: pass 3 recorded
+"Stated equals actual, exactly" at 277 words, and the Rev 5 rewrite broke a property that held.
+
+**The cap itself is handled correctly and check 5 passes on that half.** L103 states plainly that
+the 250 figure is not sourced to a publisher record in this workspace, that "250" appears in no
+referee report, that the Elsevier guide could not be retrieved because ScienceDirect returns HTTP
+403 to automated requests, that third-party templates corroborate it but are not the publisher, and
+that round-2 R3 suggested nearer 180 which would make the overage larger. No unsourced cap is
+asserted to the editor as fact. That is the right disposal of an unverifiable number.
+
+Everything else in both letters checks out. Tokenised every numeric string in each and matched it
+against the manuscript: `cover-letter.md` has **zero** unmatched tokens, and its title matches the
+manuscript character for character. The response's unmatched tokens are the abstract-cap discussion
+(180, 250, 251, 249, 403), "over-252-cells" (a tokenising artefact of 252, which is in the
+manuscript), and the set pass 3 already cleared as legitimate: 1999 (the EU regulation number),
+2,061 and 295 (declared to `round2_summary.json`), 0.0007 and 0.00018 (extra-precision p-values),
+and -0.84, -2.21, -0.008 and +0.011 (R2's own numbers and the pipeline's, quoted from the recorded
+disagreement at `RESULTS.md` L939 to L975).
+
+## VI. Also recorded, not blockers
+
+- Manuscript §8 discloses that 252 is a lower bound and names the missing lagged-annual-flow
+  treatment level, but not the `candidate_space.py` `TypeError` that left `code/05_redteam.py`
+  unaudited. The repair report claims §8 discloses it. `RESULTS.md` L87 to L89 does; §8 does not.
+  The substantive disclosure, that the count understates the space, is present.
+- The shared-tool bug is untouched and correctly disclosed: `_shared-tools/candidate_space.py`
+  raises `TypeError` rather than `DiscoveryError` on `code/05_redteam.py` (module-level `hdr = None`
+  at L914 consumed as `range(hdr + 1, ...)` at L639 and L925; `_resolve`'s `BinOp` branch adds
+  unguarded).
+- The A2 admissibility gate that retired the correct 252-cell sweep is documented and not repaired.
+  Any re-run of that attack fails the same way.
+
+## VII. What has to happen before this goes to a portal
+
+1. **`manuscript/response-to-reviewers.md` L103 and L118: 251 to 250 and 249 to 248**, and rewrite
+   the two sentences that reason from being over the cap, since the paper is under it. No rebuild;
+   the manuscript and docx are already correct.
+2. **`manuscript/response-to-reviewers.md` L93.** Amend the round-2 R2 Minor 3 reply so it does not
+   contradict L118 about when the Figure 4 label was actually fixed.
+3. **`code/06_round2.py` L611 and L629, and `code/v2/a1_band.py` L215.** Restate the three strings
+   so a re-run does not regenerate the withdrawn exclusion, then re-run or hand-patch
+   `data/processed/round2_summary.json` L311 and L312, `results/v2_a1.json` L89 and
+   `results/v2_results.json` L332 to match, as pass 2 did for the "0 of 999" wording.
+4. Cheap and optional: correct the two max-U winning cells in `attacks/ENVELOPE-CHECK.md` §4(a) and
+   §4(b); add the unaudited-file blind spot to §8.
+
+Items 1, 2 and 3 are blockers. None of the four touches a finding, a results object, the derived
+252-cell family or the target journal. The withdrawal itself is sound and the docx is clean.

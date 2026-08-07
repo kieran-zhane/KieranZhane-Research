@@ -1,37 +1,40 @@
 """
-UK-11 visual abstract (Rev 4): targeting is real -> the estimate is a null on
-pre-determined ("clean") controls -> that null lies BELOW the reclassification
-floor, i.e. the published local rate registers less than the minimum mechanical
-reclassification local delivery would produce.
+UK-11 visual abstract (Rev 5): targeting is real -> the estimate depends on the
+specification chosen -> the specification family OVERLAPS the reclassification
+band, so these statistics can neither exclude nor confirm pure definitional
+reclassification.
 
-Rewritten for Rev 4 after the round-2 red team (ADJUDICATIONS §A6, §A7). The
-Rev 3 visual abstract carried the full-battery estimate as the endpoint and
-used the reclassification band in its CONTAINMENT direction ("the estimate lies
-inside the band"). Both are superseded:
+REV 5 WITHDRAWAL. The Rev 4 visual abstract asserted that the clean-controls
+interval lay BELOW the reclassification floor, i.e. that the published local
+rate registers less than the minimum mechanical reclassification local delivery
+would produce. That was a claim about a family of specifications made from ONE
+cell of it. Deriving the family from code/v2/a2_interval.py by AST inspection
+gives 252 admissible cells; over the 72 that satisfy the paper's own definition
+of clean controls the coefficient runs -1.3814 (se 0.4658, p 0.0033) to +1.0807
+and the deepest admissible lower limit is -2.2944, so the family CONTAINS the
+0.87 to 3.88 pp band. The exclusion is withdrawn and panel 3 is rebuilt. Do not
+restore it. See attacks/ENVELOPE-CHECK.md and the Rev 5 box in RESULTS.md.
 
-  * The headline null now rests on CLEAN, pre-determined controls (region x
-    year FE + IMD x year), not on the full battery, because baseline fuel
-    poverty x year is treatment-exposed (55.3% of stock predates the 2019
-    "baseline"). The "+0.585 = convergence signature" reading is withdrawn.
-  * The band is used in its FALSIFIABLE direction, and (v2 adjudication item
-    2) stated on the interval rather than on a bootstrap draw count: the
-    deepest effect the clean-controls interval admits is 0.300 pp, below the
-    0.87 pp floor, so the local rate registers LESS than the minimum
-    mechanical reclassification. The band's floor rests on a pre-treatment
-    fuel-poverty share published at no geography, and the statement holds for
-    the cumulative-stock treatment.
+Retained from Rev 4: the headline cell rests on CLEAN, pre-determined controls
+(region x year FE + IMD x year), not on the full battery, because baseline fuel
+poverty x year is treatment-exposed (55.3% of stock predates the 2019
+"baseline"); the "+0.585 = convergence signature" reading stays withdrawn; the
+band's floor rests on a pre-treatment fuel-poverty share published at no
+geography.
 
-Three panels, every number read at runtime from the processed pipeline outputs
-(analysis_summary.json, redteam_summary.json, round2_summary.json). Nothing is
-hard-coded or simulated.
+Three panels. Panels 1 and 2 read every number at runtime from the processed
+pipeline outputs (analysis_summary.json, redteam_summary.json,
+round2_summary.json); panel 3 additionally reads the derived family from
+attacks/envelope_check.json, so it cannot drift from the envelope check.
+Nothing is hard-coded or simulated.
 
   Panel 1  ECO delivery intensity by IMD 2019 quintile (targeting; Section 6.1).
-  Panel 2  The battery: the conventional -1.76 pp estimate halves under
-           region x year FE and is a precise null on clean controls
-           (+0.08, p = 0.69); the full battery agrees (Section 6.2).
-  Panel 3  The clean-controls null against the pure-reclassification band: the
-           conventional estimate sits inside the band, the deepest effect the
-           null's interval admits is above its floor (Section 6.4, round2 S).
+  Panel 2  The battery at one cell: the conventional -1.76 pp estimate halves
+           under region x year FE and is +0.08 (p = 0.69) on clean controls;
+           the full battery agrees (Section 6.2).
+  Panel 3  That cell against its own specification family, and the family
+           against the pure-reclassification band: they overlap, so neither
+           exclusion nor containment is available (Sections 6.2 and 6.4).
 
 Output: manuscript/visual_abstract.png at 300 dpi.
 Run:    .venv/bin/python manuscript/visual-abstract.py
@@ -82,21 +85,38 @@ ses = np.array([s[1]["se"] for s in SPECS])
 ps = np.array([s[1]["p"] for s in SPECS])
 is_headline = np.array([s[2] for s in SPECS])
 
-# ---- Panel 3 data: reclassification band + the clean-controls null ---------
+# ---- Panel 3 data: reclassification band, headline cell, and the family ----
 band_lo = rt["J_band_summary"]["min_pp"]
 band_hi = rt["J_band_summary"]["max_pp"]
 conventional = rt["J_band_summary"]["headline_twfe_pp"]        # -1.7587 (pp)
 clean_coef = clean["coef"]
 clean_ci = clean["ci95"]                                        # [-0.300, +0.451]
-excl = r2["S_band_exclusion"]["clean_controls"]
-n_draws_floor = excl["n_draws_at_or_below_band_floor"]
-boot_B = excl["bootstrap_B"]
-band_floor_tested = excl["band_floor_tested_pp"]               # -0.871...
-assert excl["ci_excludes_entire_band"], "clean-controls CI no longer clears the band floor"
-# the bootstrap draw count is retained as a covariance check only, not as an
-# exclusion test (v2 A1: it is not reproducible under a true zero)
-# the entire clean-controls interval must sit above the (sign-flipped) band floor
-assert clean_ci[0] > -band_lo, "clean-controls CI lower bound no longer clears the band floor"
+
+# The derived specification family (Rev 5). Read from the envelope-check
+# artefact so this figure cannot state a range the check does not support.
+ENV = os.path.join(HERE, "..", "attacks", "envelope_check.json")
+if not os.path.exists(ENV):
+    raise SystemExit(
+        "attacks/envelope_check.json is missing. Panel 3 reports the derived "
+        "specification family and must not be drawn without it: the Rev 4 "
+        "single-cell exclusion reading it replaced is withdrawn.")
+_cells = json.load(open(ENV))["all_cells"]
+_narrow = [c for c in _cells
+           if "region" in c["D_controls"] and "imd_avg_score" in c["D_controls"]]
+fam_n = len(_narrow)
+fam_b_lo = min(c["coef"] for c in _narrow)
+fam_b_hi = max(c["coef"] for c in _narrow)
+fam_L_lo = min(c["L"] for c in _narrow)
+fam_U_hi = max(c["U"] for c in _narrow)
+fam_deep = min(_narrow, key=lambda c: c["coef"])
+fam_sig_neg = sum(1 for c in _narrow if c["coef"] < 0 and c["p"] < 0.05)
+
+# Rev 5 guards, replacing the withdrawn exclusion assertions. These fail loudly
+# if a future run ever makes the exclusion look available again.
+assert fam_n == 72, f"clean-controls family is {fam_n} cells, expected 72"
+assert fam_L_lo < -band_lo, (
+    "the family's deepest lower limit no longer reaches the band floor; the "
+    "Rev 5 overlap reading would need rechecking before this figure is used")
 
 # ---- Style ----------------------------------------------------------------
 BLUES = ["#c6dbef", "#9ecae1", "#6baed6", "#3182bd", "#08519c"]
@@ -159,7 +179,7 @@ ax.set_xticks(xs)
 ax.set_xticklabels(labels, fontsize=7.4)
 ax.set_ylabel("Effect on official (LILEE) fuel-poverty rate\n"
               "(pp per +100 ECO measures/1,000 hh)", fontsize=8.5)
-ax.set_title("2 | The estimate is a null on clean controls", loc="left", pad=8)
+ax.set_title("2 | One cell of the specification family", loc="left", pad=8)
 ax.set_ylim(-2.95, 1.75)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7)
@@ -167,39 +187,50 @@ ax.set_axisbelow(True)
 ax.text(2, -2.75, "controls fixed\nbefore delivery", ha="center", va="bottom",
         fontsize=7.8, color=GREEN)
 
-# ---- Panel 3: the null lies below the reclassification floor ---------------
+# ---- Panel 3: the family overlaps the reclassification band ----------------
 # Coefficient scale (negative = reduction). Band sign-flipped to [-hi, -lo].
 ax = axes[2]
 ax.axhspan(-band_hi, -band_lo, color=BAND, alpha=0.45, zorder=1)
-ax.text(0.5, -band_lo + 0.12,
+ax.text(0.52, -band_hi + 0.16,
         f"pure reclassification would produce\n{band_lo:.2f} to {band_hi:.2f} pp (as a reduction)",
         ha="center", va="bottom", fontsize=8.2, color="#254a1f", zorder=4)
 ax.axhline(0, color="#999999", lw=0.9)
 # conventional estimate, inside the band
-ax.plot(0.30, conventional, "o", color=BLUE, ms=8, zorder=5)
-ax.text(0.30, conventional - 0.28,
+ax.plot(0.22, conventional, "o", color=BLUE, ms=8, zorder=5)
+ax.text(0.22, conventional - 0.28,
         f"conventional\n{conventional:+.2f}", ha="center", va="top",
         fontsize=8.2, color=BLUE, zorder=5)
-# clean-controls null, above the band, with CI
-ax.errorbar(0.75, clean_coef,
+# the headline CELL, with its CI
+ax.errorbar(0.55, clean_coef,
             yerr=[[clean_coef - clean_ci[0]], [clean_ci[1] - clean_coef]],
             fmt="o", color=GREEN, ecolor=GREEN, mfc="white", mec=GREEN,
             elinewidth=1.8, capsize=4, ms=8.5, zorder=5)
-ax.text(0.75, clean_ci[1] + 0.12,
-        f"clean-controls null\n{clean_coef:+.2f} (p = {clean['p']:.2f})",
+ax.text(0.55, clean_ci[1] + 0.12,
+        f"headline cell\n{clean_coef:+.2f} (p = {clean['p']:.2f})",
         ha="center", va="bottom", fontsize=8.2, color=GREEN,
         fontweight="bold", zorder=5)
+# the FAMILY: a coefficient-range box inside an interval-limit whisker
+ax.vlines(0.82, fam_L_lo, fam_U_hi, color=INK, lw=1.1, zorder=5)
+ax.add_patch(plt.Rectangle((0.82 - 0.055, fam_b_lo), 0.11,
+                           fam_b_hi - fam_b_lo, facecolor="none",
+                           edgecolor=INK, lw=1.8, zorder=6))
+ax.text(0.82, fam_U_hi + 0.14,
+        f"{fam_n} cells: {fam_b_lo:+.2f} to {fam_b_hi:+.2f}",
+        ha="center", va="bottom", fontsize=8.2, color=INK,
+        fontweight="bold", zorder=6)
 ax.set_xlim(0, 1.05)
-ax.set_ylim(-4.6, 1.4)
+ax.set_ylim(-6.3, 2.7)
 ax.set_xticks([])
 ax.set_ylabel("Effect on official fuel-poverty rate\n"
               "(pp per +100 ECO measures/1,000 hh)", fontsize=8.5)
-ax.set_title("3 | Below the reclassification floor", loc="left", pad=8)
-ax.text(0.5, 0.045,
-        f"The deepest effect the null's interval admits is "
-        f"{abs(clean_ci[0]):.3f} pp,\nbelow the {band_lo:.2f} pp floor. The published local "
-        "rate registers\nLESS than minimum mechanical reclassification.",
-        transform=ax.transAxes, ha="center", fontsize=8.1, color=INK)
+ax.set_title("3 | The family overlaps the band", loc="left", pad=8)
+ax.text(0.5, 0.215,
+        f"One cell says {clean_coef:+.2f}. Its family reaches "
+        f"{fam_b_lo:+.2f} (p = {fam_deep['p']:.3f}),\nwith interval limits to "
+        f"{fam_L_lo:+.2f}, so it overlaps the band. These\nstatistics can "
+        "neither exclude nor confirm reclassification.",
+        transform=ax.transAxes, ha="center", va="top", fontsize=8.1,
+        color=INK)
 ax.spines[["top", "right"]].set_visible(False)
 ax.grid(axis="y", color="#e6e6e6", lw=0.7)
 ax.set_axisbelow(True)
@@ -224,5 +255,7 @@ print(f"saved {out}")
 print(f"  panel 1: quintiles {qmeans.round(1).tolist()}, ratio {ratio:.2f}")
 print(f"  panel 2: {[round(c,3) for c in coefs]} (clean-controls headline = {clean_coef:+.4f}, p={clean['p']:.3f})")
 print(f"  panel 3: band {band_lo:.3f}-{band_hi:.3f}, conventional {conventional:+.3f}, "
-      f"clean null {clean_coef:+.4f} CI [{clean_ci[0]:.3f},{clean_ci[1]:.3f}], "
-      f"deepest admitted {abs(clean_ci[0]):.4f} pp")
+      f"headline cell {clean_coef:+.4f} CI [{clean_ci[0]:.3f},{clean_ci[1]:.3f}]; "
+      f"family over {fam_n} admissible cells {fam_b_lo:+.4f} to {fam_b_hi:+.4f}, "
+      f"limits [{fam_L_lo:+.4f},{fam_U_hi:+.4f}], {fam_sig_neg} significantly "
+      f"negative -> the family OVERLAPS the band (Rev 4 exclusion withdrawn)")

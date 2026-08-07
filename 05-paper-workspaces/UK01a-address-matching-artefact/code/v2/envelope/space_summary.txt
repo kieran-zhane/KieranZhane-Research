@@ -1,0 +1,94 @@
+CANDIDATE SPACE  UK-1a  --  band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py
+      sha256 212d6c38e3e7ee54  755 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2common.py
+      sha256 31dc7c51d6602855  74 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2design.py
+      sha256 485a65ec9ff6024e  124 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a5_vintage.py
+      sha256 86fa79f95a2c82f3  206 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a6_clustering_ladder.py
+      sha256 bca109007bbdb55b  311 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_threshold  (5 levels, grid)  [runtime-derived, L3]
+      levels: ['1', '2', '3', '4', '5']
+      from  _v2common.py:50 via data_derived (distinct realised values of n_companies_at_address at or below the registered cut of five, read from data/processed/analysis_sample.parquet [runtime-derived, limitation L3])  ->  def primary(df: pd.DataFrame) -> pd.DataFrame:
+  D_outcome  (2 levels, grid)
+      levels: ['open_insolvency', 'open_insolvency_strict']
+      from  03_analysis.py:456 via for_loop_levels|select:the two columns 03_analysis builds from the register status field as open-insolvency indicators; the gz_* arms of the same loop are Gazette 2022-2024 notice indicators over a different observation window, published as separate models M2 and M3 (loop over `y`)  ->  for y in ["open_insolvency", "open_insolvency_strict", "gz_event_2023", "gz_wa_any"]:
+      from  03_analysis.py:503 via for_loop_levels|select:the two columns 03_analysis builds from the register status field as open-insolvency indicators; the gz_* arms of the same loop are Gazette 2022-2024 notice indicators over a different observation window, published as separate models M2 and M3 (loop over `y`)  ->  for y in ["open_insolvency", "gz_event_2023", "gz_wa_any"]:
+  D_sic_missing  (2 levels, grid)
+      levels: ['True', 'False']
+      from  03_analysis.py:137 via arg_default (fit_logit(sic_missing_category=))  ->  def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
+      from  03_analysis.py:674 via keyword_literals (sic_missing_category=)  ->  stats["models"].append(fit_logit(
+      from  03_analysis.py:678 via keyword_literals (sic_missing_category=)  ->  stats["models"].append(fit_logit(
+  D_intensity  (2 levels, grid)
+      levels: ['False', 'True']
+      from  03_analysis.py:137 via arg_default (fit_logit(use_intensity=))  ->  def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
+      from  03_analysis.py:638 via keyword_literals (use_intensity=)  ->  stats["models"].append(fit_logit(
+      from  03_analysis.py:642 via keyword_literals (use_intensity=)  ->  stats["models"].append(fit_logit(
+  D_interact  (2 levels, grid)
+      levels: ['False', 'True']
+      from  03_analysis.py:137 via arg_default (fit_logit(interact=))  ->  def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,
+      from  03_analysis.py:642 via keyword_literals (interact=)  ->  stats["models"].append(fit_logit(
+  D_vintage_fe  (3 levels, grid)
+      levels: ['none', 'lodgement_year', 'transaction_type']
+      from  a5_vintage.py:45 via off_level (variant(fe=) defaults to None -> level 'none')  ->  def variant(d: pd.DataFrame, y: str, label: str, fe: str | None = None,
+      from  a5_vintage.py:113 via keyword_literals (fe=)  ->  o = {"a_lodgement_year_FE": variant(d, y, f"{tag} (a) year FE",
+      from  a5_vintage.py:117 via keyword_literals (fe=)  ->  "c_transaction_type_FE": variant(d, y, f"{tag} (c) txn FE",
+  D_conc_key  (2 levels, grid)
+      levels: ['reg_addr_key', 'pc_primary_number']
+      from  _v2common.py:50 via function_level (def primary() -> level 'reg_addr_key')  ->  def primary(df: pd.DataFrame) -> pd.DataFrame:
+      from  a6_clustering_ladder.py:134 via function_level (def refilter() -> level 'pc_primary_number')  ->  def refilter(df: pd.DataFrame) -> dict:
+
+ADMISSIBILITY
+  full product over grid dimensions             480
+  - interaction_without_the_intensity_column [undefined]           120 excluded
+        build_design multiplies each band dummy by log_intensity to form the interaction columns, but drops rows missing log_intensity only when use_intensity is set; with the intensity switch off those columns carry missing values and no design matrix exists.
+  = ADMISSIBLE CELLS                            360
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 12 of 360 admissible cells (3.33%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:band_at_building: a switch of a6's synthetic-data generator, not of the estimator.
+  kw:band_col: band_syn and band_shuf are the registered FALSE controls' synthetic and shuffled band columns, built to fail; they are control arms, not specifications of the published estimate.
+  kw:band_effect: a switch of a6's synthetic-data generator, not of the estimator.
+  kw:columns: band C is the reference category the published odds ratio is defined against and band_OTHER is the pooled below-threshold level; changing either changes the estimand rather than the specification.
+  kw:drop_first: the dummy-coding convention. Band dummies are built with drop_first False and band_C dropped explicitly on the next line, which is the same reference coding by another route.
+  kw:dtype: a pandas dtype for a constructed string column.
+  kw:errors: pandas drop() error policy; no effect on any estimate.
+  kw:groups: the cluster grouping vector, covered by the LADDER dismissal above.
+  kw:maxiter: the optimiser iteration cap; both values are ceilings a converged fit does not reach.
+  kw:n: a named-aggregation output label in groupby().agg(n='size').
+  kw:on: the merge key joining the concentration table to the register.
+  kw:prefix: the string pandas prefixes dummy column names with; naming only.
+  kw:seed_off: the seed offset of a6's simulation control; a Monte Carlo index.
+  levels:0d7197dd69: the Gazette years 2022-2024 build the gz_wa_{yr} indicator columns, whose union gz_wa_any is an arm of the outcome loop this space deliberately restricts away from as a different estimand.
+  levels:21dc3d3079: bands A, F and G are the coefficients read out of a fitted model, that is the statistic itself, not a specification choice.
+  levels:3b5f74133a: 300 replications of a6's random-effect simulation control; a Monte Carlo index, not a specification.
+  levels:97a2691c31: the random-effect standard deviations of a6's simulation control, which generates synthetic outcomes rather than estimating the paper's.
+  levels:ab83a34fca: bands A and F are the coefficients read out of a fitted model, that is the statistic itself, not a specification choice.
+  name:CONC_BINS: reporting strata for the descriptive event-rate-by-concentration curve of section 6.2; they enter no regression and no odds ratio.
+  name:CONC_LABELS: the printed labels of CONC_BINS; presentation only, entering no fit.
+  name:INSOLVENT_STATUS: the twelve register statuses are the membership of the open_insolvency column, which is already a level of D_outcome; the pipeline varies the definition by switching column, not by editing the set.
+  name:INSOLVENT_STRICT: the five terminal statuses are the membership of the open_insolvency_strict column, already a level of D_outcome.
+  name:LADDER: the nine address coarsenings vary the cluster level, which changes the covariance only: the point estimate the statistic reads is identical at every level (manuscript Table 10 reports 2.034 at all nine). It is reported as an interval axis beside each winning cell rather than as a grid dimension of the odds ratio.
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 5 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).

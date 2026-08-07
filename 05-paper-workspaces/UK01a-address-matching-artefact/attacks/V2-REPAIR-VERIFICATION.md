@@ -836,3 +836,206 @@ claimed it.
 One operational note for whoever files it. The abstract sits at exactly 250 of 250. There is
 no headroom. Any later addition breaks the cap, and the words will have to come out of an
 unprotected sentence, because the two disclaimers and the placebo range are the repair.
+
+---
+
+# ENVELOPE PASS verification, 2026-08-07. Independent verifier, no repairs made by this pass.
+
+Every check scripted. The repair report was treated as a claim to be tested. Objects:
+`manuscript/MANUSCRIPT.md`, `manuscript/UK01a.docx` (unzipped, parsed as XML, and rebuilt
+from the current source into a scratch path for comparison), `manuscript/response-to-reviewers.md`,
+`manuscript/cover-letter.md`, `README.md`, `RESULTS.md`, `attacks/ENVELOPE-CHECK.md`,
+`code/`, `code/v2/`, `code/v2/envelope/`, `data/processed/`, `figures/`, `results/`,
+`manuscript/red-team/`.
+
+## E1. The envelope finding is in the manuscript and in the .docx, with its winning cells
+
+The 360-cell result stands as a new paragraph in Section 7.3 immediately after Table 9, not in
+7.4. That placement is right: 7.4 is the unfiltered M4 model, and the paragraph is about the
+Table 9 estimate.
+
+Every quoted extreme was recomputed from `code/v2/envelope/cells.jsonl` rather than read from
+either report. 360 rows, all `status: ok`, and every figure the manuscript prints reproduces:
+
+| quoted | recomputed | cell |
+|---|---|---|
+| band F min 1.273 (0.644 to 2.519, p = 0.49) | 1.27337 (0.64366 to 2.51915), p = 0.48752 | N=1, open, SIC-missing, no intensity, no interaction, lodgement-year FE, `pc_primary_number` |
+| band F max 2.133 (1.420 to 3.206, p = 2.7e-4) | 2.13341 (1.41958 to 3.20620), p = 2.667e-4 | N=5, open, intensity, no vintage FE, `reg_addr_key` |
+| band A min 0.165 (0.044 to 0.613, p = 0.0071) | 0.16490 (0.04440 to 0.61256), p = 7.107e-3 | N=1, strict, intensity, interaction, transaction-type FE, `reg_addr_key` |
+| band A max 0.726 (0.379 to 1.389, p = 0.33) | 0.72583 (0.37921 to 1.38904), p = 0.33321 | N=4, open, intensity, transaction-type FE, `pc_primary_number` |
+| N = 5 least favourable 1.811 (1.148 to 2.858, p = 0.011) | 1.81131 (1.14814 to 2.85784), p = 0.01067 | N=5, strict, lodgement-year FE, `pc_primary_number` |
+
+Counts likewise: band F above one in 360 of 360 and band A below one in 360 of 360; 153 band F
+intervals and 125 band A intervals cover 1.0; five band F points below 1.380, all five carrying
+lodgement-year fixed effects and all at N of 1 or 2; 20 cells above 2.034, so 2.034 sits at the
+94.4th percentile; 72 cells at N = 5, none of whose band F intervals covers 1.0, 28 of whose
+band A intervals do, and 4 of the 18 that also hold the paper's own SIC rule and
+`reg_addr_key`. The 0.763 probe is entry 25 of `probe_outside.json` at 0.76291.
+
+The evaluator was tested against the manuscript rather than trusted. Seven Table 13 and Table 9
+rows that fall inside the enumerated space reproduce from the envelope cells to four decimals
+and to the exact n and event counts, including M1s (2.0036, 0.3584, n = 150,018, 1,247 events),
+M5 (2.1334, 0.5740, n = 145,567), M6 (2.0662, 0.5052), M1v1 (1.9267), M1v3 (2.0349) and M1r
+(1.9060, n = 140,343, 1,126 events). The base cell returns 2.03384 and 0.46558 on 150,018 rows
+and 1,332 events. The driver is running the paper's own estimator, as claimed.
+
+The bound framing is withdrawn where it mattered. Section 7.3 now opens the paragraph with
+"The interval in that band F row is one specification's interval and not a bound over
+specifications". `response-to-reviewers.md` Major 2 scopes the old sentence to "those three
+variants taken one at a time" and states plainly "what we withdraw is the implication that
+1.380 bounds the estimate across specifications". Section 7.6 is narrowed to direction and
+carries the least favourable lodgement-year cell. All of it is present in the .docx, verified
+by extracting `w:t` and `m:t` together so the OMML-rendered maths is not missed.
+
+No other sentence in the four deliverables presents a single cell's interval as a bound. The
+1.380 to 2.999 interval survives only in the Table 9 row, the nine Table 10 clustering rows
+(one fit, nine covariances) and the Figure 4 caption, each correctly attributed to its own fit.
+
+## E2. Prior-pass defects: all still closed
+
+Re-tested from the files, not carried forward from the close-out table.
+
+| Pass | Item | State |
+|---|---|---|
+| 1 | 3b placebo quoted at its most favourable draw | CLOSED. Zero bare 2.789 in any of the five objects |
+| 1 | 3a title and keywords assert reverse causality | CLOSED. Absent from title, keywords, abstract and cover letter |
+| 1 | 6a cover letter states the headline against the wrong band | CLOSED |
+| 1 | 6b cover letter hyphens stripped | CLOSED. 16 hyphens; title character-identical to the manuscript |
+| 1 | 6c abstract over length | CLOSED. 250 words against a cap of 250 |
+| 1 | 6d 7.6 quotes iid p-values unlabelled | CLOSED. Sentence intact after the 7.6 edit |
+| 1 | 6e orphan subsection 2.2 | CLOSED. 49 numbered headings; zero dangling Section, Table or Figure references |
+| 1 | 2 code/03_analysis.py asserts the untested label | CLOSED. WITHDRAWN markers intact at 603, 611, 649, 662 |
+| 2 | S4 line 117 states the wrong abstract length | CLOSED. States 250, measured 250 |
+| 2 | S8 superscript pass exists only in this workspace | CLOSED. `_shared-tools/md_to_docx.py` raises 58 groups and self-checks |
+| 3 | T8 line 89 claims the abstract foregrounds the threshold path | CLOSED. Final sentence unchanged by this pass |
+| 3 | T4 residues (`RESULTS.md` L319, `code/03_analysis.py` L531) | Unchanged, as ruled |
+
+The envelope edits reached Sections 7.3, 7.6, the Table 13 caption, A5, the status line and one
+paragraph of the response letter. Nothing they touched reopened anything above.
+
+## E3. Withdrawal sweep: one failure, in RESULTS.md
+
+Thirteen probes streamed line by line over every `.md`, `.py`, `.json`, `.jsonl`, `.csv`,
+`.txt` and `.log` in the workspace, `code/`, `code/v2/`, `data/processed/`, `results/` and
+`figures/` included, plus the extracted .docx body. Every hit outside the audit trail was
+opened and read in place. `README.md` hits are inside "Withdrawn claims (do not reinstate)";
+`code/03_analysis.py` hits are inside the WITHDRAWN blocks; `data/processed/03_analysis_stats.json`
+carries its WITHDRAWN labels; `MANUSCRIPT.md` line 213 is the corrected "owner-operated rather
+than owner-occupied"; the `1.380` hits in `code/v2/a5_vintage.py` and `code/v2/a9_threshold_sweep.py`
+are pre-registered falsification criteria in docstrings, which are correctly left alone.
+
+**FAILURE. `RESULTS.md` lines 767 to 768 still read, unqualified:** "Band x lodgement-decade
+joint test p = 0.765. No interval covers 1.0; no point estimate falls below 1.380. The gradient
+is not a certificate-vintage artefact."
+
+That is the sentence `ENVELOPE-CHECK.md` section 3 names as the one falsified by the
+measurement, and it is the sentence the manuscript and the response letter have both now
+narrowed. `RESULTS.md` is not an archived third-party report: it is the live audit trail the
+manuscript's own status line points a referee at, and it is updated whenever the pipeline is
+re-run. Leaving the unnarrowed twin in it means the document the paper cites as its evidence
+trail contradicts the paper. Line 778, "Inside the reported interval", is the same framing in
+milder form. The repair report lists this under `not_fixed`; recording it does not close it.
+
+## E4. Numbers and reference markers in both letters
+
+- `response-to-reviewers.md` cites [3], [4], [5], [10], [11], [18], [19], [27], [28], [29],
+  [30], [44]; `cover-letter.md` cites none. All twelve resolve inside the 46-entry list.
+- Every numeric token in `cover-letter.md` is present in the current `MANUSCRIPT.md`. Zero
+  exceptions.
+- In `response-to-reviewers.md`, two exceptions, both legitimate: 81.9% inside the verbatim
+  restatement of referee 1's own MINOR 8 heading, immediately followed by the current 81.88%;
+  and "p = 0.09" at line 131 describing the visual abstract, a two-decimal rounding of the
+  manuscript's 0.092 rather than a different number. Everything the envelope paragraph added to
+  the letter (360, 153, five, 1.273, 0.644, 2.519, 0.49, 72, 1.811, 1.148, 2.858, 0.011) is
+  present in `MANUSCRIPT.md` and reproduces from `cells.jsonl`.
+- Every Section, Table and Figure reference in both letters resolves.
+
+## E5. Abstract length and the cap
+
+250 whitespace-delimited tokens in `MANUSCRIPT.md`, 1,709 characters; the .docx abstract
+paragraph is the same text. `response-to-reviewers.md` line 117 states 250 and line 89 states
+"exactly 250 words, the cap referee 3 set". The cap is sourced: `red-team/referee-3-editor.md`
+item 6 reads "Rewrite at <= 250 with one number per sentence at most." The cover letter, the
+only document addressed to the editor, asserts no cap at all. Both protected disclaimers are
+present verbatim. The envelope pass did not touch the abstract, and the count confirms it.
+
+## E6. The .docx
+
+Rebuilt from the current markdown into a scratch path and compared object by object. 1,039
+paragraphs in both, **paragraph text identical**, superscript run list **identical**, 108 OMML,
+5 images, 18 tables in both. The shipped file is a faithful render of the current source.
+
+- **58** runs carrying `w:vertAlign="superscript"`, parsed from `word/document.xml`. All 58
+  match the `[n]` or `[n,m]` shape; 46 distinct numbers; first-appearance order is exactly
+  1 to 46 with no gap and no violation. The converter's own self-check agrees, and the README's
+  documented one-step build reproduces it.
+- Zero `footnoteReference`, zero `endnoteReference`; `word/footnotes.xml` carries ids 0 and -1
+  with no text node. No content footnotes.
+- One author block: "Kieran Zhane", "Independent Author", "kieranzhane@gmail.com", each exactly
+  once in the whole body and each its own centred paragraph under the title.
+- References heading precedes the Appendix heading; 46 entries numbered 1 to 46 sequentially.
+- House style: one font (Times New Roman), one colour (000000), two sizes (32 half-points for
+  the title, 24 everywhere else), title centred at 1134 twips (2 cm), abstract at 567 twips
+  (1 cm), 54 headings left-aligned 12 pt bold, 175 justified paragraphs. Zero bold runs in
+  justified body text; the 33 italic runs are all journal titles in the reference list.
+- Dashes: **zero** em, en, figure and horizontal-bar dashes in `document.xml` and in the
+  extracted body. Hyphens preserved: 650 in the body, up from 609 because the new paragraph
+  adds hyphenated compounds. The 14 U+2212 are inside `m:oMath` and are mathematical minus
+  signs. British spelling holds; the five `licen*` hits are "licensed" and "license" as verb
+  and participle, correct alongside the noun "licence" used elsewhere.
+
+## E7. New defects introduced by this pass: two
+
+**N1. The Table 13 caption asserts something false of band F.** The added sentence reads "the
+range over the 360 admissible combinations of these dimensions is reported in Section 7.3 and
+is wider than this table on both sides." Measured: Table 13's band F column spans 1.906 (M1r)
+to 2.719 (M1v2); the 360-cell range is 1.273 to 2.133. It is wider below and **narrower above**,
+by 0.586, against a value printed in the same table two rows up. Band A is the only column for
+which the claim holds on both sides (table 0.358 to 0.574, space 0.165 to 0.726). Section 7.3's
+own body is correct and explains why: M1v2's 2019-onward restriction is one of the three
+on-off switches outside the enumerated space. The caption states as fact what the body
+carefully qualifies, and a referee reading the caption against the table will catch it. The
+same sentence also calls all of Table 13's rows "these dimensions" when three of the ten
+(M4b, M1x, M1v2) are not dimensions of the space at all.
+
+**N2. Four of the eight new envelope scripts cannot run outside this machine.**
+`code/v2/envelope/evaluator.py:17`, `space.py:14`, `precompute.py:22` and `probe_space.py:6`
+hardcode `Path("/Users/kieranzhane/Desktop/Desktop - Kieran's MacBook Air/Portfolio/Summer
+2026 Research/...")`, and the paths are load-bearing: they carry the `sys.path.insert` that
+imports `_v2design` and `candidate_space`, and the parquet reads. Every one of the 24
+pre-existing pipeline files locates itself relatively, through
+`ROOT = Path(__file__).resolve().parents[2]`. Appendix A5 now sends the reader to
+`code/v2/envelope/` and the availability statement promises a versioned public archive that
+"reproduces every number in this manuscript"; as committed, this driver reproduces nothing on
+any checkout at a different path. The repair report's claim that "the new numbers reproduce
+from the repository as the availability statement claims" is not true as written. The fix is
+four lines and mechanical.
+
+Neither defect touches a number. Both are in text or code the envelope pass added.
+
+## E8. Observations, not defects
+
+- Section 10 still describes the surviving estimand as "an association robust to certificate
+  vintage and to nine levels of clustering", where 7.6 now narrows the vintage claim to
+  direction. The conclusion's sentence is scoped to the primary estimand, where all three
+  vintage variants do hold, so it is defensible; but it now reads more strongly than 7.6 does,
+  and a referee who reads them together will ask.
+- Section 7.3 uses "the defended cut of N <= 5" for the 72 cells at `D_threshold = 5`, while
+  Section 7.5 uses "every integer N <= 5" for the five cuts. Both usages are the paper's own
+  and the count of 72 disambiguates, but the two sit six hundred words apart.
+- `RESULTS.md` carries no record of the envelope at all. The status line points a referee to
+  `attacks/ENVELOPE-CHECK.md` instead, which works, but the audit trail the paper names first
+  is now the one document that does not know about the measurement.
+
+## E9. Verdict
+
+Five of the seven checks hold. Check 3 fails on `RESULTS.md` lines 767 to 768. Check 7 fails on
+two new defects, N1 and N2.
+
+**NOT SUBMISSION READY.** The substantive repair is sound and was verified the hard way: the
+360-cell result is correctly stated, its winning cells are named, it reaches the .docx, the
+driver reproduces seven published rows exactly, and the bound-shaped sentence the envelope
+falsified is withdrawn in both places a referee will look. What blocks the portal is three
+small things, none of which requires a rerun: one false clause in a table caption, four
+hardcoded paths in newly cited code, and the falsified sentence left standing in the live
+audit trail. All three are text edits.

@@ -1,0 +1,497 @@
+{
+ "band_F": {
+  "claims": [
+   {
+    "paper": "UK-1a",
+    "claim": "band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 480,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 1.2733730093036248,
+    "winning_cell": {
+     "D_threshold": 1,
+     "D_outcome": "open_insolvency",
+     "D_sic_missing": true,
+     "D_intensity": false,
+     "D_interact": false,
+     "D_vintage_fe": "lodgement_year",
+     "D_conc_key": "pc_primary_number"
+    },
+    "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=lodgement_year | D_conc_key=pc_primary_number"
+   },
+   {
+    "paper": "UK-1a",
+    "claim": "band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 480,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 2.133414081832327,
+    "winning_cell": {
+     "D_threshold": 5,
+     "D_outcome": "open_insolvency",
+     "D_sic_missing": true,
+     "D_intensity": true,
+     "D_interact": false,
+     "D_vintage_fe": "none",
+     "D_conc_key": "reg_addr_key"
+    },
+    "winning_cell_label": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key"
+   }
+  ],
+  "min": {
+   "value": 1.2733730093036248,
+   "winning_cell": {
+    "D_threshold": 1,
+    "D_outcome": "open_insolvency",
+    "D_sic_missing": true,
+    "D_intensity": false,
+    "D_interact": false,
+    "D_vintage_fe": "lodgement_year",
+    "D_conc_key": "pc_primary_number"
+   },
+   "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=lodgement_year | D_conc_key=pc_primary_number"
+  },
+  "max": {
+   "value": 2.133414081832327,
+   "winning_cell": {
+    "D_threshold": 5,
+    "D_outcome": "open_insolvency",
+    "D_sic_missing": true,
+    "D_intensity": true,
+    "D_interact": false,
+    "D_vintage_fe": "none",
+    "D_conc_key": "reg_addr_key"
+   },
+   "winning_cell_label": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key"
+  },
+  "n_cells_evaluated": 360,
+  "n_cells_admissible": 360,
+  "n_cells_in_product": 480,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "n_star_cells_evaluated": 11,
+   "n_product_cells_evaluated": 360,
+   "star_share_of_space": 0.030555555555555555,
+   "star_min": 1.5663800358361986,
+   "star_min_cell": "D_threshold=2 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "star_max": 2.133414081832327,
+   "star_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "true_min": 1.2733730093036248,
+   "true_min_cell": "D_threshold=1 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=lodgement_year | D_conc_key=pc_primary_number",
+   "true_max": 2.133414081832327,
+   "true_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "true_min_outside_star": true,
+   "true_max_outside_star": false,
+   "min_understated_by": 0.2930070265325737,
+   "max_understated_by": 0.0
+  }
+ },
+ "band_A": {
+  "claims": [
+   {
+    "paper": "UK-1a",
+    "claim": "band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 480,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.16485893258590062,
+    "winning_cell": {
+     "D_threshold": 1,
+     "D_outcome": "open_insolvency_strict",
+     "D_sic_missing": true,
+     "D_intensity": true,
+     "D_interact": true,
+     "D_vintage_fe": "transaction_type",
+     "D_conc_key": "reg_addr_key"
+    },
+    "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=True | D_interact=True | D_vintage_fe=transaction_type | D_conc_key=reg_addr_key"
+   },
+   {
+    "paper": "UK-1a",
+    "claim": "band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 480,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.7257676203546488,
+    "winning_cell": {
+     "D_threshold": 4,
+     "D_outcome": "open_insolvency",
+     "D_sic_missing": true,
+     "D_intensity": true,
+     "D_interact": false,
+     "D_vintage_fe": "transaction_type",
+     "D_conc_key": "pc_primary_number"
+    },
+    "winning_cell_label": "D_threshold=4 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=transaction_type | D_conc_key=pc_primary_number"
+   }
+  ],
+  "min": {
+   "value": 0.16485893258590062,
+   "winning_cell": {
+    "D_threshold": 1,
+    "D_outcome": "open_insolvency_strict",
+    "D_sic_missing": true,
+    "D_intensity": true,
+    "D_interact": true,
+    "D_vintage_fe": "transaction_type",
+    "D_conc_key": "reg_addr_key"
+   },
+   "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=True | D_interact=True | D_vintage_fe=transaction_type | D_conc_key=reg_addr_key"
+  },
+  "max": {
+   "value": 0.7257676203546488,
+   "winning_cell": {
+    "D_threshold": 4,
+    "D_outcome": "open_insolvency",
+    "D_sic_missing": true,
+    "D_intensity": true,
+    "D_interact": false,
+    "D_vintage_fe": "transaction_type",
+    "D_conc_key": "pc_primary_number"
+   },
+   "winning_cell_label": "D_threshold=4 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=transaction_type | D_conc_key=pc_primary_number"
+  },
+  "n_cells_evaluated": 360,
+  "n_cells_admissible": 360,
+  "n_cells_in_product": 480,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "n_star_cells_evaluated": 11,
+   "n_product_cells_evaluated": 360,
+   "star_share_of_space": 0.030555555555555555,
+   "star_min": 0.35842050423701977,
+   "star_min_cell": "D_threshold=5 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "star_max": 0.5739852131908858,
+   "star_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
+   "true_min": 0.16485893258590062,
+   "true_min_cell": "D_threshold=1 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=True | D_interact=True | D_vintage_fe=transaction_type | D_conc_key=reg_addr_key",
+   "true_max": 0.7257676203546488,
+   "true_max_cell": "D_threshold=4 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=transaction_type | D_conc_key=pc_primary_number",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.19356157165111915,
+   "max_understated_by": 0.151782407163763
+  }
+ },
+ "counts": {
+  "n_product": 480,
+  "n_admissible": 360,
+  "n_inadmissible": 120,
+  "n_strata": 1,
+  "n_admissible_x_strata": 360,
+  "n_star_cells": 12
+ },
+ "space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-1a",
+  "claim": "band F and band A odds ratio versus band C on the filtered join (abstract: 2.034 [1.380, 2.999] and 0.466)",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+    "sha256": "212d6c38e3e7ee54743ae117b1fb4471cf01ef5ab56d70595a1d53a5d20d0260",
+    "audited": true,
+    "alias": "a03",
+    "n_lines": 755
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2common.py",
+    "sha256": "31dc7c51d66028551294e68e64a2f43b5774e24db1e0dd2112c9ba4f29320304",
+    "audited": true,
+    "alias": "v2common",
+    "n_lines": 74
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2design.py",
+    "sha256": "485a65ec9ff6024e67421ddb7ee7ff49562f882fc47c45ac42d50a34824d23f3",
+    "audited": true,
+    "alias": "v2design",
+    "n_lines": 124
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a5_vintage.py",
+    "sha256": "86fa79f95a2c82f3bc76b5ff13fde8b569b9743c7c8e89c6a5cee57205579676",
+    "audited": true,
+    "alias": "a5",
+    "n_lines": 206
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a6_clustering_ladder.py",
+    "sha256": "bca109007bbdb55b545782e8f82cbe17e31ec1cf61e4ce7f2fa92e039f6d872b",
+    "audited": true,
+    "alias": "a6",
+    "n_lines": 311
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_threshold",
+    "role": "grid",
+    "n_levels": 5,
+    "levels": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "runtime_derived": true,
+    "provenance": [
+     {
+      "extractor": "data_derived",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2common.py",
+      "lineno": 50,
+      "detail": "distinct realised values of n_companies_at_address at or below the registered cut of five, read from data/processed/analysis_sample.parquet [runtime-derived, limitation L3]",
+      "source_line": "def primary(df: pd.DataFrame) -> pd.DataFrame:"
+     }
+    ]
+   },
+   {
+    "name": "D_outcome",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "open_insolvency",
+     "open_insolvency_strict"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "for_loop_levels|select:the two columns 03_analysis builds from the register status field as open-insolvency indicators; the gz_* arms of the same loop are Gazette 2022-2024 notice indicators over a different observation window, published as separate models M2 and M3",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 456,
+      "detail": "loop over `y`",
+      "source_line": "for y in [\"open_insolvency\", \"open_insolvency_strict\", \"gz_event_2023\", \"gz_wa_any\"]:"
+     },
+     {
+      "extractor": "for_loop_levels|select:the two columns 03_analysis builds from the register status field as open-insolvency indicators; the gz_* arms of the same loop are Gazette 2022-2024 notice indicators over a different observation window, published as separate models M2 and M3",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 503,
+      "detail": "loop over `y`",
+      "source_line": "for y in [\"open_insolvency\", \"gz_event_2023\", \"gz_wa_any\"]:"
+     }
+    ]
+   },
+   {
+    "name": "D_sic_missing",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     true,
+     false
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "arg_default",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 137,
+      "detail": "fit_logit(sic_missing_category=)",
+      "source_line": "def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,"
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 674,
+      "detail": "sic_missing_category=",
+      "source_line": "stats[\"models\"].append(fit_logit("
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 678,
+      "detail": "sic_missing_category=",
+      "source_line": "stats[\"models\"].append(fit_logit("
+     }
+    ]
+   },
+   {
+    "name": "D_intensity",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     false,
+     true
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "arg_default",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 137,
+      "detail": "fit_logit(use_intensity=)",
+      "source_line": "def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,"
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 638,
+      "detail": "use_intensity=",
+      "source_line": "stats[\"models\"].append(fit_logit("
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 642,
+      "detail": "use_intensity=",
+      "source_line": "stats[\"models\"].append(fit_logit("
+     }
+    ]
+   },
+   {
+    "name": "D_interact",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     false,
+     true
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "arg_default",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 137,
+      "detail": "fit_logit(interact=)",
+      "source_line": "def fit_logit(df: pd.DataFrame, y: str, label: str, use_intensity: bool = False,"
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/03_analysis.py",
+      "lineno": 642,
+      "detail": "interact=",
+      "source_line": "stats[\"models\"].append(fit_logit("
+     }
+    ]
+   },
+   {
+    "name": "D_vintage_fe",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "none",
+     "lodgement_year",
+     "transaction_type"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "off_level",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a5_vintage.py",
+      "lineno": 45,
+      "detail": "variant(fe=) defaults to None -> level 'none'",
+      "source_line": "def variant(d: pd.DataFrame, y: str, label: str, fe: str | None = None,"
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a5_vintage.py",
+      "lineno": 113,
+      "detail": "fe=",
+      "source_line": "o = {\"a_lodgement_year_FE\": variant(d, y, f\"{tag} (a) year FE\","
+     },
+     {
+      "extractor": "keyword_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a5_vintage.py",
+      "lineno": 117,
+      "detail": "fe=",
+      "source_line": "\"c_transaction_type_FE\": variant(d, y, f\"{tag} (c) txn FE\","
+     }
+    ]
+   },
+   {
+    "name": "D_conc_key",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "reg_addr_key",
+     "pc_primary_number"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "function_level",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/_v2common.py",
+      "lineno": 50,
+      "detail": "def primary() -> level 'reg_addr_key'",
+      "source_line": "def primary(df: pd.DataFrame) -> pd.DataFrame:"
+     },
+     {
+      "extractor": "function_level",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact/code/v2/a6_clustering_ladder.py",
+      "lineno": 134,
+      "detail": "def refilter() -> level 'pc_primary_number'",
+      "source_line": "def refilter(df: pd.DataFrame) -> dict:"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "interaction_without_the_intensity_column",
+    "kind": "undefined",
+    "reason": "build_design multiplies each band dummy by log_intensity to form the interaction columns, but drops rows missing log_intensity only when use_intensity is set; with the intensity switch off those columns carry missing values and no design matrix exists.",
+    "kind_meaning": "one level makes the other enter no formula, so the pair has no meaning to define",
+    "n_cells_excluded": 120
+   }
+  ],
+  "counts": {
+   "n_product": 480,
+   "n_admissible": 360,
+   "n_inadmissible": 120,
+   "n_strata": 1,
+   "n_admissible_x_strata": 360,
+   "n_star_cells": 12
+  },
+  "dismissed": {
+   "name:INSOLVENT_STATUS": "the twelve register statuses are the membership of the open_insolvency column, which is already a level of D_outcome; the pipeline varies the definition by switching column, not by editing the set.",
+   "name:INSOLVENT_STRICT": "the five terminal statuses are the membership of the open_insolvency_strict column, already a level of D_outcome.",
+   "name:CONC_BINS": "reporting strata for the descriptive event-rate-by-concentration curve of section 6.2; they enter no regression and no odds ratio.",
+   "name:CONC_LABELS": "the printed labels of CONC_BINS; presentation only, entering no fit.",
+   "levels:0d7197dd69": "the Gazette years 2022-2024 build the gz_wa_{yr} indicator columns, whose union gz_wa_any is an arm of the outcome loop this space deliberately restricts away from as a different estimand.",
+   "levels:21dc3d3079": "bands A, F and G are the coefficients read out of a fitted model, that is the statistic itself, not a specification choice.",
+   "levels:ab83a34fca": "bands A and F are the coefficients read out of a fitted model, that is the statistic itself, not a specification choice.",
+   "name:LADDER": "the nine address coarsenings vary the cluster level, which changes the covariance only: the point estimate the statistic reads is identical at every level (manuscript Table 10 reports 2.034 at all nine). It is reported as an interval axis beside each winning cell rather than as a grid dimension of the odds ratio.",
+   "kw:prefix": "the string pandas prefixes dummy column names with; naming only.",
+   "kw:drop_first": "the dummy-coding convention. Band dummies are built with drop_first False and band_C dropped explicitly on the next line, which is the same reference coding by another route.",
+   "kw:columns": "band C is the reference category the published odds ratio is defined against and band_OTHER is the pooled below-threshold level; changing either changes the estimand rather than the specification.",
+   "kw:errors": "pandas drop() error policy; no effect on any estimate.",
+   "kw:on": "the merge key joining the concentration table to the register.",
+   "kw:n": "a named-aggregation output label in groupby().agg(n='size').",
+   "kw:maxiter": "the optimiser iteration cap; both values are ceilings a converged fit does not reach.",
+   "kw:dtype": "a pandas dtype for a constructed string column.",
+   "kw:groups": "the cluster grouping vector, covered by the LADDER dismissal above.",
+   "kw:band_col": "band_syn and band_shuf are the registered FALSE controls' synthetic and shuffled band columns, built to fail; they are control arms, not specifications of the published estimate.",
+   "levels:3b5f74133a": "300 replications of a6's random-effect simulation control; a Monte Carlo index, not a specification.",
+   "levels:97a2691c31": "the random-effect standard deviations of a6's simulation control, which generates synthetic outcomes rather than estimating the paper's.",
+   "kw:band_at_building": "a switch of a6's synthetic-data generator, not of the estimator.",
+   "kw:band_effect": "a switch of a6's synthetic-data generator, not of the estimator.",
+   "kw:seed_off": "the seed offset of a6's simulation control; a Monte Carlo index."
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ }
+}

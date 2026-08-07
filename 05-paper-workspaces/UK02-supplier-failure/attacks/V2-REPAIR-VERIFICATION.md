@@ -666,3 +666,248 @@ manuscript itself. Both are one-line edits to a single file, with no rebuild req
 **still_submission_ready: false.** Closer than any previous pass: the abstract blocker is gone,
 the `.docx` is clean on every invariant, the withdrawal sweep is clean, all 54 reference markers
 resolve, every number in both letters reproduces, and this pass introduced nothing.
+
+---
+
+# Envelope pass, 2026-08-07
+
+ENVELOPE VERIFIER. Made none of these repairs. Every check scripted against the files on disk;
+no number below was read off a report. Sources: `attacks/ENVELOPE-CHECK.md`, `code/v2/a7.log`,
+`code/v2/a7_out.json`, `manuscript/MANUSCRIPT.md`, `manuscript/UK02.docx` (unzipped, every
+`word/*.xml` parsed run by run and paragraph by paragraph), `manuscript/response-to-reviewers.md`,
+`manuscript/cover-letter.md`, `manuscript/visual-abstract.py` and the rendered
+`visual_abstract.png`, `RESULTS.md`, `README.md`, `code/`, `code/v2/`, `data/processed/`,
+`03-journals/SUBMISSION-FACTS.md`. Shared venv, no git, no subagents, no re-estimation.
+
+**Verdict: 4 of 7 checks pass. NOT submission ready. Three new defects, one of them systemic
+across the manuscript, the .docx, the response letter and the graphical abstract.**
+
+## 1. The envelope finding in the manuscript and the .docx. FAIL.
+
+Present, and mostly well done. The space is defined in a new Section 5.5 paragraph (6,640 product,
+8 degenerate, 6,632 admissible, 6,393 computable, 168 and 71 skip reasons), Section 6.2 gives the
+true extremes 0.16 and 3,469 each beside its winning cell and explicitly refuses both as bounds,
+Section 8 and Section 9 carry the space, the Table C2 caption calls the 33 the deletion axis rather
+than the family, and `a7_envelope_space.py` is in the availability statement. All of it is in the
+`.docx`: `6,632`, `1.53 (1.16 to 2.02)`, `1.50 (1.02 to 2.22`, `106 of the 504`, `3,469`,
+`0.16 (SOQ`, `a7_envelope_space.py` and the certified 2.73 clause all match on exact string.
+
+**DEFECT 1. The 1.53 is attributed to the wrong space in eleven places, and the manuscript
+contradicts itself.**
+
+Ground truth, read out of `code/v2/a7.log` and `a7_out.json`, not out of the attack file:
+
+| Sub-space | identified cells | least-favourable identified | winning cell |
+|---|---:|---|---|
+| Full 6,632-cell space | 6,039 | **1.5013** (1.02 to 2.22), p 0.041 | SOQ, signed, dummy **out**, Poisson, drop 2020Q4 to 2022Q1 |
+| A3's 33 by every form, family, dummy, offset (504 fits) | 398 | **1.5013** (1.02 to 2.22), p 0.041 | the same cell |
+| Dummy **in**, inside the 33 | 210 | **1.5281** (1.16 to 2.02), p 0.00276 | SOQ, clipped, dummy in, Poisson, drop 2021Q3 to 2022Q2 |
+
+1.53 is the minimum of the third row only. It is quoted as the minimum of the first row in
+`MANUSCRIPT.md:18` (abstract), `:25` (Highlight 4), `:46` (Section 1), `:258` (Section 6.2 closing
+claim, "over the paper's own specification space"), `:357` (Section 8), `:373` (Section 9),
+`response-to-reviewers.md:5`, `:119`, `:191`, and `visual-abstract.py:177` with the rendered PNG;
+and as the minimum of the second row in `MANUSCRIPT.md:621` (Table C2 caption). Every one of those
+is in the `.docx` where it belongs to the manuscript.
+
+Only two sentences in the whole workspace state it correctly: `MANUSCRIPT.md:256` and the letter's
+addendum item 4 at `:19`, both of which give 1.50 over the whole space and 1.53 under the dummy-in
+restriction.
+
+That makes Section 8 and Section 6.2 flatly inconsistent inside the same document, on the same
+criterion, over the same named space:
+
+> 6.2: "The decision-relevant statistic is the least-favourable estimate whose 95% interval still
+> excludes 1.0. Over the whole space that is 1.50 (1.02 to 2.22, p = 0.041)"
+> 8: "Over the 6,632-cell space ... the least-favourable estimate whose interval excludes 1.0 is
+> 1.53 (1.16 to 2.02)"
+
+There is no reading on which both are right, and the error runs in the favourable direction. Most
+of the eleven name the winning cell, so an attentive referee can reconstruct the restriction, but
+Highlight 4, the Section 9 sentence and the graphical-abstract annotation name no restriction at
+all: the annotation reads "All 6,632 specifications: least-favourable identified estimate 1.53".
+This is the same class of error the pass existed to remove, a sub-space statistic presented as the
+space statistic, reintroduced one level down.
+
+Fix, and it is a small one. Either quote 1.50 with its cell wherever the 6,632 is named and keep
+1.53 for the dummy-in read as Section 6.2 already does, or write "under the cap dummy Section 5.1
+requires" into each of the eleven. The Table C2 caption needs the 504 figure corrected to 1.50 the
+same way. The abstract wording recommended by `ENVELOPE-CHECK.md` Section 5 carries this
+imprecision itself, so the attack file's recommendation is not a defence.
+
+Everything else in this check passes. No sentence quotes a single cell's interval as a bound over
+specifications: 0.16 and 3,469 are printed with their cells and refused as bounds in the same
+sentence, the star metric is left in the attack file as the repair report says, and the five
+excluded joint refits (9.42, 2.53, 5.69, 1.19, 0.71) are printed in Section 6.2 and flagged in
+Section 8, all five reproducing against `a7_out.json` to the digits printed.
+
+## 2. Every defect from every dated pass still closed. PASS.
+
+Scripted string checks over `MANUSCRIPT.md`, the reconstructed `.docx` body text, and both letters.
+
+| Pass | Defect | State |
+|---|---|---|
+| 1 | response letter asserts three withdrawn claims | closed |
+| 1 | Section 7.1 attributes all 26 failures to a cohort | closed, zero hits on either phrase |
+| 1 | duplicate author block | closed, block is paragraphs 2 to 4 only |
+| 1 | cover letter hyphens stripped | closed, 10 hyphens, title byte-identical |
+| 1 | Section 6.4 convicts Section 3.4 | closed, zero hits |
+| 1 | visual abstract panel 3 inverts the claim | closed, title reads "Hazard rises as the margin falls (SOQ)" and the curve descends |
+| 1 | four minors (artifact, parenthesis, fifteen orders, trough rate) | all closed |
+| 2 | false abstract length told to the editor | closed, see check 5 |
+| 3 | letter `:42` cites Section 7.1 for an EPG correction not there | closed, and properly |
+| 3 | letter `:44` cites Section 8 for the prepayment cap | closed |
+
+Pass 3 defect 1 was closed by doing the work rather than by moving the citation. Section 7.1 now
+contains "Energy Price Guarantee", "2022 to 2023", "taxpayer-funded" and a cross-reference to
+Section 3.5, and the new sentence introduces no fact Section 3.5 and reference `[42]` do not
+already carry. Pass 3 defect 2 was closed the cheap way: `response-to-reviewers.md:46` now cites
+Section 3.5 alone, and Section 8 still contains no occurrence of "prepayment", "safeguard" or
+"April 2017", which is now consistent. Nothing reopened.
+
+## 3. Withdrawal sweep, whole workspace. FAIL.
+
+Sixteen patterns plus nine envelope-specific ones over every `.md`, `.py`, `.csv`, `.json`, `.txt`
+and `.log` outside `.venv`, plus the `.docx` body text reconstructed from `document.xml`, plus
+`figures/` and `data/processed/`.
+
+Clean in `MANUSCRIPT.md`, `UK02.docx`, `README.md`, `code/`, `data/processed/`, `results/` and the
+figures. Every surviving hit was read in context and is legitimate: a phrase quoted in order to be
+withdrawn (`response-to-reviewers.md` addendum items 1 and 2, and its quotation of its own
+"within the 250 cap" in order to retract it), a verbatim referee heading (`depletion of
+susceptibles`, `Not a collinearity artifact` as a MINOR title), a corrective sentence
+(`MANUSCRIPT.md` on "the entrant pool was empty by 2022 Q1" restated as N <= 40, and on the
+retired 6.4 AIC), or a search pattern inside `code/v2/98_document_checks.py`. The repository's own
+sweep returns 0 surviving instances on five of six patterns and 5 on the cap-caused title, all
+five in the archived `manuscript/red-team/` reports, which correctly keep their original wording.
+
+**DEFECT 2. `manuscript/cover-letter.md` was not swept, and it still states the withdrawn scope.**
+
+Line 10, the paragraph that carries the paper's headline to the handling editor:
+
+> "That gradient was stress-tested by deleting the crisis window, and because there is no single
+> such window the paper reports the whole family: across all 33 contiguous three to eight quarter
+> deletions containing 2021 Q4 the point estimate stays above 1.6, and 7 of the 33 leave it
+> insignificant, so the sign is stable outside the episode and the significance is not."
+
+No mention of the covariate form, the count family, the cap dummy, the 6,632-cell space or the
+1.53. "the whole family" is exactly the phrase the envelope check retired, and over those same 33
+deletions 85 of 504 fits fall below 1.6 and 15 below 1.0. The file's mtime is 10:41; the abstract,
+Sections 1, 5.5, 6.2, 7.1, 8, 9, the Table C2 caption, the response letter, the visual abstract and
+the `.docx` were all rewritten between 14:04 and 14:10. The repair report's claim that "no unscoped
+'stays above 1.6' claim survives anywhere in the letter" is true of
+`manuscript/response-to-reviewers.md` and false of the cover letter, which is the first document
+an editor opens.
+
+Noted and not charged: `RESULTS.md:14` and `:123` carry the same unscoped statement. Rev 4 predates
+the envelope work, the response letter now says so in terms at `:5`, and the repair report lists it
+under not_fixed. A Rev 5 carrying the enumeration would close it properly.
+
+## 4. Numbers and reference markers in both letters against the manuscript. FAIL.
+
+Every numeric token in `response-to-reviewers.md` was extracted, normalised for `\times 10^{}`
+notation and thousands separators, and matched against `MANUSCRIPT.md`. Seven do not appear there:
+`249`, `250`, `303`, `315`, `93` and `11.80` and `3.6e-06`. Six are correct absences (the
+self-referential abstract-length arithmetic at `:170`, and the retired joint value the same line
+says is retired); `3.6e-06` is the manuscript's `$3.6 \times 10^{-6}$` under a different rendering.
+`cover-letter.md` has zero unmatched tokens and zero reference markers, and its title is
+byte-identical to `MANUSCRIPT.md:1`. Reference markers in the response letter resolve as the third
+pass recorded, and `[42]` at `:44` now has a live consequence in Section 7.1 to point at.
+
+The failure is not arithmetic. `response-to-reviewers.md:5`, `:119` and `:191` carry defect 1, and
+`:5` and `:119` contradict the same letter's own addendum item 4 at `:19`, which states 1.50 over
+the whole space correctly. `cover-letter.md:10` carries defect 2. A letter that disagrees with its
+own addendum, and a cover letter that disagrees with the abstract it introduces, are both the class
+of defect this file has recorded at every pass.
+
+## 5. Abstract word count and the cap. PASS on its terms.
+
+`response-to-reviewers.md:170` states 315 on the strictest convention (every whitespace-separated
+token, each symbol inside the four inline equations counted) and 303 counting each inline equation
+as one word. Recomputed from `MANUSCRIPT.md`: **315** and **303**. Exact, both conventions, and the
+four inline equations and the 66-word growth attribution are correct. The `.docx` abstract is the
+same text as the markdown abstract; the only word-level differences are the four OMML equations,
+which carry no `w:t` runs.
+
+No cap is asserted. The unsourced "within the 250 cap" is withdrawn in terms and the letter now
+asks the editor for a limit rather than guessing one, which is the right branch. See check 7 for
+what replaced it.
+
+## 6. The .docx. PASS.
+
+Parsed from the XML, not from a converter. 868 paragraphs, 1,538 runs.
+
+| Invariant | Value |
+|---|---|
+| Fonts | Times New Roman, 1538 of 1538 |
+| Colours | 000000, 1538 of 1538 |
+| Sizes | 32 half-points once (title), 24 for the other 1537 |
+| Superscript runs | 97, every one matching `[n]`, `[n,m]` or `[n-m]`; zero non-citation superscripts |
+| `footnoteReference` / `endnoteReference` | 0 / 0; `footnotes.xml` holds only the two separators, no text |
+| Author block | paragraphs 2 to 4 only, BodyText, centred, no duplicate |
+| Italic runs | 0 |
+| Bold runs | 51, all inside Heading2 (17) and Heading3 (34); none in body prose |
+| References | 54 entries, contiguous `[1]` to `[54]`, first-appearance order strictly ascending 1 to 54 with ranges expanded, cited set equals listed set |
+| Reference list position | paragraph 336, ahead of Appendix A at 391 |
+| Title | Heading1, `jc=center`, `ind left=right=1134` twips = 2.00 cm, 16 pt |
+| Abstract | heading and body at 567 twips = 1.00 cm, body `jc=both` |
+| Headings | 52, all 12 pt bold left except the title and the centred Abstract heading |
+| Body | 129 long prose paragraphs, all `jc=both`, none unjustified |
+| OMML equations / tables / images / sectPr | 134 / 12 / 3 / 1 |
+| Em dashes / en dashes | 0 / 0 in the text and 0 / 0 in the raw `word/*.xml` |
+| Hyphens | 1,039 against 1,042 expected from manuscript prose; hyphenated-type inventory identical bar the excluded front matter |
+| Minus signs U+2212 | 22 in text, 62 in raw XML, all equation and negative-margin content |
+
+Word-level similarity of `MANUSCRIPT.md` against the extracted text is 0.98121 over 167 diff
+blocks, only four of them longer than six words: the front-matter target-journal line, which is
+correctly excluded, and three display equations that render as OMML. The superscript count rose 96
+to 97 with the new `[42]` in Section 7.1; the OMML count rose 125 to 134 with the new inline
+`p \geq 0.05` and `p = 0.0028` terms. The converter did raise the citations itself, confirmed after
+the rebuild rather than assumed.
+
+## 7. New defects from this pass. THREE.
+
+Defects 1 and 2 above are both new and both introduced by this pass. The third:
+
+**DEFECT 3. `response-to-reviewers.md:170` replaces one unsourced publisher claim with another.**
+
+> "The journal's guide for authors was read in full and states no abstract word limit, and we found
+> no other publisher record of one".
+
+Nothing on disk supports the first clause. `03-journals/SUBMISSION-FACTS.md:127` records a full
+read of Energy Policy's guide for authors (56,182 characters) but scoped to fee terms, and states
+only that it found zero occurrences of "submission fee", "USD" and "non-refundable". No abstract
+limit is recorded anywhere in `03-journals/`, no cached copy of the guide exists in the repository,
+and a direct fetch of the guide returns HTTP 403, as it did for the third pass. The repair note is
+candid about this internally ("I did not have a live publisher source in this pass"), but the
+letter tells the editor the guide was read and says what it contains. An editor can check that
+claim against their own instructions in one click, which is the same exposure the 250 cap created.
+Fix: say what the repository can support, that no abstract limit could be sourced, and drop the
+assertion about what the guide states.
+
+Minor, not blocking. `attacks/ENVELOPE-CHECK.md`, written this round, carries 14 em dashes and 11
+en dashes against a house rule of zero in any file written. It is an attack record rather than a
+deliverable, so it sits with `audit/AUDIT.md` and `BLOCKERS.md` in the standing treatment, but it
+is a new file, so the rule reached it when it was written. Its dated postscript is accurate: every
+edit it lists is present in `MANUSCRIPT.md`, and no number in that file was altered.
+
+Nothing else broke. All Python in `code/` and `manuscript/` compiles, the certified 2.73 clause is
+present and unstrengthened in both files, 2.73 as "the least-favourable of the 16 full-sample
+cells" reproduces (16 cells, min 2.7299, max 4.8343), and the three registered family statistics
+(1.6103, 7 of 33, 21.2%) still reproduce to the digit.
+
+## 8. What must happen before the portal
+
+1. Correct the eleven 1.53 attributions. Quote 1.50 (1.02 to 2.22, p = 0.041) at SOQ, signed form,
+   dummy out, Poisson, 2020 Q4 to 2022 Q1 deleted wherever the 6,632 is named, and keep 1.53 for
+   the dummy-in read the way Section 6.2 already writes it. Table C2's caption needs the 504 figure
+   corrected the same way. Rebuild the `.docx` and regenerate the visual abstract.
+2. Sweep `manuscript/cover-letter.md`. Scope the 33-deletion sentence and add the space and the
+   least-favourable identified estimate, so the cover letter and the abstract say the same thing.
+3. Fix `response-to-reviewers.md:170`. State that no abstract limit could be sourced; drop the
+   assertion about what the guide for authors says.
+
+Optional and cheap: a RESULTS.md Rev 5 carrying the 6,632-cell enumeration, which would also close
+the unscoped floor at `:14` and `:123`.
+
+**still_submission_ready: false.**

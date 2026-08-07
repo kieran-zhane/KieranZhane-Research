@@ -173,8 +173,9 @@ ax.set_xlabel("cap wholesale allowance − market wholesale cost (£/yr)")
 ax.set_ylabel("failures per 100 supplier-months")
 ax.text(0.02, 0.99,
         f"HR {hr_lo:.2f} to {hr_hi:.2f} per £500/yr shortfall\n"
-        f"33 crisis deletions: HR stays above 1.6,\n7 of the 33 at p >= 0.05",
-        transform=ax.transAxes, fontsize=8, color=PURP, fontweight="bold",
+        f"33 crisis deletions, headline specification:\nHR above 1.6; 7 of 33 at p >= 0.05\n"
+        f"All 6,632 specifications: least-favourable\nidentified estimate 1.53",
+        transform=ax.transAxes, fontsize=7.4, color=PURP, fontweight="bold",
         ha="left", va="top")
 ax.annotate("same margin,\ndifferent outcome", xy=(-950, 3.0),
             xytext=(-560, 7.6), fontsize=7.2, color="0.4", ha="left",

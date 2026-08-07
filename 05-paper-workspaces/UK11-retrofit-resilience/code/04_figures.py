@@ -195,7 +195,11 @@ rt_path = os.path.join(PROC, "redteam_summary.json")
 if os.path.exists(rt_path):
     rt = json.load(open(rt_path))
     specs = [
-        ("LA + year FE\n(published headline)", "H1_twfe_baseline"),
+        # NB: this label must read "conventional estimate". The Rev 3 label
+        # "(published headline)" was withdrawn (round-2 R2 Minor 3, R3):
+        # nothing has been published and the label read as a prior-publication
+        # claim. Do not reinstate it.
+        ("LA + year FE\n(conventional estimate)", "H1_twfe_baseline"),
         ("+ region x year FE", "H2_twfe_region_x_year"),
         ("+ IMD x year", "H3_twfe_imd_x_year"),
         ("+ baseline FP x year", "H4_twfe_basefp_x_year"),
@@ -250,21 +254,42 @@ if os.path.exists(rt_path):
           f"{co[0]:+.2f} -> {co[-1]:+.2f})")
 
 # ==========================================================================
-# Figure 5 — Rev 4: the clean-controls null against the reclassification
-# band. Reads round2_summary.json (produced by 06_round2.py).
+# Figure 5 — Rev 5: the clean-controls cell AND its specification family,
+# against the reclassification band. Reads round2_summary.json (produced by
+# 06_round2.py) and attacks/envelope_check.json (produced by
+# attacks/envelope_check.py via _shared-tools/candidate_space.py).
 #
-# This figure carries the Rev 4 headline. It shows (a) the null on
-# PRE-DETERMINED controls only — no treatment-exposed regressor — and (b)
-# the band-EXCLUSION result: the estimate's CI lies entirely above the
-# reclassification band, i.e. the published local rate registers LESS than
-# the minimum mechanical reclassification local delivery would produce.
+# WITHDRAWN IN REV 5. The Rev 4 version of this figure asserted a
+# band-EXCLUSION result: that the clean-controls CI lay entirely above the
+# reclassification band, so the published local rate registered LESS than
+# the minimum mechanical reclassification. That was a family-wide claim made
+# from ONE cell of a 252-cell space. Over the 72 admissible clean-controls
+# cells the coefficient runs -1.3814 to +1.0807 and the deepest admissible
+# lower limit is -2.2944, so the family OVERLAPS the band. The fifth column
+# below is that family. Do not restore the exclusion reading.
 # ==========================================================================
 r2_path = os.path.join(PROC, "round2_summary.json")
+env_path = os.path.join(HERE, "..", "attacks", "envelope_check.json")
 if os.path.exists(r2_path) and os.path.exists(rt_path):
     r2s = json.load(open(r2_path))
     rt = json.load(open(rt_path))
     band_lo = rt["J_band_summary"]["min_pp"]
     band_hi = rt["J_band_summary"]["max_pp"]
+
+    # the derived specification family, read off the envelope-check artefact
+    fam = None
+    if os.path.exists(env_path):
+        ev = json.load(open(env_path))
+        narrow = [c for c in ev["all_cells"]
+                  if "region" in c["D_controls"]
+                  and "imd_avg_score" in c["D_controls"]]
+        fam = {
+            "n": len(narrow),
+            "b_lo": min(c["coef"] for c in narrow),
+            "b_hi": max(c["coef"] for c in narrow),
+            "L_lo": min(c["L"] for c in narrow),
+            "U_hi": max(c["U"] for c in narrow),
+        }
 
     specs5 = [
         ("LA + year FE\n(conventional estimate)",
@@ -282,17 +307,19 @@ if os.path.exists(r2_path) and os.path.exists(rt_path):
          rt["H5_twfe_full"]["p"], False),
     ]
 
-    fig, ax = plt.subplots(figsize=(6.5, 3.8))
+    n_cols = len(specs5) + (1 if fam else 0)
+    fig, ax = plt.subplots(figsize=(7.4 if fam else 6.5, 3.8))
     # the reclassification band, drawn as a negative-signed region
     ax.axhspan(-band_hi, -band_lo, color=SERIES2, alpha=0.13, zorder=0)
-    # place the band label in the band's empty right-hand region — the
-    # left-hand side carries the conventional estimate's error bar.
+    # place the band label along the band's empty FLOOR: the right-hand side
+    # now carries the specification-family column and the left the
+    # conventional estimate's error bar.
     ax.annotate(f"pure-reclassification band\n({band_lo:.2f} to {band_hi:.2f} pp"
                 f", sign-flipped)",
-                xy=(0.985, -band_lo), xytext=(0, -8),
+                xy=(0.30, -band_hi), xytext=(0, 6),
                 xycoords=("axes fraction", "data"),
                 textcoords="offset points", fontsize=6.8, color=INK2,
-                va="top", ha="right")
+                va="bottom", ha="left")
     ax.axhline(0, color=AXIS, linewidth=1.0)
 
     for i, (lab, c, s, p, is_head) in enumerate(specs5):
@@ -309,24 +336,54 @@ if os.path.exists(r2_path) and os.path.exists(rt_path):
         ax.annotate(f"{c:+.2f}\n{'p<0.05' if sig else f'p={p:.2f}'}",
                     (i, ypos), xytext=(0, off), textcoords="offset points",
                     ha="center", va=va, fontsize=7, color=INK2)
-    ax.set_xticks(np.arange(len(specs5)))
-    ax.set_xticklabels([s[0] for s in specs5], fontsize=7)
-    # mark the headline spec
+
+    labels = [s[0] for s in specs5]
+    if fam:
+        # the family is a RANGE over cells, not an estimate with a CI, so it
+        # is drawn as a bar (coefficient range) inside a whisker (the deepest
+        # and shallowest interval limits any admissible cell reaches).
+        x = len(specs5)
+        ax.vlines(x, fam["L_lo"], fam["U_hi"], color=INK2, linewidth=1.0,
+                  zorder=3)
+        ax.add_patch(plt.Rectangle((x - 0.16, fam["b_lo"]), 0.32,
+                                   fam["b_hi"] - fam["b_lo"],
+                                   facecolor="none", edgecolor=INK2,
+                                   linewidth=1.6, zorder=4))
+        ax.annotate(f"{fam['b_lo']:+.2f} to {fam['b_hi']:+.2f}\n"
+                    f"({fam['n']} cells)",
+                    (x, fam["U_hi"]), xytext=(0, 6),
+                    textcoords="offset points", ha="center", va="bottom",
+                    fontsize=7, color=INK2)
+        ax.annotate(f"interval limits reach {fam['L_lo']:+.2f}",
+                    (x, fam["L_lo"]), xytext=(0, -6),
+                    textcoords="offset points", ha="center", va="top",
+                    fontsize=6.8, color=INK2)
+        labels.append("Clean-controls family\n(all admissible cells)")
+
+    ax.set_xticks(np.arange(n_cols))
+    ax.set_xticklabels(labels, fontsize=7)
+    # mark the headline cell and the family
     ax.get_xticklabels()[2].set_color(SERIES1)
     ax.get_xticklabels()[2].set_fontweight("bold")
+    if fam:
+        ax.get_xticklabels()[-1].set_color(INK)
+        ax.get_xticklabels()[-1].set_fontweight("bold")
     style_ax(ax)
     ax.set_ylabel("Effect on official (LILEE) fuel-poverty rate\n"
                   "(pp per +100 ECO measures per 1,000 households)")
-    ax.set_xlim(-0.6, len(specs5) - 0.4)
+    ax.set_xlim(-0.6, n_cols - 0.4)
     ax.margins(y=0.20)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "Figure_5.png"))
     plt.close(fig)
-    # v2 adjudication item 2: the exclusion is read off the ANALYTIC
-    # interval, never off a bootstrap draw count.
-    deepest = r2s["S_band_exclusion"]["clean_controls"][
-        "deepest_effect_admitted_pp"]
-    print(f"Figure_5.png written (clean-controls null "
-          f"{r2s['O_clean_controls_headline']['coef']:+.3f}; band exclusion "
-          f"on the analytic interval: deepest effect admitted {deepest:.3f} "
-          f"pp against a band floor of {band_lo:.2f} pp)")
+    msg = (f"Figure_5.png written (clean-controls headline cell "
+           f"{r2s['O_clean_controls_headline']['coef']:+.3f}")
+    if fam:
+        msg += (f"; family over {fam['n']} admissible cells "
+                f"{fam['b_lo']:+.4f} to {fam['b_hi']:+.4f}, deepest lower "
+                f"limit {fam['L_lo']:+.4f}, against a band floor of "
+                f"{band_lo:.2f} pp: the family OVERLAPS the band, the "
+                f"Rev 4 exclusion is withdrawn")
+    else:
+        msg += "; envelope_check.json absent, family column omitted"
+    print(msg + ")")

@@ -248,3 +248,17 @@ Every dismissal is printed in `a7.log`. The three that could move the answer:
 Stated blind spots carried over from the tool (L1–L6): dimensions outside the three files
 parsed are invisible; `D_deletion` is runtime-derived (L3); continuous parameters are
 enumerated only at the values the code names, so 6,632 is a **lower bound** on the true space.
+
+---
+
+## 7. Postscript: the repair landed, 2026-08-07
+
+§5's statement that no manuscript file was edited describes the measurement pass only. The
+repair pass that followed on the same date applied the required edit and its consequences:
+the abstract carries the recommended replacement sentence plus the winning cell, and Highlight
+4, §1, §5.5 (a new paragraph defining the space), §6.2 (the form-independence claim scoped to
+the full sample, and a new paragraph giving the extremes, the identified reads and the 504-fit
+significance count with the cell beside each), §7.1, §8, §9, the Table C2 caption, the data and
+code statement, `manuscript/response-to-reviewers.md` (a new addendum item 4) and
+`manuscript/visual-abstract.py` were brought into line. `manuscript/UK02.docx` was rebuilt and
+passes the G4 self-check. No number in this file was changed by that pass.

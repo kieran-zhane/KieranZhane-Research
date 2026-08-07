@@ -1,5 +1,97 @@
 # UK-11 Results — "Do Retrofits Pay Their Way?"
 
+> ## Rev 5 WITHDRAWAL — read this before anything below it
+>
+> **Date** 2026-08-07. **Source** `attacks/ENVELOPE-CHECK.md`, computed by
+> `attacks/envelope_check.py` on `_shared-tools/candidate_space.py` v1.0.
+> **Everything below this box that treats the clean-controls interval as a
+> bound on the specification family is WITHDRAWN.** The estimates themselves
+> reproduce exactly; it is the bound reading of them that fails.
+>
+> **What was claimed.** That the deepest effect the clean-controls interval
+> admits is **0.300 pp**, below the 0.87 pp floor of the reclassification
+> band, so the published local rate registers less than the minimum
+> mechanical reclassification local delivery would produce.
+>
+> **What the specification family actually admits.** The four dimensions
+> `code/v2/a2_interval.py` varies were derived from that file by AST
+> inspection: 7 pre-determined control subsets, 3 treatment definitions,
+> 6 windows, 2 weightings. Product **252 cells, all admissible, all
+> computable, all computed.** Every extreme below is quoted with the cell
+> that produced it, controls · treatment · window · weighting.
+>
+> | Family | Extreme | Value | Winning cell |
+> |---|---|---|---|
+> | 252 cells (all pre-determined subsets) | min b | **−4.9987** (se 1.1325, p 1.4e−05) | `hh_census2021` · `cum_eco_dec` · 2021–2024 · hh-weighted |
+> | | max b | +2.7123 | `imd_avg_score` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
+> | | min L | **−7.2185** | `hh_census2021` · `cum_eco_dec` · 2021–2024 · hh-weighted |
+> | | max U | +4.2451 | `imd_avg_score` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
+> | 72 cells (§5.2's own clean controls) | min b | **−1.3814** (se 0.4658, p 0.0033) | `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 · hh-weighted |
+> | | max b | +1.0807 (se 0.4270, p 0.0119) | `hh_census2021`+`imd_avg_score`+`region` · `cum_eco_per1000_lag` · 2019–2022 · hh-weighted |
+> | | min L | **−2.2944** | `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 · hh-weighted |
+> | | max U | +1.9885 | `hh_census2021`+`imd_avg_score`+`region` · `cum_eco_dec` · 2019–2022 · hh-weighted |
+> | 24 cells (+ this paper's own lagged stock) | min b | **−1.1884** (se 0.3803, p 0.0020) | `imd_avg_score`+`region` · `cum_eco_per1000_lag` · 2021–2024 · hh-weighted |
+> | | min L | **−1.9338** | same cell |
+>
+> Counts: 97 of 252 significantly negative at 5%, 92 with b ≤ −0.87; 8 of 72
+> significantly negative, 19 with L ≤ −0.87; 4 of 24 significantly negative,
+> all four with b ≤ −0.87.
+>
+> **The published cell reproduces exactly**: `imd_avg_score`+`region` ·
+> `cum_eco_per1000_lag` · 2019–2024 · unweighted → b = +0.0755, se = 0.1913,
+> p = 0.6935, 95% CI [−0.2996, +0.4505], N = 1,776, 296 clusters. So does
+> §6.4's own annual-flow concession (−1.0123, −0.9790, −0.9282, −0.8990).
+> The harness is this paper's estimator on this paper's data.
+>
+> **The dimension that carries it is the window, and it was never varied.**
+> Holding §5.2's controls and this paper's own lagged cumulative stock:
+> 2019–2022 **+0.806** (p 0.033) unweighted and **+1.033** (p 0.012)
+> hh-weighted; 2019–2023 +0.318 / +0.445; **2019–2024 (published) +0.075
+> (p 0.694) / +0.129**; 2020–2023 +0.091 / +0.229; 2020–2024 −0.147 / −0.114;
+> **2021–2024 −0.963 (p 0.005) / −1.188 (p 0.002)**. The published estimate
+> is the mid-point of a monotone profile whose ends are significant at 5%
+> with opposite signs.
+>
+> **The star, measured.** A one-at-a-time star through the published cell
+> reaches 15 of 252 (5.95%) with range [−1.4041, +0.8059], and 10 of 72
+> (13.9%) with range [−0.9633, +0.8059]. True minima sit outside by 3.595 and
+> 0.418. The published 0.300 pp is not even a star extreme: it is the base
+> cell's own lower limit, 1 of 252 cells.
+>
+> **Is the deepest cell real or selection?** The paper's own zero-effect
+> construction (LA+year fitted values, σ = 1.0344, seed 0, 200 reps) says
+> both. Over 72 cells the deepest lower limit −2.2944 is reached by 36.5% of
+> zero-effect replications, which is why a max-over-cells limit should never
+> have been published as a bound in either direction. Over 24 cells the depth
+> is not selection noise: 0.5% of reps reach b ≤ −1.1884 and 3.5% reach
+> L ≤ −1.9338. Neither reading rescues the bound.
+>
+> **What replaces it, and what does not.** The honest statement is that
+> **this design cannot bound the metric effect.** It is NOT that the effect
+> is probably small, and NOT a vaguer null. The band [0.87, 3.88] now lies
+> *inside* what the family admits rather than clear of it, so it is neither
+> excluded nor confirmed. The measurement argument is untouched and now
+> carries the paper: the LILEE indicator cannot separate genuine welfare
+> improvement from definitional reclassification, which is a definitional
+> claim resting on the published construction of the indicator and the
+> published methodology of the small-area model, not on the null.
+>
+> **Why this workspace missed it.** `code/v2/a2_interval.py` already
+> enumerates these 252 cells and `results/v2_a2.json` already records the
+> −7.218 lower limit. A2's admissibility gate applied a threshold calibrated
+> for a *single* interval (`WEAK = 0.60`) to a *max-over-252-cells* statistic;
+> under its own zero-effect control the max reached 2.31, the gate failed, and
+> the attack was filed `UNTESTED (attack inadmissible)`. The gate was wrong,
+> not the sweep.
+>
+> **Known blind spots** (`ENVELOPE-CHECK.md` §10): only six files were
+> parsed; `code/05_redteam.py` could not be audited because
+> `candidate_space.py` raises `TypeError` rather than `DiscoveryError` on its
+> module-level `hdr = None` (a bug in the shared tool, reported there); three
+> of the four dimensions are runtime-derived; and one treatment level known to
+> be missing, `eco_flow_per1000_lag` at `code/03_analysis.py:104`, would widen
+> the space. **252 is a lower bound on the true space.**
+
 **Rev 4 — post-round-2 computations** (second G5 red team: three fresh
 *Ecological Economics* referees; see `manuscript/red-team/round2-*` and
 `05-paper-workspaces/ADJUDICATIONS.md` **§A6 and §A7**, both binding.
@@ -51,7 +143,17 @@ that does not touch the inference; see Section R).
 >   phrase "a true effect of conventional magnitude" described a run that
 >   imposed −1.0; it now describes a run that imposes −1.759.
 >
-> **The band is now used in its FALSIFIABLE direction** (§A7.3), and after the
+> **[WITHDRAWN IN REV 5 — see the box at the top of this file. The paragraph
+> below is retained as the record of what was claimed, not as a result. The
+> exclusion fails at admissible cells: over §5.2's own 72 clean-controls
+> cells the coefficient reaches −1.3814 (p 0.0033) with an interval reaching
+> −2.2944 at `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 ·
+> hh-weighted, so the interval CONTAINS the band rather than sitting clear of
+> it. The cumulative-stock retreat below is also false: the concession varied
+> the treatment holding the window at 2019–2024; varying the window on the
+> cumulative stock breaks it.]**
+>
+> ~~**The band is now used in its FALSIFIABLE direction** (§A7.3), and after the
 > v2 adjudication it is stated on the interval rather than on a bootstrap
 > count: the deepest effect the clean-controls interval admits is **0.300 pp**
 > (full battery 0.164 pp), so every reclassification floor above 0.300 pp is
@@ -59,7 +161,7 @@ that does not touch the inference; see Section R).
 > local rate registers **less than the minimum mechanical reclassification**
 > local delivery would produce — an out-of-sample confirmation of the §5.1
 > transmission model (Section S) — for the **cumulative-stock** treatment and
-> not for the annual flow. Band *containment*, as used in Rev 3 §6.4, is
+> not for the annual flow.~~ Band *containment*, as used in Rev 3 §6.4, is
 > near-unfalsifiable and is demoted: the floor is a grid choice, not a
 > computed bound.
 >
@@ -410,21 +512,31 @@ placebos. "Clean pre-trends" is withdrawn.
   full battery (+0.18 pp, n.s.). Bars are 95% confidence intervals from
   LA-clustered standard errors; filled markers are significant at 5%.
   *Rev 4:* regenerated with the corrected `hdfe()` dof (two CIs are ~0.3%
-  narrower; nothing else moves). The x-axis label "(published headline)" is
-  replaced by "(conventional estimate)" — nothing has been published, and the
-  Rev 3 label read as a prior-publication claim (round-2 R2 Minor 3, R3).
-- **Figure_5.png** (new in Rev 4) — *The clean-controls null, and the
-  exclusion of the reclassification band.* Same estimand and units as Figure
-  4, under four specifications: the conventional estimate (−1.76 pp); +
-  region × year FE (−0.92 pp); the **clean-controls headline** (region × year
-  FE + IMD × year, pre-determined controls only: **+0.08 pp, p = 0.69**,
-  emphasised); and the full battery (+0.18 pp, n.s.). The shaded region is
-  the pure-reclassification accounting band (0.87–3.88 pp, sign-flipped to
-  the coefficient's scale). The figure carries the Rev 4 headline and the
-  Section S result at a glance: the conventional estimate sits **inside** the
-  band, while both null specifications' confidence intervals lie **entirely
-  above** it — the published local rate registers *less* than the minimum
-  mechanical reclassification. Bars are 95% CIs from LA-clustered SEs.
+  narrower; nothing else moves). *Rev 5 (2026-08-07): the label fix declared
+  in Rev 4 had never reached the PNG.* `code/04_figures.py` L198 still
+  hard-coded `"LA + year FE\n(published headline)"`, so the rendered figure,
+  and the copy embedded in `manuscript/UK11.docx`, still carried the
+  withdrawn label. The source line is now `"(conventional estimate)"` with a
+  do-not-reinstate comment, and both the PNG and the .docx are rebuilt from
+  it. Nothing has been published; the Rev 3 label read as a
+  prior-publication claim (round-2 R2 Minor 3, R3).
+- **Figure_5.png** (new in Rev 4; **rebuilt in Rev 5**) — *The clean-controls
+  specification family overlaps the reclassification band.* Same estimand and
+  units as Figure 4, under four single specifications estimated over 2019–2024:
+  the conventional estimate (−1.76 pp); + region × year FE (−0.92 pp); the
+  clean-controls headline **cell** (region × year FE + IMD × year,
+  pre-determined controls only: +0.08 pp, p = 0.69); and the full battery
+  (+0.18 pp, n.s.). **A fifth column, new in Rev 5, is not a specification but
+  the family**: the coefficient range over all 72 admissible clean-controls
+  cells, −1.38 to +1.08, drawn as a box, inside a whisker marking the deepest
+  and shallowest interval limits any admissible cell reaches, −2.29 and +1.99.
+  The shaded region is the pure-reclassification accounting band (0.87–3.88 pp,
+  sign-flipped). *Rev 4 claimed both null intervals lay entirely above the
+  band; that reading is WITHDRAWN.* The family overlaps the band, so these
+  statistics neither exclude nor confirm pure reclassification. The family
+  numbers are read at draw time from `attacks/envelope_check.json`, so the
+  figure cannot drift from the envelope check. Bars on the four single
+  specifications are 95% CIs from LA-clustered SEs.
 
 ## Methodological notes (honesty items)
 
@@ -791,7 +903,7 @@ N = 1,776; 296 clusters; 341 absorbed parameters across **9 FE components**.
 
 **The null stands on clean controls alone, with 91% of the full battery's precision** (se 0.1913 vs 0.1732). **This is the Rev 4 headline.** The full battery is retained with its baseline-FP arm explicitly flagged as treatment-exposed.
 
-**What the CI admits, stated plainly.** The clean-controls interval still admits effects to **−0.29956 pp** per 100 measures/1,000 hh — **all but 0.300 pp, a fifth of the conventional estimate** (0.29956 / 1.759 = 1/5.87; a sixth would be 0.29317, which the interval does not support, v2 adjudication item 4). The paper's abstract claim that naive evaluation "recovers targeting rather than any effect" overstates this: what the design establishes is *non-separability* plus a null **quoted with its interval**. A rigorously defended null is quoted with its CI wherever it is claimed (§A7.7).
+**What the CI admits, stated plainly, and what it does not.** The clean-controls interval at the **published cell** admits effects to **−0.29956 pp** per 100 measures/1,000 hh (0.29956 / 1.759 = 1/5.87; a sixth would be 0.29317, which that interval does not support, v2 adjudication item 4). **Rev 5: this is a property of one cell and was wrongly carried as a family bound.** Over the 72 cells of §5.2's own clean-controls definition the deepest admitted effect is **2.2944 pp** at `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 · hh-weighted, not 0.300. The phrase "a fifth of the conventional estimate" is withdrawn wherever it appears. A null quoted with its interval is still only a null at its own cell; the family here is not null, with 8 of 72 cells significantly negative.
 
 ## Q. The null is not a no-variation artefact (§A7.1)
 
@@ -883,10 +995,19 @@ paper's own calibrated σ, 18.0% of replications put at least one draw at or
 below the floor, so `0 of 999` is not reproducible in worlds where the claim is
 true (`results/v2_a1.json`). What the bootstrap establishes here is that its
 standard errors bracket the analytic ones (0.1832 vs 0.1913 clean; 0.1750 vs
-0.1732 battery), i.e. the covariance check. **The exclusion is stated on the
-interval instead: B\* = 0.2996 pp is the deepest effect any of the four limits
-admits, so every reclassification floor above 0.300 pp lies outside** —
-including the 0.87 pp grid floor.
+0.1732 battery), i.e. the covariance check. That covariance check stands, and
+is all this bootstrap establishes.
+
+**Rev 5 WITHDRAWAL.** ~~The exclusion is stated on the interval instead:
+B\* = 0.2996 pp is the deepest effect any of the four limits admits, so every
+reclassification floor above 0.300 pp lies outside — including the 0.87 pp grid
+floor.~~ Both rows above are properties of **two cells** of a **252-cell**
+family, and the "four limits" are four cells, not four families. Over the 72
+cells satisfying §5.2's own clean-controls definition the deepest limit is
+**−2.2944** at `imd_avg_score`+`region` · `cum_eco_dec` · 2021–2024 ·
+hh-weighted, whose coefficient is −1.3814 (se 0.4658, p 0.0033). 19 of those 72
+cells have L ≤ −0.87. The reclassification floor is **not** excluded. See the
+Rev 5 box at the top of this file.
 
 | Quantity | Computed | R2 stated | Verdict |
 |---|---|---|---|
@@ -894,15 +1015,15 @@ including the 0.87 pp grid floor.
 | Bootstrap se (full battery) | **0.1750** | 0.1757 | **AGREE** |
 | Share of draws below zero | **13.5%** | 13.8% | **AGREE** |
 
-**The data REJECT the hypothesis that the published local rate registers even the minimum mechanical reclassification from local delivery.** The local rate registers **less than** minimum mechanical reclassification. This is an **out-of-sample confirmation of the §5.1 transmission model** — the small-area model predicts LA rates from static attributes constrained to regional totals, so an authority's own delivery has no direct pathway into its own published rate — and it is conditional on the battery not over-absorbing, which **Section Q establishes**. The analytic and bootstrap inferences bracket each other (0.173 vs 0.175), so the result does not depend on the hand-rolled vcov.
+**WITHDRAWN IN REV 5.** ~~The data REJECT the hypothesis that the published local rate registers even the minimum mechanical reclassification from local delivery. The local rate registers **less than** minimum mechanical reclassification. This is an out-of-sample confirmation of the §5.1 transmission model.~~ The rejection was computed at one cell and asserted over a family; over §5.2's own 72 clean-controls cells it fails, and 19 of them have lower limits at or below −0.87. The §5.1 transmission model is **not** confirmed out of sample here. It rests on the published methodology of the small-area model, which states that LA rates are predicted from static attributes constrained to regional totals, and that documentary basis is unaffected. What survives from this section: the analytic and bootstrap inferences bracket each other (0.173 vs 0.175), so the covariance does not depend on the hand-rolled vcov, and Section Q's over-absorption diagnostics hold at the headline cell.
 
-**Two v2 conditions on that sentence.** (1) It is a statement about the **cumulative-stock** treatment. On the **annual flow**, inside the paper's own control space (region × year FE + IMD × year) over 2019–2024, the four cells of the v2 A2 sweep return lower limits of **−1.012, −0.979, −0.928 and −0.899**, all below the 0.87 floor: the flow point estimates are small (−0.24 to −0.40) but their SEs are 0.29–0.35 against 0.19 for the stock, so it is interval width and not effect size that crosses the floor (`results/v2_a2_cells.csv`). Carried into §6.4. (2) The band's floor rests on an **unpublished** pre-treatment share `f`; the abstract and §1 now say so, as §6.4 always did.
+**The v2 conditions were the right instinct and the wrong shelter.** (1) The withdrawn sentence was conditioned on the **cumulative-stock** treatment because on the **annual flow**, inside the paper's own control space over 2019–2024, the four cells return lower limits of **−1.012, −0.979, −0.928 and −0.899**, all below the 0.87 floor (`results/v2_a2_cells.csv`). That concession varied the **treatment** while holding the **window** at 2019–2024. Varying the window instead, on the cumulative stock, breaks the claim on **both** cumulative definitions: at 2021–2024 the clean-controls coefficient is −0.963 (p 0.005) unweighted and −1.188 (p 0.002) hh-weighted on the lagged stock, and −1.3814 (p 0.0033) on the contemporaneous stock. The retreat to "it holds for the cumulative stock, the treatment used throughout" is therefore also withdrawn. (2) The band's floor rests on an **unpublished** pre-treatment share `f`; that remains true and is now the surviving point rather than a caveat on an exclusion.
 
 ### Containment is near-unfalsifiable; exclusion is the falsifiable result (stated against our own interest)
 
 Rev 3 deployed the band in its **containment** direction (§6.4: "the −1.76 headline lies inside the band"). **That use is weak and close to irrefutable.** The band spans a factor of **4.5**, and **its floor is a grid choice** (s = 0.3, f = 0.5 — the lowest cell of a sensitivity grid we chose), not a computed bound. With s = 0.2 or f = 0.3 the floor drops toward ~0.3, and then essentially any conventional estimate in this literature would be "inside" it. Containment is demoted to an illustrative magnitude comparison.
 
-**Exclusion is falsifiable and is the result to lead with.** Note the asymmetry runs *against* us, honestly: a **lower** floor would make exclusion **harder** to establish. The exclusion result is therefore not an artefact of a conveniently high grid floor — it is established at the floor the grid actually produces, and three of the paper's own estimates fall below that floor (the controlled long difference, −0.60 per 100; the clean spec, +0.08; the full battery, +0.18).
+**WITHDRAWN IN REV 5.** ~~Exclusion is falsifiable and is the result to lead with. The exclusion result is not an artefact of a conveniently high grid floor — it is established at the floor the grid actually produces, and three of the paper's own estimates fall below that floor.~~ Exclusion was indeed the falsifiable direction, and it was falsified: not by a lower floor but by admissible cells of the paper's own specification family whose coefficients are deeper than the floor and whose intervals contain the band. The three estimates listed as falling below the floor are three cells of 252. **Neither containment nor exclusion is the result to lead with.** The result to lead with is that the family admits both, so these statistics cannot adjudicate, and the measurement argument carries the paper instead.
 
 Wording (round-2 R2 Minor 3, R3): **"statistically indistinguishable from pure definitional reclassification" must go** from the abstract, Highlights and §6.4. The band has no sampling distribution; containment of a point estimate is arithmetic, not a test. "Quantitatively indistinguishable" is defensible; the CI-overlap statement ([−2.38, −1.14] lies inside the band) does hold.
 
