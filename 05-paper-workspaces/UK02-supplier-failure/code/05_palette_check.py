@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""05_palette_check.py — computable colour-vision-deficiency check for the figure palettes.
+"""05_palette_check.py: computable colour-vision-deficiency check for the figure palettes.
 
 Simulates protanopia and deuteranopia with the Machado, Oliveira & Fernandes
 (2009) severity-1.0 matrices (doi:10.1109/TVCG.2009.113), converts to CIE Lab
 (D65) and reports the minimum pairwise deltaE (Euclidean Lab distance) per
-figure colour set. Target: >= 12 under every simulation (secondary encodings —
-line styles / direct labels — are used in the figures regardless).
+figure colour set. Target: >= 12 under every simulation (secondary encodings (
+line styles / direct labels) are used in the figures regardless).
 
 The numbers quoted in RESULTS.md section 6 are produced by running this script.
 """

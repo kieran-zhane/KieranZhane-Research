@@ -141,3 +141,178 @@ directional wording fault rather than a wrong number.
 
 None of these touches a finding, a target journal or a results object. Ecological Economics remains
 the honest target on the adjudication's own ladder note, once they are done.
+
+---
+
+# UK-11 second-pass re-verification
+
+Re-verified 2026-08-07 by the RE-VERIFIER, who made none of these repairs and made no edit to
+the paper. Every check below was scripted against `manuscript/MANUSCRIPT.md`, the extracted
+`word/document.xml`, `word/footnotes.xml` and `word/comments.xml` of `manuscript/UK11.docx`,
+`manuscript/cover-letter.md`, `manuscript/response-to-reviewers.md`, `RESULTS.md`, the results
+objects, and an os.walk of the whole workspace. The second-pass report was treated as a claim,
+not as evidence.
+
+**Verdict: NOT submission ready.** All four blockers of the first pass are genuinely fixed, and
+the seven self-swept items are real. One new defect was introduced, in the same class the first
+pass was warned about: fixing one end of a cross-reference without the other. One pre-existing
+numeric defect that both passes walked past is recorded so it is not walked past a third time.
+
+## A. The four blockers
+
+1. **Two-sided magnitude bound. FIXED.** "no larger in magnitude", "0.300 pp only" and
+   "rules out all but": 0 instances in MANUSCRIPT.md and 0 in the docx. Seven instances of
+   "the deepest effect ... admits is 0.300", at abstract L5, Highlight 4 L14, section 1 L33,
+   6.4 L294, Figure 5 L300, 7.1 L351 and 9 L399, plus "rules out any reduction deeper than"
+   twice in 6.2 (L221, L225) and "admits nothing deeper than" at L302. Counts identical in the
+   docx. The bound is arithmetically right: clean-controls CI [-0.29956, +0.45051] from
+   coef 0.0754788, se 0.1913440, so the deepest reduction admitted is 0.300 pp and the full
+   battery's is 0.164 pp (0.16418).
+2. **Section 6.5 group-time sentence. FIXED.** "the one that clears significance" is gone.
+   L331 now reads "Two of the three clear five per cent". Recomputed from
+   `redteam_summary.json` K5 and `round2_summary.json` P: landlord pooled -0.22261 / 0.14661,
+   z 1.518, p 0.129, does not clear; arrears -0.24845 / 0.12151, z 2.045, p 0.041, clears;
+   mortgage -0.13081 / 0.025893, z 5.05, p < 0.001, clears. Ceiling ratios 0.24845/0.12289 =
+   2.02 (inside 3x) and 0.13081/0.0371746 = 3.52 (outside 3x). Both stated figures are right,
+   and L331 explicitly distinguishes the CS ATTs from the full-battery coefficients at 2.47,
+   7.35 and 1.73, so it does not contradict L329. Mirrored at `RESULTS.md` line 936.
+3. **Live pipeline artefact. FIXED, and verified the hard way.** The amended
+   `S_band_exclusion_verdict` expression was extracted from `code/06_round2.py` and evaluated
+   against the stored `S_band_exclusion` values and band floor 0.871064. The result is
+   byte-identical to `data/processed/round2_summary.json` line 311: 823 characters, equal on
+   ==, 0 em dashes, 0 "999", 0 "draws", 0 "zero of". The hand patch is exactly what a re-run
+   would write. `code/04_figures.py` line 325 onward now prints the analytic interval and no
+   draw count. All 18 Python files in `code/`, `code/v2/` and `manuscript/` parse; all three
+   processed JSON objects load.
+4. **Reference order. FIXED.** 64 entries, contiguous [1] to [64], list at L409 and Appendix at
+   L539 in the markdown, paragraphs 451 and 516 in the docx. 85 in-text bracket groups,
+   105 individual markers, first-appearance sequence is exactly 1, 2, 3, ..., 64 with zero
+   descents in both the markdown and the docx. Nothing cited that is unlisted, nothing listed
+   that is uncited. The five moved entries land on their citation contexts: [60] TS054 at
+   L89 and L327, [61] Family Spending at L91 and L341, [62] Green Homes Grant voucher release
+   at L92, [63] Robinson 1950 at L109, L167 and L383, [64] Understanding Society at L393.
+
+## B. Dashes and hyphens
+
+Counted per character class, not by eye.
+
+| Deliverable | em U+2014 | en U+2013 | other dash forms | hyphen | per 1k words |
+|---|---|---|---|---|---|
+| MANUSCRIPT.md | 0 | 0 | 0 | 1004 | 59.1 |
+| UK11.docx (w:t and m:t) | 0 | 0 | 0 | 773 | 33.2 |
+| cover-letter.md | 0 | 0 | 0 | 9 | 24.9 |
+| response-to-reviewers.md | 0 | 0 | 0 | 180 | 56.8 |
+
+Checked U+2011, U+2012, U+2015, U+2043, U+2053, U+2E3A, U+2E3B, U+FE58, U+FE63 and U+FF0D as
+well; all zero. The U+2212 characters (125 in the markdown, 139 in the docx, 18 in the response)
+are mathematical minus signs. The markdown's 1004 hyphens are 213 in table separator rows,
+11 inside inline maths and 780 in prose; the docx's 773 is the same prose population, so nothing
+was stripped in the rebuild. The cover letter's nine hyphens are all restored compounds and the
+letter reads correctly without further ones. The en-dash-to-"to" conversion in the response did
+not damage any compound: every " to " in that file is either a numeric range or ordinary English,
+and "region to year", "Callaway to", "two to way" and similar return zero.
+
+## C. Withdrawal sweep, whole workspace
+
+os.walk over every .md, .py, .json, .csv, .txt and the docx, excluding only .venv and
+__pycache__, for eight withdrawn or superseded strings.
+
+- "excludes the entire band": 0 in the submission package, 0 in `code/06_round2.py`,
+  `code/04_figures.py`, `data/processed/`, `figures/`, `RESULTS.md`, `README.md`, `BLOCKERS.md`.
+  Survivors are `attacks/ATTACK-REGISTER-V2.md`, `attacks/V2-ADJUDICATION.md`, this file, and
+  `manuscript/red-team/round2-referee-2-econometrician.md`. Audit trail.
+- "0 of 999" or "zero of 999" as an exclusion test: 0 in the submission package and 0 in every
+  live pipeline file. `code/v2/99_collect.py` and `results/v2_results.json` carry it inside the
+  claim-under-test label, which is the attack register's own wording. `RESULTS.md` keeps the
+  count under an explicit not-a-test label. Audit trail.
+- "a sixth": 0 in the manuscript and docx. Survivors are the register, the run report, the
+  adjudication, a docstring in `code/v2/a4_robustness.py`, the objects it writes, one archived
+  referee report, and `README.md` describing the correction itself. Audit trail.
+- "calibrated from published inputs": 0 outside two archived referee reports and the adjudication.
+- "infeasible as treatment effects" for landlord and mortgage: 0 in the manuscript and docx.
+  `response-to-reviewers.md` carries it four times, each retaining s.21 and withdrawing the other
+  two. `RESULTS.md` withdraws. Survivors are the v2 attack scripts and their outputs.
+- "above the band's floor" and "well above the reclassification floor": 0 everywhere.
+  Figure 5's caption keeps "lies entirely above the reclassification band", which is the
+  coefficient axis and is disambiguated in the same caption by "sign-flipped to the coefficient's
+  scale" and "shallower than the band's 0.87 pp floor". Not a contradiction.
+- `figures/Figure_5.png` carries only the band label "pure-reclassification band (0.87 to 3.88 pp,
+  sign-flipped)". `manuscript/visual_abstract.png` and `visual-abstract.py` render "The deepest
+  effect the null's interval admits is 0.300 pp, below the 0.87 pp floor", which is the abstract's
+  current wording, so the figure did not need a rebuild.
+
+## D. Cross-section consistency
+
+Title, keywords, JEL codes, abstract, five highlights, section 1, 6.2, 6.4, Figure 5, 6.5, 7.1, 9,
+the cover letter and the response all state one thing: the deepest effect the interval admits is
+0.300 pp, shallower than the 0.87 pp floor. The cover letter's title string matches the manuscript
+title character for character. The cover letter's spec label is now correct: "On controls fixed
+before delivery began" against the clean-controls interval, not "a full battery", whose
+coefficient is +0.175.
+
+## E. Docx build
+
+- `word/footnotes.xml` carries ids 0 and -1 only; 0 `w:footnoteReference` and 0
+  `w:endnoteReference` in the body; `word/comments.xml` holds 0 comments. No content footnotes.
+- Author block appears exactly once: one "Kieran Zhane", one "Independent Author", one
+  "kieranzhane@gmail.com".
+- Every `w:rFonts` is Times New Roman; every `w:color` is 000000. Title 16pt (sz 32), centred,
+  `w:ind w:left="1134"` (2cm). Abstract `w:ind w:left="567"` (1cm). 674 body paragraphs, of which
+  zero long non-table paragraphs are anything but `jc=both`. 42 headings; the two that are not
+  12pt bold left are the title and the centred "Abstract", both pre-existing.
+- 85 superscript runs, 0 of them anything but an [n] or [n,m] marker, and the sequence of the 85
+  runs is identical to the sequence of the 85 markdown bracket groups. All 64 reference-list
+  labels are plain.
+- 111 OMML equations, 16 native tables, 5 embedded images.
+- Fidelity: every markdown prose line of 80 or more alphanumeric characters appears verbatim in
+  the docx text, and no long docx paragraph is duplicated.
+
+## F. New defect introduced by this pass
+
+**The reference renumbering was not carried into `manuscript/response-to-reviewers.md`, which is
+a submission deliverable and was correct before the renumbering.** Four stale numbers:
+
+| line | text | now points at | should be |
+|---|---|---|---|
+| 32 | "ONS Family Spending decile tables ... added as reference [64]" | Understanding Society | [61] |
+| 108 | "(Census 2021 TS054, reference [63])" | Robinson 1950 | [60] |
+| 123 | "- [63] ONS Census 2021 table TS054 (Tenure)" | Robinson 1950 | [60] |
+| 124 | "- [64] ONS Family Spending workbook 1 (FYE 2025), Table 3.1" | Understanding Society | [61] |
+
+Before the renumbering, TS054 was [63] and Family Spending was [64], exactly as the response
+states; the first-pass report records them at markdown lines 89 and 91 under those numbers. So
+the response was right and this pass made it wrong. Four edits, no rebuild needed, the docx is
+not affected.
+
+## G. Pre-existing, still open
+
+1. **The clean-controls coefficient is printed one unit too high in the last digit.** The stored
+   value is 0.0754788 (`round2_summary.json` `/O_clean_controls_headline/coef`, and identically
+   in `/S_band_exclusion/clean_controls/analytic_coef`, `/Q_treatment_variance_retained/...`,
+   and `results/v2_a1.json`), which is +0.075 at three decimals. MANUSCRIPT.md prints **+0.076**
+   at section 1 L33, section 6.2 L202 and Table 4 L212, and the docx and
+   `response-to-reviewers.md` follow it. `cover-letter.md` prints +0.075. The abstract's +0.08
+   and the CI [-0.300, +0.451] are both right, and L598's +0.076 is a different quantity
+   (arrears full battery, 0.075784) and is right. This is present in the pre-second-pass docx
+   build, so it is not repair-introduced, but a deliverable disagrees with its own archived
+   results object and with its own cover letter at the precision printed.
+2. `references/verified.csv` still lists TS054 as ref 63 and Family Spending as ref 64, and its
+   numbering has never matched the manuscript's for the other data sources (45 to 50 against 57
+   to 64). Internal register, pre-existing drift, now stale for those two as well.
+3. `code/06_round2.py` still carries about 30 em dashes in comments and in three strings
+   (`S_falsifiability_note`, `R_disagreement_with_r2`, `R_verdict`), `code/04_figures.py` one in
+   a comment, and `RESULTS.md` its en and em dashes. Internal pipeline records, none reaching a
+   deliverable. Same ruling as the first pass.
+4. The asymmetry the first pass flagged as an aside, applying the 3x ceiling disposal to the CS
+   mortgage ATT in the round that withdrew it elsewhere, is untouched and remains a judgement
+   for the adjudication rather than a defect.
+
+## H. What has to happen before this goes to a portal
+
+1. `manuscript/response-to-reviewers.md` lines 32, 108, 123 and 124: [63] to [60] and [64] to
+   [61]. Four edits, no rebuild.
+2. Decide +0.075 against +0.076 and make the manuscript, the docx and the response agree with the
+   results object and the cover letter. If +0.075, that is three edits in MANUSCRIPT.md, two in
+   the response, and a docx rebuild.
+
+Neither touches a finding, a results object or the target journal.

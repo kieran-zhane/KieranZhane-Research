@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""02_clean.py — build the processed analysis tables from the raw downloads.
+"""02_clean.py: build the processed analysis tables from the raw downloads.
 
 Inputs  (data/raw/):  ofgem_*.csv, supplier_failures.csv, supplier_census_named.csv
 Outputs (data/processed/):
@@ -14,13 +14,13 @@ Unit conventions:
   gas day-ahead is published in p/therm; converted to GBP/MWh with 1 therm = 29.3071 kWh
   cap 'wholesale allowance' and 'total' are GBP/year for a typical dual-fuel DD customer
   market wholesale cost proxy = ELEC_TDCV MWh elec + GAS_TDCV MWh gas per year, on the
-  CURRENT-TDCV basis (2.7 / 11.5 MWh) — this matches the Ofgem data-portal cap series,
+  CURRENT-TDCV basis (2.7 / 11.5 MWh); this matches the Ofgem data-portal cap series,
   which restates every cap period at current TDCVs (audit correction C2; see the constant
   definition below for the verification against published cap levels).
 
 Rev 3 (post-red-team) additions:
   - momentum_gap_gbp: market wholesale cost minus its strictly-backward trailing average
-    (6- and 12-month windows) — a CAP-FREE price-momentum analogue of the squeeze, defined
+    (6- and 12-month windows), a CAP-FREE price-momentum analogue of the squeeze, defined
     over the whole 2016-2025 sample, for the momentum horse race (referees 1 and 3).
   - census_quarterly gains market_wholesale_cost_gbp / cap_wholesale_gbp (for the
     cost-vs-allowance reparameterisation and the margin-restriction test) and
@@ -40,7 +40,7 @@ PROC.mkdir(parents=True, exist_ok=True)
 THERM_MWH = 29.3071 / 1000.0          # MWh per therm
 # Typical Domestic Consumption Values, MWh/year. The Ofgem data-portal cap
 # series restates ALL cap periods at the CURRENT TDCVs (2,700 kWh electricity,
-# 11,500 kWh gas) — verified in the 2026-07 audit against published cap levels
+# 11,500 kWh gas), verified in the 2026-07 audit against published cap levels
 # (e.g. Apr-2019 published GBP 1,254 at then-TDCVs vs portal GBP 1,159 restated).
 # The market-cost side of the squeeze must therefore use the same basis.
 ELEC_TDCV, GAS_TDCV = 2.7, 11.5       # MWh/year, current TDCV basis (matches portal cap series)
@@ -174,7 +174,7 @@ ee["quarter"] = pd.PeriodIndex(ee["label"].str.replace(" ", ""), freq="Q")
 ev_dom["quarter"] = ev_dom["failure_date"].dt.to_period("Q")
 fail_q = ev_dom.groupby("quarter").size().rename("failures_domestic").reset_index()
 
-# spark spread (central efficiency), quarterly mean, GBP/MWh — the generation
+# spark spread (central efficiency), quarterly mean, GBP/MWh, the generation
 # margin, used as a robustness covariate alongside the retail margin
 spk = pd.read_csv(RAW / "ofgem_spark_dark_spreads.csv")
 spk = spk.rename(columns={spk.columns[0]: "date",

@@ -1285,7 +1285,8 @@
       "BN1 4BH|26 STROUDLEY RD",
       "M3 5EN|RIVERSIDE HOUSE IRWELL ST",
       "M3 4LY|340 DEANSGATE"
-    ]
+    ],
+    "three_largest_band_A_ip_addresses_note": "WITHDRAWN as evidence under adversarial protocol v2; retained for reproducibility only. Hand-selected on the outcome-derived co-registrant signature, on address size, and on the band whose coefficient the resulting fit (M4x1) was used to move. Superseded by the leave-self-out screen and its event-matched placebo in code/v2/a3_leave_self_out.py. Do not reinstate."
   },
   "models": [
     {
@@ -3387,7 +3388,7 @@
       }
     },
     {
-      "model": "M4x1 open insolvency, ALL T1 minus the 3 largest band-A IP addresses",
+      "model": "M4x1 [WITHDRAWN, retained for reproducibility only] open insolvency, ALL T1 minus the 3 largest band-A co-registrant-signature addresses",
       "status": "converged",
       "n": 484567,
       "events": 10461,

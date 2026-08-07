@@ -79,12 +79,28 @@ INSOLVENT_STRICT = {
 
 MIN_LEVEL_N = 100  # pre-specified, outcome-independent
 
-# Insolvency-practitioner (IP) address signature (Rev 2, post-red-team).
-# When a liquidator/administrator is appointed, the failed company's registered
-# office is routinely migrated to the practitioner's own office. Those offices
-# therefore accumulate register addresses whose resident population is insolvent
-# BY CONSTRUCTION of the address field: the outcome moved the regressor
-# (reverse causality), not the reverse. Screen: an address hosting at least
+# Co-registrant insolvency address signature (Rev 2, post-red-team).
+# The variable name "IP" is retained for continuity with the published stats
+# keys ONLY. It is a label of convenience, not a measurement.
+#
+# UNTESTED / WITHDRAWN as claims, under adversarial protocol v2 (see
+# attacks/V2-ADJUDICATION.md). This code measures a co-registrant insolvency
+# signature and nothing more. The following two statements appeared here in
+# earlier revisions and are WITHDRAWN; they must not be reinstated, quoted, or
+# treated as an output of this pipeline:
+#   (i)  that the flagged addresses ARE insolvency practitioners' offices. No
+#        occupier field exists on either side of the join, so nothing here
+#        identifies who occupies a flagged address. UNTESTED.
+#   (ii) that "the outcome moved the regressor (reverse causality), not the
+#        reverse". The register is one snapshot (2026-07-01) with no address
+#        history, so the temporal order of migration is not measurable here.
+#        UNTESTED.
+# Company law does allow an appointed office-holder to move a failed company's
+# registered office to the practitioner's premises, and the manuscript reports
+# that as the institutional reading of the pattern, cited to statute and
+# guidance. It is not estimated by this file.
+#
+# What IS computed: a screen flagging an address that hosts at least
 # IP_MIN_COREGISTRANTS companies of which at least IP_MIN_INSOLVENT_SHARE are
 # in an open insolvency status. NOTE the screen conditions on an outcome-based
 # address property, so leave-out fits that use it remove events mechanically;
@@ -385,9 +401,12 @@ def main() -> None:
                   left_on="sic_section", right_on="section", how="left")
     df["log_intensity"] = np.log(df["intensity_2019_tj_per_gbp_m"])
 
-    # Insolvency-practitioner address flag (Rev 2, post-red-team): computed on
-    # the FULL register so the screen sees the address's whole population, not
-    # only the matched firms.
+    # Co-registrant insolvency flag (Rev 2, post-red-team): computed on the
+    # FULL register so the screen sees the address's whole population, not only
+    # the matched firms. The "ip" naming is retained for key continuity only;
+    # the insolvency-practitioner label on these addresses is UNTESTED (no
+    # occupier field exists on either side of the join). See the note at
+    # IP_MIN_COREGISTRANTS.
     ch["is_insolvent"] = ch["company_status"].isin(INSOLVENT_STATUS)
     addr_pop = ch.groupby("reg_addr_key", observed=True)["is_insolvent"] \
                  .agg(n="size", k="sum")
@@ -493,15 +512,22 @@ def main() -> None:
 
     # ============================== Rev 2: the corrected mechanism, decomposed
     # The red team falsified the Rev 1 mechanism story ("agent offices are
-    # well-rated A/B buildings full of high-insolvency shells"). The corrected
-    # mechanism, measured here:
+    # well-rated A/B buildings full of high-insolvency shells"). WITHDRAWN, do
+    # not reinstate. What this block actually measures:
     #   (a) the event rate by registered-office concentration is an INVERTED U,
     #       peaking at 101-1000 firms/address and COLLAPSING at 1001+;
-    #   (b) the peak stratum is insolvency practitioners' offices (reverse
-    #       causality: failed firms' registered addresses migrate to the
-    #       practitioner on appointment), not formation agents;
-    #   (c) the mega-agents (1001+, the '75,522 companies' of the title) have
-    #       the LOWEST event rate and dilute, not drive, the inversion;
+    #   (b) at the peak stratum, most of the OTHER companies resident at the
+    #       address are themselves in an open insolvency status. That, and only
+    #       that, is measured. The earlier reading of (b), that "the peak
+    #       stratum is insolvency practitioners' offices (reverse causality:
+    #       failed firms' registered addresses migrate to the practitioner on
+    #       appointment), not formation agents", is WITHDRAWN as an output of
+    #       this pipeline: the institutional label is UNTESTED (there is no
+    #       occupier field on either side of the join) and the temporal order
+    #       is UNTESTED (one snapshot, no address history). See the note at
+    #       IP_MIN_COREGISTRANTS above;
+    #   (c) the mega-agents (1001+, the '75,522 companies' address) have the
+    #       LOWEST event rate and dilute, not drive, the inversion;
     #   (d) the A/B band tilt of >5-firm addresses is ~3.5pp -- far too weak
     #       to reverse a sign on its own.
     print("\nMechanism decomposition (Rev 2, post-red-team) ...")
@@ -571,8 +597,20 @@ def main() -> None:
         {"address": str(k), "band": str(r["band"]), "matched_firms": int(r["matched"]),
          "events": int(r["events"])}
         for k, r in grp.nlargest(10, "matched").iterrows()]
+    # WITHDRAWN, retained for reproducibility only. This hand-selected list of
+    # three addresses is chosen on the outcome-derived signature, on address
+    # size, and on the band whose coefficient it was used to move. The
+    # decomposition it feeds (model M4x1 below) is withdrawn as evidence and is
+    # cited nowhere in the manuscript. DO NOT REINSTATE.
     top3_band_a = list(grp[grp["band"] == "A"].nlargest(3, "matched").index)
     mech["three_largest_band_A_ip_addresses"] = [str(a) for a in top3_band_a]
+    mech["three_largest_band_A_ip_addresses_note"] = (
+        "WITHDRAWN as evidence under adversarial protocol v2; retained for "
+        "reproducibility only. Hand-selected on the outcome-derived "
+        "co-registrant signature, on address size, and on the band whose "
+        "coefficient the resulting fit (M4x1) was used to move. Superseded by "
+        "the leave-self-out screen and its event-matched placebo in "
+        "code/v2/a3_leave_self_out.py. Do not reinstate.")
     stats["mechanism"] = mech
 
     # ================================================== 5. models
@@ -606,10 +644,23 @@ def main() -> None:
         "M6 band x sector energy intensity (section FE; main effect absorbed), PRIMARY",
         use_intensity=True, interact=True))
 
-    # --- Rev 2 decomposition fits: the IP-office channel, isolated.
+    # --- Rev 2 decomposition fits: the co-registrant channel, isolated.
+    #
+    # M4x1 is WITHDRAWN as evidence (adversarial protocol v2; see
+    # attacks/V2-ADJUDICATION.md and the withdrawal note at the end of
+    # MANUSCRIPT.md section 6.4). The arithmetic reproduces, but `top3_band_a`
+    # is a hand-selected three-address list, chosen on the outcome-derived IP
+    # signature, on address size, AND on the very band whose coefficient the
+    # fit was used to move. It is therefore not a valid decomposition and its
+    # result is cited nowhere in the manuscript. The fit is retained ONLY so
+    # the superseded published number remains reproducible from the archive.
+    # DO NOT REINSTATE IT AS EVIDENCE. It is superseded by the leave-self-out
+    # co-registrant screen and its event-matched placebo (code/v2/
+    # a3_leave_self_out.py, manuscript section 6.4).
     stats["models"].append(fit_logit(
         df[~df["reg_addr_key"].isin(top3_band_a)], "open_insolvency",
-        "M4x1 open insolvency, ALL T1 minus the 3 largest band-A IP addresses"))
+        "M4x1 [WITHDRAWN, retained for reproducibility only] open insolvency, "
+        "ALL T1 minus the 3 largest band-A co-registrant-signature addresses"))
     stats["models"].append(fit_logit(
         df[~df["at_ip_address"]], "open_insolvency",
         "M4x2 open insolvency, ALL T1 minus all IP-signature addresses"))

@@ -4,7 +4,7 @@
 Downloads the REAL public datasets used by the paper:
 
 1. Ofgem Data Portal chart data (served by everviz at
-   https://app.everviz.com/inject/{chart_id}/ — the same endpoint the
+   https://app.everviz.com/inject/{chart_id}/, the same endpoint the
    ofgem.gov.uk data-portal pages load their interactive charts from;
    chart ids were extracted from the data-portal page HTML
    [data-js-chart-modal-data attributes]):
@@ -182,7 +182,7 @@ def fetch_wikipedia_founded():
 
 def write_manifest():
     p = RAW / "MANIFEST.md"
-    lines = ["# Data manifest — UK-2 supplier failure",
+    lines = ["# Data manifest: UK-2 supplier failure",
              "",
              "All files retrieved by `code/01_download.py` (this table is regenerated on each run)",
              "and `code/01b_compile_events.py` (event-source URLs listed in supplier_failures.csv itself).",

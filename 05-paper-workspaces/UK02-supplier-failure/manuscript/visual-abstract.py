@@ -159,7 +159,7 @@ ax.axvline(0, color="0.4", lw=0.7, ls=":")
 ax.fill_between(grid, ci[:, 0], ci[:, 1], color=PURP, alpha=0.2, lw=0)
 ax.plot(grid, mean_h, color=PURP, lw=1.8, zorder=3)
 ax.scatter(cap_era["cap_squeeze_gbp"], cap_era["hazard_100sm"], s=20, color=BAR, zorder=4)
-# annotate the composition triple: same margin depth, different hazard as the pool depletes
+# annotate the three deep-shortfall quarters: same margin depth, different hazard
 labels = {"2021Q4": (7, 3), "2022Q1": (7, 2), "2022Q3": (7, -10)}
 for q, (dx, dy) in labels.items():
     row = cap_era[cap_era["quarter"] == pd.Period(q, "Q")]
@@ -167,7 +167,7 @@ for q, (dx, dy) in labels.items():
         ax.annotate(f"{q[:4]} Q{q[-1]}",
                     (row["cap_squeeze_gbp"].iat[0], row["hazard_100sm"].iat[0]),
                     textcoords="offset points", xytext=(dx, dy), fontsize=7.5, color="0.25")
-ax.set_title("3  Hazard rises with the margin (SOQ)", fontsize=9.5,
+ax.set_title("3  Hazard rises as the margin falls (SOQ)", fontsize=9.5,
              fontweight="bold", loc="left")
 ax.set_xlabel("cap wholesale allowance − market wholesale cost (£/yr)")
 ax.set_ylabel("failures per 100 supplier-months")

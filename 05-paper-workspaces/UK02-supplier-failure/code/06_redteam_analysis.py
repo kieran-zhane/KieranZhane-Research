@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""06_redteam_analysis.py — Rev 3 computations demanded by the G5 red team.
+"""06_redteam_analysis.py, Rev 3 computations demanded by the G5 red team.
+
+Rev 4 note (adversarial protocol v2): R4 below deletes one admissible crisis window.
+It is one member of the 33-member deletion family enumerated in code/v2/a3_leaveout_windows.py,
+not a decisive robustness result; 7 of the 33 members return p >= 0.05. R9's composition
+covariate is a deterministic function of the exposure offset and carries no cohort or
+frailty content (see code/v2/a2_composition.py and Section 6.4).
 
 Every referee-supplied expected value is RE-COMPUTED here from the committed data,
 never adopted on trust; the script prints my value beside the referee's and flags
@@ -9,12 +15,12 @@ Sections
   R1  covariate definition: signed vs clipped (shortfall-only) squeeze
   R2  margin restriction: cost and allowance as separate covariates; Wald test
   R3  collinearity done right: mu-weighted correlation; joint-HR instability
-  R4  M2a excluding the crisis window (the paper's strongest omitted result)
+  R4  M2a excluding one admissible crisis window (one member of the 33-window family)
   R5  early-warning re-scoping: L1b excluding the crisis window
   R6  inference: HAC (Newey-West) and moving-block bootstrap
   R7  scan-corrected concentration p-value
   R8  momentum horse race (cap-free trailing-average momentum vs the cap squeeze)
-  R9  the 2022 counterexample: hazard dispersion at equal squeeze; depletion/composition;
+  R9  the 2022 counterexample: hazard dispersion at equal squeeze; the exposure covariate;
       quarter-by-quarter audit of the "2022 resets raised the allowance" claim
   R10 negative binomial with ESTIMATED alpha
   R11 identification simulation (gas-only DGP vs squeeze-only DGP)
@@ -122,7 +128,7 @@ for off, tag in OFFS:
 
 print()
 print("=" * 96)
-print("R2. THE MARGIN RESTRICTION — cost and allowance separately (adjudication A10: THE FINDING)")
+print("R2. THE MARGIN RESTRICTION: cost and allowance separately (adjudication A10: THE FINDING)")
 print("=" * 96)
 print("  Sample: cap era only (2019Q1+), where both components are observed; the pure-margin")
 print("  restriction is beta_cost + beta_allowance = 0 (equal and opposite).")
@@ -175,7 +181,7 @@ spec_hrs["NB alpha=1"] = line("signed, NB(alpha=1)", m, "squeeze_500")
 
 print()
 print("=" * 96)
-print("R4. M2a EXCLUDING THE CRISIS WINDOW ENTIRELY (adjudication A10.1: the strongest result)")
+print("R4. M2a EXCLUDING ONE ADMISSIBLE CRISIS WINDOW (one member of the 33-window family)")
 print("=" * 96)
 no_crisis = d[d["in_crisis"] == 0].copy()
 print(f"  sample: {len(no_crisis)} quarters, {int(no_crisis['failures_domestic'].sum())} failures "
@@ -331,7 +337,7 @@ for off, tag in OFFS:
 
 print()
 print("-" * 96)
-print("R8b. HORSE-RACE DIAGNOSTICS — applying to myself the standard referee 2 imposed on M2")
+print("R8b. HORSE-RACE DIAGNOSTICS: applying to myself the standard referee 2 imposed on M2")
 print("-" * 96)
 print("  The head-to-head coefficients (spec D/E) are only interpretable if squeeze and momentum")
 print("  are not effectively collinear where the Poisson likelihood carries its information.")
@@ -516,4 +522,4 @@ for dgp_name, fitted in [("gas-only DGP (M1)", m1_f), ("squeeze-only DGP (M2a)",
         cmp("      squeeze-DGP sign-pattern rate", sign_only / B, 0.54, tol=0.20)
         cmp("      squeeze-DGP median squeeze HR", float(np.median(sq_hrs)), 3.1, tol=0.25)
 
-print("\nDone — Rev 3 computations complete.")
+print("\nDone. Rev 3 computations complete.")

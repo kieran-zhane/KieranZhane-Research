@@ -322,9 +322,11 @@ if os.path.exists(r2_path) and os.path.exists(rt_path):
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "Figure_5.png"))
     plt.close(fig)
-    n_below = r2s["S_band_exclusion"]["full_battery"][
-        "n_draws_at_or_below_band_floor"]
-    B = r2s["S_band_exclusion"]["full_battery"]["bootstrap_B"]
+    # v2 adjudication item 2: the exclusion is read off the ANALYTIC
+    # interval, never off a bootstrap draw count.
+    deepest = r2s["S_band_exclusion"]["clean_controls"][
+        "deepest_effect_admitted_pp"]
     print(f"Figure_5.png written (clean-controls null "
-          f"{r2s['O_clean_controls_headline']['coef']:+.3f}; band exclusion: "
-          f"{n_below}/{B} bootstrap draws reach the band floor)")
+          f"{r2s['O_clean_controls_headline']['coef']:+.3f}; band exclusion "
+          f"on the analytic interval: deepest effect admitted {deepest:.3f} "
+          f"pp against a band floor of {band_lo:.2f} pp)")

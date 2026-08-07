@@ -1,4 +1,4 @@
-# Data manifest — UK-2 supplier failure
+# Data manifest: UK-2 supplier failure
 
 All files retrieved by `code/01_download.py` (this table is regenerated on each run)
 and `code/01b_compile_events.py` (event-source URLs listed in supplier_failures.csv itself).

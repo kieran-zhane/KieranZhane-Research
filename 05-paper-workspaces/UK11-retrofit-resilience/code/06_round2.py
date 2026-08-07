@@ -605,16 +605,27 @@ for tag, (ctrls, fes) in boot_specs.items():
     print(f"    draws below zero: {b['n_draws_below_zero']} of {len(reps)} "
           f"({100 * b['share_draws_below_zero']:.1f}%)")
 res["S_band_exclusion"] = band_res
+# v2 adjudication item 2. The verdict is stated off the ANALYTIC interval,
+# not off a bootstrap draw count. The draw count is retained above as a
+# covariance check only and is NOT a second exclusion test.
 res["S_band_exclusion_verdict"] = (
-    "The data REJECT the hypothesis that the published local rate registers "
-    "even the MINIMUM mechanical reclassification from local delivery: zero "
-    "of 999 pairs-cluster bootstrap draws reach the band's floor. The local "
-    "rate registers LESS than minimum mechanical reclassification. This is "
+    "The published local rate registers LESS than the MINIMUM mechanical "
+    "reclassification from local delivery, and the result is read off the "
+    "analytic interval rather than a bootstrap draw count: the deepest "
+    f"effect the clean-controls interval admits is "
+    f"{band_res['clean_controls']['deepest_effect_admitted_pp']:.3f} pp and "
+    f"the deepest the full battery admits is "
+    f"{band_res['full_battery']['deepest_effect_admitted_pp']:.3f} pp, both "
+    f"shallower than the band floor of {band_lo:.2f} pp, so every "
+    f"reclassification floor above "
+    f"{band_res['clean_controls']['deepest_effect_admitted_pp']:.3f} pp lies "
+    f"outside both intervals, which includes the {band_lo:.2f} pp floor and "
+    "every cell above it. This is "
     "an out-of-sample confirmation of the §5.1 transmission model (the "
     "small-area model predicts LA rates from static attributes constrained "
     "to regional totals, so an authority's own delivery has no direct "
     "pathway into its own published rate), and it is conditional on the "
-    "battery not over-absorbing — which section Q establishes.")
+    "battery not over-absorbing, which section Q establishes.")
 res["S_falsifiability_note"] = (
     "Band CONTAINMENT, as used in Rev 3 §6.4, is near-unfalsifiable: the "
     "band spans a factor of 4.5 and its FLOOR IS A GRID CHOICE (s = 0.3, "

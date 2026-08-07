@@ -203,3 +203,235 @@ inference it is using. Two characters of prose fix it.
 Items 1 to 4 are text edits. No recomputation is required and no number in the paper
 changes. On the evidence of section 5, the manuscript's arithmetic is sound and the
 adjudicated repairs are real; what is missing is the last mile of the withdrawal.
+
+---
+
+# SECOND PASS: verification of the repair of the repair
+
+Written 2026-08-07 by the RE-VERIFIER, who made none of the repairs under review.
+Every check below was scripted. Objects checked: `manuscript/MANUSCRIPT.md`,
+`manuscript/UK01a.docx` (unzipped; `word/document.xml`, `footnotes.xml`, `comments.xml`,
+`docProps/*` read directly, and the body re-extracted paragraph by paragraph in run order
+with OMML text interleaved), `manuscript/cover-letter.md`,
+`manuscript/response-to-reviewers.md`, `manuscript/visual-abstract.py`, `README.md`,
+`RESULTS.md`, `BLOCKERS.md`, `attacks/*.md`, `manuscript/red-team/*.md`, `code/*.py`,
+`code/v2/*.py`, `data/processed/03_analysis_stats.json`, `results/v2_a3.json`, `figures/`.
+
+**Verdict: NOT submission ready. One blocker.** The four items the first verification
+required are all genuinely fixed, in the markdown and in the .docx, and so are the two
+cheap residuals 6d and 6e. The withdrawal sweep now reaches `code/` and
+`data/processed/`. But 6c was left, the repair made it worse, and it is not the cosmetic
+item the previous pass took it for: a submission deliverable states the abstract's length
+to the editor, and that statement is now false by 87 words.
+
+## S1. The four required items: all four fixed
+
+| # | Required | md | docx | Result |
+|---|---|---|---|---|
+| 1 | strike the assertions in `code/03_analysis.py`, mark M4x1 withdrawn | n/a | n/a | FIXED |
+| 2 | decide the title and keywords | yes | yes | FIXED |
+| 3 | placebo quoted as a range, all seven places | 5 | 5 | FIXED |
+| 4 | cover letter reference band, hyphens, title | yes | n/a | FIXED |
+| 5a | 6c abstract length | no | no | **NOT FIXED, and worse. See S4.** |
+| 5b | 6d section 7.6 inference labelled | 1 | 1 | FIXED |
+| 5c | 6e orphan subsection 2.2 | yes | yes | FIXED |
+
+**1.** `code/03_analysis.py` lines 82 to 107 now carry an explicit UNTESTED/WITHDRAWN
+block naming both statements: the institutional label (no occupier field on either side of
+the join) and the temporal order (one snapshot, no address history). Lines 513 to 532
+quote the old reading verbatim and mark it WITHDRAWN as an output of the pipeline. Line
+407 repeats the label caveat where the flag is computed. Lines 600 to 613 and 647 to 663
+mark `top3_band_a` and the M4x1 fit "WITHDRAWN, retained for reproducibility only", in the
+comments and inside the emitted model label. `code/` now holds 9 occurrences of
+"withdrawn", all in that file. No computation changed: `IP_MIN_COREGISTRANTS = 3`,
+`IP_MIN_INSOLVENT_SHARE = 0.5`, `CONC_BINS` and every `fit_logit` call are untouched, and
+all 24 Python files in the workspace parse.
+
+`data/processed/03_analysis_stats.json` parses, holds 13 models, and `models[8]['model']`
+is byte-identical to the label string now built in the code. The new
+`three_largest_band_A_ip_addresses_note` is present in both. The edit cannot reach the
+figures: `04_figures.py` and `visual-abstract.py` select models by the prefixes `"M1 "` and
+`"M1 open insolvency"` only.
+
+**2.** The title is identical in four places, character for character:
+`MANUSCRIPT.md` line 1, the .docx first paragraph, `cover-letter.md` line 9,
+`response-to-reviewers.md` line 3. Keyword is now "co-registrant screening". "reverse
+causality" is absent from the title, the keywords, the abstract, the cover letter and
+`README.md`. "co-registrants" is the paper's own term, used in the roadmap (line 53) and in
+Box 1 item 5 (line 477), so the title introduces no new vocabulary.
+
+**3.** Zero bare "2.789" survives in any deliverable. Every one of the eight placebo
+statements now reads "between 2.774 and 2.789 over twenty draws": abstract, section 1,
+contribution 2, section 6.4, conclusion, `README.md`, `cover-letter.md`,
+`response-to-reviewers.md` (twice). The range reproduces from
+`results/v2_a3.json`, `placebo/min_band_A/draws`, 20 values spanning 2.77384 to 2.78880.
+The impact statement never carried the number; the first pass's list of five manuscript
+instances counted it in error.
+
+**4.** `cover-letter.md` line 11 now reads "2.52 times more likely ... than firms at the
+band C reference, and firms at band F, the least efficient, appear protected at 0.64",
+matching the manuscript. All eight hyphens the first pass listed are back, plus
+`5,734,779-company`, `event-matched`, `Firm-level`, `mega-agent` and `non-domestic`. A
+lexicon test, 73 hyphenated compounds of 8+ characters taken from the manuscript and
+searched space-separated in every deliverable, returns for the cover letter only the five
+noun-phrase forms the manuscript itself also uses unhyphenated. No strip damage remains.
+
+**5b.** Section 7.6 now reads "band F by intensity odds ratio 0.921, address-clustered
+p = 0.636 against p = 0.621 iid; band E 1.084, address-clustered p = 0.303 against
+p = 0.311 iid". Verified against `03_analysis_stats.json` M6:
+`clustered/premises_key/terms/band_F_x_intensity` p 0.6361 against `terms` p 0.6213, and
+band E 0.3032 against 0.3105. Present in the .docx with the same labels.
+
+**5c.** Section 2's subsection is now 2.1 Roadmap. Every `Section n.n` reference in
+`MANUSCRIPT.md`, `README.md`, `cover-letter.md` and `response-to-reviewers.md` resolves to
+a heading that exists: zero dangling references.
+
+## S2. Dashes and hyphens: clean in every deliverable
+
+Counted separately, U+2014 and U+2013 against intra-word U+002D:
+
+| File | hyphens | em | en |
+|---|---:|---:|---:|
+| `MANUSCRIPT.md` | 605 | 0 | 0 |
+| `UK01a.docx` (`document.xml`) | 601 | 0 | 0 |
+| `cover-letter.md` | 16 | 0 | 0 |
+| `response-to-reviewers.md` | 165 | 0 | 0 |
+| `README.md` | 75 | 0 | 0 |
+
+Per thousand words the cover letter now sits at 32, against 38 for the manuscript: in
+range, not stripped. The 13 U+2212 in the .docx are the pre-existing OMML minus signs.
+`RESULTS.md` holds 7 U+2212 and no em or en dash.
+
+A whole-workspace scan finds em or en dashes only in files that are not deliverables and
+that neither pass touched: `manuscript/red-team/referee-{1,2,3}.md` (archived third-party
+referee reports, audit trail, correctly untouched), `BLOCKERS.md` (11 em, 8 en),
+`references/VERIFICATION-REPORT.md` (31 em), `data/raw/MANIFEST.md` (6 em, 3 en),
+`requirements.txt` (1 em). Pre-existing; worth a sweep at some point; not a portal issue.
+
+## S3. Withdrawal sweep over the whole workspace: clean
+
+Fourteen probes (precisely estimated; monotone attenuation; 2.62; 0.53; 1e-77; 148,594;
+0.706; 0.522; three-address and M4x1; well-rated A/B agent buildings; points away from an
+energy-operating-cost channel; insolvency practitioners' offices; reverse causality; bare
+2.789) run over every text file in the workspace including `code/`, `code/v2/`,
+`data/processed/`, `results/` and the extracted .docx body.
+
+Every live hit is inside an explicit withdrawal or an audit trail. In `MANUSCRIPT.md` and
+the .docx: 0.522 and the three-address decomposition appear only in the withdrawal
+paragraph at the end of 6.4; the A/B-building account only in 6.3, which withdraws it, and
+in 9.4, which reports it as a corrected error; 2.62 is the primary sample's 2.62% of the
+register and the M4r1 row labelled "earlier specification". `README.md`'s hits are confined
+to its "Withdrawn claims (do not reinstate)" section. `response-to-reviewers.md`'s are
+inside replies that state the withdrawal. `code/03_analysis.py`'s are the new WITHDRAWN
+markers. `data/processed/03_analysis_stats.json`'s n = 148,594 is the labelled superseded
+Rev 1 spec model and its three-address entries carry the WITHDRAWN note.
+`code/v2/a2_monotone.py` and `a4_token_lift.py` hits are attack docstrings stating the
+falsification test, not the claim. `code/04_figures.py` line 326 now reads "the population
+earlier drafts" rather than naming the title. No figure-generating string asserts a
+withdrawn claim; Figure 5's on-image label is "majority-insolvent (IP-signature)", the
+measured property, defined in 6.2.
+
+`RESULTS.md` line 61's bare 2.789 sits inside the retained Rev 2 history block, which the
+correction banner at lines 20 to 24 explicitly supersedes and dates. Audit trail, pass.
+
+## S4. BLOCKER. The response to reviewers states the abstract's length, and it is wrong
+
+`manuscript/response-to-reviewers.md` line 117:
+
+> MINOR 6 (abstract over length). Fixed. The abstract is 232 words, within the 250-word
+> limit, with the corrected mechanism and the clustering result stated once each.
+
+The abstract is **319 words**, in `MANUSCRIPT.md` and in the built .docx alike. It was 313
+before this repair; replacing the single placebo value with the range added six. So a
+submission deliverable tells the editor that a referee's length objection was fixed, quotes
+a figure 87 words below the truth, and asserts compliance with a limit the manuscript
+exceeds by 28%.
+
+This is the item both previous passes filed as optional. It is not. The 250-word cap is on
+record in the paper's own correspondence and in `manuscript/red-team/referee-3-editor.md`
+item 6, and the response to reviewers is read by the handling editor beside the abstract.
+Two things have to happen together: cut the abstract to 250, protecting the two disclaimer
+sentences the whole repair exists to protect ("rather than as a monotone ordering across
+every band" and "the direction of migration is not measured here"), and correct line 117 to
+the true count. Fixing either alone leaves the contradiction.
+
+Nothing else contradicts anything. Title, keywords, abstract, impact statement, section 1,
+contribution 2, sections 6, 6.2, 6.3, 6.4, 7.6, 9, the conclusion, `README.md`, the cover
+letter and the response to reviewers were cross-checked on 22 headline quantities and agree
+throughout, with rounded and precise variants (2.52 / 2.518, 0.64 / 0.643, 2.03 / 2.034)
+used consistently in the same registers the manuscript uses them. There is no highlights
+section; Data and Policy takes the impact statement, which carries no placebo number.
+
+## S5. The .docx: clean
+
+Zip intact (`testzip` returns None), all four XML parts well-formed.
+
+- One author block: "Kieran Zhane" / "Independent Author" / "kieranzhane@gmail.com" each
+  appear exactly once, centred, 24 half-points, immediately under the title.
+- Title centred, 32 half-points, `w:ind w:left="1134"` (2cm). Abstract at
+  `w:ind w:left="567"` (1cm), justified. Exactly two type sizes in the whole file: 32 once,
+  24 everywhere else. One font (Times New Roman), one colour (000000).
+- Zero `footnoteReference`, zero `endnoteReference`. `word/footnotes.xml` carries no text
+  nodes at all. `word/comments.xml` carries zero comments.
+- References: 58 `vertAlign="superscript"` runs, every one shaped `[n]` or `[n,m]`, over 46
+  distinct numbers, **zero first-appearance-order violations**, none cited and unlisted,
+  none listed and uncited. The 46 non-superscript `[n]` groups are all at character offset
+  0 of their paragraph, numbered 1 to 46 sequentially: the reference-list entries. The
+  reference list precedes the appendix.
+- 55 bold runs, all headings. 33 italic runs, all journal and book titles in the reference
+  list. The markdown body carries no emphasis span outside the reference list.
+- 95 OMML equations, 5 images, 18 tables and 156 table rows, matching the markdown's 18
+  table blocks and 156 rows exactly.
+- Faithfulness: every markdown paragraph of 120 characters or more has an exact
+  character-for-character twin in the .docx once LaTeX is resolved to OMML, list markers to
+  Word numbering, and curly quotes normalised. The 23 apparent misses are the nine Box 1
+  list items, the two display equations, the front-matter Status line (which the converter
+  replaces with the author block, as it always has) and eleven paragraphs whose only
+  difference is `$\times 10^{-4}$` rendered as `×10−4`. In particular **every
+  citation-bearing paragraph matches exactly**, so the hand-written superscript pass split
+  runs without dropping or duplicating a character.
+
+## S6. New defects introduced by this pass: one
+
+The abstract grew from 313 to 319 words. That is what turns the standing claim in
+`response-to-reviewers.md` line 117 into a live falsehood in front of the editor, so it is
+recorded here as introduced rather than inherited, even though the false sentence predates
+both passes and the first verification missed it.
+
+Nothing else. All 24 Python files parse; the hand-edited JSON parses and its M4x1 label is
+byte-identical to the string the code now emits; the figure scripts cannot see the edit;
+the .docx is a faithful render of the current markdown; no cross-reference was orphaned by
+the 2.2 to 2.1 renumbering; no hyphen was lost anywhere.
+
+## S7. Left standing, deliberately, and each defensible
+
+- `MANUSCRIPT.md` line 45 keeps "Reverse causality induced by the linking variable is, to
+  our knowledge, undocumented in the record-linkage literature." It is a claim about a gap
+  in the literature, not about this paper's measurement, and the same sentence group ends
+  "the direction is read from statute and guidance rather than estimated". Adjudication
+  section 4 governs the abstract and does not reach it. Pass, with the note that a referee
+  skimming topic sentences meets the phrase unhedged.
+- `response-to-reviewers.md` line 27 keeps "the inversion is insolvency-practitioner reverse
+  causality" inside the verbatim restatement of the referee's own MAJOR 1 heading, in the
+  format used for all nineteen replies, and the reply qualifies both label and direction in
+  its first clause. Pass.
+- `RESULTS.md` line 3 and `README.md` line 1 carry short title variants. Neither asserts
+  anything untested. Pass.
+
+## S8. Raised at programme level, not a UK-1a defect
+
+`manuscript/_superscript_citations.py` is now a required build step that exists in this
+workspace only. A plain `_shared-tools/md_to_docx.py` rebuild drops all 58 superscript
+citation runs silently, because the shared converter has no superscript handling and the
+source cannot request it (`^[n]^` is pandoc inline-footnote syntax). Every paper in the
+programme that uses numeric superscript citations loses them on its next rebuild. The gap
+belongs in the shared converter. Until then, `Appendix A5` and the workspace README should
+name the post-build pass, or the next rebuild of this paper will regress.
+
+## S9. What has to happen before the portal
+
+1. Cut the abstract from 319 words to 250 or fewer, keeping the two disclaimer sentences
+   intact, and rebuild the .docx (including the superscript pass).
+2. Correct `response-to-reviewers.md` line 117 to the true count.
+
+That is the whole list. Items 1 to 4 and 6d and 6e of the previous pass are closed.

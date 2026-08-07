@@ -17,7 +17,11 @@
 > direction of address migration, both **untested** rather than false. The label rests on
 > statute and guidance, not on any measurement in this workspace, and one register snapshot
 > carries no address history.
-> One arithmetic correction: §4.1 band A rate is 0.705%, not 0.706% (20 of 2,835 = 0.7055).
+> Two arithmetic corrections. §4.1 band A rate is 0.705%, not 0.706% (20 of 2,835 = 0.7055).
+> And the event-matched placebo at k = 6 is a range over twenty draws, 2.77384 to 2.78880
+> (`results/v2_a3.json`), so it must be reported as "between 2.774 and 2.789", never as the
+> single value 2.789, which is the maximum draw. §4.3a states the range correctly; the Rev 2
+> summary quoted below predates the correction and is retained as history.
 
 Environment: `.venv` (Python 3.13.11), `requirements.txt` pinned.
 Full pipeline:

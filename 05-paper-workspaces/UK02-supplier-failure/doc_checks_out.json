@@ -1,0 +1,49 @@
+{
+ "table4_parameter_count_mismatch": {
+  "caption_claims_single_covariate": false,
+  "text_claims_one_parameter_apiece": true,
+  "margin_line": "code/06_redteam_analysis.py:118",
+  "momentum6_line": "code/06_redteam_analysis.py:320",
+  "momentum12_line": "code/06_redteam_analysis.py:322",
+  "margin_params": 3,
+  "momentum_params": 2
+ },
+ "methods_51_dummy_statement_matches_code": true,
+ "table5_count_labelled_share": {
+  "cell": "9",
+  "count": 9.0,
+  "n_soq": 49.0,
+  "share_pct": 18.4
+ },
+ "within_50_gbp_claim": {
+  "values": [
+   -975.17,
+   -975.52,
+   -925.08
+  ],
+  "spread": 50.44,
+  "claim_holds": false
+ },
+ "entrant_pool_identity": {
+  "max_abs_dev_eoq": 0.0,
+  "max_abs_dev_soq": 0.0,
+  "n_rows": 47,
+  "construction": "pool = cq.loc[mask, \"net_entry\"].cumsum().clip(lower=0)"
+ },
+ "withdrawal_sweep": {
+  "causal 'kills' working title": [],
+  "early-warning / predictive framing": [],
+  "'kills unhedged retailers'": [],
+  "'precise null' for a 0.51-1.57 interval": [],
+  "'a precise zero' for the same interval": [],
+  "cap-caused title": [
+   "manuscript/red-team/referee-1-energy-economist.md:3",
+   "manuscript/red-team/referee-1-energy-economist.md:45",
+   "manuscript/red-team/referee-1-energy-economist.md:64",
+   "manuscript/red-team/referee-2-econometrician.md:3",
+   "manuscript/red-team/referee-3-editor.md:3"
+  ]
+ },
+ "withdrawal_sweep_clean": false,
+ "abstract_figures_traceable": false
+}

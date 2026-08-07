@@ -323,8 +323,8 @@ def fig5(s3: dict) -> None:
 
     The inverted U is the corrected mechanism. The 101-1000 stratum
     (addresses whose other residents are already in an insolvency process)
-    carries the inversion; the 1001+ mega-agents, the population the paper's
-    title leads with, have the LOWEST event rate in the table. The institutional
+    carries the inversion; the 1001+ mega-agents, the population earlier drafts
+    led with, have the LOWEST event rate in the table. The institutional
     label on those addresses is untested (v2 adjudication) and is not asserted
     on the figure.
     """

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""03_analysis.py — survival analysis of GB domestic energy supplier failure.
+"""03_analysis.py: survival analysis of GB domestic energy supplier failure.
 
 Analyses (all on the processed tables produced by 02_clean.py):
 

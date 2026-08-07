@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""01b_compile_events.py — compile the GB energy supplier failure event list (2016-2025).
+"""01b_compile_events.py: compile the GB energy supplier failure event list (2016-2025).
 
 The event rows below were compiled by cross-reading five independently
 published failure lists plus Ofgem's own press releases / guidance pages
@@ -343,7 +343,7 @@ def main():
             "end_date": cend, "end_type": etype, "end_source": end_src,
         })
     if dropped:
-        print("WARNING — spells dropped from named census:")
+        print("WARNING: spells dropped from named census:")
         for n, why in dropped:
             print(f"  {n}: {why}")
     with open(RAW / "supplier_census_named.csv", "w", newline="", encoding="utf-8") as f:

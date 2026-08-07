@@ -44,7 +44,8 @@ agent's address, not the premises they occupy.
 - The inversion is carried by mid-sized addresses whose *other* residents are already in an
   insolvency process. A leave-self-out screen, defined only on co-registrants and never on a
   firm's own status, moves M4 band A from **2.518 to 0.703**; an event-matched removal of the
-  same 8,881 firms and 7,760 events from unflagged addresses moves it to **2.789**. Company
+  same 8,881 firms and 7,760 events from unflagged addresses moves it to **between 2.774 and
+  2.789** over twenty draws. Company
   law explains such addresses by the migration of a failed company's registered office to its
   appointed office-holder; a single register snapshot cannot measure that direction, and the
   paper does not claim to.
