@@ -35,6 +35,7 @@ non-compliant `.docx` cannot pass G4 silently.
 | Figures embedded | `embed_figures.py` + pandoc `--resource-path` | count of `word/media/*` entries |
 | Native Word tables | pandoc pipe-table conversion | `len(doc.tables)` |
 | **URL integrity** | underscores escaped in bare URLs before conversion | every source URL located in the output; build **fails** if any is corrupted |
+| **Superscript `[n]` citations** | post-conversion pass over the built document | every in-text citation group raised; build **fails** if one is left on the baseline |
 
 The abstract block deliberately stops at the first heading **or** front-matter
 label (`Highlights`, `JEL`, `Keywords`, `Visual abstract`), because the
@@ -53,6 +54,33 @@ manuscripts are inconsistent — some use `## Highlights`, others a bold
 - pandoc ≥ 3 (`brew install pandoc`)
 - `python-docx` (`pip install python-docx`)
 
+
+## The citation superscript pass
+
+House style is *superscript `[n]` in first-appearance order*. **Write the markers as
+plain `[n]` or `[n,m]` in the markdown.** Do not write `^[n]^`: that is pandoc's
+inline-footnote syntax and produces a footnote, not a raised marker. `md_to_docx.py`
+raises the markers itself, after conversion.
+
+Because about forty papers build from this file, the pass is guarded twice, and a
+marker raised in error is treated as worse than the bug it fixes:
+
+1. A group is raised only if **every number in it is an entry number of that
+   manuscript's own reference list** (read from the markdown, in either the
+   `[12] Author ...` or the ordered-list `12. Author ...` form). This is what keeps
+   integer intervals on the baseline: UK-M3's probability range `[0, 1]` and UK-17's
+   count intervals `[1,892, 3,438]` both match the bracket pattern and neither is a
+   citation. It is also the guard for papers that do not use numeric citations: no
+   numbered reference list means nothing is raised at all.
+2. A group at character offset 0 of its paragraph is a reference-list entry number,
+   and stays on the baseline.
+
+Runs pandoc already raised are left alone, so the pass is idempotent and safe on the
+papers that use the escaped `^\[n\]^` source convention instead (UK-2, UK-37).
+
+The self-check re-opens the saved `.docx` and fails the build if any group that
+passed both guards is still on the baseline. The one way to trigger that is markup
+inside the brackets, which splits the group across runs; write the group plain.
 
 ## The URL guard
 

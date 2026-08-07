@@ -435,3 +435,222 @@ name the post-build pass, or the next rebuild of this paper will regress.
 2. Correct `response-to-reviewers.md` line 117 to the true count.
 
 That is the whole list. Items 1 to 4 and 6d and 6e of the previous pass are closed.
+
+---
+
+# Third-pass verification, 2026-08-07. Independent final verifier, no repairs made by this pass.
+
+Every check below was scripted against `manuscript/MANUSCRIPT.md`, `manuscript/UK01a.docx`
+(unzipped and parsed as XML), `manuscript/response-to-reviewers.md`,
+`manuscript/cover-letter.md`, `README.md`, `RESULTS.md`, `code/`, `code/v2/`,
+`data/processed/`, `results/` and `manuscript/red-team/`.
+
+## T1. Abstract length: the close-out is correct
+
+Convention used: whitespace-delimited tokens, the MS Word rule. A hyphenated compound
+counts as one word (`premises-level` = 1); the abstract contains no equation, so no
+equation convention was needed. Punctuation-only tokens: none.
+
+- `MANUSCRIPT.md` abstract: **247** tokens, 1,687 characters.
+- `UK01a.docx` abstract paragraph: **247** tokens, 1,687 characters.
+- `response-to-reviewers.md` line 117: **247**. Cap (referee 3 item 6): 250. PASS.
+- Alternative convention, hyphens split: 260. Still under no stated cap, and not the
+  convention any portal counter uses.
+
+The .docx abstract is not byte-identical to the markdown, as the close-out states: four
+characters differ, all of them `'` U+0027 rendered as `’` U+2019 by the converter's smart
+quotes, at `firm's`, `company's`, `practitioner's` and `model's`. The whole document is
+converted the same way. Not a defect; the close-out's word "character-identical" is one
+degree stronger than the file.
+
+Both protected sentences survive verbatim: "rather than as a monotone ordering across every
+band" and "the direction of migration is not measured here", along with "large and
+wrong-signed", "from 2.518 to 0.703" and "between 2.774 and 2.789 over twenty draws".
+
+## T2. Reference markers in both letters: all resolve
+
+Reference list: 46 entries, numbered 1 to 46 with no gap. Body markers: 46 distinct, and
+first-appearance order is exact, zero violations, in the markdown and independently in the
+.docx body up to the References heading.
+
+`response-to-reviewers.md` cites [3], [4], [5], [10], [11], [18], [19], [27], [28], [29],
+[30], [44]. Each was resolved to its entry and checked for identity, not just existence:
+[10] is Companies Act 2006 s.87, [11] the Companies House liquidation guidance, [18]
+Bailey et al., [19] Neter et al., [27] Di Consiglio and Tuoto, [28] Crampton, Gilman and
+Mari, [29] ONS, [30] Guin et al., [44] Heinze and Schemper. All match the use made of them.
+`cover-letter.md` cites none. PASS.
+
+## T3. Numbers in both letters: 233 tokens, two exceptions, both legitimate
+
+Every numeric token in the two letters was extracted (reference markers, section, table,
+figure and box numbers excluded) and matched against `MANUSCRIPT.md` and `RESULTS.md`. 231
+of 233 trace. The two that do not:
+
+- line 43, `0.761%`, inside the verbatim restatement of referee 1 MINOR 3. The source is
+  `manuscript/red-team/referee-1-measurement-econometrician.md` line 94. The reply then
+  gives the current figure, 0.888% (1 in 113).
+- line 53, `81.9%`, twice, inside the verbatim restatement of referee 1 MINOR 8, source
+  line 99 of the same file. The reply then gives the current figure, 81.88%.
+
+Both are quotations of what the referee wrote, in the format used for all nineteen replies.
+PASS.
+
+Beyond existence, 70 section-scoped probes confirmed the quoted content sits in the named
+section: the leave-self-out numbers in 6.4, the clustered p-values in 7.3 and 7.4, the
+vintage row set in 7.6 and Table 13, the SIC retention arithmetic in 5.5, the multiplicity
+figures in 5.4, the reconciliation of 75,522 / 11,849 / 88,424 / 85,000 in 5.2. Four probes
+that failed on the literal string resolved on inspection: `s.87` sits in the reference entry
+for the [10] marker carried by 3.1; `0.462` and `2.131` sit in Table 13, which is inside
+7.6, one of the two sections named; `VOA` is spelled out in 9.3 as "the Valuation Office
+Agency's non-domestic rating list"; `1 in 113` sits in 7.1, and what line 43 attributes to
+5.5 is the sample-equality point, which 5.5 does state.
+
+All Section n.n, Table n, Figure n and Box references in both letters resolve against the
+44 sections, 14 tables, 5 figures and 5 appendix subsections that exist.
+
+## T4. Withdrawal sweep: clean in every deliverable and every live pipeline file
+
+Twenty-two probes over every `.md`, `.py`, `.json`, `.csv`, `.txt` and `.log` in the
+workspace including `code/`, `code/v2/`, `data/processed/` and `results/`, plus the
+extracted .docx body: precisely estimated; monotone attenuation; 148,594; 0.522; 0.706;
+1e-77; 10^-77; well-rated A/B; A/B agent building; points away from an energy-operating-cost;
+owner-occupied; insolvency practitioners' offices (both apostrophe forms); three-address;
+top3_band_a; M4x1; enormous precision; explains every feature; 81.9%; testable pairs;
+bounded rate; formation agents' buildings.
+
+Every live hit is inside an explicit withdrawal or an audit trail. `code/03_analysis.py` now
+carries the WITHDRAWN block the previous pass required, at lines 86 to 97 and 513 to 528, and
+`M4x1` is labelled "[WITHDRAWN, retained for reproducibility only]" in both the code and
+`data/processed/03_analysis_stats.json`. The `MANUSCRIPT.md` and .docx hits are confined to
+6.3, the withdrawal paragraph at the end of 6.4, and 9.4's list of the study's own errors.
+The `red-team/referee-*.md` hits are third-party reports quoting the draft they reviewed.
+
+Two residues, neither in a deliverable and neither blocking:
+
+- `RESULTS.md` line 319 still describes the estimand as "owner-occupied, premises-based small
+  firms". `MANUSCRIPT.md` line 213 has the corrected wording ("owner-operated rather than
+  owner-occupied"), and the response letter tells the editor the word is removed. The
+  RESULTS.md line sits in the Rev 2 body, dated 2026-07-18, under a v2 banner that supersedes
+  three claims but not this wording. It is an audit record, so it passes, but the banner does
+  not cover it and a future reader of the archive will meet the old phrase unmarked.
+- `code/03_analysis.py` line 531 comments the A/B tilt as "~3.5pp"; the adjudicated and
+  published figure is 3.4 percentage points. A comment, not an output. Pre-existing.
+
+## T5. Internal agreement: title, keywords, abstract, results, discussion, conclusion
+
+Title character-identical in `MANUSCRIPT.md`, `response-to-reviewers.md`, `cover-letter.md`
+and the .docx title paragraph. All seven keywords appear in the body. Every numeric token in
+the abstract (1,302,387; 5,734,779; 60.5%; 75,522; 2.518; 0.703; 8,881; 7,760; 2.774; 2.789)
+and every one in the conclusion (adding 0.47; 2.03; 63%) traces to the body and to
+`RESULTS.md`. The endpoint qualification is used consistently in the abstract, 7.3, 7.5 and
+the conclusion; the untested label and untested direction are hedged in the abstract, 1, 6.2
+and the conclusion alike. PASS.
+
+## T6. The .docx: clean, and the rebuild reproduces the previous inventory exactly
+
+Zip intact. 20 entries. `word/document.xml` well formed.
+
+- **58** runs with `vertAlign="superscript"`, every one shaped `[n]` or `[n,m]`. Zero
+  superscript runs that are not citations.
+- Zero `footnoteReference`, zero `endnoteReference`. `word/footnotes.xml` carries no text
+  node at all. `word/comments.xml` carries zero comments. No content footnotes.
+- One author block: "Kieran Zhane" / "Independent Author" / "kieranzhane@gmail.com", one
+  occurrence each, centred, immediately under the title.
+- References: 46 entries, sequential 1 to 46, zero first-appearance-order violations
+  computed independently on the .docx body. The References heading is paragraph 198, the
+  Appendix heading paragraph 245: the list precedes the appendix.
+- House style: one font (Times New Roman) and one colour (000000) across all 240
+  formatted paragraphs. Two type sizes only, 32 half-points once (the title) and 24
+  everywhere else. Title centred at `w:ind w:left="1134"` (2cm); abstract at `w:left="567"`
+  (1cm), justified. 174 paragraphs justified, 54 left (headings and table cells), 5 centred
+  (title, three author-block lines, the Abstract label), 9 unset (7 empty spacers and the two
+  display equations). 58 bold runs: 55 headings plus the 3 author-block lines. 33 italic
+  runs, every one inside the reference list. **Zero bold or italic emphasis in body text.**
+- Dashes: **zero** em dashes, zero en dashes, zero figure dashes, zero horizontal bars, in
+  the .docx and in `MANUSCRIPT.md`, `response-to-reviewers.md`, `cover-letter.md` and
+  `README.md`. The 13 U+2212 characters were each traced to an enclosing `m:oMath` element:
+  exponents and a negated variable, correct mathematical typography, not dashes.
+- Hyphens preserved: 609 U+002D in the .docx body. 315 hyphenated word types, and the 24
+  markdown types absent from the .docx set are all table-cell strings whose neighbours
+  concatenate on extraction, plus the front-matter Status line the converter replaces with
+  the author block.
+- 95 OMML equations, 2 `oMathPara`, 5 images, 18 tables, 156 table rows, matching the
+  markdown's 18 table blocks and 156 non-separator rows exactly.
+- Faithfulness: of 141 prose paragraphs in `MANUSCRIPT.md`, 140 appear verbatim in the .docx
+  once smart quotes are normalised. The single miss is Box 1 item 1, whose "1. " prefix is
+  Word list numbering rather than text.
+
+## T7. New defects introduced by this pass: none found
+
+The pass touched five things and each was checked in place.
+
+1. Abstract 319 to 247 words. Both protected sentences verbatim, all headline numbers
+   retained, both files agree, cap met.
+2. `response-to-reviewers.md` line 117, 232 to 247. Now true.
+3. .docx rebuild plus the superscript pass. The inventory matches the previous pass line for
+   line: 58 superscripts, 46 references, 95 OMML, 5 images, 18 tables, 156 rows, one font,
+   one colour, two type sizes, zero footnotes, zero comments. The apparent 55 to 58 bold-run
+   change is a counting difference, not a document change: the previous pass counted headings
+   and recorded the author block separately.
+4. `MANUSCRIPT.md` line 47, "Section 9.4" to "Section 9.3". Correct. 9.3 is titled "The
+   highest-value fix" and is the section that names the occupancy-based address source and
+   the Valuation Office Agency list; 9.4 is "Reporting the traps". The manuscript no longer
+   contradicts `response-to-reviewers.md` line 85.
+5. `README.md` lines 116 to 126, the two-step manuscript build. Checked against
+   `manuscript/_superscript_citations.py`: the script does exit with "document.xml already
+   carries superscript runs; refusing to run twice" (line 86) and does report the run count
+   (line 107), so the README's two claims about it are accurate.
+
+## T8. BLOCKER, carried from the close-out's own not-fixed list
+
+`manuscript/response-to-reviewers.md` line 89:
+
+> MINOR 9 (Figure 4c is the best exhibit; advertise it). Addressed. The abstract and
+> Section 1 foreground the threshold path and the clustering diagnostic, [...]
+
+The abstract does not foreground the threshold path. It carries the single N <= 5 cut
+("Restricting to registered addresses hosting at most five companies") and nothing about the
+grid, the path, or Figure 4c. Its final sentence advertises the protocol alone: "We give a
+concentration-audit protocol for any register-to-premises join." The clustering half of the
+claim is true; the threshold-path half is not.
+
+This matters more than its size because of what the referee actually asked. Referee 2 item 9,
+`manuscript/red-team/referee-2-energy-economist.md` line 96, reads: "Figure 4 panel (c) is
+the paper's best exhibit and should be advertised **in the abstract's final sentence**
+alongside the checklist." The reply says "Addressed" and points at the one place the referee
+named, and that place does not do it. Section 1.1 contribution four does report the threshold
+path, so the Section 1 half stands.
+
+Pre-existing, not introduced by this pass, and not reached by either previous verification,
+which cross-checked quantities and never tested this sentence. But it is a live overstatement
+in the deliverable the handling editor reads beside the abstract, and it is the same species
+of defect as the 232-word claim the previous pass called a blocker: a statement in the
+response letter about the abstract that the abstract does not support.
+
+Two ways to close it, and the choice needs adjudication rather than a verifier's edit:
+either reword line 89 to claim only what is true (Section 1 reports the path; the abstract
+carries the clustering diagnostic and the protocol), or add the threshold path to the
+abstract's final sentence, which costs words against a cap now met with 3 to spare and forces
+another rebuild.
+
+## T9. Observation, not a blocker
+
+Box 1 item 7 (`MANUSCRIPT.md` line 479) instructs analysts to "State the estimand the
+surviving sample supports. Report composition shifts against the register, as in Table 5, in
+the abstract and not only in a limitations section." The 247-word abstract states no estimand
+and no composition shift. Box 1 is prescriptive advice addressed to future analysts rather
+than a claim about this paper, and the estimand is stated fully in 5.6, so this passes. It is
+recorded because the referee who wrote MAJOR 5 on citability is the reader most likely to
+check a protocol against the paper carrying it, and because the abstract cut is the change
+that made the gap visible.
+
+## T10. Verdict
+
+Six of the seven checks hold outright: abstract length, reference resolution, numeric
+agreement, the withdrawal sweep, internal agreement across title, keywords, abstract, results,
+discussion and conclusion, and the .docx. No new defect was introduced; this is the first pass
+in the sequence that introduced none.
+
+**Not submission ready.** One item stands: `response-to-reviewers.md` line 89. It is one
+sentence, it needs an adjudicated choice between rewording the reply and amending the
+abstract, and nothing else in either deliverable is outstanding.

@@ -9,7 +9,7 @@ mechanism -> (3) the SOQ hazard gradient, annotated with the composition finding
 EVERY number shown is read from the processed pipeline outputs
 (data/processed/) or refit in-script with the identical specification to
 code/03_analysis.py and code/06_redteam_analysis.py, so annotations reproduce
-RESULTS.md Rev 3 values exactly. Nothing is hard-coded.
+RESULTS.md Rev 4 values exactly. Nothing is hard-coded.
 
 Palette: Okabe-Ito subset, CVD-validated by code/05_palette_check.py
 (Machado et al. 2009 severity-1 protan/deutan, min pairwise dE all PASS).

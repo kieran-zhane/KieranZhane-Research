@@ -316,3 +316,192 @@ not affected.
    the response, and a docx rebuild.
 
 Neither touches a finding, a results object or the target journal.
+
+---
+
+# UK-11 third-pass final verification
+
+Verified 2026-08-07 by the FINAL VERIFIER, who made none of these repairs. Every check was
+scripted against `manuscript/MANUSCRIPT.md`, the unzipped XML of `manuscript/UK11.docx`,
+`manuscript/response-to-reviewers.md`, `manuscript/cover-letter.md`, `references/verified.csv`,
+`data/processed/round2_summary.json`, the objects in `results/`, and a walk of the whole
+workspace excluding `manuscript/red-team/` and `.venv/`. `figures/Figure_4.png` was read as an
+image. The two sibling near-submission papers were opened only to establish the house standard
+for citation runs.
+
+**Verdict: NOT submission ready.** Five of the seven checks hold. The close-out report is
+accurate in everything it claims to have fixed and honest in what it declines. But two blockers
+survive that no previous pass caught, and one of them is a false statement made to a referee.
+
+**Pass 3 introduced no new defect.** That breaks the streak: passes 1 and 2 each introduced one.
+Both surviving blockers are pre-existing and were missed, not made, by this pass.
+
+## I. The seven checks
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Abstract count stated = actual = within cap | **FAIL** on the cap only. Stated and actual agree exactly |
+| 2 | Letter reference markers resolve | **PASS** |
+| 3 | Every number in either letter matches | **PASS**, one wording nit |
+| 4 | Withdrawal sweep, whole workspace | **FAIL** |
+| 5 | Title / keywords / abstract / results / discussion / conclusion agree | **PASS**, one disclosed residual |
+| 6 | Docx integrity and house style | **FAIL** on superscripts, clean on everything else |
+| 7 | No new defect introduced by this pass | **PASS** |
+
+## II. Check 1, the abstract
+
+Counting convention: whitespace split; a hyphenated compound is one word, and the 9 hyphenated
+compounds in the abstract are counted as 9, not 18; the one inline equation `$r = 0.70$` is
+counted as its three whitespace tokens.
+
+- `MANUSCRIPT.md` L5: **277 words**. `response-to-reviewers.md` L85 and L100 both state 277.
+  Stated equals actual, exactly.
+- `UK11.docx`: **275 words**. The 2-word delta is entirely the OMML object rendering `r = 0.70`
+  as `r=0.70`. Character-for-character the two abstracts are otherwise identical. Counting the
+  equation as one word gives 275 for both files, which is what Word itself would report.
+- Cap 250. Over by 27 (or 25 under the equation-as-one-word convention). The close-out declares
+  this and declines it, correctly: rewriting twice-verified abstract prose is not close-out work.
+- Recorded for the record: the 250 figure is asserted in the response but is not sourced to a
+  publisher record anywhere in this workspace, and "250" appears in no referee report. Round-2 R3
+  §5 wrote "Check the journal's current abstract cap ... Aim for ~180." If the guide is nearer
+  180 the overage is larger, not smaller. Verify the cap before trimming to a number.
+
+## III. Check 4, the withdrawal sweep, and the blocker
+
+**`figures/Figure_4.png` still carries the withdrawn label "(published headline)".** The first
+specification's x-axis tick reads "LA + year FE / (published headline)". The file is embedded
+byte-identical (SHA-256 match) in `manuscript/UK11.docx` as `word/media/rId33.png`, so the
+withdrawn label ships inside the submission deliverable.
+
+**`code/04_figures.py` L198 hard-codes it**, so a pipeline re-run reproduces it:
+
+    ("LA + year FE\n(published headline)", "H1_twfe_baseline"),
+
+The Figure 5 block at L270 of the same file was updated to `(conventional estimate)`. The
+Figure 4 block was not. One of two sites was changed.
+
+**Two live files assert the opposite.** `response-to-reviewers.md` L75, answering round-2 R2
+Minor 3: "the caption already reads 'conventional estimate'; **no 'published headline' string
+remains**." `RESULTS.md` L413: "The x-axis label '(published headline)' **is replaced by**
+'(conventional estimate)'." The *caption* at MANUSCRIPT.md L219 does read "the conventional
+estimate". The *plot* does not. R2's objection was that the label reads as a prior-publication
+claim, and the label is still on the plot, so the point is unresolved and the referee has been
+told in writing that it was resolved. This is the same failure mode the coordinator named:
+`response-to-reviewers.md` drifting out of step with the artefact it describes.
+
+Secondary, lower severity: `references/verified.csv` (the row for manuscript ref 43) and
+`references/VERIFICATION-REPORT.md` L135 and L143 still characterise the small-area model as
+"annually re-estimated" / "annual re-estimation", the wording response L35 reports as corrected
+to "periodic". The manuscript itself is correct at L71 ("periodically re-estimated") and L113
+("periodic re-estimation"). Live register files, so in scope, but they describe a source rather
+than assert a finding.
+
+Everything else in the sweep is clean. No "signature of convergence", no "statistically
+indistinguishable", no flat-245%, no all-margin "fragile" in any live file. The 14
+"infeasible as treatment effects" hits in `code/v2/` and `results/` are attack labels carrying
+an OVERTURNED verdict, not live assertions.
+
+## IV. Check 6, the docx
+
+**Zero superscript citation runs.** All 105 markers render as plain inline `[n]` text.
+`vertAlign` appears 0 times in `word/document.xml`. House style is superscript [n], and the two
+sibling papers in the same near-submission trio, built to the same standard, have them:
+`UK01a.docx` 58 runs, `UK02.docx` 96 runs, contents `['[1]', '[2]', '[3,4]', '[5]', ...]`.
+
+Pre-existing, not from this rebuild: the archived Jul-20 `UK11.docx` also has 0. The cause is
+that `_shared-tools/md_to_docx.py` contains no superscript logic and its G4 self-check does not
+test for one, so the rebuild reported PASS while emitting a non-conforming citation layer. The
+G4 PASS in the close-out report is real; it just does not cover this.
+
+Everything else in the docx passes:
+
+- 0 content footnotes, 0 footnote references in the body.
+- Single author block, paragraphs 1/2/3. No duplicate.
+- 64 reference entries, ascending 1..64, references before the appendix.
+- 105 body citation markers, 64 unique, first-appearance order strictly ascending, no descents,
+  none cited-unlisted, none listed-uncited. Identical to the markdown.
+- Title centred, 16 pt, 1134 twips (2.00 cm) left and right. Abstract 567 twips (1.00 cm),
+  justified. Headings 12 pt bold left. Body 12 pt justified. Times New Roman, colour 000000.
+- 111 native OMML equations, 0 stray TeX delimiters.
+- 0 bold runs outside headings. 57 italic runs, all inside the reference list on journal and
+  book titles, which is the Harvard reference style, not body emphasis.
+- **0 em dashes, 0 en dashes, 773 hyphens preserved.** The archived Jul-20 docx had 86 en
+  dashes, so this is a genuine gain from the rebuild. Deliverable counts: MANUSCRIPT.md em 0 /
+  en 0 / hyphens 1004; response em 0 / en 0 / hyphens 181; cover letter em 0 / en 0 /
+  hyphens 9. The 126 and 139 U+2212 are minus signs in numbers, which is correct.
+- Content complete: 118 of 118 table rows, all 41 headings, all five figures embedded
+  byte-identical to `figures/`.
+
+## V. Checks 2, 3, 5 and 7
+
+**Check 2 passes.** Manuscript reference apparatus: 64 contiguous entries, 105 markers, first
+appearance strictly ascending with no descents, no cited-unlisted, no listed-uncited. Response
+L32 and L124 `[61]` resolve to ONS Family Spending workbook 1 FYE 2025; L108 and L123 `[60]`
+resolve to ONS Census 2021 TS054 Tenure. Both also text-match the claim made about them. The
+cover letter carries no numeric markers. The pass-2 drift is genuinely repaired.
+
+**Check 3 passes.** Every number in both letters traced to `MANUSCRIPT.md` or, where declared,
+to `round2_summary.json`. Spot values re-derived from the stored doubles: coefficient 0.0754788
+to +0.075, se 0.1913440 to 0.191, p 0.6935215 to 0.694, ci95 [−0.2995553, +0.4505130] to
+[−0.300, +0.451]; 0.5673586 to 56.7%; 0.3146466 and 0.1731971 to 0.315 and 0.173; 0.5527402 and
+0.5008142 to 55.3% and 0.50; −0.9781, −1.3134 to −0.98, −1.31; 0.2995553, 0.8710641, 0.1641782
+to 0.300, 0.87, 0.164; 2.4702, 7.3456, 1.7315 and 0.1695566, 0.0467780, 0.0371746; 48.93, 81.55,
+244.64 to 49, 82, 245%; 0.0174956, 0.0405753 to 1.75%, 4.06%; 0.3012798 to ~30%; 0.5368748,
+0.0402853, 13.3268, 0.3901011, 0.0565250, 6.9014; 341 absorbed across 9 components; 57.23 to
+£57; 0.3436109 to +0.344 with p 0.0007168, and 0.3449323 to +0.345 with p 0.00017525 to 0.00018;
+0.3194145 to +0.319; 18 cross-checks tallying 17 AGREE and 1 DISAGREE. The cover letter's 0.70,
++0.075 and [−0.300, +0.451] all match, and its title matches the manuscript character for
+character.
+
+Tokens absent from the manuscript, all legitimate: 1999 (the EU 2018/1999 regulation number,
+which response L38 correctly says was *not* added); 2,061 and 295 (N and cluster count, sourced
+to `round2_summary.json` and explicitly declared as not reported per row in the paper);
+0.0007 and 0.00018 (extra-precision p-values, correct); −0.84 and +0.011 (R2's own numbers,
+quoted from the recorded disagreement); 250 (the cap itself).
+
+Nit, pre-existing and unchanged by this pass: response L72 says "The 72.4% headline and the
+qualitative claim survive" in the same sentence that reports the correction to 72.0. The
+manuscript carries 72.0% as the live value (L241, L249) and 72.4% only as the superseded
+within-authority-only alternative (L251). Readable as "the headline that was 72.4% survives at
+72.0%", which is what RESULTS.md L572 says, but an editor comparing memo to paper will trip.
+
+**Check 5 passes.** Title identical across MANUSCRIPT.md, UK11.docx, cover-letter.md and
+response L3. Abstract, Highlights, §6.2, §6.4, §7.2 and §9 all carry the same null and interval
+at their respective precisions (+0.08 / +0.075, p 0.69 / 0.694, [−0.30, +0.45] /
+[−0.300, +0.451]), the same 0.300 against 0.87 exclusion, the same 0.87 to 3.88 band, the same
+49 to 245%, r = 0.70, 296 authorities, 3.64 million measures, £15 billion. §7.2 L361 now quotes
+the interval, so M2 holds in the discussion as well as the abstract.
+
+One disclosed residual: the keyword list at L19 still contains "measurement reactivity", a term
+appearing nowhere else in the manuscript and one the paper's own §1 argument denies, since the
+reflexivity arrives "through honest arithmetic rather than through gaming". Round-2 R3 minor 7
+asked for it to be dropped for exactly that reason; response L47 records the keyword as
+unchanged. Keywords disagree with the body, but it is declared.
+
+**Check 7 passes. No new defect.** The four +0.076 to +0.075 sites (L33, L202, L212, L361) are
+all the clean-controls coefficient, stored 0.0754788, and are now right; the two surviving
++0.076 at L321 and L598 are the arrears full-battery coefficient, stored 0.0757842, and are
+correctly left alone. `references/verified.csv` re-checked in full: 52 rows, all 52 text-match
+their manuscript entry, no duplicate numbers, strictly ascending, and the 12 gaps are exactly
+the 12 declared (9, 10, 11, 25, 26, 27, 28, 29, 30, 42, 43, 49). No verification record was
+fabricated. The docx rebuild lost nothing and removed 86 en dashes. The §7.2 interval, the
+"(Rev 5)" removal and the two 250-cap corrections are all present and correct.
+
+## VI. What has to happen before this goes to a portal
+
+1. **Figure 4.** Change `code/04_figures.py` L198 to `(conventional estimate)`, regenerate
+   `Figure_4.png`, re-embed, rebuild the docx. Then correct `response-to-reviewers.md` L75 and
+   `RESULTS.md` L413, which currently assert a state of affairs that is not true. Do the artefact
+   first and the sentence second, in that order.
+2. **Superscript citations.** Either teach `_shared-tools/md_to_docx.py` to emit superscript runs
+   for `[n]` markers, as UK-1a and UK-2 already carry, and add it to the G4 self-check so this
+   cannot pass silently again, or record a deliberate house-style exception for UK-11. It cannot
+   stay an unnoticed difference from its two siblings.
+3. **Abstract.** Confirm the Ecological Economics cap from the publisher's guide, then trim to
+   it. 27 words at 250; more if the guide is nearer 180.
+4. Optional, cheap: `references/verified.csv` and `references/VERIFICATION-REPORT.md`
+   "annual re-estimation" to "periodic"; response L72's "72.4% headline"; the
+   "measurement reactivity" keyword.
+
+Items 1 and 2 are blockers. Item 3 is disclosed and known. None of the four reopens a finding,
+a results object or the target journal.

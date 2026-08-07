@@ -1,5 +1,14 @@
 """Post-build pass: superscript the in-text [n] citation markers in the .docx.
 
+SUPERSEDED. This behaviour now lives in _shared-tools/md_to_docx.py, which runs
+it on every paper as part of the build and adds two guards this script lacks: a
+group is raised only if its numbers are entry numbers of the paper's own
+reference list (so an integer interval such as "[0, 1]" is not raised), and runs
+pandoc already raised are left alone. A normal build needs nothing from here.
+This file is kept as the record of the original UK-1a repair; run against a
+current build it will refuse, because the build already carries the markers.
+
+
 House style requires "superscript [n] in first-appearance order". The shared
 converter (_shared-tools/md_to_docx.py) emits the bracket groups as ordinary
 body text, and pandoc cannot be asked for them in markdown: the obvious source

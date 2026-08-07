@@ -2,9 +2,9 @@
  "table4_parameter_count_mismatch": {
   "caption_claims_single_covariate": false,
   "text_claims_one_parameter_apiece": true,
-  "margin_line": "code/06_redteam_analysis.py:112",
-  "momentum6_line": "code/06_redteam_analysis.py:314",
-  "momentum12_line": "code/06_redteam_analysis.py:316",
+  "margin_line": "code/06_redteam_analysis.py:118",
+  "momentum6_line": "code/06_redteam_analysis.py:320",
+  "momentum12_line": "code/06_redteam_analysis.py:322",
   "margin_params": 3,
   "momentum_params": 2
  },

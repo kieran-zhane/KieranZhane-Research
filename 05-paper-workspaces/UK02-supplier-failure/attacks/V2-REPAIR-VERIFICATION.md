@@ -443,3 +443,226 @@ Optional and cheap, in the same edit: the Rev 3 docstring at `visual-abstract.py
 Nothing requires estimation, a rebuild of the `.docx`, or a change to any certified number.
 
 **still_submission_ready: false.**
+
+---
+
+# Third pass, 2026-08-07
+
+FINAL VERIFIER, 2026-08-07. Made none of these repairs. Every check scripted against the files
+on disk. Sources: `manuscript/MANUSCRIPT.md`, `manuscript/UK02.docx` (unzipped, parsed run by
+run and paragraph by paragraph), `manuscript/response-to-reviewers.md`, `manuscript/cover-letter.md`,
+`manuscript/visual-abstract.py`, `RESULTS.md`, `README.md`, `BLOCKERS.md`, `audit/AUDIT.md`,
+`code/`, `code/v2/`, `data/processed/`, `03-journals/SUBMISSION-FACTS.md`. Shared venv, no git,
+no subagents, no re-estimation.
+
+**Verdict: 6 of 7 checks pass. NOT submission ready. Two surviving defects, both in
+`manuscript/response-to-reviewers.md`, both the same class the pass was meant to close: a
+described manuscript change that the named section does not contain.**
+
+## 1. Abstract word count. PASS.
+
+Counted three ways from `MANUSCRIPT.md` and from the rendered `.docx`.
+
+| Convention | Count |
+|---|---|
+| Every whitespace-separated token, each symbol inside the three inline equations counted (strictest normal) | 249 |
+| Each inline equation counted as one word | 239 |
+| As rendered in `UK02.docx` (OMML equations are single objects) | 239 |
+| Equations as one word, hyphenated compounds split at the hyphen | 251 |
+
+Convention used for the verdict: whitespace tokens, hyphenated compounds as one word each
+(11 of them), which is what Word and every Elsevier submission portal count. The fourth row is
+not a convention any journal applies and is recorded only so the margin is visible.
+
+`response-to-reviewers.md:166` states 249 and 239 and names the convention for each. Both figures
+reproduce exactly. The `.docx` abstract and the `MANUSCRIPT.md` abstract are the same text:
+word-level diff after normalising LaTeX to OMML and the curly apostrophe returns EQUAL.
+
+Residual, not a defect in the paper: the "250 cap" is asserted in the letter but is not evidenced
+anywhere in the repository. `03-journals/SUBMISSION-FACTS.md` records a full read of Energy
+Policy's guide for authors for the fee question and carries no abstract word limit; the referee
+who raised abstract length was reviewing for Energy Economics, which is no longer the target.
+Direct fetch of the Energy Policy guide for authors returned HTTP 403 on both Elsevier hosts, so
+the cap could not be confirmed at source. At 249 the abstract is under 250 on the strictest
+convention any portal would apply, so the risk is that the letter names a cap it has not verified,
+not that the abstract is over one.
+
+## 2. Reference markers in both letters. PASS.
+
+`MANUSCRIPT.md` reference list: 54 entries, `[1]` to `[54]`, no gaps, list sits before Appendix A.
+All 54 are cited in the body before the list, and first-appearance order is strictly ascending
+once the range form `^\[43-47\]^` (Table 1 and Section 4.1) is expanded. In the `.docx` the same
+holds independently: 96 superscript runs, all of them citations, expanding to 1..54 ascending, and
+the reference-list paragraphs run `[1]` to `[54]` in order ahead of the Appendix A heading.
+
+`response-to-reviewers.md` carries 19 markers across lines 42, 43, 48, 178 and 193. Each was
+resolved against the current list:
+
+- `:42` EPG `[42]` -> HM Government (2022) Energy Price Guarantee. Correct.
+- `:43` MSC `[41]` -> Ofgem (2022) Market Stabilisation Charge decision. Correct.
+- `:48`, `:178` NAO `[1,2]`, BEIS `[5]`, PAC `[6]`, Citizens Advice `[7]`, Oxera `[8]`,
+  Littlechild `[9]`. All correct.
+- `:193` `[39]` -> Ofgem State of the market, and its URL is on the transparency-document path as
+  the line claims; `[49]` -> Wikipedia, and the entry reads "29 spells from 28 distinct pages" as
+  the line claims; `[36,37]` -> Holford, Laird and Olivier. All correct.
+
+`cover-letter.md` contains zero reference markers.
+
+## 3. Numbers in both letters against the manuscript. PASS.
+
+Every numeric token in `response-to-reviewers.md` was extracted and matched against
+`MANUSCRIPT.md` and `RESULTS.md` after normalising `$a \times 10^{b}$` to `aeb`. Two tokens do
+not appear in the manuscript: 9.42 and 11.80. Both are correct absences, since the lines that
+carry them say those figures are retired and never quoted as a gradient; 11.80 survives in
+`RESULTS.md` as the audit record of the retired value.
+
+Spot-verified at statement level, all exact: 2.73 (1.95 to 3.82); 3.03; 0.90 (0.51 to 1.57);
+MDE 2.98; 33 deletions, above 1.6 in all, 7 at p >= 0.05; own deletion 1.66 (1.23 to 2.25,
+p = 8.9e-4); 17.6 and 23.2; 51.0%; 5.57%; 113 remaining months; 1.1e-15 over 7,260 and 1.7e-17 /
+2.6e-20 over 114; argmin September to November 2021 at rate ratio 27.3; AIC 91.3 against 106.0,
+change 14.7; 2.73 to 5.69; interaction 1.65 (1.28 to 2.13, p = 1.2e-4); 70.4/76.1 and 73.9/82.9
+cap-era; 7.6 AIC matched, 11.0 with the dummy nowhere; chi-square 8.63 p = 0.0033 and 9.85
+p = 0.0017; mu-weighted correlation 0.97; 0 of 2,000 and 53.2%, median 3.15, joint range 6 to 24;
+alpha 0.49, 2.79 to 3.18; HAC p = 7e-14; L1b 1.16 p = 0.42, L2b 1.18 p = 0.27, HAC p = 0.089,
+bootstrap 1.09 to 9.04; lag-1 autocorrelation 0.17 to 0.18; HC0 coverage 91%; clipped 3.31/3.76,
+split 2.53/2.88 and 0.25; margin range -4.21 to +1.95, negative in 22 of 40; R-squared 0.51 and
+49%; Figure 3 2021 Q4 point 17.95 -> 10.61, quoted as about 18 to about 11; S(10y) knife-edge and
+Solarplicity 10.12 years; 18/18 referee values agreeing; 975 / 976 / 925, 50.44, 7.6 and 12.4;
++499 and +1,316; 3,371 and 4,059.
+
+`cover-letter.md` in full: every number reproduces, the title is byte-identical to
+`MANUSCRIPT.md:1`, 10 hyphens, zero dashes.
+
+## 4. Withdrawal sweep, whole workspace including code/ and data/processed/. PASS.
+
+Independent sweep over every `.md`, `.py`, `.csv`, `.json`, `.txt` outside `.venv`, on sixteen
+patterns drawn from the adjudication's withdrawal list. Every hit in a live pipeline file or a
+submission deliverable is one of: a sentence recording that the claim is withdrawn, retired or not
+licensed; a sweep-pattern definition inside `code/v2/98_document_checks.py` and its JSON output; a
+literature reference to the journal *Energy Economics* in reference entries `[20]`, `[21]`, `[23]`;
+or a coincidental float in a data column (`11.803353` in `data/processed/monthly_panel.csv`, a
+computed value and not a claim). No live surviving instance of the withdrawn causal title,
+"kills unhedged retailers", "a precise zero", "a precise null", "no hazard signal", "crisis window
+entirely", the cohort or frailty reading, "pool was empty" bare, "depletion of susceptibles",
+"not a collinearity artifact", "cap-squeeze" as live terminology, 9.42 or 1.66-to-1.68, bare
+"6.4 AIC", bare "within 50 GBP/yr", or the early-warning proposal.
+
+Adjudication item 8 is complete: `README.md:1` and `:3` carry the current title, `README.md:9`
+discloses the withdrawn framing, `code/01_download.py:2` carries the current title,
+`audit/AUDIT.md:83` marks the "kills" title withdrawn, `cover-letter.md` is clean.
+
+`code/v2/98_document_checks.py` section 2 agrees: 0 surviving instances on every pattern except
+"cap-caused title", whose 5 hits are the verbatim titles at the head of the three archived red-team
+referee reports, which legitimately keep their original wording.
+
+## 5. Internal agreement of title, keywords, abstract, results, discussion, conclusion. PASS.
+
+Title, abstract opening and Highlight 1 all name the verified census of 56 (51 domestic). Keywords
+match the mechanism the paper now claims. Abstract 17.6 / 51.0% / 5.57% / 113 months / 1.1e-15
+match Table 2 and Section 6.1; the conclusion's "17.6 to 23.2-fold" is the dual convention both
+rows of Table 2 carry, not a contradiction. HR 2.73 in the abstract matches Table 3, Section 6.2,
+Section 7.1's "2.7 to 3.0-fold" and the conclusion. The 33-deletion family, the MDE 2.98, the
+14.7 AIC exposure reading and p = 1.2e-4 are stated identically in the abstract, Highlights 4
+and 5, Sections 6.2, 6.3, 6.4, 8 and 9. Section 7.5 and Section 8 bound the cap claim exactly as
+Section 6.3 concludes. Adjudication items 5, 6 and 7 are all in place: matched-parameter 7.6 AIC
+in Section 6.3, 50.44 in Section 6.4 and the Figure 3 caption, Table 5's caption stating the
+column is a count, and the 2.0 AIC discrimination limit in Section 8.
+
+## 6. The .docx. PASS.
+
+Parsed from the XML, not from a converter. 865 paragraphs, 1502 runs.
+
+| Invariant | Value |
+|---|---|
+| OMML `m:oMath` | 125 |
+| Tables | 12 |
+| Images | 3 |
+| Superscript runs | 96, all citations, zero non-citation superscripts |
+| `footnoteReference` / `endnoteReference` | 0 / 0; `footnotes.xml` and `comments.xml` hold no text |
+| Author block | paragraphs 1 to 3 only, BodyText, centred, no duplicate |
+| Italic runs | 0 |
+| Bold runs | 51, headings only; 3 explicit bold-off |
+| Fonts in `document.xml` | Times New Roman, 4506 of 4506 |
+| Colours | 000000, 1502 of 1502 |
+| Sizes | 32 once (title), 24 for the other 1501 |
+| Em dashes / en dashes | 0 / 0, in both the text and the raw XML |
+| Minus signs (U+2212) | 61 |
+| Hyphens | 993 |
+
+Title centred at `ind left=right=1134` twips, which is 2 cm; Abstract heading and body at 567
+twips, 1 cm; body paragraphs justified (`jc=both`); headings 12 pt bold left. All 1502 runs carry
+explicit rFonts, colour and size, so the 24 runs that inherit `VerbatimChar` are overridden to
+Times New Roman 12 pt black and no monospace reaches the page; the residual pandoc highlight
+colours in `styles.xml` are unused definitions.
+
+Hyphens are preserved exactly. `MANUSCRIPT.md` carries 1216, of which 162 are markdown table
+separator rows, 12 horizontal rules, 10 front matter, 39 inside `$...$` math. Prose hyphens
+993 against the `.docx`'s 993, delta 0. Hyphenated-word inventories match; the three apparent
+differences are the excluded front-matter token and two table-cell concatenations produced by
+the extractor.
+
+Content: word-level diff of `MANUSCRIPT.md` against the extracted `.docx` text gives a similarity
+of 0.99855 with 25 diff blocks, every one of them a LaTeX-versus-OMML rendering artefact
+(`max`, `log N`, `y_q`, `N_q`, `exp`). No prose difference, no duplicated long paragraph, one
+`sectPr`. `a2_composition.py` is in the availability statement in both files.
+
+## 7. No new defect from this pass, and two survivors. FAIL.
+
+No defect was introduced by this pass. That breaks the run: pass 1 and pass 2 each introduced one,
+this one introduced none, and the `.docx` rebuilt by surgical XML edit is intact on every
+invariant. The seven fixes the close-out report claims at `:63`, `:69`, `:78`, `:113`, `:157`,
+`:166` and `:169` were each re-checked against the manuscript and each is accurate, including the
+Bulb line at `:78`, which now describes what Sections 3.3, 4.1 and the Table A1 caption actually
+carry without asserting either range as the recorded one.
+
+Two defects survive, neither of them new, neither previously flagged by any pass. Both are in
+`manuscript/response-to-reviewers.md` and both are the class the third pass existed to close: a
+described manuscript change that the named section does not contain.
+
+**DEFECT 1. `response-to-reviewers.md:42`** (Referee 1, MAJOR 3) ends: "Section 7.1's incidence
+statement is corrected to note the 2022 to 2023 transfer was substantially taxpayer-funded."
+Section 7.1 is a single paragraph, `MANUSCRIPT.md:329`. It contains zero occurrences of "Energy
+Price Guarantee", "subsidy", "reimburs" or "2022 to 2023". Its one "taxpayer" is the Bulb
+administration, a different fact, and its incidence statement covers August 2021 to February 2022,
+which closes eight months before the EPG begins. The EPG correction is real but lives entirely in
+Section 3.5 (`MANUSCRIPT.md:116`), which is where the 3,371 and 4,059 GBP/yr totals are said never
+to have been retail prices and where supplier revenue is described as the allowance topped up by
+public subsidy. The only "2022 to 2023" anywhere in Section 7 is at `:339`, in Section 7.3, about
+Ofgem's financial-resilience decisions. Fix: point the sentence at Section 3.5 and describe the
+correction that is there, or drop the clause.
+
+**DEFECT 2. `response-to-reviewers.md:44`** (Referee 1, MAJOR 3): "The April 2017 prepayment
+safeguard cap is added as an institutional fact bounding the pre-cap baseline (Sections 3.5, 8)."
+"prepayment" and "safeguard cap" occur exactly once in the whole manuscript, at
+`MANUSCRIPT.md:116`, Section 3.5. Section 8 (`:349` to `:364`) contains no occurrence of
+"prepayment", "safeguard", "April 2017" or "pre-cap". Fix: cite Section 3.5 alone, or add the
+bounding sentence to Section 8 and leave the citation.
+
+Neither defect touches a number, a certified claim, the `.docx`, the cover letter or the
+manuscript itself. Both are one-line edits to a single file, with no rebuild required.
+
+## 8. Also noted, not blocking
+
+- `code/v2/98_document_checks.py` section 1 is stale in the same way the close-out report already
+  recorded for section 3. Its hardcoded prints still assert that Table 4's caption claims
+  "Single-covariate models" (it no longer does, and the script's own test returns False on the
+  line above), that the race is not at matched parameter count (Section 6.3 now prints it at
+  matched counts), that Table 5's caption calls the column a share (it now calls it a count), and
+  that "within 50 GBP/yr" is false (the manuscript now says 50.44). Diagnostic staleness in an
+  audit script, not a manuscript defect, but it will mislead the next reader who runs it.
+- The internal manuscript inconsistency on the NAO Bulb count stands as the close-out report
+  describes it: Section 3.3 attributes 1.5 million to the NAO, Section 4.1 and the Table A1
+  caption attribute 1.5 to 1.6 million to the NAO. Certified manuscript content, left alone, and
+  the response letter no longer asserts either range as the recorded one.
+- Em and en dashes remain in `audit/AUDIT.md` and `BLOCKERS.md`. Not journal-facing.
+- The Energy Policy abstract cap is unverified at source. See section 1 above.
+
+## 9. What must happen before the portal
+
+1. Fix `manuscript/response-to-reviewers.md:42` and `:44`. Two one-line edits, described above.
+2. Optional, cheap: verify Energy Policy's abstract word limit and either keep or drop the
+   "250 cap" wording at `:166`; refresh section 1 of `code/v2/98_document_checks.py`.
+
+**still_submission_ready: false.** Closer than any previous pass: the abstract blocker is gone,
+the `.docx` is clean on every invariant, the withdrawal sweep is clean, all 54 reference markers
+resolve, every number in both letters reproduces, and this pass introduced nothing.

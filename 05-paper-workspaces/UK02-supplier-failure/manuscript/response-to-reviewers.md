@@ -39,13 +39,13 @@ Implemented as a headline result (Section 6.4, Table 5), not a caveat.
 
 ### MAJOR 3: Institutional accuracy: the Energy Price Guarantee cannot be omitted
 Implemented (Section 3.5, Appendix B).
-- The Energy Price Guarantee [53] is added: from October 2022 households did not pay the cap level, the government reimbursed suppliers the difference, so the 3,371 and 4,059 GBP/yr totals were never retail prices. Section 7.1's incidence statement is corrected to note the 2022 to 2023 transfer was substantially taxpayer-funded.
-- The April 2022 Market Stabilisation Charge [54] and the staged tightening of the entry regime are added to Section 3.5, with an explicit caveat that the 2023 to 2024 zero-failure record cannot be attributed to quarterly indexation alone.
+- The Energy Price Guarantee [42] is added: from October 2022 households did not pay the cap level, the government reimbursed suppliers the difference, so the 3,371 and 4,059 GBP/yr totals were never retail prices. Section 7.1's incidence statement is corrected to note the 2022 to 2023 transfer was substantially taxpayer-funded.
+- The April 2022 Market Stabilisation Charge [41] and the staged tightening of the entry regime are added to Section 3.5, with an explicit caveat that the 2023 to 2024 zero-failure record cannot be attributed to quarterly indexation alone.
 - The first cap period is now stated as three months (Section 3.2). The April 2017 prepayment safeguard cap is added as an institutional fact bounding the pre-cap baseline (Sections 3.5, 8). The full PPM-cap robustness re-estimate remains out of scope for this pass (flagged in BLOCKERS); the prepayment cap data are in the repository for that follow-up.
 
 ### MAJOR 4: Is the cap the right villain? Engage the official post-mortem position
 Implemented (Section 2.1), and reinforced by the momentum result.
-- A dedicated consensus subsection now catalogues NAO [1,2], BEIS Committee [49], PAC [50], Citizens Advice [51], Oxera [52], and Littlechild (2021, Economic Affairs) [48], and states the delta: the mechanism is consensus, the measurement is the gap.
+- A dedicated consensus subsection now catalogues NAO [1,2], BEIS Committee [5], PAC [6], Citizens Advice [7], Oxera [8], and Littlechild (2021, Economic Affairs) [9], and states the delta: the mechanism is consensus, the measurement is the gap.
 - The trigger-vulnerability interaction is stated explicitly: the margin was the shock, the buffer regime determined who absorbed it, and the population model cannot separate them from market-wide covariates alone. Section 6.4 states why the public data cannot make that separation quantitative: the only available composition covariate is a function of the at-risk count itself.
 - Causal language is tempered: the paper now says the failure cluster sits on the margin (a correlation), and explicitly disclaims cap-specific causation given the momentum result.
 
@@ -60,13 +60,13 @@ Implemented (Sections 4.3, 5.1, Table 3).
 Implemented (Section 5.5, 6.5, Appendix C Table C1).
 - Negative binomial with estimated alpha (0.49) is reported; the margin gradient is unchanged (2.79 to 3.18).
 - HAC (Newey-West, 4 lags) and moving-block bootstrap are reported. The contemporaneous margin tightens under HAC (2.10 to 3.55, p = 7e-14); the lags weaken (L2b loses significance under HAC, p = 0.089; L1b block-bootstrap interval 1.09 to 9.04).
-- Leave-out-crisis is reported for the lags: L1b drops to 1.16 (p = 0.42), L2b to 1.18 (p = 0.27). The abstract and Section 6.5 now state the lagged content is within-episode only.
+- Leave-out-crisis is reported for the lags: L1b drops to 1.16 (p = 0.42), L2b to 1.18 (p = 0.27). The introduction and Section 6.5 now state the lagged content is within-episode only, and the abstract makes no early-warning claim at all.
 
 ### MINOR 1: Table 3 omits dummy/dispersion; M3/M4 EOQ-only
 Table 3 now leads SOQ and reports M1, M2a (signed/clipped/split), M3 (NB with estimated alpha) and M4; full per-model dummy and dispersion detail is in the repository outputs. M4 remains a single-convention falsification check by design.
 
 ### MINOR 2: Section 1 "26 + Bulb = 27" reading
-Reworded: "twenty-six domestic energy suppliers ... ceased trading, among them Bulb Energy, which entered a taxpayer-backed special administration."
+Reworded: "twenty-six domestic energy suppliers in Great Britain ceased trading, among them Bulb Energy, the market's seventh-largest supplier, which entered a taxpayer-backed special administration."
 
 ### MINOR 3: "fixed" versus "capped"
 Corrected: the cap caps rather than fixes revenue; suppliers could and did price below it (Section 3.2).
@@ -75,7 +75,7 @@ Corrected: the cap caps rather than fixes revenue; suppliers could and did price
 Corrected (see MAJOR 5).
 
 ### MINOR 5: Bulb customer count 1.5m
-The NAO Bulb investigation's 1.5 million is now included in the recorded conflict range (1.5 to 1.7 million) in Section 3.3 and Appendix A.
+The NAO Bulb investigation's lower figure is now recorded as a conflict rather than resolved silently: Section 3.3 gives roughly 1.5 to 1.7 million, and Section 4.1 and the Table A1 caption both carry the compiled lists' 1.7 million against the NAO's count.
 
 ### MINOR 6: Section 7.2 tautological "gradient arithmetic"
 Cut. Section 7.2 no longer restates the coefficient as a counterfactual; it states the direction and mechanism the reform targets and declines to translate the gradient into a failure count, given that it averages over a population whose size the crisis itself halved (Section 6.4).
@@ -110,7 +110,7 @@ Implemented, following your four-part analysis.
 - (a) We report the identification simulation as the reason the margin-versus-level contrast is credible: under a gas-only DGP the observed configuration with both terms significant occurs in 0 of 2,000 draws; under a margin-only DGP the sign pattern occurs 53.2% of the time (Section 6.2).
 - (b) The unweighted VIF/correlation sentence is replaced by the mu-weighted correlation of 0.97; the joint magnitudes are described as unstable and noise-inflated, and 9.42 to 11.80 is never quoted as a gradient.
 - (c) "Absorption" is dropped; we no longer describe a significantly-below-one conditional gas coefficient as absorption.
-- (d) The margin-sufficiency restriction is reported and rejected (chi-square 8.63/9.85, p = 0.0033/0.0017); M2 is reframed as a margin-sufficiency test. We also report the regime-dummy check (the margin survives a post-2022Q4 dummy), consistent with the composition control in Section 6.4.
+- (d) The margin-sufficiency restriction is reported and rejected (chi-square 8.63/9.85, p = 0.0033/0.0017); M2 is reframed as a margin-sufficiency test. The margin also survives the exposure-composition control of Section 6.4: adding the entrant-pool term strengthens the gradient from 2.73 to 5.69 rather than weakening it.
 - Per the momentum result (Section 6.3), we do not read the rejection as evidence that the allowance is a privileged regulatory lever; the allowance's apparent dominance is a backward-looking-price property, and its regulatory residual is not measured with enough power to adjudicate (see the addendum above).
 
 ### MAJOR 3: Inference: HC0 on serially dependent quarters; fragile lags
@@ -154,7 +154,7 @@ Implemented (Section 7.3). The proposal is demoted to corroboration: the lagged 
 Implemented (Section 6.4; see referee 1 MAJOR 2). The hazard dispersion at near-identical margin depth, the added specification, the interaction and the correction to Section 3.4 are all in the text. The addendum above sets out what that covariate can and cannot carry: it is a function of the exposure offset, so the 2022 anomaly is reported as unresolved rather than as a depletion result.
 
 ### MAJOR 6: Treat the census as the durable asset
-Implemented. The census is named in the first two sentences of the abstract, in the title's subtitle, and in the highlights; the "five contributions" are trimmed to four (census, measurement of the state variable, attribution, exposure); independent DOI deposit is noted as in progress in the data-availability statement.
+Implemented. The census is named in the abstract's opening sentence, in the title's subtitle, and in the first highlight; the "five contributions" are trimmed to four (census, measurement of the state variable, attribution, exposure); independent DOI deposit is noted as in progress in the data-availability statement.
 
 ### MINOR 1: Spark-spread "original working title" justification
 Removed. M4 is now justified solely as a generation-margin falsification check (retail suppliers do not earn the spark spread).
@@ -163,10 +163,10 @@ Removed. M4 is now justified solely as a generation-margin falsification check (
 The subsample is retained as explicitly corroborative; the Companies House full-census Cox route is stated as the immediate next step (Section 4.5), and the "user registration pending" phrasing is removed from the limitations proper and framed as a research-programme next step. The subsample no longer carries any primary claim.
 
 ### MINOR 3: Abstract length and methodological clutter
-The abstract is 246 words (within the 250 cap), leads with the census and SOQ, and moves referee-defence sentences to the body. Dual ranges are reduced in headline sentences (SOQ leads; EOQ bracketed in tables).
+The abstract has been recut to 249 words, within the 250 cap. That count is on the strictest convention available, every whitespace-separated token including each symbol inside the three inline equations; counting each inline equation as a single word the abstract is 239. It leads with the census and SOQ, and moves referee-defence sentences to the body. Dual ranges are reduced in headline sentences (SOQ leads; EOQ bracketed in tables).
 
 ### MINOR 4: Figure 1 caption 2015 vs 2016
-The caption notes panel (a) plots from 2015 while the analysis window is 2016 to 2025 (the plot axis starts at 2015); the analysis span is stated as 2016 to 2025 throughout.
+The Figure 1 caption now states panel (a)'s plotted range explicitly as 2015 to 2025, so the axis is no longer mistakable for the analysis window; the analysis span is stated as 2016 to 2025 throughout, including in the title.
 
 ### MINOR 5: Bulb 1.5m
 Added to the recorded conflict range (see referee 1 MINOR 5).
@@ -175,7 +175,7 @@ Added to the recorded conflict range (see referee 1 MINOR 5).
 Cut (see referee 1 MINOR 6).
 
 ### MINOR 7: References to add
-Added: Littlechild 2021 [48], BEIS HC 236 [49], PAC HC 41 [50], Citizens Advice Market Meltdown [51], Oxera [52]; HC numbers are in [1] and [2]. Each new citation is verified (DOI-first where available) and logged in `references/verified.csv`.
+Added: Littlechild 2021 [9], BEIS HC 236 [5], PAC HC 41 [6], Citizens Advice Market Meltdown [7], Oxera [8]; the NAO reports' HC numbers are in [1] and [2]. Each new citation is verified (DOI-first where available) and logged in `references/verified.csv`.
 
 ### MINOR 8: Prudential-regulation-lagged-banking sentence
 Added to Section 7.4 (a retail energy supplier is a maturity- and price-risk-transforming intermediary, which explains why prudential regulation lagged banking).
@@ -190,7 +190,7 @@ Highlight on the lead time is removed; the highlights now lead with the census, 
 Standardised on "regulated margin" for the cap-specific covariate and "backward-priced revenue rigidity" for the general mechanism; "cap-squeeze" is retired because it embeds the cap attribution the paper no longer makes.
 
 ### MINOR 12: Reference verification fixes
-The [32] URL is corrected to the transparency-document path; the [40] 29-spell count is harmonised; Holford/Laird-Olivier [43,44] are cited at the equivalence claim.
+The [39] URL is corrected to the transparency-document path; the [49] 29-spell count is harmonised; Holford/Laird-Olivier [36,37] are cited at the equivalence claim.
 
 ### Journal fit
 Per your ranking, the primary target is now Energy Policy (fallbacks Utilities Policy and The Energy Journal). International Journal of Forecasting is dropped from the ladder.

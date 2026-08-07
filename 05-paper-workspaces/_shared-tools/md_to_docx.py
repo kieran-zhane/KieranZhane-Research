@@ -12,6 +12,7 @@ Microsoft Word .docx that satisfies the mandatory formatting standard in
   2. Title       -> centred, indented 2 cm left AND 2 cm right.
   3. Abstract    -> indented 1 cm left AND 1 cm right.
   4. Figures     -> embedded PNGs; Tables -> native Word tables.
+  5. Citations   -> the in-text [n] markers raised to superscript.
 
 The converter self-checks the output it produced and exits non-zero if any
 requirement is unmet, so a non-compliant .docx can never pass gate G4 silently.
@@ -270,6 +271,222 @@ def count_media(docx_path: Path) -> int:
         return sum(1 for n in z.namelist() if n.startswith("word/media/"))
 
 
+# --- superscript citation markers ---------------------------------------------
+# House style is "superscript [n] in first-appearance order". Pandoc cannot be
+# asked for this from the markdown: the obvious source spelling ^[n]^ is parsed
+# as an INLINE FOOTNOTE and produces a footnote, not a raised marker. So the
+# markers are authored as plain [n] and raised here, as a pass over the built
+# document, before it is saved.
+#
+# About forty papers build from this file, so a marker raised in error is worse
+# than the bug this fixes. The pass is therefore guarded twice:
+#
+#   1. A group is raised only if EVERY number in it is an entry number of the
+#      manuscript's OWN reference list. This is what keeps integer intervals off
+#      the ceiling. Real examples in this programme are UK-M3's probability
+#      range "[0, 1]" and UK-17's count intervals "[1,892, 3,438]", both of
+#      which match the bracket pattern and neither of which is a citation. It is
+#      also the guard for papers that do not use numeric citations at all: no
+#      numbered reference list means an empty set, and the pass is a no-op.
+#   2. A group at character offset 0 of its paragraph is a reference-list entry
+#      number rather than a citation, and stays on the baseline.
+#
+# Runs pandoc already raised are left untouched, so the pass is idempotent and
+# safe on the papers that use the ^\[n\]^ source convention instead (UK-2, UK-37).
+CITATION_GROUP_RE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+
+_REF_HEADING_RE = re.compile(
+    r"^\s{0,3}(?:#{1,6}\s*|\*\*)(?:references|reference list|bibliography)(?:\*\*)?\s*:?\s*$", re.I)
+_MD_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s")
+# an entry is "[12] Author ..." or the ordered-list form "12. Author ..."
+_REF_ENTRY_RE = re.compile(r"^\s{0,3}(?:\[(\d{1,3})\]|(\d{1,3})[.)])\s+\S")
+
+
+def reference_numbers(md_path: Path) -> set:
+    """
+    The entry numbers of the manuscript's reference list.
+
+    Both house conventions are read: bracketed entries ('[12] Author ...') and
+    markdown ordered lists ('12. Author ...'), which pandoc renders as a native
+    numbered list. Returns an empty set when no reference list is found, which
+    disables the superscript pass entirely.
+    """
+    numbers: set = set()
+    in_refs = False
+    in_fence = False
+    with md_path.open(encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip("\n")
+            if line.lstrip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            if not in_refs:
+                if _REF_HEADING_RE.match(line):
+                    in_refs = True
+                continue
+            if _MD_HEADING_RE.match(line):
+                break  # next section (house style puts any appendix after it)
+            m = _REF_ENTRY_RE.match(line)
+            if m:
+                numbers.add(int(m.group(1) or m.group(2)))
+    return numbers
+
+
+def iter_body_paragraphs(doc):
+    """
+    Every <w:p> in the document body, each exactly once.
+
+    Walking the element tree rather than doc.paragraphs is deliberate: it reaches
+    paragraphs inside tables (and nested tables) too, and it cannot double-visit
+    a paragraph in a merged table cell the way row.cells does.
+    """
+    from docx.text.paragraph import Paragraph
+
+    # materialised before yielding: the caller rewrites runs as it goes, and a
+    # live lxml iterator over a tree being mutated is not worth the risk
+    for element in list(doc.element.body.iter(qn("w:p"))):
+        yield Paragraph(element, doc)
+
+
+def _paragraph_runs(par) -> tuple:
+    """
+    (runs, their offsets, the paragraph text) for one paragraph.
+
+    Runs are read off the element tree rather than par.runs, which returns only
+    direct children and so silently omits runs nested inside a w:hyperlink. Both
+    the superscript pass and the self-check use this one function, so the two
+    can never disagree about where a citation group sits.
+    """
+    from docx.text.run import Run
+
+    runs, offsets, position = [], [], 0
+    for element in par._p.iter(qn("w:r")):
+        run = Run(element, par)
+        runs.append(run)
+        offsets.append(position)
+        position += len(run.text)
+    return runs, offsets, "".join(run.text for run in runs)
+
+
+def _is_plain_text_run(run) -> bool:
+    """True if the run is nothing but an optional rPr and a single w:t."""
+    children = [child.tag for child in run._element]
+    return (children.count(qn("w:t")) == 1
+            and all(tag in (qn("w:rPr"), qn("w:t")) for tag in children))
+
+
+def _split_run(par, run, spans: list) -> int:
+    """
+    Replace `run` with a sequence of runs, raising the text in `spans`.
+
+    Every replacement is a deep copy of the original run element, so the run's
+    formatting (Times New Roman, 12 pt, black, and any character style pandoc
+    applied) is carried across exactly; only w:vertAlign is added, and only to
+    the citation pieces. python-docx inserts it in schema order within the rPr.
+    """
+    from docx.text.run import Run
+
+    text = run.text
+    template = copy.deepcopy(run._element)  # pristine: taken before any mutation
+
+    pieces, cursor = [], 0
+    for start, end in spans:
+        if start > cursor:
+            pieces.append((text[cursor:start], False))
+        pieces.append((text[start:end], True))
+        cursor = end
+    if cursor < len(text):
+        pieces.append((text[cursor:], False))
+
+    anchor = run._element
+    for chunk, raise_it in pieces:
+        element = copy.deepcopy(template)
+        anchor.addnext(element)
+        anchor = element
+        new_run = Run(element, par)
+        new_run.text = chunk
+        if raise_it:
+            new_run.font.superscript = True
+    run._element.getparent().remove(run._element)
+    return sum(1 for _, raise_it in pieces if raise_it)
+
+
+def _raise_paragraph_citations(par, ref_numbers_set: set, stats: dict) -> None:
+    runs, offsets, text = _paragraph_runs(par)
+    if "[" not in text:
+        return
+
+    plan: dict = {}
+    for m in CITATION_GROUP_RE.finditer(text):
+        if m.start() == 0:
+            stats["reference_entries"] += 1     # guard 2: a reference-list number
+            continue
+        if not all(int(n) in ref_numbers_set for n in re.findall(r"\d+", m.group(0))):
+            stats["not_a_citation"] += 1        # guard 1: an interval, not a citation
+            continue
+        index = next((i for i, run in enumerate(runs)
+                      if offsets[i] <= m.start() < offsets[i] + len(run.text)), None)
+        if index is None:
+            stats["unreachable"] += 1
+            continue
+        run = runs[index]
+        if m.end() > offsets[index] + len(run.text):
+            stats["split_across_runs"] += 1     # markup inside the group
+            continue
+        if run.font.superscript:
+            stats["already_raised"] += 1        # pandoc raised it from ^\[n\]^
+            continue
+        if not _is_plain_text_run(run):
+            stats["rich_run"] += 1              # run holds a drawing/break as well
+            continue
+        plan.setdefault(index, []).append(
+            (m.start() - offsets[index], m.end() - offsets[index]))
+
+    for index, spans in plan.items():
+        stats["raised"] += _split_run(par, runs[index], spans)
+
+
+def superscript_citations(doc, ref_numbers_set: set) -> dict:
+    """Raise every in-text [n] / [n,m] citation group. See the note above."""
+    stats = {"raised": 0, "already_raised": 0, "reference_entries": 0,
+             "not_a_citation": 0, "split_across_runs": 0, "rich_run": 0,
+             "unreachable": 0, "references": len(ref_numbers_set)}
+    if not ref_numbers_set:
+        return stats  # no numbered reference list -> nothing is a citation marker
+    for par in iter_body_paragraphs(doc):
+        _raise_paragraph_citations(par, ref_numbers_set, stats)
+    return stats
+
+
+def count_raised_citations(docx_path: Path, ref_numbers_set: set) -> tuple:
+    """
+    Re-open the saved .docx and count its (raised, unraised) citation groups.
+
+    This measures the file that actually shipped, not the pass's own bookkeeping,
+    so a marker the pass believed it had raised but did not write cannot pass G4.
+    """
+    doc = Document(str(docx_path))
+    raised = unraised = 0
+    for par in iter_body_paragraphs(doc):
+        runs, offsets, text = _paragraph_runs(par)
+        if "[" not in text:
+            continue
+        for m in CITATION_GROUP_RE.finditer(text):
+            if m.start() == 0:
+                continue
+            if not all(int(n) in ref_numbers_set for n in re.findall(r"\d+", m.group(0))):
+                continue
+            index = next((i for i, run in enumerate(runs)
+                          if offsets[i] <= m.start() < offsets[i] + len(run.text)), None)
+            if index is not None and runs[index].font.superscript:
+                raised += 1
+            else:
+                unraised += 1
+    return raised, unraised
+
+
 # --- conversion ---------------------------------------------------------------
 URL_RE = re.compile(r"https?://[^\s<>()\[\]`\"']+")
 
@@ -354,7 +571,7 @@ def run_pandoc(md_path: Path, out_path: Path) -> None:
             print(f"  pandoc: {line}")
 
 
-def postprocess(out_path: Path) -> dict:
+def postprocess(out_path: Path, ref_numbers_set: set | None = None) -> dict:
     doc = Document(str(out_path))
     set_document_defaults(doc)
 
@@ -421,12 +638,16 @@ def postprocess(out_path: Path) -> dict:
                 for par in cell.paragraphs:
                     style_paragraph(par, BODY_PT)
 
+    # --- citation markers: raised last, so the new runs inherit the styling ---
+    cites = superscript_citations(doc, ref_numbers_set or set())
+
     doc.save(str(out_path))
     return {
         "title_text": title.text.strip(),
         "abstract_paragraphs": len(abstract),
         "authors_inserted": len(authors),
         "draft_meta_removed": removed,
+        "citations": cites,
     }
 
 
@@ -449,11 +670,13 @@ def residual_emphasis(doc, abstract_ids, title) -> int:
     return n
 
 
-def selfcheck(out_path: Path, expect_math: bool, src_urls: set | None = None) -> bool:
+def selfcheck(out_path: Path, expect_math: bool, src_urls: set | None = None,
+              ref_numbers_set: set | None = None) -> bool:
     print("\nSelf-check:")
     doc = Document(str(out_path))
     passed = True
     src_urls = src_urls or set()
+    ref_numbers_set = ref_numbers_set or set()
 
     # 1. Title
     title = find_title(doc)
@@ -589,7 +812,21 @@ def selfcheck(out_path: Path, expect_math: bool, src_urls: set | None = None) ->
         else:
             _ok(f"{len(src_urls)} source URL(s) intact in the .docx")
 
-    # 7. Residual emphasis (reported, not stripped — judgement required)
+    # 7. Citation markers raised (the pass is a no-op without a numbered ref list)
+    if not ref_numbers_set:
+        _ok("no numbered reference list, so citation superscripting is not applicable")
+    else:
+        raised, unraised = count_raised_citations(out_path, ref_numbers_set)
+        if unraised:
+            _fail(f"{unraised}/{raised + unraised} in-text citation group(s) left on the "
+                  f"baseline. A group split by markup cannot be raised: write it as a "
+                  f"plain [n] or [n,m] with no emphasis inside the brackets.")
+            passed = False
+        else:
+            _ok(f"{raised} in-text citation group(s) superscripted "
+                f"({len(ref_numbers_set)} reference entries, left on the baseline)")
+
+    # 8. Residual emphasis (reported, not stripped — judgement required)
     abstract_ids = {id(p) for p in abstract}
     n_emph = residual_emphasis(doc, abstract_ids, title)
     if n_emph:
@@ -643,13 +880,28 @@ def main() -> None:
             "--allow-no-math if this paper genuinely has no equations."
         )
 
+    refs = reference_numbers(md_path)
+
     print(f"Converting: {md_path}")
     print(f"Output:     {out_path}")
     run_pandoc(md_path, out_path)
-    info = postprocess(out_path)
+    info = postprocess(out_path, refs)
     print(f"\nTitle: {info['title_text'][:70]}...")
 
-    if not selfcheck(out_path, expect_math=has_math, src_urls=extract_source_urls(md_path)):
+    cites = info["citations"]
+    if not refs:
+        print("  citations: no numbered reference list found, superscript pass skipped")
+    else:
+        detail = ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in (
+            ("already raised", cites["already_raised"]),
+            ("reference entries", cites["reference_entries"]),
+            ("not a citation", cites["not_a_citation"]),
+        ) if v)
+        print(f"  citations: raised {cites['raised']} group(s) against "
+              f"{cites['references']} reference entries" + (f" ({detail} left alone)" if detail else ""))
+
+    if not selfcheck(out_path, expect_math=has_math, src_urls=extract_source_urls(md_path),
+                     ref_numbers_set=refs):
         sys.exit("\nSELF-CHECK FAILED — .docx does not meet the G4 formatting standard.")
     print(f"\nPASS — {out_path.name} meets the G4 Word-formatting standard.")
 

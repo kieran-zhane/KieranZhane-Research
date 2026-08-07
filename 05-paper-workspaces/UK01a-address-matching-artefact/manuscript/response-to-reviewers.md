@@ -114,7 +114,7 @@ MINOR 4 (multi-premises resolution rule unstated). Fixed. Section 5.5 states the
 
 MINOR 5 (M4b uses admin SIC codes only; add an accounts-category variant). Acknowledged, not added. M4b excludes dormant and non-trading firms by administrative SIC code (Table 13); an accounts-category-based dormant exclusion (the 7.16% filing dormant accounts) was not run as a separate model in this revision. Since M4b already changes nothing (band F 2.031), the robustness point stands; the additional variant is noted as available.
 
-MINOR 6 (abstract over length). Fixed. The abstract is 232 words, within the 250-word limit, with the corrected mechanism and the clustering result stated once each.
+MINOR 6 (abstract over length). Fixed. The abstract is 247 words, within the 250-word limit, with the corrected mechanism and the clustering result stated once each.
 
 MINOR 7 (highlights do not mention the checklist). Resolved by restructuring for the venue: the Elsevier-style highlights are replaced by a Data & Policy impact statement, and the audit protocol (Box 1) and the clustering diagnostic are stated in the abstract and Section 9.
 

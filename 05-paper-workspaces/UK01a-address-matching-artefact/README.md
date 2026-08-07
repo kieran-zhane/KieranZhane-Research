@@ -113,6 +113,18 @@ producing command. Limits in [`BLOCKERS.md`](BLOCKERS.md); provenance in
 [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md). The v2 attack register, run log and adjudication
 are in [`attacks/`](attacks/).
 
+**Manuscript build is two steps, not one.** The shared converter has no superscript handling,
+and the source cannot ask for it (`^[n]^` is pandoc inline-footnote syntax), so a plain rebuild
+silently drops all 58 superscript citation runs. Always run both:
+
+```
+python _shared-tools/md_to_docx.py manuscript/MANUSCRIPT.md manuscript/UK01a.docx
+python manuscript/_superscript_citations.py manuscript/UK01a.docx   # must report 58
+```
+
+The second pass refuses to run twice on the same file, so it is safe to repeat after a rebuild
+and impossible to double-apply.
+
 ## Bugs found and fixed (material enough to report in the paper)
 
 - SIC **99999 = "Dormant Company"** mapped to section U, labelling 38k shells "Extraterritorial
