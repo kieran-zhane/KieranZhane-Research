@@ -38,6 +38,13 @@ returns zero Scottish company numbers across 8,124 numbered notices while return
 64 Northern Irish ones. Scotland is 278,480 of the 5,734,779 companies on the
 register. Four papers read that slice and only UK-18 noticed.
 
+## Repair status
+
+UK-1a, UK-2 and UK-11 have been through three repair passes. All adjudicated changes are
+made; none is submission ready. UK-1a is one sentence away, UK-2 needs its response
+letter audited line by line, and UK-11 turned out to carry two pipeline defects rather
+than prose ones. Detail in `2 To revise/README.md`.
+
 ## The cheapest three
 
 UK-1a, UK-2 and UK-11 are the least work to repair and the only three that keep their
