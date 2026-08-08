@@ -3,8 +3,10 @@
 Four panels, each a single verified fact from results/reframe_tables.json and
 results/calibration_by_regime.json:
   A  field availability      the assistance trigger is absent before 2014
-  B  degenerate support      calm/GFC forbearance spells are all exactly 1 month
-  C  absent discrimination   AUC ~ 0.5 on every loss-relevant transition
+  B  degenerate support      calm/GFC forbearance spells in the panel are all exactly 1 month
+  C  estimator dependence    on the credit-event transition the three families
+                             span chance to useful AUC on identical rows (the
+                             earlier "no ranking power" reading is withdrawn)
   D  the positive result     current->early-delinquency is stable across regimes
 Deterministic; no styling beyond matplotlib defaults plus a house grey/black palette.
 """
@@ -66,24 +68,32 @@ b.set_ylim(0, 1.18)
 b.set_ylabel("share of spells lasting exactly 1 month")
 b.set_title("B. The calibration era has no duration variation", fontsize=10, loc="left")
 
-# ---- C: absent discrimination ----------------------------------------------
+# ---- C: estimator-dependent discrimination ---------------------------------
+# The earlier panel showed the boosted family alone under the title "no ranking
+# power", the generalisation the paper has withdrawn; the corrected panel shows
+# all three families on the same rows of the serious-to-credit-event transition.
 c = ax[1, 0]
 g = cal["models"]["gbm"]
-tr = [("0->1", "current to\nearly delinq."), ("1->2", "early to\nserious"),
-      ("2->0", "serious\nto cure"), ("2->5", "serious to\ncredit event"),
-      ("2->3", "serious to\nforbearance")]
+oos = ("gfc", "post_gfc", "covid", "rate_shock", "post")
+fams = (("gbm", "boosted", ACC), ("mnl_hazard", "multinomial", MID),
+        ("mlp_hazard", "neural", INK))
 vals = []
-for k, _ in tr:
-    aucs = [g[r][k]["auc"] for r in ("gfc", "post_gfc", "covid", "rate_shock")
-            if k in g.get(r, {}) and g[r][k].get("auc") is not None]
-    vals.append(np.mean(aucs) if aucs else np.nan)
-xs = np.arange(len(tr))
-c.bar(xs, vals, color=[MID if v >= 0.6 else ACC for v in vals])
+for fk, _, _ in fams:
+    fm = cal["models"][fk]
+    aucs = [fm[r]["2->5"]["auc"] for r in oos
+            if "2->5" in fm.get(r, {}) and fm[r]["2->5"].get("auc") is not None]
+    vals.append(np.mean(aucs))
+xs = np.arange(len(fams))
+c.bar(xs, vals, color=[col for _, _, col in fams])
+for x, v in zip(xs, vals):
+    c.text(x, v + 0.01, f"{v:.2f}", ha="center", fontsize=7.5)
 c.axhline(0.5, color=INK, ls="--", lw=1)
-c.text(len(tr) - 0.4, 0.512, "chance", ha="right", fontsize=7.5)
-c.set_xticks(xs); c.set_xticklabels([l for _, l in tr], fontsize=7.5)
-c.set_ylim(0.4, 0.9); c.set_ylabel("AUC (mean across regimes)")
-c.set_title("C. No ranking power where the economics matters", fontsize=10, loc="left")
+c.text(0.99, 0.225, "chance", transform=c.transAxes, ha="right", fontsize=7.5)
+c.set_xticks(xs); c.set_xticklabels([nm for _, nm, _ in fams], fontsize=8)
+c.set_ylim(0.4, 0.9)
+c.set_ylabel("serious-to-credit-event AUC\n(mean over out-of-regime windows)")
+c.set_title("C. Rare-transition discrimination depends on the estimator",
+            fontsize=10, loc="left")
 
 # ---- D: the positive result -------------------------------------------------
 d = ax[1, 1]

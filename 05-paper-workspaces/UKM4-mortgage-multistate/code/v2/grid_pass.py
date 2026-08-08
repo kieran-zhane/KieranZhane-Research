@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import grid_core as G  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "results"
+# the 233 MB regenerable grid pickle lives OUTSIDE results/ (large-intermediate rule)
+GRID_DIR = Path(__file__).resolve().parents[2] / "data" / "processed"
 t0 = time.time()
 
 
@@ -163,12 +165,13 @@ def main() -> None:
         parts = rowlvl["all"]
         rl = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
 
-    with open(OUT / "v2_grid.pkl", "wb") as fh:
+    GRID_DIR.mkdir(parents=True, exist_ok=True)
+    with open(GRID_DIR / "v2_grid.pkl", "wb") as fh:
         pickle.dump(dict(families=families, states=names, transitions=TR,
                          groups=GROUPS, cells=out_cells, res=out_res, rowlvl=rl,
                          n_train=n_train, S=dict(CUR=S_CUR, D30=S_D30,
                                                  D90=S_D90, FMOD=S_FMOD)), fh)
-    print(f"wrote {OUT/'v2_grid.pkl'}  total {time.time()-t0:.0f}s", flush=True)
+    print(f"wrote {GRID_DIR/'v2_grid.pkl'}  total {time.time()-t0:.0f}s", flush=True)
 
 
 if __name__ == "__main__":

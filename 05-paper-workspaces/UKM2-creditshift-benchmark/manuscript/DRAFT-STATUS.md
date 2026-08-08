@@ -1,7 +1,14 @@
 # UK-M2 CreditShift — manuscript draft status
 
-Stage: G3 draft complete (full manuscript with real computed results).
-Author: manuscript-drafting agent, 2026-07-19.
+Stage: v2-repaired, submission gate green (2026-08-08). All eight mechanical
+checks of _shared-tools/submission_gate.py pass against the rebuilt UKM2.docx;
+the boundary attribution, per-download regeneration claim, universal-monitor
+claim and "clearly ahead" ranking language are withdrawn and replaced per
+attacks/V2-RUN.md and attacks/ENVELOPE-CHECK.md. References now run [1]..[15]
+in first-appearance order (companion study is [9]); Appendices A to D.
+The G3 notes below are retained as drafting history and are superseded where
+they conflict with the above.
+Original G3 author: manuscript-drafting agent, 2026-07-19.
 Target journal: International Journal of Forecasting.
 
 ## What is done

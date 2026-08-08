@@ -18,8 +18,8 @@ Blocks, in the order the review record raises them:
       paper's own inference is a moving-block bootstrap. The MDE is recomputed
       from the bootstrap null, three ways, and a variant excluding the
       provisional 2026 Q1 quarter is added.
-  R1  The non-regulated reversal (0.68, '47 per cent more likely') was quoted
-      at a single cut. The full convention grid is built for the segment
+  R1  The non-regulated reversal (0.68, '47 per cent more likely', withdrawn
+      at round 1) was quoted at a single cut. The full convention grid is built for the segment
       factors exactly as 03/04 built it for the aggregate: stock- and
       flow-matched, trailing 4/8/12-quarter windows, pooled 2023-25, pooled
       2008-10 baseline, seeded Poisson intervals.
@@ -384,7 +384,7 @@ p(f"    Regulated 2025 across the six cuts: {min(a_2025):.2f} to "
 p(f"\n    RESTATED FINDING (least favourable cut): the regulated book "
   f"compresses at every cut (2025 grid minimum {min(a_2025):.2f}, pooled "
   f"{pooled['regulated']['flow_matched_vs_2009']:.2f}); the non-regulated "
-  f"book shows NO compression over the episode (pooled 2023-25 factor "
+  f"book shows NO compression over the episode [retired at v2] (pooled factor "
   f"{pooled['non_regulated']['flow_matched_vs_2009']:.2f}, parity with "
   f"2009), with single-year cuts spanning "
   f"{min(b_cells):.2f} to {max(b_cells):.2f}, 2024 and 2025 below parity "
@@ -401,6 +401,7 @@ out["R1_segment_grid"] = {
     "regulated_2025_range": [min(a_2025), max(a_2025)],
     "non_regulated_all_cells_range": [min(b_cells), max(b_cells)],
     "regulated_all_cells_range": [min(a_cells), max(a_cells)],
+    # retired at v2 (2026-08-08): the restated finding below is withdrawn
     "restated_finding": "compression is confined to the regulated book "
                         "(2025 grid minimum {:.2f}, pooled {:.2f}); the "
                         "non-regulated book shows none over the episode "
@@ -409,7 +410,11 @@ out["R1_segment_grid"] = {
                         "parity with the window, and the below-parity "
                         "years coincide with the court-backlog discharge, "
                         "so a behavioural reversal is not identified "
-                        "separately from queue mechanics".format(
+                        "separately from queue mechanics; RETIRED at v2 "
+                        "(2026-08-08): the A/B contrast straddles the "
+                        "publisher's 2016Q1 second-charge perimeter move and "
+                        "the label-stable windows are UNDERPOWERED, see "
+                        "attacks/V2-RUN.md and attacks/ENVELOPE-CHECK.md".format(
                             min(a_2025),
                             pooled["regulated"]["flow_matched_vs_2009"],
                             pooled["non_regulated"]["flow_matched_vs_2009"]),

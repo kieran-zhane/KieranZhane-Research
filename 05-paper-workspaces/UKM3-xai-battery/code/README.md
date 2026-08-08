@@ -39,7 +39,8 @@ supervisory expectation in [`battery_spec.md`](battery_spec.md).
 - **T4 Recourse validity + robustness** — does a bounded actionable counterfactual
   flip the decision, and does it **still** flip after a retrain (bootstrap = real;
   covariate-shift = labelled STUB for the GSE temporal arm). **This last axis is
-  the paper's wedge** (least covered by the nearest competitors).
+  the paper's wedge** (carried here across a real dated boundary, which the
+  nearest competitors do not do).
 
 ## Run it
 ```bash

@@ -8,7 +8,8 @@ R2-3  the models have no discriminative power (AUC ~ 0.5) on the transitions the
       paper is about.
 R1-3  transition-specific calibration already fails in the held-out calm control,
       so the out-of-regime deterioration is smaller than the paper implies.
-R1-2  'all three families reproduce this pattern' is false for the sign flip.
+R1-2  'all three families reproduce this pattern' is false for the sign flip
+      (the quoted claim is withdrawn from the manuscript).
 """
 import json
 from pathlib import Path

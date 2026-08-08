@@ -7,7 +7,7 @@ honest-positioning core of the paper (per
 `_shared-credit-data/docs/NOVELTY-GATE.md`: the individual axes and a US-anchored
 credit-XAI framework already exist; M3's wedge is **the combination as one
 battery mapped explicitly to EU supervisory text, with
-recourse-robustness-under-retraining as the least-covered axis**).
+recourse-robustness-under-retraining as the wedge axis**).
 
 ---
 
@@ -29,7 +29,7 @@ model-life-cycle) but publish **no operational test**. M3 supplies the missing
 tests.
 
 > **G3 reference-verification pass — DONE 2026-07-18.** The verbatim,
-> page-anchored clause under each test has been pinned from the two source PDFs by
+> paragraph-anchored clause under each test has been pinned from the two source PDFs by
 > a dedicated reference-verification pass (PDFs fetched from the URLs above and
 > parsed with PyMuPDF; page numbers are the PDF-viewer pages). The former
 > `[verbatim clause — PENDING PDF PIN]` slots are now filled with short (<= one
@@ -155,7 +155,8 @@ operationalisation**.
   **survives the model being updated**. A recourse that a routine retrain
   silently invalidates is a supervisory and consumer-protection failure. This
   **recourse-robustness-under-retraining** axis is the one the nearest competitors
-  (Ye & Chen 2025; Shivogo John 2025) least cover — M3's designated wedge.
+  (Ye & Chen 2025; Shivogo John 2025) do not carry across a real dated
+  macroeconomic boundary — M3's designated wedge.
   **Pinned (ECB, actionability):** the explanation *"should be robust, accurate and
   actionable"* (§9.7.2, para 64, p.24). *Honest caveat:* the Guide's footnote 51
   defines "actionable" as the stakeholder being able to *"take an action in the
@@ -205,8 +206,10 @@ operationalisation**.
 | T4 recourse validity | ✓ Annex I, p.23 (durability of output–driver relation) | ✓ para 64, p.24 ("actionable" — overseer, extended by us) | **yes** | — |
 | T4 recourse robustness / retrain | ✓ Annex I, p.23 | ✓ para 41, p.18 (monitor how updates change the model's logic/outputs) | **partial** (bootstrap only) | temporal-regime robustness (the wedge's headline) |
 
-Legend: ✓ = maps to a verbatim, page-anchored sentence in that document (pinned
-2026-07-18; page numbers are PDF-viewer pages). "GSE-gated" = needs Freddie/Fannie
+Legend: ✓ = maps to a verbatim, paragraph-anchored sentence in that document
+(pinned 2026-07-18; page numbers are PDF-viewer pages; the 2026-08 verification
+pass A8 found every ECB clause one PDF page later than pinned here, and the
+manuscript carries the corrected pages). "GSE-gated" = needs Freddie/Fannie
 loan-level data (registration-walled; see
 `_shared-credit-data/docs/DATA-ACCESS.md`).
 

@@ -92,7 +92,7 @@ Coverage 18 of 18 admissible cells on both statistics, 0 skipped.
 
 TRUE EXTREMES AGAINST THE PUBLISHED BOUND (machine-readable):
 
-| statistic | n_evaluated | n_admissible | n_product | true_min | min_cell | true_max | max_cell | published_min | published_max | outside_published |
+| statistic | n_evaluated | n_admissible | n_product | true min | min cell | true max | max cell | published_min | published_max | outside_published |
 |---|---:|---:|---:|---:|---|---:|---|---:|---:|---|
 | S1_shipped_reservoir_auc | 18 | 18 | 18 | 0.74545 | D_family=gbm, D_regime=covid, D_transition=(0,1) | 0.87186 | D_family=mlp_hazard, D_regime=post_gfc, D_transition=(0,1) | 0.745 | 0.843 | above |
 | S2_fullcell_auc | 18 | 18 | 18 | 0.74344 | D_family=gbm, D_regime=covid, D_transition=(0,1) | 0.87210 | D_family=mlp_hazard, D_regime=post_gfc, D_transition=(0,1) | 0.745 | 0.843 | both_ends |

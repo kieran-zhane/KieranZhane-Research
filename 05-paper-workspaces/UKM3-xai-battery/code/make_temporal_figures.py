@@ -53,8 +53,8 @@ def fig_recourse():
     ax.set_ylabel("fraction of valid recourses still approved after retrain")
     ax.set_ylim(0, 1.02)
     ax.axhline(1.0, ls=":", c="grey", lw=0.8)
-    ax.set_title("Recourse robustness: a real crisis retrain breaks recourse\n"
-                 "that estimation noise preserves", fontsize=11)
+    ax.set_title("Recourse robustness: an out-of-time crisis-block retrain breaks\n"
+                 "recourse that estimation noise preserves", fontsize=11)
     ax.legend(fontsize=8.5, loc="lower right", framealpha=0.9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()

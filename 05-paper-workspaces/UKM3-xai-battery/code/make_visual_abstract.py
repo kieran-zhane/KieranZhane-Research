@@ -160,7 +160,7 @@ for m in MODELS:
 
 # ---- titles + footnote --------------------------------------------------------
 fig.text(0.105, 0.965,
-         "A real crisis retrain silently invalidates recourse that estimation noise preserves",
+         "An out-of-time retrain silently invalidates recourse that estimation noise preserves",
          ha="left", va="top", fontsize=13.5, fontweight="bold", color=INK)
 fig.text(0.105, 0.912,
          "Adverse-action recourse from the pre-GFC (calm-era) model, re-checked after retrain "

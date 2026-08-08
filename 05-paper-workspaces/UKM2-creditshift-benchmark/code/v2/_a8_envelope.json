@@ -15,14 +15,14 @@
         "tool": "candidate_space.py",
         "version": "1.0",
         "paper": "UK-M2",
-        "claim": "abstract: default-class coverage decay across every regime boundary",
+        "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice",
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-            "sha256": "e32cb6de2f663603294b491da4e5859fadb36b44c0c283efa6cb1802466cadd3",
+            "sha256": "95a9b1825e1131478d5620aa1c6d328b8a9b951f6f01bb3808f5d27067a474f2",
             "audited": true,
             "alias": "bench",
-            "n_lines": 337
+            "n_lines": 342
           }
         ],
         "dimensions": [
@@ -42,35 +42,35 @@
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 92,
+                "lineno": 97,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"logistic\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 96,
+                "lineno": 101,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"mlp\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 102,
+                "lineno": 107,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"gbm\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 106,
+                "lineno": 111,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"xgboost\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 111,
+                "lineno": 116,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"lightgbm\":"
               }
@@ -91,7 +91,7 @@
               {
                 "extractor": "module_literal",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 59,
+                "lineno": 64,
                 "detail": "TEST_REGIMES",
                 "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
               }
@@ -110,7 +110,7 @@
               {
                 "extractor": "module_literal",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 60,
+                "lineno": 65,
                 "detail": "ALPHAS",
                 "source_line": "ALPHAS = (0.1, 0.2)"
               }
@@ -155,7 +155,7 @@
         "claims": [
           {
             "paper": "UK-M2",
-            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice",
             "n_cells_evaluated": 40,
             "n_cells_admissible": 40,
             "n_cells_in_product": 40,
@@ -172,7 +172,7 @@
           },
           {
             "paper": "UK-M2",
-            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice",
             "n_cells_evaluated": 40,
             "n_cells_admissible": 40,
             "n_cells_in_product": 40,
@@ -242,7 +242,7 @@
         "claims": [
           {
             "paper": "UK-M2",
-            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice",
             "n_cells_evaluated": 40,
             "n_cells_admissible": 40,
             "n_cells_in_product": 40,
@@ -259,7 +259,7 @@
           },
           {
             "paper": "UK-M2",
-            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice",
             "n_cells_evaluated": 40,
             "n_cells_admissible": 40,
             "n_cells_in_product": 40,
@@ -330,21 +330,21 @@
         "tool": "candidate_space.py",
         "version": "1.0",
         "paper": "UK-M2",
-        "claim": "abstract: default-class coverage decay across every regime boundary (seed-extended)",
+        "claim": "abstract statistic: default-class coverage decay over the model x regime x alpha lattice (seed-extended)",
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-            "sha256": "e32cb6de2f663603294b491da4e5859fadb36b44c0c283efa6cb1802466cadd3",
+            "sha256": "95a9b1825e1131478d5620aa1c6d328b8a9b951f6f01bb3808f5d27067a474f2",
             "audited": true,
             "alias": "bench",
-            "n_lines": 337
+            "n_lines": 342
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
-            "sha256": "b753178b78a76f7a56f40a094cec560f542488d2f0bd50befa0f2644fa88bc8a",
+            "sha256": "1d6796979b6717896826a01a467eb19e254d651dc4bc3d2333c67458de2050d7",
             "audited": true,
             "alias": "multiseed",
-            "n_lines": 234
+            "n_lines": 236
           }
         ],
         "dimensions": [
@@ -364,35 +364,35 @@
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 92,
+                "lineno": 97,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"logistic\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 96,
+                "lineno": 101,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"mlp\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 102,
+                "lineno": 107,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"gbm\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 106,
+                "lineno": 111,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"xgboost\":"
               },
               {
                 "extractor": "comparison_literals",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 111,
+                "lineno": 116,
                 "detail": "kind == ...",
                 "source_line": "if kind == \"lightgbm\":"
               }
@@ -413,14 +413,14 @@
               {
                 "extractor": "module_literal",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 59,
+                "lineno": 64,
                 "detail": "TEST_REGIMES",
                 "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
               },
               {
                 "extractor": "module_literal",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
-                "lineno": 54,
+                "lineno": 56,
                 "detail": "TEST_REGIMES",
                 "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
               }
@@ -439,7 +439,7 @@
               {
                 "extractor": "module_literal",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
-                "lineno": 60,
+                "lineno": 65,
                 "detail": "ALPHAS",
                 "source_line": "ALPHAS = (0.1, 0.2)"
               }
@@ -462,7 +462,7 @@
               {
                 "extractor": "data_derived",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
-                "lineno": 42,
+                "lineno": 44,
                 "detail": "seed levels 0..N-1 as executed and shipped in results/creditshift_multiseed.json['seeds'] (--seeds default 6) [runtime-derived, limitation L3]",
                 "source_line": "_ap.add_argument(\"--seeds\", type=int, default=6, help=\"number of seeds (0..seeds-1)\")"
               }

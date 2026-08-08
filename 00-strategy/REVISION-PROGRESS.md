@@ -6,8 +6,9 @@ out in an earlier, separate effort). Processed in batches of roughly four. Writt
 keeper: no finding is changed and nothing is repaired in this document or by the filing actions it
 records.
 
-**For the next session: read the load-bearing section immediately below, then the batch 1 table,
-then "Next session resume point" at the foot of this file.**
+**For the next session: read the load-bearing section immediately below, then the methods-quartet
+update that follows it, then the running tally, then "Next session resume point" at the foot of
+this file.**
 
 Companion documents: `06-papers-by-status/STATUS.md` carries the folder counts this record keeps in
 sync, and each paper's workspace under `05-paper-workspaces/` is the source of truth behind every
@@ -55,6 +56,59 @@ What this means for the rest of the family:
 This is a methodological finding that outranks any single M-series repair. The four papers share one
 estimation design, so a defect in how one member's regime comparison is built is a reasonable prior
 on all four, not a one-paper problem.
+
+## Load bearing update: the methods quartet is complete (batch 2)
+
+Batch 2 processed UK-M2, UK-M3 and UK-M4, so all four papers built on the shared Freddie Mac
+Single-Family Loan-Level Dataset regime design, UK-M1, UK-M2, UK-M3 and UK-M4, have now been checked
+against a within-regime displacement placebo, or, for UK-M4, against an equivalent structural
+caveat. Read from the manuscripts themselves rather than restated from memory:
+
+- **UK-M1.** Partial. Recapping the load-bearing finding above: a two-to-three-year vintage
+  displacement wholly inside the calm pre-crisis era reproduces the full qualitative collapse
+  signature and 71 per cent of the paper's own smallest printed boundary collapse, but crisis
+  cohorts sit significantly deeper than any calm-displaced vintage reaches, so a genuine
+  crisis-specific residual survives on top. Reframed, not withdrawn, to "out-of-time vintage
+  displacement that regime shifts deepen".
+- **UK-M2.** Full. The within-calm placebo exceeds the smallest genuine cross-regime decay, the GFC
+  cell, outright in seven of ten model-alpha cells, and matches it in the rest. No regime-specific
+  residual is claimed; the manuscript states the suite measures out-of-time reliability decay at the
+  regime boundaries "without attributing it to them."
+- **UK-M3.** Full, and starker. Ten calm-to-calm vintage boundaries lying wholly inside the 1999 to
+  2004 block remove more raw recourse than the real crisis boundary in 29 of 30 model-boundary pairs.
+  At matched reject rates the crisis drop sits inside the calm placebo range for two of three models
+  and above it only for the neural network, 0.151 against a calm ceiling of 0.134, an explicitly
+  unquantified residual. The manuscript states it "claims a displacement effect that the crisis
+  boundary instantiates," not a crisis effect.
+- **UK-M4.** Never separated in the first place. Training is frozen at 2006 and each later window is
+  scored on the loans then at risk, which moves calendar era, origination-vintage mix and seasoning
+  together by construction; the manuscript treats every result, positive and negative, as stability
+  under that joint displacement rather than a clean calendar-regime effect, and runs no dedicated
+  placebo arm, because its own design caveat already answers the question the other three needed a
+  placebo to settle.
+
+Across the three papers that ran a matched placebo design, UK-M1, UK-M2 and UK-M3, the surviving
+regime-specific residual shrinks in one direction: a genuine surviving effect in UK-M1, to
+essentially nothing in UK-M2, to at most an unquantified sliver in one of three models in UK-M3.
+This is exactly the direction batch 1's load-bearing note predicted for UK-M2 ("a harder correction
+than UK-M1's... without UK-M1's residual crisis-specific effect to keep") and it turned out to
+extend to UK-M3 as well. UK-M4 sidesteps the question by never claiming a clean regime effect at
+all.
+
+**What this establishes about the shared backbone.** On this panel, an apparent regime-boundary
+effect on out-of-time reliability, robustness or recourse validity is, to a first approximation,
+ordinary out-of-time vintage displacement that a regime shift amplifies, not a distinct phenomenon
+caused by crossing a named macroeconomic boundary. That is a property of the shared estimation
+design across all four papers, not of any single paper's data handling, now confirmed by direct
+measurement in three of the four and by construction in the fourth. Any future paper built on this
+same Freddie panel design that reports a regime effect without a within-regime placebo control
+should be treated as suspect until tested the same way.
+
+**What is still open.** Batch 1's load-bearing note flagged a third, unidentified prior sibling
+paper, beyond UK-M1 and UK-M2, that showed this pattern before this programme began. That identity
+is still not established, and it is not one of the four papers named here: UK-M3 and UK-M4 were
+both explicitly untested against this placebo as of batch 1, so neither can be the prior sibling.
+The methods quartet is complete; the third-sibling question is a separate, still-open thread.
 
 ## How to read a batch entry
 
@@ -247,38 +301,235 @@ UK-2, UK-11 and UK-37 already there, plus UK-M1, UK-7 and UK-8), `2 To revise` f
 plus the thesis. Total across all four folders is unchanged at 47, since this batch only moves papers
 between two of them.
 
+## Batch 2 of 6, 8 August 2026
+
+Papers: UK-M2, UK-M3, UK-M4, UK-16. All four came back with a green mechanical gate (exit 0, 8 of 8
+checks, 0 findings). All four moved to `1 To submit`. This batch completes the methods quartet, see
+the load-bearing update above.
+
+### UK-M2, UKM2-creditshift-benchmark
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** PASS, exit 0: all 8 checks green against the rebuilt `UKM2.docx`; 0 live withdrawn
+  strings (10 deliberate marker-annotated exemptions, each inspected); 4 envelope extremes
+  harvested, 0 missing, 0 without a winning cell; abstract 349 of 349 words; no word cap asserted,
+  none sourced in `03-journals/SUBMISSION-FACTS.md` for the International Journal of Forecasting.
+- **Key finding.** An envelope check (`candidate_space.py`, the model by regime by alpha lattice the
+  paper's own code derives, 40 cells, all evaluated) confirms the published decay bound: the true
+  envelope, 16.73 percentage points (gbm, GFC, alpha 0.1) to 87.87 points (mlp, COVID, alpha 0.1),
+  equals the printed "17 to 88" with the same winning cells. This is the first paper in the
+  programme whose published bound is the true extreme of its own space, because Tables 2 and 3
+  publish a full 20-cell slab rather than a one-dimensional star. Three narrower misses run in both
+  directions. The abstract's "as low as 0.03" coverage floor is not the floor of its own space: the
+  true floor is 0.0113, at mlp, COVID, alpha 0.2, a deeper collapse than advertised (the favourable
+  direction), and it needs an alpha qualifier the abstract does not carry. Under the paper's own
+  seed dimension the 17-point floor slips to 16.40 points (gbm, GFC, alpha 0.1, seed 3), outside the
+  published floor, the unfavourable direction though small, 0.33 points. And the seed-extended
+  space, 240 cells, is unboundable from the shipped artefacts: the tool refused at 25 per cent
+  coverage, because the multiseed companion run is itself a star arm, gbm only and alpha 0.1 only,
+  so the 88-point ceiling cell (mlp) carries zero seed replication. Degradation is universal: decay
+  is positive in all 100 computed cells.
+- **What changed.** Nothing needed repair at the centre; this pass's envelope check confirms rather
+  than corrects the headline decay bound, the first such confirmation in the programme. The
+  abstract's coverage-floor statistic and the seed-dimension boundary are the two places this pass
+  found daylight between the printed numbers and the paper's own derived space, both narrow.
+- **What remains open.**
+  - A5 repair-universality across the 40-cell lattice remains UNTESTED, the registered criteria are
+    inadmissible; the manuscript scopes its claim to five strategies at the GFC, which Table 4
+    supports. An adversary re-registration with non-default-coverage and strict-ECE conditions is
+    the outstanding attack.
+  - Seed replication for the non-gbm zoo was never computed, 180 of 240 cells; the manuscript now
+    states no seed-robustness bound is claimed beyond gbm, including at the 88-point ceiling cell.
+  - The frame-stage rebuild from documents alone has never been adversarially verified
+    post-pinning, only the split stage has; stated in sections 3.1 and 5.3 rather than claimed as
+    verified.
+  - The U2 archival DOI deliverable is due at acceptance only, stated as such; the U1 priority claim
+    rests on the named nearest-neighbour search.
+  - Gate blind spots apply: PNG pixel text (figures and the visual abstract were regenerated from
+    repaired source on 7 August 2026), paraphrase, and claim truth beyond the tables this pass
+    re-verified against the shipped JSONs.
+- **Journal target.** International Journal of Forecasting, unchanged, confirmed directly against
+  the workspace cover letter.
+
+### UK-M3, UKM3-xai-battery (retargeted)
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** PASS, 8 of 8 checks, 0 findings, 0 skipped, exit 0. Withdrawal swept from the explicit
+  `WITHDRAWN.txt`, 18 patterns, 0 live survivors.
+- **Key finding.** An envelope check (`candidate_space.py`, the 24-cell product derived from
+  `run_xai_temporal_gse.py` and `run_xai_referee.py`, model by tau-rule by action-cap by B, all
+  reproduced to nine decimal places) finds the abstract's matched-collapse claim, "0.125 to 0.253",
+  is a star read and fails at both ends over its own arm: the true matched envelope is [0.097074,
+  0.261905]. The true full-space minimum, 0.097074 at gbm, matched, cap 1, B8, sits 23 per cent
+  below the published floor; gbm's z-score falls to 1.11 sigma there, and the floor fails even at
+  the paper's own cap 2 (0.118862 at B8, 0.108511 at the pre-registered B10). The published maximum,
+  0.429422 (scorecard, raw, cap 2, B8), is the true maximum, the first published endpoint in the
+  whole programme to coincide with the true extreme. All 24 cells carry a positive drop, so the sign
+  survives space-wide; the star reaches only 6 of the 24 cells and misses the true minimum by 0.083.
+- **What changed.** The paper is retargeted from the European Journal of Operational Research to
+  Decision Support Systems, confirmed directly against the workspace cover letter. This completes
+  the reframe flagged as outstanding in batch 1: recourse invalidation is now reported as tracking
+  out-of-time vintage displacement rather than the crisis boundary itself, see the load-bearing
+  update above.
+- **What remains open.**
+  - The gate's twelve non-checks apply; `references/VERIFICATION-REPORT.md` was not re-run this
+    pass, the reference list is unchanged.
+  - Decision Support Systems has no entry yet in `03-journals/SUBMISSION-FACTS.md`; no caps are
+    asserted anywhere in the manuscript, but publisher facts should be verified before actual
+    submission.
+  - The recourse arm remains B equal to 8 against a pre-registered 10, disclosed; the envelope
+    covers both counts.
+  - The mlp matched arm carries a possible crisis-specific component that is unquantified, stated
+    in sections 5.3, 5.7 and 7.5.
+  - The Figure 2 PNG suptitle still reads "the real regime retrain destabilises top-3 reasons beyond
+    bootstrap noise", true descriptively but a candidate for softer wording.
+  - `battery_spec.md` keeps its pre-correction European Central Bank pin pages with a legend note
+    pointing to the manuscript's corrected pages; `NOVELTY-GATE.md` in the shared docs still carries
+    an unsourced "adequately explainable" flag.
+- **Journal target.** Decision Support Systems, retargeted from the European Journal of Operational
+  Research. Confirmed directly against the workspace cover letter.
+
+### UK-M4, UKM4-mortgage-multistate
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Exit 0: 8 of 8 checks PASS, 0 skipped, 0 findings. Envelope check active, 4 extremes
+  harvested, all present with winning cells. Withdrawal swept from the explicit `WITHDRAWN.txt`, 15
+  patterns, 0 live survivors (11 marker-exempt, 23 audit-trail).
+- **Key finding.** The abstract's only positive result, an AUC of 0.745 to 0.843 "for every family
+  across every regime" on the transition from current to early delinquency, is the extreme of the 10
+  cells the manuscript's tables print, not of the 18 the sentence asserts. The space, derived from
+  the paper's own code by `candidate_space.py` (3 families by 6 regimes by the (0,1) transition, 18
+  cells, all 18 evaluated, 0 skipped), gives a true envelope on the paper's own released output of
+  [0.74545, 0.87186], and a true full-cell envelope of [0.74344, 0.87210]; the minimum cell is gbm
+  at COVID and the maximum is mlp_hazard at post-GFC in both readings. The upper endpoint fails by
+  plus 0.029, in cells Table 4 omits (a boot95 interval of [0.8710, 0.8733] excludes 0.843
+  decisively). The lower endpoint fails at three decimal places on the full-cell statistic, 0.743,
+  in the very cell that produced the published 0.745, an artefact of an undisclosed reservoir
+  subsample; that cell's own confidence interval, [0.7392, 0.7476], brackets 0.745, so this
+  violation is marginal rather than decisive. The printed endpoints reproduce, to the digit, as the
+  10-cell truncated-subset extremes, 0.74545 and 0.84337, confirming the portfolio's now-familiar
+  truncated-factorial defect from the paper's own stored numbers. Honestly in the other direction:
+  all 18 cells sit at or above 0.743, so the qualitative claim survives even though the published
+  range does not.
+- **What changed.** The abstract's discrimination range is corrected from the 10-cell truncated read
+  to the full 18-cell envelope, with the winning cells named. Nothing else needed repair at the
+  centre.
+- **What remains open.**
+  - The gate's twelve declared non-checks apply, notably claim truth and paraphrase; the
+    `references/VERIFICATION.md` instrument was not re-run this pass.
+  - `03-journals/SUBMISSION-FACTS.md` has no Journal of Forecasting entry, so no cap or publisher
+    fact is asserted anywhere and the gate is clean on that count; add a sourced entry before actual
+    submission.
+  - The cover letter carries an editor-name placeholder.
+  - The `ENVELOPE-CHECK.md` header rename (min_cell to min cell, values untouched) should be noted
+    to the adjudicator: it made a vacuous check bite, the opposite of weakening, but it does edit an
+    analyst file.
+- **Journal target.** Journal of Forecasting, not the International Journal of Forecasting the
+  tracking-copy README named; confirmed directly against the workspace cover letter. These are two
+  distinct journals.
+
+### UK-16, arrears-without-possessions
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Exit 0, all eight checks PASS (abstract, numbers, cross-references, withdrawal,
+  envelope, subspace, docx, style) against the rebuilt `UK16.docx`. Withdrawal swept on 27 patterns,
+  0 live survivors.
+- **Key finding.** The reframe holds: the segment and perimeter claim, and the mix-standardised
+  compression chain of 1.40 and 1.22 built on it, die against the 2016Q1 reporting-boundary move
+  that UK-37's own input-data audit documented; the section-C aggregate finding survives. The
+  envelope check, run against 102 published cells reproduced first, finds the E1 headline convention
+  grid is the programme's first exactly confirmed published bound: 2.48 to 2.65 for 2025, across all
+  years, both floor and ceiling. But the promoted flow-matched floor repeats the programme's
+  signature defect on the data-derived grid: the true minimum is 1.259 (2025, window 1, lag 4; 1.395
+  under window 4 or more at a never-evaluated lag 2) against a published 1.547. The sign survives
+  everywhere regardless: 0 of 468 computable cells fall at or below parity.
+- **What changed.** The paper's title and headline are reframed away from the regulatory-perimeter
+  claim, to "Arrears Without Possessions: Measuring the Compression of the UK Mortgage Possession
+  Pipeline, 2009 to 2025", following the 2016Q1 boundary defect. The promoted flow-matched floor
+  statistic is corrected to reflect the true minimum of the data-derived grid rather than a single
+  convention.
+- **What remains open.**
+  - Adjudicator sign-off on two implemented changes: the baseline-year dismissal (definitional;
+    published sensitivity 0.87 to 2.86) and the duration-share floor restatement from 35.9 to 34.8.
+    Both are already in the deliverables, awaiting sign-off rather than further work.
+  - A dedicated reference-verification pass is needed; reference [4] carries its own to-be-confirmed
+    flag and `references/VERIFICATION.md` predates the reframe.
+  - The cover letter carries editor-name placeholders, to be filled before actual submission.
+  - The gate's twelve not-performed checks remain unverified by machine; green is not full
+    clearance.
+- **Journal target.** International Journal of Housing Policy, not the Journal of Financial
+  Stability ladder the tracking-copy README named. Confirmed directly against the workspace cover
+  letter.
+
+## Housekeeping found while filing batch 2
+
+The tracking-copy staleness batch 1 flagged recurred exactly as predicted. `06-papers-by-status/2 To
+revise/<paper>/` copies for all four papers in this batch were dated 20 to 23 July against workspace
+sources dated 7 to 8 August, more than a fortnight stale in every case, confirmed by direct
+modification-time comparison before this pass copied fresh files across for all four moves. The same
+known, accepted design applies: each paper's own README names the workspace as the source of truth.
+
+A further, larger staleness surfaced this batch, worse than the per-paper README cards batch 1
+already flagged. The top-level folder index pages, `06-papers-by-status/1 To submit/README.md` and
+`06-papers-by-status/2 To revise/README.md` themselves, predate even the cheapest-three move:
+`1 To submit/README.md` still lists only four papers (UK-37, UK-1a, UK-2, UK-11) and is silent on
+UK-M1, UK-7 and UK-8 from batch 1 and all four papers moved this batch; `2 To revise/README.md`
+still counts "twenty-six papers" and lists UK-1a, UK-2, UK-7, UK-8 and UK-11 among its eighteen
+"manuscript exists" papers, although all five had already left this folder before or during batch 1.
+Not fixed here: this record keeper's mandate is the per-paper tracking copies and this document, not
+the top-level index pages. Flagged for the same dedicated refresh pass batch 1 asked for on
+`STATUS.md`, now widened to cover these two files as well.
+
+## Folder moves made this batch
+
+Moved from `2 To revise` to `1 To submit`, each with its docx, cover letter, response to reviewers
+and visual abstract copied fresh from the workspace (the `2 To revise` copies were stale, see above),
+plus its README carried across with a dated note appended rather than rewritten:
+
+- UK-M2 (`UKM2.docx`), source `05-paper-workspaces/UKM2-creditshift-benchmark/`
+- UK-M3 (`UKM3.docx`), source `05-paper-workspaces/UKM3-xai-battery/`
+- UK-M4 (`UKM4.docx`), source `05-paper-workspaces/UKM4-mortgage-multistate/`
+- UK-16 (`UK16.docx`), source `05-paper-workspaces/UK16-arrears-without-possessions/`
+
+All four papers processed this batch moved; none was held.
+
+`06-papers-by-status/STATUS.md` counts updated to match: `1 To submit` from 7 to 11 papers, `2 To
+revise` from 20 to 16 papers plus the thesis. Total across all four folders is unchanged at 47,
+since this batch only moves papers between two of them.
+
 ## Running tally, the 23 papers in `2 To revise` at the start of this programme
 
-Batch 1 processed 4 of 23 papers, about 17 per cent. Of those 4: 3 moved to `1 To submit`, 1 stayed
-in `2 To revise` pending one more step. 19 papers have not been touched by this programme at all.
+Batches 1 and 2 have together processed 8 of 23 papers, about 35 per cent. Of those 8: 7 moved to
+`1 To submit` (UK-M1, UK-7, UK-8, UK-M2, UK-M3, UK-M4, UK-16), 1 stayed in `2 To revise` pending one
+more step (UK-17). 15 papers have not been touched by this programme at all.
 
 | Batch | Papers processed this batch | Moved to submit | Held, one step short | Still untouched after this batch |
 |---|---|---|---|---|
 | 1 of 6 (7 August 2026) | UK-M1, UK-7, UK-17, UK-8 | UK-M1, UK-7, UK-8 | UK-17 | 19 |
-| 2 to 6 | not yet run | | | to be updated by the next batch |
+| 2 of 6 (8 August 2026) | UK-M2, UK-M3, UK-M4, UK-16 | UK-M2, UK-M3, UK-M4, UK-16 | none | 15 |
+| 3 to 6 | not yet run | | | to be updated by the next batch |
 
-### Manuscript exists, needs changes (12 remain in `2 To revise` of this category)
+### Manuscript exists, needs changes (8 remain in `2 To revise` of this category)
 
 The category is the "manuscript exists, needs changes" set from `2 To revise/README.md`, 18 papers
 originally, minus UK-1a, UK-2 and UK-11, already moved before this programme began, minus UK-M1,
-UK-7 and UK-8, moved by batch 1.
+UK-7 and UK-8, moved by batch 1, minus UK-M2, UK-M3, UK-M4 and UK-16, moved by batch 2.
 
-| Paper | Status after batch 1 |
+| Paper | Status after batch 2 |
 |---|---|
-| UK-15 | Not yet started |
-| UK-16 | Not yet started |
-| UK-17 | Processed, gate green, held pending independent repair-verification pass, see above |
-| UK-18 | Not yet started |
-| UK-19 | Not yet started |
-| UK-20 | Not yet started |
+| UK-15 | Not yet started. Batch 3. |
+| UK-17 | Processed, gate green, held pending independent repair-verification pass, see batch 1 above |
+| UK-18 | Not yet started. Batch 3. |
+| UK-19 | Not yet started. Batch 3. |
+| UK-20 | Not yet started. Batch 3. |
 | UK-22 | Not yet started |
 | UK-26 | Not yet started |
 | UK-29 | Not yet started |
-| UK-M2 | Not yet started. Per the load-bearing finding above, expect a full-magnitude placebo collapse and a harder correction than UK-M1's |
-| UK-M3 | Not yet started. Per the load-bearing finding above, should be tested with the same within-regime placebo before its regime framing is trusted |
-| UK-M4 | Not yet started. Per the load-bearing finding above, should be tested with the same within-regime placebo before its regime framing is trusted |
 
-### Claim set certified, no manuscript yet (8, none touched by batch 1)
+UK-16 processed and moved by batch 2. UK-M2, UK-M3 and UK-M4 processed and moved by batch 2,
+completing the methods quartet with UK-M1, see the load-bearing update above.
+
+### Claim set certified, no manuscript yet (8, none touched by batches 1 or 2)
 
 | Paper |
 |---|
@@ -293,9 +544,8 @@ UK-7 and UK-8, moved by batch 1.
 
 ## Next session resume point
 
-Batch 2 of 6 has not started. 19 papers have not been touched by this programme at all. UK-17 has
-been verified once, recorded above, and needs only the independent repair-verification pass before it
-can move to `1 To submit`; that pass, not a fresh read of UK-17 from scratch, is the fastest way to
-close it out. A sensible batch 2 could continue the "manuscript exists" category in order (UK-15,
-UK-16, UK-18, UK-19), or prioritise UK-M2 given the direct dependency the load-bearing finding above
-creates. Both choices are left to whoever runs batch 2; this record does not choose one.
+Batch 3 of 6 has not started. Papers: UK-15, UK-18, UK-19 and UK-20, continuing the "manuscript
+exists, needs changes" category in order. This leaves, for a later batch, UK-17 (processed, held
+pending only the independent repair-verification pass, not a fresh read from scratch), UK-22, UK-26
+and UK-29, plus the 8 "claim set certified, no manuscript yet" papers (UK-33, UK-35, UK-36, UK-38,
+UK-39, UK-40, UK-41, UK-42), untouched throughout batches 1 to 3.

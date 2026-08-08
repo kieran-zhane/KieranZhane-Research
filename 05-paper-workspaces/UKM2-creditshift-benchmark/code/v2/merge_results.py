@@ -13,7 +13,8 @@ import v2_common as C  # noqa: E402
 def main() -> int:
     mod = C.load_pipeline()
 
-    # Appendix A: "the two marginals behave identically".
+    # Appendix A, earlier draft: "the two marginals behave identically"
+    # (that wording is since withdrawn; the repaired appendix quantifies the gap).
     worst, gaps = None, []
     for kind in mod.zoo:
         for panel in ["pre_gfc_control"] + list(mod.obs_regimes):
@@ -26,7 +27,8 @@ def main() -> int:
                              "cc_marginal": b["cc_marginal"],
                              "split_marginal": b["split_marginal"]}
 
-    # Abstract: default-class coverage degrades across EVERY regime boundary.
+    # Abstract, earlier draft (boundary attribution since withdrawn):
+    # default-class coverage degrades across EVERY regime boundary.
     mind = None
     for kind in mod.zoo:
         ctrl = mod.suite[kind]["pre_gfc_control"]

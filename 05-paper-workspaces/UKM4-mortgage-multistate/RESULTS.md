@@ -15,9 +15,18 @@ fitted ONLY on calm-era transitions (destination month <= 200612), one fifth of 
 held out by loan-id hash as an in-distribution control, then scored out-of-time on each
 later calendar regime. No later-regime row enters training or calibration.
 
+Protocol-v2 note (2026-08-08). This file remains the numeric record of the original run.
+Interpretive sentences overturned by the red team of 2026-07-22 and by the v2 adjudication
+(attacks/V2-RUN.md, attacks/ENVELOPE-CHECK.md) are restated in place below under an explicit
+WITHDRAWN marker rather than deleted; the numbers stand. The manuscript's corrected claims
+supersede any sentence so marked.
+
 ---
 
 ## Finding 1 (headline) — pooled calibration passes while transition-specific calibration fails
+WITHDRAWN as the paper's organising headline (red team 2026-07-22; register D9): the pooled
+figure is a top-label confidence error, the conditional figure a rare-cell index, so the ratio
+is rhetorical, not measured; manuscript Appendix B records the retraction. Numbers stand.
 
 Pooled confidence-ECE per regime, all three families, says the models survive:
 
@@ -40,6 +49,7 @@ this. GBM realised frequency / mean predicted probability / ICI:
 | FORB_MOD->D90 (3->2) | .0115/.0027/– | .0595/.0041/**.0606** | .0799/.0062/**.0834** | .0328/.0012/**.0325** | .1063/.0013/**.1061** | .1195/.0016/**.1193** |
 | D90->CURRENT (2->0) | .0740/.0350/**.0991** | .0419/.0583/**.0939** | .0324/.0814/**.1071** | .0285/.0956/**.1168** | .0477/.0940/**.1300** | .0440/.1004/**.1315** |
 
+WITHDRAWN interpretive sentence (register D9), kept as the record of what was claimed:
 The contrast is the paper. In COVID the pooled statistic reads 0.0496 while the
 forbearance-exit transition carries an ICI of 0.7958, a factor of sixteen. The reason is
 arithmetic: the pooled statistic is dominated by the current-to-current and
@@ -79,7 +89,9 @@ in the calm era and the crisis, then 96 per cent borrower assistance in COVID.
 
 The interpretation is therefore not that borrowers in forbearance changed their behaviour.
 It is that "forbearance or modification" denotes a different economic object in 2021 than
-in 2005. A permanent modification, after which the loan is contractually current, and a
+in 2005 [WITHDRAWN as an economic interpretation: the inversion is substantially a recording
+change, since the assistance field does not exist before 2014; manuscript 5.1]. A permanent
+modification, after which the loan is contractually current, and a
 COVID-era payment suspension, which by design runs for many months, are different states
 that a single flag-driven label pools. A model calibrated when the label meant the first
 and applied when it means the second is miscalibrated by construction, and no
@@ -113,6 +125,8 @@ off-regime throughout (realised 0.0285 to 0.0477 against 0.0940 to 0.1004 predic
 0.117 to 0.132). A single scalar adjustment cannot fix a model whose errors point in
 opposite directions on different transitions in the same regime. All three families show
 the same pattern, so the failure is a property of the regime, not of an estimator.
+[The final sentence is WITHDRAWN: RED-TEAM-VERIFICATION item 6 records it as false; only the
+boosted family shows the described sign flip, and the multinomial never flips. Manuscript 5.3.]
 
 ## Finding 5 — regional dependence is measurable but not exploitable
 
@@ -134,8 +148,10 @@ The A/B test settles whether that dispersion is usable. Adding a property-state 
 the gradient-boosted model, same training rule, changes out-of-regime ICI by -0.0007 to
 -0.0013 on 0->1 (negligible improvement) and by +0.113 to +0.161 on 2->5, making the
 foreclosure transition three to six times WORSE calibrated (ICI 0.024-0.051 rising to
-0.141-0.202). The sparse cell has only 73 to 7,894 events spread over 54 states, so
-per-state effects overfit. Regional dependence is real and measurable, but naive regional
+0.141-0.202). [The "three to six" multiple is superseded: with the in-sample control value
+excluded from the base range the factor is roughly four to seven, as the manuscript's
+Section 5.6 now states.] The sparse cell has only 73 to 7,894 events spread over 54 states,
+so per-state effects overfit. Regional dependence is real and measurable, but naive regional
 controls degrade the thin high-severity transition out-of-regime, which is why the design
 treats geography as a controlled component rather than a lever.
 
@@ -154,7 +170,10 @@ credit-event hazard and a calm-era severity anchor (0.2201, from 802 calm credit
 | post | 233,918 | 0.00001 | 0.00209 | 413.8 | 0.067 |
 
 The crisis columns are the instructive ones. Aggregate predicted loss in the GFC is within
-2 per cent of realised, which reads as a model that survived the crisis. It did not: the
+2 per cent of realised for the boosted family only: the GFC aggregate factor is 0.976 for
+GBM, a 2.43 per cent gap, against 1.123 for the multinomial and 0.696 for the MLP
+(spatial_loss.json, arm2 by_regime gfc), so the near-cancellation is family-specific. Read
+naively it suggests a model that survived the crisis. It did not: the
 frequency channel over-predicts credit events by roughly a factor of two while the severity
 anchor under-states realised severity by roughly the same factor (0.422 realised against
 the 0.2201 calm anchor), and the two errors cancel. In the modern regimes nothing cancels

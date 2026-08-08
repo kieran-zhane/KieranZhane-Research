@@ -62,7 +62,7 @@ be claimed until the GSE base exists.
 
 - `battery_spec.md` maps each test to EBA/REP/2023/28 + ECB IMG (July 2025) using
   **only confirmed facts/URLs** from `NOVELTY-GATE.md`. The **verbatim,
-  page-anchored regulatory sentences** are deliberately left as
+  paragraph-anchored regulatory sentences** are deliberately left as
   `[verbatim clause — PENDING PDF PIN]` rather than paraphrased-in-quotes, to
   avoid inventing regulatory text. A dedicated G3 reference-verification pass must
   pin them from the source PDFs before drafting.
@@ -82,7 +82,7 @@ be claimed until the GSE base exists.
 Nearest competitors exist (Ye & Chen 2025, arXiv:2511.04980, US-anchored; Shivogo
 John 2025, arXiv:2511.03807, stability-under-retraining). M3's honest contribution
 is **the combination as one battery mapped to EU supervisory text, with
-recourse-robustness-under-retraining as the least-covered axis** — NOT "first XAI
+recourse-robustness-under-retraining as the wedge axis** — NOT "first XAI
 evaluation for credit". The intro must do this differentiation explicitly or a
 reviewer will call it derivative.
 

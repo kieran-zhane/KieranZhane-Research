@@ -6,11 +6,12 @@ by AST, never hand-written), evaluates the statistic over every admissible
 cell from the paper's own shipped artefacts, and reports the true extremes
 with winning cells against the published bounds.
 
-Abstract sentence under test (MANUSCRIPT.md, Abstract):
+Abstract sentence under test (MANUSCRIPT.md, Abstract, as it stood at this run;
+the boundary attribution in it was subsequently withdrawn at the repair stage):
   "default-class coverage degrades across every regime boundary, from a 17
    point loss at the GFC to collapse (as low as 0.03) in the calmer regimes"
 and its section 4.2 quantification "forfeit between 17 and 88 percentage
-points across the boundaries". The abstract carries NO alpha qualifier and
+points across the boundaries". That pre-repair abstract carried NO alpha qualifier and
 NO seed qualifier; the suite computes two alphas and the multiseed companion
 computes six seeds, so both are dimensions of the space the paper's own code
 varies.
@@ -84,8 +85,8 @@ DISMISSALS = {
 
 def build_space(with_seed):
     space = CandidateSpace(paper="UK-M2",
-                           claim="abstract: default-class coverage decay across "
-                                 "every regime boundary"
+                           claim="abstract statistic: default-class coverage decay "
+                                 "over the model x regime x alpha lattice"
                                  + (" (seed-extended)" if with_seed else ""))
     gsrc = space.add_source(WS / "code/run_creditshift_gse.py", alias="bench")
     if with_seed:

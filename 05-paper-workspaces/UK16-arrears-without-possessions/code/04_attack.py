@@ -223,7 +223,9 @@ p(f"      largest quarterly moves in the regulated share of the loan book: "
 p(f"      all of them fall in {min(int(q[:4]) for q, _ in top)}-"
   f"{max(int(q[:4]) for q, _ in top)}, the period of rapid book growth, not "
   f"at the 2014 mortgage market review or the 2016 mortgage credit directive; "
-  f"no definitional break is visible.")
+  f"no definitional break is visible on that series [superseded at v2: "
+  f"the arrears-case share, the series the claim uses, steps 25.55x its "
+  f"noise floor at 2016Q1; attacks/V2-RUN.md].")
 mmr = float(abs(regshare_book["2014Q2"] - regshare_book["2014Q1"]))
 mcd = float(abs(regshare_book["2016Q2"] - regshare_book["2016Q1"]))
 p(f"      moves at the two regulatory dates: 2014 Q1 to Q2 {mmr:.4f}, "

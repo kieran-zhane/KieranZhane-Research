@@ -1,11 +1,26 @@
-# UK-16 withdrawn strings for the submission-gate sweep.
-# Written 2026-08-07 by the ANALYST (envelope stage). One pattern per line;
-# lines starting with # are ignored by the gate.
-# These are the withdrawals documented in RESULTS.md (red-team corrections)
-# and manuscript/response-to-reviewers.md as of round 1. The reframe recorded
-# in attacks/ENVELOPE-CHECK.md section 4 will ADD the segment-claim strings
-# (2.55 / 3.82 / 0.98 parity / 1.40 / 1.22 / perimeter incidence) once the
-# fixer lands them; extend this file at that point, before any sweep.
+# UK-16 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Round 1 entries were written 2026-08-07 by the ANALYST (envelope stage) from
+# RESULTS.md (Red-team corrections) and manuscript/response-to-reviewers.md.
+# The reframe entries were added 2026-08-08 by the REPAIRER from
+# attacks/V2-RUN.md (V2-A1 UNDERPOWERED with both substantive OVERTURNED routes
+# firing; V2-A2 OVERTURNED; V2-A4 OVERTURNED; V2-A5 WEAKENED) and
+# attacks/ENVELOPE-CHECK.md section 4 (reframe withdrawals), before any sweep
+# was run, so the sweep is explicit rather than heuristic.
+#
+# NOT listed bare, deliberately, with the reason:
+#   "2.55", "3.82", "0.98", "1.40", "1.22", "35.9"  - bare magnitudes appear as
+#   table cells, as grid values inside machine outputs (results/*.json,
+#   code/v2/_envelope.json, code/v2/envelope.log) and inside unrelated numbers.
+#   The phrase forms listed below cover every prose occurrence of the withdrawn
+#   claims; coverage was verified by grep at repair time.
+
+# ---- Round 1 (review round 1, RESULTS.md Red-team corrections) ----
 4.49x
 4.50x
 47 per cent more likely
@@ -13,3 +28,26 @@
 6.74 per 1,000
 22.5 per cent of the pre-Charter mean
 2.55 to 3.82 across cuts
+
+# ---- Reframe (protocol v2 run + envelope check): the segment/perimeter ----
+# ---- claim set and the mix-standardised chain, retired 2026-08-08 ----
+Confined to the Regulatory Perimeter
+confined to the regulated book
+no episode-level compression
+shows no compression over the episode
+pooled factor 0.98
+0.98, parity
+parity with 2009
+2.55 flow-matched at its least favourable
+2.55 at its least favourable
+3.82 pooled
+fully attacked, the 2025 factor is 1.40
+1.22 at the least favourable cut
+least favourable 1.22
+every computed cut lies above 1
+No definitional break is visible
+sits where MCOB conduct rules and the Mortgage Charter bind
+where the perimeter-aligned instruments, MCOB and the Mortgage Charter, bind
+cannot explain the difference
+36 to 53 per cent
+not detectable at section-C level

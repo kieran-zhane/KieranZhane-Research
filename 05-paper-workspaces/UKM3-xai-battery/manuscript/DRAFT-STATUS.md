@@ -1,7 +1,7 @@
 # UK-M3 manuscript — DRAFT-STATUS
 
 Manuscript: `manuscript/MANUSCRIPT.md`
-Target journal: European Journal of Operational Research (EJOR); secondary Decision Support Systems.
+Target journal: Decision Support Systems (retargeted from EJOR at the 2026-08 repair; see SPEC.md target ladder).
 Draft date: 2026-07-19 · Gate: G3 draft, empirical headline now RUN on real GSE data.
 
 ## One-line status
@@ -95,7 +95,7 @@ against its source (DOI resolving or stable URL) and log to `references/verified
 = explanation stability vs our recourse robustness across a real regime boundary; Krishna
 et al. = metric source, cited as such). No "first XAI evaluation for credit" claim is made;
 the contribution is explicitly the combination + EU mapping + recourse-robustness-under-
-retraining as the least-covered axis, per NOVELTY-GATE.md.
+retraining as the wedge axis, per NOVELTY-GATE.md (the least-covered superlative is withdrawn).
 
 ## Deferred
 

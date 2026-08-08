@@ -1,19 +1,22 @@
-"""UK-16 visual abstract: the corrected position after the round-1 review.
+"""UK-16 visual abstract: the corrected position after round-2 verification
+(protocol v2 + envelope check). The round-1 version of this figure is
+superseded; nothing retired is illustrated as standing.
 
-Four panels, each carrying verified facts read from the released JSONs at run
-time:
-  A  the attack chain that survives      results/headline.json, attack.json,
-                                         redteam_fixes.json
-  B  the withdrawn reversal claim        redteam_fixes.json (R1 segment grid)
-  C  the withdrawn point mix share       redteam_fixes.json (M1 conventions)
-  D  the Charter null with its           support.json, redteam_fixes.json (M2)
-     corrected detection limit
+Four panels, each carrying verified facts read from released artefacts at run
+time (nothing is typed in):
+  A  the headline convention envelope     results/headline.json,
+     confirmed at both ends               code/v2/_envelope.json (E1)
+  B  the flow-matched propensity floor    results/attack.json,
+     restated from the derived grid       results/redteam_fixes.json (R3),
+                                          code/v2/_envelope.json (E2d)
+  C  the WITHDRAWN segment contrast       results/v2_results.json (V2-A1):
+     beside its label-stable counterparts the straddle asserts twice what any
+                                          boundary-stable window supports
+  D  the Charter null with its corrected  results/support.json,
+     detection limit                      results/redteam_fixes.json (M2)
 
-The accent colour marks only what failed or was withdrawn. Nothing the review
-round retired is illustrated as if it still stood: the 0.68 cell is shown inside
-the grid that retired it, the 20.5 per cent mix share beside the conventions
-that unmake it, and the round-1 detection limit beside the corrected one.
-Deterministic; nothing is resampled here, every value is read from disk.
+The accent colour marks only what failed or was withdrawn. Deterministic;
+nothing is resampled here, every value is read from disk.
 """
 import json
 from pathlib import Path
@@ -23,14 +26,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-RES = Path(__file__).resolve().parent.parent / "results"
-FIG = Path(__file__).resolve().parent.parent / "figures"
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "results"
+FIG = ROOT / "figures"
 FIG.mkdir(exist_ok=True)
 
 head = json.loads((RES / "headline.json").read_text())
 atk = json.loads((RES / "attack.json").read_text())
 sup = json.loads((RES / "support.json").read_text())
 rt = json.loads((RES / "redteam_fixes.json").read_text())
+v2 = json.loads((RES / "v2_results.json").read_text())
+env = json.loads((ROOT / "code" / "v2" / "_envelope.json").read_text())
 
 INK, MID, LITE, ACC = "#111111", "#6b6b6b", "#c9c9c9", "#8c1d1d"
 CLEAR = dict(facecolor="white", edgecolor="none", pad=1.4)
@@ -40,131 +46,109 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9,
                      "axes.grid": False})
 
 fig, ax = plt.subplots(2, 2, figsize=(12.4, 8.4))
-fig.suptitle("Arrears without possessions: the position after the round-1 "
-             "review", fontsize=13.5, y=0.985)
+fig.suptitle("Arrears without possessions: the position after round-2 "
+             "verification", fontsize=13.5, y=0.985)
 
-# ---- A. the attack chain that survives ---------------------------------------
+# ---- A. the headline convention envelope, confirmed at both ends -------------
 a = ax[0, 0]
-c_head = head["named_statistic"]["compression"]["2025"]
-c_floor = head["least_favourable_cell"]["value"]
-v = atk["verdict"]
-c_flow = v["after_attack_A_flow_matched"]
-c_mix = v["after_attack_B_mix_standardised"]
-c_both = v["after_both"]
-lf = rt["R3_lagged_windows"]["least_favourable_attacked_2025"]
-fam_lo, fam_hi = rt["R3_lagged_windows"][
-    "fully_attacked_2025_window_family_range"]
-removed_hi = lf["log_share_removed_pct"]
-removed_lo = 100 * (1 - np.log(fam_hi) / np.log(c_head))
-
-rows = [
-    (f"least favourable window cut\n(quoted in the abstract)", lf["value"], INK),
-    (f"after both attacks,\nnamed convention", c_both, MID),
-    ("after attack B alone\n(mix held at 2009)", c_mix, MID),
-    ("after attack A alone\n(flow-matched)", c_flow, MID),
-    (f"headline, stock-matched\n(convention floor {c_floor:.2f})", c_head, LITE),
-]
-ys = list(range(len(rows)))
-a.barh(ys, [r[1] for r in rows], color=[r[2] for r in rows], height=0.58)
-for y, (_lab, val, _c) in zip(ys, rows):
-    a.text(val + 0.05, y, f"{val:.2f}", va="center", fontsize=8.2, color=INK,
-           bbox=CLEAR, zorder=5)
-a.axvline(1.0, color=MID, ls=":", lw=1)
-a.text(1.0, len(rows) - 0.28, "no compression", ha="center", va="bottom",
-       fontsize=7, color=MID, bbox=CLEAR, zorder=4)
-a.set_yticks(ys)
-a.set_yticklabels([r[0] for r in rows], fontsize=7.6)
-a.set_xlim(0, 3.0)
-a.set_ylim(-0.65, len(rows) - 0.1)
-a.set_xlabel("possession compression factor, 2025 vs 2009", fontsize=8)
-a.text(2.95, 1.0, f"{removed_lo:.0f} to {removed_hi:.0f} per cent of the\n"
-       f"log compression is removed;\nevery cut stays above 1",
-       ha="right", va="center", fontsize=7.4, color=MID)
-a.set_title("A. The wedge survives the attack, cut from 2.53 to 1.22-1.43",
-            fontsize=10, loc="left")
-
-# ---- B. the withdrawn reversal, inside the grid that retired it --------------
-b = ax[0, 1]
-grid = rt["R1_segment_grid"]["within_segment_factors"]
-pooled = rt["R1_segment_grid"]["pooled"]
-ci = rt["R1_segment_grid"]["poisson_ci95"]
-CUTS = ("stock_matched_Q2", "flow_matched_4q", "flow_matched_8q",
-        "flow_matched_12q", "flow_matched_lag4q", "flow_matched_lag8q")
-rows_b = [
-    ("regulated 2025,\nsix cuts", [grid["regulated"]["2025"][k] for k in CUTS],
-     None, MID),
-    ("non-regulated 2023", [grid["non_regulated"]["2023"][k] for k in CUTS],
-     None, MID),
-    ("non-regulated 2024", [grid["non_regulated"]["2024"][k] for k in CUTS],
-     None, MID),
-    ("non-regulated 2025", [grid["non_regulated"]["2025"][k] for k in CUTS],
-     0.681, MID),
-]
-for i, (lab, cells, acc_val, col) in enumerate(rows_b):
-    y = len(rows_b) - i          # top row highest
-    b.plot(cells, [y] * len(cells), "o", color=col, ms=4.5, mec="none",
+e1 = {row["year"]: row for row in env["spaces"]["E1"]["by_year"]}
+named = head["named_statistic"]["compression"]
+years = ["2023", "2024", "2025"]
+for i, y in enumerate(years):
+    lo, hi = e1[y]["true_min"], e1[y]["true_max"]
+    yy = len(years) - i
+    a.plot([lo, hi], [yy, yy], "-", color=MID, lw=3, solid_capstyle="butt",
            zorder=3)
-    if acc_val is not None:
-        b.plot([acc_val], [y], "o", color=ACC, ms=8, mec="none", zorder=4)
-# pooled row
-pool_b = pooled["non_regulated"]["flow_matched_vs_2009"]
-lo_b, hi_b = ci["non_regulated"]["pooled_2023_25"]["ci95"]
-pool_a = pooled["regulated"]["flow_matched_vs_2009"]
-b.errorbar([pool_b], [0.0], xerr=[[pool_b - lo_b], [hi_b - pool_b]], fmt="o",
-           color=INK, ms=6.5, capsize=3.5, lw=1.3, zorder=4)
-b.plot([pool_a], [0.0], "s", color=INK, ms=6.5, zorder=4)
-b.axvline(1.0, color=INK, ls="--", lw=1)
-b.text(1.0, 4.62, "parity with 2009", ha="center", va="bottom", fontsize=7,
-       color=MID, bbox=CLEAR, zorder=5)
-b.text(1.32, 1.0, "the round-1 cell: 0.68,\n'47% more likely', WITHDRAWN",
-       ha="left", va="center", fontsize=7.4, color=ACC, bbox=CLEAR, zorder=5)
-b.text(pool_b + 0.12, -0.5,
-       f"pooled 2023-25: {pool_b:.2f} [{lo_b:.2f}, {hi_b:.2f}]",
-       ha="left", va="top", fontsize=7.4, color=INK, bbox=CLEAR, zorder=5)
-b.text(pool_a, -0.5, f"regulated pooled {pool_a:.2f}", ha="center", va="top",
-       fontsize=7.4, color=INK, bbox=CLEAR, zorder=5)
-b.set_yticks([4, 3, 2, 1, 0])
-b.set_yticklabels(["regulated 2025", "non-reg 2023", "non-reg 2024",
-                   "non-reg 2025", "pooled 2023-25"], fontsize=7.6)
-b.set_xlim(0.3, 5.0)
-b.set_ylim(-1.35, 5.05)
-b.set_xlabel("within-segment compression factor vs 2009 (grid of six cuts "
-             "per row)", fontsize=8)
-b.set_title("B. WITHDRAWN. '47 per cent more likely' was one cell of this "
-            "grid", fontsize=10, loc="left", color=ACC)
+    a.plot([lo, hi], [yy, yy], "|", color=INK, ms=11, zorder=4)
+    a.plot([named[y]], [yy], "o", color=INK, ms=6.5, zorder=5)
+    a.text(hi + 0.07, yy, f"{lo:.2f} to {hi:.2f}", va="center", fontsize=7.8,
+           color=INK, bbox=CLEAR, zorder=5)
+a.axvline(1.0, color=MID, ls=":", lw=1)
+a.set_yticks([3, 2, 1])
+a.set_yticklabels([f"C({y})" for y in years], fontsize=8.2)
+a.set_xlim(0.5, 6.4)
+a.set_ylim(0.35, 3.75)
+a.set_xlabel("compression factor vs 2009 (dot: named convention)", fontsize=8)
+a.text(6.25, 0.62, "every source x denominator cell evaluated;\n"
+       "the published floor and ceiling are the true\n"
+       "extremes of the derived space, all three years",
+       ha="right", va="bottom", fontsize=7.4, color=MID)
+a.set_title("A. The headline and its envelope: 2.53 for 2025, floor 2.48 "
+            "confirmed", fontsize=10, loc="left")
 
-# ---- C. the withdrawn point mix share ----------------------------------------
+# ---- B. the propensity floor, restated from the derived grid -----------------
+b = ax[0, 1]
+fam = {
+    "4q": atk["attack_A_stock_vs_flow"]["trailing_window_sensitivity"]["4q"],
+    "8q": atk["attack_A_stock_vs_flow"]["trailing_window_sensitivity"]["8q"],
+    "12q": atk["attack_A_stock_vs_flow"]["trailing_window_sensitivity"]["12q"],
+    "lag4": rt["R3_lagged_windows"]["aggregate_flow_matched_lagged"]
+             ["4q_ending_4q_earlier"],
+    "lag8": rt["R3_lagged_windows"]["aggregate_flow_matched_lagged"]
+             ["8q_ending_4q_earlier"],
+}
+e2d = {row["year"]: row for row in env["spaces"]["E2d"]["by_year"]}
+pc = env["spaces"]["E2d"]["parity_census"]
+n_cells = sum(pc[y]["n_cells"] for y in pc)
+n_below1 = sum(pc[y]["n_at_or_below_1"] for y in pc)
+for i, y in enumerate(years):
+    yy = len(years) - i
+    cells = [fam[k][y] for k in fam]
+    b.plot(cells, [yy] * len(cells), "o", color=MID, ms=4.5, mec="none",
+           zorder=3)
+    gmin, gmax = e2d[y]["true_min"], e2d[y]["true_max"]
+    b.plot([gmin, gmax], [yy, yy], "-", color=LITE, lw=2, zorder=2)
+    b.plot([gmin], [yy], "D", color=ACC, ms=6.5, mec="none", zorder=4)
+    b.text(gmin - 0.09, yy + 0.16, f"grid floor {gmin:.2f}", ha="left",
+           va="bottom", fontsize=7.2, color=ACC, bbox=CLEAR, zorder=5)
+b.axvline(1.0, color=INK, ls="--", lw=1)
+b.text(1.0, 3.62, "parity", ha="center", va="bottom", fontsize=7, color=MID,
+       bbox=CLEAR, zorder=5)
+b.set_yticks([3, 2, 1])
+b.set_yticklabels(years, fontsize=8.2)
+b.set_xlim(0.5, 5.4)
+b.set_ylim(0.3, 3.9)
+b.set_xlabel("flow-matched factor vs 2009 (dots: pre-registered family; "
+             "diamond: derived-grid floor)", fontsize=8)
+b.text(5.25, 0.55,
+       f"{n_below1} of {n_cells} computable grid cells sit at or\n"
+       "below parity: the sign survives everywhere,\n"
+       "the floor does not (1.55 family, 1.26 grid, 2025)",
+       ha="right", va="bottom", fontsize=7.4, color=INK)
+b.set_title("B. The propensity fall is real everywhere, and smaller at its "
+            "floor", fontsize=10, loc="left")
+
+# ---- C. the WITHDRAWN segment contrast vs its label-stable counterparts ------
 c = ax[1, 0]
-k25 = rt["M1_kitagawa_conventions"]["by_year"]["2025"]
-convs = [
-    ("base-weighted split\n(as implemented;\nquoted in round 1 as unique)",
-     k25["base_2009_as_implemented"]["mix_share_of_fall_pct"], ACC),
-    ("symmetric split\n(as the round-1\nMethods stated)",
-     k25["symmetric_as_stated_in_methods"]["mix_share_of_fall_pct"], INK),
-    ("mirror split",
-     k25["mirror_base_year"]["mix_share_of_fall_pct"], MID),
+a1 = v2["attacks"]["V2-A1"]
+bars = [
+    ("straddling the\n2016Q1 move\n(as published;\nWITHDRAWN)",
+     a1["rho_straddle_pooled"], ACC),
+    ("label-stable\npre-move\n(2007 vs 2014)", a1["rho_pre"], MID),
+    ("label-stable\npost-move\n(2017 vs 2024)", a1["rho_post"], MID),
 ]
-xs = np.arange(len(convs)) * 1.0
-c.bar(xs, [v_ for _, v_, _c in convs], color=[cc for _, _v, cc in convs],
-      width=0.5)
-c.axhline(0, color=INK, lw=1)
-for x, (_lab, v_, _cc) in zip(xs, convs):
-    off = 1.6 if v_ >= 0 else -1.6
-    va = "bottom" if v_ >= 0 else "top"
-    c.text(x, v_ + off, f"{v_:+.1f}%", ha="center", va=va, fontsize=8.2,
+xs = np.arange(len(bars)) * 1.0
+c.bar(xs, [v for _, v, _c in bars], color=[cc for _, _v, cc in bars],
+      width=0.52)
+for x, (_lab, v, _cc) in zip(xs, bars):
+    c.text(x, v + 0.08, f"{v:.2f}", ha="center", va="bottom", fontsize=8.4,
            color=INK)
+c.axhline(1.0, color=INK, ls="--", lw=1)
 c.set_xticks(xs)
-c.set_xticklabels([lab for lab, _v, _c in convs], fontsize=7.6)
-c.set_xlim(-0.55, 2.62)
-c.set_ylim(-30, 30)
-c.set_ylabel("mix share of the 2009-25 fall in the aggregate rate (per cent)",
-             fontsize=8)
-c.text(2.45, 28.0, "the segment rates cross between 2009\nand 2025, so the "
-       "mix share is not identified\nwithout a declared basis; the mix-\n"
-       "standardised factors (1.92 / 2.85) are unaffected",
+c.set_xticklabels([lab for lab, _v, _c in bars], fontsize=7.6)
+c.set_ylim(0, 4.6)
+c.set_ylabel("regulated over non-regulated compression (rho)", fontsize=8)
+step = a1["share_steps"]["arrears_cases"]["2016Q1"]["ratio_to_m"]
+se = a1["power"]["se_log_rho_post"]
+c.text(2.42, 4.42,
+       f"the boundary moved in the arrears series itself:\n"
+       f"2016Q1 share step {step:.1f}x the noise floor, and\n"
+       f"12.3% of the regulated denominator arrives with it;\n"
+       f"label-stable SE(log rho) {se:.3f} vs the 0.20 allowance:\n"
+       f"UNDERPOWERED, so no segment claim is carried",
        ha="right", va="top", fontsize=7.4, color=MID)
-c.set_title("C. WITHDRAWN AS A POINT. The mix share is a basis choice",
-            fontsize=10, loc="left", color=ACC)
+c.set_title("C. WITHDRAWN. The segment contrast straddles a documented "
+            "boundary move", fontsize=10, loc="left", color=ACC)
 
 # ---- D. the Charter null, with its corrected detection limit -----------------
 d = ax[1, 1]
@@ -206,9 +190,9 @@ fig.text(0.5, 0.028,
          "value read from the released JSONs.",
          ha="center", fontsize=7.6, color=MID)
 fig.text(0.5, 0.010,
-         "Accent marks only what the round-1 review retired: the reversal "
-         "claim, the point mix share and the iid detection limit. None is "
-         "illustrated as standing.",
+         "Accent marks only what was withdrawn: the segment/perimeter claim "
+         "set (round 2), the grid floors that restate the published ones, and "
+         "the round-1 detection limit.",
          ha="center", fontsize=7.6, color=MID)
 
 out = FIG / "visual_abstract.png"

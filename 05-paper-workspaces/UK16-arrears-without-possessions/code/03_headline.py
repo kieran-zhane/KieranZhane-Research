@@ -20,7 +20,7 @@ THE NAMED STATISTIC
 
 WHY THIS DEFINITION AND NOT THE ONE THE PAPER STARTED WITH
 
-  The 2026-07-20 draft advertised 4.49x. That figure divides MoJ county-court
+  The 2026-07-20 draft advertised 4.49x, since retired. That figure divides county-court
   repossessions, which are England and Wales, by MLAR arrears cases, which are
   UK. Its numerator and denominator are different populations, and it is also
   narrower in kind, because a court repossession excludes voluntary surrender

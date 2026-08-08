@@ -29,7 +29,8 @@ nuisance.
 
 Stage-0 has now measured the wedge directly. On a like-for-like MLAR basis
 (lender possessions over MLAR arrears cases) the compression is 3.11x for
-2024; using MoJ court repossessions over the same denominator it is 4.50x.
+2024; using MoJ court repossessions over the same denominator it is 4.50x
+(a scope-inconsistent convention, since retired).
 Across every defensible numerator, denominator and comparison year the factor
 ranges 2.53x to 5.51x, and it is falling as rates normalise (3.79x, 3.11x and
 2.53x for 2023, 2024 and 2025 on the like-for-like basis). The wedge is

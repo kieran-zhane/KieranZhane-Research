@@ -18,6 +18,8 @@ import attacks_a3_a6 as A  # noqa: E402
 import grid_core as G  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "results"
+# the 233 MB regenerable grid pickle lives OUTSIDE results/ (large-intermediate rule)
+GRID_DIR = Path(__file__).resolve().parents[2] / "data" / "processed"
 SEED = 0
 t0 = time.time()
 CTRL = "calm_control"
@@ -92,7 +94,7 @@ def synth_a5(base_rate, factor, n, seed):
 
 # --------------------------------------------------------------------------- #
 def main() -> None:
-    with open(OUT / "v2_grid.pkl", "rb") as fh:
+    with open(GRID_DIR / "v2_grid.pkl", "rb") as fh:
         D = pickle.load(fh)
     fams, S, TR, GR = D["families"], D["S"], D["transitions"], D["groups"]
     EVAL = [g for g in GR if g != "calm_train"]

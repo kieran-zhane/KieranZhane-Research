@@ -5,11 +5,32 @@ every reported number against `results/creditshift_gse.json`; we are grateful fo
 that scrutiny. Below, each major point is answered with the concrete change made or,
 where a request would have required fabricating or silently altering a committed
 result, an explanation of what we did instead. Minor points follow. Every number in
-the revision continues to trace to `results/creditshift_gse.json` (SEED = 0) or is
-derived from it deterministically; no result was invented or adjusted to satisfy a
+the revision continues to trace to `results/creditshift_gse.json` (SEED = 0), to the
+committed placebo and lattice checks in `results/v2_results.json`, or to
+`results/creditshift_multiseed.json`, or is derived from these deterministically; no
+result was invented or adjusted to satisfy a
 referee, and the honest caveats (COVID forbearance, rate-shock truncation, sampling,
 analyst-chosen boundaries, absent protected attributes) are preserved and, in most
 cases, strengthened.
+
+A further note on changes made after this response was first drafted. Before
+submission the paper went through an internal adversarial audit (a within-calm
+placebo, an independent split-rule reimplementation, a recipe-completeness audit,
+full marginal and subset lattices, and an envelope check over the paper's own
+specification space). Three wording-level claims did not survive it and are changed
+in the submitted version rather than defended: the decay is no longer attributed to
+the regime boundaries themselves, because a placebo displacement wholly inside the
+calm era matches the smallest cross-regime loss (abstract, highlights, Sections 4.2
+and 5.2, Conclusion); the earlier claim that the reference numbers regenerate from
+each licensed download is withdrawn in favour of the narrower verified property,
+namely that the split rule rebuilds byte-identically from a fixed input frame,
+confirmed by the independent reimplementation, with the frame-preparation
+parameters now pinned in the versioned rule object (Section 3.1); and the
+universal-monitor sentence now carries its one-cell exception, since the
+split-conformal marginal sits statistically below nominal in one computed cell
+(Section 4.1, Appendix A). The two-tier ranking language is correspondingly
+stated as a sign holding in every regime subset with the worst-cut margin inside
+sampling error (Section 4.4, Appendix D). No computed value changed.
 
 A note on what could and could not change. The reported numbers are the committed
 SEED = 0 run on the real data; we do not re-estimate them to produce different point
@@ -18,8 +39,10 @@ new computation that would replace those values (full multi-seed bootstrap acros
 every cell; an equal-frequency ECE that changes ECE across the shared library and
 every companion paper; a fresh alternative-boundary experiment; a post-GFC split),
 we decline the specific re-computation and instead supply the strongest evidence the
-committed data does support, and say so explicitly. The one re-run we did perform was
-byte-identical in every computed value and only added version-provenance keys.
+committed data does support, and say so explicitly. The two re-runs we did perform
+(the seed-keying change at this revision, and the rule-version bump to
+creditshift-v1.0.1 at the post-review audit) were byte-identical in every computed
+value and only added or updated version-provenance keys.
 
 ---
 
@@ -31,14 +54,18 @@ Accepted in full; this was the most serious point and is now fixed at the source
 The pre-data scaffold (`build_splits.py` in its three-regime GFC/COVID/RATE_SHOCK
 form with a within-regime loan-id sha256 fold, `data/processed/SPLIT_RULE.json`
 encoding it, and `splits_manifest_synthetic.json`) encoded a different benchmark from
-the one that produced the paper and would have reproduced none of Tables 2 to 5.
+the one that produced the paper and would have reproduced none of the reported
+tables.
 
 - `build_splits.py` is rewritten to serialise the ONE canonical rule that
   `run_creditshift_gse.py` actually executes: temporal out-of-time, five regimes by
   origination vintage via the shared `DEFAULT_REGIME_BINS`, a SEED = 0 shuffle with a
   positional train/calibrate/control partition drawn only from the pre-GFC block, and
   the per-regime out-of-time draws. It emits `SPLIT_RULE.json` with
-  `rule_version = creditshift-v1.0.0` and a `rule_hash`.
+  `rule_version = creditshift-v1.0.0` and a `rule_hash`; at the post-review audit
+  the rule version was bumped to `creditshift-v1.0.1` when the frame-preparation
+  parameters were pinned into the rule object, with every computed value unchanged,
+  and the hash stamped into the results JSON matches the shipped rule object.
 - `data/processed/SPLIT_RULE.json` is regenerated from that canonical rule; the stale
   `splits_manifest_synthetic.json` is deleted.
 - `code/README.md` and `code/BUILD-STATUS.md` are rewritten so that a reuser is
@@ -58,9 +85,13 @@ previously undisclosed and lived in an unreferenced shared-infra step.
 - Section 3.1 now states the sampling rule explicitly, notes that the cap equalises
   quarters and re-weights the within-regime time composition relative to the
   population, and separates two guarantees: the split logic reproduces byte-identically
-  from a fixed frame, while the reference scale is regenerated per download from the
-  documented sampling rule. The old "recomputes every number byte-identically from a
-  licensed download" wording is removed.
+  from a fixed frame (a property since confirmed by an independent reimplementation at
+  the post-review audit), while the frame and sample rebuild depends on
+  frame-preparation parameters that the audit found unpinned and that rule version
+  creditshift-v1.0.1 now pins; Section 3.1 accordingly no longer claims that the
+  reference numbers regenerate from each download, only the verified split-stage
+  guarantee plus the pinned recipe. The old "recomputes every number byte-identically
+  from a licensed download" wording is removed.
 - The sampling rule is made part of the versioned recipe (Section 3.1, Appendix C,
   `SPLIT_RULE.json`).
 - `run_creditshift_gse.py` no longer hard-codes the frame path: a `--frame` argument
@@ -70,7 +101,7 @@ previously undisclosed and lived in an unreferenced shared-infra step.
   download, then run the suite against it) and states that running on the full
   population reproduces the split logic but not the sample-based point estimates.
 
-We did not regenerate the headline on the full 48.6M-loan population. Doing so would
+We did not regenerate the headline on the full 48,597,636-loan population. Doing so would
 produce a different set of point estimates that are not the committed results and that
 we cannot verify at the same adversarial standard within this revision; Section 5.2
 already concedes the sample-versus-population gap, and we have upgraded that caveat
@@ -148,12 +179,12 @@ Partially accepted, with one honest limit.
 
 ### Undisclosed self-overlap with UK-M1 (referee 2)
 
-Accepted. UK-M1 is added as numbered reference [15] (Zhane, K., 2026, companion
+Accepted. UK-M1 is added as numbered reference [9] (Zhane, K., 2026, companion
 manuscript under review, with its title). Section 2.3 now states the empirical delta
-over [15] explicitly: the coverage-collapse headline is consistent with and builds on
-[15], and CreditShift's increment is the artefact, namely (i) the five-regime released
+over [9] explicitly: the coverage-collapse headline is consistent with and builds on
+[9], and CreditShift's increment is the artefact, namely (i) the five-regime released
 split, (ii) the three-axis suite and zoo, (iii) the calibration-decay-versus-coverage-
-decay repair distinction that [15] does not draw, and (iv) the seeded reference
+decay repair distinction that [9] does not draw, and (iv) the seeded reference
 ranking. The Introduction, Section 4.3, Section 5.3 and the Conclusion are aligned so
 the paper no longer reads as claiming the coverage finding as newly discovered here.
 
@@ -163,8 +194,10 @@ Accepted. Table 2's marginal column is now the marginal coverage of the same cla
 conditional prediction sets whose default-class coverage sits beside it (cc_marginal:
 0.899, 0.920, 0.987, 0.992, 0.984), so the headline contrast is within one
 construction. Appendix A now defines both the class-conditional-set marginal and the
-split-conformal marginal, notes that they behave identically (so the conclusion is
-construction-independent), and states that both are emitted to the JSON. The narrative
+split-conformal marginal, quantifies their agreement (largest gap 2.1 points, at the
+sharpest boundary) and its one-cell exception (the split-conformal marginal sits
+statistically below nominal in one computed cell of the eighty, stated with its
+Wilson half-width), and states that both are emitted to the JSON. The narrative
 in Section 4.1 is corrected accordingly.
 
 ---
@@ -182,7 +215,9 @@ in Section 4.1 is corrected accordingly.
 - Prepayment/refinance cross-regime confound (referee 1): added to Section 5.2 as a
   fifth limitation affecting all regimes, with a competing-risks label flagged as a
   later version.
-- post_gfc_calm heterogeneity (referee 1): noted in Table 1 and Section 4.2; a split
+- post_gfc_calm heterogeneity (referee 1): Table 1 now marks the regime heterogeneous
+  (post-crisis trough to late-cycle expansion) and Section 4.2 states the
+  wide-window caveat on its heterogeneous origination years; a split
   into early-recovery and mid-cycle is flagged as a candidate future rule version. We
   did not split it now, as that changes the committed partition and numbers.
 - Regimes assigned by origination vintage (referee 1): stated explicitly at Table 1,
@@ -198,7 +233,7 @@ in Section 4.1 is corrected accordingly.
   A fresh alternative-boundary run would produce numbers outside the committed results;
   we preferred the checks the committed data supports.
 - Section 3.3 wording (referee 1): corrected so the calm folds are drawn from the
-  pre-GFC subset, not the 4.75M eligible total.
+  pre-GFC subset of the sample, not the 4,750,001 eligible total.
 - SPLITS.md code/doc mismatch (referee 1): SPLITS.md §5 now matches the `--frame` hook
   in `run_creditshift_gse.py`.
 - Intro control/GFC conflation (referee 3): the Introduction now compares within
@@ -215,8 +250,9 @@ in Section 4.1 is corrected accordingly.
   highlights now frame the distortion as a stale-threshold pipeline mismatch (recalibration
   requires a matched threshold re-fit), not an intrinsic property of recalibration; the
   clean evidence is the conformal-wrapper row.
-- Table 4 vs Table 2 (0.749 vs 0.763) (referee 3): a one-line note in Section 4.3
-  explains the different evaluation subset.
+- Table 4 vs Table 2 (0.749 vs 0.763) (referee 3): both report default-class conformal
+  coverage for the gbm, and a one-line note in Section 4.3 explains that the adaptation
+  experiment evaluates its prediction sets on a held-out GFC evaluation subset.
 - "Reliability statistic the field should be watching" (referee 3): Section 5.1 and the
   Conclusion reframe class-conditional coverage decay as a stale-threshold and base-rate
   diagnostic rather than a uniquely fundamental property.

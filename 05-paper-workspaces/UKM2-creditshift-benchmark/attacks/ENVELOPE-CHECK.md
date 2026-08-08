@@ -128,3 +128,27 @@ reference-run decays with worst absolute difference 0.00e+00.
 - The submission gate (not run this stage); `attacks/WITHDRAWN.txt` does not
   exist yet and must be written before any gate sweep is treated as
   evidential.
+
+## Gate-harvestable extremes (REPAIRER addendum, 2026-08-08)
+
+Added at the repair stage so the submission gate can harvest the extremes
+mechanically; the values are transcribed unchanged from the table above and
+from `code/v2/_a8_envelope.json`. Two bookkeeping notes from the repair rerun
+of `a8_envelope.py` (rerun only to relabel the claim string after the
+boundary-attribution withdrawal): every extreme, cell and dismissal is
+numerically identical to the analyst run, and the source fingerprints moved
+only because the pipeline docstrings gained withdrawal annotations at repair
+(`run_creditshift_gse.py` sha256 95a9b1825e113147, 342 lines;
+`run_multiseed_ci.py` 236 lines; numeric content unchanged).
+
+| extreme | value | winning cell | published figure and direction |
+|---|---|---|---|
+| min decay, whole product space (full lattice, SEED=0) | 16.73 | model gbm, regime GFC, alpha 0.1 | printed as "17" with the same winning cell; the published floor is the true floor |
+| max decay, whole product space (full lattice, SEED=0) | 87.87 | model mlp (multilayer perceptron), regime COVID episode, alpha 0.1 | printed as "88" with the same winning cell; the published ceiling is the true ceiling |
+| min coverage level, whole product space (full lattice, SEED=0) | 0.011 | model mlp (multilayer perceptron), regime COVID, alpha 0.2, nominal 0.80 level | abstract's "as low as 0.03" was the alpha 0.1 floor; the space floor is deeper (favourable direction) and the abstract now prints both with their alpha levels |
+| min decay, gbm seed stratum only (sub-space B', the paper's own seed companion, gbm refits alone) | 16.4 | model gbm, regime GFC, alpha 0.1, split seed 3 | sits below the 16.73 SEED=0 floor (unfavourable direction, 0.33 pp); the abstract prints it as the least favourable split seed |
+
+The two seed-extended spaces the tool REFUSED (SPACE B, 60 of 240 cells
+computable; the non-gbm strata of B', 8 of 48 each) remain refused: no bound
+is claimed over them anywhere in the manuscript, and the refusal is recorded
+in the table above and in the log.

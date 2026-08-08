@@ -35,16 +35,19 @@ real regime retrain, and the GSE recourse action set.
   with **pre-GFC training medians** — a fixed cleaning step applied identically to
   every block, so the SAME applicant vectors are compared across the boundary
   (only the *model* retrains, not the imputation policy).
-- **Isolation baseline:** every regime effect is measured **against a within-
+- **Isolation baseline:** every boundary effect is measured **against a within-
   pre-GFC bootstrap-retrain baseline** (B=8, estimation variance), so a moving
-  explanation is attributed to the *regime*, not to mere refit noise.
+  explanation is separated from mere refit noise. Movement beyond refit noise is
+  not yet a crisis effect: the boundary is also an out-of-time vintage
+  displacement, and the placebo addendum below shows displacement alone
+  reproduces and exceeds the raw recourse effect.
 - Model AUC degrades as expected off-distribution (out-of-time on the pre-GFC
   eval pool): scorecard 0.874→0.815, gbm 0.865→0.809, mlp 0.869→0.810 when the
   model is the GFC-retrained one scored on pre-GFC applicants.
 
 ---
 
-## Finding 1 (HEADLINE — the wedge) — a real crisis retrain silently invalidates recourse that estimation noise would preserve
+## Finding 1 (HEADLINE — the wedge) — an out-of-time retrain silently invalidates recourse that estimation noise would preserve
 
 Recourse (a bounded, actionable counterfactual: **raise credit_score**, and if
 needed **lower LTV / CLTV / DTI** toward the good-standing median — never touching
@@ -63,15 +66,17 @@ preserves only 51–66%.** For the interpretable scorecard the collapse is worst
 **94% → 51%**, i.e. nearly half of the counterfactuals the bank would hand a
 declined applicant under the calm-era model **no longer flip the decision** once
 the model is refit on crisis data — even though the applicant did exactly what
-they were told. This is the axis the nearest competitors least cover, and it is
-the one that bites: a recourse that a routine crisis-era retrain silently breaks
-is a consumer-protection and supervisory failure.
+they were told. The placebo addendum below reattributes the effect: calm-to-calm
+vintage displacements remove MORE raw recourse than this crisis boundary at 29
+of 30 model-boundary pairs, so the invalidation tracks out-of-time displacement
+and the check belongs at every retrain. A recourse that a routine retrain
+silently breaks is a consumer-protection and supervisory failure.
 
-**Maps to (battery_spec.md, T4):** ECB IMG §9.2.2 **para 41, p.18** — institutions
+**Maps to (battery_spec.md, T4):** ECB IMG §9.2.2 **para 41, p.19** — institutions
 must *"monitor the performance … analyse how the updates affect the outputs of the
 internal model, and assess whether the updates could lead to unexpected or
 undesired changes in the logic"* — the direct anchor for checking a retrain does
-not silently break promised recourse; and ECB **para 64, p.24** (the explanation
+not silently break promised recourse; and ECB **para 64, p.25** (the explanation
 must be *"robust, accurate and actionable"*). EBA Annex I, p.23 (durability of the
 output–driver relation across model releases). *Honest caveat retained from the
 spec:* neither text contains a consumer-recourse clause; the recourse construct is
@@ -95,8 +100,12 @@ reasons), against the bootstrap baseline.
 
 The **scorecard** shows the clearest per-applicant signal: its top-3 reasons are
 highly stable under refit (overlap 0.85–0.92) but the crisis retrain knocks
-0.13–0.18 off — roughly **1 in 7 applicants receives a different principal
-reason** purely because the model was refit on a different macro-regime. At k=5
+0.13–0.18 off. Computed directly per applicant rather than converted from the
+mean overlap (v2 recomputation, `results/v2_results.json`): **0.527 / 0.513 /
+0.507 of declined applicants receive a different principal reason** under
+SHAP / gradient / occlusion, against bootstrap-refit rates of 0.118 / 0.093 /
+0.053 — net 0.409–0.454, i.e. roughly **one in two**, not the "one in seven"
+an earlier conversion printed (that conversion is OVERTURNED and withdrawn). At k=5
 the same ordering holds (scorecard regime 0.80–0.86 vs bootstrap 0.89–0.94).
 
 **Honest nuance (as the brief demands):** for the **gbm** and **mlp** the *per-
@@ -104,13 +113,14 @@ instance* top-3 reasons are already noisy under a mere bootstrap (overlap
 ~0.60–0.76), so the *additional* regime drop is smaller (and, for mlp-gradient,
 essentially zero: 0.602 vs 0.603). For these models the regime signal lives not in
 the jittery per-applicant top-3 but in the **global importance ranking** (Finding
-3) and in **recourse robustness** (Finding 1), both of which move decisively. So
-the honest statement is: *a real regime retrain measurably destabilises
-explanations, most visibly for the linear scorecard's per-applicant reasons and
-universally for the global ranking and recourse — it does not merely reproduce
-bootstrap noise.*
+3) and in **recourse robustness** (Finding 1), whose drop is positive at every
+admissible cell. So the honest statement is: *a real out-of-time retrain
+measurably destabilises explanations, most visibly for the linear scorecard's
+per-applicant reasons and universally for the global ranking and recourse — it
+does not merely reproduce bootstrap noise; whether any of it is crisis-specific
+is not established (placebo addendum).*
 
-**Maps to (battery_spec.md, T2):** ECB IMG §9.3 **para 43(a), p.19** — internal
+**Maps to (battery_spec.md, T2):** ECB IMG §9.3 **para 43(a), p.20** — internal
 validation must evaluate *"the stability and robustness of the outcomes with
 respect to … the randomness of the training process"*; EBA Annex I, p.22 (*"the
 parameters of the model should generally be stable"*). The bootstrap baseline *is*
@@ -119,7 +129,7 @@ principle does not yet operationalise, and which this test supplies.
 
 ---
 
-## Finding 3 — the *global* driver ranking flips across the crisis, far beyond refit noise
+## Finding 3 — the *global* driver ranking moves well below its bootstrap baseline across the boundary
 
 Kendall-τ of the global permutation-importance ranking, pre-GFC vs retrained:
 
@@ -160,8 +170,8 @@ the disagreement pattern the Taiwan battery found: **the more expressive the
 model, the less determinate its adverse-action reasons.**
 
 **Maps to (battery_spec.md, T1):** EBA §4.3 **para 30, p.10** (explainability a
-*main challenge*) + Annex I, p.21 (identify the key drivers); ECB **para 64, p.24**
-(*"robust"*) + **para 62(b), p.23** (per-prediction contribution of each key
+*main challenge*) + Annex I, p.21 (identify the key drivers); ECB **para 64, p.25**
+(*"robust"*) + **para 62(b), p.24** (per-prediction contribution of each key
 driver). Two compliant implementations disagreeing on the principal drivers is a
 direct, measured threat to "robust".
 
@@ -174,15 +184,18 @@ direct, measured threat to "robust".
   crisis** — the Q1-headline-grade number the draft was gated on.
 - Every regime effect is **isolated against a bootstrap baseline**, so no result
   is confounded with estimation variance.
-- The regime effect is **heterogeneous and honestly reported**: on recourse it is
-  decisive for the scorecard (0.429 drop, ~18 bootstrap SD) and mlp (0.266, ~6 SD)
-  but only **suggestive** for gbm (0.180, ~2 SD — the gbm's decisive regime signal
-  is instead the global driver ranking, not recourse); on the global driver ranking
-  it moves well below the bootstrap baseline for all three models; on *per-applicant
-  top-3 reasons* it is clear for the scorecard and, cleanly, for gbm-SHAP (~5 SD),
-  while the mlp's per-instance reasons are essentially null across all methods
-  (z 0.01–0.76). The gbm recourse effect is at exactly the 2-sigma boundary, so it
-  is characterised as suggestive rather than decisive throughout.
+- The boundary effect is **heterogeneous and honestly reported**: on recourse the
+  drops are 0.429 (scorecard, ~18 eight-draw bootstrap SD), 0.266 (mlp, ~6 SD) and
+  0.180 (gbm, ~2 SD), with the SD multiples read **descriptively**: the eight-draw
+  sigma denominator is unstable (64 draws of the same construction widen the
+  scorecard SD from 0.0236 to 0.0348, 47% larger; leave-one-draw-out declares an
+  ordinary draw up to 2.7 SD out for the scorecard and 4.3 for the gbm). On the
+  global driver ranking the value moves well below the bootstrap baseline for all
+  three models; on *per-applicant top-3 reasons* it is clear for the scorecard
+  and, cleanly, for gbm-SHAP (~5 SD), while the mlp's per-instance reasons are
+  essentially null across all methods (z 0.01–0.76). What carries the paper is
+  the space-wide positive sign (envelope addendum) and the placebo, not a sigma
+  verdict.
 
 ## Honest limitations
 - **One boundary.** This is the pre-GFC→GFC boundary only. The multi-crisis
@@ -205,11 +218,14 @@ direct, measured threat to "robust".
   reordering** and the bootstrap null does not separate them. The manuscript reads
   Finding 1 as an operating-point / recourse-survival result and leans the
   "logic changed" reading on Finding 3 (global ranking), where the ranking itself
-  moves. A threshold-neutralised re-check is now supplied in the
+  moves. A threshold-neutralised re-check is supplied in the
   Threshold-neutralised recourse addendum below: matching the GFC model's reject
   rate to the pre-GFC model's on the common eval pool removes 33 to 44 per cent of
-  the raw recourse drop but leaves a genuine, threshold-independent collapse of
-  0.125 to 0.253 (scorecard 0.934 baseline to 0.680 matched).
+  the raw recourse drop at the printed cells and leaves a positive matched drop
+  at every admissible cell (scorecard 0.934 baseline to 0.680 matched). Two
+  caveats from the v2 run: the matched statistic cannot certify a reordering
+  (a rank-reversed refit passes it for 2 of 3 model classes), and the placebo
+  shows the matched drop is not crisis-specific for 2 of 3 models.
 - **Bootstrap B deviates from pre-registration.** The regime arm was run at B=8,
   not the pre-registered B=10 (battery.py Taiwan arm uses 10). This only limits the
   nonparametric resolution to 1/(B+1)≈0.11 and leaves the borderline gbm recourse
@@ -266,14 +282,18 @@ the eval pool, so re-thresholding barely moves them; the neutralisation acts
 almost entirely on the GFC-retrained model, as intended.
 
 Neutralising the operating point removes 33 to 44 per cent of the raw recourse
-collapse, so the confound is real and material. It does not, however, remove the
-finding: a genuine, threshold-independent recourse collapse of 0.125 to 0.253
-survives. Even when the crisis-retrained scorecard is forced to decline the same
-applicants as the calm-era scorecard, 25 percentage points of its promised
-recourse (0.934 matched baseline down to 0.680) no longer flip the decision,
-purely because the crisis retrain reordered who counts as risky. This strengthens
-rather than weakens the "logic changed" reading of Finding 1: the recourse
-collapse is not merely a base-rate-driven cutoff artefact.
+collapse at the printed cells, so the confound is real and material, and a
+positive matched drop remains at every admissible cell of the envelope below.
+Two corrections bound the matched reading (v2 run). Matching a reject rate
+matches a **rate, not a set**: the calm-era and matched crisis-era declined sets
+share only 0.57 / 0.49 / 0.46 of their members by Jaccard (scorecard / gbm /
+mlp), so "forced to decline the same applicants" is withdrawn as false; at the
+matched point 25 percentage points of the scorecard's promised recourse (0.934
+matched baseline down to 0.680) no longer flip the decision under a model
+declining the same fraction, not the same people. And the matched statistic is
+an insensitive instrument: refits with `credit_score` rank-reversed (AUC 0.386
+to 0.585, declined-set Jaccard 0.13 to 0.19) still pass it for 2 of 3 model
+classes, so no "logic changed" reading is asserted.
 
 ### B=10 global-importance Kendall with a real bootstrap SD
 
@@ -289,13 +309,83 @@ two added bootstraps shift the bootstrap means slightly (gbm 0.817 to 0.756, mlp
 | gbm | 0.244 | 0.756 | 0.158 | +0.511 | 3.2 |
 | mlp | 0.289 | 0.613 | 0.172 | +0.324 | 1.9 |
 
-At B=10 the global-ranking regime effect is decisive for the scorecard (z 5.6)
+At B=10 the global-ranking drop is large for the scorecard (z 5.6)
 and the gbm (z 3.2, now carried by a real SD rather than a bare mean) and
-suggestive for the mlp (z 1.9). This matches the heterogeneity already reported:
-the gbm's decisive regime signal is the global driver ranking, not per-applicant
-recourse.
+borderline for the mlp (z 1.9), all read descriptively. This matches the
+heterogeneity already reported: the gbm's clearest boundary signal is the global
+driver ranking, not per-applicant recourse.
 
 ---
+
+## Specification envelope (repair addendum)
+
+Generated by `code/v2/envelope_check.py`; machine output `attacks/out/envelope.json`;
+human-readable record `attacks/ENVELOPE-CHECK.md`. The full product space of the
+recourse-drop statistic that the released code itself varies, derived by AST
+inspection of `run_xai_temporal_gse.py` and `run_xai_referee.py`: model (3) x
+threshold rule (raw, matched) x action cap (credit-score-only = cap 1, full
+action set = cap 2) x B (8 released, 10 pre-registered) = **24 cells, 0
+excluded, 24 evaluated**, anchored to the published JSONs to 1e-9 at every
+printed cell (21 assertions). A one-at-a-time star through the base cell reaches
+6 of 24 cells.
+
+| Scope | min (winning cell) | max (winning cell) |
+|---|---|---|
+| Full space, 24 cells | **0.097074** (gbm, matched, cap 1, B 8; z 1.11) | **0.429422** (scorecard, raw, cap 2, B 8; z 18.19) |
+| Matched rule, 12 cells | 0.097074 (gbm, matched, cap 1, B 8) | 0.261905 (scorecard, matched, cap 2, B 8) |
+| Raw rule, 12 cells | 0.170213 (gbm, raw, cap 1, B 8) | 0.429422 (scorecard, raw, cap 2, B 8) |
+| B=10 only, 12 cells | 0.108511 (gbm, matched, cap 1) | 0.420068 (scorecard, raw, cap 2) |
+
+- **All 24 drops are positive** — the sign survives the whole derived space.
+- The published maximum 0.429 **is** the true space maximum at its own cell.
+- The earlier printed matched range ("0.125 to 0.253") is **not a bound over the
+  matched sub-space** and is withdrawn: the floor fails by 23% of itself at the
+  least-favourable admissible cell (0.097074), fails at the paper's own cap 2 via
+  B=8 (0.118862), and fails within the pre-registered B=10 alone (0.108511).
+- At the least-favourable admissible cell the gbm drop is **1.11 bootstrap SD**.
+- Regularity: in **11 of 12** (rule, model, B) pairs the cap-1 credit-score-only
+  counterfactual survives retraining better than the full cap-2 action set (one
+  inversion: mlp, raw, B 8, by 0.001) — the multi-lever LTV/CLTV/DTI promises
+  are the fragile ones.
+
+## Within-calm vintage-displacement placebo (repair addendum)
+
+Generated by `code/v2/placebo_vintage.py`; output
+`results/placebo_within_regime.json`. The identical released construction (same
+recourse statistic, same B=8 bootstrap baseline, both threshold rules) run at
+the **ten (cutpoint, window) boundaries lying wholly inside the calm 1999–2004
+block**, derived programmatically from `orig_year` (train on vintages before
+c in 2001–2004; retrain on the following 1–4 calm years; no crisis vintage
+anywhere). Before any placebo boundary ran, the crisis boundary was recomputed
+in the same harness and asserted equal to the published drops to 1e-9. This is
+a **measurement**, not an adjudicated attack (A1's registered controls failed;
+see `attacks/V2-RUN.md` section 2).
+
+| Model, rule | calm placebo drops min–max (boundary) | crisis drop (B=8) | exceed |
+|---|---|---|---|
+| scorecard, raw | +0.702 (c=2004,w=1) to +0.941 (c=2002,w=2) | +0.429 | **10/10** |
+| gbm, raw | +0.308 (c=2003,w=2) to +0.679 (c=2001,w=3) | +0.180 | **10/10** |
+| mlp, raw | −0.025 (c=2004,w=1) to +0.690 (c=2003,w=1) | +0.266 | **9/10** |
+| scorecard, matched | −0.076 (c=2003,w=1) to +0.323 (c=2001,w=1) | +0.262 | 1/10 |
+| gbm, matched | −0.038 (c=2001,w=4) to +0.218 (c=2001,w=3) | +0.119 | 3/10 |
+| mlp, matched | +0.003 (c=2002,w=1) to +0.134 (c=2003,w=2) | +0.151 | **0/10** |
+
+- **Raw (the headline construction): 29 of 30 model-boundary pairs remove more
+  recourse than the same model's crisis drop.** Calm-to-calm displacement does
+  more damage than the crisis boundary; recourse invalidation tracks
+  out-of-time vintage displacement, and no crisis-specific component is
+  detectable on the raw statistic.
+- **Base-rate control** (A1 control 1, `attacks/out/a1.json`): a pseudo-crisis
+  block of calm rows reweighted to the crisis 36m default rate (0.033) produces
+  **no collapse at all** (drops −0.057 / −0.016 / −0.061), so the base-rate jump
+  alone accounts for none of the raw effect.
+- **Matched rule:** the crisis drop sits inside the calm placebo range for the
+  scorecard (exceeded at 1 boundary) and gbm (3), and **above it for the mlp
+  (0/10; 0.151 vs calm max 0.134)** — the one arm that leaves room for a
+  crisis-specific component, unquantified (no distributional test).
+- Consequence applied throughout: the paper claims a **displacement effect that
+  the crisis boundary instantiates**, not a crisis effect; the earlier crisis
+  attribution is withdrawn.
 
 ## Reproduce
 ```
@@ -305,6 +395,10 @@ _shared-credit-data/.venv/bin/python \
 _shared-credit-data/.venv/bin/python \
   UKM3-xai-battery/code/run_xai_referee.py
 # -> results/xai_referee.json  (threshold-neutralised addendum)  ~156s, SEED=0
+cd UKM3-xai-battery/code/v2 && ../../../_shared-credit-data/.venv/bin/python \
+  envelope_check.py     # -> attacks/out/envelope.json  (specification envelope)  ~54s
+cd UKM3-xai-battery/code/v2 && ../../../_shared-credit-data/.venv/bin/python \
+  placebo_vintage.py    # -> results/placebo_within_regime.json  (placebo)  ~530s
 ```
 Licence: only aggregate JSON + prose are written; no raw GSE loan rows are
 persisted anywhere tracked.

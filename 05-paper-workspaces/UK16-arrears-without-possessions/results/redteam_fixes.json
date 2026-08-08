@@ -268,7 +268,7 @@
       2.554,
       7.513
     ],
-    "restated_finding": "compression is confined to the regulated book (2025 grid minimum 2.55, pooled 3.82); the non-regulated book shows none over the episode (pooled 2023-25 0.98, parity); 2024 and 2025 sit below parity on every cut, 2023 crosses parity with the window, and the below-parity years coincide with the court-backlog discharge, so a behavioural reversal is not identified separately from queue mechanics",
+    "restated_finding": "compression is confined to the regulated book (2025 grid minimum 2.55, pooled 3.82); the non-regulated book shows none over the episode (pooled 2023-25 0.98, parity); 2024 and 2025 sit below parity on every cut, 2023 crosses parity with the window, and the below-parity years coincide with the court-backlog discharge, so a behavioural reversal is not identified separately from queue mechanics; RETIRED at v2 (2026-08-08): the A/B contrast straddles the publisher's 2016Q1 second-charge perimeter move and the label-stable windows are UNDERPOWERED, see attacks/V2-RUN.md and attacks/ENVELOPE-CHECK.md",
     "withdrawn": "the abstract-carried '0.68, 47 per cent more likely' single-cut reversal claim"
   },
   "R2_baseline_sensitivity": {

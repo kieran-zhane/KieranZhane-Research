@@ -1,0 +1,65 @@
+# UK-M3 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Sources: attacks/V2-RUN.md (C3 and C7 OVERTURNED; C5 and C6 WEAKENED;
+# C1, C2, C4 UNTESTED with both controls failed), attacks/ENVELOPE-CHECK.md
+# (the printed matched range fails at both ends over the paper's own derived
+# specification space), and results/placebo_within_regime.json (the within-calm
+# vintage-displacement placebo, which contradicts the crisis attribution of the
+# recourse collapse: calm-to-calm displacement produces larger raw drops than
+# the crisis boundary at every tested boundary).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "one in seven", "forced to decline the same applicants", "0.125 to 0.253",
+#   "axis least covered", "verbatim, page-anchored" - each occurs verbatim as a
+#   bare key inside analyst machine outputs that record the claim under attack
+#   (results/v2_results.json withdrawal-sweep section; code/v2 attack scripts),
+#   which cannot carry adjacent markers without corrupting provenance. The
+#   longer co-located forms listed below cover every prose occurrence of those
+#   claims; coverage was verified by grep at repair time and the rewrite
+#   eliminates every live instance.
+
+# C3 OVERTURNED (V2-RUN.md A4): the per-applicant principal-reason change rate
+# is roughly one in two, not one in seven; the conversion from mean top-three
+# overlap to a per-applicant rate was never computed in the released run.
+one in seven declined applicants
+one in seven applicants
+1 in 7
+
+# C6 WEAKENED (V2-RUN.md A5): matching a reject rate matches a rate, not a set;
+# the declined sets share roughly half their members (Jaccard 0.46 to 0.57).
+decline the same applicants as the calm
+forced to decline the same applicants as
+
+# Envelope (ENVELOPE-CHECK.md): the printed matched range is not a bound over
+# the paper's own specification space; the true matched envelope is
+# [0.097074, 0.261905] and the floor fails even at the paper's own action cap.
+collapse of 0.125 to 0.253
+0.125 for the gradient-boosted tree
+
+# Placebo reframe (results/placebo_within_regime.json): the crisis attribution
+# of the recourse collapse is contradicted; invalidation tracks out-of-time
+# vintage displacement and the crisis boundary adds nothing detectable on top.
+attributed to the crisis rather than
+attributed to the regime rather than
+attributed to the *regime*
+so the regime effect survives
+crisis retrain silently invalidates
+
+# U1 UNTESTABLE (register part 3): the "least covered" superlative over the
+# literature is not a testable claim and is removed, not rescoped.
+the axis least covered as a
+least covered by the nearest
+competitors least cover
+least-covered axis
+
+# C7 OVERTURNED on the registered test (V2-RUN.md A8): one ECB clause carries
+# an inline footnote marker inside the quoted span and every ECB page anchor
+# was one PDF page early. Pages are corrected, marker-stripping is disclosed,
+# and the anchor claim is restated as paragraph-anchored, not page-anchored.
+verbatim, page-anchored sentence
+verbatim, page anchored

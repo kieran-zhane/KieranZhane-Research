@@ -17,14 +17,14 @@ raw files on disk; nothing is estimated, assumed or carried over.
 
 Two things qualify the pass and are recorded as marginal flags rather than
 failures. The headline compression factor is a range, not the single 4.49x the
-2026-07-20 run advertised, and it is shrinking year on year. RQ2, the Mortgage
+2026-07-20 run advertised (a figure since retired), and it is shrinking year on year. RQ2, the Mortgage
 Charter interrupted time series, is underpowered for modest effects and must be
 reported with its minimum detectable effect attached. Neither changes whether
 the paper can be written; both change what it may claim.
 
 ## What the O4.8 gate changed
 
-1. Corrected the abstract-carrying statistic. The 4.49x figure divides England
+1. Corrected the abstract-carrying statistic. The retired 4.49x figure divides England
    and Wales court repossessions by UK MLAR arrears cases, so its numerator and
    denominator cover different populations. Recomputed across every defensible
    numerator, denominator and comparison year, the compression factor ranges
@@ -134,14 +134,14 @@ three comparison years, twelve cells in total:
 
 | Numerator / denominator | vs 2023 | vs 2024 | vs 2025 |
 |---|---|---|---|
-| MoJ court repossessions (E&W) / Q2 stock | 5.18x | 4.50x | 3.14x |
+| MoJ court repossessions (E&W) / Q2 stock, retired convention | 5.18x | 4.50x | 3.14x |
 | MoJ court repossessions (E&W) / mean 4Q stock | 5.51x | 4.51x | 3.15x |
 | MLAR lender new possessions (UK) / Q2 stock | 3.79x | 3.11x | 2.53x |
 | MLAR lender new possessions (UK) / mean 4Q stock | 4.02x | 3.12x | 2.53x |
 
 Range 2.53x to 5.51x. Every cell exceeds 2x, so the wedge is not an artefact of
 scope choice and C5 stands. But three things follow for the manuscript. The
-scope-consistent figure is 3.11x, not 4.49x, because MLAR possessions and MLAR
+scope-consistent figure is 3.11x, not the retired 4.49x, because MLAR possessions and MLAR
 arrears cases cover the same population whereas the MoJ numerator does not.
 The MoJ numerator is also narrower in kind, counting only court repossessions
 and so excluding voluntary surrender and possession without court action, which
@@ -208,7 +208,7 @@ alongside every rate.
 ## Caveats carried into G1 and G2
 
 1. The compression factor must be quoted as a range with its scope stated,
-   never as a bare 4.49x, and it must be dated because it is falling.
+   never as a bare 4.49x (retired), and it must be dated because it is falling.
 2. Episode 1 is annual, not quarterly. The quarterly national series back to
    1987 sits in Commons Library SN04769, whose file host returns HTTP 403 to
    automated clients behind a Cloudflare bot check (verified 2026-07-20, no
@@ -219,7 +219,7 @@ alongside every rate.
    months-to-balance crosswalk with sensitivity bounds. G2 methods task.
 4. Scope joints: MoJ series are England and Wales, CML table 1300 is UK, MLAR
    is UK regulated plus non-regulated. C7 shows this is not cosmetic, since it
-   moves the headline from 3.11x to 4.50x. Scope harmonisation is a named G2
+   moves the headline from 3.11x to the retired 4.50x. Scope harmonisation is a named G2
    robustness axis.
 5. Any code reading MLAR table 1.7 must strip footnote markers glued to values
    and prefer the published total rows, or it will silently zero cells.

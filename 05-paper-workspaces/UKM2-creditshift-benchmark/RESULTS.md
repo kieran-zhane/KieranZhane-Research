@@ -51,11 +51,14 @@ the boundary destroys.
 | lightgbm | 0.915 | 0.725 | 0.448 | 0.371 | 0.479 | 0.738 |
 
 Every model holds ~nominal default coverage in-regime (0.90–0.93) and forfeits
-17–88 pp across boundaries (17 pp minimum: gbm at GFC; 88 pp maximum: mlp at
-COVID). COVID is the worst on the calmer models (mlp 0.025)
-— its defaulters are prime-looking borrowers who defaulted for pandemic reasons
-the origination features never saw, **and** CARES-Act forbearance suppressed the
-D180 label (measurement confound; caveat any COVID number). Boosted trees (gbm,
+17–88 pp in the out-of-time cells (16.73 pp minimum: gbm at GFC, alpha 0.1;
+87.87 pp maximum: mlp at COVID, alpha 0.1; every alpha 0.2 cell lies strictly
+inside that range, so the span is the envelope of the full 40-cell lattice).
+COVID is the worst on the calmer models (mlp 0.025). The earlier compositional
+story for that cell (prime-looking borrowers defaulting for pandemic reasons the
+origination features never saw) is withdrawn as unevidenced; what is evidenced
+is that CARES-Act forbearance suppressed the D180 label (measurement confound;
+caveat any COVID number). Boosted trees (gbm,
 xgb, lgbm) degrade least; the MLP degrades most.
 
 ## 3. RQ2 — adaptation at the GFC boundary (model = gbm)
@@ -104,7 +107,7 @@ coverage *rises* off-distribution — the misleading metric).
 | logistic | 0.706 | 0.583 | 0.0133 | 4 | 4 |
 | mlp | 0.651 | 0.659 | 0.0141 | 5 | 5 |
 
-**Boosted trees dominate both axes.** GBM has the best discrimination; XGBoost is
+**Boosted trees lead both axes, by sign in every subset.** GBM has the best discrimination; XGBoost is
 the most robust (smallest coverage decay) and wins the combined ranking. The
 logistic scorecard and the MLP are worst on both — the MLP's default-class
 coverage collapses to near-zero off-distribution. No model is robust in absolute
@@ -157,7 +160,11 @@ Derived from `decay` in the JSON:
 Excluding COVID: gbm and lightgbm swap robustness ranks (gbm 0.352 < lightgbm
 0.365), combined summed order ties xgboost and gbm, and the mean forfeit falls from
 ~39 to ~33 pp. GFC-only: gbm is most robust (0.167), not xgboost. The boosted trees
-remain one cluster clearly ahead of logistic/mlp in every subset; only the ordinal
+remain one cluster ahead of logistic/mlp in sign in every subset, at margins
+that reach sampling error at the worst cut (min separation +0.6 pp, gbm vs
+logistic at post-GFC-calm alone, alpha 0.2, against a ~19 pp propagated
+tolerance; the earlier "clearly ahead in every subset" wording is withdrawn,
+attacks/V2-RUN.md A6); only the ordinal
 winner within the cluster moves → report the cluster, not a single winner.
 
 ### Multi-seed split CIs (added at referee revision)
@@ -183,7 +190,7 @@ bound lies strictly below the control CI lower bound (0.866), with margins of 11
 pp (GFC), 36.1 pp (post-GFC calm), 41.4 pp (COVID) and 26.3 pp (rate-shock). The
 control mean coverage (0.893) sits near nominal (0.90) while every out-of-time
 regime is far beneath it, so the finding that default-class coverage collapses
-across every regime boundary is not an artefact of the SEED=0 partition.
+in every out-of-time regime cell is not an artefact of the SEED=0 partition.
 
 Two honest caveats. First, split-and-fit variation is materially larger than the
 per-draw Wilson noise: the seed SD reaches 11 to 18 pp on the post-GFC-calm, COVID

@@ -4,7 +4,7 @@ battery.py — the regulator-aligned XAI evaluation battery for UK-M3.
 The battery IS the contribution (per NOVELTY-GATE.md: the individual axes and a
 US-anchored credit-XAI framework already exist — M3's honest wedge is the
 COMBINATION as one battery mapped to EU supervisory text, with
-recourse-robustness-under-retraining as the least-covered axis). See
+recourse-robustness-under-retraining as the wedge axis). See
 battery_spec.md for the test -> supervisory-sentence mapping.
 
 EVERY metric is PRE-SPECIFIED here, in code, before any result is seen (SPEC.md

@@ -697,14 +697,14 @@ out["caveats"] = [
     "Sheffield re-codings. C9 shows the 2024+ residual closes to "
     f"{c9['effective_2024plus_join_rate']:.1%} with a standard ONS "
     "crosswalk, and quantifies what a naive join would cost.",
-    "CORRECTION to the 2026-07-20 run: the 4.49x headline compression "
+    "CORRECTION to the 2026-07-20 run: the retired 4.49x headline compression "
     "factor divides England and Wales court repossessions by UK MLAR "
     "arrears cases. C7 recomputes it across scopes and years: the factor "
     f"ranges {c7['compression_min']:.2f}x to {c7['compression_max']:.2f}x, "
     "and the scope-consistent MLAR-over-MLAR figure is "
     f"{c7['scope_consistent_preferred']:.2f}x for 2024. The wedge is real "
     "in every cell, but it must be quoted as a range with its scope named, "
-    "never as a bare 4.49x.",
+    "never as a bare 4.49x, which is retired.",
     f"The wedge is narrowing: the scope-consistent factor falls from "
     f"{c7['scope_consistent_preferred']:.2f}x (2024) to "
     f"{c7['latest_year_scope_consistent']:.2f}x (2025). The paper must "

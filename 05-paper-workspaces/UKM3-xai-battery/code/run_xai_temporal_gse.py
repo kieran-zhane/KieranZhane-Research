@@ -26,7 +26,7 @@ Deliverables mapped to the pinned EBA/ECB expectations (battery_spec.md):
         under the bootstrap baseline.
       -> ECB IMG para 41 p.18 (monitor how updates change the model's outputs/
          logic) + para 64 p.24 ("actionable"); EBA Annex I p.23 (durability of
-         the output-driver relation). This is the least-covered axis = M3's wedge.
+         the output-driver relation). This is M3's wedge axis.
 
   SECONDARY
   (T1) CROSS-METHOD DISAGREEMENT on adverse-action reasons on the GSE data.

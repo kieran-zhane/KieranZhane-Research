@@ -1,28 +1,28 @@
 ==============================================================================
 SPACE A: the suite's own product, SEED=0 reference run
 ==============================================================================
-CANDIDATE SPACE  UK-M2  --  abstract: default-class coverage decay across every regime boundary
+CANDIDATE SPACE  UK-M2  --  abstract statistic: default-class coverage decay over the model x regime x alpha lattice
 derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
 ==============================================================================
 
 SOURCES INSPECTED
   /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py
-      sha256 e32cb6de2f663603  337 lines  [audited]
+      sha256 95a9b1825e113147  342 lines  [audited]
 
 DIMENSIONS DISCOVERED
   D_model  (5 levels, grid)
       levels: ['logistic', 'mlp', 'gbm', 'xgboost', 'lightgbm']
-      from  run_creditshift_gse.py:92 via comparison_literals (kind == ...)  ->  if kind == "logistic":
-      from  run_creditshift_gse.py:96 via comparison_literals (kind == ...)  ->  if kind == "mlp":
-      from  run_creditshift_gse.py:102 via comparison_literals (kind == ...)  ->  if kind == "gbm":
-      from  run_creditshift_gse.py:106 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
+      from  run_creditshift_gse.py:97 via comparison_literals (kind == ...)  ->  if kind == "logistic":
+      from  run_creditshift_gse.py:101 via comparison_literals (kind == ...)  ->  if kind == "mlp":
+      from  run_creditshift_gse.py:107 via comparison_literals (kind == ...)  ->  if kind == "gbm":
+      from  run_creditshift_gse.py:111 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
       from  ... and 1 further call sites
   D_regime  (4 levels, grid)
       levels: ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
-      from  run_creditshift_gse.py:59 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+      from  run_creditshift_gse.py:64 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
   D_alpha  (2 levels, grid)
       levels: ['0.1', '0.2']
-      from  run_creditshift_gse.py:60 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
+      from  run_creditshift_gse.py:65 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
 
 ADMISSIBILITY
   full product over grid dimensions              40
@@ -104,34 +104,34 @@ A: default-class coverage LEVEL in the regime cell
 ==============================================================================
 SPACE B: + the paper's own seed dimension (multiseed companion)
 ==============================================================================
-CANDIDATE SPACE  UK-M2  --  abstract: default-class coverage decay across every regime boundary (seed-extended)
+CANDIDATE SPACE  UK-M2  --  abstract statistic: default-class coverage decay over the model x regime x alpha lattice (seed-extended)
 derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
 ==============================================================================
 
 SOURCES INSPECTED
   /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py
-      sha256 e32cb6de2f663603  337 lines  [audited]
+      sha256 95a9b1825e113147  342 lines  [audited]
   /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py
-      sha256 b753178b78a76f7a  234 lines  [audited]
+      sha256 1d6796979b671789  236 lines  [audited]
 
 DIMENSIONS DISCOVERED
   D_model  (5 levels, grid)
       levels: ['logistic', 'mlp', 'gbm', 'xgboost', 'lightgbm']
-      from  run_creditshift_gse.py:92 via comparison_literals (kind == ...)  ->  if kind == "logistic":
-      from  run_creditshift_gse.py:96 via comparison_literals (kind == ...)  ->  if kind == "mlp":
-      from  run_creditshift_gse.py:102 via comparison_literals (kind == ...)  ->  if kind == "gbm":
-      from  run_creditshift_gse.py:106 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
+      from  run_creditshift_gse.py:97 via comparison_literals (kind == ...)  ->  if kind == "logistic":
+      from  run_creditshift_gse.py:101 via comparison_literals (kind == ...)  ->  if kind == "mlp":
+      from  run_creditshift_gse.py:107 via comparison_literals (kind == ...)  ->  if kind == "gbm":
+      from  run_creditshift_gse.py:111 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
       from  ... and 1 further call sites
   D_regime  (4 levels, grid)
       levels: ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
-      from  run_creditshift_gse.py:59 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
-      from  run_multiseed_ci.py:54 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+      from  run_creditshift_gse.py:64 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+      from  run_multiseed_ci.py:56 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
   D_alpha  (2 levels, grid)
       levels: ['0.1', '0.2']
-      from  run_creditshift_gse.py:60 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
+      from  run_creditshift_gse.py:65 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
   D_seed  (6 levels, grid)  [runtime-derived, L3]
       levels: ['0', '1', '2', '3', '4', '5']
-      from  run_multiseed_ci.py:42 via data_derived (seed levels 0..N-1 as executed and shipped in results/creditshift_multiseed.json['seeds'] (--seeds default 6) [runtime-derived, limitation L3])  ->  _ap.add_argument("--seeds", type=int, default=6, help="number of seeds (0..seeds-1)")
+      from  run_multiseed_ci.py:44 via data_derived (seed levels 0..N-1 as executed and shipped in results/creditshift_multiseed.json['seeds'] (--seeds default 6) [runtime-derived, limitation L3])  ->  _ap.add_argument("--seeds", type=int, default=6, help="number of seeds (0..seeds-1)")
 
 ADMISSIBILITY
   full product over grid dimensions             240

@@ -3,7 +3,8 @@
 The abstract carries one statistic: the recourse regime-effect drop
 D = (mean bootstrap-retrain survival) - (crisis-retrain survival), printed raw
 (0.429 scorecard headline; 0.180 gbm; 0.266 mlp at B=8) and matched-threshold
-("a threshold-independent collapse of 0.125 to 0.253" at B=10). The published
+("a threshold-independent collapse of 0.125 to 0.253" at B=10; since withdrawn
+at repair, this range is not a bound over the derived space). The published
 envelope over every printed cell is therefore [0.1254, 0.4294].
 
 This script derives the FULL product space of the levers the released pipeline
@@ -291,7 +292,7 @@ def main():
         "published_min": pub_min, "published_max": pub_max,
         "abstract_sentences": [
             "scorecard recourse survival falls from 0.943 to 0.514",
-            "leaves a threshold-independent collapse of 0.125 to 0.253"]}
+            "leaves a threshold-independent collapse of 0.125 to 0.253"]}  # withdrawn
 
     out = {
         "generated_by": "code/v2/envelope_check.py",
