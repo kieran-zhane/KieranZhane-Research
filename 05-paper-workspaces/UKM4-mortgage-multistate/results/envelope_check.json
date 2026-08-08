@@ -1,0 +1,336 @@
+{
+ "paper": "UK-M4",
+ "claim": "abstract positive result: 0->1 AUC in [0.745, 0.843] for every family across every regime",
+ "published_bound": [
+  0.745,
+  0.843
+ ],
+ "published_bound_sites": [
+  "abstract",
+  "section 5.3",
+  "section 5.5",
+  "conclusion"
+ ],
+ "space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-M4",
+  "claim": "abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+    "sha256": "85bba531a43f567ffdec8332c0e353ba45cf1b34568105c6fba59f6caffa0610",
+    "audited": true,
+    "alias": "calib",
+    "n_lines": 269
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_family",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "mnl_hazard",
+     "gbm",
+     "mlp_hazard"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "assigned_subscript_keys",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+      "lineno": 100,
+      "detail": "models['mnl_hazard'] = ...",
+      "source_line": "models[\"mnl_hazard\"] = lr"
+     },
+     {
+      "extractor": "assigned_subscript_keys",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+      "lineno": 104,
+      "detail": "models['gbm'] = ...",
+      "source_line": "models[\"gbm\"] = gbm"
+     },
+     {
+      "extractor": "assigned_subscript_keys",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+      "lineno": 108,
+      "detail": "models['mlp_hazard'] = ...",
+      "source_line": "models[\"mlp_hazard\"] = mlp"
+     }
+    ]
+   },
+   {
+    "name": "D_regime",
+    "role": "grid",
+    "n_levels": 6,
+    "levels": [
+     "calm_control",
+     "gfc",
+     "post_gfc",
+     "covid",
+     "rate_shock",
+     "post"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+      "lineno": 46,
+      "detail": "REGIMES",
+      "source_line": "REGIMES = [\"calm_control\", \"gfc\", \"post_gfc\", \"covid\", \"rate_shock\", \"post\"]"
+     }
+    ]
+   },
+   {
+    "name": "D_transition",
+    "role": "grid",
+    "n_levels": 1,
+    "levels": [
+     [
+      0,
+      1
+     ]
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal|select:the claim under test is the abstract's discrimination range, which is asserted for the current-to-early-delinquency transition (0,1); the other nine transitions carry separate claims adjudicated by attacks A5 and A6",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py",
+      "lineno": 44,
+      "detail": "TRANSITIONS",
+      "source_line": "TRANSITIONS = [(0, 1), (0, 4), (0, 5), (1, 0), (1, 2),"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "counts": {
+   "n_product": 18,
+   "n_admissible": 18,
+   "n_inadmissible": 0,
+   "n_strata": 1,
+   "n_admissible_x_strata": 18,
+   "n_star_cells": 8
+  },
+  "dismissed": {
+   "name:NUMS": "the ten origination covariates enter jointly as one fixed design matrix shared by all three families (Section 4.1: 'All three consume an identical design matrix'); the pipeline never varies the covariate set",
+   "name:COLS": "IO column list for the parquet reader; a schema, not a specification choice",
+   "name:out": "the output JSON container assembled at the end of the run; it collects results and varies nothing",
+   "levels:a36b1f2c3f": "`for k in (1, 2, 3)` builds the three from-state indicator columns of the one shared design matrix; the three values are used jointly in every specification, not as alternatives",
+   "kw:max_iter": "per-family convergence budgets (300/200/40), each bound to one family; the D_family dimension carries the estimator choice and no budget is varied within a family",
+   "kw:axis": "numpy reduction mechanics in feature standardisation, not a modelling choice"
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ },
+ "n_cells": {
+  "product": 18,
+  "admissible": 18,
+  "evaluated_S1": 18,
+  "evaluated_S2": 18,
+  "printed_in_table4": 10
+ },
+ "S1_shipped_reservoir_auc": {
+  "source": "results/calibration_by_regime.json",
+  "claims": [
+   {
+    "paper": "UK-M4",
+    "claim": "abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)",
+    "n_cells_evaluated": 18,
+    "n_cells_admissible": 18,
+    "n_cells_in_product": 18,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.7454479758469447,
+    "winning_cell": {
+     "D_family": "gbm",
+     "D_regime": "covid",
+     "D_transition": [
+      0,
+      1
+     ]
+    },
+    "winning_cell_label": "D_family=gbm | D_regime=covid | D_transition=(0, 1)"
+   },
+   {
+    "paper": "UK-M4",
+    "claim": "abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)",
+    "n_cells_evaluated": 18,
+    "n_cells_admissible": 18,
+    "n_cells_in_product": 18,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.8718581502396113,
+    "winning_cell": {
+     "D_family": "mlp_hazard",
+     "D_regime": "post_gfc",
+     "D_transition": [
+      0,
+      1
+     ]
+    },
+    "winning_cell_label": "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)"
+   }
+  ],
+  "published_subset": {
+   "n_cells": 10,
+   "min": 0.7454479758469447,
+   "min_cell": "D_family=gbm | D_regime=covid | D_transition=(0, 1)",
+   "max": 0.8433679383402957,
+   "max_cell": "D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1)"
+  },
+  "violations_of_published_bound": [
+   {
+    "cell": "D_family=mlp_hazard | D_regime=gfc | D_transition=(0, 1)",
+    "auc_3dp": 0.856,
+    "auc": 0.8555153236624617,
+    "side": "above",
+    "printed_in_table4": false
+   },
+   {
+    "cell": "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)",
+    "auc_3dp": 0.872,
+    "auc": 0.8718581502396113,
+    "side": "above",
+    "printed_in_table4": false
+   }
+  ],
+  "grid": {
+   "D_family=mnl_hazard | D_regime=calm_control | D_transition=(0, 1)": 0.8205984729680315,
+   "D_family=mnl_hazard | D_regime=gfc | D_transition=(0, 1)": 0.8288959093127087,
+   "D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1)": 0.8433679383402957,
+   "D_family=mnl_hazard | D_regime=covid | D_transition=(0, 1)": 0.7865181584894183,
+   "D_family=mnl_hazard | D_regime=rate_shock | D_transition=(0, 1)": 0.8134334470206921,
+   "D_family=mnl_hazard | D_regime=post | D_transition=(0, 1)": 0.8346230739468254,
+   "D_family=gbm | D_regime=calm_control | D_transition=(0, 1)": 0.7801961869640556,
+   "D_family=gbm | D_regime=gfc | D_transition=(0, 1)": 0.8039163886882881,
+   "D_family=gbm | D_regime=post_gfc | D_transition=(0, 1)": 0.8074663851221109,
+   "D_family=gbm | D_regime=covid | D_transition=(0, 1)": 0.7454479758469447,
+   "D_family=gbm | D_regime=rate_shock | D_transition=(0, 1)": 0.7617501316975495,
+   "D_family=gbm | D_regime=post | D_transition=(0, 1)": 0.7678057040200711,
+   "D_family=mlp_hazard | D_regime=calm_control | D_transition=(0, 1)": 0.8372639122454326,
+   "D_family=mlp_hazard | D_regime=gfc | D_transition=(0, 1)": 0.8555153236624617,
+   "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)": 0.8718581502396113,
+   "D_family=mlp_hazard | D_regime=covid | D_transition=(0, 1)": 0.7975796761746186,
+   "D_family=mlp_hazard | D_regime=rate_shock | D_transition=(0, 1)": 0.8255857003359999,
+   "D_family=mlp_hazard | D_regime=post | D_transition=(0, 1)": 0.8345945185686043
+  }
+ },
+ "S2_fullcell_auc": {
+  "source": "results/v2_results.json (A3 grid, v2 rebuild)",
+  "claims": [
+   {
+    "paper": "UK-M4",
+    "claim": "abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)",
+    "n_cells_evaluated": 18,
+    "n_cells_admissible": 18,
+    "n_cells_in_product": 18,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.7434399832278253,
+    "winning_cell": {
+     "D_family": "gbm",
+     "D_regime": "covid",
+     "D_transition": [
+      0,
+      1
+     ]
+    },
+    "winning_cell_label": "D_family=gbm | D_regime=covid | D_transition=(0, 1)"
+   },
+   {
+    "paper": "UK-M4",
+    "claim": "abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)",
+    "n_cells_evaluated": 18,
+    "n_cells_admissible": 18,
+    "n_cells_in_product": 18,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.8720975063757593,
+    "winning_cell": {
+     "D_family": "mlp_hazard",
+     "D_regime": "post_gfc",
+     "D_transition": [
+      0,
+      1
+     ]
+    },
+    "winning_cell_label": "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)"
+   }
+  ],
+  "published_subset": {
+   "n_cells": 10,
+   "min": 0.7434399832278253,
+   "min_cell": "D_family=gbm | D_regime=covid | D_transition=(0, 1)",
+   "max": 0.8434761760503523,
+   "max_cell": "D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1)"
+  },
+  "violations_of_published_bound": [
+   {
+    "cell": "D_family=gbm | D_regime=covid | D_transition=(0, 1)",
+    "auc_3dp": 0.743,
+    "auc": 0.7434399832278253,
+    "side": "below",
+    "printed_in_table4": true
+   },
+   {
+    "cell": "D_family=mlp_hazard | D_regime=gfc | D_transition=(0, 1)",
+    "auc_3dp": 0.855,
+    "auc": 0.8548679202195256,
+    "side": "above",
+    "printed_in_table4": false
+   },
+   {
+    "cell": "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)",
+    "auc_3dp": 0.872,
+    "auc": 0.8720975063757593,
+    "side": "above",
+    "printed_in_table4": false
+   }
+  ],
+  "grid": {
+   "D_family=mnl_hazard | D_regime=calm_control | D_transition=(0, 1)": 0.8205991939814911,
+   "D_family=mnl_hazard | D_regime=gfc | D_transition=(0, 1)": 0.8305763009142408,
+   "D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1)": 0.8434761760503523,
+   "D_family=mnl_hazard | D_regime=covid | D_transition=(0, 1)": 0.7881783398987577,
+   "D_family=mnl_hazard | D_regime=rate_shock | D_transition=(0, 1)": 0.8147080032861284,
+   "D_family=mnl_hazard | D_regime=post | D_transition=(0, 1)": 0.8319799458067871,
+   "D_family=gbm | D_regime=calm_control | D_transition=(0, 1)": 0.780180555841362,
+   "D_family=gbm | D_regime=gfc | D_transition=(0, 1)": 0.8053746773166298,
+   "D_family=gbm | D_regime=post_gfc | D_transition=(0, 1)": 0.8132992393293661,
+   "D_family=gbm | D_regime=covid | D_transition=(0, 1)": 0.7434399832278253,
+   "D_family=gbm | D_regime=rate_shock | D_transition=(0, 1)": 0.7623440994932547,
+   "D_family=gbm | D_regime=post | D_transition=(0, 1)": 0.7687263805690641,
+   "D_family=mlp_hazard | D_regime=calm_control | D_transition=(0, 1)": 0.8372642672236383,
+   "D_family=mlp_hazard | D_regime=gfc | D_transition=(0, 1)": 0.8548679202195256,
+   "D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)": 0.8720975063757593,
+   "D_family=mlp_hazard | D_regime=covid | D_transition=(0, 1)": 0.7963773020819679,
+   "D_family=mlp_hazard | D_regime=rate_shock | D_transition=(0, 1)": 0.8259320630052415,
+   "D_family=mlp_hazard | D_regime=post | D_transition=(0, 1)": 0.8361863330889462
+  },
+  "winning_cell_boot95": {
+   "min": [
+    0.7391973733032227,
+    0.7475870956472488
+   ],
+   "max": [
+    0.8709773698645958,
+    0.8733236055043002
+   ]
+  }
+ }
+}

@@ -8,9 +8,11 @@ class-conditional default-class coverage, each with a DECAY = control - crisis)
 + an ADAPTATION comparison at the GFC boundary + a LEADERBOARD.
 
 Consistent with UK-M1: the headline is that CLASS-CONDITIONAL (default-class)
-conformal coverage collapses across every regime boundary even where AUC barely
+conformal coverage decays in every out-of-time regime cell even where AUC barely
 moves; marginal coverage is met by the easy non-default majority and is
-misleading on imbalanced PD.
+misleading on imbalanced PD. (The earlier "across every regime boundary"
+attribution is withdrawn: the A1 placebo shows a within-calm displacement
+matches the smallest cross-regime decay, attacks/V2-RUN.md.)
 
 Licence: reads the LOCAL loan-level sample; writes ONLY aggregate JSON + prose.
 Deterministic (SEED=0). Run with the shared venv.
@@ -42,7 +44,10 @@ import build_splits as rulemod  # noqa: E402  (the canonical versioned split rul
 OUT = ROOT / "05-paper-workspaces/UKM2-creditshift-benchmark"
 # Default stratified-sample location (the reference frame the paper reports on).
 # Override with --frame to point at any conforming licensed frame directory.
-DEFAULT_FRAME = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/fsp")
+# (An earlier draft pinned a session-local temp path here; that default is
+# withdrawn as unreproducible. The default is now the shared sample directory.)
+DEFAULT_FRAME = (ROOT / "05-paper-workspaces" / "_shared-credit-data" / "data"
+                 / "processed" / "freddie_sample_parts")
 _ap = argparse.ArgumentParser(description="CreditShift (UK-M2) benchmark run.")
 _ap.add_argument("--frame", type=Path, default=DEFAULT_FRAME,
                  help="directory of loan-level parquet shards for the (sampled) licensed frame")

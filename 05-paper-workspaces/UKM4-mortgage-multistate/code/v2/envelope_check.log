@@ -1,0 +1,65 @@
+CANDIDATE SPACE  UK-M4  --  abstract: 0->1 discrimination range published as [0.745, 0.843], asserted over every family and every regime (AUC envelope)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/code/03_calibration_gse.py
+      sha256 85bba531a43f567f  269 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_family  (3 levels, grid)
+      levels: ['mnl_hazard', 'gbm', 'mlp_hazard']
+      from  03_calibration_gse.py:100 via assigned_subscript_keys (models['mnl_hazard'] = ...)  ->  models["mnl_hazard"] = lr
+      from  03_calibration_gse.py:104 via assigned_subscript_keys (models['gbm'] = ...)  ->  models["gbm"] = gbm
+      from  03_calibration_gse.py:108 via assigned_subscript_keys (models['mlp_hazard'] = ...)  ->  models["mlp_hazard"] = mlp
+  D_regime  (6 levels, grid)
+      levels: ['calm_control', 'gfc', 'post_gfc', 'covid', 'rate_shock', 'post']
+      from  03_calibration_gse.py:46 via module_literal (REGIMES)  ->  REGIMES = ["calm_control", "gfc", "post_gfc", "covid", "rate_shock", "post"]
+  D_transition  (1 levels, grid)
+      levels: ['(0, 1)']
+      from  03_calibration_gse.py:44 via module_literal|select:the claim under test is the abstract's discrimination range, which is asserted for the current-to-early-delinquency transition (0,1); the other nine transitions carry separate claims adjudicated by attacks A5 and A6 (TRANSITIONS)  ->  TRANSITIONS = [(0, 1), (0, 4), (0, 5), (1, 0), (1, 2),
+
+ADMISSIBILITY
+  full product over grid dimensions              18
+  = ADMISSIBLE CELLS                             18
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 8 of 18 admissible cells (44.44%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:axis: numpy reduction mechanics in feature standardisation, not a modelling choice
+  kw:max_iter: per-family convergence budgets (300/200/40), each bound to one family; the D_family dimension carries the estimator choice and no budget is varied within a family
+  levels:a36b1f2c3f: `for k in (1, 2, 3)` builds the three from-state indicator columns of the one shared design matrix; the three values are used jointly in every specification, not as alternatives
+  name:COLS: IO column list for the parquet reader; a schema, not a specification choice
+  name:NUMS: the ten origination covariates enter jointly as one fixed design matrix shared by all three families (Section 4.1: 'All three consume an identical design matrix'); the pipeline never varies the covariate set
+  name:out: the output JSON container assembled at the end of the run; it collects results and varies nothing
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 1 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+==============================================================================
+ENVELOPE against the published bound [0.745, 0.843]
+
+S1 shipped-output (reservoir) AUC: 18 of 18 admissible cells
+  true min 0.7454 at D_family=gbm | D_regime=covid | D_transition=(0, 1)
+  true max 0.8719 at D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)
+
+S2 full-cell AUC (v2 rebuild)  : 18 of 18 admissible cells
+  true min 0.7434 at D_family=gbm | D_regime=covid | D_transition=(0, 1)
+  true max 0.8721 at D_family=mlp_hazard | D_regime=post_gfc | D_transition=(0, 1)
+
+Published-subset check (the ten Table 4 cells):
+  S1: min 0.7454 (D_family=gbm | D_regime=covid | D_transition=(0, 1)), max 0.8434 (D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1))
+  S2: min 0.7434 (D_family=gbm | D_regime=covid | D_transition=(0, 1)), max 0.8435 (D_family=mnl_hazard | D_regime=post_gfc | D_transition=(0, 1))
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM4-mortgage-multistate/results/envelope_check.json

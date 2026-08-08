@@ -7,8 +7,8 @@ moves when the arbitrary calm train/calib/control split AND the per-regime
 out-of-time test draws are re-drawn, and the representative gbm is refit, from
 scratch under a different seed. Over ~6 seeds it reports, for default-class
 coverage (alpha=0.1) per regime, the mean, sample SD and a 95% normal CI, so the
-'coverage collapses across every regime boundary' headline can be checked against
-split-and-fit variation, not just one seed.
+out-of-time coverage-decay headline can be checked against split-and-fit
+variation, not just one seed.
 
 Design is byte-faithful to run_creditshift_gse.py at seed 0 (same load, label,
 horizon cutoff, split sizes, per-class LAC thresholds, gbm hyper-parameters), so
@@ -35,7 +35,9 @@ import conformal as cp        # noqa: E402
 import metrics as mx          # noqa: E402
 
 OUT = ROOT / "05-paper-workspaces/UKM2-creditshift-benchmark"
-DEFAULT_FRAME = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/fsp")
+# (An earlier draft pinned a session-local temp path here; that default is
+# withdrawn as unreproducible. The default is now the shared sample directory.)
+DEFAULT_FRAME = SHARED / "data" / "processed" / "freddie_sample_parts"
 _ap = argparse.ArgumentParser(description="CreditShift (UK-M2) multi-seed split CIs.")
 _ap.add_argument("--frame", type=Path, default=DEFAULT_FRAME,
                  help="directory of loan-level parquet shards for the (sampled) licensed frame")

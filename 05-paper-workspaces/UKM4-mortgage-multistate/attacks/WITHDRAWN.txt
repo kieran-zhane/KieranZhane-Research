@@ -1,0 +1,51 @@
+# UK-M4 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Sources: RED-TEAM-VERIFICATION.md (G4 headline dismantled, five claims
+# confirmed against the paper, 2026-07-22); manuscript Appendix B (second
+# retraction: the no-ranking-information generalisation); attacks/V2-RUN.md
+# (A2 OVERTURNED, A3 OVERTURNED, register D9); attacks/ENVELOPE-CHECK.md
+# (published 0->1 range outside at both ends on the full derived space).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "0.745 to 0.843" and "factor of sixteen" are quoted verbatim inside analyst
+#   machine outputs and audit-trail-adjacent files that record the claim under
+#   attack (results/envelope_check.json, results/v2_results.json,
+#   manuscript/cover-letter.md recounting the retraction), which cannot all
+#   carry adjacent markers. The co-located prose forms listed below cover every
+#   assertive occurrence; coverage checked by grep on 2026-08-07. The
+#   cover-letter and response-to-reviewers recounts must carry markers or be
+#   rewritten at repair.
+
+# Retraction 1: the G4 organising headline (RED-TEAM-VERIFICATION.md,
+# consequence section; register D9 records these still unmarked in RESULTS.md).
+pooled calibration passes while transition-specific calibration fails
+The contrast is the paper
+denotes a different economic object in 2021 than in 2005
+All three families show the same pattern
+the failure is a property of the regime, not of an estimator
+all three families reproduce this pattern
+
+# Retraction 2: the second draft's generalisation of one estimator's failure
+# into a data property (manuscript Appendix B records the retraction).
+the covariate set carries no ranking information
+carries no ranking information about them
+
+# A2 OVERTURNED (V2-RUN.md 3.2): the pre-2014 one-month degeneracy as written.
+# R_pop = 2 (35 two-month runs, 2008-2013), and the 368-row calm cell would
+# have shown no multi-month spell 92 per cent of the time by chance.
+maximum forbearance spell of exactly one month
+every spell lasting exactly one month
+cannot generate consecutive months by construction
+
+# A3 OVERTURNED (V2-RUN.md 3.3; ENVELOPE-CHECK.md): the published 0->1 range
+# is the extreme of ten printed cells, not of the eighteen asserted; the true
+# envelope is 0.743 to 0.872 and both published endpoints fail.
+discriminates at 0.745 to 0.843
+discriminating at 0.745 to 0.843
+0.745 to 0.843 in every regime and for every family
+0.745 to 0.843 for every family

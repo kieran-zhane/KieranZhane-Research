@@ -1,8 +1,8 @@
 {
-  "rule_version": "creditshift-v1.0.0",
-  "rule_hash": "7741922bc6d396b3db56a7cf49c7b9aa6b35ecbac9cd4b84df8a1cedcda8d71f",
+  "rule_version": "creditshift-v1.0.1",
+  "rule_hash": "6de12623efe04cd5d3113e1f06bb748e84c55132f4f5fa143fdc6d236a612b0a",
   "rule": {
-    "version": "creditshift-v1.0.0",
+    "version": "creditshift-v1.0.1",
     "design": "temporal out-of-time: train/calibrate/control drawn ONLY from the pre_gfc calm block; each later regime is a pure test set; no test-regime loan ever enters training or calibration",
     "regime_assignment": "by origination vintage (year)",
     "regime_bins_year": [
@@ -39,7 +39,13 @@
     ],
     "label": {
       "horizon_months": 36,
-      "event": "default within horizon: 180 days past due (D180) OR a credit-event zero-balance code (short-sale/third-party, repurchase/charge-off, REO disposition)"
+      "event": "default within horizon: 180 days past due (D180, current loan delinquency status >= 6) OR a credit-event zero-balance code in {02, 03, 09} (third-party sale, short sale or charge-off, REO disposition); repurchase/defect (code 96) is NOT a credit event under this rule",
+      "d180_status": 6,
+      "zb_codes": [
+        "02",
+        "03",
+        "09"
+      ]
     },
     "observation_window": {
       "latest_reporting_month": 202509,
@@ -49,7 +55,22 @@
     "sampling": {
       "per_origination_quarter_cap": 50000,
       "seed": 0,
-      "note": "the REFERENCE NUMBERS are computed on this stratified sample, regenerated per licensed download; the cap equalises quarters and re-weights within-regime time composition vs the full population, so full-population estimates may differ"
+      "stream": "one numpy.random.default_rng(0) generator advanced SEQUENTIALLY across origination quarters in discover_files order, drawing choice(n, k, replace=False) per quarter with the chosen indices np.sort-ed before selection; the generator family, the single shared stream, the quarter order and the index sort all determine which rows land in a quarter (regen_rich_sample.py)",
+      "note": "the reference numbers are computed on this stratified sample; the cap equalises quarters and re-weights within-regime time composition vs the full population, so full-population estimates may differ"
+    },
+    "frame_preparation": {
+      "entry_point": "gse_freddie.build_modelling_frame, called per origination quarter by regen_rich_sample.py",
+      "keep_diagnostics": true,
+      "keep_diagnostics_note": "REQUIRED: the documented signature default is False, but default_period (from which the 36-month label is computed) exists only under True",
+      "categorical_fields": [
+        "first_time_homebuyer_flag",
+        "occupancy_status",
+        "channel",
+        "property_state",
+        "property_type",
+        "loan_purpose",
+        "amortization_type"
+      ]
     },
     "calm_partition": {
       "source_regime": "pre_gfc",

@@ -1,0 +1,63 @@
+# UK-M2 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Sources: attacks/V2-RUN.md (A1 WEAKENED at full magnitude against the smallest
+# boundary; A3 OVERTURNED, M = 3; A4 OVERTURNED, N_below = 1; A6 WEAKENED) and
+# attacks/ENVELOPE-CHECK.md (coverage floor not the floor of its own space; seed
+# floor below the published floor; seed-extended space unboundable).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "as low as 0.03" and "17 point loss" are qualified, not withdrawn: 0.03 is
+#   the true alpha 0.1 floor and 16.73pp the true 40-cell decay floor, so both
+#   remain printed WITH their alpha, seed and winning-cell qualifiers. The
+#   numeric universality (decay positive in all 40 cells) also survives; only
+#   the boundary ATTRIBUTION is withdrawn.
+
+# A3 OVERTURNED (V2-RUN.md): the per-download regeneration of the reference
+# numbers is not achievable from the shipped artefacts (three frame-determining
+# parameters and the sampling-stream quartet were unpinned).
+regenerate per download
+regenerates per download
+regenerated per download
+regenerated per licensed download
+reference scale is regenerated
+
+# A3 (V2-RUN.md): the hashed rule object described the credit-event set as
+# including repurchase, which zb_codes {02, 03, 09} excludes (code 96).
+repurchase/charge-off
+
+# A1 at full magnitude (V2-RUN.md): the boundary attribution. A within-calm
+# three-year displacement matches or exceeds the smallest real cross-regime
+# decay in 7 of 10 model-alpha cells, so the operative word BOUNDARY is not
+# carrying the mechanism; ordinary out-of-time displacement is.
+across every regime boundary
+across each later regime boundary
+collapses across every regime, for every model
+four crisis boundaries
+
+# A4 OVERTURNED (V2-RUN.md): the split-conformal marginal monitor fires at
+# xgboost, gfc, alpha 0.1 (0.8935 against nominal 0.90), so the universal
+# monitor claim is false in one cell of eighty.
+watching either reports reliability
+would not detect the change
+
+# A4 supporting number (V2-RUN.md): the two marginal constructions differ by
+# 2.1 points at gbm, gfc, alpha 0.1 (0.9204 against 0.8998).
+behave identically
+behaves identically
+
+# A6 WEAKENED (V2-RUN.md): min SEP +0.0061 at post_gfc_calm, alpha 0.2, inside
+# a 19-point propagated tolerance. Ahead in sign in every subset, inside
+# sampling error at the worst cut; "clearly ahead in every subset" is not
+# supported.
+clearly ahead
+dominate both axes
+does not depend on which of the four later regimes
+
+# Unevidenced composition mechanism, withdrawn in the companion (UK-M1) and
+# carried here without evidence; the forbearance measurement confound is kept.
+prime-looking borrowers who defaulted

@@ -1,0 +1,15 @@
+# UK-16 withdrawn strings for the submission-gate sweep.
+# Written 2026-08-07 by the ANALYST (envelope stage). One pattern per line;
+# lines starting with # are ignored by the gate.
+# These are the withdrawals documented in RESULTS.md (red-team corrections)
+# and manuscript/response-to-reviewers.md as of round 1. The reframe recorded
+# in attacks/ENVELOPE-CHECK.md section 4 will ADD the segment-claim strings
+# (2.55 / 3.82 / 0.98 parity / 1.40 / 1.22 / perimeter incidence) once the
+# fixer lands them; extend this file at that point, before any sweep.
+4.49x
+4.50x
+47 per cent more likely
+26 per cent more likely
+6.74 per 1,000
+22.5 per cent of the pre-Charter mean
+2.55 to 3.82 across cuts

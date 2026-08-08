@@ -1,0 +1,7 @@
+derived space asserted equal to a1.json: 10 boundaries
+  [CRISIS-ANCHOR] scorecard:Draw=+0.4294/Dmat=+0.2619  gbm:Draw=+0.1802/Dmat=+0.1189  mlp:Draw=+0.2663/Dmat=+0.1514
+crisis anchor reproduces published raw drops and envelope matched B=8 cells to 1e-9 for all three models
+  [c=2001,w=1] scorecard:Draw=+0.8906/Dmat=+0.3230  gbm:Draw=+0.5870/Dmat=+0.1500  mlp:Draw=+0.4091/Dmat=+0.0633
+  [c=2001,w=2] scorecard:Draw=+0.9094/Dmat=+0.2074  gbm:Draw=+0.4470/Dmat=-0.0100  mlp:Draw=+0.3866/Dmat=+0.0857
+  [c=2001,w=3] scorecard:Draw=+0.9062/Dmat=+0.2574  gbm:Draw=+0.6790/Dmat=+0.2180  mlp:Draw=+0.4828/Dmat=+0.0697
+  [c=2001,w=4] scorecard:Draw=+0.9187/Dmat=+0.1887  gbm:Draw=+0.4990/Dmat=-0.0380  mlp:Draw=+0.5629/Dmat=+0.0216

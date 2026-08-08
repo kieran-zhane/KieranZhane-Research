@@ -1,0 +1,98 @@
+CANDIDATE SPACE  UK-M3  --  abstract recourse statistic: regime-effect drop D = bootstrap-mean survival minus crisis-retrain survival
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py
+      sha256 10349af7b141fd73  469 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_referee.py
+      sha256 f36c3dddb5e6f5b8  258 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_model  (3 levels, grid)
+      levels: ['scorecard', 'gbm', 'mlp']
+      from  run_xai_temporal_gse.py:87 via module_literal (MODELS)  ->  MODELS = ("scorecard", "gbm", "mlp")
+  D_tau_rule  (2 levels, grid)
+      levels: ['raw', 'matched']
+      from  run_xai_temporal_gse.py:167 via function_level (def fit_single_zoo() -> level 'raw')  ->  def fit_single_zoo(name, Xtr, ytr, base_zoo, seed):
+      from  run_xai_referee.py:61 via function_level (def matched_threshold() -> level 'matched')  ->  def matched_threshold(zoo, name, X_ref, reject_rate):
+  D_action_cap  (2 levels, grid)
+      levels: ['1', '2']
+      from  run_xai_temporal_gse.py:231 via for_loop_levels (recourse escalation levels (1, 2))  ->  for level in (1, 2):
+  D_B  (2 levels, grid)
+      levels: ['8', '10']
+      from  run_xai_temporal_gse.py:86 via module_literal (B_RETRAIN)  ->  B_RETRAIN = 8              # within-regime bootstrap retrains (the baseline)
+      from  run_xai_referee.py:54 via module_literal (B_REFEREE)  ->  B_REFEREE = 10          # pre-registered bootstrap count (was 8 in the temporal run)
+
+ADMISSIBILITY
+  full product over grid dimensions              24
+  = ADMISSIBLE CELLS                             24
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 6 of 24 admissible cells (25.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:scaler: scaler=shared on the base fit versus scaler=None (fresh refit) on every retrain is the released honest-retrain design; both are fixed roles of the comparison, not a grid
+  kw:seed: distinct pinned draw seeds for distinct instance sets (disagreement SEED, stability SEED+1, recourse SEED+2), a disjoint-sampling device, not levels of one knob
+  kw:size: size= carries two callee-local symbols (the bootstrap resample length n and the instance cap n_cap), each a fixed function of pinned constants, not levels of one knob
+  levels:c009b8af98: k parameterises the rank-overlap stability test; the recourse statistic has no k term
+  name:FEATURES: the fixed ten-column feature schema applied jointly to every model and block; one schema used together, not alternative levels of a knob
+  name:GSE_PRIOR_SIGN: declared economic-prior signs consumed by the monotonicity reporting, not by the recourse statistic
+  name:METHODS: attribution-method axis of the disagreement and stability tests; the recourse survival formula contains no attribution term, so it is not a lever of this claim
+  name:MODELS: the referee script iterates the identical three levels already claimed by D_model from the temporal source; one level set, one dimension
+  name:RECOURSE_DOWN: the three lowered features are applied jointly as the single level-2 action; the level structure is already claimed by D_action_cap
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+== MODEL scorecard ==================================================
+  cap=1 rule=raw     n_valid=178 regime=0.573034 boot8=0.953652 boot10=0.948876
+  cap=1 rule=matched n_valid=178 regime=0.707865 boot8=0.953652 boot10=0.949438
+  cap=2 rule=raw     n_valid=294 regime=0.513605 boot8=0.943027 boot10=0.933673
+  cap=2 rule=matched n_valid=294 regime=0.680272 boot8=0.942177 boot10=0.933673
+  reproduction: raw B8 drop +0.429422, raw B10 +0.420068, matched B10 +0.253401 all match published to 1e-9
+
+== MODEL gbm ==================================================
+  cap=1 rule=raw     n_valid=188 regime=0.680851 boot8=0.851064 boot10=0.862766
+  cap=1 rule=matched n_valid=188 regime=0.755319 boot8=0.852394 boot10=0.863830
+  cap=2 rule=raw     n_valid=224 regime=0.656250 boot8=0.836496 boot10=0.843304
+  cap=2 rule=matched n_valid=224 regime=0.718750 boot8=0.837612 boot10=0.844196
+  reproduction: raw B8 drop +0.180246, raw B10 +0.187054, matched B10 +0.125446 all match published to 1e-9
+
+== MODEL mlp ==================================================
+  cap=1 rule=raw     n_valid=246 regime=0.569106 boot8=0.836890 boot10=0.823171
+  cap=1 rule=matched n_valid=246 regime=0.686992 boot8=0.834350 boot10=0.819919
+  cap=2 rule=raw     n_valid=260 regime=0.561538 boot8=0.827885 boot10=0.815769
+  cap=2 rule=matched n_valid=260 regime=0.673077 boot8=0.824519 boot10=0.811538
+  reproduction: raw B8 drop +0.266346, raw B10 +0.254231, matched B10 +0.138462 all match published to 1e-9
+
+UK-M3 abstract recourse drop D over the derived space
+-----------------------------------------------------
+  MINIMUM  0.0970745
+      winning cell:  D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8
+  MAXIMUM  0.429422
+      winning cell:  D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8
+  LEAST-FAVOURABLE (min)  0.0970745
+      winning cell:  D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8
+  cells evaluated 24 of 24 admissible (24 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8
+      star touches 6 of 24 evaluated cells (25.00%)
+      star range   [0.180246, 0.429422]
+      TRUE range   [0.0970745, 0.429422]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0831711
+          at D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8
+
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/attacks/out/envelope.json
+DONE in 53.4s

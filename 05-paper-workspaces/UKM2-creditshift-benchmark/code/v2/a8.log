@@ -1,0 +1,226 @@
+==============================================================================
+SPACE A: the suite's own product, SEED=0 reference run
+==============================================================================
+CANDIDATE SPACE  UK-M2  --  abstract: default-class coverage decay across every regime boundary
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py
+      sha256 e32cb6de2f663603  337 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_model  (5 levels, grid)
+      levels: ['logistic', 'mlp', 'gbm', 'xgboost', 'lightgbm']
+      from  run_creditshift_gse.py:92 via comparison_literals (kind == ...)  ->  if kind == "logistic":
+      from  run_creditshift_gse.py:96 via comparison_literals (kind == ...)  ->  if kind == "mlp":
+      from  run_creditshift_gse.py:102 via comparison_literals (kind == ...)  ->  if kind == "gbm":
+      from  run_creditshift_gse.py:106 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
+      from  ... and 1 further call sites
+  D_regime  (4 levels, grid)
+      levels: ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
+      from  run_creditshift_gse.py:59 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+  D_alpha  (2 levels, grid)
+      levels: ['0.1', '0.2']
+      from  run_creditshift_gse.py:60 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
+
+ADMISSIBILITY
+  full product over grid dimensions              40
+  = ADMISSIBLE CELLS                             40
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 9 of 40 admissible cells (22.50%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:alpha: name collision of two quantities: the MLP weight-decay 1e-3 (fixed hyperparameter) and the conformal level a iterating ALPHAS, which is claimed as D_alpha
+  kw:default: argparse CLI defaults (frame path, seed count); the seed count anchors D_seed in space B, the path is IO plumbing
+  kw:help: argparse help strings; presentation text, not a specification choice
+  kw:max_iter: per-estimator optimiser iteration caps (2000 LBFGS / 300 MLP epochs / 300 boosting rounds); fixed hyperparameters riding on D_model, never independently varied
+  kw:random_state: SEED and SEED+100 both derive from the single SEED=0 policy (+100 draws the disjoint adaptation slice); the seed dimension proper enters space B from the multiseed companion
+  kw:type: argparse argument coercion types (Path for --frame, int for --seeds); CLI plumbing, not a specification choice
+  levels:613138b31b: log-line presentation order of the five adaptation strategies; the adaptation experiment is a distinct claim (A5's territory), not the decay statistic
+  levels:923682bea6: the two classes of the binary label; the claim under test names the default class, and the nondefault and marginal arms are separate claims attacked by A4
+  levels:cdd6bdf600: optional-dependency import probe adding xgboost and lightgbm to the zoo; membership is already claimed as levels of D_model via the make_model switch
+  name:COLS: parquet IO projection = FEATURES + label/date/regime bookkeeping columns; not a specification choice
+  name:FEATURES: single fixed 10-column origination feature set; one level of the benchmark identity (rule-hashed), never varied
+  name:results: output serialisation dict; its keys are field names of the results JSON, not levels of any knob
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 1 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+A: default-class coverage DECAY (proportion; x100 = pp)
+-------------------------------------------------------
+  MINIMUM  0.167303
+      winning cell:  D_model=gbm | D_regime=gfc | D_alpha=0.1
+  MAXIMUM  0.878749
+      winning cell:  D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1
+  LEAST-FAVOURABLE (min)  0.167303
+      winning cell:  D_model=gbm | D_regime=gfc | D_alpha=0.1
+  cells evaluated 40 of 40 admissible (40 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_model=gbm | D_regime=gfc | D_alpha=0.1
+      star touches 9 of 40 evaluated cells (22.50%)
+      star range   [0.167303, 0.609153]
+      TRUE range   [0.167303, 0.878749]
+      *** the true maximum lies OUTSIDE the star, higher by 0.269596
+          at D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1
+
+  published alpha=0.1 slab range  [0.1673, 0.8787] over 20 cells
+      slab min cell: D_model=gbm | D_regime=gfc | D_alpha=0.1
+      slab max cell: D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1
+  cells with decay <= 0 (universality of degradation): 0 of 40
+
+A: default-class coverage LEVEL in the regime cell
+--------------------------------------------------
+  MINIMUM  0.0113422
+      winning cell:  D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2
+  MAXIMUM  0.76321
+      winning cell:  D_model=gbm | D_regime=gfc | D_alpha=0.1
+  LEAST-FAVOURABLE (min)  0.0113422
+      winning cell:  D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2
+  cells evaluated 40 of 40 admissible (40 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_model=gbm | D_regime=gfc | D_alpha=0.1
+      star touches 9 of 40 evaluated cells (22.50%)
+      star range   [0.321361, 0.76321]
+      TRUE range   [0.0113422, 0.76321]
+      *** the true minimum lies OUTSIDE the star, lower by 0.310019
+          at D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2
+
+  published alpha=0.1 slab floor  0.0246 at D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1
+
+==============================================================================
+SPACE B: + the paper's own seed dimension (multiseed companion)
+==============================================================================
+CANDIDATE SPACE  UK-M2  --  abstract: default-class coverage decay across every regime boundary (seed-extended)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py
+      sha256 e32cb6de2f663603  337 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py
+      sha256 b753178b78a76f7a  234 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_model  (5 levels, grid)
+      levels: ['logistic', 'mlp', 'gbm', 'xgboost', 'lightgbm']
+      from  run_creditshift_gse.py:92 via comparison_literals (kind == ...)  ->  if kind == "logistic":
+      from  run_creditshift_gse.py:96 via comparison_literals (kind == ...)  ->  if kind == "mlp":
+      from  run_creditshift_gse.py:102 via comparison_literals (kind == ...)  ->  if kind == "gbm":
+      from  run_creditshift_gse.py:106 via comparison_literals (kind == ...)  ->  if kind == "xgboost":
+      from  ... and 1 further call sites
+  D_regime  (4 levels, grid)
+      levels: ['gfc', 'post_gfc_calm', 'covid_forbearance', 'rate_shock']
+      from  run_creditshift_gse.py:59 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+      from  run_multiseed_ci.py:54 via module_literal (TEST_REGIMES)  ->  TEST_REGIMES = ["gfc", "post_gfc_calm", "covid_forbearance", "rate_shock"]
+  D_alpha  (2 levels, grid)
+      levels: ['0.1', '0.2']
+      from  run_creditshift_gse.py:60 via module_literal (ALPHAS)  ->  ALPHAS = (0.1, 0.2)
+  D_seed  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['0', '1', '2', '3', '4', '5']
+      from  run_multiseed_ci.py:42 via data_derived (seed levels 0..N-1 as executed and shipped in results/creditshift_multiseed.json['seeds'] (--seeds default 6) [runtime-derived, limitation L3])  ->  _ap.add_argument("--seeds", type=int, default=6, help="number of seeds (0..seeds-1)")
+
+ADMISSIBILITY
+  full product over grid dimensions             240
+  = ADMISSIBLE CELLS                            240
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 14 of 240 admissible cells (5.83%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:alpha: name collision of two quantities: the MLP weight-decay 1e-3 (fixed hyperparameter) and the conformal level a iterating ALPHAS, which is claimed as D_alpha
+  kw:default: argparse CLI defaults (frame path, seed count); the seed count anchors D_seed in space B, the path is IO plumbing
+  kw:help: argparse help strings; presentation text, not a specification choice
+  kw:max_iter: per-estimator optimiser iteration caps (2000 LBFGS / 300 MLP epochs / 300 boosting rounds); fixed hyperparameters riding on D_model, never independently varied
+  kw:random_state: SEED and SEED+100 both derive from the single SEED=0 policy (+100 draws the disjoint adaptation slice); the seed dimension proper enters space B from the multiseed companion
+  kw:type: argparse argument coercion types (Path for --frame, int for --seeds); CLI plumbing, not a specification choice
+  levels:613138b31b: log-line presentation order of the five adaptation strategies; the adaptation experiment is a distinct claim (A5's territory), not the decay statistic
+  levels:923682bea6: the two classes of the binary label; the claim under test names the default class, and the nondefault and marginal arms are separate claims attacked by A4
+  levels:cdd6bdf600: optional-dependency import probe adding xgboost and lightgbm to the zoo; membership is already claimed as levels of D_model via the make_model switch
+  name:COLS: parquet IO projection = FEATURES + label/date/regime bookkeeping columns; not a specification choice
+  name:FEATURES: single fixed 10-column origination feature set; one level of the benchmark identity (rule-hashed), never varied
+  name:results: output serialisation dict; its keys are field names of the results JSON, not levels of any knob
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).
+
+  seed-0 cross-check (multiseed vs reference), worst |diff| = 0.00e+00  [OK]
+
+COVERAGE REFUSAL (the tool refuses extremes over a fraction of the space):
+  UK-M2: the statistic was computable on only 60 of 240 admissible cells (25.0%, floor 50%). Extremes over a fraction of the space are not bounds over the space. Commonest reasons: [('never computed by the paper: the multiseed companion refits only the gbm at alpha 0.1 (a star arm through the seed dimension)', 180)]
+
+B': same grid with D_model as stratum (per-model seed envelopes)
+
+B' stratum D_model=gbm
+stratum: D_model=gbm
+----------------------------
+  MINIMUM  0.164032
+      winning cell:  D_regime=gfc | D_alpha=0.1 | D_seed=3
+  MAXIMUM  0.782867
+      winning cell:  D_regime=covid_forbearance | D_alpha=0.1 | D_seed=2
+  LEAST-FAVOURABLE (min)  0.164032
+      winning cell:  D_regime=gfc | D_alpha=0.1 | D_seed=3
+  cells evaluated 28 of 48 admissible (48 in the full product; 20 not computable on the data)
+      skipped x20: never computed by the paper: the multiseed companion refits only the gbm at alpha 0.1 (a star arm through the seed dimension)
+
+  strata the shipped artefacts CANNOT bound (CoverageError): ['logistic', 'mlp', 'xgboost', 'lightgbm']
+
+  gbm paired decay by seed x regime (alpha 0.1), from the shipped JSONs:
+    seed=0 gfc                +0.1673
+    seed=0 post_gfc_calm      +0.4791
+    seed=0 covid_forbearance  +0.6092
+    seed=0 rate_shock         +0.4105
+    seed=1 gfc                +0.1967
+    seed=1 post_gfc_calm      +0.5462
+    seed=1 covid_forbearance  +0.7390
+    seed=1 rate_shock         +0.4982
+    seed=2 gfc                +0.2088
+    seed=2 post_gfc_calm      +0.6252
+    seed=2 covid_forbearance  +0.7829
+    seed=2 rate_shock         +0.5284
+    seed=3 gfc                +0.1640
+    seed=3 post_gfc_calm      +0.4083
+    seed=3 covid_forbearance  +0.4487
+    seed=3 rate_shock         +0.2763
+    seed=4 gfc                +0.1910
+    seed=4 post_gfc_calm      +0.4260
+    seed=4 covid_forbearance  +0.4997
+    seed=4 rate_shock         +0.3256
+    seed=5 gfc                +0.1705
+    seed=5 post_gfc_calm      +0.3903
+    seed=5 covid_forbearance  +0.4099
+    seed=5 rate_shock         +0.3025
+
+==============================================================================
+COMPARISON AGAINST THE PUBLISHED BOUNDS
+==============================================================================
+  published decay range: [17.0, 88.0] pp (gbm|gfc|0.1 .. mlp|covid_forbearance|0.1)
+  SPACE A true range:    [16.73, 87.87] pp (D_model=gbm | D_regime=gfc | D_alpha=0.1 .. D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1)
+  SPACE B computed-cell minimum: 16.40 pp (gbm | gfc | alpha 0.1 | seed 3)
+  published coverage floor: 0.03 (mlp|covid_forbearance|0.1)
+  SPACE A true floor:       0.0113 at D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2
+
+wrote code/v2/_a8_envelope.json

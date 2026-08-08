@@ -1,0 +1,425 @@
+==============================================================================
+UK16 ENVELOPE CHECK  --  candidate_space.py over the paper's own pipeline
+==============================================================================
+
+MLAR table 1.7: 77 quarters 2007Q1..2026Q1; UK Finance annual series loaded
+
+==============================================================================
+SPACE E1
+==============================================================================
+CANDIDATE SPACE  UK-16  --  E1 headline compression factor C(Y): possession source x stock convention
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py
+      sha256 d1c9350a2e631dba  242 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_ref_year  (1 levels, grid)
+      levels: ['2009']
+      from  03_headline.py:61 via module_literal (REF_YEAR)  ->  REF_YEAR = 2009
+  D_num_source  (2 levels, grid)
+      levels: ['MLAR_new_possessions_UK', 'UKFinance_lender_posses...']
+      from  03_headline.py:159 via dict_keys (NUMERATORS)  ->  NUMERATORS = {
+  D_denominator  (5 levels, grid)
+      levels: ['Q1_stock', 'Q2_stock', 'Q3_stock', 'Q4_stock', 'mean_4Q_stock']
+      from  03_headline.py:163 via for_loop_levels (stock quarter in the DENOMS comprehension)  ->  DENOMS = {f"Q{n}_stock": (lambda n: (lambda y: float(stock[f"{y}Q{n}"])))(n)
+      from  03_headline.py:165 via assigned_subscript_keys (DENOMS['mean_4Q_stock'] = ...)  ->  DENOMS["mean_4Q_stock"] = lambda y: m.year_mean(stock, y)
+  D_year  (3 levels, stratum)
+      levels: ['2023', '2024', '2025']
+      from  03_headline.py:62 via module_literal (COMPARE_YEARS)  ->  COMPARE_YEARS = (2023, 2024, 2025)
+
+ADMISSIBILITY
+  full product over grid dimensions              10
+  = ADMISSIBLE CELLS                             10
+  x strata (3)                                  30 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 6 of 10 admissible cells (60.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  levels:af764eb923: iteration over the reference year plus the comparison years to compute and print rates; the reference year is D_ref_year (definitional) and the comparison years are the D_year stratum
+  levels:e4063ee6c0: workbook section-arithmetic verification items (A+B=C), a data check and not a specification choice
+  name:out: the script's results-dictionary skeleton (metadata keys script/seed/reference_year), bookkeeping and not a specification choice
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 1 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+VALIDATION: 30 published cells reproduced to 0.0015
+
+E1 2023: true [3.549, 5.161] over 10/10 cells (product 10, skipped 0); published [3.549, 5.161]
+    min at src=MLAR|den=Q1
+    max at src=UKF|den=Q4
+
+E1 2024: true [3.080, 3.763] over 10/10 cells (product 10, skipped 0); published [3.08, 3.763]
+    min at src=MLAR|den=Q1
+    max at src=UKF|den=Q4
+
+E1 2025: true [2.484, 2.652] over 10/10 cells (product 10, skipped 0); published [2.484, 2.652]
+    min at src=MLAR|den=Q3
+    max at src=UKF|den=Q4
+
+E1 ALL YEARS: [2.484, 5.161]
+
+==============================================================================
+SPACE E1b
+==============================================================================
+CANDIDATE SPACE  UK-16  --  E1b severity-denominator family (attack C)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py
+      sha256 d1c9350a2e631dba  242 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E1 of this same run; added here only for the NUMERATORS source levels
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py
+      sha256 e5413f2de4670402  565 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in spaces E2 and E3 of this same run; added here only for the DEN_SEV severity keys
+
+DIMENSIONS DISCOVERED
+  D_ref_year  (1 levels, grid)
+      levels: ['2009']
+      from  04_attack.py:83 via module_literal (REF)  ->  REF = 2009
+  D_num_source  (1 levels, grid)
+      levels: ['MLAR_new_possessions_UK']
+      from  03_headline.py:159 via dict_keys|select:04_attack.py computes the severity grid on MLAR possessions only (P['C']) (NUMERATORS)  ->  NUMERATORS = {
+  D_severity_cut  (6 levels, grid)
+      levels: ['all arrears cases', 'excluding the 1.5-2.5 band', '2.5 per cent or more', '5 per cent or more', '10 per cent or more', 'excluding cases already...']
+      from  04_attack.py:321 via dict_keys (DEN_SEV)  ->  DEN_SEV = {
+  D_year  (3 levels, stratum)
+      levels: ['2023', '2024', '2025']
+      from  04_attack.py:84 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+
+ADMISSIBILITY
+  full product over grid dimensions               6
+  = ADMISSIBLE CELLS                              6
+  x strata (3)                                  18 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 6 of 6 admissible cells (100.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 2 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+VALIDATION: 18 published cells reproduced to 0.0015
+
+E1b 2023: true [3.788, 10.591] over 6/6 cells (product 6, skipped 0); published [3.788, 10.591]
+    min at src=MLAR|sev=all arrears cases
+    max at src=MLAR|sev=10 per cent or more
+
+E1b 2024: true [3.112, 8.400] over 6/6 cells (product 6, skipped 0); published [3.112, 8.4]
+    min at src=MLAR|sev=all arrears cases
+    max at src=MLAR|sev=10 per cent or more
+
+E1b 2025: true [2.528, 7.327] over 6/6 cells (product 6, skipped 0); published [2.528, 7.327]
+    min at src=MLAR|sev=all arrears cases
+    max at src=MLAR|sev=10 per cent or more
+
+E1b ALL YEARS: [2.528, 10.591]
+
+==============================================================================
+SPACE E2
+==============================================================================
+CANDIDATE SPACE  UK-16  --  E2 flow-matched aggregate factor (attack A): source x window x lag
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py
+      sha256 d1c9350a2e631dba  242 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E1 of this same run; added here only for the NUMERATORS source levels
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py
+      sha256 e5413f2de4670402  565 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py
+      sha256 400b6fe9d4036eb2  633 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_ref_year  (1 levels, grid)
+      levels: ['2009']
+      from  04_attack.py:83 via module_literal (REF)  ->  REF = 2009
+  D_num_source  (2 levels, grid)
+      levels: ['MLAR_new_possessions_UK', 'UKFinance_lender_posses...']
+      from  03_headline.py:159 via dict_keys (NUMERATORS)  ->  NUMERATORS = {
+  D_window_q  (3 levels, grid)
+      levels: ['4', '8', '12']
+      from  04_attack.py:180 via for_loop_levels (trailing windows in 04_attack.py)  ->  for nq in (4, 8, 12):
+      from  04_attack.py:409 via for_loop_levels (trailing windows in 04_attack.py)  ->  for nq in (4, 8, 12):
+      from  04_attack.py:423 via for_loop_levels (trailing windows in 04_attack.py)  ->  lag_vals_2025 = [combined_lag[nq]["2025"] for nq in (4, 8, 12)]
+      from  9x_redteam_fixes.py:481 via for_loop_levels (trailing and lagged windows in 9x_redteam_fixes.py)  ->  for nq in (4, 8):
+      from  ... and 3 further call sites
+  D_lag_q  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['0', '4']
+      from  9x_redteam_fixes.py:86 via data_derived (lag levels read from the pipeline's own window end-quarter expressions: trailing windows end at YQ4 (lag 0) and the R3 lagged windows end at (Y-1)Q4 (lag 4 quarters); scanned from window_inflow call sites in 9x_redteam_fixes.py [runtime-derived, limitation L3])  ->  def window_inflow(sec, end_q, nq):
+  D_year  (3 levels, stratum)
+      levels: ['2023', '2024', '2025']
+      from  04_attack.py:84 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+      from  9x_redteam_fixes.py:54 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+
+ADMISSIBILITY
+  full product over grid dimensions              12
+  = ADMISSIBLE CELLS                             12
+  x strata (3)                                  36 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 5 of 12 admissible cells (41.67%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  levels:025700c5c2: string keys reading already-computed trailing results into the published family summary; the windows themselves are D_window_q
+  levels:03d856e68a: the two segments enter the estimator jointly (shares and rates summed over both); the pair is the estimand of the retired contrast, not a knob
+  levels:1238188ee7: the pooled 2008-10 episode baseline of the retired pooled segment comparison; baseline choice is definitional, see FULL_YEARS
+  levels:1f53cea1ab: alternative baselines of the R2 framing sensitivity; baseline choice is definitional to the named statistic, see the FULL_YEARS dismissal
+  levels:41d9533c16: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:65b0e2dff2: Kitagawa mix-share convention labels; the mix share is published as unidentified across conventions with no point value, so there is no bound to envelope on it
+  levels:af764eb923: iteration over the reference year plus the comparison years to compute and print rates; the reference year is D_ref_year (definitional) and the comparison years are the D_year stratum
+  levels:bc91d03da2: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:bf31974fb2: indexing over the reference year and the current comparison year inside the estimator; not a specification choice
+  levels:c0f2116977: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:df06b710b1: segment labels of the retired segment contrast used for display and grouping; the segments are estimand components, not knobs
+  levels:e252a4bb00: segment labels of the retired segment contrast used for display and grouping; the segments are estimand components, not knobs
+  name:COVID: the five COVID quarters excluded from the Finding-5 ITS pre-window; the ITS is a different statistic with its own design, outside this envelope
+  name:CUTS: the paper's own six-cut naming of its window family; the derived product D_window_q x D_lag_q covers all six and the (12,4) combination the tuple omits, which is exactly the truncation this envelope measures
+  name:DEN_SEV: severity denominators cut the arrears stock and are the dimension of the separate severity space E1b; the flow-matched statistic has no stock denominator to cut
+  name:FULL_YEARS: the 2007-2025 index for the R(Y) display series and the R2 baseline framing; the reference year is definitional to C(Y) = R(2009)/R(Y) and alternative baselines are published as framing sensitivity (0.87 to 2.86), not cells of the convention space
+  name:SEC: sections A, B and C are the estimand's own components (the aggregate statistic is section C; the A/B pair is the retired segment contrast), not a specification knob
+  name:norm_years: the 2015-19 norm baseline of the R2 framing sensitivity; baseline choice is definitional to the named statistic, see the FULL_YEARS dismissal
+  name:out: the script's results-dictionary skeleton (metadata keys script/seed/reference_year), bookkeeping and not a specification choice
+  name:pool_years: alias of YEARS used for the pooled 2023-25 segment factors, quantities of the retired segment claim, not cells of the per-year aggregate statistic
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 1 not audited (L5), 1 runtime-derived dimension(s) (L3).
+
+VALIDATION: 15 published cells reproduced to 0.0015
+
+E2 2023: true [1.966, 4.204] over 10/12 cells (product 12, skipped 2); published [1.966, 3.761]
+    min at src=MLAR|w=4|l=4
+    max at src=UKF|w=4|l=0
+
+E2 2024: true [1.884, 2.615] over 10/12 cells (product 12, skipped 2); published [1.884, 2.222]
+    min at src=MLAR|w=8|l=4
+    max at src=UKF|w=4|l=4
+
+E2 2025: true [1.547, 1.869] over 10/12 cells (product 12, skipped 2); published [1.547, 1.812]
+    min at src=MLAR|w=4|l=4
+    max at src=UKF|w=8|l=4
+
+E2 ALL YEARS: [1.547, 4.204]
+
+E2 derived quantity: duration share of the log compression, 1 - ln(C_flow)/ln(C_stock), same source
+    2023: share [0.5%, 49.2%]  min src=UKF|w=4|l=0  max src=MLAR|w=4|l=4
+    2024: share [25.9%, 44.2%]  min src=UKF|w=4|l=4  max src=MLAR|w=8|l=4
+    2025: share [34.8%, 53.0%]  min src=UKF|w=8|l=4  max src=MLAR|w=4|l=4
+
+==============================================================================
+SPACE E2d
+==============================================================================
+CANDIDATE SPACE  UK-16  --  E2d flow-matched aggregate on the data-derived window grid, power floors from UK-37
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py
+      sha256 d1c9350a2e631dba  242 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E1 of this same run; added here only for the NUMERATORS source levels
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py
+      sha256 e5413f2de4670402  565 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E2 of this same run; added here for REF, YEARS and the estimator anchor
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py
+      sha256 400b6fe9d4036eb2  633 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E2 of this same run; added here for the window_inflow anchor
+
+DIMENSIONS DISCOVERED
+  D_ref_year  (1 levels, grid)
+      levels: ['2009']
+      from  04_attack.py:83 via module_literal (REF)  ->  REF = 2009
+  D_num_source  (2 levels, grid)
+      levels: ['MLAR_new_possessions_UK', 'UKFinance_lender_posses...']
+      from  03_headline.py:159 via dict_keys (NUMERATORS)  ->  NUMERATORS = {
+  D_window_q  (12 levels, grid)  [runtime-derived, L3]
+      levels: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
+      from  9x_redteam_fixes.py:86 via data_derived (every window length w for which a window of w quarters ending at 2009Q4 lies inside the MLAR span 2007Q1-2026Q1 (w <= 12); enumerated from the workbook's own quarter index [runtime-derived, limitation L3])  ->  def window_inflow(sec, end_q, nq):
+  D_lag_q  (12 levels, grid)  [runtime-derived, L3]
+      levels: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']
+      from  9x_redteam_fixes.py:86 via data_derived (every lag l for which some window ending l quarters before 2009Q4 lies inside the MLAR span (l <= 11); enumerated from the workbook's own quarter index [runtime-derived, limitation L3])  ->  def window_inflow(sec, end_q, nq):
+  D_year  (3 levels, stratum)
+      levels: ['2023', '2024', '2025']
+      from  04_attack.py:84 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+
+ADMISSIBILITY
+  full product over grid dimensions             288
+  = ADMISSIBLE CELLS                            288
+  x strata (3)                                 864 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 24 of 288 admissible cells (8.33%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 3 not audited (L5), 2 runtime-derived dimension(s) (L3).
+
+VALIDATION: 15 published cells reproduced to 0.0015
+
+E2d 2023: true [1.779, 5.113] over 156/288 cells (product 288, skipped 132); published [1.966, 3.761]
+    min at src=MLAR|w=1|l=7
+    max at src=UKF|w=1|l=0
+
+E2d 2024: true [1.273, 2.821] over 156/288 cells (product 288, skipped 132); published [1.884, 2.222]
+    min at src=MLAR|w=1|l=11
+    max at src=UKF|w=1|l=6
+
+E2d 2025: true [1.259, 2.351] over 156/288 cells (product 288, skipped 132); published [1.547, 1.812]
+    min at src=MLAR|w=1|l=4
+    max at src=UKF|w=1|l=9
+
+E2d ALL YEARS: [1.259, 5.113]
+
+E2d parity census: {'2023': {'n_cells': 156, 'n_at_or_below_1': 0, 'n_below_published_floor': 25}, '2024': {'n_cells': 156, 'n_at_or_below_1': 0, 'n_below_published_floor': 22}, '2025': {'n_cells': 156, 'n_at_or_below_1': 0, 'n_below_published_floor': 37}}
+
+==============================================================================
+SPACE E3
+==============================================================================
+CANDIDATE SPACE  UK-16  --  E3 fully attacked aggregate (flow-matched, inflow-mix standardised) -- retired by the reframe; envelope for the record
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py
+      sha256 d1c9350a2e631dba  242 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: audited in full in space E1 of this same run; added here only for the NUMERATORS source levels
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py
+      sha256 e5413f2de4670402  565 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py
+      sha256 400b6fe9d4036eb2  633 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_ref_year  (1 levels, grid)
+      levels: ['2009']
+      from  04_attack.py:83 via module_literal (REF)  ->  REF = 2009
+  D_num_source  (2 levels, grid)
+      levels: ['MLAR_new_possessions_UK', 'UKFinance_lender_posses...']
+      from  03_headline.py:159 via dict_keys (NUMERATORS)  ->  NUMERATORS = {
+  D_window_q  (3 levels, grid)
+      levels: ['4', '8', '12']
+      from  04_attack.py:180 via for_loop_levels (trailing windows in 04_attack.py)  ->  for nq in (4, 8, 12):
+      from  04_attack.py:409 via for_loop_levels (trailing windows in 04_attack.py)  ->  for nq in (4, 8, 12):
+      from  04_attack.py:423 via for_loop_levels (trailing windows in 04_attack.py)  ->  lag_vals_2025 = [combined_lag[nq]["2025"] for nq in (4, 8, 12)]
+      from  9x_redteam_fixes.py:481 via for_loop_levels (trailing and lagged windows in 9x_redteam_fixes.py)  ->  for nq in (4, 8):
+      from  ... and 3 further call sites
+  D_lag_q  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['0', '4']
+      from  9x_redteam_fixes.py:86 via data_derived (lag levels read from the pipeline's own window end-quarter expressions, as in space E2 [runtime-derived, limitation L3])  ->  def window_inflow(sec, end_q, nq):
+  D_mix_base  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['2009', 'year']
+      from  04_attack.py:269 via data_derived (mix-standardisation bases read from the pipeline's own result keys mix_at_2009 / mix_at_year in 9x_redteam_fixes.py (matching at09 / atY in 04_attack.py): inflow shares held at the reference year or at the comparison year [runtime-derived, limitation L3])  ->  def kitagawa(sh0, r0, sh1, r1):
+  D_year  (3 levels, stratum)
+      levels: ['2023', '2024', '2025']
+      from  04_attack.py:84 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+      from  9x_redteam_fixes.py:54 via module_literal (YEARS)  ->  YEARS = (2023, 2024, 2025)
+
+ADMISSIBILITY
+  full product over grid dimensions              24
+  - ukf_has_no_segment_split [not_published]            24 excluded
+        UK Finance publishes lender possessions for the whole market only; no split by MLAR regulatory section A or B exists in any public table, so segment rates cannot be formed from this numerator at all
+  = ADMISSIBLE CELLS                             12
+  x strata (3)                                  36 cell-strata
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 6 of 12 admissible cells (50.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  levels:025700c5c2: string keys reading already-computed trailing results into the published family summary; the windows themselves are D_window_q
+  levels:03d856e68a: the two segments enter the estimator jointly (shares and rates summed over both); the pair is the estimand of the retired contrast, not a knob
+  levels:1238188ee7: the pooled 2008-10 episode baseline of the retired pooled segment comparison; baseline choice is definitional, see FULL_YEARS
+  levels:1f53cea1ab: alternative baselines of the R2 framing sensitivity; baseline choice is definitional to the named statistic, see the FULL_YEARS dismissal
+  levels:41d9533c16: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:65b0e2dff2: Kitagawa mix-share convention labels; the mix share is published as unidentified across conventions with no point value, so there is no bound to envelope on it
+  levels:af764eb923: iteration over the reference year plus the comparison years to compute and print rates; the reference year is D_ref_year (definitional) and the comparison years are the D_year stratum
+  levels:bc91d03da2: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:bf31974fb2: indexing over the reference year and the current comparison year inside the estimator; not a specification choice
+  levels:c0f2116977: MLAR band item numbers composing a single severity denominator or the severity-mix display; the severity dimension is the DEN_SEV key set claimed in space E1b
+  levels:df06b710b1: segment labels of the retired segment contrast used for display and grouping; the segments are estimand components, not knobs
+  levels:e252a4bb00: segment labels of the retired segment contrast used for display and grouping; the segments are estimand components, not knobs
+  name:COVID: the five COVID quarters excluded from the Finding-5 ITS pre-window; the ITS is a different statistic with its own design, outside this envelope
+  name:CUTS: the paper's own six-cut naming of its window family; the derived product D_window_q x D_lag_q covers all six and the (12,4) combination the tuple omits, which is exactly the truncation this envelope measures
+  name:DEN_SEV: severity denominators cut the arrears stock and are the dimension of the separate severity space E1b; the flow-matched statistic has no stock denominator to cut
+  name:FULL_YEARS: the 2007-2025 index for the R(Y) display series and the R2 baseline framing; the reference year is definitional to C(Y) = R(2009)/R(Y) and alternative baselines are published as framing sensitivity (0.87 to 2.86), not cells of the convention space
+  name:SEC: sections A, B and C are the estimand's own components (the aggregate statistic is section C; the A/B pair is the retired segment contrast), not a specification knob
+  name:norm_years: the 2015-19 norm baseline of the R2 framing sensitivity; baseline choice is definitional to the named statistic, see the FULL_YEARS dismissal
+  name:out: the script's results-dictionary skeleton (metadata keys script/seed/reference_year), bookkeeping and not a specification choice
+  name:pool_years: alias of YEARS used for the pooled 2023-25 segment factors, quantities of the retired segment claim, not cells of the per-year aggregate statistic
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 1 not audited (L5), 2 runtime-derived dimension(s) (L3).
+
+VALIDATION: 24 published cells reproduced to 0.0015
+
+E3 2023: true [1.347, 3.831] over 10/12 cells (product 24, skipped 2); published [1.347, 3.426]
+    min at src=MLAR|w=8|l=4|mix=2009
+    max at src=MLAR|w=4|l=0|mix=year
+
+E3 2024: true [1.374, 2.421] over 10/12 cells (product 24, skipped 2); published [1.374, 1.803]
+    min at src=MLAR|w=8|l=4|mix=2009
+    max at src=MLAR|w=4|l=4|mix=year
+
+E3 2025: true [1.220, 2.116] over 10/12 cells (product 24, skipped 2); published [1.22, 1.425]
+    min at src=MLAR|w=4|l=4|mix=2009
+    max at src=MLAR|w=8|l=4|mix=year
+
+E3 ALL YEARS: [1.220, 3.831]
+
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/v2/_envelope.json
+==============================================================================
+ENVELOPE CHECK COMPLETE

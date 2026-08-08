@@ -41,9 +41,12 @@ now one benchmark, one rule version, one rule hash.
 
 ## Honest bottom line
 
-The benchmark is real, versioned, and reproducible: the split logic reproduces
-byte-identically from a fixed frame, the reference scale is regenerated per
-licensed download from the documented stratified sampling rule, and comparability
-is pinned on three axes (rule version, data release, zoo). No model is robust in
+The benchmark is real and versioned: the split logic reproduces byte-identically
+from a fixed frame (adversarially verified, attacks/V2-RUN.md A2), and
+comparability is pinned on three axes (rule version, data release, zoo). The
+earlier claim that the reference scale is regenerated per download is WITHDRAWN
+(A3: three frame-determining parameters and the sampling-stream quartet were
+unpinned in the shipped documents); rule v1.0.1 now pins them, and the
+end-to-end regeneration property is no longer asserted. No model is robust in
 absolute terms; the paper reports the boosted-tree cluster rather than a single
 winner (see the manuscript §4.4 and Appendix D).

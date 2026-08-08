@@ -51,7 +51,16 @@ if str(SHARED_CODE) not in sys.path:
 # The regime taxonomy is the shared canonical one the real pipeline uses.
 from gse_freddie import DEFAULT_REGIME_BINS  # noqa: E402
 
-VERSION = "creditshift-v1.0.0"
+VERSION = "creditshift-v1.0.1"
+# v1.0.1 (2026-08-07, adversarial audit A3): the rule object now PINS the
+# frame-preparation parameters the audit found absent from every shipped
+# document (keep_diagnostics, zb_codes, categorical_fields, d180_status, and
+# the sampling-stream quartet), and corrects the label.event description,
+# which wrongly included repurchase: zb code 96 (repurchase/defect) is NOT in
+# the credit-event set {02, 03, 09}. No partition-determining value changed;
+# the v1.0.0 description error and the missing pins are recorded as withdrawn
+# in attacks/WITHDRAWN.txt. run_creditshift_gse.py re-stamped byte-identical
+# computed values under this version.
 
 # Features, zoo and horizon mirror run_creditshift_gse.py exactly.
 FEATURES = ["credit_score", "mi_pct", "number_of_units", "original_cltv",
@@ -76,9 +85,13 @@ def canonical_rule() -> dict:
         "regime_bins_year": [[lo, hi, name] for lo, hi, name in DEFAULT_REGIME_BINS],
         "label": {
             "horizon_months": 36,
-            "event": ("default within horizon: 180 days past due (D180) OR a "
-                      "credit-event zero-balance code (short-sale/third-party, "
-                      "repurchase/charge-off, REO disposition)"),
+            "event": ("default within horizon: 180 days past due (D180, current "
+                      "loan delinquency status >= 6) OR a credit-event "
+                      "zero-balance code in {02, 03, 09} (third-party sale, "
+                      "short sale or charge-off, REO disposition); repurchase/"
+                      "defect (code 96) is NOT a credit event under this rule"),
+            "d180_status": 6,
+            "zb_codes": ["02", "03", "09"],
         },
         "observation_window": {
             "latest_reporting_month": 202509,
@@ -92,10 +105,30 @@ def canonical_rule() -> dict:
         "sampling": {
             "per_origination_quarter_cap": 50000,
             "seed": 0,
-            "note": ("the REFERENCE NUMBERS are computed on this stratified sample, "
-                     "regenerated per licensed download; the cap equalises quarters "
-                     "and re-weights within-regime time composition vs the full "
-                     "population, so full-population estimates may differ"),
+            "stream": ("one numpy.random.default_rng(0) generator advanced "
+                       "SEQUENTIALLY across origination quarters in "
+                       "discover_files order, drawing choice(n, k, "
+                       "replace=False) per quarter with the chosen indices "
+                       "np.sort-ed before selection; the generator family, the "
+                       "single shared stream, the quarter order and the index "
+                       "sort all determine which rows land in a quarter "
+                       "(regen_rich_sample.py)"),
+            "note": ("the reference numbers are computed on this stratified "
+                     "sample; the cap equalises quarters and re-weights "
+                     "within-regime time composition vs the full population, "
+                     "so full-population estimates may differ"),
+        },
+        "frame_preparation": {
+            "entry_point": ("gse_freddie.build_modelling_frame, called per "
+                            "origination quarter by regen_rich_sample.py"),
+            "keep_diagnostics": True,
+            "keep_diagnostics_note": ("REQUIRED: the documented signature default "
+                                      "is False, but default_period (from which "
+                                      "the 36-month label is computed) exists "
+                                      "only under True"),
+            "categorical_fields": ["first_time_homebuyer_flag", "occupancy_status",
+                                   "channel", "property_state", "property_type",
+                                   "loan_purpose", "amortization_type"],
         },
         "calm_partition": {
             "source_regime": "pre_gfc",

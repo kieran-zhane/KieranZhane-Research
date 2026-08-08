@@ -1,0 +1,765 @@
+{
+  "generated_by": "code/v2/envelope_check.py",
+  "statistic": "D = mean over the first B bootstrap-retrain survivals minus crisis-retrain survival, on the valid counterfactual set of the (model, action-cap) cell, thresholds per the rule of the cell",
+  "space": {
+    "tool": "candidate_space.py",
+    "version": "1.0",
+    "paper": "UK-M3",
+    "claim": "abstract recourse statistic: regime-effect drop D = bootstrap-mean survival minus crisis-retrain survival",
+    "sources": [
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
+        "sha256": "10349af7b141fd736bcc67c2f9ca7f7a9a8dfe15898f39b396af08d0cf1e8810",
+        "audited": true,
+        "alias": "T",
+        "n_lines": 469
+      },
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_referee.py",
+        "sha256": "f36c3dddb5e6f5b8ebccc1cc3d729b08ff9b1a927b3ef87d3da85b9fd7593254",
+        "audited": true,
+        "alias": "R",
+        "n_lines": 258
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "D_model",
+        "role": "grid",
+        "n_levels": 3,
+        "levels": [
+          "scorecard",
+          "gbm",
+          "mlp"
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "module_literal",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
+            "lineno": 87,
+            "detail": "MODELS",
+            "source_line": "MODELS = (\"scorecard\", \"gbm\", \"mlp\")"
+          }
+        ]
+      },
+      {
+        "name": "D_tau_rule",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          "raw",
+          "matched"
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "function_level",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
+            "lineno": 167,
+            "detail": "def fit_single_zoo() -> level 'raw'",
+            "source_line": "def fit_single_zoo(name, Xtr, ytr, base_zoo, seed):"
+          },
+          {
+            "extractor": "function_level",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_referee.py",
+            "lineno": 61,
+            "detail": "def matched_threshold() -> level 'matched'",
+            "source_line": "def matched_threshold(zoo, name, X_ref, reject_rate):"
+          }
+        ]
+      },
+      {
+        "name": "D_action_cap",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          1,
+          2
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "for_loop_levels",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
+            "lineno": 231,
+            "detail": "recourse escalation levels (1, 2)",
+            "source_line": "for level in (1, 2):"
+          }
+        ]
+      },
+      {
+        "name": "D_B",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          8,
+          10
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "module_literal",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
+            "lineno": 86,
+            "detail": "B_RETRAIN",
+            "source_line": "B_RETRAIN = 8              # within-regime bootstrap retrains (the baseline)"
+          },
+          {
+            "extractor": "module_literal",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_referee.py",
+            "lineno": 54,
+            "detail": "B_REFEREE",
+            "source_line": "B_REFEREE = 10          # pre-registered bootstrap count (was 8 in the temporal run)"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "counts": {
+      "n_product": 24,
+      "n_admissible": 24,
+      "n_inadmissible": 0,
+      "n_strata": 1,
+      "n_admissible_x_strata": 24,
+      "n_star_cells": 6
+    },
+    "dismissed": {
+      "name:METHODS": "attribution-method axis of the disagreement and stability tests; the recourse survival formula contains no attribution term, so it is not a lever of this claim",
+      "name:FEATURES": "the fixed ten-column feature schema applied jointly to every model and block; one schema used together, not alternative levels of a knob",
+      "name:GSE_PRIOR_SIGN": "declared economic-prior signs consumed by the monotonicity reporting, not by the recourse statistic",
+      "name:RECOURSE_DOWN": "the three lowered features are applied jointly as the single level-2 action; the level structure is already claimed by D_action_cap",
+      "name:MODELS": "the referee script iterates the identical three levels already claimed by D_model from the temporal source; one level set, one dimension",
+      "kw:seed": "distinct pinned draw seeds for distinct instance sets (disagreement SEED, stability SEED+1, recourse SEED+2), a disjoint-sampling device, not levels of one knob",
+      "kw:scaler": "scaler=shared on the base fit versus scaler=None (fresh refit) on every retrain is the released honest-retrain design; both are fixed roles of the comparison, not a grid",
+      "kw:size": "size= carries two callee-local symbols (the bootstrap resample length n and the instance cap n_cap), each a fixed function of pinned constants, not levels of one knob",
+      "levels:c009b8af98": "k parameterises the rank-overlap stability test; the recourse statistic has no k term"
+    },
+    "audit_off_reasons": {},
+    "unclaimed_constructs": [],
+    "limitations": {
+      "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+      "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+      "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+      "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+      "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+      "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+    }
+  },
+  "extremes": {
+    "claims": [
+      {
+        "paper": "UK-M3",
+        "claim": "abstract recourse statistic: regime-effect drop D = bootstrap-mean survival minus crisis-retrain survival",
+        "n_cells_evaluated": 24,
+        "n_cells_admissible": 24,
+        "n_cells_in_product": 24,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 0.09707446808510645,
+        "winning_cell": {
+          "D_model": "gbm",
+          "D_tau_rule": "matched",
+          "D_action_cap": 1,
+          "D_B": 8
+        },
+        "winning_cell_label": "D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8"
+      },
+      {
+        "paper": "UK-M3",
+        "claim": "abstract recourse statistic: regime-effect drop D = bootstrap-mean survival minus crisis-retrain survival",
+        "n_cells_evaluated": 24,
+        "n_cells_admissible": 24,
+        "n_cells_in_product": 24,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 0.42942176870748305,
+        "winning_cell": {
+          "D_model": "scorecard",
+          "D_tau_rule": "raw",
+          "D_action_cap": 2,
+          "D_B": 8
+        },
+        "winning_cell_label": "D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8"
+      }
+    ],
+    "min": {
+      "value": 0.09707446808510645,
+      "winning_cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "winning_cell_label": "D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8"
+    },
+    "max": {
+      "value": 0.42942176870748305,
+      "winning_cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "winning_cell_label": "D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8"
+    },
+    "n_cells_evaluated": 24,
+    "n_cells_admissible": 24,
+    "n_cells_in_product": 24,
+    "n_cells_skipped": 0,
+    "skipped_reasons": {},
+    "star_comparison": {
+      "base_cell": "D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8",
+      "n_star_cells_evaluated": 6,
+      "n_product_cells_evaluated": 24,
+      "star_share_of_space": 0.25,
+      "star_min": 0.1802455357142857,
+      "star_min_cell": "D_model=gbm | D_tau_rule=raw | D_action_cap=2 | D_B=8",
+      "star_max": 0.42942176870748305,
+      "star_max_cell": "D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8",
+      "true_min": 0.09707446808510645,
+      "true_min_cell": "D_model=gbm | D_tau_rule=matched | D_action_cap=1 | D_B=8",
+      "true_max": 0.42942176870748305,
+      "true_max_cell": "D_model=scorecard | D_tau_rule=raw | D_action_cap=2 | D_B=8",
+      "true_min_outside_star": true,
+      "true_max_outside_star": false,
+      "min_understated_by": 0.08317106762917925,
+      "max_understated_by": 0.0
+    }
+  },
+  "per_cell": [
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.09707446808510645,
+      "regime_survival": 0.7553191489361702,
+      "boot_mean": 0.8523936170212767,
+      "boot_std": 0.0877558827228533,
+      "z": 1.106187586212114,
+      "n_valid": 188,
+      "validity": 0.47
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.10851063829787233,
+      "regime_survival": 0.7553191489361702,
+      "boot_mean": 0.8638297872340426,
+      "boot_std": 0.08189416703794779,
+      "z": 1.3250105864999042,
+      "n_valid": 188,
+      "validity": 0.47
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.1188616071428572,
+      "regime_survival": 0.71875,
+      "boot_mean": 0.8376116071428572,
+      "boot_std": 0.09267929988273449,
+      "z": 1.2825043703745145,
+      "n_valid": 224,
+      "validity": 0.56
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.12544642857142863,
+      "regime_survival": 0.71875,
+      "boot_mean": 0.8441964285714286,
+      "boot_std": 0.08478500157661696,
+      "z": 1.4795827827881503,
+      "n_valid": 224,
+      "validity": 0.56
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.1329268292682927,
+      "regime_survival": 0.6869918699186992,
+      "boot_mean": 0.8199186991869919,
+      "boot_std": 0.0526277564179582,
+      "z": 2.52579319955456,
+      "n_valid": 246,
+      "validity": 0.615
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.1384615384615384,
+      "regime_survival": 0.6730769230769231,
+      "boot_mean": 0.8115384615384615,
+      "boot_std": 0.052959736855564626,
+      "z": 2.61446802198357,
+      "n_valid": 260,
+      "validity": 0.65
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.14735772357723576,
+      "regime_survival": 0.6869918699186992,
+      "boot_mean": 0.834349593495935,
+      "boot_std": 0.04213498463745503,
+      "z": 3.497277258913372,
+      "n_valid": 246,
+      "validity": 0.615
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.1514423076923076,
+      "regime_survival": 0.6730769230769231,
+      "boot_mean": 0.8245192307692307,
+      "boot_std": 0.04460284555228452,
+      "z": 3.395350808162751,
+      "n_valid": 260,
+      "validity": 0.65
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.17021276595744694,
+      "regime_survival": 0.6808510638297872,
+      "boot_mean": 0.8510638297872342,
+      "boot_std": 0.08675269377819199,
+      "z": 1.9620458863518917,
+      "n_valid": 188,
+      "validity": 0.47
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.1802455357142857,
+      "regime_survival": 0.65625,
+      "boot_mean": 0.8364955357142857,
+      "boot_std": 0.09181510687922562,
+      "z": 1.9631359352593494,
+      "n_valid": 224,
+      "validity": 0.56
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.1819148936170213,
+      "regime_survival": 0.6808510638297872,
+      "boot_mean": 0.8627659574468085,
+      "boot_std": 0.08118631501420816,
+      "z": 2.2407088384931,
+      "n_valid": 188,
+      "validity": 0.47
+    },
+    {
+      "cell": {
+        "D_model": "gbm",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.18705357142857137,
+      "regime_survival": 0.65625,
+      "boot_mean": 0.8433035714285714,
+      "boot_std": 0.08410055517118804,
+      "z": 2.224165715051712,
+      "n_valid": 224,
+      "validity": 0.56
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.2415730337078652,
+      "regime_survival": 0.7078651685393258,
+      "boot_mean": 0.949438202247191,
+      "boot_std": 0.02086986024832215,
+      "z": 11.575210894250556,
+      "n_valid": 178,
+      "validity": 0.445
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "matched",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.2457865168539326,
+      "regime_survival": 0.7078651685393258,
+      "boot_mean": 0.9536516853932584,
+      "boot_std": 0.02059393019468425,
+      "z": 11.934900940733282,
+      "n_valid": 178,
+      "validity": 0.445
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.2534013605442179,
+      "regime_survival": 0.6802721088435374,
+      "boot_mean": 0.9336734693877553,
+      "boot_std": 0.028508596282721434,
+      "z": 8.888594795451226,
+      "n_valid": 294,
+      "validity": 0.735
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.2540650406504066,
+      "regime_survival": 0.5691056910569106,
+      "boot_mean": 0.8231707317073171,
+      "boot_std": 0.05203410820747853,
+      "z": 4.882663495208926,
+      "n_valid": 246,
+      "validity": 0.615
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.25423076923076904,
+      "regime_survival": 0.5615384615384615,
+      "boot_mean": 0.8157692307692306,
+      "boot_std": 0.051728981953683334,
+      "z": 4.914667941047053,
+      "n_valid": 260,
+      "validity": 0.65
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "matched",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.261904761904762,
+      "regime_survival": 0.6802721088435374,
+      "boot_mean": 0.9421768707482994,
+      "boot_std": 0.025453451610707067,
+      "z": 10.289557813628349,
+      "n_valid": 294,
+      "validity": 0.735
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.2663461538461538,
+      "regime_survival": 0.5615384615384615,
+      "boot_mean": 0.8278846153846153,
+      "boot_std": 0.04508990033728213,
+      "z": 5.9070024962092935,
+      "n_valid": 260,
+      "validity": 0.65
+    },
+    {
+      "cell": {
+        "D_model": "mlp",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.2677845528455285,
+      "regime_survival": 0.5691056910569106,
+      "boot_mean": 0.836890243902439,
+      "boot_std": 0.04299333028742384,
+      "z": 6.228513842852022,
+      "n_valid": 246,
+      "validity": 0.615
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 10
+      },
+      "drop": 0.37584269662921344,
+      "regime_survival": 0.5730337078651685,
+      "boot_mean": 0.9488764044943819,
+      "boot_std": 0.01985460342367673,
+      "z": 18.929750879890094,
+      "n_valid": 178,
+      "validity": 0.445
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "raw",
+        "D_action_cap": 1,
+        "D_B": 8
+      },
+      "drop": 0.3806179775280899,
+      "regime_survival": 0.5730337078651685,
+      "boot_mean": 0.9536516853932584,
+      "boot_std": 0.018150067392303487,
+      "z": 20.970609601675115,
+      "n_valid": 178,
+      "validity": 0.445
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 10
+      },
+      "drop": 0.42006802721088454,
+      "regime_survival": 0.5136054421768708,
+      "boot_mean": 0.9336734693877553,
+      "boot_std": 0.028223095277427196,
+      "z": 14.883839744780033,
+      "n_valid": 294,
+      "validity": 0.735
+    },
+    {
+      "cell": {
+        "D_model": "scorecard",
+        "D_tau_rule": "raw",
+        "D_action_cap": 2,
+        "D_B": 8
+      },
+      "drop": 0.42942176870748305,
+      "regime_survival": 0.5136054421768708,
+      "boot_mean": 0.9430272108843538,
+      "boot_std": 0.0236112982600592,
+      "z": 18.187130753156918,
+      "n_valid": 294,
+      "validity": 0.735
+    }
+  ],
+  "published_envelope": {
+    "published_cells_drop_values": {
+      "raw_B8_cap2_scorecard": 0.42942176870748305,
+      "raw_B10_cap2_scorecard": 0.42006802721088454,
+      "matched_B10_cap2_scorecard": 0.2534013605442179,
+      "raw_B8_cap2_gbm": 0.1802455357142857,
+      "raw_B10_cap2_gbm": 0.18705357142857137,
+      "matched_B10_cap2_gbm": 0.12544642857142863,
+      "raw_B8_cap2_mlp": 0.2663461538461538,
+      "raw_B10_cap2_mlp": 0.25423076923076904,
+      "matched_B10_cap2_mlp": 0.1384615384615384
+    },
+    "published_min": 0.12544642857142863,
+    "published_max": 0.42942176870748305,
+    "abstract_sentences": [
+      "scorecard recourse survival falls from 0.943 to 0.514",
+      "leaves a threshold-independent collapse of 0.125 to 0.253"
+    ]
+  },
+  "true_min_below_published_min": true,
+  "true_max_above_published_max": false,
+  "reproduction_checks": [
+    {
+      "model": "scorecard",
+      "check": "raw_B8_drop",
+      "recomputed": 0.42942176870748305,
+      "published": 0.42942176870748305,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "raw_B8_bootmean",
+      "recomputed": 0.9430272108843538,
+      "published": 0.9430272108843538,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "raw_regime",
+      "recomputed": 0.5136054421768708,
+      "published": 0.5136054421768708,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "raw_B10_drop",
+      "recomputed": 0.42006802721088454,
+      "published": 0.42006802721088454,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "matched_B10_drop",
+      "recomputed": 0.2534013605442179,
+      "published": 0.2534013605442179,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "tau_gfc_matched",
+      "recomputed": 0.05873742552104552,
+      "published": 0.05873742552104552,
+      "match": true
+    },
+    {
+      "model": "scorecard",
+      "check": "validity",
+      "recomputed": 0.735,
+      "published": 0.735,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "raw_B8_drop",
+      "recomputed": 0.1802455357142857,
+      "published": 0.1802455357142857,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "raw_B8_bootmean",
+      "recomputed": 0.8364955357142857,
+      "published": 0.8364955357142857,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "raw_regime",
+      "recomputed": 0.65625,
+      "published": 0.65625,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "raw_B10_drop",
+      "recomputed": 0.18705357142857137,
+      "published": 0.18705357142857137,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "matched_B10_drop",
+      "recomputed": 0.12544642857142863,
+      "published": 0.12544642857142863,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "tau_gfc_matched",
+      "recomputed": 0.04767389598637817,
+      "published": 0.04767389598637817,
+      "match": true
+    },
+    {
+      "model": "gbm",
+      "check": "validity",
+      "recomputed": 0.56,
+      "published": 0.56,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "raw_B8_drop",
+      "recomputed": 0.2663461538461538,
+      "published": 0.2663461538461538,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "raw_B8_bootmean",
+      "recomputed": 0.8278846153846153,
+      "published": 0.8278846153846153,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "raw_regime",
+      "recomputed": 0.5615384615384615,
+      "published": 0.5615384615384615,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "raw_B10_drop",
+      "recomputed": 0.25423076923076904,
+      "published": 0.25423076923076904,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "matched_B10_drop",
+      "recomputed": 0.1384615384615384,
+      "published": 0.1384615384615384,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "tau_gfc_matched",
+      "recomputed": 0.06188244697323969,
+      "published": 0.06188244697323969,
+      "match": true
+    },
+    {
+      "model": "mlp",
+      "check": "validity",
+      "recomputed": 0.65,
+      "published": 0.65,
+      "match": true
+    }
+  ],
+  "runtime_s": 53.4
+}

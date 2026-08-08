@@ -1,0 +1,751 @@
+{
+  "tool": "candidate_space.py",
+  "paper": "UK-M2",
+  "published_bounds": {
+    "decay_lo_pp": 17.0,
+    "decay_hi_pp": 88.0,
+    "cov_floor": 0.03,
+    "decay_lo_cell": "gbm|gfc|0.1",
+    "decay_hi_cell": "mlp|covid_forbearance|0.1",
+    "cov_floor_cell": "mlp|covid_forbearance|0.1"
+  },
+  "spaces": {
+    "A": {
+      "space": {
+        "tool": "candidate_space.py",
+        "version": "1.0",
+        "paper": "UK-M2",
+        "claim": "abstract: default-class coverage decay across every regime boundary",
+        "sources": [
+          {
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+            "sha256": "e32cb6de2f663603294b491da4e5859fadb36b44c0c283efa6cb1802466cadd3",
+            "audited": true,
+            "alias": "bench",
+            "n_lines": 337
+          }
+        ],
+        "dimensions": [
+          {
+            "name": "D_model",
+            "role": "grid",
+            "n_levels": 5,
+            "levels": [
+              "logistic",
+              "mlp",
+              "gbm",
+              "xgboost",
+              "lightgbm"
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 92,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"logistic\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 96,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"mlp\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 102,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"gbm\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 106,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"xgboost\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 111,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"lightgbm\":"
+              }
+            ]
+          },
+          {
+            "name": "D_regime",
+            "role": "grid",
+            "n_levels": 4,
+            "levels": [
+              "gfc",
+              "post_gfc_calm",
+              "covid_forbearance",
+              "rate_shock"
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "module_literal",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 59,
+                "detail": "TEST_REGIMES",
+                "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
+              }
+            ]
+          },
+          {
+            "name": "D_alpha",
+            "role": "grid",
+            "n_levels": 2,
+            "levels": [
+              0.1,
+              0.2
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "module_literal",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 60,
+                "detail": "ALPHAS",
+                "source_line": "ALPHAS = (0.1, 0.2)"
+              }
+            ]
+          }
+        ],
+        "rules": [],
+        "counts": {
+          "n_product": 40,
+          "n_admissible": 40,
+          "n_inadmissible": 0,
+          "n_strata": 1,
+          "n_admissible_x_strata": 40,
+          "n_star_cells": 9
+        },
+        "dismissed": {
+          "name:FEATURES": "single fixed 10-column origination feature set; one level of the benchmark identity (rule-hashed), never varied",
+          "name:COLS": "parquet IO projection = FEATURES + label/date/regime bookkeeping columns; not a specification choice",
+          "name:results": "output serialisation dict; its keys are field names of the results JSON, not levels of any knob",
+          "levels:cdd6bdf600": "optional-dependency import probe adding xgboost and lightgbm to the zoo; membership is already claimed as levels of D_model via the make_model switch",
+          "levels:923682bea6": "the two classes of the binary label; the claim under test names the default class, and the nondefault and marginal arms are separate claims attacked by A4",
+          "levels:613138b31b": "log-line presentation order of the five adaptation strategies; the adaptation experiment is a distinct claim (A5's territory), not the decay statistic",
+          "kw:default": "argparse CLI defaults (frame path, seed count); the seed count anchors D_seed in space B, the path is IO plumbing",
+          "kw:random_state": "SEED and SEED+100 both derive from the single SEED=0 policy (+100 draws the disjoint adaptation slice); the seed dimension proper enters space B from the multiseed companion",
+          "kw:max_iter": "per-estimator optimiser iteration caps (2000 LBFGS / 300 MLP epochs / 300 boosting rounds); fixed hyperparameters riding on D_model, never independently varied",
+          "kw:alpha": "name collision of two quantities: the MLP weight-decay 1e-3 (fixed hyperparameter) and the conformal level a iterating ALPHAS, which is claimed as D_alpha",
+          "kw:type": "argparse argument coercion types (Path for --frame, int for --seeds); CLI plumbing, not a specification choice",
+          "kw:help": "argparse help strings; presentation text, not a specification choice"
+        },
+        "audit_off_reasons": {},
+        "unclaimed_constructs": [],
+        "limitations": {
+          "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+          "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+          "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+          "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+          "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+          "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+        }
+      },
+      "decay": {
+        "claims": [
+          {
+            "paper": "UK-M2",
+            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "n_cells_evaluated": 40,
+            "n_cells_admissible": 40,
+            "n_cells_in_product": 40,
+            "n_cells_skipped": 0,
+            "derived_by": "candidate_space.py v1.0",
+            "extreme": "minimum",
+            "value": 0.1673032262728431,
+            "winning_cell": {
+              "D_model": "gbm",
+              "D_regime": "gfc",
+              "D_alpha": 0.1
+            },
+            "winning_cell_label": "D_model=gbm | D_regime=gfc | D_alpha=0.1"
+          },
+          {
+            "paper": "UK-M2",
+            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "n_cells_evaluated": 40,
+            "n_cells_admissible": 40,
+            "n_cells_in_product": 40,
+            "n_cells_skipped": 0,
+            "derived_by": "candidate_space.py v1.0",
+            "extreme": "maximum",
+            "value": 0.8787485936527336,
+            "winning_cell": {
+              "D_model": "mlp",
+              "D_regime": "covid_forbearance",
+              "D_alpha": 0.1
+            },
+            "winning_cell_label": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1"
+          }
+        ],
+        "min": {
+          "value": 0.1673032262728431,
+          "winning_cell": {
+            "D_model": "gbm",
+            "D_regime": "gfc",
+            "D_alpha": 0.1
+          },
+          "winning_cell_label": "D_model=gbm | D_regime=gfc | D_alpha=0.1"
+        },
+        "max": {
+          "value": 0.8787485936527336,
+          "winning_cell": {
+            "D_model": "mlp",
+            "D_regime": "covid_forbearance",
+            "D_alpha": 0.1
+          },
+          "winning_cell_label": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1"
+        },
+        "n_cells_evaluated": 40,
+        "n_cells_admissible": 40,
+        "n_cells_in_product": 40,
+        "n_cells_skipped": 0,
+        "skipped_reasons": {},
+        "star_comparison": {
+          "base_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "n_star_cells_evaluated": 9,
+          "n_product_cells_evaluated": 40,
+          "star_share_of_space": 0.225,
+          "star_min": 0.1673032262728431,
+          "star_min_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "star_max": 0.609152536565029,
+          "star_max_cell": "D_model=gbm | D_regime=covid_forbearance | D_alpha=0.1",
+          "true_min": 0.1673032262728431,
+          "true_min_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "true_max": 0.8787485936527336,
+          "true_max_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1",
+          "true_min_outside_star": false,
+          "true_max_outside_star": true,
+          "min_understated_by": 0.0,
+          "max_understated_by": 0.2695960570877046
+        }
+      },
+      "decay_alpha01_slab": {
+        "min": 0.1673032262728431,
+        "min_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+        "max": 0.8787485936527336,
+        "max_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1",
+        "n": 20
+      },
+      "decay_n_cells_nonpositive": 0,
+      "cov_level": {
+        "claims": [
+          {
+            "paper": "UK-M2",
+            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "n_cells_evaluated": 40,
+            "n_cells_admissible": 40,
+            "n_cells_in_product": 40,
+            "n_cells_skipped": 0,
+            "derived_by": "candidate_space.py v1.0",
+            "extreme": "minimum",
+            "value": 0.011342155009451797,
+            "winning_cell": {
+              "D_model": "mlp",
+              "D_regime": "covid_forbearance",
+              "D_alpha": 0.2
+            },
+            "winning_cell_label": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2"
+          },
+          {
+            "paper": "UK-M2",
+            "claim": "abstract: default-class coverage decay across every regime boundary",
+            "n_cells_evaluated": 40,
+            "n_cells_admissible": 40,
+            "n_cells_in_product": 40,
+            "n_cells_skipped": 0,
+            "derived_by": "candidate_space.py v1.0",
+            "extreme": "maximum",
+            "value": 0.7632103688933201,
+            "winning_cell": {
+              "D_model": "gbm",
+              "D_regime": "gfc",
+              "D_alpha": 0.1
+            },
+            "winning_cell_label": "D_model=gbm | D_regime=gfc | D_alpha=0.1"
+          }
+        ],
+        "min": {
+          "value": 0.011342155009451797,
+          "winning_cell": {
+            "D_model": "mlp",
+            "D_regime": "covid_forbearance",
+            "D_alpha": 0.2
+          },
+          "winning_cell_label": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2"
+        },
+        "max": {
+          "value": 0.7632103688933201,
+          "winning_cell": {
+            "D_model": "gbm",
+            "D_regime": "gfc",
+            "D_alpha": 0.1
+          },
+          "winning_cell_label": "D_model=gbm | D_regime=gfc | D_alpha=0.1"
+        },
+        "n_cells_evaluated": 40,
+        "n_cells_admissible": 40,
+        "n_cells_in_product": 40,
+        "n_cells_skipped": 0,
+        "skipped_reasons": {},
+        "star_comparison": {
+          "base_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "n_star_cells_evaluated": 9,
+          "n_product_cells_evaluated": 40,
+          "star_share_of_space": 0.225,
+          "star_min": 0.32136105860113423,
+          "star_min_cell": "D_model=gbm | D_regime=covid_forbearance | D_alpha=0.1",
+          "star_max": 0.7632103688933201,
+          "star_max_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "true_min": 0.011342155009451797,
+          "true_min_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2",
+          "true_max": 0.7632103688933201,
+          "true_max_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+          "true_min_outside_star": true,
+          "true_max_outside_star": false,
+          "min_understated_by": 0.31001890359168244,
+          "max_understated_by": 0.0
+        }
+      },
+      "cov_level_alpha01_slab": {
+        "min": 0.024574669187145556,
+        "min_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1",
+        "max": 0.7632103688933201,
+        "max_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+        "n": 20
+      }
+    },
+    "B": {
+      "space": {
+        "tool": "candidate_space.py",
+        "version": "1.0",
+        "paper": "UK-M2",
+        "claim": "abstract: default-class coverage decay across every regime boundary (seed-extended)",
+        "sources": [
+          {
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+            "sha256": "e32cb6de2f663603294b491da4e5859fadb36b44c0c283efa6cb1802466cadd3",
+            "audited": true,
+            "alias": "bench",
+            "n_lines": 337
+          },
+          {
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
+            "sha256": "b753178b78a76f7a56f40a094cec560f542488d2f0bd50befa0f2644fa88bc8a",
+            "audited": true,
+            "alias": "multiseed",
+            "n_lines": 234
+          }
+        ],
+        "dimensions": [
+          {
+            "name": "D_model",
+            "role": "grid",
+            "n_levels": 5,
+            "levels": [
+              "logistic",
+              "mlp",
+              "gbm",
+              "xgboost",
+              "lightgbm"
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 92,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"logistic\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 96,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"mlp\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 102,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"gbm\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 106,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"xgboost\":"
+              },
+              {
+                "extractor": "comparison_literals",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 111,
+                "detail": "kind == ...",
+                "source_line": "if kind == \"lightgbm\":"
+              }
+            ]
+          },
+          {
+            "name": "D_regime",
+            "role": "grid",
+            "n_levels": 4,
+            "levels": [
+              "gfc",
+              "post_gfc_calm",
+              "covid_forbearance",
+              "rate_shock"
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "module_literal",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 59,
+                "detail": "TEST_REGIMES",
+                "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
+              },
+              {
+                "extractor": "module_literal",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
+                "lineno": 54,
+                "detail": "TEST_REGIMES",
+                "source_line": "TEST_REGIMES = [\"gfc\", \"post_gfc_calm\", \"covid_forbearance\", \"rate_shock\"]"
+              }
+            ]
+          },
+          {
+            "name": "D_alpha",
+            "role": "grid",
+            "n_levels": 2,
+            "levels": [
+              0.1,
+              0.2
+            ],
+            "runtime_derived": false,
+            "provenance": [
+              {
+                "extractor": "module_literal",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_creditshift_gse.py",
+                "lineno": 60,
+                "detail": "ALPHAS",
+                "source_line": "ALPHAS = (0.1, 0.2)"
+              }
+            ]
+          },
+          {
+            "name": "D_seed",
+            "role": "grid",
+            "n_levels": 6,
+            "levels": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "runtime_derived": true,
+            "provenance": [
+              {
+                "extractor": "data_derived",
+                "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM2-creditshift-benchmark/code/run_multiseed_ci.py",
+                "lineno": 42,
+                "detail": "seed levels 0..N-1 as executed and shipped in results/creditshift_multiseed.json['seeds'] (--seeds default 6) [runtime-derived, limitation L3]",
+                "source_line": "_ap.add_argument(\"--seeds\", type=int, default=6, help=\"number of seeds (0..seeds-1)\")"
+              }
+            ]
+          }
+        ],
+        "rules": [],
+        "counts": {
+          "n_product": 240,
+          "n_admissible": 240,
+          "n_inadmissible": 0,
+          "n_strata": 1,
+          "n_admissible_x_strata": 240,
+          "n_star_cells": 14
+        },
+        "dismissed": {
+          "name:FEATURES": "single fixed 10-column origination feature set; one level of the benchmark identity (rule-hashed), never varied",
+          "name:COLS": "parquet IO projection = FEATURES + label/date/regime bookkeeping columns; not a specification choice",
+          "name:results": "output serialisation dict; its keys are field names of the results JSON, not levels of any knob",
+          "levels:cdd6bdf600": "optional-dependency import probe adding xgboost and lightgbm to the zoo; membership is already claimed as levels of D_model via the make_model switch",
+          "levels:923682bea6": "the two classes of the binary label; the claim under test names the default class, and the nondefault and marginal arms are separate claims attacked by A4",
+          "levels:613138b31b": "log-line presentation order of the five adaptation strategies; the adaptation experiment is a distinct claim (A5's territory), not the decay statistic",
+          "kw:default": "argparse CLI defaults (frame path, seed count); the seed count anchors D_seed in space B, the path is IO plumbing",
+          "kw:random_state": "SEED and SEED+100 both derive from the single SEED=0 policy (+100 draws the disjoint adaptation slice); the seed dimension proper enters space B from the multiseed companion",
+          "kw:max_iter": "per-estimator optimiser iteration caps (2000 LBFGS / 300 MLP epochs / 300 boosting rounds); fixed hyperparameters riding on D_model, never independently varied",
+          "kw:alpha": "name collision of two quantities: the MLP weight-decay 1e-3 (fixed hyperparameter) and the conformal level a iterating ALPHAS, which is claimed as D_alpha",
+          "kw:type": "argparse argument coercion types (Path for --frame, int for --seeds); CLI plumbing, not a specification choice",
+          "kw:help": "argparse help strings; presentation text, not a specification choice"
+        },
+        "audit_off_reasons": {},
+        "unclaimed_constructs": [],
+        "limitations": {
+          "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+          "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+          "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+          "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+          "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+          "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+        }
+      },
+      "coverage_refusal": "UK-M2: the statistic was computable on only 60 of 240 admissible cells (25.0%, floor 50%). Extremes over a fraction of the space are not bounds over the space. Commonest reasons: [('never computed by the paper: the multiseed companion refits only the gbm at alpha 0.1 (a star arm through the seed dimension)', 180)]"
+    },
+    "B_strata": {
+      "D_model=gbm": {
+        "claims": [
+          {
+            "paper": "UK-M2",
+            "claim": "seed-extended decay, per-model strata",
+            "n_cells_evaluated": 28,
+            "n_cells_admissible": 48,
+            "n_cells_in_product": 48,
+            "n_cells_skipped": 20,
+            "derived_by": "candidate_space.py v1.0",
+            "stratum": {
+              "D_model": "gbm"
+            },
+            "extreme": "minimum",
+            "value": 0.16403164646156776,
+            "winning_cell": {
+              "D_regime": "gfc",
+              "D_alpha": 0.1,
+              "D_seed": 3
+            },
+            "winning_cell_label": "D_regime=gfc | D_alpha=0.1 | D_seed=3"
+          },
+          {
+            "paper": "UK-M2",
+            "claim": "seed-extended decay, per-model strata",
+            "n_cells_evaluated": 28,
+            "n_cells_admissible": 48,
+            "n_cells_in_product": 48,
+            "n_cells_skipped": 20,
+            "derived_by": "candidate_space.py v1.0",
+            "stratum": {
+              "D_model": "gbm"
+            },
+            "extreme": "maximum",
+            "value": 0.78286700357451,
+            "winning_cell": {
+              "D_regime": "covid_forbearance",
+              "D_alpha": 0.1,
+              "D_seed": 2
+            },
+            "winning_cell_label": "D_regime=covid_forbearance | D_alpha=0.1 | D_seed=2"
+          }
+        ],
+        "min": {
+          "value": 0.16403164646156776,
+          "winning_cell": {
+            "D_regime": "gfc",
+            "D_alpha": 0.1,
+            "D_seed": 3
+          },
+          "winning_cell_label": "D_regime=gfc | D_alpha=0.1 | D_seed=3"
+        },
+        "max": {
+          "value": 0.78286700357451,
+          "winning_cell": {
+            "D_regime": "covid_forbearance",
+            "D_alpha": 0.1,
+            "D_seed": 2
+          },
+          "winning_cell_label": "D_regime=covid_forbearance | D_alpha=0.1 | D_seed=2"
+        },
+        "n_cells_evaluated": 28,
+        "n_cells_admissible": 48,
+        "n_cells_in_product": 48,
+        "n_cells_skipped": 20,
+        "skipped_reasons": {
+          "never computed by the paper: the multiseed companion refits only the gbm at alpha 0.1 (a star arm through the seed dimension)": 20
+        }
+      }
+    },
+    "B_strata_unboundable": [
+      "logistic",
+      "mlp",
+      "xgboost",
+      "lightgbm"
+    ]
+  },
+  "gbm_seed_decays_alpha01": [
+    {
+      "seed": 0,
+      "regime": "gfc",
+      "decay": 0.1673032262728431
+    },
+    {
+      "seed": 0,
+      "regime": "post_gfc_calm",
+      "decay": 0.47907474624529983
+    },
+    {
+      "seed": 0,
+      "regime": "covid_forbearance",
+      "decay": 0.609152536565029
+    },
+    {
+      "seed": 0,
+      "regime": "rate_shock",
+      "decay": 0.41051359516616315
+    },
+    {
+      "seed": 1,
+      "regime": "gfc",
+      "decay": 0.19666797590992402
+    },
+    {
+      "seed": 1,
+      "regime": "post_gfc_calm",
+      "decay": 0.5461558307533539
+    },
+    {
+      "seed": 1,
+      "regime": "covid_forbearance",
+      "decay": 0.7390350877192982
+    },
+    {
+      "seed": 1,
+      "regime": "rate_shock",
+      "decay": 0.4982057416267942
+    },
+    {
+      "seed": 2,
+      "regime": "gfc",
+      "decay": 0.2087660193444295
+    },
+    {
+      "seed": 2,
+      "regime": "post_gfc_calm",
+      "decay": 0.6251731027121705
+    },
+    {
+      "seed": 2,
+      "regime": "covid_forbearance",
+      "decay": 0.78286700357451
+    },
+    {
+      "seed": 2,
+      "regime": "rate_shock",
+      "decay": 0.5283794332974661
+    },
+    {
+      "seed": 3,
+      "regime": "gfc",
+      "decay": 0.16403164646156776
+    },
+    {
+      "seed": 3,
+      "regime": "post_gfc_calm",
+      "decay": 0.40829797265440837
+    },
+    {
+      "seed": 3,
+      "regime": "covid_forbearance",
+      "decay": 0.44874547695733435
+    },
+    {
+      "seed": 3,
+      "regime": "rate_shock",
+      "decay": 0.2763090293198186
+    },
+    {
+      "seed": 4,
+      "regime": "gfc",
+      "decay": 0.19103125442360158
+    },
+    {
+      "seed": 4,
+      "regime": "post_gfc_calm",
+      "decay": 0.4259749599555424
+    },
+    {
+      "seed": 4,
+      "regime": "covid_forbearance",
+      "decay": 0.49972625739105037
+    },
+    {
+      "seed": 4,
+      "regime": "rate_shock",
+      "decay": 0.3256011762275659
+    },
+    {
+      "seed": 5,
+      "regime": "gfc",
+      "decay": 0.17054473304473305
+    },
+    {
+      "seed": 5,
+      "regime": "post_gfc_calm",
+      "decay": 0.390343306482547
+    },
+    {
+      "seed": 5,
+      "regime": "covid_forbearance",
+      "decay": 0.4098663803388214
+    },
+    {
+      "seed": 5,
+      "regime": "rate_shock",
+      "decay": 0.30246704967894567
+    }
+  ],
+  "seed0_crosscheck": [
+    {
+      "regime": "gfc",
+      "multiseed_seed0": 0.1673032262728431,
+      "reference": 0.1673032262728431,
+      "abs_diff": 0.0
+    },
+    {
+      "regime": "post_gfc_calm",
+      "multiseed_seed0": 0.47907474624529983,
+      "reference": 0.47907474624529983,
+      "abs_diff": 0.0
+    },
+    {
+      "regime": "covid_forbearance",
+      "multiseed_seed0": 0.609152536565029,
+      "reference": 0.609152536565029,
+      "abs_diff": 0.0
+    },
+    {
+      "regime": "rate_shock",
+      "multiseed_seed0": 0.41051359516616315,
+      "reference": 0.41051359516616315,
+      "abs_diff": 0.0
+    }
+  ],
+  "comparison": {
+    "published_decay_pp": [
+      17.0,
+      88.0
+    ],
+    "spaceA_true_decay_pp": [
+      16.73032262728431,
+      87.87485936527337
+    ],
+    "spaceA_min_cell": "D_model=gbm | D_regime=gfc | D_alpha=0.1",
+    "spaceA_max_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.1",
+    "spaceB_computed_min_decay_pp": 16.403164646156775,
+    "spaceB_min_cell": "gbm|gfc|0.1|seed3",
+    "published_cov_floor": 0.03,
+    "spaceA_true_cov_floor": 0.011342155009451797,
+    "spaceA_cov_floor_cell": "D_model=mlp | D_regime=covid_forbearance | D_alpha=0.2"
+  }
+}
