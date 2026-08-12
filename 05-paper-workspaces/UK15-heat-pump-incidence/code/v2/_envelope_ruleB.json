@@ -1,0 +1,21 @@
+{
+  "rule_B_min": {
+    "value": -0.071681,
+    "cell": [
+      "households_dwelling_stock",
+      "observed_switchers_only",
+      "imd_gas_rural_stock",
+      "property_level_reweight"
+    ]
+  },
+  "rule_B_max": {
+    "value": 0.153125,
+    "cell": [
+      "bus_window_lodgements",
+      "no_prior_certificate_only",
+      "none",
+      "off"
+    ]
+  },
+  "rule_B_outside": 44
+}

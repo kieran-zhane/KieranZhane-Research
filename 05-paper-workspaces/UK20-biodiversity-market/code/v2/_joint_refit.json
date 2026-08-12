@@ -1,0 +1,29 @@
+{
+ "date": "2026-08-08",
+ "seed": 0,
+ "workbook_g4_sheet": "G-4 Temporal multipliers",
+ "n_tau": 33,
+ "max_dev_from_0965_powers": 4.823386134944485e-11,
+ "n_parcels": 207,
+ "multi_buyer_units": 839.6,
+ "parcels_all_buyers_fit": 202,
+ "share_parcels_infeasible": 0.0242,
+ "share_units_infeasible_parcels": 0.0354,
+ "share_units_dropped": 0.0354,
+ "covered_units": 809.84,
+ "m_point_identified_share_allocations": 0.3048,
+ "m_point_identified_share_units": 0.7233,
+ "H_spatial_bounds_covered": [
+  0.7976,
+  0.8814
+ ],
+ "H_composite_kmin_convention": 0.7526,
+ "H_m_kmin_convention": 0.798,
+ "m_set_size_units": {
+  "1": 585.76,
+  "2": 179.69,
+  "3": 44.39
+ },
+ "parcels_with_wholesale_k_shift": 0,
+ "runtime_s": 4.3
+}

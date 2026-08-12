@@ -1,0 +1,743 @@
+{
+ "tool": "candidate_space.py v1.0 via code/v2/11_envelope.py",
+ "date": "2026-08-08",
+ "seed": 0,
+ "published_range_H": [
+  0.834,
+  0.906
+ ],
+ "published_overdelivery": {
+  "imputed": 14.17,
+  "direct": 19.18,
+  "within": 28.41,
+  "assumption_free_floor": 9.33
+ },
+ "reproduction_checks": {
+  "base_H": 0.8872096092925027,
+  "within_parcel_H": 0.8342879171714945,
+  "imputed_H": 0.9061552364677165,
+  "base_over": 19.18212902901395,
+  "imputed_over": 14.170303863602406,
+  "within_over": 28.411515381445973
+ },
+ "S1_H": {
+  "claims": [
+   {
+    "paper": "UK-20",
+    "claim": "abstract H against the published cut range 0.834 to 0.906",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 360,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.5756956892245306,
+    "winning_cell": {
+     "D_tiebreak": "lowest",
+     "D_weight": "conveyed value u/m",
+     "D_coverage": "directly recovered",
+     "D_precision": 0.005,
+     "D_currency": [
+      "areas"
+     ]
+    },
+    "winning_cell_label": "D_tiebreak=lowest | D_weight=conveyed value u/m | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)"
+   },
+   {
+    "paper": "UK-20",
+    "claim": "abstract H against the published cut range 0.834 to 0.906",
+    "n_cells_evaluated": 360,
+    "n_cells_admissible": 360,
+    "n_cells_in_product": 360,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.9403910526177067,
+    "winning_cell": {
+     "D_tiebreak": "highest",
+     "D_weight": "credited units u",
+     "D_coverage": "directly recovered",
+     "D_precision": 0.005,
+     "D_currency": [
+      "areas",
+      "hedgerows",
+      "watercourses"
+     ]
+    },
+    "winning_cell_label": "D_tiebreak=highest | D_weight=credited units u | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco..."
+   }
+  ],
+  "min": {
+   "value": 0.5756956892245306,
+   "winning_cell": {
+    "D_tiebreak": "lowest",
+    "D_weight": "conveyed value u/m",
+    "D_coverage": "directly recovered",
+    "D_precision": 0.005,
+    "D_currency": [
+     "areas"
+    ]
+   },
+   "winning_cell_label": "D_tiebreak=lowest | D_weight=conveyed value u/m | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)"
+  },
+  "max": {
+   "value": 0.9403910526177067,
+   "winning_cell": {
+    "D_tiebreak": "highest",
+    "D_weight": "credited units u",
+    "D_coverage": "directly recovered",
+    "D_precision": 0.005,
+    "D_currency": [
+     "areas",
+     "hedgerows",
+     "watercourses"
+    ]
+   },
+   "winning_cell_label": "D_tiebreak=highest | D_weight=credited units u | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco..."
+  },
+  "n_cells_evaluated": 360,
+  "n_cells_admissible": 360,
+  "n_cells_in_product": 360,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_tiebreak=highest | D_weight=credited units u | D_coverage=directly recovered | D_precision=None | D_currency=('areas',)",
+   "n_star_cells_evaluated": 13,
+   "n_product_cells_evaluated": 360,
+   "star_share_of_space": 0.03611111111111111,
+   "star_min": 0.7151125762468604,
+   "star_min_cell": "D_tiebreak=lowest | D_weight=credited units u | D_coverage=directly recovered | D_precision=None | D_currency=('areas',)",
+   "star_max": 0.9344593250966186,
+   "star_max_cell": "D_tiebreak=highest | D_weight=credited units u | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)",
+   "true_min": 0.5756956892245306,
+   "true_min_cell": "D_tiebreak=lowest | D_weight=conveyed value u/m | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)",
+   "true_max": 0.9403910526177067,
+   "true_max_cell": "D_tiebreak=highest | D_weight=credited units u | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco...",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.1394168870223298,
+   "max_understated_by": 0.00593172752108817
+  }
+ },
+ "S1_space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-20",
+  "claim": "abstract H against the published cut range 0.834 to 0.906",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/08_ladder.py",
+    "sha256": "37d097d52c8a28ca332ce721a4c5898935728a11c9f7d1c7ec5e75967281c411",
+    "audited": true,
+    "alias": "a8",
+    "n_lines": 379
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/09_ladder_attack.py",
+    "sha256": "00c7edcc89367a5b28f95fe8ed627d9a560d75b179e4a5390b6cab60f0093338",
+    "audited": true,
+    "alias": "a9",
+    "n_lines": 504
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+    "sha256": "d1a1a76db0764c5303929eb8babcdff0a0921f73feb429fc7a32569311fffeaf",
+    "audited": true,
+    "alias": "lib",
+    "n_lines": 291
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+    "sha256": "99d94a93822c5b601e05daa656e995a610fff6e81b24e00a95faba01c887263e",
+    "audited": true,
+    "alias": "a2",
+    "n_lines": 240
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_tiebreak",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "highest",
+     "lowest",
+     "mid"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 29,
+      "detail": "TIEBREAKS",
+      "source_line": "TIEBREAKS = [\"highest\", \"lowest\", \"mid\"]"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+      "lineno": 120,
+      "detail": "tiebreak == ...",
+      "source_line": "if tiebreak == \"highest\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+      "lineno": 122,
+      "detail": "tiebreak == ...",
+      "source_line": "if tiebreak == \"lowest\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+      "lineno": 96,
+      "detail": "tiebreak == ...",
+      "source_line": "if tiebreak == \"highest\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+      "lineno": 99,
+      "detail": "tiebreak == ...",
+      "source_line": "elif tiebreak == \"lowest\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/lib_ladder.py",
+      "lineno": 102,
+      "detail": "tiebreak == ...",
+      "source_line": "elif tiebreak == \"mid\":"
+     }
+    ]
+   },
+   {
+    "name": "D_weight",
+    "role": "grid",
+    "n_levels": 4,
+    "levels": [
+     "credited units u",
+     "conveyed value u/m",
+     "conveyed hectares h",
+     "unweighted allocation count"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 30,
+      "detail": "WEIGHTS",
+      "source_line": "WEIGHTS = [\"credited units u\", \"conveyed value u/m\", \"conveyed hectares h\","
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 39,
+      "detail": "weight == ...",
+      "source_line": "if weight == \"credited units u\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 41,
+      "detail": "weight == ...",
+      "source_line": "elif weight == \"conveyed value u/m\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 43,
+      "detail": "weight == ...",
+      "source_line": "elif weight == \"conveyed hectares h\":"
+     }
+    ]
+   },
+   {
+    "name": "D_coverage",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "within-parcel identified only",
+     "directly recovered",
+     "geography imputed"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 32,
+      "detail": "COVERAGE",
+      "source_line": "COVERAGE = [\"within-parcel identified only\", \"directly recovered\", \"geography imputed\"]"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 61,
+      "detail": "cov == ...",
+      "source_line": "if cov == \"within-parcel identified only\":"
+     },
+     {
+      "extractor": "comparison_literals",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 63,
+      "detail": "cov == ...",
+      "source_line": "elif cov == \"directly recovered\":"
+     }
+    ]
+   },
+   {
+    "name": "D_precision",
+    "role": "grid",
+    "n_levels": 5,
+    "levels": [
+     null,
+     0.05,
+     0.02,
+     0.01,
+     0.005
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 33,
+      "detail": "PRECISION",
+      "source_line": "PRECISION = [None, 0.05, 0.02, 0.01, 0.005]"
+     },
+     {
+      "extractor": "for_loop_levels",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/09_ladder_attack.py",
+      "lineno": 161,
+      "detail": "loop over `thr`",
+      "source_line": "for thr in (0.05, 0.02, 0.01, 0.005):"
+     }
+    ]
+   },
+   {
+    "name": "D_currency",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     [
+      "areas"
+     ],
+     [
+      "areas",
+      "hedgerows",
+      "watercourses"
+     ]
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
+      "lineno": 34,
+      "detail": "CURRENCY",
+      "source_line": "CURRENCY = [(\"areas\",), (\"areas\", \"hedgerows\", \"watercourses\")]"
+     }
+    ]
+   }
+  ],
+  "rules": [],
+  "counts": {
+   "n_product": 360,
+   "n_admissible": 360,
+   "n_inadmissible": 0,
+   "n_strata": 1,
+   "n_admissible_x_strata": 360,
+   "n_star_cells": 13
+  },
+  "dismissed": {
+   "name:CUTS": "the three CUTS keys are the coverage dimension, already claimed by D_coverage from 04_a2.py COVERAGE; the labels differ only in wording ('geography-imputed, whole register' vs 'geography imputed')",
+   "name:MODULE_UNIT_FIELD": "the module set is the unit-currency dimension, claimed by D_currency from 04_a2.py CURRENCY; this dict is the per-module field lookup that implements it",
+   "08_ladder.py:99": "rows 4 to 6 of workbook sheet G-3 are where the statute prints its three spatial rungs; fixed by the workbook layout, not a specification choice",
+   "08_ladder.py:349": "bootstrap draw index over NBOOT = 4000 replicates; affects the interval, never the point estimate the envelope bounds",
+   "name:ci": "the 2.5th and 97.5th percentile pair of the bootstrap interval; reporting convention, not a specification of H",
+   "09_ladder_attack.py:124": "permutation placebo draw index (NPERM = 200); the placebo tests reproduction rate and no draw enters H",
+   "09_ladder_attack.py:140": "the 1b candidate-ladder lattice for x: refits of the REPRODUCTION RATE under non-statutory ladders {1,x,y}. A different ladder names a different estimand, not a cell of H, whose rungs are read from the statutory workbook; the lattice's own defect (no point between decision boundaries) is already adjudicated OVERTURNED under A4",
+   "09_ladder_attack.py:141": "the 1b candidate-ladder lattice for y; same judgement as the x lattice above",
+   "09_ladder_attack.py:176": "the 1d rung-necessity ladder family ({1}, {1,0.75}, ...); reproduction-rate refits under restricted ladders, a different estimand from H for the same reason as the 1b lattice",
+   "09_ladder_attack.py:168": "40 placebo permutation draws inside the rounding subsample test; no draw enters H",
+   "09_ladder_attack.py:233": "the 3x3 stencil of the boundary-vertex hash used to detect neighbouring polygons; an implementation detail of the neighbour build, whose real knob (the vertex tolerance) is swept as D_neigh_tol in the S3 imputed-cut space",
+   "kw:n": "pandas .agg output column construction (n=('m','size') etc.); presentation of tables, not a specification",
+   "kw:labels": "pd.cut/qcut label formatting for the distance-band and decile tables; presentation, not a specification",
+   "kw:axis": "numpy axis argument inside the vertex hash; not a level of anything",
+   "name:verdicts": "the printed verdict strings of the v1 attack script; reporting, not a specification",
+   "name:res": "the JSON output container of 04_a2.py; reporting, not a specification",
+   "kw:covered": "an empty-frame fill (covered=False) for the degenerate case of no Stage A rows; bookkeeping, not a level",
+   "04_a2.py:108": "bisection iterations that tune the synthetic control registers to a target true H; control machinery, no effect on the real register",
+   "kw:seed": "SEED is fixed at 0 by the house rule throughout; the second distinct token is the same seed passed through a name"
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ },
+ "S2_overdelivery": {
+  "claims": [
+   {
+    "paper": "UK-20",
+    "claim": "over-delivery percentage against the published 14.2 / 19.2 / 28.4",
+    "n_cells_evaluated": 90,
+    "n_cells_admissible": 90,
+    "n_cells_in_product": 90,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 8.60328310605456,
+    "winning_cell": {
+     "D_tiebreak": "highest",
+     "D_coverage": "geography imputed",
+     "D_precision": 0.005,
+     "D_currency": [
+      "areas",
+      "hedgerows",
+      "watercourses"
+     ]
+    },
+    "winning_cell_label": "D_tiebreak=highest | D_coverage=geography imputed | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco..."
+   },
+   {
+    "paper": "UK-20",
+    "claim": "over-delivery percentage against the published 14.2 / 19.2 / 28.4",
+    "n_cells_evaluated": 90,
+    "n_cells_admissible": 90,
+    "n_cells_in_product": 90,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 73.70288135160656,
+    "winning_cell": {
+     "D_tiebreak": "lowest",
+     "D_coverage": "directly recovered",
+     "D_precision": 0.005,
+     "D_currency": [
+      "areas"
+     ]
+    },
+    "winning_cell_label": "D_tiebreak=lowest | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)"
+   }
+  ],
+  "min": {
+   "value": 8.60328310605456,
+   "winning_cell": {
+    "D_tiebreak": "highest",
+    "D_coverage": "geography imputed",
+    "D_precision": 0.005,
+    "D_currency": [
+     "areas",
+     "hedgerows",
+     "watercourses"
+    ]
+   },
+   "winning_cell_label": "D_tiebreak=highest | D_coverage=geography imputed | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco..."
+  },
+  "max": {
+   "value": 73.70288135160656,
+   "winning_cell": {
+    "D_tiebreak": "lowest",
+    "D_coverage": "directly recovered",
+    "D_precision": 0.005,
+    "D_currency": [
+     "areas"
+    ]
+   },
+   "winning_cell_label": "D_tiebreak=lowest | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)"
+  },
+  "n_cells_evaluated": 90,
+  "n_cells_admissible": 90,
+  "n_cells_in_product": 90,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_tiebreak=highest | D_coverage=directly recovered | D_precision=None | D_currency=('areas',)",
+   "n_star_cells_evaluated": 10,
+   "n_product_cells_evaluated": 90,
+   "star_share_of_space": 0.1111111111111111,
+   "star_min": 11.062793752437239,
+   "star_min_cell": "D_tiebreak=highest | D_coverage=directly recovered | D_precision=0.01 | D_currency=('areas',)",
+   "star_max": 52.67073316588926,
+   "star_max_cell": "D_tiebreak=lowest | D_coverage=directly recovered | D_precision=None | D_currency=('areas',)",
+   "true_min": 8.60328310605456,
+   "true_min_cell": "D_tiebreak=highest | D_coverage=geography imputed | D_precision=0.005 | D_currency=('areas', 'hedgerows', 'waterco...",
+   "true_max": 73.70288135160656,
+   "true_max_cell": "D_tiebreak=lowest | D_coverage=directly recovered | D_precision=0.005 | D_currency=('areas',)",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 2.459510646382679,
+   "max_understated_by": 21.032148185717304
+  }
+ },
+ "S3_imputed_H": {
+  "claims": [
+   {
+    "paper": "UK-20",
+    "claim": "geography-imputed H (the abstract's 0.906 and 14.2 per cent)",
+    "n_cells_evaluated": 81,
+    "n_cells_admissible": 81,
+    "n_cells_in_product": 81,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.8892691677337704,
+    "winning_cell": {
+     "D_membership": "modal",
+     "D_neigh_tol": [
+      250.0,
+      500.0
+     ],
+     "D_imp_stat": "median"
+    },
+    "winning_cell_label": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+   },
+   {
+    "paper": "UK-20",
+    "claim": "geography-imputed H (the abstract's 0.906 and 14.2 per cent)",
+    "n_cells_evaluated": 81,
+    "n_cells_admissible": 81,
+    "n_cells_in_product": 81,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.9100954233383981,
+    "winning_cell": {
+     "D_membership": "intersect",
+     "D_neigh_tol": [
+      250.0,
+      500.0
+     ],
+     "D_imp_stat": "median"
+    },
+    "winning_cell_label": "D_membership=intersect | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+   }
+  ],
+  "min": {
+   "value": 0.8892691677337704,
+   "winning_cell": {
+    "D_membership": "modal",
+    "D_neigh_tol": [
+     250.0,
+     500.0
+    ],
+    "D_imp_stat": "median"
+   },
+   "winning_cell_label": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+  },
+  "max": {
+   "value": 0.9100954233383981,
+   "winning_cell": {
+    "D_membership": "intersect",
+    "D_neigh_tol": [
+     250.0,
+     500.0
+    ],
+    "D_imp_stat": "median"
+   },
+   "winning_cell_label": "D_membership=intersect | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+  },
+  "n_cells_evaluated": 81,
+  "n_cells_admissible": 81,
+  "n_cells_in_product": 81,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_membership=min1 | D_neigh_tol=(250.0, 500.0) | D_imp_stat=mean",
+   "n_star_cells_evaluated": 13,
+   "n_product_cells_evaluated": 81,
+   "star_share_of_space": 0.16049382716049382,
+   "star_min": 0.90598255809796,
+   "star_min_cell": "D_membership=intersect | D_neigh_tol=(250.0, 500.0) | D_imp_stat=mean",
+   "star_max": 0.908989785202005,
+   "star_max_cell": "D_membership=mink63 | D_neigh_tol=(250.0, 500.0) | D_imp_stat=mean",
+   "true_min": 0.8892691677337704,
+   "true_min_cell": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median",
+   "true_max": 0.9100954233383981,
+   "true_max_cell": "D_membership=intersect | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.016713390364189618,
+   "max_understated_by": 0.0011056381363930834
+  }
+ },
+ "S3_imputed_overdelivery": {
+  "claims": [
+   {
+    "paper": "UK-20",
+    "claim": "geography-imputed H (the abstract's 0.906 and 14.2 per cent)",
+    "n_cells_evaluated": 81,
+    "n_cells_admissible": 81,
+    "n_cells_in_product": 81,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 13.962580576232497,
+    "winning_cell": {
+     "D_membership": "mink6",
+     "D_neigh_tol": [
+      250.0,
+      250.0
+     ],
+     "D_imp_stat": "mean"
+    },
+    "winning_cell_label": "D_membership=mink6 | D_neigh_tol=(250.0, 250.0) | D_imp_stat=mean"
+   },
+   {
+    "paper": "UK-20",
+    "claim": "geography-imputed H (the abstract's 0.906 and 14.2 per cent)",
+    "n_cells_evaluated": 81,
+    "n_cells_admissible": 81,
+    "n_cells_in_product": 81,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 18.651479571963847,
+    "winning_cell": {
+     "D_membership": "modal",
+     "D_neigh_tol": [
+      250.0,
+      500.0
+     ],
+     "D_imp_stat": "median"
+    },
+    "winning_cell_label": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+   }
+  ],
+  "min": {
+   "value": 13.962580576232497,
+   "winning_cell": {
+    "D_membership": "mink6",
+    "D_neigh_tol": [
+     250.0,
+     250.0
+    ],
+    "D_imp_stat": "mean"
+   },
+   "winning_cell_label": "D_membership=mink6 | D_neigh_tol=(250.0, 250.0) | D_imp_stat=mean"
+  },
+  "max": {
+   "value": 18.651479571963847,
+   "winning_cell": {
+    "D_membership": "modal",
+    "D_neigh_tol": [
+     250.0,
+     500.0
+    ],
+    "D_imp_stat": "median"
+   },
+   "winning_cell_label": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median"
+  },
+  "n_cells_evaluated": 81,
+  "n_cells_admissible": 81,
+  "n_cells_in_product": 81,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_membership=min1 | D_neigh_tol=(250.0, 500.0) | D_imp_stat=mean",
+   "n_star_cells_evaluated": 13,
+   "n_product_cells_evaluated": 81,
+   "star_share_of_space": 0.16049382716049382,
+   "star_min": 13.969795849304912,
+   "star_min_cell": "D_membership=mink6 | D_neigh_tol=(250.0, 500.0) | D_imp_stat=mean",
+   "star_max": 15.485634855153885,
+   "star_max_cell": "D_membership=min1 | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median",
+   "true_min": 13.962580576232497,
+   "true_min_cell": "D_membership=mink6 | D_neigh_tol=(250.0, 250.0) | D_imp_stat=mean",
+   "true_max": 18.651479571963847,
+   "true_max_cell": "D_membership=modal | D_neigh_tol=(250.0, 500.0) | D_imp_stat=median",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.007215273072414874,
+   "max_understated_by": 3.1658447168099624
+  }
+ },
+ "S1_sensitivity_by_dimension": {
+  "D_tiebreak": {
+   "highest": [
+    0.7787463585563206,
+    0.9403910526177067
+   ],
+   "lowest": [
+    0.5756956892245306,
+    0.7465082218646284
+   ],
+   "mid": [
+    0.7793002976339275,
+    0.9389795075847411
+   ]
+  },
+  "D_weight": {
+   "credited units u": [
+    0.6197348704430857,
+    0.9403910526177067
+   ],
+   "conveyed value u/m": [
+    0.5756956892245306,
+    0.9207824767355035
+   ],
+   "conveyed hectares h": [
+    0.5970786090500014,
+    0.9263978244668456
+   ],
+   "unweighted allocation count": [
+    0.6220180988120272,
+    0.9023900129730023
+   ]
+  },
+  "D_coverage": {
+   "within-parcel identified only": [
+    0.59239711354655,
+    0.9160550344587365
+   ],
+   "directly recovered": [
+    0.5756956892245306,
+    0.9403910526177067
+   ],
+   "geography imputed": [
+    0.6199110209783474,
+    0.9360691243004371
+   ]
+  },
+  "D_precision": {
+   "None": [
+    0.6463358017112382,
+    0.9128964693674658
+   ],
+   "0.05": [
+    0.6272343177858686,
+    0.9231582123153292
+   ],
+   "0.02": [
+    0.6114782276546984,
+    0.923642356704489
+   ],
+   "0.01": [
+    0.5899725783739717,
+    0.9337459977833877
+   ],
+   "0.005": [
+    0.5756956892245306,
+    0.9403910526177067
+   ]
+  },
+  "D_currency": {
+   "('areas',)": [
+    0.5756956892245306,
+    0.9344593250966186
+   ],
+   "('areas', 'hedgerows', 'watercourses')": [
+    0.5768537898204192,
+    0.9403910526177067
+   ]
+  }
+ },
+ "runtime_s": 21.0
+}

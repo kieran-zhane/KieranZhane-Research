@@ -1,0 +1,44 @@
+# UK-19 withdrawn strings, curated 2026-08-08 by the ANALYST from
+# manuscript/response-to-reviewers.md "Claims withdrawn" (items 1-6) before any
+# manuscript sweep was run. One identifying phrase per withdrawn claim. Bare
+# numerals that legitimately survive as data (0.591 as a computed correlation,
+# 0.012 as the style-share null, 0.475 and 0.551 as spec-ladder rows) are
+# deliberately NOT listed; the withdrawn objects are the comparisons and
+# framings below.
+roughly twice as persistent
+twice as persistent
+0.591 against a 95th percentile of 0.012
+whose 95th percentile is 0.012
+interval 0.475 to 0.865
+0.475 to 0.865
+reduce the persistent bank component from 0.551 to 0.475
+reduces the style share from 0.551 to 0.475
+5 per cent of the stage-3 level
+about 5 per cent of the mean stage-3 share
+nothing in the second half informs the first-half estimate
+nothing looks ahead
+
+# ---- Round 2, added 2026-08-08 by the REPAIRER from attacks/V2-RUN.md
+# (A2 WEAKENED; A1 fallback degenerate, decisive evidence in the named cells;
+# findings M and N) and attacks/ENVELOPE-CHECK.md (both endpoints of the
+# published interval sit strictly inside the code-derived space: true minimum
+# 0.128, true maximum 0.882), before this sweep was re-run.
+#
+# NOT listed bare, deliberately, with the reason:
+#   "0.318 to 0.865"  - the machine record of the claim under test carries the
+#   label "abstract interval 0.318 to 0.865 for the staging-style share" in
+#   code/v2/envelope.json and code/v2/envelope.log, which are the envelope
+#   run's own artefacts. The phrase forms below cover every prose occurrence
+#   of the withdrawn interval claim; coverage was verified by grep at repair
+#   time. "0.318" and "0.257" as bare numerals survive as computed cell values
+#   (the S3 T >= 16 anchor and the superseded pooled-first-stage correlation).
+the interval 0.318 to 0.865
+interval of 0.318 to 0.865
+0.318 to 0.865 interval
+runs from 0.318 to 0.865
+an interval, 0.318 to 0.865
+carry 0.318 to 0.865
+by 0.318 to 0.865
+0.318 the lowest figure
+leaves 0.318
+split-half correlation of 0.257

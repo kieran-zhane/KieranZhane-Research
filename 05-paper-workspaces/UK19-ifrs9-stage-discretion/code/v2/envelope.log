@@ -1,0 +1,130 @@
+CANDIDATE SPACE  UK-19  --  abstract interval 0.318 to 0.865 for the staging-style share
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py
+      sha256 561faa6aead9e8d9  452 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/06_redteam_fixes.py
+      sha256 baf4b0624e971c60  630 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_spec  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['S0', 'S1a', 'S1b', 'S2', 'S3', 'S4']
+      from  06_redteam_fixes.py:74 via dict_keys (SPECS)  ->  SPECS = {
+      from  04_attack.py:160 via data_derived (spec() call tags S0..S4 parsed from 04_attack.py source at build time [runtime-derived, limitation L3])  ->  def spec(df, name, controls, extra_dummies=None):
+  D_minq  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['4', '16']
+      from  04_attack.py:99 via arg_default (variance_components(min_obs=))  ->  def variance_components(groups, resid, k_firststage, min_obs=4):
+      from  04_attack.py:99 via data_derived (T>=16 sample-cut literal parsed from the banks_ge_16q filter line of 04_attack.py [runtime-derived, limitation L3])  ->  def variance_components(groups, resid, k_firststage, min_obs=4):
+  D_core  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['0.5', 'off']
+      from  04_attack.py:160 via data_derived (w_core row-filter literal parsed from 04_attack.py; 'off' is the full panel every published spec() call uses [runtime-derived, limitation L3])  ->  def spec(df, name, controls, extra_dummies=None):
+  D_size  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['10000', 'off']
+      from  04_attack.py:160 via data_derived (gca_tot row-filter literal (EUR m) parsed from 04_attack.py; 'off' is the full panel every published spec() call uses [runtime-derived, limitation L3])  ->  def spec(df, name, controls, extra_dummies=None):
+  D_tail  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['0.0', '0.001', '0.01']
+      from  04_attack.py:160 via data_derived (tail fractions in quantile-with-clip/between calls discovered by regex over code/*.py (04_attack.py winsorise 1/99; 05_support.py and 06_redteam_fixes.py trim 0.001/0.999) [runtime-derived, limitation L3])  ->  def spec(df, name, controls, extra_dummies=None):
+
+ADMISSIBILITY
+  full product over grid dimensions             144
+  = ADMISSIBLE CELLS                            144
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 11 of 144 admissible cells (7.64%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  06_redteam_fixes.py:356: the two split-half CONSTRUCTIONS (pooled versus per-half first stage) vary the split-half correlation, not the style share; the style share always uses the pooled first stage in every published cell
+  06_redteam_fixes.py:360: column-drop housekeeping before a merge, not a specification choice
+  kw:how: pandas merge join-type plumbing for assembling frames, not a specification choice of the estimator
+  kw:min_obs: single call-site override (min_obs=3) for the TE2025 four-quarter descriptive check, where 4 would exceed the available quarters; the abstract statistic always uses the default already claimed by D_minq
+  kw:on: pandas merge key plumbing, identical join keys everywhere
+  kw:reps: Monte Carlo draw counts for bootstrap and permutation inference; they set simulation precision, not the estimand
+  name:MEASURES: the Table 3 benchmark-measure dictionary: it enumerates the COMPARISON measures for the persistence comparison, a different statistic from the stage-2 style share the abstract's interval carries; none of its members ever replaces s2_share in the interval statistic
+  name:OBJ: the three objective measures of the same Table 3 comparison; as name:MEASURES, they parameterise a different statistic
+  name:QUALITY: control-column vocabulary inside ONE first-stage block; block membership is fixed by the spec registry already claimed as D_spec, and no published spec varies columns within a block
+  name:SEAMS: calendar map indexing the vintage-seam diagnostic of Section 5.14, a different statistic; it never enters the style-share estimator
+  name:STRUCT: as name:QUALITY: two column names inside the MIX block, not a specification switch anywhere in the pipeline
+  name:out: the scripts' result-accumulator dicts, output plumbing with no bearing on any estimate
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 5 runtime-derived dimension(s) (L3).
+basis S0: 22 columns
+basis S1a: 23 columns
+basis S1b: 75 columns
+basis S2: 29 columns
+basis S3: 82 columns
+basis S4: 110 columns
+
+anchor reproduction against results/attack.json:
+   S0 minq= 4 core=off size=off tail=0.0: 0.865237 vs 0.865237 OK
+  S1a minq= 4 core=off size=off tail=0.0: 0.865126 vs 0.865126 OK
+  S1b minq= 4 core=off size=off tail=0.0: 0.612948 vs 0.612948 OK
+   S2 minq= 4 core=off size=off tail=0.0: 0.868022 vs 0.868022 OK
+   S3 minq= 4 core=off size=off tail=0.0: 0.551391 vs 0.551391 OK
+   S4 minq= 4 core=off size=off tail=0.0: 0.474739 vs 0.474739 OK
+   S3 minq= 4 core=0.5 size=off tail=0.0: 0.528175 vs 0.528175 OK
+   S3 minq= 4 core=off size=10000 tail=0.0: 0.514598 vs 0.514598 OK
+   S3 minq= 4 core=off size=off tail=0.01: 0.463039 vs 0.463039 OK
+   S3 minq=16 core=off size=off tail=0.0: 0.317738 vs 0.317738 OK
+
+UK-19 envelope: staging-style share over the paper's own product space
+----------------------------------------------------------------------
+  MINIMUM  0.127586
+      winning cell:  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0
+  MAXIMUM  0.88225
+      winning cell:  D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0
+  LEAST-FAVOURABLE (min)  0.127586
+      winning cell:  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0
+  cells evaluated 144 of 144 admissible (144 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_spec=S3 | D_minq=4 | D_core=off | D_size=off | D_tail=0.0
+      star touches 11 of 144 evaluated cells (7.64%)
+      star range   [0.317738, 0.868022]
+      TRUE range   [0.127586, 0.88225]
+      *** the true minimum lies OUTSIDE the star, lower by 0.190151
+          at D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0
+      *** the true maximum lies OUTSIDE the star, higher by 0.0142284
+          at D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0
+
+min-cell diagnostics: banks=80 obs=1663 sd_mu=0.99pp sd_eps=2.60pp F=4.04 on (79,1486)
+max-cell diagnostics: banks=103 obs=1997 sd_mu=6.78pp sd_eps=2.48pp F=146.18 on (102,1866)
+
+per-spec envelope over the cut-cells of each specification:
+   S0: [0.6979, 0.8812]  min at D_spec=S0 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0 (banks=88 obs=1841 F=49.31)
+  S1a: [0.6951, 0.8793]  min at D_spec=S1a | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0 (banks=88 obs=1841 F=48.68)
+  S1b: [0.2933, 0.6138]  min at D_spec=S1b | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0 (banks=80 obs=1663 F=9.62)
+   S2: [0.6823, 0.8822]  min at D_spec=S2 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0 (banks=93 obs=1984 F=46.81)
+   S3: [0.2598, 0.5532]  min at D_spec=S3 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0 (banks=80 obs=1663 F=8.29)
+   S4: [0.1276, 0.4772]  min at D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0 (banks=80 obs=1663 F=4.04)
+
+ten lowest confound-admissible cells (spec in {S3, S4}):
+  0.1276  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0  banks=80 obs=1663 F=4.04
+  0.1279  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.001  banks=80 obs=1663 F=4.05
+  0.1375  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.01  banks=80 obs=1663 F=4.31
+  0.1422  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0  banks=88 obs=1841 F=4.47
+  0.1428  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.001  banks=88 obs=1841 F=4.48
+  0.1488  D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.0  banks=84 obs=1788 F=4.72
+  0.1495  D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.001  banks=84 obs=1788 F=4.74
+  0.1520  D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.01  banks=88 obs=1841 F=4.75
+  0.1600  D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.01  banks=84 obs=1788 F=5.05
+  0.1881  D_spec=S4 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0  banks=93 obs=1984 F=5.94
+
+confound-admissible cells below the published 0.318: 24 of 48
+confound-admissible cells below the register's 0.230 threshold (0.318 minus one jackknife SE): 12 of 48
+cells of the full product outside the published interval: 27 below 0.318, 10 above 0.865 (of 144)
+minimum-cell F p-value: 6.78e-27; smallest F anywhere in the space: 4.04
+
+wrote envelope.json

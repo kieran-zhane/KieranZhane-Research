@@ -1,0 +1,71 @@
+# UK-15 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Written 2026-08-08 by the ANALYST (envelope stage), BEFORE any sweep was run,
+# from: the adjudicated v2 run (attacks/V2-RUN.md: A1 OVERTURNED, A5 OVERTURNED,
+# A6 OVERTURNED, A3 SURVIVES; A2 and A4 INADMISSIBLE, claims UNTESTED) and the
+# envelope check (attacks/ENVELOPE-CHECK.md: the -0.024 to +0.115 specification
+# range refuted by full enumeration of the paper's own product space).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "0.0255"  - the MDE is arithmetically correct and survives as a POWER
+#   statement (A1 overturned only its conversion into an exclusion statement);
+#   the phrase form below catches the exclusion reading without blocking the
+#   power reading.
+#   "clearly positive" and "+0.1596" alone - the index value is correct and,
+#   re-attributed to dwelling size (A5: price per square metre gives -0.0051),
+#   may legitimately survive the repair; the phrase forms below catch only the
+#   property-value attribution.
+#   "-0.0236" and "+0.1145" alone - correct cell values that remain publishable
+#   as named cells; what is withdrawn is their promotion to bounds of the
+#   specification space.
+
+# ---- A1 (v2, OVERTURNED): the exclusion reading of the MDE ----
+# The achieved 90 per cent interval reaches +0.0329, so the smallest
+# supportable equivalence bound is 0.0329, not 0.0255.
+of that size or larger is excluded
+size or larger in either direction is ruled out
+
+# ---- A5 (v2, OVERTURNED): the value attribution of C_value ----
+# Ranking on price per square metre gives -0.0051 (-0.0258 to +0.0127): the
+# gradient is dwelling size, not property value.
+Against property value the paired index is clearly positive
+concentrated in higher-value property
+the property-value gradient is the gas grid rather than wealth
+The property-value gradient in BUS-era heat-pump adoption is the gas grid, not wealth
+
+# ---- A6 (v2, OVERTURNED): the two-term tenure cancellation as a complete
+# account. A fourth block of 2,693 tenure-unknown adoptions at +0.1517
+# supplies 34.1 per cent of the headline and appears in no table.
+cancellation of owner-occupied +0.1235 against social rented -0.1243
+is owner-occupied +0.1235 plus social rented -0.1243
+
+# ---- A2 claim, now REFUTED by the envelope check (2026-08-08) ----
+# The paper's own product space (180 cells derived from its own code) spans
+# -0.0683 to +0.1531; the published range is a 12-cell star's endpoints.
+from -0.024 to +0.115
+ranges from -0.024 to +0.115
+
+# ---- Round 1 (G3 draft): already marked as superseded or withdrawn in the
+# ---- manuscript text; listed so the sweep verifies the markers survive ----
+342,027 air source
+an order of magnitude larger
+attributed the gap to the two scripts running on slightly different LSOA frames
+gave -0.0028 and +0.1359
+
+# ---- A4 repair decision (REPAIRER, 2026-08-08). A4 was INADMISSIBLE as
+# registered, so the value-arm claims are UNTESTED, not refuted. Decision:
+# the numbers +0.0318 and the 80 to 93 per cent range are kept, rescoped
+# explicitly to the three reported covariate sets; the LABEL promoting the
+# five-covariate model to the least favourable admissible cut is withdrawn,
+# because no run bounds the covariate lattice and the envelope check refuted
+# the IMD-arm analogue directly (star base -0.0236 against space minimum
+# -0.0683). The manuscript now states that no least-favourable claim over
+# the lattice is made. The phrase below is the abstract's label form; the
+# interval-choice usage of "least favourable" (wider bootstrap interval
+# quoted) is a different, verified statement and stays.
+the least favourable cut, a five-covariate model

@@ -1,0 +1,39 @@
+# UK-18 withdrawn strings. Written 2026-08-08 by the ANALYST, BEFORE the sweep,
+# per programme rule: without this list the withdrawal sweep is heuristic.
+# One pattern per line; lines starting with # are comments. The gate sweeps every
+# live file for these strings and passes an occurrence only if a withdrawal
+# marker sits on the line or a neighbouring line.
+#
+# --- withdrawn or corrected at round 1 (RESULTS.md RT1-RT13) ---
+# RT3: the joint least-favourable rise, +17.1 pp at a factor of 1.48, WITHDRAWN.
++17.1
+factor of 1.48
+# RT13: pre-correction dominance display value (1.36 unrounded is the corrected figure).
+factor of 1.35
+# RT2: MDEs first published as 3.6 pp (2 x SE); corrected to 5.1 / 5.0 pp at 80 per cent power.
+MDE 3.6
+3.6 pp
+# RT13: sheriff-court stratum miscount in the 11_headline.py docstring, corrected to 0 of 12.
+0 of 13
+# RT1: withdrawn sentence about the conversion MDE.
+would have been detected
+# RT1: withdrawn attribution of the conversion sign flip.
+artefact of the matching key
+# RT10: mechanically false folk-figure claim, corrected to the window-average scope.
+lies outside every interval computed here
+#
+# --- overturned at protocol v2 (V2-ADJUDICATION.md, 2026-08-07); the manuscript
+# --- has NOT yet been rebuilt, so these are expected to survive as live claims
+# --- until the repair stage lands. The sweep must show them until then.
+# A-1: 44.6 is not the admissible floor (true floor 0.4175, pool x day-clustered bootstrap).
+44.6 to 55.9
+# A-1: the dominance factor carried no interval and is not stable to two decimals.
+factor of 1.36
+# A-2: false floor quantifier on the volume decomposition (31 of 81 derived bases below 83.1).
+every rebasing
+least favourable member
+least favourable base
+# A-3: order recall 0.8009 against the official frame; zero Scottish company numbers in 2452.
+complete census
+# A-5: the abstract's ceiling wording inverts the body's floor (derived rules reach 6.9-7.8).
+at most 6.1

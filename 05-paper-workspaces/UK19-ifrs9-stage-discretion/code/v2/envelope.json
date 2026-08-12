@@ -1,0 +1,502 @@
+{
+  "space": {
+    "tool": "candidate_space.py",
+    "version": "1.0",
+    "paper": "UK-19",
+    "claim": "abstract interval 0.318 to 0.865 for the staging-style share",
+    "sources": [
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+        "sha256": "561faa6aead9e8d97a3e07639d1ba5ceaf4d605ac6a5b48d5707d809f135bdf6",
+        "audited": true,
+        "alias": "attack",
+        "n_lines": 452
+      },
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/06_redteam_fixes.py",
+        "sha256": "baf4b0624e971c6003d395b8da5b0057b044d63dc78473219d60b27362fa20d9",
+        "audited": true,
+        "alias": "fixes",
+        "n_lines": 630
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "D_spec",
+        "role": "grid",
+        "n_levels": 6,
+        "levels": [
+          "S0",
+          "S1a",
+          "S1b",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "runtime_derived": true,
+        "provenance": [
+          {
+            "extractor": "dict_keys",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/06_redteam_fixes.py",
+            "lineno": 74,
+            "detail": "SPECS",
+            "source_line": "SPECS = {"
+          },
+          {
+            "extractor": "data_derived",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 160,
+            "detail": "spec() call tags S0..S4 parsed from 04_attack.py source at build time [runtime-derived, limitation L3]",
+            "source_line": "def spec(df, name, controls, extra_dummies=None):"
+          }
+        ]
+      },
+      {
+        "name": "D_minq",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          4,
+          16
+        ],
+        "runtime_derived": true,
+        "provenance": [
+          {
+            "extractor": "arg_default",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 99,
+            "detail": "variance_components(min_obs=)",
+            "source_line": "def variance_components(groups, resid, k_firststage, min_obs=4):"
+          },
+          {
+            "extractor": "data_derived",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 99,
+            "detail": "T>=16 sample-cut literal parsed from the banks_ge_16q filter line of 04_attack.py [runtime-derived, limitation L3]",
+            "source_line": "def variance_components(groups, resid, k_firststage, min_obs=4):"
+          }
+        ]
+      },
+      {
+        "name": "D_core",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          0.5,
+          "off"
+        ],
+        "runtime_derived": true,
+        "provenance": [
+          {
+            "extractor": "data_derived",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 160,
+            "detail": "w_core row-filter literal parsed from 04_attack.py; 'off' is the full panel every published spec() call uses [runtime-derived, limitation L3]",
+            "source_line": "def spec(df, name, controls, extra_dummies=None):"
+          }
+        ]
+      },
+      {
+        "name": "D_size",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          10000,
+          "off"
+        ],
+        "runtime_derived": true,
+        "provenance": [
+          {
+            "extractor": "data_derived",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 160,
+            "detail": "gca_tot row-filter literal (EUR m) parsed from 04_attack.py; 'off' is the full panel every published spec() call uses [runtime-derived, limitation L3]",
+            "source_line": "def spec(df, name, controls, extra_dummies=None):"
+          }
+        ]
+      },
+      {
+        "name": "D_tail",
+        "role": "grid",
+        "n_levels": 3,
+        "levels": [
+          0.0,
+          0.001,
+          0.01
+        ],
+        "runtime_derived": true,
+        "provenance": [
+          {
+            "extractor": "data_derived",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK19-ifrs9-stage-discretion/code/04_attack.py",
+            "lineno": 160,
+            "detail": "tail fractions in quantile-with-clip/between calls discovered by regex over code/*.py (04_attack.py winsorise 1/99; 05_support.py and 06_redteam_fixes.py trim 0.001/0.999) [runtime-derived, limitation L3]",
+            "source_line": "def spec(df, name, controls, extra_dummies=None):"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "counts": {
+      "n_product": 144,
+      "n_admissible": 144,
+      "n_inadmissible": 0,
+      "n_strata": 1,
+      "n_admissible_x_strata": 144,
+      "n_star_cells": 11
+    },
+    "dismissed": {
+      "name:QUALITY": "control-column vocabulary inside ONE first-stage block; block membership is fixed by the spec registry already claimed as D_spec, and no published spec varies columns within a block",
+      "name:STRUCT": "as name:QUALITY: two column names inside the MIX block, not a specification switch anywhere in the pipeline",
+      "name:SEAMS": "calendar map indexing the vintage-seam diagnostic of Section 5.14, a different statistic; it never enters the style-share estimator",
+      "kw:reps": "Monte Carlo draw counts for bootstrap and permutation inference; they set simulation precision, not the estimand",
+      "kw:min_obs": "single call-site override (min_obs=3) for the TE2025 four-quarter descriptive check, where 4 would exceed the available quarters; the abstract statistic always uses the default already claimed by D_minq",
+      "name:out": "the scripts' result-accumulator dicts, output plumbing with no bearing on any estimate",
+      "name:MEASURES": "the Table 3 benchmark-measure dictionary: it enumerates the COMPARISON measures for the persistence comparison, a different statistic from the stage-2 style share the abstract's interval carries; none of its members ever replaces s2_share in the interval statistic",
+      "name:OBJ": "the three objective measures of the same Table 3 comparison; as name:MEASURES, they parameterise a different statistic",
+      "06_redteam_fixes.py:356": "the two split-half CONSTRUCTIONS (pooled versus per-half first stage) vary the split-half correlation, not the style share; the style share always uses the pooled first stage in every published cell",
+      "06_redteam_fixes.py:360": "column-drop housekeeping before a merge, not a specification choice",
+      "kw:on": "pandas merge key plumbing, identical join keys everywhere",
+      "kw:how": "pandas merge join-type plumbing for assembling frames, not a specification choice of the estimator"
+    },
+    "audit_off_reasons": {},
+    "unclaimed_constructs": [],
+    "limitations": {
+      "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+      "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+      "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+      "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+      "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+      "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+    }
+  },
+  "counts": {
+    "n_product": 144,
+    "n_admissible": 144,
+    "n_inadmissible": 0,
+    "n_strata": 1,
+    "n_admissible_x_strata": 144,
+    "n_star_cells": 11
+  },
+  "extremes": {
+    "claims": [
+      {
+        "paper": "UK-19",
+        "claim": "abstract interval 0.318 to 0.865 for the staging-style share",
+        "n_cells_evaluated": 144,
+        "n_cells_admissible": 144,
+        "n_cells_in_product": 144,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 0.12758639129368046,
+        "winning_cell": {
+          "D_spec": "S4",
+          "D_minq": 16,
+          "D_core": 0.5,
+          "D_size": 10000,
+          "D_tail": 0.0
+        },
+        "winning_cell_label": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0"
+      },
+      {
+        "paper": "UK-19",
+        "claim": "abstract interval 0.318 to 0.865 for the staging-style share",
+        "n_cells_evaluated": 144,
+        "n_cells_admissible": 144,
+        "n_cells_in_product": 144,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 0.8822499110324522,
+        "winning_cell": {
+          "D_spec": "S2",
+          "D_minq": 4,
+          "D_core": "off",
+          "D_size": 10000,
+          "D_tail": 0.0
+        },
+        "winning_cell_label": "D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0"
+      }
+    ],
+    "min": {
+      "value": 0.12758639129368046,
+      "winning_cell": {
+        "D_spec": "S4",
+        "D_minq": 16,
+        "D_core": 0.5,
+        "D_size": 10000,
+        "D_tail": 0.0
+      },
+      "winning_cell_label": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0"
+    },
+    "max": {
+      "value": 0.8822499110324522,
+      "winning_cell": {
+        "D_spec": "S2",
+        "D_minq": 4,
+        "D_core": "off",
+        "D_size": 10000,
+        "D_tail": 0.0
+      },
+      "winning_cell_label": "D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0"
+    },
+    "n_cells_evaluated": 144,
+    "n_cells_admissible": 144,
+    "n_cells_in_product": 144,
+    "n_cells_skipped": 0,
+    "skipped_reasons": {},
+    "star_comparison": {
+      "base_cell": "D_spec=S3 | D_minq=4 | D_core=off | D_size=off | D_tail=0.0",
+      "n_star_cells_evaluated": 11,
+      "n_product_cells_evaluated": 144,
+      "star_share_of_space": 0.0763888888888889,
+      "star_min": 0.3177378893608227,
+      "star_min_cell": "D_spec=S3 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0",
+      "star_max": 0.8680215339919789,
+      "star_max_cell": "D_spec=S2 | D_minq=4 | D_core=off | D_size=off | D_tail=0.0",
+      "true_min": 0.12758639129368046,
+      "true_min_cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+      "true_max": 0.8822499110324522,
+      "true_max_cell": "D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0",
+      "true_min_outside_star": true,
+      "true_max_outside_star": true,
+      "min_understated_by": 0.19015149806714224,
+      "max_understated_by": 0.014228377040473306
+    }
+  },
+  "min_cell_diagnostics": {
+    "n_banks": 80.0,
+    "n_obs": 1663.0,
+    "sigma2_mu": 9.871606734805863e-05,
+    "sigma2_eps": 0.0006750033422779441,
+    "sd_mu_pp": 0.9935595973471276,
+    "sd_eps_pp": 2.598082643562256,
+    "style_share": 0.12758639129368046,
+    "F": 4.03923110310287,
+    "df_between": 79.0,
+    "df_within": 1486.0,
+    "first_stage_rank": 98.0
+  },
+  "max_cell_diagnostics": {
+    "n_banks": 103.0,
+    "n_obs": 1997.0,
+    "sigma2_mu": 0.004599514698908848,
+    "sigma2_eps": 0.0006138773812629368,
+    "sd_mu_pp": 6.781972204977582,
+    "sd_eps_pp": 2.477654901843549,
+    "style_share": 0.8822499110324522,
+    "F": 146.18461238695699,
+    "df_between": 102.0,
+    "df_within": 1866.0,
+    "first_stage_rank": 29.0
+  },
+  "per_spec_envelope": [
+    {
+      "spec": "S0",
+      "min": 0.6978550386477561,
+      "min_cell": "D_spec=S0 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0",
+      "min_n_banks": 88,
+      "min_n_obs": 1841,
+      "min_sd_mu_pp": 3.972244240605035,
+      "min_F": 49.31088160434274,
+      "max": 0.8812120568304457,
+      "max_cell": "D_spec=S0 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0",
+      "n_cells": 24
+    },
+    {
+      "spec": "S1a",
+      "min": 0.6950628042973465,
+      "min_cell": "D_spec=S1a | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0",
+      "min_n_banks": 88,
+      "min_n_obs": 1841,
+      "min_sd_mu_pp": 3.9523400142642116,
+      "min_F": 48.67698093881312,
+      "max": 0.8793331366562293,
+      "max_cell": "D_spec=S1a | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0",
+      "n_cells": 24
+    },
+    {
+      "spec": "S1b",
+      "min": 0.2932591177265288,
+      "min_cell": "D_spec=S1b | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+      "min_n_banks": 80,
+      "min_n_obs": 1663,
+      "min_sd_mu_pp": 1.7185978751931845,
+      "min_F": 9.623292391607308,
+      "max": 0.6137927042418322,
+      "max_cell": "D_spec=S1b | D_minq=4 | D_core=off | D_size=off | D_tail=0.001",
+      "n_cells": 24
+    },
+    {
+      "spec": "S2",
+      "min": 0.6822896640475902,
+      "min_cell": "D_spec=S2 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0",
+      "min_n_banks": 93,
+      "min_n_obs": 1984,
+      "min_sd_mu_pp": 3.711234039703601,
+      "min_F": 46.810835197994116,
+      "max": 0.8822499110324522,
+      "max_cell": "D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0",
+      "n_cells": 24
+    },
+    {
+      "spec": "S3",
+      "min": 0.25981716909023306,
+      "min_cell": "D_spec=S3 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+      "min_n_banks": 80,
+      "min_n_obs": 1663,
+      "min_sd_mu_pp": 1.5703801558470323,
+      "min_F": 8.294753853769695,
+      "max": 0.553220207837461,
+      "max_cell": "D_spec=S3 | D_minq=4 | D_core=off | D_size=off | D_tail=0.001",
+      "n_cells": 24
+    },
+    {
+      "spec": "S4",
+      "min": 0.12758639129368046,
+      "min_cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+      "min_n_banks": 80,
+      "min_n_obs": 1663,
+      "min_sd_mu_pp": 0.9935595973471276,
+      "min_F": 4.03923110310287,
+      "max": 0.4771885674740878,
+      "max_cell": "D_spec=S4 | D_minq=4 | D_core=off | D_size=off | D_tail=0.001",
+      "n_cells": 24
+    }
+  ],
+  "ten_lowest_confound_admissible": [
+    {
+      "style_share": 0.12758639129368046,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+      "n_banks": 80,
+      "n_obs": 1663,
+      "sd_mu_pp": 0.9935595973471276,
+      "F": 4.03923110310287,
+      "df_between": 79,
+      "df_within": 1486
+    },
+    {
+      "style_share": 0.12794322027357485,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.001",
+      "n_banks": 80,
+      "n_obs": 1663,
+      "sd_mu_pp": 0.9865147271785724,
+      "F": 4.048978187506931,
+      "df_between": 79,
+      "df_within": 1486
+    },
+    {
+      "style_share": 0.13748830500389572,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.01",
+      "n_banks": 80,
+      "n_obs": 1663,
+      "sd_mu_pp": 0.9724096895743587,
+      "F": 4.3127035119797865,
+      "df_between": 79,
+      "df_within": 1486
+    },
+    {
+      "style_share": 0.14217028389641923,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.0",
+      "n_banks": 88,
+      "n_obs": 1841,
+      "sd_mu_pp": 1.0789816867157096,
+      "F": 4.46659291116606,
+      "df_between": 87,
+      "df_within": 1653
+    },
+    {
+      "style_share": 0.14276688728365797,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.001",
+      "n_banks": 88,
+      "n_obs": 1841,
+      "sd_mu_pp": 1.073363163935956,
+      "F": 4.483562870059561,
+      "df_between": 87,
+      "df_within": 1653
+    },
+    {
+      "style_share": 0.1488363054619784,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.0",
+      "n_banks": 84,
+      "n_obs": 1788,
+      "sd_mu_pp": 1.1026362461400216,
+      "F": 4.721602325895456,
+      "df_between": 83,
+      "df_within": 1604
+    },
+    {
+      "style_share": 0.14953735685755967,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.001",
+      "n_banks": 84,
+      "n_obs": 1788,
+      "sd_mu_pp": 1.0962138497697833,
+      "F": 4.742214115453657,
+      "df_between": 83,
+      "df_within": 1604
+    },
+    {
+      "style_share": 0.15197495203100728,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=off | D_tail=0.01",
+      "n_banks": 88,
+      "n_obs": 1841,
+      "sd_mu_pp": 1.0574730996844373,
+      "F": 4.748507942310725,
+      "df_between": 87,
+      "df_within": 1653
+    },
+    {
+      "style_share": 0.16001106022197414,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=off | D_size=10000 | D_tail=0.01",
+      "n_banks": 84,
+      "n_obs": 1788,
+      "sd_mu_pp": 1.0775395720937462,
+      "F": 5.054250785448998,
+      "df_between": 83,
+      "df_within": 1604
+    },
+    {
+      "style_share": 0.18808180160194884,
+      "cell": "D_spec=S4 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0",
+      "n_banks": 93,
+      "n_obs": 1984,
+      "sd_mu_pp": 1.2842294263059857,
+      "F": 5.941573525131773,
+      "df_between": 92,
+      "df_within": 1786
+    }
+  ],
+  "n_confound_admissible_below_published_min": 24,
+  "n_confound_admissible_below_register_0230": 12,
+  "n_confound_admissible": 48,
+  "n_all_cells_below_0318": 27,
+  "n_all_cells_above_0865": 10,
+  "min_cell_F_p_value": 6.78234814023085e-27,
+  "smallest_F_anywhere": 4.03923110310287,
+  "published": {
+    "abstract_interval": [
+      0.318,
+      0.865
+    ],
+    "anchors_reproduced": 10
+  },
+  "star": {
+    "base_cell": "D_spec=S3 | D_minq=4 | D_core=off | D_size=off | D_tail=0.0",
+    "n_star_cells_evaluated": 11,
+    "n_product_cells_evaluated": 144,
+    "star_share_of_space": 0.0763888888888889,
+    "star_min": 0.3177378893608227,
+    "star_min_cell": "D_spec=S3 | D_minq=16 | D_core=off | D_size=off | D_tail=0.0",
+    "star_max": 0.8680215339919789,
+    "star_max_cell": "D_spec=S2 | D_minq=4 | D_core=off | D_size=off | D_tail=0.0",
+    "true_min": 0.12758639129368046,
+    "true_min_cell": "D_spec=S4 | D_minq=16 | D_core=0.5 | D_size=10000 | D_tail=0.0",
+    "true_max": 0.8822499110324522,
+    "true_max_cell": "D_spec=S2 | D_minq=4 | D_core=off | D_size=10000 | D_tail=0.0",
+    "true_min_outside_star": true,
+    "true_max_outside_star": true,
+    "min_understated_by": 0.19015149806714224,
+    "max_understated_by": 0.014228377040473306
+  }
+}

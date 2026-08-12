@@ -168,9 +168,9 @@ share alone.
 
 Style is averaged over the first eleven quarters only and scored on the last eleven. In
 `05_support.py` the first stage behind that style is still fitted by pooled OLS on all 22
-quarters, so the assurance that nothing looks ahead was not true of the code as published;
-correction A re-runs the test with the first stage fitted on the first half alone and the
-result is unchanged. Outcome: the change in the bank's stage-3 share over the following four
+quarters, so the paper's no-look-ahead assurance, since withdrawn, was not true of the code
+as published; correction A re-runs the test with the first stage fitted on the first half
+alone and the result is unchanged. Outcome: the change in the bank's stage-3 share over the following four
 quarters. Sample 675 bank-quarters, 102 banks, base observation dates 2022-12 to 2024-06 and
 therefore target dates 2023-12 to 2025-06, quarter effects and the credit-quality controls
 included, standard errors clustered by bank. The earlier version of this line called the base
@@ -324,14 +324,15 @@ as an independent estimate of style.
   all, and they carry a disproportionate share of the raw dispersion: the raw standard
   deviation of the stage-2 share is 0.0723 on the full panel and 0.0498 on the 93 banks with
   at least 16 quarters. On that continuously reporting core the attacked style share falls to
-  0.318 (sigma_mu 1.84 pp, F = 10.9, split-half r = 0.257 with p = 0.013; bootstrap
-  composition range 0.104 to 0.288). This is the least favourable robustness cut and it is
-  the one a referee will run. It also sits below the full-panel jackknife lower confidence
+  0.318 (sigma_mu 1.84 pp, F = 10.9; bootstrap composition range 0.104 to 0.288). This is the
+  deepest single cut, but it is NOT the floor: the v2 envelope below shows the crossed cuts go
+  lower, to 0.128 at S4. It also sits below the full-panel jackknife lower confidence
   limit of 0.379, so it is a sample-composition effect and not sampling error restated. The
-  0.257 is a pooled-first-stage figure and still carries the leak described in correction A;
-  it was not recomputed. Other cuts are milder: banks with at least half the book in
-  core lending give 0.528, banks with a loan book above EUR 10bn give 0.515, and winsorising
-  the stage-2 share at the 1st and 99th percentiles gives 0.463.
+  split-half r of 0.257 (p = 0.013) originally reported for this cut was a pooled-first-stage
+  figure carrying the leak of correction A and is superseded: the v2 recomputation under the
+  corrected per-half estimator gives 0.4637. Other one-at-a-time cuts are milder: banks with
+  at least half the book in core lending give 0.528, banks with a loan book above EUR 10bn
+  give 0.515, and winsorising the stage-2 share at the 1st and 99th percentiles gives 0.463.
 - Specialised institutions are in the panel and they matter. Morgan Stanley Europe Holding SE
   reports a mean stage-2 share of 67.6 per cent with 1.2 per cent of its loans and advances
   in non-financial corporate or household lending; Volkswagen Financial Services AG reports
@@ -375,7 +376,7 @@ one of them makes it slightly stronger.
 22 quarters and restrict only the AVERAGING of residuals to each half. The 53 control
 coefficients used to build style_h1 are therefore estimated partly on second-half data, so the
 assurances that nothing in the second half informs the first-half estimate and that nothing
-looks ahead were both literally false as the code stood. Recomputed two ways: (i) first stages
+looks ahead were both literally false as the code stood, and both were withdrawn. Recomputed two ways: (i) first stages
 fitted separately within each half, using only that half's rows and that half's imputation
 medians; (ii) a first stage fitted on the first half alone whose control coefficients are then
 applied out of sample to the second half, with the second half's own quarter means removed
@@ -414,9 +415,10 @@ sample of 675 bank-quarters and 102 banks: the style coefficient moves from +0.0
 standard deviation moving from 0.159 pp to 0.143 pp. The null is unchanged.
 
 The split-half figures for the robustness cuts in the caveats below, including the 0.257 on the
-continuous-reporter core, were NOT recomputed under the corrected estimator and remain
-pooled-first-stage figures. On the S3 evidence they are likely to be conservative in the same
-direction, but that is an expectation and not a measurement.
+continuous-reporter core, were NOT recomputed under the corrected estimator at this round and
+remained pooled-first-stage figures. The v2 round closed this: the corrected per-half figure for
+the continuous-reporter core is 0.4637 (see the v2 addendum), so the expectation of conservatism
+is confirmed for that cut and the 0.257 is superseded.
 
 ### B. A confidence interval on the headline
 
@@ -509,9 +511,9 @@ analytic approximation predicts, which is the check that the shuffle is doing wh
 ### E. Two description errors
 
 (i) The minimum detectable effect of 0.159 pp was divided by the trimmed full-panel mean stage-3
-share of 2.90 per cent to yield "about 5 per cent of the stage-3 level". The minimum detectable
-effect is estimated on the 675-observation second-half evaluation sample, whose own mean stage-3
-share is 2.20 per cent. The corrected figure is 7.2 per cent, not 5.5 per cent. Expressed against
+share of 2.90 per cent to yield the withdrawn "about 5 per cent of the stage-3 level" description.
+The minimum detectable effect is estimated on the 675-observation second-half evaluation sample,
+whose own mean stage-3 share is 2.20 per cent. The corrected figure is 7.2 per cent, not 5.5 per cent. Expressed against
 the outcome's own dispersion, which is the scale-free version and the one that should lead, the
 outcome has a standard deviation of 0.604 pp in that sample and a mean of -0.020 pp, so the
 minimum detectable effect is 0.263 of one standard deviation of the outcome.
@@ -544,6 +546,92 @@ quarters after the base date. Base observation dates run 2022-12 to 2024-06; tar
 - The randomisation null of 0.012 is correctly described in RESULTS as a null for the style
   share; only the manuscript's abstract and conclusion attach it to the split-half correlation.
   The defect is a manuscript defect, not a pipeline defect.
-- Not corrected, and recorded as an open limitation: the split-half correlations in the four
-  robustness cuts, including the 0.257 that the continuous-reporter row reports, are still
-  pooled-first-stage figures and carry the same leak.
+- Not corrected at this round, and recorded then as an open limitation: the split-half
+  correlations in the four robustness cuts, including the 0.257 that the continuous-reporter
+  row reported, remained pooled-first-stage figures carrying the same leak. Closed in the v2
+  round: the corrected per-half figure for the continuous-reporter core is 0.4637 and the
+  0.257 is superseded (v2 addendum below).
+
+---
+
+## Protocol v2 addendum: independent adjudication and the specification envelope (2026-08-08)
+
+An independent ANALYST ran the adversarial v2 protocol against `attacks/ATTACK-REGISTER-V2.md`
+(register written blind to the code), then derived the full specification envelope with the
+shared tool `candidate_space.py`. Scripts in `code/v2/`, machine outputs
+`results/v2_results.json` and `code/v2/envelope.json`, run records `attacks/V2-RUN.md` and
+`attacks/ENVELOPE-CHECK.md`. The v2 engine reproduced ten published anchors to within 1e-6
+(S3 0.551391, S4 0.474739, T >= 16 cut 0.317738, split-half 0.6116, AUC delta -0.0058,
+reallocation 23.16 per cent, and four others), on a basis estimator verified to 1.2e-14
+against the published routine.
+
+### The envelope: the published interval was a star range and is withdrawn at both ends
+
+The published interval (0.318 to 0.865, since withdrawn) was the extreme of 11 of the 144
+cells the paper's own code defines: the ladder varied on the full panel only, each cut applied
+at S3 only. The full product of the code-derived dimensions (6 specs x T in {4, 16} x core
+cut on or off x EUR 10bn cut on or off x tail in {0, 0.001, 0.01} = 144 cells, all
+admissible, all evaluated) gives:
+
+| extreme | value | winning cell | diagnostics |
+|---|---:|---|---|
+| minimum | 0.1276 | S4, T >= 16, w_core >= 0.5, gca_tot >= EUR 10bn, untrimmed | 80 banks, 1,663 obs, sigma_mu 0.99 pp, F = 4.04 on (79, 1486), p ~ 7e-27 |
+| maximum | 0.8822 | S2, all reporters, gca_tot >= EUR 10bn, untrimmed | 103 banks, 1,997 obs, sigma_mu 6.78 pp, F = 146.2 |
+
+27 of 144 cells sit below 0.318 and 10 above 0.865; 24 of the 48 confound-admissible (S3/S4)
+cells fall below the old floor and 12 below the register's 0.230 noise bar. Certified
+sub-space bounds: S3 only, 0.260 to 0.553 (floor cell T >= 16 with w_core >= 0.5 and
+gca_tot >= 10bn: 80 banks, 1,663 obs, F = 8.29); S3 or S4, 0.128 to 0.553. The ten lowest
+S3/S4 cells all keep 80 to 93 banks, so the breach is not a multiplicity artefact. Data-derived
+T support (named cells, identical estimator): S3 gives 0.2741 at T >= 18, 0.2686 at T >= 20,
+0.2232 at T >= 22 (79 banks, 1,738 obs, F = 7.3); S4 gives 0.1881 at T >= 16, 0.1497 at
+T >= 18, 0.1268 at T >= 20 and 0.1079 at T >= 22 (F = 3.66). Any quoted floor must name its
+space: 0.128 bounds the code-derived product space, 0.108 the pre-identified T-support
+extension. The qualitative headline survives everywhere: the smallest F in the whole space is
+4.04, so no cell accepts the null of no persistent bank component. The manuscript now carries
+0.128 to 0.882 with winning cells.
+
+### Adjudicated attack verdicts (each attack carried two positive controls)
+
+- A1 (grid minimum): claim-true control FAILED, pre-specified fallback invoked; SURVIVES
+  mechanically but the fallback is degenerate (a quarter of claim-true draws hit an exact zero
+  minimum), so the verdict carries no information. The decisive evidence is the named cells
+  above and the envelope.
+- A2 (bank deletion): both controls passed, admissible. WEAKENED. Greedy deletion takes the
+  split-half correlation (n = 106) from 0.6116 to 0.2265 after 6 deletions, below the 0.172
+  null at the 9th (0.1379), and to 0.0814 after 11 (10 per cent). The style share (n = 126)
+  falls only to 0.3055 after 7 and 0.2220 after 13, never approaching its 0.012 null. The
+  manuscript now reports the deletion curve beside the correlation.
+- A3 (level-noise relation): INADMISSIBLE (claim-true control failed; the fitted relation's
+  residual sd of 0.715 in logs cannot resolve the effect). Claim untested. Descriptive: the
+  stage-2 share's sigma_eps/mean of 0.306 sits at studentised +0.287 against the fit, if
+  anything noisier than its level predicts, consistent with the Section 5.6 qualification.
+- A4a (attenuation): INADMISSIBLE (claim-false construction cannot be claim-false at high
+  reliability). Descriptive: analytic reliability 0.9065 corrects the 0.26 SD MDE to 0.287;
+  empirical Spearman-Brown reliability 0.678 (from split r = 0.513) corrects it to 0.384. The
+  manuscript now quotes 0.29 to 0.38 in construct units.
+- A4b (AUC delta uncertainty): INADMISSIBLE (register width threshold 0.05 unreachable: a pure
+  noise feature gives width 0.015). Descriptive: bank-clustered bootstrap of the observed
+  -0.0058 delta gives [-0.0561, +0.0560], width 0.1121, 56.8 per cent of draws negative. The
+  manuscript now quotes the interval and words the claim as no contribution, not measured cost.
+- A5 (repricing): INADMISSIBLE (route (ii) conflates population change with style input: only
+  49 of the 105 pricing banks are in the winning cell). Descriptive: full-panel S4 style on
+  all 105 banks gives EUR 384,828m, 24.9 per cent of the EUR 1,544,083m stock, ABOVE the
+  published 23.2 per cent. The manuscript now scopes the pricing to the full-panel attacked
+  residual and states that the interval floor cannot be priced on this design.
+
+### Repairs of findings M and N
+
+- M: the 0.257 split-half for the 93-bank cut (abstract and conclusion) was the
+  pooled-first-stage figure carrying the look-ahead leak. Recomputed under the corrected
+  per-half estimator (`code/v2/08_repairs.py`): S3 gives 0.4637 at T >= 16, 0.4645 at T >= 18,
+  0.4748 at T >= 20, 0.3930 at T >= 22; S4 gives 0.3729 at T >= 16 and 0.1496 at T >= 22,
+  the last below the 0.172 null. The manuscript now carries 0.464 and reports the S4 deep-cut
+  failure.
+- N: Table 2 printed a single split-half figure for the S4 row while Section 5.5 forbade one.
+  The cell now prints both constructions, 0.586 / 0.409.
+
+Verdict for the paper: the envelope replaces the published interval; the persistent component
+itself is confirmed in every cell; A2's WEAKENED verdict and the A4/A5 descriptive
+uncertainties are disclosed in the manuscript; A3, A4 and A5 claims are recorded as untested
+rather than validated.

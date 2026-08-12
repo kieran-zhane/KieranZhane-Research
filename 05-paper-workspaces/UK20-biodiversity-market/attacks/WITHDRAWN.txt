@@ -1,0 +1,21 @@
+# UK-20 withdrawn strings. Listed 2026-08-08 by the ANALYST, before the sweep,
+# from attacks/V2-ADJUDICATION.md section 8 (Withdrawn) plus the one v1-era
+# withdrawal that predates the v2 register (the hard floor of at least 14.2 per
+# cent over-delivery, withdrawn in favour of a range down to about 9 per cent).
+# Patterns are literal case-insensitive substrings for submission_gate.py.
+#
+# 1. The abstract's identifying-assumption sentence (falsified by A1):
+one buyer-invariant unit density
+# 2. Section 5.3's conclusion sentence:
+It is the spatial multiplier
+# 3. Section 5.2's claim about a grid that never contained 0.87 or 0.91:
+nothing near 0.87 or 0.91
+# 4. Section 3.2's 994 stated against the 4,969 area-parcel denominator
+#    (994 of 6,482 in Section 5.7 is correct and certified; this pattern pins
+#    only the mis-denominated sentence):
+of which 994 have at least one buyer
+# 5. The spatial label on H, in its two load-bearing forms:
+mean spatial risk multiplier
+at a spatial risk multiplier
+# 6. The v1-era hard floor, already withdrawn before v2:
+at least 14.2

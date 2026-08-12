@@ -1,0 +1,111 @@
+UK-15 envelope check: deriving the space from the paper's code
+CANDIDATE SPACE  UK-15  --  abstract: C_IMD "ranges from -0.024 to +0.115 across defensible specifications of the same quantity"
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/04_headline.py
+      sha256 cf2f815fc81fcfbb  229 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py
+      sha256 df8ece3c8f992b03  361 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py
+      sha256 011e9f982d2de2f4  244 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py
+      sha256 8541d2b3ab1935db  666 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_denominator  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['households_dwelling_stock', 'epc_covered_uprn_stock', 'bus_window_lodgements']
+      from  05_attack.py:150 via data_derived (denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3])  ->  A["denominator_swap"] = {
+      from  05_attack.py:163 via data_derived (denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3])  ->  A["lodgement_propensity_gradient"] = {
+      from  05_attack.py:185 via data_derived (denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3])  ->  A["numerator_composition"] = {
+      from  05_attack.py:219 via data_derived (denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3])  ->  A["numerator_variants"] = variants
+      from  ... and 1 further call sites
+  D_numerator  (4 levels, grid)  [runtime-derived, L3]
+      levels: ['all_detected', 'observed_switchers_only', 'excluding_prior_heat_pump', 'no_prior_certificate_only']
+      from  05_attack.py:138 via assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell (out['baseline'] = ...)  ->  out["baseline"] = {"C_IMD": base, "C_value": base_v}
+      from  05_attack.py:245 via assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell (out['attack_A_observability'] = ...)  ->  out["attack_A_observability"] = A
+      from  05_attack.py:352 via assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell (out['attack_B_gas_rurality'] = ...)  ->  out["attack_B_gas_rurality"] = B
+      from  05_attack.py:150 via data_derived (IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3])  ->  A["denominator_swap"] = {
+      from  ... and 4 further call sites
+  D_standardisation  (5 levels, grid)
+      levels: ['none', 'imd_gas_rural', 'imd_gas_rural_flex', 'imd_gas_rural_stock', 'imd_gasflag_rural']
+      from  05_attack.py:138 via assigned_subscript_keys|select:the unstandardised index is the base cell (out['baseline'] = ...)  ->  out["baseline"] = {"C_IMD": base, "C_value": base_v}
+      from  05_attack.py:245 via assigned_subscript_keys|select:the unstandardised index is the base cell (out['attack_A_observability'] = ...)  ->  out["attack_A_observability"] = A
+      from  05_attack.py:352 via assigned_subscript_keys|select:the unstandardised index is the base cell (out['attack_B_gas_rurality'] = ...)  ->  out["attack_B_gas_rurality"] = B
+      from  05_attack.py:284 via assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim (std['imd_gas_rural'] = ...)  ->  std["imd_gas_rural"] = standardised(
+      from  ... and 6 further call sites
+  D_reweight  (3 levels, grid)
+      levels: ['off', 'lsoa_majority_reweight', 'property_level_reweight']
+      from  05_attack.py:138 via assigned_subscript_keys|select:no external reweighting is the base cell (out['baseline'] = ...)  ->  out["baseline"] = {"C_IMD": base, "C_value": base_v}
+      from  05_attack.py:245 via assigned_subscript_keys|select:no external reweighting is the base cell (out['attack_A_observability'] = ...)  ->  out["attack_A_observability"] = A
+      from  05_attack.py:352 via assigned_subscript_keys|select:no external reweighting is the base cell (out['attack_B_gas_rurality'] = ...)  ->  out["attack_B_gas_rurality"] = B
+      from  06_supporting.py:116 via assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published (out['bus_official'] = ...)  ->  out["bus_official"] = bus
+      from  ... and 7 further call sites
+
+ADMISSIBILITY
+  full product over grid dimensions             180
+  = ADMISSIBLE CELLS                            180
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 12 of 180 admissible cells (6.67%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  05_attack.py:258: stratification axes of the within/between decomposition (Tables 5-6); each stratum is a COMPONENT of the aggregate index, not an alternative specification of it, and the aggregate C_total inside each call is already in the space
+  05_attack.py:272: same decomposition axes for the value arm, which ranks on median_price and is not the abstract's deprivation index
+  06_supporting.py:76: CSV encoding fallback (utf-8-sig then latin-1) for the Scottish register read; IO mechanics, not a specification
+  9x_redteam_fixes.py:204: R3 streams the annual register files 2012-2026 to reconcile subtype counters; a coverage loop over input files, not a specification lever
+  9x_redteam_fixes.py:461: IRLS iteration cap inside the R8 Poisson refit; solver internals, not a specification lever
+  kw:columns: merge join keys, join types, rename maps and array dtypes are schema plumbing of the build, not specification choices of the estimand
+  kw:dtype: merge join keys, join types, rename maps and array dtypes are schema plumbing of the build, not specification choices of the estimand
+  kw:how: merge join keys, join types, rename maps and array dtypes are schema plumbing of the build, not specification choices of the estimand
+  kw:on: merge join keys, join types, rename maps and array dtypes are schema plumbing of the build, not specification choices of the estimand
+  kw:reps: bootstrap replication count (1,000 vs 20,000) moves interval Monte Carlo error only; the point estimate does not depend on reps
+  kw:seed: the R2 seed sweep characterises bootstrap Monte Carlo error of INTERVALS; the enumerated statistic is the deterministic point estimate, which no seed enters
+  kw:sheet_name: worksheet coordinates of the official DESNZ workbook, fixed by the publisher's layout
+  kw:skiprows: row offsets of the official DESNZ workbook, fixed by the publisher's layout
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 2 runtime-derived dimension(s) (L3).
+
+frame 32,844 LSOAs; numerator table 69,259 properties; DESNZ rural target 0.4883
+
+validation gate: the 12 published star values
+  OK  households_dwe all_detected             none               off                    pub +0.0173 got +0.0173
+  OK  epc_covered_up all_detected             none               off                    pub +0.0673 got +0.0673
+  OK  bus_window_lod all_detected             none               off                    pub +0.1145 got +0.1145
+  OK  households_dwe observed_switchers_only  none               off                    pub -0.0108 got -0.0108
+  OK  households_dwe excluding_prior_heat_pum none               off                    pub +0.0164 got +0.0164
+  OK  households_dwe no_prior_certificate_onl none               off                    pub +0.0574 got +0.0574
+  OK  households_dwe all_detected             imd_gas_rural      off                    pub -0.0190 got -0.0190
+  OK  households_dwe all_detected             imd_gas_rural_flex off                    pub -0.0199 got -0.0199
+  OK  households_dwe all_detected             imd_gas_rural_stoc off                    pub -0.0236 got -0.0236
+  OK  households_dwe all_detected             imd_gasflag_rural  off                    pub -0.0168 got -0.0168
+  OK  households_dwe all_detected             none               lsoa_majority_reweight pub -0.0028 got -0.0028
+  OK  households_dwe all_detected             none               property_level_reweigh pub -0.0067 got -0.0067
+  gate passed, worst |diff| 4.55e-05
+
+evaluating the statistic over the admissible cells...
+UK-15 abstract: C_IMD "ranges from -0.024 to +0.115 across defensible specifications of the same quantity"
+----------------------------------------------------------------------------------------------------------
+  MINIMUM  -0.0683167
+      winning cell:  D_denominator=households_dwelling_stock | D_numerator=observed_switchers_only | D_standardisation=imd_gas_rural_stock | D_reweight=property_level_reweight
+  MAXIMUM  0.153125
+      winning cell:  D_denominator=bus_window_lodgements | D_numerator=no_prior_certificate_only | D_standardisation=none | D_reweight=off
+  LEAST-FAVOURABLE (min)  -0.0683167
+      winning cell:  D_denominator=households_dwelling_stock | D_numerator=observed_switchers_only | D_standardisation=imd_gas_rural_stock | D_reweight=property_level_reweight
+  cells evaluated 180 of 180 admissible (180 in the full product; 0 not computable on the data)
+
+stated range [-0.0240, +0.1150]  true [-0.0683, +0.1531]
+cells outside the stated range: 42 of 180 (39 below, 3 above)
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/v2/_envelope.json (3s)

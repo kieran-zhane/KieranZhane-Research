@@ -1,0 +1,91 @@
+{
+ "date": "2026-08-08",
+ "seed": 0,
+ "deterministic_rule_classes": [
+  "RIF",
+  "RMF",
+  "UIN",
+  "UUN"
+ ],
+ "control_false_fine": {
+  "cells": "dest_ruc_cd+orig_ruc_cd+body_dec",
+  "n_cells_resolved": 126,
+  "n_cells_register": 177,
+  "register_units_covered": 0.9326,
+  "H_unweighted": 0.844304,
+  "H_reweighted": 0.880107,
+  "H_move": 0.035803
+ },
+ "control_true_fine": {
+  "cells": "dest_ruc_cd+orig_ruc_cd+body_dec",
+  "n_cells_resolved": 160,
+  "n_cells_register": 177,
+  "register_units_covered": 0.9876,
+  "H_unweighted": 0.888825,
+  "H_reweighted": 0.883909,
+  "H_move": -0.004916
+ },
+ "poststrat_limb_live_on_fine_cells": true,
+ "real_by_axis": {
+  "fine (registered): dest_ruc_cd x orig_ruc_cd x body_dec": {
+   "cells": "dest_ruc_cd+orig_ruc_cd+body_dec",
+   "n_cells_resolved": 151,
+   "n_cells_register": 177,
+   "register_units_covered": 0.9645,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.907026,
+   "H_move": 0.019816
+  },
+  "coarse: dest_ruc x orig_ruc x body_dec": {
+   "cells": "dest_ruc+orig_ruc+body_dec",
+   "n_cells_resolved": 45,
+   "n_cells_register": 51,
+   "register_units_covered": 0.9936,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.900553,
+   "H_move": 0.013344
+  },
+  "rural-urban only, gain-site 8-class": {
+   "cells": "dest_ruc_cd",
+   "n_cells_resolved": 7,
+   "n_cells_register": 7,
+   "register_units_covered": 1.0,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.892456,
+   "H_move": 0.005246
+  },
+  "rural-urban only, permitting 8-class": {
+   "cells": "orig_ruc_cd",
+   "n_cells_resolved": 9,
+   "n_cells_register": 9,
+   "register_units_covered": 1.0,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.895179,
+   "H_move": 0.00797
+  },
+  "rural-urban both, 8-class x 8-class": {
+   "cells": "dest_ruc_cd+orig_ruc_cd",
+   "n_cells_resolved": 53,
+   "n_cells_register": 56,
+   "register_units_covered": 0.9931,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.910049,
+   "H_move": 0.022839
+  },
+  "responsible-body decile only": {
+   "cells": "body_dec",
+   "n_cells_resolved": 10,
+   "n_cells_register": 10,
+   "register_units_covered": 1.0,
+   "H_unweighted": 0.88721,
+   "H_reweighted": 0.887052,
+   "H_move": -0.000157
+  }
+ },
+ "adjudicated_decomposition_limb": {
+  "between_gain_site_pct": 2.65,
+  "between_permitting_pct": 5.01,
+  "verdict": "SURVIVES, certified in V2-ADJUDICATION.md section 3"
+ },
+ "runtime_s": 0.6
+}
