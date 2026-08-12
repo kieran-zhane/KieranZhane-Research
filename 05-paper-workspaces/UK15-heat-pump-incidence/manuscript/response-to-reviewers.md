@@ -92,7 +92,8 @@ intervals by saying that the two scripts run on slightly different LSOA frames, 
 areas against 32,843. That explanation is false. The nine extra areas carry zero
 adoptions between them and 0.019 per cent of the households, and they move the point
 estimate by five parts in a hundred thousand, from +0.159586 to +0.159636. They cannot
-produce a gap of 0.0031 in the lower limit.
+produce the gap between the two lower limits, +0.1408 from the headline script against
+the +0.1377 now quoted throughout.
 
 The actual cause is Monte Carlo error. `ci_bootstrap` draws `rng.integers(0, m, m)`, so
 changing the number of areas m changes the random stream: the two runs are independent
