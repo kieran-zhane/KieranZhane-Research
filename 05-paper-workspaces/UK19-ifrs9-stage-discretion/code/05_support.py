@@ -164,6 +164,7 @@ out["A_falsification"] = fals
 
 # ============================================== B: predictive content (RQ2)
 print("\n== B: RQ2, does staging predict the bank's own stage-3 formation?")
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 # style estimated on the FIRST half only, so nothing looks ahead
 r_all, k_all, _ = residualise(p, "s2_share", MIX + QUALITY)
 p = p.copy()

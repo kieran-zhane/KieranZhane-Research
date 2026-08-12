@@ -1,6 +1,7 @@
 """UK-19 envelope check: true extremes of the abstract's interval statistic over
 the product space of the paper's OWN analysis code, derived by candidate_space.py.
 
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 The abstract carries "We therefore report the interval 0.318 to 0.865, not a
 point". Both endpoints are read off a one-at-a-time star: the specification
 ladder S0..S4 is varied on the full panel only, and the four robustness cuts

@@ -76,6 +76,7 @@ retained where it is valid, benchmarking the attacked style share of 0.551.
 
 ### 3. The persistence comparison was a statement about the denominator, and the claim is withdrawn
 
+WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 Finding. The paper claimed that the stage-2 classification is roughly twice as persistent a bank
 characteristic as objective deterioration measured on the same books, on the evidence of a style
 share of 0.613 against 0.282 to 0.392 under identical controls. The style share is a

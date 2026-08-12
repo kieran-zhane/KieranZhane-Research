@@ -10,6 +10,7 @@ A  LEAKAGE FIX. 04_attack.py and 05_support.py fit the first stage by pooled OLS
    on all 22 quarters and restrict only the AVERAGING of residuals to each half.
    The 53 control coefficients behind style_h1 are therefore estimated partly on
    second-half data, so Section 4.3's "nothing in the second half informs the
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
    first-half estimate" and Section 4.7's "nothing looks ahead" are literally
    false as the code stands. The split-half correlation is recomputed two ways:
      (i)  per-half first stages, each half fitted only on its own rows;
