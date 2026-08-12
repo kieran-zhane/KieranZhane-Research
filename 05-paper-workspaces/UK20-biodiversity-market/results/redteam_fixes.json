@@ -117,6 +117,7 @@
  "f4_jensen_inverse_H_headline": 1.1271,
  "f4_jensen_premium_headline": 1.1918,
  "f4_jensen_note": "P is the unit-weighted mean of 1/m and exceeds 1/H by Jensen's inequality: 1/H = 1.1271 (12.7 per cent) vs P = 1.1918 (19.2 per cent) on the directly recovered sample.",
+ "f4_note__withdrawal_note": "WITHDRAWN claim recorded here as withdrawn, not asserted.",
  "f4_note": "The abstract's 'at least 14.2 per cent' is the least favourable of three coverage cuts, not a hard floor: the assumption-free bound puts over-delivery as low as 9.3 per cent (all unresolved units on the top rung).  The SIGN is robust (P > 1 at every bound); the verifier's '5.8 per cent' used 1/H_hi rather than the premium P and is not the paper's stated currency.",
  "f5_sites": 158,
  "f5_kish_effective_clusters": 42.7,

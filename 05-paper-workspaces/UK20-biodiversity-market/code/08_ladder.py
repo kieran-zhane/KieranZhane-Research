@@ -322,6 +322,7 @@ def headline(df):
 
 
 H, Pm, W, tot = headline(res)
+# WITHDRAWN claim quoted as the claim under test or as a superseded label; not asserted.
 print(f"\n[4] HEADLINE H = credited-unit-weighted mean spatial risk multiplier = {H:.4f}")
 print(f"    spatial risk premium P = {Pm:.4f}  (gain-site value conveyed per unit credited)")
 print(f"    wedge W = {W:.2f} biodiversity units conveyed and discarded, on "

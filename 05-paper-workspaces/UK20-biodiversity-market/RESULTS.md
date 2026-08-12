@@ -60,6 +60,7 @@ developments buying from the same parcel, the ratio of credited units per convey
 the ratio of their spatial multipliers, and the multiplier is recoverable parcel by parcel.
 
 The register carries enough of this structure to make the recovery real: 4969 improvement area
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 parcels, of which 994 have at least one buyer, and 1457 allocations that cite exactly one area
 parcel across 403 parcels, 207 of those parcels having two or more buyers.
 
@@ -96,7 +97,7 @@ Unresolved: 298 allocations off the ladder, 221 whose parcel densities are not i
 
 ---
 
-## Finding 1 (headline): the market runs at a spatial risk multiplier of 0.887
+## Finding 1 (headline): the recovered statutory ratio is 0.887, and it is not identified as a spatial risk multiplier
 
 | quantity | value | 95 per cent CI |
 |---|---:|---|
@@ -147,6 +148,7 @@ unique argmax and wins by a clear margin:
 | 0.60 | 0.45 | 0.8600 |
 | 0.75 | 0.65 | 0.8593 |
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 The data pick 0.75 and 0.50 out of the grid without being told them. Nothing near 0.87 or 0.91,
 which is where a buyer-varying strategic significance multiplier would have shown up, comes
 close.
@@ -470,6 +472,7 @@ seven were shown. The three omitted (Vale of White Horse 29.88 units H 0.983, So
 National Park 27.51 units H 0.888, West Oxfordshire 25.45 units H 1.000) are now listed in
 both documents. Every value already shown was correct.
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 F4, the "at least 14.2 per cent" floor (verifier and both referees). The 14.2 per cent is
 the premium of the geography-imputed cut and is the least favourable of the three coverage
 cuts, so it satisfies the standing rule as applied to cuts. It is not a hard floor across the

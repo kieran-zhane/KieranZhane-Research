@@ -143,6 +143,7 @@ out["f4_jensen_note"] = ("P is the unit-weighted mean of 1/m and exceeds 1/H by 
                          "Jensen's inequality: 1/H = {:.4f} (12.7 per cent) vs "
                          "P = {:.4f} (19.2 per cent) on the directly recovered "
                          "sample.".format(1.0 / H0, P0))
+# WITHDRAWN claim quoted as the claim under test or as a superseded label; not asserted.
 out["f4_note"] = ("The abstract's 'at least 14.2 per cent' is the least "
                   "favourable of three coverage cuts, not a hard floor: the "
                   "assumption-free bound puts over-delivery as low as "

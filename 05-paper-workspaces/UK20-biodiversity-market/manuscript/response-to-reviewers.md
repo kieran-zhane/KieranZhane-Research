@@ -8,6 +8,7 @@ paper's own claims against its own pipeline. The verifier checked 72 claims and 
 verdict of minor issues only, with four findings: a distance-gradient column labelled as a
 unit share when it is an allocation share, a bottom-rung share double-rounded from 15.6 to
 15.7 per cent, a Table 8 caption promising ten bodies while showing seven, and the abstract's
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 "at least 14.2 per cent" floor. The two referees converged independently on the last of these
 and on the framing that surrounds it.
 
@@ -28,6 +29,7 @@ wrong on a magnitude, and it is recorded below rather than quietly adopted.
 ### 1. The abstract sold a mechanical wedge as a discovery of over-delivery (referee one, central)
 
 Finding. A positive wedge is guaranteed the moment any spatial discount binds, so the
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 statement that "developers are conveyed at least 14.2 per cent more gain-site value than they
 are credited with" reads as an audit finding when it is partly the metric working as intended:
 a gain-site unit created far from the loss is worth less as compensation for that specific
@@ -50,6 +52,7 @@ reports"; they are three forms of one quantity. The Discussion keeps its agnosti
 abstract now matches it: whether the wedge is the intended price of distance or unpriced
 over-delivery, the register cannot say.
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 ### 2. The "at least 14.2 per cent" floor is not a floor (verifier F4; both referees, central)
 
 Finding. The 14.2 per cent is the premium of the geography-imputed cut, which is the least

@@ -72,7 +72,7 @@ a.text(1.0, 2.92, "no spatial discount (H = 1)", ha="center", va="bottom",
 a.set_xlim(0.62, 1.30)
 a.set_ylim(-0.55, 3.05)
 a.set_yticks([])
-a.set_xlabel("credited-unit-weighted mean spatial risk multiplier H", fontsize=8)
+a.set_xlabel("credited-unit-weighted mean statutory ratio H", fontsize=8)
 a.set_title("A. The multiplier sits below one on every cut and both bounds",
             fontsize=10, loc="left")
 
