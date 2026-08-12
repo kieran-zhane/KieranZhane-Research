@@ -1,64 +1,55 @@
 # 2. To revise
 
-Twenty-six papers, plus the doctoral integrative commentary. Everything here has real
-certified findings and cannot go to a journal as written.
+Three papers, plus the doctoral integrative commentary (`INTEGRATIVE-THESIS.docx`, not tracked by the
+structured revision programme below and not described further in this file). Current as of batch 5 of
+the structured revision programme, 13 August 2026; `00-strategy/REVISION-PROGRESS.md` is the running
+record and the authority behind everything in this file.
 
-Two different situations sit in this folder and it is worth knowing which is which.
+This folder held 23 papers when the structured revision programme began (7 August 2026), all with
+real certified findings that could not go to a journal as written. Batches 1 to 5 have moved 20 of
+those 23 out to `1 To submit`, each independently gate-verified at 8 of 8 checks before the move, not
+moved on a repair pass's own say-so. The three still here are the entire remainder.
 
-MANUSCRIPT EXISTS, NEEDS CHANGES. Eighteen papers: UK-1a, UK-2, UK-7, UK-8, UK-11,
-UK-15, UK-16, UK-17, UK-18, UK-19, UK-20, UK-22, UK-26, UK-29, UK-M1, UK-M2, UK-M3,
-UK-M4. Each has a finished .docx and a v2 adjudication naming exactly what must
-change, file and claim. Across the eighteen: 266 claims, 87 certified, 82 untested
-because the attack could not discriminate, 97 withdrawn, 164 required changes.
+## UK-40, UK-41, UK-42
 
-CLAIM SET CERTIFIED, NO MANUSCRIPT YET. Eight papers: UK-33, UK-35, UK-36, UK-39,
-UK-40, UK-42, and the two salvage cases UK-38 and UK-41. Their claims have been
-through v2 and a manuscript has deliberately not been written, because writing before
-the claim set is settled was the most expensive mistake made on UK-37.
+All three belong to what this programme called the "claim set certified, no manuscript yet" category:
+each has been through the v2 adversarial protocol and a certified claim set exists, but a full
+gated manuscript does not, the same starting state UK-33, UK-39, UK-35, UK-36 and UK-38 were in before
+their own first pass. Unlike those five at the equivalent stage, though, all three already carry a
+substantial `MANUSCRIPT.md` draft and a `RESULTS.md` in their own workspace, so the remaining work is
+building the docx, writing the cover letter, and running the derived-space envelope check, the same
+path batch 5 just ran three times, rather than writing the manuscript from nothing.
 
-THE CHEAPEST THREE, and the only three that keep their original target journal after
-repair: UK-1a for Data and Policy, UK-2 for Energy Policy, UK-11 for Ecological
-Economics. Start there.
+| Paper | Workspace | Draft state | Named open items |
+|---|---|---|---|
+| UK-40 | `05-paper-workspaces/UK40-nfip-rr2-validation/` | 466-line `MANUSCRIPT.md`, target Journal of Financial Stability (ladder Journal of Banking and Finance, then Climate Policy) | Not itemised in the draft's own status line; check the workspace directly |
+| UK-41 | `05-paper-workspaces/UK41-catnat-sirene-bodacc/` | 407-line `MANUSCRIPT.md`, its own title recording a reframe: the pre-specified substantive claim was attacked first and overturned to a precise null, and the seat-versus-establishment address-measurement arm is now the contribution | Four pre-submission items, named in the draft's own Section 6.5 |
+| UK-42 | `05-paper-workspaces/UK42-queue-attrition-atlas/` | 377-line `MANUSCRIPT.md`, marked "G3 draft"; a second end-to-end pipeline run reproduced all seven results files byte-identically | Two pre-submission verification items, named in the draft's own Section 2 |
 
-ONE DEFECT EXPLAINS MOST OF THIS FOLDER. Seventeen of the eighteen finished papers
-explore robustness one dimension at a time from a chosen base cell, then publish the
-extremes of that star as bounds over the whole product space. Every time an adversary
-derived the product space programmatically, the true extreme sat outside the published
-range and in the unfavourable direction. Fixing that habit once fixes most of these
-papers, and 00-strategy/V1-REVERIFY-BATCH-B.md sets out the protocol change.
+None of the three has a docx, a cover letter, or an `ENVELOPE-CHECK.md` yet. Read each draft's own
+named open items before starting its repair pass rather than rediscovering them from scratch.
 
-## Repair progress, 7 August 2026
+## What closed this folder down to three
 
-Three passes on the three cheapest papers. Every change the adjudications required has
-been made. None is submission ready yet, and each pass has been smaller than the last.
+Two different situations used to sit in this folder, and both are now closed. MANUSCRIPT EXISTS,
+NEEDS CHANGES was 18 papers with a finished docx and a v2 adjudication naming exactly what had to
+change; all 18 are through as of batch 4 (UK-1a, UK-2 and UK-11 before the structured programme began,
+the other 15 across batches 1 to 4). CLAIM SET CERTIFIED, NO MANUSCRIPT YET was 8 papers whose claims
+had cleared v2 but whose manuscript had deliberately not been written yet, because writing before the
+claim set was settled was the most expensive mistake made on UK-37; 5 of the 8 are through (UK-33,
+UK-39 by batch 4; UK-35, UK-36, UK-38 by batch 5), leaving the three above.
 
-**UK-1a is one sentence away.** Its abstract is cut to 247 words with both required
-disclaimers kept verbatim, its code archive now matches its abstract, and pass 3
-introduced no new defect, the first pass in the sequence to manage that. What remains
-is a single line in response-to-reviewers.md promising the editor that the abstract
-foregrounds the threshold path, when it foregrounds only the concentration cut. That is
-a decision about what to promise, not a typo, and there are three words of headroom
-under the cap.
+ONE DEFECT EXPLAINED MOST OF WHAT PASSED THROUGH THIS FOLDER. Seventeen of the original eighteen
+"manuscript exists" papers explored robustness one dimension at a time from a chosen base cell, then
+published the extremes of that star as bounds over the whole product space. Every time an adversary
+derived the product space programmatically instead, the true extreme sat outside the published range,
+almost always in the unfavourable direction. The repair for that habit, a mechanical derived-space
+envelope check run against the pipeline's own source rather than a hand-written robustness table, is
+now standard practice across every paper this programme has touched, including all three still here:
+their own repair passes should run one before a manuscript is written, not after.
 
-**UK-2 needs its response letter checked line by line.** Its abstract is now 249 words
-against a stated 250 cap, but the same letter tells the editor that section 7.1 was
-corrected in a way it was not (that correction is in 3.5) and cites section 8 for a
-prepayment cap that appears only in 3.5. That file has produced a defect in all three
-passes, and nothing was checking it until now.
+## Repair progress on the cheapest three, for the historical record
 
-**UK-11 is no longer the cheap repair it looked.** Two blockers are pipeline problems
-rather than prose: Figure 4 still carries the withdrawn axis label "(published
-headline)", embedded byte-identical in the .docx and hard-coded in code/04_figures.py so
-a re-run reproduces it, and its .docx carries zero superscript citation runs against 105
-plain markers, where UK-1a has 58 and UK-2 has 96.
-
-One thing worth settling before the next pass: UK-2 and UK-11 both assert a 250-word
-abstract cap that is not sourced to any publisher record in this repository, and the
-journal-facts pass found no stated limit for Energy Policy. That may be a constraint the
-papers imposed on themselves.
-
-A programme-level bug was fixed on the way through. A plain rebuild through
-_shared-tools/md_to_docx.py silently dropped every superscript citation run, because the
-converter had no superscript handling at all. All 30 manuscripts now build and pass. The
-guard matters: a naive version would have superscripted UK-M3's probability range [0, 1]
-and eighteen count intervals in UK-17.
+UK-1a, UK-2 and UK-11 were repaired to gate-green and moved to `1 To submit` before the structured
+revision programme began; they are not tracked in this file or in `00-strategy/REVISION-PROGRESS.md`.
+`00-strategy/V1-REVERIFY-BATCH-A.md` and `V1-REVERIFY-BATCH-B.md` carry that earlier work.

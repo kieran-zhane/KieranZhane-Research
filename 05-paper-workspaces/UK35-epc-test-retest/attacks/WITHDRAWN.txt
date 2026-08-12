@@ -1,0 +1,73 @@
+# UK-35 withdrawn claim strings. Listed 2026-08-12 by the ANALYST, before any
+# sweep was run, from attacks/V2-RUN.md sections 2 and 4 (the verdicts) and
+# attacks/ATTACK-REGISTER-V2.md section 4.2 (the fourteen items dropped before
+# any testing). Patterns are literal case-insensitive substrings for
+# submission_gate.py. Prose only: a bare number would fire inside the results
+# JSON, where the number is a record of what was computed and not a claim.
+#
+# --- K1, OVERTURNED by A1. The Dutch cross-release contrast does not survive
+#     stratification on gap band by building type by first band: pooled
+#     Mantel-Haenszel risk ratio 1.1107, interval 0.8570 to 1.4393.
+Crossing an annual release boundary
+instrument release boundary is the largest disruptor
+an instrument release boundary moves the label more than the assessor
+re-releases its method annually and then treats the resulting letters as comparable
+#
+# --- K2, WEAKENED by A2. The contrast clears in France and does not clear in
+#     England and Wales once the calendar is restricted and composition pooled.
+instrument changes are a larger disruptor than the assessor
+method switch alone therefore moves the label more
+#
+# --- K4, OVERTURNED by A4. The zero-elapsed-time placebo fails in England and
+#     Wales as it already had in France: r = 1.3545, interval 1.2844 to 1.4249.
+the English restriction behaves as a renovation filter
+upper bound on assessor-and-input instability
+comfortably inside the pre-set threshold
+#
+# --- K5, OVERTURNED by A5, and superseded by the envelope of 2026-08-12. Every
+#     published tier-one minimum sits above the enumerated minimum.
+the least favourable specification cut leaves
+a disagreement rate of at least 25.6 per cent
+a disagreement rate of at least 15.1 per cent
+the specification minima across the factorial
+#
+# --- K9, OVERTURNED by A9. A constructed normalised-address key finds 2,635
+#     repeat dwellings on 1,497,656 keys, 1.7594 per 1,000.
+structurally absent from what Scotland publishes
+retains one certificate per dwelling
+#
+# --- K12, OVERTURNED by A12. The column-profile rule fires on address,
+#     place-name and fabric-description columns, so it cannot license an
+#     absence claim about an assessor identifier.
+not identified from open data
+carries no assessor, inspector or scheme identifier
+#
+# --- K8, INADMISSIBLE. The attack written for the Dutch replay has its own
+#     application as its claim-true control, so the replay claims are untested
+#     rather than certified, and the closest faithful self-pair audit puts
+#     7.77 per cent of replayed pairs on identical payloads.
+recovers the repeat pairs the register declines to publish
+every published Dutch figure reproduces exactly
+#
+# --- D2, dropped before testing. The symmetric-noise floor and the three
+#     numbers that rest on it.
+under an assumption of symmetric noise
+symmetry-assumption noise floor
+#
+# --- D4, dropped before testing. The Dutch headline level, on any scale.
+of 443 Dutch pairs
+adds a third measurement of
+#
+# --- D5, dropped before testing. Every matched one-month-inflow level.
+the only basis on which the three are comparable
+the band changes on 49.9 per cent
+#
+# --- D6, dropped before testing. The design effect as a headline number.
+times its own binomial variance
+#
+# --- D1, dropped before testing. Every cross-register ordering and level
+#     comparison.
+reverses the ordering of the three registers
+#
+# --- D12, dropped before testing. The pooled French rate as a bound.
+the pooled rate is reported as a floor

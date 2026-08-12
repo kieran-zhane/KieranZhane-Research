@@ -115,9 +115,10 @@ precedent of the 2026-07-30 resolution note above. Two corrections are recorded.
    MHCLG open-data service's change log
    (get-energy-performance-data.communities.gov.uk/guidance/changes-to-the-format-and-methodology),
    dates it to November 2021, verbatim "UPRNs (Unique Property Reference Numbers)
-   were added to the data" (retrieved directly 2026-08-12). The November 2020 figure
-   conflated the extract addition with the separate, earlier fact that assessors
-   began populating UPRNs from AddressBase in September 2020. The check's
+   were added to the data" (retrieved directly 2026-08-12). No sourced account of
+   how the November 2020 figure arose is offered: the change log carried three dated
+   entries at retrieval, the nearest earlier one September 2020, verbatim "EPC data
+   was migrated to a new register", and none of them falls in November 2020. The check's
    substantive point, that the fields are backfilled onto lodgements from 2012 and
    the birth is invisible in population history, is unchanged and is certified at
    the v2 adjudication (A3: uprn and uprn_source dated 2012-01, 2012-03 and 2018-07

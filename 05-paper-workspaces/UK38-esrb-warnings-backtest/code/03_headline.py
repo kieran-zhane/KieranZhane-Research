@@ -8,7 +8,9 @@ itself used) and on the starting defaulted-share level. This script
 computes the unconditional first cut and its uncertainty; 04_attack.py
 runs the two pre-specified attacks that decide what survives.
 
-The binary contingency design is computed alongside with Wilson intervals
+WITHDRAWN ARM, retained so the frozen results stay reproducible from this
+source and removed from every claim: the binary contingency design is
+computed alongside with Wilson intervals
 and its MDE restated: it is structurally underpowered (MDE about +0.46 on
 a deterioration share) and is descriptive furniture, never the headline.
 
@@ -67,8 +69,10 @@ out["eba_unconditional"] = {
 }
 
 # ------------------------------------------------------------- binary leg
-print("\nBinary contingency (descriptive only; MDE makes a null "
-      "uninformative):")
+# WITHDRAWN arm. No claim rests on the two lines below; they are retired
+# furniture kept only so this script still reproduces results/headline.json.
+print("\nRetired binary arm, withdrawn from every claim, printed only so "
+      "this script still reproduces results/headline.json:")
 bin_out = {}
 for thresh, label in ((0.0, "gt0"), (0.25, "gt25bp")):
     a = int((w > thresh).sum())

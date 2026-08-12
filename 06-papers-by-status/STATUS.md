@@ -3,14 +3,14 @@
 A by-status view over the paper workspaces at `05-paper-workspaces/`. Where this
 document and a workspace disagree, the workspace wins.
 
-Current as of 8 August 2026, reorganised around what happens next to each paper.
+Current as of 13 August 2026, reorganised around what happens next to each paper.
 
 ## The four folders
 
 | Folder | Papers | Meaning |
 |---|---|---|
-| 1 To submit | 11 | Verified under protocol v2 and cleared for a portal |
-| 2 To revise | 16 plus thesis | Real certified findings, cannot go as written |
+| 1 To submit | 24 | Verified under protocol v2 and cleared for a portal |
+| 2 To revise | 3 plus thesis | Real certified findings, cannot go as written |
 | 3 Not submitting, complete | 5 | Work finished, retired, discovery documented |
 | 4 Not submitting, incomplete | 15 | Never finished, blocked, parked or queued |
 
@@ -53,7 +53,7 @@ whose independent recomputation returned no substantive discrepancy: the adjudic
 rebuilt it with its own IRLS logit and CR1 sandwich and every table reproduced to the
 printed digits.
 
-## The structured revision programme, batches 1 and 2, 7 to 8 August 2026
+## The structured revision programme, batches 1 to 5, 7 to 13 August 2026
 
 A separate, later effort from the cheapest-three repair above: six batches of about four papers
 each, moving through the 23 papers that were in `2 To revise` once the cheapest three had already
@@ -71,13 +71,48 @@ UK-M4, and the shared finding holds across all four. An apparent regime-boundary
 Freddie Mac panel is ordinary out-of-time vintage displacement that a regime shift amplifies, not a
 distinct effect of the boundary itself. UK-M3 is also retargeted, to Decision Support Systems, and
 UK-16 is retitled and retargeted, to the International Journal of Housing Policy, after its own
-regulatory-perimeter claim did not survive a reporting-boundary check. Eight of the programme's 23
-papers are now through; 15 remain untouched. Full detail in `00-strategy/REVISION-PROGRESS.md`, now
-the running record for this programme and worth reading before starting batch 3.
+regulatory-perimeter claim did not survive a reporting-boundary check.
+
+UK-15, UK-19, UK-20, UK-18, UK-17 and UK-22 were then processed individually rather than as one
+formally batched write-up, each in its own repair commit on 12 August 2026; all six gate green and
+moved here to `1 To submit`, and UK-17's own stated precondition, an independent repair-verification
+pass, was met once the submission gate was built and run against it. This closes the "manuscript
+exists, needs changes" category the programme started with. UK-17 is also retargeted, to the Journal
+of Banking and Finance, having previously been recorded for Fiscal Studies. Recorded as batch 3 in
+`00-strategy/REVISION-PROGRESS.md`, compiled from the commit record since no record-keeper pass ran
+at the time.
+
+Batch 4 processed UK-26 and UK-29, the last two "manuscript exists" papers, plus UK-39 and UK-33,
+the first two of the eight "claim set certified, no manuscript yet" papers to have a manuscript
+written and gated. All four gate green and moved here to `1 To submit`. Twenty-one of the
+programme's 23 papers were through at that point; six remained untouched, all from the "claim set
+certified, no manuscript yet" category.
+
+Batch 5 (13 August 2026) processed three of those six, UK-35, UK-36 and UK-38, each written to a
+manuscript and gated for the first time, plus a repair revisit to UK-39: its envelope and subspace
+checks had SKIPPED by design since batch 4 (no `ENVELOPE-CHECK.md` existed yet); this pass built
+one, and both checks now RUN and PASS, 4 extremes harvested with winning cells. All four gate lines
+were re-run live rather than taken from the repair agents' own reports, per this record keeper's
+standing instruction to verify rather than trust; all four agreed with their reports exactly. UK-35,
+UK-36 and UK-38 moved here to `1 To submit`; UK-39 was already here from batch 4 and stayed, with its
+tracking copy (docx, response-to-reviewers) refreshed, since it had gone stale within the same
+session that produced it. Twenty of the programme's 23 papers are now through; three remain
+untouched: UK-40, UK-41 and UK-42, all three already carrying a substantial manuscript draft and a
+`RESULTS.md` in their own workspace, missing only the docx build, cover letter and envelope check
+that batch 5 just ran three times. Full detail in `00-strategy/REVISION-PROGRESS.md`, now the running
+record for this programme and worth reading before starting batch 6.
+
+While rebuilding this folder's own index (`1 To submit/README.md`, last accurate at four papers),
+seven of the twenty pre-existing tracking-copy READMEs were spot-checked against their workspace's
+live cover letter. Five already carried a correcting postscript from an earlier batch; two (UK-15,
+UK-17) had never been corrected and named the wrong journal outright (Ecological Economics instead
+of Energy Policy; Journal of Banking and Finance instead of Fiscal Studies). Both now carry the same
+postscript convention. This was a seven-paper sample, not a full audit of all 24; detail in
+`00-strategy/REVISION-PROGRESS.md`'s batch 5 housekeeping note.
 
 ## The number that matters
 
-Forty-seven papers, nineteen finished manuscripts, **eleven cleared for submission, and
+Forty-seven papers, 24 finished manuscripts, **24 cleared for submission, and
 zero submitted.** Exeter's PhD by Publication requires published works. Review cycles
 run six to eighteen months before a first decision.
 

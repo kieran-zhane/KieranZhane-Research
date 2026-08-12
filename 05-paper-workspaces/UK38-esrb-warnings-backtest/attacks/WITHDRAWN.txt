@@ -1,0 +1,55 @@
+# UK-38 withdrawn claim strings.
+#
+# One string per line. Every line is swept, case-insensitively, over the whole
+# live workspace by submission_gate.py check 4. A hit in a live file is a
+# failure unless the hit line or a neighbouring line carries a withdrawal
+# marker. Lines beginning with a hash are comments and are not swept.
+#
+# WHERE THESE COME FROM. attacks/ATTACK-REGISTER-V2.md section 2 ("Dropped
+# before testing, with the reason"), Amendment 1b which endorses every one of
+# those drops, and attacks/V2-RUN.md, the governing round-2 run log, which
+# additionally drops C8 under the register's own escape clause and records C2,
+# C3, C5 and C7 as untestable by the attacks registered against them.
+# attacks/V2-RUN-round1.md is the earlier round and does not disagree with it.
+#
+# WHAT IS NOT ON THIS LIST, AND WHY.
+#   * Section 6 of the manuscript, on what a warning is for. The register
+#     declassifies it from the claim set and instructs that the prose be KEPT
+#     and marked as not evidenced by anything in the results section. It is
+#     marked there. Deleting it would go beyond the register.
+#   * The starting-level strata and the debt service ratio row. The register
+#     keeps both, the first as a visualisation and the second as an appendix
+#     table, and drops only the numerical claims resting on them. Those claims
+#     are gone; the displays remain, labelled.
+#   * The value 0.58 percentage points. What is withdrawn is the algebraic
+#     construction that produced it and the informativeness argument built on
+#     it, not the number: 0.58 returns as the simulated 80 per cent power point
+#     of the injection-recovery curve, which is an attack that ran and survived.
+#
+# The bare constant 2.802 is not swept on its own. It is the value of
+# z(0.975) + z(0.80) and it also occurs, by coincidence, as a fitted standard
+# error in results/envelope.json. The swept string is the constant as it stood
+# in the withdrawn equation.
+#
+# The frozen transcripts and machine outputs of the superseded run, which
+# necessarily contain the withdrawn language as it was computed, have been
+# moved to audit/ where they are audit trail rather than live claims. Nothing
+# in them was edited.
+
+minimum detectable effect
+minimum detectable Spearman
+2.802 \;
+the null is informative
+informative null
+half the realised dispersion
+realised cross-country outcome spread
+flagged, not claimed
+self-defeating prophecy
+dose-response
+warning-intensity
+binary contingency
+defensible as first
+first confrontation
+incremental predictive content
+null is unrejected
+revisions of the magnitude that would flip a permutation

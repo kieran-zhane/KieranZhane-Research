@@ -4,7 +4,7 @@
   "assessor_field_check": {
     "n_columns": 93,
     "assessor_like_columns": [],
-    "verdict": "absent: the published E&W bulk register carries no assessor, inspector or scheme identifier column"
+    "verdict": "no column name in the published E&W bulk register matches the assessor, inspector, surveyor, scheme, company or certifier search terms; a name search cannot license an absence claim, see attacks/V2-RUN.md A12 (the earlier absence verdict is withdrawn)"
   },
   "pass1": {
     "n_certificate_rows": 23568263,

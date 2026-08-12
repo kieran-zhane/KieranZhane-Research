@@ -1,0 +1,124 @@
+CANDIDATE SPACE  UK-39  --  manufactured shift D1 and its artefact-witness gap G, in percentage points
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/code/v2/a01.py
+      sha256 d38e064216d9d0c2  100 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/code/v2/a03.py
+      sha256 cffaf595d63e88cc  203 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/code/v2/lib.py
+      sha256 74b5f2f35173ca54  120 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK39-field-birthdays/code/v2/prep_epc.py
+      sha256 230f1e02c140c95b  73 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_register  (3 levels, grid)
+      levels: ['certificate', 'french', 'dutch']
+      from  a01.py:17 via dict_keys (EVENTS)  ->  EVENTS = {"certificate": "2014-12", "french": "2021-07", "dutch": "2021-01"}
+  D_measure  (2 levels, grid)
+      levels: ['populated_by_month', 'mains_gas_flag_Y_by_month']
+      from  prep_epc.py:57 via dict_keys|select:the denominator series and the witness series are not measures of the demonstration field; what is left is the value-coded share a01 reads and the populated share of the same column (out)  ->  out = {
+  D_split  (4 levels, grid)
+      levels: ['documented', 'R-a', 'R-b', 'R-c']
+      from  a03.py:117 via function_level (def parse_release_date() -> level 'documented')  ->  def parse_release_date(text):
+      from  a03.py:23 via function_level (def rule_a() -> level 'R-a')  ->  def rule_a(periods, share):
+      from  a03.py:30 via function_level (def rule_b() -> level 'R-b')  ->  def rule_b(periods, share):
+      from  a03.py:35 via function_level (def rule_c() -> level 'R-c')  ->  def rule_c(periods, share):
+  D_half  (162 levels, grid)  [runtime-derived, L3]
+      levels: ['6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', '45', '46', '47', '48', '49', '50', '51', '52', '53', '54', '55', '56', '57', '58', '59', '60', '61', '62', '63', '64', '65', '66', '67', '68', '69', '70', '71', '72', '73', '74', '75', '76', '77', '78', '79', '80', '81', '82', '83', '84', '85', '86', '87', '88', '89', '90', '91', '92', '93', '94', '95', '96', '97', '98', '99', '100', '101', '102', '103', '104', '105', '106', '107', '108', '109', '110', '111', '112', '113', '114', '115', '116', '117', '118', '119', '120', '121', '122', '123', '124', '125', '126', '127', '128', '129', '130', '131', '132', '133', '134', '135', '136', '137', '138', '139', '140', '141', '142', '143', '144', '145', '146', '147', '148', '149', '150', '151', '152', '153', '154', '155', '156', '157', '158', '159', '160', '161', '162', '163', '164', '165', '166', '167']
+      from  lib.py:61 via data_derived (every half-window from lib.supf's own min_seg floor to the longest realised side of any register's series about its documented event, computed from the three prep objects; lib.d1 fixes 36 and the paper never moves it [runtime-derived, limitation L3])  ->  def d1(series: dict, event_month: str, half: int = 36) -> dict:
+
+ADMISSIBILITY
+  full product over grid dimensions           3,888
+  - measure_not_emitted_for_this_register [undefined]         1,296 excluded
+        only the certificate register carries a value-coded series for its demonstration field; the French and Dutch demonstration fields are measured by population alone, so the value-coded cell does not exist for them
+  = ADMISSIBLE CELLS                          2,592
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 168 of 2,592 admissible cells (6.48%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  cmp:kind: the switch selecting a03's CONTROL-FALSE from its CONTROL-TRUE construction; an admissibility control, not a cell of the space
+  kw:dtype: pandas read_csv arguments fixing the reader to strings with no NA coercion, which is what makes the populated-cell definition exact rather than a choice about it
+  levels:02b6deebe1: the four synthetic registers a03's control generator builds; controls are not specifications of the real statistic
+  levels:1d226b8db3: the three synthetic born fields of that same control panel
+  levels:5883681317: the field names lib.report prints in its console summary, a reporting detail of the results object
+  levels:86c1b32610: the five flat filler columns of that same synthetic control panel
+  name:out: prep_epc.py's output object as a whole; D_measure already claims the two of its keys that are measures of the demonstration field and the rest are provenance and totals
+  name:panels: a01's wiring of the three registers to their series; the registers are already D_register and the series are the statistic's inputs, so this dict is not a second choice
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).
+
+UK-39 D1, the manufactured shift (pp)
+-------------------------------------
+  MINIMUM  67.9561
+      winning cell:  D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=89
+  MAXIMUM  99.6387
+      winning cell:  D_register=dutch | D_measure=populated_by_month | D_split=documented | D_half=66
+  LEAST-FAVOURABLE (min)  67.9561
+      winning cell:  D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=89
+  cells evaluated 2,592 of 2,592 admissible (3,888 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=36
+      star touches 166 of 2592 evaluated cells (6.40%)
+      star range   [67.9561, 84.3918]
+      TRUE range   [67.9561, 99.6387]
+      *** the true maximum lies OUTSIDE the star, higher by 15.2469
+          at D_register=dutch | D_measure=populated_by_month | D_split=documented | D_half=66
+
+UK-39 G, the artefact-witness gap (pp)
+--------------------------------------
+  MINIMUM  62.7885
+      winning cell:  D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=89
+  MAXIMUM  98.0643
+      winning cell:  D_register=dutch | D_measure=populated_by_month | D_split=documented | D_half=65
+  LEAST-FAVOURABLE (min)  62.7885
+      winning cell:  D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=89
+  cells evaluated 2,592 of 2,592 admissible (3,888 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_register=certificate | D_measure=mains_gas_flag_Y_by_month | D_split=documented | D_half=36
+      star touches 166 of 2592 evaluated cells (6.40%)
+      star range   [62.7885, 82.5003]
+      TRUE range   [62.7885, 98.0643]
+      *** the true maximum lies OUTSIDE the star, higher by 15.564
+          at D_register=dutch | D_measure=populated_by_month | D_split=documented | D_half=65
+
+UK-39 |D1 witness| (pp)
+----------------------------
+  MINIMUM  0.711
+      winning cell:  D_register=dutch | D_measure=populated_by_month | D_split=documented | D_half=6
+  MAXIMUM  5.1676
+      winning cell:  D_register=certificate | D_measure=populated_by_month | D_split=documented | D_half=89
+  LEAST-FAVOURABLE (max)  5.1676
+      winning cell:  D_register=certificate | D_measure=populated_by_month | D_split=documented | D_half=89
+  cells evaluated 2,592 of 2,592 admissible (3,888 in the full product; 0 not computable on the data)
+
+A1 bands over the space: OVERTURNED at 0 cells, WEAKENED at 0 cells, SURVIVES at 2592 of 2592
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).
+
+wrote code/v2/_envelope.json

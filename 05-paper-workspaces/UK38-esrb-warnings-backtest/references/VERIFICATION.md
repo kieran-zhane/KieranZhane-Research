@@ -221,3 +221,28 @@ internally consistent.
   Spot in Sectoral Credit Rankings" to match the current title of the actual
   companion manuscript (UK-8). No other change was made anywhere in the
   manuscript.
+
+---
+
+## Addendum after the protocol v2 repair pass
+
+The manuscript was rewritten after the round-2 attack run and the envelope
+check. The reference list moved from 32 entries to 35. Nothing was removed: the
+32 previously verified entries all remain cited, including [30] the ESRB
+national measures database, whose row in Table 1 is now marked as retained on
+disk and unused because the arm it supported is withdrawn.
+
+Three entries were added and have NOT been through the verification instrument.
+They are recorded here as pending rather than as verified, and a verification
+pass should close them before submission.
+
+| new entry | citation as written | status |
+|---|---|---|
+| [6] | Leamer, E. E. (1983). Let's Take the Con Out of Econometrics. American Economic Review, 73(1), 31-43. | pending verification |
+| [7] | Simonsohn, U., Simmons, J. P., and Nelson, L. D. (2020). Specification curve analysis. Nature Human Behaviour, 4(11), 1208-1214. https://doi.org/10.1038/s41562-020-0912-z | pending verification |
+| [35] | Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. Scandinavian Journal of Statistics, 6(2), 65-70. | pending verification |
+
+Reference numbering was rebuilt in first-appearance order for the new text, so
+the numbers of the previously verified entries have moved. The mapping is
+recoverable by title from `references/verified.csv`, which still carries the
+original numbering and is left unedited.

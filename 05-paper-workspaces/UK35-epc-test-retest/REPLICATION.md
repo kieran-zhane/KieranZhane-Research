@@ -258,7 +258,7 @@ register. On that basis England and Wales gives 49.88 per cent on 832 pairs, Fra
 31.38 per cent on 1,192 and the Netherlands 27.54 per cent on 443, against stock
 figures of 31.47 and 17.41 per cent where a stock exists. The basis moves the
 England and Wales figure by 18.41 percentage points and France by 13.96, and it
-reverses the ordering of the three registers, so the matched basis is not a
+reverses the ordering of the three registers, so the matched basis is not a  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 refinement but the only comparison that means anything. The same exercise measures
 what one window is worth: across 144 England and Wales months the between-month
 variance component gives a design effect of 63.5 and an interval inflation of 7.97,
@@ -277,7 +277,7 @@ with a Wilson interval of 51.30 to 57.16, against 27.54 per cent within a single
 release. The Dutch headline is therefore computed on a smaller and more tightly
 restricted population than the English or French headline, and the Dutch and
 foreign levels are not exactly comparable for that reason as well as for the
-characteristics available to each restriction. Crossing an annual release boundary
+characteristics available to each restriction. Crossing an annual release boundary  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 roughly doubles the probability that an unchanged dwelling changes letter, which is
 reported as a finding in its own right rather than only as a caveat.
 

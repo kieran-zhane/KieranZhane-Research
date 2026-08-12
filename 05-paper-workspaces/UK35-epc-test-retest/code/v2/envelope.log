@@ -1,0 +1,158 @@
+CANDIDATE SPACE  UK-35  --  England and Wales stock-basis band-disagreement rate
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/v2/a05_least_favourable.py
+      sha256 9560184233a8ca31  416 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/9x_redteam_fixes.py
+      sha256 1dfac27c6661fb7b  1466 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_window  (5 levels, grid)  [runtime-derived, L3]
+      levels: ['interval_1_90d', 'interval_1_365d', 'interval_1_730d', 'interval_91_365d', 'interval_366_730d']
+      from  a05_least_favourable.py:155 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_characteristics  (4 levels, grid)  [runtime-derived, L3]
+      levels: ['coarse_geometry_only', 'fabric_strict', 'fabric_tolerant', 'no_characteristics_match']
+      from  a05_least_favourable.py:155 via data_derived (the characteristics-match levels of the ch_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the characteristics-match levels of the ch_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_transaction  (4 levels, grid)  [runtime-derived, L3]
+      levels: ['all_transaction_types', 'excl_retrofit_programme', 'marketed_sale_second_ce...', 'rental_second_cert_only']
+      from  a05_least_favourable.py:155 via data_derived (the transaction-type restriction levels of the tx_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the transaction-type restriction levels of the tx_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_reweight  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['reweight_band', 'reweight_band_x_propert...', 'unweighted']
+      from  a05_least_favourable.py:155 via data_derived (the reweighting-scheme levels of the rw_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the reweighting-scheme levels of the rw_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+
+ADMISSIBILITY
+  full product over grid dimensions             240
+  = ADMISSIBLE CELLS                            240
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 13 of 240 admissible cells (5.42%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:dtype: a pandas construction argument (float versus default) inside the reweighting helper; it fixes a numeric type and enters no formula of the disagreement rate
+  kw:tier: the tier label separates same-estimand cuts from subgroup cuts in the earlier draft's reporting; this envelope evaluates every cell of the product regardless of tier, so it is a reporting partition rather than a dimension
+  levels:66bd83e0fa: the French matched one-month-inflow observation windows, withdrawn with the rest of the matched basis
+  levels:6ea22cf2fe: the matched one-month-inflow observation windows; every matched-basis level is withdrawn from this paper, so the envelope is built on the stock basis only
+  levels:8986b3ab84: the two French characteristic columns period and heating carrier are looped over to build ONE conjunctive mask; they are components of a single restriction level, not alternatives
+  levels:c5ca0ea268: the 4,000 bootstrap replicate indices of the seeded Dutch cluster bootstrap; a replicate index is a draw, not a specification
+  levels:d2a8074b4d: the minimum-pairs-per-month filter of the variance decomposition; it enters no formula of the stock-basis disagreement rate, which is not computed month by month
+  levels:f431c87d95: the register and its minimum-pairs filter paired together for the monthly series; register is the space axis, one space per register, and the filter is dismissed immediately above
+  name:NL_BANDS: the twelve EP-Online band labels are the Dutch outcome SCALE, not a specification choice on the England and Wales or French disagreement rate; the Dutch level is withdrawn from this paper and enters neither space
+  name:REPORTED: a lookup of the figures the earlier draft published, used only to compute a shortfall; it is a record of past output, not a knob the pipeline turns
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).
+UK-35 England and Wales stock-basis band-disagreement rate
+----------------------------------------------------------
+  MINIMUM  0.223966
+      winning cell:  D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band
+  MAXIMUM  0.634738
+      winning cell:  D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted
+  LEAST-FAVOURABLE (min)  0.223966
+      winning cell:  D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band
+  cells evaluated 240 of 240 admissible (240 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted
+      star touches 13 of 240 evaluated cells (5.42%)
+      star range   [0.240544, 0.505849]
+      TRUE range   [0.223966, 0.634738]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0165775
+          at D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band
+      *** the true maximum lies OUTSIDE the star, higher by 0.128889
+          at D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted
+CANDIDATE SPACE  UK-35  --  France stock-basis band-disagreement rate
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/v2/a05_least_favourable.py
+      sha256 9560184233a8ca31  416 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/9x_redteam_fixes.py
+      sha256 1dfac27c6661fb7b  1466 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_window  (5 levels, grid)  [runtime-derived, L3]
+      levels: ['interval_1_90d', 'interval_1_365d', 'interval_1_730d', 'interval_91_365d', 'interval_366_730d']
+      from  a05_least_favourable.py:155 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_characteristics  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['characteristics_plus_ge...', 'characteristics_plus_sa...', 'characteristics_strict', 'characteristics_tolerant', 'no_characteristics_match', 'surface_only']
+      from  a05_least_favourable.py:155 via data_derived (the characteristics-match levels of the ch_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the characteristics-match levels of the ch_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_key  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['all_keys', 'appartement_only', 'maison_only']
+      from  a05_least_favourable.py:155 via data_derived (the address-key restriction levels of the ky_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the address-key restriction levels of the ky_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+  D_reweight  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['reweight_band', 'reweight_band_x_type', 'unweighted']
+      from  a05_least_favourable.py:155 via data_derived (the reweighting-scheme levels of the rw_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2025-06"):
+      from  a05_least_favourable.py:236 via data_derived (the reweighting-scheme levels of the rw_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in ("2026-06", "2024-06"):
+
+ADMISSIBILITY
+  full product over grid dimensions             270
+  = ADMISSIBLE CELLS                            270
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 14 of 270 admissible cells (5.19%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:dtype: a pandas construction argument (float versus default) inside the reweighting helper; it fixes a numeric type and enters no formula of the disagreement rate
+  kw:tier: the tier label separates same-estimand cuts from subgroup cuts in the earlier draft's reporting; this envelope evaluates every cell of the product regardless of tier, so it is a reporting partition rather than a dimension
+  levels:66bd83e0fa: the French matched one-month-inflow observation windows, withdrawn with the rest of the matched basis
+  levels:6ea22cf2fe: the matched one-month-inflow observation windows; every matched-basis level is withdrawn from this paper, so the envelope is built on the stock basis only
+  levels:8986b3ab84: the two French characteristic columns period and heating carrier are looped over to build ONE conjunctive mask; they are components of a single restriction level, not alternatives
+  levels:c5ca0ea268: the 4,000 bootstrap replicate indices of the seeded Dutch cluster bootstrap; a replicate index is a draw, not a specification
+  levels:d2a8074b4d: the minimum-pairs-per-month filter of the variance decomposition; it enters no formula of the stock-basis disagreement rate, which is not computed month by month
+  levels:f431c87d95: the register and its minimum-pairs filter paired together for the monthly series; register is the space axis, one space per register, and the filter is dismissed immediately above
+  name:NL_BANDS: the twelve EP-Online band labels are the Dutch outcome SCALE, not a specification choice on the England and Wales or French disagreement rate; the Dutch level is withdrawn from this paper and enters neither space
+  name:REPORTED: a lookup of the figures the earlier draft published, used only to compute a shortfall; it is a record of past output, not a knob the pipeline turns
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).
+UK-35 France stock-basis band-disagreement rate
+-----------------------------------------------
+  MINIMUM  0.121637
+      winning cell:  D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted
+  MAXIMUM  0.634006
+      winning cell:  D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted
+  LEAST-FAVOURABLE (min)  0.121637
+      winning cell:  D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted
+  cells evaluated 270 of 270 admissible (270 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted
+      star touches 14 of 270 evaluated cells (5.19%)
+      star range   [0.139905, 0.374706]
+      TRUE range   [0.121637, 0.634006]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0182687
+          at D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted
+      *** the true maximum lies OUTSIDE the star, higher by 0.2593
+          at D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted
+
+wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/v2/_envelope.json

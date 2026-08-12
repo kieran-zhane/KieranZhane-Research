@@ -141,8 +141,15 @@ def main() -> None:
     out["assessor_field_check"] = {
         "n_columns": len(header),
         "assessor_like_columns": assessor_like,
-        "verdict": ("absent: the published E&W bulk register carries no "
-                    "assessor, inspector or scheme identifier column"
+        # The earlier wording asserted an absence. Attack A12 overturned that
+        # claim: a name search is not specific enough to license one, and the
+        # column-profile rule written to replace it fires on address, place-name
+        # and fabric-description columns. The verdict now records only what the
+        # search did, which is all it can support.
+        "verdict": ("no column name in the published E&W bulk register matches "
+                    "the assessor, inspector, surveyor, scheme, company or "
+                    "certifier search terms; a name search cannot license an "
+                    "absence claim, see attacks/V2-RUN.md A12"
                     if not assessor_like else "present: see list"),
     }
 

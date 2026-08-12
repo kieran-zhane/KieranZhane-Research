@@ -454,8 +454,13 @@ for name, tab, df_, col in (
 
 n_rank = len(covered)
 rho_mde = (za + zb) / np.sqrt(n_rank - 3)
-print(f"  rank design: n {n_rank} countries -> minimum detectable Spearman rho "
-      f"{rho_mde:.2f} (Fisher z, 80 pct power, alpha 0.05 two-sided)")
+# WITHDRAWN. The rank power line below is retired with the rest of the
+# algebraic power construction; the surviving power statement is the
+# simulated injection-recovery curve, not this identity. Retained here so the
+# frozen Stage 0 outputs stay reproducible from this source.
+print(f"  rank design: n {n_rank} countries -> retired algebraic rank power "
+      f"figure {rho_mde:.2f} (withdrawn; the surviving power statement is the "
+      f"simulated injection-recovery curve)")
 pow_out["rank"] = {"n": n_rank, "min_detectable_rho": round(float(rho_mde), 3)}
 out["checks"]["4_power"] = pow_out
 

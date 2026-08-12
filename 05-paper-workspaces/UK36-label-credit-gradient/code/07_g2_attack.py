@@ -166,17 +166,14 @@ out["attack_verdict"] = {
     "least_favourable_conditional_cut_per_country": {
         c: {"RR": v["rate_ratio_per10pp"], "ci95": v["ci95"],
             "mde_rr_80pct": v["mde_rr_80pct"]} for c, v in lfc.items()},
-    "reading": ("The attack flipped the sign of the headline: unconditionally "
-                "the pooled gradient is 0.97 (null-to-negative in all three "
-                "countries, off-grid suppression exactly as pre-specified); "
-                "holding fuel composition fixed reveals a positive conditional "
-                "gradient, but it is significant in only one of three countries "
-                "(England and Wales), the within-mains-gas gradient disagrees "
-                "in SIGN across countries (I2 0.95), and the E&W conditional "
-                "gradient is null in the 2022-25 energy-crisis window. No "
-                "country's gradient survives its least favourable conditional "
-                "cut. Outcome: the cross-country replication FAILS; what "
-                "survives is a conditional, pre-2022, E&W-only association."),
+    "reading": ("SUPERSEDED and WITHDRAWN. The v1 reading recorded here has "
+                "been retired: it averaged four institutionally different "
+                "outcomes, counted jurisdictions as though the count were an "
+                "effect size, and quoted a hand-chosen worst case per "
+                "jurisdiction. The reading that replaces it is the envelope "
+                "over the derived specification space; see "
+                "attacks/ENVELOPE-CHECK.md and code/v2/12_envelope.py. The "
+                "rung estimates in this object are unchanged and still stand."),
 }
 
 for cty in ladder:

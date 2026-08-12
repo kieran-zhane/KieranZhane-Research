@@ -1,4 +1,4 @@
-# A7 on C7: the Dutch construction, replacing the deleted 99.9977 audit.
+# A7 on C7: the Dutch construction, which replaced the WITHDRAWN 99.9977 audit.
 # Register section 4, A7.
 import csv
 import io

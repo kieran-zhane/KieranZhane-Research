@@ -1,0 +1,2794 @@
+{
+ "paper": "UK-35",
+ "seed": 0,
+ "statistic": "same-dwelling band-disagreement rate, accumulated stock of consecutive repeat pairs",
+ "windows_enumerated": [
+  "interval_1_90d",
+  "interval_1_365d",
+  "interval_1_730d",
+  "interval_91_365d",
+  "interval_366_730d"
+ ],
+ "S1_england_wales": {
+  "claims": [
+   {
+    "paper": "UK-35",
+    "claim": "England and Wales stock-basis band-disagreement rate",
+    "n_cells_evaluated": 240,
+    "n_cells_admissible": 240,
+    "n_cells_in_product": 240,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.2239661489451394,
+    "winning_cell": {
+     "D_window": "interval_1_90d",
+     "D_characteristics": "fabric_strict",
+     "D_transaction": "rental_second_cert_only",
+     "D_reweight": "reweight_band"
+    },
+    "winning_cell_label": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band"
+   },
+   {
+    "paper": "UK-35",
+    "claim": "England and Wales stock-basis band-disagreement rate",
+    "n_cells_evaluated": 240,
+    "n_cells_admissible": 240,
+    "n_cells_in_product": 240,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.6347381519151699,
+    "winning_cell": {
+     "D_window": "interval_366_730d",
+     "D_characteristics": "no_characteristics_match",
+     "D_transaction": "marketed_sale_second_cert_only",
+     "D_reweight": "unweighted"
+    },
+    "winning_cell_label": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted"
+   }
+  ],
+  "min": {
+   "value": 0.2239661489451394,
+   "winning_cell": {
+    "D_window": "interval_1_90d",
+    "D_characteristics": "fabric_strict",
+    "D_transaction": "rental_second_cert_only",
+    "D_reweight": "reweight_band"
+   },
+   "winning_cell_label": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band"
+  },
+  "max": {
+   "value": 0.6347381519151699,
+   "winning_cell": {
+    "D_window": "interval_366_730d",
+    "D_characteristics": "no_characteristics_match",
+    "D_transaction": "marketed_sale_second_cert_only",
+    "D_reweight": "unweighted"
+   },
+   "winning_cell_label": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted"
+  },
+  "n_cells_evaluated": 240,
+  "n_cells_admissible": 240,
+  "n_cells_in_product": 240,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+   "n_star_cells_evaluated": 13,
+   "n_product_cells_evaluated": 240,
+   "star_share_of_space": 0.05416666666666667,
+   "star_min": 0.24054361088904783,
+   "star_min_cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+   "star_max": 0.5058488050597157,
+   "star_max_cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+   "true_min": 0.2239661489451394,
+   "true_min_cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+   "true_max": 0.6347381519151699,
+   "true_max_cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.01657746194390844,
+   "max_understated_by": 0.12888934685545417
+  },
+  "counts": {
+   "n_product": 240,
+   "n_admissible": 240,
+   "n_inadmissible": 0,
+   "n_strata": 1,
+   "n_admissible_x_strata": 240,
+   "n_star_cells": 13
+  },
+  "summary": "CANDIDATE SPACE  UK-35  --  England and Wales stock-basis band-disagreement rate\nderived by candidate_space.py v1.0; levels read off the pipeline source, not supplied\n==============================================================================\n\nSOURCES INSPECTED\n  /Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/v2/a05_least_favourable.py\n      sha256 9560184233a8ca31  416 lines  [audited]\n  /Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/9x_redteam_fixes.py\n      sha256 1dfac27c6661fb7b  1466 lines  [audited]\n\nDIMENSIONS DISCOVERED\n  D_window  (5 levels, grid)  [runtime-derived, L3]\n      levels: ['interval_1_90d', 'interval_1_365d', 'interval_1_730d', 'interval_91_365d', 'interval_366_730d']\n      from  a05_least_favourable.py:155 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_characteristics  (4 levels, grid)  [runtime-derived, L3]\n      levels: ['coarse_geometry_only', 'fabric_strict', 'fabric_tolerant', 'no_characteristics_match']\n      from  a05_least_favourable.py:155 via data_derived (the characteristics-match levels of the ch_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the characteristics-match levels of the ch_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_transaction  (4 levels, grid)  [runtime-derived, L3]\n      levels: ['all_transaction_types', 'excl_retrofit_programme', 'marketed_sale_second_ce...', 'rental_second_cert_only']\n      from  a05_least_favourable.py:155 via data_derived (the transaction-type restriction levels of the tx_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the transaction-type restriction levels of the tx_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_reweight  (3 levels, grid)  [runtime-derived, L3]\n      levels: ['reweight_band', 'reweight_band_x_propert...', 'unweighted']\n      from  a05_least_favourable.py:155 via data_derived (the reweighting-scheme levels of the rw_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the reweighting-scheme levels of the rw_name loop inside ew_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n\nADMISSIBILITY\n  full product over grid dimensions             240\n  = ADMISSIBLE CELLS                            240\n\nWHY THIS MATTERS FOR THIS CLAIM\n  a one-at-a-time star through any base cell reaches 13 of 240 admissible cells (5.42%).\n  extremes read off that star are not bounds over the space.\n\nDISMISSED CONSTRUCTS (judged not to be dimensions)\n  kw:dtype: a pandas construction argument (float versus default) inside the reweighting helper; it fixes a numeric type and enters no formula of the disagreement rate\n  kw:tier: the tier label separates same-estimand cuts from subgroup cuts in the earlier draft's reporting; this envelope evaluates every cell of the product regardless of tier, so it is a reporting partition rather than a dimension\n  levels:66bd83e0fa: the French matched one-month-inflow observation windows, withdrawn with the rest of the matched basis\n  levels:6ea22cf2fe: the matched one-month-inflow observation windows; every matched-basis level is withdrawn from this paper, so the envelope is built on the stock basis only\n  levels:8986b3ab84: the two French characteristic columns period and heating carrier are looped over to build ONE conjunctive mask; they are components of a single restriction level, not alternatives\n  levels:c5ca0ea268: the 4,000 bootstrap replicate indices of the seeded Dutch cluster bootstrap; a replicate index is a draw, not a specification\n  levels:d2a8074b4d: the minimum-pairs-per-month filter of the variance decomposition; it enters no formula of the stock-basis disagreement rate, which is not computed month by month\n  levels:f431c87d95: the register and its minimum-pairs filter paired together for the monthly series; register is the space axis, one space per register, and the filter is dismissed immediately above\n  name:NL_BANDS: the twelve EP-Online band labels are the Dutch outcome SCALE, not a specification choice on the England and Wales or French disagreement rate; the Dutch level is withdrawn from this paper and enters neither space\n  name:REPORTED: a lookup of the figures the earlier draft published, used only to compute a shortfall; it is a record of past output, not a knob the pipeline turns\n\nWHAT THIS COUNT CANNOT SEE\n  This space is a LOWER BOUND on the true specification space.\n\n  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.\n  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.\n  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.\n  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.\n  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.\n  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.\n\n  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).",
+  "limitations": "WHAT THIS COUNT CANNOT SEE\n  This space is a LOWER BOUND on the true specification space.\n\n  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.\n  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.\n  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.\n  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.\n  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.\n  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.\n\n  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).",
+  "report": "UK-35 England and Wales stock-basis band-disagreement rate\n----------------------------------------------------------\n  MINIMUM  0.223966\n      winning cell:  D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band\n  MAXIMUM  0.634738\n      winning cell:  D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted\n  LEAST-FAVOURABLE (min)  0.223966\n      winning cell:  D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band\n  cells evaluated 240 of 240 admissible (240 in the full product; 0 not computable on the data)\n\n  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON\n      base cell: D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted\n      star touches 13 of 240 evaluated cells (5.42%)\n      star range   [0.240544, 0.505849]\n      TRUE range   [0.223966, 0.634738]\n      *** the true minimum lies OUTSIDE the star, lower by 0.0165775\n          at D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band\n      *** the true maximum lies OUTSIDE the star, higher by 0.128889\n          at D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+  "base_cell_value": 0.31469908356939824,
+  "min_cell_n": 24983,
+  "max_cell_n": 73936,
+  "min_cell_kish_neff": 18463.4,
+  "max_cell_kish_neff": 73936.0,
+  "floored": {
+   "n_cells": 240,
+   "min": {
+    "value": 0.2239661489451394,
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "n": 24983,
+    "kish_neff": 18463.4
+   },
+   "max": {
+    "value": 0.6347381519151699,
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "n": 73936,
+    "kish_neff": 73936.0
+   }
+  },
+  "all_values": [
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2239661489451394,
+    "n": 24983
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.22801865834753182,
+    "n": 94141
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.22852241643783763,
+    "n": 94141
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.22858745080482537,
+    "n": 41296
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.23190093790228652,
+    "n": 16313
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2331368108738129,
+    "n": 106520
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2331935569168638,
+    "n": 16313
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.2332167541251059,
+    "n": 106520
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.2336303758233243,
+    "n": 41296
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.23475963655285595,
+    "n": 24983
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.2353319849373051,
+    "n": 24983
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.23549495457916494,
+    "n": 28690
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.24031751451218308,
+    "n": 41296
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.24032216718589341,
+    "n": 47534
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.24054361088904783,
+    "n": 47534
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.24234925060996862,
+    "n": 28690
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2428477144799484,
+    "n": 130712
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.24351267099332188,
+    "n": 130712
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.2441284797662638,
+    "n": 145731
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.24419190338037758,
+    "n": 24626
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.24541365506425625,
+    "n": 16313
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.24684827537826215,
+    "n": 28690
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.24727195881042036,
+    "n": 52052
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2477367209269765,
+    "n": 24626
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2481932272295446,
+    "n": 141204
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.24819834261492313,
+    "n": 164106
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.248546330528565,
+    "n": 141204
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.24863847631100744,
+    "n": 145731
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.24882653703700178,
+    "n": 27973
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2492575418247139,
+    "n": 52052
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.25060851438289244,
+    "n": 47534
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.25137003799086083,
+    "n": 160644
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2513791859867605,
+    "n": 160644
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.2517721629036691,
+    "n": 164106
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2521749554778463,
+    "n": 27973
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.2533173529663556,
+    "n": 23362
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.2558304540967424,
+    "n": 64832
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.25595129179387066,
+    "n": 195242
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.25838251509738625,
+    "n": 31082
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.258431360810079,
+    "n": 183813
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2587556982075158,
+    "n": 183813
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.2594548653242123,
+    "n": 207217
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.25965003028980344,
+    "n": 195242
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.2605551456056363,
+    "n": 52052
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.26206274711475896,
+    "n": 238048
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.26243891008001896,
+    "n": 207217
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2627225632343274,
+    "n": 31082
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.26322218799460384,
+    "n": 94141
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.26376434219294015,
+    "n": 33049
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.264517583557385,
+    "n": 238048
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.26481523414146557,
+    "n": 64832
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.2661284265865565,
+    "n": 106520
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.26689861024615447,
+    "n": 23362
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.267213347563497,
+    "n": 265674
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2673608674440399,
+    "n": 33049
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.2687418390201237,
+    "n": 265674
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.26916579060307916,
+    "n": 39237
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.2726058282444087,
+    "n": 39237
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.274221434342077,
+    "n": 64832
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.2743129934512516,
+    "n": 130712
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.27797168020051494,
+    "n": 44669
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.27798787569757233,
+    "n": 141204
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.27943313100230455,
+    "n": 23362
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.28090015962958437,
+    "n": 44669
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.2820803470263023,
+    "n": 36571
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.28214561390403625,
+    "n": 160644
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2852308594496203,
+    "n": 36571
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.2863097146521321,
+    "n": 6238
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.2873450121249449,
+    "n": 54124
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.2880209778416108,
+    "n": 183813
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.2896719807226903,
+    "n": 54124
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.2906885758998435,
+    "n": 12780
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.2912515468668294,
+    "n": 49511
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.29126381791405764,
+    "n": 49511
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.292385504525881,
+    "n": 73942
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.2926833161122947,
+    "n": 73942
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.30126695362624867,
+    "n": 24626
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.3028277267364959,
+    "n": 27973
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.3028629241748927,
+    "n": 36571
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.30610093476167843,
+    "n": 164106
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.3063246666803906,
+    "n": 145731
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.31366861281501734,
+    "n": 54124
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.31368250683766813,
+    "n": 195242
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3141180727405537,
+    "n": 200447
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.31469908356939824,
+    "n": 207217
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.3156674284177981,
+    "n": 238048
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.3157782678241404,
+    "n": 27626
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.31642184678625057,
+    "n": 200447
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.31650724909467126,
+    "n": 27626
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.3176599893102072,
+    "n": 265674
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.31978711201692994,
+    "n": 23169
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3208644670220035,
+    "n": 23169
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.32163309954314395,
+    "n": 31082
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.3222163668051015,
+    "n": 11975
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.3237704918032787,
+    "n": 10492
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.32399387315119443,
+    "n": 6456
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.32452020369930834,
+    "n": 6456
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.32452852984754976,
+    "n": 11264
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.32472650023593913,
+    "n": 51866
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.3248198833234069,
+    "n": 11975
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3251824374729866,
+    "n": 51866
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3257537016851387,
+    "n": 11264
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.326142368618986,
+    "n": 307300
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.32693611436734343,
+    "n": 307300
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.32742291748615693,
+    "n": 33049
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.3279812421948671,
+    "n": 39237
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.3282062033585361,
+    "n": 10492
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.3287582545642885,
+    "n": 23169
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3305373725600041,
+    "n": 6238
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.33127348643006266,
+    "n": 11975
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3324949692070513,
+    "n": 10492
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3329978841941354,
+    "n": 48600
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.33378139128422213,
+    "n": 48600
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.3348295084340838,
+    "n": 27626
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3350999687517674,
+    "n": 12780
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.3353396214982529,
+    "n": 49511
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3360926069529163,
+    "n": 6238
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.33689919125801304,
+    "n": 73942
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.3373032752020417,
+    "n": 44669
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3399840048966773,
+    "n": 12780
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3410074069316712,
+    "n": 309068
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3412619197629059,
+    "n": 1967
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3417666073775515,
+    "n": 5432
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.342527851596356,
+    "n": 1967
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.34327872345055177,
+    "n": 309068
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.34498121393032616,
+    "n": 5432
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3490202633899632,
+    "n": 377263
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.34928719524734736,
+    "n": 94173
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.3494017626156595,
+    "n": 377263
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.35110348867575647,
+    "n": 345327
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.35336158177600246,
+    "n": 345327
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.35494769162646167,
+    "n": 476552
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3550321842637521,
+    "n": 94173
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3563158785627888,
+    "n": 76874
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.35683904519429677,
+    "n": 476552
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3585715555147383,
+    "n": 76874
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.3611401758694686,
+    "n": 566495
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.3625030307360603,
+    "n": 566495
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.36417265704128404,
+    "n": 526281
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.36518748693266767,
+    "n": 85380
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.36586335761089067,
+    "n": 45573
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.36626779991276187,
+    "n": 526281
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3671737243088477,
+    "n": 112418
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3673001249423596,
+    "n": 85380
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3692534925258889,
+    "n": 101593
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.36954851968043495,
+    "n": 101593
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.37225718737090535,
+    "n": 112418
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.3775120340520749,
+    "n": 45573
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.38535120205032486,
+    "n": 761354
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.3856452170502523,
+    "n": 761354
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.39015069838161603,
+    "n": 97414
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.3904474431818182,
+    "n": 11264
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.39142652257981203,
+    "n": 108621
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.3928443438848711,
+    "n": 108621
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.3954388541715274,
+    "n": 97414
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.39829285554980376,
+    "n": 1127329
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.3991578821334318,
+    "n": 200447
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.3993184634448575,
+    "n": 6456
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.3993194508492199,
+    "n": 1127329
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.4020052085756659,
+    "n": 1002907
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.4020774436585687,
+    "n": 1002907
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_tolerant | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.40463917525773196,
+    "n": 5432
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.4058641975308642,
+    "n": 48600
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.408854372368001,
+    "n": 169252
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.41133758684994337,
+    "n": 169252
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.4137645926484744,
+    "n": 1441662
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.4143448999769392,
+    "n": 377263
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.4144976685330199,
+    "n": 1441662
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.41667516773001084,
+    "n": 207096
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.41740676044066116,
+    "n": 207096
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=fabric_strict | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.41891204880528726,
+    "n": 1967
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.42298748048803797,
+    "n": 94173
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.42378442166167773,
+    "n": 384091
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.42405294570341867,
+    "n": 384091
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.4251532796051363,
+    "n": 51866
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4261646987825792,
+    "n": 239071
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.4284778444007098,
+    "n": 239071
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.4291172885205166,
+    "n": 25008
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.4328227975445008,
+    "n": 97414
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.4336413927757891,
+    "n": 307300
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.43412497432499286,
+    "n": 25008
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.43814118087600185,
+    "n": 281032
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.4384666157609329,
+    "n": 309068
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4389096052072668,
+    "n": 281032
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.4395175495143477,
+    "n": 560834
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.43963600135209663,
+    "n": 112418
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.4398897841417322,
+    "n": 560834
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.44052462952011934,
+    "n": 566495
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.44086574106920634,
+    "n": 36259
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.44124810743203213,
+    "n": 45573
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4414921635332707,
+    "n": 345044
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.44255378984709476,
+    "n": 36259
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.44540070486729405,
+    "n": 345044
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.4460912216254388,
+    "n": 8506
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.44746872982103697,
+    "n": 141657
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4485735562977154,
+    "n": 8506
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.4500310060732531,
+    "n": 101593
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.451068118044636,
+    "n": 345327
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.4532901162673372,
+    "n": 141657
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.4570601122760044,
+    "n": 49729
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.45923768792303354,
+    "n": 49729
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4608714818713646,
+    "n": 18245
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band_x_property_type",
+    "value": 0.4631931725650485,
+    "n": 241553
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=reweight_band",
+    "value": 0.4639640185430144,
+    "n": 241553
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.46532757417061066,
+    "n": 18245
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.4675420369499602,
+    "n": 761354
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.467602590078547,
+    "n": 105503
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4694823702499213,
+    "n": 105503
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.4738215843828821,
+    "n": 239071
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band",
+    "value": 0.4761489855813404,
+    "n": 105973
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band_x_property_type",
+    "value": 0.4769852119068142,
+    "n": 314333
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=reweight_band",
+    "value": 0.47734728898798107,
+    "n": 314333
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.4821908207289026,
+    "n": 476552
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.485037439978897,
+    "n": 105973
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.4857429039727346,
+    "n": 76874
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.4889157219961572,
+    "n": 1002907
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.4891115336015117,
+    "n": 345044
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.4896645078765826,
+    "n": 1127329
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.49340751423669105,
+    "n": 526281
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.498969313656594,
+    "n": 85380
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.5020154316412179,
+    "n": 141657
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band",
+    "value": 0.5024444272639937,
+    "n": 73936
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=reweight_band_x_property_type",
+    "value": 0.5038289719236145,
+    "n": 73936
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.5058488050597157,
+    "n": 1441662
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.5110061590300218,
+    "n": 108621
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.5197934864394115,
+    "n": 384091
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.5228010198168965,
+    "n": 207096
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.5236050692157437,
+    "n": 105973
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=rental_second_cert_only | D_reweight=unweighted",
+    "value": 0.5255686489449164,
+    "n": 18245
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.5393003990485599,
+    "n": 560834
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.5522502775484642,
+    "n": 281032
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.5562837141331302,
+    "n": 241553
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=excl_retrofit_programme | D_reweight=unweighted",
+    "value": 0.5584820320472159,
+    "n": 36259
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.5638924325476485,
+    "n": 314333
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.5703389029376315,
+    "n": 169252
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.5928741362804849,
+    "n": 105503
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=all_transaction_types | D_reweight=unweighted",
+    "value": 0.600896860986547,
+    "n": 49729
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.6114043506078055,
+    "n": 25008
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=coarse_geometry_only | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.6185045849988243,
+    "n": 8506
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_transaction=marketed_sale_second_cert_only | D_reweight=unweighted",
+    "value": 0.6347381519151699,
+    "n": 73936
+   }
+  ]
+ },
+ "S2_france": {
+  "claims": [
+   {
+    "paper": "UK-35",
+    "claim": "France stock-basis band-disagreement rate",
+    "n_cells_evaluated": 270,
+    "n_cells_admissible": 270,
+    "n_cells_in_product": 270,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.12163651780667044,
+    "winning_cell": {
+     "D_window": "interval_1_90d",
+     "D_characteristics": "characteristics_plus_same_version",
+     "D_key": "appartement_only",
+     "D_reweight": "unweighted"
+    },
+    "winning_cell_label": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted"
+   },
+   {
+    "paper": "UK-35",
+    "claim": "France stock-basis band-disagreement rate",
+    "n_cells_evaluated": 270,
+    "n_cells_admissible": 270,
+    "n_cells_in_product": 270,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 0.6340060823887199,
+    "winning_cell": {
+     "D_window": "interval_366_730d",
+     "D_characteristics": "no_characteristics_match",
+     "D_key": "maison_only",
+     "D_reweight": "unweighted"
+    },
+    "winning_cell_label": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted"
+   }
+  ],
+  "min": {
+   "value": 0.12163651780667044,
+   "winning_cell": {
+    "D_window": "interval_1_90d",
+    "D_characteristics": "characteristics_plus_same_version",
+    "D_key": "appartement_only",
+    "D_reweight": "unweighted"
+   },
+   "winning_cell_label": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted"
+  },
+  "max": {
+   "value": 0.6340060823887199,
+   "winning_cell": {
+    "D_window": "interval_366_730d",
+    "D_characteristics": "no_characteristics_match",
+    "D_key": "maison_only",
+    "D_reweight": "unweighted"
+   },
+   "winning_cell_label": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted"
+  },
+  "n_cells_evaluated": 270,
+  "n_cells_admissible": 270,
+  "n_cells_in_product": 270,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+   "n_star_cells_evaluated": 14,
+   "n_product_cells_evaluated": 270,
+   "star_share_of_space": 0.05185185185185185,
+   "star_min": 0.13990525044639632,
+   "star_min_cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+   "star_max": 0.37470564448990273,
+   "star_max_cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+   "true_min": 0.12163651780667044,
+   "true_min_cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+   "true_max": 0.6340060823887199,
+   "true_max_cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.01826873263972588,
+   "max_understated_by": 0.2593004378988172
+  },
+  "counts": {
+   "n_product": 270,
+   "n_admissible": 270,
+   "n_inadmissible": 0,
+   "n_strata": 1,
+   "n_admissible_x_strata": 270,
+   "n_star_cells": 14
+  },
+  "summary": "CANDIDATE SPACE  UK-35  --  France stock-basis band-disagreement rate\nderived by candidate_space.py v1.0; levels read off the pipeline source, not supplied\n==============================================================================\n\nSOURCES INSPECTED\n  /Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/v2/a05_least_favourable.py\n      sha256 9560184233a8ca31  416 lines  [audited]\n  /Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK35-epc-test-retest/code/9x_redteam_fixes.py\n      sha256 1dfac27c6661fb7b  1466 lines  [audited]\n\nDIMENSIONS DISCOVERED\n  D_window  (5 levels, grid)  [runtime-derived, L3]\n      levels: ['interval_1_90d', 'interval_1_365d', 'interval_1_730d', 'interval_91_365d', 'interval_366_730d']\n      from  a05_least_favourable.py:155 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (every interval window named anywhere in code/, read by the paper's own ast enumerator enumerate_cuts.enumerate_code [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_characteristics  (6 levels, grid)  [runtime-derived, L3]\n      levels: ['characteristics_plus_ge...', 'characteristics_plus_sa...', 'characteristics_strict', 'characteristics_tolerant', 'no_characteristics_match', 'surface_only']\n      from  a05_least_favourable.py:155 via data_derived (the characteristics-match levels of the ch_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the characteristics-match levels of the ch_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_key  (3 levels, grid)  [runtime-derived, L3]\n      levels: ['all_keys', 'appartement_only', 'maison_only']\n      from  a05_least_favourable.py:155 via data_derived (the address-key restriction levels of the ky_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the address-key restriction levels of the ky_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n  D_reweight  (3 levels, grid)  [runtime-derived, L3]\n      levels: ['reweight_band', 'reweight_band_x_type', 'unweighted']\n      from  a05_least_favourable.py:155 via data_derived (the reweighting-scheme levels of the rw_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2025-06\"):\n      from  a05_least_favourable.py:236 via data_derived (the reweighting-scheme levels of the rw_name loop inside fr_fact() of a05_least_favourable.py, read by ast [runtime-derived, limitation L3])  ->  for win in (\"2026-06\", \"2024-06\"):\n\nADMISSIBILITY\n  full product over grid dimensions             270\n  = ADMISSIBLE CELLS                            270\n\nWHY THIS MATTERS FOR THIS CLAIM\n  a one-at-a-time star through any base cell reaches 14 of 270 admissible cells (5.19%).\n  extremes read off that star are not bounds over the space.\n\nDISMISSED CONSTRUCTS (judged not to be dimensions)\n  kw:dtype: a pandas construction argument (float versus default) inside the reweighting helper; it fixes a numeric type and enters no formula of the disagreement rate\n  kw:tier: the tier label separates same-estimand cuts from subgroup cuts in the earlier draft's reporting; this envelope evaluates every cell of the product regardless of tier, so it is a reporting partition rather than a dimension\n  levels:66bd83e0fa: the French matched one-month-inflow observation windows, withdrawn with the rest of the matched basis\n  levels:6ea22cf2fe: the matched one-month-inflow observation windows; every matched-basis level is withdrawn from this paper, so the envelope is built on the stock basis only\n  levels:8986b3ab84: the two French characteristic columns period and heating carrier are looped over to build ONE conjunctive mask; they are components of a single restriction level, not alternatives\n  levels:c5ca0ea268: the 4,000 bootstrap replicate indices of the seeded Dutch cluster bootstrap; a replicate index is a draw, not a specification\n  levels:d2a8074b4d: the minimum-pairs-per-month filter of the variance decomposition; it enters no formula of the stock-basis disagreement rate, which is not computed month by month\n  levels:f431c87d95: the register and its minimum-pairs filter paired together for the monthly series; register is the space axis, one space per register, and the filter is dismissed immediately above\n  name:NL_BANDS: the twelve EP-Online band labels are the Dutch outcome SCALE, not a specification choice on the England and Wales or French disagreement rate; the Dutch level is withdrawn from this paper and enters neither space\n  name:REPORTED: a lookup of the figures the earlier draft published, used only to compute a shortfall; it is a record of past output, not a knob the pipeline turns\n\nWHAT THIS COUNT CANNOT SEE\n  This space is a LOWER BOUND on the true specification space.\n\n  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.\n  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.\n  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.\n  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.\n  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.\n  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.\n\n  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).",
+  "limitations": "WHAT THIS COUNT CANNOT SEE\n  This space is a LOWER BOUND on the true specification space.\n\n  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.\n  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.\n  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.\n  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.\n  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.\n  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.\n\n  applicable here: 2 source(s) parsed, 0 not audited (L5), 4 runtime-derived dimension(s) (L3).",
+  "report": "UK-35 France stock-basis band-disagreement rate\n-----------------------------------------------\n  MINIMUM  0.121637\n      winning cell:  D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted\n  MAXIMUM  0.634006\n      winning cell:  D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted\n  LEAST-FAVOURABLE (min)  0.121637\n      winning cell:  D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted\n  cells evaluated 270 of 270 admissible (270 in the full product; 0 not computable on the data)\n\n  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON\n      base cell: D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted\n      star touches 14 of 270 evaluated cells (5.19%)\n      star range   [0.139905, 0.374706]\n      TRUE range   [0.121637, 0.634006]\n      *** the true minimum lies OUTSIDE the star, lower by 0.0182687\n          at D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted\n      *** the true maximum lies OUTSIDE the star, higher by 0.2593\n          at D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+  "base_cell_value": 0.17412262803509487,
+  "min_cell_n": 70760,
+  "max_cell_n": 18085,
+  "min_cell_kish_neff": 70760.0,
+  "max_cell_kish_neff": 18085.0,
+  "floored": {
+   "n_cells": 196,
+   "min": {
+    "value": 0.12163651780667044,
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "n": 70760,
+    "kish_neff": 70760.0
+   },
+   "max": {
+    "value": 0.6340060823887199,
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "n": 18085,
+    "kish_neff": 18085.0
+   }
+  },
+  "all_values": [
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.12163651780667044,
+    "n": 70760
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.12345258685260592,
+    "n": 73429
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.12956113428294116,
+    "n": 76242
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.13388475542187747,
+    "n": 75804
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.13391632373113854,
+    "n": 75816
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.13728150948273077,
+    "n": 92853
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.1392405622719939,
+    "n": 70760
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.13990480567588726,
+    "n": 73429
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.13990525044639632,
+    "n": 96887
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.1460119814957342,
+    "n": 76242
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.1467371881924094,
+    "n": 83946
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.1492356185921283,
+    "n": 75804
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.14925857270220674,
+    "n": 75816
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.14985682557353658,
+    "n": 92853
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.15064262229749925,
+    "n": 100370
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.15076432803863965,
+    "n": 100415
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.15084287384967832,
+    "n": 96887
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.15086607765635898,
+    "n": 103224
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.15107957134362063,
+    "n": 92853
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.15180725700231953,
+    "n": 85793
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.1518960114565679,
+    "n": 22093
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.15202546078763046,
+    "n": 79809
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.15236097354518938,
+    "n": 96887
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.15403325589067457,
+    "n": 23458
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.15689219095795132,
+    "n": 88564
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.15698132657061553,
+    "n": 83946
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.16031764200770393,
+    "n": 103224
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.16053174037199264,
+    "n": 100370
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.1606199912812804,
+    "n": 100415
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.1606909027776502,
+    "n": 70760
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.16078688108841113,
+    "n": 85793
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.1617179915319466,
+    "n": 100370
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.16172014246764943,
+    "n": 73429
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.1618322728997899,
+    "n": 100415
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.16275488344858974,
+    "n": 24566
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.1630115535358144,
+    "n": 24599
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.16343449141210245,
+    "n": 103224
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.1640722769886052,
+    "n": 91094
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.16666813640331926,
+    "n": 113399
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.16676724336207735,
+    "n": 88564
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.16683759860097616,
+    "n": 79809
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.16746415998942968,
+    "n": 105957
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.16807683915044808,
+    "n": 76242
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.17012065516551725,
+    "n": 113399
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.17123510622589921,
+    "n": 22093
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.17189794102734066,
+    "n": 75804
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.17192105805874364,
+    "n": 75816
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.17217396426489887,
+    "n": 113399
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.17240309926111877,
+    "n": 91094
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.17332738820088575,
+    "n": 26982
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.1735672015724089,
+    "n": 23458
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.17371006031634037,
+    "n": 2612
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.17412262803509487,
+    "n": 117624
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.1750950813232839,
+    "n": 26148
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.17536046786026452,
+    "n": 117624
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.17629820550575448,
+    "n": 3049
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.17652343645810983,
+    "n": 105957
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.17671872362814056,
+    "n": 29453
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.17702819956616053,
+    "n": 92200
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.17737962030067528,
+    "n": 105957
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.1780861443453226,
+    "n": 117624
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.17944304425222588,
+    "n": 3194
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.18014183307026538,
+    "n": 236
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.1817318013271292,
+    "n": 83946
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.1826103528963334,
+    "n": 94447
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.18296883285489773,
+    "n": 24566
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.1832385959626776,
+    "n": 24599
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.18375790783174448,
+    "n": 92200
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.183978122737875,
+    "n": 124330
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.18493950181042634,
+    "n": 124330
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.18620154909170952,
+    "n": 85793
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.18657640121158015,
+    "n": 31831
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.18738967093649572,
+    "n": 22093
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.1876589693535155,
+    "n": 94447
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.18910556409292614,
+    "n": 124330
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.19036037841317816,
+    "n": 79809
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.19140591695796744,
+    "n": 23458
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.19190656295726538,
+    "n": 88564
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.1930957581812776,
+    "n": 26982
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.1933559236743281,
+    "n": 130562
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.19502611785971416,
+    "n": 130562
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.1953270755997214,
+    "n": 26148
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.1972410795237694,
+    "n": 126199
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.19803144127543168,
+    "n": 130562
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.19803894478381934,
+    "n": 29453
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.19825038233266506,
+    "n": 126199
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.19830876572914136,
+    "n": 91094
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.1985360582149041,
+    "n": 673
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.19954039151847053,
+    "n": 126199
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.2005430248328721,
+    "n": 2612
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.20105738390466432,
+    "n": 673
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.20235284539607587,
+    "n": 24566
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.20269116630757347,
+    "n": 24599
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.20299017018386262,
+    "n": 3049
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.20299755986175091,
+    "n": 437
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.20373788899567244,
+    "n": 131645
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.2042139625121402,
+    "n": 33999
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.20611645136213314,
+    "n": 35766
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.2062287723200985,
+    "n": 100694
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.20645960143118222,
+    "n": 3194
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.20693581125076507,
+    "n": 131645
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.20753758761248192,
+    "n": 31831
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.20777089900869763,
+    "n": 131645
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2086986474486666,
+    "n": 236
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2098318108790469,
+    "n": 92200
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.21106663701727077,
+    "n": 26982
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2143304433408319,
+    "n": 94447
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=surface_only | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.21458620162153894,
+    "n": 26148
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.21739021651045978,
+    "n": 37198
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.22042645256361515,
+    "n": 100694
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.22051571998440492,
+    "n": 39468
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.2234746884867416,
+    "n": 29453
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.22640956600361964,
+    "n": 33999
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.22713584179422405,
+    "n": 35766
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.22943486903704743,
+    "n": 5578
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.22985163912984558,
+    "n": 437
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.23127352687333613,
+    "n": 5840
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.23207459176942546,
+    "n": 4905
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.23426848041217682,
+    "n": 31831
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.23774885145482388,
+    "n": 2612
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.2397540190018972,
+    "n": 37198
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.24166287514960752,
+    "n": 39468
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.24237454903246966,
+    "n": 3049
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.24317871457532672,
+    "n": 5578
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.24479054281698737,
+    "n": 5840
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2454131632132162,
+    "n": 100694
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.24613835568062223,
+    "n": 145
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.2467339621172673,
+    "n": 4905
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.24796493425172197,
+    "n": 3194
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2487741817885054,
+    "n": 10517
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.24909064917324522,
+    "n": 125914
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.251048481798356,
+    "n": 35766
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.25406216710290636,
+    "n": 125914
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.2558016412247419,
+    "n": 33999
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2560484784834853,
+    "n": 12
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.2585117227319062,
+    "n": 4905
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.2623411663626909,
+    "n": 132686
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.262459662961635,
+    "n": 5578
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.26456997339738414,
+    "n": 132686
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.26548378250673077,
+    "n": 16512
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.2662671232876712,
+    "n": 5840
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.26646903820816864,
+    "n": 39468
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.2664707303736509,
+    "n": 16512
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2667847634549498,
+    "n": 2529
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2673054681435058,
+    "n": 2646
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2676228832993941,
+    "n": 12391
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.26823447135381223,
+    "n": 2473
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.2696988874477573,
+    "n": 262
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.2700228832951945,
+    "n": 437
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2700309198588485,
+    "n": 12322
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.27165439002096886,
+    "n": 37198
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2738657117200877,
+    "n": 2293
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.27397606671144664,
+    "n": 5995
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.27810095486583397,
+    "n": 5044
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.27818754946847835,
+    "n": 145
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2795203985252304,
+    "n": 10517
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.28087327011266894,
+    "n": 262
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.28111860524626026,
+    "n": 7517
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2811572400396762,
+    "n": 125914
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.2821631051024858,
+    "n": 2293
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.2822723584578144,
+    "n": 7517
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.2824508154993898,
+    "n": 117
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.2843725044535905,
+    "n": 162790
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.2856210873703725,
+    "n": 162790
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2858952773864739,
+    "n": 2529
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.2866745749308027,
+    "n": 2529
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.2874157864298165,
+    "n": 162790
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.28767110669270185,
+    "n": 2646
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.28835978835978837,
+    "n": 2646
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.2893740398652321,
+    "n": 2473
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.2907953193422339,
+    "n": 20242
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.2912332838038633,
+    "n": 673
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.29228834280800076,
+    "n": 132686
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2923578214049849,
+    "n": 2293
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.292978766170477,
+    "n": 20242
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.29318094110925025,
+    "n": 21106
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.2948867159783485,
+    "n": 21106
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.2950856255358721,
+    "n": 12
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.29659853922537843,
+    "n": 5995
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.29826052324716357,
+    "n": 12391
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.30075101249901787,
+    "n": 12322
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.30086017942369514,
+    "n": 1847
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.3052749992961565,
+    "n": 4225
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.30570975416336243,
+    "n": 5044
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.3062011697843181,
+    "n": 5044
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.3093087382333365,
+    "n": 10517
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.309696800695487,
+    "n": 45
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.31083147283296875,
+    "n": 4225
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.3145194603729241,
+    "n": 7851
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.3156844485832114,
+    "n": 7517
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.316016847562382,
+    "n": 2378
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.31629354105275764,
+    "n": 8784
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.3216349390974549,
+    "n": 2247
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.32370397286821706,
+    "n": 16512
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.32475465977951384,
+    "n": 45
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.3247863247863248,
+    "n": 117
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.32600227235838336,
+    "n": 12322
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.32673878726322875,
+    "n": 117
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.32780728144297394,
+    "n": 2378
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_generator | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.3305084745762712,
+    "n": 236
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.33187217018692755,
+    "n": 227389
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.3333333333333333,
+    "n": 12
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.3357687665356955,
+    "n": 1847
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.3360291144359078,
+    "n": 2473
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.33614634705390484,
+    "n": 7851
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.33720291513677625,
+    "n": 8784
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.33806795254620287,
+    "n": 12391
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.3395440276844842,
+    "n": 227389
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.34422919615949565,
+    "n": 2530
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.3451079223724264,
+    "n": 5446
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.34592059130105185,
+    "n": 21106
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.34660582470856044,
+    "n": 252246
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.3473282442748092,
+    "n": 262
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.34895746455379484,
+    "n": 5995
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.3489958302304924,
+    "n": 5446
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.35009169308981525,
+    "n": 227389
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.3561489574919123,
+    "n": 2247
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.358960299441374,
+    "n": 252246
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.35911372965994215,
+    "n": 6232
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.3594012449362711,
+    "n": 20242
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.3600862181242303,
+    "n": 6232
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_generator | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.36551724137931035,
+    "n": 145
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.3658366757976289,
+    "n": 3702
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.3674563101255361,
+    "n": 3199
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.36795626576955426,
+    "n": 2378
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.37251395938921444,
+    "n": 33
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.3738615664845173,
+    "n": 8784
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.3742011834319527,
+    "n": 4225
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.37470564448990273,
+    "n": 252246
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.3792378705322023,
+    "n": 2530
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.3809912730816043,
+    "n": 25220
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.3815085492310555,
+    "n": 62096
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_strict | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.3822414726583649,
+    "n": 1847
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.38506992682123475,
+    "n": 3199
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.3870822916474135,
+    "n": 3702
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=surface_only | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.3930709463762578,
+    "n": 7851
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.39488927377667987,
+    "n": 33
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.4014629881265128,
+    "n": 62096
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.40958908580147496,
+    "n": 25220
+   },
+   {
+    "cell": "D_window=interval_1_90d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.41108928111311516,
+    "n": 62096
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.41165999109924345,
+    "n": 2247
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.41541501976284584,
+    "n": 2530
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.4154364569961489,
+    "n": 6232
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_tolerant | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.41545110750945435,
+    "n": 3702
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.4202220459952419,
+    "n": 25220
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.4222222222222222,
+    "n": 45
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.42838780756518546,
+    "n": 5446
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=surface_only | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.44013754298218194,
+    "n": 3199
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.44381369958514755,
+    "n": 101475
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.4491333169978707,
+    "n": 64599
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=characteristics_plus_same_version | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.45454545454545453,
+    "n": 33
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band_x_type",
+    "value": 0.45757802869064673,
+    "n": 6772
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.4643412156840525,
+    "n": 101475
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.4644677499013846,
+    "n": 119560
+   },
+   {
+    "cell": "D_window=interval_1_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.47541759053954175,
+    "n": 101475
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.4806113376779569,
+    "n": 64599
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.486269241865875,
+    "n": 119560
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=reweight_band",
+    "value": 0.48725236045743026,
+    "n": 6772
+   },
+   {
+    "cell": "D_window=interval_1_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.49940615590498494,
+    "n": 119560
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=appartement_only | D_reweight=unweighted",
+    "value": 0.5087123449497932,
+    "n": 6772
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band_x_type",
+    "value": 0.5140703985826,
+    "n": 24857
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.5157045774702395,
+    "n": 64599
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.5447447134659938,
+    "n": 39379
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=reweight_band",
+    "value": 0.5492194701502687,
+    "n": 24857
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.5651429707446223,
+    "n": 39379
+   },
+   {
+    "cell": "D_window=interval_91_365d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.5768556845018918,
+    "n": 39379
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band",
+    "value": 0.5848018673475851,
+    "n": 18085
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=all_keys | D_reweight=unweighted",
+    "value": 0.5998712636279518,
+    "n": 24857
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=reweight_band_x_type",
+    "value": 0.610246854318975,
+    "n": 18085
+   },
+   {
+    "cell": "D_window=interval_366_730d | D_characteristics=no_characteristics_match | D_key=maison_only | D_reweight=unweighted",
+    "value": 0.6340060823887199,
+    "n": 18085
+   }
+  ]
+ }
+}

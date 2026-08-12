@@ -1,0 +1,71 @@
+# UK-36 withdrawn strings. Listed 2026-08-12 by the ANALYST, before the sweep,
+# from attacks/V2-RUN.md sections 1 to 5 (the eleven registered attacks, four of
+# them admissible), from attacks/ATTACK-REGISTER-V2.md section 2 (the claims
+# dropped at pruning, D1 to D11), and from attacks/ENVELOPE-CHECK.md, which
+# retires the least-favourable-cut device outright.
+# Patterns are literal case-insensitive substrings for submission_gate.py.
+#
+# 1. The least-favourable-cut device. A9's CONTROL-TRUE showed no enumerated
+#    minimum can be matched to a printed value at any usable tolerance, and the
+#    envelope shows the published four cells bound nothing: the true minimum is
+#    below the printed cut in all four jurisdictions. Both spellings are pinned
+#    because both are in circulation in this workspace.
+least-favourable cut
+least favourable cut
+#
+# 2. The cross-country count. A3 overturned it: at the Scottish cluster count
+#    the England and Wales panel resolves its own gradient in 19.2 per cent of
+#    draws, so the count is a statement about precision, not about effect size.
+one country of four
+one of four countries
+#
+# 3. The audited Irish absence. A8 overturned it: CSO HSQ13, "Local Authority
+#    Loan Arrears", is a sub-national machine-readable Irish arrears series in
+#    the audited open catalogue.
+no sub-national machine-readable outcome exists
+Irish sub-national outcome does not exist
+Irish outcome exists in machine-readable form
+#
+# 4. The dose-response reading of the fuel correction. D4: France has the
+#    highest median off-gas share and the smallest correction, so four countries
+#    point the wrong way.
+is a property of the national heating stock
+#
+# 5. The fuel-specificity attribution. A2 was inadmissible on both passes
+#    (CONTROL-FALSE returned SURVIVES), so the statistic is not adjudicable and
+#    C2 was dropped under register section 5.
+whole of the action is fuel composition
+#
+# 6. The French income-against-poverty reading. D8: the two conditioners are
+#    near-collinear at departement grain and the design cannot separate them.
+income-shaped rather than poverty-shaped
+#
+# 7. The crisis acting on the gradient. D6: keep the two-window comparison,
+#    drop the agency.
+crisis flattened the one national gradient
+the crisis did not steepen the gradient
+#
+# 8. The Dutch leg agreeing with anything. D3: with a minimum detectable rate
+#    ratio of 1.383 that leg can neither agree nor disagree.
+agrees with the null
+agrees with the cross-country null
+#
+# 9. The Scottish positive control. D7: p 0.13 on 32 clusters is not a fired
+#    control, and Scotland therefore licenses no null.
+directionally right but not powered
+#
+# 10. The interpretation of the England and Wales within-gas estimate. D9: an
+#     interpretation, not a claim, and it belongs in the limitations.
+not a portable physical fact
+#
+# 11. Every pooled figure, fixed-effect and random-effects. D1: four different
+#     institutions, so a weighted average of them has no estimand.
+Pooled FE | Pooled RE
+pooled FE | pooled RE
+the pooled gradient is
+inverse-variance pool
+#
+# 12. The gemeente-vintage near-identity. U3 and D10: the statistic measures the
+#     nesting of the Dutch postcode geography on the population the rule never
+#     moves.
+99.9977

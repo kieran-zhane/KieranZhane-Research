@@ -97,9 +97,12 @@ Closed as follows, in manuscript Section 2.2:
    12 August 2026: the MHCLG open-data service's change log, whose November
    2021 entry reads verbatim "UPRNs (Unique Property Reference Numbers) were
    added to the data". The two workspace records that said November 2020
-   (SPEC.md and STAGE0.md) now carry dated corrections identifying the error,
-   which conflated the extract addition with the earlier fact that assessors
-   began populating UPRNs from AddressBase in September 2020.
+   (SPEC.md and STAGE0.md) now carry dated corrections against that source.
+   No account of how the error arose is offered anywhere in the package,
+   because none can be sourced: the same change log carried three dated
+   entries when it was retrieved, the nearest earlier one being September
+   2020, verbatim "EPC data was migrated to a new register", and none of
+   them falls in November 2020.
 2. Regulation C effective date. Verbatim from the Federal Register DATES
    section of 80 FR 66128: "This rule is effective on January 1, 2018".
 3. French re-versioning. The arrete of 31 March 2021, JORF of 13 April 2021,

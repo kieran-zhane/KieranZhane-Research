@@ -497,55 +497,774 @@ All four papers processed this batch moved; none was held.
 revise` from 20 to 16 papers plus the thesis. Total across all four folders is unchanged at 47,
 since this batch only moves papers between two of them.
 
+## Batch 3 of 6, 12 August 2026 (compiled from the commit record)
+
+Papers: UK-15, UK-19, UK-20, UK-18, UK-17, UK-22, in the order each was committed. This batch grew
+past the original four-paper plan of UK-15, UK-18, UK-19 and UK-20: UK-17, held since batch 1 on its
+own stated precondition, and UK-22, originally scoped for a later batch, were both pulled forward
+and cleared alongside the four. All six came back gate green and all six moved to `1 To submit`.
+This closes the "manuscript exists, needs changes" category entirely; only UK-26 and UK-29 were left
+in it going into batch 4.
+
+A note on how this section was written, since it differs from batches 1, 2 and 4. No single
+record-keeper pass recorded this batch at the time it happened: each paper was repaired and gated in
+its own commit rather than handed to a record keeper as one batch, and this document's own record
+fell behind as a result, its own foot still reading "Batch 3 of 6 has not started" while six more
+papers had already cleared the gate and moved on disk. The entries below are compiled from those six
+commits' own messages and from the README card each paper now carries in `1 To submit/`, both
+primary sources, rather than from a structured hand-off in the shape batches 1, 2 and 4 received.
+Gate mechanics and what changed are therefore well sourced below; a full "what remains open" list
+was not handed down for these six papers and is not invented here. Each paper's own `attacks/` and
+`RESULTS.md` in its workspace carry the complete picture.
+
+### UK-15, UK15-heat-pump-incidence
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Exit 0, all eight checks PASS, 55 findings resolved to zero. The last four were proven
+  as correct prose rather than repaired, the decisive case being Table 4: the citing sentence gives
+  four block contributions that are products of the table's own share and C_IMD columns (0.475 x
+  0.1235 = +0.0587, 0.369 x -0.1243 = -0.0459, 0.117 x -0.0117 = -0.0014, 0.039 x 0.1517 = +0.0059,
+  summing to the printed +0.0173 aggregate index), which a literal-match check cannot see. This is
+  also where the gate gained its recorded-exceptions mechanism: an exception lives in the paper's own
+  `attacks/GATE-EXCEPTIONS.md`, must carry evidence or it is ignored, prints in full on every run,
+  and is reported stale if its finding stops firing.
+- **Key finding.** A well-powered null, not an underpowered one. Across 23.5 million England and
+  Wales EPC certificates, the concentration index of Boiler Upgrade Scheme heat pump adoption by
+  deprivation decile is +0.0173 (95 per cent bootstrap interval -0.0005 to +0.0357) against 80 per
+  cent power to detect 0.0255 or larger. The null is the sum of two large, opposed components that
+  cancel: owner-occupied adoption is pro-affluent (+0.1235) while social-rented retrofit is
+  pro-deprived (-0.1243), and the adoption profile by decile is a non-monotone inverted U. The
+  property-value concentration index, +0.1596, loses 80 to 90 per cent of its magnitude once
+  mains-gas prevalence and rurality are conditioned on, so that gradient is the gas grid, not wealth.
+  The deprivation-targeted ECO obligation scheme reaches -0.2484 on identical machinery, confirming
+  the flat-grant null is a real absence of targeting.
+- **What changed.** Nothing needed repair at the paper's centre; the last four findings were correct
+  prose, proven rather than reworded. The title now states plainly what the paper is: a well-powered
+  null, not a failure to detect one.
+- **What remains open.** Not itemised beyond the above in this compiled entry; see
+  `attacks/GATE-EXCEPTIONS.md` and `RESULTS.md` in the paper's own workspace for the full list.
+- **Journal target.** Ecological Economics, ladder then Energy Policy, then Energy Economics.
+  Confirmed against the workspace README card.
+
+  **Correction added 13 August 2026 (batch 5, record keeper pass).** This is wrong. The workspace
+  cover letter, checked directly rather than against the README card, opens "submitted for
+  consideration as a research article in Energy Policy": the target is Energy Policy, not Ecological
+  Economics. Batch 3 was compiled from the commit record rather than run as a live verification pass,
+  which is how a README-card reading rather than a cover-letter reading got recorded as confirmed.
+  The tracking-copy README at `1 To submit/UK-15/README.md` carried the same error and now carries
+  its own corrective note alongside this one.
+
+### UK-19, UK19-ifrs9-stage-discretion
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Green. Its seven cross-reference findings were all one relation, a sentence reporting a
+  RESULT and citing a section for the METHOD behind it, verified target by target; a section cited
+  for a method now counts as supporting the method rather than the figures. One finding ran the
+  other way and is worth noting: the response letter reports what Table 4 was corrected to carry, so
+  a superseded value is absent from the current table by construction, which a literal check cannot
+  tell apart from a value that is simply missing.
+- **Key finding.** How much of the IFRS 9 stage-2 share European banks report is a persistent bank
+  trait rather than a shared response to common shocks. Unconditionally it is almost entirely a bank
+  characteristic: quarter effects explain 0.38 per cent of its variance and the persistent
+  between-bank style share is 0.865, holding at 0.842 out of time on a split at end-2022. Adding
+  portfolio composition and observed credit quality removes 76.9 per cent of the persistent
+  variance, and the style share falls to 0.551 (jackknife interval 0.379 to 0.724); because a bank's
+  exposure-class and country mix barely varies within the bank, the true style share cannot be
+  point-identified from public data and is reported as a bound, 0.551 to 0.865. Against three
+  measures of the same loan books carrying no staging discretion, the stage-2 share's persistent
+  component is proportionally smaller than the objective measures', not larger, reversing what an
+  earlier draft claimed before each measure was properly scaled. Priced onto the 2025 book, the
+  surviving style corresponds to a gross reallocation of EUR 357.5 billion of stage-2 stock across
+  banks, 23.2 per cent of the total.
+- **What changed.** Nothing needed repair at the centre; the cross-reference findings were verified
+  as correct prose rather than corrected.
+- **What remains open.** Not itemised beyond the above in this compiled entry; see the paper's own
+  workspace for the full list.
+- **Journal target.** Journal of Financial Stability, ladder then Journal of Banking and Finance,
+  then Journal of Financial Intermediation. Confirmed against the workspace README card.
+
+### UK-20, UK20-biodiversity-market
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Green. Two untraced letter figures were both real and are now fixed: a top-five
+  importing share of 23.5 per cent that the paper itself never carries came out of the letter, and a
+  derived "11.3 per cent written down" is now stated as one minus 0.887, a figure a reader can check
+  against the manuscript directly. The stale-exception guard caught two genuine problems on this
+  paper before the gate went green: one exception entry carrying two line numbers that matched
+  neither finding, and two findings that shifted by a line after an edit and were correctly flagged
+  stale rather than silently kept.
+- **Key finding.** Mandatory Biodiversity Net Gain writes down off-site compensation by a spatial
+  risk multiplier of 1.00, 0.75 or 0.50 depending on distance from the loss, but England's public
+  register does not publish the multiplier. Recovered parcel by parcel from the register's own
+  credited-units-per-conveyed-hectare arithmetic across 1,687 of 2,419 allocations, the realised
+  market runs at a credited-unit-weighted mean multiplier of 0.887 (95 per cent interval 0.838 to
+  0.931), falling to 0.834 on trades identified strictly within parcel and rising to 0.906 on the
+  least favourable coverage cut. An earlier claim that developers are conveyed "at least 14.2 per
+  cent" more gain-site value than they are credited with, stated as a hard floor, was withdrawn: that
+  figure is the least favourable of three coverage cuts, not a bound across the paper's own
+  assumption-free scenarios, under which over-delivery can be as low as about 9 per cent. The
+  direction survives every cut and both bounds; only the magnitude is now a range rather than a
+  floor. An abandoned first design, a biodiversity-unit-weighted deprivation-displacement headline
+  that a rural-urban composition term dissolved entirely, is carried in full as a documented limit of
+  what the register can support.
+- **What changed.** The two letter figures above are corrected; the withdrawn floor claim is
+  restated as a range.
+- **What remains open.** Not itemised beyond the above in this compiled entry; see the paper's own
+  workspace for the full list.
+- **Journal target.** Ecological Economics, ladder then Land Use Policy, then Global Environmental
+  Change, then People and Nature. Confirmed against the workspace README card.
+
+### UK-18, UK18-petitioning-creditors
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Exit 0, 42 findings to nothing. The last letter defect was a recomputation whose
+  denominators appear nowhere in the paper; the working now rests on the two percentages the paper
+  does carry, 55.4 minus 35.5 is 19.9 either way. This paper also exposed a real bug in the
+  exception-matching mechanism itself: a line carrying two distinct findings only matched the first
+  exception entry, leaving the second reported stale for ever. Fixed by having the matcher skip
+  already-consumed entries; the mutation suite and all eight hand-cleared papers were regression
+  tested afterwards and still exit zero with no stale entries.
+- **Key finding.** The first reproducible census of advertised UK winding-up petitions, 24,688 of
+  them between January 2022 and July 2026, estimating petitioning-creditor identity by
+  post-stratifying a labelled sample of parsed notices. HM Revenue and Customs is the petitioning
+  creditor on 50.6 per cent of advertised petitions, but the paper's own standing rule takes the
+  least favourable admissible estimator, 44.6 to 55.9 per cent, straddling one half, so a majority is
+  explicitly not claimed. HMRC is the single largest petitioning creditor by a factor of 1.35 over
+  the entire residual trade, landlord and individual category combined, while banks and asset-based
+  lenders present only 4.5 per cent of petitions. An earlier claim that the least favourable
+  admissible reading of the 2022 to 2025 rise is +17.1 percentage points was withdrawn: it
+  multiplied a valid rebase by a firm-mix attenuation the paper's own attack had already invalidated,
+  and is replaced by a base-dependent family running +7.7 to +31.0 points with no single headline
+  number defensible. What survives every rebasing is the volume decomposition: HMRC accounts for
+  87.4 per cent of the post-pandemic recovery in advertised-petition volume.
+- **What changed.** The letter's recomputed percentage-point difference is corrected; the exception
+  mechanism itself was fixed.
+- **What remains open.** Not itemised beyond the above in this compiled entry; see the paper's own
+  workspace for the full list.
+- **Journal target.** Journal of Financial Stability, ladder then Journal of Banking and Finance,
+  then Journal of Corporate Finance. Confirmed against the workspace README card.
+
+### UK-17, UK17-dro-fresh-start (retargeted)
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`. This resolves the precondition batch 1
+  left open: the submission gate, batch 1's own record notes, did not exist yet when UK-17 was first
+  gated, and the precondition it named was an independent repair-verification pass. The submission
+  gate is that independent mechanical check, built after batch 1's note was written, and UK-17
+  passes every one of its eight checks with nothing skipped. The substantive finding is unchanged
+  from batch 1 and is not restated here; see the batch 1 entry above.
+- **Gate.** PASS, 8 of 8, no skips.
+- **What changed since batch 1.** The journal target moved. Batch 1 recorded Fiscal Studies. The
+  workspace cover letter now targets the Journal of Banking and Finance, ladder then Journal of
+  Financial Stability, then Fiscal Studies, a genuine retarget rather than a restatement, confirmed
+  directly against the workspace.
+- **What remains open.** As batch 1 recorded: C1 placebo support, C3, C4 and C6 remain UNTESTED
+  under v2; no Fiscal Studies (or now Journal of Banking and Finance) entry existed in
+  `03-journals/SUBMISSION-FACTS.md` as of batch 1, not rechecked this pass.
+- **Journal target.** Journal of Banking and Finance, retargeted from Fiscal Studies as recorded in
+  batch 1. Ladder then Journal of Financial Stability, then Fiscal Studies.
+
+### UK-22, UK22-zombie-queue
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Green. Its ten cross-reference findings are the same class now verified on five separate
+  papers in this programme: a section cited for the method, detector or argument behind a figure the
+  citing sentence itself reports, both targets checked directly against the manuscript's own section
+  line ranges. Five papers carrying the same exception class is recorded as the argument for fixing
+  the check itself rather than continuing to record individual exceptions against it.
+- **Key finding.** How much of Great Britain's 691.37 GW contracted transmission connection queue,
+  the NESO Transmission Entry Capacity Register on 17 July 2026, 2,070 projects, is held by
+  developers whose latest Companies House filing shows negligible balance-sheet substance. The raw
+  headline is 15.52 per cent of the queue, 107.28 GW. The post-attack, pre-specified headline is
+  7.44 per cent, 51.43 GW, once every entity with a traceable capitalised group affiliate is carved
+  out; the honest range across detectors runs from 4.17 per cent, which crosses the paper's own
+  pre-specified one-third overturn threshold, to 12.87 per cent, so the statistic survives the
+  attack weakened rather than overturned. A behavioural claim that thin-filing standalone developers
+  exit the queue faster than capitalised ones was withdrawn in full: fourteen of its seventeen
+  supporting exits belonged to a single developer, and excluding that one developer flips the rate
+  ratio from 3.24 to 0.65. A related age-band robustness claim was also withdrawn as an artefact of
+  measuring developer age at the end of the panel rather than at the time of risk. What remains
+  solid: queue attrition is slow overall, 2.33 per cent of positions exit per year while the queue
+  more than doubled since 2023; thin-filing capacity is disproportionately parked at the earliest
+  planning stage; and the post-reform Gate 1 holding category carries roughly twice the thin share of
+  unclassified capacity, 21.7 against 11.4 per cent.
+- **What changed.** Two claims withdrawn in full (the exit-speed and age-band behavioural claims);
+  the primary headline survives weakened rather than overturned.
+- **What remains open.** Not itemised beyond the above in this compiled entry; see the paper's own
+  workspace for the full list. The commit record also notes that UK-22, UK-26 and UK-29 all sat
+  without an envelope check ever having been run, which batch 4 addresses for the latter two.
+- **Journal target.** Energy Policy, ladder then Energy Economics, then Utilities Policy. Confirmed
+  against the workspace README card.
+
+## Housekeeping found while filing batch 3
+
+The tracking-copy staleness batches 1 and 2 flagged recurred again. `06-papers-by-status/2 To
+revise/<paper>/` copies for all six papers in this batch predated their workspace sources; fresh
+files were copied across rather than the stale tracking copies, the same known and accepted design
+as before. Unlike batches 1 and 2, this batch's moves used a freshly written README index card for
+each paper rather than an old card carried across with a dated note appended; both are valid under
+the same "workspace is the source of truth" rule, and the cards read cleanly either way.
+
+The larger staleness batch 2 flagged, the top-level `1 To submit/README.md` and `2 To
+revise/README.md` index pages themselves, has now grown by six more papers without those pages being
+touched. Still not fixed here, for the same reason as before: this record keeper's mandate is the
+per-paper tracking copies and this document, not the top-level index pages. Flagged again for the
+dedicated refresh pass batches 1 and 2 both asked for.
+
+## Folder moves made this batch
+
+Moved from `2 To revise` to `1 To submit`, each with its docx, response to reviewers and visual
+abstract copied fresh from the workspace, plus a freshly written README index card:
+
+- UK-15 (`UK15.docx`), source `05-paper-workspaces/UK15-heat-pump-incidence/`
+- UK-19 (`UK19.docx`), source `05-paper-workspaces/UK19-ifrs9-stage-discretion/`
+- UK-20 (`UK20.docx`), source `05-paper-workspaces/UK20-biodiversity-market/`
+- UK-18 (`UK18.docx`), source `05-paper-workspaces/UK18-petitioning-creditors/`
+- UK-17 (`UK17.docx`), source `05-paper-workspaces/UK17-dro-fresh-start/`, released from hold
+- UK-22 (`UK22.docx`), source `05-paper-workspaces/UK22-zombie-queue/`
+
+All six papers processed this batch moved; none was held. This closes the "manuscript exists, needs
+changes" category entirely; UK-26 and UK-29 are the only papers left with a manuscript still needing
+changes, and batch 4 addresses both.
+
+`06-papers-by-status/STATUS.md` counts, not updated at the time this batch actually ran, are
+corrected as part of this record-keeper pass: `1 To submit` from 11 to 17 papers, `2 To revise` from
+16 to 10 papers plus the thesis. Total across all four folders is unchanged at 47, since this batch
+only moves papers between two of them.
+
+## Batch 4 of 6, 12 August 2026
+
+Papers: UK-26, UK-29, UK-39, UK-33. UK-26 and UK-29 are the last two "manuscript exists, needs
+changes" papers, finished to green from their stage-1 envelope probes, the two papers the batch 3
+commit record flagged as sitting without an envelope check ever having been run. UK-39 and UK-33 are
+the first two of the eight "claim set certified, no manuscript yet" papers to have a manuscript
+written and gated. All four came back with a green mechanical gate. All four moved to `1 To submit`.
+
+### UK-26, UK26-payment-practices
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** Exit 0; 8 of 8 checks PASS (abstract, numbers, cross-references, withdrawal, envelope,
+  subspace, docx, style); 0 findings, 0 skips, no `GATE-EXCEPTIONS.md` entries needed; withdrawal
+  sweep found 0 live survivors against the explicit `WITHDRAWN.txt`.
+- **Key finding.** The derived envelope (D_metric x D_cutoff, four cells) is degenerate for the
+  surviving statistic: failed share 0.509, pooled control rate 0.273, pooled risk ratio 1.87,
+  identical in all four cells (winning cell D_metric = avg_days, D_cutoff = event; 4 of 4 evaluated;
+  the carrier cell re-proven against `redteam_fixes.json` to six decimal places), because the
+  silence leg consumes neither construct. The four governing thresholds, SILENCE_DAYS 365,
+  DUTY_ESTABLISHED_DAYS 550, COHORT_DAYS 366 and MIN_CONTROLS 5, are single constants outside every
+  derivable space, so 28 of 55 and 0.273 are single-cell results with respect to them. The
+  manuscript now says so plainly, and carries A4's 648-cell sweep range, pooled ratio 1.55 to 2.94,
+  seven zero-covering corner cells, in place of the withdrawn "least favourable defensible cut"
+  superlative.
+- **What changed.** The abstract's superlative framing around the least favourable cut is withdrawn
+  and replaced with the honest envelope range and an explicit statement that the four governing
+  thresholds sit outside any derivable space.
+- **What remains open.**
+  - A7, the size-and-age comparator, is UNTESTED, a falsification control that could not be
+    constructed; now disclosed in sections 6.2 and 6.4. Re-registering it per the adjudication is
+    the route back up to the Journal of Financial Stability from the British Accounting Review.
+  - A3's drift cut space, 1,152 cells, and the A8 recovery leg are UNTESTED; drift-cut spans remain
+    scoped to the cuts actually reported.
+  - Nothing bounds COHORT_DAYS 366 or MIN_CONTROLS 5; the paper states plainly that the design
+    cannot bound them.
+  - `references/VERIFICATION.md` flags reference [2]: construction-retention reporting came via the
+    (No. 2) 2024 instrument, not SI 2024/444, and needs a primary-source check before that claim is
+    edited.
+- **Journal target.** British Accounting Review, ladder then International Review of Financial
+  Analysis. Confirmed against the workspace cover letter.
+
+### UK-29, UK29-complaints-lender-exit
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** PASS, exit 0: all eight checks green (abstract, numbers, cross-references, withdrawal,
+  envelope, subspace, docx, style); four envelope extremes harvested and matched with winning cells;
+  one verified exception consumed, none stale. No check weakened.
+- **Key finding.** The envelope minimum over the space the code itself sweeps is an odds ratio of
+  1.71 at the winning cell D_horizon = 5 (7 events, 2,558 rows; 95 per cent interval 0.97 to 3.00;
+  Wald p = 0.063; below the 7-event detectability floor of 2.88), far below the 3.12 the abstract
+  called "the least favourable pre-specified cut"; the maximum is 7.91 at D_horizon = 1. The
+  published 3.12 is the minimum over the pre-specified ladder rungs, h = 0 to 4, only, a line rather
+  than a product space (exit definition, intensity normalisation and risk-set construction were
+  never swept), and the manuscript now says exactly that, printing both extremes with their machine
+  cell descriptors. The five pipeline rungs reproduce `attack.json` to within 1e-6.
+- **What changed.** The abstract's "least favourable pre-specified cut" framing around 3.12 is
+  corrected to state plainly that this is the minimum over a pre-specified ladder, not the full
+  derived space, and the true envelope minimum and maximum are both printed with their winning cells.
+- **What remains open.**
+  - Eight of nine v2-registered claims remain UNTESTED; the register's own controls failed at 12
+    events. The size confound has no admissible test, which the adjudication says blocks a Journal
+    of Banking and Finance upgrade but not the Journal of Banking Regulation target.
+  - No Journal of Banking Regulation entry exists in `03-journals/SUBMISSION-FACTS.md`, so no word
+    cap may ever be asserted to the editor; the cover letter asserts none for exactly this reason.
+  - `figures/visual_abstract.png` was not rebuilt: its generating code was read and renders no
+    withdrawn or least-favourable text, a pre-specified ladder with intervals only.
+  - The references verification instrument was not re-run this pass; the reference list is
+    untouched.
+- **Journal target.** Journal of Banking Regulation. Confirmed against the workspace cover letter.
+
+### UK-39, UK39-field-birthdays
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** `submission_gate.py` exits 0: abstract, numbers, cross-references, withdrawal, docx and
+  style all PASS, 0 findings. Envelope and subspace SKIP, by design: no `ENVELOPE-CHECK.md` exists
+  for this paper, because the v2 register's U9 amendment bound all extremes to programmatic
+  enumeration inside the attacks themselves, and every manuscript extreme names its winning cell.
+  Two verified exceptions consumed, printed with evidence, neither stale.
+- **Key finding.** The manuscript asserts only the ten certified claims from the protocol v2
+  adjudication. Three register demonstrations: a naive pooled shift of +71.21, +97.86 and +99.34
+  percentage points at the documented event, against same-construct witnesses of -1.89, -1.51 and
+  -1.33 points. The Freddie Mac 2014-01 onset is the calendar backfill horizon of the September 2020
+  Release 25 (60 pre-2014 vintages, one first populated month, ages 3 to 180 months, 2.8 billion
+  loan-months). Population history alone misdates events in two of four registers, the two
+  backfilled ones. Sup-F permutation degeneracy: r = 1.000000 in the three step-from-zero series,
+  0.65 in the mortgage series. A well-powered forecasting null: DM statistic 1.19, minimum
+  detectable effect 14.78 per cent at 80 per cent power. HMDA carries at least 68 new names under
+  rule N-c. The Dutch undocumented-movement set is empty. The union series is flat, -1.51 points,
+  while failing same-construct validation, rel_med 0.305, worst month 2021-08.
+- **What changed.** Full manuscript written from the certified claim set, replacing an earlier
+  version whose silent-birth, retirement-completeness, union-repair and mechanised-lifecycle claims
+  failed adjudication; those are withdrawn and listed in section 6 rather than restated.
+- **What remains open.**
+  - Envelope and subspace checks SKIP by design; no `ENVELOPE-CHECK.md` exists. Building one would
+    mean re-running the pipeline over a derived product space via `candidate_space.py`, not
+    commissioned here.
+  - The day of the EPC go-live, 8 December 2014, has no retrieved primary release document; the
+    manuscript says so plainly and uses month precision, which the register itself certifies.
+  - The Freddie Mac Release Notes host blocks plain fetches, so that citation carries document
+    identity and parse-verification dates, not a verbatim quote, stated in the manuscript.
+  - `figures/fig_forecasting_demo.png`, superseded and unreferenced, is left in place as a dated
+    artefact.
+  - The break-coincidence census rate for RQ2 remains uncomputed and unclaimed.
+- **Journal target.** Journal of Official Statistics, alternative Data and Policy. Confirmed against
+  the workspace cover letter.
+
+### UK-33, UK33-eu-supplier-failures
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit`.
+- **Gate.** `submission_gate.py` exit 0: all eight checks PASS, 0 skipped (envelope harvested six
+  extremes with winning cells; withdrawal sweep found 0 live survivors, 10 marker-exempt, 166
+  audit-trail; docx invariants and style clean). No `GATE-EXCEPTIONS.md` needed.
+- **Key finding.** Written to the certified claim set as a measurement note. A 191-event,
+  seven-jurisdiction registry published with its measured recall of 0.60 against the European
+  Commission's tally (misses named), plus three certified warnings. The supplier-population
+  denominator dominates the cross-regime ordering (s_P 0.6766, tau -0.6000 against -0.0667 for
+  rigidity exposure). Exposure is nested in the three-level hand-coded lag code, tau-b 0.8563, the
+  maximum attainable, so the permutation p-floor is 0.0167 rather than the 0.00139 six distinct
+  values would give. The most favourable of 368 admissible specifications reaches only 0.5774, a
+  64-cell degenerate tie, or 0.4667 on the eight non-degenerate cells, below the 0.600 the design
+  requires; the sign splits 50.5 against 49.5 per cent across specifications. Limitations name every
+  overturned, withdrawn and untested claim.
+- **What changed.** Full manuscript written from the certified claim set as a measurement note
+  rather than a cross-regime comparison paper.
+- **What remains open.**
+  - Live re-capture of the ERU, VREG and Legifrance Wayback sources is a standing obligation,
+    documented in manuscript section 2.1.
+  - `response-to-reviewers.md` was not written; no referee reports exist yet for this fresh
+    submission.
+  - `references/VERIFICATION.md` documents the v1 numbering; all 30 reused entries were
+    individually verified there, but a re-verification pass against the new numbered order would be
+    tidy.
+  - Recall work order names the still-missing suppliers: Anode Energie, EnergyXS, A-Plus Energie and
+    Energiemaatschappij are absent, and the German named list is still 13 of 38 press-grade.
+  - A permission-blocked `rm` of stale sync duplicates means `attacks/` still holds "V2-RUN 2.md"
+    and "ATTACK-REGISTER-V2 2.md" (an audit directory, so this passes by rule) and superseded files
+    live under `attacks/superseded/` rather than being deleted.
+- **Journal target.** Utilities Policy. Confirmed against the workspace cover letter.
+
+## Housekeeping found while filing batch 4
+
+The `2 To revise` tracking copies for UK-26 and UK-29 were dated 23 July against workspace sources
+dated 12 August, more than a fortnight stale, the same known and accepted pattern flagged in batches
+1, 2 and 3: each paper's own workspace is the source of truth, and fresh files were copied across
+rather than the stale tracking copies. UK-33 and UK-39 carried no prior tracking copy beyond a
+README, since neither had a manuscript before this batch; nothing was stale there so much as absent.
+
+The top-level `1 To submit/README.md` and `2 To revise/README.md` index pages are now ten papers
+further behind than when batch 2 first flagged them (UK-15, UK-17, UK-18, UK-19, UK-20 and UK-22
+from batch 3, plus UK-26, UK-29, UK-33 and UK-39 from this batch). Still not fixed here, for the
+same reason recorded in batches 2 and 3.
+
+## Folder moves made this batch
+
+Moved from `2 To revise` to `1 To submit`, each with its docx, cover letter and visual abstract
+copied fresh from the workspace, plus a freshly written README index card:
+
+- UK-26 (`UK26.docx`), source `05-paper-workspaces/UK26-payment-practices/`
+- UK-29 (`UK29.docx`), source `05-paper-workspaces/UK29-complaints-lender-exit/`
+- UK-39 (`UK39.docx`), source `05-paper-workspaces/UK39-field-birthdays/`
+- UK-33 (`UK33.docx`), source `05-paper-workspaces/UK33-eu-supplier-failures/`
+
+UK-26 and UK-39 also carry a `response-to-reviewers.md`, copied fresh. UK-29 carries both a
+`response-to-reviewers.md` and its cover letter. UK-33 carries a `cover-letter.md` but no
+`response-to-reviewers.md`, because no referee reports exist yet for this fresh submission, noted
+above rather than fabricated.
+
+All four papers processed this batch moved; none was held. This closes the batch's mixed pair: the
+last two "manuscript exists, needs changes" papers (UK-26, UK-29) and the first two "claim set
+certified, no manuscript yet" papers to reach a gated manuscript (UK-39, UK-33).
+
+`06-papers-by-status/STATUS.md` counts updated to match: `1 To submit` from 17 to 21 papers, `2 To
+revise` from 10 to 6 papers plus the thesis. Total across all four folders is unchanged at 47, since
+this batch only moves papers between two of them.
+
+## Batch 5 of 6, 13 August 2026
+
+Papers: UK-39 (repair revisit; already moved to `1 To submit` in batch 4), UK-35, UK-36, UK-38. Four
+repair agents ran in parallel outside this record-keeper pass; this entry is the independent
+verification of their reports, run against the actual gate rather than the reports' own claims, per
+this session's own governing instruction. Every TOTAL line below is a live re-run, not a copy of an
+agent's stated result. All four agree with their reports exactly: no repair agent's claimed gate
+result was found to overstate what the gate actually returns.
+
+UK-35, UK-36 and UK-38 are three of the six "claim set certified, no manuscript yet" papers untouched
+at the close of batch 4; this is their first manuscript, docx and gate pass, following the same
+certified-claim-set-to-manuscript path UK-39 and UK-33 opened in batch 4. UK-39 is different in kind:
+it already had a gated manuscript and was already sitting in `1 To submit`, and this pass repaired two
+things a prior pass had left short rather than writing anything from scratch. Both are recorded below
+because both bear on whether UK-39 belongs where it currently sits.
+
+### UK-39, UK39-field-birthdays (repair revisit)
+
+- **Verdict.** Ready, and correctly already in `1 To submit` (moved batch 4). Its own tracking copy
+  was stale, however: `UK39.docx` and `response-to-reviewers.md` in `1 To submit/UK-39/` predated this
+  pass's edits (md5 mismatch against the workspace on both), while `cover-letter.md` and
+  `visual_abstract.png` were already byte-identical. Both stale files refreshed by copy from the
+  workspace this pass; `README.md` rewritten to match, see housekeeping below.
+- **Gate, verified independently.** `python3 05-paper-workspaces/_shared-tools/submission_gate.py
+  05-paper-workspaces/UK39-field-birthdays` run directly, live output:
+  `TOTAL        PASS        0  0 check(s) failed, 0 skipped, 8 passed`. This is the material change
+  from UK-39's batch 4 state: envelope and subspace previously SKIPPED by design (no
+  `ENVELOPE-CHECK.md` existed); both now RUN and PASS. The gate's own `VERIFIED EXCEPTIONS` block
+  lists two, both against the string "59 fields born" surviving in `results/v2_results.json` at lines
+  112 and 253, both pre-existing entries in `attacks/GATE-EXCEPTIONS.md` unrelated to this pass's own
+  work, re-checked and neither stale.
+- **Key finding, the envelope this pass built.** Headline is A1's manufactured shift D1 and its
+  registered gap G = |D1 field| − |D1 witness|. Space derived from `a01.py`, `a03.py`, `lib.py`,
+  `prep_epc.py`: D_register x D_measure x D_split x D_half (162 runtime-derived levels), 3,888
+  product, 2,592 admissible, all 2,592 evaluated, coverage 1.000.
+
+  | statistic | extreme | value | winning cell |
+  |---|---|---:|---|
+  | D1 | min | 67.9561 pp | D_register=certificate, D_measure=mains_gas_flag_Y_by_month, D_split=documented, D_half=89 |
+  | D1 | max | 99.6387 pp | D_register=dutch, D_measure=populated_by_month, D_split=documented, D_half=66 |
+  | G | min | 62.7885 pp | D_register=certificate, D_measure=mains_gas_flag_Y_by_month, D_split=documented, D_half=89 |
+  | G | max | 98.0643 pp | D_register=dutch, D_measure=populated_by_month, D_split=documented, D_half=65 |
+
+  A1's SURVIVES band holds at 2,592 of 2,592 cells (largest witness movement anywhere 5.1676 pp
+  against a 20 pp overturn threshold); the three published cells reproduce exactly (71.2102 / 97.8606
+  / 99.3376 pp; G 69.3187 / 96.3473 / 98.0064 pp). The one-at-a-time star through A1's base cell
+  touches 166 cells (6.40 per cent) and contains both minima but neither maximum, understating them by
+  15.2469 pp (D1) and 15.564 pp (G). Both extremes now print in the manuscript with their winning
+  cells: a paragraph at the end of Section 3.1, an abstract clause, and a Section 6.4 pointer.
+- **What changed, dates.** The MHCLG change log was re-fetched directly; its Publishing changes
+  section carries exactly three dated entries (UPRNs added November 2021; EPC data migrated to a new
+  register September 2020; certificate numbers added March 2026). November 2021 is confirmed against
+  the primary source; nothing falls in November 2020. Withdrawn as unsourced: the claim that a
+  November 2020 error conflated the UPRN addition with assessors populating UPRNs from AddressBase in
+  September 2020. No retrievable source existed anywhere in the workspace for that sentence; it is
+  removed from MANUSCRIPT.md Section 2.2, `response-to-reviewers.md`, `SPEC.md`, `STAGE0.md` and
+  RESULTS.md, replaced by the change log's own September 2020 entry quoted verbatim plus a plain
+  statement that no account of how the error arose can be sourced. Separately, the certificate
+  register's go-live date is now stated at month precision only (December 2014): no primary release
+  document dates the go-live to a day or, it turns out, even reliably to a month: Section 2.2, the
+  Table 1 caption, Section 6.2 and RESULTS.md all now say so and name the two secondary sources the
+  month rests on.
+- **What remains open, deliberately.** The AddressBase attribution survives in two v1 artefacts,
+  `code/07_attack_chronology.py:140` and `results/schema_chronology.json:111` (frozen record of a
+  chronology the adjudication already withdrew as a citable appendix). This pass added the pattern to
+  `attacks/WITHDRAWN.txt`, watched it fire on exactly those two files, and reverted the addition: what
+  is established is that the statement cannot be sourced, not that it is false, and listing it as
+  withdrawn would assert more than the evidence supports. If a repo-wide sweep is wanted regardless,
+  the pattern is `populating UPRNs from AddressBase` and the two files above are what it will hit.
+- **Journal target.** Journal of Official Statistics (alternative: Data and Policy). Confirmed against
+  the workspace cover letter, unchanged from batch 4.
+
+### UK-35, UK35-epc-test-retest
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit` (from a placeholder-README-only folder; see
+  housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL        PASS        0  0 check(s) failed, 0
+  skipped, 8 passed`. No `GATE-EXCEPTIONS.md` exists for this paper and none was needed.
+- **Journal.** Energy Policy, not Energy and Buildings. `03-journals/SUBMISSION-FACTS.md` gives Energy
+  Policy JIF 9.3, no submission fee, hybrid, 78 days to decision; Energy and Buildings is faster (46
+  days) but its stated subject areas are engineering-leaning and, after the cuts below, this paper has
+  no building-physics content left. Energy Policy also published both nearest priors (Hardy and Glew
+  2019; Semple and Jenkins 2020) and Yuan and Choudhary 2023. No abstract word cap is recorded for
+  either journal, so none is asserted; the abstract was cut from 512 to 221 words on the Elsevier
+  norm, and the gate confirms the .md and .docx counts agree.
+- **Key finding, the envelope.** Statistic: the stock-basis same-dwelling band-disagreement rate.
+  `candidate_space.for_loop_levels` refused all four factorial loops in both audited sources (runtime
+  boolean-mask tuple elements), so levels enter via `data_derived` calling the paper's own AST
+  extractor; ten constructs dismissed by key with written reasons. Base cell reproduces the pipeline
+  exactly (31.4699 and 17.4123 per cent).
+
+  | register | cells | true min | winning cell | true max | winning cell |
+  |---|---:|---:|---|---:|---|
+  | England and Wales | 240 | 22.3966% | `interval_1_90d; fabric_strict; rental_second_cert_only; reweight_band` (n 24,983, Kish 18,463) | 63.4738% | `interval_366_730d; no_characteristics_match; marketed_sale_second_cert_only; unweighted` (n 73,936) |
+  | France | 270 | 12.1637% | `interval_1_90d; characteristics_plus_same_version; appartement_only; unweighted` (n 70,760) | 63.4006% | `interval_366_730d; no_characteristics_match; maison_only; unweighted` (n 18,085) |
+
+  The one-at-a-time star reaches 13 of 240 and 14 of 270 cells and misses both ends in both registers
+  (running 24.0544 to 50.5849 and 13.9905 to 37.4706). The published "least favourable defensible cut"
+  (25.60 and 15.06) sat 3.20 and 2.90 points above the true minima. All 240 E&W cells and 196 of 270
+  French cells clear the pipeline's own floors, so the floors bind on nothing.
+- **What changed, withdrawn.** 28 literal patterns in `attacks/WITHDRAWN.txt`, repository-wide sweep 0
+  live hits. Five claims overturned: the Dutch instrument-release contrast and the whole Netherlands
+  leg built on it (K1); the characteristics restriction as a renovation filter and any bound built on
+  it (K4); the least-favourable-cut figures (K5); Scotland's structural absence of repeats (K9); the
+  assessor-identifier absence claim (K12). One weakened: the method-break claim now holds in France
+  only (1.1569, lo 1.1180), reported as not clearing in England and Wales (1.0233, lo 0.9918). One
+  untestable and not asserted: the Dutch replay method claim (K8). Figures regenerated with confirmed
+  byte changes (`9f_hero_figure.py` and `9v_visual_abstract.py`, both re-run byte-identical
+  afterwards; the envelope JSON re-runs byte-identical too). Trim: 23,552 words to 8,324; ten results
+  subsections to seven; two register legs and the renovation-probe apparatus removed.
+- **What remains open.**
+  - Three references new to this draft are unverified by the programme's reference-verification
+    instrument: Newey and West 1987, Mantel and Haenszel 1959, Robins, Breslow and Greenland 1986.
+    Canonical, DOIs as written, but unverified.
+  - `candidate_space` limitations L1, L3, L4 all bite: two files audited, all eight dimensions
+    runtime-derived, the interval window enumerated only at the five values the code names, so the
+    published range is a lower bound on the true range. Stated in Appendix C and ENVELOPE-CHECK.md
+    section 5.
+  - A stale duplicate `attacks/ATTACK-REGISTER-V2 2.md` sits in the audit directory, identical in
+    substance to the live register; left in place rather than deleted.
+- **Journal target.** Energy Policy, retargeted from an earlier Nature Energy framing recorded in this
+  paper's own pre-programme stage-0 scoping note (now superseded; see housekeeping). Confirmed against
+  the workspace cover letter.
+
+### UK-36, UK36-label-credit-gradient
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit` (from a placeholder-README-only folder; see
+  housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL        PASS        0  0 check(s) failed, 0
+  skipped, 8 passed`. No `GATE-EXCEPTIONS.md` needed.
+- **Journal.** Energy Policy, confirmed against `03-journals/SUBMISSION-FACTS.md`: Elsevier, JIF 9.3
+  (JCR 2025), CiteScore 19.3, hybrid, no submission fee, 30 days to first decision. Energy Economics
+  has the higher JIF (13.5) but charges a USD 100 non-refundable submission fee, and the repaired
+  paper is a bound plus a reporting discipline about a priced instrument rather than a "gradient
+  replicates" result, so the fee is no longer worth paying for the marginal JIF. Energy Policy was
+  already the agreed second rung.
+- **Key finding, the envelope.** `candidate_space.py` parsed `07_g2_attack.py` and
+  `11_nl_g2_leg.py`; five dimensions (jurisdiction 4, rung 7, window/subset 6, conditioner 9, base
+  control 2) = 3,024 combinations, 194 admissible under eight closed-vocabulary exclusion rules, 189
+  computable. The tool refused eleven unclaimed varying constructs before it would build; each
+  refusal resolved in writing in `_envelope.json`. Reproduction check passes exactly (1.1140 / 1.1176
+  / 1.0519 / 1.1068 against published 1.114 / 1.118 / 1.052 / 1.107).
+
+  - **MIN 0.5994** at `D_country=scotland | D_rung=A1s_within_gas_expo | D_cut=ew_2022plus_S3 |
+    D_conditioner=(mean_rank_pct,) | D_base=()` (95% 0.3950–0.9097, 90 area-years, 30 councils).
+  - **MAX 1.5718** at `D_country=ew | D_rung=A1s_within_gas_expo | D_cut=ew_pre2022_S3 |
+    D_conditioner=(depriv_pctile,) | D_base=()` (95% 1.4499–1.7039, 2,177 authority-years).
+
+  The one-at-a-time star through the paper's own base cell reaches 24 of 194 admissible cells (11 of
+  189 evaluated, 5.8 per cent) and would have published 0.9494 to 1.4805; both true extremes lie
+  outside it, the minimum by 0.3500 and the maximum by 0.0912. Per jurisdiction: E&W [0.9014, 1.5718]
+  with the interval above one in 28 of 63 cells; Scotland [0.5994, 1.2036], 0 of 47; France [0.9982,
+  1.0764], 8 of 39; Netherlands [0.8910, 1.3112], 0 of 40. Each of the four hand-chosen
+  "least-favourable cuts" sat above its own jurisdiction's true minimum, by 0.1221, 0.0750, 0.0491 and
+  0.0503: four of four.
+- **What changed, withdrawn.** 21 patterns in `attacks/WITHDRAWN.txt`: the least-favourable-cut device
+  outright; every pooled and heterogeneity figure; the "replicates in one jurisdiction of four" count;
+  the audited Irish absence (CSO HSQ13 and Local Authority Loan Arrears exist and were found); the
+  fuel-specific attribution (kept the movement, dropped the attribution); the dose-response reading;
+  the crisis-acts-on-the-gradient framing; the Dutch "agrees with the null"; the Scottish positive
+  control; the "not a portable physical fact" interpretation; the 99.9977 gemeente-vintage
+  near-identity. Sweep: 0 live survivors, 9 marker-exempt, 46 audit-trail hits. A repository-wide arm
+  over 2,063 files outside the workspace found one survivor and closed it.
+- **What remains open.**
+  - One file outside this workspace was edited: `05-paper-workspaces/_shared-infrastructure/docs/
+    EP-ONLINE-ACCESS.md` carried the withdrawn 99.9977 audit; annotated in place with the withdrawal
+    and reason, not deleted. Flagged here in case the lead author would rather it stayed as written.
+  - The envelope is a lower bound: only two analysis scripts are audited (L1), the Scottish
+    known-fuel denominator, French implied-dossier construction and E&W register aggregation are
+    conventions it cannot see, and the 100-certificate gas floor is a continuous parameter fixed at
+    one named value (L4). Three of five dimensions are runtime-derived (L3). Printed in
+    `code/v2/envelope.log` and restated in the manuscript's Limits.
+  - Nine of the 21 withdrawn patterns are generic device vocabulary other papers use for their own
+    claims; the repository-wide sweep ran only the twelve UK-36-specific patterns, a judgement stated
+    in `ENVELOPE-CHECK.md` section 1 rather than hidden.
+  - `results/attack.json` and `results/nl_g2_leg.json` still carry unused `pooled` objects as machine
+    output; no withdrawn pattern fires on them and they were not hand-edited.
+- **Journal target.** Energy Policy, retargeted from an earlier Nature Energy framing recorded in this
+  paper's own pre-programme stage-0 scoping note (now superseded; see housekeeping). Confirmed against
+  the workspace cover letter.
+
+### UK-38, UK38-esrb-warnings-backtest
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit` (from a placeholder-README-only folder; see
+  housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL        PASS        0  0 check(s) failed, 0
+  skipped, 8 passed`. No `GATE-EXCEPTIONS.md` needed.
+- **Journal.** Journal of Financial Stability, confirmed against `03-journals/SUBMISSION-FACTS.md`:
+  Elsevier, JIF 4.1 (JCR 2025), CiteScore 7.3, Q1 Finance SJR, 8 days to first decision, no submission
+  fee found (high confidence). No abstract word cap listed for this journal, so none is asserted in
+  either letter.
+- **Key finding, the envelope.** Statistic: the warned coefficient on the change in the EBA IRB
+  residential defaulted share. Four dimensions derived by AST from `02_panel.py`, `04_attack.py`,
+  `03_headline.py`, `g2_common.py`: conditioner subset (176), base quarter (8), end quarter (22),
+  reporting-bank floor (4). Product 123,904; admissible 39,704 after five exclusions; 23,744
+  computable. A one-at-a-time star reaches 207 cells, 0.52 per cent.
+  - **min −0.9235 pp** (se 0.3238, n 23, perm p 0.01057) at conditioners `eba_pre_share_pct, d_pre_pp,
+    silc_2021`, base 2020Q2, end 2022Q2, bank floor 2.
+  - **max +5.0839 pp** (se 2.6294, n 24, perm p 0.01602) at conditioner `hh_debt_gdp_2021` alone, base
+    2020Q2, end 2022Q4, bank floor 2.
+  - Published-window sub-space (247 cells): −0.5962 (p 0.04294) to +1.5519 (p 0.00524). Both-attacks
+    sub-space (3,456 cells): −0.6938 to +1.0937. Rank scale, a separate space in different units:
+    −3.2744 to +13.8344. Base cell reproduces the pipeline exactly (−0.0200, se 0.2076, p 0.92427), as
+    does the unconditional cell (+1.0038, 0.4312, 0.02195).
+
+  The window, horizon and pre-window were module-level literals (`P0, P1, PPRE` in `02_panel.py:59`)
+  that no robustness cut in the paper ever varied; they are now three of the four dimensions above,
+  plus the thin-cell exclusion as the fourth. Holding the window fixed and sweeping only what the
+  paper swept already gives [−0.5962, +1.5519] against an old published [−0.236, +0.278]. The +5.08
+  corner is Greece's −28.13 pp legacy wind-down entering unconditioned at bank floor 2.
+- **What changed, withdrawn.** 17 strings in `attacks/WITHDRAWN.txt`, sweep clean. Killed: the
+  MDE-as-informativeness construction and the 2.802 identity, "the null is informative", the rank
+  residual "flagged, not claimed", the self-defeating-prophecy arm, the intensity design, the binary
+  contingency arm, all first-ness claims, the Berger transfer as a general proposition, the
+  Rose-Spiegel power comparison, the vintage assertion. The conditioned null is gone: its attack was
+  inadmissible and the envelope shows the coefficient is not identified. C2, C3, C5, C7 reported as
+  untestable with the computation that explains each; C8 dropped. What is certified and reported: the
+  register is exact (A1 survives); the unconditional contrast is +0.895 pp on a constant-composition
+  bank panel, p 0.00908, with the arrears system at +0.579, p 0.10179 (A4 survives); the design
+  recovers 0.58 pp at 81.5 per cent power, size 0.072 (A6 survives). `figures/visual_abstract.png`
+  regenerated from `results/envelope.json`, panel D marked withdrawn.
+- **What remains open.**
+  - No scipy or matplotlib on any interpreter available to this pass; every pipeline number is read
+    from frozen JSONs, and the envelope was written numpy-only, calling the pipeline's own
+    `derived_indicator_set` and `subsets_upto` through a scipy stub, so the conditioner space is
+    genuinely the pipeline's own rather than a copy. Nothing was pip installed.
+  - Three new references are unverified: Leamer 1983, Simonsohn/Simmons/Nelson 2020, Holm 1979.
+    Recorded as pending in an addendum to `references/VERIFICATION.md`.
+  - Frozen transcripts and v2 machine output moved to a new `audit/` directory (`g2_run.log`,
+    `stage0_run.log`, `v2_results*.json`, `v2_parts/`, the two withdrawal-sweep scripts). They carry
+    the withdrawn language as it was computed and are audit trail, not live claims; nothing in them
+    was edited, and `audit/README.md` says so.
+  - Finder duplicates (`code/v2/a*_*" 2".py`, `attacks/*" 2".md`) are byte-identical copies, re-synced
+    to their originals rather than deleted; still repo litter.
+- **Journal target.** Journal of Financial Stability. Confirmed against the workspace cover letter,
+  matching this paper's original stage-0 primary target.
+
+## Housekeeping found while filing batch 5
+
+**UK-39's tracking copy had gone stale within this same session.** `1 To submit/UK-39/UK39.docx` and
+`response-to-reviewers.md` predated the repair agent's edits (md5 differs from the workspace on both;
+`UK39.docx` was 38,947 bytes in the tracking copy against 40,254 in the workspace). `cover-letter.md`
+and `visual_abstract.png` were already identical (confirmed by md5, not just size) and left alone.
+Both stale files refreshed by copy from the workspace; this is the same pattern flagged in every prior
+batch's housekeeping note, now caught within a single session rather than across sessions.
+
+**UK-35, UK-36 and UK-38's `2 To revise` entries held nothing but a placeholder README each**,
+1,830 to 2,278 bytes, dated 23 July, written when these three were still Stage-0 scoping notes: UK-35
+under the working title "The Unstable Label" for Nature Energy, UK-36 as "The Gradient, Replicated"
+also for Nature Energy, UK-38 as a narrower "Backtesting the ESRB's residential real estate warnings"
+also for Journal of Financial Stability's ladder but a different subtitle. None carried a docx, cover
+letter, or manuscript; nothing was stale so much as absent, the same situation UK-39 and UK-33 were in
+before batch 4. Fresh README index cards written from each paper's now-certified manuscript rather
+than patched.
+
+**Seven of the twenty pre-existing `1 To submit` tracking-copy READMEs were spot-checked against their
+workspace's live cover letter rather than assumed correct, on the strength of the "how to read a batch
+entry" warning already in this file that the tracking copy is not always current.** Five (UK-M1, UK-M3,
+UK-M4, UK-16, UK-8) turned out to already carry a correcting postscript from an earlier batch's own
+record keeper, dated and appended below a rule rather than edited in place; those were left exactly as
+found; their corrected values are the ones used in this entry and would be the ones used in any future
+index rebuild. Two (UK-17, UK-15) had never been corrected at all: UK-17's tracking README still names
+the Journal of Banking and Finance ladder rather than Fiscal Studies, and UK-15's still names Ecological
+Economics rather than Energy Policy. Both now carry the same dated postscript convention the other five
+already had. UK-15's error was not confined to the tracking copy: this file's own batch 3 entry for
+UK-15 (compiled from the commit record, sourced there to "the workspace README card" rather than the
+cover letter directly) carried the same wrong journal, and now carries an inline correction alongside
+it rather than a silent edit. The other seventeen pre-existing papers' tracking-copy journals were not
+individually re-checked against their cover letters this pass; this is a sample, not a full audit, and
+is reported as one.
+
+**The top-level `1 To submit/README.md` and `2 To revise/README.md` index pages were four papers more
+stale than batch 4 left them** (batch 4 itself had left them ten papers behind batches 2 and 3's own
+flags, "not fixed here, for the same reason recorded in batches 2 and 3"). This time they are rebuilt
+in full rather than flagged again: `1 To submit/README.md` now carries all 24 papers with a
+cover-letter-verified journal column (noting the two, UK-18 and UK-20, whose workspaces carry no
+cover-letter.md at all, a pre-existing gap this pass did not fill), and `2 To revise/README.md` now
+describes only the three papers actually left in it. Detail in "Folder moves made this batch" below
+and reflected directly in both rebuilt files.
+
+**UK-18 and UK-20 have no `cover-letter.md` in their workspaces**, discovered while spot-checking
+journal targets for the master index rebuild above. Both moved to `1 To submit` in batch 3 on the
+strength of a "workspace README card" reading rather than a cover letter, which is presumably why
+batch 3's own record (compiled from the commit record, not a live pass) used that weaker source for
+exactly these two papers rather than flagging the gap. Their tracking-copy READMEs carry no
+cover-letter.md either. Not fixed here: writing a cover letter means naming an editor and a specific
+appeal to that journal's readership, which is authorship, not record-keeping.
+
+## Folder moves made this batch
+
+Moved from `2 To revise` to `1 To submit` by `mv`, each populated fresh from the workspace afterwards
+(`cp`, not `mv`, for the docx, cover letter, response-to-reviewers and visual abstract, since the
+`2 To revise` source held none of these) and given a freshly written README index card:
+
+- UK-35 (`UK35.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK35-epc-test-retest/`. Its workspace also carries a
+  `response-to-reviewers-round1.md`, explicitly headed "SUPERSEDED, HISTORICAL RECORD ONLY" in its own
+  first line; left in the workspace and not copied here, since only the live letter belongs in a
+  copies-only folder.
+- UK-36 (`UK36.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK36-label-credit-gradient/`.
+- UK-38 (`UK38.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK38-esrb-warnings-backtest/`.
+
+UK-39 was not moved (already in `1 To submit` since batch 4) but had its tracking copy refreshed in
+place: fresh `UK39.docx` and `response-to-reviewers.md` copied over the stale versions, `README.md`
+rewritten to state the envelope and subspace checks now RUN rather than SKIP.
+
+All four papers processed this batch are now correctly placed. None was held short of `1 To submit`
+on the gate's own evidence; none was moved on an agent's claim without a live gate re-run confirming
+it first.
+
+`06-papers-by-status/STATUS.md` counts updated to match: `1 To submit` from 21 to 24 papers, `2 To
+revise` from 6 to 3 papers plus the thesis. Total across all four folders unchanged at 47.
+
 ## Running tally, the 23 papers in `2 To revise` at the start of this programme
 
-Batches 1 and 2 have together processed 8 of 23 papers, about 35 per cent. Of those 8: 7 moved to
-`1 To submit` (UK-M1, UK-7, UK-8, UK-M2, UK-M3, UK-M4, UK-16), 1 stayed in `2 To revise` pending one
-more step (UK-17). 15 papers have not been touched by this programme at all.
+Batches 1 to 5 have together processed 20 of 23 papers, about 87 per cent. All 20 moved to `1 To
+submit`; none is held. 3 papers have not been touched by this programme at all.
 
 | Batch | Papers processed this batch | Moved to submit | Held, one step short | Still untouched after this batch |
 |---|---|---|---|---|
 | 1 of 6 (7 August 2026) | UK-M1, UK-7, UK-17, UK-8 | UK-M1, UK-7, UK-8 | UK-17 | 19 |
 | 2 of 6 (8 August 2026) | UK-M2, UK-M3, UK-M4, UK-16 | UK-M2, UK-M3, UK-M4, UK-16 | none | 15 |
-| 3 to 6 | not yet run | | | to be updated by the next batch |
+| 3 of 6 (12 August 2026, compiled from the commit record) | UK-15, UK-19, UK-20, UK-18, UK-22 newly processed, plus UK-17 moved out of hold | all six, including UK-17 | none | 10 |
+| 4 of 6 (12 August 2026) | UK-26, UK-29, UK-39, UK-33 | all four | none | 6 |
+| 5 of 6 (13 August 2026) | UK-35, UK-36, UK-38 newly processed, plus UK-39 repaired further (already moved, batch 4) | UK-35, UK-36, UK-38 | none | 3 |
+| 6 | not yet run | | | to be updated by the next batch |
 
-### Manuscript exists, needs changes (8 remain in `2 To revise` of this category)
+### Manuscript exists, needs changes (category closed as of batch 4)
 
-The category is the "manuscript exists, needs changes" set from `2 To revise/README.md`, 18 papers
-originally, minus UK-1a, UK-2 and UK-11, already moved before this programme began, minus UK-M1,
-UK-7 and UK-8, moved by batch 1, minus UK-M2, UK-M3, UK-M4 and UK-16, moved by batch 2.
+The category was the "manuscript exists, needs changes" set from `2 To revise/README.md`, 18 papers
+originally: UK-1a, UK-2, UK-7, UK-8, UK-11, UK-15, UK-16, UK-17, UK-18, UK-19, UK-20, UK-22, UK-26,
+UK-29, UK-M1, UK-M2, UK-M3, UK-M4. Batches 1 to 4 have now moved all 18: UK-1a, UK-2 and UK-11 before
+this programme began, UK-M1, UK-7 and UK-8 by batch 1, UK-M2, UK-M3, UK-M4 and UK-16 by batch 2,
+UK-15, UK-19, UK-20, UK-18, UK-17 and UK-22 by batch 3, and UK-26 and UK-29 by batch 4. Nothing
+remains in this category; it is retired from this table.
 
-| Paper | Status after batch 2 |
+### Claim set certified, no manuscript yet (3 remain, of 8 originally; UK-39 and UK-33 moved by batch 4, UK-35, UK-36 and UK-38 by batch 5)
+
+| Paper | Status after batch 5 |
 |---|---|
-| UK-15 | Not yet started. Batch 3. |
-| UK-17 | Processed, gate green, held pending independent repair-verification pass, see batch 1 above |
-| UK-18 | Not yet started. Batch 3. |
-| UK-19 | Not yet started. Batch 3. |
-| UK-20 | Not yet started. Batch 3. |
-| UK-22 | Not yet started |
-| UK-26 | Not yet started |
-| UK-29 | Not yet started |
+| UK-40 | Not yet started by this programme. Workspace already carries a 466-line `MANUSCRIPT.md` draft (Journal of Financial Stability, ladder Journal of Banking and Finance then Climate Policy) and a `RESULTS.md`, further along than UK-35/36/38/39/33 were before their own first pass, but no docx, no cover letter, and no `ENVELOPE-CHECK.md` yet. |
+| UK-41 | Not yet started by this programme. Workspace carries a 407-line `MANUSCRIPT.md` draft whose own status line names four pre-submission items still open in its Section 6.5, plus a `RESULTS.md`. No docx, cover letter or envelope check yet. Its own title line records a reframe: the pre-specified substantive claim was attacked first and overturned to a precise null, and the measurement arm (the seat-versus-establishment address wedge) is now the contribution. |
+| UK-42 | Not yet started by this programme. Workspace carries a 377-line `MANUSCRIPT.md` marked "G3 draft" with two named pre-submission verification items open in its own Section 2, plus a `RESULTS.md`; a second end-to-end pipeline run is recorded as having reproduced all seven results files byte-identically. No docx, cover letter or envelope check yet. Its own status line records that the result does not support the journal the ladder began at (Joule) and the paper is written for Energy Policy instead. |
 
-UK-16 processed and moved by batch 2. UK-M2, UK-M3 and UK-M4 processed and moved by batch 2,
-completing the methods quartet with UK-M1, see the load-bearing update above.
-
-### Claim set certified, no manuscript yet (8, none touched by batches 1 or 2)
-
-| Paper |
-|---|
-| UK-33 |
-| UK-35 |
-| UK-36 |
-| UK-38 |
-| UK-39 |
-| UK-40 |
-| UK-41 |
-| UK-42 |
+UK-39 and UK-33 processed and moved by batch 4; UK-35, UK-36 and UK-38 processed and moved by batch 5.
+All eight papers that started this category are now through except the three above.
 
 ## Next session resume point
 
-Batch 3 of 6 has not started. Papers: UK-15, UK-18, UK-19 and UK-20, continuing the "manuscript
-exists, needs changes" category in order. This leaves, for a later batch, UK-17 (processed, held
-pending only the independent repair-verification pass, not a fresh read from scratch), UK-22, UK-26
-and UK-29, plus the 8 "claim set certified, no manuscript yet" papers (UK-33, UK-35, UK-36, UK-38,
-UK-39, UK-40, UK-41, UK-42), untouched throughout batches 1 to 3.
+Batch 6 has not started. Papers: UK-40, UK-41 and UK-42, the last 3 of the original 23 and the last 3
+of the "claim set certified, no manuscript yet" category. Every "manuscript exists, needs changes"
+paper is through as of batch 4; every other "claim set certified" paper is through as of batch 5; no
+paper anywhere in the 23 is held pending a further step. Unlike UK-35/36/38/39/33's starting state,
+all three remaining papers already carry a substantial `MANUSCRIPT.md` draft and a `RESULTS.md` (see
+the table above); what is missing uniformly across all three is the docx build, the cover letter, and
+the envelope/subspace check, i.e. the same manuscript-to-gate path batch 5 just ran three times, not a
+claim set to write from scratch. Each of the three drafts also names its own open pre-submission items
+in its own text (UK-41 in Section 6.5, UK-42 in Section 2); read those before starting the repair
+pass rather than rediscovering them. Batch 6 can process all three together; nothing about the
+remaining set forces a split.

@@ -366,10 +366,11 @@ December, 92.1 per cent in January 2015), agreeing with the documented go-live o
 8 December 2014; the December value is the within-month mixture the go-live date implies.
 Stage-0's sampled shares for the two known fields reproduce on the full file to 0.1 pp.
 The UPRN backfill is quantified on the full file: 98.7 per cent of 2012 lodgements carry
-a UPRN although the field entered the extract in November 2021 (assessors began populating
-UPRNs from AddressBase in September 2020, an earlier and distinct fact; the backfill point
-is unchanged - the field entered the published extract years after the 2012 lodgements it
-now carries).
+a UPRN although the field entered the extract in November 2021 (the backfill point is
+unchanged: the field entered the published extract years after the 2012 lodgements it now
+carries. An earlier revision of this line attributed the addition to a September 2020
+population of UPRNs from AddressBase; that attribution is withdrawn as unsourced, and the
+change log's own September 2020 entry reads "EPC data was migrated to a new register").
 
 ## Finding 4 - explicit versioning helps at the seam and fails inside the version (RQ3)
 
@@ -850,10 +851,11 @@ force ("Entree en vigueur: 1er juillet 2021", Legifrance) and the NTA 8800 switc
 ("Per 1 januari 2021 is de NTA 8800 van kracht", RVO). The Freddie release entries
 are cited to the Release Notes document (retrieved and parsed at reference
 verification; the host rejects plain programmatic fetches, so no verbatim quote is
-reproduced). The one date without a retrieved primary release document is the DAY
-of the certificate go-live (8 December 2014, dated by a secondary practitioner
-notice); the manuscript uses month precision (2014-12), which the register's own
-population history certifies under all three dating rules. The UPRN contradiction
+reproduced). The one event without a retrieved primary release document at all,
+neither to a day nor to a month, is the certificate go-live: the day (8 December
+2014) rests on a dated secondary practitioner notice and the month (2014-12) on
+the register's own population history under all three dating rules. Section 2.2
+of the manuscript, and the caption of Table 1, both say so in terms. The UPRN contradiction
 (November 2020 in SPEC.md and STAGE0.md against November 2021) is resolved: the
 primary source states November 2021, and both planning records now carry dated
 corrections.

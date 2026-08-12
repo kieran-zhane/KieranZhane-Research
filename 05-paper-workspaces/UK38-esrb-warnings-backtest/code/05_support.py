@@ -49,9 +49,12 @@ print("== 1. conditioned MDEs (80 pct power, alpha 0.05 two-sided)")
 for fam, m in mde.items():
     print(f"  {fam:<14} {m['spec']}: se {m['se_beta']:.3f} -> MDE "
           f"{m['mde_pp']:.2f}pp")
-print(f"  cross-country outcome sd (EBA) {sd_eba:.2f}pp: the conditional "
-      f"null excludes warned-control differences well inside the realised "
-      f"spread, so the null IS informative")
+# WITHDRAWN. The informativeness assertion printed below is retired: it is
+# an algebraic identity in the fitted standard error and cannot fail. The
+# line is kept only so this script still reproduces results/support.json.
+print(f"  cross-country outcome sd (EBA) {sd_eba:.2f}pp. The informativeness "
+      f"assertion that stood here is withdrawn: it was an identity in the "
+      f"fitted standard error and could not fail.")
 mde["outcome_sd_eba_pp"] = round(sd_eba, 3)
 out["conditioned_mde"] = mde
 
@@ -107,7 +110,9 @@ for ind in INDICATORS:
 out["rq2_selection_gradient"] = sel
 
 # --------------------------------------------------------- 3. rank design
-print("\n== 3. warning-intensity rank design")
+# WITHDRAWN design. The intensity arm below carries no claim; it is retired
+# and kept only so this script still reproduces results/support.json.
+print("\n== 3. retired intensity rank design, withdrawn, no claim rests here")
 rank_res = {}
 inten = panel["n_acts"].astype(float).copy()
 for ycol, tag in (("d_share_pp", "eba"), ("d_silc_pp", "silc")):

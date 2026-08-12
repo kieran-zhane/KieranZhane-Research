@@ -1,0 +1,136 @@
+CANDIDATE SPACE  UK-36  --  area-level severe-distress rate ratio per +10pp of E-or-worse certificate share
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK36-label-credit-gradient/code/07_g2_attack.py
+      sha256 85a7c14a76be955e  195 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK36-label-credit-gradient/code/11_nl_g2_leg.py
+      sha256 90cd51f6f36e0066  302 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK36-label-credit-gradient/code/g2_common.py
+      sha256 60075363eb58aa95  66 lines  [LEVELS ONLY, NOT AUDITED (L5)]
+      reason: the shared estimator module defines one estimator and one meta-analysis helper and varies nothing; it is added so that names resolve across the two analysis scripts, and no level is read from it
+
+DIMENSIONS DISCOVERED
+  D_country  (4 levels, grid)  [runtime-derived, L3]
+      levels: ['ew', 'france', 'netherlands', 'scotland']
+      from  07_g2_attack.py:37 via data_derived (the estimation samples the pipeline writes to data/processed. The SPECS dict of 07_g2_attack.py names three of the four legs; the fourth is added by 11_nl_g2_leg.py, which writes its sample without binding a module-level country name anywhere an extractor can reach, so the level set is read off the files the pipeline produced [runtime-derived, limitation L3])  ->  SPECS = {
+  D_rung  (7 levels, grid)
+      levels: ['S0_year_fe_only', 'A1_fuel_control', 'A2_deprivation', 'S3_both_confounds', 'gas_subsample_S0_all_fu...', 'A1s_within_gas_expo', 'S3s_within_gas_both_con...']
+      from  07_g2_attack.py:56 via assigned_subscript_keys (rungs['S0_year_fe_only'] = ...)  ->  rungs["S0_year_fe_only"] = poisson_gradient(df, y, off, "share_efg", bc, cl)
+      from  07_g2_attack.py:57 via assigned_subscript_keys (rungs['A1_fuel_control'] = ...)  ->  rungs["A1_fuel_control"] = poisson_gradient(df, y, off, "share_efg",
+      from  07_g2_attack.py:59 via assigned_subscript_keys (rungs['A2_deprivation'] = ...)  ->  rungs["A2_deprivation"] = poisson_gradient(df, y, off, "share_efg",
+      from  07_g2_attack.py:61 via assigned_subscript_keys (rungs['S3_both_confounds'] = ...)  ->  rungs["S3_both_confounds"] = poisson_gradient(df, y, off, "share_efg",
+      from  ... and 3 further call sites
+  D_cut  (6 levels, grid)
+      levels: ['england_only_S3', 'ew_2022plus_S3', 'ew_pre2022_S3', 'fr_2024_only_S3', 'nl_live_codes_only_S3', 'nl_S3_full']
+      from  07_g2_attack.py:127 via assigned_subscript_keys|select:the Scottish and Dutch window keys name the same two windows as the English pair, so keeping all three prefixes would place three identical restrictions in the product as if they were three specifications (cuts['england_only_S3'] = ...)  ->  cuts["england_only_S3"] = poisson_gradient(
+      from  07_g2_attack.py:131 via assigned_subscript_keys|select:the Scottish and Dutch window keys name the same two windows as the English pair, so keeping all three prefixes would place three identical restrictions in the product as if they were three specifications (cuts['ew_2022plus_S3'] = ...)  ->  cuts["ew_2022plus_S3"] = poisson_gradient(
+      from  07_g2_attack.py:134 via assigned_subscript_keys|select:the Scottish and Dutch window keys name the same two windows as the English pair, so keeping all three prefixes would place three identical restrictions in the product as if they were three specifications (cuts['sc_2022plus_S3'] = ...)  ->  cuts["sc_2022plus_S3"] = poisson_gradient(
+      from  07_g2_attack.py:137 via assigned_subscript_keys|select:the Scottish and Dutch window keys name the same two windows as the English pair, so keeping all three prefixes would place three identical restrictions in the product as if they were three specifications (cuts['ew_pre2022_S3'] = ...)  ->  cuts["ew_pre2022_S3"] = poisson_gradient(
+      from  ... and 6 further call sites
+  D_conditioner  (9 levels, grid)  [runtime-derived, L3]
+      levels: ["('depriv_pctile',)", "('income_z',)", "('income_z', 'poverty_z')", "('income_z', 'woz_z')", "('mean_rank_pct',)", "('mean_rank_pct', 'shar...", "('poverty_z',)", "('share_dz_most_deprive...", "('woz_z',)"]
+      from  11_nl_g2_leg.py:169 via data_derived (the deprivation and income conditioners the four estimation samples carry. The pipeline declares them as list literals (SPECS[...]['depriv'] and the DEP binding inside 11_nl_g2_leg.main()), which are unhashable and which no extractor turns into levels, so the sets are recovered from the samples themselves: every such column singly, plus each sample's full set, with affine duplicates of a standardised column collapsed onto it [runtime-derived, limitation L3])  ->  df["income_z"] = (df["income"] - df["income"].mean()) / df["income"].std()
+      from  11_nl_g2_leg.py:170 via data_derived (the deprivation and income conditioners the four estimation samples carry. The pipeline declares them as list literals (SPECS[...]['depriv'] and the DEP binding inside 11_nl_g2_leg.main()), which are unhashable and which no extractor turns into levels, so the sets are recovered from the samples themselves: every such column singly, plus each sample's full set, with affine duplicates of a standardised column collapsed onto it [runtime-derived, limitation L3])  ->  df["woz_z"] = (df["woz"] - df["woz"].mean()) / df["woz"].std()
+  D_base  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['()', "('nation',)"]
+      from  07_g2_attack.py:37 via data_derived (SPECS declares base_controls=['nation'] for England and Wales and base_controls=[] for the other legs; those two list literals are unhashable and no extractor resolves them, so the two levels are recovered from the samples as the area-constant binary indicator the England and Wales sample carries and the empty set the other three do [runtime-derived, limitation L3])  ->  SPECS = {
+
+ADMISSIBILITY
+  full product over grid dimensions           3,024
+  - nation_indicator_exists_only_in_england_and_wales [out_of_universe]         1,134 excluded
+        the nation indicator separates the two deprivation indices used inside one leg; Scotland, France and the Netherlands are each one nation and their registers carry no such second nation to indicate
+  - england_only_restriction_outside_england_and_wales [out_of_universe]           189 excluded
+        dropping the Welsh authorities names entities that exist only in the England and Wales register; no other leg contains them
+  - live_gemeente_code_restriction_outside_the_netherlands [out_of_universe]           252 excluded
+        the live-code flag is a property of the Dutch municipal reorganisation record and names no entity in the other registers
+  - gas_stratum_absent_from_ep_online [not_published]           135 excluded
+        EP-Online publishes no heating-fuel field of any kind, so a certificate-level mains-gas stratum cannot be built for the Dutch leg at any granularity
+  - conditioner_absent_from_the_register [not_published]           444 excluded
+        the conditioner names a column the national statistical institute does not publish at this geography, so the pair cannot be formed
+  - conditioner_enters_no_formula_at_this_rung [undefined]           656 excluded
+        a rung whose control set carries no deprivation term gives the conditioner coordinate nothing to enter, so every level of it names one and the same specification; one representative level is kept and the rest have no meaning to define
+  - nation_indicator_constant_once_one_nation_is_dropped [degenerate]             7 excluded
+        restricting to one of the two nations makes the nation indicator identically zero, so it duplicates the intercept and the design matrix is singular
+  - window_outside_the_editions_the_publisher_issues [out_of_universe]            13 excluded
+        the window names outcome years the national publisher does not issue at this geography, so the restricted sample is empty or too small for the estimator to be defined
+  = ADMISSIBLE CELLS                            194
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 24 of 194 admissible cells (12.37%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:base_controls: the base-control lists SPECS declares. Both levels are carried by D_base, which recovers them from the samples because the two list literals are unhashable and no extractor turns a list into a level
+  kw:cluster: the sample frame, the outcome count, the offset denominator and the cluster key. Each level names a column that exists in one estimation sample only, so the four move together and are the country coordinate under another name; D_country carries them
+  kw:depriv: the deprivation-conditioner lists SPECS declares. Every level is carried by D_conditioner, which recovers them from the samples for the same reason: the literals are lists and lists are not levels
+  kw:df: the sample frame, the outcome count, the offset denominator and the cluster key. Each level names a column that exists in one estimation sample only, so the four move together and are the country coordinate under another name; D_country carries them
+  kw:offset: the sample frame, the outcome count, the offset denominator and the cluster key. Each level names a column that exists in one estimation sample only, so the four move together and are the country coordinate under another name; D_country carries them
+  kw:on: the join keys of the two merges that assemble the Dutch panel; a merge key is the panel's identity and changing it would build a different panel, not a different specification of this one
+  kw:y: the sample frame, the outcome count, the offset denominator and the cluster key. Each level names a column that exists in one estimation sample only, so the four move together and are the country coordinate under another name; D_country carries them
+  levels:0bfb4b0e28: the three countries whose per-rung results are re-pooled when the Dutch leg is added. The pool is a reporting device over the same estimates, and the countries themselves are D_country
+  levels:289db6ab4d: the three Dutch columns coerced to numeric before the panel is assembled. A dtype coercion applied to all three is not a choice between them
+  name:lfc: the hand-chosen least-favourable cut, one cell per country, a device now WITHDRAWN. This is the defect this envelope replaces: its three entries are three cells of the space enumerated here, not a dimension of it
+  name:out: the results object 07_g2_attack.py serialises; its three keys are a paper label, a step label and the seed, none of which enters an estimate
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 1 not audited (L5), 3 runtime-derived dimension(s) (L3).
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 1 not audited (L5), 3 runtime-derived dimension(s) (L3).
+UK-36 conditional gradient, whole derived product
+-------------------------------------------------
+  MINIMUM  0.599412
+      winning cell:  D_country=scotland | D_rung=A1s_within_gas_expo | D_cut=ew_2022plus_S3 | D_conditioner=('mean_rank_pct',) | D_base=()
+  MAXIMUM  1.57178
+      winning cell:  D_country=ew | D_rung=A1s_within_gas_expo | D_cut=ew_pre2022_S3 | D_conditioner=('depriv_pctile',) | D_base=()
+  LEAST-FAVOURABLE (min)  0.599412
+      winning cell:  D_country=scotland | D_rung=A1s_within_gas_expo | D_cut=ew_2022plus_S3 | D_conditioner=('mean_rank_pct',) | D_base=()
+  cells evaluated 189 of 194 admissible (3,024 in the full product; 5 not computable on the data)
+      skipped x5: the restricted sample is empty or below the estimator's minimum size
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_country=ew | D_rung=S3_both_confounds | D_cut=nl_S3_full | D_conditioner=('depriv_pctile',) | D_base=('nation',)
+      star touches 11 of 189 evaluated cells (5.82%)
+      star range   [0.949401, 1.48055]
+      TRUE range   [0.599412, 1.57178]
+      *** the true minimum lies OUTSIDE the star, lower by 0.349989
+          at D_country=scotland | D_rung=A1s_within_gas_expo | D_cut=ew_2022plus_S3 | D_conditioner=('mean_rank_pct',) | D_base=()
+      *** the true maximum lies OUTSIDE the star, higher by 0.0912338
+          at D_country=ew | D_rung=A1s_within_gas_expo | D_cut=ew_pre2022_S3 | D_conditioner=('depriv_pctile',) | D_base=()
+
+[ew] 63 cells | min 0.9014 @ D_country=ew | D_rung=gas_subsample_S0_all_fuel_expo | D_cut=ew_2022plus_S3 | D_conditioner=('depriv_pctile',) | D_base=('nation',)
+        max 1.5718 @ D_country=ew | D_rung=A1s_within_gas_expo | D_cut=ew_pre2022_S3 | D_conditioner=('depriv_pctile',) | D_base=()
+        interval above one in 28/63 cells
+
+[france] 39 cells | min 0.9982 @ D_country=france | D_rung=S3s_within_gas_both_confounds | D_cut=fr_2024_only_S3 | D_conditioner=('poverty_z',) | D_base=()
+        max 1.0764 @ D_country=france | D_rung=S3s_within_gas_both_confounds | D_cut=nl_S3_full | D_conditioner=('income_z', 'poverty_z') | D_base=()
+        interval above one in 8/39 cells
+
+[netherlands] 40 cells | min 0.8910 @ D_country=netherlands | D_rung=S3_both_confounds | D_cut=ew_2022plus_S3 | D_conditioner=('income_z',) | D_base=()
+        max 1.3112 @ D_country=netherlands | D_rung=S0_year_fe_only | D_cut=fr_2024_only_S3 | D_conditioner=('income_z',) | D_base=()
+        interval above one in 0/40 cells
+
+[scotland] 47 cells | min 0.5994 @ D_country=scotland | D_rung=A1s_within_gas_expo | D_cut=ew_2022plus_S3 | D_conditioner=('mean_rank_pct',) | D_base=()
+        max 1.2036 @ D_country=scotland | D_rung=S3_both_confounds | D_cut=fr_2024_only_S3 | D_conditioner=('mean_rank_pct',) | D_base=()
+        interval above one in 0/47 cells
+
+[out] /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK36-label-credit-gradient/code/v2/_envelope.json

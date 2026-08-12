@@ -1,4 +1,13 @@
-# UK-35 response to reviewers (round 1)
+# UK-35 response to reviewers (round 1). SUPERSEDED, HISTORICAL RECORD ONLY
+
+This letter answers the round-1 panel on a draft that no longer exists. It is retained
+as an audit trail and is not part of the submission. Many of the claims it defends were
+withdrawn by the later protocol-v2 run and must not be reinstated from here: the live
+letter is manuscript/response-to-reviewers.md, the withdrawn strings are listed in
+attacks/WITHDRAWN.txt, and the verdicts are in attacks/V2-RUN.md.
+
+---
+
 
 The draft titled "The Unstable Label" was read by a six-part panel. Three referees returned it for
 major revision: R1, an energy-performance-certificate and buildings-measurement specialist; R2, a

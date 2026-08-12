@@ -62,7 +62,7 @@ reconstructed by mutation replay, and is not the same sampling basis, which is
 why Finding 0 below exists and why the headline cross-register comparison is
 made on a matched basis rather than on the stock figures. Scotland remains a
 register-curation finding and not an analysis leg: its open quarterly extract
-retains one certificate per dwelling, so repeat pairs are structurally absent
+retains one certificate per dwelling, so repeat pairs are structurally absent  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 from what is published (at most 9 repeated dwelling keys in 1.5 million rows
 over ten years).
 
@@ -253,7 +253,7 @@ do so for reasons that are not renovation, and one in seven English pairs flip
 the mandate boundary their landlords are legally bound by.
 
 Under the least-favourable-cut rule as restated at C3 the abstract carries, for
-England and Wales, a disagreement rate of at least 25.6 per cent (one-year
+England and Wales, a disagreement rate of at least 25.6 per cent (one-year  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 interval, strict fabric, reweighted by band and property type) with a lowest
 subpopulation cut of 22.9 per cent on rental second certificates, a
 renovation-proof symmetric-noise floor of at least 6.9 per cent, and a
@@ -461,7 +461,7 @@ which is impossible in data. Same-day pairs whose survey dates genuinely differ
 run the other way. The caveat and the direction it rests on are withdrawn; see C8.
 The headline is unaffected, because it requires a lodgement gap of at least one
 day, so band never breaks a tie inside it. phi is therefore reported as what it
-is, twice the observed towards-G share under an assumption of symmetric noise,
+is, twice the observed towards-G share under an assumption of symmetric noise,  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 with no directional correction argued either way.
 
 ## Finding 5 (RQ2, France leg) - maison and appartement, same-day pairs, and the 2024 method break
@@ -496,7 +496,7 @@ short-interval pair whose second certificate falls under the new RdSAP 10
 methodology (in force from mid-2025) disagrees at 50.59 per cent (n 1,441, 43.4
 per cent towards A, 7.2 per cent towards G), against 31.44 per cent for all
 other cross-era characteristics-identical pairs (n 14,812) and 31.47 per cent
-within method. The 2025 method switch alone therefore moves the label more than
+within method. The 2025 method switch alone therefore moves the label more than  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 assessor noise does, which is exactly why the within-method restriction is
 load-bearing. France is the same: pairs straddling the July 2024 small-dwelling
 adjustment disagree at 34.84 per cent against 17.41 per cent within method
@@ -508,7 +508,7 @@ England and Wales bulk register carries no assessor, inspector or scheme
 identifier among its 93 columns, and the French dpe03existant open schema
 carries none either (only date_visite_diagnostiqueur, the assessor's visit
 date). The assessor-versus-dwelling variance decomposition the design hoped for
-is therefore not identified from open data in either register, and is recorded
+is therefore not identified from open data in either register, and is recorded  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 as a documented data limitation rather than attempted.
 
 ## Finding 7 (the third register) - the Netherlands, reconstructed by mutation replay, and what its within-method restriction costs
@@ -981,7 +981,7 @@ G-ban flip of 0.01575; both now print 1.57.
 On a matched one-month-inflow basis, the only basis on which all three registers
 are comparable, the letter band changes with no recorded change to the dwelling on
 49.9 per cent of 832 England and Wales pairs, 31.4 per cent of 1,192 French pairs
-and 24.2 per cent of 443 Dutch pairs on the seven-band scale the Methods specify
+and 24.2 per cent of 443 Dutch pairs on the seven-band scale the Methods specify  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 (27.5 per cent on the twelve-band scale the Dutch register publishes). The least
 favourable specification cut in each register leaves 44.1, 28.2 and 24.2 per cent,
 and the lowest subpopulation cut leaves 31.5, 20.6 and 23.4 per cent. Those three
@@ -1005,7 +1005,7 @@ E-or-worse boundary. Two design facts constrain every one of those numbers and a
 reported as findings rather than caveats. The England and Wales rate is
 non-stationary, trending at +0.15 points a month over fourteen years, p 6.0e-12,
 so no single pooled figure describes the register and a single one-month window
-carries total variance 63.5 times its own binomial variance, of which the
+carries total variance 63.5 times its own binomial variance, of which the  [WITHDRAWN 2026-08-12 after the protocol-v2 run; not licensed, do not reinstate]
 between-month component alone is 62.5 times.
 And crossing an instrument-release boundary is the single largest disruptor
 measured anywhere in the paper: in the Netherlands, where NTA 8800 is re-released
@@ -1026,3 +1026,107 @@ pairs from a register that publishes only current labels, the matched-inflow
 correction that makes the three legs comparable at all, the per-dwelling
 characteristics-identical restriction that the prior study stated could not be
 built, and the selection reweighting of the pair population to the register.
+
+---
+
+## Protocol-v2 adjudication and the envelope check (2026-08-06 and 2026-08-12)
+
+Everything above this line is the v1 record and is retained as the working
+account of what was computed. This section records what the protocol-v2
+adversarial run and the subsequent envelope check changed, and it is the section
+the manuscript and both letters are written against. The run record is
+`attacks/V2-RUN.md`, the register is `attacks/ATTACK-REGISTER-V2.md`, the
+withdrawn strings are `attacks/WITHDRAWN.txt` and the envelope is
+`attacks/ENVELOPE-CHECK.md` with machine output at `code/v2/_envelope.json`.
+
+### V1. Verdicts
+
+Twelve claims, one attack each, each with a falsification condition fixed as a
+number before any statistic was computed and each with a claim-false and a
+claim-true control run first. Eleven of twelve passed the two-sided
+admissibility gate. Tally: 5 SURVIVES, 1 WEAKENED, 5 OVERTURNED, 1 INADMISSIBLE.
+
+| claim | subject | statistic | verdict |
+|---|---|---|---|
+| K1 | Dutch cross-release contrast | MH RR 1.1107, 95 per cent 0.8570 to 1.4393; pc4 cluster bootstrap 2.5th percentile 0.8102 | OVERTURNED |
+| K2 | method breaks in E&W and France | calendar-restricted MH RR: E&W 1.0233 (lo 0.9918), France 1.1569 (lo 1.1180) | WEAKENED |
+| K3 | E&W non-stationarity | standardised slope +0.2983 pp per month, HAC lag-12 0.2670 to 0.3297; France +0.0988, -0.0038 to 0.2015 | SURVIVES |
+| K4 | the restricted rate as a bound | r = R_zero / R_short = 1.3545, dwelling bootstrap 1.2844 to 1.4249 | OVERTURNED |
+| K5 | the least-favourable minimum | every enumerated tier-1 minimum below its reported value, largest shortfall 6.447 pp | OVERTURNED |
+| K6 | the band-C line | C to D largest of six; excess exposure 3.4070 unweighted, 4.2874 reweighted | SURVIVES |
+| K7 | one band deep, marginally inhomogeneous | Stuart-Maxwell 29,401.87 on 6 df, p below 1e-16; D to C over C to D 13.6974; one-band share 0.8683 | SURVIVES |
+| K8 | the Dutch replay | not reportable, the attack's claim-true control is its own application | INADMISSIBLE |
+| K9 | Scotland's absent repeats | constructed address key 1.7594 repeat dwellings per 1,000; published keys 0.0065 and 0.0067 | OVERTURNED |
+| K10 | the French replacement key | 0 of 13,797 links resolve; 0 of 100 API probes in dpe03existant, 0 in dpe-france | SURVIVES |
+| K11 | between-month variation | minimum ratio 6.3626 over the ten-cell grid | SURVIVES |
+| K12 | the assessor identifier | twelve columns flagged across the two registers, none an assessor identifier | OVERTURNED |
+
+Supporting detail carried into the manuscript. K1: 1,108 Dutch characteristics-identical
+pairs, 738 exposed and 370 unexposed over 32 usable strata of 104, intra-cluster
+correlation 0.776 on 169 postcode clusters, 31.4 per cent of the mass in two bulk
+recertification events. K2: E&W crude cross-era RR 0.9991 on 222,029 pairs of which
+14,812 cross-era, calendar-restricted n 89,708; France crude 2.0006 on 127,898 pairs
+of which 10,274 cross-era, calendar-restricted n 47,745; the single RdSAP 10 boundary
+diagnostic is 1,441 crossing pairs against 207,217 within-era at 1.1019 with a lower
+bound of 1.0430. K3: 967 standardisation cells in E&W, 28 of 171 months clear the 80
+per cent coverage floor at a median covered mass of 73.4 per cent; France 42 cells and
+61 of 61 months. K4: relative reduction 0.5130 on the zero-elapsed-time population
+against 0.3787 on the short-interval population, on 16,490 same-lodgement-day pairs of
+which 4,596 are characteristics-identical. K5: shortfalls of 1.1872, 1.3318, 6.4470,
+1.0218 and 2.2223 percentage points across the five register and basis combinations.
+K7: 106,718 pairs with a strictly positive inspection-date gap under the hash-rebuilt
+ordering, 15,300 D to C against 1,117 C to D, Bowker 31,186.51 on 20 df; the
+order-randomising control returns Stuart-Maxwell p 0.8459 and a ratio of 0.9873. K9:
+40 quarterly Scottish extracts, 2,635 repeat dwellings on 1,497,656 constructed keys,
+about 0.18 per cent of address keys. K10: 4,006,193 rows joined, 3,857,497 distinct;
+the control resolves 100 of 100. K11: between-month sd 10.10 pp against a mean
+within-month sd of 1.59 pp at the minimum cell, 11.49 against 1.59 on the raw
+unfiltered series, ratio 10.3332 at a 1,000-pair filter. K12: 93 E&W columns and 17
+French columns profiled, 7 E&W columns excluded by the cardinality window.
+
+### V2. The envelope over the derived specification space
+
+Statistic: the same-dwelling band-disagreement rate on the accumulated stock of
+consecutive repeat pairs, per register. Spaces derived by
+`_shared-tools/candidate_space.py` v1.0 from `code/v2/a05_least_favourable.py`
+and `code/9x_redteam_fixes.py`, both audited; ten varying constructs dismissed by
+key with a written reason each. Reproduction at the base cell: 31.4699 per cent
+on 207,217 E&W pairs and 17.4123 per cent on 117,624 French pairs, matching
+`results/headline.json` to the digit.
+
+| space | cells | base cell | star cells | star range | true minimum | true maximum |
+|---|---:|---:|---:|---|---:|---:|
+| England and Wales | 240 | 31.4699 | 13 | 24.0544 to 50.5849 | 22.3966 | 63.4738 |
+| France | 270 | 17.4123 | 14 | 13.9905 to 37.4706 | 12.1637 | 63.4006 |
+
+Winning cells. E&W minimum at `interval_1_90d; fabric_strict;
+rental_second_cert_only; reweight_band`, n 24,983, Kish effective n 18,463;
+E&W maximum at `interval_366_730d; no_characteristics_match;
+marketed_sale_second_cert_only; unweighted`, n 73,936. France minimum at
+`interval_1_90d; characteristics_plus_same_version; appartement_only;
+unweighted`, n 70,760; France maximum at `interval_366_730d;
+no_characteristics_match; maison_only; unweighted`, n 18,085. The star misses the
+true minimum by 1.6578 points and the true maximum by 12.8889 points in England
+and Wales, and by 1.8269 and 25.9300 points in France. All 240 E&W cells and 196
+of 270 French cells clear the pipeline's own floors of a Kish effective n of 200
+and 90 per cent register mass, and the floored extremes are the same four numbers
+at the same four cells.
+
+### V3. What the manuscript now carries, and what it does not
+
+Carried: the base-cell rates of 31.47 and 17.41 per cent as descriptions of their
+populations; the envelope of V2; the six adjacent-band flip shares of K6, C to D
+14.32, D to E 11.79, E to F 3.92, B to C 3.90, A to B 0.92 and F to G 0.49 per
+cent; the one-band share and marginal-homogeneity rejection of K7; the trend and
+null of K3; the between-month grid of K11; the French replacement-key finding of
+K10; and the French arm of K2 with the England and Wales arm reported as not
+clearing. Agreement coefficients are carried only as the paradox in K7: unweighted
+Cohen kappa 0.574 and 0.757, quadratic-weighted 0.822 and 0.891, Gwet AC1 0.641
+and 0.802.
+
+Not carried, and withdrawn from the abstract as well as the body: the Dutch leg
+in its entirety, the Scottish comparison, the assessor-absence claim, the
+restriction-as-renovation-filter reading and the bound built on it, the
+least-favourable-cut figures, the symmetric-noise floor, every matched
+one-month-inflow level, every cross-register ordering, and the design effect as a
+headline number.

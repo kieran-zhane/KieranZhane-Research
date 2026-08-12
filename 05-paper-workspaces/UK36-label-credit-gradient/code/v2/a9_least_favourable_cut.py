@@ -1,4 +1,5 @@
 # A9 on C9: the least favourable cut, mechanically enumerated.
+# NOTE: the device this attack repairs is WITHDRAWN; see attacks/ENVELOPE-CHECK.md.
 # Register section 4, A9. The candidate space is DERIVED by inspecting the
 # pipeline modules, never written out by hand.
 import ast

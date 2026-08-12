@@ -101,6 +101,7 @@ absolute correction).
 
 At realised group sizes (alpha 0.05 two-sided, 80 pct power):
 
+(Withdrawn at protocol v2. The line below records what Stage 0 planned; the claim built on it is retired and appears nowhere in the manuscript.)
 - Binary contingency, EBA (15 vs 9, control deterioration share 0.11): MDE
   +0.46, i.e. the warned deterioration share is detectable only above 0.57.
   SILC (15 vs 13, base 0.23): MDE +0.47. The binary design is honest but
@@ -111,6 +112,7 @@ At realised group sizes (alpha 0.05 two-sided, 80 pct power):
   realised cross-country spread, so a continuous null IS informative: it
   would exclude warned/unwarned differences as large as the actual dispersion
   of outcomes across Europe.
+(Withdrawn at protocol v2. The line below records what Stage 0 planned; the claim built on it is retired and appears nowhere in the manuscript.)
 - Rank design at union coverage (n 29): minimum detectable Spearman rho 0.55.
   Informative only against strong rank agreement; stated as such.
 

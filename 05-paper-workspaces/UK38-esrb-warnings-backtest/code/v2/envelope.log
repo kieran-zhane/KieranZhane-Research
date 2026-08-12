@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/v2/envelope.py", line 463, in <module>
+    main()
+    ~~~~^^
+  File "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/v2/envelope.py", line 441, in main
+    space.build()
+    ~~~~~~~~~~~^^
+  File "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/_shared-tools/candidate_space.py", line 1430, in build
+    raise UnderEnumerationError(
+    ...<7 lines>...
+        f"specification choice')")
+candidate_space.UnderEnumerationError: UK-38: 1 varying construct(s) in the audited sources are claimed by no dimension. Each is a candidate dimension this space may be missing, and an under-enumerated space published as a bound is the defect:
+      03_headline.py:77  loop_iterable [levels:fbba40402a] 2 levels  ["(0.0, 'gt0')", "(0.25, 'gt25bp')"]
+           for thresh, label in ((0.0, "gt0"), (0.25, "gt25bp")):
+    Claim each with an extractor, or dismiss it by key with a reason:  space.dismiss('name:FOO', 'why this is not a specification choice')

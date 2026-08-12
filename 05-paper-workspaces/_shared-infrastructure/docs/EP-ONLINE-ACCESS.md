@@ -282,10 +282,17 @@ at roughly half a million pairs a year, and the panel already computed for July
    (UK36-label-credit-gradient/code/10_nl_gemeente_vintage.py): a certificate on a
    live 2026 code is never moved, and one on a defunct code is assigned to the
    modal live code among the certificates sharing its four-digit postcode
-   district. Audited against the 5,228,989 certificates whose gemeente is already
-   known, the rule reproduces it for 99.9977 per cent of them; it resolves 484,315
-   of the 503,140 defunct-code certificates and leaves 18,825, or 0.33 per cent of
-   all certificates, unassigned.
+   district. It resolves 484,315 of the 503,140 defunct-code certificates and
+   leaves 18,825, or 0.33 per cent of all certificates, unassigned.
+   WITHDRAWN 2026-08-12, recorded here rather than deleted: the reproduction-rate
+   audit of that rule, which reported that against the 5,228,989 certificates whose
+   gemeente is already known the rule reproduces it for 99.9977 per cent of them.
+   Dutch PC4 districts nest inside municipalities almost everywhere and each audited
+   certificate votes for its own answer, so the statistic measures the nesting of the
+   geography on the population the rule never moves. See
+   UK36-label-credit-gradient/attacks/ENVELOPE-CHECK.md; UK-36 now carries the
+   live-codes-only exposure as a coordinate of its derived specification space
+   instead.
 6. Private records are excluded from the public files entirely, so the register
    is not a complete census of registered labels. RVO does not publish the
    suppressed count.

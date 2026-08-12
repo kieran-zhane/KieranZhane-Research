@@ -1,4 +1,4 @@
-# UK39 — Structural Breaks with Birthdays
+# UK39 Structural Breaks with Birthdays
 
 **Working title:** Structural Breaks with Birthdays: How Often Do Detected Regime Changes in Administrative Data Coincide with the Data's Own Schema History?
 
@@ -75,9 +75,11 @@ are recorded here rather than silently rewritten above.
    get-energy-performance-data.communities.gov.uk/guidance/changes-to-the-format-and-methodology,
    dates the addition to November 2021 in its "Publishing changes" section, verbatim
    "UPRNs (Unique Property Reference Numbers) were added to the data" (retrieved
-   directly 2026-08-12). The November 2020 figure conflated the addition with the
-   separate and earlier fact that assessors began populating UPRNs from AddressBase
-   in September 2020. The in-line brackets above mark both occurrences.
+   directly 2026-08-12). No sourced account of how the November 2020 figure arose
+   is offered: the change log carried three dated entries at retrieval, the nearest
+   earlier one September 2020, verbatim "EPC data was migrated to a new register",
+   and none of them falls in November 2020. The in-line brackets above mark both
+   occurrences.
 2. Delta statement. The priority claim ("first cross-register ... quantification")
    and the offer of the schema chronology as a citable data appendix were withdrawn
    at the v2 adjudication (C10 OVERTURNED; programme novelty rule). The manuscript

@@ -41,7 +41,8 @@ all reported rather than smoothed over.
       no null is asserted without one.
 
 Pre-specified before estimation, mirroring the per-country robustness cuts the
-other three legs carry: the Dutch least-favourable cut is the minimum over
+other three legs carry (a device since WITHDRAWN, see attacks/ENVELOPE-CHECK.md):
+the Dutch least-favourable cut is the minimum over
 {2022 onwards, pre-2022, live-code-only labels}, computed as an explicit minimum
 rather than chosen by eye.
 
