@@ -1,0 +1,9 @@
+{
+ "paper": "UK-22",
+ "claim": "residual thin-capacity share of contracted queue capacity",
+ "published_naive": 15.52,
+ "published_carved": 7.44,
+ "total_gw": 691.37078,
+ "cells": null,
+ "report": "UK-22 residual thin-capacity share of contracted queue capacity\n---------------------------------------------------------------\n  MINIMUM  4.1676\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=10 | D_cut=3.0\n  MAXIMUM  12.8702\n      winning cell:  D_thin=TIER_A | D_carve=grp_addr | D_k=10 | D_cut=3.0\n  LEAST-FAVOURABLE (min)  4.1676\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=10 | D_cut=3.0\n  cells evaluated 120 of 120 admissible (120 in the full product; 0 not computable on the data)"
+}
