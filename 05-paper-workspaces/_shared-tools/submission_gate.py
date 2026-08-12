@@ -2384,8 +2384,13 @@ def apply_exceptions(ws: Workspace, results: list) -> None:
     for res in results:
         keep, moved = [], []
         for f in res.findings:
+            # one entry is consumed per finding, so a line carrying TWO distinct
+            # findings needs two entries and gets them; without the `i not in
+            # matched` guard the second finding re-matched the first entry and
+            # the second was reported stale for ever.
             hit = next((i for i, e in enumerate(excs)
-                        if e["check"] == res.id and e["file"] == f.file
+                        if i not in matched
+                        and e["check"] == res.id and e["file"] == f.file
                         and e["line"] == f.line), None)
             if hit is None:
                 keep.append(f)

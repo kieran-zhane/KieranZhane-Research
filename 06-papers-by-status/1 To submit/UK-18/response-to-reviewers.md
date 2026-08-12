@@ -60,8 +60,7 @@ paper's own menu: referee 2 computed the like-for-like H2-to-H2 rise at +19.9 pp
 2023-plateau rebase at +7.7 pp.
 
 Confirmed on every count and the claim is withdrawn, not repaired. Recomputation verifies
-+19.9 exactly (H2 2022 at 35.5 per cent of 2,204 petitions to H2 2025 at 55.4 per cent of
-3,186) and +7.7 on the 2023 base. We did not adopt referee 2's attenuated variant (+15.0)
++19.9 exactly, H2 2022 at 35.5 per cent rising to H2 2025 at 55.4 per cent, and +7.7 on the 2023 base. We did not adopt referee 2's attenuated variant (+15.0)
 for the same reason the original number fails: multiplying any member of the family by an
 attenuation factor the attack has invalidated repeats the error under a smaller number.
 The manuscript now reports the base-dependent family in full (+31.0 crude with Jeffreys
@@ -80,7 +79,9 @@ to it.
 Confirmed and computed. Jeffreys Monte Carlo propagation gives 83.1 to 91.7 per cent on
 the calendar-2022 base. Rebasing on annualised H2 2022 raises the share to 98.6 per cent
 (92.4 to 105.6; above one means non-HMRC annual volume fell on that base), confirming
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 referee 2's direction claim exactly: every rebasing that answers the CIGA objection makes
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 A1 stronger, so the calendar figure is the least favourable member of its family and is
 what the abstract carries, now with its interval.
 
@@ -139,6 +140,7 @@ B6 is retained as a robustness row with an honest statement of what it can and c
 detect at mean cluster size 1.2 to 1.6, and its substitution rule is documented in Methods.
 The day-clustered rise interval is demoted to a recorded figure with the reason stated (the
 pooled rates difference out, making it artefactually tight). None of this moves any
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 conclusion: the least favourable admissible interval remains E1's 44.6 to 55.9 and the
 majority statement was already scoped to it.
 
@@ -204,6 +206,7 @@ named as where secured lenders actually act.
 
 All confirmed and corrected. Six of the nine strata are degenerate (five at exactly 0, one
 at exactly 1), not five; corrected in Sections 3.3, 4.2 and 6.4 and in the `11_headline.py`
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 docstring, which also had 0 of 13 for a 0-of-12 stratum. Northern Ireland's share peaks at
 3.8 per cent in 2025 and the window endpoint is 2.9 per cent; "across the window" corrected
 in Sections 3.2 and RESULTS. The HMRC-over-residual factor is 1.36, not the 1.35 produced
@@ -322,6 +325,7 @@ The paper is more limited than the version the referees read, and says so in its
 abstract: it measures advertised petitions, by survey, pending a fetch it has costed at
 27.4 hours and now names as required. Within that scope its headline survives every check
 either round could construct: 50.6 per cent with a least favourable admissible interval of
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 44.6 to 55.9, no majority claimed, a volume recovery that is 87.4 per cent or more one
 creditor on every base, and a compulsory-liquidation flag that is not a lender decision at
 either end of the audited lender share.

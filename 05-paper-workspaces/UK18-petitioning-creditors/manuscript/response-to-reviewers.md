@@ -60,8 +60,7 @@ paper's own menu: referee 2 computed the like-for-like H2-to-H2 rise at +19.9 pp
 2023-plateau rebase at +7.7 pp.
 
 Confirmed on every count and the claim is withdrawn, not repaired. Recomputation verifies
-+19.9 exactly (H2 2022 at 35.5 per cent of 2,204 petitions to H2 2025 at 55.4 per cent of
-3,186) and +7.7 on the 2023 base. We did not adopt referee 2's attenuated variant (+15.0)
++19.9 exactly, H2 2022 at 35.5 per cent rising to H2 2025 at 55.4 per cent, and +7.7 on the 2023 base. We did not adopt referee 2's attenuated variant (+15.0)
 for the same reason the original number fails: multiplying any member of the family by an
 attenuation factor the attack has invalidated repeats the error under a smaller number.
 The manuscript now reports the base-dependent family in full (+31.0 crude with Jeffreys
