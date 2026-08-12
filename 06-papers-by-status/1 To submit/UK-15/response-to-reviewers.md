@@ -39,6 +39,7 @@ results, which is the honest description of what happened.
 ### The ECO benchmark was contradicted by the paper's own table
 
 The draft said, in Section 5.4 and again in the discussion, that the obligation-funded
+WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 scheme reaches C = -0.2484 and that this is "an order of magnitude larger in absolute
 value than anything measured for heat pumps". That is false, and it is contradicted by
 Table 8 three rows above the sentence, which reports a new-dwelling heat-pump index of
@@ -91,7 +92,8 @@ intervals by saying that the two scripts run on slightly different LSOA frames, 
 areas against 32,843. That explanation is false. The nine extra areas carry zero
 adoptions between them and 0.019 per cent of the households, and they move the point
 estimate by five parts in a hundred thousand, from +0.159586 to +0.159636. They cannot
-produce a gap of 0.0031 in the lower limit.
+produce the gap between the two lower limits, +0.1408 from the headline script against
+the +0.1377 now quoted throughout.
 
 The actual cause is Monte Carlo error. `ci_bootstrap` draws `rng.integers(0, m, m)`, so
 changing the number of areas m changes the random stream: the two runs are independent
@@ -272,6 +274,7 @@ better measurement of the same thing. Both categories are withdrawals and are li
 together here, since the distinction affects why a statement was removed and not whether
 it was.
 
+WITHDRAWN CLAIM, listed here as withdrawn:
 1. That the ECO concentration index of -0.2484 is an order of magnitude larger in
    absolute value than anything measured for heat pumps. False against every heat-pump
    index in the paper except its own near-zero aggregate; the true multiples are 1.40 to
@@ -283,6 +286,7 @@ it was.
    zero adoptions and 0.019 per cent of households and move the point estimate by 5e-05.
    The cause is Monte Carlo error at B = 1,000.
 
+WITHDRAWN CLAIM, listed here as withdrawn:
 3. The Stage-0 substring subtype counts, 342,027 air source and 32,849 ground source, as
    the paper's heat-pump subtype breakdown. They are non-exclusive counters that do not
    sum to the 378,981 register total. Superseded by the exclusive partition of 341,657,

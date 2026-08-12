@@ -2339,7 +2339,69 @@ def run(ws: Workspace, only=None) -> list:
                                         f"check crashed: {exc.__class__.__name__}: {exc}",
                                         traceback.format_exc(limit=3)))
             results.append(res)
+    apply_exceptions(ws, results)
     return results
+
+
+# ---------------------------------------------------------------- exceptions
+# A check can be right about its rule and wrong about a particular sentence:
+# numeric support cannot see a number that is the PRODUCT of two of a table's
+# own columns, and lexical support cannot judge a one-clause citation.  The
+# answer is neither to reword correct prose nor to loosen the check, but to
+# record a verified exception WITH ITS EVIDENCE.
+#
+# attacks/GATE-EXCEPTIONS.md, one per line:
+#     - check | file:line | evidence that the flagged text is correct
+#
+# Exceptions are never silent.  They are printed on every run under their own
+# heading, counted separately, and an exception whose finding no longer fires
+# is reported as stale so the file cannot rot into a blanket suppression.
+def load_exceptions(ws: Workspace) -> list:
+    path = ws.root / "attacks" / "GATE-EXCEPTIONS.md"
+    if not path.exists():
+        return []
+    out = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line.startswith("-"):
+            continue
+        parts = [p.strip() for p in line.lstrip("-").split("|")]
+        if len(parts) < 3 or not parts[2]:
+            continue                      # an exception with no evidence is not one
+        loc = parts[1].rsplit(":", 1)
+        if len(loc) != 2 or not loc[1].isdigit():
+            continue
+        out.append({"check": parts[0], "file": loc[0], "line": int(loc[1]),
+                    "evidence": " | ".join(parts[2:])})
+    return out
+
+
+def apply_exceptions(ws: Workspace, results: list) -> None:
+    excs = load_exceptions(ws)
+    if not excs:
+        return
+    matched = set()
+    for res in results:
+        keep, moved = [], []
+        for f in res.findings:
+            hit = next((i for i, e in enumerate(excs)
+                        if e["check"] == res.id and e["file"] == f.file
+                        and e["line"] == f.line), None)
+            if hit is None:
+                keep.append(f)
+            else:
+                matched.add(hit)
+                moved.append((f, excs[hit]))
+        if moved:
+            res.findings = keep
+            res.exceptions = moved
+            if not keep and res.status == FAIL:
+                res.status = PASS
+    stale = [e for i, e in enumerate(excs) if i not in matched]
+    if stale:
+        for res in results:
+            res.stale_exceptions = getattr(res, "stale_exceptions", [])
+        results[0].stale_exceptions = stale
 
 
 def report(ws: Workspace, results: list, verbose: bool = True) -> int:
@@ -2385,6 +2447,23 @@ def report(ws: Workspace, results: list, verbose: bool = True) -> int:
                     print(f"      | {line[:170]}")
 
     print(f"\n{RULE}")
+    shown_exc = [(r, e) for r in results for e in getattr(r, "exceptions", [])]
+    if shown_exc:
+        print(RULE)
+        print("VERIFIED EXCEPTIONS -- findings a human checked and recorded as correct")
+        print(RULE)
+        for r, (f, e) in shown_exc:
+            print(f"  [{r.id}] {f.file}:{f.line}")
+            print(f"      finding : {f.message[:150]}")
+            print(f"      evidence: {e['evidence'][:150]}")
+        print("  These are NOT passes. Each is one person's verified judgement, recorded in")
+        print("  attacks/GATE-EXCEPTIONS.md with its evidence, and re-checked on every run.")
+    stale = [e for r in results for e in getattr(r, "stale_exceptions", [])]
+    if stale:
+        print(RULE)
+        print("STALE EXCEPTIONS -- recorded but no longer firing; delete or re-verify")
+        for e in stale:
+            print(f"  [{e['check']}] {e['file']}:{e['line']}")
     print("CHECKS THIS GATE DOES NOT PERFORM -- a green run is not a clearance")
     print(RULE)
     for i, item in enumerate(NOT_PERFORMED, 1):
