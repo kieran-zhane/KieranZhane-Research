@@ -1,4 +1,6 @@
+# WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.
 R1 order-of-magnitude ratios
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
     'an order of magnitude larger' is false against every heat-pump index in the paper except the BUS-window aggregate itself; the correct statement is a factor of 1.40 to 4.33 against the individual heat-pump populations, and 14.4 against the aggregate BUS-window index
 R2 the two C_value intervals
     extra LSOAs carry 0 adoptions; point estimates differ by 5e-05

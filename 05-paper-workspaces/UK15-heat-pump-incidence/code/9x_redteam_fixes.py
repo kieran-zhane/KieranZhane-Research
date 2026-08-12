@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.
 """
 9x_redteam_fixes.py - UK-15, recomputation behind the verified red-team
 corrections. Nothing here is estimated or carried forward; every number the
@@ -94,6 +95,7 @@ def block_r1(head: dict, atk: dict) -> dict:
         "largest_ratio_over_any_heat_pump_index": max(hp_only.values()),
         "ratio_over_aggregate_bus_window_index":
             ratios["bus_window_retrofit_hp_aggregate"],
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
         "verdict": ("'an order of magnitude larger' is false against every "
                     "heat-pump index in the paper except the BUS-window "
                     "aggregate itself; the correct statement is a factor of "

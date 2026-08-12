@@ -1,773 +1,775 @@
 {
-  "paper": "UK-15",
-  "claim": "abstract: C_IMD \"ranges from -0.024 to +0.115 across defensible specifications of the same quantity\"",
-  "stated_range": [
-    -0.024,
-    0.115
-  ],
-  "counts": {
-    "n_product": 180,
-    "n_admissible": 180,
-    "n_inadmissible": 0,
-    "n_strata": 1,
-    "n_admissible_x_strata": 180,
-    "n_star_cells": 12
-  },
-  "validation_gate": {
-    "worst_abs_diff": 4.553e-05,
-    "rows": [
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": 0.0173,
-        "recomputed": 0.017305,
-        "abs_diff": 5e-06,
-        "where": "abstract headline"
-      },
-      {
-        "cell": {
-          "D_denominator": "epc_covered_uprn_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": 0.0673,
-        "recomputed": 0.067306,
-        "abs_diff": 6e-06,
-        "where": "s5.2 denominator swap"
-      },
-      {
-        "cell": {
-          "D_denominator": "bus_window_lodgements",
-          "D_numerator": "all_detected",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": 0.1145,
-        "recomputed": 0.114515,
-        "abs_diff": 1.5e-05,
-        "where": "s5.2 denominator swap = published max"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "observed_switchers_only",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": -0.0108,
-        "recomputed": -0.010804,
-        "abs_diff": 4e-06,
-        "where": "s5.2 numerator variants"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "excluding_prior_heat_pump",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": 0.0164,
-        "recomputed": 0.016445,
-        "abs_diff": 4.5e-05,
-        "where": "s5.2 numerator variants"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "no_prior_certificate_only",
-          "D_standardisation": "none",
-          "D_reweight": "off"
-        },
-        "published": 0.0574,
-        "recomputed": 0.057361,
-        "abs_diff": 3.9e-05,
-        "where": "s5.2 numerator variants"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "imd_gas_rural",
-          "D_reweight": "off"
-        },
-        "published": -0.019,
-        "recomputed": -0.019034,
-        "abs_diff": 3.4e-05,
-        "where": "Table 7"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "imd_gas_rural_flex",
-          "D_reweight": "off"
-        },
-        "published": -0.0199,
-        "recomputed": -0.019914,
-        "abs_diff": 1.4e-05,
-        "where": "Table 7"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "imd_gas_rural_stock",
-          "D_reweight": "off"
-        },
-        "published": -0.0236,
-        "recomputed": -0.023643,
-        "abs_diff": 4.3e-05,
-        "where": "Table 7 = published min"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "imd_gasflag_rural",
-          "D_reweight": "off"
-        },
-        "published": -0.0168,
-        "recomputed": -0.016791,
-        "abs_diff": 9e-06,
-        "where": "Table 7"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "none",
-          "D_reweight": "lsoa_majority_reweight"
-        },
-        "published": -0.0028,
-        "recomputed": -0.002846,
-        "abs_diff": 4.6e-05,
-        "where": "s5.2 superseded reweight"
-      },
-      {
-        "cell": {
-          "D_denominator": "households_dwelling_stock",
-          "D_numerator": "all_detected",
-          "D_standardisation": "none",
-          "D_reweight": "property_level_reweight"
-        },
-        "published": -0.0067,
-        "recomputed": -0.006708,
-        "abs_diff": 8e-06,
-        "where": "s5.2 corrected reweight"
-      }
-    ]
-  },
-  "composition_rules": [
-    "reweighting recomputes the observed rural share on the numerator subset so the reweighted subset hits the DESNZ target",
-    "reweighting is applied to the numerator before standardisation (the adjudicated A2 convention)"
-  ],
-  "true_min": {
-    "value": -0.068317,
+ "_withdrawal_note": "WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.",
+ "paper": "UK-15",
+ "claim_withdrawal_note": "WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.",
+ "claim": "abstract: C_IMD \"ranges from -0.024 to +0.115 across defensible specifications of the same quantity\"",
+ "stated_range": [
+  -0.024,
+  0.115
+ ],
+ "counts": {
+  "n_product": 180,
+  "n_admissible": 180,
+  "n_inadmissible": 0,
+  "n_strata": 1,
+  "n_admissible_x_strata": 180,
+  "n_star_cells": 12
+ },
+ "validation_gate": {
+  "worst_abs_diff": 4.553e-05,
+  "rows": [
+   {
     "cell": {
-      "D_denominator": "households_dwelling_stock",
-      "D_numerator": "observed_switchers_only",
-      "D_standardisation": "imd_gas_rural_stock",
-      "D_reweight": "property_level_reweight"
-    }
-  },
-  "true_max": {
-    "value": 0.153125,
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": 0.0173,
+    "recomputed": 0.017305,
+    "abs_diff": 5e-06,
+    "where": "abstract headline"
+   },
+   {
     "cell": {
-      "D_denominator": "bus_window_lodgements",
-      "D_numerator": "no_prior_certificate_only",
-      "D_standardisation": "none",
-      "D_reweight": "off"
+     "D_denominator": "epc_covered_uprn_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": 0.0673,
+    "recomputed": 0.067306,
+    "abs_diff": 6e-06,
+    "where": "s5.2 denominator swap"
+   },
+   {
+    "cell": {
+     "D_denominator": "bus_window_lodgements",
+     "D_numerator": "all_detected",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": 0.1145,
+    "recomputed": 0.114515,
+    "abs_diff": 1.5e-05,
+    "where": "s5.2 denominator swap = published max"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "observed_switchers_only",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": -0.0108,
+    "recomputed": -0.010804,
+    "abs_diff": 4e-06,
+    "where": "s5.2 numerator variants"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "excluding_prior_heat_pump",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": 0.0164,
+    "recomputed": 0.016445,
+    "abs_diff": 4.5e-05,
+    "where": "s5.2 numerator variants"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "no_prior_certificate_only",
+     "D_standardisation": "none",
+     "D_reweight": "off"
+    },
+    "published": 0.0574,
+    "recomputed": 0.057361,
+    "abs_diff": 3.9e-05,
+    "where": "s5.2 numerator variants"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "imd_gas_rural",
+     "D_reweight": "off"
+    },
+    "published": -0.019,
+    "recomputed": -0.019034,
+    "abs_diff": 3.4e-05,
+    "where": "Table 7"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "imd_gas_rural_flex",
+     "D_reweight": "off"
+    },
+    "published": -0.0199,
+    "recomputed": -0.019914,
+    "abs_diff": 1.4e-05,
+    "where": "Table 7"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "imd_gas_rural_stock",
+     "D_reweight": "off"
+    },
+    "published": -0.0236,
+    "recomputed": -0.023643,
+    "abs_diff": 4.3e-05,
+    "where": "Table 7 = published min"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "imd_gasflag_rural",
+     "D_reweight": "off"
+    },
+    "published": -0.0168,
+    "recomputed": -0.016791,
+    "abs_diff": 9e-06,
+    "where": "Table 7"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "none",
+     "D_reweight": "lsoa_majority_reweight"
+    },
+    "published": -0.0028,
+    "recomputed": -0.002846,
+    "abs_diff": 4.6e-05,
+    "where": "s5.2 superseded reweight"
+   },
+   {
+    "cell": {
+     "D_denominator": "households_dwelling_stock",
+     "D_numerator": "all_detected",
+     "D_standardisation": "none",
+     "D_reweight": "property_level_reweight"
+    },
+    "published": -0.0067,
+    "recomputed": -0.006708,
+    "abs_diff": 8e-06,
+    "where": "s5.2 corrected reweight"
+   }
+  ]
+ },
+ "composition_rules": [
+  "reweighting recomputes the observed rural share on the numerator subset so the reweighted subset hits the DESNZ target",
+  "reweighting is applied to the numerator before standardisation (the adjudicated A2 convention)"
+ ],
+ "true_min": {
+  "value": -0.068317,
+  "cell": {
+   "D_denominator": "households_dwelling_stock",
+   "D_numerator": "observed_switchers_only",
+   "D_standardisation": "imd_gas_rural_stock",
+   "D_reweight": "property_level_reweight"
+  }
+ },
+ "true_max": {
+  "value": 0.153125,
+  "cell": {
+   "D_denominator": "bus_window_lodgements",
+   "D_numerator": "no_prior_certificate_only",
+   "D_standardisation": "none",
+   "D_reweight": "off"
+  }
+ },
+ "escape_below_stated_min": 0.044317,
+ "escape_above_stated_max": 0.038125,
+ "n_cells_below_stated_min": 39,
+ "n_cells_above_stated_max": 3,
+ "n_cells_outside_stated_range": 42,
+ "cells_below_stated_min": {
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.068317,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.066436,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.058845,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.056072,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.055908,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.054316,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.054101,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.052422,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.05192,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.050947,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.050597,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.050433,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.05016,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.046912,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.043422,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.039388,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.037911,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.034627,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.033813,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032971,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032307,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.031483,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": -0.029813,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.027707,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.027643,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.027477,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.026902,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.026269,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.026109,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.026072,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.026023,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.02599,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02584,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.024937,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.024848,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.02478,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.024744,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.024499,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.02404
+ },
+ "cells_above_stated_max": {
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.153125,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.140948,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.137864
+ },
+ "glm_fits": 148,
+ "all_values": {
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.068317,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.066436,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.058845,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.056072,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.055908,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.054316,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.054101,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.052422,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.05192,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.050947,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.050597,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.050433,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.05016,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.046912,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.043422,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.039388,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.037911,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.034627,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.033813,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032971,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032307,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.031483,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": -0.029813,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.027707,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.027643,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.027477,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.026902,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.026269,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.026109,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.026072,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.026023,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.02599,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02584,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.024937,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.024848,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.02478,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.024744,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.024499,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.02404,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.023643,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.023608,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.023546,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.023474,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.023132,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.022857,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02273,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.022552,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.022329,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.022162,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": -0.021431,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.021075,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.020311,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.019914,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.019559,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.019455,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": -0.019034,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.017798,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.016791,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.011011,
+  "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": -0.010804,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.007279,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": -0.006708,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.006127,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.003837,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.002846,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.002467,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.00161,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.001373,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.000717,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": -0.000673,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.000109,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -4.7e-05,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.000578,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.000819,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.001254,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.0013,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.001433,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.002137,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.00219,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.002387,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.002499,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.002594,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.002714,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.002716,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.002889,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.003348,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.00346,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.003482,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.003975,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.004044,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.004083,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.004549,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.004675,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.005213,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.005344,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.005998,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": 0.006223,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.006477,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": 0.007626,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.008382,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.014439,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.015369,
+  "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.016445,
+  "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.017305,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.017384,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.017546,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.018004,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.018453,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.018551,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": 0.01892,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.019103,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.019762,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.020422,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.020594,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.021414,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.022805,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.02786,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.02824,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.02863,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.028644,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.028871,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.029281,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.029441,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.029617,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.029691,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.029797,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.030017,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.030145,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.03019,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.030522,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.031252,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.031631,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": 0.031973,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.032123,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": 0.032295,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.032341,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.035651,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": 0.038778,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": 0.042318,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.04285,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.043536,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.044425,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.04567,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.04579,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.046148,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.046306,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.047013,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.047118,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.048063,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": 0.04816,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.048183,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.049598,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.051661,
+  "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.057361,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": 0.064963,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.065925,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.067306,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.068983,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.070559,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.071099,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.071182,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.071785,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.072325,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.072396,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.074767,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.07546,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.07573,
+  "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": 0.085626,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": 0.088606,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.091787,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.092711,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": 0.094235,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.094801,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.097843,
+  "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.106687,
+  "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.112609,
+  "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.114515,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.137864,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.140948,
+  "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.153125
+ },
+ "dimensions": [
+  {
+   "name": "D_denominator",
+   "role": "grid",
+   "n_levels": 3,
+   "levels": [
+    "households_dwelling_stock",
+    "epc_covered_uprn_stock",
+    "bus_window_lodgements"
+   ],
+   "runtime_derived": true,
+   "provenance": [
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 150,
+     "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"denominator_swap\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 163,
+     "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"lodgement_propensity_gradient\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 185,
+     "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_composition\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 219,
+     "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_variants\"] = variants"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 244,
+     "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_by_tenure\"] = tenv"
     }
+   ]
   },
-  "escape_below_stated_min": 0.044317,
-  "escape_above_stated_max": 0.038125,
-  "n_cells_below_stated_min": 39,
-  "n_cells_above_stated_max": 3,
-  "n_cells_outside_stated_range": 42,
-  "cells_below_stated_min": {
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.068317,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.066436,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.058845,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.056072,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.055908,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.054316,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.054101,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.052422,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.05192,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.050947,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.050597,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.050433,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.05016,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.046912,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.043422,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.039388,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.037911,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.034627,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.033813,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032971,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032307,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.031483,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": -0.029813,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.027707,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.027643,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.027477,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.026902,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.026269,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.026109,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.026072,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.026023,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.02599,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02584,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.024937,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.024848,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.02478,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.024744,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.024499,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.02404
-  },
-  "cells_above_stated_max": {
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.153125,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.140948,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.137864
-  },
-  "glm_fits": 148,
-  "all_values": {
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.068317,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.066436,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.058845,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.056072,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.055908,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.054316,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.054101,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.052422,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.05192,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.050947,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.050597,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.050433,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.05016,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.046912,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.043422,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.039388,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.037911,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.034627,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.033813,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032971,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.032307,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.031483,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": -0.029813,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.027707,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.027643,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.027477,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.026902,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.026269,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.026109,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.026072,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.026023,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.02599,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02584,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.024937,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.024848,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.02478,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.024744,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.024499,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.02404,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.023643,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.023608,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.023546,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.023474,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": -0.023132,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": -0.022857,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": -0.02273,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.022552,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.022329,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.022162,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": -0.021431,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.021075,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -0.020311,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": -0.019914,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.019559,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.019455,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": -0.019034,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.017798,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": -0.016791,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.011011,
-    "D_denominator=households_dwelling_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": -0.010804,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.007279,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": -0.006708,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.006127,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": -0.003837,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": -0.002846,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": -0.002467,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_stock": -0.00161,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": -0.001373,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": -0.000717,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": -0.000673,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": -0.000109,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": -4.7e-05,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.000578,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.000819,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.001254,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.0013,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.001433,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.002137,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.00219,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.002387,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.002499,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.002594,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.002714,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.002716,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.002889,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.003348,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.00346,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.003482,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.003975,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.004044,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.004083,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.004549,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.004675,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.005213,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.005344,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.005998,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": 0.006223,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.006477,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": 0.007626,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.008382,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.014439,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.015369,
-    "D_denominator=households_dwelling_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.016445,
-    "D_denominator=households_dwelling_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.017305,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.017384,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.017546,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.018004,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.018453,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.018551,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": 0.01892,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.019103,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.019762,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.020422,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.020594,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.021414,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.022805,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.02786,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.02824,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.02863,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.028644,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.028871,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.029281,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.029441,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.029617,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.029691,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.029797,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.030017,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.030145,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.03019,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.030522,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.031252,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_stock": 0.031631,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=imd_gas_rural": 0.031973,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.032123,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=imd_gas_rural": 0.032295,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_stock": 0.032341,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_stock": 0.035651,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": 0.038778,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": 0.042318,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.04285,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.043536,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.044425,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.04567,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.04579,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.046148,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.046306,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.047013,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.047118,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.048063,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": 0.04816,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.048183,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.049598,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.051661,
-    "D_denominator=households_dwelling_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.057361,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=property_level_reweight|D_standardisation=none": 0.064963,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.065925,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.067306,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.068983,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gasflag_rural": 0.070559,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gasflag_rural": 0.071099,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gasflag_rural": 0.071182,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural_flex": 0.071785,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural_flex": 0.072325,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural_flex": 0.072396,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=imd_gas_rural": 0.074767,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=imd_gas_rural": 0.07546,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=imd_gas_rural": 0.07573,
-    "D_denominator=bus_window_lodgements|D_numerator=observed_switchers_only|D_reweight=off|D_standardisation=none": 0.085626,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=property_level_reweight|D_standardisation=none": 0.088606,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.091787,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.092711,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=property_level_reweight|D_standardisation=none": 0.094235,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.094801,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.097843,
-    "D_denominator=epc_covered_uprn_stock|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.106687,
-    "D_denominator=bus_window_lodgements|D_numerator=excluding_prior_heat_pump|D_reweight=off|D_standardisation=none": 0.112609,
-    "D_denominator=bus_window_lodgements|D_numerator=all_detected|D_reweight=off|D_standardisation=none": 0.114515,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=property_level_reweight|D_standardisation=none": 0.137864,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=lsoa_majority_reweight|D_standardisation=none": 0.140948,
-    "D_denominator=bus_window_lodgements|D_numerator=no_prior_certificate_only|D_reweight=off|D_standardisation=none": 0.153125
-  },
-  "dimensions": [
+  {
+   "name": "D_numerator",
+   "role": "grid",
+   "n_levels": 4,
+   "levels": [
+    "all_detected",
+    "observed_switchers_only",
+    "excluding_prior_heat_pump",
+    "no_prior_certificate_only"
+   ],
+   "runtime_derived": true,
+   "provenance": [
     {
-      "name": "D_denominator",
-      "role": "grid",
-      "n_levels": 3,
-      "levels": [
-        "households_dwelling_stock",
-        "epc_covered_uprn_stock",
-        "bus_window_lodgements"
-      ],
-      "runtime_derived": true,
-      "provenance": [
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 150,
-          "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"denominator_swap\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 163,
-          "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"lodgement_propensity_gradient\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 185,
-          "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_composition\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 219,
-          "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_variants\"] = variants"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 244,
-          "detail": "denominator labels read from the paper's own results/attack.json attack_A_observability.denominator_swap, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_by_tenure\"] = tenv"
-        }
-      ]
+     "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 138,
+     "detail": "out['baseline'] = ...",
+     "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
     },
     {
-      "name": "D_numerator",
-      "role": "grid",
-      "n_levels": 4,
-      "levels": [
-        "all_detected",
-        "observed_switchers_only",
-        "excluding_prior_heat_pump",
-        "no_prior_certificate_only"
-      ],
-      "runtime_derived": true,
-      "provenance": [
-        {
-          "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 138,
-          "detail": "out['baseline'] = ...",
-          "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 245,
-          "detail": "out['attack_A_observability'] = ...",
-          "source_line": "out[\"attack_A_observability\"] = A"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 352,
-          "detail": "out['attack_B_gas_rurality'] = ...",
-          "source_line": "out[\"attack_B_gas_rurality\"] = B"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 150,
-          "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"denominator_swap\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 163,
-          "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"lodgement_propensity_gradient\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 185,
-          "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_composition\"] = {"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 219,
-          "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_variants\"] = variants"
-        },
-        {
-          "extractor": "data_derived",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 244,
-          "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
-          "source_line": "A[\"numerator_by_tenure\"] = tenv"
-        }
-      ]
+     "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 245,
+     "detail": "out['attack_A_observability'] = ...",
+     "source_line": "out[\"attack_A_observability\"] = A"
     },
     {
-      "name": "D_standardisation",
-      "role": "grid",
-      "n_levels": 5,
-      "levels": [
-        "none",
-        "imd_gas_rural",
-        "imd_gas_rural_flex",
-        "imd_gas_rural_stock",
-        "imd_gasflag_rural"
-      ],
-      "runtime_derived": false,
-      "provenance": [
-        {
-          "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 138,
-          "detail": "out['baseline'] = ...",
-          "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 245,
-          "detail": "out['attack_A_observability'] = ...",
-          "source_line": "out[\"attack_A_observability\"] = A"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 352,
-          "detail": "out['attack_B_gas_rurality'] = ...",
-          "source_line": "out[\"attack_B_gas_rurality\"] = B"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 284,
-          "detail": "std['imd_gas_rural'] = ...",
-          "source_line": "std[\"imd_gas_rural\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 288,
-          "detail": "std['imd_gas_rural_flex'] = ...",
-          "source_line": "std[\"imd_gas_rural_flex\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 292,
-          "detail": "std['imd_gas_rural_stock'] = ...",
-          "source_line": "std[\"imd_gas_rural_stock\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 297,
-          "detail": "std['imd_gasflag_rural'] = ...",
-          "source_line": "std[\"imd_gasflag_rural\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 301,
-          "detail": "std['value_gas_rural'] = ...",
-          "source_line": "std[\"value_gas_rural\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 305,
-          "detail": "std['value_gasflag_rural'] = ...",
-          "source_line": "std[\"value_gasflag_rural\"] = standardised("
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 311,
-          "detail": "std['value_gas_rural_stock'] = ...",
-          "source_line": "std[\"value_gas_rural_stock\"] = standardised("
-        }
-      ]
+     "extractor": "assigned_subscript_keys|select:the baseline block of 05_attack.py is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 352,
+     "detail": "out['attack_B_gas_rurality'] = ...",
+     "source_line": "out[\"attack_B_gas_rurality\"] = B"
     },
     {
-      "name": "D_reweight",
-      "role": "grid",
-      "n_levels": 3,
-      "levels": [
-        "off",
-        "lsoa_majority_reweight",
-        "property_level_reweight"
-      ],
-      "runtime_derived": false,
-      "provenance": [
-        {
-          "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 138,
-          "detail": "out['baseline'] = ...",
-          "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 245,
-          "detail": "out['attack_A_observability'] = ...",
-          "source_line": "out[\"attack_A_observability\"] = A"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-          "lineno": 352,
-          "detail": "out['attack_B_gas_rurality'] = ...",
-          "source_line": "out[\"attack_B_gas_rurality\"] = B"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 116,
-          "detail": "out['bus_official'] = ...",
-          "source_line": "out[\"bus_official\"] = bus"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 143,
-          "detail": "out['coverage'] = ...",
-          "source_line": "out[\"coverage\"] = cov"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 168,
-          "detail": "out['composition_vs_official'] = ...",
-          "source_line": "out[\"composition_vs_official\"] = comp"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 188,
-          "detail": "out['attack_B_external_reweight'] = ...",
-          "source_line": "out[\"attack_B_external_reweight\"] = {"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 226,
-          "detail": "out['rq1_profile'] = ...",
-          "source_line": "out[\"rq1_profile\"] = prof"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-          "lineno": 236,
-          "detail": "out['scotland'] = ...",
-          "source_line": "out[\"scotland\"] = scotland_counts()"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the property-level weight column of the corrected reweight in 9x block_r5",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
-          "lineno": 343,
-          "detail": "ie['w'] = ... in block_r5()",
-          "source_line": "ie[\"w\"] = np.where(ie[\"rural_flag\"] == 1.0, w_r,"
-        },
-        {
-          "extractor": "assigned_subscript_keys|select:the property-level weight column of the corrected reweight in 9x block_r5",
-          "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
-          "lineno": 347,
-          "detail": "g['n_w'] = ... in block_r5()",
-          "source_line": "g[\"n_w\"] = g[\"n_w\"].fillna(0)"
-        }
-      ]
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 150,
+     "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"denominator_swap\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 163,
+     "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"lodgement_propensity_gradient\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 185,
+     "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_composition\"] = {"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 219,
+     "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_variants\"] = variants"
+    },
+    {
+     "extractor": "data_derived",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 244,
+     "detail": "IMD-arm numerator variant tags read from the paper's own results/attack.json attack_A_observability.numerator_variants, written by the anchored assignment in 05_attack.py [runtime-derived, limitation L3]",
+     "source_line": "A[\"numerator_by_tenure\"] = tenv"
     }
-  ],
-  "sources": [
+   ]
+  },
+  {
+   "name": "D_standardisation",
+   "role": "grid",
+   "n_levels": 5,
+   "levels": [
+    "none",
+    "imd_gas_rural",
+    "imd_gas_rural_flex",
+    "imd_gas_rural_stock",
+    "imd_gasflag_rural"
+   ],
+   "runtime_derived": false,
+   "provenance": [
     {
-      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/04_headline.py",
-      "sha256": "cf2f815fc81fcfbb36a81eb4912b857924acb7c170135e5d49d0eec8fc5f3288",
-      "audited": true,
-      "alias": "a4",
-      "n_lines": 229
+     "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 138,
+     "detail": "out['baseline'] = ...",
+     "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
     },
     {
-      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
-      "sha256": "df8ece3c8f992b03594f287df5041420343ac66f428bf32f34770f5e1662a440",
-      "audited": true,
-      "alias": "a5",
-      "n_lines": 361
+     "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 245,
+     "detail": "out['attack_A_observability'] = ...",
+     "source_line": "out[\"attack_A_observability\"] = A"
     },
     {
-      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
-      "sha256": "011e9f982d2de2f4b724d822f9712dd076f0d81fcbb69e94a6655d8dcb028194",
-      "audited": true,
-      "alias": "a6",
-      "n_lines": 244
+     "extractor": "assigned_subscript_keys|select:the unstandardised index is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 352,
+     "detail": "out['attack_B_gas_rurality'] = ...",
+     "source_line": "out[\"attack_B_gas_rurality\"] = B"
     },
     {
-      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
-      "sha256": "8541d2b3ab1935db2a25a1847e3df0d6e2f4d4af421aa0e2bba7253863ba907b",
-      "audited": true,
-      "alias": "a9",
-      "n_lines": 666
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 284,
+     "detail": "std['imd_gas_rural'] = ...",
+     "source_line": "std[\"imd_gas_rural\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 288,
+     "detail": "std['imd_gas_rural_flex'] = ...",
+     "source_line": "std[\"imd_gas_rural_flex\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 292,
+     "detail": "std['imd_gas_rural_stock'] = ...",
+     "source_line": "std[\"imd_gas_rural_stock\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 297,
+     "detail": "std['imd_gasflag_rural'] = ...",
+     "source_line": "std[\"imd_gasflag_rural\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 301,
+     "detail": "std['value_gas_rural'] = ...",
+     "source_line": "std[\"value_gas_rural\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 305,
+     "detail": "std['value_gasflag_rural'] = ...",
+     "source_line": "std[\"value_gasflag_rural\"] = standardised("
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the abstract quantity is the deprivation index; the value_* sets standardise the value arm, a different rank variable and a different claim",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 311,
+     "detail": "std['value_gas_rural_stock'] = ...",
+     "source_line": "std[\"value_gas_rural_stock\"] = standardised("
     }
+   ]
+  },
+  {
+   "name": "D_reweight",
+   "role": "grid",
+   "n_levels": 3,
+   "levels": [
+    "off",
+    "lsoa_majority_reweight",
+    "property_level_reweight"
+   ],
+   "runtime_derived": false,
+   "provenance": [
+    {
+     "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 138,
+     "detail": "out['baseline'] = ...",
+     "source_line": "out[\"baseline\"] = {\"C_IMD\": base, \"C_value\": base_v}"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 245,
+     "detail": "out['attack_A_observability'] = ...",
+     "source_line": "out[\"attack_A_observability\"] = A"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:no external reweighting is the base cell",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+     "lineno": 352,
+     "detail": "out['attack_B_gas_rurality'] = ...",
+     "source_line": "out[\"attack_B_gas_rurality\"] = B"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 116,
+     "detail": "out['bus_official'] = ...",
+     "source_line": "out[\"bus_official\"] = bus"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 143,
+     "detail": "out['coverage'] = ...",
+     "source_line": "out[\"coverage\"] = cov"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 168,
+     "detail": "out['composition_vs_official'] = ...",
+     "source_line": "out[\"composition_vs_official\"] = comp"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 188,
+     "detail": "out['attack_B_external_reweight'] = ...",
+     "source_line": "out[\"attack_B_external_reweight\"] = {"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 226,
+     "detail": "out['rq1_profile'] = ...",
+     "source_line": "out[\"rq1_profile\"] = prof"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the LSOA-majority external reweight of 06_supporting.py, quoted as superseded but published",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+     "lineno": 236,
+     "detail": "out['scotland'] = ...",
+     "source_line": "out[\"scotland\"] = scotland_counts()"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the property-level weight column of the corrected reweight in 9x block_r5",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
+     "lineno": 343,
+     "detail": "ie['w'] = ... in block_r5()",
+     "source_line": "ie[\"w\"] = np.where(ie[\"rural_flag\"] == 1.0, w_r,"
+    },
+    {
+     "extractor": "assigned_subscript_keys|select:the property-level weight column of the corrected reweight in 9x block_r5",
+     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
+     "lineno": 347,
+     "detail": "g['n_w'] = ... in block_r5()",
+     "source_line": "g[\"n_w\"] = g[\"n_w\"].fillna(0)"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/04_headline.py",
+   "sha256": "cf2f815fc81fcfbb36a81eb4912b857924acb7c170135e5d49d0eec8fc5f3288",
+   "audited": true,
+   "alias": "a4",
+   "n_lines": 229
+  },
+  {
+   "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/05_attack.py",
+   "sha256": "df8ece3c8f992b03594f287df5041420343ac66f428bf32f34770f5e1662a440",
+   "audited": true,
+   "alias": "a5",
+   "n_lines": 361
+  },
+  {
+   "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/06_supporting.py",
+   "sha256": "011e9f982d2de2f4b724d822f9712dd076f0d81fcbb69e94a6655d8dcb028194",
+   "audited": true,
+   "alias": "a6",
+   "n_lines": 244
+  },
+  {
+   "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK15-heat-pump-incidence/code/9x_redteam_fixes.py",
+   "sha256": "8541d2b3ab1935db2a25a1847e3df0d6e2f4d4af421aa0e2bba7253863ba907b",
+   "audited": true,
+   "alias": "a9",
+   "n_lines": 666
+  }
+ ],
+ "limitations": [
+  [
+   "L1",
+   "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed."
   ],
-  "limitations": [
-    [
-      "L1",
-      "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed."
-    ],
-    [
-      "L2",
-      "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read."
-    ],
-    [
-      "L3",
-      "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived."
-    ],
-    [
-      "L4",
-      "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space."
-    ],
-    [
-      "L5",
-      "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed."
-    ],
-    [
-      "L6",
-      "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
-    ]
+  [
+   "L2",
+   "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read."
   ],
-  "runtime_seconds": 3.1
+  [
+   "L3",
+   "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived."
+  ],
+  [
+   "L4",
+   "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space."
+  ],
+  [
+   "L5",
+   "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed."
+  ],
+  [
+   "L6",
+   "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  ]
+ ],
+ "runtime_seconds": 3.1
 }

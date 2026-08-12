@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+# WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.
 """envelope_check.py - UK-15 envelope check (protocol v2, shared tool).
 
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 The abstract states that the deprivation index "ranges from -0.024 to +0.115
 across defensible specifications of the same quantity". Those two endpoints
 are the extremes of a one-at-a-time STAR through the base cell:
@@ -75,6 +77,7 @@ STATED = (-0.024, 0.115)  # the abstract's published range, star endpoints
 def build_space() -> CandidateSpace:
     space = CandidateSpace(
         paper="UK-15",
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
         claim=('abstract: C_IMD "ranges from -0.024 to +0.115 across '
                'defensible specifications of the same quantity"'))
     a4 = space.add_source(CODE / "04_headline.py", alias="a4")

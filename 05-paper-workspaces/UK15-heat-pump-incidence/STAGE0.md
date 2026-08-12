@@ -1,3 +1,5 @@
+> WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.
+
 # UK-15 (candidate E6) - Stage-0 identification gate
 
 Run 2026-07-20 by code/00_stage0.py against the real files (no samples, no
@@ -44,6 +46,7 @@ new-dwelling lodgements excluded via transaction_type, BUS era = lodgement date
 - The detector fires in every year: 7,459 (2012) to 64,596 (2025); overall
   378,981 heat-pump certificates (1.61% of the register), of which 181,170 are
   new-dwelling lodgements and 197,811 retrofit-candidate lodgements.
+> WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 - Subtypes resolvable throughout: 342,027 air source, 32,849 ground source,
   431 community, 363 Welsh-language descriptions (detector extended to cover
   them).

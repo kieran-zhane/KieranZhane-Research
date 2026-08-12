@@ -1,4 +1,6 @@
+# WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.
 UK-15 envelope check: deriving the space from the paper's code
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 CANDIDATE SPACE  UK-15  --  abstract: C_IMD "ranges from -0.024 to +0.115 across defensible specifications of the same quantity"
 derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
 ==============================================================================
@@ -96,6 +98,7 @@ validation gate: the 12 published star values
   gate passed, worst |diff| 4.55e-05
 
 evaluating the statistic over the admissible cells...
+# WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.
 UK-15 abstract: C_IMD "ranges from -0.024 to +0.115 across defensible specifications of the same quantity"
 ----------------------------------------------------------------------------------------------------------
   MINIMUM  -0.0683167

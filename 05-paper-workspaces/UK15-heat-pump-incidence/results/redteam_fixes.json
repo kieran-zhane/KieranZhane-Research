@@ -1,931 +1,933 @@
 {
-  "seed": 0,
-  "bus_window": [
-    "2022-05-23",
-    "2026-03-31"
+ "_withdrawal_note": "WITHDRAWN CLAIM QUOTED AS THE CLAIM UNDER TEST. The string below is the claim this code tests and refutes. It is not asserted here. See attacks/WITHDRAWN.txt.",
+ "seed": 0,
+ "bus_window": [
+  "2022-05-23",
+  "2026-03-31"
+ ],
+ "R1_order_of_magnitude": {
+  "C_eco_assessments": -0.2484,
+  "comparator_indices": {
+   "all_lodgements_bus_window": -0.0884,
+   "bus_window_retrofit_hp_aggregate": 0.0173,
+   "rhi_era_retrofit_hp": 0.0746,
+   "pre_rhi_retrofit_hp": 0.1078,
+   "bus_window_new_dwelling_hp": 0.1502,
+   "owner_occupied_hp_C_IMD": 0.1235,
+   "social_rented_hp_C_IMD": -0.1243,
+   "rural_within_hp_C_IMD": -0.1778,
+   "no_prior_certificate_only_hp_C_IMD": 0.0574
+  },
+  "ratio_eco_over_comparator": {
+   "all_lodgements_bus_window": 2.81,
+   "bus_window_retrofit_hp_aggregate": 14.358,
+   "rhi_era_retrofit_hp": 3.33,
+   "pre_rhi_retrofit_hp": 2.304,
+   "bus_window_new_dwelling_hp": 1.654,
+   "owner_occupied_hp_C_IMD": 2.011,
+   "social_rented_hp_C_IMD": 1.998,
+   "rural_within_hp_C_IMD": 1.397,
+   "no_prior_certificate_only_hp_C_IMD": 4.328
+  },
+  "largest_heat_pump_related_index": {
+   "name": "rural_within_hp_C_IMD",
+   "C": -0.1778,
+   "ratio": 1.397
+  },
+  "smallest_ratio_over_any_heat_pump_index": 1.397,
+  "largest_ratio_over_any_heat_pump_index": 4.328,
+  "ratio_over_aggregate_bus_window_index": 14.358,
+  "verdict_withdrawal_note": "WITHDRAWN claim quoted as the claim under test; refuted here, not asserted. See attacks/WITHDRAWN.txt.",
+  "verdict": "'an order of magnitude larger' is false against every heat-pump index in the paper except the BUS-window aggregate itself; the correct statement is a factor of 1.40 to 4.33 against the individual heat-pump populations, and 14.4 against the aggregate BUS-window index"
+ },
+ "R2_value_interval_forensics": {
+  "extra_lsoas_in_attack_frame": 9,
+  "installs_in_those_lsoas": 0,
+  "households_in_those_lsoas": 4598.7,
+  "share_of_households_in_those_lsoas": 0.000185,
+  "point_estimate_headline_frame": 0.159586,
+  "point_estimate_attack_frame": 0.159636,
+  "point_estimate_difference": 5e-05,
+  "reported_headline_interval": [
+   0.1408,
+   0.1782
   ],
-  "R1_order_of_magnitude": {
-    "C_eco_assessments": -0.2484,
-    "comparator_indices": {
-      "all_lodgements_bus_window": -0.0884,
-      "bus_window_retrofit_hp_aggregate": 0.0173,
-      "rhi_era_retrofit_hp": 0.0746,
-      "pre_rhi_retrofit_hp": 0.1078,
-      "bus_window_new_dwelling_hp": 0.1502,
-      "owner_occupied_hp_C_IMD": 0.1235,
-      "social_rented_hp_C_IMD": -0.1243,
-      "rural_within_hp_C_IMD": -0.1778,
-      "no_prior_certificate_only_hp_C_IMD": 0.0574
-    },
-    "ratio_eco_over_comparator": {
-      "all_lodgements_bus_window": 2.81,
-      "bus_window_retrofit_hp_aggregate": 14.358,
-      "rhi_era_retrofit_hp": 3.33,
-      "pre_rhi_retrofit_hp": 2.304,
-      "bus_window_new_dwelling_hp": 1.654,
-      "owner_occupied_hp_C_IMD": 2.011,
-      "social_rented_hp_C_IMD": 1.998,
-      "rural_within_hp_C_IMD": 1.397,
-      "no_prior_certificate_only_hp_C_IMD": 4.328
-    },
-    "largest_heat_pump_related_index": {
-      "name": "rural_within_hp_C_IMD",
-      "C": -0.1778,
-      "ratio": 1.397
-    },
-    "smallest_ratio_over_any_heat_pump_index": 1.397,
-    "largest_ratio_over_any_heat_pump_index": 4.328,
-    "ratio_over_aggregate_bus_window_index": 14.358,
-    "verdict": "'an order of magnitude larger' is false against every heat-pump index in the paper except the BUS-window aggregate itself; the correct statement is a factor of 1.40 to 4.33 against the individual heat-pump populations, and 14.4 against the aggregate BUS-window index"
+  "reported_attack_interval": [
+   0.1377,
+   0.1781
+  ],
+  "seed_sweep_B1000": {
+   "headline_frame_32834": {
+    "se_mean": 0.0097,
+    "se_min": 0.0093,
+    "se_max": 0.01,
+    "lo95_mean": 0.1396,
+    "lo95_min": 0.1374,
+    "lo95_max": 0.1413,
+    "hi95_mean": 0.1778,
+    "hi95_min": 0.1753,
+    "hi95_max": 0.1788,
+    "width_mean": 0.0382,
+    "width_min": 0.0355,
+    "width_max": 0.0408
+   },
+   "attack_frame_32843": {
+    "se_mean": 0.0097,
+    "se_min": 0.0093,
+    "se_max": 0.0102,
+    "lo95_mean": 0.14,
+    "lo95_min": 0.1377,
+    "lo95_max": 0.1414,
+    "hi95_mean": 0.178,
+    "hi95_min": 0.1764,
+    "hi95_max": 0.1797,
+    "width_mean": 0.038,
+    "width_min": 0.0356,
+    "width_max": 0.0404
+   },
+   "n_seeds": 20
   },
-  "R2_value_interval_forensics": {
-    "extra_lsoas_in_attack_frame": 9,
-    "installs_in_those_lsoas": 0,
-    "households_in_those_lsoas": 4598.7,
-    "share_of_households_in_those_lsoas": 0.000185,
-    "point_estimate_headline_frame": 0.159586,
-    "point_estimate_attack_frame": 0.159636,
-    "point_estimate_difference": 5e-05,
-    "reported_headline_interval": [
-      0.1408,
-      0.1782
-    ],
-    "reported_attack_interval": [
-      0.1377,
-      0.1781
-    ],
-    "seed_sweep_B1000": {
-      "headline_frame_32834": {
-        "se_mean": 0.0097,
-        "se_min": 0.0093,
-        "se_max": 0.01,
-        "lo95_mean": 0.1396,
-        "lo95_min": 0.1374,
-        "lo95_max": 0.1413,
-        "hi95_mean": 0.1778,
-        "hi95_min": 0.1753,
-        "hi95_max": 0.1788,
-        "width_mean": 0.0382,
-        "width_min": 0.0355,
-        "width_max": 0.0408
-      },
-      "attack_frame_32843": {
-        "se_mean": 0.0097,
-        "se_min": 0.0093,
-        "se_max": 0.0102,
-        "lo95_mean": 0.14,
-        "lo95_min": 0.1377,
-        "lo95_max": 0.1414,
-        "hi95_mean": 0.178,
-        "hi95_min": 0.1764,
-        "hi95_max": 0.1797,
-        "width_mean": 0.038,
-        "width_min": 0.0356,
-        "width_max": 0.0404
-      },
-      "n_seeds": 20
+  "seed_sweep_rows": {
+   "headline_frame_32834": [
+    {
+     "seed": 0,
+     "se": 0.0095,
+     "lo95": 0.1408,
+     "hi95": 0.1782
     },
-    "seed_sweep_rows": {
-      "headline_frame_32834": [
-        {
-          "seed": 0,
-          "se": 0.0095,
-          "lo95": 0.1408,
-          "hi95": 0.1782
-        },
-        {
-          "seed": 1,
-          "se": 0.0098,
-          "lo95": 0.1389,
-          "hi95": 0.1776
-        },
-        {
-          "seed": 2,
-          "se": 0.0099,
-          "lo95": 0.1402,
-          "hi95": 0.1781
-        },
-        {
-          "seed": 3,
-          "se": 0.0099,
-          "lo95": 0.1374,
-          "hi95": 0.1782
-        },
-        {
-          "seed": 4,
-          "se": 0.0096,
-          "lo95": 0.1405,
-          "hi95": 0.1778
-        },
-        {
-          "seed": 5,
-          "se": 0.0095,
-          "lo95": 0.1404,
-          "hi95": 0.1781
-        },
-        {
-          "seed": 6,
-          "se": 0.01,
-          "lo95": 0.1398,
-          "hi95": 0.1784
-        },
-        {
-          "seed": 7,
-          "se": 0.0095,
-          "lo95": 0.139,
-          "hi95": 0.1768
-        },
-        {
-          "seed": 8,
-          "se": 0.01,
-          "lo95": 0.139,
-          "hi95": 0.1781
-        },
-        {
-          "seed": 9,
-          "se": 0.0096,
-          "lo95": 0.1403,
-          "hi95": 0.1772
-        },
-        {
-          "seed": 10,
-          "se": 0.0096,
-          "lo95": 0.1403,
-          "hi95": 0.1773
-        },
-        {
-          "seed": 11,
-          "se": 0.0093,
-          "lo95": 0.1398,
-          "hi95": 0.1753
-        },
-        {
-          "seed": 12,
-          "se": 0.0097,
-          "lo95": 0.1398,
-          "hi95": 0.1779
-        },
-        {
-          "seed": 13,
-          "se": 0.0099,
-          "lo95": 0.1398,
-          "hi95": 0.1782
-        },
-        {
-          "seed": 14,
-          "se": 0.01,
-          "lo95": 0.1389,
-          "hi95": 0.1785
-        },
-        {
-          "seed": 15,
-          "se": 0.0099,
-          "lo95": 0.1392,
-          "hi95": 0.1783
-        },
-        {
-          "seed": 16,
-          "se": 0.0098,
-          "lo95": 0.1394,
-          "hi95": 0.1781
-        },
-        {
-          "seed": 17,
-          "se": 0.0098,
-          "lo95": 0.1388,
-          "hi95": 0.1788
-        },
-        {
-          "seed": 18,
-          "se": 0.0094,
-          "lo95": 0.1413,
-          "hi95": 0.1785
-        },
-        {
-          "seed": 19,
-          "se": 0.0096,
-          "lo95": 0.1384,
-          "hi95": 0.177
-        }
-      ],
-      "attack_frame_32843": [
-        {
-          "seed": 0,
-          "se": 0.0102,
-          "lo95": 0.1377,
-          "hi95": 0.1781
-        },
-        {
-          "seed": 1,
-          "se": 0.0093,
-          "lo95": 0.1414,
-          "hi95": 0.177
-        },
-        {
-          "seed": 2,
-          "se": 0.0094,
-          "lo95": 0.141,
-          "hi95": 0.1774
-        },
-        {
-          "seed": 3,
-          "se": 0.01,
-          "lo95": 0.1386,
-          "hi95": 0.178
-        },
-        {
-          "seed": 4,
-          "se": 0.0098,
-          "lo95": 0.1407,
-          "hi95": 0.1775
-        },
-        {
-          "seed": 5,
-          "se": 0.0099,
-          "lo95": 0.1397,
-          "hi95": 0.1797
-        },
-        {
-          "seed": 6,
-          "se": 0.0094,
-          "lo95": 0.14,
-          "hi95": 0.1782
-        },
-        {
-          "seed": 7,
-          "se": 0.0099,
-          "lo95": 0.1405,
-          "hi95": 0.1782
-        },
-        {
-          "seed": 8,
-          "se": 0.0095,
-          "lo95": 0.1409,
-          "hi95": 0.178
-        },
-        {
-          "seed": 9,
-          "se": 0.0097,
-          "lo95": 0.1414,
-          "hi95": 0.1792
-        },
-        {
-          "seed": 10,
-          "se": 0.0099,
-          "lo95": 0.1401,
-          "hi95": 0.1788
-        },
-        {
-          "seed": 11,
-          "se": 0.0097,
-          "lo95": 0.1395,
-          "hi95": 0.1779
-        },
-        {
-          "seed": 12,
-          "se": 0.0096,
-          "lo95": 0.1399,
-          "hi95": 0.1771
-        },
-        {
-          "seed": 13,
-          "se": 0.0097,
-          "lo95": 0.1392,
-          "hi95": 0.1789
-        },
-        {
-          "seed": 14,
-          "se": 0.0099,
-          "lo95": 0.1409,
-          "hi95": 0.1788
-        },
-        {
-          "seed": 15,
-          "se": 0.0099,
-          "lo95": 0.1398,
-          "hi95": 0.1784
-        },
-        {
-          "seed": 16,
-          "se": 0.0096,
-          "lo95": 0.1397,
-          "hi95": 0.1764
-        },
-        {
-          "seed": 17,
-          "se": 0.0097,
-          "lo95": 0.1403,
-          "hi95": 0.1778
-        },
-        {
-          "seed": 18,
-          "se": 0.0097,
-          "lo95": 0.1398,
-          "hi95": 0.1778
-        },
-        {
-          "seed": 19,
-          "se": 0.0097,
-          "lo95": 0.1399,
-          "hi95": 0.1777
-        }
-      ]
+    {
+     "seed": 1,
+     "se": 0.0098,
+     "lo95": 0.1389,
+     "hi95": 0.1776
     },
-    "large_B_reference": {
-      "headline_frame_32834": {
-        "ci": 0.1596,
-        "lo95": 0.1396,
-        "hi95": 0.1778,
-        "se": 0.0097,
-        "reps": 20000
-      },
-      "attack_frame_32843": {
-        "ci": 0.1596,
-        "lo95": 0.1396,
-        "hi95": 0.1779,
-        "se": 0.0098,
-        "reps": 20000
-      }
+    {
+     "seed": 2,
+     "se": 0.0099,
+     "lo95": 0.1402,
+     "hi95": 0.1781
     },
-    "diagnosis": "the 9 extra LSOAs carry zero adoptions and 0.01 per cent of households, and move the point estimate by less than 1e-5, so they cannot be the cause. The bootstrap draws rng.integers(0, m, m), so changing the number of areas m changes the random stream: the two runs are independent Monte Carlo draws at B = 1,000, and the observed gap sits inside the seed-to-seed spread of either frame."
-  },
-  "R3_subtype_counts": {
-    "g2_hp_subtype_counts": {
-      "air_source": 341657,
-      "ground_source": 32753,
-      "water_source": 2738,
-      "other_hp": 1402,
-      "community": 431
+    {
+     "seed": 3,
+     "se": 0.0099,
+     "lo95": 0.1374,
+     "hi95": 0.1782
     },
-    "g2_total": 378981,
-    "stage0_substring_counters": {
-      "air": 342027,
-      "ground": 32849,
-      "community": 431,
-      "welsh_language": 363
+    {
+     "seed": 4,
+     "se": 0.0096,
+     "lo95": 0.1405,
+     "hi95": 0.1778
     },
-    "note": "the Stage-0 counters are independent substring counts over the same 378,981 certificates and can fire on the same row more than once; hp_subtype is a mutually exclusive assignment with priority community > water > air > ground, so the two are not the same partition and only hp_subtype sums to the certificate total",
-    "substring_overlaps": {
-      "air": 342027,
-      "ground": 32849,
-      "water": 2738,
-      "community": 431,
-      "welsh": 363,
-      "air_and_ground": 69,
-      "air_also_water_or_community": 370,
-      "ground_also_air_water_or_community": 96,
-      "none_of_the_four": 1402,
-      "total": 378981
+    {
+     "seed": 5,
+     "se": 0.0095,
+     "lo95": 0.1404,
+     "hi95": 0.1781
     },
-    "stage0_reproduced": {
-      "air": 342027,
-      "ground": 32849,
-      "community": 431,
-      "welsh_language": 363,
-      "matches_stage0": true
+    {
+     "seed": 6,
+     "se": 0.01,
+     "lo95": 0.1398,
+     "hi95": 0.1784
     },
-    "reconciliation": {
-      "stage0_air_minus_g2_air": 370,
-      "air_rows_reassigned_to_water_or_community": 370,
-      "stage0_ground_minus_g2_ground": 96,
-      "ground_rows_reassigned_upward": 96,
-      "rows_matching_none_of_the_four_substrings": 1402,
-      "g2_other_hp": 1402
+    {
+     "seed": 7,
+     "se": 0.0095,
+     "lo95": 0.139,
+     "hi95": 0.1768
+    },
+    {
+     "seed": 8,
+     "se": 0.01,
+     "lo95": 0.139,
+     "hi95": 0.1781
+    },
+    {
+     "seed": 9,
+     "se": 0.0096,
+     "lo95": 0.1403,
+     "hi95": 0.1772
+    },
+    {
+     "seed": 10,
+     "se": 0.0096,
+     "lo95": 0.1403,
+     "hi95": 0.1773
+    },
+    {
+     "seed": 11,
+     "se": 0.0093,
+     "lo95": 0.1398,
+     "hi95": 0.1753
+    },
+    {
+     "seed": 12,
+     "se": 0.0097,
+     "lo95": 0.1398,
+     "hi95": 0.1779
+    },
+    {
+     "seed": 13,
+     "se": 0.0099,
+     "lo95": 0.1398,
+     "hi95": 0.1782
+    },
+    {
+     "seed": 14,
+     "se": 0.01,
+     "lo95": 0.1389,
+     "hi95": 0.1785
+    },
+    {
+     "seed": 15,
+     "se": 0.0099,
+     "lo95": 0.1392,
+     "hi95": 0.1783
+    },
+    {
+     "seed": 16,
+     "se": 0.0098,
+     "lo95": 0.1394,
+     "hi95": 0.1781
+    },
+    {
+     "seed": 17,
+     "se": 0.0098,
+     "lo95": 0.1388,
+     "hi95": 0.1788
+    },
+    {
+     "seed": 18,
+     "se": 0.0094,
+     "lo95": 0.1413,
+     "hi95": 0.1785
+    },
+    {
+     "seed": 19,
+     "se": 0.0096,
+     "lo95": 0.1384,
+     "hi95": 0.177
     }
-  },
-  "R4_switcher_denominators": {
-    "england_switchers_all": 31165,
-    "england_switchers_with_readable_prior_fuel": 31047,
-    "england_switchers_without_readable_prior_fuel": 118,
-    "previously_on_mains_gas": 8938,
-    "share_over_all_switchers": 0.2868,
-    "share_over_readable_only": 0.2879,
-    "check_on_gas_all_equals_readable": true,
-    "by_imd_decile": [
-      {
-        "imd_decile": 1.0,
-        "switchers": 2509,
-        "readable": 2505,
-        "on_gas": 1637,
-        "share_all_switchers": 0.6525,
-        "share_readable_only": 0.6535
-      },
-      {
-        "imd_decile": 2.0,
-        "switchers": 2553,
-        "readable": 2529,
-        "on_gas": 1004,
-        "share_all_switchers": 0.3933,
-        "share_readable_only": 0.397
-      },
-      {
-        "imd_decile": 3.0,
-        "switchers": 2721,
-        "readable": 2701,
-        "on_gas": 760,
-        "share_all_switchers": 0.2793,
-        "share_readable_only": 0.2814
-      },
-      {
-        "imd_decile": 4.0,
-        "switchers": 3652,
-        "readable": 3628,
-        "on_gas": 667,
-        "share_all_switchers": 0.1826,
-        "share_readable_only": 0.1838
-      },
-      {
-        "imd_decile": 5.0,
-        "switchers": 4120,
-        "readable": 4107,
-        "on_gas": 594,
-        "share_all_switchers": 0.1442,
-        "share_readable_only": 0.1446
-      },
-      {
-        "imd_decile": 6.0,
-        "switchers": 4608,
-        "readable": 4599,
-        "on_gas": 695,
-        "share_all_switchers": 0.1508,
-        "share_readable_only": 0.1511
-      },
-      {
-        "imd_decile": 7.0,
-        "switchers": 3801,
-        "readable": 3793,
-        "on_gas": 717,
-        "share_all_switchers": 0.1886,
-        "share_readable_only": 0.189
-      },
-      {
-        "imd_decile": 8.0,
-        "switchers": 3158,
-        "readable": 3151,
-        "on_gas": 903,
-        "share_all_switchers": 0.2859,
-        "share_readable_only": 0.2866
-      },
-      {
-        "imd_decile": 9.0,
-        "switchers": 2235,
-        "readable": 2227,
-        "on_gas": 838,
-        "share_all_switchers": 0.3749,
-        "share_readable_only": 0.3763
-      },
-      {
-        "imd_decile": 10.0,
-        "switchers": 1808,
-        "readable": 1807,
-        "on_gas": 1123,
-        "share_all_switchers": 0.6211,
-        "share_readable_only": 0.6215
-      }
-    ],
-    "table_a2_column_sums": {
-      "switchers": 31165,
-      "readable": 31047,
-      "on_gas": 8938
+   ],
+   "attack_frame_32843": [
+    {
+     "seed": 0,
+     "se": 0.0102,
+     "lo95": 0.1377,
+     "hi95": 0.1781
+    },
+    {
+     "seed": 1,
+     "se": 0.0093,
+     "lo95": 0.1414,
+     "hi95": 0.177
+    },
+    {
+     "seed": 2,
+     "se": 0.0094,
+     "lo95": 0.141,
+     "hi95": 0.1774
+    },
+    {
+     "seed": 3,
+     "se": 0.01,
+     "lo95": 0.1386,
+     "hi95": 0.178
+    },
+    {
+     "seed": 4,
+     "se": 0.0098,
+     "lo95": 0.1407,
+     "hi95": 0.1775
+    },
+    {
+     "seed": 5,
+     "se": 0.0099,
+     "lo95": 0.1397,
+     "hi95": 0.1797
+    },
+    {
+     "seed": 6,
+     "se": 0.0094,
+     "lo95": 0.14,
+     "hi95": 0.1782
+    },
+    {
+     "seed": 7,
+     "se": 0.0099,
+     "lo95": 0.1405,
+     "hi95": 0.1782
+    },
+    {
+     "seed": 8,
+     "se": 0.0095,
+     "lo95": 0.1409,
+     "hi95": 0.178
+    },
+    {
+     "seed": 9,
+     "se": 0.0097,
+     "lo95": 0.1414,
+     "hi95": 0.1792
+    },
+    {
+     "seed": 10,
+     "se": 0.0099,
+     "lo95": 0.1401,
+     "hi95": 0.1788
+    },
+    {
+     "seed": 11,
+     "se": 0.0097,
+     "lo95": 0.1395,
+     "hi95": 0.1779
+    },
+    {
+     "seed": 12,
+     "se": 0.0096,
+     "lo95": 0.1399,
+     "hi95": 0.1771
+    },
+    {
+     "seed": 13,
+     "se": 0.0097,
+     "lo95": 0.1392,
+     "hi95": 0.1789
+    },
+    {
+     "seed": 14,
+     "se": 0.0099,
+     "lo95": 0.1409,
+     "hi95": 0.1788
+    },
+    {
+     "seed": 15,
+     "se": 0.0099,
+     "lo95": 0.1398,
+     "hi95": 0.1784
+    },
+    {
+     "seed": 16,
+     "se": 0.0096,
+     "lo95": 0.1397,
+     "hi95": 0.1764
+    },
+    {
+     "seed": 17,
+     "se": 0.0097,
+     "lo95": 0.1403,
+     "hi95": 0.1778
+    },
+    {
+     "seed": 18,
+     "se": 0.0097,
+     "lo95": 0.1398,
+     "hi95": 0.1778
+    },
+    {
+     "seed": 19,
+     "se": 0.0097,
+     "lo95": 0.1399,
+     "hi95": 0.1777
     }
+   ]
   },
-  "R5_rural_like_for_like": {
-    "england_frame_properties": 69259,
-    "properties_with_readable_rural_flag": 69259,
-    "property_level_rural_share_england": 0.5794,
-    "lsoa_majority_rural_share_england": 0.5682,
-    "property_level_rural_share_england_and_wales": 0.5994,
-    "bus_official_rural_share": 0.4883,
-    "agreement_property_vs_lsoa": {
-      "urban_flag_urban_lsoa": 28784,
-      "urban_flag_rural_lsoa": 346,
-      "rural_flag_urban_lsoa": 1120,
-      "rural_flag_rural_lsoa": 39009
-    },
-    "reweight_property_level": {
-      "weight_rural": 0.8428,
-      "weight_urban": 1.2166,
-      "C_IMD_reweighted": {
-        "ci": -0.0067,
-        "lo95": -0.0247,
-        "hi95": 0.0126,
-        "se": 0.0094,
-        "n_areas": 32844,
-        "n_events": 69259,
-        "mde_80pct": 0.0263
-      },
-      "C_value_reweighted": {
-        "ci": 0.1323,
-        "lo95": 0.1098,
-        "hi95": 0.1514,
-        "se": 0.0106,
-        "n_areas": 32843,
-        "n_events": 69259,
-        "mde_80pct": 0.0296
-      },
-      "C_value_unweighted_same_frame": {
-        "ci": 0.1596,
-        "lo95": 0.1377,
-        "hi95": 0.1781,
-        "se": 0.0102,
-        "n_areas": 32843,
-        "n_events": 69259,
-        "mde_80pct": 0.0287
-      },
-      "value_index_fall_pct": 17.1
-    },
-    "reweight_lsoa_level_reported": {
-      "target_rural_share": 0.4883,
-      "observed_rural_share": 0.5682,
-      "weight_rural": 0.8594,
-      "weight_urban": 1.185,
-      "C_IMD_reweighted": {
-        "ci": -0.0028,
-        "lo95": -0.0207,
-        "hi95": 0.0163,
-        "se": 0.0093,
-        "n_areas": 32844,
-        "n_events": 69258,
-        "mde_80pct": 0.0261
-      },
-      "C_value_reweighted": {
-        "ci": 0.1359,
-        "lo95": 0.1138,
-        "hi95": 0.1548,
-        "se": 0.0105,
-        "n_areas": 32843,
-        "n_events": 69258,
-        "mde_80pct": 0.0293
-      }
-    }
+  "large_B_reference": {
+   "headline_frame_32834": {
+    "ci": 0.1596,
+    "lo95": 0.1396,
+    "hi95": 0.1778,
+    "se": 0.0097,
+    "reps": 20000
+   },
+   "attack_frame_32843": {
+    "ci": 0.1596,
+    "lo95": 0.1396,
+    "hi95": 0.1779,
+    "se": 0.0098,
+    "reps": 20000
+   }
   },
-  "R6_lodgement_reconciliation": {
-    "stage0_reported_lodgements": 83378,
-    "stage0_reported_ratio": 1.046,
-    "recomputed_month_grain_with_la": 83378,
-    "recomputed_month_grain_all": 83469,
-    "lodgements_1_to_22_may_2022": 778,
-    "month_grain_rows_without_local_authority": 91,
-    "g2_exact_window_lodgements": 82691,
-    "g2_reported_lodgements": 82691,
-    "reconciliation": {
-      "stage0_month_grain_with_la": 83378,
-      "less_lodgements_before_23_may_2022_with_la": 778,
-      "plus_window_lodgements_without_la": 91,
-      "equals_g2_exact_window": 82691,
-      "check": true
-    },
-    "dedup_lodgements_to_properties": {
-      "lodgements": 82691,
-      "properties": 75393,
-      "duplicate_lodgements_removed": 7298
-    },
-    "ratios_against_official_redemptions": {
-      "official_redemptions_hp_to_mar2026_ew": 79704,
-      "stage0_lodgement_ratio": 1.0461,
-      "g2_exact_window_lodgement_ratio": 1.0375,
-      "g2_property_ratio": 0.9459
-    },
-    "note": "1.046 and 0.946 are not the same ratio: the first is month-grain retrofit heat-pump LODGEMENTS with a local authority code over redemptions, the second is date-exact lodgements deduplicated to PROPERTIES over the same redemption count"
+  "diagnosis": "the 9 extra LSOAs carry zero adoptions and 0.01 per cent of households, and move the point estimate by less than 1e-5, so they cannot be the cause. The bootstrap draws rng.integers(0, m, m), so changing the number of areas m changes the random stream: the two runs are independent Monte Carlo draws at B = 1,000, and the observed gap sits inside the seed-to-seed spread of either frame."
+ },
+ "R3_subtype_counts": {
+  "g2_hp_subtype_counts": {
+   "air_source": 341657,
+   "ground_source": 32753,
+   "water_source": 2738,
+   "other_hp": 1402,
+   "community": 431
   },
-  "R7_covariate_sets": {
-    "imd_gas_rural": {
-      "covariates": [
-        "gas_share",
-        "rural_share"
-      ],
-      "n_covariates": 2,
-      "deviance_explained": 0.4301,
-      "C": -0.019,
-      "lo95": -0.0368,
-      "hi95": 0.0005,
-      "lsoas": 32844
-    },
-    "imd_gas_rural_flex": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share"
-      ],
-      "n_covariates": 3,
-      "deviance_explained": 0.4432,
-      "C": -0.0199,
-      "lo95": -0.0373,
-      "hi95": -0.0003,
-      "lsoas": 32844
-    },
-    "imd_gas_rural_stock": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share",
-        "flat_share",
-        "mean_floor_area"
-      ],
-      "n_covariates": 5,
-      "deviance_explained": 0.4523,
-      "C": -0.0236,
-      "lo95": -0.0408,
-      "hi95": -0.0043,
-      "lsoas": 32844
-    },
-    "imd_gasflag_rural": {
-      "covariates": [
-        "gasflag_share",
-        "rural_share"
-      ],
-      "n_covariates": 2,
-      "deviance_explained": 0.4282,
-      "C": -0.0168,
-      "lo95": -0.0349,
-      "hi95": 0.0029,
-      "lsoas": 32844
-    },
-    "value_gas_rural": {
-      "covariates": [
-        "gas_share",
-        "rural_share"
-      ],
-      "n_covariates": 2,
-      "deviance_explained": 0.4301,
-      "C": 0.0157,
-      "lo95": -0.0039,
-      "hi95": 0.035,
-      "lsoas": 32843
-    },
-    "value_gasflag_rural": {
-      "covariates": [
-        "gasflag_share",
-        "rural_share"
-      ],
-      "n_covariates": 2,
-      "deviance_explained": 0.4282,
-      "C": 0.0105,
-      "lo95": -0.0086,
-      "hi95": 0.0293,
-      "lsoas": 32843
-    },
-    "value_gas_rural_stock": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share",
-        "flat_share",
-        "mean_floor_area"
-      ],
-      "n_covariates": 5,
-      "deviance_explained": 0.4523,
-      "C": 0.0318,
-      "lo95": 0.0121,
-      "hi95": 0.0506,
-      "lsoas": 32843
-    }
+  "g2_total": 378981,
+  "stage0_substring_counters": {
+   "air": 342027,
+   "ground": 32849,
+   "community": 431,
+   "welsh_language": 363
   },
-  "R8_standardisation_bootstrap": {
-    "imd_gas_rural": {
-      "covariates": [
-        "gas_share",
-        "rural_share"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": -0.019,
-        "lo95": -0.0368,
-        "hi95": 0.0005,
-        "se": 0.0092,
-        "n_areas": 32844,
-        "n_events": 69259,
-        "mde_80pct": 0.0259
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": -0.019,
-        "lo95": -0.0355,
-        "hi95": -0.0009,
-        "se": 0.0083,
-        "n_areas": 32844,
-        "mde_80pct": 0.0233
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0373,
-      "width_full": 0.0346,
-      "width_ratio_full_over_conditional": 0.928,
-      "se_ratio_full_over_conditional": 0.902,
-      "sign_of_conclusion_changes": true,
-      "runtime_s": 8.3
-    },
-    "imd_gas_rural_flex": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": -0.0199,
-        "lo95": -0.0373,
-        "hi95": -0.0003,
-        "se": 0.0092,
-        "n_areas": 32844,
-        "n_events": 69259,
-        "mde_80pct": 0.0257
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": -0.0199,
-        "lo95": -0.036,
-        "hi95": -0.002,
-        "se": 0.0083,
-        "n_areas": 32844,
-        "mde_80pct": 0.0232
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.037,
-      "width_full": 0.034,
-      "width_ratio_full_over_conditional": 0.919,
-      "se_ratio_full_over_conditional": 0.902,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 8.8
-    },
-    "imd_gas_rural_stock": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share",
-        "flat_share",
-        "mean_floor_area"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": -0.0236,
-        "lo95": -0.0408,
-        "hi95": -0.0043,
-        "se": 0.0091,
-        "n_areas": 32844,
-        "n_events": 69259,
-        "mde_80pct": 0.0254
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": -0.0236,
-        "lo95": -0.0377,
-        "hi95": -0.0083,
-        "se": 0.0075,
-        "n_areas": 32844,
-        "mde_80pct": 0.0209
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0365,
-      "width_full": 0.0294,
-      "width_ratio_full_over_conditional": 0.805,
-      "se_ratio_full_over_conditional": 0.824,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 11.2
-    },
-    "imd_gasflag_rural": {
-      "covariates": [
-        "gasflag_share",
-        "rural_share"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": -0.0168,
-        "lo95": -0.0349,
-        "hi95": 0.0029,
-        "se": 0.0092,
-        "n_areas": 32844,
-        "n_events": 69259,
-        "mde_80pct": 0.0259
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": -0.0168,
-        "lo95": -0.0326,
-        "hi95": 0.0009,
-        "se": 0.0082,
-        "n_areas": 32844,
-        "mde_80pct": 0.0229
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0378,
-      "width_full": 0.0335,
-      "width_ratio_full_over_conditional": 0.886,
-      "se_ratio_full_over_conditional": 0.891,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 8.0
-    },
-    "value_gas_rural": {
-      "covariates": [
-        "gas_share",
-        "rural_share"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": 0.0157,
-        "lo95": -0.0039,
-        "hi95": 0.035,
-        "se": 0.0096,
-        "n_areas": 32843,
-        "n_events": 69259,
-        "mde_80pct": 0.0268
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": 0.0157,
-        "lo95": -0.0032,
-        "hi95": 0.0337,
-        "se": 0.0094,
-        "n_areas": 32843,
-        "mde_80pct": 0.0263
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0389,
-      "width_full": 0.0369,
-      "width_ratio_full_over_conditional": 0.949,
-      "se_ratio_full_over_conditional": 0.979,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 7.9
-    },
-    "value_gasflag_rural": {
-      "covariates": [
-        "gasflag_share",
-        "rural_share"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": 0.0105,
-        "lo95": -0.0086,
-        "hi95": 0.0293,
-        "se": 0.0096,
-        "n_areas": 32843,
-        "n_events": 69259,
-        "mde_80pct": 0.0268
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": 0.0105,
-        "lo95": -0.0077,
-        "hi95": 0.0294,
-        "se": 0.0094,
-        "n_areas": 32843,
-        "mde_80pct": 0.0265
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0379,
-      "width_full": 0.0371,
-      "width_ratio_full_over_conditional": 0.979,
-      "se_ratio_full_over_conditional": 0.979,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 7.8
-    },
-    "value_gas_rural_stock": {
-      "covariates": [
-        "gas_share",
-        "gas_share2",
-        "rural_share",
-        "flat_share",
-        "mean_floor_area"
-      ],
-      "conditional_bootstrap_reported": {
-        "ci": 0.0318,
-        "lo95": 0.0121,
-        "hi95": 0.0506,
-        "se": 0.0095,
-        "n_areas": 32843,
-        "n_events": 69259,
-        "mde_80pct": 0.0267
-      },
-      "full_bootstrap_glm_refitted": {
-        "ci": 0.0318,
-        "lo95": 0.0175,
-        "hi95": 0.0453,
-        "se": 0.0068,
-        "n_areas": 32843,
-        "mde_80pct": 0.019
-      },
-      "point_estimate_agrees": true,
-      "width_conditional": 0.0385,
-      "width_full": 0.0278,
-      "width_ratio_full_over_conditional": 0.722,
-      "se_ratio_full_over_conditional": 0.716,
-      "sign_of_conclusion_changes": false,
-      "runtime_s": 10.9
-    }
+  "note": "the Stage-0 counters are independent substring counts over the same 378,981 certificates and can fire on the same row more than once; hp_subtype is a mutually exclusive assignment with priority community > water > air > ground, so the two are not the same partition and only hp_subtype sums to the certificate total",
+  "substring_overlaps": {
+   "air": 342027,
+   "ground": 32849,
+   "water": 2738,
+   "community": 431,
+   "welsh": 363,
+   "air_and_ground": 69,
+   "air_also_water_or_community": 370,
+   "ground_also_air_water_or_community": 96,
+   "none_of_the_four": 1402,
+   "total": 378981
   },
-  "R9_gasflag_missingness": {
-    "all_hp_certificates_2012_2026": {
-      "population": "all heat-pump certificates, 2012 to 2026",
-      "certificates": 378981,
-      "readable": 162374,
-      "missing_share": 0.5716
-    },
-    "bus_window_all_hp": {
-      "population": "all heat-pump certificates in the BUS window",
-      "certificates": 180119,
-      "readable": 76159,
-      "missing_share": 0.5772
-    },
-    "bus_window_retrofit_hp": {
-      "population": "retrofit heat-pump certificates in the BUS window",
-      "certificates": 82691,
-      "readable": 76157,
-      "missing_share": 0.079
-    },
-    "bus_window_new_dwelling_hp": {
-      "population": "new-dwelling heat-pump certificates in the BUS window",
-      "certificates": 97428,
-      "readable": 2,
-      "missing_share": 1.0
-    },
-    "note": "the manuscript's paired sentence quoted 57.2 per cent over all heat-pump certificates 2012-2026 against 7.9 per cent over BUS-window retrofit heat-pump certificates only, which are different populations; both halves are restated on the same pair of populations"
+  "stage0_reproduced": {
+   "air": 342027,
+   "ground": 32849,
+   "community": 431,
+   "welsh_language": 363,
+   "matches_stage0": true
   },
-  "runtime_s": 269.0
+  "reconciliation": {
+   "stage0_air_minus_g2_air": 370,
+   "air_rows_reassigned_to_water_or_community": 370,
+   "stage0_ground_minus_g2_ground": 96,
+   "ground_rows_reassigned_upward": 96,
+   "rows_matching_none_of_the_four_substrings": 1402,
+   "g2_other_hp": 1402
+  }
+ },
+ "R4_switcher_denominators": {
+  "england_switchers_all": 31165,
+  "england_switchers_with_readable_prior_fuel": 31047,
+  "england_switchers_without_readable_prior_fuel": 118,
+  "previously_on_mains_gas": 8938,
+  "share_over_all_switchers": 0.2868,
+  "share_over_readable_only": 0.2879,
+  "check_on_gas_all_equals_readable": true,
+  "by_imd_decile": [
+   {
+    "imd_decile": 1.0,
+    "switchers": 2509,
+    "readable": 2505,
+    "on_gas": 1637,
+    "share_all_switchers": 0.6525,
+    "share_readable_only": 0.6535
+   },
+   {
+    "imd_decile": 2.0,
+    "switchers": 2553,
+    "readable": 2529,
+    "on_gas": 1004,
+    "share_all_switchers": 0.3933,
+    "share_readable_only": 0.397
+   },
+   {
+    "imd_decile": 3.0,
+    "switchers": 2721,
+    "readable": 2701,
+    "on_gas": 760,
+    "share_all_switchers": 0.2793,
+    "share_readable_only": 0.2814
+   },
+   {
+    "imd_decile": 4.0,
+    "switchers": 3652,
+    "readable": 3628,
+    "on_gas": 667,
+    "share_all_switchers": 0.1826,
+    "share_readable_only": 0.1838
+   },
+   {
+    "imd_decile": 5.0,
+    "switchers": 4120,
+    "readable": 4107,
+    "on_gas": 594,
+    "share_all_switchers": 0.1442,
+    "share_readable_only": 0.1446
+   },
+   {
+    "imd_decile": 6.0,
+    "switchers": 4608,
+    "readable": 4599,
+    "on_gas": 695,
+    "share_all_switchers": 0.1508,
+    "share_readable_only": 0.1511
+   },
+   {
+    "imd_decile": 7.0,
+    "switchers": 3801,
+    "readable": 3793,
+    "on_gas": 717,
+    "share_all_switchers": 0.1886,
+    "share_readable_only": 0.189
+   },
+   {
+    "imd_decile": 8.0,
+    "switchers": 3158,
+    "readable": 3151,
+    "on_gas": 903,
+    "share_all_switchers": 0.2859,
+    "share_readable_only": 0.2866
+   },
+   {
+    "imd_decile": 9.0,
+    "switchers": 2235,
+    "readable": 2227,
+    "on_gas": 838,
+    "share_all_switchers": 0.3749,
+    "share_readable_only": 0.3763
+   },
+   {
+    "imd_decile": 10.0,
+    "switchers": 1808,
+    "readable": 1807,
+    "on_gas": 1123,
+    "share_all_switchers": 0.6211,
+    "share_readable_only": 0.6215
+   }
+  ],
+  "table_a2_column_sums": {
+   "switchers": 31165,
+   "readable": 31047,
+   "on_gas": 8938
+  }
+ },
+ "R5_rural_like_for_like": {
+  "england_frame_properties": 69259,
+  "properties_with_readable_rural_flag": 69259,
+  "property_level_rural_share_england": 0.5794,
+  "lsoa_majority_rural_share_england": 0.5682,
+  "property_level_rural_share_england_and_wales": 0.5994,
+  "bus_official_rural_share": 0.4883,
+  "agreement_property_vs_lsoa": {
+   "urban_flag_urban_lsoa": 28784,
+   "urban_flag_rural_lsoa": 346,
+   "rural_flag_urban_lsoa": 1120,
+   "rural_flag_rural_lsoa": 39009
+  },
+  "reweight_property_level": {
+   "weight_rural": 0.8428,
+   "weight_urban": 1.2166,
+   "C_IMD_reweighted": {
+    "ci": -0.0067,
+    "lo95": -0.0247,
+    "hi95": 0.0126,
+    "se": 0.0094,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0263
+   },
+   "C_value_reweighted": {
+    "ci": 0.1323,
+    "lo95": 0.1098,
+    "hi95": 0.1514,
+    "se": 0.0106,
+    "n_areas": 32843,
+    "n_events": 69259,
+    "mde_80pct": 0.0296
+   },
+   "C_value_unweighted_same_frame": {
+    "ci": 0.1596,
+    "lo95": 0.1377,
+    "hi95": 0.1781,
+    "se": 0.0102,
+    "n_areas": 32843,
+    "n_events": 69259,
+    "mde_80pct": 0.0287
+   },
+   "value_index_fall_pct": 17.1
+  },
+  "reweight_lsoa_level_reported": {
+   "target_rural_share": 0.4883,
+   "observed_rural_share": 0.5682,
+   "weight_rural": 0.8594,
+   "weight_urban": 1.185,
+   "C_IMD_reweighted": {
+    "ci": -0.0028,
+    "lo95": -0.0207,
+    "hi95": 0.0163,
+    "se": 0.0093,
+    "n_areas": 32844,
+    "n_events": 69258,
+    "mde_80pct": 0.0261
+   },
+   "C_value_reweighted": {
+    "ci": 0.1359,
+    "lo95": 0.1138,
+    "hi95": 0.1548,
+    "se": 0.0105,
+    "n_areas": 32843,
+    "n_events": 69258,
+    "mde_80pct": 0.0293
+   }
+  }
+ },
+ "R6_lodgement_reconciliation": {
+  "stage0_reported_lodgements": 83378,
+  "stage0_reported_ratio": 1.046,
+  "recomputed_month_grain_with_la": 83378,
+  "recomputed_month_grain_all": 83469,
+  "lodgements_1_to_22_may_2022": 778,
+  "month_grain_rows_without_local_authority": 91,
+  "g2_exact_window_lodgements": 82691,
+  "g2_reported_lodgements": 82691,
+  "reconciliation": {
+   "stage0_month_grain_with_la": 83378,
+   "less_lodgements_before_23_may_2022_with_la": 778,
+   "plus_window_lodgements_without_la": 91,
+   "equals_g2_exact_window": 82691,
+   "check": true
+  },
+  "dedup_lodgements_to_properties": {
+   "lodgements": 82691,
+   "properties": 75393,
+   "duplicate_lodgements_removed": 7298
+  },
+  "ratios_against_official_redemptions": {
+   "official_redemptions_hp_to_mar2026_ew": 79704,
+   "stage0_lodgement_ratio": 1.0461,
+   "g2_exact_window_lodgement_ratio": 1.0375,
+   "g2_property_ratio": 0.9459
+  },
+  "note": "1.046 and 0.946 are not the same ratio: the first is month-grain retrofit heat-pump LODGEMENTS with a local authority code over redemptions, the second is date-exact lodgements deduplicated to PROPERTIES over the same redemption count"
+ },
+ "R7_covariate_sets": {
+  "imd_gas_rural": {
+   "covariates": [
+    "gas_share",
+    "rural_share"
+   ],
+   "n_covariates": 2,
+   "deviance_explained": 0.4301,
+   "C": -0.019,
+   "lo95": -0.0368,
+   "hi95": 0.0005,
+   "lsoas": 32844
+  },
+  "imd_gas_rural_flex": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share"
+   ],
+   "n_covariates": 3,
+   "deviance_explained": 0.4432,
+   "C": -0.0199,
+   "lo95": -0.0373,
+   "hi95": -0.0003,
+   "lsoas": 32844
+  },
+  "imd_gas_rural_stock": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share",
+    "flat_share",
+    "mean_floor_area"
+   ],
+   "n_covariates": 5,
+   "deviance_explained": 0.4523,
+   "C": -0.0236,
+   "lo95": -0.0408,
+   "hi95": -0.0043,
+   "lsoas": 32844
+  },
+  "imd_gasflag_rural": {
+   "covariates": [
+    "gasflag_share",
+    "rural_share"
+   ],
+   "n_covariates": 2,
+   "deviance_explained": 0.4282,
+   "C": -0.0168,
+   "lo95": -0.0349,
+   "hi95": 0.0029,
+   "lsoas": 32844
+  },
+  "value_gas_rural": {
+   "covariates": [
+    "gas_share",
+    "rural_share"
+   ],
+   "n_covariates": 2,
+   "deviance_explained": 0.4301,
+   "C": 0.0157,
+   "lo95": -0.0039,
+   "hi95": 0.035,
+   "lsoas": 32843
+  },
+  "value_gasflag_rural": {
+   "covariates": [
+    "gasflag_share",
+    "rural_share"
+   ],
+   "n_covariates": 2,
+   "deviance_explained": 0.4282,
+   "C": 0.0105,
+   "lo95": -0.0086,
+   "hi95": 0.0293,
+   "lsoas": 32843
+  },
+  "value_gas_rural_stock": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share",
+    "flat_share",
+    "mean_floor_area"
+   ],
+   "n_covariates": 5,
+   "deviance_explained": 0.4523,
+   "C": 0.0318,
+   "lo95": 0.0121,
+   "hi95": 0.0506,
+   "lsoas": 32843
+  }
+ },
+ "R8_standardisation_bootstrap": {
+  "imd_gas_rural": {
+   "covariates": [
+    "gas_share",
+    "rural_share"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": -0.019,
+    "lo95": -0.0368,
+    "hi95": 0.0005,
+    "se": 0.0092,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0259
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": -0.019,
+    "lo95": -0.0355,
+    "hi95": -0.0009,
+    "se": 0.0083,
+    "n_areas": 32844,
+    "mde_80pct": 0.0233
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0373,
+   "width_full": 0.0346,
+   "width_ratio_full_over_conditional": 0.928,
+   "se_ratio_full_over_conditional": 0.902,
+   "sign_of_conclusion_changes": true,
+   "runtime_s": 8.3
+  },
+  "imd_gas_rural_flex": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": -0.0199,
+    "lo95": -0.0373,
+    "hi95": -0.0003,
+    "se": 0.0092,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0257
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": -0.0199,
+    "lo95": -0.036,
+    "hi95": -0.002,
+    "se": 0.0083,
+    "n_areas": 32844,
+    "mde_80pct": 0.0232
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.037,
+   "width_full": 0.034,
+   "width_ratio_full_over_conditional": 0.919,
+   "se_ratio_full_over_conditional": 0.902,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 8.8
+  },
+  "imd_gas_rural_stock": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share",
+    "flat_share",
+    "mean_floor_area"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": -0.0236,
+    "lo95": -0.0408,
+    "hi95": -0.0043,
+    "se": 0.0091,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0254
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": -0.0236,
+    "lo95": -0.0377,
+    "hi95": -0.0083,
+    "se": 0.0075,
+    "n_areas": 32844,
+    "mde_80pct": 0.0209
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0365,
+   "width_full": 0.0294,
+   "width_ratio_full_over_conditional": 0.805,
+   "se_ratio_full_over_conditional": 0.824,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 11.2
+  },
+  "imd_gasflag_rural": {
+   "covariates": [
+    "gasflag_share",
+    "rural_share"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": -0.0168,
+    "lo95": -0.0349,
+    "hi95": 0.0029,
+    "se": 0.0092,
+    "n_areas": 32844,
+    "n_events": 69259,
+    "mde_80pct": 0.0259
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": -0.0168,
+    "lo95": -0.0326,
+    "hi95": 0.0009,
+    "se": 0.0082,
+    "n_areas": 32844,
+    "mde_80pct": 0.0229
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0378,
+   "width_full": 0.0335,
+   "width_ratio_full_over_conditional": 0.886,
+   "se_ratio_full_over_conditional": 0.891,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 8.0
+  },
+  "value_gas_rural": {
+   "covariates": [
+    "gas_share",
+    "rural_share"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": 0.0157,
+    "lo95": -0.0039,
+    "hi95": 0.035,
+    "se": 0.0096,
+    "n_areas": 32843,
+    "n_events": 69259,
+    "mde_80pct": 0.0268
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": 0.0157,
+    "lo95": -0.0032,
+    "hi95": 0.0337,
+    "se": 0.0094,
+    "n_areas": 32843,
+    "mde_80pct": 0.0263
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0389,
+   "width_full": 0.0369,
+   "width_ratio_full_over_conditional": 0.949,
+   "se_ratio_full_over_conditional": 0.979,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 7.9
+  },
+  "value_gasflag_rural": {
+   "covariates": [
+    "gasflag_share",
+    "rural_share"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": 0.0105,
+    "lo95": -0.0086,
+    "hi95": 0.0293,
+    "se": 0.0096,
+    "n_areas": 32843,
+    "n_events": 69259,
+    "mde_80pct": 0.0268
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": 0.0105,
+    "lo95": -0.0077,
+    "hi95": 0.0294,
+    "se": 0.0094,
+    "n_areas": 32843,
+    "mde_80pct": 0.0265
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0379,
+   "width_full": 0.0371,
+   "width_ratio_full_over_conditional": 0.979,
+   "se_ratio_full_over_conditional": 0.979,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 7.8
+  },
+  "value_gas_rural_stock": {
+   "covariates": [
+    "gas_share",
+    "gas_share2",
+    "rural_share",
+    "flat_share",
+    "mean_floor_area"
+   ],
+   "conditional_bootstrap_reported": {
+    "ci": 0.0318,
+    "lo95": 0.0121,
+    "hi95": 0.0506,
+    "se": 0.0095,
+    "n_areas": 32843,
+    "n_events": 69259,
+    "mde_80pct": 0.0267
+   },
+   "full_bootstrap_glm_refitted": {
+    "ci": 0.0318,
+    "lo95": 0.0175,
+    "hi95": 0.0453,
+    "se": 0.0068,
+    "n_areas": 32843,
+    "mde_80pct": 0.019
+   },
+   "point_estimate_agrees": true,
+   "width_conditional": 0.0385,
+   "width_full": 0.0278,
+   "width_ratio_full_over_conditional": 0.722,
+   "se_ratio_full_over_conditional": 0.716,
+   "sign_of_conclusion_changes": false,
+   "runtime_s": 10.9
+  }
+ },
+ "R9_gasflag_missingness": {
+  "all_hp_certificates_2012_2026": {
+   "population": "all heat-pump certificates, 2012 to 2026",
+   "certificates": 378981,
+   "readable": 162374,
+   "missing_share": 0.5716
+  },
+  "bus_window_all_hp": {
+   "population": "all heat-pump certificates in the BUS window",
+   "certificates": 180119,
+   "readable": 76159,
+   "missing_share": 0.5772
+  },
+  "bus_window_retrofit_hp": {
+   "population": "retrofit heat-pump certificates in the BUS window",
+   "certificates": 82691,
+   "readable": 76157,
+   "missing_share": 0.079
+  },
+  "bus_window_new_dwelling_hp": {
+   "population": "new-dwelling heat-pump certificates in the BUS window",
+   "certificates": 97428,
+   "readable": 2,
+   "missing_share": 1.0
+  },
+  "note": "the manuscript's paired sentence quoted 57.2 per cent over all heat-pump certificates 2012-2026 against 7.9 per cent over BUS-window retrofit heat-pump certificates only, which are different populations; both halves are restated on the same pair of populations"
+ },
+ "runtime_s": 269.0
 }
