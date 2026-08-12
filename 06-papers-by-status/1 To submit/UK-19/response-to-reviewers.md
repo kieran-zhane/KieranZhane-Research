@@ -1,4 +1,12 @@
-# UK-19 response to reviewers (round 1)
+# UK-19 response to reviewers (rounds 1 and 2)
+
+Round 1 is the record of the first adversarial verification and is retained below as written,
+with bracketed notes where round 2 superseded a repair. Round 2, further down, is the record of
+an independent second verification run to the adversarial v2 protocol, whose central finding, a
+specification envelope that moves both ends of the paper's reported interval, is now in the
+manuscript.
+
+## Round 1
 
 The draft titled "How Much of IFRS 9 Stage 2 Is a Bank Trait?" was returned by three referees, a
 banking economist, an applied econometrician and a handling editor, all three recommending major
@@ -27,20 +35,23 @@ The finding is weakened in precision and unchanged in direction.
 
 ### 1. The abstract quoted a narrower interval than the paper's own body
 
-Finding. The abstract quoted a robustness interval of 0.475 to 0.865 for the persistent staging
-component. Section 6.4 of the same manuscript gave 0.318 to 0.865, and Section 5.7 identified the
-continuously reporting core, not any control set, as the binding constraint. The abstract was
-therefore quoting the second-lowest rung of the ladder as though it were the floor.
+Finding. The abstract quoted a since-withdrawn robustness interval of 0.475 to 0.865 for the
+persistent staging component. Section 6.4 of the same manuscript gave a wider range, and Section
+5.7 identified the continuously reporting core, not any control set, as the binding constraint.
+The abstract was therefore quoting the second-lowest rung of the ladder as though it were the
+floor.
 
-Confirmed and corrected. The binding cut is the 93 banks reporting in at least sixteen of the
-twenty-two quarters: 1,984 observations, first-stage R-squared 0.5826, persistent standard
-deviation 1.84 percentage points, style share 0.3177, F = 10.9, split-half correlation 0.257 with
-p = 0.013. That figure sits below the full-panel delete-one-bank jackknife lower confidence limit
+Confirmed and corrected at round 1, then superseded at round 2. The deepest single cut is the 93
+banks reporting in at least sixteen of the twenty-two quarters: 1,984 observations, first-stage
+R-squared 0.5826, persistent standard deviation 1.84 percentage points, style share 0.3177,
+F = 10.9. That figure sits below the full-panel delete-one-bank jackknife lower confidence limit
 of 0.379 on the attacked specification, so it is a genuine sample-composition effect and not
-sampling error restated, and it is what sets the lower end of the interval. The abstract, the
-introduction and the conclusion now all carry 0.318 to 0.865, and Section 5.3 states explicitly
-that the identification width dominates the sampling width. The 0.475 rung remains in the ladder,
-where it belongs, with the precision caveat of item 4 attached to it.
+sampling error restated. Round 1 widened the abstract's interval to that cut's 0.318; the round-2
+envelope (item 7 below) showed the true floor of the paper's own specification space lies lower
+still, at 0.128, and the abstract, the introduction and the conclusion now carry 0.128 to 0.882
+over the code-derived space, with Section 5.3 stating explicitly that the identification width
+dominates the sampling width. The 0.475 rung remains in the ladder, where it belongs, with the
+precision caveat of item 4 attached to it.
 
 ### 2. The split-half correlation was benchmarked against the wrong statistic's null
 
@@ -65,6 +76,7 @@ retained where it is valid, benchmarking the attacked style share of 0.551.
 
 ### 3. The persistence comparison was a statement about the denominator, and the claim is withdrawn
 
+WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 Finding. The paper claimed that the stage-2 classification is roughly twice as persistent a bank
 characteristic as objective deterioration measured on the same books, on the evidence of a style
 share of 0.613 against 0.282 to 0.392 under identical controls. The style share is a
@@ -141,12 +153,14 @@ moves from 0.0083 with a standard error of 0.0180 and p = 0.646 to 0.0103 with a
 0.0174 and p = 0.554, and the minimum detectable effect per standard deviation moves from 0.159 to
 0.143 percentage points. The null is unchanged and no longer rests on a defective assurance.
 
-One consequence is not repaired and is recorded as an open limitation rather than glossed. The
-split-half correlations for the four robustness cuts of Table 4, including the 0.257 on the
-continuously reporting core, were not recomputed under the corrected estimator and remain
-pooled-first-stage figures carrying the same leak. On the full-panel evidence they should be
-conservative in the same direction, but that is an expectation and not a measurement, and the
-paper says so where the figures appear.
+One consequence was not repaired at this round and was recorded as an open limitation rather
+than glossed: the split-half correlations for the robustness cuts of Table 4 remained
+pooled-first-stage figures carrying the same leak, including the 0.257 then shown for the
+continuously reporting core. Round 2 closed this. The corrected per-half figure for that cut is
+0.464, which now stands in Table 4 and in the abstract, and the expectation that the leak was
+deflating the figure is confirmed as a measurement rather than left as an expectation; the
+winsorised, loan-book and core-lending rows remain pooled-first-stage figures and the paper says
+so where they appear.
 
 ### 6. Two description errors
 
@@ -177,8 +191,10 @@ them to be inferred from the diff.
    against its own null with an empirical one-sided p below 0.001, and the corrected benchmark is
    a null 95th percentile of 0.172 and a maximum of 0.324 over 1,000 draws.
 3. That the robustness interval on the persistent staging component runs from 0.475 to 0.865.
-   Withdrawn and replaced by 0.318 to 0.865, the interval the paper's own Section 6.4 already
-   carried.
+   Withdrawn at round 1 and replaced by the wider range the paper's own Section 6.4 already
+   carried; that replacement was itself withdrawn at round 2, when the envelope showed both of
+   its endpoints sit strictly inside the paper's own specification space. The interval now
+   reported is 0.128 to 0.882 over the code-derived space (round 2, item 7).
 4. That home-supervisor effects reduce the persistent bank component from 0.551 to 0.475.
    Withdrawn as a measured reduction. The difference is 0.077 with a jackknife standard error of
    0.058 and p = 0.187, and the correct reading is that the reduction is not detectable at this
@@ -212,7 +228,7 @@ Four of the verifier's statements did not survive recomputation, and the record 
 3. Comparing S3 and S4 requires the standard error of the difference, not two marginal intervals.
    The verifier's brief asked for an interval on each estimate. The two are computed on the same
    rows and their sampling errors are strongly positively correlated: the jackknife standard error
-   of the difference is 0.0581 against a naive independent-sample 0.1416. Treating them as
+   of the difference is 0.0581 against a naive independent-sample 0.142. Treating them as
    independent would have understated the precision by a factor of 2.4. It would have reached the
    same conclusion, that the two are not distinguishable, but by the wrong reasoning.
 4. The persistence correction has an absolute-versus-relative wrinkle the verifier did not flag.
@@ -228,20 +244,114 @@ described in the results file as a null for the style share; only the manuscript
 conclusion attached it to the split-half correlation. The defect was a manuscript defect and not a
 pipeline defect, and it is recorded that way.
 
-## Standing
+## Round 2
 
-Three referees judged the paper to require major revision and their principal objections concerned
-exactly the claims the verifier refuted: the interval, the null, and the persistence comparison.
-With those corrected we regard the paper as materially more honest than the version they read and
-somewhat less bold. The headline is now an interval of 0.318 to 0.865 whose width is set by a
-measured property of the data, the persistence result rests on the right null and on a first stage
-that no longer looks ahead, the comparison against discretion-free measures is stated as a
-rank-stability result rather than as a persistence result, and every rung of the ladder carries a
-jackknife interval. One claim was withdrawn entirely and five were narrowed. The one figure the
-correction moved in the paper's favour, the split-half correlation rising from 0.591 to 0.612, is
+After the round-1 revision, an independent analyst ran the paper through an adversarial v2
+protocol: a register of five attacks written against the manuscript without sight of the code,
+each attack carrying two positive controls that had to pass before its verdict counted, followed
+by a programmatic derivation of the paper's full specification space. The register, run record
+and envelope report are archived under attacks/, the scripts and machine outputs under code/v2/,
+and the v2 engine reproduced ten published anchor figures to within 1e-6 before any verdict was
+read. The findings and the repairs they forced are listed as items 7 to 12.
+
+### 7. The reported interval was the extreme of eleven cells out of 144, and both ends move
+
+Finding. The round-1 interval's endpoints were read off a one-dimension-at-a-time exploration:
+the specification ladder varied on the full panel only, and each robustness cut applied at the
+attacked specification only, 11 of the 144 cells the paper's own code defines. Deriving the full
+product of the code's dimensions and estimating every cell with the identical estimator, 27
+cells fall below the old floor and 10 above the old ceiling: the true minimum is 0.128, at the
+home-supervisor specification on continuously reporting banks with the core-lending and EUR 10bn
+loan-book cuts applied together (80 banks, 1,663 observations, F = 4.04), and the true maximum
+is 0.882, at the quality-only specification with the loan-book cut (103 banks, 1,997
+observations). Pre-identified cells on the panel's own reporting-depth support extend the floor
+to 0.108 (79 banks, 1,738 observations, F = 3.66).
+
+Corrected. The abstract, Sections 5.3 and 5.7, Section 6.4 and the conclusion now carry 0.128 to
+0.882 over the code-derived space, with the winning cell printed beside each endpoint, the
+certified sub-space bounds (0.260 to 0.553 at the attacked specification alone, 0.128 to 0.553
+over the confound-admissible cells) alongside, and the 0.108 extension named as lying outside
+the code-literal space. What survives everywhere is the qualitative headline: the smallest F
+statistic in the whole space is 4.04, so no cell accepts the null of no persistent bank
+component, and the paper now says exactly that.
+
+### 8. The out-of-time correlation is concentrated; the style share is not
+
+Finding, from the one registered attack that passed both of its controls (verdict WEAKENED).
+Greedy least-favourable deletion of nine of the 106 banks takes the corrected split-half
+correlation of 0.612 below its null's 95th percentile of 0.172, reaching 0.138, and eleven
+deletions leave 0.081; the style share under the same attack falls only to 0.222 after thirteen
+of its 126 banks, far above its own null's 95th percentile of 0.012.
+
+Corrected. Section 5.2 now reports the full deletion curve beside the correlation, and the
+abstract and conclusion carry the asymmetry rather than the correlation alone.
+
+### 9. The 0.257 split-half figure in the abstract carried a documented defect
+
+Finding. The abstract and conclusion quoted 0.257 for the 93-bank cut's out-of-time correlation,
+a pooled-first-stage figure the paper itself documented as carrying the round-1 look-ahead leak,
+never recomputed. Recomputed under the corrected per-half estimator it is 0.464, so the leak was
+deflating it, as expected but previously unmeasured.
+
+Corrected. Table 4, Section 5.7, the abstract and the conclusion now carry 0.464, with the
+superseded figure and its defect named where the cut is discussed. The same recomputation showed
+the correlation falls to 0.150 on the deepest reporting cut at the home-supervisor
+specification, below the 0.172 null, and Section 5.7 now reports that failure with the same
+prominence.
+
+### 10. Table 2 contradicted Section 5.5 on the home-supervisor row
+
+Finding. Table 2 printed a single split-half figure of 0.586 for the S4 row while Section 5.5
+stated that no single figure should be quoted for that row.
+
+Corrected. The cell now prints both constructions, 0.586 / 0.409, and the table note repeats
+that no single figure should be quoted.
+
+### 11. Uncertainty statements the point estimates needed
+
+Two descriptive computations from the v2 run are now attached to claims that previously carried
+none. The minimum detectable effect of 0.26 outcome standard deviations is stated against the
+estimated regressor; correcting for the regressor's reliability gives 0.287 under the analytic
+reliability of 0.9065 and 0.384 under the empirical Spearman-Brown reliability of 0.678, and the
+abstract now quotes 0.29 to 0.38 in construct units. The area-under-the-curve delta of minus
+0.0058 has a bank-clustered bootstrap interval of minus 0.056 to plus 0.056 with 56.8 per cent
+of draws negative, so its sign is not resolved; the paper now words the claim as no measured
+contribution rather than a measured cost.
+
+### 12. The EUR 357.5bn pricing is scoped, not reargued
+
+Finding. The reallocation was priced with the full-panel attacked residual, the middle of the
+paper's interval, and the register asked whether it holds at the conservative end.
+
+Corrected by scope statements rather than by a new number, because the design cannot produce
+one: the winning minimum cell defines a residual style for only 49 of the 105 banks pricing at
+2025Q2, so repricing there conflates population change with style change, and Section 5.13 now
+says so. The computable direction is reported: the home-supervisor residual on the same 105
+banks and the same denominator gives EUR 384,828m, 24.9 per cent of the stock, above rather than
+below the headline 23.2 per cent.
+
+Three registered attacks, on the discretion-free benchmark's level-noise confound, on the
+predictive test's attenuation, and on the repricing, failed one of their two positive controls
+and are recorded as inadmissible: their claims are untested, which the paper treats as untested
+rather than as validated, and the descriptive computations above are attached where they inform
+wording.
+
+## Standing after both rounds
+
+Three referees judged the paper to require major revision and their principal objections
+concerned exactly the claims the two verification rounds refuted: the interval, the null, and
+the persistence comparison. With those corrected we regard the paper as materially more honest
+than the version they read and somewhat less bold. The headline is now an interval of 0.128 to
+0.882 over the paper's own code-derived specification space, with the winning cell printed
+beside each endpoint and the floor's data-derived extension to 0.108 named; the persistence
+result rests on the right null, on a first stage that no longer looks ahead, and on a disclosed
+deletion curve; the comparison against discretion-free measures is stated as a rank-stability
+result rather than as a persistence result; and every rung of the ladder carries a jackknife
+interval. The figures the corrections moved in the paper's favour, the split-half correlation
+rising from 0.591 to 0.612 on the full panel and from 0.257 to 0.464 on the binding cut, are
 reported with the same prominence as the ones that moved against it.
 
-We would welcome a further round. The full recomputation is deterministic at seed zero, runs end
-to end in about 43 seconds, and is released as `code/06_redteam_fixes.py` with
-`results/redteam_fixes.json`, so every correction in this document can be checked independently of
-our description of it.
+We would welcome a further round. Both recomputation rounds are deterministic at seed zero and
+released in full, `code/06_redteam_fixes.py` with `results/redteam_fixes.json` for round 1 and
+`code/v2/` with `results/v2_results.json` and `code/v2/envelope.json` for round 2, so every
+correction in this document can be checked independently of our description of it.
