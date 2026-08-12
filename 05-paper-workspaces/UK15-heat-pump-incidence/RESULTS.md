@@ -36,7 +36,7 @@ are two and withdraws the earlier explanation.
 
 Attack outcome: OVERTURNED. Neither index survives as a distributional statement.
 C_IMD is a cancellation of two large opposed components and moves from -0.124 to +0.124
-between tenures and from -0.024 to +0.115 across defensible specifications of the same
+between tenures and from -0.0683 to +0.1531 across the 180 enumerated specifications of the same
 quantity. C_value loses nine tenths of its magnitude once the gas grid and rurality are
 conditioned on (+0.0157, -0.0039 to +0.0350, not distinguishable from zero). The finding
 is reported here and the pipeline stops; no repaired headline has been constructed.
