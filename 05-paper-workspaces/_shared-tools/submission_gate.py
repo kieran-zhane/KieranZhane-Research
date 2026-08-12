@@ -1666,7 +1666,16 @@ def check_envelope(ws: Workspace) -> CheckResult:
     rows = harvest_envelope(ws)
     r.stats["extreme_values_harvested"] = len(rows)
     if not rows:
-        r.note("no extreme rows parsed out of ENVELOPE-CHECK.md tables")
+        # An ENVELOPE-CHECK.md with no parseable extremes established nothing, and
+        # letting it PASS is a vacuous green: the file's presence, not its content,
+        # would be clearing the check.  Found on UK-26, whose stage-1 probe records
+        # the derived space and says in terms that the statistic was NOT evaluated
+        # over it, and which the check nonetheless passed.
+        r.skip("ENVELOPE-CHECK.md exists but no extremes could be parsed from it, so "
+               "this check has established nothing about the envelope. Either the "
+               "extremes have not been computed yet, or the table is not in the "
+               "machine-readable form the harvest reads.")
+        return r
 
     man_lines = ws.manuscript_lines()
     man_rel = ws.rel(ws.manuscript)
