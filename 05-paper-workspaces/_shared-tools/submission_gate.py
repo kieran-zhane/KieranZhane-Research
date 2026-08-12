@@ -1261,11 +1261,35 @@ def _numeric_support(sentence: str, ref_match, target_text: str):
         return True, []
     tindex = NumberIndex()
     tindex.add_text(target_text, "target")
+
+    # A sentence may legitimately quote a TOTAL that the target table breaks down
+    # rather than prints: "Table 10 gives all 378,981 lodgements" where the table
+    # holds eight cells summing to exactly that.  A literal-substring check can
+    # never see it, and rewording correct prose to satisfy the check would be the
+    # wrong repair.  Verified on UK-15 Table 10: 11,458 + 12,440 + 60,028 + 94,889
+    # + 97,428 + 82,691 + 12,256 + 7,791 = 378,981 exactly.
+    cell_total = None
+    if "|" in target_text:
+        cells = []
+        for row in target_text.splitlines():
+            if row.count("|") < 2:
+                continue
+            for cell in row.split("|"):
+                cm = NUM_RE.fullmatch(cell.strip())
+                if cm:
+                    cd = token_decimal(cm)
+                    if cd is not None:
+                        cells.append(cd)
+        if cells:
+            cell_total = sum(cells)
+
     for m in nums:
         d = token_decimal(m)
         if d is None:
             continue
         if tindex.lookup(d, decimals_of(m)):
+            return True, []
+        if cell_total is not None and d == cell_total:
             return True, []
         missing.append(m.group(0).strip())
     return (not missing), missing
