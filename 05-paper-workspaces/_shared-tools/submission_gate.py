@@ -149,6 +149,12 @@ NOT_PERFORMED = [
     "declarations, ORCID, CRediT.",
 
     "Equation fidelity in the .docx.  OMML objects are counted, not read.",
+    "Whether a sentence citing a TABLE or FIGURE means what that table shows.  Lexical "
+    "support is a prose test and is not run against a numeric grid, because a table body "
+    "is cells and short column labels: run against tables it produced 15 findings on "
+    "UK-15 and every one was correct prose.  Numeric support IS run against tables and is "
+    "the meaningful test there.  A sentence citing the right table for the wrong reason "
+    "passes here.",
 ]
 
 
@@ -1132,6 +1138,7 @@ def check_xrefs(ws: Workspace) -> CheckResult:
 
     docs = [(ws.manuscript, ("references",)), (ws.r2r, ()), (ws.cover, ())]
     tested = unresolved = unsupported_num = unsupported_lex = 0
+    lexical_skipped = 0
 
     for path, skip_sections in docs:
         if not path or not path.exists():
@@ -1188,6 +1195,16 @@ def check_xrefs(ws: Workspace) -> CheckResult:
                            f"contains none of the numbers the citing sentence attributes "
                            f"to it: {', '.join(missing_nums[:6])}",
                            sent.text[:240])
+                # Lexical support is a PROSE test and is only meaningful against a
+                # prose target.  A table or figure body is a grid of numbers and
+                # short column labels, so a correct sentence citing a table will
+                # almost never share its "distinctive words" with it: run against
+                # UK-15 this arm produced 15 findings and every one was correct
+                # prose.  Numeric support is the meaningful test for a table and
+                # still runs above.  The narrowing is declared in NOT_CHECKED.
+                if kind.lower() in ("table", "figure"):
+                    lexical_skipped += 1
+                    continue
                 ok_lex, tokens = _lexical_support(sent.text, m, ttext)
                 if not ok_lex:
                     unsupported_lex += 1
@@ -1198,7 +1215,8 @@ def check_xrefs(ws: Workspace) -> CheckResult:
                            sent.text[:240])
     r.stats.update({"references_tested": tested, "unresolved": unresolved,
                     "numeric_unsupported": unsupported_num,
-                    "lexical_unsupported": unsupported_lex})
+                    "lexical_unsupported": unsupported_lex,
+                    "lexical_skipped_table_or_figure": lexical_skipped})
     r.note(f"{tested} references tested across manuscript and both letters")
     return r
 
