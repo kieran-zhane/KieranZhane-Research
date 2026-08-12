@@ -8,6 +8,7 @@ paper's own claims against its own pipeline. The verifier checked 72 claims and 
 verdict of minor issues only, with four findings: a distance-gradient column labelled as a
 unit share when it is an allocation share, a bottom-rung share double-rounded from 15.6 to
 15.7 per cent, a Table 8 caption promising ten bodies while showing seven, and the abstract's
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 "at least 14.2 per cent" floor. The two referees converged independently on the last of these
 and on the framing that surrounds it.
 
@@ -28,6 +29,7 @@ wrong on a magnitude, and it is recorded below rather than quietly adopted.
 ### 1. The abstract sold a mechanical wedge as a discovery of over-delivery (referee one, central)
 
 Finding. A positive wedge is guaranteed the moment any spatial discount binds, so the
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 statement that "developers are conveyed at least 14.2 per cent more gain-site value than they
 are credited with" reads as an audit finding when it is partly the metric working as intended:
 a gain-site unit created far from the loss is worth less as compensation for that specific
@@ -50,6 +52,7 @@ reports"; they are three forms of one quantity. The Discussion keeps its agnosti
 abstract now matches it: whether the wedge is the intended price of distance or unpriced
 over-delivery, the register cannot say.
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 ### 2. The "at least 14.2 per cent" floor is not a floor (verifier F4; both referees, central)
 
 Finding. The 14.2 per cent is the premium of the geography-imputed cut, which is the least
@@ -114,8 +117,7 @@ supplier table in `RESULTS.md`.
 Accepted and disclosed. The 95 per cent interval is a site-cluster bootstrap and carries
 site-membership sampling uncertainty only, not measurement or coverage error, which are the
 business of the attacks in Sections 5.2 to 5.4. Unit weight is concentrated: the single
-largest importing site holds 9.6 per cent of resolved units, the top five 23.5 per cent and
-the top ten 34.3 per cent, so the effective number of clusters is about 43 by Kish's measure
+largest importing site holds 9.6 per cent of resolved units and the top ten 34.3 per cent, so the effective number of clusters is about 43 by Kish's measure
 rather than 158. A leave-one-site-out check over the ten largest sites keeps H within 0.882 to
 0.912. All of this is now stated in Section 4.3, so a reader does not take 0.838 to 0.931 as
 total uncertainty or "158 clusters" as 158 independent ones.
@@ -137,7 +139,7 @@ placebo correctly; the change is to the abstract.
 Accepted. The premium is the credited-unit-weighted mean of one over the multiplier and
 exceeds the reciprocal of the mean multiplier, which is 1/H = 1.13, by Jensen's inequality; the
 gap widens with the spread of the discount across trades. A one-line note is added in Section
-5.1 so that 0.887 (11.3 per cent written down) and 1.19 (19.2 per cent more conveyed) are not
+5.1 so that 0.887 (a write-down of one minus 0.887) and 1.19 (19.2 per cent more conveyed) are not
 read as contradictory.
 
 Two further minor points are taken. The Duffus et al. comparator is now flagged in Section 2

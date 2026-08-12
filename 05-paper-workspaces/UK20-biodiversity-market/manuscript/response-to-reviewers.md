@@ -117,8 +117,7 @@ supplier table in `RESULTS.md`.
 Accepted and disclosed. The 95 per cent interval is a site-cluster bootstrap and carries
 site-membership sampling uncertainty only, not measurement or coverage error, which are the
 business of the attacks in Sections 5.2 to 5.4. Unit weight is concentrated: the single
-largest importing site holds 9.6 per cent of resolved units, the top five 23.5 per cent and
-the top ten 34.3 per cent, so the effective number of clusters is about 43 by Kish's measure
+largest importing site holds 9.6 per cent of resolved units and the top ten 34.3 per cent, so the effective number of clusters is about 43 by Kish's measure
 rather than 158. A leave-one-site-out check over the ten largest sites keeps H within 0.882 to
 0.912. All of this is now stated in Section 4.3, so a reader does not take 0.838 to 0.931 as
 total uncertainty or "158 clusters" as 158 independent ones.
@@ -140,7 +139,7 @@ placebo correctly; the change is to the abstract.
 Accepted. The premium is the credited-unit-weighted mean of one over the multiplier and
 exceeds the reciprocal of the mean multiplier, which is 1/H = 1.13, by Jensen's inequality; the
 gap widens with the spread of the discount across trades. A one-line note is added in Section
-5.1 so that 0.887 (11.3 per cent written down) and 1.19 (19.2 per cent more conveyed) are not
+5.1 so that 0.887 (a write-down of one minus 0.887) and 1.19 (19.2 per cent more conveyed) are not
 read as contradictory.
 
 Two further minor points are taken. The Duffus et al. comparator is now flagged in Section 2
