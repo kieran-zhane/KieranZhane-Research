@@ -1,0 +1,93 @@
+CANDIDATE SPACE  UK-29  --  verified-exit odds ratio per sd of log window-adjusted complaints intensity, case-control convention of 03_attack.py
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/uk29lib.py
+      sha256 f3e57fda41111c2f  414 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/02_headline.py
+      sha256 d6c7f95fc3757d77  296 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/03_attack.py
+      sha256 3bb03bf7f3cf3241  467 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_horizon  (6 levels, grid)
+      levels: ['0', '1', '2', '3', '4', '5']
+      from  03_attack.py:162 via for_loop_levels (loop over `h`)  ->  for h in range(0, 5):
+      from  03_attack.py:197 via for_loop_levels (loop over `h`)  ->  for h in range(0, 6):
+      from  03_attack.py:212 via for_loop_levels (loop over `h`)  ->  for h in range(0, 4):
+
+ADMISSIBILITY
+  full product over grid dimensions               6
+  = ADMISSIBLE CELLS                              6
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 6 of 6 admissible cells (100.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  02_headline.py:130: range(NPERM) permutation-draw loops; resampling effort for the null, not specification
+  kw:ctrl: control-frame argument switching between the full control set and attack 2's restricted frames (big-book, scale/surge coverage); those are attack 2's sub-analyses of different statistics, not cells of the headline sweep
+  kw:header: pandas read_excel header arguments for the two published workbook layouts; spreadsheet parsing, not specification
+  kw:ignore_index: pandas concat argument at two call sites; frame plumbing, not a specification choice
+  kw:maxiter: optimiser iteration caps; numerical settings, not specifications
+  kw:method: optimiser routine names for the same maximum-likelihood logit fit; numerical settings, not specifications
+  kw:ndraw: permutation draw count for the AUC null; resampling effort, not a specification of the odds ratio
+  kw:sheet_name: pandas read_excel sheet selectors for the published workbooks; spreadsheet parsing, not specification
+  kw:value_col: the AUC helper's column argument, called with its default 'z' and with 'uphold_dev' for the companion uphold signal, a different statistic with its own ladder; not a knob of the headline odds ratio
+  name:FAILED_LENDERS: the verified exit roster fixed at Stage 0 before any estimation: the event set is an input to the estimand, not a knob of the estimator
+  name:FOS_STOP: stop-word set for FOS business-name normalisation; changes the name join, which stage 1 records as fixed in code and never swept
+  name:MONTHS: month-name vocabulary for parsing published reporting-window strings; a parser input, not a specification
+  name:NPERM: permutation draw count (2,000): resampling effort for the null, not a specification of the point estimate
+  name:PERIOD_ORDER: the panel's half-yearly time index (2009-2026), the calendar the data lives on, not an estimator choice
+  name:order: the SURVIVES/WEAKENED/OVERTURNED verdict ordering map; bookkeeping for the attack verdict, not a specification
+  name:out: results-object schema keys (the output dict literal); bookkeeping, not a varying quantity
+  name:ppi: results-object schema keys of the PPI-separation block; bookkeeping, not a varying quantity
+  uk29lib.py:31: the comprehension iterables (years 2009-2026, h1/h2) that build PERIOD_ORDER, the panel's time index; the calendar, not an estimator choice
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 3 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+Reproduction guard against results/attack.json timing_ladder:
+  h=0: stored 6.611197  refit 6.611197  |diff| 0.00e+00
+  h=1: stored 7.914650  refit 7.914650  |diff| 0.00e+00
+  h=2: stored 5.431166  refit 5.431166  |diff| 0.00e+00
+  h=3: stored 4.941430  refit 4.941430  |diff| 0.00e+00
+  h=4: stored 3.124269  refit 3.124269  |diff| 0.00e+00
+All five pipeline cells reproduce to 1e-6.
+
+UK-29 odds ratio over the derived horizon space
+-----------------------------------------------
+  MINIMUM  1.70596
+      winning cell:  D_horizon=5
+  MAXIMUM  7.91465
+      winning cell:  D_horizon=1
+  LEAST-FAVOURABLE (min)  1.70596
+      winning cell:  D_horizon=5
+  cells evaluated 6 of 6 admissible (6 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_horizon=0
+      star touches 6 of 6 evaluated cells (100.00%)
+      star range   [1.70596, 7.91465]
+      TRUE range   [1.70596, 7.91465]
+      the star happened to contain both extremes here; that is luck, not a bound.
+
+Per-cell values:
+  D_horizon=0: OR 6.6112 on 12 events (2563 rows; cluster SE 0.4476, Wald p 2.45e-05)
+  D_horizon=1: OR 7.9146 on 12 events (2563 rows; cluster SE 0.4242, Wald p 1.08e-06)
+  D_horizon=2: OR 5.4312 on 12 events (2563 rows; cluster SE 0.3242, Wald p 1.79e-07)
+  D_horizon=3: OR 4.9414 on 11 events (2562 rows; cluster SE 0.3415, Wald p 2.89e-06)
+  D_horizon=4: OR 3.1243 on 11 events (2562 rows; cluster SE 0.3245, Wald p 4.47e-04)
+  D_horizon=5: OR 1.7060 on 7 events (2558 rows; cluster SE 0.2872, Wald p 6.29e-02)
+
+Wrote /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/v2/envelope.json

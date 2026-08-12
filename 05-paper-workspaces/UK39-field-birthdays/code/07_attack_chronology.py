@@ -19,8 +19,11 @@ columns fully backfilled so their schema events are invisible in population
 history; the Release 25 fields PARTIALLY backfilled so their population
 starts are backfill horizons, not events).
 
-The schema chronology (the paper's citable appendix) is assembled here with
-release-documentation citations and written to results/schema_chronology.json.
+The schema chronology is assembled here with release-documentation citations
+and written to results/schema_chronology.json. It is NOT offered as a citable
+appendix: that framing was withdrawn at the v2 adjudication (C10 OVERTURNED,
+attacks/V2-RUN.md), because the rows carry no verbatim quotes or document
+dates; the manuscript sources every asserted event date inline instead.
 
 Inputs: results/*.json from scripts 01-06.
 Outputs: results/attack.json, results/schema_chronology.json
@@ -100,8 +103,10 @@ CHRONOLOGY = {
              "retrieved": "cited"},
         ],
         "events": [
-            {"event": "2018 reporting expansion: 59 fields born at a stroke "
-                      "(computed, DC census), 5 fields die",
+            {"event": "2018 reporting expansion: at least 68 new field names "
+                      "under every normalisation (computed: 88 raw, 74 slug, "
+                      "68 with derived_ and _name columns dropped; v2 attack "
+                      "A9, winning rule N-c), 35 disappearing names",
              "reading": "upgrade-born by regulation fixed in 2015, effective "
                         "2018-01-01; no coincident borrower phenomenon"},
         ],
@@ -239,7 +244,8 @@ CLASSIFICATION = [
                "Releases 24 and 28 (2020-2021) and fully backfilled, so "
                "their true schema events are invisible in population "
                "history (attack 2 exhibit)"},
-    {"register": "HMDA", "field": "59 fields born 2018 (incl. "
+    {"register": "HMDA", "field": "new 2018 field names, certified minimum 68 "
+                                  "over three normalisations (incl. "
                                   "applicant_age_above_62)",
      "population_birth": "2018",
      "class": "reporting_only", "in_clean_set": True,

@@ -1,0 +1,75 @@
+CANDIDATE SPACE  UK-26  --  group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/common.py
+      sha256 120a431a993ad268  321 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/03_attack_cessation.py
+      sha256 52c1d12cd167d85b  205 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_metric  (2 levels, grid)
+      levels: ['avg_days', 'pct_late']
+      from  common.py:64 via module_literal (METRICS)  ->  METRICS = ["avg_days", "pct_late"]
+      from  03_attack_cessation.py:76 via for_loop_levels (the cessation script's own loop over the two metrics)  ->  for metric in ["avg_days", "pct_late"]:
+  D_cutoff  (2 levels, grid)
+      levels: ['event', 'last_filing']
+      from  03_attack_cessation.py:74 via keyword_literals (cutoff_mode=)  ->  sets_naive = build_matched_sets(firms, paths, cutoff_mode="event")
+      from  03_attack_cessation.py:89 via keyword_literals (cutoff_mode=)  ->  sets_primary = build_matched_sets(firms, paths, cutoff_mode="last_filing")
+      from  common.py:186 via arg_default (build_matched_sets(cutoff_mode=))  ->  def build_matched_sets(firms, paths, cutoff_mode="last_filing"):
+
+ADMISSIBILITY
+  full product over grid dimensions               4
+  = ADMISSIBLE CELLS                              4
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 3 of 4 admissible cells (75.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  common.py:136: the 200-iteration fixed-point solver inside sign_mde; a numerical convergence loop, not a specification choice
+  name:_SECTIONS: a fixed UK SIC 2007 division-to-section concordance used to label sectors; a lookup table, not a specification choice
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+========================================================================
+VALIDATION GATE: the published carrier cell, re-proven
+========================================================================
+               k: 28.000000 vs published 28.000000
+               n: 55.000000 vs published 55.000000
+           share: 0.509091 vs published 0.509091
+  control_pooled: 0.272898 vs published 0.272898
+       rr_pooled: 1.865501 vs published 1.865501
+     newcombe_lo: 0.107838 vs published 0.107838
+     newcombe_hi: 0.363361 vs published 0.363361
+           sim_p: 0.000000 vs published 0.000000
+  GATE PASSES
+
+========================================================================
+EXTREMES OVER THE DERIVED SPACE (4 cells)
+========================================================================
+  failed_share minimum: 0.509091 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+  failed_share maximum: 0.509091 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+    distinct values across cells: 1 -> [0.509090909091]
+  control_pooled_rate minimum: 0.272898 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+  control_pooled_rate maximum: 0.272898 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+    distinct values across cells: 1 -> [0.272897708682]
+  risk_ratio_pooled minimum: 1.865501 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+  risk_ratio_pooled maximum: 1.865501 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
+    distinct values across cells: 1 -> [1.865500855799]
+
+  envelope degenerate (identical value in every cell): True
+  star through the frozen base cell reaches 3 of 4 cells; star range equals space range on a degenerate envelope
+
+written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/v2/_envelope.json

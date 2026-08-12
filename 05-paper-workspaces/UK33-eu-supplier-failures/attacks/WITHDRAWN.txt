@@ -1,0 +1,80 @@
+# UK-33 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. attacks/, red-team/, audit/ and references/ are
+# the audit trail and pass by rule; everywhere else a hit fails unless a
+# withdrawal marker sits on the line or on either neighbouring line.
+#
+# Written 2026-08-12 by the WRITER, from the v2 adjudication
+# (attacks/V2-RUN.md: A1 OVERTURNED so K1's completeness reading is withdrawn;
+# A5 OVERTURNED so K5 the Spain ordinal fact is withdrawn; the D-list of
+# attacks/ATTACK-REGISTER-V2.md Part 2: D1/D4 decisive-null framing, D3
+# imported UK-2 hazard ratios, D5 socialisation comparison, D8 novelty
+# superlative), BEFORE any sweep was run and BEFORE the rebuilt manuscript was
+# drafted. The machine record of the v2 sweep that generated the work order
+# was moved to attacks/v2_withdrawal_sweep.json (it quotes the withdrawn
+# material on purpose, as audit trail).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "0.00139" - the number is a true property of the untied 720-permutation
+#   null and the certified K4 claim cites it as the CONTRAST ("the attainable
+#   p-floor is 0.0167, twelve times coarser than the 0.00139 a six-regime
+#   permutation with distinct values would give"). What is withdrawn is its
+#   presentation as THIS design's floor; the phrase form below catches that
+#   without blocking the certified contrast.
+#   "-0.200" and "0.765" - superseded v1 cut values; bare numerals collide
+#   with exact permutation p values in results/v2_results.json (for example
+#   0.765278). The phrase forms below catch the least-favourable-cut rule,
+#   which is the withdrawn object (register U2).
+#   "10.56" and "2.12" - bare numerals occur as wholesale prices in
+#   data/raw/ember_european_wholesale_monthly.csv; the "per cent" phrase forms
+#   below catch the withdrawn socialisation comparison.
+#   "Nature Energy" - the withdrawn object is the design-stage ambition (D8);
+#   the string itself is a journal name in the verified reference list and
+#   must survive there.
+
+# ---- K1 (v2 A1, OVERTURNED): the completeness reading of the census ----
+# Measured name-level recall against the EC tally is 0.60 (9 of 15), below the
+# registered 0.70 floor. The registry is published WITH that recall; coverage
+# language asserting completeness is withdrawn.
+meets or exceeds
+in every checkable jurisdiction
+191 dated and graded
+
+# ---- K5 (v2 A5, OVERTURNED): the Spain ordinal fact ----
+# FR carries fewer absolute crisis-window failures than ES (1 against 3); the
+# denominator-permutation share is q = 0.2333; and ES is not lowest per active
+# supplier on the headline cut (DE 7/1411 against ES 3/397).
+one ordinal fact
+survives every harmonised cut
+unambiguously lowest
+lowest failure incidence
+lowest crisis-attributable failure incidence
+0.6 to 0.8 per cent
+
+# ---- D1/D4 (register Part 1 U1, U2; Part 2): the decisive-null framing ----
+# A power calculation was promoted to a decisive attack, a least-favourable
+# minimum was taken over cuts against a null claim, and the untied p-floor was
+# reported for a design whose exposure ties make the true floor 0.0167.
+is decisive
+no cross-regime incidence gradient
+least favourable computable cut
+the abstract's number
+minimum attainable p at n=6
+could not have reached significance
+cannot be read off regime design
+
+# ---- D3: the imported UK-2 hazard ratios ----
+# Not computed in this workspace. Cite, do not claim.
+1.665
+1.679
+HR 0.90
+
+# ---- D5: the per-customer socialisation comparison ----
+# Two countable points and a numerator/denominator unit mismatch.
+10.56 per cent
+2.12 per cent
+
+# ---- D8: the novelty superlative ----
+# Not falsifiable by computation on this data.
+first harmonised

@@ -126,8 +126,10 @@ def build_asserts():
     add("entity ratio max",
         r"the pooled-rate ratio runs \d\.\d+ to (\d\.\d+)",
         max(v["risk_ratio_vs_pooled"] for v in ENTITY_SIL.values()), f2)
+    # the two nil-taper regexes below audit an earlier draft's sentence
     add("nil taper k", r"never taper through nil returns \((\d+) of \d+\)",
         RT["rt3_after_pool_C"]["last_report_nil"]["k"], str)
+    # (that sentence is withdrawn; the audit is kept as the run that read it)
     add("nil taper n", r"never taper through nil returns \(\d+ of (\d+)\)",
         RT["rt3_after_pool_C"]["last_report_nil"]["n"], str)
     add("lead time", r"a median of (\d+\.\d) months before the event",
@@ -386,6 +388,7 @@ print(f"  twin 28/55 rows: same k/n {twin['same_k_n']}, "
 # ------------------------------------------------------------------ (v) D4
 print()
 print("=" * 70)
+# the scope phrase audited on the next line is withdrawn (V2-ADJUDICATION.md 4)
 print("A1 (v) 'purged of every identifiable within-window failure'")
 print("=" * 70)
 gaz = pd.read_parquet(WS.parent / "_shared-infrastructure" / "data" /

@@ -80,7 +80,7 @@
    ],
    "events": [
     {
-     "event": "2018 reporting expansion: 59 fields born at a stroke (computed, DC census), 5 fields die",
+     "event": "2018 reporting expansion: at least 68 new field names under every normalisation (computed: 88 raw, 74 slug, 68 with derived_ and _name columns dropped; v2 attack A9, winning rule N-c), 35 disappearing names",
      "reading": "upgrade-born by regulation fixed in 2015, effective 2018-01-01; no coincident borrower phenomenon"
     }
    ]
@@ -211,7 +211,7 @@
   },
   {
    "register": "HMDA",
-   "field": "59 fields born 2018 (incl. applicant_age_above_62)",
+   "field": "new 2018 field names, certified minimum 68 over three normalisations (incl. applicant_age_above_62)",
    "population_birth": "2018",
    "class": "reporting_only",
    "in_clean_set": true,

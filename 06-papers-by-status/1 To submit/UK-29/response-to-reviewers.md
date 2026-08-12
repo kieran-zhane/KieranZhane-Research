@@ -3,8 +3,8 @@
 The draft titled "Complained Out of Existence: Ombudsman Data, Redress Shocks and Lender Exit
 in UK Consumer Credit" was returned by two referees, both recommending major revision, and in
 parallel by an adversarial verifier whose only task was to refute the paper's claims against
-its own pipeline. The verifier checked 90 claims, reproduced every headline number exactly,
-and returned minor issues with five confirmed imprecisions. The referees' principal
+its own pipeline. The verifier reproduced every headline number exactly and returned minor
+issues with five confirmed imprecisions. The referees' principal
 objections converged on a single spot: the abstract-carrying statistic, the h = 4 timing-cut
 odds ratio of 3.12, was printed with no confidence interval anywhere in the manuscript while
 the favourable headline carried its full interval; its permutation null had never actually
@@ -196,15 +196,16 @@ cut (item 2).
 
 The uphold ladder is stated as running h = 0 to 3, and its non-computation at h = 4 is
 explicit. The coded attack verdicts are disclosed as conditioning on h = 2 and h = 3, with
-h = 4 selected by the standing rule, not the pre-registered criteria. The complaint-level
+h = 4 disclosed as the strictest rung of the pre-specified sweep rather than one of the
+pre-registered criteria rungs. The complaint-level
 Wilson bands on the pooled uphold shares are dropped as decorative under firm clustering;
 the row-level rank tests carry the comparison. The positive-class-rate Wilson interval is
 flagged for serial dependence. The FCA naming thresholds (500 per half-year, 1,000 per
 annual return) are stated so the 1,000-complaint cut of Section 5.4 is checkable. The nine
 frequency-label-imputed windows among the 83 exiter pre-exit rows are documented, with all
-twelve event rows window-parsed. Wonga's 2016 H2 first appearance is in Section 3.3. The
-AUC pair-count convention difference between the headline and the ladder (1,698 against
-1,647 pairs, same value to three decimals) is disclosed. Appendix A publishes the matched
+twelve event rows window-parsed. Wonga's 2016 H2 first appearance is stated in the data
+section of the paper. The AUC pair-count convention difference between the headline and
+the ladder (1,698 against 1,647 pairs, same value to three decimals) is disclosed. Appendix A publishes the matched
 firm-name list for the alias audit. References: Williams gains its page range (219-239),
 Dou et al. its article number (101620), Rowlingson et al. its pages (527-543); Jou et al.
 remains an SSRN working paper as of verification (reference file dated this round) and is
@@ -269,11 +270,12 @@ results-file convention, not a manuscript claim.
 ## Standing
 
 Both referees judged the paper not publishable as submitted, for reasons that recomputation
-confirmed in full or in part: the least favourable statistic lacked its interval, its
-permutation null, its correct detectability floor, its composition disclosure and its
-honest calendar anchor. All five are now in the paper, and the abstract quotes the least
-favourable cut with its interval, its Firth companion, its permutation p, its composition
-caveat and its worst single-deletion value. No point estimate moved. The claims withdrawn
+confirmed in full or in part: the abstract-carrying weakened statistic lacked its
+interval, its permutation null, its correct detectability floor, its composition
+disclosure and its honest calendar anchor. All five are now in the paper, and the
+abstract quotes the strictest pre-specified rung with its interval, its Firth companion,
+its permutation p, its composition caveat and its worst single-deletion value. No point
+estimate moved. The claims withdrawn
 are the ones the evidence never supported: a null-exclusion phrase the code had not
 computed, a distress-anchoring phrase the design cannot deliver, a contamination test that
 addressed a different channel, an MDE from the wrong event count and a mislabelled median.
@@ -285,3 +287,24 @@ We would welcome a further round. The full recomputation is deterministic at see
 runs in about 8 seconds end to end, and is released as `code/9x_redteam_fixes.py` with
 `results/redteam_fixes.json`, so every correction in this document can be checked
 independently of our description of it.
+
+## Post-round addendum: adversarial adjudication and the derived-space envelope
+
+After this response was drafted, the manuscript went through a further internal
+adversarial adjudication and a machine check of its specification space
+(`code/v2/10_envelope.py`; report in `attacks/ENVELOPE-CHECK.md`). Four wording
+corrections resulted, none moving a point estimate. First, the description of the
+weakened figure as the least favourable cut is withdrawn and rescoped: a static audit of
+the pipeline source shows the horizon is the one specification dimension the code
+varies, so 3.12 is the minimum over the pre-specified ladder rungs only, and Section 5.2
+now prints the true extremes of the code's own sweep with their winning cells, 7.91 at
+one return back and 1.71 at the sixth cell, which sits below its own detectability floor
+of 2.88 on 7 events. Second, the sentence asserting that the scale and surge components
+carry independent signal is withdrawn on algebra: the decomposition spans the same model
+as the current covariate plus scale, in which basis persistent scale adds an odds ratio
+of 1.07 conditional on the current reading; Section 5.3 now states only the attack's
+actual criterion, that the surge component survives the joint fit. Third, the
+naming-floor parenthetical in Section 5.4 was wrong for twelve-month reporters and is
+corrected to state both floors, with the untested selection acknowledged and no bound
+claimed for that stratum. Fourth, the per-account limb of attack 2, which has zero
+coverage on every treated unit, is relabelled not testable rather than survives.

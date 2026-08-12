@@ -45,7 +45,9 @@ failures from September 2021: 6 NL, 5 CZ, 3 BE, several IT):
 | BE | 3 | 2 | event dates Sep 2021 to Feb 2022; the third event is the named gap |
 | IT | several | 0 | no IT arm attempted at Stage-0 (spec lists IT as a counts-elsewhere arm) |
 
-The first cut therefore meets or exceeds the EC tally in NL and CZ, is one
+The first cut therefore meets or exceeds the EC tally in NL and CZ [count-level reading, WITHDRAWN at v2:
+A1 measured name-level recall at 0.60 pooled, so row counts exceeding the
+tally are not coverage; see attacks/V2-RUN.md], is one
 short in BE, and has not attempted IT. The crisis-window NL names (Welkom
 Energie, ENSTROGA, Allure Energie, SEPA Green Energy, NeoSmart, Naked Energy,
 FENOR, KEN, NG&E) and CZ names (Bohemia Energy entity, Comfort Energy, Energie

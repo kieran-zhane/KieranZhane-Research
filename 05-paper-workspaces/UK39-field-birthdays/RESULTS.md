@@ -92,6 +92,7 @@ Freddie under both, at +0.23 pp under the paper's own statistic and +0.08 pp und
 the event-month step.
 
 In four of the five registers the naive series breaks at the documented schema event
+[this five-row demonstration framing is superseded at the v2 adjudication: the certified demonstration is the three-register Table of A1, see the v2 section at the foot of this file]
 and nowhere nearby. Freddie is the exception in a second sense, now stated rather
 than glossed: its detected break sits at the 2014-01 backfill horizon that the
 September 2020 disclosure chose, seventy-nine months before the documented schema
@@ -162,6 +163,7 @@ birthday is a well-detected but clearly SECONDARY break (local sup-F 760.5 at 20
 honest abstract statement is therefore: in five of five cleared registers the naive series
 contains a statistically detected break at the documented schema event (permutation
 p = 0.0001 at the floor in all four testable registers), the manufactured jumps run from
+[the permutation p and the five-register jump range in the line above are withdrawn at the v2 adjudication: the p is degenerate by C7 and the certified demonstration set is three registers]
 +0.23 pp to +97.9 pp against documented true changes of zero, and in one register (Freddie)
 the spurious birthday break shares the window with a genuine COVID break that DOMINATES it
 under every standard detector, so only a schema chronology - not any F-ranking - surfaces
@@ -285,7 +287,7 @@ submission wrote the Dutch backward test as two literals in
 history read and no comparison performed. That is an attack that could not fail and
 it is WITHDRAWN together with the claim it supported, that the Netherlands joins the
 mortgage-application register as one of two registers in which population history
-dates the schema event correctly on its own. The test is now implemented in
+dates the schema event correctly on its own [that claim is withdrawn]. The test is now implemented in
 `code/9x_redteam_fixes.py` (`fix3_dutch_backward_test`) and it fails:
 
 - the field set attributed to the event is derived from the register's own
@@ -322,6 +324,7 @@ around it: WEAKENED, in three specific ways that the abstract must carry: (i) tw
 of the four Freddie instrument births, including the UK-M4 exemplar, are
 phenomenon-linked and leave the clean set; (ii) population history alone cannot
 date documented schema events in FOUR of the five registers, not three, once the
+[the four-of-five count is superseded at the v2 adjudication: A3's controlled rerun certifies two failing registers of the four with monthly pre-event history, the French and Dutch registers passing all three dating rules]
 Dutch backward test is actually run, so the audit tool is redefined as a join of
 population histories to release documentation and to any instrument stamp the
 register carries; the one register that passes, HMDA, passes because it has two
@@ -377,6 +380,7 @@ declares the seam in its own dataset titles, which is the best disclosure design
 set, and the demonstration break is still manufactured the moment a user pools by exact
 field name across generations, which published DPE splices do. Inside the new register,
 the census finds six fields born silently AFTER the 2021 re-versioning, with no schema
+[the six-birth census is withdrawn at the v2 adjudication: under A4's composition control two candidates survive, and the silent-birth claim is OVERTURNED]
 annotation: numero_dpe_immeuble_associe, facteur_couverture_solaire_n1,
 cop_generateur_n1_ecs_n1, type_energie_climatisation (all 2022),
 surface_totale_capteurs_pv (2024), nombre_module (2026). Explicit versioning at reform
@@ -489,6 +493,7 @@ while the schema-aware analyst, told by the field-birthday audit that 2014-02 is
 backfill artefact, does not reset. With a post-crisis estimation start (2011-01) and
 the reset acted on at the first origin the paper's own trimming rule admits (2016-06),
 the spurious reset raises one-step RMSFE by 10.5 per cent (n=70, Diebold-Mariano 1.098,
+[the forecasting COST framing is withdrawn at the v2 adjudication: C8 certifies the result as a null, DM 1.1945 under Newey-West lag 4 with MDE_pc 14.78 at 80 per cent power]
 one-sided p about 0.14) and MAFE by 4.3 per cent. The 17.4 per cent previously reported
 (0.02638 aware to 0.03097 naive, n=64, DM 1.577, one-sided p about 0.06) is what the
 unregistered five-observation edge rule gives, and it is now labelled as such rather
@@ -576,8 +581,9 @@ correct. The chronology with full citations and quotes is
   (0 active-assistance loan-months in 308,661,711 loan-months, 2000-01 to 2013-12, Wilson
   95 per cent upper bound ~1.2e-8), already in `results/headline.json`. Only five pre-named
   tests feed the headline, so multiple-testing arithmetic is trivial (Bonferroni at 5
-  leaves all five at the floor); the census battery around them reports F statistics, not
-  p-based counts.
+  leaves all five at the floor) [withdrawn at the v2 adjudication: with the permutation p
+  degenerate by C7 the Bonferroni arithmetic is vacuous and carries no weight]; the census
+  battery around them reports F statistics, not p-based counts.
 - Trimming is applied consistently at 15 per cent (Andrews) across the global, binary-
   segmentation and local sup-F calls (`code/06_headline_break.py`); an earlier version used
   no trimming inside the binseg and local calls. Re-running the local and witness sup-F
@@ -659,35 +665,17 @@ above.
 
 ### Claims withdrawn
 
-1. That the born fields' populated share equals the month's new-method share in all 120
-   months at 0.0000 pp for every one of the ten born fields. Restated to the eight
-   fields, one pattern, for which it holds.
-2. That the Netherlands joins the mortgage-application register as one of two registers
-   in which population history dates the schema event correctly on its own, and the
-   "two of five" count that depended on it. Population history alone is defeated in
-   four of the five registers; the fifth has no pre-event history in which the test
-   could fail.
-3. That the manufactured jumps run from +0.23 to +97.86 pp as one statistic across five
-   registers.
-4. That in all five cleared registers the naive series breaks at the documented schema
-   event. In the mortgage-performance register it breaks at a backfill horizon
-   seventy-nine months before the documented event, which leaves no signature at all.
-5. That the Dutch event supplies the paper's only field death. It supplies the only
-   documented one.
-6. That 59 mortgage-application fields are born at a stroke and that 59 is a floor. The
-   computed counts are 88 new names and 35 disappearing names against 46 and 99 field
-   schemas; the rename adjustment is a documentary judgement and is not implemented.
-7. That two events are classified undocumented. One classification row is.
-8. That the five registers are computed at full file or full register. Four are; the
-   mortgage-performance leg is a full read of 27 origination-year vintages.
-9. That the forecasting headline is +17.4 per cent. Under the paper's own trimming rule
-   the monitor cannot fire until the 2016-06 origin and the headline is +10.5 per cent;
-   +17.4 per cent is what the unregistered five-observation edge rule gives.
-10. That the Dutch register carries one documented schema event and no chronology of its
-    own. It carries five stamped method releases.
-11. That the within-month share defence covers every Dutch measurement. It covers the
-    birth from a structural zero; the death series and the Energieklasse witness are
-    exposed to survivorship reweighting.
+1. Withdrawn: that the born fields' populated share equals the month's new-method share in all 120 months at 0.0000 pp for every one of the ten born fields. Restated to the eight fields, one pattern, for which it holds.
+2. Withdrawn: that the Netherlands joins the mortgage-application register as one of two registers in which population history dates the schema event correctly on its own, and the "two of five" count that depended on it. This file's earlier statement that population history alone is defeated in four of the five registers is itself superseded at the v2 adjudication: A3 certifies two failing registers of the four with monthly pre-event history.
+3. Withdrawn: that the manufactured jumps run from +0.23 to +97.86 pp as one statistic across five registers.
+4. Withdrawn: that in all five cleared registers the naive series breaks at the documented schema event. In the mortgage-performance register it breaks at a backfill horizon seventy-nine months before the documented event, which leaves no signature at all.
+5. Withdrawn: that the Dutch event supplies the paper's only field death. It supplies the only documented one.
+6. Withdrawn: that 59 mortgage-application fields are born at a stroke and that 59 is a floor. The computed counts are 88 new names and 35 disappearing names against the two schemas; at the v2 adjudication the certified minimum over three normalisations is 68 new names (winning rule N-c).
+7. Withdrawn: that two events are classified undocumented. One classification row is.
+8. Withdrawn: that the five registers are computed at full file or full register. Four are; this file's mortgage-performance leg is a full read of 27 origination-year vintages, and the v2 adjudication separately rebuilt all 107 quarterly vintages (2.8 billion loan-months) for its cross-vintage and dating attacks.
+9. Withdrawn: that the forecasting headline is +17.4 per cent, and, at the v2 adjudication, the forecasting COST framing altogether: C8 certifies a null (DM 1.1945, MDE_pc 14.78) and no cost figure of any size is claimed.
+10. Withdrawn: that the Dutch register carries one documented schema event and no chronology of its own. It carries five stamped method releases.
+11. Withdrawn: that the within-month share defence covers every Dutch measurement. It covers the birth from a structural zero; the death series and the Energieklasse witness are exposed to survivorship reweighting.
 
 ### The least-favourable-cut rule, re-run end to end
 
@@ -746,3 +734,126 @@ register is the exception, where the observed 146.6 sits below the sorted series
 The permutation p is therefore retained only as a labelled floor for one register and
 carries no weight of evidence anywhere; the evidence is the documented chronology, the
 structural zero and the magnitude in residual standard deviations.
+
+---
+
+## v2 adjudication (2026-08-06) and the certified claim set
+
+The protocol v2 adversarial adjudication (`attacks/ATTACK-REGISTER-V2.md`, run record
+`attacks/V2-RUN.md`, results object `results/v2_results.json`) pruned this paper's
+record to twelve registered claims and attacked each once under two-sided synthetic
+controls. Where this file and the v2 record disagree, the v2 record governs. The
+manuscript asserts only the certified set below.
+
+Verdicts, mechanical: C1 SURVIVES, C2 SURVIVES, C3 WEAKENED, C4 OVERTURNED,
+C5 OVERTURNED, C6 INADMISSIBLE (untestable), C7 SURVIVES, C8 SURVIVES (null),
+C9 WEAKENED, C10 OVERTURNED, C11 OVERTURNED, C12 OVERTURNED. Under the register's
+paper-level rules the supporting census (C4, C5, C11, C12) is withdrawn, C10's
+chronology-as-citable-appendix is withdrawn, and the paper stands on the certified
+set:
+
+1. Certificate register demonstration (A1): D1 +71.21 pp at 2014-12 on mains_gas_flag
+   (Y-share), witness (mains gas in mainheat_description) -1.89 pp, gap G 69.32 pp;
+   window 36 months either side, pre segment 35 months (extract begins 2012-01).
+2. French register demonstration (A1): D1 +97.86 pp at 2021-07 on
+   surface_habitable_logement pooled by exact name over the three published
+   generations, witness (floor area under either generation's name) -1.51 pp,
+   G 96.35 pp.
+3. Dutch register demonstration (A1): D1 +99.34 pp at 2021-01 on Energiebehoefte,
+   witness (Energieklasse populated share) -1.33 pp, G 98.01 pp. All three A1 field
+   values reproduce the paper's pipeline to two decimal places from an independent
+   rebuild of the population histories (certificate 71.2102, French 97.8606, Dutch
+   99.3376; witnesses -1.8915, -1.5133, -1.3312).
+4. Backfill horizon (A2): all 107 quarterly vintages enumerated from the directory
+   listing and streamed in full (2.8 billion loan-months, 40.2 GB zipped); every one
+   of the 60 vintages originated 1999Q1 to 2013Q4 first populates
+   borrower_assistance_status_code in exactly 2014-01, at loan ages 3 to 180 months;
+   n_distinct = 1, slope b = 0.00 months per origination year. Over all 107 vintages:
+   48 distinct first months, b = 4.93 (95 per cent interval 4.37 to 5.48). The
+   2014-01 onset is the calendar backfill horizon of the September 2020 disclosure
+   (Release 25), not cohort seasoning. Reader validation: pandas and pyarrow readers
+   agree exactly on vintage 2000Q1 (3,831,867 loan-months).
+5. Dating (A3, WEAKENED to m = 2): under three dating rules (first month at or above
+   1 per cent; largest month-on-month change; argmax of single-shift sup-F at 15 per
+   cent trimming) applied to programmatically enumerated candidates (93 certificate
+   columns with 4 event-attributed fields tested, 21/6 mortgage, 217/1 French, 40/10
+   Dutch), the French and Dutch registers pass (all rules date 2021-07 and 2021-01)
+   and the certificate and mortgage-performance registers fail. Certificate:
+   mains_gas_flag and photo_supply dated 2014-12 by all three rules; uprn and
+   uprn_source dated 2012-01, 2012-03 and 2018-07 against the documented 2021-11
+   addition. Mortgage: all six tested fields fail, borrower_assistance_status_code
+   dated 2020-04 by all three rules (the COVID forbearance surge, five months before
+   the September 2020 release), estimated_loan_to_value dated 2017-04 against the
+   October 2018 release, zero_balance_removal_upb dated 1999-01/1999-02/2021-09
+   against April 2020, current_month_modification_cost dated 2010-07/2020-07/2010-11
+   against July 2021, payment_deferral_flag dated 2020-10/2020-07/2020-10 against
+   September 2020. Certified statement, least favourable attribution: population
+   history alone misdates the documented event in at least two of the four registers
+   with monthly pre-event history; under the inclusive attribution (retired fields
+   charged to the event) no register passes (m = 0). The two failing registers are
+   the two whose events are backfilled. HMDA is scored no_power (two annual points).
+6. Degeneracy (A7): r = F_observed / F_sorted = 1.000000 exactly for the three
+   step-from-zero series (certificate sup-F 8,102.0 on 174 months, 2012-01 to
+   2026-06; French 262,398.6 on 229 months, 2006-01 to 2026-08; Dutch 71,311.5 on
+   120 months, 2016-07 to 2026-06), so the observed arrangement attains the
+   permutation supremum and the permutation p is forced to 1/(1+B); the
+   mortgage-performance series gives r = 0.6455 (144.9 against 224.6 on 316 months,
+   1999-06 to 2025-09), so the ratio is not an identity of the code. No break-test
+   inference is offered anywhere in the paper.
+7. Forecasting null (A8): rebuilt under the paper's own 15 per cent trimming rule the
+   monitor first admits the reset at origin 2016-06 (argmax at all 43 remaining
+   origins of 71 scanned); over 70 one-step forecasts (evaluation 2014-02 to
+   2019-12, estimation start 2011-01) the naive pipeline's RMSFE is 10.58 per cent
+   higher (0.02879 against 0.02604), MAFE 4.29 per cent higher, DM 1.1945 with
+   Newey-West lag 4, below 1.645; stationary bootstrap (block 6, 10,000 draws,
+   SEED 0) puts the minimum detectable effect at 80 per cent power at MDE_pc 14.78
+   per cent, inside the 25 per cent informativeness band. Both attack branches
+   exercised: adding 0.006 to the naive absolute error lifts DM to 2.6953; identical
+   pipelines give a zero differential.
+8. HMDA schema census (A9, WEAKENED): new names 88 (rule N-a, raw headers), 74 (N-b,
+   slug), 68 (N-c, slug with derived_-prefixed and _name-suffixed columns dropped
+   from both years); disappearing names 67/53/35; schema sizes 78 (2017 header) and
+   99 (2018); n_new_min = 68, winning rule N-c. The earlier claim of at least 80 is
+   not supported; the certified statement is at least 68 under every normalisation.
+9. Dutch movement census (A6's computed fact, claim C6 untestable): 23 movements of
+   5 pp or more across the 42 columns by single-shift sup-F; every one lies within
+   one month of the register's single chronology entry (the 2021-01 NTA 8800
+   switch); the undocumented movement set is empty, so the stamp-resolution claim C6
+   could not separate its controls (smallest attainable chance p 0.19 on a
+   one-element set) and is reported as untestable, not as supported.
+10. Union pooling (A11's computed parts, claim C11 OVERTURNED): the union-of-names
+    series moves -1.51 pp at 2021-07 (pre mean 100.00, post 98.48), so the
+    manufactured shift is a property of the exact-name pooling rule; but the
+    same-construct validation fails, rel_med 0.305 attained in 2021-08 (median old
+    53.65 m2 on 4,142 values against new 70.0 m2 on 81,147; other transition months
+    0.063, 0.147, 0.132) against a 0.15 threshold, so the union is NOT validated as
+    a repair and construct agreement outside the transition months cannot be bounded
+    by this design.
+
+Overturned supporting numbers, recorded so the withdrawals are auditable: C4 silent
+births k = 2 of 5 candidates surviving the composition control inside the modal
+type_batiment (appartement) over 215 queryable fields screened
+(facteur_couverture_solaire_n1, cop_generateur_n1_ecs_n1); C5 EnergieIndex populated
+on 49.16 per cent of 2,697,082 old-method certificates and 0.00 per cent of
+3,488,611 new-method ones, Energieklasse on 98.31 per cent of new-method ones, so
+the registered completeness claim fails on its old-method branch; C10 q = 9 of 9
+chronology rows without verbatim quote or document date and d = 2 registers with
+contradictory workspace dates; C12 derived lifecycle set of 27 against a coded set
+of 5, symmetric difference j = 24.
+
+Event-date sourcing (closes the C10 production condition for the manuscript): every
+event date the manuscript asserts is cited inline to a primary release document in
+its Section 2.2. Verbatim quotes are carried for the UPRN addition (MHCLG change
+log, November 2021 entry, retrieved 2026-08-12), the Regulation C effective date
+("This rule is effective on January 1, 2018", 80 FR 66128), the arrete's entry into
+force ("Entree en vigueur: 1er juillet 2021", Legifrance) and the NTA 8800 switch
+("Per 1 januari 2021 is de NTA 8800 van kracht", RVO). The Freddie release entries
+are cited to the Release Notes document (retrieved and parsed at reference
+verification; the host rejects plain programmatic fetches, so no verbatim quote is
+reproduced). The one date without a retrieved primary release document is the DAY
+of the certificate go-live (8 December 2014, dated by a secondary practitioner
+notice); the manuscript uses month precision (2014-12), which the register's own
+population history certifies under all three dating rules. The UPRN contradiction
+(November 2020 in SPEC.md and STAGE0.md against November 2021) is resolved: the
+primary source states November 2021, and both planning records now carry dated
+corrections.

@@ -48,7 +48,7 @@ Downloaded one pre year and one post year for one small state (DC): 2017 histori
 
 - 2017 schema: 46 code fields (78 columns including label duplicates, which were excluded).
 - 2018 schema: 99 fields.
-- After conservative harmonisation of 31 documented renames and redefinitions (classified as continuations, which can only shrink the birth count): 40 fields continued, 59 fields born in 2018 at a stroke (5 of them derived_ convenience fields), 5 died (agency_code, application_date_indicator, edit_status, sequence_number, property_type).
+- After conservative harmonisation of 31 documented renames and redefinitions (classified as continuations, which can only shrink the birth count): 40 fields continued, 59 fields born in 2018 at a stroke (5 of them derived_ convenience fields), 5 died (agency_code, application_date_indicator, edit_status, sequence_number, property_type). [The 59 figure is withdrawn: it rested on an unimplemented rename harmonisation; the computed counts are 88 raw new names and a certified minimum of 68 over three normalisations, see the v2 section of RESULTS.md.]
 - Populated shares of headline new fields in the 2018 DC file: applicant_age 1.000, loan_term 0.984, property_value 0.818, interest_rate 0.666, loan_to_value_ratio 0.658, debt_to_income_ratio 0.640, total_loan_costs 0.517, discount_points 0.201.
 
 The largest single instrument change in any credit register shows up exactly as the design needs it: more fields born in one year than existed in the register the year before, with heterogeneous population driven by partial exemptions (an Exempt token share is recorded per field in stage0.json).
@@ -88,7 +88,7 @@ Sampled 7,053,478 rows from the 15 on-disk year files (uniform 93-column schema,
 - mains_gas_flag: 0 per cent (2012, 2013), 3 per cent (2014), 85 to 89 per cent from 2015. A sharp mid-window birth at the 2014/2015 RdSAP boundary.
 - photo_supply: identical pattern (0, 0, 3, then 85 to 86 per cent). A second, simultaneous birth.
 - tenure: 26 per cent (2012), 93 per cent (2013), essentially 100 per cent from 2015. A ramp birth.
-- Instructive negative: uprn and uprn_source are 97 to 99 per cent populated in every lodgement year including 2012, although UPRN was added to the published extract in November 2020. The register backfills publication-time enrichments onto historical certificates, so a field's birth can be a release event invisible in lodgement-year population. The schema chronology must therefore be read against release documentation, not inferred from population alone. This goes straight into the paper's method section.
+- Instructive negative: uprn and uprn_source are 97 to 99 per cent populated in every lodgement year including 2012, although UPRN was added to the published extract in November 2020 [date withdrawn as an error, corrected 2026-08-12: the addition is November 2021 per the MHCLG change log; see the correction note at the foot of this file]. The register backfills publication-time enrichments onto historical certificates, so a field's birth can be a release event invisible in lodgement-year population. The schema chronology must therefore be read against release documentation, not inferred from population alone. This goes straight into the paper's method section.
 
 ## Cross-register Table 1 prototype
 
@@ -103,3 +103,27 @@ Three distinct instrument-event types are already measurable in open data: silen
 - G1: full-file field by calendar-year population matrices for all five cleared registers (the streaming-aggregate pattern); cross-vintage Freddie confirmation; schema chronologies with release-documentation citations, including the EPC backfill finding.
 - User action requested: EP-Online API key (instant, free); on arrival the NL arm reruns this check on the mutation file.
 - Optional strengthening (already listed in WAVE3-INDEX): Fannie Mae Data Dynamics registration adds the sibling US register.
+
+## Correction note, 2026-08-12
+
+This is a dated gate record and is otherwise left as written, following the
+precedent of the 2026-07-30 resolution note above. Two corrections are recorded.
+
+1. UPRN date (check 5). The addition of Unique Property Reference Numbers to the
+   published extract was dated November 2020 above. That was an error, surfaced by
+   the v2 adjudication's documentary sweep (attack A10): the primary source, the
+   MHCLG open-data service's change log
+   (get-energy-performance-data.communities.gov.uk/guidance/changes-to-the-format-and-methodology),
+   dates it to November 2021, verbatim "UPRNs (Unique Property Reference Numbers)
+   were added to the data" (retrieved directly 2026-08-12). The November 2020 figure
+   conflated the extract addition with the separate, earlier fact that assessors
+   began populating UPRNs from AddressBase in September 2020. The check's
+   substantive point, that the fields are backfilled onto lodgements from 2012 and
+   the birth is invisible in population history, is unchanged and is certified at
+   the v2 adjudication (A3: uprn and uprn_source dated 2012-01, 2012-03 and 2018-07
+   by the three rules against the documented 2021-11).
+2. HMDA birth count (check 2). The 59-births figure rested on a rename
+   harmonisation that was never implemented in code and is withdrawn; the computed
+   schema counts are 88 raw new names and 35 disappearing names, with a certified
+   minimum of 68 new names over three pre-registered normalisations (v2 attack A9,
+   winning rule N-c).

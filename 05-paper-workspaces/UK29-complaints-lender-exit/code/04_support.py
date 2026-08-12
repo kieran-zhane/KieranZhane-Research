@@ -122,9 +122,11 @@ out["s1_proxy_arm"] = {
                "threshold), so the naive panel-wide hazard is upside-down. "
                "The >=1,000 cut removes the churn-dominated stratum and the "
                "positive gradient reappears; the remaining label noise "
-               "attenuates that estimate toward zero, so the >=1,000 odds "
-               "ratio is a lower bound on the true-exit gradient and the "
-               "all-events row must never be quoted as an exit hazard."),
+               "plausibly attenuates that estimate toward zero, but the "
+               "selection induced by conditioning on a large final return "
+               "is untested here, so no bound is claimed for the stratum "
+               "and the all-events row must never be quoted as an exit "
+               "hazard."),
 }
 
 # --------------------------------------------------- S2 FCA uphold (Wilson)

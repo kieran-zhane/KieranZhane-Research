@@ -1,8 +1,8 @@
 """UK-26 visual abstract: the corrected position after red-team round 1.
 
 Four panels, every value read from the released JSONs at run time:
-  A  the silence signal across its defensible cuts, with the least favourable
-     (group-level) cut carrying the abstract        results/redteam_fixes.json
+  A  the silence signal across its reported cuts, with the group-level cut
+     carrying the abstract                          results/redteam_fixes.json
   B  the drift null with its MDE, and the one post-review cut that qualifies
      it (accent: it broke the unqualified claim)    results/redteam_fixes.json
   C  the withdrawn Buckingham anecdote, shown as withdrawn, with the firm's
@@ -79,7 +79,7 @@ a.text(0.175, 4.55,
 a.set_xlim(0.13, 0.80)
 a.set_ylim(-0.6, 4.75)
 a.set_xlabel("share silent in the 365 days before the event date", fontsize=8)
-a.set_title("A. What survives: failing reporters go silent, on every cut",
+a.set_title("A. What survives: failing reporters go silent, on every reported cut",
             fontsize=10, loc="left")
 
 # ---- B. the drift null, its MDE, and the cut that qualified it ---------------
@@ -223,8 +223,8 @@ fig.text(0.5, 0.028,
          "groups against 9,888 repaired controls. Open data, SEED=0, reproducible.",
          ha="center", fontsize=7.6, color=MID)
 fig.text(0.5, 0.010,
-         "Accent marks only what failed review or was withdrawn. The abstract quotes "
-         "the least favourable cut on every claim: group-level silence (A) and the "
+         "Accent marks only what failed review or was withdrawn. The abstract carries "
+         "the group-level silence cut with its adversarial sweep range (A) and the "
          "baseline-matched late share (B).",
          ha="center", fontsize=7.6, color=MID)
 

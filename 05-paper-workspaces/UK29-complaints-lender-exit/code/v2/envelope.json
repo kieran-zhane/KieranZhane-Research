@@ -1,0 +1,249 @@
+{
+  "space": {
+    "tool": "candidate_space.py",
+    "version": "1.0",
+    "paper": "UK-29",
+    "claim": "verified-exit odds ratio per sd of log window-adjusted complaints intensity, case-control convention of 03_attack.py",
+    "sources": [
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/uk29lib.py",
+        "sha256": "f3e57fda41111c2f67c4216b36120587a2e34a501299b7422c4ecdab9576f86f",
+        "audited": true,
+        "alias": "uk29lib",
+        "n_lines": 414
+      },
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/02_headline.py",
+        "sha256": "d6c7f95fc3757d77c14f04cbe2d054bea0635061c645a921d9a22abf9b86aee8",
+        "audited": true,
+        "alias": "02_headline",
+        "n_lines": 296
+      },
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/03_attack.py",
+        "sha256": "3bb03bf7f3cf32414129857033b0ecd20e6ad951d35603ccfa5b30caf9b7bab0",
+        "audited": true,
+        "alias": "03_attack",
+        "n_lines": 467
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "D_horizon",
+        "role": "grid",
+        "n_levels": 6,
+        "levels": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "for_loop_levels",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/03_attack.py",
+            "lineno": 162,
+            "detail": "loop over `h`",
+            "source_line": "for h in range(0, 5):"
+          },
+          {
+            "extractor": "for_loop_levels",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/03_attack.py",
+            "lineno": 197,
+            "detail": "loop over `h`",
+            "source_line": "for h in range(0, 6):"
+          },
+          {
+            "extractor": "for_loop_levels",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK29-complaints-lender-exit/code/03_attack.py",
+            "lineno": 212,
+            "detail": "loop over `h`",
+            "source_line": "for h in range(0, 4):"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "counts": {
+      "n_product": 6,
+      "n_admissible": 6,
+      "n_inadmissible": 0,
+      "n_strata": 1,
+      "n_admissible_x_strata": 6,
+      "n_star_cells": 6
+    },
+    "dismissed": {
+      "name:PERIOD_ORDER": "the panel's half-yearly time index (2009-2026), the calendar the data lives on, not an estimator choice",
+      "name:MONTHS": "month-name vocabulary for parsing published reporting-window strings; a parser input, not a specification",
+      "name:FAILED_LENDERS": "the verified exit roster fixed at Stage 0 before any estimation: the event set is an input to the estimand, not a knob of the estimator",
+      "name:FOS_STOP": "stop-word set for FOS business-name normalisation; changes the name join, which stage 1 records as fixed in code and never swept",
+      "kw:header": "pandas read_excel header arguments for the two published workbook layouts; spreadsheet parsing, not specification",
+      "kw:sheet_name": "pandas read_excel sheet selectors for the published workbooks; spreadsheet parsing, not specification",
+      "name:NPERM": "permutation draw count (2,000): resampling effort for the null, not a specification of the point estimate",
+      "kw:method": "optimiser routine names for the same maximum-likelihood logit fit; numerical settings, not specifications",
+      "kw:maxiter": "optimiser iteration caps; numerical settings, not specifications",
+      "name:out": "results-object schema keys (the output dict literal); bookkeeping, not a varying quantity",
+      "kw:ndraw": "permutation draw count for the AUC null; resampling effort, not a specification of the odds ratio",
+      "kw:value_col": "the AUC helper's column argument, called with its default 'z' and with 'uphold_dev' for the companion uphold signal, a different statistic with its own ladder; not a knob of the headline odds ratio",
+      "kw:ctrl": "control-frame argument switching between the full control set and attack 2's restricted frames (big-book, scale/surge coverage); those are attack 2's sub-analyses of different statistics, not cells of the headline sweep",
+      "uk29lib.py:31": "the comprehension iterables (years 2009-2026, h1/h2) that build PERIOD_ORDER, the panel's time index; the calendar, not an estimator choice",
+      "02_headline.py:130": "range(NPERM) permutation-draw loops; resampling effort for the null, not specification",
+      "name:ppi": "results-object schema keys of the PPI-separation block; bookkeeping, not a varying quantity",
+      "name:order": "the SURVIVES/WEAKENED/OVERTURNED verdict ordering map; bookkeeping for the attack verdict, not a specification",
+      "kw:ignore_index": "pandas concat argument at two call sites; frame plumbing, not a specification choice"
+    },
+    "audit_off_reasons": {},
+    "unclaimed_constructs": [],
+    "limitations": {
+      "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+      "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+      "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+      "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+      "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+      "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+    }
+  },
+  "extremes": {
+    "claims": [
+      {
+        "paper": "UK-29",
+        "claim": "verified-exit odds ratio per sd of log window-adjusted complaints intensity, case-control convention of 03_attack.py",
+        "n_cells_evaluated": 6,
+        "n_cells_admissible": 6,
+        "n_cells_in_product": 6,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 1.705957107232186,
+        "winning_cell": {
+          "D_horizon": 5
+        },
+        "winning_cell_label": "D_horizon=5"
+      },
+      {
+        "paper": "UK-29",
+        "claim": "verified-exit odds ratio per sd of log window-adjusted complaints intensity, case-control convention of 03_attack.py",
+        "n_cells_evaluated": 6,
+        "n_cells_admissible": 6,
+        "n_cells_in_product": 6,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 7.914649890271509,
+        "winning_cell": {
+          "D_horizon": 1
+        },
+        "winning_cell_label": "D_horizon=1"
+      }
+    ],
+    "min": {
+      "value": 1.705957107232186,
+      "winning_cell": {
+        "D_horizon": 5
+      },
+      "winning_cell_label": "D_horizon=5"
+    },
+    "max": {
+      "value": 7.914649890271509,
+      "winning_cell": {
+        "D_horizon": 1
+      },
+      "winning_cell_label": "D_horizon=1"
+    },
+    "n_cells_evaluated": 6,
+    "n_cells_admissible": 6,
+    "n_cells_in_product": 6,
+    "n_cells_skipped": 0,
+    "skipped_reasons": {},
+    "star_comparison": {
+      "base_cell": "D_horizon=0",
+      "n_star_cells_evaluated": 6,
+      "n_product_cells_evaluated": 6,
+      "star_share_of_space": 1.0,
+      "star_min": 1.705957107232186,
+      "star_min_cell": "D_horizon=5",
+      "star_max": 7.914649890271509,
+      "star_max_cell": "D_horizon=1",
+      "true_min": 1.705957107232186,
+      "true_min_cell": "D_horizon=5",
+      "true_max": 7.914649890271509,
+      "true_max_cell": "D_horizon=1",
+      "true_min_outside_star": false,
+      "true_max_outside_star": false,
+      "min_understated_by": 0.0,
+      "max_understated_by": 0.0
+    }
+  },
+  "per_cell": {
+    "0": {
+      "value": 6.611197000671833,
+      "h": 0,
+      "or_per_sd": 6.611197000671833,
+      "beta": 1.8887647268292338,
+      "cluster_se": 0.44764574047045785,
+      "wald_p": 2.450303126702159e-05,
+      "events": 12,
+      "rows": 2563
+    },
+    "1": {
+      "value": 7.914649890271509,
+      "h": 1,
+      "or_per_sd": 7.914649890271509,
+      "beta": 2.068715458655522,
+      "cluster_se": 0.4242130715675213,
+      "wald_p": 1.0793257075463961e-06,
+      "events": 12,
+      "rows": 2563
+    },
+    "2": {
+      "value": 5.431165565873025,
+      "h": 2,
+      "or_per_sd": 5.431165565873025,
+      "beta": 1.6921537639264719,
+      "cluster_se": 0.3241529220438845,
+      "wald_p": 1.7869821458880287e-07,
+      "events": 12,
+      "rows": 2563
+    },
+    "3": {
+      "value": 4.941430363854921,
+      "h": 3,
+      "or_per_sd": 4.941430363854921,
+      "beta": 1.5976548366281431,
+      "cluster_se": 0.3415097986282308,
+      "wald_p": 2.893889242697393e-06,
+      "events": 11,
+      "rows": 2562
+    },
+    "4": {
+      "value": 3.1242693412685405,
+      "h": 4,
+      "or_per_sd": 3.1242693412685405,
+      "beta": 1.1392004450562927,
+      "cluster_se": 0.32451568893273036,
+      "wald_p": 0.00044732640294481115,
+      "events": 11,
+      "rows": 2562
+    },
+    "5": {
+      "value": 1.705957107232186,
+      "h": 5,
+      "or_per_sd": 1.705957107232186,
+      "beta": 0.5341263064510615,
+      "cluster_se": 0.2871509459781531,
+      "wald_p": 0.06287293989480636,
+      "events": 7,
+      "rows": 2558
+    }
+  },
+  "reproduction_guard": {
+    "0": 6.611197000671833,
+    "1": 7.914649890271509,
+    "2": 5.431165565873025,
+    "3": 4.941430363854921,
+    "4": 3.1242693412685405
+  }
+}

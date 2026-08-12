@@ -33,7 +33,7 @@
         165
       ]
     },
-    "caveat": "Disappearance from the published sheet is an exit PROXY contaminated by the FCA publication threshold: Stage-0 C8 measured 102 of 315 firms (32.4 per cent) disappearing and reappearing inside the panel. On the raw labels the complaints gradient REVERSES (small books drop below the threshold), so the naive panel-wide hazard is upside-down. The >=1,000 cut removes the churn-dominated stratum and the positive gradient reappears; the remaining label noise attenuates that estimate toward zero, so the >=1,000 odds ratio is a lower bound on the true-exit gradient and the all-events row must never be quoted as an exit hazard."
+    "caveat": "Disappearance from the published sheet is an exit PROXY contaminated by the FCA publication threshold: Stage-0 C8 measured 102 of 315 firms (32.4 per cent) disappearing and reappearing inside the panel. On the raw labels the complaints gradient REVERSES (small books drop below the threshold), so the naive panel-wide hazard is upside-down. The >=1,000 cut removes the churn-dominated stratum and the positive gradient reappears; the remaining label noise plausibly attenuates that estimate toward zero, but the selection induced by conditioning on a large final return is untested here, so no bound is claimed for the stratum and the all-events row must never be quoted as an exit hazard."
   },
   "s2_fca_uphold": {
     "exiter_pooled": 0.25549872099807025,

@@ -1,0 +1,110 @@
+{
+  "paper": "UK-33",
+  "tool": "candidate_space.py v1.0",
+  "claim": "K3 detectability bound: max tau-b over the derived grid of harmonised specifications, manuscript Table 6",
+  "validation_gate": {
+    "n_admissible_equal": true,
+    "max_equal": true,
+    "min_equal": true,
+    "restricted_n_equal": true,
+    "restricted_max_equal": true,
+    "recorded_argmax_attains_tool_max": true,
+    "n_cells_tied_at_max": 64,
+    "all_tied_max_cells_have_F_FR1_rest0": true,
+    "ok": true
+  },
+  "full_space": {
+    "n_product": 448,
+    "n_admissible": 448,
+    "n_evaluated": 368,
+    "n_skipped": 80,
+    "skip_reasons": {
+      "tau-b undefined: incidence constant across regimes (tie-degenerate cell)": 80
+    },
+    "max": {
+      "tau": 0.5774,
+      "p_exact": 0.166667,
+      "cell": {
+        "D_denominator": "active",
+        "D_event_def": "broad",
+        "D_conf_floor": "gazette",
+        "D_fuel": "electricity",
+        "D_exposure": "momentum_gap_lag",
+        "D_date_basis": "as_recorded"
+      },
+      "F": {
+        "CZ": 0,
+        "DE": 0,
+        "ES": 0,
+        "FR": 1,
+        "GB": 0,
+        "NL": 0
+      }
+    },
+    "min": {
+      "tau": -0.4303,
+      "p_exact": 0.9,
+      "cell": {
+        "D_denominator": "active",
+        "D_event_def": "broad",
+        "D_conf_floor": "gazette",
+        "D_fuel": "gas",
+        "D_exposure": "momentum_gap_12m",
+        "D_date_basis": "as_recorded"
+      },
+      "F": {
+        "CZ": 5,
+        "DE": 0,
+        "ES": 3,
+        "FR": 0,
+        "GB": 0,
+        "NL": 0
+      },
+      "n_cells_at_min": 32
+    }
+  },
+  "restricted_all_six_nonzero": {
+    "n_evaluated": 8,
+    "max": {
+      "tau": 0.4667,
+      "p_exact": 0.136111,
+      "cell": {
+        "D_denominator": "active",
+        "D_event_def": "narrow",
+        "D_conf_floor": "press",
+        "D_fuel": "any",
+        "D_exposure": "momentum_gap_12m",
+        "D_date_basis": "undated_in"
+      },
+      "F": {
+        "CZ": 14,
+        "DE": 7,
+        "ES": 3,
+        "FR": 1,
+        "GB": 27,
+        "NL": 9
+      }
+    },
+    "min": {
+      "tau": -0.0667,
+      "p_exact": 0.640278,
+      "cell": {
+        "D_denominator": "active",
+        "D_event_def": "narrow",
+        "D_conf_floor": "press",
+        "D_fuel": "any",
+        "D_exposure": "momentum_gap_lag",
+        "D_date_basis": "undated_in"
+      },
+      "F": {
+        "CZ": 14,
+        "DE": 7,
+        "ES": 3,
+        "FR": 1,
+        "GB": 27,
+        "NL": 9
+      }
+    }
+  },
+  "star_coverage_note": "a one-at-a-time star through the A3 argmax cell touches 14 of 448 admissible cells"
+}

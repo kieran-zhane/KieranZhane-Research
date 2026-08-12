@@ -72,9 +72,13 @@ seeded bootstrap 95 per cent interval of -2.5 to +2.5 days. The late-share
 metric gives 28/55 = 0.509 (Wilson 0.381 to 0.636), median paired difference
 +0.25 points (bootstrap -2.5 to +5.0).
 
-Minimum detectable effect, as the null claim requires: with 55 events the sign
-statistic detects a true exceedance share of 0.685 (equivalently 0.315) at 80 per
-cent power and 5 per cent two-sided.
+Minimum detectable effect, as the null claim requires: the normal-approximation
+fixed point gives 0.685 (equivalently 0.315) at 55 events. The exact two-sided
+binomial calculation, adopted at the protocol v2 round (`code/v2/_a2.json`),
+gives a rejection region of k <= 19 or k >= 36 at n = 55 (size 0.0300), exact
+power 0.7395 at a true share of 0.685, an exact 80 per cent MDE of 0.697 at 55
+events (0.698 at the group-level 49), and 0.725 under a seeded permutation over
+the 49 corporate-group blocks. Exact values are the quoted ones.
 
 The pre-specified cut table, recomputed on the repaired pool
 (`9x_redteam_fixes.py`, `rt3_after_pool_C`):
@@ -179,15 +183,28 @@ collapse to 55.
   silent (Wilson 0.381 to 0.636) against a matched-control mean of 0.256 (pooled
   0.273). Risk ratio 1.99 against the mean rate, 1.87 against the pooled rate;
   Newcombe difference +0.236 (+0.108 to +0.363); 0 of 10,000 seeded draws reach
-  the observed count. This is the least favourable defensible silence cut and
-  the abstract quotes it.
+  the observed count. This is the cut the abstract quotes; its earlier
+  superlative label is withdrawn (see the protocol v2 round below) and the
+  abstract carries the v2 sweep range beside it.
 - Second-stage events excluded (any event whose group has a strictly earlier
   in-sample event; their pre-event silence windows can postdate the group's own
   published failure, which is survivorship mechanics, not early warning): 9
   events out, 31/59 = 0.525 silent, risk ratio 2.04 (mean) / 1.92 (pooled),
   simulation p below 0.0001.
+- v2 cut-space sweep (A4, `code/v2/_a4.json`): 648 cells crossing three
+  de-duplication levels, three control pools, three matching rules, a tenure
+  floor of four reports, a 30-day event-date shift, silence windows of 183, 365
+  and 548 days and duty thresholds of 550 and 730 days. Pooled risk ratio 1.55
+  to 2.94 over the 648 cells; seven cells, all sector-matched-events cells at
+  the 548-day window under the 30-day shift (five of the seven on the
+  pre-repair pool), have difference intervals covering zero; the minimum-ratio
+  cell (17/47 = 0.362 against pooled 0.233, ratio 1.55, sim p 0.024) is not one
+  of the seven. The registered condition fired, so the earlier superlative
+  label for the group-level cut ("least favourable defensible") is withdrawn
+  and the sweep range is reported wherever the group-level cut appears.
 - Group de-duplicated drift (one event per group, ties broken against the null
-  claim): 26/49 = 0.531 (Wilson 0.394 to 0.663), MDE 0.695. Unchanged as a null.
+  claim): 26/49 = 0.531 (Wilson 0.394 to 0.663), exact MDE 0.698 (normal
+  approximation 0.695). Unchanged as a null.
   The three McColl entities in the eligible 55 carry literally identical
   within-firm changes (+2.5 on average days), so de-duplication matters for the
   independence assumption even where the point estimate barely moves.
@@ -274,15 +291,21 @@ everywhere and only modestly elevated among failing reporters: the ISG anecdote
 now has a panel statistic, and it carries the mechanism as a contributor, not a
 distinctive marker.
 
-## Finding 5 - failing reporters do not fade out through nil returns; they stop filing outright
+## Finding 5 - the nil-return taper distinguishes nothing; exit on both sides is silence
 
 The last pre-event filed report is a nil return for 0 of 55 eligible failed
 reporters (Wilson upper bound 0.065) against a matched-control rate of 0.011 at
-the same cutoff. Exit from the disclosure record ahead of failure is abrupt
-silence, not a taper through no-payments returns. Caveat from the nil-validity
-audit (`rt5`): 8,103 nil-flagged reports carry values on both signal fields, so
-the flag itself is unreliable as filed, and this finding is about the flag as
-filed.
+the same cutoff. The v2 contrast attack (A6, `code/v2/_a6.json`) makes the null
+explicit: P(0 of 55) under the matched-control rate is 0.564 (0.477 pooled,
+0.563 Poisson binomial), the Newcombe difference is -0.013 (-0.014 to +0.052),
+and the control rate would have to exceed 0.053 for a zero count to be
+surprising at the 5 per cent level. The taper is therefore not claimed as a
+distinguishing behaviour of failing firms (the earlier framing of the zero
+count as a contrast with tapering is withdrawn); what stands is that exit from
+the disclosure record, on both sides, is silence rather than a taper through
+no-payments returns. Caveat from the nil-validity audit (`rt5`): 8,103
+nil-flagged reports carry values on both signal fields, so the flag itself is
+unreliable as filed, and this finding is about the flag as filed.
 
 ## Finding 6 - autopsies: ISG replays the panel; Buckingham is the miss case; Carillion is absent by construction
 
@@ -348,7 +371,11 @@ Before/after, in the order of severity assigned by the review:
    company number without name matching. Pool: 10,080 to 9,888. Effect:
    headline unchanged at 30/55 = 0.545; cut range moves from 0.491-0.564 to
    0.509-0.564; silence risk ratio moves from 2.02 to 2.10 (mean-rate
-   denominator); levels and nil-taper unchanged. The contamination had
+   denominator; the mean control rate falls from 0.269 to 0.260, the pooled
+   rate from 0.286 to 0.278, the pooled-rate ratio rises from 1.90 to 1.96,
+   and the Newcombe difference from +0.258 to +0.266, per
+   `results/attack_cessation.json` against `rt3_silence_pool_C`); levels and
+   nil-taper unchanged. The contamination had
    attenuated the paper's own findings, exactly as the referee predicted. A
    further cut excluding dissolved reporters from the pool (9,379 controls)
    moves the silence risk ratio to 2.18 and nothing else materially.
@@ -357,7 +384,8 @@ Before/after, in the order of severity assigned by the review:
    deterministic rules, including one (Spicers/OfficeTeam) the review missed.
    Group-level silence (28/55 = 0.509, risk ratio 1.87 against the pooled
    control rate, difference +0.236, interval +0.108 to +0.363) is now the
-   abstract-carrying silence number under the standing least-favourable rule.
+   abstract-carrying silence number; its superlative label was later withdrawn
+   at the protocol v2 round and the v2 sweep range is carried beside it.
    Second-stage exclusion (9 events) gives 31/59 = 0.525, risk ratio 1.92
    (pooled): the survivorship-mechanics objection does not overturn the signal.
 3. Buckingham anecdote (verifier M1, confirmed). Withdrawn and corrected; see
@@ -402,6 +430,63 @@ implicit independence of the 69 events. The composite silent-or-deteriorating
 margin (0.735) is removed from the manuscript as uninterpretable. Where the
 review was itself wrong is recorded in
 `manuscript/response-to-reviewers.md`.
+
+---
+
+## Protocol v2 round (August 2026)
+
+Eight attacks were registered in `attacks/ATTACK-REGISTER-V2.md`, run in
+`code/v2/` and adjudicated in `attacks/V2-ADJUDICATION.md` on an independent
+rebuild that reproduced every checked number (16 of 16 drift cells, 6 of 6
+silence cells, all 14 Table 1 rows, all four level rows). Consequences carried
+into the manuscript:
+
+- A2 (exact power). Exact two-sided power at 0.685 is 0.7395 at n = 55; the
+  exact 80 per cent MDE is 0.697 (0.698 at n = 49) and 0.725 under the
+  group-block permutation. The 80-per-cent claim at 0.685 is withdrawn; the
+  unexcluded range in the manuscript is 0.5 to 0.70, or 0.725 respecting
+  blocks.
+- A4 (silence cut space). See Finding 2a: ratio 1.55 to 2.94 over 648 cells,
+  seven corner cells covering zero; superlative label withdrawn.
+- A5 (trait or signal). Silence is a pre-failure signal, not a fixed filing
+  trait: the group-level difference decays from +0.236 at the event to +0.086
+  three years out (7/38 silent, pooled control rate 0.098, interval -0.006 to
+  +0.236, sim p 0.133), 0.366 of its at-event value, while the pooled ratio
+  stays flat (1.87 at the event, 1.88 three years out) because the control
+  rate falls with distance from the event. Scale dependence is stated in the
+  manuscript beside the ratio.
+- A6 (nil taper). See Finding 5: P(0 of 55) = 0.564 under the matched-control
+  rate; the zero count distinguishes nothing.
+- A7 (size-and-age comparator) and A8 recovery leg and A3 (drift cut space):
+  inadmissible as registered (falsification controls not constructible), so
+  those claims are UNTESTED, and the manuscript says the comparator is
+  untested rather than defended.
+- Entity-level silence ranges, denominators separated: pooled 1.92 to 2.17 and
+  mean-rate 2.04 to 2.18 across the entity cuts (established filers 2.50
+  pooled, 2.60 mean).
+- Envelope check (`attacks/ENVELOPE-CHECK.md`, `code/v2/_envelope.json`). The
+  space derived from the pipeline's own code is metric x cutoff_mode, four
+  cells; the silence statistic is flat over it (share 0.509, pooled rate
+  0.273, ratio 1.87 in every cell, winning cell D_metric=avg_days,
+  D_cutoff=event, identical in all four). The four governing thresholds
+  (SILENCE_DAYS 365, DUTY_ESTABLISHED_DAYS 550, COHORT_DAYS 366, MIN_CONTROLS
+  5) are single constants the pipeline never sweeps: 28/55 and 0.273 are
+  single-cell results with respect to them, the A4 sweep bounds the window and
+  duty dimensions on its own grid, and nothing bounds the cohort window or the
+  minimum-control rule.
+
+Six claims were withdrawn at this round; the withdrawn strings, one per line
+(sweep patterns live in `attacks/WITHDRAWN.txt`):
+
+- withdrawn: "purged of every identifiable within-window failure" (the pool
+  screens reach only the bounded Gazette record and the insolvency-adjacent
+  statuses; 509 pool members are absent from the snapshot).
+- withdrawn: the claim that the design "detects a true share of 0.685 at 80 per cent power".
+- withdrawn: the range in which "0.5 and 0.68 remain unexcluded" (now 0.5 to 0.70, or 0.725 on blocks).
+- withdrawn: "the least favourable defensible cut" label for the group-level silence cut.
+- withdrawn: the nil-taper contrast as a distinguishing behaviour ("they stop outright").
+- withdrawn: the mixed-denominator "entity-level 1.96 to 2.18" range (pooled and mean now separated).
+- withdrawn: the response document's "twelve cuts spanning 0.510 to 0.564" (correct: eight primary-metric cuts, 0.510 to 0.545).
 
 ---
 

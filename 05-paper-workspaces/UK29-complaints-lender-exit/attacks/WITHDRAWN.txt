@@ -1,0 +1,13 @@
+# UK-29 withdrawn claims: literal strings that must survive nowhere in the live
+# workspace. Sources: the round-1 red team (RESULTS.md, Red-team corrections),
+# the protocol-v2 adjudication (attacks/V2-ADJUDICATION.md sections 4 and 5),
+# and the stage-2 envelope check (attacks/ENVELOPE-CHECK.md).
+outside the permutation null at every horizon
+predates any public distress
+the claims-management contamination story is tested and fails
+3.12 at the strictest
+Both components carry independent signal
+least favourable pre-specified robustness cut
+the abstract quotes the least favourable
+lower bound on the true-exit gradient
+twice the six-month naming floor on any window

@@ -1,0 +1,69 @@
+# UK-39 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/ and audit/ are
+# the audit trail and pass by rule; everywhere else a hit fails unless a
+# withdrawal marker sits on the line or on either neighbouring line.
+#
+# Written 2026-08-12 by the ANALYST (manuscript rebuild), BEFORE any sweep was
+# run, from the withdrawal target list of the v2 adjudication
+# (attacks/V2-RUN.md section 6): the supporting census is withdrawn (C4 silent
+# French births, C5 Dutch retirement completeness, C11 the union repair, C12 the
+# mechanised lifecycle rule), C10's chronology-as-citable-appendix is withdrawn,
+# the C3 four-of-five dating count is superseded by the certified two-of-four,
+# the C9 census is 68 new names and not 80 and not 59, the forecasting COST
+# framing is replaced by the C8 null, and the permutation-p and Bonferroni
+# apparatus is withdrawn as evidence (C7 degeneracy).
+#
+# NOT listed bare, deliberately, with the reason:
+#   "15.25", "0.23", "17.4", "10.5" - correct computed magnitudes that remain in
+#   dated records as history; what is withdrawn is their use as demonstration
+#   rows or cost headlines, which the phrase forms below catch.
+#   "88 new names" - a certified computed count under rule N-a, printed beside
+#   the certified minimum of 68; not withdrawn.
+#   "union" alone and "surface_habitable_logement" - the A1 French demonstration
+#   and its witness are certified; only the same-construct repair reading of the
+#   union is withdrawn, which the phrase forms below catch.
+
+# ---- C4 (OVERTURNED): the silent-birth census ----
+six fields born silently
+at least five silent mid-version births
+at least five fields in the post-2021 French register
+
+# ---- C5 (OVERTURNED): Dutch retirement completeness ----
+at least 95 per cent of old-method
+retirement is complete within the instrument
+
+# ---- C11 (OVERTURNED): the union repair as a validated same-construct join ----
+carry the same construct on the transition months
+removed by the correct join
+validated as a same-construct join
+
+# ---- C12 (OVERTURNED): the mechanised lifecycle rule ----
+to within one field of the paper's coding
+lifecycle screening is necessary and can be mechanised
+
+# ---- C10 (OVERTURNED): the chronology as a documented citable appendix ----
+citable data appendix
+documented citable appendix
+
+# ---- C3 superseded count (certified: two of the four with monthly history) ----
+four of the five registers
+dates the schema event correctly on its own
+
+# ---- C9 superseded counts (certified minimum: 68, winning rule N-c) ----
+59 fields born
+at least 80 field names
+
+# ---- forecasting cost framing (replaced by the C8 null) ----
+headline is +17.4
+raises one-step RMSFE by 10.5
+raises one-step forecast error for the serious-delinquency rate
+
+# ---- permutation p and Bonferroni as evidence (C7: degenerate) ----
+0.0001 at the floor in all four
+Bonferroni at 5
+
+# ---- programme novelty rule ----
+first cross-register quantification
+first cross-register, cross-country quantification

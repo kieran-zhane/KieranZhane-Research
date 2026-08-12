@@ -1,0 +1,46 @@
+# UK-26 withdrawn claims, as literal strings, for the repository-wide sweep.
+#
+# One pattern per line, matched case-insensitively as a literal substring after
+# quote and dash normalisation. Files under attacks/, red-team/, audit/ and
+# references/ are the audit trail and pass by rule; everywhere else a hit fails
+# unless a withdrawal marker sits on the line or on either neighbouring line.
+#
+# Written 2026-08-12 by the ANALYST (envelope stage), from the adjudicated v2
+# round (attacks/V2-ADJUDICATION.md section 4, WITHDRAWN (6)) and the envelope
+# check (attacks/ENVELOPE-CHECK.md). Round-1 withdrawals (the Buckingham
+# anecdote, "visibly non-compliant", the only-interval claim, the 0.735
+# composite) are NOT listed: their only remaining occurrences are quotations
+# inside the withdrawal records of the manuscript, RESULTS.md and the response
+# letter, each already carrying its own in-text withdrawal marker, and listing
+# them would flag the records that retire them.
+#
+# NOT listed bare, deliberately, with the reason:
+#   "0.509", "0.273", "1.87" - the group-level numbers are correct and remain
+#   the abstract carrier; what was withdrawn is the superlative LABEL, caught
+#   by the phrase pattern below.
+#   "0.685" alone - correct as the normal-approximation fixed point and still
+#   printed as such; the phrase pattern catches only its promotion to an
+#   achieved 80 per cent power claim.
+
+# ---- V2-ADJUDICATION section 4, WITHDRAWN (6) ----
+# 1. The control-pool purge overclaim (509 absent members; struck-off failures
+#    invisible to both screens).
+purged of every identifiable within-window failure
+# 2. The power claim at 0.685, and section 5.1's unexcluded range (exact power
+#    at 0.685 is 0.7395; exact 80 per cent MDE 0.697; 0.725 on group blocks).
+share of 0.685 at 80 per cent power
+0.68 remain unexcluded
+# 3. The silence superlative (A4: seven of 648 cells carry difference
+#    intervals covering zero, so no least-favourable-defensible claim stands).
+the least favourable defensible
+# 4. The nil-taper contrast as a distinguishing behaviour (A6: P(0 of 55) =
+#    0.564 under the matched-control rate).
+never taper through nil returns
+they stop outright
+stop filing outright
+# 5. The mixed-denominator entity-level range (pooled 1.92 to 2.17 and
+#    mean-rate 2.04 to 2.18 are now separated).
+entity-level 1.96 to 2.18
+# 6. The response document's cut count (eight primary-metric cuts spanning
+#    0.510 to 0.545).
+twelve cuts spanning

@@ -1,261 +1,238 @@
-# UK-33 RESULTS - Europe's 2021-22 retail energy supplier-failure census and the cross-regime incidence-gradient test (G1+G2)
+# UK-33 RESULTS - the v2 certified claim set: a harmonised supplier-failure registry with measured recall, and the arithmetic limits of cross-regime incidence comparison
 
-All numbers below are computed by the pipeline in `code/` on real downloaded data,
-with provenance in `data/raw/MANIFEST.md`. Nothing is estimated, assumed or carried
-over from Stage 0 without recomputation. Run 2026-07-24, SEED=0, deterministic; the
-full pipeline was re-run end to end after completion and every results JSON and every
-processed CSV reproduced byte-identically. There are no stochastic elements: the
-cross-regime inference is exact (all 720 permutations of six regime labels).
+This file is the certified results record after the v2 adversarial round of
+2026-08-06 (attacks/ATTACK-REGISTER-V2.md, attacks/V2-RUN.md, code/v2/,
+results/v2_results.json). It supersedes the v1 results record of 2026-07-24 in
+full. Six registered claims were tested, each against a two-sided positive
+control gate (a claim-false world the attack must overturn and a claim-true
+world it must let survive); all six attacks were admissible. Verdicts: K4 and
+K6 SURVIVE (both on thin margins, stated below), K2 and K3 are WEAKENED and
+stand only in reduced form, K1 and K5 are OVERTURNED. Everything the v1 record
+asserted beyond this file is withdrawn; the target list is
+attacks/WITHDRAWN.txt and the machine sweep record is
+attacks/v2_withdrawal_sweep.json.
 
-Scripts, run in order: `00_stage0.py` (the gate, unchanged), `01_g1_registry.py`
-(registry amendments: FR naming, the third BE event, customer counts, the DE named
-list), `02_denominators.py` (the harmonised denominator table, one row per
-jurisdiction per definition), `03_exposure.py` (backward-priced-rigidity exposure for
-all six regimes on a single EUR/MWh scale), `04_headline_attack.py` (the named
-statistic then the two pre-specified attacks). Machine-readable outputs:
-`results/g1_registry.json`, `results/g1_denominators.json`, `results/g1_exposure.json`,
-`results/g2_headline.json`; processed tables `data/processed/registry_g1.csv`,
-`denominators.csv`, `exposure_g1.csv`; printed runs under `results/*_run.log`.
-
-Scope carried from Stage 0 and binding on the abstract: this is a measurement-first
-census with a small-N mechanism arm. The cross-regime comparison has six regime
-points and can carry ordinal, case-comparative claims only; the statistical weight of
-any mechanism claim rests on the within-GB retailer-level arm owned in UK-2. The GB
-leg is anchored on the owned UK-2 panel throughout.
-
----
-
-## The statistic named before the attack
-
-Fixed in `code/04_headline_attack.py` before any robustness cut was computed: the
-cross-regime incidence gradient. Formally, the Kendall rank correlation (tau-b)
-between each regime's backward-priced-rigidity exposure (the December 2021 monthly
-day-ahead spot minus the trailing mean over that regime's revenue reset lag, EUR/MWh)
-and its crisis-window failure incidence per active supplier (narrow event definition),
-across the six regimes GB, NL, CZ, ES, DE, FR, with exact permutation inference over
-all 6! = 720 label assignments. The crisis window is 2021-09-01 to 2022-06-30.
-
-The two attacks were pre-specified with it, from the scout file: (1) denominator
-integrity, recomputing the gradient under every computable supplier-population
-definition (active, registered) and both event definitions (narrow, broad), with the
-least favourable cut taken as the abstract's number per the standing rule; (2)
-regime-N honesty, the exact attainable significance floor at n=6 and the statement of
-what claim altitude six points can support.
-
-## Finding 1 (headline) - the gradient is null on its face, and the attack overturns it
-
-Exposure and crisis-window incidence per active supplier, narrow definition:
-
-| regime | exposure (EUR/MWh, gap over reset lag) | reset lag (months) | failures (narrow) | active suppliers | incidence per supplier |
-|---|---:|---:|---:|---:|---:|
-| FR | 184.5 | 12 | 1 | 25 | 4.00 per cent |
-| CZ | 143.0 | 12 | 7 | 102 | 6.86 per cent |
-| DE | 139.2 | 12 | 38 | 1,411 | 2.69 per cent |
-| GB | 130.4 | 6 | 25 | 49 | 51.02 per cent |
-| NL | 115.8 | 6 | 4 | 19 | 21.05 per cent |
-| ES | 45.2 | 0 | 3 | 397 | 0.76 per cent |
-
-Kendall tau = +0.067, exact one-sided permutation p = 0.500 (720 assignments);
-Spearman rho = +0.086. The association is indistinguishable from zero before any
-attack is applied. The exposure order (FR, CZ, DE, GB, NL, ES) and the incidence order
-(GB, NL, CZ, FR, DE, ES) agree only at the bottom (ES lowest in both) and are
-discordant at the top: FR carries the largest rigidity wedge but the second-lowest
-incidence, while GB carries the highest incidence on a middling wedge.
-
-Attack 1 (denominator integrity and event definition), all cuts with exact p:
-
-| event definition x denominator | tau | exact p | incidence ordering |
-|---|---:|---:|---|
-| narrow x active | +0.067 | 0.500 | GB > NL > CZ > FR > DE > ES |
-| narrow x registered | -0.067 | 0.640 | GB > NL > CZ > DE > FR > ES |
-| broad x active | +0.067 | 0.500 | GB > NL > CZ > FR > DE > ES |
-| broad x registered | -0.067 | 0.640 | GB > NL > CZ > DE > FR > ES |
-| narrow x active, DE = named press list (13) | +0.067 | 0.500 | (DE numerator sensitivity) |
-| broad x active, ES = 22 CNMC cessations cal-2021 | -0.200 | 0.765 | (ES numerator sensitivity) |
-
-The sign of the gradient depends only on whether the denominator is the active or the
-registered supplier count, and no cut reaches significance in either direction. The
-least favourable computable cut is tau = -0.200, exact p = 0.765. Under the standing
-least-favourable-cut rule this is the abstract's number: there is no cross-regime
-incidence gradient.
-
-Attack 2 (regime-N honesty). The exact null distribution of tau over the 720
-assignments requires tau to reach +0.600 for one-sided p <= 0.05; the minimum
-attainable p at n=6 is 0.00139 (a single uniquely extreme ordering). The observed
-headline tau of +0.067 sits at the 50th percentile of its own null. Six regime points
-cannot support a regression-grade gradient claim at any observable tau below the 0.05
-threshold, and the design was pre-registered to say so.
-
-Attack outcome: OVERTURNED. The named statistic is null on its face (+0.067, p 0.500),
-flips to negative under the least favourable denominator/definition cut (-0.200,
-p 0.765), and could not have reached significance at n=6 in any case. This is the
-pre-registered alternative from UK-2 realised out of sample: the cross-jurisdiction
-per-supplier failure incidence does not line up with backward-priced revenue rigidity.
-
-## Finding 2 - the one ordinal fact that survives every harmonised cut
-
-Under all four harmonised crisis-attributable definitions (narrow and broad event, by
-active and by registered denominator), the spot-indexed regime ES has the lowest
-failure incidence per supplier of the six (0.6 to 0.8 per cent against 2.7 to 51 per
-cent for the others). ES is the regime whose regulated retail price (PVPC) tracked the
-wholesale spot at near-zero lag, so its retail books were never squeezed by a
-backward-priced tariff during the ramp. This is the single directional prediction of
-the backward-pricing mechanism that survives at the cross-regime level, and it is an
-ordinal fact, not a gradient. It reverses only if ES's whole-market annual cessation
-churn (22 CNMC cessations for calendar 2021, including voluntary exits) is substituted
-for the three crisis-attributable disqualification-and-transfer orders, which is the
-ES = 22 stress cut recorded in Finding 1; on the like-for-like crisis-attributable
-count ES is unambiguously lowest.
-
-## Finding 3 - the mechanism lives at the within-GB retailer level, and the census is consistent with it
-
-The cross-regime null is not evidence against the backward-pricing mechanism; it is
-what the mechanism predicts once the design is honest about n. The statistical weight
-sits in the owned within-GB retailer-level arm (UK-2 RESULTS.md): the design-free
-price-momentum margin carries a supplier-failure hazard of 1.665 to 1.679 (p < 0.001)
-even when the 2021-22 crisis window is excluded entirely, while the cap-specific
-residual of the regulated allowance carries no independent hazard signal (HR 0.90,
-95 per cent CI 0.51 to 1.57, p = 0.70). UK-2's own red team already established that
-the mechanism is backward-priced revenue rigidity in general, of which the GB price
-cap is one instance and not the cause. UK-33 finds the same thing internationally: the
-rule a jurisdiction ran mattered only through the repricing lag it imposed, and once
-regimes are ordered by that lag the per-supplier failure count does not follow it,
-because the per-supplier count is dominated by other cross-country structure (Finding
-4). The regime-lag scaling does not rescue the gradient: the lag-free 12-month
-momentum gap gives tau = +0.333 (exact p = 0.235), still null, and it moves ES off the
-bottom, so it is weaker on the one surviving fact, not stronger.
-
-## Finding 4 - why the per-supplier gradient cannot hold: the denominator dominates
-
-The per-supplier incidence is a story about registry structure, not about rigidity.
-Germany recorded more absolute crisis failures than Great Britain (38 electricity
-suppliers whose customers were involuntarily switched in 2021, against 25 GB domestic
-failures in the window), yet its per-supplier incidence is one-nineteenth of GB's
-(2.69 against 51.02 per cent) because the German notification regime carries about
-1,411 electricity suppliers against about 49 active GB domestic suppliers. Supplier
-populations differ across these jurisdictions by more than an order of magnitude (GB
-49, NL 19, FR 25, CZ 102, ES 397, DE 1,411 active), and that spread swamps any
-exposure ordering in the per-supplier rate. This is exactly the denominator-integrity
-concern named in advance, and it is why the paper never lets a headline rest on the
-per-supplier rate: the harmonised denominator table `data/processed/denominators.csv`
-ships all three definitions per jurisdiction with per-row source notes and explicit
-harmonisation gaps (for example the German notification regime has no licence register,
-so registered equals active by construction, and the same for CZ and GB in the owned
-panel).
-
-## Finding 5 (RQ1) - the census artefact, which stands either way the mechanism test lands
-
-The first harmonised cross-jurisdiction failure registry now exists on disk as
-`data/processed/registry_g1.csv`: 191 events across six census jurisdictions, each row
-carrying an event type, a fuel, date semantics (failure date, licence-withdrawal date,
-DPI-proxy, or gazette date, kept distinct), a per-event source and a graded confidence
-field (owned_census 56, gazette 70, register 28, register_snapshot 21, press 13,
-regulator_news 2, official_list-plus-press 1).
-
-| jurisdiction | events | dated | with customer count | date semantics |
-|---|---:|---:|---:|---|
-| GB | 56 | 56 | 51 | failure dates, owned UK-2 census |
-| ES | 69 | 69 | 0 | BOE disqualification and customer-transfer order dates |
-| NL | 28 | 28 | 2 | ACM licence-withdrawal (ingetrokken) dates |
-| CZ | 21 | 21 | 1 | ERU ceased-supplier list; DPI-end-minus-six-months failure proxy |
-| DE | 13 | 0 | 0 | press-grade named list, undated, bounded by the BNetzA aggregate |
-| FR | 1 | 1 | 0 | Hydroption SAS, Toulon court liquidation 2021-12-02 |
-| BE-VL | 3 | 3 | 2 | VREG events plus Energy2Business (EC-named) |
-
-G1 closed the four thin points named at Stage 0. FR is now named: the Arrete du 2
-decembre 2021 (JORF n.0284, NOR TRER2136208A, Wayback capture of the Legifrance page)
-names Hydroption SAS and the Toulon commercial-court liquidation of 2 December 2021,
-matched to the CRE observatory's several-thousand-sites secours event. The third BE
-event is named: Energy2Business, from the EC answer E-000053/2022 and the Test Achats
-press release of 21 December 2021, which lifts BE coverage to the full EC tally of
-three. The DE named list is a first press-grade assembly of 13 suppliers (6
-insolvencies, 7 balancing-group terminations), 34.2 per cent of the BNetzA bound of 38,
-corroborated across two independent press compilations; it stays bounded by and cited
-against the aggregate, undated, and marked press. Against the EC parliamentary answer
-E-000053/2022 the registry meets or exceeds the tally in every checkable jurisdiction
-(NL 9 versus about 6, CZ 7 versus about 5, BE 3 versus 3, FR named), and covers 4 of 6
-EC-named NL suppliers, 4 of 5 CZ, 3 of 3 BE and 1 of 1 FR by name.
-
-## Finding 6 (RQ3, partial) - socialisation and the per-customer cut
-
-Customer counts were attached this pass from primary and regulator-quoted sources:
-NL Welkom Energie ~90,000 and SEPA Green Energy ~20,000 (ACM decisions), BE Vlaamse
-Energieleverancier ~70,000 and Watz ~22,000 electricity households (VRT, regulator
-news). Jurisdiction-level crisis totals are recorded from the EC answer: CZ 946,399
-final customers, IT about 500,000; and from BNetzA about 950,000 DE electricity
-customers involuntarily switched. The per-customer cut is countable cleanly for only
-two regimes and cannot carry a gradient: CZ 946,399 / 8,959,449 delivery points =
-10.56 per cent, DE 950,000 / 44,900,000 = 2.12 per cent. GB has 4,030,950 domestic
-customers affected in the window in the owned data (including Bulb at 1.7 million) but
-no customer-base file sits in this workspace, so GB is excluded from the ratio rather
-than scaled by an external number; NL (about 110,000 known lower bound) and ES (no
-per-event counts in the fetched sources) are likewise excluded. RQ3 (who paid, per
-failed customer and per national base) is therefore viable only in part until the
-customer-count layer fills for a third and fourth jurisdiction, which is the design's
-thinnest remaining element and is sequenced next.
+Pipeline: Python only, shared venv, SEED = 0, deterministic; no RNG call is
+made anywhere and every permutation reference distribution is exhaustive over
+the 720 assignments of six regime labels. Crisis window 2021-09-01 to
+2022-06-30. The six census regimes are CZ, DE, ES, FR, GB, NL; the registry
+additionally carries BE-VL (Flanders). Primary date basis is `undated_in`
+(dated rows in the window, plus rows with no event date whose recorded date
+semantics state the crisis window), because under the as-recorded basis DE has
+zero dated events, ln(F) is undefined in A2 and the DE sensitivity ratio in A6
+is 0/0; deviations and their reasons are logged in attacks/V2-RUN.md.
 
 ---
 
-## Provenance, caveats and known limits
+## R1 (from K1, OVERTURNED as a completeness claim; certified as a measurement) - the registry, published with its measured recall
 
-- Data. GB from the owned UK-2 census and Ofgem wholesale series; NL from the ACM
-  licence register and ACM decisions; CZ from the ERU ceased-supplier list (Wayback
-  snapshot of the regulator's own page) and the ERU souhrnna publikace and annual
-  reports; ES from BOE gazette searches and full order texts and the CNMC informe
-  minorista 2021; DE from the BNetzA Monitoringbericht 2022 and two press compilations;
-  FR from the CRE observatory and deliberations and the Legifrance JORF arrete; BE from
-  VREG and VRT news and the EC answer; wholesale from Ember open monthly EUR/MWh with
-  the GB leg converted from the owned Ofgem GBP/MWh series at the ECB monthly reference
-  rate. All direct open downloads or Wayback captures of public pages; no account, no
-  login, no wall bypassed anywhere. Bytes, sha256 and URLs in `data/raw/MANIFEST.md`,
-  including the G1 additions fetched 2026-07-24.
-- Inference. n is six; the cross-regime p values are exact over all 720 permutations,
-  no asymptotic p is load-bearing, and the design supports ordinal and case-comparative
-  statements only. The regime-N attack is not a caveat bolted on afterwards, it is a
-  pre-specified attack and it is decisive.
-- A data-integrity fix made this pass. The Stage-0-era CZ electricity delivery-point
-  figure was a garbled multi-column table linearisation (a nonsensical 655 million for
-  a country of 10.5 million). It is replaced by the labelled "Pocet odberných míst"
-  series, 6,139,436 for 2021, cross-validated between the ERU 2021 and 2022 annual
-  reports; the CZ customer base is now 8,959,449 (electricity plus gas delivery
-  points). This does not affect the headline, which is per active supplier.
-- The DE arm is a calendar-2021 aggregate bound (38 electricity suppliers, about
-  950,000 customers) against a Sep-2021 to Jun-2022 crisis window, a window mismatch
-  that is recorded; the named press list is undated and used only as a numerator
-  sensitivity (it gives the identical headline tau). The registered/active distinction
-  is unavailable in DE (notification regime), CZ and the owned GB panel, and is flagged
-  in the denominator table rather than papered over.
-- Wayback captures. CZ, BE and the FR naming rest on Internet Archive snapshots of the
-  regulators' and gazette's own public pages, because eru.gov.cz search sits behind a
-  Cloudflare Turnstile, vreg.be times out from this network, and legifrance.gouv.fr
-  returns 403 to non-browser clients. None was bypassed; each snapshot is of the source
-  organisation's own page and is recorded as such. A live re-capture is a G3 obligation.
-- ES fuel labels for the census are parsed from gazette titles, which the BOE search
-  page truncates; at least one dual-fuel order is mislabelled gas-only in the first cut,
-  and the fix (classify from the five full order texts on disk) is a G1-to-G2 tidy that
-  does not move the incidence counts used here.
-- The customer-count layer is thin outside GB, CZ (group figure) and the DE aggregate;
-  RQ3 is only partly viable until it fills. Determinism: SEED=0 throughout, full
-  pipeline re-run reproduced every results JSON and processed CSV byte-identically.
+The artefact is `data/processed/registry_g1.csv`: 191 supplier-failure and
+exit events across seven jurisdictions (GB 56, ES 69, NL 28, CZ 21, DE 13,
+FR 1, BE-VL 3), 178 dated, each row carrying a supplier name where the source
+names one, a harmonised event type (eleven distinct types), a fuel, an
+explicit date-semantics field (ten distinct conventions), a customer count
+where a primary or regulator-quoted source gives one (56 rows), a per-event
+source and a graded confidence field (owned_census 56, gazette 70, register
+28, register_snapshot 21, press 13, regulator_news 2, official_list+press 1).
+Crisis-window rows: 58 as recorded, 71 under `undated_in`.
 
-## What the abstract can carry
+Measured name-level recall against the only external name list on record, the
+European Commission answer to parliamentary question E-000053/2022 (15 named
+crisis-window suppliers across NL, CZ, BE and FR), under the registered
+normalisation applied identically to both sides:
 
-Across six European regimes that met the same 2021-22 gas shock under revenue rules
-differing by an order of magnitude in repricing lag, retail energy suppliers failed
-everywhere, but the cross-jurisdiction failure incidence does not line up with
-backward-priced revenue rigidity: the incidence gradient against rigidity exposure is
-indistinguishable from zero (Kendall tau +0.067, exact permutation p 0.500, n 6) and
-turns negative under the least favourable denominator and event-definition cut (tau
--0.200, p 0.765), while at six regime points no ordering could have reached
-significance in any case (tau would need to reach 0.600). The one ordinal regularity
-that survives every harmonised cut is that the single spot-indexed regime (Spain's
-PVPC, near-zero lag) has the lowest crisis-attributable failure incidence per supplier;
-the per-supplier rate elsewhere is governed by supplier-population size, not by
-rigidity. The mechanism that the data do support is the within-GB one owned in UK-2,
-where the design-free price-momentum margin carries a failure hazard of 1.665 to 1.679
-(p < 0.001) and the rule-specific residual carries none (HR 0.90, p 0.70). The paper's
-citable contribution is the census itself: the first harmonised cross-jurisdiction
-registry of Europe's 2021-22 supplier failures, 191 dated and graded events across six
-jurisdictions, released with per-country provenance, against which the honest reading
-of the mechanism test is that the regime mattered only through the lag it imposed and
-added no cross-regime incidence signal beyond it.
+| jurisdiction | matched / EC-named | recall | registry crisis rows | unmatched EC names (normalised) |
+|---|---|---:|---:|---|
+| NL | 3 / 6 | 0.5000 | 9 | anode, bv fenor, energyxs |
+| CZ | 3 / 5 | 0.6000 | 14 | aplus, bohemia energy company |
+| BE-VL | 2 / 3 | 0.6667 | 3 | energiemaatschappij |
+| FR | 1 / 1 | 1.0000 | 1 | none |
+| pooled | 9 / 15 | **0.6000** | | |
+
+The registered completeness bar was pooled recall >= 0.85 with recall >= 0.70
+the OVERTURNED floor; 0.6000 is below the floor, so the completeness reading
+of the census is withdrawn and the registry is published WITH its recall. Two
+of the six misses are normalisation artefacts of the EC's own text ("B.V
+Fenor Energie" with the legal form leading against the registry's "FENOR
+B.V."; "Bohemia Energy Company" against "BOHEMIA ENERGY entity s.r.o", where
+the registered normaliser strips legal forms only when final); crediting both
+by hand gives 11/15 = 0.7333, which is still below the completeness bar. Four
+EC-named suppliers are genuinely absent from the registry: Anode Energie and
+EnergyXS (NL), A-Plus Energie (CZ), Energiemaatschappij (BE). A registry
+carrying more crisis rows than the EC tally names (14 CZ rows against 5 EC
+names) still misses names, which is why row counts are not coverage.
+
+Press dependence, reported alongside: press_share is 0.0000 on the
+as-recorded window (0 of 58 crisis rows graded press); counting DE's thirteen
+undated press-grade rows into the window gives 13/71 = 0.1831. The DE named
+list covers 13 of the BNetzA aggregate bound of 38, a named share of 0.3421.
+
+## R2 (K6, SURVIVES) - ten date-semantics conventions, and an administrative-lag correction that cannot be estimated from within the data
+
+The registry's ten distinct date-semantics conventions: failure date (56,
+GB); BOE publication date (69, ES); ACM withdrawal date (28, NL); licence
+cancellation date (14, CZ); DPI end minus 6 months (7, CZ); court judgment
+date (1); access termination date (1); the FR liquidation-date convention
+(1); a month-precision-only convention (1); and a no-per-event-date
+convention bounded to the crisis window (13, DE).
+
+Sensitivity of the crisis-window narrow count per jurisdiction, S_j =
+(max - min) / as-recorded over the four registered treatments (as recorded;
+administrative-lag corrected; window widened to 2021-06-01 to 2022-12-31;
+window narrowed to 2021-10-01 to 2022-03-31):
+
+| treatment | CZ | DE | ES | FR | GB | NL |
+|---|---:|---:|---:|---:|---:|---:|
+| (i) as recorded | 14 | 7 | 3 | 1 | 27 | 9 |
+| (ii) administrative-lag corrected | 14 | 7 | 3 | 1 | 27 | 9 |
+| (iii) widened window | 21 | 7 | 4 | 1 | 29 | 10 |
+| (iv) narrowed window | 10 | 7 | 3 | 1 | 18 | 8 |
+
+S_j: CZ 0.7857, GB 0.4074, ES 0.3333, NL 0.2222, DE 0.0000, FR 0.0000.
+n_sensitive = 3 (jurisdictions with S_j >= 0.25), exactly the registered
+floor. Rank stability: tau-b between the as-recorded incidence rank vector
+and each treatment's is 1.0000 for (ii), 1.0000 for (iii), 0.8667 for (iv),
+so min_tau_rank = 0.8667 against a WEAKENED threshold of 0.87; the verdict
+SURVIVES by 0.0033 on that leg and with zero margin on the n_sensitive leg.
+
+Treatment (ii) is inert, and that inertness is itself the finding: no
+jurisdiction records both an administrative date and a non-administrative
+date for the same supplier, so the registered correction (shift each
+administrative-semantics jurisdiction by its own median administrative gap)
+has no within-data estimator; CZ, ES and NL are recorded `unshifted` and (ii)
+reproduces (i) exactly. The rank-order change rests on one treatment, the
+narrowed window, which reorders CZ against NL. K6 is therefore real but it is
+a window-width finding more than a semantics finding, and the manuscript says
+so.
+
+## R3 (K4, SURVIVES) - the exposure variable is nested in a three-level hand-coded reset lag
+
+Kendall tau-b between the December 2021 backward-priced-rigidity exposure
+(`momentum_gap_lag`: CZ 142.97, DE 139.16, ES 45.25, FR 184.52, GB 130.36,
+NL 115.76 EUR/MWh) and the hand-coded revenue reset lag in
+`regime_coding.csv` (CZ 12, DE 12, ES 0, FR 12, GB 6, NL 6 months):
+
+tau_EL = **0.8563**, which is the maximum tau-b attainable against a
+three-group tied variable with group sizes {0 months: 1 regime, 6 months: 2,
+12 months: 3}. The exposure ordering is as close to a relabelling of the lag
+code as the statistic permits. Consequences, both exact:
+
+- the true attainable one-sided p-floor of a six-regime permutation test
+  whose exposure carries this tie structure is prod(n_k!)/720 = 12/720 =
+  **0.016667**, twelve times coarser than the 0.00139 the v1 record reported
+  (that number is the floor for six distinct values, which this design does
+  not have);
+- the effective inferential unit is 3 lag groups, not 6 regimes.
+
+Within-group ordering information beyond the lag code: 4 regime pairs share a
+lag value (CZ/DE concordant, CZ/FR discordant, DE/FR concordant, GB/NL
+concordant), tau_within = 0.5000, so the price data are not literally
+redundant, but every cross-regime exposure result in this design is in
+substance a result about `regime_coding.csv`. Thin margin, recorded: SURVIVES
+required tau_EL >= 0.85 and the statistic cannot exceed 0.8563 against this
+tie structure, so the SURVIVES band is 0.0063 wide.
+
+## R4 (K2, WEAKENED) - the denominator dominates the exposure ordering, at reduced strength
+
+With F the crisis-window narrow failure counts on the primary date basis
+(CZ 14, DE 7, ES 3, FR 1, GB 27, NL 9) and N the active-supplier
+denominators (CZ 102, DE 1411, ES 397, FR 25, GB 49, NL 19), define
+L = ln F, P = ln N, R = L - P. Population moments: var(L) 1.138154, var(P)
+2.347091, cov(L, P) 0.031078, var(R) 3.423088; the identity var(R) = var(L)
++ var(P) - 2 cov(L, P) holds to 8.9e-16. Shares: s_P = **0.6766**, s_L =
+0.3234, sum exactly 1. Orderings: tau-b(R, P) = -0.6000 against
+tau-b(R, exposure) = -0.0667; margin |tau_RP| - |tau_RE| = **0.5333**.
+
+s_P clears its registered 0.65 bar; the margin falls in the registered
+WEAKENED band [0.40, 0.60). K2 therefore stands at reduced strength: the
+supplier-population denominator carries roughly two thirds of the
+cross-regime variance in log incidence and orders the six regimes nine times
+more strongly than rigidity exposure does, and the certified wording is "the
+denominator dominates the exposure ordering", not "the denominator explains
+the dispersion".
+
+## R5 (K3, WEAKENED) - the detectability bound: the most favourable of 368 admissible specifications does not reach the design's own threshold
+
+A most-favourable-cut search (the registered replacement for the v1
+least-favourable rule, which register item U2 shows can only confirm a null)
+over a runtime-derived grid: denominator {active, registered} x event
+definition {narrow, broad} x confidence floor {7 grades} x fuel
+{electricity, electricity+gas, gas, any} x exposure {momentum_gap_lag,
+momentum_gap_12m} x date basis {as_recorded, undated_in} = 448 cells, of
+which 368 leave all six regimes with a defined incidence.
+
+- max tau = **0.5774** at exact p = 0.166667, at the cell (denominator
+  active, narrow, confidence floor gazette, fuel electricity, exposure
+  momentum_gap_lag, date basis as_recorded), where the failure vector is
+  F = (CZ 0, DE 0, ES 0, FR 1, GB 0, NL 0): five of six regimes tied at
+  zero, tau-b inflated by the tie correction. The maximum is attained on a
+  64-cell tie set, every member carrying the same France-only failure
+  vector; the envelope check (attacks/ENVELOPE-CHECK.md,
+  code/v2/envelope_check.py) re-derives the grid from the pipeline sources
+  and reproduces the count, both extremes and the winning cells exactly.
+- min tau = **-0.4303**, attained at 32 cells, all of them gas-restricted
+  and themselves near-degenerate; the first in grid order is (denominator
+  active, narrow, confidence floor gazette, fuel gas, exposure
+  momentum_gap_12m, date basis as_recorded), F = (CZ 5, DE 0, ES 3, FR 0,
+  GB 0, NL 0).
+- Only 8 of the 368 admissible cells carry a non-zero count for all six
+  regimes (112 carry five zeros). Restricted to those 8 fully non-degenerate
+  cells the maximum is tau = **0.4667** at exact p = 0.136111, at the cell
+  (active, narrow, confidence floor press, fuel any, exposure
+  momentum_gap_12m, date basis undated_in), F = (CZ 14, DE 7, ES 3, FR 1,
+  GB 27, NL 9). Both numbers are reported together: the WEAKENED trigger
+  (0.5774 >= 0.467) is an artefact of near-degenerate cuts.
+- Sign of tau across admissible cells: 50.54 per cent positive, 49.46 per
+  cent negative; sign constancy 0.5054, far below the 0.90 that would have
+  weakened the sign-robustness conjunct. The direction of the association is
+  a specification choice in these data.
+
+Certified form of K3: a measured bound, never an absence-of-evidence claim.
+No admissible specification reaches the tau = 0.600 that one-sided exact
+permutation inference at p <= 0.05 requires over six labels; the
+most-favourable specification reaches 0.5774, and 0.4667 once near-degenerate
+cuts are set aside. What this design can establish about a cross-regime
+incidence gradient is bounded by that arithmetic, in either direction.
+
+## Withdrawn and not reinstated
+
+Recorded here so the results file itself carries the deficit list; the
+patterns are in attacks/WITHDRAWN.txt.
+
+- K1's completeness reading (withdrawn): coverage language of the
+  meets-or-exceeds kind; measured pooled recall is 0.6000.
+- K5, the Spain ordinal fact (withdrawn): FR carries fewer absolute
+  crisis-window failures than ES (1 against 3); over all 720 assignments of
+  the active-supplier counts ES is strictly lowest per supplier in 168
+  (q = 0.2333); on the headline cut DE sits lower per supplier (7/1411 =
+  0.004961 against ES 3/397 = 0.007557); and all three ES crisis rows parse
+  as fuel gas, so ES leads only cells that zero it out. The replacement
+  observation, NOT a tested claim: the highest-exposure regime (FR) carries
+  the fewest absolute crisis-window failures (1).
+- The decisive-null framing (withdrawn): the v1 "regime-N" arithmetic was a
+  power calculation promoted to a decisive attack (U1), the least-favourable
+  cut was a monotone selection identity (U2), and the reported v1 p-floor
+  belongs to a design without ties (R3 above gives the true floor 0.016667).
+- The imported UK-2 hazard ratios (withdrawn, D3): not computed in this
+  workspace; cite, do not claim.
+- The per-customer socialisation comparison (withdrawn, D5): two countable
+  points and a numerator/denominator unit mismatch (EC final customers over
+  electricity-plus-gas delivery points).
+- The novelty superlative (withdrawn, D8): not falsifiable by computation on
+  this data; at most a not-aware-of statement is licensed.
+- Untested and therefore not asserted: the RQ2 mechanism-replication framing
+  (D2), the RQ4 regime-response claims (D6, never computed), the
+  mechanism-predicts-the-null framing (D9), fiscal-intervention confounding
+  (registered third attack, never run: no intervention coding exists in the
+  workspace).
+
+## Provenance and determinism
+
+All sources open, no account, no login, no wall bypassed; bytes, sha256 and
+URLs in data/raw/MANIFEST.md; access constraints (ERU antibot, VREG timeout,
+Legifrance 403) documented with Internet Archive captures of the source
+organisations' own pages. `run_all.py` was executed twice and
+results/v2_results.json compared byte for byte, identical; that is a build
+check, not a robustness result. Every tau-b and variance term above was
+re-derived independently with scipy and numpy outside code/v2, agreeing to 4
+decimal places (attacks/V2-RUN.md).

@@ -149,6 +149,12 @@ Result. **OVERTURNED.**
   difference +0.128 (+0.006 to +0.271), simulation p 0.0238; the widest is
   dedup=group_first, poolA, sector-matched, tenure 0, shift 30, window 548, duty 730 at
   14/39, difference +0.128 (-0.004 to +0.285), simulation p 0.0523.
+  [Correction, 2026-08-12, per V2-ADJUDICATION.md section 3: there are SEVEN distinct
+  firing cells, not ten; the three at simulation p above 0.05 are a subset of the seven
+  whose interval covers zero. And the 17/47 minimum-ratio cell quoted above does not
+  fire: its interval is +0.006 to +0.271 and its p is below 0.05. It is the
+  minimum-ratio cell, not a member of the firing set. `results/v2_results.json` was
+  correct throughout; this run document double-counted.]
 - Certification also fails on its own terms: 68 of 648 cells sit at simulation p >= 0.01
   and not every cell reaches a ratio of 1.60.
 

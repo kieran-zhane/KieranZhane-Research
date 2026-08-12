@@ -3,8 +3,8 @@
 The draft titled "Silence Before Failure: The Distress-Signal Content of Mandatory
 Payment-Practices Disclosure" was returned by two referees, both recommending major
 revision, and in parallel by an adversarial verifier whose only task was to refute the
-paper's claims against its own pipeline. The verifier checked 85 claims, passed all 58
-programmatic checks of the quoted numbers, and returned a failing verdict on the prose:
+paper's claims against its own pipeline. The verifier passed every programmatic check
+of the quoted numbers and returned a failing verdict on the prose:
 two material failures (a named-firm anecdote contradicted by the pipeline's own output,
 and a false uniqueness claim about the level intervals) and two minor ones (an
 internally inconsistent count in the ISG autopsy and an undisclosed clustering of
@@ -72,22 +72,25 @@ signature; same event date and type; identical distinctive first name token) fin
 seven multi-entity groups: McColl's (7), Stewart Milne (3), Interserve (2),
 Wilko/Wilkinson (2), Communisis (2), HHGL/Hampden (2), and one neither report found,
 Spicers/OfficeTeam (2), whose members share identical four-date co-filing signatures
-and failed by CVL 30 days apart, both silent. 69 events collapse to 56 groups, not
-the 57 Referee 1 estimated.
+and failed by CVL 30 days apart, both silent. 69 events collapse to 56 groups, one
+fewer than Referee 1 estimated.
 
-Implemented. The abstract now carries the group-level silence result as the least
-favourable defensible cut: one event per group at the group's first event date, ties
-at a shared date broken against the silence hypothesis, giving 28/55 = 0.509 silent
-against a mean matched-control rate of 0.256 (pooled 0.273), risk ratio 1.99 (mean)
-and 1.87 (pooled), Newcombe difference +0.236 (+0.108 to +0.363), zero of 10,000
-seeded draws. The second-stage cut the referee requested, excluding every event whose
+Implemented. The abstract now carries the group-level silence result: one event per
+group at the group's first event date, ties at a shared date broken against the
+silence hypothesis, giving 28/55 = 0.509 silent against a mean matched-control rate
+of 0.256 (pooled 0.273), risk ratio 1.99 (mean) and 1.87 (pooled), Newcombe
+difference +0.236 (+0.108 to +0.363), zero of 10,000 seeded draws. A later
+adversarial sweep of the silence cut space (648 cells) put the pooled ratio between
+1.55 and 2.94 and found seven corner cells whose difference intervals cover zero, so
+the superlative label this document originally attached to the group-level cut is
+withdrawn, and the abstract carries the sweep range beside the cut instead. The second-stage cut the referee requested, excluding every event whose
 group has a strictly earlier in-sample event (nine events, including the five McColl
 CVLs whose entire silence windows postdate the group's published administrations),
 gives 31/59 = 0.525, risk ratio 2.04 (mean) and 1.92 (pooled): the
 survivorship-mechanics component reduces the estimate and does not remove it. The
 drift statistic de-duplicated to one event per group is 26/49 = 0.531 (Wilson 0.394
-to 0.663), a null with MDE 0.695. Group structure is now in the data section
-(Section 3.2), not a linkage footnote.
+to 0.663), a null with an exact MDE of 0.698 at that count. Group structure is now
+in the data section (Section 3.2), not a linkage footnote.
 
 ### 3. The Buckingham anecdote was contradicted by the pipeline's own output (verifier M1; Referee 1, third major point; verified)
 
@@ -131,7 +134,7 @@ against 7 the reverse (exact p = 0.029); on average days, 10 against 4 (p = 0.18
 Finding. Section 4.1 and the code docstring described nil returns as excluded from
 signal paths, but `01_panel.py` defines a valid report by the presence of both signal
 fields. 8,103 nil-flagged reports carry values (Referee 2's count is exact; Referee
-1's 8,143 is not) and enter signal paths; 42 of 55 eligible failed firms have one
+1's "8,143" is not) and enter signal paths; 42 of 55 eligible failed firms have one
 inside their two-report baseline, including the first reports of all five
 2018-cohort autopsy firms.
 
@@ -156,9 +159,9 @@ must now carry. Restricting each event's controls to the same tercile of the con
 baseline distribution leaves the primary metric at 30/55 = 0.545 but moves the late
 share from 28/55 = 0.509 to 35/55 = 0.636, Wilson 0.504 to 0.751, exact binomial
 p = 0.058: marginally clear of one half on the interval criterion. Under the
-programme's standing rule this is now the least favourable cut in the paper and the
-abstract quotes it. The null claim is scoped accordingly throughout: absent on the
-primary metric under twelve cuts spanning 0.510 to 0.564; on the secondary metric,
+programme's standing rule this is now the least favourable cut reported in the paper
+and the abstract quotes it. The null claim is scoped accordingly throughout: absent
+on the primary metric under its eight cuts spanning 0.510 to 0.545; on the secondary metric,
 masked deterioration cannot be ruled out at 55 events, and the baseline-matched
 late-share drift joins the pre-registered hypotheses for the full-window
 replication. Mean reversion also joins Section 6.1 as a named mechanism.
@@ -205,10 +208,10 @@ deterioration; the metric-divergence mechanism rested on one group anecdote.
 
 Confirmed and implemented. Misreporting is now the fifth mechanism in Section 6.1,
 the abstract and conclusion mark the null as a null on disclosed numbers, and the
-divergence mechanism has the panel statistic the referee asked for: opposite-signed
-metric changes in 21/55 = 0.382 of failed reporters (Wilson 0.265 to 0.514) against
-a matched-control mean of 0.310, elevated but not distinctive, which demotes
-divergence from anecdote to measured contributor. Disclosure-accuracy testing
+divergence mechanism has the panel statistic the referee asked for, reported in
+Section 5.4: opposite-signed metric changes in 21/55 = 0.382 of failed reporters
+(Wilson 0.265 to 0.514) against a matched-control mean of 0.310, elevated but not
+distinctive, which demotes divergence from anecdote to measured contributor. Disclosure-accuracy testing
 (bunching substrate, iXBRL cross-validation) is stated as not yet run.
 
 ### 10. The risk ratio and the difference used different denominators (both referees, minor; verified)
@@ -247,8 +250,9 @@ journal and red-team status lines "must go before submission". The status line n
 records the red team as completed rather than pending; the target-journal line is
 programme metadata that is stripped at submission formatting, and it stays in the
 working draft. A related discrepancy for the editor: the verification metadata
-described the venue as Journal of Banking and Finance while the manuscript header
-targets Journal of Financial Stability; the header is authoritative for this draft.
+described the venue as Journal of Banking and Finance, an earlier header targeted
+Journal of Financial Stability, and the second adversarial round's ladder moved the
+target to British Accounting Review; the current header is authoritative.
 
 ## Claims withdrawn
 
@@ -294,17 +298,17 @@ reaching any observed count on any cut.
 Recorded because a response that only reports the corrections that went against the
 paper is not a record.
 
-1. Referee 1's count of nil-flagged value-carrying reports, 8,143, is wrong; the
+1. Referee 1's count of nil-flagged value-carrying reports, "8,143", is wrong; the
    count is 8,103 (Referee 2 had it exactly). The 40-report discrepancy changes no
    conclusion.
 2. Referee 1's group census was incomplete and its arithmetic approximate: Stewart
    Milne contributes three events (the verifier's "x2" was also wrong), HHGL/Hampden
    is a genuine cluster Referee 1 omitted, Communisis and Interserve are genuine
    clusters the verifier omitted, and both missed Spicers/OfficeTeam, which only
-   the co-filing signature finds. The correct collapse is 69 to 56 groups, not "to
-   57", and the exact group-level result (28/55 = 0.509, risk ratio 1.87 pooled) is
-   slightly less favourable than the referee's estimate (29/57, 1.91), which the
-   standing rule obliges us to prefer anyway.
+   the co-filing signature finds. The correct collapse is 69 to 56 groups, one
+   fewer than the referee estimated, and the exact group-level result (28/55 =
+   0.509, risk ratio 1.87 pooled) is slightly less favourable than the referee's
+   own approximate figures; it is the group-level result the abstract carries.
 3. Referee 1 stated the five ISG entities are eligible controls for every
    2018-cohort event; in fact they enter 26 of the 55 matched sets (65
    appearances), the counts Referee 2 reported and we verified. The direction of
@@ -328,10 +332,11 @@ paper is not a record.
 Both referees judged the paper publishable only after major revision, and the
 verifier's failing verdict concerned claims the revision has now withdrawn or
 corrected. The repaired paper is smaller in its claims and better defended in each
-of them: the control pool contains no identifiable within-window failure; the
-abstract's silence statistic is the group-level, pooled-denominator, least
-favourable defensible cut (0.509 against 0.273, risk ratio 1.87) rather than the
-most favourable entity-level one; the drift null is scoped to the metric on which
+of them: the control pool contains no within-window failure identifiable from the
+bounded Gazette record or the register snapshot; the abstract's silence statistic
+is the group-level, pooled-denominator cut (0.509 against 0.273, risk ratio 1.87),
+the least favourable of the reported silence cuts, rather than the most favourable
+entity-level one; the drift null is scoped to the metric on which
 it actually holds, with the cut that qualified it quoted rather than buried; every
 named-firm anecdote is machine-checked against the panel; and the operating
 characteristics that make the silence signal usable, and modest, are in the paper

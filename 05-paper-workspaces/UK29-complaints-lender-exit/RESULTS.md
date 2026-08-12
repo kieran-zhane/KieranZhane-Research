@@ -89,12 +89,14 @@ cent). The Schoenfeld minimum detectable ratio at 12 events is 2.25 (2.33 at the
 cuts), and the headline and every robustness cut below stay above it as POINT estimates;
 the strictest cut's interval does not, which the abstract states.
 
-Per the standing rule, the abstract quotes the LEAST favourable robustness cut: at the
-strictest timing cut (Finding 2, four returns before the last pre-exit-year return, at
-least 25 months before the exit year for every event) the odds ratio is 3.12 (Firth 3.01;
-firm-clustered 95 per cent interval 1.65 to 5.90; coefficient permutation p = 0.0015) and
-the AUC 0.757 (event bootstrap 0.63 to 0.87; permutation p = 0.004), on 11 events
-excluding Wonga, whose panel history is truncated.
+The abstract quotes the strictest PRE-SPECIFIED rung of the timing ladder (Finding 2,
+four returns before the last pre-exit-year return, at least 25 months before the exit
+year for every event): odds ratio 3.12 (Firth 3.01; firm-clustered 95 per cent interval
+1.65 to 5.90; coefficient permutation p = 0.0015) and AUC 0.757 (event bootstrap 0.63 to
+0.87; permutation p = 0.004), on 11 events excluding Wonga, whose panel history is
+truncated. The abstract prints beside it the lower figures the paper reports elsewhere,
+the leave-Amigo-out 2.63 and the envelope cell 1.71 (see the envelope section below);
+the earlier description of the rung as the least favourable cut is withdrawn.
 The three exits the flag misses at the event period are the quiet deaths: Amigo (percentile
 0.768, measured in 2022 H2 after its lending pause), Oakam (0.352) and Bamboo (0.490).
 Complaints intensity finds the redress-driven failures; it does not find small lenders
@@ -193,18 +195,23 @@ scale is the mean of the firm's PRIOR within-period z-scores (persistent complai
 surge is the current deviation from it (12 events, 2,003 rows, both requiring at least two
 prior returns). Jointly, scale gives OR 6.79 (p = 2.2e-04) and surge OR 6.32 (p = 3.6e-03);
 alone, 4.66 and 3.54; Firth penalised joint fit 6.46 and 6.45, so the three-parameter
-model is not a small-sample artefact. Both components carry independent signal: exiters are firms with
-persistently outsized complaint flow AND an abnormal surge on top (case means: scale
-+0.85, surge +0.28). If the headline were book size in disguise, surge would die; it does
-not. Second, a big-book restriction, comparing exiters only against same-period firms in
+model is not a small-sample artefact. The independence reading an earlier draft attached
+to this ("both components carry independent signal") is WITHDRAWN on algebra: surge = z
+minus scale identically, so the pair spans the same model as z and scale, and the
+conditional scale coefficient is the difference of the joint coefficients, OR 1.07 per sd
+of persistent scale once the current covariate is in the model. What the decomposition
+establishes is the attack's actual criterion: if the headline were book size in disguise,
+surge would die in the joint fit; it does not. Case means (scale +0.85, surge +0.28)
+locate exiters high on both components without licensing an independence reading. Second, a big-book restriction, comparing exiters only against same-period firms in
 the top half of the intensity distribution: 10 of 12 events remain, AUC 0.869 (permutation
 p below 0.001, 655 pairs), OR per sd 9.87. Among big complaint books, the dying firms
 still stand out; the headline is not "big firms have many complaints".
 
-Attack 2 outcome: SURVIVES, with the per-account normalisation recorded as unavailable
-rather than passed: the surviving claim is about complaints intensity relative to the
-published consumer-credit market, not about complaints per account, and the paper must
-say so.
+Attack 2 outcome: SURVIVES on the limbs the data can compute; the per-account limb is
+recorded as NOT TESTABLE rather than passed (zero coverage on every treated unit means
+no data-generating process could return an adverse verdict, so the limb certifies
+nothing). The surviving claim is about complaints intensity relative to the published
+consumer-credit market, not about complaints per account, and the paper must say so.
 
 ## Finding 4 - the naive panel-wide hazard is upside-down, which vindicates the verified-exit design
 
@@ -257,15 +264,37 @@ design and are not claimed absent.
 
 WEAKENED-to-SURVIVES on the coded criteria (`results/attack.json` verdicts: attack 1
 SURVIVES, attack 2 SURVIVES, overall SURVIVES), with the honest gloss that the timing
-ladder halves the point estimate: 6.50 at the standard cut, 3.12 at the strictest, every
-point estimate above its MDE and every rung significant under its permutation null,
-though the strictest cut's interval reaches below the floor and inside the null's
-support. Under the standing rule the abstract quotes the least favourable cut, stated as
-a sample statement: in this episode an exiting consumer-credit lender outranked a
-same-period survivor in 921 of 1,216 pairs (0.76; bootstrap 0.63 to 0.87; odds ratio
-3.12, interval 1.65 to 5.90) using complaints filed at least two years before the exit
-year, and in 1,437 of 1,698 pairs (0.85; 6.50, interval 2.69 to 15.69) using the last
-return before the exit year.
+ladder halves the point estimate, from 6.50 at the standard cut to 3.12 on the strictest
+pre-specified rung, every pre-specified point estimate above its MDE and every rung
+significant under its permutation null, though the strictest rung's interval reaches
+below the floor and inside the null's support. The earlier description of 3.12 as the
+least favourable cut is WITHDRAWN (V2-ADJUDICATION section 4.1; the paper reports 2.98
+on the insolvency-only h = 4 subset, 2.63 with Amigo deleted, and the envelope cell
+below): 3.12 is the minimum over the pre-specified ladder rungs h = 0 to 4 only. The
+abstract quotes the strictest pre-specified rung, stated as a sample statement, beside
+the lower leave-one-out and envelope figures: in this episode an exiting
+consumer-credit lender outranked a same-period survivor in 921 of 1,216 pairs (0.76;
+bootstrap 0.63 to 0.87; odds ratio 3.12, interval 1.65 to 5.90) using complaints filed
+at least two years before the exit year, and in 1,437 of 1,698 pairs (0.85; 6.50,
+interval 2.69 to 15.69) using the last return before the exit year.
+
+## Envelope over the derived space (stage 2, code/v2/10_envelope.py)
+
+The shared candidate-space tool derived the pipeline's specification space from its own
+source: of seventeen varying constructs across uk29lib.py, 02_headline.py and
+03_attack.py, exactly ONE bears on the headline, the horizon h, swept 0 to 5 by the
+code's own loops; the exit definition, the intensity normalisation and the risk-set
+construction are fixed in code and never swept, so the robustness family is a line and
+no product space exists to bound. Evaluating the odds ratio over all six cells (all
+admissible, all computable; the five ladder cells reproduce results/attack.json to
+1e-6): maximum 7.91 at winning cell D_horizon=1 (12 events, 2,563 rows); minimum 1.71
+at winning cell D_horizon=5 (7 events, 2,558 rows; beta 0.5341, cluster SE 0.2872, Wald
+p = 0.063, 95 per cent CI 0.97 to 3.00), below the 7-event MDE of 2.88 and with an
+interval spanning one. Per-cell ORs 6.61, 7.91, 5.43, 4.94, 3.12, 1.71 at D_horizon =
+0..5. Consequence for language: 3.12 is the strictest PRE-SPECIFIED rung, not the
+sweep's minimum, and the manuscript now scopes it that way everywhere, printing the
+envelope extremes with their winning cells (Section 5.2). Full report in
+attacks/ENVELOPE-CHECK.md and code/v2/envelope.json.
 
 ## Red-team corrections (post-review, code/9x_redteam_fixes.py)
 
@@ -275,11 +304,11 @@ changed) produced the following corrections. Everything below is computed in
 draws per Monte Carlo object, add-one p-value convention throughout.
 
 1. The abstract-carrying h=4 statistic now carries its uncertainty everywhere it appears:
-   OR 3.12, firm-clustered Wald 95 per cent CI 1.65 to 5.90, Firth 3.01 (CI 1.38 to
-   6.60), coefficient permutation p = 0.0015, AUC 0.757 with event-bootstrap CI 0.63 to
-   0.87 and permutation p = 0.004. The CI's lower half sits below the 11-event MDE of
-   2.33; the abstract says so. The previously quoted MDE of 2.25 is the 12-event figure
-   and was wrong for this cut.
+   OR 3.12 (deposited beta 1.1392, firm-clustered SE 0.3245), Wald 95 per cent CI 1.65
+   to 5.90, Firth 3.01 (CI 1.38 to 6.60), coefficient permutation p = 0.0015, AUC 0.757
+   with event-bootstrap CI 0.63 to 0.87 and permutation p = 0.004. The CI's lower half
+   sits below the 11-event MDE of 2.33; the abstract says so. The previously quoted MDE
+   of 2.25 is the 12-event figure and was wrong for this cut.
 2. WITHDRAWN: "outside the permutation null at every horizon". The coefficient
    permutation had never been run for the ladder (the code permuted only the AUC); run
    now, it gives p = 0.0005 at h=0..3 and p = 0.0015 at h=4, but 2 of 2,000 null draws
@@ -300,8 +329,9 @@ draws per Monte Carlo object, add-one p-value convention throughout.
 6. Small-sample magnitude checks added: Firth estimates at every rung (headline 6.28 vs
    MLE 6.50; h=4 3.01 vs 3.12; joint scale/surge 6.46/6.45), firm-cluster bootstrap for
    the headline (2.83 to 19.24), firm-level permutation for the headline (p = 0.0005,
-   null max 1.10). "No Firth correction was needed" (which conflated separation with
-   small-sample bias) is retired.
+   null absolute 95th percentile 0.588 against the row-level scheme's 0.583, null max
+   1.10 against 1.12). "No Firth correction was needed" (which conflated separation
+   with small-sample bias) is retired.
 7. Event-type heterogeneity measured: administrations + CVA alone h0 OR 13.8 (7 events)
    / h4 2.98 (6 events, below that subset's own MDE of 3.14); without the three
    cessation/lapse events h4 OR 4.11 (8 events). No two

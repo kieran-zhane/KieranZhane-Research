@@ -23,7 +23,7 @@ Every literature that partitions administrative data by time (regime-change cred
 | Freddie Mac SFLLD | US | borrower assistance / payment deferral field births mid-panel | on disk (39 GB, 1999-2025) | ON DISK |
 | Fannie Mae SFLPD | US | same grammar, sibling register | Data Dynamics registration | user-side unblock (optional arm) |
 | HMDA LAR | US | 2018 reporting expansion (dozens of fields at a stroke) | open, ffiec.cpb.gov | OPEN |
-| UK EPC (E&W domestic) | UK | RdSAP schema vintages; UPRN release Nov 2020 | on disk (approx 20 GB, 2008-2026) | ON DISK |
+| UK EPC (E&W domestic) | UK | RdSAP schema vintages; UPRN release Nov 2020 [date withdrawn as an error, corrected 2026-08-12: the extract addition is November 2021 per the MHCLG change log; see the correction note at the foot of this file] | on disk (approx 20 GB, 2008-2026) | ON DISK |
 | France DPE (ADEME) | FR | July 2021 reform, register explicitly re-versioned | open, data.ademe.fr | OPEN |
 | Netherlands EP-Online | NL | NTA 8800 methodology switch, Jan 2021 | free instant self-service API key | user-side unblock (named) |
 
@@ -35,11 +35,11 @@ Optional seventh in-programme register: Gazette notice taxonomy (on disk).
 - Structural-break econometrics (Bai-Perron, CUSUM literatures): supplies the detection battery; never conditions on the schema history of the measurement instrument.
 - Data-quality/schema-evolution literature (database community): documents schema drift but never connects it to econometric break detection or downstream published findings.
 - Register-specific documentation notes (HMDA 2018 rule, ADEME re-versioning, NTA 8800): document single events; no cross-register quantification, no break-coincidence census.
-Delta: first cross-register, cross-country quantification of break-birthday coincidence, with a reusable field-birthday audit tool and the six-register schema chronology as a citable data appendix. G3 re-scan mandatory before drafting (per WAVE3-INDEX standing rules).
+Delta: first cross-register, cross-country quantification of break-birthday coincidence, with a reusable field-birthday audit tool and the six-register schema chronology as a citable data appendix. [This delta statement is superseded: the priority claim and the chronology-as-citable-appendix were withdrawn at the v2 adjudication, C10 OVERTURNED; see attacks/V2-RUN.md.] G3 re-scan mandatory before drafting (per WAVE3-INDEX standing rules).
 
 ## Pre-specified attack (from the scout file, fixed before any break test)
 
-Reverse timing: a field is often born because of the phenomenon it records (CARES created forbearance recording because forbearance surged), in which case a break at the birthday is partly real. Discipline: classify every schema event, from register documentation alone and before any break test is run, as policy-coincident (field created by the event it records) or upgrade-born (schema change with no coincident phenomenon: HMDA 2018, DPE July 2021, NTA 8800 Jan 2021, RdSAP vintages, UPRN Nov 2020). The headline statistic is computed on upgrade-born events only. Second attack: multiple-testing control on break detection; the census reports the false-discovery arithmetic, never raw counts.
+Reverse timing: a field is often born because of the phenomenon it records (CARES created forbearance recording because forbearance surged), in which case a break at the birthday is partly real. Discipline: classify every schema event, from register documentation alone and before any break test is run, as policy-coincident (field created by the event it records) or upgrade-born (schema change with no coincident phenomenon: HMDA 2018, DPE July 2021, NTA 8800 Jan 2021, RdSAP vintages, UPRN Nov 2020 [UPRN date withdrawn as an error, corrected 2026-08-12: November 2021 per the MHCLG change log; see the foot of this file]). The headline statistic is computed on upgrade-born events only. Second attack: multiple-testing control on break detection; the census reports the false-discovery arithmetic, never raw counts.
 
 ## Guardrails
 
@@ -62,3 +62,23 @@ Reverse timing: a field is often born because of the phenomenon it records (CARE
 ## Target ladder
 
 International Journal of Forecasting (UK-M4's venue; direct generalisation) -> Data & Policy -> Journal of Official Statistics.
+
+## Correction note, 2026-08-12
+
+This is a dated planning record and is otherwise left as written. Two corrections
+are recorded here rather than silently rewritten above.
+
+1. UPRN date. This file twice dated the addition of Unique Property Reference
+   Numbers to the published E&W EPC extract to November 2020. That was an error,
+   surfaced by the v2 adjudication's documentary sweep (attack A10, d = 2): the
+   primary source, the MHCLG open-data service's change log at
+   get-energy-performance-data.communities.gov.uk/guidance/changes-to-the-format-and-methodology,
+   dates the addition to November 2021 in its "Publishing changes" section, verbatim
+   "UPRNs (Unique Property Reference Numbers) were added to the data" (retrieved
+   directly 2026-08-12). The November 2020 figure conflated the addition with the
+   separate and earlier fact that assessors began populating UPRNs from AddressBase
+   in September 2020. The in-line brackets above mark both occurrences.
+2. Delta statement. The priority claim ("first cross-register ... quantification")
+   and the offer of the schema chronology as a citable data appendix were withdrawn
+   at the v2 adjudication (C10 OVERTURNED; programme novelty rule). The manuscript
+   asserts neither.

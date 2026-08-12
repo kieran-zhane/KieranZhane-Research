@@ -1,0 +1,27 @@
+UK-33 K3 grid, derived from a3_gridmax.py + common.py (full space)
+------------------------------------------------------------------
+  MINIMUM  -0.430331
+      winning cell:  D_denominator=active | D_event_def=broad | D_conf_floor=gazette | D_fuel=gas | D_exposure=momentum_gap_12m | D_date_basis=as_recorded
+  MAXIMUM  0.57735
+      winning cell:  D_denominator=active | D_event_def=broad | D_conf_floor=gazette | D_fuel=electricity | D_exposure=momentum_gap_lag | D_date_basis=as_recorded
+  LEAST-FAVOURABLE (min)  -0.430331
+      winning cell:  D_denominator=active | D_event_def=broad | D_conf_floor=gazette | D_fuel=gas | D_exposure=momentum_gap_12m | D_date_basis=as_recorded
+  cells evaluated 368 of 448 admissible (448 in the full product; 80 not computable on the data)
+      skipped x80: tau-b undefined: incidence constant across regimes (tie-degenerate cell)
+
+UK-33 K3 grid, restricted sub-space: cells with all six regimes non-zero (descriptive)
+--------------------------------------------------------------------------------------
+  MINIMUM  -0.0666667
+      winning cell:  D_denominator=active | D_event_def=narrow | D_conf_floor=press | D_fuel=any | D_exposure=momentum_gap_lag | D_date_basis=undated_in
+  MAXIMUM  0.466667
+      winning cell:  D_denominator=active | D_event_def=narrow | D_conf_floor=press | D_fuel=any | D_exposure=momentum_gap_12m | D_date_basis=undated_in
+  LEAST-FAVOURABLE (min)  -0.0666667
+      winning cell:  D_denominator=active | D_event_def=narrow | D_conf_floor=press | D_fuel=any | D_exposure=momentum_gap_lag | D_date_basis=undated_in
+  cells evaluated 8 of 448 admissible (448 in the full product; 440 not computable on the data)
+      skipped x440: restricted sub-space: at least one regime has a zero count in this cell
+
+VALIDATION GATE: {"n_admissible_equal": true, "max_equal": true, "min_equal": true, "restricted_n_equal": true, "restricted_max_equal": true, "recorded_argmax_attains_tool_max": true, "n_cells_tied_at_max": 64, "all_tied_max_cells_have_F_FR1_rest0": true, "ok": true}
+
+FULL SPACE  max 0.5774 at {"D_denominator": "active", "D_event_def": "broad", "D_conf_floor": "gazette", "D_fuel": "electricity", "D_exposure": "momentum_gap_lag", "D_date_basis": "as_recorded"}
+FULL SPACE  min -0.4303 at {"D_denominator": "active", "D_event_def": "broad", "D_conf_floor": "gazette", "D_fuel": "gas", "D_exposure": "momentum_gap_12m", "D_date_basis": "as_recorded"}
+RESTRICTED (all six non-zero, 8 cells)  max 0.4667 at {"D_denominator": "active", "D_event_def": "narrow", "D_conf_floor": "press", "D_fuel": "any", "D_exposure": "momentum_gap_12m", "D_date_basis": "undated_in"}

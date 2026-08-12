@@ -47,7 +47,8 @@ RT9. Baseline-matched drift cut: controls restricted to the same tercile of
      check).
 RT10. Denominator audit for the silence risk ratio (mean per-event control
      rate against pooled control rate); the least favourable defensible
-     silence cut is identified for the abstract.
+     silence cut label used here was later withdrawn at the v2 round
+     (V2-ADJUDICATION.md section 4): the cut itself remains the abstract's.
 
 SEED=0; deterministic. Writes results/redteam_fixes.json.
 """

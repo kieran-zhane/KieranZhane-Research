@@ -1,0 +1,348 @@
+{
+  "tool_report": {
+    "tool": "candidate_space.py",
+    "version": "1.0",
+    "paper": "UK-26",
+    "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+    "sources": [
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/common.py",
+        "sha256": "120a431a993ad268f68da30fe5a952e1a75069db628601dcca6daa792aba2849",
+        "audited": true,
+        "alias": "common",
+        "n_lines": 321
+      },
+      {
+        "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/03_attack_cessation.py",
+        "sha256": "52c1d12cd167d85b9a0127754133e0457bf55752bc3ea0d5f8eedf4ee5a3554d",
+        "audited": true,
+        "alias": "cessation",
+        "n_lines": 205
+      }
+    ],
+    "dimensions": [
+      {
+        "name": "D_metric",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          "avg_days",
+          "pct_late"
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "module_literal",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/common.py",
+            "lineno": 64,
+            "detail": "METRICS",
+            "source_line": "METRICS = [\"avg_days\", \"pct_late\"]"
+          },
+          {
+            "extractor": "for_loop_levels",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/03_attack_cessation.py",
+            "lineno": 76,
+            "detail": "the cessation script's own loop over the two metrics",
+            "source_line": "for metric in [\"avg_days\", \"pct_late\"]:"
+          }
+        ]
+      },
+      {
+        "name": "D_cutoff",
+        "role": "grid",
+        "n_levels": 2,
+        "levels": [
+          "event",
+          "last_filing"
+        ],
+        "runtime_derived": false,
+        "provenance": [
+          {
+            "extractor": "keyword_literals",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/03_attack_cessation.py",
+            "lineno": 74,
+            "detail": "cutoff_mode=",
+            "source_line": "sets_naive = build_matched_sets(firms, paths, cutoff_mode=\"event\")"
+          },
+          {
+            "extractor": "keyword_literals",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/03_attack_cessation.py",
+            "lineno": 89,
+            "detail": "cutoff_mode=",
+            "source_line": "sets_primary = build_matched_sets(firms, paths, cutoff_mode=\"last_filing\")"
+          },
+          {
+            "extractor": "arg_default",
+            "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK26-payment-practices/code/common.py",
+            "lineno": 186,
+            "detail": "build_matched_sets(cutoff_mode=)",
+            "source_line": "def build_matched_sets(firms, paths, cutoff_mode=\"last_filing\"):"
+          }
+        ]
+      }
+    ],
+    "rules": [],
+    "counts": {
+      "n_product": 4,
+      "n_admissible": 4,
+      "n_inadmissible": 0,
+      "n_strata": 1,
+      "n_admissible_x_strata": 4,
+      "n_star_cells": 3
+    },
+    "dismissed": {
+      "name:_SECTIONS": "a fixed UK SIC 2007 division-to-section concordance used to label sectors; a lookup table, not a specification choice",
+      "common.py:136": "the 200-iteration fixed-point solver inside sign_mde; a numerical convergence loop, not a specification choice"
+    },
+    "audit_off_reasons": {},
+    "unclaimed_constructs": [],
+    "limitations": {
+      "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+      "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+      "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+      "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+      "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+      "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+    }
+  },
+  "published_cut": {
+    "dedup": "group_first",
+    "pool": "poolC_repaired",
+    "matching": "cohort_sector",
+    "tenure": 0,
+    "shift": 0,
+    "window": 365,
+    "duty": 550
+  },
+  "validation_gate": {
+    "k": {
+      "computed": 28,
+      "published": 28
+    },
+    "n": {
+      "computed": 55,
+      "published": 55
+    },
+    "share": {
+      "computed": 0.509090909090909,
+      "published": 0.509090909090909
+    },
+    "control_pooled": {
+      "computed": 0.27289770868154123,
+      "published": 0.27289770868154123
+    },
+    "rr_pooled": {
+      "computed": 1.8655008557986617,
+      "published": 1.8655008557986617
+    },
+    "newcombe_lo": {
+      "computed": 0.10783847308012817,
+      "published": 0.10783847308012817
+    },
+    "newcombe_hi": {
+      "computed": 0.3633608611037188,
+      "published": 0.3633608611037188
+    },
+    "sim_p": {
+      "computed": 0.0,
+      "published": 0.0
+    }
+  },
+  "validation_gate_passes": true,
+  "per_cell": {
+    "D_metric=avg_days | D_cutoff=event": {
+      "share": 0.509090909090909,
+      "control_pooled": 0.27289770868154123,
+      "risk_ratio_vs_pooled": 1.8655008557986617,
+      "k": 28,
+      "n": 55,
+      "newcombe_diff_vs_pooled": [
+        0.2361932004093678,
+        0.10783847308012817,
+        0.3633608611037188
+      ],
+      "simulation_p_one_sided": 0.0
+    },
+    "D_metric=avg_days | D_cutoff=last_filing": {
+      "share": 0.509090909090909,
+      "control_pooled": 0.27289770868154123,
+      "risk_ratio_vs_pooled": 1.8655008557986617,
+      "k": 28,
+      "n": 55,
+      "newcombe_diff_vs_pooled": [
+        0.2361932004093678,
+        0.10783847308012817,
+        0.3633608611037188
+      ],
+      "simulation_p_one_sided": 0.0
+    },
+    "D_metric=pct_late | D_cutoff=event": {
+      "share": 0.509090909090909,
+      "control_pooled": 0.27289770868154123,
+      "risk_ratio_vs_pooled": 1.8655008557986617,
+      "k": 28,
+      "n": 55,
+      "newcombe_diff_vs_pooled": [
+        0.2361932004093678,
+        0.10783847308012817,
+        0.3633608611037188
+      ],
+      "simulation_p_one_sided": 0.0
+    },
+    "D_metric=pct_late | D_cutoff=last_filing": {
+      "share": 0.509090909090909,
+      "control_pooled": 0.27289770868154123,
+      "risk_ratio_vs_pooled": 1.8655008557986617,
+      "k": 28,
+      "n": 55,
+      "newcombe_diff_vs_pooled": [
+        0.2361932004093678,
+        0.10783847308012817,
+        0.3633608611037188
+      ],
+      "simulation_p_one_sided": 0.0
+    }
+  },
+  "extremes": {
+    "failed_share": [
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 0.509090909090909,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      },
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 0.509090909090909,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      }
+    ],
+    "control_pooled_rate": [
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 0.27289770868154123,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      },
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 0.27289770868154123,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      }
+    ],
+    "risk_ratio_pooled": [
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "minimum",
+        "value": 1.8655008557986617,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      },
+      {
+        "paper": "UK-26",
+        "claim": "group-level silent-at-first-event share against the matched-control silence rate (28/55 = 0.509 vs pooled 0.273)",
+        "n_cells_evaluated": 4,
+        "n_cells_admissible": 4,
+        "n_cells_in_product": 4,
+        "n_cells_skipped": 0,
+        "derived_by": "candidate_space.py v1.0",
+        "extreme": "maximum",
+        "value": 1.8655008557986617,
+        "winning_cell": {
+          "D_metric": "avg_days",
+          "D_cutoff": "event"
+        },
+        "winning_cell_label": "D_metric=avg_days | D_cutoff=event"
+      }
+    ]
+  },
+  "envelope_degenerate": true,
+  "star_comparison": {
+    "base_cell": "D_metric=avg_days | D_cutoff=last_filing",
+    "n_star_cells_evaluated": 3,
+    "n_product_cells_evaluated": 4,
+    "star_share_of_space": 0.75,
+    "star_min": 0.509090909090909,
+    "star_min_cell": "D_metric=avg_days | D_cutoff=event",
+    "star_max": 0.509090909090909,
+    "star_max_cell": "D_metric=avg_days | D_cutoff=event",
+    "true_min": 0.509090909090909,
+    "true_min_cell": "D_metric=avg_days | D_cutoff=event",
+    "true_max": 0.509090909090909,
+    "true_max_cell": "D_metric=avg_days | D_cutoff=event",
+    "true_min_outside_star": false,
+    "true_max_outside_star": false,
+    "min_understated_by": 0.0,
+    "max_understated_by": 0.0
+  },
+  "thresholds_outside_the_space": {
+    "SILENCE_DAYS": {
+      "value": 365,
+      "site": "common.py:59"
+    },
+    "DUTY_ESTABLISHED_DAYS": {
+      "value": 550,
+      "site": "common.py:60"
+    },
+    "COHORT_DAYS": {
+      "value": 366,
+      "site": "common.py:57"
+    },
+    "MIN_CONTROLS": {
+      "value": 5,
+      "site": "common.py:56"
+    },
+    "note": "single module constants consumed by 03_attack_cessation.py at lines 123, 127, 130, 132 and 136; never swept by the pipeline, so not dimensions of any derived space (L4)"
+  }
+}

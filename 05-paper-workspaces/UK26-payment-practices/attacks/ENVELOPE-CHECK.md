@@ -1,45 +1,122 @@
-# UK-26 envelope check, stage 1: what the pipeline actually varies
+# UK-26 envelope check (protocol v2, shared tool)
 
-Probe run 8 August 2026 with `_shared-tools/candidate_space.py`, script
-`code/v2/envelope_probe.py`. This stage enumerates the specification space; it does not
-yet evaluate the statistic over it, and nothing here may be quoted as an extreme.
+Stage 1 (the probe) run 8 August 2026; stage 2 (the evaluation) run 12 August
+2026 by the ANALYST. Tool: `_shared-tools/candidate_space.py` v1.0. Code:
+`code/v2/envelope_probe.py` (stage 1), `code/v2/envelope_check.py` (stage 2).
+Machine output: `code/v2/_envelope.json`. Log: `code/v2/envelope.log`.
+Deterministic throughout: the only stochastic element is the silence
+simulation, which draws from the pipeline's own seeded generator (SEED=0)
+inside every cell.
 
-## The finding of this stage
+## 1 The claim under measurement
 
-The audit found FOUR varying constructs across `common.py` and `03_attack_cessation.py`,
-and only two of them are specification choices:
+The abstract's surviving statistic is the group-level silence comparison: 28
+of 55 failed groups (0.509) filed nothing in the year before their first
+event, against a pooled matched-control silence rate of 0.273, a pooled risk
+ratio of 1.87. This check measures that statistic over the specification
+space the paper's own pipeline varies, and records what that space can and
+cannot bound.
 
-| construct | levels | status |
-| --- | --- | --- |
-| `METRICS` (common.py:64) | avg_days, pct_late | a specification choice |
-| `cutoff_mode` (03_attack_cessation.py:74) | event, and its alternative | a specification choice |
-| `_SECTIONS` (common.py:76) | 21 | a SIC division-to-section map, not a choice |
-| 200-draw loop (common.py:136) | 200 | resampling, not specification |
+## 2 The space, derived from the paper's own code
 
-So the derived space is two dimensions and four cells.
+The audit of `code/common.py` (sha256 120a431a993ad268) and
+`code/03_attack_cessation.py` (sha256 52c1d12cd167d85b) found FOUR varying
+constructs, of which two are specification choices; the other two are
+dismissed with recorded reasons (a fixed SIC 2007 division-to-section
+concordance at common.py:76, and the 200-iteration fixed-point solver inside
+`sign_mde` at common.py:136). Hand-written level lists are refused by the
+tool; every level below is read off the pipeline source.
 
-## What this paper fixes rather than varies, which is the substantive point
+| dimension | levels | provenance |
+|---|---|---|
+| D_metric | avg_days, pct_late | common.py:64 `METRICS` (module_literal) + 03_attack_cessation.py:76 loop (for_loop_levels) |
+| D_cutoff | event, last_filing | 03_attack_cessation.py:74 and :89 `cutoff_mode=` (keyword_literals) + common.py:186 default (arg_default) |
 
-Four thresholds govern the surviving finding, that failed reporters go silent rather than
-file a deteriorating return, and every one is a single constant the pipeline never sweeps:
+Product 2 x 2 = 4 cells. No exclusion rule fired: all 4 admissible, all 4
+evaluated (coverage 100 per cent). A one-at-a-time star through the frozen
+base cell reaches 3 of the 4 cells.
 
-    SILENCE_DAYS           = 365   common.py:58
-    DUTY_ESTABLISHED_DAYS  = 550   common.py:59
+## 3 Validation gate, passed before enumeration
+
+The evaluation machinery is `code/v2/silence.py`, whose reproduction of the
+paper's published silence cells is proven by `code/v2/01_verify_silence.py`
+(6 of 6 cells exact against `results/redteam_fixes.json`). The published
+carrier cell was re-proven inside this run before enumeration: k 28, n 55,
+share 0.509091, pooled control rate 0.272898, pooled risk ratio 1.865501,
+Newcombe difference lo +0.107838 and hi +0.363361, simulation p 0.0000, each
+equal to the published value to 6 decimal places (`_envelope.json`,
+`validation_gate`).
+
+## 4 RESULT: extremes over the full derived space (gate harvest)
+
+MACHINE-READABLE EXTREMES:
+
+| quantity | statistic | published bound | true extreme | winning cell | cells | coverage |
+|---|---|---|---|---|---|---|
+| silent-at-first-event share, minimum | group-level failed silent share k/n | 0.509 | 0.509 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+| silent-at-first-event share, maximum | group-level failed silent share k/n | 0.509 | 0.509 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+| pooled control silence rate, minimum | pooled matched-control silence rate | 0.273 | 0.273 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+| pooled control silence rate, maximum | pooled matched-control silence rate | 0.273 | 0.273 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+| pooled risk ratio, minimum | failed share over pooled control rate | 1.87 | 1.87 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+| pooled risk ratio, maximum | failed share over pooled control rate | 1.87 | 1.87 | D_metric=avg_days, D_cutoff=event; identical in all four cells | 4 | 1.000 |
+
+Per-cell values (full precision in `_envelope.json`):
+
+| cell | share | pooled control rate | pooled risk ratio |
+|---|---|---|---|
+| D_metric=avg_days, D_cutoff=event | 0.509091 | 0.272898 | 1.865501 |
+| D_metric=avg_days, D_cutoff=last_filing | 0.509091 | 0.272898 | 1.865501 |
+| D_metric=pct_late, D_cutoff=event | 0.509091 | 0.272898 | 1.865501 |
+| D_metric=pct_late, D_cutoff=last_filing | 0.509091 | 0.272898 | 1.865501 |
+
+The envelope over the derived space is DEGENERATE: every quantity takes the
+same value in every cell, so minimum equals maximum equals the published
+value, and the winning cell is every cell (the table names the first). The
+reason is structural and was verified two ways: by AST, neither `METRICS`
+nor `cutoff_mode` reaches the silence leg (the metric selects the D_ column
+of the deterioration legs; the cutoff mode selects the control cutoff inside
+`build_matched_sets`; the silence leg consumes the filing calendar, the
+event dates, the cohort window and the sector map); and by measurement, one
+fresh recomputation per cell returned identical values to 12 decimal places.
+
+## 5 What the derived space does NOT contain, which is the substantive point
+
+Four thresholds govern the surviving statistic, and every one is a single
+constant the pipeline never sweeps:
+
+    SILENCE_DAYS           = 365   common.py:59
+    DUTY_ESTABLISHED_DAYS  = 550   common.py:60
     COHORT_DAYS            = 366   common.py:57
     MIN_CONTROLS           = 5     common.py:56
 
-Each is consumed directly by `03_attack_cessation.py` at lines 123, 127, 130, 132 and 136.
-None appears in any loop, grid or configuration list.
+Each is consumed directly by `03_attack_cessation.py` at lines 123, 127,
+130, 132 and 136. None appears in any loop, grid or configuration list, so
+under limitation L4 none is a dimension of any derivable space: the derived
+envelope cannot bound variation over them, and the design as coded cannot
+either. The 28-of-55 silence count and the 0.273 pooled control rate are
+therefore single-cell results with respect to these thresholds, and the
+manuscript says so rather than implying they survive a family of threshold
+choices.
 
-This is the defect UK-22's register named as "a threshold chosen rather than derived": one
-point on a continuum the pipeline could sweep and does not. It means the paper has no
-robustness envelope over its own decisive thresholds, and therefore may not claim one. The
-28-of-55 silence count and the 0.273 control rate are single-cell results, and the
-manuscript must say so rather than implying they survive a family of choices.
+Two of the four were varied by the registered v2 attack A4, whose cut space
+is the attack's own 648-cell grid (registered in ATTACK-REGISTER-V2.md, not
+derived by this tool): silence window 183, 365 and 548 days and duty
+threshold 550 and 730 days, crossed with five attack-defined dimensions
+(de-duplication, control pool, matching rule, tenure floor, event-date
+shift). Its adjudicated result (V2-ADJUDICATION.md): pooled risk ratio 1.55
+to 2.94 over the 648 cells, with seven cells, all sector-matched-events
+cells at the 548-day window with the 30-day shift, carrying difference
+intervals that cover zero, so A4's registered condition fired and the
+superlative "least favourable defensible cut" was withdrawn. COHORT_DAYS and
+MIN_CONTROLS vary nowhere, in the pipeline or in any attack.
 
-## Not done at this stage
+## 6 Reading, honest in both directions
 
-The statistic has NOT been evaluated over the four cells, so no minimum, maximum or
-winning cell is recorded here and the gate will correctly report the envelope check as
-having established nothing about extremes. Completing it requires re-running the matched-set
-construction under each cell, which is the next step and is not a repair to prose.
+The derived-space evaluation certifies exactly this: the published silence
+numbers do not depend on the two specification choices the pipeline itself
+varies. It certifies nothing about threshold robustness, because the
+thresholds are outside every space this tool can derive from this code; the
+A4 attack bounds two of them on its own grid and found the corner where the
+difference interval reaches zero. The manuscript carries the degenerate
+envelope with its winning cell, the single-cell status of the thresholds,
+and the A4 range, and claims no envelope it does not have.

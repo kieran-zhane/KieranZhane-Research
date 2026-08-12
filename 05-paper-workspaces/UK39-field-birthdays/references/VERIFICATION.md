@@ -138,3 +138,22 @@ were found to be wrong — the prose mentions of Andrews, Bai and Perron, Brown/
 Durbin/Evans, Ploberger and Krämer, and Diebold and Mariano all match their
 corresponding reference-list entries and the primary-source author lists. No
 numerical results, claims, or other prose were changed.
+
+## JOS-revision note, 2026-08-12
+
+The manuscript was rebuilt for the Journal of Official Statistics from the
+certified claim set of the v2 adjudication. Its reference list now carries 45
+entries. Forty-two are drawn unchanged (renumbered) from the 51 verified above,
+with all five earlier corrections carried over; six of the 51 were dropped with
+the withdrawn material (Inoue et al.; Clements and Hendry; Venema et al.;
+Perez-Benito et al.; Bai 1997; Bai and Perron 2003 -- the last two because the
+rebuilt manuscript uses only the single-shift sup-F, citing Andrews 1993 and
+Bai and Perron 1998 for the toolkit; Harrison et al. was already unused).
+Three references are new, verified against the Crossref API on 2026-08-12 and
+appended to verified.csv as rows JOS-33 to JOS-35: Newey and West (1987),
+Politis and Romano (1994) and Wilson (1927), which source the Newey-West
+variance, the stationary bootstrap and the Wilson score bound named in the
+manuscript's methods. Reference [9] (MHCLG open-data service change log) was
+additionally re-retrieved directly on 2026-08-12 and its November 2021 entry
+re-confirmed verbatim: "UPRNs (Unique Property Reference Numbers) were added
+to the data."

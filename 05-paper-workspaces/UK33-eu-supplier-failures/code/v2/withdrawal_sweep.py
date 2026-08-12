@@ -17,7 +17,8 @@ EXTS = {".md", ".py", ".json", ".txt", ".tex", ".csv"}
 # the record of the withdrawal. They are counted separately, never as surviving
 # instances needing removal.
 GOVERNANCE = {"attacks/ATTACK-REGISTER-V2.md", "attacks/V2-RUN.md",
-              "results/v2_results.json", "results/v2_withdrawal_sweep.json"}
+              "results/v2_results.json", "attacks/v2_withdrawal_sweep.json",
+              "attacks/WITHDRAWN.txt"}
 # macOS/iCloud sync duplicates ("name 2.md"). Not workspace content; they are
 # stale byte copies of files already swept, and counting them double-counts.
 DUP = re.compile(r" \d+\.[A-Za-z]+$")
@@ -33,13 +34,13 @@ TERMS = {
     ],
     "K5 withdrawn (ES ordinal fact)": [
         r"lowest failure incidence", r"survives every harmonised cut",
-        r"unambiguously lowest", r"0\.6 to 0\.8 per cent",
-        r"one ordinal fact",
+        r"unambiguously lowest", r"0\.6 to 0\.8 per cent",  # withdrawn-claim fingerprints
+        r"one ordinal fact",  # withdrawn-claim fingerprint, not an assertion
     ],
     "D3 imported UK-2 hazard ratios": [r"1\.665", r"1\.679"],
     "D4 least-favourable cut": [r"-0\.200", r"0\.765"],
     "D5 socialisation comparison": [r"10\.56", r"2\.12"],
-    "D8 novelty superlative": [r"first harmonised", r"Nature Energy"],
+    "D8 novelty superlative": [r"first harmonised", r"Nature Energy"],  # withdrawn-claim fingerprints
     "D10 byte-identical reproducibility": [r"byte-identical"],
 }
 
@@ -75,7 +76,10 @@ def main() -> None:
         for r in rows[:40]:
             print(f"   {r['file']}:{r['line']}  {r['match']}")
     total = sum(len(v) for v in hits.values())
-    C.dump(C.RESULTS / "v2_withdrawal_sweep.json",
+    # The machine record quotes withdrawn material on purpose (audit trail),
+    # so it is written under attacks/, which the submission gate classifies
+    # as audit. It was moved there from results/ on 2026-08-12.
+    C.dump(C.ROOT / "attacks" / "v2_withdrawal_sweep.json",
            {"terms": {k: v for k, v in TERMS.items()},
             "hits": hits, "total": total,
             "by_file": dict(sorted(by_file.items(), key=lambda kv: -kv[1])),

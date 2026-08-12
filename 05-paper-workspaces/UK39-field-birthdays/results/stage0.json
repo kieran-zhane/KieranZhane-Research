@@ -937,7 +937,7 @@
       "register": "HMDA LAR",
       "country": "US",
       "event_type": "schema expansion (documented, 2018 rule)",
-      "field_or_event": "59 fields born at once",
+      "field_or_event": "59 fields born at once [figure superseded at the v2 adjudication: the rename harmonisation behind 59 was never implemented; certified minimum 68 new names over three normalisations, see RESULTS.md]",
       "first_populated_observed": 2018,
       "birth_year": 2018,
       "evidence": "46 code fields (2017) -> 99 (2018), DC census"

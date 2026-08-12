@@ -104,8 +104,11 @@ documented in the Monitoringbericht on disk).
    no harmonised registry, no mechanism test.
 3. Czech case-study literature on Bohemia Energy; GB commentary (Littlechild):
    single-jurisdiction.
-Delta: first harmonised cross-jurisdiction failure census (released), first
-comparative mechanism test, first cross-country socialisation-cost accounting.
+Delta: first harmonised cross-jurisdiction failure census (released) [WITHDRAWN at v2, register D8],
+first comparative mechanism test, first cross-country socialisation-cost
+accounting [both equally withdrawn at v2: superlatives not falsifiable by
+computation on this data. The delta the paper now claims is a harmonised
+registry published with its measured recall. Do not reinstate.]
 The G3 nearest-neighbour re-scan is mandatory by topic and data source
 ("supplier of last resort", "Ersatzversorgung", "dodavatel posledni instance",
 "fourniture de secours", "comercializador de referencia", "retail market exit").

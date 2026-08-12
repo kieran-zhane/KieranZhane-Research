@@ -4,7 +4,7 @@
   "clean_events": [
    "Freddie: borrower_assistance_status_code",
    "Freddie: estimated_loan_to_value",
-   "HMDA: 59 fields born 2018 (incl. applicant_age_above_62)",
+   "HMDA: new 2018 field names, certified minimum 68 over three normalisations (incl. applicant_age_above_62)",
    "UK EPC: mains_gas_flag",
    "UK EPC: photo_supply",
    "UK EPC: glazed_area, glazed_type, heat_loss_corridor",

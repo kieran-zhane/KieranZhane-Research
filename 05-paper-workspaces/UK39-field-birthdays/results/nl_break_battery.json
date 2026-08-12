@@ -337,7 +337,7 @@
    "test": "whether a documented schema event is CONTRADICTED by the population history, which is the failure that breaks population-history dating in the EPC, DPE and Freddie registers",
    "documented_events_in_this_register": 1,
    "documented_events_contradicted_by_population_history": 0,
-   "reading": "no field in EP-Online carries population in years before its documented introduction, so the Dutch register joins HMDA as one of the two of five in which population history dates the schema event correctly on its own"
+   "reading": "WITHDRAWN at the red team and the v2 adjudication: this reading was written as a literal, not computed (see RESULTS.md red-team corrections, M3). The earlier text claimed the Dutch register joins HMDA as one of two of five in which population history dates the schema event correctly on its own; the claim as a two-of-five count is withdrawn, and the v2 rerun (attack A3) separately certifies that the Dutch register passes all three dating rules"
   },
   "snapshot_threat_named_separately": {
    "threat": "the complete file is a current-label snapshot: superseded certificates are purged, so a pre-2021 month contains only the certificates that were still current at 1 July 2026. Monthly counts before the event are therefore attenuated survivors, which is a different failure from backfill and must not be conflated with it",

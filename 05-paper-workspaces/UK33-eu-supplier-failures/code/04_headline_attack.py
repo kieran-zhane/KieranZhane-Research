@@ -1,5 +1,14 @@
 # UK33 G2: the named headline statistic, computed and then attacked. SEED=0.
 #
+# STATUS (2026-08-12): v1 pipeline stage, SUPERSEDED by the v2 adversarial
+# round (attacks/ATTACK-REGISTER-V2.md, attacks/V2-RUN.md, code/v2/). The v2
+# round OVERTURNED the decisive-null framing this stage printed (register U1,
+# U2) and WITHDREW the imported UK-2 hazard figures (D3) and the per-customer
+# socialisation comparison (D5). The computations below are retained for
+# provenance; the withdrawn framings have been removed from its printed and
+# serialised output and must not be reinstated. The current results record is
+# results/v2_results.json.
+#
 # THE STATISTIC NAMED BEFORE THE ATTACK (fixed here, before any robustness
 # cut was computed): the cross-regime incidence gradient - the Kendall rank
 # correlation between each regime's backward-priced-rigidity exposure
@@ -13,7 +22,9 @@
 #   Attack 1 - denominator integrity: recompute the gradient under every
 #     computable denominator definition (active, registered, per-customer) and
 #     both event definitions (narrow, broad); the least favourable cut is the
-#     abstract's number (standing rule).
+#     abstract's number (v1 standing rule, WITHDRAWN at v2: U2 shows a
+#     least-favourable minimum against a null claim is a monotone selection
+#     identity; superseded by the v2 most-favourable search in a3_gridmax.py).
 #   Attack 2 - regime-N honesty: exact attainable significance floor at n=6,
 #     the tau threshold for p<=0.05, and the statement of what claim altitude
 #     the design supports; the within-GB retailer-level arm (UK-2, owned)
@@ -205,8 +216,11 @@ if all(j in percust for j in ["CZ", "DE", "FR"]):
 
 least = min((v for v in variants.values() if v.get("p_exact") is not None),
             key=lambda v: v["tau"])
-print(f"\nLEAST FAVOURABLE computable cut (standing rule - this is the "
-      f"abstract's number): tau {least['tau']:+.3f}, p {least['p_exact']}")
+# WITHDRAWN framing at v2 (U2): the minimum over cuts against a null claim is
+# a monotone selection identity and is NOT licensed as an abstract number.
+print(f"\nMinimum over the computed cuts (v1 rule, withdrawn at v2 - U2; "
+      f"superseded by the v2 most-favourable search): "
+      f"tau {least['tau']:+.3f}, p {least['p_exact']}")
 
 # ------------------------------------------------- ATTACK 2 -----------------
 print("\n" + "=" * 78)
@@ -221,18 +235,19 @@ taus = np.array(taus)
 thr = np.quantile(taus, 0.95)
 min_p = 1 / 720
 print(f"Exact null over 720 assignments: tau must reach {thr:.3f} for "
-      f"one-sided p <= 0.05; the minimum attainable p at n=6 is "
-      f"{min_p:.5f} (a uniquely extreme ordering)")
+      f"one-sided p <= 0.05; the p-floor over untied labels is "
+      f"{min_p:.5f} (a uniquely extreme ordering). Superseded at v2: the "
+      f"exposure ties (three reset-lag groups) make the attainable floor "
+      f"0.01667, see attacks/V2-RUN.md A4.")
 print(f"Observed headline tau {tau_h:+.3f} sits at the "
       f"{100 * (taus < tau_h - 1e-12).mean():.0f}th percentile of its own "
       f"null.")
 print("Consequence (pre-specified): with six regime points the cross-regime "
       "arm supports ordinal, case-comparative statements only; regression-"
       "grade claims are unattainable at any observable tau below the 0.05 "
-      "threshold, and the statistical weight of the paper's mechanism claim "
-      "rests on the within-GB retailer-level arm (UK-2, owned): momentum-"
-      "margin hazard 1.665-1.679 (p < 0.001) excluding the crisis window, "
-      "cap-specific residual HR 0.90 (95% CI 0.51-1.57, p = 0.70).")
+      "threshold. The antecedent UK-2 retailer-level hazard estimates are "
+      "cited in that workspace and are NOT imported here: D3 withdrawn at "
+      "v2 (cite, do not claim).")
 
 # post-hoc diagnostics (labelled, not headline)
 sub5 = [j for j in JURS if j != "FR"]
@@ -279,9 +294,9 @@ out = dict(
         tau_for_p05=round(float(thr), 3), min_attainable_p=round(min_p, 5),
         per_customer_shares_pct=percust,
         gb_affected_window=gb_aff,
-        uk2_within_gb_arm=("momentum-margin hazard 1.665-1.679 (p<0.001) ex "
-                           "crisis; cap residual HR 0.90 (0.51-1.57, p=0.70) "
-                           "- owned, UK-2 RESULTS.md")),
+        uk2_within_gb_arm=("imported UK-2 hazard figures removed: D3 "
+                           "withdrawn at v2 (cite UK-2, do not claim); see "
+                           "attacks/V2-RUN.md")),
     posthoc=dict(tau_excluding_FR=round(tau_nofr, 3),
                  tau_lagfree_12m=round(tau12, 3),
                  es_lowest_in_every_cut=bool(es_last)),

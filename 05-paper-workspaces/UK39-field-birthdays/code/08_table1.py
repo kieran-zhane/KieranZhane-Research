@@ -55,7 +55,8 @@ ROWS = [
      "backfill_test": "FAIL by design: schema event invisible in population "
                       "history", "manufactured_jump_pp": ""},
     {"register": "HMDA LAR", "country": "US",
-     "field_or_event": "59 fields born at a stroke (demo: applicant_age_above_62)",
+     "field_or_event": "new 2018 field names, certified minimum 68 over three "
+                       "normalisations (demo: applicant_age_above_62)",
      "documented_schema_event": "2015 Regulation C final rule, effective "
                                 "2018-01-01",
      "population_birth_computed": "2018",
