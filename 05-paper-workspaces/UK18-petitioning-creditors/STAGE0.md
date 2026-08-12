@@ -176,6 +176,7 @@ and paid. RQ4 must be restated to that effect before G2.
 
 Gazette winding-up orders 2022-2026 total 14,128 (2022: 2,057; 2023: 2,928; 2024: 3,403;
 2025: 3,636; 2026 to 07-19: 2,104). These match the 2452 feed year totals exactly, so the
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 orders record is a complete census rather than a sample.
 
 Against the Insolvency Service June 2026 release over 54 months, 2022-01 to 2026-06:

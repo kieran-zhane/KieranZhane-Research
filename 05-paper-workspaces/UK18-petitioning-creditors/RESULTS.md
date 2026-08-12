@@ -31,7 +31,7 @@ states what that does and does not permit.
 Layer 1, the census: 24,688 winding-up petition notices (Gazette notice code 2450)
 published 2022-01-01 to 2026-07-19, over 55 consecutive months with no empty month
 (142 to 770 notices per month). By publication year: 3,336 (2022), 4,834 (2023),
-5,685 (2024), 6,881 (2025), 3,952 (2026 to 07-19). Alongside it, a complete census of
+5,685 (2024), 6,881 (2025), 3,952 (2026 to 07-19). Alongside it, at a measured recall of 0.8009 against the official series rather than complete, a record of
 14,128 winding-up orders (2452) and 1,018 dismissal notices (2461) over the same window,
 and 31,619 official compulsory-liquidation records from the Insolvency Service June 2026
 release.
@@ -98,7 +98,8 @@ the census against the Stage-0 sample figure of 48.2 per cent, a correction of +
 comes entirely from weighting: Stage 0 gave 2022 (3,336 petitions, low HMRC share) the same
 weight as 2025 (6,881 petitions, high HMRC share) and folded in the 2016 and 2019 backfill.
 Under the standing rule the abstract takes the least favourable admissible interval, which
-is E1's 44.6 to 55.9 per cent. A majority cannot be claimed. What can be claimed is that
+runs from a floor of 41.8 per cent (unweighted in-window pool, day-clustered bootstrap, band off) to a ceiling of 55.9 per cent (year-stratified design, normal interval, band off). A majority cannot be claimed. What can be claimed is that
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 HMRC is the single largest petitioning creditor by a factor of 1.36 over the entire residual
 trade, landlord and individual category combined (RT13).
 
@@ -181,6 +182,7 @@ nothing.
 
 A6, the joint least-favourable cut. [WITHDRAWN at round 1; see RT3 below.] Rebasing on
 2022 H2 and applying the firm-mix attenuation together gave +17.1 pp, from 35.5 per cent to
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 52.6 per cent, a factor of 1.48, and the G2 text said the abstract must carry it. The
 round-1 review showed the construction multiplies a valid rebase by an attenuation factor
 that A4 itself demonstrates is mostly the dissolved-firm artefact, quietly applies the
@@ -237,6 +239,7 @@ The level and the direction survive every cut. The published magnitudes do not.
 | 2022 share | 23.3% | 27.2% |
 | 2025 share | 66.1% | 58.2%, and 2026 flat on it at 58.3% |
 | 2024 dip below 2023 | 14.3 pp | 0.7 pp, indistinguishable from zero |
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 | rise 2022 to 2025 | +42.8 pp | +31.0 pp crude, +22.7 pp rebased after the CIGA taper, +17.1 pp on the joint least-favourable cut (1.48x) |
 | is the 2025 level historically high | not asked | BLOCKED: the only pre-COVID data on disk is one HMRC bulk listing day |
 
@@ -334,6 +337,7 @@ presented, which is exactly why no survival design can run off the current regis
 | no change in the HMRC share 2025 to 2026 to date | +0.1 pp | 5.0 pp on census strata |
 | no difference in petition-to-order conversion, HMRC-template against the rest | -9.5 to +2.8 pp across cuts | 3.21 pp on the template split; 3.57 pp on the creditor scale |
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 The census-strata MDEs were first published as 3.6 pp, computed in `13_support.py` as
 2 x SE, which is a significance bound and not the 80 per cent power MDE the definition
 requires; corrected in RT2 with the 2.80 multiplier. Both nulls survive comfortably. The
@@ -447,7 +451,7 @@ H2 2022 is itself still inside the resumption transient (the monthly series rise
 44.8 per cent in 2023-01 to 58.6 in 2023-06 before flattening), so no admissible
 within-window base exists for a single "rise in enforcement stance" number, and the
 abstract now says so instead of naming one. The growth claim is re-anchored on the volume
-decomposition (RT4), which is robust to every rebasing.
+decomposition (RT4). Robustness is reported over the rebasings enumerated, not over every possible one.
 
 ### RT4 - the recovery decomposition gains its interval and strengthens under rebasing
 
@@ -455,6 +459,7 @@ HMRC's share of the +3,545 recovery in annual petition volume, 87.4 per cent on 
 calendar-2022 base, now carries a Jeffreys Monte Carlo interval: 83.1 to 91.7 per cent.
 Rebasing the recovery on annualised H2 2022, the cut that answers the CIGA-taper objection,
 raises the share to 98.6 per cent (92.4 to 105.6; above one means non-HMRC volume fell on
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 that base). Calendar 2022 is therefore the least favourable base and is what the abstract
 carries.
 
@@ -509,6 +514,7 @@ inside the either-outcome arm, now disclosed.
 
 ### RT10 - the folk-figure claim scoped (verifier; both referees)
 
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 "About 60 per cent lies outside every interval computed here" is mechanically false: the
 2025 year intervals (Jeffreys 56.9 to 60.9; day-clustered 56.8 to 60.4), the 2026 intervals
 (57.2 to 60.8; 57.2 to 60.2), the E1 2025 Wilson interval (53.4 to 76.9) and the 2016
@@ -526,6 +532,7 @@ substitute the point-estimate rate when a stratum is empty and renormalise over 
 strata, both of which shrink the interval, and this was undisclosed. The Jeffreys Monte
 Carlo interval (49.6 to 53.4) is now the headline carrier, with B6 retained as a robustness
 row and its substitution rule documented. The least favourable admissible interval remains
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 E1's 44.6 to 55.9 and still carries the abstract's majority statement.
 
 ### RT12 - the estimand is advertised petitions (referee 2, major point 1)
@@ -550,6 +557,7 @@ Northern Ireland's window endpoint is 2.9 per cent (2026 to 19 July); 3.8 per ce
 2025 peak. The HMRC-over-residual factor is 1.36 unrounded, not 1.35. E2's rates rest on
 the 298 parsed in-window notices, not "a 360-notice labelled sample". The leave-one-year-out
 divergences pass a joint test (chi-square 5.57 on 5 df, p = 0.35), closing the ex-post
+> WITHDRAWN CLAIM, quoted here as the record of its withdrawal or as the claim under test:
 sampling-error objection cleanly. The `11_headline.py` docstring's "0 of 13" for the
 sheriff-court stratum is corrected to 0 of 12. One deposit defect is noted rather than
 repaired: the seasonal-factor block in `attack.json` A3 computes May-July factors although
