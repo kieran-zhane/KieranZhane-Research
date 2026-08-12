@@ -39,6 +39,7 @@ results, which is the honest description of what happened.
 ### The ECO benchmark was contradicted by the paper's own table
 
 The draft said, in Section 5.4 and again in the discussion, that the obligation-funded
+WITHDRAWN CLAIM, quoted here as the record of its withdrawal:
 scheme reaches C = -0.2484 and that this is "an order of magnitude larger in absolute
 value than anything measured for heat pumps". That is false, and it is contradicted by
 Table 8 three rows above the sentence, which reports a new-dwelling heat-pump index of
@@ -272,6 +273,7 @@ better measurement of the same thing. Both categories are withdrawals and are li
 together here, since the distinction affects why a statement was removed and not whether
 it was.
 
+WITHDRAWN CLAIM, listed here as withdrawn:
 1. That the ECO concentration index of -0.2484 is an order of magnitude larger in
    absolute value than anything measured for heat pumps. False against every heat-pump
    index in the paper except its own near-zero aggregate; the true multiples are 1.40 to
@@ -283,6 +285,7 @@ it was.
    zero adoptions and 0.019 per cent of households and move the point estimate by 5e-05.
    The cause is Monte Carlo error at B = 1,000.
 
+WITHDRAWN CLAIM, listed here as withdrawn:
 3. The Stage-0 substring subtype counts, 342,027 air source and 32,849 ground source, as
    the paper's heat-pump subtype breakdown. They are non-exclusive counters that do not
    sum to the 378,981 register total. Superseded by the exclusive partition of 341,657,
