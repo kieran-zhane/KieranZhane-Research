@@ -223,6 +223,7 @@
     "conditional_because": "also a certified figure in certified_sentences_for_the_manuscript; what is withdrawn is a combination or an attribution, not the digits"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "0.9959",
     "source": "S1 measurement_final.withdrawal_target_list.numbers",
     "why": "a computed numerator over an uncomputed denominator; withdrawn",
@@ -593,13 +594,16 @@
     "string": "3.6175",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sweep targets 3.6175, 3.62, 3.1941, 3.5962, 3.3739. ",
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "3.62",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sweep targets 3.6175, 3.62, 3.1941, 3.5962, 3.3739. ",
     "severity": "hard"
    },
@@ -607,6 +611,7 @@
     "string": "3.1941",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sweep targets 3.6175, 3.62, 3.1941, 3.5962, 3.3739. ",
     "severity": "hard"
    },
@@ -614,6 +619,7 @@
     "string": "3.5962",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sweep targets 3.6175, 3.62, 3.1941, 3.5962, 3.3739. ",
     "severity": "hard"
    },
@@ -621,6 +627,7 @@
     "string": "3.3739",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sweep targets 3.6175, 3.62, 3.1941, 3.5962, 3.3739. ",
     "severity": "hard"
    },
@@ -1530,6 +1537,7 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "the bridge is decided",
     "source": "S1 ...phrases",
     "transform": null,
@@ -1548,6 +1556,7 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "246 series",
     "source": "S1 ...phrases",
     "transform": "trailing '(unqualified)' stripped",
@@ -1576,6 +1585,7 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "neither reading is licensed",
     "source": "S1 ...phrases",
     "transform": null,
@@ -1616,6 +1626,7 @@
     "string": "15 of 21",
     "source": "S2 repair-round additions",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'all three reclassification conditions fire'; '15 of",
     "severity": "conditional",
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase"
@@ -1624,6 +1635,7 @@
     "string": "16 of 21",
     "source": "S2 repair-round additions",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'all three reclassification conditions fire'; '15 of",
     "severity": "hard"
    },
@@ -1635,6 +1647,7 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "matched severity",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
@@ -1642,6 +1655,7 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "P_stock",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
@@ -1649,6 +1663,7 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "P_flow",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
@@ -1656,17 +1671,21 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "COLLAPSES",
     "source": "S3 round-3 withdrawn claims",
     "clause": "whole bullet, no sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "severity": "conditional",
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "tiling identity",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sweep targets: 'tiling identity', 'log residual of 0",
     "severity": "hard"
    },
@@ -1674,6 +1693,7 @@
     "string": "log residual of 0.0",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sweep targets: 'tiling identity', 'log residual of 0",
     "severity": "hard"
    },
@@ -1713,14 +1733,17 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "single",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neither reading is licensed' framing in every form, si",
     "severity": "soft",
     "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "second application",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
@@ -1737,6 +1760,7 @@
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "the Irish panel",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
@@ -1744,16 +1768,20 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "far above Poisson as a rule",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of the most favourable defensible dispersion estimate i",
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "systematically overconfident",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of the most favourable defensible dispersion estimate i",
     "severity": "hard"
    },
@@ -1772,9 +1800,11 @@
     "severity": "hard"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "245 of 246",
     "source": "S3 round-3 withdrawn claims",
     "clause": "sweep-target clause",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not appear. Sweep target: '246 series', '245 of 246', 0.9",
     "severity": "hard"
    }
@@ -1829,12 +1859,15 @@
   "collisions_demoted_to_conditional": [
    "0.670966",
    "15 of 21",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "246 series",
    "5.985667",
    "Banks against Non-Banks",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "COLLAPSES",
    "H_screen",
    "binding constraint",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "second application"
   ]
  },
@@ -1897,6 +1930,7 @@
     ],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -1912,8 +1946,11 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ies from five publishers, and the second application corpus is the Central Bank of Ire",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "e M29 row with M29a and M29b; the second application governs M30 to M33 except M31's a",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "adjudicated: the deletion of the second application is attributed to CONDITION A and"
       ]
      },
@@ -1956,10 +1993,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -1970,7 +2009,9 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE tog",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "hift()` was repaired). It returns COLLAPSES on a panel whose contrast is fals"
       ]
      },
@@ -2013,6 +2054,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -2026,10 +2068,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -2041,8 +2085,11 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "n disk as the round-3 record. The single authoritative results object is `",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "M22, M23 and M25 and replaces the single M29 row with M29a and M29b; the s",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "line. The paper that remains is a single-series measurement note in three"
       ]
      }
@@ -2104,10 +2151,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -2127,13 +2176,18 @@
        720
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "e element of {SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED, UNDECIDABLE} toget",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ols show the procedure can return COLLAPSES, SURVIVES and UNDERPOWERED on con",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ive non-primary variant returning COLLAPSES still forces COLLAPSES. 6. **Ladd",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "returning COLLAPSES still forces COLLAPSES. 6. **Ladder, read off the lower"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -2154,9 +2208,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "en the two is almost entirely the second application. **Three. The novel content is th",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ethodological commitment to buy a second application. - **Panel failure.** The second",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "blished total. In either case the second application is deleted rather than weakened,",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ause it needs no documentation. A second application that RETURNS UNDERPOWERED is not"
       ]
      },
@@ -2188,10 +2246,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2209,9 +2269,13 @@
        745
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "on it | | **D21** | rho_stable = 3.62 as a restricted headline | explic",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "by the adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ding, that reporting rho_stable = 3.62 as a restricted headline is not l",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "named value is itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 q"
       ]
      },
@@ -2466,6 +2530,7 @@
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2479,7 +2544,9 @@
        745
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "licensed by the adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quo",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "value is itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as"
       ]
      },
@@ -2488,6 +2555,7 @@
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2501,7 +2569,9 @@
        745
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "e adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "s itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results"
       ]
      },
@@ -2510,6 +2580,7 @@
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2523,7 +2594,9 @@
        745
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "cated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results | | **D",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and rh"
       ]
      },
@@ -2532,6 +2605,7 @@
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2545,7 +2619,9 @@
        745
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "n | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results | | **D22** | T",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "g | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and rho_stable"
       ]
      },
@@ -2597,6 +2673,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -2615,10 +2692,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2632,7 +2711,9 @@
        742
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "rasts and the excised bridge, the tiling identity, holding with a log residual of 0",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "irely rather than weakening it | \"tiling identity\", \"log residual of 0.0\", `tiling_"
       ]
      },
@@ -2641,6 +2722,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2654,15 +2736,19 @@
        742
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "e tiling identity, holding with a log residual of 0.0 in all four registered variants |",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "eakening it | \"tiling identity\", \"log residual of 0.0\", `tiling_identity_log_residual`"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "far above Poisson as a rule",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2676,15 +2762,19 @@
        749
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "n and foreclosure count series is far above Poisson as a rule so interval-based readings of the",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "; only the bare count survives | \"far above Poisson as a rule\", \"systematically overconfident\","
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "systematically overconfident",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -2698,7 +2788,9 @@
        749
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "terval-based readings of them are systematically overconfident | M34 OVERTURNED; only the bare c",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "| \"far above Poisson as a rule\", \"systematically overconfident\", and any reading of the panel as"
       ]
      },
@@ -2832,6 +2924,7 @@
        757
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "sedes them | the bridge interval [1.7276, 2.3248], \"the bridge is decided\""
       ]
      },
@@ -2851,6 +2944,7 @@
        757
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "em | the bridge interval [1.7276, 2.3248], \"the bridge is decided\", \"all t"
       ]
      },
@@ -3957,6 +4051,7 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the bridge is decided",
       "kind": "phrase",
       "severity": "conditional",
@@ -3972,6 +4067,7 @@
        757
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ridge interval [1.7276, 2.3248], \"the bridge is decided\", \"all three reclassification con"
       ]
      },
@@ -3991,10 +4087,12 @@
        757
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        ".3248], \"the bridge is decided\", \"all three reclassification conditions fire\", and \"15 of 21\" or \"16 of 21\" re"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "246 series",
       "kind": "phrase",
       "severity": "conditional",
@@ -4010,6 +4108,7 @@
        761
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ies plus one demonstration row | \"246 series\" unqualified, \"245 of 246\". REQUI"
       ]
      },
@@ -4075,6 +4174,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -4109,6 +4209,7 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "matched severity",
       "kind": "phrase",
       "severity": "conditional",
@@ -4124,10 +4225,12 @@
        684
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "and A3 all returned OVERTURNED | \"matched severity\", \"P_stock\", \"P_flow\", the per-ye"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "conditional",
@@ -4143,10 +4246,12 @@
        684
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "OVERTURNED | \"matched severity\", \"P_stock\", \"P_flow\", the per-year P and G"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "conditional",
@@ -4162,6 +4267,7 @@
        684
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "| \"matched severity\", \"P_stock\", \"P_flow\", the per-year P and G tables, 13"
       ]
      },
@@ -4242,6 +4348,7 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the Irish panel",
       "kind": "phrase",
       "severity": "conditional",
@@ -4257,6 +4364,7 @@
        748
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "upling on M30 and not computed | \"the Irish panel\", and any contrast, verdict, segm"
       ]
      },
@@ -4299,10 +4407,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "245 of 246",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not app",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -4314,14 +4424,17 @@
        761
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "row | \"246 series\" unqualified, \"245 of 246\". REQUIRED FORM: \"146 of the 246"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -4335,9 +4448,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "levels, and confusing them is the single most likely way this paper goes w",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "t. The paper falls back to (b), a single-series measurement critique with",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "rrears denominator arrives in the single move quarter, the regulated book",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "05, 10.91, 10.16 and 9.05, so the single registered exception, an informat"
       ]
      }
@@ -4351,10 +4468,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4364,6 +4483,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "\"eight controls pass. It returns COLLAPSES on a panel whose contrast is \" \"f"
       ]
      }
@@ -4394,10 +4514,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4407,6 +4529,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "f eight controls pass. It returns COLLAPSES on a panel whose contrast is fals"
       ]
      }
@@ -4420,10 +4543,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4440,9 +4565,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "series-specific branch, returning COLLAPSES on a panel false by construction",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
       ]
      },
@@ -4542,6 +4671,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4572,10 +4702,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -4589,9 +4721,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "^ models the move as landing in a single period, but the relabelled popula",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "bridge and so treat that gap as a single-year step. Subject to those, the",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "log-linear trends differing by a single indicator for the post-bridge blo",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "45 of the 246 assembled rows, the single exception carrying fewer than two"
       ]
      }
@@ -4605,10 +4741,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4625,9 +4763,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "series-specific branch, returning COLLAPSES on a panel false by construction",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
       ]
      },
@@ -4727,6 +4869,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4757,10 +4900,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -4774,9 +4919,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "] models the move as landing in a single period, but the relabelled popula",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "bridge and so treat that gap as a single-year step. Subject to those, the",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "log-linear trends differing by a single indicator for the post-bridge blo",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "45 of the 246 assembled rows, the single exception carrying fewer than two"
       ]
      }
@@ -4809,10 +4958,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4823,15 +4974,19 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "series-specific branch, returning COLLAPSES on a panel false by construction",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -4841,6 +4996,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "^ models the move as landing in a single period; the publisher's own note"
       ]
      }
@@ -4854,10 +5010,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -4870,9 +5028,13 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "returning COLLAPSES still forces COLLAPSES. The decision ladder, `code/meas/",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ny series until control A returns COLLAPSES, control B returns SURVIVES and c"
       ]
      },
@@ -4928,10 +5090,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -4942,7 +5106,9 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "oundary rather than complete in a single quarter. Two further quarters are",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "ere the move cannot be dated to a single quarter in the producer's own doc"
       ]
      }
@@ -4996,6 +5162,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -5009,10 +5176,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -5022,6 +5191,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "nstruction, the procedure returns COLLAPSES. On a panel whose true stable con"
       ]
      },
@@ -5043,10 +5213,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5057,7 +5229,9 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "bridge and so treat that gap as a single-year step. Subject to those, the",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "log-linear trends differing by a single indicator for the post-bridge blo"
       ]
      }
@@ -5088,10 +5262,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -5101,14 +5277,17 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "f eight controls pass. It returns COLLAPSES on a panel whose contrast is fals"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5119,7 +5298,9 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "45 of the 246 assembled rows, the single exception carrying fewer than two",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "at acceptance, the procedure as a single module with its recorded sha256,"
       ]
      }
@@ -5142,10 +5323,12 @@
     ],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -5159,15 +5342,19 @@
        815
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        ": neither reporting `rho_stable = 3.62` nor > withdrawing the contrast a",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        ", or the restricted `rho_stable = 3.62`) nor the > withdrawal. Frame thi"
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5187,9 +5374,13 @@
        805
       ],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "rimmed to the diagnostic plus the single application. **Is UK-37 in scope?",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "e series and discontinuities. The single most important precedent for UK-3",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "Stats NZ. Three-phase assessment (single source, integrated dataset, estim",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "power. Omitting this invites the single most damaging referee objection a"
       ]
      }
@@ -5203,10 +5394,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5216,6 +5409,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "dd, complete, derive or correct a single DOI. - It did not promote any ent"
       ]
      }
@@ -5231,10 +5425,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5244,6 +5440,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "oss these systems by an amount no single-country study can see; enforcemen"
       ]
      }
@@ -5274,6 +5471,7 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "matched severity",
       "kind": "phrase",
       "severity": "hard",
@@ -5287,6 +5485,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "cial loans. Conditional funnel at matched severity (ever 180+ days past due; the sev"
       ]
      }
@@ -5300,10 +5499,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5313,6 +5514,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "onfirmed)\" 45,\"Freddie Mac\",2026,\"Single-Family Loan-Level Dataset\",\"fredd"
       ]
      }
@@ -5812,10 +6014,12 @@
       ]
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -5825,6 +6029,7 @@
       ],
       "lines_in_local_register": [],
       "contexts": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "boundary and we do not exclude a single cell, because every cell is a pub"
       ]
      }
@@ -5849,6 +6054,7 @@
     ],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the Irish panel",
       "kind": "phrase",
       "severity": "hard",
@@ -5910,6 +6116,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "neither reading is licensed",
       "kind": "phrase",
       "severity": "hard",
@@ -5963,6 +6170,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": null,
@@ -5975,10 +6183,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "far above Poisson as a rule",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
       "exception": null,
       "conditional_because": null,
@@ -6036,10 +6246,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -6051,6 +6263,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the bridge is decided",
       "kind": "phrase",
       "severity": "hard",
@@ -6126,10 +6339,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -6145,6 +6360,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -6186,10 +6402,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "systematically overconfident",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
       "exception": null,
       "conditional_because": null,
@@ -6258,6 +6476,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -6350,10 +6569,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -6382,6 +6603,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "matched severity",
       "kind": "phrase",
       "severity": "hard",
@@ -6401,6 +6623,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -6420,6 +6643,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -6465,10 +6689,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -6480,10 +6706,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -6512,6 +6740,7 @@
     ],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -6532,10 +6761,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -6552,6 +6783,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "neither reading is licensed",
       "kind": "phrase",
       "severity": "hard",
@@ -6639,6 +6871,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -6711,6 +6944,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": null,
@@ -6723,10 +6957,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "245 of 246",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not app",
       "exception": null,
       "conditional_because": null,
@@ -6865,10 +7101,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -6884,6 +7122,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -6995,6 +7234,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -7010,6 +7250,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -7183,6 +7424,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -7524,6 +7766,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -7544,6 +7787,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": null,
@@ -7646,6 +7890,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the bridge is decided",
       "kind": "phrase",
       "severity": "hard",
@@ -7736,10 +7981,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -7755,6 +8002,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -7766,10 +8014,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "far above Poisson as a rule",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
       "exception": null,
       "conditional_because": null,
@@ -7781,6 +8031,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -7915,6 +8166,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "neither reading is licensed",
       "kind": "phrase",
       "severity": "hard",
@@ -7934,6 +8186,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": null,
@@ -7945,6 +8198,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the Irish panel",
       "kind": "phrase",
       "severity": "hard",
@@ -8046,6 +8300,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -8057,10 +8312,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -8101,10 +8358,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8146,10 +8405,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -8171,10 +8432,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -8232,10 +8495,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -8258,6 +8523,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -8317,10 +8583,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8337,6 +8605,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8348,10 +8617,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8367,6 +8638,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8382,6 +8654,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8397,6 +8670,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -8498,10 +8772,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -8536,10 +8812,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -8665,10 +8943,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -8693,6 +8973,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -9150,10 +9431,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -9165,10 +9448,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -9273,10 +9558,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -9298,6 +9585,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -9317,6 +9605,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -9343,6 +9632,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -9371,6 +9661,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -10292,6 +10583,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -10459,6 +10751,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -10735,6 +11028,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -10754,6 +11048,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -11090,10 +11385,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11144,10 +11441,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11402,10 +11701,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11535,10 +11836,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11563,6 +11866,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -11579,6 +11883,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -11595,6 +11900,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -11611,6 +11917,7 @@
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -11670,10 +11977,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -11768,10 +12077,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -11783,10 +12094,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -11891,10 +12204,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11931,10 +12246,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -11998,10 +12315,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -12022,6 +12341,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "matched severity",
       "kind": "phrase",
       "severity": "hard",
@@ -12137,10 +12457,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -12169,10 +12491,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12298,6 +12622,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12309,10 +12634,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -12358,10 +12685,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12512,10 +12841,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -12537,10 +12868,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12585,6 +12918,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -12626,10 +12960,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12721,10 +13057,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12787,10 +13125,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -12803,6 +13143,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -12818,10 +13159,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -12958,6 +13301,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -12982,6 +13326,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_flow",
       "kind": "phrase",
       "severity": "hard",
@@ -13021,6 +13366,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "P_stock",
       "kind": "phrase",
       "severity": "hard",
@@ -13044,6 +13390,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "matched severity",
       "kind": "phrase",
       "severity": "hard",
@@ -13084,10 +13431,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13135,10 +13484,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13159,10 +13510,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13200,10 +13553,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13228,10 +13583,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -13252,10 +13609,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -13299,10 +13658,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -13314,10 +13675,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -13332,10 +13695,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13357,10 +13722,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -13461,6 +13828,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -13487,10 +13855,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -13548,10 +13918,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -13575,10 +13947,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -13613,6 +13987,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "neither reading is licensed",
       "kind": "phrase",
       "severity": "hard",
@@ -13803,6 +14178,7 @@
       "kind": "phrase",
       "severity": "hard",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": null,
@@ -13814,10 +14190,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "245 of 246",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not app",
       "exception": null,
       "conditional_because": null,
@@ -13965,10 +14343,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14051,6 +14431,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -14066,10 +14447,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14128,10 +14511,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14170,10 +14555,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -14185,10 +14572,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14209,10 +14598,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -14316,6 +14707,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -14327,10 +14719,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -14357,10 +14751,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14382,10 +14778,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -14397,10 +14795,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -14830,10 +15230,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -15060,6 +15462,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -15210,10 +15613,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -15423,6 +15828,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -15438,10 +15844,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -15606,6 +16014,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "0.9959",
       "kind": "number",
       "severity": "hard",
@@ -15855,6 +16264,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "the bridge is decided",
       "kind": "phrase",
       "severity": "hard",
@@ -15885,6 +16295,7 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "neither reading is licensed",
       "kind": "phrase",
       "severity": "hard",
@@ -16034,10 +16445,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -16137,6 +16550,7 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "second application",
       "kind": "phrase",
       "severity": "conditional",
@@ -16251,10 +16665,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "tiling identity",
       "kind": "phrase",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
       "exception": null,
       "conditional_because": null,
@@ -16283,10 +16699,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "COLLAPSES",
       "kind": "phrase",
       "severity": "conditional",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -16412,6 +16830,7 @@
       "kind": "phrase",
       "severity": "conditional",
       "source": "S2 repair-round additions",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
       "exception": null,
       "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -16423,10 +16842,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -17943,10 +18364,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18012,10 +18435,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18084,10 +18509,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18239,10 +18666,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18299,10 +18728,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18325,10 +18756,12 @@
     "local_register_spans": [],
     "hits": [
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -18356,10 +18789,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18426,10 +18861,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18467,10 +18904,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18511,10 +18950,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18557,10 +18998,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18604,10 +19047,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -18767,10 +19212,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "3.62",
       "kind": "number",
       "severity": "hard",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
       "exception": null,
       "conditional_because": null,
@@ -18935,10 +19382,12 @@
       "contexts": []
      },
      {
+      "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "token": "single",
       "kind": "phrase",
       "severity": "soft",
       "source": "S3 round-3 withdrawn claims",
+      "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "why": "C24, the single sentence the MLAR evidence licenses. Overturned at M24. Sweep targets: the word 'single' applied to a licensed sentence, and the 'neit",
       "exception": null,
       "conditional_because": "one short common word; every occurrence is printed but it cannot flip the verdict on its own",
@@ -19185,6 +19634,7 @@
   "1.727": [
    {
     "file": "SPEC-MEASUREMENT.md",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "sedes them | the bridge interval [1.7276, 2.3248], \"the bridge is decided",
     "why": "digit immediately after: part of a longer number"
    }
@@ -19192,6 +19642,7 @@
   "3.62": [
    {
     "file": "SPEC-MEASUREMENT.md",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "rho_stable = 3.0278 with [2.5256, 3.6298] and the verdict SURVIVES. *Sta",
     "why": "digit immediately after: part of a longer number"
    }
@@ -19199,11 +19650,13 @@
   "3.59": [
    {
     "file": "SPEC-MEASUREMENT.md",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "cated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results | | *",
     "why": "digit immediately after: part of a longer number"
    },
    {
     "file": "SPEC-MEASUREMENT.md",
+    "context__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "context": "a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and",
     "why": "digit immediately after: part of a longer number"
    }
@@ -19997,6 +20450,7 @@
  "conditional_needs_reading": {
   "RESULTS.md": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "second application",
     "kind": "phrase",
     "severity": "conditional",
@@ -20012,8 +20466,11 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ies from five publishers, and the second application corpus is the Central Bank of Ire",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "e M29 row with M29a and M29b; the second application governs M30 to M33 except M31's a",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "adjudicated: the deletion of the second application is attributed to CONDITION A and"
     ]
    },
@@ -20056,10 +20513,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -20070,7 +20529,9 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE tog",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "hift()` was repaired). It returns COLLAPSES on a panel whose contrast is fals"
     ]
    },
@@ -20113,6 +20574,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -20128,10 +20590,12 @@
   ],
   "SPEC-MEASUREMENT.md": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -20151,13 +20615,18 @@
      720
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "e element of {SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED, UNDECIDABLE} toget",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ols show the procedure can return COLLAPSES, SURVIVES and UNDERPOWERED on con",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ive non-primary variant returning COLLAPSES still forces COLLAPSES. 6. **Ladd",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "returning COLLAPSES still forces COLLAPSES. 6. **Ladder, read off the lower"
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "second application",
     "kind": "phrase",
     "severity": "conditional",
@@ -20178,9 +20647,13 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "en the two is almost entirely the second application. **Three. The novel content is th",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ethodological commitment to buy a second application. - **Panel failure.** The second",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "blished total. In either case the second application is deleted rather than weakened,",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ause it needs no documentation. A second application that RETURNS UNDERPOWERED is not"
     ]
    },
@@ -20212,10 +20685,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "3.62",
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20233,9 +20708,13 @@
      745
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "on it | | **D21** | rho_stable = 3.62 as a restricted headline | explic",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "by the adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ding, that reporting rho_stable = 3.62 as a restricted headline is not l",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "named value is itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 q"
     ]
    },
@@ -20490,6 +20969,7 @@
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20503,7 +20983,9 @@
      745
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "licensed by the adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quo",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "value is itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as"
     ]
    },
@@ -20512,6 +20994,7 @@
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20525,7 +21008,9 @@
      745
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "e adjudicated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "s itself a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results"
     ]
    },
@@ -20534,6 +21019,7 @@
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20547,7 +21033,9 @@
      745
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "cated run | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results | | **D",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "a naming | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and rh"
     ]
    },
@@ -20556,6 +21044,7 @@
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20569,7 +21058,9 @@
      745
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "n | 3.6175, 3.62, 3.1941, 3.5962, 3.3739 quoted as results | | **D22** | T",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "g | 3.62, 3.6175, 3.1941, 3.5962, 3.3739 quoted as results, and rho_stable"
     ]
    },
@@ -20621,6 +21112,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -20639,10 +21131,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "tiling identity",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20656,7 +21150,9 @@
      742
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "rasts and the excised bridge, the tiling identity, holding with a log residual of 0",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "irely rather than weakening it | \"tiling identity\", \"log residual of 0.0\", `tiling_"
     ]
    },
@@ -20665,6 +21161,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "C4, the tiling identity as a finding. Overturned at M4 and, by the register's own terms, dropped from the claim list entirely rather than weakened. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20678,15 +21175,19 @@
      742
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "e tiling identity, holding with a log residual of 0.0 in all four registered variants |",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "eakening it | \"tiling identity\", \"log residual of 0.0\", `tiling_identity_log_residual`"
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "far above Poisson as a rule",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20700,15 +21201,19 @@
      749
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "n and foreclosure count series is far above Poisson as a rule so interval-based readings of the",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "; only the bare count survives | \"far above Poisson as a rule\", \"systematically overconfident\","
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "systematically overconfident",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "C34, that overdispersion far above Poisson is the rule in published possession and foreclosure count series. Overturned at M34: the panel median of th",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -20722,7 +21227,9 @@
      749
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "terval-based readings of them are systematically overconfident | M34 OVERTURNED; only the bare c",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "| \"far above Poisson as a rule\", \"systematically overconfident\", and any reading of the panel as"
     ]
    },
@@ -20856,6 +21363,7 @@
      757
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "sedes them | the bridge interval [1.7276, 2.3248], \"the bridge is decided\""
     ]
    },
@@ -20875,6 +21383,7 @@
      757
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "em | the bridge interval [1.7276, 2.3248], \"the bridge is decided\", \"all t"
     ]
    },
@@ -21981,6 +22490,7 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "the bridge is decided",
     "kind": "phrase",
     "severity": "conditional",
@@ -21996,6 +22506,7 @@
      757
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ridge interval [1.7276, 2.3248], \"the bridge is decided\", \"all three reclassification con"
     ]
    },
@@ -22015,10 +22526,12 @@
      757
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      ".3248], \"the bridge is decided\", \"all three reclassification conditions fire\", and \"15 of 21\" or \"16 of 21\" re"
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "246 series",
     "kind": "phrase",
     "severity": "conditional",
@@ -22034,6 +22547,7 @@
      761
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ies plus one demonstration row | \"246 series\" unqualified, \"245 of 246\". REQUI"
     ]
    },
@@ -22099,6 +22613,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -22133,6 +22648,7 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "matched severity",
     "kind": "phrase",
     "severity": "conditional",
@@ -22148,10 +22664,12 @@
      684
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "and A3 all returned OVERTURNED | \"matched severity\", \"P_stock\", \"P_flow\", the per-ye"
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "P_stock",
     "kind": "phrase",
     "severity": "conditional",
@@ -22167,10 +22685,12 @@
      684
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "OVERTURNED | \"matched severity\", \"P_stock\", \"P_flow\", the per-year P and G"
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "P_flow",
     "kind": "phrase",
     "severity": "conditional",
@@ -22186,6 +22706,7 @@
      684
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "| \"matched severity\", \"P_stock\", \"P_flow\", the per-year P and G tables, 13"
     ]
    },
@@ -22266,6 +22787,7 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "the Irish panel",
     "kind": "phrase",
     "severity": "conditional",
@@ -22281,6 +22803,7 @@
      748
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "upling on M30 and not computed | \"the Irish panel\", and any contrast, verdict, segm"
     ]
    },
@@ -22323,10 +22846,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "245 of 246",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "The 246-series framing itself. Only 245 series were computed; the share 0.9959 is a computed numerator over an uncomputed denominator and must not app",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -22338,16 +22863,19 @@
      761
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "row | \"246 series\" unqualified, \"245 of 246\". REQUIRED FORM: \"146 of the 246"
     ]
    }
   ],
   "code/9v_visual_abstract_measurement.py": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22357,6 +22885,7 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "\"eight controls pass. It returns COLLAPSES on a panel whose contrast is \" \"f"
     ]
    }
@@ -22380,10 +22909,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22393,16 +22924,19 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "f eight controls pass. It returns COLLAPSES on a panel whose contrast is fals"
     ]
    }
   ],
   "manuscript/MANUSCRIPT.md": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22419,9 +22953,13 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "series-specific branch, returning COLLAPSES on a panel false by construction",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
     ]
    },
@@ -22521,6 +23059,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22553,10 +23092,12 @@
   ],
   "manuscript/UK37.docx": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22573,9 +23114,13 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "series-specific branch, returning COLLAPSES on a panel false by construction",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "series-specific branch, returning COLLAPSES on a panel whose contrast is fals",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE wit",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ive non primary variant returning COLLAPSES still forces COLLAPSES. The ladde"
     ]
    },
@@ -22675,6 +23220,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22726,10 +23272,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22740,17 +23288,21 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "series-specific branch, returning COLLAPSES on a panel false by construction",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ight controls passing. It returns COLLAPSES on a panel whose contrast is fals"
     ]
    }
   ],
   "manuscript/sec2_methods.md": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22763,9 +23315,13 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "xactly one of SURVIVES, WEAKENED, COLLAPSES, UNDERPOWERED and UNDECIDABLE, to",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ive non primary variant returning COLLAPSES still forces COLLAPSES. The decis",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "returning COLLAPSES still forces COLLAPSES. The decision ladder, `code/meas/",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "ny series until control A returns COLLAPSES, control B returns SURVIVES and c"
     ]
    },
@@ -22863,6 +23419,7 @@
     "kind": "phrase",
     "severity": "conditional",
     "source": "S2 repair-round additions",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "Superseded round-3 figures now contradicted by admissible attacks. Sweep targets: the bridge interval [1.7276, 2.3248] and 'the bridge is decided'; 'a",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22876,10 +23433,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22889,6 +23448,7 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "nstruction, the procedure returns COLLAPSES. On a panel whose true stable con"
     ]
    },
@@ -22929,10 +23489,12 @@
     ]
    },
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "COLLAPSES",
     "kind": "phrase",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D22 reaffirmed: the mechanical band each uninformative interval would have carried, and 'COLLAPSES' as a verdict on the real published panel.",
     "exception": null,
     "conditional_because": "appears inside a certified sentence; the certification withdraws a use of this phrase, not the phrase",
@@ -22942,16 +23504,19 @@
     ],
     "lines_in_local_register": [],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "f eight controls pass. It returns COLLAPSES on a panel whose contrast is fals"
     ]
    }
   ],
   "references/MEASUREMENT-LIT.md": [
    {
+    "token__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "token": "3.62",
     "kind": "number",
     "severity": "conditional",
     "source": "S3 round-3 withdrawn claims",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "D21 reaffirmed and strengthened: rho_stable = 3.62 as a restricted headline, in any form, including as a weakened, illustrative or bracketed value. Sw",
     "exception": null,
     "conditional_because": "every occurrence falls inside this file's own withdrawal register section",
@@ -22965,7 +23530,9 @@
      815
     ],
     "contexts": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      ": neither reporting `rho_stable = 3.62` nor > withdrawing the contrast a",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      ", or the restricted `rho_stable = 3.62`) nor the > withdrawal. Frame thi"
     ]
    }

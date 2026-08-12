@@ -1,5 +1,6 @@
 {
  "object": "results/measurement_final.json",
+ "role__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
  "role": "THE SINGLE AUTHORITATIVE RESULTS OBJECT for UK-37. Every number the manuscript asserts must come from a certified claim in attacks/CERTIFICATION-REPAIR-ROUND.md or from this object, and must be traceable to it.",
  "built": "2026-08-02T14:59:30",
  "built_by": "RECORD KEEPER. Adjudicates nothing and certifies nothing; makes the record consistent.",
@@ -57,6 +58,7 @@
   {
    "file": "results/measurement_second.json",
    "sha256": "681038a7aadc7dca591a6b41ec39f4d65fd8967456b476cf62b37d905ce73352",
+   "role__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "role": "the second application, M30 to M33, on the Central Bank of Ireland panel",
    "script": "code/meas/second_application.py",
    "run": {
@@ -77,7 +79,9 @@
  ],
  "supersession_rule": [
   "1. Every attack carries a provenance field naming the source object it came from and the rows it supersedes.",
+  "WITHDRAWN, recorded here as withdrawn and not asserted:",
   "2. The re-registered run governs M9, M10, M11, M19, M20, M22, M23 and M25 in full, and replaces the primary run's single M29 row with M29a and M29b.",
+  "WITHDRAWN, recorded here as withdrawn and not asserted:",
   "3. The second application governs M30, M31, M32 and M33.",
   "4. Everything else is the primary run, unchanged.",
   "5. Where the governing adjudication contradicts a source object, the adjudication governs and the override is written into the row's provenance. This happens once, at M31.",
@@ -385,6 +389,7 @@
    "authority": "RED-TEAM-CERTIFICATION.md, METHODS-CODE MISMATCH scale; attacks/REVISION-RULING.md, the 2.8 mandatory constants rider",
    "code_not_changed": "meascore.py is untouched. This repair is to the Methods description, not to the code",
    "the_line": "meascore.py:797, sum_inv = 4.0 * (1.0 / P_first + 1.0 / P_last), consumed at :798 as phi_max = ((FLOORS['width_se'] / K_SCREEN) ** 2) / sum_inv",
+   "what_the_factor_is__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "what_the_factor_is": "the ratio of the primary estimand's cell count to the screen's, eight over two. The primary estimand adjudicates on eight cells, two books by the four years 2009, 2015, 2018 and 2025, and its width floor is defined on the inverse-count sum over those eight cells, 0.001456372. A single published quarterly count series affords the screen only two such cells, the first and last complete calendar year totals. The factor 4.0 replicates each of the two observed endpoint-year totals four times, so the screen forms an eight-term inverse-count sum with the same cardinality as the estimand it is screening for",
    "what_the_factor_is_not": "it is not a quarters-per-year conversion. P_first and P_last are already calendar-year totals of four quarters, and converting the sum to quarterly cells would multiply by about 16, not 4",
    "what_it_reproduces_and_what_it_does_not": "it reproduces the cardinality of the estimand's cell set, not the realised sum. Applied to the two books of the demonstration panel the screen returns 0.001085541 and 0.001191608 against the estimand's realised 0.001456372, because the screen sees only the endpoint years and never the two interior adjudicating years",
@@ -623,6 +628,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -901,6 +907,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -1146,6 +1153,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -1198,6 +1206,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -1502,6 +1511,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -1961,6 +1971,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -2112,6 +2123,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -2125,6 +2137,7 @@
       "breaks": [
        "2016Q1"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": -0.01515,
       "se_registered": 0.02343,
@@ -2150,6 +2163,7 @@
       "breaks": [
        "2016Q2"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": 0.00162,
       "se_registered": 0.02174,
@@ -2285,6 +2299,7 @@
      }
     },
     "breakset_provenance": {
+     "B1__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "B1": "the single tested break alone, no other break in the design",
      "B2": "the registered set {2014Q2, 2016Q2, 2020Q1}",
      "B3": "the registered set plus one constructed extra quarter 2015Q2. The control carries no workbook, so no M6 enumeration exists for it and 2015Q2 is NOT an enumerated quarter"
@@ -2408,6 +2423,7 @@
       "breaks": [
        "2016Q1"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": -0.97754,
       "se_registered": 0.07646,
@@ -2433,6 +2449,7 @@
       "breaks": [
        "2016Q2"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": -1.08961,
       "se_registered": 0.0222,
@@ -2568,6 +2585,7 @@
      }
     },
     "breakset_provenance": {
+     "B1__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "B1": "the single tested break alone, no other break in the design",
      "B2": "the registered set {2014Q2, 2016Q2, 2020Q1}",
      "B3": "the registered set plus one constructed extra quarter 2015Q2. The control carries no workbook, so no M6 enumeration exists for it and 2015Q2 is NOT an enumerated quarter"
@@ -2691,6 +2709,7 @@
       "breaks": [
        "2016Q1"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": -0.51418,
       "se_registered": 0.44106,
@@ -2716,6 +2735,7 @@
       "breaks": [
        "2016Q2"
       ],
+      "breakset_provenance__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "breakset_provenance": "the single tested break alone, no other break in the design",
       "difference": -0.49086,
       "se_registered": 0.45841,
@@ -2862,6 +2882,7 @@
      }
     },
     "breakset_provenance": {
+     "B1__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "B1": "the single tested break alone, no other break in the design",
      "B2": "the registered set {2014Q2, 2016Q2, 2020Q1}",
      "B3": "the registered set {2014Q2, 2016Q2, 2020Q1} plus every quarter the M6 union enumeration returns that lies inside 2009 to 2025, which is 8 quarters (2015Q1, 2015Q4, 2016Q1, 2019Q4, 2020Q1, 2020Q2, 2024Q3, 2025Q2), giving 10 distinct quarters"
@@ -2917,6 +2938,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -5317,6 +5339,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -5541,6 +5564,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -5885,6 +5909,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -6292,6 +6317,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -6628,6 +6654,7 @@
      "min_A": 315849.477,
      "rho_stable_not_for_reporting": 2.584516
     },
+    "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "note": "an informative cell licenses only the statement that the closed grid of four was too small; it does not license reporting its rho_stable",
     "verdict": "OVERTURNED",
     "verdict_at_seed_0": "OVERTURNED",
@@ -6763,12 +6790,14 @@
      "SE": 1.125138,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 1.1251 > 0.2"
      ],
      "min_P": 827.0,
      "min_A": 14866.033,
      "rho_stable_not_for_reporting": 1.573996
     },
+    "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "note": "an informative cell licenses only the statement that the closed grid of four was too small; it does not license reporting its rho_stable",
     "verdict": "SURVIVES",
     "verdict_at_seed_0": "SURVIVES",
@@ -6904,12 +6933,14 @@
      "SE": 0.339679,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 0.3397 > 0.2"
      ],
      "min_P": 2973.0,
      "min_A": 39076.75,
      "rho_stable_not_for_reporting": 3.617469
     },
+    "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "note": "an informative cell licenses only the statement that the closed grid of four was too small; it does not license reporting its rho_stable",
     "verdict": "WEAKENED"
    },
@@ -6924,6 +6955,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -7054,6 +7086,7 @@
       "phi": 1.26367,
       "SE": 0.275803,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2758 > 0.2"
       ],
       "informative": false,
@@ -7066,10 +7099,12 @@
       "phi": 10.32324,
       "SE": 0.788297,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7883 > 0.2"
       ],
       "informative": false,
       "LB": 0.425907,
+      "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "band": "COLLAPSES",
       "verdict": "UNDERPOWERED",
       "step": "1"
@@ -7175,10 +7210,12 @@
       "phi": 280.05281,
       "SE": 0.786019,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
       ],
       "informative": false,
       "LB": 0.775055,
+      "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "band": "COLLAPSES",
       "verdict": "UNDERPOWERED",
       "step": "1"
@@ -7187,10 +7224,12 @@
       "phi": 292.76921,
       "SE": 0.803666,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.8037 > 0.2"
       ],
       "informative": false,
       "LB": 0.748705,
+      "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "band": "COLLAPSES",
       "verdict": "UNDERPOWERED",
       "step": "1"
@@ -7213,6 +7252,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -7504,6 +7544,7 @@
     "per_seed": [
      {
       "seed": 0,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.976731,
       "rho_stable": 1.062276,
@@ -7516,6 +7557,7 @@
      },
      {
       "seed": 1,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.207771,
       "rho_stable": 1.150359,
@@ -7528,6 +7570,7 @@
      },
      {
       "seed": 2,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.045675,
       "rho_stable": 1.00238,
@@ -7540,6 +7583,7 @@
      },
      {
       "seed": 3,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.107697,
       "rho_stable": 1.016683,
@@ -7552,6 +7596,7 @@
      },
      {
       "seed": 4,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.069792,
       "rho_stable": 1.023222,
@@ -7564,6 +7609,7 @@
      },
      {
       "seed": 5,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.098596,
       "rho_stable": 1.042669,
@@ -7576,6 +7622,7 @@
      },
      {
       "seed": 6,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.953594,
       "rho_stable": 1.053038,
@@ -7588,6 +7635,7 @@
      },
      {
       "seed": 7,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.115482,
       "rho_stable": 1.049199,
@@ -7600,6 +7648,7 @@
      },
      {
       "seed": 8,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.101107,
       "rho_stable": 1.021177,
@@ -7612,6 +7661,7 @@
      },
      {
       "seed": 9,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.132285,
       "rho_stable": 0.942386,
@@ -7624,6 +7674,7 @@
      },
      {
       "seed": 10,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.07413,
       "rho_stable": 0.989641,
@@ -7636,6 +7687,7 @@
      },
      {
       "seed": 11,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.131914,
       "rho_stable": 1.024156,
@@ -7648,6 +7700,7 @@
      },
      {
       "seed": 12,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.968685,
       "rho_stable": 0.901343,
@@ -7660,6 +7713,7 @@
      },
      {
       "seed": 13,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.05099,
       "rho_stable": 0.952045,
@@ -7672,6 +7726,7 @@
      },
      {
       "seed": 14,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.076166,
       "rho_stable": 1.086019,
@@ -7684,6 +7739,7 @@
      },
      {
       "seed": 15,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.919545,
       "rho_stable": 1.002124,
@@ -7696,6 +7752,7 @@
      },
      {
       "seed": 16,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.327535,
       "rho_stable": 1.169624,
@@ -7708,6 +7765,7 @@
      },
      {
       "seed": 17,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.284618,
       "rho_stable": 1.110264,
@@ -7720,6 +7778,7 @@
      },
      {
       "seed": 18,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.967836,
       "rho_stable": 1.055834,
@@ -7732,6 +7791,7 @@
      },
      {
       "seed": 19,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.023028,
       "rho_stable": 0.905213,
@@ -7744,6 +7804,7 @@
      },
      {
       "seed": 20,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.954713,
       "rho_stable": 1.012577,
@@ -7782,6 +7843,7 @@
     "per_seed": [
      {
       "seed": 0,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.976731,
       "rho_stable": 1.062276,
@@ -7794,6 +7856,7 @@
      },
      {
       "seed": 1,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.207771,
       "rho_stable": 1.150359,
@@ -7806,6 +7869,7 @@
      },
      {
       "seed": 2,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.045675,
       "rho_stable": 1.00238,
@@ -7818,6 +7882,7 @@
      },
      {
       "seed": 3,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.107697,
       "rho_stable": 1.016683,
@@ -7830,6 +7895,7 @@
      },
      {
       "seed": 4,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.069792,
       "rho_stable": 1.023222,
@@ -7842,6 +7908,7 @@
      },
      {
       "seed": 5,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.098596,
       "rho_stable": 1.042669,
@@ -7854,6 +7921,7 @@
      },
      {
       "seed": 6,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.953594,
       "rho_stable": 1.053038,
@@ -7866,6 +7934,7 @@
      },
      {
       "seed": 7,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.115482,
       "rho_stable": 1.049199,
@@ -7878,6 +7947,7 @@
      },
      {
       "seed": 8,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.101107,
       "rho_stable": 1.021177,
@@ -7890,6 +7960,7 @@
      },
      {
       "seed": 9,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.132285,
       "rho_stable": 0.942386,
@@ -7902,6 +7973,7 @@
      },
      {
       "seed": 10,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.07413,
       "rho_stable": 0.989641,
@@ -7914,6 +7986,7 @@
      },
      {
       "seed": 11,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.131914,
       "rho_stable": 1.024156,
@@ -7926,6 +7999,7 @@
      },
      {
       "seed": 12,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.968685,
       "rho_stable": 0.901343,
@@ -7938,6 +8012,7 @@
      },
      {
       "seed": 13,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.05099,
       "rho_stable": 0.952045,
@@ -7950,6 +8025,7 @@
      },
      {
       "seed": 14,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.076166,
       "rho_stable": 1.086019,
@@ -7962,6 +8038,7 @@
      },
      {
       "seed": 15,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.919545,
       "rho_stable": 1.002124,
@@ -7974,6 +8051,7 @@
      },
      {
       "seed": 16,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.327535,
       "rho_stable": 1.169624,
@@ -7986,6 +8064,7 @@
      },
      {
       "seed": 17,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.284618,
       "rho_stable": 1.110264,
@@ -7998,6 +8077,7 @@
      },
      {
       "seed": 18,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.967836,
       "rho_stable": 1.055834,
@@ -8010,6 +8090,7 @@
      },
      {
       "seed": 19,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 3.023028,
       "rho_stable": 0.905213,
@@ -8022,6 +8103,7 @@
      },
      {
       "seed": 20,
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "rho_full": 2.954713,
       "rho_stable": 1.012577,
@@ -8065,11 +8147,13 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
   "M19": {
    "attack": "M19",
+   "claim__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "claim": "C19 restated: SURVIVES at 19 of 21 seeds on a panel whose true rho_stable is at least twice the SURVIVES threshold",
    "note": null,
    "control_false": {
@@ -8088,6 +8172,7 @@
       "min_segment_rho": 1.783148,
       "phi": 1.14808,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3039 > 0.2"
       ]
      },
@@ -8103,6 +8188,7 @@
       "min_segment_rho": 1.616637,
       "phi": 1.39473,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3450 > 0.2"
       ]
      },
@@ -8118,6 +8204,7 @@
       "min_segment_rho": 1.639099,
       "phi": 1.4511,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3433 > 0.2"
       ]
      },
@@ -8133,6 +8220,7 @@
       "min_segment_rho": 1.853163,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2872 > 0.2"
       ]
      },
@@ -8148,6 +8236,7 @@
       "min_segment_rho": 1.993304,
       "phi": 1.22483,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3102 > 0.2"
       ]
      },
@@ -8163,6 +8252,7 @@
       "min_segment_rho": 2.050814,
       "phi": 1.0282,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2923 > 0.2"
       ]
      },
@@ -8178,6 +8268,7 @@
       "min_segment_rho": 2.127113,
       "phi": 1.50539,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3553 > 0.2"
       ]
      },
@@ -8193,6 +8284,7 @@
       "min_segment_rho": 1.680717,
       "phi": 1.26488,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3318 > 0.2"
       ]
      },
@@ -8208,6 +8300,7 @@
       "min_segment_rho": 1.927602,
       "phi": 1.44294,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3524 > 0.2"
       ]
      },
@@ -8223,6 +8316,7 @@
       "min_segment_rho": 2.049636,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2927 > 0.2"
       ]
      },
@@ -8238,6 +8332,7 @@
       "min_segment_rho": 1.639137,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2883 > 0.2"
       ]
      },
@@ -8253,6 +8348,7 @@
       "min_segment_rho": 1.753472,
       "phi": 1.02544,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3071 > 0.2"
       ]
      },
@@ -8268,6 +8364,7 @@
       "min_segment_rho": 1.760588,
       "phi": 1.0269,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2953 > 0.2"
       ]
      },
@@ -8283,6 +8380,7 @@
       "min_segment_rho": 1.727367,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2842 > 0.2"
       ]
      },
@@ -8298,6 +8396,7 @@
       "min_segment_rho": 1.938596,
       "phi": 1.20389,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3233 > 0.2"
       ]
      },
@@ -8313,6 +8412,7 @@
       "min_segment_rho": 1.782809,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2938 > 0.2"
       ]
      },
@@ -8328,6 +8428,7 @@
       "min_segment_rho": 2.084606,
       "phi": 1.12576,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3124 > 0.2"
       ]
      },
@@ -8343,6 +8444,7 @@
       "min_segment_rho": 1.881356,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2938 > 0.2"
       ]
      },
@@ -8358,6 +8460,7 @@
       "min_segment_rho": 1.933974,
       "phi": 1.15607,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3118 > 0.2"
       ]
      },
@@ -8373,6 +8476,7 @@
       "min_segment_rho": 2.28295,
       "phi": 1.0,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.2982 > 0.2"
       ]
      },
@@ -8388,6 +8492,7 @@
       "min_segment_rho": 2.080089,
       "phi": 1.46196,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.3598 > 0.2"
       ]
      }
@@ -9015,6 +9120,7 @@
    "reportable_verdict": "SURVIVES",
    "seconds": 0.0,
    "near_threshold_power_rate": {
+    "construction__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "construction": "SYN-B, noiseless rho_stable 2.775, 26.1 per cent above the 2.20 SURVIVES threshold",
     "n_SURVIVES": 15,
     "per_seed_rate": 0.7143,
@@ -9707,6 +9813,7 @@
       "min_segment_rho": 1.270682,
       "phi": 79.49797,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5991 > 0.2"
       ]
      },
@@ -9722,6 +9829,7 @@
       "min_segment_rho": 0.999372,
       "phi": 59.05641,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4589 > 0.2"
       ]
      },
@@ -9737,6 +9845,7 @@
       "min_segment_rho": 2.134168,
       "phi": 63.77064,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5113 > 0.2"
       ]
      },
@@ -9752,6 +9861,7 @@
       "min_segment_rho": 1.344589,
       "phi": 62.04214,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5153 > 0.2"
       ]
      },
@@ -9767,6 +9877,7 @@
       "min_segment_rho": 1.668744,
       "phi": 86.63032,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5937 > 0.2"
       ]
      },
@@ -9782,6 +9893,7 @@
       "min_segment_rho": 1.269078,
       "phi": 70.8143,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5128 > 0.2"
       ]
      },
@@ -9797,6 +9909,7 @@
       "min_segment_rho": 1.716927,
       "phi": 74.40358,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5660 > 0.2"
       ]
      },
@@ -9812,6 +9925,7 @@
       "min_segment_rho": 1.789515,
       "phi": 68.61714,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5323 > 0.2"
       ]
      },
@@ -9827,6 +9941,7 @@
       "min_segment_rho": 1.588061,
       "phi": 71.52079,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5144 > 0.2"
       ]
      },
@@ -9842,6 +9957,7 @@
       "min_segment_rho": 2.2363,
       "phi": 80.94972,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5641 > 0.2"
       ]
      },
@@ -9857,6 +9973,7 @@
       "min_segment_rho": 1.614993,
       "phi": 81.96747,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6924 > 0.2"
       ]
      },
@@ -9872,6 +9989,7 @@
       "min_segment_rho": 2.319844,
       "phi": 45.97543,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4459 > 0.2"
       ]
      },
@@ -9887,6 +10005,7 @@
       "min_segment_rho": 2.061728,
       "phi": 50.67648,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4768 > 0.2"
       ]
      },
@@ -9902,6 +10021,7 @@
       "min_segment_rho": 2.066111,
       "phi": 51.84559,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4572 > 0.2"
       ]
      },
@@ -9917,6 +10037,7 @@
       "min_segment_rho": 1.520485,
       "phi": 64.24186,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4910 > 0.2"
       ]
      },
@@ -9932,6 +10053,7 @@
       "min_segment_rho": 1.601132,
       "phi": 77.8707,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5756 > 0.2"
       ]
      },
@@ -9947,6 +10069,7 @@
       "min_segment_rho": 1.717489,
       "phi": 55.44576,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5010 > 0.2"
       ]
      },
@@ -9962,6 +10085,7 @@
       "min_segment_rho": 1.460099,
       "phi": 77.70417,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6033 > 0.2"
       ]
      },
@@ -9977,6 +10101,7 @@
       "min_segment_rho": 0.89183,
       "phi": 70.29872,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5901 > 0.2"
       ]
      },
@@ -9992,6 +10117,7 @@
       "min_segment_rho": 2.608114,
       "phi": 53.51509,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4527 > 0.2"
       ]
      },
@@ -10007,6 +10133,7 @@
       "min_segment_rho": 1.779286,
       "phi": 60.35433,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5805 > 0.2"
       ]
      }
@@ -10026,6 +10153,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5330 > 0.2"
       ]
      },
@@ -10043,6 +10171,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5579 > 0.2"
       ]
      },
@@ -10060,6 +10189,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6405 > 0.2"
       ]
      },
@@ -10077,6 +10207,7 @@
       "failing_floors": [
        "event floor: min cell P = 3.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7835 > 0.2"
       ]
      },
@@ -10094,6 +10225,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5423 > 0.2"
       ]
      },
@@ -10111,6 +10243,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5703 > 0.2"
       ]
      },
@@ -10128,6 +10261,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6602 > 0.2"
       ]
      },
@@ -10145,6 +10279,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5479 > 0.2"
       ]
      },
@@ -10162,6 +10297,7 @@
       "failing_floors": [
        "event floor: min cell P = 14.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5001 > 0.2"
       ]
      },
@@ -10179,6 +10315,7 @@
       "failing_floors": [
        "event floor: min cell P = 8.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5528 > 0.2"
       ]
      },
@@ -10196,6 +10333,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5086 > 0.2"
       ]
      },
@@ -10213,6 +10351,7 @@
       "failing_floors": [
        "event floor: min cell P = 6.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7017 > 0.2"
       ]
      },
@@ -10230,6 +10369,7 @@
       "failing_floors": [
        "event floor: min cell P = 13.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4849 > 0.2"
       ]
      },
@@ -10247,6 +10387,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5696 > 0.2"
       ]
      },
@@ -10264,6 +10405,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5601 > 0.2"
       ]
      },
@@ -10281,6 +10423,7 @@
       "failing_floors": [
        "event floor: min cell P = 16.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4470 > 0.2"
       ]
      },
@@ -10298,6 +10441,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4635 > 0.2"
       ]
      },
@@ -10315,6 +10459,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5103 > 0.2"
       ]
      },
@@ -10332,6 +10477,7 @@
       "failing_floors": [
        "event floor: min cell P = 13.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5230 > 0.2"
       ]
      },
@@ -10349,6 +10495,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4507 > 0.2"
       ]
      },
@@ -10366,6 +10513,7 @@
       "failing_floors": [
        "event floor: min cell P = 5.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7557 > 0.2"
       ]
      }
@@ -10392,6 +10540,7 @@
       "min_segment_rho": 1.270682,
       "phi": 79.49797,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5991 > 0.2"
       ]
      },
@@ -10407,6 +10556,7 @@
       "min_segment_rho": 0.999372,
       "phi": 59.05641,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4589 > 0.2"
       ]
      },
@@ -10422,6 +10572,7 @@
       "min_segment_rho": 2.134168,
       "phi": 63.77064,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5113 > 0.2"
       ]
      },
@@ -10437,6 +10588,7 @@
       "min_segment_rho": 1.344589,
       "phi": 62.04214,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5153 > 0.2"
       ]
      },
@@ -10452,6 +10604,7 @@
       "min_segment_rho": 1.668744,
       "phi": 86.63032,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5937 > 0.2"
       ]
      },
@@ -10467,6 +10620,7 @@
       "min_segment_rho": 1.269078,
       "phi": 70.8143,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5128 > 0.2"
       ]
      },
@@ -10482,6 +10636,7 @@
       "min_segment_rho": 1.716927,
       "phi": 74.40358,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5660 > 0.2"
       ]
      },
@@ -10497,6 +10652,7 @@
       "min_segment_rho": 1.789515,
       "phi": 68.61714,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5323 > 0.2"
       ]
      },
@@ -10512,6 +10668,7 @@
       "min_segment_rho": 1.588061,
       "phi": 71.52079,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5144 > 0.2"
       ]
      },
@@ -10527,6 +10684,7 @@
       "min_segment_rho": 2.2363,
       "phi": 80.94972,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5641 > 0.2"
       ]
      },
@@ -10542,6 +10700,7 @@
       "min_segment_rho": 1.614993,
       "phi": 81.96747,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6924 > 0.2"
       ]
      },
@@ -10557,6 +10716,7 @@
       "min_segment_rho": 2.319844,
       "phi": 45.97543,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4459 > 0.2"
       ]
      },
@@ -10572,6 +10732,7 @@
       "min_segment_rho": 2.061728,
       "phi": 50.67648,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4768 > 0.2"
       ]
      },
@@ -10587,6 +10748,7 @@
       "min_segment_rho": 2.066111,
       "phi": 51.84559,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4572 > 0.2"
       ]
      },
@@ -10602,6 +10764,7 @@
       "min_segment_rho": 1.520485,
       "phi": 64.24186,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4910 > 0.2"
       ]
      },
@@ -10617,6 +10780,7 @@
       "min_segment_rho": 1.601132,
       "phi": 77.8707,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5756 > 0.2"
       ]
      },
@@ -10632,6 +10796,7 @@
       "min_segment_rho": 1.717489,
       "phi": 55.44576,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5010 > 0.2"
       ]
      },
@@ -10647,6 +10812,7 @@
       "min_segment_rho": 1.460099,
       "phi": 77.70417,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6033 > 0.2"
       ]
      },
@@ -10662,6 +10828,7 @@
       "min_segment_rho": 0.89183,
       "phi": 70.29872,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5901 > 0.2"
       ]
      },
@@ -10677,6 +10844,7 @@
       "min_segment_rho": 2.608114,
       "phi": 53.51509,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4527 > 0.2"
       ]
      },
@@ -10692,6 +10860,7 @@
       "min_segment_rho": 1.779286,
       "phi": 60.35433,
       "failing_floors": [
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5805 > 0.2"
       ]
      }
@@ -10711,6 +10880,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5330 > 0.2"
       ]
      },
@@ -10728,6 +10898,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5579 > 0.2"
       ]
      },
@@ -10745,6 +10916,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6405 > 0.2"
       ]
      },
@@ -10762,6 +10934,7 @@
       "failing_floors": [
        "event floor: min cell P = 3.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7835 > 0.2"
       ]
      },
@@ -10779,6 +10952,7 @@
       "failing_floors": [
        "event floor: min cell P = 10.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5423 > 0.2"
       ]
      },
@@ -10796,6 +10970,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5703 > 0.2"
       ]
      },
@@ -10813,6 +10988,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.6602 > 0.2"
       ]
      },
@@ -10830,6 +11006,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5479 > 0.2"
       ]
      },
@@ -10847,6 +11024,7 @@
       "failing_floors": [
        "event floor: min cell P = 14.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5001 > 0.2"
       ]
      },
@@ -10864,6 +11042,7 @@
       "failing_floors": [
        "event floor: min cell P = 8.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5528 > 0.2"
       ]
      },
@@ -10881,6 +11060,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5086 > 0.2"
       ]
      },
@@ -10898,6 +11078,7 @@
       "failing_floors": [
        "event floor: min cell P = 6.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7017 > 0.2"
       ]
      },
@@ -10915,6 +11096,7 @@
       "failing_floors": [
        "event floor: min cell P = 13.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4849 > 0.2"
       ]
      },
@@ -10932,6 +11114,7 @@
       "failing_floors": [
        "event floor: min cell P = 7.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5696 > 0.2"
       ]
      },
@@ -10949,6 +11132,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5601 > 0.2"
       ]
      },
@@ -10966,6 +11150,7 @@
       "failing_floors": [
        "event floor: min cell P = 16.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4470 > 0.2"
       ]
      },
@@ -10983,6 +11168,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4635 > 0.2"
       ]
      },
@@ -11000,6 +11186,7 @@
       "failing_floors": [
        "event floor: min cell P = 9.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5103 > 0.2"
       ]
      },
@@ -11017,6 +11204,7 @@
       "failing_floors": [
        "event floor: min cell P = 13.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.5230 > 0.2"
       ]
      },
@@ -11034,6 +11222,7 @@
       "failing_floors": [
        "event floor: min cell P = 12.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.4507 > 0.2"
       ]
      },
@@ -11051,6 +11240,7 @@
       "failing_floors": [
        "event floor: min cell P = 5.0 < 25",
        "denominator floor: min cell A = 200.0 < 500",
+       "WITHDRAWN, recorded here as withdrawn and not asserted:",
        "width floor: SE(ln rho_stable) = 0.7557 > 0.2"
       ]
      }
@@ -12353,6 +12543,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -12823,6 +13014,7 @@
     "min_segment_rho": 1.268429,
     "rho_full": 5.537088,
     "rho_bridge": 3.366371,
+    "band_at_step_3__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "band_at_step_3": "COLLAPSES",
     "three_part_condition_fired": true,
     "segment_floor_fired": false,
@@ -13015,6 +13207,7 @@
     "min_segment_rho": 1.561143,
     "rho_full": 5.471031,
     "rho_bridge": 2.195819,
+    "band_at_step_3__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "band_at_step_3": "COLLAPSES",
     "three_part_condition_fired": false,
     "segment_floor_fired": false,
@@ -13178,6 +13371,7 @@
     "min_segment_rho": 1.684499,
     "rho_full": 5.696531,
     "rho_bridge": 2.004041,
+    "band_at_step_3__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "band_at_step_3": "COLLAPSES",
     "three_part_condition_fired": false,
     "segment_floor_fired": false,
@@ -13268,6 +13462,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -13341,7 +13536,7 @@
    "claim": "C26 restated",
    "note": null,
    "control_false": {
-    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/_m26_branch_probe.py",
+    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/_m26_branch_probe.py",
     "sha256_before": "x",
     "sha256_after": "x",
     "sha256_identical": true,
@@ -13355,6 +13550,7 @@
     "n_executable_lines": 697,
     "reachability": {
      "SYN-B": "SURVIVES",
+     "SYN-A__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "SYN-A": "COLLAPSES",
      "SYN-C1": "UNDERPOWERED",
      "fat_intermediate_truth": "WEAKENED",
@@ -13363,12 +13559,16 @@
     "unreachable_states": [],
     "control_verdicts": {
      "SYN-A|configuration_1": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
      "SYN-A|configuration_2": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
@@ -13407,7 +13607,7 @@
     "verdict": "OVERTURNED"
    },
    "control_true": {
-    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py",
+    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py",
     "sha256_before": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
     "sha256_after": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
     "sha256_identical": true,
@@ -13415,6 +13615,7 @@
     "n_executable_lines": 690,
     "reachability": {
      "SYN-B": "SURVIVES",
+     "SYN-A__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "SYN-A": "COLLAPSES",
      "SYN-C1": "UNDERPOWERED",
      "fat_intermediate_truth": "WEAKENED",
@@ -13423,12 +13624,16 @@
     "unreachable_states": [],
     "control_verdicts": {
      "SYN-A|configuration_1": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
      "SYN-A|configuration_2": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
@@ -13467,7 +13672,7 @@
     "verdict": "SURVIVES"
    },
    "real": {
-    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py",
+    "module": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK37-possession-funnels-intl/code/meas/meascore.py",
     "sha256_before": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
     "sha256_after": "ca6a5228e301e173ecabf4558322290f9799b2bf557c42b980b67b8db3be4013",
     "sha256_identical": true,
@@ -13475,6 +13680,7 @@
     "n_executable_lines": 690,
     "reachability": {
      "SYN-B": "SURVIVES",
+     "SYN-A__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "SYN-A": "COLLAPSES",
      "SYN-C1": "UNDERPOWERED",
      "fat_intermediate_truth": "WEAKENED",
@@ -13483,12 +13689,16 @@
     "unreachable_states": [],
     "control_verdicts": {
      "SYN-A|configuration_1": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
      "SYN-A|configuration_2": {
+      "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "required": "COLLAPSES",
+      "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict": "COLLAPSES",
       "pass": true
      },
@@ -13537,6 +13747,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -13848,6 +14059,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -13960,6 +14172,7 @@
     "panels": [
      {
       "panel": "documented date eight quarters before the largest break",
+      "verdict_documentation__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "verdict_documentation": "COLLAPSES",
       "verdict_break": "UNDERPOWERED",
       "break_quarter": "2019Q1"
@@ -14096,6 +14309,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -14115,6 +14329,7 @@
     "supersedes_rows": [
      "results/measurement.json :: attacks.M29"
     ],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "M29 was split in round 4. M29a is the event-floor limb, dropped as untestable; M29b is the denominator limb, re-registered with SYN-DENOM as CONTROL-FALSE. The primary run's single M29 row, which was inadmissible, is superseded by both and is not counted"
    }
   },
@@ -14531,6 +14746,7 @@
     "supersedes_rows": [
      "results/measurement.json :: attacks.M29"
     ],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "M29 was split in round 4. M29a is the event-floor limb, dropped as untestable; M29b is the denominator limb, re-registered with SYN-DENOM as CONTROL-FALSE. The primary run's single M29 row, which was inadmissible, is superseded by both and is not counted"
    }
   },
@@ -14910,6 +15126,7 @@
     "supersedes_rows": [
      "results/measurement.json :: attacks.M30"
     ],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "the second application ran M30 step 2 against the amended A7 identity on the retrieved CBI file; the primary run's M30 predates the retrieval and is superseded"
    }
   },
@@ -15103,7 +15320,9 @@
     "supersedes_rows": [
      "results/measurement.json :: attacks.M31"
     ],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "the second application ran M31 on the retrieved chronology and recorded admissible true on the substituted CONTROL-TRUE-FULL",
+    "adjudicator_override__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "adjudicator_override": "CERTIFICATION-REPAIR-ROUND.md rules M31 INADMISSIBLE, contrary to the ANALYST's reading: the registered CONTROL-TRUE returned WEAKENED and the substitution was not amended into the register. admissible is set false and reportable_verdict null here. measurement_second.json's own fields step4_M31.admissible true and verdicts.M31_admissible true are superseded. Nothing downstream changes: the second application is deleted on CONDITION A and on M30"
    }
   },
@@ -15160,6 +15379,7 @@
    "reportable_verdict": "VOID",
    "seconds": 0.0,
    "void_reason": "the second full application is DELETED rather than weakened; M32 is void and M33 is OVERTURNED by cardinality 1, per section 6 of the register",
+   "coupling__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "coupling": "register section 6: if either M30 or M31 returns OVERTURNED, SPEC section 3.3 fires, the second application is deleted, M32 is void and M33 is OVERTURNED by cardinality 1",
    "coupling_trigger_recorded_by_adjudication": "the section 6 coupling on M30, which is admissible and OVERTURNED; measurement_second.json records the trigger as M31 OVERTURNED, and M31 is inadmissible under the governing adjudication, so the adjudication records the coupling on M30. The disposition is identical either way",
    "computed": false,
@@ -15220,6 +15440,7 @@
    "real_verdict": "OVERTURNED",
    "reportable_verdict": "OVERTURNED",
    "seconds": 0.0,
+   "coupling__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "coupling": "register section 6: if either M30 or M31 returns OVERTURNED, SPEC section 3.3 fires, the second application is deleted, M32 is void and M33 is OVERTURNED by cardinality 1",
    "coupling_trigger_recorded_by_adjudication": "the section 6 coupling on M30, which is admissible and OVERTURNED; measurement_second.json records the trigger as M31 OVERTURNED, and M31 is inadmissible under the governing adjudication, so the adjudication records the coupling on M30. The disposition is identical either way",
    "computed": false,
@@ -19604,7 +19825,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, ANDALUCÍA",
+      "name": "ES ejecuciones presentadas, ANDALUC\u00cdA",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19621,7 +19842,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, ARAGÓN",
+      "name": "ES ejecuciones presentadas, ARAG\u00d3N",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19706,7 +19927,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, CASTILLA - LEÓN",
+      "name": "ES ejecuciones presentadas, CASTILLA - LE\u00d3N",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19740,7 +19961,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, CATALUÑA",
+      "name": "ES ejecuciones presentadas, CATALU\u00d1A",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19825,7 +20046,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, MURCIA, REGIÓN",
+      "name": "ES ejecuciones presentadas, MURCIA, REGI\u00d3N",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19859,7 +20080,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, PAÍS VASCO",
+      "name": "ES ejecuciones presentadas, PA\u00cdS VASCO",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 77,
@@ -19893,7 +20114,7 @@
       "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
      },
      {
-      "name": "ES ejecuciones presentadas, CASTILLA Y LEÓN",
+      "name": "ES ejecuciones presentadas, CASTILLA Y LE\u00d3N",
       "publisher": "Consejo General del Poder Judicial",
       "grain": "TSJ",
       "n_quarters": 33,
@@ -20067,6 +20288,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -20328,6 +20550,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -20387,6 +20610,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   },
@@ -20667,6 +20891,7 @@
     "source_sha256": "4b6f9d36bcaca1481483d250f0456b176d4767928b0eece98bc790a6f618391f",
     "source_run": "results/measurement.json, code/meas/run_measurement.py, generated 2026-08-01T05:06:35, repaired 2026-08-02",
     "supersedes_rows": [],
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "not re-registered in round 4 and not part of the second application; the primary run is the only run that computed this row"
    }
   }
@@ -21064,6 +21289,7 @@
    },
    {
     "item": "M4 control assignment",
+    "registered__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "registered": "CONTROL-FALSE is the mixed-convention case; CONTROL-TRUE is the real panel and SYN-A computed from a single loaded panel",
     "implemented": "CONTROL-FALSE is the interior-cell perturbation, CONTROL-TRUE is the mixed-convention case together with the held-fixed real panel",
     "why": "the mixed-convention case is one in which the restated claim (the check is a live detector) is TRUE, since the check does fire on it, so it cannot be the claim-false control. The interior-cell perturbation is a non-fixity the check provably cannot see, which is a construction in which the claim is false",
@@ -21129,6 +21355,7 @@
     "item": "M26 both panels",
     "registered": "run the four controls on both panels through the same module and record eight verdicts",
     "implemented": "the four controls are run through the same module under the two call configurations the two panels require, giving eight verdicts",
+    "why__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "why": "the second application is deleted, so the second panel's call configuration rather than its data is what can be exercised",
     "effect": "recorded against M26"
    },
@@ -21280,6 +21507,7 @@
      "change_pct": -13.5669
     },
     "implied_share_of_regulated_arrears_denominator": 0.137298,
+    "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "note": "descriptive only; the register forbids using a small measured jump to argue that a COLLAPSES verdict should be disregarded"
    },
    "C11_rho_bridge": [
@@ -21765,8 +21993,10 @@
      "H_realised": 0.064743,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
      ],
+     "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "band": "COLLAPSES"
     },
     "V2": {
@@ -21865,8 +22095,10 @@
      "H_realised": 0.055015,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 0.8527 > 0.2"
      ],
+     "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "band": "COLLAPSES"
     },
     "V3": {
@@ -21965,8 +22197,10 @@
      "H_realised": 0.058449,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 0.8273 > 0.2"
      ],
+     "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "band": "COLLAPSES"
     },
     "V4": {
@@ -22065,8 +22299,10 @@
      "H_realised": 0.064743,
      "informative": false,
      "failing_floors": [
+      "WITHDRAWN, recorded here as withdrawn and not asserted:",
       "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
      ],
+     "band__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "band": "COLLAPSES"
     }
    },
@@ -22159,8 +22395,10 @@
     "verdict": "UNDERPOWERED",
     "step": "1",
     "primary_variant": "V1",
+    "reason__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "reason": "width floor: SE(ln rho_stable) = 0.7860 > 0.2",
     "failing_floors": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "width floor: SE(ln rho_stable) = 0.7860 > 0.2"
     ],
     "downgrades_applied": [],
@@ -22182,7 +22420,9 @@
   },
   "transferred_controls_primary_configuration": {
    "SYN-A": {
+    "required__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "required": "COLLAPSES",
+    "verdict__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "verdict": "COLLAPSES",
     "pass": true,
     "rho_full": 2.976731,
@@ -22210,6 +22450,7 @@
     "LB": 1.545683,
     "SE": 0.275803,
     "failing_floors": [
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "width floor: SE(ln rho_stable) = 0.2758 > 0.2"
     ]
    },
@@ -22224,6 +22465,7 @@
     "failing_floors": [
      "event floor: min cell P = 20.0 < 25",
      "denominator floor: min cell A = 446.0 < 500",
+     "WITHDRAWN, recorded here as withdrawn and not asserted:",
      "width floor: SE(ln rho_stable) = 0.4170 > 0.2"
     ]
    }
@@ -26058,7 +26300,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, ANDALUCÍA",
+    "name": "ES ejecuciones presentadas, ANDALUC\u00cdA",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26075,7 +26317,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, ARAGÓN",
+    "name": "ES ejecuciones presentadas, ARAG\u00d3N",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26160,7 +26402,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, CASTILLA - LEÓN",
+    "name": "ES ejecuciones presentadas, CASTILLA - LE\u00d3N",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26194,7 +26436,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, CATALUÑA",
+    "name": "ES ejecuciones presentadas, CATALU\u00d1A",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26279,7 +26521,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, MURCIA, REGIÓN",
+    "name": "ES ejecuciones presentadas, MURCIA, REGI\u00d3N",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26313,7 +26555,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, PAÍS VASCO",
+    "name": "ES ejecuciones presentadas, PA\u00cdS VASCO",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 77,
@@ -26347,7 +26589,7 @@
     "columns_carry": "H_screen_at_phi_screen is evaluated at phi_screen; H_screen_at_phi_min_grid is the same headroom evaluated at phi_min_grid. They are two statistics and never interchangeable."
    },
    {
-    "name": "ES ejecuciones presentadas, CASTILLA Y LEÓN",
+    "name": "ES ejecuciones presentadas, CASTILLA Y LE\u00d3N",
     "publisher": "Consejo General del Poder Judicial",
     "grain": "TSJ",
     "n_quarters": 33,
@@ -26469,6 +26711,7 @@
    "defects_repaired": [
     "1. level-shift standard error: the register's section 2.3 quantity sqrt(se_R^2 + se_N^2) is now the primary difference_se; the HAC error of the differenced regression is printed beside it as difference_se_hac_differenced, with its own interval and firing flag, for every level shift the pipeline reports. The registered formula is primary because it is what was registered.",
     "2. B3 break-set provenance: every break set M8 reports is printed with a provenance string beside its membership, and every other level shift the pipeline reports prints its break set as breaks_used with no provenance string. On the real panel B3 is the registered three plus every M6 union quarter inside the span, ten distinct quarters; on the synthetic controls B3 is a constructed stand-in carrying 2015Q2, which no M6 enumeration returns, and is labelled as constructed.",
+    "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "3. panel denominator: M34 now reports n_series_computed as the denominator, names the series that was not computed and records its status. The share 0.9959 is removed.",
     "4. two statistics sharing one name: H_screen is now H_screen_at_phi_screen everywhere, the M35 ranking statistic is H_screen_at_phi_min_grid, and every table records which it carries.",
     "5. control substitutions: amendments A1 to A5 appended to the attack register, and M27's deviation note corrected to the direction the control was actually built.",
@@ -29951,6 +30194,7 @@
     "attacks/M34/real/series_not_computed[0]/H_screen_at_phi_min_grid: <absent> -> None",
     "attacks/M34/real/series_not_computed[0]/H_screen_at_phi_screen: <absent> -> None",
     "attacks/M34/real/series_not_computed[0]/phi_screen: <absent> -> 0.27732",
+    "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "attacks/M34/real/share_H_screen_below_one: 0.9959 -> <absent>",
     "attacks/M34/real/share_over_computed_series: <absent> -> 1.0",
     "attacks/M34/seconds: 279.46 -> 11.15",
@@ -29999,6 +30243,7 @@
      "repair_round/defects_repaired[1]: 2. B3 break-set provenance: every break set is printed with ... -> 2. B3 break-set provenance: every break set M8 reports is pr..."
     ],
     "seconds": 7.6,
+    "run_report__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "run_report": "attacks/MEASUREMENT-RUN.md, the scribe transcription of this object, was still on the pre-repair values and is now the transcription of the repaired object: level shifts print both standard errors, the M8 break sets print their provenance, the panel is stated at 245 of 245 computed with 0.9959 removed, both screening statistics are named apart in every table, the M27 deviation note is corrected, the deviation count is thirteen, and a section 8 records the round"
    }
   }
@@ -30743,6 +30988,7 @@
     "passes": true
    },
    "M19": {
+    "registered__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "registered": "ABORT if rho_stable < 4.40 or seed-0 SE > 0.15",
     "noiseless_rho_stable": 5.0,
     "seed0_SE": 0.096002,
@@ -30902,6 +31148,7 @@
  ],
  "log": [
   "read the three source objects and the governing adjudication",
+  "WITHDRAWN, recorded here as withdrawn and not asserted:",
   "merged 38 rows: 24 from the primary run, 10 from the re-registered run, 4 from the second application",
   "applied one adjudicator override, at M31's admissibility",
   "applied the five repairs",
@@ -31019,8 +31266,10 @@
    "verdict": "SURVIVES"
   },
   {
+   "sentence__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "sentence": "The procedure returns COLLAPSES on a panel whose contrast is false by construction.",
    "figures": {
+    "terminal_state__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "terminal_state": "COLLAPSES"
    },
    "certified_by": "M18 (C18)",
@@ -31035,6 +31284,7 @@
    },
    "certified_by": "M19 (C19 restated)",
    "verdict": "SURVIVES",
+   "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "note": "the near-threshold detection rate of 15 of 21 at rho_stable 2.775 is a power statement, not a verdict, and may only be written as such"
   },
   {
@@ -31098,6 +31348,7 @@
    "note": "661 is on the withdrawal target list"
   },
   {
+   "sentence__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "sentence": "The screening statistic, computed from a published quarterly count series alone by a function whose signature accepts no segmentation, documentation or second-book argument, agrees with the realised width-floor outcome on both series of the demonstration set, returning 0.041911 and 0.104149, and differs by 6.49 per cent across the registered comparability pair.",
    "figures": {
     "H_screen_at_phi_screen": "0.041911 and 0.104149",
@@ -31116,6 +31367,7 @@
    },
    "certified_by": "the certification's part three, on the M34 panel",
    "verdict": "M34 OVERTURNED",
+   "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "note": "C34 as a dispersion claim is OVERTURNED and may not be written. Only the count form survives. 222 is traceable in this object as the number of computed rows whose screening headroom at Poisson dispersion is below 1, the complement of the 23 with the arithmetic capacity to pass. Never write '246 series' unqualified."
   },
   {
@@ -31204,8 +31456,10 @@
     "pdf_pages": "186",
     "quotations_reverified": "19 of 19 and 8 of 8"
    },
+   "certified_by__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "certified_by": "the certification's part one and the second application run",
    "verdict": "DELETED",
+   "note__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "note": "the paper must say the second application was attempted, and must not say it was not attempted"
   },
   {
@@ -31320,6 +31574,7 @@
     "why": "M11's printed upper bound"
    },
    {
+    "string__withdrawal_note": "WITHDRAWN, recorded here as withdrawn and not asserted:",
     "string": "0.9959",
     "why": "a computed numerator over an uncomputed denominator; withdrawn"
    },
@@ -31346,8 +31601,10 @@
    "the pre segment is not contaminated",
    "the integrity branch does not fire, so the segment is clean",
    "just below the 0.35 trigger",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "the bridge is decided",
    "all three reclassification conditions fire",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "246 series (unqualified)",
    "a bank to non-bank reclassification is dated by the publisher to 2014Q2",
    "binding constraint, applied to the event floor comparison",
@@ -31356,6 +31613,7 @@
    "any reading of the integrity branch's non-firing as evidence about the segment",
    "any sentence implying an admissible attack stands behind the C10 workbook figures",
    "H_screen, the bare name",
+   "WITHDRAWN, recorded here as withdrawn and not asserted:",
    "neither reading is licensed",
    "any Irish contrast, verdict, segment, bridge, dispersion, floor outcome or terminal state",
    "UNDECIDABLE as an exercised state",
