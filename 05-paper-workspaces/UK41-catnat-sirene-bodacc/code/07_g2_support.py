@@ -1,5 +1,11 @@
 """UK-41 G2 step 3: supporting findings.
 
+WITHDRAWN IN PART, DO NOT REINSTATE. Item 3 below, the RQ4 administrative-lag audit,
+is removed from the paper under Part 3R of attacks/ATTACK-REGISTER-V2.md: it is an
+arithmetic identity presented as a robustness test (defect D4) and round 1 found it
+computes its quantiles on 2022 acts rather than 2023. Item 5, the MDE summary, is
+superseded by interval bounds. The script is kept unchanged as the frozen record.
+
 1. Peril heterogeneity, attacked. The one positive substantive cut in 06 is drought
    2022 (+0.44/1000, CI excluding zero). It is put through the same pre-period
    placebo / difference-in-differences as the flood headline: does the drought

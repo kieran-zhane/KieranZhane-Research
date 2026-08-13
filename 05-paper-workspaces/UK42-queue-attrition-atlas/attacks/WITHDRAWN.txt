@@ -1,0 +1,58 @@
+# UK-42 withdrawn strings. Written 13 August 2026 BEFORE the sweep, from
+# attacks/ATTACK-REGISTER-V2.md Part 1 (the claims dropped before testing),
+# Amendment 1 section B, and attacks/V2-RUN.md (A1 OVERTURNED, A3 OVERTURNED).
+# One literal case-insensitive substring per line; # starts a comment. The gate
+# sweeps every live file and passes an occurrence only where a withdrawal marker
+# sits on the line or a neighbouring line.
+#
+# WHAT IS NOT HERE, AND WHY. The register's Part 3 rule is that a retained
+# number may be printed descriptively with no verdict word attached. The
+# cross-design rates themselves are therefore not withdrawn and are not swept
+# for; what is withdrawn is the claim language built on them. Bare numerals are
+# also unusable as patterns here: 0.98 and 0.56 occur throughout the attack
+# outputs as unrelated quantities, and sweeping for them would report noise
+# rather than survivals. C5 is UNTESTED rather than withdrawn, so the British
+# exit rate is not swept for either; the manuscript carries it with its
+# untested-confound label instead.
+#
+# --- C1 OVERTURNED (A1): the never-committed stratum is partly a recording
+# --- artefact. The commitment flag used for these figures was ia_date present
+# --- OR status operational, which is the recording repair applied to one status
+# --- class only; under the registered flag the shares are 0.8234, 0.7881 and
+# --- 0.3386, and correcting the recording failure within region moves the first
+# --- to 0.2959. The mixture weight and both stratum rates go with it.
+never signs an interconnection agreement
+never reached commitment
+is a pre-commitment rate
+pre-commitment speculative
+90.6 per cent withdraw
+21.1 per cent withdraw
+shed the same share
+the same fifth
+#
+# --- C3 OVERTURNED (A3): the cross-design ratio is not non-identified. It is
+# --- identified in whichever direction the cut selects, which is the same as
+# --- saying it is a property of the cut. The universal parity claim, the
+# --- least-favourable cut and the design-gap framing all fall with it.
+apparent design gap
+least favourable cut
+least-favourable cut
+least-favourable-cut rule
+no matched cut is statistically distinguishable
+not a property of queue design
+commitment-stage artifact
+commitment-stage artefact
+disappears or reverses
+#
+# --- Verdict labels on the two v1 attacks. No numeric threshold separating
+# --- SURVIVES from WEAKENED from OVERTURNED was ever registered for them, so
+# --- both labels are post hoc and are withdrawn as claims. OVERTURNED is itself
+# --- a withdrawal marker and cannot be swept for; WEAKENED can.
+Outcome: WEAKENED
+outcome": "WEAKENED
+#
+# --- Claims dropped before testing, register Part 1.
+Technology mix alone can flip
+flip the sign of the cross-design contrast
+a definitional swing as large as
+the composition factor

@@ -1,5 +1,12 @@
 """UK-41 G2 step 1: the abstract-carrying statistic and the address-artefact arm.
 
+WITHDRAWN FRAMING, DO NOT REINSTATE. The docstring below is the G2 text as it was
+written before adversarial protocol v2. Round 1 (attacks/V2-RUN-ROUND1.md) dropped
+claims C1, C3 and C4 and round 2 (attacks/V2-RUN.md) dropped K2 for want of an
+admissible test, so the wedge is no longer a result and the insolvency estimand is
+retired. The script is kept unchanged because results/headline.json is the frozen
+record it produced; nothing in the live paper is quoted from it.
+
 Headline estimand (descriptive, altitude = failure after certified events, never
 the effect of disasters): the establishment-level BODACC insolvency-opening rate
 in the two years after the 2023 flood-certification year among establishments in
@@ -8,6 +15,7 @@ among establishments in communes with no CatNat act 2021-2025, computed BOTH on
 the physical establishment commune (etablissement join, the correct join France
 uniquely permits) and on the legal-seat commune (siege join, all a
 Companies-House-style register could do). The siege-minus-etablissement wedge is a
+(withdrawn, see the header above)
 first-class measurement result (the folded W3R-5 arm), not a nuisance.
 
 Writes results/headline.json. SEED=0, deterministic (seeded commune-cluster

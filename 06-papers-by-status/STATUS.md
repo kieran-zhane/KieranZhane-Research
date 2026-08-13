@@ -3,14 +3,15 @@
 A by-status view over the paper workspaces at `05-paper-workspaces/`. Where this
 document and a workspace disagree, the workspace wins.
 
-Current as of 13 August 2026, reorganised around what happens next to each paper.
+Current as of 13 August 2026 (batch 6, the final batch of the structured revision programme),
+reorganised around what happens next to each paper.
 
 ## The four folders
 
 | Folder | Papers | Meaning |
 |---|---|---|
-| 1 To submit | 24 | Verified under protocol v2 and cleared for a portal |
-| 2 To revise | 3 plus thesis | Real certified findings, cannot go as written |
+| 1 To submit | 27 | Verified under protocol v2 and cleared for a portal |
+| 2 To revise | 0 plus thesis | Empty of papers; the structured revision programme is complete |
 | 3 Not submitting, complete | 5 | Work finished, retired, discovery documented |
 | 4 Not submitting, incomplete | 15 | Never finished, blocked, parked or queued |
 
@@ -40,24 +41,33 @@ register. Four papers read that slice and only UK-18 noticed.
 
 ## Repair status
 
-UK-1a, UK-2 and UK-11 have been through three repair passes. All adjudicated changes are
+**Corrected in batch 6 (13 August 2026): the two sections immediately below had gone stale.**
+UK-1a, UK-2 and UK-11 completed their repair passes and moved to `1 To submit` before the structured
+revision programme in `00-strategy/REVISION-PROGRESS.md` began; the paragraphs below describing them
+as still outstanding were left unedited after that move and are superseded. They are correctly
+described as already moved in `2 To revise/README.md`'s own historical-record section. Left in place
+below rather than deleted, since the reproduction claim in the second paragraph is still a true
+historical fact about how UK-1a was verified.
+
+UK-1a, UK-2 and UK-11 have been through three repair passes. ~~All adjudicated changes are
 made; none is submission ready. UK-1a is one sentence away, UK-2 needs its response
 letter audited line by line, and UK-11 turned out to carry two pipeline defects rather
-than prose ones. Detail in `2 To revise/README.md`.
+than prose ones.~~ All three are gate-green and in `1 To submit`. Detail in `2 To revise/README.md`.
 
 ## The cheapest three
 
-UK-1a, UK-2 and UK-11 are the least work to repair and the only three that keep their
+UK-1a, UK-2 and UK-11 were the least work to repair and the only three that kept their
 original target journal. UK-1a is also the first paper in the whole reverification
 whose independent recomputation returned no substantive discrepancy: the adjudicator
 rebuilt it with its own IRLS logit and CR1 sandwich and every table reproduced to the
 printed digits.
 
-## The structured revision programme, batches 1 to 5, 7 to 13 August 2026
+## The structured revision programme, batches 1 to 6, 7 to 13 August 2026 -- complete
 
 A separate, later effort from the cheapest-three repair above: six batches of about four papers
 each, moving through the 23 papers that were in `2 To revise` once the cheapest three had already
-moved out. Batch 1 processed UK-M1, UK-7, UK-17 and UK-8, all four gate green. UK-M1, UK-7 and UK-8
+moved out. All six batches are now run and all 23 papers have moved to `1 To submit`; `2 To revise`
+holds no papers. Batch 1 processed UK-M1, UK-7, UK-17 and UK-8, all four gate green. UK-M1, UK-7 and UK-8
 moved here to `1 To submit`; UK-17 stayed in `2 To revise` on its own record's stated precondition,
 an independent repair-verification pass still to run. UK-M1's within-regime placebo result was
 programme-relevant beyond its own paper: it is the third of three sibling papers in the
@@ -96,11 +106,23 @@ were re-run live rather than taken from the repair agents' own reports, per this
 standing instruction to verify rather than trust; all four agreed with their reports exactly. UK-35,
 UK-36 and UK-38 moved here to `1 To submit`; UK-39 was already here from batch 4 and stayed, with its
 tracking copy (docx, response-to-reviewers) refreshed, since it had gone stale within the same
-session that produced it. Twenty of the programme's 23 papers are now through; three remain
-untouched: UK-40, UK-41 and UK-42, all three already carrying a substantial manuscript draft and a
-`RESULTS.md` in their own workspace, missing only the docx build, cover letter and envelope check
-that batch 5 just ran three times. Full detail in `00-strategy/REVISION-PROGRESS.md`, now the running
-record for this programme and worth reading before starting batch 6.
+session that produced it. Twenty of the programme's 23 papers were through at that point; three
+remained untouched: UK-40, UK-41 and UK-42, all three already carrying a substantial manuscript draft
+and a `RESULTS.md` in their own workspace, missing only the docx build, cover letter and envelope
+check that batch 5 had just run three times.
+
+Batch 6 (13 August 2026), the sixth and final batch, processed exactly those three: UK-40, UK-41 and
+UK-42, each on the same manuscript-to-gate path batch 5 used for UK-35, UK-36 and UK-38. All three
+came back gate green (8 of 8, 0 findings, 0 skipped), independently re-verified live by this record
+keeper rather than taken from the repair agents' own reports, and all three agreed with their reports
+exactly. All three moved to `1 To submit`. This closes the structured revision programme: all 23
+papers that were sitting in `2 To revise` on 7 August 2026 have now moved out, `2 To revise` holds no
+papers, and the folder's programme-level README has been rewritten to record that rather than describe
+papers no longer there. Filing batch 6 also surfaced a defect in an already-cleared paper's envelope
+check (UK-22: a dead branch in `D_thin`'s comparison means the published minimum of 4.1676 is not the
+true minimum, which is 1.8905) - found, confirmed independently, and left unrepaired, since UK-22 is
+outside this batch's scope; the correction is the lead author's decision. Full detail, including the
+closing summary for the whole six-batch programme, in `00-strategy/REVISION-PROGRESS.md`.
 
 While rebuilding this folder's own index (`1 To submit/README.md`, last accurate at four papers),
 seven of the twenty pre-existing tracking-copy READMEs were spot-checked against their workspace's
@@ -112,9 +134,10 @@ postscript convention. This was a seven-paper sample, not a full audit of all 24
 
 ## The number that matters
 
-Forty-seven papers, 24 finished manuscripts, **24 cleared for submission, and
+Forty-seven papers, 27 finished manuscripts, **27 cleared for submission, and
 zero submitted.** Exeter's PhD by Publication requires published works. Review cycles
-run six to eighteen months before a first decision.
+run six to eighteen months before a first decision. The structured revision programme that ran
+7 to 13 August 2026 is complete: every paper it started with has moved, none is held.
 
 ## Governing documents
 

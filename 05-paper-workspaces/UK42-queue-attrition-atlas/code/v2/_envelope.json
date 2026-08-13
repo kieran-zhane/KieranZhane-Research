@@ -1,0 +1,118 @@
+{
+ "paper": "UK-42",
+ "claim": "cross-design attrition ratio, US over Ireland",
+ "cohort_n": 22279,
+ "base_cell": {
+  "D_horizon": 3.1,
+  "D_footprint": "iso_complete",
+  "D_stage": "ia_date",
+  "D_basis": "count",
+  "D_tech": "pooled",
+  "D_ie_exit": "LOOSE_EXIT"
+ },
+ "base_cell_us_leg": 0.3563,
+ "base_cell_ie_leg": 0.2143,
+ "base_cell_value": 1.662622491833878,
+ "published_least_favourable_cut": 1.663,
+ "counts": {
+  "n_product": 576,
+  "n_admissible": 576,
+  "n_inadmissible": 0,
+  "n_strata": 1,
+  "n_admissible_x_strata": 576,
+  "n_star_cells": 15
+ },
+ "extremes": {
+  "claims": [
+   {
+    "paper": "UK-42",
+    "claim": "cross-design attrition ratio, United States over Ireland",
+    "n_cells_evaluated": 576,
+    "n_cells_admissible": 576,
+    "n_cells_in_product": 576,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.0,
+    "winning_cell": {
+     "D_horizon": 1.0,
+     "D_footprint": "iso_complete",
+     "D_stage": "ia_date",
+     "D_basis": "cap",
+     "D_tech": "Solar+Battery",
+     "D_ie_exit": "LOOSE_EXIT"
+    },
+    "winning_cell_label": "D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT"
+   },
+   {
+    "paper": "UK-42",
+    "claim": "cross-design attrition ratio, United States over Ireland",
+    "n_cells_evaluated": 576,
+    "n_cells_admissible": 576,
+    "n_cells_in_product": 576,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 11.175040518638575,
+    "winning_cell": {
+     "D_horizon": 5.0,
+     "D_footprint": "iso_complete",
+     "D_stage": "q_date",
+     "D_basis": "cap",
+     "D_tech": "Wind",
+     "D_ie_exit": "STRICT_EXIT"
+    },
+    "winning_cell_label": "D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT"
+   }
+  ],
+  "min": {
+   "value": 0.0,
+   "winning_cell": {
+    "D_horizon": 1.0,
+    "D_footprint": "iso_complete",
+    "D_stage": "ia_date",
+    "D_basis": "cap",
+    "D_tech": "Solar+Battery",
+    "D_ie_exit": "LOOSE_EXIT"
+   },
+   "winning_cell_label": "D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT"
+  },
+  "max": {
+   "value": 11.175040518638575,
+   "winning_cell": {
+    "D_horizon": 5.0,
+    "D_footprint": "iso_complete",
+    "D_stage": "q_date",
+    "D_basis": "cap",
+    "D_tech": "Wind",
+    "D_ie_exit": "STRICT_EXIT"
+   },
+   "winning_cell_label": "D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT"
+  },
+  "n_cells_evaluated": 576,
+  "n_cells_admissible": 576,
+  "n_cells_in_product": 576,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_horizon=3.1 | D_footprint=iso_complete | D_stage=ia_date | D_basis=count | D_tech=pooled | D_ie_exit=LOOSE_EXIT",
+   "n_star_cells_evaluated": 15,
+   "n_product_cells_evaluated": 576,
+   "star_share_of_space": 0.026041666666666668,
+   "star_min": 0.04013065795613626,
+   "star_min_cell": "D_horizon=3.1 | D_footprint=iso_complete | D_stage=ia_date | D_basis=count | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT",
+   "star_max": 4.990196078431373,
+   "star_max_cell": "D_horizon=3.1 | D_footprint=iso_complete | D_stage=ia_date | D_basis=count | D_tech=pooled | D_ie_exit=STRICT_EXIT",
+   "true_min": 0.0,
+   "true_min_cell": "D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT",
+   "true_max": 11.175040518638575,
+   "true_max_cell": "D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT",
+   "true_min_outside_star": true,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.04013065795613626,
+   "max_understated_by": 6.184844440207202
+  }
+ },
+ "report": "UK-42 cross-design attrition ratio, United States over Ireland\n--------------------------------------------------------------\n  MINIMUM  0\n      winning cell:  D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT\n  MAXIMUM  11.175\n      winning cell:  D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT\n  LEAST-FAVOURABLE (min)  0\n      winning cell:  D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT\n  cells evaluated 576 of 576 admissible (576 in the full product; 0 not computable on the data)\n\n  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON\n      base cell: D_horizon=3.1 | D_footprint=iso_complete | D_stage=ia_date | D_basis=count | D_tech=pooled | D_ie_exit=LOOSE_EXIT\n      star touches 15 of 576 evaluated cells (2.60%)\n      star range   [0.0401307, 4.9902]\n      TRUE range   [0, 11.175]\n      *** the true minimum lies OUTSIDE the star, lower by 0.0401307\n          at D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT\n      *** the true maximum lies OUTSIDE the star, higher by 6.18484\n          at D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT",
+ "limitations": "WHAT THIS COUNT CANNOT SEE\n  This space is a LOWER BOUND on the true specification space.\n\n  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.\n  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.\n  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.\n  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.\n  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.\n  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.\n\n  applicable here: 2 source(s) parsed, 0 not audited (L5), 5 runtime-derived dimension(s) (L3)."
+}

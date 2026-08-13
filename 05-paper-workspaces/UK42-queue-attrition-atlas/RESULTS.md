@@ -1,310 +1,307 @@
-# UK-42 RESULTS - connection-queue attrition under three queue designs (G1+G2)
+# UK-42 RESULTS - a three-register attrition atlas and a recording warning
 
-All numbers below are computed by the pipeline in `code/` on real downloaded
-data (provenance in `data/raw/MANIFEST.md`). Nothing is estimated, assumed or
-carried over from Stage 0 without recomputation. Run 2026-07-24, SEED=0,
-deterministic; a second end-to-end run reproduced all seven results JSON
-byte-identically (checksummed). No randomness enters any headline: every figure
-is a full count or an Aalen-Johansen cumulative incidence.
+Rebuilt 13 August 2026 after the adversarial protocol v2 run recorded in
+`attacks/V2-RUN.md` and the envelope check recorded in
+`attacks/ENVELOPE-CHECK.md`. This file replaces an earlier version that carried
+a cross-design attrition ratio as its headline. That headline is gone. What
+follows is the certified claim set, the descriptive atlas, and the two
+measurement findings that survived attack.
 
-Scripts, run in order: `01_us_panel.py` (LBNL request-level panel; lifetime,
-all-request and committed cohort attrition), `02_ie_panel.py` (EirGrid ECP-2.2
-batch statuses and contracted-list linkage), `03_gb_panel.py` (UK-22 TEC
-snapshot panel consumed, GB cohort attrition), `04_coding_crosswalk.py`
-(institutional coding table and definitional crosswalk with verified
-citations), `05_headline_attacks.py` (the named statistic and the two
-pre-specified attacks). Shared estimation helpers in `code/g2_common.py`.
-Machine-readable outputs: `results/us_panel.json`, `results/ie_panel.json`,
-`results/gb_panel.json`, `results/coding_crosswalk.json`,
-`results/headline.json`, `results/attack.json`, `results/support.json`; the
-full printed run in `results/g2_run.log`; processed tables and the two released
-artefacts under `data/processed/`.
-
-Scope carried from Stage 0 and binding on the abstract: this is a measurement
-paper. Queue design is endogenous to system stress and to what each register
-admits, so every statement is associational, ordering and timing, no causal
-claim. Headline comparisons are made only within matched observation horizons
-(h at most about 4 to 5 years, set by the young GB snapshot panel and the Irish
-ECP-2 batches); the deep US history is reported as context, never compared at
-unmatched horizons. The Irish arm rests on the one batch cohort with explicit
-per-project statuses (the ECP-2.2 transmission leg, n=28) and every Irish rate
-carries a Wilson interval.
+All numbers are computed by the pipeline in `code/` on real downloaded data
+(provenance in `data/raw/MANIFEST.md`). SEED=0, deterministic, no resampling in
+any figure below. Scripts, in order: `01_us_panel.py` (LBNL request-level
+panel), `02_ie_panel.py` (EirGrid ECP-2.2 batch statuses and contracted-list
+linkage), `03_gb_panel.py` (the UK-22 TEC snapshot panel consumed, not rebuilt),
+`04_coding_crosswalk.py` (institutional coding table and definitional
+crosswalk), `05_headline_attacks.py` (rewritten 13 August 2026: the descriptive
+atlas and the recording diagnostic, with no verdict word attached to any row).
+Adversarial scripts under `code/v2/`; the envelope check at
+`code/v2/envelope_check.py`. Machine-readable outputs under `results/`, the
+printed run in `results/g2_run.log`.
 
 ---
 
-## The statistic named before the attack
+## What this paper claims, and what it does not
 
-Fixed in `code/05_headline_attacks.py` before any attack was run: the
-cross-design queue-attrition ratio, the compression of the three-design
-attrition gradient to the United States over Ireland attrition ratio, which is
-what a "queue design drives attrition" headline rests on.
+Five claims went into the adversarial register. Two survived, two were
+overturned, and one could not be tested.
 
-Naive, horizon-unmatched, the strongest number the design produces: the United
-States withdraws 75.2 per cent of the capacity (70.9 per cent of the projects)
-that entered its interconnection queues in 2000-2020 (22,279 Generation
-requests, 3,577 GW; reproducing the Queued Up 2026 headline of 13 per cent
-operational, 75 per cent withdrawn, 10 per cent active to a maximum 0.7 pp),
-against Ireland's 21.4 per cent removed or lapsed at queue age about 3.1 years
-and Britain's 8.6 per cent exited at about 2.9 years. That is a 3.3 times
-(count) to 3.5 times (capacity) apparent design gap.
+| claim | subject | attack | outcome |
+|---|---|---|---|
+| C1 | the never-committed stratum is a real distinction | A1 | OVERTURNED |
+| C2 | the date-complete footprint is not a selected subpopulation | A2 | SURVIVES |
+| C3 | the cross-design ratio is non-identified in a two-sided sense | A3 | OVERTURNED |
+| C4 | the released crosswalk is true of the registers as delivered | A4 | SURVIVES |
+| C5 | the British exit rate is not a snapshot artefact | A5 | UNTESTED |
 
-The two attacks were pre-specified with it: (1) cohort-horizon matching, the
-three queues have different age structures and the US number is a lifetime rate
-against Ireland's 3-year rate; (2) definitional and entry-stage harmonisation,
-the three registers observe different commitment stages and define exit
-differently.
+The paper that remains is a descriptive atlas of three connection-queue
+registers, a released crosswalk and coding table, and a warning that one of the
+three registers does not record the field on which the whole cross-jurisdiction
+comparison was built. It contains no inferential result about queue design and
+makes no causal claim.
 
-## Finding 1 (headline) - the two attacks overturn the design gradient
+## Finding 1 - the United States agreement date is not recorded well enough to carry a stratum statistic
 
-The naive 3.3 times gap collapses to about parity once horizon and register
-stage are matched. Attrition, exit without connection, at matched queue age
-about 3.1 years, project-count basis unless stated:
+The commitment flag in the LBNL register is the presence of an
+interconnection-agreement date. Its recording failure can be measured directly,
+because commercial operation is a known-positive class: a project in operation
+necessarily executed an agreement, so a missing date on such a row is a
+recording failure and nothing else.
 
-| cut (US measure) | US | Ireland | US/IE | outcome |
-|---|---:|---:|---:|---|
-| naive: US lifetime withdrawn vs IE h3.1 | 0.709 | 0.214 | 3.31 | starting point |
-| naive on capacity | 0.752 | 0.217 | 3.51 | starting point |
-| attack 1: US all-request at h3.1 (ISO-complete) | 0.503 | 0.214 | 2.35 | WEAKENED |
-| attack 1: US all-request at h3.1 (all regions) | 0.330 | 0.214 | 1.54 | WEAKENED |
-| attack 2: US committed (from signed IA) at h3.1 (ISO) | 0.356 | 0.214 | 1.66 | OVERTURNED |
-| attack 2: US committed at h3.1 (all regions) | 0.253 | 0.214 | 1.18 | OVERTURNED |
-| attack 2: US committed solar at h3.1 (tech-matched) | 0.121 | 0.214 | 0.56 | OVERTURNED |
+Of the 4,191 rows of the 2000 to 2020 Generation cohort in commercial
+operation, 56.91 per cent carry no agreement date. The failure is severe and
+strongly regional: SPP 1.0000, Southeast 0.9604, PJM 0.8395, NYISO 0.8259,
+ISO-NE 0.5856, West 0.5055, CAISO 0.1638, ERCOT 0.1111, MISO 0.0688.
 
-Attack outcome: OVERTURNED. Matching the observation horizon alone cuts the US
-number from 70.9 per cent (lifetime count) to 50.3 per cent (h about 3.1 years,
-on the ISO footprint where withdrawal dates are complete) and the ratio from
-3.3 to 2.35, so a third of the apparent gap was pure horizon (attack 1,
-weakened). Matching the register stage as well, US withdrawal measured forward
-from the signed interconnection agreement, the stage comparable to Ireland's
-post-offer and Britain's post-agreement registers, cuts the US number to 25 to
-36 per cent and the ratio to 1.2 to 1.7 times; matching technology in addition
-(US committed solar 12.1 per cent against Ireland's solar-heavy batch 21.4 per
-cent) reverses it to 0.56 times. The apparent 3.3 times design gap is an
-artifact of the three registers observing different entry stages and defining
-exit differently, not a property of queue design.
+Under the registered flag, 0.8234 of the cohort carries no agreement date;
+0.7881 of that stratum is withdrawn and 0.3386 of the complement is withdrawn.
+Correcting the flag within region at the region's own known-positive failure
+rate, SEED=0, moves those three quantities to 0.2959, 0.8404 and 0.6533
+(`attacks/V2-RUN.md` A1, `results/v2/a1.json`). A quantity that moves from
+0.8234 to 0.2959 under a correction estimated from the register's own
+known-positive class is not a population statistic. A1's registered threshold
+was a missing-date share above 0.20 and it cleared it by a factor of nearly
+three.
 
-The standing least-favourable-cut rule, applied to the overturn: the cut that
-most preserves a gap is the ISO-complete, all-technology, stage-matched cell,
-1.66 times, and even there the naive gap is more than halved. Ireland's n=28
-Wilson interval on 21.4 per cent is [10.2, 39.5] per cent, so no matched cut is
-statistically distinguishable from parity (US/IE spans below and above 1 across
-the defensible cuts). The abstract's number is therefore the matched-horizon,
-matched-stage ratio of about 1.2 times (0.6 times tech-matched, 1.7 times least
-favourable), down from a naive 3.3 times: the cross-design attrition gradient is
-a commitment-stage artifact, not a design effect.
+Both of A1's controls passed before the real result was admitted: blanking the
+agreement date on a random 40 per cent of rows that carry it returned a missing
+share of 0.7516 and the required OVERTURNED verdict, and repairing every
+operational row returned 0.0000 and the required SURVIVES verdict. Amendment 1
+added a differential control, blanking 650 of the 2,602 non-withdrawn rows that
+carry the date, which returned 0.6762 and the required OVERTURNED.
 
-## Attack 1 - cohort-horizon matching
+Consequence, and it is carried at the point of use throughout the manuscript
+rather than in a limitations section: every rate this pipeline measures forward
+from the agreement date, and every statistic computed over either commitment
+stratum, inherits this caveat.
 
-The confound: the US record runs to 20 years and Ireland's and Britain's to
-about 3, so the naive contrast compares a US lifetime rate to a 3-year rate.
-Recomputed as the Aalen-Johansen competing-risks cumulative incidence of
-withdrawal from the interconnection-request date, read off at Ireland's horizon
-h about 3.1 years, on the 2000-2020 Generation cohort (every member of which is
-observed at least 5 years, so there is no censoring before h and the estimator
-is exact):
+## Finding 2 - the date-complete footprint is not a selection on withdrawal propensity
 
-- US all-request at h3.1: 50.3 per cent [Wilson 49.4, 51.3] on the
-  ISO-complete footprint (CAISO, PJM, ISO-NE, MISO, where 94 to 99 per cent of
-  withdrawals carry a date), 54.9 per cent on capacity; 33.0 per cent across
-  all regions on the Aalen-Johansen
-  estimator that treats undated exits as censored. The all-regions number is a
-  lower bound because the non-ISO West (12 per cent of withdrawals dated),
-  Southeast (35 per cent) and ERCOT and NYISO (49 per cent) under-report
-  withdrawal dates; the ISO-complete cell is the clean anchor and is quoted as
-  the primary US horizon-matched number.
-- US/IE falls from 3.3 to 2.35 (ISO-complete) or 1.54 (all-regions lower bound).
+Every timed United States figure is quoted on CAISO, PJM, ISO-NE and MISO,
+where the withdrawal date is recorded on 93 per cent or more of withdrawn rows.
+Status, unlike date, is complete in every region, so the lifetime status share
+tests whether that footprint restriction also selects on the outcome.
 
-Outcome: WEAKENED. The ordering survives horizon matching, but a third of the
-apparent gap was the horizon.
+Inside the footprint the lifetime withdrawn share is 0.7125 on 11,079 rows;
+outside it is 0.7049 on 11,200 rows. The difference is 0.0076, against a
+registered SURVIVES band of at most 0.0200 in absolute value. On the capacity
+basis the two shares are 0.7645 and 0.7409, a difference of 0.0236, which the
+register does not adjudicate on and which is reported here without a verdict.
 
-## Attack 2 - definitional and entry-stage crosswalk
+The claim-false control, a mask built from the data as the four regions with
+the highest lifetime withdrawn share, returned a difference of 0.0703 and the
+required OVERTURNED. The claim-true control, a random mask of the same size,
+returned 0.0065 and the required SURVIVES.
 
-The confound, and the heart of the paper: the three registers capture different
-commitment stages, and "exit without connection" means different things in each
-(`data/processed/attrition_crosswalk.csv`). The US LBNL record is the
-interconnection request, the earliest, cheapest, most speculative point of
-entry; a US withdrawal is any withdrawal from that queue. Ireland's ECP-2 batch
-list is planning-permission-filtered at entry and its exit is an explicit
-Removed or Lapsed status. Britain's TEC register is the transmission-entry
-agreement, the most committed stage, and it carries no explicit withdrawal
-status at all, so British attrition can only be a disappearance measure. A raw
-attrition contrast conflates queue design with the stage each register observes.
+## Finding 3 - the released crosswalk is true of the registers as delivered
 
-Matched on commitment stage, US withdrawal measured forward from the signed
-interconnection agreement (`ia_date`), the stage comparable to Ireland's
-post-offer statuses:
+The crosswalk's decisive row is that Great Britain has no explicit exit status.
+Scanning every string column of every register for a nine-term exit lexicon
+(withdraw, terminat, cancel, laps, remov, expire, relinquish, surrender,
+revoke), 0 of the 11,801 project-snapshot rows of the consumed TEC panel match
+any term in any of its 10 string columns. The Irish restatement carries exactly
+five statuses, Contracted, Energised, Lapsed, Live and Removed. The United
+States register carries exactly the four documented status values, active,
+operational, suspended and withdrawn, after the unknown residual is dropped.
 
-- US committed at h3.1: 35.6 per cent (ISO-complete), 25.3 per cent (all
-  regions); the ratio to Ireland falls to 1.66 or 1.18.
-- The register semantics land almost on top of each other: the US 2000-2020
-  cohort's committed lifetime withdrawal is 21.1 per cent, against Ireland's
-  21.4 per cent removed or lapsed. Once you condition on reaching commitment,
-  the least-gated US queue and the batch-gated Irish queue shed the same share.
-- Matched on technology as well (Ireland's ECP-2.2 batch is about 72 per cent
-  solar, the US committed cohort 37 per cent wind and 34 per cent solar): US
-  committed solar attrition at h3.1 is 12.1 per cent [Wilson 9.5, 13.2],
-  against Ireland's 21.4 per cent; the ratio reverses to 0.56 times.
-- The strictest common definition is unavailable for a clean three-way cut:
-  Britain has no explicit exit status, and Ireland's strict Removed-only cut is
-  7.1 per cent [Wilson 2.0, 22.7] against its loose Removed-plus-Lapsed 21.4 per
-  cent, a definitional swing as large as the whole cross-design gap.
+Three controls passed. Substituting the United States panel into the British
+slot puts a lexicon term on 0.6352 of rows. Replacing every British string cell
+with a neutral token gives 0.0000. Amendment 1's threshold-level control, one
+added column carrying the token Terminated on 118 of 11,801 rows, gives 0.0100
+against a threshold of 0.0050, so the scanner does read every string column
+including one it has never seen.
 
-Outcome: OVERTURNED. Under stage and technology matching the design gap
-disappears or reverses; the strict-versus-loose definitional swing inside a
-single register is as large as the naive cross-design gap.
+## Finding 4 - the cross-design ratio is a property of the cut
 
-## Finding 2 - the gradient is a commitment-stage gradient
+The earlier draft reported a cross-design attrition ratio and a cut that most
+preserves the gap. Both are withdrawn. Two independent exercises establish that
+the ratio cannot carry a claim in either direction.
 
-Attrition at h about 3.1 years falls monotonically as the register's commitment
-stage rises, which is the mechanism behind Finding 1:
+A3, registered before it was run, enumerated a grid from the panel builder and
+the data: two bases, eleven footprints, two stages, seventeen technologies,
+eight horizons and two Irish exit definitions, 5,216 cells after the registered
+retention rule, of which 1,760 are stage-matched. Of those, 710 breach the
+claim that every stage-matched interval contains one: 402 have an interval
+lower bound strictly above 1.00 and 308 have an upper bound strictly below
+1.00. Stage-matched point ratios run from 0.0000 to 15.8868. The winning cut,
+printed by the script and not chosen by hand, is footprint MISO, stage from
+signed agreement, technology Other, horizon 1.0 years, capacity basis, strict
+Irish definition, with a United States denominator of 90, rates 0.9805 against
+0.0617, ratio 15.8868 and interval 4.0739 to 50.1656. On the project basis
+alone, 323 of 880 stage-matched cells breach.
 
-| register stage | jurisdiction | attrition at h ~ 3y |
-|---|---|---:|
-| interconnection request (least filtered) | US (ISO-complete) | 0.503 |
-| signed interconnection agreement | US (ISO-complete / all) | 0.356 / 0.253 |
-| batch connection offer | Ireland | 0.214 [0.102, 0.395] |
-| transmission-entry agreement (most committed) | GB | 0.086 [0.065, 0.115] |
+The envelope check evaluates the same ratio over the product space the
+pipeline's own source carries: six dimensions, 576 cells, all admissible, all
+evaluated. The published cut of 1.6626 reproduces exactly, component by
+component, before any enumeration is trusted. Over the whole product the ratio
+runs from 0.0000, at D_horizon=1.0, D_footprint=iso_complete, D_stage=ia_date,
+D_basis=cap, D_tech=Solar+Battery, D_ie_exit=LOOSE_EXIT, to 11.1750, at
+D_horizon=5.0, D_footprint=iso_complete, D_stage=q_date, D_basis=cap,
+D_tech=Wind, D_ie_exit=STRICT_EXIT. A one-at-a-time star through the published
+cut touches 15 of the 576 cells, 2.60 per cent of the space, and spans 0.0401
+to 4.9902. Both true extremes lie outside it, the minimum by 0.0401 and the
+maximum by 6.1848, and the published reading of 1.6626 sits 9.5124 below the
+true maximum.
 
-The cross-design ordering US then Ireland then GB is exactly the ordering of
-how committed the population each register admits already is. Read as designs it
-looks like batch-gating and reform suppress attrition; read as stages it is one
-curve.
+## Finding 5 - the British exit rate is reported with an untested confound
 
-## Finding 3 - the US lifetime rate is a pre-commitment rate
+A5 asked whether the British exit rate depends on which snapshot is used as the
+entry gate. It is inadmissible. Its claim-true control, a synthetic panel in
+which exit is independent of entry snapshot by construction at a probability of
+0.086, returned a cohort range of 0.0356 against a registered SURVIVES band
+capping the range at 0.03. The band sits inside the noise floor of its own
+statistic: the binomial standard error of a 0.086 rate is 0.0249 at the
+control's smallest cohort, and the statistic is the range of six such
+estimates. The attack cannot separate a real dependence from sampling
+variation, and repairing it needs a new falsification condition, which is an
+adversary decision and not an analyst one. Amendment 1's licensing control did
+fire, returning a range of 0.2109 against a designed spread of 0.18, so the
+statistic is not inert; it is the claim-true side that fails.
 
-Decomposing the 2000-2020 cohort by whether a project ever reached commitment
-(`results/support.json`): 71.6 per cent of the cohort never signs an
-interconnection agreement; among those, 90.6 per cent withdraw; among the 28.4
-per cent that do commit, only 21.1 per cent withdraw. The headline 71 per cent
-lifetime withdrawal is dominated by pre-commitment speculative requests, which
-the Irish batch list and the British TEC register never admit in the first
-place. This is why the naive cross-design comparison is not like for like: it
-compares a queue measured from speculative entry to two queues measured from a
-filtered, committed stage.
+C5 is therefore reported as an untested confound. The British exit rate is
+printed in the atlas below with that label attached, and no stability claim is
+made for it anywhere.
 
-## Finding 4 - technology composition moves the cross-design contrast on its own
+---
 
-US committed attrition at h3.1 by technology
-(`results/support.json`): solar 12.1 per cent [9.5, 13.2], Solar-plus-Battery
-2.5 per cent, battery 4.4 per cent [1.8, 8.1], gas 24.8 per cent [20.7, 29.3],
-wind 42.2 per cent [39.7, 44.8]. The US 2000-2020 committed cohort is wind-heavy
-(37 per cent) and Ireland's ECP-2.2 batch is solar-heavy, so a like-technology
-comparison (solar to solar) puts the US below Ireland. Technology mix alone can
-flip the sign of the cross-design contrast, which is why the paper reports
-within-technology results and refuses a pooled design headline.
+## The atlas
 
-## Finding 5 - the Irish cell, its capacity basis and the full-batch bound
+All rates are cohort exit shares. No row carries a verdict word and no row is a
+bound on anything. The five columns are five registers observed at five points
+of the connection journey, and two of the three cross-jurisdiction orderings are
+forced by nesting rather than measured.
+
+| register and cut | exit share | basis | n |
+|---|---:|---|---:|
+| United States, lifetime status, 2000 to 2020 cohort | 0.7087 | count | 22,279 |
+| United States, lifetime status, 2000 to 2020 cohort | 0.7519 | capacity | 3,577.4 GW |
+| United States, from request, h = 3.1 y, date-complete footprint | 0.5035 | count | 11,079 |
+| United States, from request, h = 3.1 y, all regions | 0.3300 | count | 22,279 |
+| United States, from request, h = 3.1 y, date-complete footprint | 0.5488 | capacity | 1,664.0 GW |
+| United States, from signed agreement, h = 3.1 y, date-complete footprint | 0.3563 | count | 2,416 |
+| United States, from signed agreement, h = 3.1 y, all regions | 0.2529 | count | 3,934 |
+| Ireland, ECP-2.2 transmission leg, h = 3.1 y, loose exit | 0.2143 | count | 28 |
+| Ireland, ECP-2.2 transmission leg, h = 3.1 y, strict exit | 0.0714 | count | 28 |
+| Ireland, ECP-2.2 transmission leg, h = 3.1 y, loose exit | 0.2170 | capacity | 2,226.3 MW |
+| Great Britain, first seen December 2023, h = 2.6 y, disappearance | 0.0864 | count | 486 |
+
+Every United States row measured from the signed agreement inherits Finding 1.
+The Irish rows rest on one batch cohort of 28 projects: the loose exit share
+carries a Wilson interval of 0.1021 to 0.3954 and the strict share one of
+0.0198 to 0.2265, and those two intervals overlap across almost their whole
+length, so the pair of point estimates is not a definitional finding. The
+British row is a disappearance measure on a register with no exit status, and it
+carries the untested confound of Finding 5; its Wilson interval is 0.0646 to
+0.1148.
+
+### The Irish cell in full
 
 The ECP-2.2 (2021 batch) transmission Category A leg, restated in the October
-2024 TSO publication with an explicit per-project Status column, is the one
-Irish cohort with recoverable transitions: Contracted 19, Energised 1, Live 2,
-Removed 2, Lapsed 4, of 28. Loose attrition (Removed plus Lapsed) is 21.4 per
-cent [Wilson 10.2, 39.5], 21.7 per cent on MEC capacity (of 2,226 MW);
-connection (Energised) is 3.6 per cent [0.6, 17.7]; the rest is censored
-(contracted or live, still in process). The window closed end-September 2021
-(CRU/20/060), so October 2024 is queue age about 3.1 years.
+2024 publication with a per-project status column, has 28 projects: Contracted
+19, Energised 1, Live 2, Removed 2, Lapsed 4. Connection, that is Energised, is
+0.0357 with a Wilson interval of 0.0063 to 0.1771. The application window closed
+at the end of September 2021 under CRU/20/060, so October 2024 is a queue age of
+about 3.1 years.
 
-Full-batch attrition cannot be pinned from the open publications: the initial
-Category A list is 85 projects (84 parsed by the word-position extractor), it
-splits into this 28-project transmission leg and a larger distribution leg whose
-per-project statuses were not resolved this gate, and the 28-November-2025 TSO
-contracted lists give progression, not attrition, because attrited projects are
-simply absent from them. The improved name linkage puts 21 of the 84
-initial-list projects on the 2025 contracted list (a firm lower bound of 25 per
-cent progression to a signed agreement); the clean batch attrition rate stays
-the 21.4 per cent transmission-leg cell, reported with its interval and its
-n=28.
+Full-batch attrition cannot be pinned from the open publications. The initial
+Category A list is 85 projects, 84 of which the word-position extractor parses,
+at 2,880.4 MW parsed against 2,897 MW stated. It splits into this 28-project
+transmission leg and a larger distribution leg whose per-project statuses were
+not resolved. The 28 November 2025 contracted reports give progression rather
+than attrition, because attrited projects are simply absent from them: 21 of the
+84 initial-list projects reach the contracted list, a progression lower bound of
+0.25, out of 128 contracted generators in total.
 
-## Finding 6 - the British cell is a disappearance measure at a committed stage
+### The British cell in full
 
-On the UK-22 TEC snapshot panel (7 snapshots 2023-02-14 to 2026-07-17, consumed
-not rebuilt), the cleanest GB entry cohort is the 486 projects first seen in the
-2023-12-08 snapshot, observed to the final snapshot at queue age about 2.9
-years: 8.6 per cent [Wilson 6.5, 11.5] exited without reaching Built, 2.5 per
-cent [1.4, 4.3] Built, the rest still queued. The existing-stock cohort at the
-first snapshot (953 projects, mixed queue ages up to 3.4 years) shows 5.7 per
-cent exited and 37.6 per cent already Built, and is context only, not a clean
-entry cohort. Britain's low attrition is not evidence of a superior reformed
-design: the TEC register carries no explicit withdrawal status, so GB attrition
-is a disappearance measure (looser than the US and Irish explicit flags), and
-the register sits at the most committed stage, so the population is the most
-filtered of the three. Britain's number is the extreme case of the
-commitment-stage gradient, not a fourth design result.
+On the UK-22 TEC snapshot panel, seven snapshots from 14 February 2023 to 17
+July 2026, consumed and not rebuilt, the cleanest entry cohort is the 486
+projects first seen on 8 December 2023: 42 exited without reaching Built and 12
+reached Built, 0.0247 with a Wilson interval of 0.0142 to 0.0427, and 432 remain
+queued. The existing-stock cohort at the first snapshot, 953 projects at mixed
+queue ages up to 3.42 years, shows 0.0567 exited and 0.3757 already Built and is
+context only, not an entry cohort.
 
-## Institutional coding table (verified citations)
+### United States technology detail
 
-`data/processed/institutional_coding_table.csv`, five designs on five
-dimensions, citations checked against the primary regulators 2026-07-24: GB
-pre-reform first-come-first-served TEC queue (CUSC, NESO register guidance)
-against GB Gate 2 (Ofgem TMO4-plus package approved 15 April 2025, Gate 2
-Criteria Methodology Final Decision April 2025, CUSC CMP434/435); US serial
-Order No. 2003 baseline against US Order No. 2023 first-ready clusters (FERC
-Order No. 2023, RM22-14-000, issued 28 July 2023; Order No. 2023-A issued 21
-March 2024); Ireland's annual capped ECP-2 batches (CRU/20/060 ECP-2 Decision,
-10 June 2020, batch windows September 2020 to 2022). Full reference verification
-and the mandatory exhaustive nearest-neighbour re-scan are the G3 obligations.
+Exit at h = 3.1 years measured from the signed agreement, by technology, each
+inheriting Finding 1: Solar 0.1209 on 1,096 rows, Wind 0.4224 on 1,439, Gas
+0.2480 on 392, Solar plus Battery 0.0246 on 237, Battery 0.0437 on 157. The
+committed cohort's technology mix is Wind 0.370, Solar 0.341, Gas 0.105, Other
+0.057, Battery 0.040, Hydro 0.031, Coal 0.029 and Diesel 0.008. These are
+reported as description. The register dropped the claim that technology mix
+moves the cross-jurisdiction contrast, because the technology that moves it was
+chosen after inspecting which technology the Irish batch is heavy in.
+
+### Withdrawal-date coverage by region
+
+The share of withdrawn rows carrying a withdrawal date: ISO-NE 0.988, PJM
+0.983, CAISO 0.982, MISO 0.938, SPP 0.726, ERCOT 0.487, NYISO 0.487, Southeast
+0.350, West 0.121. This is why the timed figures are quoted on the four-region
+footprint, and Finding 2 is the test that the restriction is not itself a
+selection on the outcome.
+
+## The two released artefacts
+
+`data/processed/attrition_crosswalk.csv` records, for each of the three
+registers, the entry event, the entry stage, the loose and strict exit events,
+the connection event and the committed-stage proxy. Its decisive row is
+certified by Finding 3.
+
+`data/processed/institutional_coding_table.csv` records five queue designs on
+five dimensions with primary-source citations: the pre-reform British
+first-come-first-served register against British Gate 2, the United States
+serial baseline under Order No. 2003 against first-ready clusters under Order
+No. 2023, and Ireland's annual capped ECP-2 batches. The coding is documentary
+and no statistic in this paper is estimated from it.
 
 ---
 
 ## Provenance, caveats and known limits
 
-- Data. US: LBNL complete interconnection-request file thru 2025 (open
-  download, no registration; 38,201 request rows; codebook on sheet 04). IE:
-  nine EirGrid publications from cms.eirgrid.ie (ECP-2.2, 2.3, 2.5 batch
-  results and the two 28-November-2025 TSO contracted reports; open downloads).
-  GB: the UK-22 TEC snapshot panel, owned, consumed with its documented
-  semantics. Bytes, sha256 and URLs in `data/raw/MANIFEST.md`; total stored
-  about 17.8 MB. No account, no wall and no challenge was bypassed anywhere.
-- The US withdrawal-date coverage is region-dependent (98 to 99 per cent in
-  CAISO, PJM, ISO-NE, 94 per cent MISO, but 12 per cent in the non-ISO West, 35
-  per cent Southeast, 49 per cent ERCOT and NYISO). Every timed US figure is
-  quoted on the ISO-complete footprint as primary, with the all-regions
-  Aalen-Johansen lower bound alongside; lifetime status shares use all regions
-  (status, not date, is complete). This is a data limitation, documented, not
-  worked around.
-- The Irish arm is one batch cohort of 28 projects with explicit statuses; the
-  21.4 per cent point carries a wide Wilson interval [10.2, 39.5] and dominates
-  every cross-design ratio's uncertainty. The distribution leg (the majority of
-  Category A projects by count) and the remaining batch publications (ECP-2.1,
-  2.4, GSS) are enumerated but not resolved to per-project status this gate;
-  they are the first G1 extension and would tighten the Irish cell.
-- The British attrition is a disappearance measure (the TEC register has no
-  withdrawal status), on a panel that starts 2023-02, so GB claims stay
-  horizon-limited and GB is not entered into any strict-definition comparison.
-  A one-snapshot gap that later reappears is not counted as an exit (last-seen
-  must be a non-final snapshot), but register-update timing near the final
-  snapshot is a residual channel and is flagged.
-- The commitment-stage match uses the signed interconnection agreement as the
-  US analogue of the Irish offer and the British agreement; `ia_date` is present
-  for a subset of committed US requests, and the committed cohort's lifetime
-  withdrawal (21.1 per cent) and its from-IA cumulative incidence (25 to 36 per
-  cent at h3.1) bracket the stage-matched US rate. The match is a
-  stage-alignment, not an identical legal instrument across jurisdictions, and
-  is stated as such.
-- Framing. Queue design is endogenous to system stress and to register scope;
-  every statement is measurement and ordering, no causal claim is load-bearing.
-  Capacity and count bases are both reported; the count basis is primary for
-  the cross-design comparison because capacity is dominated by a few very large
-  offshore and gas requests whose mix differs across jurisdictions.
-- Determinism. SEED=0 throughout; no resampling anywhere; a full re-run
-  reproduced all seven results JSON byte-identically (checksummed). Printed
-  output in `results/g2_run.log`.
+- Data. United States: the LBNL complete interconnection-request file through
+  2025, an open download with no registration, 38,201 request rows. Ireland:
+  nine EirGrid publications from cms.eirgrid.ie. Great Britain: the UK-22 TEC
+  snapshot panel, owned by the same programme, consumed with its documented
+  semantics and cited rather than re-derived. Bytes, sha256 and URLs in
+  `data/raw/MANIFEST.md`, about 17.8 MB stored. No account, wall or challenge
+  was bypassed anywhere.
+- The agreement-date recording failure of Finding 1 is the paper's principal
+  limitation and its principal finding at once. It is stated at the point each
+  affected number is given.
+- The Irish arm is one batch cohort of 28. Its interval dominates every
+  cross-jurisdiction quotient anyone might form, which is part of why no such
+  quotient is claimed.
+- The British arm is a disappearance measure on a panel that starts in February
+  2023, and whether it depends on the entry snapshot is untested.
+- Whether a United States signed agreement, an Irish batch connection offer and
+  a British transmission-entry agreement are the same commitment stage cannot be
+  established from open data. The crosswalk labels the alignment as an
+  alignment wherever it is used.
+- Whether queue design affects attrition at all is not answerable in these data.
+  There is no within-register design variation with a control group. This was
+  the project's motivating question and the honest answer is that it is out of
+  reach here.
+- Determinism. SEED=0 throughout. The rewritten `05_headline_attacks.py`
+  reproduces A1's registered-flag figures of 0.8234, 0.7881 and 0.3386 and its
+  missing-date share of 0.5691 independently, from the parquet panel rather
+  than from A1's output.
 
 ## What the abstract can carry
 
-Across three connection-queue designs the apparent gulf in attrition, the
-United States withdrawing three quarters of requested capacity where Ireland's
-batch-gated queue loses a fifth and Britain's reformed queue under a tenth, is
-almost entirely an artifact of the registers observing different points in the
-connection journey. Matched on observation horizon the US-over-Ireland
-attrition ratio falls from 3.3 to 2.35 (weakened); matched on commitment stage
-as well it falls to about 1.2 times (0.6 times when technology is matched, 1.7
-times at the least favourable cut), and the US committed queue and the Irish
-batch queue shed the same fifth of their projects (21.1 against 21.4 per cent).
-Most of the headline US attrition is pre-commitment speculative withdrawal that
-the Irish and British registers never admit. The honest headline is the
-pre-registered alternative: queue design is not shown to drive attrition mass;
-what drives the cross-design contrast is the entry stage each register captures,
-the technology mix, and the definition of exit, and the released artefacts, the
-institutional coding table and the definitional crosswalk, are what let the next
-study compare like with like.
+Three connection-queue registers, in the United States, Ireland and Great
+Britain, are not comparable as delivered, and this paper measures why rather
+than comparing them anyway. The United States register does not record the
+interconnection-agreement date on 56.91 per cent of the rows whose commitment
+status is known with certainty, so no statistic conditioned on that field
+survives correction: the share of the 2000 to 2020 cohort with no recorded
+agreement moves from 0.8234 to 0.2959 when the failure is corrected within
+region. Great Britain's register carries no exit status at all, on 0 of 11,801
+project-snapshot rows across 10 string columns, so British attrition can only be
+a disappearance measure. Ireland's one cohort with recoverable transitions has
+28 projects. The cross-register attrition ratio that a comparison would rest on
+runs from 0.0000 to 11.1750 across the pipeline's own 576 admissible
+specifications, so it is a property of the cut and not of the designs. What the
+paper contributes is the atlas, a definitional crosswalk certified true of the
+three registers as delivered, an institutional coding table, and a recording
+diagnostic that any future comparison will have to clear first.

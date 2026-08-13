@@ -1,19 +1,35 @@
 {
-  "commitment_stage_gradient_h3.1_count": {
+  "commitment_stage_table_h3.1_count": {
     "US_request_stage_iso": 0.5035,
-    "US_committed_stage_iso": 0.3563,
-    "US_committed_stage_allreg": 0.2529,
+    "US_signed_agreement_stage_iso": 0.3563,
+    "US_signed_agreement_stage_allreg": 0.2529,
     "IE_batch_offer_stage": 0.2143,
     "GB_transmission_agreement_stage": 0.0864,
-    "reading": "attrition falls monotonically as the register's commitment stage rises -- request 50pc > signed-IA 25-36pc ~ Irish offer 21pc > GB transmission agreement 9pc -- so the cross-design ordering is a stage ordering"
+    "reading": "the four rows are four registers observed at four points of the connection journey; two of the three orderings are forced by nesting and the ordinal ranking of the stages is assigned by hand, so this is a table and not a gradient"
   },
-  "us_precommitment_decomposition_2000_2020": {
+  "agreement_date_recording_diagnostic": {
+    "known_positive_class": "cohort rows in commercial operation, which necessarily executed an interconnection agreement",
+    "n_operational": 4191,
+    "share_missing_agreement_date": 0.5691,
+    "share_missing_by_region": {
+      "CAISO": 0.1638,
+      "ERCOT": 0.1111,
+      "ISO-NE": 0.5856,
+      "MISO": 0.0688,
+      "NYISO": 0.8259,
+      "PJM": 0.8395,
+      "SPP": 1.0,
+      "Southeast": 0.9604,
+      "West": 0.5055
+    },
+    "reading": "the commitment flag is not recorded well enough to carry a population statistic; see attacks/V2-RUN.md A1, where the within-region correction moves the never-committed share from 0.8234 to 0.2959"
+  },
+  "commitment_strata_registered_flag": {
     "n_cohort": 22279,
-    "share_never_committed": 0.716,
-    "lifetime_withdrawn_count": 0.7087,
-    "withdrawn_among_never_committed": 0.906,
-    "withdrawn_among_committed": 0.211,
-    "reading": "most of the US cohort never reaches commitment; the 71pc lifetime withdrawal is dominated by pre-commitment speculative requests, which the Irish and British registers never admit"
+    "share_without_agreement_date": 0.8234,
+    "withdrawn_share_without_agreement_date": 0.7881,
+    "withdrawn_share_with_agreement_date": 0.3386,
+    "caveat": "every rate measured from the signed-agreement date inherits the recording diagnostic below: the agreement date is missing on a majority of the rows whose true commitment status is known"
   },
   "us_committed_by_technology_h3.1": {
     "Solar": {
@@ -106,10 +122,9 @@
     ],
     "caveat": "first snapshot is an existing STOCK at mixed queue ages, not a clean entry cohort; reported as context only"
   },
-  "us_competing_risks_lifetime_2000_2020": {
+  "us_lifetime_2000_2020": {
     "withdrawn_cap": 0.7519,
-    "operational_cap": 0.1283,
-    "reading": "on the deep cohort the US connects ~13pc of capacity and withdraws ~75pc; connection is the rare event, exactly the motivating pattern, but its cross-design comparison must be stage- and horizon-matched"
+    "operational_cap": 0.1283
   },
   "wd_date_coverage_by_region": {
     "CAISO": 0.982,

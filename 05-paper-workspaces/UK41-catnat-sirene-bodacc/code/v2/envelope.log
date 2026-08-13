@@ -1,0 +1,180 @@
+[panel] 22,294,044 rows, vocabulary 36,917 communes (1s)
+[ceased] 4,034,922 universe rows with a ceased parent
+[control sets] {"flood2023|primary": 22910, "flood2023|purge1620": 16140, "flood2023|purgedept": 3702, "flood2022|primary": 22910, "flood2022|purge1620": 16140, "flood2022|purgedept": 3190, "drought2022|primary": 22910, "drought2022|purge1620": 16140, "drought2022|purgedept": 483}
+[exposed sets] {"flood2023|True": 845, "flood2023|False": 1480, "flood2022|True": 509, "flood2022|False": 749, "drought2022|True": 4813, "drought2022|False": 6903}
+[base cell] -2.454716422322284 against a9.json -2.454716422322284
+[base cell] reproduced to 0.000e+00
+CANDIDATE SPACE  UK-41  --  matched establishment-closure excess per 1,000 after certified CatNat events
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/code/uk41_lib.py
+      sha256 020c357d468a3e9b  357 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/code/06_g2_attack.py
+      sha256 03ff8852271502b2  199 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/code/v2/a9_closure.py
+      sha256 9ba7f7bf6b322adf  209 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK41-catnat-sirene-bodacc/code/v2/lib_v2.py
+      sha256 418ee921bf269758  193 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_window  (5 levels, grid)
+      levels: ['pre', 'post', 'post_ext', 'post_1yr', 'pre_1yr']
+      from  uk41_lib.py:257 via dict_keys (WIN)  ->  WIN = {  # inclusive [start, end] calendar windows
+  D_join  (2 levels, grid)
+      levels: ['commune', 'siege_commune']
+      from  06_g2_attack.py:180 via for_loop_levels (loop over `exposure_col`)  ->  for exposure_col in ("commune", "siege_commune"):
+  D_cohort  (3 levels, grid)
+      levels: ['flood2023', 'flood2022', 'drought2022']
+      from  06_g2_attack.py:177 via for_loop_levels (loop over `coh_name`)  ->  for coh_name in ["flood2023", "flood2022", "drought2022"]:
+  D_clean  (2 levels, grid)
+      levels: ['True', 'False']
+      from  06_g2_attack.py:125 via keyword_literals (clean_only=)  ->  exp_clean = cohort_set(coh, "flood2023", clean_only=True)
+      from  06_g2_attack.py:126 via keyword_literals (clean_only=)  ->  exp_all = cohort_set(coh, "flood2023", clean_only=False)
+      from  06_g2_attack.py:178 via keyword_literals (clean_only=)  ->  es = cohort_set(coh, coh_name, clean_only=True)
+  D_control  (3 levels, grid)
+      levels: ['primary', 'purge1620', 'purgedept']
+      from  a9_closure.py:29 via module_literal (CTLSETS)  ->  CTLSETS = ["primary", "purge1620", "purgedept"]
+  D_outcome  (2 levels, grid)
+      levels: ['any', 'restr']
+      from  a9_closure.py:28 via module_literal (OUTCOMES)  ->  OUTCOMES = ["any", "restr"]
+  D_rung  (4 levels, grid)
+      levels: ['S0_raw', 'S1_size', 'S2_sector_size', 'S3_full']
+      from  06_g2_attack.py:130 via for_loop_levels (loop over `name`)  ->  for name, dims in [("S0_raw", []), ("S1_size", ["size"]),
+
+ADMISSIBILITY
+  full product over grid dimensions           1,440
+  - pre_period_window [out_of_universe]           576 excluded
+        K3 is a statement about the window after the certification year. uk41_lib.WIN's 'pre' and 'pre_1yr' entries are the pre-period placebo windows, which end before the post window opens, so a cell on them measures the placebo and not the post-window closure margin the claim is about.
+  - department_purge_below_the_declared_floor [degenerate]            96 excluded
+        a9_closure.py declares a NOT COMPUTABLE escape below 2,000 control communes. For this cohort the department purge leaves fewer than that, so the matched control arm has no defensible denominator and the cell is not computable.
+  = ADMISSIBLE CELLS                            768
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 15 of 768 admissible cells (1.95%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:alpha: the 0.05 test size of the retired MDE calculation
+  kw:audit: an argument of this enumerator itself
+  kw:axis: a numpy array concatenation axis
+  kw:clean_only: claimed by D_clean
+  kw:columns: the parquet reader's column projection, which selects what is loaded and not how anything is estimated
+  kw:ddof: the divisor of the bootstrap standard deviation, an inference detail of a resampling step no cell of this space performs
+  kw:default: the JSON encoder fallback serialiser
+  kw:dtype: numpy storage dtypes
+  kw:ensure_ascii: a JSON encoder flag for non-ASCII output
+  kw:errors: a pandas date-parsing error policy
+  kw:exist_ok: a directory-creation flag
+  kw:extra_rows: the reinstated-row argument of A1's permissive universe; A1 is deleted from the register and C1 is dropped, so it is not a live specification
+  kw:headers: the polite identifying HTTP headers
+  kw:indent: a JSON pretty-printing width
+  kw:kind: a numpy sort stability flag
+  kw:minlength: a numpy bincount length argument fixed by the cell vocabulary
+  kw:n_age: the number of age bands, passed through from the dismissed N_AGE constant
+  kw:n_cells: the cell count passed through from the nomenclature
+  kw:name: a column or field name argument
+  kw:ordered: a pyarrow dictionary-encoding flag
+  kw:parents: a directory-creation flag
+  kw:power: the 0.80 power of the retired MDE calculation
+  kw:replace: a numpy choice sampling flag inside a positive control
+  kw:reps: the number of bootstrap draws, resampling not specification
+  kw:seed: the fixed random seed
+  kw:side: a searchsorted tie rule fixed by the band definition
+  kw:size: a numpy draw size inside a positive control
+  kw:stat: the callable a bootstrap reduces its draws with; it selects which already-specified quantity is resampled
+  kw:timeout: an HTTP timeout for downloads
+  kw:z: the 1.96 normal quantile of the Wilson interval, an inference constant rather than a specification of the point estimate
+  kw:zero_copy_only: a pyarrow conversion flag
+  levels:02b6deebe1: the four attached BODACC opening-judgment columns y_open scans; the insolvency arm is retired under Part 3R and the closure outcome does not read them
+  levels:3068caa6c2: the pre-and-post pair the difference-in-differences of the retired insolvency arm iterates over; the window itself is D_window and no cell of this space differences two windows
+  levels:b303937c96: the loop that expands the official INSEE division-to-section table into NAF2_SECTIONS; it builds the nomenclature, and whether the sector axis enters the matching cell is D_rung
+  levels:d1be96124d: the same four opening-judgment columns at their load site in the panel loader, on the same footing
+  name:AGE_EDGES: the age-band edges of the matching cell; the decision the pipeline varies is whether age enters the match at all, and that is D_rung
+  name:CODE: a source directory path
+  name:CTLSETS: claimed by D_control
+  name:DAY: a numpy dtype alias for the day-count columns
+  name:DIM_ALL: the ordered list of matching axes; which subset of them enters the cell is D_rung
+  name:DIM_N: the cardinality of each matching axis, a property of the nomenclature rather than a choice
+  name:FAR_FUTURE: the integer sentinel for an open-ended closure date, the same storage convention
+  name:LAD_FULL: the full matching rung, which is one level of D_rung
+  name:MIN_CTL: A9's declared 2,000-control floor; it is the admissibility rule this space applies, not a dimension
+  name:NAF2_SECTIONS: the official INSEE division-to-section structure; it is the nomenclature, not a free choice, and the sector axis it feeds is inside D_rung
+  name:NA_I32: the integer sentinel for a missing date, a storage convention rather than a specification choice
+  name:N_AGE: the count of age bands, on the same footing
+  name:N_SECTION: the count of NAF sections, a property of the nomenclature
+  name:N_SIZE: the count of commune-size bands, a property of the band edges already dismissed above
+  name:OP_COLS: the four attached BODACC opening-judgment columns. The insolvency arm is retired under Part 3R of the register and no cell of this space reads them.
+  name:OUTCOMES: claimed by D_outcome
+  name:PANEL: an input directory path
+  name:PROC: an input directory path
+  name:RAW: an input directory path
+  name:REF: A9's registered +7.35 per 1,000 reference threshold; a verdict boundary, not a specification of the statistic
+  name:REPS: the number of bootstrap draws; resampling is not specification and no cell of this space resamples
+  name:RES: an output directory path
+  name:RETRIEVAL_DATE: the retrieval date recorded in the manifest; the vintage is fixed by the data on disk and cannot be varied without a new download
+  name:SECTION_CODE: the inverse map of that same fixed ordering
+  name:SECTION_ORDER: the fixed ordering of the same nomenclature, used to code sections as integers
+  name:SEED: the random seed, fixed at 0 by programme rule; resampling is not specification
+  name:SIZE_EDGES: the commune-size band edges of the matching cell, on the same footing as the age edges
+  name:UA: the polite identifying user-agent string for downloads
+  name:V2OUT: an output directory path
+  name:WS: the workspace root directory path
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+UK-41 matched closure excess per 1,000
+--------------------------------------
+  MINIMUM  -24.9817
+      winning cell:  D_window=post_ext | D_join=commune | D_cohort=flood2023 | D_clean=True | D_control=purgedept | D_outcome=any | D_rung=S0_raw
+  MAXIMUM  25.3755
+      winning cell:  D_window=post_ext | D_join=commune | D_cohort=flood2022 | D_clean=False | D_control=purge1620 | D_outcome=any | D_rung=S0_raw
+  LEAST-FAVOURABLE (min)  -24.9817
+      winning cell:  D_window=post_ext | D_join=commune | D_cohort=flood2023 | D_clean=True | D_control=purgedept | D_outcome=any | D_rung=S0_raw
+  cells evaluated 768 of 768 admissible (1,440 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_window=post | D_join=commune | D_cohort=flood2023 | D_clean=True | D_control=primary | D_outcome=any | D_rung=S3_full
+      star touches 13 of 768 evaluated cells (1.69%)
+      star range   [-10.1982, 0.831579]
+      TRUE range   [-24.9817, 25.3755]
+      *** the true minimum lies OUTSIDE the star, lower by 14.7835
+          at D_window=post_ext | D_join=commune | D_cohort=flood2023 | D_clean=True | D_control=purgedept | D_outcome=any | D_rung=S0_raw
+      *** the true maximum lies OUTSIDE the star, higher by 24.5439
+          at D_window=post_ext | D_join=commune | D_cohort=flood2022 | D_clean=False | D_control=purge1620 | D_outcome=any | D_rung=S0_raw
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 0 runtime-derived dimension(s) (L3).
+
+star through the base cell: 13 of 768 cells, span -10.1982 to +0.8316
+A9's own 2 x 3 grid: 6 cells, span -2.4547 to +2.1838
+true space: -24.9817 to +25.3755
+[interval] base_cell                -2.4547  [-7.1720, +1.8723]
+[interval] space_minimum           -24.9817  [-44.0932, -7.0673]
+[interval] space_maximum           +25.3755  [+13.0589, +34.4397]
+[interval] matched_S3_minimum       -6.5948  [-11.3452, -1.9293]
+[interval] matched_S3_maximum       +8.5570  [+4.6775, +12.1088]
+[interval] base-cell interval against a9.json: max endpoint difference 0.000e+00
+[reference] 68 of 768 cells exceed A9's +7.35 reference; 34 fall below -7.35
+
+wrote code/v2/_envelope.json

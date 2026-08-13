@@ -1,0 +1,41 @@
+{
+  "sirene_stock_vintage": "2026-07-01",
+  "panel_rows": 22294044,
+  "rows_with_a_recorded_closure": 6661884,
+  "last_recorded_closure_day_index": 20635,
+  "closures_by_year": {
+    "2021": 1096324,
+    "2022": 1047521,
+    "2023": 1288601,
+    "2024": 1511641,
+    "2025": 1305314,
+    "2026": 412483
+  },
+  "december_closures_by_year": {
+    "2021": 305130,
+    "2022": 164833,
+    "2023": 419174,
+    "2024": 591410,
+    "2025": 324070,
+    "2026": 0
+  },
+  "closures_on_31_december_by_year": {
+    "2021": 227303,
+    "2022": 83620,
+    "2023": 335802,
+    "2024": 507391,
+    "2025": 232738,
+    "2026": 0
+  },
+  "share_on_31_december": {
+    "2021": 0.207332,
+    "2022": 0.079827,
+    "2023": 0.260594,
+    "2024": 0.335656,
+    "2025": 0.1783,
+    "2026": 0.0
+  },
+  "note_2026_is_truncated": "the 2026 count runs only to the 2026-07-01 stock vintage and is not a calendar year",
+  "max_31_december_count": 507391,
+  "min_31_december_count": 83620
+}

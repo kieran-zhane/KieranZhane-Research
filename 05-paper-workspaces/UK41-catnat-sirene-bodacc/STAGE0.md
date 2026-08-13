@@ -1,5 +1,13 @@
 # UK-41 Stage-0 gate: CatNat x SIRENE x BODACC
 
+> STATUS NOTE, added 13 August 2026. This file is the Stage-0 gate record as run on
+> 2026-07-23 and it is deliberately NOT rewritten. Several of the design elements
+> it clears were later overturned or dropped by adversarial protocol v2, including
+> the address-artefact arm and the whole insolvency estimand; the RQ4
+> administrative-lag material it flags is removed from the paper. The live position
+> is RESULTS.md and the governing adjudication is attacks/V2-RUN.md.
+
+
 Run 2026-07-23, code/00_stage0.py, SEED=0, shared venv. All numbers below are
 printed pipeline outputs; the machine-readable record is results/stage0.json and
 the seeded-commune table is results/stage0_seeded_communes.csv. Total network

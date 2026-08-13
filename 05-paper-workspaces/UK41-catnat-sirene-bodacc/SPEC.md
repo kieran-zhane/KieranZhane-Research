@@ -1,5 +1,17 @@
 # UK-41. Certified Catastrophes: The CatNat Register, Firm Survival, and the Credit Footprint of Compensated Disasters in France
 
+> STATUS NOTE, added 13 August 2026. This file is the pre-registration scaffold as
+> written at G0 and it is deliberately NOT rewritten, because a pre-specification
+> edited after the results is no longer one. Read it as a historical record. Much
+> of what it plans was subsequently overturned or dropped by adversarial protocol
+> v2: the address-artefact arm is no longer a result (rounds 1 and 2), the
+> insolvency arm is retired for want of an admissible test, the RQ4
+> administrative-lag audit is removed, and the target ladder named below is
+> superseded. The live position is RESULTS.md, the governing adjudication is
+> attacks/V2-RUN.md, and the strings that must not be reinstated are in
+> attacks/WITHDRAWN.txt.
+
+
 Candidate code GC-4 (wave 3 climate global scout), with W3R-5 (SIRENE dual-address
 artefact test) folded in as the pre-specified measurement-artefact arm per the
 WAVE3-INDEX merge note. Axis: physical risk / credit. Tier 1-2. Identification risk:

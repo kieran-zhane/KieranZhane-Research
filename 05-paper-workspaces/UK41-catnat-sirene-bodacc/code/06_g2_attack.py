@@ -1,5 +1,12 @@
 """UK-41 G2 step 2: the two pre-specified attacks, run before any defence.
 
+WITHDRAWN FRAMING, DO NOT REINSTATE. The docstring below is the G2 text as it was
+written before adversarial protocol v2. The least-favourable-cut rule it names was
+diagnosed as defect D2 in attacks/ATTACK-REGISTER-V2.md (a hand-written candidate
+list with a verdict predicate applied after the numbers were seen) and the address
+arm it calls a result was dropped in round 1. The script is kept unchanged because
+results/attack.json is the frozen record it produced.
+
 The abstract-carrying statistic (05): the cell-matched establishment-level excess
 BODACC insolvency-opening rate after flood-2023 certification (etablissement join).
 
@@ -15,7 +22,8 @@ Robustness grid over control definition, clean vs all cohort communes, horizon a
 peril fixes the least-favourable cut, which by the standing rule is the abstract's
 number.
 
-Attack 2 - ADDRESS ARTEFACT (the folded W3R-5 arm, a first-class result). The same
+Attack 2 - ADDRESS ARTEFACT (withdrawn, see the header above)
+(the folded W3R-5 arm, a first-class result). The same
 estimand computed on the siege commune instead of the etablissement commune, across
 cohorts and horizons; the siege-minus-etablissement wedge is the measurement
 finding. If the substantive result flips under join choice, the measurement paper

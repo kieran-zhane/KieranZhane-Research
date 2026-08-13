@@ -1,0 +1,110 @@
+cohort gate: US 2000-2020 Generation cohort n=22279, as registered
+CANDIDATE SPACE  UK-42  --  cross-design attrition ratio, United States over Ireland
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/code/01_us_panel.py
+      sha256 5ebdfb5e55763454  203 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/code/02_ie_panel.py
+      sha256 fb7034ab09deb4d1  278 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_horizon  (6 levels, grid)
+      levels: ['1.0', '2.0', '3.0', '3.1', '4.0', '5.0']
+      from  01_us_panel.py:51 via module_literal (HORIZONS)  ->  HORIZONS = [1.0, 2.0, 3.0, 3.1, 4.0, 5.0]
+  D_footprint  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['all_regions', 'iso_complete']
+      from  01_us_panel.py:50 via data_derived (the two footprint labels 01_us_panel.py's own cif_table loop assigns, recovered from that loop's tuple literals; the enumerator refuses the loop itself because its second tuple element is a runtime frame [runtime-derived, limitation L3])  ->  ISO_COMPLETE = ["CAISO", "PJM", "ISO-NE", "MISO"]  # >=93 percent wd_date coverage
+  D_stage  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['q_date', 'ia_date']
+      from  01_us_panel.py:57 via data_derived (the start-date columns 01_us_panel.py passes positionally to cif_table, read from that file's syntax tree; anchored on the loop that parses the date-column vocabulary [runtime-derived, limitation L3])  ->  for c in ["q_date", "wd_date", "on_date", "ia_date"]:
+      from  01_us_panel.py:198 via data_derived (the start-date columns 01_us_panel.py passes positionally to cif_table, read from that file's syntax tree; anchored on the loop that parses the date-column vocabulary [runtime-derived, limitation L3])  ->  for c in ["q_id", "entity", "region", "q_status", "type_clean", "project_type"]:
+  D_basis  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['cap', 'count']
+      from  01_us_panel.py:68 via data_derived (the denominator bases 01_us_panel.py passes positionally to status_shares, read from that file's syntax tree; anchored on the `base == "cap"` switch inside it, which carries only one arm [runtime-derived, limitation L3])  ->  if base == "cap":
+  D_tech  (6 levels, grid)  [runtime-derived, L3]
+      levels: ['pooled', 'Solar', 'Wind', 'Battery', 'Gas', 'Solar+Battery']
+      from  01_us_panel.py:169 via data_derived (the technology levels 01_us_panel.py's committed-cohort loop names, plus the pooled level its all-technology callers use [runtime-derived, limitation L3])  ->  for tech in ["Solar", "Wind", "Battery", "Gas", "Solar+Battery"]:
+  D_ie_exit  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['LOOSE_EXIT', 'STRICT_EXIT']
+      from  02_ie_panel.py:49 via data_derived (the two exit vocabularies 02_ie_panel.py defines as module-level set literals, named by the symbols the pipeline branches on; the enumerator cannot resolve the union of two sets as one level set [runtime-derived, limitation L3])  ->  STRICT_EXIT = {"Removed", "Withdrawn", "Terminated"}
+
+ADMISSIBILITY
+  full product over grid dimensions             576
+  = ADMISSIBLE CELLS                            576
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 15 of 576 admissible cells (2.60%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  cmp:base: the denominator-basis switch, claimed by D_basis
+  cmp:c: a column-name test inside the persistence loop
+  kw:axis: the axis argument of a pandas reduction
+  kw:default: a json serialisation fallback
+  kw:errors: a pandas coercion flag
+  kw:exist_ok: a second directory-creation flag on mkdir
+  kw:indent: a json serialisation width
+  kw:key: the sort key argument of a sorted() call
+  kw:min_count: a pandas sum flag that keeps an all-null row null
+  kw:normalize: a value_counts flag that returns shares rather than counts for a descriptive mix table
+  kw:parents: a directory-creation flag on mkdir
+  kw:sheet_name: the workbook sheet the LBNL file is read from, fixed by the delivered file
+  kw:skiprows: the header offset of the delivered workbook
+  levels:1e977d34b1: the four date columns coerced to datetime at load, a parsing step; the two of them that are start columns are claimed by D_stage
+  name:CONNECTED: the Irish connection status, the competing outcome rather than the attrition outcome this ratio measures
+  name:LOOSE_EXIT: the second of the two Irish exit vocabularies; D_ie_exit already carries both levels and is anchored on STRICT_EXIT because the enumerator cannot resolve two set literals into one level set
+  name:STATUS_VOCAB: the Irish status vocabulary used to validate the parsed status column; it is a parser guard, not an exit definition, and the two exit definitions are claimed by D_ie_exit
+  name:STOP: a stopword list for the Irish name matcher, upstream of every rate reported here
+  name:cols: column x-positions recovered from the Irish PDF headers by the word-position parser, fixed by the delivered documents
+  name:keep: the column list persisted to the parquet panel; it fixes which fields exist downstream and is not a choice about the estimand
+  name:out: the results dictionary each panel builder assembles; its keys are output field names, and naming an output is not a specification of the estimand
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 5 runtime-derived dimension(s) (L3).
+
+BASE-CELL REPRODUCTION
+  US leg   pipeline 0.3563   this file 0.3563
+  IE leg   pipeline 0.2143   this file 0.2143
+  ratio    pipeline 1.662622491833878   this file 1.662622491833878   delta 0.000e+00
+  base cell reproduces the published cut to machine precision (published rounding 1.663)
+
+live-dimension guard, distinct values reachable by moving one dimension:
+  D_horizon: 6
+  D_footprint: 2
+  D_stage: 2
+  D_basis: 2
+  D_tech: 6
+  D_ie_exit: 2
+
+UK-42 cross-design attrition ratio, United States over Ireland
+--------------------------------------------------------------
+  MINIMUM  0
+      winning cell:  D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT
+  MAXIMUM  11.175
+      winning cell:  D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT
+  LEAST-FAVOURABLE (min)  0
+      winning cell:  D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT
+  cells evaluated 576 of 576 admissible (576 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_horizon=3.1 | D_footprint=iso_complete | D_stage=ia_date | D_basis=count | D_tech=pooled | D_ie_exit=LOOSE_EXIT
+      star touches 15 of 576 evaluated cells (2.60%)
+      star range   [0.0401307, 4.9902]
+      TRUE range   [0, 11.175]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0401307
+          at D_horizon=1.0 | D_footprint=iso_complete | D_stage=ia_date | D_basis=cap | D_tech=Solar+Battery | D_ie_exit=LOOSE_EXIT
+      *** the true maximum lies OUTSIDE the star, higher by 6.18484
+          at D_horizon=5.0 | D_footprint=iso_complete | D_stage=q_date | D_basis=cap | D_tech=Wind | D_ie_exit=STRICT_EXIT
+
+wrote code/v2/_envelope.json

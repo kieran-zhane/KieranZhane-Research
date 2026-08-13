@@ -1221,10 +1221,305 @@ it first.
 `06-papers-by-status/STATUS.md` counts updated to match: `1 To submit` from 21 to 24 papers, `2 To
 revise` from 6 to 3 papers plus the thesis. Total across all four folders unchanged at 47.
 
+## Batch 6 of 6, 13 August 2026 -- final batch
+
+Papers: UK-40, UK-41, UK-42, the last three of the original 23 and the last three of the "claim set
+certified, no manuscript yet" category. Three repair agents ran in parallel outside this
+record-keeper pass; this entry is the independent verification of their reports, run against the
+actual gate rather than the reports' own claims, per this session's own governing instruction. Every
+TOTAL line below is a live re-run, not a copy of an agent's stated result, and every envelope extreme
+quoted below was cross-read against the paper's own `attacks/ENVELOPE-CHECK.md` directly rather than
+taken from the report alone. All three agree with their reports exactly: no repair agent's claimed
+gate result or envelope figure was found to overstate what the workspace actually contains. This
+closes the structured revision programme: all 23 papers that were sitting in `2 To revise` on
+7 August 2026 have now moved to `1 To submit`.
+
+### UK-40, UK40-nfip-rr2-validation
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit` (from a placeholder-README-only folder dated
+  23 July; see housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL PASS 0 0 check(s) failed, 0 skipped, 8 passed`.
+  No `GATE-EXCEPTIONS.md` exists for this paper and none was needed.
+- **Key finding, the envelope.** Statistic: delta AUC (Risk Rating 2.0 over the legacy tariff) and the
+  RR2.0 top-bin loss ratio, on six states, 4,354,686 contracts and 52,986 regime-attributed 2022-loss
+  claims. Base-cell reproduction first, both exact to 10 dp against the pipeline's own
+  `results/headline.json`: delta AUC +0.0161245253, RR2.0 top-bin loss ratio 13.8445473166. Seven
+  dimensions by AST inspection of four sources (`03_g1_panel.py`, `04_g2_headline.py`,
+  `05_g2_attack.py`, `g2lib.py`; their sha256 first-16-hex-chars re-hashed independently this pass and
+  confirmed unchanged against the ones printed in `ENVELOPE-CHECK.md`): geography, window, contract
+  minimum, event exclusion, reweighting, tract regime depth, bin count. 432 product cells, 276
+  excluded under three written rules (kind `undefined` throughout, none a preference), 156 admissible,
+  all evaluated.
+  - Delta AUC minimum -0.0235 (tract cells, 10-contract minimum, all named events removed,
+    both-regime tracts, quintiles); maximum +0.0758 (subcell panel of tract by flood-zone group by
+    construction era, 50-contract minimum, Hurricane Ian removed, pooled-composition reweighting,
+    both-regime tracts).
+  - The one-at-a-time star through the base cell touches 10 of 156 cells (6.41 per cent) and would
+    have published [-0.0134, +0.0194]. True minimum sits 0.0101 below the star's minimum; true maximum
+    0.0564 above the star's maximum. Two defects, not one: the candidate set was hand-written (ten
+    named cuts in a table, not a derived space), and the selection rule took the minimum when the
+    hostile direction for a null claim is the maximum, so the published "least favourable defensible
+    cut" was in fact the most favourable one, and its own value, -0.0134, was the number the abstract
+    carried.
+  - Power discipline. Every one of the 156 cells received the pipeline's own tract-cluster bootstrap
+    (B = 1000) and its own minimum detectable difference. 36 clear the 0.0328 power gate; the largest
+    of those is +0.0181 [-0.0056, +0.0397], an interval spanning zero. 8 cells show an interval
+    excluding zero on the positive side and none of the 8 is powered (own MDEs 0.0988 to 0.1022,
+    three times the gate) -- reported in full rather than suppressed.
+  - RR2.0 top-bin loss ratio: 0.0410 to 18.6213 over the same 156 cells (the star's range was 0.0440
+    to 16.1425), reported in the manuscript as context on the outcome window rather than a calibration
+    verdict.
+- **What changed, withdrawn.** 22 patterns in `attacks/WITHDRAWN.txt` (independently recounted this
+  pass by the same rule the gate itself uses, non-blank non-comment lines: 22, matching exactly),
+  sweep clean repository-wide (manuscript, RESULTS.md, code, results, figures, both letters, the
+  extracted .docx body): 0 live survivors, 4 marker-exempt, 28 audit-trail hits. Overturned: "the
+  48-fold gap is composition, not risk" (A2's standardisation on tract, loss month and flood-zone
+  group instead leaves R_std = 20.618 [17.877, 24.236] on 80.4 per cent of RR2.0 exposure, so the two
+  books are not exchangeable even inside a tract, a month and a zone); the least-favourable-cut rule
+  and its -0.0134 abstract figure; "negative in every one of the six sampled states" (three of the six
+  arms rested on 30, 56 and 84 legacy claims respectively; replaced by C5's decomposition,
+  D = +0.0498 [+0.0232, +0.0775]); the 26.7/34.2 tilt ratio as a published finding (the symbol itself
+  is not withdrawn, the pipeline computes it honestly, only its values as a finding); "five loss
+  years" corrected to one; "attritional AUC never exceeds 0.639" (A3's own factorial reaches 0.6555);
+  "one result survives every cut" (A1 is INADMISSIBLE, so the monthly gap survived nothing). Separately
+  flagged under its own heading rather than as a withdrawal, per the UK-39 sourcing-failure
+  convention: an actuarial-venue novelty sweep the earlier draft rested a first-ever claim on was
+  never actually run (`SPEC.md` line 154 records it as "genuinely outstanding"); Section 2.5 now says
+  so plainly and no priority claim rests on it.
+- **What remains open.**
+  - `code/05_g2_attack.py` and `results/attack.json` still compute and store the v1
+    `least_favourable_cut` key (confirmed present this pass: `"least_favourable_cut": "A2_no_named"`
+    survives in the live JSON). Deliberately not edited: `ENVELOPE-CHECK.md` records those four source
+    files' sha256 as unchanged, re-verified independently this pass by re-hashing all four
+    (`78e3b835e754b480`, `5d80f11fb34a2641`, `afeb90093ca3fab3`, `762e0a4d0ecbbfd6`, all matching to
+    the first 16 hex characters), and an envelope derived from a file since rewritten would bound
+    nothing; RESULTS.md carries a provenance note pointing to Finding 6 as superseding it.
+  - The derived space is a lower bound: the pipeline fixes the score definition, the AUC weighting,
+    the bin cut points (only their count varies) and the state frame and regime marker. Stated in
+    Section 6.6.
+  - The actuarial-venue novelty sweep remains genuinely outstanding, not run.
+  - Ten U+2212 characters in the .docx, all inside OMML math runs as the mathematical minus operator,
+    not em or en dashes; prose carries neither.
+  - `pyarrow` and `matplotlib` were pip-installed this pass to read the parquet panels and build the
+    figure; no pipeline source was modified.
+- **Journal target.** Journal of Risk and Insurance, confirmed directly against the workspace cover
+  letter. `03-journals/SUBMISSION-FACTS.md` carries no entry for it (nor for Land Use Policy or
+  Journal of Forecasting, the latter a different title from the file's recorded "International
+  Journal of Forecasting"), so no word cap, fee, APC or timeline is asserted anywhere in the
+  submission set, and the letter says so. Climate Policy is the verified fallback (Q1 both measures,
+  no fees, 8 per cent acceptance) and is also the pass-2 adversary's own recommendation; North
+  American Actuarial Journal is the actuarial-ladder option.
+
+### UK-41, UK41-catnat-sirene-bodacc
+
+- **Verdict.** Ready. Gate green. Moved to `1 To submit` (from a placeholder-README-only folder dated
+  23 July; see housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL PASS 0 0 check(s) failed, 0 skipped, 8 passed`.
+  No `GATE-EXCEPTIONS.md` needed.
+- **Key finding, the envelope.** Statistic: the matched establishment-closure excess per 1,000, K3 in
+  `attacks/ATTACK-REGISTER-V2.md`, the one substantive margin left standing after adjudication.
+  Base-cell reproduction first: point estimate -2.454716422322284 and 400-draw commune-cluster
+  interval -7.172030426825327 to +1.8723024307615839, both to an absolute difference of 0.000e+00
+  against `results/v2/a9.json`; the script aborts on either mismatch, and this pass confirmed both
+  figures directly in `ENVELOPE-CHECK.md`. Seven dimensions read off `uk41_lib.WIN`, the exposure-
+  column loop, the cohort loop, `clean_only`, `CTLSETS`, `OUTCOMES` and the matching-ladder loop.
+  Product 1,440; 672 inadmissible under two written rules (576 pre-period windows, out_of_universe;
+  96 department-purge cells below a9's own 2,000-control floor, degenerate); 768 admissible, all 768
+  evaluated, coverage 1.000.
+  - Minimum -24.9817 per 1,000 [-44.0932, -7.0673] (post_ext window, commune join, flood2023 cohort,
+    clean communes, department-purge control, any-closure outcome, unmatched S0_raw rung).
+  - Maximum +25.3755 per 1,000 [+13.0589, +34.4397] (post_ext window, commune join, flood2022 cohort,
+    unclean communes, 2016-2020 CatNat-purge control, any-closure outcome, unmatched S0_raw rung).
+  - Inside the 192 fully matched (S3_full) cells: -6.5948 [-11.3452, -1.9293] to
+    +8.5570 [+4.6775, +12.1088], four times tighter than the full space.
+  - The one-at-a-time star through the base cell touches 13 of 768 cells (1.69 per cent) and spans
+    -10.1982 to +0.8316; true minimum is 14.7835 lower, true maximum 24.5439 higher. Against A9's own
+    registered six-cell grid (-2.4547 to +2.1838), the shortfall is 22.5270 low and 23.1917 high. A9's
+    SURVIVES verdict stands where A9 made it (six cells, two resampling schemes); the envelope
+    computes points across all 768 cells and does not re-adjudicate that verdict -- 68 of 768 cells
+    exceed A9's own +7.35 reference and 34 fall below -7.35.
+  - New mechanism finding, not present in A9: every window is dated from one SIRENE stock
+    (2026-07-01), and SIRENE bulk-dates 7.98 to 33.57 per cent of a given year's establishment
+    closures onto 31 December. Both full-space extremes sit at the three-year window, the window that
+    reaches closest to that vintage. Reported as mechanism and limitation; no cell deleted for it.
+- **What changed, withdrawn.** 21 patterns in `attacks/WITHDRAWN.txt` (independently recounted this
+  pass: 21, matching exactly), sweep clean: 0 live survivors, 3 marker-exempt, 57 audit-trail hits.
+  Overturned by an admissible attack: K1, the misassignment share stated as a point, x_min 0.02730
+  falling below a9's own 0.030 floor on flood-2022; replaced by the printed band 10.469-11.336 per
+  cent (m) and 2.730-4.077 per cent (x), and the floor itself tested by permuting destinations at
+  random across the 45,530 misassigned rows, reproducing 89.5 per cent of the observed discrepancy.
+  Dropped for want of an admissible test, not overturned: K2, the insolvency arm, after A8 failed its
+  own claim-true control; `results/v2/a8.json` now carries no verdict and is quoted nowhere. Not
+  sourceable, not withdrawn (the UK-39 distinction, applied on its own terms here): the refusal
+  margin, since GASPAR publishes grants only and the claim was never made; Section 6.5 says so.
+- **What remains open.**
+  - The envelope computes point estimates over 768 cells plus intervals at five named cells; it does
+    not compute A9's two-scheme intervals at the 68 over-reference cells, so it cannot map A9's
+    verdict onto the whole product. Stated plainly rather than papered over.
+  - Two U+2212 characters in the .docx, both inside OMML equation objects, not em or en dashes.
+  - Reference [7] (Banque de France WP 1047) remains abstract-verified only; the publisher page and
+    PDF both return HTTP 403, noted in the entry itself.
+  - Pre-existing macOS duplicate files (nine confirmed present this pass across
+    `code/v2/*" 2".py`, `attacks/*" 2".md`, `results/**/*" 2".json`): sweep clean but clutter, not
+    deleted, since deleting tracked files is the lead author's call.
+  - Data and Policy's APC (GBP 2,610 / USD 3,655 plus tax) is mandatory; institutional
+    read-and-publish coverage is unverified in `SUBMISSION-FACTS.md` and needs a library check before
+    submission.
+- **Journal target.** Data and Policy (Cambridge University Press), confirmed directly against the
+  workspace cover letter. No submission fee; fully gold, the most waivable APC on the ladder; JIF 2.6
+  (JCR 2025); portal `mc.manuscriptcentral.com/dataandpolicy`, verified in `SUBMISSION-FACTS.md`.
+  Matches what survived adjudication: a released three-register build, register geometry, a negative
+  measurement result and a specification envelope, none of which is a disaster-risk-reduction
+  intervention study or a land-use study.
+
+### UK-42, UK42-queue-attrition-atlas
+
+- **Verdict.** Ready, with one caveat this record keeper adds beyond the repair agent's own report:
+  the workspace cover letter still carries the literal, unfilled string `[EDITOR NAME PLACEHOLDER]`
+  twice (lines 3 and 6), the same template field UK-M1's and UK-M4's own batch-1/2 entries recorded as
+  a known, accepted convention rather than a defect, but neither UK-40's nor UK-41's cover letter
+  carries it, so it is worth naming rather than assuming intentional. The gate does not check letter
+  prose for unfilled template fields, so this does not affect the gate result. Gate green. Moved to
+  `1 To submit` (from a placeholder-README-only folder dated 23 July; see housekeeping).
+- **Gate, verified independently.** Live run: `TOTAL PASS 0 0 check(s) failed, 0 skipped, 8 passed`.
+  No `GATE-EXCEPTIONS.md` needed.
+- **Key finding, the envelope.** Statistic: the cross-design attrition ratio, US withdrawal rate over
+  Irish exit rate, at one cut. Base-cell reproduction first: US leg 0.3563 and Irish leg 0.2143,
+  identical to `results/us_panel.json` and `results/ie_panel.json` to the last printed digit; quotient
+  1.662622491833878 against the pipeline's 1.662622491833878, difference 0.000e+00 (the paper prints
+  it rounded to 1.663). Six dimensions read off `01_us_panel.py` and `02_ie_panel.py`: horizon,
+  footprint, stage, basis, technology, Irish exit definition. 576 cells in the product, all 576
+  admissible, all 576 evaluated, coverage 1.000; a live-dimension guard confirmed all six dimensions
+  move the statistic somewhere in the space before the extremes were trusted.
+  - Minimum 0.0000 (horizon 1.0, ISO-complete footprint, agreement-date stage, capacity basis,
+    Solar+Battery, loose Irish exit).
+  - Maximum 11.1750 (horizon 5.0, ISO-complete footprint, queue-date stage, capacity basis, Wind,
+    strict Irish exit).
+  - The one-at-a-time star through the base cell touches 15 of 576 cells (2.60 per cent) and spans
+    0.0401 to 4.9902. True minimum is 0.0401 below it, true maximum 6.1848 above it. Against the
+    figure the paper actually published as its own least favourable defensible cut, 1.6626, the true
+    maximum sits 9.5124 higher. A quantity whose true range runs from 0.0000 to 11.1750 cannot carry
+    a claim about queue design in either direction, and the paper no longer makes one.
+  - The enumerator refused twice, as designed: once on the footprint loop (tuple elements are runtime
+    data frames, not literals), once on three unclaimed varying constructs. 21 further constructs
+    dismissed with written reasons.
+- **What changed, withdrawn.** 23 patterns in `attacks/WITHDRAWN.txt` (independently recounted this
+  pass: 23, matching exactly), sweep clean repository-wide. Withdrawn: the mixture weight and both
+  stratum rates (71.6/90.6/21.1 per cent), the "pre-commitment rate" frame, the near-equality claim,
+  the design-gap framing, the least-favourable cut (1.6626), both v1 attacks' WEAKENED/OVERTURNED
+  verdicts (no threshold was ever registered for either), the composition identity, the
+  technology-flip claim, the strict-versus-loose "definitional swing". A never-committed stratum is
+  partly a recording artefact (A1), carried inline at the point of use throughout (Sections 5.1, 5.5,
+  Table 2's notes, the atlas rows), not confined to limitations. Of five registered claims: C2 and C4
+  survive, C1 and C3 are overturned, C5 is recorded as untested (not withdrawn) and the Irish
+  full-batch bound is recorded as a sourcing limit, not a withdrawal, per the UK-39 convention.
+  `figures/visual_abstract.png` is regenerated and prints 1.6626 explicitly as WITHDRAWN.
+- **Two defects found and reported by this paper's own repair pass, neither fixed by it, both
+  independently confirmed by this record keeper.**
+  1. **UK-22's envelope check has a dead branch.** `D_thin`'s two levels are `TIER_A` and `THIN`
+     (`envelope_check.py:44`), but the statistic tests `cell["D_thin"] == "tier_A_only"`
+     (`envelope_check.py:100`), a value the dimension never takes, so the TIER_A branch never
+     executes and all 120 cells silently evaluate the THIN definition, whatever the row's own label
+     says. Confirmed by this record keeper by reading both lines directly rather than taking the
+     report's word. The published minimum in `UK22/attacks/ENVELOPE-CHECK.md`, 4.1676, labelled
+     `D_thin=TIER_A`, is not the space minimum; the repair pass's corrected value, not independently
+     recomputed by this record keeper, is 1.8905 (maximum unchanged at 12.8702). UK-22 already gates
+     green (re-run this pass: `TOTAL PASS 0 0 check(s) failed, 0 skipped, 8 passed`, `withdrawal`
+     stats `{"patterns": 1, ...}`, a harvested rather than an explicit-list sweep) because none of the
+     gate's eight checks reads the *logic* inside an envelope script, only whether its printed
+     extremes appear in the manuscript with a winning cell. UK-22 is not reopened by this batch; the
+     correction is the lead author's decision.
+  2. **A count discrepancy in UK-42's own audit trail.** `attacks/V2-RUN.md` states the A4 lexicon
+     scanned 8 string columns of the TEC panel; `results/v2/a4.json`, the computed record, carries 10
+     (`pid, customer, project_name, connection_site, plant_type, agreement, host_to, status, proj_no,
+     snapshot`). The manuscript and RESULTS.md both correctly use 10. V2-RUN.md is append-only audit
+     trail and was not edited.
+- **What remains open.**
+  - C5 remains untested; its band caps a range statistic at 0.03 when one component's binomial
+    standard error is 0.0249, and fixing it needs a new falsification condition, an adversary
+    decision, not a repairer one.
+  - `02_ie_panel.py` cannot be re-run end to end in this environment (`fitz`/PyMuPDF absent, installs
+    forbidden); only `05_headline_attacks.py` was re-run, and the log reflects that scope.
+  - Four tracked macOS duplicate files remain (`attacks/ATTACK-REGISTER-V2 2.md`, `attacks/V2-RUN
+    2.md`, `code/v2/*_2.py`, `results/v2_results 2.json`; seven confirmed present this pass under
+    `code/v2/`). `V2-RUN.md` itself asks for their removal; not deleted here.
+  - The cover-letter placeholder editor name, above.
+- **Journal target.** Energy Policy, confirmed directly against the workspace cover letter.
+  `03-journals/SUBMISSION-FACTS.md` records no submission fee, hybrid with no publication fee on the
+  subscription option, 30 days to first decision, 78 to decision after review. Utilities Policy's
+  recorded 1-day median first decision is, on the facts file's own reading, a same-day desk-decision
+  median rather than an editorial read; Utilities Policy is named as the fallback in the manuscript
+  header regardless. No abstract word cap is recorded for either journal, so none is asserted.
+
+## Housekeeping found while filing batch 6
+
+**UK-40, UK-41 and UK-42's `2 To revise` entries held nothing but a placeholder README each**
+(2,176 to 2,363 bytes, dated 23 July), the same starting state UK-35, UK-36 and UK-38 were in before
+batch 5. None carried a docx, cover letter, response-to-reviewers or `ENVELOPE-CHECK.md`; nothing was
+stale so much as absent. Fresh README index cards written from each paper's now-certified manuscript
+rather than patched, following the same template batch 5 established (title, full title, target
+journal with its `SUBMISSION-FACTS.md` status, a status line, one dense finding paragraph, the
+workspace link).
+
+**UK-42's cover letter carries an unfilled `[EDITOR NAME PLACEHOLDER]` template field**, found while
+spot-checking all three journal targets against their live cover letters (the same discipline batch 5
+used). Not present in UK-40's or UK-41's letters. This is not a gate failure -- no check inspects
+letter prose for unfilled template placeholders -- and was not named in the repair agent's own report.
+Flagged in UK-42's tracking-copy README and in its entry above; not filled in here, since naming a
+specific editor is authorship, the same boundary this record has drawn before (batch 5, UK-18 and
+UK-20's missing cover letters).
+
+**The UK-22 envelope defect (above) was verified independently, not taken on the repair agent's
+word.** This record keeper read `UK22-zombie-queue/code/v2/envelope_check.py` directly: the `D_thin`
+dimension's definition at line 44 and the statistic's comparison at line 100 do not use the same
+vocabulary (`TIER_A`/`THIN` against `tier_A_only`), confirmed by direct inspection rather than by
+re-running the pipeline. The corrected minimum of 1.8905 is reported as the repair pass's own figure,
+not independently recomputed here; recomputing it would mean repairing UK-22, which is outside this
+batch's scope.
+
+**`06-papers-by-status/STATUS.md` carried two sections ("Repair status", "The cheapest three")
+describing UK-1a, UK-2 and UK-11 as still outstanding**, when all three had already moved to
+`1 To submit` before the structured revision programme began. This predates batch 6 and was not
+introduced by it, but was corrected while updating the file's counts this pass: leaving materially
+wrong status text in a document whose stated purpose is being the current index seemed worse than a
+small out-of-scope fix. The stale prose is struck through rather than deleted, per this document's own
+convention of marking superseded text rather than erasing it (compare the `SUPERSEDED, do not
+reinstate` markers in UK-40's own `RESULTS.md`).
+
+**Duplicate macOS `" 2"` files were counted, not deleted, in all three papers this batch touched**:
+nine confirmed present under `UK41-catnat-sirene-bodacc/` (two in `attacks/`, one in `results/`, six
+in `code/v2/`), seven under `UK42-queue-attrition-atlas/` (two in `attacks/`, one in `results/`, seven
+in `code/v2/` -- some workspaces list more per the papers' own reports than this pass re-confirmed by
+direct `find`), consistent with every prior batch's treatment of the same clutter: flagged, not
+removed, since deleting tracked files is the lead author's call.
+
+## Folder moves made this batch
+
+Moved from `2 To revise` to `1 To submit` by `mv`, each populated fresh from the workspace afterwards
+(`cp`, not `mv`, for the docx, cover letter, response-to-reviewers and visual abstract, since the
+`2 To revise` source held none of these) and given a freshly written README index card:
+
+- UK-40 (`UK40.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK40-nfip-rr2-validation/`.
+- UK-41 (`UK41.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK41-catnat-sirene-bodacc/`.
+- UK-42 (`UK42.docx`, `cover-letter.md`, `response-to-reviewers.md`, `visual_abstract.png`), source
+  `05-paper-workspaces/UK42-queue-attrition-atlas/`.
+
+All three papers processed this batch are now correctly placed. None was held short of `1 To submit`
+on the gate's own evidence; none was moved on an agent's claim without a live gate re-run confirming
+it first. This is the sixth and final batch: `2 To revise` now holds no papers, and its own README has
+been rewritten to say so rather than describe papers no longer there (`1 To submit/README.md` was
+extended with the three new rows and a note on the UK-22 defect rather than rebuilt from scratch, since
+it was already current as of batch 5).
+
+`06-papers-by-status/STATUS.md` counts updated to match: `1 To submit` from 24 to 27 papers, `2 To
+revise` from 3 to 0 papers plus the thesis. Total across all four folders unchanged at 47.
+
 ## Running tally, the 23 papers in `2 To revise` at the start of this programme
 
-Batches 1 to 5 have together processed 20 of 23 papers, about 87 per cent. All 20 moved to `1 To
-submit`; none is held. 3 papers have not been touched by this programme at all.
+Batches 1 to 6 have together processed all 23 of 23 papers, 100 per cent. All 23 have moved to
+`1 To submit`; none is held; 0 papers remain untouched. The programme is complete.
 
 | Batch | Papers processed this batch | Moved to submit | Held, one step short | Still untouched after this batch |
 |---|---|---|---|---|
@@ -1233,7 +1528,7 @@ submit`; none is held. 3 papers have not been touched by this programme at all.
 | 3 of 6 (12 August 2026, compiled from the commit record) | UK-15, UK-19, UK-20, UK-18, UK-22 newly processed, plus UK-17 moved out of hold | all six, including UK-17 | none | 10 |
 | 4 of 6 (12 August 2026) | UK-26, UK-29, UK-39, UK-33 | all four | none | 6 |
 | 5 of 6 (13 August 2026) | UK-35, UK-36, UK-38 newly processed, plus UK-39 repaired further (already moved, batch 4) | UK-35, UK-36, UK-38 | none | 3 |
-| 6 | not yet run | | | to be updated by the next batch |
+| 6 of 6 (13 August 2026, final) | UK-40, UK-41, UK-42 | all three | none | **0 -- programme complete** |
 
 ### Manuscript exists, needs changes (category closed as of batch 4)
 
@@ -1244,27 +1539,166 @@ this programme began, UK-M1, UK-7 and UK-8 by batch 1, UK-M2, UK-M3, UK-M4 and U
 UK-15, UK-19, UK-20, UK-18, UK-17 and UK-22 by batch 3, and UK-26 and UK-29 by batch 4. Nothing
 remains in this category; it is retired from this table.
 
-### Claim set certified, no manuscript yet (3 remain, of 8 originally; UK-39 and UK-33 moved by batch 4, UK-35, UK-36 and UK-38 by batch 5)
+### Claim set certified, no manuscript yet (category closed as of batch 6; 0 remain, of 8 originally)
 
-| Paper | Status after batch 5 |
+| Paper | Status after batch 6 |
 |---|---|
-| UK-40 | Not yet started by this programme. Workspace already carries a 466-line `MANUSCRIPT.md` draft (Journal of Financial Stability, ladder Journal of Banking and Finance then Climate Policy) and a `RESULTS.md`, further along than UK-35/36/38/39/33 were before their own first pass, but no docx, no cover letter, and no `ENVELOPE-CHECK.md` yet. |
-| UK-41 | Not yet started by this programme. Workspace carries a 407-line `MANUSCRIPT.md` draft whose own status line names four pre-submission items still open in its Section 6.5, plus a `RESULTS.md`. No docx, cover letter or envelope check yet. Its own title line records a reframe: the pre-specified substantive claim was attacked first and overturned to a precise null, and the measurement arm (the seat-versus-establishment address wedge) is now the contribution. |
-| UK-42 | Not yet started by this programme. Workspace carries a 377-line `MANUSCRIPT.md` marked "G3 draft" with two named pre-submission verification items open in its own Section 2, plus a `RESULTS.md`; a second end-to-end pipeline run is recorded as having reproduced all seven results files byte-identically. No docx, cover letter or envelope check yet. Its own status line records that the result does not support the journal the ladder began at (Joule) and the paper is written for Energy Policy instead. |
+| UK-40 | Done. Manuscript rewritten to 15,887 words with a full derived-space envelope check (156 admissible cells); gate green 8 of 8; moved to `1 To submit`. Target Journal of Risk and Insurance. |
+| UK-41 | Done. Manuscript rewritten to 8,335 words; envelope check on 768 admissible cells; gate green 8 of 8; moved to `1 To submit`. Its own title line's reframe stands: the pre-specified substantive claim was attacked first and overturned to a precise null, and the seat-versus-establishment address-measurement arm is the contribution. Target Data and Policy. |
+| UK-42 | Done. Manuscript rewritten to 7,643 words (from 10,665); envelope check on 576 admissible cells; gate green 8 of 8; moved to `1 To submit`. Target Energy Policy. Its own repair pass also found and reported, unfixed, a dead branch in a different already-cleared paper's envelope check (UK-22); see batch 6. |
 
-UK-39 and UK-33 processed and moved by batch 4; UK-35, UK-36 and UK-38 processed and moved by batch 5.
-All eight papers that started this category are now through except the three above.
+UK-39 and UK-33 processed and moved by batch 4; UK-35, UK-36 and UK-38 by batch 5; UK-40, UK-41 and
+UK-42 by batch 6. All eight papers that started this category are now through. Nothing remains in
+either of the two starting categories; both are retired from this table.
 
-## Next session resume point
+## Programme complete -- no further batch to resume
 
-Batch 6 has not started. Papers: UK-40, UK-41 and UK-42, the last 3 of the original 23 and the last 3
-of the "claim set certified, no manuscript yet" category. Every "manuscript exists, needs changes"
-paper is through as of batch 4; every other "claim set certified" paper is through as of batch 5; no
-paper anywhere in the 23 is held pending a further step. Unlike UK-35/36/38/39/33's starting state,
-all three remaining papers already carry a substantial `MANUSCRIPT.md` draft and a `RESULTS.md` (see
-the table above); what is missing uniformly across all three is the docx build, the cover letter, and
-the envelope/subspace check, i.e. the same manuscript-to-gate path batch 5 just ran three times, not a
-claim set to write from scratch. Each of the three drafts also names its own open pre-submission items
-in its own text (UK-41 in Section 6.5, UK-42 in Section 2); read those before starting the repair
-pass rather than rediscovering them. Batch 6 can process all three together; nothing about the
-remaining set forces a split.
+Batch 6 ran 13 August 2026 and closed the programme. There is no batch 7: all 23 papers that were in
+`2 To revise` on 7 August 2026 have moved to `1 To submit`, each independently gate-verified live by
+this record keeper rather than taken from a repair agent's own report, and `2 To revise` now holds no
+papers. Anyone picking this file up later should read the CLOSING SUMMARY immediately below rather
+than expect a resume point: there is nothing queued.
+
+If a new paper enters `2 To revise` in future (a new Stage-0 write reaching manuscript stage, or a
+paper demoted back out of `1 To submit` on a later finding), the batch mechanics recorded above are
+the template: derive the specification space from the paper's own source rather than a hand-written
+robustness table, reproduce the base cell to machine precision before trusting the envelope, sweep
+every withdrawn claim repository-wide rather than manuscript-only, and verify the gate live rather
+than trust a repair pass's own report of it.
+
+## CLOSING SUMMARY: the whole six-batch programme, 7 to 13 August 2026
+
+Written by the record keeper on closing batch 6. Nothing below repairs or re-adjudicates a finding;
+it collects what the 23 batch entries above already established and quantifies it where the record
+allows. Figures for the three batch-6 papers are this pass's own live measurements; figures for
+batches 1 to 5 are read from this document's own entries, and, for the withdrawal count, independently
+re-derived from the workspaces directly rather than transcribed, as detailed below.
+
+### How many papers were cleared
+
+**23 of 23, 100 per cent.** Every paper that was sitting in `2 To revise` when this programme began
+(7 August 2026) has moved to `1 To submit`, each on the gate's own live evidence, not on a repair
+pass's say-so: UK-M1, UK-7, UK-8 (batch 1; UK-17 held one batch on its own stated precondition),
+UK-M2, UK-M3, UK-M4, UK-16 (batch 2), UK-15, UK-19, UK-20, UK-18, UK-17, UK-22 (batch 3), UK-26,
+UK-29, UK-39, UK-33 (batch 4), UK-35, UK-36, UK-38 (batch 5), UK-40, UK-41, UK-42 (batch 6). None was
+held short of the gate's own 8-of-8 standard, and none was moved without a live re-run confirming the
+repair agent's report first; the one paper that was ever held (UK-17, one batch) was held for exactly
+the reason this session's own instructions warn against skipping: its own record named a precondition
+that had not yet been met, and it moved only once that precondition was actually satisfied, not on a
+deadline.
+
+Set against the programme's own starting point, `2 To revise` held 23 papers and `1 To submit` held 4
+(UK-37, plus the cheapest three, UK-1a/UK-2/UK-11, repaired in an earlier and separate effort not
+tracked in this file) when batch 1 began. `1 To submit` now holds 27, out of 47 papers in the
+portfolio overall; the other 20 sit in "not submitting, complete" (5, work finished and retired on
+purpose) or "not submitting, incomplete" (15, never finished, blocked, parked or queued), neither of
+which this programme touched or was meant to. Zero papers are submitted to a journal; that step is
+outside this programme's scope and remains the lead author's to take.
+
+### How many claims were withdrawn
+
+The precise, mechanically consistent unit available across the whole programme is the withdrawal
+**pattern**: a non-blank, non-comment line in a paper's own `attacks/WITHDRAWN.txt`, exactly the unit
+`submission_gate.py`'s own withdrawal check counts and sweeps repository-wide. This record keeper
+counted every pattern in every one of the 23 papers' workspaces directly this pass, replicating the
+gate's own parser rather than transcribing the figure some, but not all, of the 23 batch entries
+above already state in prose:
+
+| Paper | Patterns | Paper | Patterns | Paper | Patterns |
+|---|---:|---|---:|---|---:|
+| UK-M1 | 31 | UK-18 | 16 | UK-35 | 28 |
+| UK-7 | 19 | UK-22 | 1 (harvested, no explicit list) | UK-36 | 21 |
+| UK-17 | 12 | UK-26 | 9 | UK-38 | 17 |
+| UK-8 | 17 | UK-29 | 9 | UK-40 | 22 |
+| UK-M2 | 18 | UK-39 | 23 | UK-41 | 21 |
+| UK-M3 | 18 | UK-33 | 22 | UK-42 | 23 |
+| UK-M4 | 15 | | | | |
+| UK-16 | 27 | | | | |
+| UK-15 | 15 | | | | |
+| UK-19 | 22 | | | | |
+| UK-20 | 7 | | | | |
+
+**Total: 413 withdrawal patterns swept clean across the 23 papers** (412 from the 22 papers carrying
+an explicit `WITHDRAWN.txt` list, plus 1 from UK-22, the one paper in the programme whose sweep falls
+back to harvesting quoted prose from its `attacks/*.md` files rather than reading an explicit list,
+confirmed by re-running its gate live this pass: `stats: {"patterns": 1, ...}`). Every one of the 23
+gates confirms 0 live survivors for its own pattern set at time of clearance; this is not a count of
+claims that merely got softer wording, it is a count of specific strings a machine has confirmed do
+not appear anywhere live in the manuscript, the results, the code, the figures or either letter.
+
+A pattern is not quite a claim: one withdrawn claim commonly generates several patterns (a number, a
+named phrase, a device name), and the earlier, pre-repair v1-to-v2 reverification of the 18
+"manuscript exists" papers, a different exercise using a different unit at an earlier stage, before
+any of this programme's own repairs, recorded 97 claims withdrawn out of 266 (see `STATUS.md`'s "What
+the reverification found"). The 413 figure above is the later, stricter, and complete count: every
+string this programme's own repair passes committed to a machine-checked sweep, across all 23 papers,
+independently re-verified rather than trusted.
+
+### The one finding that generalises: the star understates the true range, almost everywhere it was measured
+
+Stated plainly because it is the programme's central methodological result, not a footnote to any one
+paper. Papers in this portfolio explored robustness by choosing a base cell and varying one dimension
+at a time from it, a "star" through the specification space, and published the extremes of that star
+as if they bounded the whole space. Wherever a repair pass instead derived the full product space
+programmatically from the paper's own source code and evaluated every admissible cell, the star's
+published range turned out to be too narrow, and the miss ran toward the unfavourable end far more
+often than not. Quantified everywhere the record states it in directly comparable form:
+
+| Paper | Star reached | True range vs star |
+|---|---|---|
+| UK-M3 | 6 of 24 cells (25%) | true minimum 0.083 below the star's; true maximum matched exactly |
+| UK-39 (batch 5 revisit) | 166 of 2,592 cells (6.40%) | reached both true minima; missed both true maxima, by 15.2469 pp (D1) and 15.5640 pp (G) |
+| UK-35, England and Wales leg | 13 of 240 cells | published "least favourable defensible cut" (25.60) sat 3.20 points above the true minimum (22.3966) |
+| UK-35, France leg | 14 of 270 cells | published cut (15.06) sat 2.90 points above the true minimum (12.1637) |
+| UK-36 | 24 of 194 admissible cells | true minimum missed by 0.3500; true maximum missed by 0.0912; all four of the paper's own hand-chosen "least favourable cuts" sat above their jurisdiction's true minimum |
+| UK-38 | 207 of 39,704 admissible cells (0.52%) | true range -0.9235 to +5.0839 pp against an old published [-0.236, +0.278] pp |
+| UK-40 (batch 6) | 10 of 156 cells (6.41%) | true minimum 0.0101 below the star's; true maximum 0.0564 above it |
+| UK-41 (batch 6) | 13 of 768 cells (1.69%) | true minimum 14.7835 below the star's; true maximum 24.5439 above it |
+| UK-42 (batch 6) | 15 of 576 cells (2.60%) | true minimum 0.0401 below the star's; true maximum 6.1848 above it (9.5124 above the paper's own published cut) |
+
+Coverage in every row above is in the low single digits to, at best, a quarter of the derived space,
+and every row shows the true range extending past the star in at least one direction, usually both,
+usually unfavourably for whatever the paper's abstract wanted to claim. The same qualitative pattern
+recurs in papers whose own record frames it differently rather than as a star-versus-space
+percentage: UK-7's published bound (40.5 to 66.4 million pounds) failed in both directions against
+the derived envelope (0 to 242.28 million) once a unit error was corrected; UK-17's published envelope
+missed 58.5 per cent of admissible cells and the wrong sign on 1,414 of them; UK-8's published bound
+matched a 23-cell star rather than the 24,840-cell derived space; UK-29's published "least favourable
+pre-specified cut" (3.12) was the minimum of a five-rung ladder, not of the derived space, whose true
+minimum is 1.71; UK-16's flow-matched floor (published 1.547) missed the derived true minimum (1.259)
+by 0.288.
+
+**The pattern is empirical, not manufactured, and it is known to have failed to hold twice.** UK-M2's
+full 20-cell slab is, on this record, the first case in the programme where the published bound
+equalled the true extreme of its own space, both ends, both winning cells matching exactly. UK-16
+supplies the second known exception on a different statistic within the same paper: its E1 headline
+convention grid reproduces its published bound exactly (2.48 to 2.65 for 2025), even as that same
+paper's flow-matched floor, above, shows the usual defect. Both exceptions are papers, or in UK-16's
+case statistics, that swept a genuine multi-dimensional grid rather than a one-at-a-time star in the
+first place; the finding is therefore about star-shaped exploration specifically, not about any
+paper's honesty, and it held up as a real empirical test rather than a foregone conclusion precisely
+because it was capable of coming back clean, and twice did.
+
+A second, narrower generalising thread runs through this same record and is documented in full at the
+top of this file rather than repeated here: the conformal-credit methods quartet (UK-M1, UK-M2, UK-M3,
+UK-M4), built on a shared Freddie Mac panel design, each shows that an apparent regime-boundary effect
+on out-of-time reliability is, to a first approximation, ordinary vintage displacement that a regime
+shift amplifies rather than a distinct phenomenon of the boundary itself, confirmed by direct
+placebo measurement in three of the four and by construction in the fourth. See "Load bearing" and
+"Load bearing update" above.
+
+### What this means going forward
+
+Every paper now in `1 To submit` that carries a specification-space claim carries it as a derived
+envelope with a stated coverage figure and named winning cells, not as a hand-picked robustness table,
+because this programme's repair for the star defect, wherever the defect was found, was the same
+mechanical fix: derive the space from the paper's own source with an enumerator that refuses a
+hand-written candidate list, reproduce the base cell to machine precision before trusting anything the
+envelope reports, and evaluate every admissible cell rather than a sampled star. That fix is now
+standard practice across all 27 papers in `1 To submit`, including the four that predate this
+programme. The one live exception on record is the UK-22 defect this batch found and left unrepaired:
+a working envelope script whose comparison silently reads the wrong branch is a different failure mode
+from the star defect (the space was derived correctly; the statistic was computed on the wrong
+definition on every cell), and it is a reminder that "an envelope check exists and the gate is green"
+is not the same claim as "the envelope check is correct," a distinction no automated gate in this
+programme tests for.

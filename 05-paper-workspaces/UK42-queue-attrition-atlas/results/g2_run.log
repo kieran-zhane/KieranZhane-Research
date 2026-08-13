@@ -18,9 +18,13 @@ coding table rows: 5 ; crosswalk rows: 3
 written: /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/results/coding_crosswalk.json /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/data/processed/institutional_coding_table.csv /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK42-queue-attrition-atlas/data/processed/attrition_crosswalk.csv
 ==== code/05_headline_attacks.py ====
 ==========================================================================
-HEADLINE (naive, unmatched): US/IE attrition ratio = 3.307 (count), 3.509 (capacity)
-ATTACK 1 (horizon):   US@3.1y ISO = 0.5035 -> US/IE = 2.35 -> WEAKENED
-ATTACK 2 (stage/def): US committed@3.1y ISO = 0.3563 allreg = 0.2529 solar = 0.1209
-                      US/IE stage-matched = 1.18 (allreg), 1.663 (iso), tech-matched 0.564 -> OVERTURNED
-COMBINED: naive 3.307 -> matched range [0.564, 2.35] -> OVERTURNED
+ATLAS, descriptive, no verdict attached to any row
+  US lifetime 2000-2020: 0.7087 count, 0.7519 capacity
+  US from request  h3.1: 0.5035 ISO-complete, 0.33 all regions
+  US from signed agreement h3.1: 0.3563 ISO-complete, 0.2529 all regions, 0.1209 solar
+  IE batch h3.1: 0.2143 loose, 0.0714 strict, n=28
+  GB first-seen h2.9: 0.0864 disappearance measure
+RECORDING DIAGNOSTIC: of 4191 cohort rows in commercial operation, 0.5691 carry no agreement date
+  by region: {'CAISO': 0.1638, 'ERCOT': 0.1111, 'ISO-NE': 0.5856, 'MISO': 0.0688, 'NYISO': 0.8259, 'PJM': 0.8395, 'SPP': 1.0, 'Southeast': 0.9604, 'West': 0.5055}
+The five cross-design quotients are printed in headline.json as cells of a space that runs from 0.0000 to 11.1750; none is a bound.
 written: headline.json, attack.json, support.json

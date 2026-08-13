@@ -105,20 +105,25 @@ The two pre-specified attacks, each recomputing the named statistic:
 | block-group granularity | +0.0054 | (point) | 0.811 / 0.806 | 49,409 / 1,794 |
 | minimum 10 / 50 contracts per cell | +0.0158 / +0.0174 | (point) | 0.803 / 0.810 | - |
 
-Every interval spans zero. No cut produces a significant RR2.0 advantage. Under the
-standing least-favourable-cut rule the abstract's number is the leave-all-named-out
-cut, delta_AUC = -0.0134 (interval [-0.060, +0.040]), where the point estimate
-reverses to a slight legacy advantage.
+Every interval spans zero. No cut in this table produces a significant RR2.0
+advantage.
+
+SUPERSEDED, do not reinstate. The v1 selection rule that read the smallest number
+in this table as the abstract's figure is withdrawn on two counts recorded in
+`attacks/ENVELOPE-CHECK.md`: the ten rows above are a hand-written candidate set
+rather than a derived space, and for a claim of no discrimination gain the hostile
+direction is the maximum, not the minimum. The bound the paper now carries is
+Finding 6, the envelope over the 156 admissible cells of the derived product space.
 
 Attack outcome: OVERTURNED. The presumed RR2.0 discrimination gain does not exist
-at baseline (not distinguishable from zero) and reverses sign under the
-least-favourable pre-specified cut. Selection reweighting does not move it, because
-selection on observables is negligible (Finding 2); event concentration removes the
-shared skill and flips the sign (Finding 3); and the small pooled positive is not a
-within-geography phenomenon at all but a cross-state aggregation artefact (Finding
-2). This is the honest null the scout file flagged as the live risk: the largest
-public climate-risk repricing did not, on five loss years of realised claims,
-rank risk better than the fifty-year-old tariff it replaced.
+at baseline and is not distinguishable from zero anywhere in the derived space that
+has the power to see it. Selection reweighting does not move it (Finding 2); event
+concentration removes the shared skill (Finding 3); and the small pooled positive
+is a cross-state aggregation effect rather than a within-geography one (Finding 2).
+This is the honest null the scout file flagged as the live risk: the largest public
+climate-risk repricing did not, in the one loss year in which the two prices can be
+scored on the same books, rank risk better than the fifty-year-old tariff it
+replaced.
 
 ## Finding 2 - the pooled positive is a cross-state artefact, and selection is not on observables
 
@@ -131,7 +136,7 @@ legacy. Reweighting to a common state-by-zone-by-era composition therefore chang
 the statistic by less than 0.001 (Finding 1). The selection that matters is on the
 renewal margin and is not captured by these covariates.
 
-Disaggregated by state, the head-to-head is negative everywhere:
+Disaggregated by state, the within-state contrasts are:
 
 | state | delta_AUC | claims RR2.0 / legacy |
 |---|---:|---:|
@@ -140,12 +145,18 @@ Disaggregated by state, the head-to-head is negative everywhere:
 | SC | -0.0003 | 1,171 / 56 |
 | extras pooled (TX, MS, PR) | -0.0593 | 633 / 84 |
 
-In every state legacy discriminates at least as well as RR2.0. The pooled +0.016
-is a Simpson-type aggregation effect from pooling regimes across states with
-different score distributions and base rates; the within-geography answer, which is
-the one the design is built to give, is a uniform absence of RR2.0 advantage. The
-within-tract-both cut in Finding 1 (+0.0146, interval spanning zero) says the same
-holding geography fixed to the finest level.
+SUPERSEDED, do not reinstate. The v1 reading of this table as a per-state sign
+result is withdrawn: three of the four rows rest on 30, 56 and 84 legacy claims,
+and sign consistency on arms that thin is not evidence. What replaces it is the
+decomposition, which pass 2 registered as C5 and tested as A5. The aggregation gap
+D = delta_AUC(pooled) minus the exposure-weighted mean of the within-state
+contrasts is +0.0498, tract-clustered bootstrap interval [+0.0232, +0.0775],
+excluding zero; weighting states by legacy claim count gives +0.0285 and dropping
+states with fewer than 100 legacy claims gives +0.0243. The exposure-weighted mean
+of the within-state contrasts is -0.0337. The pooled +0.016 is therefore an
+aggregation effect and not a within-geography phenomenon, which is the claim the
+design can support. The within-tract-both cut in Finding 1 (+0.0146, interval
+spanning zero) says the same holding geography fixed to the finest level.
 
 ## Finding 3 - the shared discrimination is Hurricane Ian, and neither price ranks attritional risk
 
@@ -181,16 +192,28 @@ Across calendar 2022 the in-force RR2.0 exposure share rises from 3 per cent
 (January) to 82 per cent (December) as renewals convert, but the claims-side RR2.0
 share is far higher in every month (79 per cent in January, 97 per cent in the Ian
 month) and tracks the exposure share only in the ordinal sense (correlation 0.946,
-mean absolute gap 0.51, claim-weighted 0.37). The consequence in the panel is a
-RR2.0 claim frequency of 67.1 per 1,000 exposure-years (Poisson interval
-[66.5, 67.7]) against a legacy 1.39 per 1,000 [1.32, 1.45], a 48-fold gap that is
-overwhelmingly composition: the coastal, higher-risk properties that flooded in Ian
-had renewed onto RR2.0 first. Any design that treats RR2.0-versus-legacy status as
+mean absolute gap 0.51, claim-weighted 0.37). These monthly gaps are a description
+and carry no attack verdict: pass 2's A1 was ruled INADMISSIBLE because its
+claim-true control failed, so no adversarial warrant attaches to them.
+
+The consequence in the panel is a RR2.0 claim frequency of 67.1 per 1,000
+exposure-years (Poisson interval [66.5, 67.7]) against a legacy 1.39 per 1,000
+[1.32, 1.45]. SUPERSEDED, do not reinstate: the v1 reading of that 48-fold ratio as
+mostly a composition artefact is OVERTURNED by pass 2's A2. Direct standardisation
+on tract by loss month by flood-zone group strata holding at least 20 contracts of
+each regime leaves R_std = 20.618, tract-clustered interval [17.877, 24.236], on
+retained strata carrying 80.4 per cent of RR2.0 exposure-days. The decomposition
+runs 47.31 crude over all strata, 36.14 within retained strata, 20.62 after
+standardisation; inside comparable tract-month-zone cells RR2.0 policies still claim
+at 75.05 per 1,000 exposure-years against legacy 2.08. Composition on the
+observables this design can see removes less than half of the gap, so what remains
+is a large unexplained residual and the selection story is a description of that
+residual rather than an explanation of it. Any design that treats RR2.0-versus-legacy status as
 a risk or price shock (the Keys-Mulder class) is therefore reading a renewal-timing
 selection margin, not an exogenous repricing; this is the input-validity result the
 paper offers those designs, and it holds independently of the null in Finding 1.
 
-## Finding 5 - both tariffs rank within regime, and the tilt statistic is unstable
+## Finding 5 - both tariffs rank within regime, and the tilt ratio is retired
 
 Within each regime the premium does order realised loss, monotonically across
 exposure-weighted quintiles:
@@ -203,12 +226,49 @@ exposure-weighted quintiles:
 | Q4 | 5.316 | 0.123 |
 | Q5 (highest) | 13.845 | 0.229 |
 
-The pre-registered tilt LR(Q5)/LR(Q1) is 26.7 for RR2.0 and 34.2 for legacy, but
-it is numerically unstable because the bottom-quintile legacy loss ratio is near
-zero (its bootstrap interval runs to the hundreds); the quintile vectors above, and
-the AUCs, are the stable calibration evidence and neither favours RR2.0. Both
+RETIRED, do not reinstate. The pre-registered top-to-bottom tilt ratio is withdrawn
+as a reported statistic: the bottom-quintile legacy loss ratio is near zero, so the
+ratio is numerically unstable and its bootstrap interval runs into the hundreds. The
+quintile vectors above, and the AUCs, are the stable calibration evidence and
+neither favours RR2.0. These vectors are a description and carry no attack verdict
+either: pass 2's A4 was ruled INADMISSIBLE because its claim-true control returned
+M_min = 0.013 on a panel built strictly monotone by construction, and the failure
+is structural rather than a noise-calibration artefact. Over the derived
+specification space the top-bin RR2.0 loss ratio itself ranges from 0.0410 to
+18.6213 (Finding 6), which is why it is context and not a calibration verdict. Both
 tariffs put more realised loss in their higher-premium cells; RR2.0 is not the
 better-calibrated of the two on the 2022 overlap.
+
+## Finding 6 - the envelope: the headline over the derived product space
+
+The v1 robustness table was a star: ten named cuts, each one step from a base cell.
+`code/v2/envelope_check.py` derives the specification space from the pipeline's own
+source with `_shared-tools/candidate_space.py` and evaluates the named statistic on
+every admissible cell. Seven dimensions are discovered (cell geometry, scoring
+window, contract minimum, event exclusion, composition reweighting, tract regime
+depth, bin count), giving 432 product cells of which 156 are admissible; 276 are
+excluded as undefined combinations, each with a written rule. The base cell
+reproduces the published pipeline exactly: delta_AUC +0.0161245253 against
++0.0161245253, and the top-bin RR2.0 loss ratio 13.8445473166 against
+13.8445473166.
+
+| quantity | minimum | winning cell | maximum | winning cell |
+|---|---:|---|---:|---|
+| delta_AUC | -0.0235 | tract, min 10, all named events out, both-regime tracts | +0.0758 | subcell (tract x zone x era), min 50, Ian out, pooled composition, both-regime tracts |
+| RR2.0 top-bin loss ratio | 0.0410 | tract, min 50, all named events out, quintiles | 18.6213 | block group, min 50, all claims, both-regime tracts, deciles |
+
+A one-at-a-time star through the base cell reaches 10 of the 156 evaluated cells
+(6.41 per cent) and would have published [-0.0134, +0.0194] for delta_AUC. The true
+minimum sits 0.0101 below it and the true maximum 0.0564 above it.
+
+Every admissible cell also carries its own tract-cluster bootstrap (B = 1000,
+rng(0)) and its own MDE at 2.8 standard errors, against the pipeline's base-panel
+MDE of 0.0328 used as a power gate. Thirty-six of the 156 cells clear that gate.
+Among them the largest delta_AUC is +0.0181 with interval [-0.0056, +0.0397]: none
+is significantly positive and none is significantly negative. Eight cells carry an
+interval excluding zero on the positive side and none of the eight is powered; they
+are one underpowered corner, the subcell panel at a 50-contract minimum with Ian
+removed, whose own MDEs run 0.0988 to 0.1022, three times the gate.
 
 ## Provenance, caveats and known limits
 
@@ -247,31 +307,53 @@ better-calibrated of the two on the 2022 overlap.
   as such. The 2025 loss year is partial.
 - Framing. Regime status is selected, not assigned; every statement is measurement
   and validation of a deployed price against realised claims, with no causal claim
-  about the repricing. The tilt statistic is reported and flagged as unstable, not
-  leaned on.
+  about the repricing. The top-to-bottom tilt ratio is retired rather than reported.
+- Attack status. `attacks/ATTACK-REGISTER-V2.md` (pass 2) is binding and pass 1 is
+  archived. Of six registered attacks, four are admissible: C3, C5 and C6 survive
+  and C2 is OVERTURNED. A1 and A4 are INADMISSIBLE because their claim-true controls
+  failed, so C1 (the monthly share gap) and C4 (quintile monotonicity) carry no
+  attack verdict and are reported as descriptions with no adversarial warrant. That
+  is not evidence against either.
+- Novelty. The actuarial-venue sweep that SPEC.md requires is outstanding, so no
+  completed sweep and no first-ever claim is asserted anywhere in the submission
+  set. This is a sourcing gap, not an overturned claim.
 - The API national conjunction tables (first-appearance census, national
   regime-by-year on v3) partly load-shed on the retrieval day and are recorded as
   shed where so; they are confirmatory context, and the v2 counterparts are pinned
   in `results/stage0.json`. Nothing the paper claims depends on them.
 - Determinism. SEED=0 throughout; the headline and attack scripts reproduced every
   delta-AUC to four decimals on a re-run after the calibration pull.
+- Historical record. `code/05_g2_attack.py` and its output `results/attack.json`
+  still compute and store the v1 selection key that picked the smallest cut in the
+  star. That key is SUPERSEDED by Finding 6 and no live document reads it. The
+  pipeline source is deliberately left unedited because `attacks/ENVELOPE-CHECK.md`
+  records its sha256, and an envelope derived from a file that has since been
+  rewritten would bound nothing.
+- Figures. `figures/visual_abstract.png` is regenerated by
+  `code/9v_visual_abstract.py` from the released JSON objects; it carries the
+  envelope, the power gate, the event decomposition and the standardised frequency
+  ratio, and no withdrawn label.
 
 ## What the abstract can carry
 
-On five loss years of OpenFEMA claims, the Risk Rating 2.0 premium does not rank
-realised flood-claim incidence better than the fifty-year-old zone-based tariff it
-replaced. In the 2022 phase-in overlap, where 3.2 million RR2.0 and 0.66 million
-legacy policies coexist, the discrimination contrast is delta_AUC = +0.016
-(bootstrap 95 per cent interval [-0.007, +0.039], MDE 0.033), indistinguishable
-from zero; it is negative in every one of the six sampled states (the pooled
-positive is a cross-state aggregation artefact), and under the pre-specified
-event-concentration attack it reverses to -0.013 ([-0.060, +0.040]) once the named
-hurricanes are removed. Both prices rank the same thing, Hurricane Ian: their AUCs
-fall together from about 0.80 to about 0.64 without it, and on attritional and
-inland losses, the risk RR2.0 was built to price, neither tariff discriminates
-(AUC 0.54 to 0.64 across 2022-2025). The one robust positive result is a
-measurement-validity warning: RR2.0-coded policies bear 93 per cent of the Ian
-claims and claim at 48 times the legacy frequency despite being a minority of
-early-2022 exposure, because the coastal high-risk book renewed onto RR2.0 first,
-so RR2.0-versus-legacy status is a renewal-timing selection margin and not the
-exogenous risk shock the mortgage-credit literature has read it as.
+In the one loss year in which the two prices can be scored on the same books, the
+Risk Rating 2.0 premium does not rank realised flood-claim incidence better than the
+fifty-year-old zone-based tariff it replaced. In the 2022 phase-in overlap, where
+3.2 million RR2.0 and 0.66 million legacy policies coexist, the discrimination
+contrast is delta_AUC = +0.016 (bootstrap 95 per cent interval [-0.007, +0.039],
+MDE 0.033). Over the derived specification space of 156 admissible cells the point
+estimate runs from -0.0235 to +0.0758, and among the 36 cells that clear the power
+gate the largest is +0.0181 with interval [-0.0056, +0.0397]: no powered
+specification shows a significant RR2.0 advantage, and none shows a significant
+legacy advantage either. The pooled positive is an aggregation effect, with an
+aggregation gap of +0.0498 [+0.0232, +0.0775] against an exposure-weighted mean
+within-state contrast of -0.0337. Both prices rank the same thing, Hurricane Ian:
+their AUCs fall together from about 0.80 to about 0.64 without it, and on the
+attritional layer RR2.0 was built to price, a 128-cell factorial reaches at most
+0.6555 in 2022, 0.5719 in 2023, 0.6408 in 2024 and 0.5524 in 2025, so no
+specification reaches 0.70 and only one loss year reaches 0.65. The measurement
+warning is that RR2.0-coded policies bear 93 per cent of the Ian claims and claim at
+roughly 48 times the legacy frequency, and that standardising on tract, loss month
+and flood-zone group leaves R_std = 20.618 [17.877, 24.236]: the gap is not mostly
+composition, so RR2.0-versus-legacy status at loss time is neither exchangeable nor
+the exogenous risk shock the mortgage-credit literature has read it as.

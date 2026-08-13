@@ -1,0 +1,56 @@
+# UK-41 withdrawn claim strings, repository-wide sweep list.
+#
+# Every line below is a string that carried a claim this paper no longer makes.
+# The gate sweeps the whole workspace for them and fails on any live survivor
+# that has no withdrawal marker on it or on either neighbouring line. Files
+# under attacks/ are the audit trail and are exempt by rule, which is why the
+# strings still appear in ATTACK-REGISTER-V2.md, V2-RUN.md and V2-RUN-ROUND1.md.
+#
+# Provenance of each block is named. Round 1 = attacks/V2-RUN-ROUND1.md,
+# round 2 = attacks/V2-RUN.md, Part 3R = the amendment's standing instructions.
+# The envelope block is new and comes from attacks/ENVELOPE-CHECK.md.
+#
+# NOT on this list, because they are different findings and must not be
+# recorded as withdrawals: (a) the refusal margin, which is not withdrawn but
+# UNSOURCEABLE, the open GASPAR register carrying grants only; (b) the
+# insolvency arm, which is not overturned but DROPPED FOR WANT OF AN ADMISSIBLE
+# TEST after A8 failed its own claim-true control; (c) the vintage displacement
+# on the closure outcome, which is a limitation the paper states, not a claim it
+# has retracted.
+
+# --- round 1: C1, C3 and C4 dropped, and the address-artefact arm with them
+first-class result
+first-class measurement result
+eight times the magnitude
+as large as the effect it is meant to measure
+the sign flips
++0.32 to +0.34
+protective effect
+0.75, 0.86 and 1.85
+by 73 per cent
+
+# --- round 1: the least-favourable-cut claim and its grid (defect D2)
+no defensible cut
++0.48 per 1,000
+never-ever-certified control
+
+# --- round 1 and Part 3R: the MDE quoted as a bound on the null
+0.43 per 1,000
+minimum detectable excess of 0.43
+
+# --- round 1: the drought difference-in-differences carried as marginal
++0.265 per 1,000
+
+# --- Part 3R: the three out-of-register corrections
+0.00 per cent have no siege row
+median of 33 days
+the administrative-lag artefact is second-order
+
+# --- round 2: K1 overturned, so the misassignment share is a band, not a point
+12.40 per cent
+
+# --- round 2: K2 dropped, so the insolvency arm carries no result
+measurable establishment-insolvency footprint
+
+# --- round 2 restatement of K3, and the envelope that bounds its scope
+if anything a shade less

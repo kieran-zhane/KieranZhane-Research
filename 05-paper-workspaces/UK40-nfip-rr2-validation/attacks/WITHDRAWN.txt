@@ -1,0 +1,65 @@
+# UK-40 withdrawn claims. One literal string per line; blank lines and lines
+# starting with # are ignored. Every string below was asserted in an earlier
+# draft of MANUSCRIPT.md or RESULTS.md and may not reappear anywhere in the live
+# workspace: manuscript, letters, RESULTS.md, code, figure scripts, rendered
+# figures, results JSON. attacks/ is the audit trail and may quote them.
+#
+# Authority: attacks/ATTACK-REGISTER-V2.md (pass 2, binding), attacks/V2-RUN.md
+# and attacks/ENVELOPE-CHECK.md. Pass 1 is archived and is not binding.
+
+# --- OVERTURNED by A2. The 48-fold frequency gap is not mostly composition:
+# --- direct standardisation on tract, loss month and flood-zone group leaves
+# --- R_std = 20.618 with an interval of 17.877 to 24.236 on 80.4 per cent of
+# --- Risk Rating 2.0 exposure.
+composition, not risk
+overwhelmingly composition
+That 48-fold gap is overwhelmingly composition
+
+# --- WITHDRAWN by the envelope. The abstract's number was selected by a
+# --- mis-pointed rule from a hand-written list of ten cuts; the true range over
+# --- the 156 admissible cells is -0.0235 to +0.0758 and the hostile direction
+# --- for a null is the maximum.
+standing least-favourable-cut rule
+the least-favourable pre-specified cut
+it is that least-favourable cut that the abstract carries
+
+# --- DROPPED by pass 2. Sign consistency across six states rests on 30, 56 and
+# --- 84 legacy claims in three of them; C5 replaces it with a decomposition.
+negative in every one of the six
+negative in all six sampled states
+the head-to-head is negative everywhere
+In every state legacy discriminates
+is negative in every one of the six states
+
+# --- DROPPED by pass 2. The tilt ratio is numerically unstable; RESULTS.md
+# --- already recorded its bootstrap interval running into the hundreds.
+tilt is 26.7
+26.7 for Risk Rating 2.0 and 34.2
+# The symbol LR(Q5)/LR(Q1) itself is NOT withdrawn: the pipeline computed it
+# honestly and results/headline.json and code/04_g2_headline.py name it. What is
+# withdrawn is the pair of values above being reported as a calibration finding.
+
+# --- WITHDRAWN. The head-to-head is one loss year. The legacy book is extinct
+# --- from 2023, so the five-year leg is Risk Rating 2.0-only and carries no
+# --- comparator.
+On five loss years
+five loss years of OpenFEMA claims
+Five loss years have accrued
+
+# --- WITHDRAWN. A1 was inadmissible: its claim-true control failed, so the
+# --- monthly share gap carries no attack verdict and nothing about it survived
+# --- an attack.
+One result survives every cut
+
+# --- REPAIRED by A3's own factorial, which reaches 0.6555 in 2022.
+never exceeds 0.639
+below 0.65 in every loss year
+
+# --- NOT A WITHDRAWAL, A SOURCING FAILURE. The strings below were asserted in
+# --- an earlier draft but cannot be sourced: SPEC.md records the actuarial
+# --- novelty sweep as genuinely outstanding, so no completed sweep may be
+# --- reported and no first-ever claim may rest on one. They are listed here so
+# --- the sweep enforces their absence, not because an attack overturned them.
+located no claims-side validation
+first out-of-sample cross-sectional discrimination
+which to our knowledge is new

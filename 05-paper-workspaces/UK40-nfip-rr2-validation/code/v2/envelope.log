@@ -1,0 +1,183 @@
+BASE-CELL REPRODUCTION
+  delta_AUC       envelope +0.0161245253   pipeline +0.0161245253   diff 0.00e+00
+  RR2 top-bin LR  envelope 13.8445473166   pipeline 13.8445473166   diff 0.00e+00
+  both reproduce to better than 1e-6; the envelope runs on the paper's own statistic.
+
+CANDIDATE SPACE  UK-40  --  delta_AUC = AUC(RR2.0) - AUC(legacy) on the 2022 overlap, and the exposure-weighted bin loss ratios beside it
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK40-nfip-rr2-validation/code/03_g1_panel.py
+      sha256 78e3b835e754b480  397 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK40-nfip-rr2-validation/code/04_g2_headline.py
+      sha256 5d80f11fb34a2641  97 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK40-nfip-rr2-validation/code/05_g2_attack.py
+      sha256 afeb90093ca3fab3  239 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK40-nfip-rr2-validation/code/g2lib.py
+      sha256 762e0a4d0ecbbfd6  140 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_geography  (3 levels, grid)  [runtime-derived, L3]
+      levels: ['tract', 'bg', 'tract_x_zg_x_era']
+      from  03_g1_panel.py:298 via data_derived (the cell key of every W1 panel 03_g1_panel.py's writing loop names, read off the panel columns on disk rather than off the key lists [runtime-derived, limitation L3])  ->  for keys, cname, pname in [(KEY, "panel_w1", "w1"),
+  D_window  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['w1', 'w1x']
+      from  03_g1_panel.py:298 via data_derived (the window tag 03_g1_panel.py stamps into the panel's window column, read off the panels on disk: the calendar-2022 head-to-head and the longer-denominator sensitivity that runs to 2023-04 [runtime-derived, limitation L3])  ->  for keys, cname, pname in [(KEY, "panel_w1", "w1"),
+  D_minpol  (3 levels, grid)
+      levels: ['10', '20', '50']
+      from  05_g2_attack.py:35 via module_literal (MIN_POL)  ->  MIN_POL = 20
+      from  05_g2_attack.py:102 via keyword_literals (min_pol=)  ->  ca_tract = CellArrays(panel, COLS, min_pol=MIN_POL)
+      from  05_g2_attack.py:103 via keyword_literals (min_pol=)  ->  ca_sub = CellArrays(sub, COLS, min_pol=MIN_POL)
+      from  05_g2_attack.py:105 via keyword_literals (min_pol=)  ->  ca_bg = CellArrays(bg, COLS, min_pol=MIN_POL)
+      from  ... and 3 further call sites
+  D_events  (3 levels, grid)
+      levels: ['clm_n', 'clm_noian_n', 'clm_nonamed_n']
+      from  05_g2_attack.py:40 via module_literal|select:the claim-count columns of COLS are the outcome; the exposure, earned premium, contract count and paid-loss columns are inputs to the same statistic rather than choices about it (COLS)  ->  COLS = ["score", "expo", "earned", "n_pol", "clm_n", "clm_paid",
+      from  04_g2_headline.py:57 via module_literal|select:the headline script's own copy of the same column list (COLS)  ->  COLS = ["score", "expo", "earned", "n_pol", "clm_n", "clm_paid",
+  D_reweight  (2 levels, grid)
+      levels: ['regime_own_composition', 'pooled_composition']
+      from  g2lib.py:86 via off_level (regime_eval(w=) defaults to None -> level 'regime_own_composition')  ->  def regime_eval(ca, idx=None, score="score", pos="clm_n", neg="expo",
+      from  05_g2_attack.py:83 via module_literal (KEYCOLS)  ->  KEYCOLS = ["state", "zg", "era"]
+  D_tract_depth  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['1', '2']
+      from  05_g2_attack.py:127 via data_derived (the distinct counts of regimes a tract carries in the headline panel, computed from the panel; 05_g2_attack.py's both-regime cut is the upper of them [runtime-derived, limitation L3])  ->  both_tracts = set(both[both == 2].index)
+  D_bins  (2 levels, grid)
+      levels: ['5', '10']
+      from  04_g2_headline.py:61 via keyword_literals (q=)  ->  main = regime_eval(ca, q=5)
+      from  04_g2_headline.py:62 via keyword_literals (q=)  ->  dec = regime_eval(ca, q=10)
+
+ADMISSIBILITY
+  full product over grid dimensions             432
+  - reweight_needs_composition_strata [undefined]           144 excluded
+        the composition weights are defined on state x flood-zone x era strata; only the subcell panel carries those keys, so the weight is not defined on a tract or block-group cell
+  - window_not_written_at_this_geography [undefined]           108 excluded
+        03_g1_panel.py wrote this window at only one cell geometry, so the panel for this combination does not exist
+  - event_split_not_carried_by_this_panel [undefined]            24 excluded
+        the panel for this window carries no event-excluded claim columns, so the leave-event-out outcome cannot be formed on it
+  = ADMISSIBLE CELLS                            156
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 11 of 156 admissible cells (7.05%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:columns: a single column rename before a concat
+  kw:default: np.select fallback labels in the zone-group and construction-era recodes, which define the categories rather than varying them
+  kw:lower: clip bounds that floor an exposure day-count at zero
+  kw:on: pandas merge keys, fixed by the cell key in use
+  kw:weights: the np.bincount weight argument inside the weighted AUC; the weighting is the metric's definition, and nothing in the pipeline varies it
+  levels:104f5b5e82: the columns cast to a categorical dtype before grouping, a memory measure with no effect on any aggregate
+  levels:1db0a67cbd: the three margins the selection table reports composition on; a descriptive breakdown, and the same three keys D_reweight already standardises on
+  levels:36648b161c: the loss years of the calibration leg. That leg is RR2.0-only: the legacy book is extinct from 2023, so no delta_AUC exists at any year but 2022 and loss year cannot be a dimension of a head-to-head
+  levels:3a26e8cd42: the four bootstrap series the headline prints; reporting fields of the results object
+  levels:95634188be: those three keys plus regime, cast to strings before a merge; a dtype step, not a choice
+  levels:d22f6c84ff: the two rating regimes. They are the two arms the statistic differences, so they are the estimand itself rather than a choice about it
+  levels:f173318937: the headline record's own field names
+  name:BOOT: which cuts receive a bootstrap interval. An inference decision about which point estimates get an interval, not a specification of the point estimate this envelope bounds
+  name:CLM_COLS: the claim fields requested from the OpenFEMA endpoint; the same retrieval manifest on the claims side
+  name:CORE: the three states the brief forces, used only to scope the RR2.0-only calibration leg; the head-to-head runs on all six pulled states and the state frame was pinned at G1
+  name:KEY: the tract cell key of the writing loop; D_geography carries this geometry, read off the panel it produced
+  name:KEYB: the block-group key of the writing loop; D_geography carries this geometry, read off the panel it produced
+  name:KEYS: the subcell key of the writing loop; D_geography carries this geometry, read off the panel it produced
+  name:POL_COLS: the policy fields requested from the OpenFEMA endpoint; a retrieval manifest, not a specification of the statistic
+  name:attack_cuts: the six named cuts the paper's own least-favourable rule ranged over. This is the star this envelope replaces: its arms are cells of the product space, not a dimension of it
+  name:out: the results object's own field names, in each of the three scripts that writes one
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 3 runtime-derived dimension(s) (L3).
+
+UK-40 delta_AUC over the derived product space
+----------------------------------------------
+  MINIMUM  -0.023514
+      winning cell:  D_geography=tract | D_window=w1 | D_minpol=10 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=5
+  MAXIMUM  0.075772
+      winning cell:  D_geography=tract_x_zg_x_era | D_window=w1 | D_minpol=50 | D_events=clm_noian_n | D_reweight=pooled_composition | D_tract_depth=2 | D_bins=5
+  LEAST-FAVOURABLE (max)  0.075772
+      winning cell:  D_geography=tract_x_zg_x_era | D_window=w1 | D_minpol=50 | D_events=clm_noian_n | D_reweight=pooled_composition | D_tract_depth=2 | D_bins=5
+  cells evaluated 156 of 156 admissible (432 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_geography=tract | D_window=w1 | D_minpol=20 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+      star touches 10 of 156 evaluated cells (6.41%)
+      star range   [-0.0134384, 0.0194157]
+      TRUE range   [-0.023514, 0.075772]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0100756
+          at D_geography=tract | D_window=w1 | D_minpol=10 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=5
+      *** the true maximum lies OUTSIDE the star, higher by 0.0563564
+          at D_geography=tract_x_zg_x_era | D_window=w1 | D_minpol=50 | D_events=clm_noian_n | D_reweight=pooled_composition | D_tract_depth=2 | D_bins=5
+
+UK-40 RR2.0 top-bin realised loss ratio
+---------------------------------------
+  MINIMUM  0.0409756
+      winning cell:  D_geography=tract | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+  MAXIMUM  18.6213
+      winning cell:  D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+  LEAST-FAVOURABLE (min)  0.0409756
+      winning cell:  D_geography=tract | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+  cells evaluated 156 of 156 admissible (432 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_geography=tract | D_window=w1 | D_minpol=20 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+      star touches 10 of 156 evaluated cells (6.41%)
+      star range   [0.043954, 16.1425]
+      TRUE range   [0.0409756, 18.6213]
+      *** the true minimum lies OUTSIDE the star, lower by 0.0029784
+          at D_geography=tract | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+      *** the true maximum lies OUTSIDE the star, higher by 2.47881
+          at D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+
+UK-40 legacy top-bin realised loss ratio
+----------------------------------------
+  MINIMUM  0.000660022
+      winning cell:  D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+  MAXIMUM  0.312297
+      winning cell:  D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+  LEAST-FAVOURABLE (min)  0.000660022
+      winning cell:  D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+  cells evaluated 156 of 156 admissible (432 in the full product; 0 not computable on the data)
+
+  ONE-AT-A-TIME STAR THROUGH THE BASE CELL, FOR COMPARISON
+      base cell: D_geography=tract | D_window=w1 | D_minpol=20 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=1 | D_bins=5
+      star touches 10 of 156 evaluated cells (6.41%)
+      star range   [0.00160944, 0.274387]
+      TRUE range   [0.000660022, 0.312297]
+      *** the true minimum lies OUTSIDE the star, lower by 0.000949414
+          at D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_nonamed_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+      *** the true maximum lies OUTSIDE the star, higher by 0.03791
+          at D_geography=bg | D_window=w1 | D_minpol=50 | D_events=clm_n | D_reweight=regime_own_composition | D_tract_depth=2 | D_bins=10
+
+OVER THE SPACE: delta_AUC is positive at 138 of 156 evaluated cells and reaches the pipeline's own MDE of 0.0328 at 36.
+
+INFERENCE AT THE WINNING CELLS (tract-cluster bootstrap, B=1000, rng(0), MDE = 2.8 x se)
+  base               +0.0161  95% CI [-0.0077, +0.0405]  own MDE 0.0336  spans zero
+  envelope minimum   -0.0235  95% CI [-0.0708, +0.0265]  own MDE 0.0686  spans zero
+  envelope maximum   +0.0758  95% CI [+0.0023, +0.1414]  own MDE 0.1022  significant
+
+EVERY ADMISSIBLE CELL, WITH ITS OWN INTERVAL AND ITS OWN MDE
+  36 of 156 cells have their own MDE at or below 0.0328 (the power gate).
+  cells with a bootstrap interval excluding zero: 8 positive (0 of them powered), 0 negative (0 of them powered).
+  the largest delta_AUC at any POWERED cell is +0.0181, interval [-0.0056, +0.0397], own MDE 0.0326.
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 4 source(s) parsed, 0 not audited (L5), 3 runtime-derived dimension(s) (L3).
+
+wrote code/v2/_envelope.json
