@@ -31,13 +31,13 @@ Fourth, almost none of the workspaces record a completed novelty or literature s
 | 5 | UK-22 | Energy Policy | 9.3 | 15 per cent |
 | 6 | UK-42 | Energy Policy | 9.3 | 10 per cent |
 | 7 | UK-36 | Energy Policy | 9.3 | 8 per cent |
-| 8 | UK-20 | Land Use Policy | 6.7 | 15 per cent |
+| 8 | UK-20 | Land Use Policy | not verified | 15 per cent |
 | 9 | UK-11 | Ecological Economics | 6.7 | 8 per cent |
 | 10 | UK-M3 | Decision Support Systems | not verified | 15 per cent |
 | 11 | UK-M2 | International Journal of Forecasting | 5.7 | 12 per cent |
 | 12 | UK-33 | Utilities Policy | 4.9 | 30 per cent |
 | 13 | UK-38 | Journal of Financial Stability | 4.1 | 25 per cent |
-| 14 | UK-17 | Fiscal Studies | 4.1 | 20 per cent |
+| 14 | UK-17 | Fiscal Studies | not verified | 20 per cent |
 | 15 | UK-19 | Journal of Financial Stability | 4.1 | 12 per cent |
 | 16 | UK-26 | British Accounting Review | not verified | 20 per cent |
 | 17 | UK-M4 | Journal of Forecasting | not verified | 22 per cent |
@@ -51,6 +51,91 @@ Fourth, almost none of the workspaces record a completed novelty or literature s
 | 25 | UK-39 | Journal of Official Statistics | 1.1 | 50 per cent |
 | 26 | UK-18 | Journal of Official Statistics | 1.1 | 45 per cent |
 | 27 | UK-37 | Statistical Journal of the IAOS | 0.6 | 55 per cent |
+
+## Publication ladders
+
+The table below gives every rung of every paper's ladder, the impact factor of each journal, and the probability of acceptance at that journal if the paper is submitted to it. Read each figure on its own: it is not conditional on the rungs above, because a paper arrives at a fallback unchanged and its chances there do not depend on how it got there.
+
+Two conventions. Where a ladder is recorded in the manuscript header or cover letter it is reproduced as recorded. Where none was recorded, a rung marked "proposed" is this author's suggestion rather than a decision already taken, and should be treated as such. Impact factors are given only where 03-journals/SUBMISSION-FACTS.md carries a verified entry; seventeen journals do, and the rest say "not verified" rather than carry a number from memory. Two figures in the summary table above were wrong on exactly this point in an earlier version of this document, Land Use Policy and Fiscal Studies, and have been corrected here.
+
+One ladder oddity is worth naming rather than silently reproducing. Three papers list Energy Economics, impact factor 13.5, as a fallback below Energy Policy, impact factor 9.3. A fallback should be easier to place than the rung above it, and that one is harder. Those ladders were written before the verified figures were gathered and should be reordered before use.
+
+| Paper | Rung | Journal | Impact factor | Likelihood |
+|---|---|---|---|---|
+| UK-7 | 1 | Energy Economics | 13.5 | 8 per cent |
+| UK-7 | 2 (proposed) | Energy Policy | 9.3 | 15 per cent |
+| UK-7 | 3 (proposed) | Utilities Policy | 4.9 | 35 per cent |
+| UK-35 | 1 | Energy Policy | 9.3 | 25 per cent |
+| UK-35 | 2 (proposed) | Energy and Buildings | 8.0 | 35 per cent |
+| UK-35 | 3 (proposed) | Energy Research and Social Science | 7.2 | 40 per cent |
+| UK-2 | 1 | Energy Policy | 9.3 | 20 per cent |
+| UK-2 | 2 | Utilities Policy | 4.9 | 40 per cent |
+| UK-2 | 3 | The Energy Journal | not verified | 25 per cent |
+| UK-15 | 1 | Energy Policy | 9.3 | 15 per cent |
+| UK-15 | 2 | Ecological Economics | 6.7 | 10 per cent |
+| UK-15 | 3 | Energy Economics | 13.5 | 5 per cent |
+| UK-22 | 1 | Energy Policy | 9.3 | 15 per cent |
+| UK-22 | 2 | Energy Economics | 13.5 | 5 per cent |
+| UK-22 | 3 | Utilities Policy | 4.9 | 35 per cent |
+| UK-42 | 1 | Energy Policy | 9.3 | 10 per cent |
+| UK-42 | 2 | Utilities Policy | 4.9 | 30 per cent |
+| UK-42 | 3 | Energy Research and Social Science | 7.2 | 25 per cent |
+| UK-36 | 1 | Energy Policy | 9.3 | 8 per cent |
+| UK-36 | 2 | Energy Economics | 13.5 | 4 per cent |
+| UK-36 | 3 | Ecological Economics | 6.7 | 8 per cent |
+| UK-20 | 1 | Land Use Policy | not verified | 15 per cent |
+| UK-20 | 2 | People and Nature | not verified | 20 per cent |
+| UK-20 | 3 | Journal of Environmental Management | not verified | 20 per cent |
+| UK-11 | 1 | Ecological Economics | 6.7 | 8 per cent |
+| UK-11 | 2 (proposed) | Energy Policy | 9.3 | 10 per cent |
+| UK-11 | 3 (proposed) | Energy Research and Social Science | 7.2 | 25 per cent |
+| UK-M3 | 1 | Decision Support Systems | not verified | 15 per cent |
+| UK-M3 | 2 (proposed) | European Journal of Operational Research | 7.0 | 12 per cent |
+| UK-M2 | 1 | International Journal of Forecasting | 5.7 | 12 per cent |
+| UK-M2 | 2 (proposed) | European Journal of Operational Research | 7.0 | 12 per cent |
+| UK-33 | 1 | Utilities Policy | 4.9 | 30 per cent |
+| UK-33 | 2 (proposed) | Energy Policy | 9.3 | 12 per cent |
+| UK-38 | 1 | Journal of Financial Stability | 4.1 | 25 per cent |
+| UK-38 | 2 | Journal of Banking and Finance | 4.0 | 12 per cent |
+| UK-38 | 3 | International Journal of Forecasting | 5.7 | 15 per cent |
+| UK-17 | 1 | Fiscal Studies | not verified | 20 per cent |
+| UK-17 | 2 | Journal of Financial Stability | 4.1 | 12 per cent |
+| UK-19 | 1 | Journal of Financial Stability | 4.1 | 12 per cent |
+| UK-19 | 2 | Journal of Banking and Finance | 4.0 | 8 per cent |
+| UK-19 | 3 | International Review of Financial Analysis | not verified | 20 per cent |
+| UK-26 | 1 | British Accounting Review | not verified | 20 per cent |
+| UK-26 | 2 | International Review of Financial Analysis | not verified | 25 per cent |
+| UK-M4 | 1 | Journal of Forecasting | not verified | 22 per cent |
+| UK-M4 | 2 (proposed) | International Journal of Forecasting | 5.7 | 10 per cent |
+| UK-M1 | 1 | Journal of the Operational Research Society | not verified | 18 per cent |
+| UK-M1 | 2 (proposed) | European Journal of Operational Research | 7.0 | 8 per cent |
+| UK-40 | 1 | Journal of Risk and Insurance | not verified | 12 per cent |
+| UK-40 | 2 | Climate Policy | 5.5 | 25 per cent |
+| UK-40 | 3 | North American Actuarial Journal | not verified | 30 per cent |
+| UK-1a | 1 | Data and Policy | 2.6 | 40 per cent |
+| UK-1a | 2 (proposed) | Journal of Official Statistics | 1.1 | 40 per cent |
+| UK-41 | 1 | Data and Policy | 2.6 | 35 per cent |
+| UK-41 | 2 (proposed) | International Journal of Disaster Risk Reduction | not verified | 30 per cent |
+| UK-16 | 1 | International Journal of Housing Policy | 2.5 | 35 per cent |
+| UK-16 | 2 (proposed) | Housing Studies | not verified | 30 per cent |
+| UK-8 | 1 | Journal of Banking Regulation | not verified | 25 per cent |
+| UK-8 | 2 | International Review of Financial Analysis | not verified | 20 per cent |
+| UK-8 | 3 | Journal of Financial Regulation and Compliance | not verified | 35 per cent |
+| UK-29 | 1 | Journal of Banking Regulation | not verified | 12 per cent |
+| UK-29 | 2 | International Review of Financial Analysis | not verified | 10 per cent |
+| UK-39 | 1 | Journal of Official Statistics | 1.1 | 50 per cent |
+| UK-39 | 2 | Data and Policy | 2.6 | 40 per cent |
+| UK-18 | 1 | Journal of Official Statistics | 1.1 | 45 per cent |
+| UK-18 | 2 | International Insolvency Review | not verified | 35 per cent |
+| UK-18 | 3 | Journal of Credit Risk | not verified | 30 per cent |
+| UK-37 | 1 | Statistical Journal of the IAOS | 0.6 | 55 per cent |
+| UK-37 | 2 | Data and Policy | 2.6 | 30 per cent |
+
+### How to read the eventual-placement odds
+
+It is tempting to multiply one minus each rung's probability and call the complement the chance of placing a paper somewhere. That arithmetic is too generous and should not be used. Rejections down a ladder are correlated, because the reason a paper is declined is usually a property of the paper rather than of the journal: a manuscript rejected because its headline is a null will be rejected again for the same reason one rung down, and a manuscript rejected for an unmet code-release promise carries that flaw to every venue it visits.
+
+A more defensible reading is that a paper with any rung above about 30 per cent is likely to place eventually, a paper whose best rung sits between 15 and 30 per cent is roughly even, and a paper whose every rung is below 15 per cent needs revision rather than resubmission. On that reading UK-1a, UK-2, UK-16, UK-18, UK-33, UK-35, UK-37, UK-39, UK-40, UK-41, UK-7 and UK-8 place eventually; UK-17, UK-20, UK-22, UK-26, UK-38, UK-42, UK-M1, UK-M2, UK-M3 and UK-M4 are close to even; and UK-11, UK-15, UK-19, UK-29 and UK-36 do not yet have a rung that makes them likely anywhere, which is the same five-paper group, give or take, that the conclusion identifies as needing attacks that can actually fail.
 
 ## The papers
 
