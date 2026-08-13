@@ -22,9 +22,42 @@ sp = S.build().build()
 print(sp.summary()[:1200], flush=True)
 print(f"\n{len(sp.cells)} admissible cells\n", flush=True)
 
-fh = open(OUT, "w")
-t0 = time.time()
+# ---------------------------------------------------------------------------
+# Resumption. Each cell is a cluster-robust logit on about 100k rows and costs
+# roughly 190 seconds, so a full pass over the 360 admissible cells runs about
+# nineteen hours. evaluator._CACHE makes the second band free WITHIN a process
+# but dies with it: an earlier run reached cell 108 after 5h46m and lost all of
+# it. cells.jsonl is the durable copy, so it is now read back into the
+# evaluator's cache before anything is fitted and appended to thereafter. A
+# killed run costs only the cell it was in the middle of.
+# ---------------------------------------------------------------------------
 seen = {}
+if OUT.exists():
+    restored = 0
+    for line in OUT.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue          # a torn final line from a killed run
+        cell, label = rec.get("cell"), rec.get("label")
+        if not cell or not label or label in seen:
+            continue
+        r = {k: v for k, v in rec.items() if k not in ("cell", "label")}
+        try:
+            key = E._key(cell) + ("premises_key", None)
+        except (KeyError, TypeError, ValueError):
+            continue          # a record from an older, differently shaped space
+        E._CACHE[key] = r
+        seen[label] = True
+        restored += 1
+    print(f"resumed {restored} cell(s) from {OUT.name}; "
+          f"{len(sp.cells) - restored} left to fit\n", flush=True)
+
+fh = open(OUT, "a")
+t0 = time.time()
 
 
 def stat(band):
