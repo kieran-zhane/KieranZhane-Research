@@ -103,10 +103,9 @@ full = L.load_real()
 idx = B.alloc_index(full)
 
 # geography-required rung for every allocation, from the paper's own build
-import pickle  # noqa: E402
-CACHE = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk20_geo.pkl")
 import lib_geo as G  # noqa: E402
-geo = pickle.loads(CACHE.read_bytes())
+import geo_cache as GC  # noqa: E402
+geo = GC.load_geo()
 lad_nb, nca_nb = geo.nb(250.0, 500.0)
 rt = G.required_tier_fn(geo.lad_ncas("min1"), lad_nb, nca_nb)
 al = geo.allocs.drop_duplicates(["ref", "dev_ref"]).set_index(["ref", "dev_ref"])

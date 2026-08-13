@@ -1,7 +1,9 @@
 # UK-26 envelope check (protocol v2, shared tool)
 
 Stage 1 (the probe) run 8 August 2026; stage 2 (the evaluation) run 12 August
-2026 by the ANALYST. Tool: `_shared-tools/candidate_space.py` v1.0. Code:
+2026 by the ANALYST and re-run 13 August 2026 under the enumerator's new
+inert-dimension guard, whose refusal is adjudicated in Section 4a and which
+changed no reported number. Tool: `_shared-tools/candidate_space.py` v1.0. Code:
 `code/v2/envelope_probe.py` (stage 1), `code/v2/envelope_check.py` (stage 2).
 Machine output: `code/v2/_envelope.json`. Log: `code/v2/envelope.log`.
 Deterministic throughout: the only stochastic element is the silence
@@ -78,6 +80,56 @@ of the deterioration legs; the cutoff mode selects the control cutoff inside
 `build_matched_sets`; the silence leg consumes the filing calendar, the
 event dates, the cohort window and the sector map); and by measurement, one
 fresh recomputation per cell returned identical values to 12 decimal places.
+
+### 4a The inert-dimension guard, and why this degeneracy is genuine
+
+Re-run on 13 August 2026 against the current shared enumerator, this check
+raised `InertDimensionError` on both dimensions, as it should: the tool now
+refuses any dimension that never moves the statistic, because it cannot tell
+a DEAD BRANCH (the statistic compares against a level the dimension never
+takes, and the space silently collapses, as UK-22's `tier_A_only` did) from a
+GENUINE DEGENERACY (the levels are real and consumed, and this quantity does
+not depend on them). The refusal was adjudicated, not silenced, and the
+adjudication is a positive test rather than an assertion.
+
+The discriminator is whether the pipeline itself moves under the levels. Each
+of the four cells is a cell the pipeline actually ran and recorded, and each
+wrote a deterioration statistic: the two `D_cutoff=last_filing` cells to
+`results/headline.json` (`metrics[m].headline`), the two `D_cutoff=event`
+cells to `results/attack_cessation.json` (`naive_event_cutoff[m]`). Those
+four records are four distinct records, not one repeated:
+
+| cell | share exceeding control median | mean placement |
+|---|---:|---:|
+| D_metric=avg_days, D_cutoff=event | 0.527273 | 0.522280 |
+| D_metric=avg_days, D_cutoff=last_filing | 0.545455 | 0.516664 |
+| D_metric=pct_late, D_cutoff=event | 0.527273 | 0.545136 |
+| D_metric=pct_late, D_cutoff=last_filing | 0.490909 | 0.530590 |
+
+Four distinct witnesses of four. Holding the other dimension fixed, moving
+`D_metric` moves the pipeline (0.545455 against 0.490909 at `last_filing`)
+and moving `D_cutoff` moves the pipeline (0.490909 against 0.527273 at
+`pct_late`). Both levels of both dimensions are therefore consumed by real
+code on real data, which is exactly what a dead branch is not. The run
+aborts if this test fails, so the acknowledgement cannot be reached by a
+space whose levels are dead.
+
+What remains is the structural reason the silence leg cannot see them.
+`silence.silence_cell`, whose reproduction of the published cells is proven
+by `01_verify_silence.py`, takes no metric argument of any kind: a
+per-filing-timeliness metric cannot enter a statistic computed from whether a
+filing exists at all. And the silence leg never calls `build_matched_sets`:
+it assembles controls directly from the control pool by duty, cohort and
+sector and evaluates both sides at the event date, so there is no matched-set
+cutoff for `cutoff_mode` to select. The acknowledgement passed to
+`extremes(inert_ok=...)` records both reasons verbatim and they are stored in
+`_envelope.json` under `inert_dimensions`.
+
+The degeneracy is therefore the finding, and it is the finding that motivates
+Section 5: the two choices the pipeline does vary cannot touch this
+statistic, so the derived space certifies robustness against nothing that
+matters to it, and the thresholds that do matter are outside every derivable
+space.
 
 ## 5 What the derived space does NOT contain, which is the substantive point
 

@@ -173,24 +173,33 @@ def build_space() -> CandidateSpace:
                   "bootstrap replication count (1,000 vs 20,000) moves "
                   "interval Monte Carlo error only; the point estimate does "
                   "not depend on reps")
-    space.dismiss("05_attack.py:258",
+    # The five judgements below were pinned to LINE NUMBERS until 2026-08-13.
+    # Line pins do not survive an edit anywhere above them: a later repair round
+    # added two lines to 9x_redteam_fixes.py, both of its pins slid off the
+    # constructs they were written for, and this check stopped running. Each is
+    # now keyed by the sha of its own literal level set, which moves with the
+    # code and, correctly, expires if the levels themselves ever change.
+    space.dismiss("levels:6bce6d4874",   # 05_attack.py, the three IMD axes
                   "stratification axes of the within/between decomposition "
                   "(Tables 5-6); each stratum is a COMPONENT of the aggregate "
                   "index, not an alternative specification of it, and the "
                   "aggregate C_total inside each call is already in the space")
-    space.dismiss("05_attack.py:272",
+    space.dismiss("levels:d42af2b082",   # 05_attack.py, the two value axes
                   "same decomposition axes for the value arm, which ranks on "
                   "median_price and is not the abstract's deprivation index")
-    space.dismiss("06_supporting.py:76",
+    space.dismiss("levels:caf9f3061c",   # 06_supporting.py, the two encodings
                   "CSV encoding fallback (utf-8-sig then latin-1) for the "
                   "Scottish register read; IO mechanics, not a specification")
-    space.dismiss("9x_redteam_fixes.py:204",
+    space.dismiss("levels:f55c73dae8",   # 9x_redteam_fixes.py, years 2012-2026
                   "R3 streams the annual register files 2012-2026 to "
                   "reconcile subtype counters; a coverage loop over input "
-                  "files, not a specification lever")
-    space.dismiss("9x_redteam_fixes.py:461",
+                  "files, not a specification lever, and it reaches no "
+                  "quantity this statistic reads")
+    space.dismiss("levels:74ddd3b909",   # 9x_redteam_fixes.py, range(60)
                   "IRLS iteration cap inside the R8 Poisson refit; solver "
-                  "internals, not a specification lever")
+                  "internals, not a specification lever. The enumerated "
+                  "statistic does not use that solver at all: it standardises "
+                  "through statsmodels GLM, so the cap cannot reach it")
     space.build()
     return space
 
@@ -236,38 +245,64 @@ def numerator_masks(m: pd.DataFrame) -> dict:
     }
 
 
-def weights_for(sub: pd.DataFrame, mode: str, tgt: float) -> np.ndarray:
-    """Per-property weights, the paper's own two constructions, on the subset."""
+def observed_rural_shares(t: pd.DataFrame) -> dict:
+    """The observed rural share each of the paper's two reweightings measures,
+    computed on whatever table it is handed. Composition rule A hands it the
+    numerator SUBSET; rule B hands it the full table once and reuses the
+    result. Both formulas are the paper's own, transcribed from
+    06_supporting.py (LSOA majority class) and 9x block_r5 (property flag)."""
+    vc = t["lsoa_rural"].value_counts(normalize=True)
+    known = t["rural_flag"].notna()
+    return {
+        "lsoa_majority_reweight": float(vc.get("rural", np.nan)),
+        "property_level_reweight": (float(t.loc[known, "rural_flag"].mean())
+                                    if known.any() else float("nan")),
+    }
+
+
+def weights_for(sub: pd.DataFrame, mode: str, tgt: float,
+                shares: dict) -> np.ndarray:
+    """Per-property weights, the paper's own two constructions.
+
+    `shares` supplies the observed rural share the weights are built from. Under
+    composition rule A it was measured on `sub`; under rule B it was measured
+    once on the full numerator table, so every subset carries the same fixed
+    weights. Nothing about the formulas changes between the rules.
+    """
     if mode == "off":
         return np.ones(len(sub))
+    obs = shares.get(mode, float("nan"))
+    if not np.isfinite(obs) or obs <= 0 or obs >= 1:
+        raise SkipCell(f"rural share degenerate for {mode}")
+    w_r, w_u = tgt / obs, (1 - tgt) / (1 - obs)
     if mode == "lsoa_majority_reweight":
-        # 06_supporting.py lines 149/175-179: share among known LSOA classes,
-        # unknown class weighted as urban by the same np.where
-        vc = sub["lsoa_rural"].value_counts(normalize=True)
-        obs = float(vc.get("rural", np.nan))
-        if not np.isfinite(obs) or obs <= 0 or obs >= 1:
-            raise SkipCell("subset rural share degenerate for LSOA reweight")
-        w_r, w_u = tgt / obs, (1 - tgt) / (1 - obs)
+        # 06_supporting.py: share among known LSOA classes, unknown class
+        # weighted as urban by the same np.where
         return np.where(sub["lsoa_rural"] == "rural", w_r, w_u)
     if mode == "property_level_reweight":
-        # 9x block_r5 lines 329-344: flag-known share, missing flag weight 1.0
-        known = sub["rural_flag"].notna()
-        obs = float(sub.loc[known, "rural_flag"].mean())
-        if not np.isfinite(obs) or obs <= 0 or obs >= 1:
-            raise SkipCell("subset rural share degenerate for property reweight")
-        w_r, w_u = tgt / obs, (1 - tgt) / (1 - obs)
+        # 9x block_r5: flag-known share, missing flag weight 1.0
         return np.where(sub["rural_flag"] == 1.0, w_r,
                         np.where(sub["rural_flag"] == 0.0, w_u, 1.0))
     raise SkipCell(f"unknown reweight mode {mode}")
 
 
-def build_numerator_cache(f, m, tgt) -> dict:
+def build_numerator_cache(f, m, tgt, rule: str = "A") -> dict:
+    """rule 'A': the observed rural share is recomputed on each numerator
+    subset, so every reweighted subset hits the DESNZ target (the adjudicated
+    A2 convention). rule 'B': the share is measured once on the full numerator
+    table and the resulting weights are held fixed across subsets, which is
+    literally what 06_supporting.py and 9x block_r5 do on their own single
+    table. Neither weight is typed in; both are measured from the data."""
+    if rule not in ("A", "B"):
+        raise SystemExit(f"unknown composition rule {rule!r}")
     masks = numerator_masks(m)
+    full_shares = observed_rural_shares(m)
     cache = {}
     for nk, msk in masks.items():
         sub = m[msk]
+        shares = full_shares if rule == "B" else observed_rural_shares(sub)
         for rw in ("off", "lsoa_majority_reweight", "property_level_reweight"):
-            w = weights_for(sub, rw, tgt)
+            w = weights_for(sub, rw, tgt, shares)
             c = (sub.assign(_w=w).groupby("lsoa11cd")["_w"].sum()
                  .rename("n").reset_index())
             g = f[["lsoa11cd"]].merge(c, on="lsoa11cd", how="left")
@@ -356,6 +391,7 @@ def main() -> None:
     from candidate_space import Cell
     print("\nvalidation gate: the 12 published star values")
     worst = 0.0
+    worst_round = True
     star_rows = []
     for den, num, std, rw, pub, where in STAR:
         c = Cell({"D_denominator": den, "D_numerator": num,
@@ -366,13 +402,29 @@ def main() -> None:
         star_rows.append({"cell": c.as_dict(), "published": pub,
                           "recomputed": round(float(got), 6),
                           "abs_diff": round(float(diff), 6), "where": where})
-        flag = "OK " if diff < 5e-5 else "FAIL"
+        # The pipeline stores C_IMD ROUNDED TO 4 dp (common.ci_bootstrap rounds
+        # before writing results/*.json), so no artefact in this workspace
+        # carries a sixth decimal place to tie against. The tie is therefore
+        # made exact at the only precision the paper published: the recomputed
+        # value must round to the published value, not merely fall within a
+        # tolerance of it. The estimator itself is the pipeline's own
+        # common.concentration_index, called on a numerator array asserted
+        # array-equal to the pipeline's own installs column above.
+        exact = round(float(got), 4) == pub
+        star_rows[-1]["rounds_to_published_4dp"] = exact
+        worst_round = worst_round if exact else False
+        flag = "OK " if exact else "FAIL"
         print(f"  {flag} {den[:14]:14s} {num[:24]:24s} {std[:18]:18s} "
               f"{rw[:22]:22s} pub {pub:+.4f} got {got:+.4f}")
+    if not worst_round:
+        raise SystemExit("validation gate FAILED: a recomputed star value does "
+                         "not round to its published value; the enumeration "
+                         "would not be the paper's estimator")
     if worst >= 5e-5:
         raise SystemExit(f"validation gate FAILED, worst |diff| {worst:.6f}; "
                          f"the enumeration would not be the paper's estimator")
-    print(f"  gate passed, worst |diff| {worst:.2e}")
+    print(f"  gate passed: all {len(STAR)} values round to the published 4 dp; "
+          f"worst |diff| {worst:.2e} (the published rounding)")
 
     # ---- the enumeration
     print("\nevaluating the statistic over the admissible cells...")

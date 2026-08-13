@@ -427,7 +427,67 @@ print("  both reproduce to better than 1e-6; the envelope runs on the paper's "
 
 print(space.summary())
 
-res_d = space.extremes(stat_delta_auc)
+# --------------------------------------------------------------------------
+# D_bins is inert on ONE of the three statistics this envelope evaluates, and
+# the honest handling is to acknowledge it there rather than to drop the
+# dimension, because the loss-ratio envelope needs it live.
+#
+# It is not a dead branch. The level is consumed on every cell: _evaluate
+# passes q=int(cell["D_bins"]) into the pipeline's own regime_eval, which
+# passes it into g2lib.qlr, which is what cuts the exposure-weighted score
+# bins the loss-ratio statistics read. The reason it cannot move delta_AUC is
+# structural and visible in g2lib: regime_eval computes bins = qlr(..., q=q)
+# and auc = wauc(s, po, ne), and wauc takes no bin argument at all. A weighted
+# AUC is a rank statistic over every cell; there is no binning in it. A bin
+# count cannot move an AUC.
+#
+# The two demonstrations below are computed, not asserted, and the run aborts
+# if either fails: the bin count must be shown to reach the loss ratio, and it
+# must be shown not to reach the AUC through any other channel.
+# --------------------------------------------------------------------------
+_b5, _b10 = dict(BASE, D_bins=5), dict(BASE, D_bins=10)
+BINS_EVIDENCE = {
+    "levels": [int(x) for d in space.dimensions if d.name == "D_bins"
+               for x in d.levels],
+    "delta_auc_q5": stat_delta_auc(_Probe(_b5)),
+    "delta_auc_q10": stat_delta_auc(_Probe(_b10)),
+    "lr_top_rr2_q5": stat_lr_top_rr2(_Probe(_b5)),
+    "lr_top_rr2_q10": stat_lr_top_rr2(_Probe(_b10)),
+    "lr_top_legacy_q5": stat_lr_top_legacy(_Probe(_b5)),
+    "lr_top_legacy_q10": stat_lr_top_legacy(_Probe(_b10)),
+    "n_bins_returned_q5": len(_evaluate(_Probe(_b5))["RR2"]["bins"]),
+    "n_bins_returned_q10": len(_evaluate(_Probe(_b10))["RR2"]["bins"]),
+}
+print("D_BINS ADJUDICATION AT THE BASE CELL")
+print(f"  bins actually cut          q=5 -> {BINS_EVIDENCE['n_bins_returned_q5']} "
+      f"bins, q=10 -> {BINS_EVIDENCE['n_bins_returned_q10']} bins")
+print(f"  delta_AUC                  q=5 {BINS_EVIDENCE['delta_auc_q5']:+.10f}  "
+      f"q=10 {BINS_EVIDENCE['delta_auc_q10']:+.10f}  (identical: no binning in "
+      f"a rank statistic)")
+print(f"  RR2.0 top-bin loss ratio   q=5 {BINS_EVIDENCE['lr_top_rr2_q5']:.4f}  "
+      f"q=10 {BINS_EVIDENCE['lr_top_rr2_q10']:.4f}")
+print(f"  legacy top-bin loss ratio  q=5 {BINS_EVIDENCE['lr_top_legacy_q5']:.4f}"
+      f"  q=10 {BINS_EVIDENCE['lr_top_legacy_q10']:.4f}")
+if BINS_EVIDENCE["n_bins_returned_q5"] == BINS_EVIDENCE["n_bins_returned_q10"]:
+    raise SystemExit("D_bins does not change the number of bins cut; the level "
+                     "is not reaching qlr and this is a dead branch, not a "
+                     "degeneracy")
+if BINS_EVIDENCE["lr_top_rr2_q5"] == BINS_EVIDENCE["lr_top_rr2_q10"]:
+    raise SystemExit("D_bins does not move the top-bin loss ratio at the base "
+                     "cell; refusing to acknowledge it as a degeneracy of the "
+                     "AUC while the loss-ratio channel is also dead")
+
+BINS_INERT_OK = {"D_bins":
+                 "the delta_AUC functional only: the level is consumed on every "
+                 "cell (regime_eval -> qlr) and it moves both loss-ratio "
+                 "functionals, but g2lib.wauc takes no bin argument, so the "
+                 "weighted AUC is a rank statistic over every cell and no bin "
+                 "count can reach it. Live, and NOT acknowledged, on the two "
+                 "loss-ratio statistics below"}
+
+res_d = space.extremes(stat_delta_auc, inert_ok=BINS_INERT_OK)
+# No inert_ok on either loss-ratio statistic: the bin count must be live there,
+# and if it ever stops being live the guard will say so rather than be quieted.
 res_lr = space.extremes(stat_lr_top_rr2)
 res_lrl = space.extremes(stat_lr_top_legacy)
 
@@ -527,6 +587,16 @@ out = {
                                   abs(base_lr5 - PUB_LR5))},
     "space": space.to_json(),
     "counts": space.counts(),
+    "inert_dimension_adjudication": {
+        "dimension": "D_bins",
+        "verdict": "GENUINE DEGENERACY, delta_AUC functional only",
+        "acknowledged_on": ["delta_auc"],
+        "live_on": ["lr_top_bin_rr2", "lr_top_bin_legacy"],
+        "source_evidence": "g2lib.regime_eval passes q to qlr (the bin cutter) "
+                           "and computes the AUC with wauc(s, po, ne), which "
+                           "takes no bin argument; a weighted AUC is a rank "
+                           "statistic over every cell",
+        "evidence_at_base_cell": BINS_EVIDENCE},
     "delta_auc": res_d.to_json(base_cell=BASE),
     "lr_top_bin_rr2": res_lr.to_json(base_cell=BASE),
     "lr_top_bin_legacy": res_lrl.to_json(base_cell=BASE),

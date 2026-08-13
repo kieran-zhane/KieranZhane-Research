@@ -77,6 +77,26 @@ BUG = ("candidate_space's static resolver raises TypeError, not "
        "none is a specification of the clean-controls coefficient.")
 
 
+def _product_call_line(path):
+    """The line of the itertools.product() call in `path`, read from its AST.
+
+    The scanner keys a product_call by "line:<n>", the only construct key it
+    emits that carries a line number. Deriving that number from the file rather
+    than typing it is what keeps this judgement attached to the call after the
+    file moves. Refuses if the file does not have exactly one such call, since
+    a second one would be a second grid needing its own judgement.
+    """
+    tree = ast.parse(open(path).read())
+    lines = [n.lineno for n in ast.walk(tree)
+             if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+             and n.func.attr == "product"]
+    if len(lines) != 1:
+        raise SystemExit(
+            f"{os.path.basename(path)} has {len(lines)} itertools.product "
+            f"calls, expected exactly 1; each grid needs its own judgement")
+    return lines[0]
+
+
 def new_space(name, claim):
     sp = CandidateSpace(paper="UK-11", claim=claim)
     a2 = sp.add_source(A2, alias="a2")
@@ -105,81 +125,102 @@ def new_space(name, claim):
         "years present in the panel with b - a >= 3."))
     sp.add_dimension("D_weight", module_literal(a2, "WEIGHTS"))
 
-    # ---- audit judgements. Every construct the scanner finds that no
-    # dimension claims is dismissed here, with the reason printed in the report.
+    # ---- audit judgements.
+    #
+    # Every judgement below is keyed by the construct's OWN key -- its binding
+    # name, its keyword argument, or the sha of its literal level set -- and
+    # never by a line number. Line pins were how this check went stale: a later
+    # repair round inserted a docstring into a2_interval.py (+5 lines from its
+    # head) and a comment block into 06_round2.py (+3 lines from line 737 on),
+    # every pin below those points slid off the construct it was written for,
+    # and one pin landed on a DIFFERENT construct and dismissed it with the
+    # wrong reason (`06_round2.py:953`, written for STATIC_PREDICTORS, silently
+    # covered WORD_NUM instead). Keys move with the code; lines do not. A key
+    # that names a literal level set also expires correctly: change the levels
+    # and the sha changes, so the judgement must be made again.
+    #
+    # a2_interval.py -----------------------------------------------------
     sp.dismiss("name:out", "the output record written to results/v2_a2.json; a "
                "serialisation dict, not a specification choice")
-    for k, ln in [("a2", 177), ("a2", 258), ("a2", 264)]:
-        sp.dismiss(f"a2_interval.py:{ln}",
-                   "a literal list of RESULT FIELD NAMES comprehended over to "
-                   "build a JSON record; the levels are output columns, not "
-                   "specifications")
+    sp.dismiss_many(
+        ["levels:9d0f3ab8fc", "levels:463031be8d", "levels:7302124f06"],
+        "a literal list of RESULT FIELD NAMES comprehended over to build a "
+        "JSON record (the deepest cell, the winning cell, the literal max-|L| "
+        "cell); the levels are output columns, not specifications")
     sp.dismiss("kw:subset", "the dropna() column lists of each frame. They "
                "follow from the treatment and control set already claimed as "
                "D_treatment and D_controls; they are not an independent choice")
-    sp.dismiss("a2_interval.py:73", "the itertools.product that forms this very "
-               "space: its four arguments are D_controls, D_treatment, "
-               "D_window and D_weight, each claimed as a dimension here")
-    sp.dismiss("_common.py:191", "the three Census TS054 tenure shares built "
+    sp.dismiss(f"line:{_product_call_line(A2)}",
+               "the itertools.product that forms this very space: its four "
+               "arguments are CONTROL_SETS, TREATMENTS, WINDOWS and WEIGHTS, "
+               "each claimed here as D_controls, D_treatment, D_window and "
+               "D_weight. The line number is read from the file's own AST at "
+               "run time, not typed in")
+    # _common.py ---------------------------------------------------------
+    sp.dismiss("levels:0be93e3064", "the three Census TS054 tenure shares built "
                "for the possessions designs of A7; tenure enters no LILEE "
                "clean-controls specification in any file")
-    r2 = {
-        71: "the LILEE data years, over which D_window already ranges",
-        232: "the two ends of one interval being printed, not a level set",
-        258: "the specification ladder printed in the variance-retained "
-             "diagnostic. Three of its four rows are control sets already in "
-             "D_controls; the fourth adds baseline fuel poverty by year, which "
-             "Section 5.2 designates treatment-exposed and therefore not a "
-             "control fixed before delivery, so it is outside this estimand",
-        344: "two design-matrix blocks concatenated for the Monte Carlo "
-             "calibration, not alternative specifications",
-        396: "the three adversarial data-generating processes of the Monte "
-             "Carlo, which test the null rather than estimate it",
-        558: "the two bootstrap targets. Clean controls is the cell in "
-             "D_controls; full battery carries the treatment-exposed baseline "
-             "fuel-poverty term and is outside this estimand",
-        661: "the possession-claim outcomes; a different outcome and a "
-             "different claim from the LILEE fuel-poverty rate",
-        734: "a local-authority code map fixing two 2019 boundary merges; a "
-             "concordance, not a specification",
-        813: "the dilution feasibility multiples of A4, which scale a required "
-             "effect rather than estimate this coefficient",
-        871: "spreadsheet tab names read from the published statistics "
-             "workbook; an input location, not a specification",
-        934: "energy-efficiency search terms used to machine-read the "
-             "small-area methodology PDFs",
-        950: "a spelt-number lookup used to parse those PDFs",
-        951: "the six publication editions whose methodology documents are "
-             "machine-read for the static-predictor claim",
-        953: "the small-area model's own predictor list, read out of the "
-             "methodology documents as evidence, not entered as controls",
-        1014: "the three phrasings of the regional-constraint sentence "
-              "searched for in the methodology documents",
-        1125: "a fixed ten-row loop over published income deciles for the levy "
-              "incidence table",
-        406: "the Monte Carlo replication loop",
-        541: "the pairs-cluster bootstrap replication loop; a resampling "
-             "count, not a specification",
-    }
-    for ln, why in r2.items():
-        sp.dismiss(f"06_round2.py:{ln}", why)
+    # 06_round2.py -------------------------------------------------------
+    sp.dismiss("name:ci", "the two ends of one interval being printed, not a "
+               "level set")
+    sp.dismiss("name:spec_defs",
+               "the specification ladder printed in the variance-retained "
+               "diagnostic. Three of its four rows are control sets already in "
+               "D_controls; the fourth adds baseline fuel poverty by year, "
+               "which Section 5.2 designates treatment-exposed and therefore "
+               "not a control fixed before delivery, so it is outside this "
+               "estimand")
+    sp.dismiss("name:cal_design", "two design-matrix blocks concatenated for "
+               "the Monte Carlo calibration, not alternative specifications")
+    sp.dismiss("name:dgps", "the three adversarial data-generating processes "
+               "of the Monte Carlo, which test the null rather than estimate it")
+    sp.dismiss("name:boot_specs", "the two bootstrap targets. Clean controls "
+               "is the cell in D_controls; full battery carries the "
+               "treatment-exposed baseline fuel-poverty term and is outside "
+               "this estimand")
     sp.dismiss("name:outcomes", "the possession-claim outcomes; a different "
-               "outcome and a different claim from the LILEE rate")
-    sp.dismiss("name:EFF_TERMS", "energy-efficiency search terms for reading "
-               "the small-area methodology PDFs")
-    a3d = {
-        202: "the LILEE data years, over which D_window already ranges",
-        272: "the bootstrap replication loop",
-        320: "the event-study year dummies with 2021 omitted as the base year; "
-             "an event-study normalisation in a different design",
-        71: "the two columns renamed when the 2019 cross-section is built",
-        122: "the pivot value columns of the delivery panel; input reshaping",
-        207: "the alignment axis of two frames; a pandas argument",
-    }
-    for ln, why in a3d.items():
-        sp.dismiss(f"03_analysis.py:{ln}", why)
+               "outcome and a different claim from the LILEE fuel-poverty rate")
+    sp.dismiss("name:CODE_MAP", "a local-authority code map fixing two 2019 "
+               "boundary merges; a concordance, not a specification")
+    sp.dismiss("name:EFF_TERMS", "energy-efficiency search terms used to "
+               "machine-read the small-area methodology PDFs")
+    sp.dismiss("name:WORD_NUM", "a spelt-number lookup used to parse those "
+               "PDFs; a parsing table, not a specification. This construct was "
+               "the one a drifted line pin dismissed by accident, so its "
+               "judgement is recorded here in its own right")
+    sp.dismiss("name:EDITIONS", "the six publication editions whose "
+               "methodology documents are machine-read for the "
+               "static-predictor claim; an input inventory, not a "
+               "specification")
+    sp.dismiss("name:STATIC_PREDICTORS", "the small-area model's own predictor "
+               "list, read out of the methodology documents as evidence, not "
+               "entered as controls in any estimate")
+    sp.dismiss("levels:1b63322f7f", "the dilution feasibility multiples of A4, "
+               "which scale a required effect rather than estimate this "
+               "coefficient")
+    sp.dismiss("levels:36ccf84985", "the three phrasings of the "
+               "regional-constraint sentence searched for in the methodology "
+               "documents")
+    sp.dismiss("levels:a28bb79aa5", "a fixed ten-row loop over published "
+               "income deciles for the levy incidence table")
+    sp.dismiss("levels:050029a81b", "the Monte Carlo replication loop; a "
+               "resampling count, not a specification")
+    sp.dismiss("kw:sheet_name", "spreadsheet tab names read from the published "
+               "statistics workbook; an input location, not a specification")
+    # 03_analysis.py -----------------------------------------------------
     sp.dismiss("name:YEARS", "the LILEE data years, over which D_window "
                "already ranges")
+    sp.dismiss("levels:4bb0230454", "the bootstrap replication loop; a "
+               "resampling count, not a specification")
+    sp.dismiss("levels:0afd741c11", "the event-study year dummies with 2021 "
+               "omitted as the base year; an event-study normalisation in a "
+               "different design")
+    sp.dismiss("kw:columns", "the two columns renamed when the 2019 "
+               "cross-section is built; a rename map, not a specification")
+    sp.dismiss("kw:values", "the pivot value columns of the delivery panel; "
+               "input reshaping, not a specification")
+    sp.dismiss("kw:axis", "the alignment axis of two frames; a pandas "
+               "argument, not a specification")
     return sp
 
 

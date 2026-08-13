@@ -60,6 +60,24 @@ WHAT THIS COUNT CANNOT SEE
   L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
 
   applicable here: 4 source(s) parsed, 0 not audited (L5), 1 runtime-derived dimension(s) (L3).
+controls: OVERTURNED m= 4 | SURVIVES m= 0
+{
+ "attack": "A3",
+ "claim": "C3",
+ "control_false_verdict": "OVERTURNED",
+ "control_true_verdict": "SURVIVES",
+ "attack_admissible": true,
+ "verdict": "WEAKENED"
+}
+
+D_SPLIT AUDIT (why the inert dimension is a finding, not a dead branch)
+  certificate|mains_gas_flag_Y_by_month    documented 2014-12  R-a 2014-12  R-b 2014-12  R-c 2014-12  [matches a03: True]
+  certificate|populated_by_month           documented 2014-12  R-a 2014-12  R-b 2014-12  R-c 2014-12  [matches a03: True]
+  french|populated_by_month                documented 2021-07  R-a 2021-07  R-b 2021-07  R-c 2021-07  [matches a03: True]
+  dutch|populated_by_month                 documented 2021-01  R-a 2021-01  R-b 2021-01  R-c 2021-01  [matches a03: True]
+  all three data-driven rules return the documented month on every series: True
+
+BASE-CELL TIE v results/v2_results.json A1 (D1 field, D1 witness, G, n_pre, n_post): max abs difference 0.0e+00 on all three registers
 
 UK-39 D1, the manufactured shift (pp)
 -------------------------------------

@@ -74,10 +74,72 @@ Two qualifications travel with that. First, the space's maximum is higher than a
 the paper reports, 99.6387 against a published 99.34, so the paper's numbers are not the
 most impressive available and should not be replaced by the corner ones: the manuscript
 reports the registered cells and the envelope beside them. Second, every extreme above
-sits at D_split=documented, which says only that the three population-history dating rules
-put their cuts within a month or two of the documented month on these particular
-demonstration fields. It is not evidence that dating from population history is safe in
+sits at D_split=documented, and that is not a preference among cuts but the degeneracy
+adjudicated in the next section: the three population-history dating rules return the
+documented month EXACTLY, not within a month or two, on every series in the space, so
+D_split=documented is simply the label the enumerator prints when all four levels of a
+dimension coincide. It is not evidence that dating from population history is safe in
 general, and Section 3.3 of the manuscript reports the registers where it is not.
+
+## Inert-dimension adjudication: D_split
+
+Re-run 13 August 2026 against the guarded enumerator, which now refuses any grid dimension
+that never moves the statistic and makes the author say whether that is a dead branch or a
+degeneracy. `D_split` was flagged on all three functionals. It is a GENUINE DEGENERACY,
+acknowledged with `inert_ok`, and the script establishes that at the branch rather than
+asserting it: it aborts the run if the finding does not hold.
+
+What was checked, in order.
+
+1. The branches execute. `split_month` returns `p["event"]` only on the `documented`
+   level; each of R-a, R-b and R-c computes a month off the cell's own series. The
+   enumerator's own flag is corroborating evidence here: its inertness test skips any
+   dimension that takes fewer than two levels among the evaluated cells, so for it to fire
+   at all, cells at every level must have been evaluated and returned equal values.
+2. The branches agree with the pipeline. Each computed month is compared against
+   `a03.rule_a`, `a03.rule_b` and `a03.rule_c` called directly on the same series. An
+   inline re-implementation that had drifted from the pipeline is exactly what makes a live
+   dimension look dead, and it is checked rather than assumed. All four series match.
+3. Only then, the finding. Every rule returns the documented month itself:
+
+| series | documented | R-a | R-b | R-c |
+|---|---|---|---|---|
+| certificate, mains_gas_flag_Y_by_month | 2014-12 | 2014-12 | 2014-12 | 2014-12 |
+| certificate, populated_by_month | 2014-12 | 2014-12 | 2014-12 | 2014-12 |
+| french, populated_by_month | 2021-07 | 2021-07 | 2021-07 | 2021-07 |
+| dutch, populated_by_month | 2021-01 | 2021-01 | 2021-01 | 2021-01 |
+
+This is the strong reading, not the weak one. The onsets of these demonstration fields are
+sharp enough that first crossing of a 1 per cent share, largest absolute month-on-month
+change and the sup-F break point all land on the same month, and that month is the one the
+release documents name. Because the cut is then identical in all 2,592 admissible cells,
+no choice of cut rule can move D1 or G by any amount: the dimension is real, the levels are
+consumed, and the statistic is invariant to them. That is a result about the manufactured
+break, and Section 3.1 of the manuscript now states it, in the paragraph that reports the
+envelope.
+
+SCOPE, stated because it is easy to overclaim here. This holds for the demonstration field
+of each register. Attack A3's own verdict, over ALL event-attributed candidate fields in
+every register with monthly pre-event history, is WEAKENED at m = 2: there are registers
+where the three rules do not agree to within one period on every attributed field. The
+degeneracy is a property of these four series, not a general licence.
+
+A SECOND, DERIVED DEGENERACY. On the witness functional |D1 witness| alone, `D_measure` is
+also inert, and it is acknowledged there and only there. It is live on D1 and on G, where
+the two certificate measures of the same column give 71.2102 and 84.3918 percentage points
+at the base cut, a 13.18-point difference, so the statistic reads it. It reaches the
+witness by one channel only, the cut month, because the witness series is a property of the
+register rather than of which measure of the demonstration field is taken. D_split holds
+the cut fixed, so that one channel is closed. The second degeneracy is therefore a
+consequence of the first and carries no separate finding.
+
+BASE-CELL TIE. Before any extreme was enumerated, the three published cells were
+reproduced through the envelope's own statistic and compared against the pipeline's stored
+A1 object in `results/v2_results.json`, on D1 field, D1 witness, G and both realised
+segment lengths. Maximum absolute difference 0.0 on all three registers: 71.2102 and
+-1.8915 (G 69.3187, n_pre 35, n_post 36) for the certificate register, 97.8606 and -1.5133
+(G 96.3473) for the French, 99.3376 and -1.3312 (G 98.0064) for the Dutch. The check is
+enforced in the script and aborts the run on any disagreement.
 
 ## Limitations restated
 

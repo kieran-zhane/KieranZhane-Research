@@ -5,7 +5,6 @@ rung vector, that is if two feasible maximal-coverage densities give rung
 vectors v and c*v with c not 1.  The estimator's tie-break then sets the level.
 """
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
@@ -22,8 +21,8 @@ SEED = 0
 U_HALF, H_HALF = 0.005, 0.00005
 GRID = np.array([1.0, 0.75, 0.5])
 t0 = time.time()
-CACHE = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk20_geo.pkl")
-geo = pickle.loads(CACHE.read_bytes())
+import geo_cache as GC  # noqa: E402
+geo = GC.load_geo()
 lad_nb, nca_nb = geo.nb(250.0, 500.0)
 RT = G.required_tier_fn(geo.lad_ncas("min1"), lad_nb, nca_nb)
 ALLOCS = geo.allocs.drop_duplicates(["ref", "dev_ref"])

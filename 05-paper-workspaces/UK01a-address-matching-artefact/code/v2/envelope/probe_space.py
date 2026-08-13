@@ -3,8 +3,8 @@
 import sys
 from pathlib import Path
 
-WS = Path("/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/"
-          "Summer 2026 Research/05-paper-workspaces")
+# code/v2/envelope/probe_space.py -> .../05-paper-workspaces
+WS = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(WS / "_shared-tools"))
 
 from candidate_space import (CandidateSpace, module_literal, for_loop_levels,  # noqa

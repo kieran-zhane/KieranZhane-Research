@@ -2,10 +2,10 @@
 
 Rebuilds the required rung, the in-district falsification, the concordance and
 the geography-imputed cut at the paper's own settings and compares against
-results/ladder_attack.json.  Caches the Geo object outside results/.
+results/ladder_attack.json.  Caches the Geo object under code/v2/_cache/, rebuilding it from
+data/ when absent.
 """
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
@@ -17,17 +17,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lib_ladder as L  # noqa: E402
 import lib_geo as G  # noqa: E402
 
-CACHE = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk20_geo.pkl")
-CACHE.parent.mkdir(parents=True, exist_ok=True)
+import geo_cache as GC  # noqa: E402
 
 t0 = time.time()
-if CACHE.exists():
-    geo = pickle.loads(CACHE.read_bytes())
-    print(f"geo loaded from cache ({time.time()-t0:.1f}s)")
-else:
-    geo = G.Geo()
-    CACHE.write_bytes(pickle.dumps(geo))
-    print(f"geo built ({time.time()-t0:.1f}s)")
+geo = GC.load_geo()
 
 ref = json.loads((L.RES / "ladder_attack.json").read_text())
 lad_nb, nca_nb = geo.nb(250.0, 500.0)

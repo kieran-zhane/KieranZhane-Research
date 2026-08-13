@@ -20,6 +20,132 @@ UK-33 K3 grid, restricted sub-space: cells with all six regimes non-zero (descri
   cells evaluated 8 of 448 admissible (448 in the full product; 440 not computable on the data)
       skipped x440: restricted sub-space: at least one regime has a zero count in this cell
 
+INERT DIMENSION ADJUDICATION: {
+  "dimension": "D_denominator",
+  "verdict": "GENUINE DEGENERACY of a rank statistic; NOT a dead branch",
+  "step1_level_is_consumed": {
+    "denominator_series": {
+      "active": {
+        "CZ": 102.0,
+        "DE": 1411.0,
+        "ES": 397.0,
+        "FR": 25.0,
+        "GB": 49.0,
+        "NL": 19.0
+      },
+      "registered": {
+        "CZ": 102.0,
+        "DE": 1411.0,
+        "ES": 496.0,
+        "FR": 65.0,
+        "GB": 49.0,
+        "NL": 19.0
+      }
+    },
+    "regimes_where_the_two_definitions_differ": [
+      "ES",
+      "FR"
+    ],
+    "n_incidence_configurations": 112,
+    "n_where_incidence_vector_differs": 48
+  },
+  "step2_why_tau_cannot_move": {
+    "n_where_pairwise_order_and_tie_pattern_identical": 112,
+    "of": 112,
+    "n_paired_specifications_tau_defined_at_both_levels": 184,
+    "n_paired_specifications_with_identical_tau": 184,
+    "note": "tau-b is a function of the pairwise order alone, so a denominator swap that preserves every pairwise comparison cannot move it however much it moves the incidence values"
+  },
+  "step3_the_K2_estimand_is_a_different_pair_of_variables": {
+    "envelope_statistic": "tau-b(exposure E, incidence F/N): how the exposure variable orders incidence, with the denominator DEFINITION as a grid dimension",
+    "K2_statistic": "tau-b(R, P) against tau-b(R, E) with R = ln(F/N) and P = ln(N): how the denominator LEVEL orders incidence compared with how exposure does",
+    "per_level": {
+      "active": {
+        "tau_RP": -0.6,
+        "tau_RE": -0.066667,
+        "margin": 0.533333,
+        "s_P": 0.676586
+      },
+      "registered": {
+        "tau_RP": -0.733333,
+        "tau_RE": -0.066667,
+        "margin": 0.666667,
+        "s_P": 0.62678
+      }
+    },
+    "reproduces_recorded_A2_active_leg": true,
+    "gate": {
+      "s_P": {
+        "computed": 0.6765856953262038,
+        "recorded": 0.6765856953262038
+      },
+      "tau_RP": {
+        "computed": -0.6,
+        "recorded": -0.6
+      },
+      "tau_RE": {
+        "computed": -0.06666666666666667,
+        "recorded": -0.06666666666666667
+      },
+      "margin": {
+        "computed": 0.5333333333333333,
+        "recorded": 0.5333333333333333
+      },
+      "var_L": {
+        "computed": 1.138153981643293,
+        "recorded": 1.138153981643293
+      },
+      "var_P": {
+        "computed": 2.347090866403978,
+        "recorded": 2.347090866403978
+      },
+      "var_R": {
+        "computed": 3.4230883835959562,
+        "recorded": 3.4230883835959562
+      },
+      "cov_LP": {
+        "computed": 0.031078232225657067,
+        "recorded": 0.031078232225657088
+      }
+    }
+  }
+}
+
+INERT_OK PASSED TO extremes(): {
+  "D_denominator": "GENUINE DEGENERACY of a rank statistic, not a dead branch. The level is consumed: C.denominator returns 397 against 496 for ES and 25 against 65 for FR, and the incidence vector the statistic is built from differs in 48 of 112 incidence configurations. It cannot move tau-b because the two definitions preserve every pairwise comparison and every tie between the six regimes in 112 of 112 configurations, and tau-b is a function of that pairwise order alone. This does NOT contradict the certified K2 warning that the denominator dominates the ordering: K2 is tau-b(ln F/N, ln N) against tau-b(ln F/N, E), a different pair of variables, and it holds at BOTH levels of this dimension (tau_RP -0.600000 at active and -0.733333 at registered, against tau_RE -0.066667 at both). The grid cannot see an effect that is equally present at every level of the only dimension it varies to look for it."
+}
+
+K2 RECONCILIATION: {
+  "tau_RE_-0.0667_is_a_value_of_this_envelope": true,
+  "n_cells_attaining_it": 30,
+  "of_n_evaluated": 368,
+  "it_is_the_restricted_subspace_minimum": true,
+  "tau_RP_-0.6000_is_a_value_of_this_envelope": false,
+  "why_not": "no cell of this grid correlates incidence against the denominator; every cell correlates incidence against exposure. -0.6000 is not a missing extreme of this space, it is a statistic this space does not contain.",
+  "envelope_tau_range": [
+    -0.430331,
+    0.57735
+  ],
+  "distinct_tau_values": [
+    -0.430331,
+    -0.34641,
+    -0.258199,
+    -0.149071,
+    -0.138013,
+    -0.11547,
+    -0.086066,
+    -0.066667,
+    0.066667,
+    0.138013,
+    0.298142,
+    0.333333,
+    0.34641,
+    0.430331,
+    0.466667,
+    0.57735
+  ]
+}
+
 VALIDATION GATE: {"n_admissible_equal": true, "max_equal": true, "min_equal": true, "restricted_n_equal": true, "restricted_max_equal": true, "recorded_argmax_attains_tool_max": true, "n_cells_tied_at_max": 64, "all_tied_max_cells_have_F_FR1_rest0": true, "ok": true}
 
 FULL SPACE  max 0.5774 at {"D_denominator": "active", "D_event_def": "broad", "D_conf_floor": "gazette", "D_fuel": "electricity", "D_exposure": "momentum_gap_lag", "D_date_basis": "as_recorded"}

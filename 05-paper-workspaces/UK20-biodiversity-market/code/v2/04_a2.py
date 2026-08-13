@@ -5,7 +5,6 @@ enumerated programmatically from the dimensions code/08_ladder.py and
 code/09_ladder_attack.py actually vary.  Controls first.
 """
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
@@ -20,8 +19,8 @@ import build_synth as B  # noqa: E402
 
 SEED = 0
 t0 = time.time()
-CACHE = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk20_geo.pkl")
-geo = pickle.loads(CACHE.read_bytes())
+import geo_cache as GC  # noqa: E402
+geo = GC.load_geo()
 lad_nb, nca_nb = geo.nb(250.0, 500.0)
 RT = G.required_tier_fn(geo.lad_ncas("min1"), lad_nb, nca_nb)
 ALLOCS = geo.allocs.drop_duplicates(["ref", "dev_ref"])

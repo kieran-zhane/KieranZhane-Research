@@ -22,9 +22,13 @@ hand-written level lists:
       paper's own defaults.
 
 SEED = 0.  Single process.  Writes code/v2/_envelope.json.
+
+Run from anywhere; every path resolves relative to this file.  The shared
+geography build is cached under code/v2/_cache/ by code/v2/geo_cache.py and is
+rebuilt from data/raw and data/processed when that cache is absent, so a cold
+checkout reproduces the run without any external state.
 """
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
@@ -39,19 +43,13 @@ from candidate_space import (CandidateSpace, Cell, SkipCell, module_literal,   #
                              for_loop_levels, comparison_literals, data_derived)
 import lib_ladder as L  # noqa: E402
 import lib_geo as G  # noqa: E402
+import geo_cache as GC  # noqa: E402
 
 SEED = 0
 t0 = time.time()
 UK20 = WS / "UK20-biodiversity-market"
-SCRATCH = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---"
-               "Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/"
-               "a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad")
-GEO_CACHE = SCRATCH / "uk20_geo.pkl"
-INT_CACHE = SCRATCH / "uk20_intersect.pkl"
 
-geo = pickle.loads(GEO_CACHE.read_bytes())
-if INT_CACHE.exists():
-    geo._intersect = pickle.loads(INT_CACHE.read_bytes())
+geo = GC.load_geo()
 ALLOCS = geo.allocs.drop_duplicates(["ref", "dev_ref"])
 full = L.load_real()
 
@@ -141,9 +139,12 @@ def dismiss_s1(sp):
                "rows 4 to 6 of workbook sheet G-3 are where the statute prints "
                "its three spatial rungs; fixed by the workbook layout, not a "
                "specification choice")
-    sp.dismiss("08_ladder.py:349",
-               "bootstrap draw index over NBOOT = 4000 replicates; affects the "
-               "interval, never the point estimate the envelope bounds")
+    sp.dismiss("levels:c5ca0ea268",
+               "bootstrap draw index over NBOOT = 4000 replicates in "
+               "08_ladder.py; affects the interval, never the point estimate "
+               "the envelope bounds. Keyed on the level set rather than on the "
+               "line, because the repair stage edited 08_ladder.py above this "
+               "loop and a line-pinned dismissal silently stopped matching")
     sp.dismiss("name:ci",
                "the 2.5th and 97.5th percentile pair of the bootstrap interval; "
                "reporting convention, not a specification of H")
@@ -190,7 +191,7 @@ def dismiss_s1(sp):
     sp.dismiss("kw:covered",
                "an empty-frame fill (covered=False) for the degenerate case of "
                "no Stage A rows; bookkeeping, not a level")
-    sp.dismiss("04_a2.py:108",
+    sp.dismiss("04_a2.py:107",
                "bisection iterations that tune the synthetic control registers "
                "to a target true H; control machinery, no effect on the real "
                "register")
@@ -304,7 +305,7 @@ s3.add_dimension("D_membership", rule_anchor,
 s3.add_dimension("D_neigh_tol", module_literal(a5, "NEIGH"))
 s3.add_dimension("D_imp_stat", module_literal(a5, "STATS"),
                  comparison_literals(a5, "how"))
-s3.dismiss("07_a5.py:33",
+s3.dismiss("07_a5.py:32",
            "the 25/50/75 percentile anchors that generate the mink levels; "
            "part of the D_membership derivation recorded in its data_derived "
            "note")
@@ -314,7 +315,7 @@ s3.dismiss("lib_geo.py:172",
 s3.dismiss("lib_geo.py:61",
            "the 3x3 stencil of the boundary-vertex hash; implementation "
            "detail of the neighbour build whose knob is D_neigh_tol")
-s3.dismiss("07_a5.py:130",
+s3.dismiss("07_a5.py:129",
            "bisection iterations tuning the synthetic control registers; "
            "control machinery, no effect on the real register")
 s3.dismiss("kw:seed",
@@ -338,8 +339,8 @@ _RULES_CACHE = {}
 def rule_sets(rule):
     if rule not in _RULES_CACHE:
         _RULES_CACHE[rule] = geo.lad_ncas(rule)
-        if rule == "intersect" and not INT_CACHE.exists():
-            INT_CACHE.write_bytes(pickle.dumps(geo._intersect))
+        if rule == "intersect":
+            GC.save_intersect(geo)
     return _RULES_CACHE[rule]
 
 

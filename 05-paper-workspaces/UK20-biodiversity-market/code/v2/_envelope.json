@@ -127,10 +127,10 @@
   "sources": [
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/08_ladder.py",
-    "sha256": "37d097d52c8a28ca332ce721a4c5898935728a11c9f7d1c7ec5e75967281c411",
+    "sha256": "feee825638bf81cb0f87776c41e871b042fa00f84daa8e404455a5c1f10ef9df",
     "audited": true,
     "alias": "a8",
-    "n_lines": 379
+    "n_lines": 380
    },
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/09_ladder_attack.py",
@@ -148,10 +148,10 @@
    },
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-    "sha256": "99d94a93822c5b601e05daa656e995a610fff6e81b24e00a95faba01c887263e",
+    "sha256": "a100ac5e4514bac85033cc6b592ac8420a4e5f17692be3db46cdbd46e8c09683",
     "audited": true,
     "alias": "a2",
-    "n_lines": 240
+    "n_lines": 239
    }
   ],
   "dimensions": [
@@ -169,7 +169,7 @@
      {
       "extractor": "module_literal",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 29,
+      "lineno": 28,
       "detail": "TIEBREAKS",
       "source_line": "TIEBREAKS = [\"highest\", \"lowest\", \"mid\"]"
      },
@@ -225,28 +225,28 @@
      {
       "extractor": "module_literal",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 30,
+      "lineno": 29,
       "detail": "WEIGHTS",
       "source_line": "WEIGHTS = [\"credited units u\", \"conveyed value u/m\", \"conveyed hectares h\","
      },
      {
       "extractor": "comparison_literals",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 39,
+      "lineno": 38,
       "detail": "weight == ...",
       "source_line": "if weight == \"credited units u\":"
      },
      {
       "extractor": "comparison_literals",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 41,
+      "lineno": 40,
       "detail": "weight == ...",
       "source_line": "elif weight == \"conveyed value u/m\":"
      },
      {
       "extractor": "comparison_literals",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 43,
+      "lineno": 42,
       "detail": "weight == ...",
       "source_line": "elif weight == \"conveyed hectares h\":"
      }
@@ -266,21 +266,21 @@
      {
       "extractor": "module_literal",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 32,
+      "lineno": 31,
       "detail": "COVERAGE",
       "source_line": "COVERAGE = [\"within-parcel identified only\", \"directly recovered\", \"geography imputed\"]"
      },
      {
       "extractor": "comparison_literals",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 61,
+      "lineno": 60,
       "detail": "cov == ...",
       "source_line": "if cov == \"within-parcel identified only\":"
      },
      {
       "extractor": "comparison_literals",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 63,
+      "lineno": 62,
       "detail": "cov == ...",
       "source_line": "elif cov == \"directly recovered\":"
      }
@@ -302,7 +302,7 @@
      {
       "extractor": "module_literal",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 33,
+      "lineno": 32,
       "detail": "PRECISION",
       "source_line": "PRECISION = [None, 0.05, 0.02, 0.01, 0.005]"
      },
@@ -334,7 +334,7 @@
      {
       "extractor": "module_literal",
       "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK20-biodiversity-market/code/v2/04_a2.py",
-      "lineno": 34,
+      "lineno": 33,
       "detail": "CURRENCY",
       "source_line": "CURRENCY = [(\"areas\",), (\"areas\", \"hedgerows\", \"watercourses\")]"
      }
@@ -354,7 +354,7 @@
    "name:CUTS": "the three CUTS keys are the coverage dimension, already claimed by D_coverage from 04_a2.py COVERAGE; the labels differ only in wording ('geography-imputed, whole register' vs 'geography imputed')",
    "name:MODULE_UNIT_FIELD": "the module set is the unit-currency dimension, claimed by D_currency from 04_a2.py CURRENCY; this dict is the per-module field lookup that implements it",
    "08_ladder.py:99": "rows 4 to 6 of workbook sheet G-3 are where the statute prints its three spatial rungs; fixed by the workbook layout, not a specification choice",
-   "08_ladder.py:349": "bootstrap draw index over NBOOT = 4000 replicates; affects the interval, never the point estimate the envelope bounds",
+   "levels:c5ca0ea268": "bootstrap draw index over NBOOT = 4000 replicates in 08_ladder.py; affects the interval, never the point estimate the envelope bounds. Keyed on the level set rather than on the line, because the repair stage edited 08_ladder.py above this loop and a line-pinned dismissal silently stopped matching",
    "name:ci": "the 2.5th and 97.5th percentile pair of the bootstrap interval; reporting convention, not a specification of H",
    "09_ladder_attack.py:124": "permutation placebo draw index (NPERM = 200); the placebo tests reproduction rate and no draw enters H",
    "09_ladder_attack.py:140": "the 1b candidate-ladder lattice for x: refits of the REPRODUCTION RATE under non-statutory ladders {1,x,y}. A different ladder names a different estimand, not a cell of H, whose rungs are read from the statutory workbook; the lattice's own defect (no point between decision boundaries) is already adjudicated OVERTURNED under A4",
@@ -368,7 +368,7 @@
    "name:verdicts": "the printed verdict strings of the v1 attack script; reporting, not a specification",
    "name:res": "the JSON output container of 04_a2.py; reporting, not a specification",
    "kw:covered": "an empty-frame fill (covered=False) for the degenerate case of no Stage A rows; bookkeeping, not a level",
-   "04_a2.py:108": "bisection iterations that tune the synthetic control registers to a target true H; control machinery, no effect on the real register",
+   "04_a2.py:107": "bisection iterations that tune the synthetic control registers to a target true H; control machinery, no effect on the real register",
    "kw:seed": "SEED is fixed at 0 by the house rule throughout; the second distinct token is the same seed passed through a name"
   },
   "audit_off_reasons": {},
@@ -739,5 +739,5 @@
    ]
   }
  },
- "runtime_s": 21.0
+ "runtime_s": 19.0
 }

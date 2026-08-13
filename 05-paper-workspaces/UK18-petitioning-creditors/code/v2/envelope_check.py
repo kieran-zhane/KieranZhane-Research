@@ -195,7 +195,62 @@ def main():
 
     res_lo = space.extremes(lambda c: look(c, "lo95"))
     res_hi = space.extremes(lambda c: look(c, "hi95"))
-    res_pt = space.extremes(lambda c: look(c, "point"))
+    # D_uncertainty is live on both interval functionals (it is what selects the
+    # interval construction, and the four levels give four distinct lo95 and
+    # four distinct hi95 in every estimator: spread up to 0.0121 on E2's lower
+    # bound). It cannot move the POINT functional, and not because the point
+    # statistic fails to read it: the level is read on every cell as the second
+    # half of the cell_table key, and the entry it selects exists. The point
+    # inside that entry is invariant because the paper's own
+    # a1_dominance.run_attack computes `p1, p2 = pt[est]` at line 141, OUTSIDE
+    # and ABOVE the `for unc` loop at line 155, so every uncertainty treatment
+    # reads one point per estimator by construction. A point estimator cannot
+    # depend on the method used to put an interval around it. This is the
+    # degeneracy case, acknowledged per functional and never on lo95 or hi95.
+    _pt_inert = {"D_uncertainty":
+                 "the point functional only: the interval treatment is read on "
+                 "every cell (it moves lo95 and hi95 in all three estimators) "
+                 "but a1_dominance computes the point above the `for unc` loop, "
+                 "so the point estimate is invariant to the interval "
+                 "construction by construction, not by a dead branch"}
+    res_pt = space.extremes(lambda c: look(c, "point"), inert_ok=_pt_inert)
+
+    # evidence for that acknowledgement, recomputed rather than asserted
+    degeneracy_evidence = {}
+    for e in ["pool", "E1_year", "E2_template"]:
+        row = [tab[(e, u)] for u in ["normal", "wilson", "jeffreys_mc",
+                                     "day_cluster_boot"]]
+        degeneracy_evidence[e] = {
+            "distinct_points": len({r["point"] for r in row}),
+            "distinct_lo95": len({r["lo95"] for r in row}),
+            "distinct_hi95": len({r["hi95"] for r in row}),
+            "lo95_spread": round(max(r["lo95"] for r in row)
+                                 - min(r["lo95"] for r in row), 6),
+            "hi95_spread": round(max(r["hi95"] for r in row)
+                                 - min(r["hi95"] for r in row), 6)}
+
+    # base-cell tie: the abstract's least favourable interval (E1 year-stratified,
+    # normal 95, band off) must reproduce the pipeline's own stored headline
+    # object through the pipeline's own estimator, exactly.
+    cells_year = [(int((cen.year == y).sum()),
+                   int(lab[lab.year == y].hmrc_v2.sum()),
+                   int(len(lab[lab.year == y]))) for y in V.YEARS]
+    p_pt, _p_se, p_lo, p_hi, _p_unl = L.strat_estimate(cells_year)
+    base = tab[("E1_year", "normal")]
+    base_tie = {"cell": "D_estimator=E1_year x D_uncertainty=normal x D_band=False",
+                "pipeline_11_headline_strat_estimate":
+                    [p_pt, p_lo, p_hi],
+                "envelope_statistic": [base["point"], base["lo95"], base["hi95"]],
+                "max_abs_difference": max(abs(p_pt - base["point"]),
+                                          abs(p_lo - base["lo95"]),
+                                          abs(p_hi - base["hi95"])),
+                "stored_results_headline_json": [0.5025, 0.4461, 0.5590]}
+    if base_tie["max_abs_difference"] > 5e-7:
+        raise SystemExit(f"base cell does not reproduce the pipeline: {base_tie}")
+    print(f"\nBASE-CELL TIE (E1_year x normal x band off) v "
+          f"11_headline.strat_estimate: max abs diff "
+          f"{base_tie['max_abs_difference']:.1e} (point {p_pt:.10f}, "
+          f"lo {p_lo:.10f}, hi {p_hi:.10f})")
 
     # cross-check against the paper's own A-1 grid, byte-for-byte code path
     a1_real = A.run_attack(lab, cen, "real")
@@ -242,6 +297,17 @@ def main():
             "abstract_least_favourable_interval": [0.446, 0.559],
             "abstract_interval_source": "E1 year-stratified, normal95, "
                                         "MANUSCRIPT.md Table 1"},
+        "base_cell_tie": base_tie,
+        "inert_dimension_adjudication": {
+            "dimension": "D_uncertainty",
+            "verdict": "GENUINE DEGENERACY, point functional only",
+            "acknowledged_on": ["point"],
+            "live_on": ["lo95", "hi95"],
+            "evidence_per_estimator": degeneracy_evidence,
+            "source_evidence": "a1_dominance.run_attack line 141 binds "
+                               "`p1, p2 = pt[est]` above the `for unc` loop at "
+                               "line 155; the level is consumed as the second "
+                               "half of the cell key on every cell"},
         "share_point": res_pt.claims(),
         "share_lower_bound": res_lo.claims(),
         "share_upper_bound": res_hi.claims(),

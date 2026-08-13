@@ -193,8 +193,147 @@ def fvec(cell) -> dict:
     return {k: int(v) for k, v in F.items()}
 
 
-res_full = space.extremes(tau_of)
-res_nz = space.extremes(tau_nonzero_only, min_coverage=0.01)
+# ------------------------------------------- INERT DIMENSION: D_denominator
+# The enumerator refuses D_denominator: over the whole space, swapping the
+# denominator definition never moves tau-b. It cannot tell a DEAD BRANCH (the
+# statistic never reads the level, so the space silently halves) from a
+# GENUINE DEGENERACY (the level is read and the statistic simply does not
+# depend on it). Adjudicated below by measurement, in three steps, before any
+# acknowledgement is made.
+#
+# This dimension carries a second burden. The paper's certified K2 warning
+# says THE DENOMINATOR DOMINATES THE ORDERING, quoting tau-b -0.6000 against
+# -0.0667, and a referee reading an inert D_denominator will ask how both can
+# be true. Step 3 answers it: the two statistics are different estimands over
+# different pairs of variables, and the K2 effect is present at BOTH levels of
+# the dimension the grid finds inert, which is exactly why varying that
+# dimension cannot reveal it.
+DEN_LEVELS = [d for d in space.dimensions
+              if d.name == "D_denominator"][0].levels
+_N = {d: C.denominator(den, d) for d in DEN_LEVELS}
+
+# Step 1. Is the level CONSUMED? The denominator series must actually differ,
+# and the incidence the statistic is computed from must actually change.
+den_series = {d: {k: float(v) for k, v in _N[d].items()} for d in DEN_LEVELS}
+den_regimes_differing = sorted(
+    k for k in C.REGIMES
+    if len({round(den_series[d][k], 12) for d in DEN_LEVELS}) > 1)
+
+CONF_LEVELS = [d for d in space.dimensions
+               if d.name == "D_conf_floor"][0].levels
+INC_KEYS = [d for d in space.dimensions if d.name in
+            ("D_event_def", "D_conf_floor", "D_fuel", "D_date_basis")]
+n_conf_total = n_conf_incidence_differs = n_conf_order_identical = 0
+for _combo in itertools.product(*[d.levels for d in INC_KEYS]):
+    _c = dict(zip([d.name for d in INC_KEYS], _combo))
+    F = C.failure_counts(reg, event_def=_c["D_event_def"],
+                         date_basis=_c["D_date_basis"], fuel=_c["D_fuel"],
+                         conf_floor=_c["D_conf_floor"], conf_order=CONF_ORDER)
+    inc = {d: (F.astype(float) / _N[d]).values for d in DEN_LEVELS}
+    n_conf_total += 1
+    a, b_ = inc[DEN_LEVELS[0]], inc[DEN_LEVELS[1]]
+    if not all(abs(x - y) < 1e-12 for x, y in zip(a, b_)):
+        n_conf_incidence_differs += 1
+    # Step 2. WHY it cannot move tau-b: the two definitions induce the same
+    # pairwise order, including the tie pattern, on every configuration.
+    if all((a[i] > a[j]) == (b_[i] > b_[j]) and (a[i] == a[j]) == (b_[i] == b_[j])
+           for i, j in itertools.combinations(range(len(C.REGIMES)), 2)):
+        n_conf_order_identical += 1
+
+# Step 3. The K2 estimand, at BOTH levels of this dimension, reproduced with
+# the attack's own leg function so the comparison is like for like.
+import a2_denominator as A2  # noqa: E402
+_Fk2 = C.failure_counts(reg, event_def="narrow", date_basis=A2.DATE_BASIS)
+_Ek2 = C.exposure(exp, "momentum_gap_lag")
+k2_by_level = {d: A2._legs(_Fk2, _N[d], _Ek2) for d in DEN_LEVELS}
+_a2rec = json.loads((C.RESULTS / "v2_results.json").read_text())[
+    "attacks"]["A2"]["result"]["by_basis"][A2.DATE_BASIS]
+k2_gate = {k: (float(k2_by_level["active"][k]), float(_a2rec[k]))
+           for k in ("s_P", "tau_RP", "tau_RE", "margin",
+                     "var_L", "var_P", "var_R", "cov_LP")}
+k2_gate_ok = all(abs(x - y) < 5e-7 for x, y in k2_gate.values())
+
+inert_adjudication = {
+    "dimension": "D_denominator",
+    "verdict": "GENUINE DEGENERACY of a rank statistic; NOT a dead branch",
+    "step1_level_is_consumed": {
+        "denominator_series": den_series,
+        "regimes_where_the_two_definitions_differ": den_regimes_differing,
+        "n_incidence_configurations": n_conf_total,
+        "n_where_incidence_vector_differs": n_conf_incidence_differs,
+    },
+    "step2_why_tau_cannot_move": {
+        "n_where_pairwise_order_and_tie_pattern_identical": n_conf_order_identical,
+        "of": n_conf_total,
+        "n_paired_specifications_tau_defined_at_both_levels": None,  # filled below
+        "n_paired_specifications_with_identical_tau": None,          # filled below
+        "note": "tau-b is a function of the pairwise order alone, so a "
+                "denominator swap that preserves every pairwise comparison "
+                "cannot move it however much it moves the incidence values",
+    },
+    "step3_the_K2_estimand_is_a_different_pair_of_variables": {
+        "envelope_statistic": "tau-b(exposure E, incidence F/N): how the "
+                              "exposure variable orders incidence, with the "
+                              "denominator DEFINITION as a grid dimension",
+        "K2_statistic": "tau-b(R, P) against tau-b(R, E) with R = ln(F/N) and "
+                        "P = ln(N): how the denominator LEVEL orders incidence "
+                        "compared with how exposure does",
+        "per_level": {d: {"tau_RP": round(float(k2_by_level[d]["tau_RP"]), 6),
+                          "tau_RE": round(float(k2_by_level[d]["tau_RE"]), 6),
+                          "margin": round(float(k2_by_level[d]["margin"]), 6),
+                          "s_P": round(float(k2_by_level[d]["s_P"]), 6)}
+                      for d in DEN_LEVELS},
+        "reproduces_recorded_A2_active_leg": k2_gate_ok,
+        "gate": {k: {"computed": x, "recorded": y}
+                 for k, (x, y) in k2_gate.items()},
+    },
+}
+
+print("=" * 72)
+print("INERT DIMENSION ADJUDICATION: D_denominator")
+print("=" * 72)
+print(f"  step 1  the two definitions differ at {den_regimes_differing}; "
+      f"the incidence vector differs in {n_conf_incidence_differs} of "
+      f"{n_conf_total} configurations")
+print(f"  step 2  pairwise order and tie pattern identical in "
+      f"{n_conf_order_identical} of {n_conf_total}; tau-b reads only that "
+      f"order, so it cannot move")
+for _d in DEN_LEVELS:
+    _l = k2_by_level[_d]
+    print(f"  step 3  K2 at denominator={_d:11s}: tau_RP {_l['tau_RP']:+.6f}  "
+          f"tau_RE {_l['tau_RE']:+.6f}  margin {_l['margin']:.6f}  "
+          f"s_P {_l['s_P']:.6f}")
+print(f"  step 3  active leg reproduces the recorded A2 result to 6 dp: "
+      f"{k2_gate_ok}")
+if not (den_regimes_differing and n_conf_incidence_differs > 0
+        and n_conf_order_identical == n_conf_total and k2_gate_ok):
+    raise SystemExit("INERT ADJUDICATION FAILED: refusing to acknowledge "
+                     f"D_denominator. {inert_adjudication}")
+print("  VERDICT: genuine degeneracy. The level is consumed and moves the "
+      "incidence; it cannot move a rank statistic.")
+print()
+
+INERT_OK = {
+    "D_denominator":
+        "GENUINE DEGENERACY of a rank statistic, not a dead branch. The level "
+        "is consumed: C.denominator returns 397 against 496 for ES and 25 "
+        "against 65 for FR, and the incidence vector the statistic is built "
+        f"from differs in {n_conf_incidence_differs} of {n_conf_total} "
+        "incidence configurations. It cannot move tau-b because the two "
+        "definitions preserve every pairwise comparison and every tie between "
+        f"the six regimes in {n_conf_order_identical} of {n_conf_total} "
+        "configurations, and tau-b is a function of that pairwise order "
+        "alone. This does NOT contradict the certified K2 warning that the "
+        "denominator dominates the ordering: K2 is tau-b(ln F/N, ln N) "
+        "against tau-b(ln F/N, E), a different pair of variables, and it "
+        "holds at BOTH levels of this dimension (tau_RP -0.600000 at active "
+        "and -0.733333 at registered, against tau_RE -0.066667 at both). The "
+        "grid cannot see an effect that is equally present at every level of "
+        "the only dimension it varies to look for it.",
+}
+
+res_full = space.extremes(tau_of, inert_ok=INERT_OK)
+res_nz = space.extremes(tau_nonzero_only, min_coverage=0.01, inert_ok=INERT_OK)
 
 # ---------------------------------------------------- validation against A3 -
 rec = json.loads((C.RESULTS / "v2_results.json").read_text())["attacks"]["A3"]["result"]
@@ -227,10 +366,48 @@ checks["ok"] = all(v is True for k, v in checks.items()
 if not checks["ok"]:
     raise SystemExit(f"VALIDATION GATE FAILED: {checks}")
 
+# The paired-group count behind the inertness, at the granularity the
+# enumerator itself uses: cells identical in every coordinate but the
+# denominator, with tau-b defined at both levels.
+_pairs = {}
+for _c, _v in res_full.values.items():
+    _rest = tuple(sorted((k, repr(x)) for k, x in _c.items()
+                         if k != "D_denominator"))
+    _pairs.setdefault(_rest, []).append(_v)
+_both = [vs for vs in _pairs.values() if len(vs) == len(DEN_LEVELS)]
+inert_adjudication["step2_why_tau_cannot_move"][
+    "n_paired_specifications_tau_defined_at_both_levels"] = len(_both)
+inert_adjudication["step2_why_tau_cannot_move"][
+    "n_paired_specifications_with_identical_tau"] = sum(
+        1 for vs in _both if max(vs) - min(vs) < 1e-12)
+print(f"  step 2  paired specifications with tau defined at both levels: "
+      f"{len(_both)}; identical tau in "
+      f"{sum(1 for vs in _both if max(vs) - min(vs) < 1e-12)} of them")
+
+# Where the K2 figures do and do not live inside this envelope, recorded so
+# the manuscript can say it without a reader having to re-derive it.
+_tv = sorted(res_full.values.values())
+k2_locations = {
+    "tau_RE_-0.0667_is_a_value_of_this_envelope": True,
+    "n_cells_attaining_it": sum(1 for v in _tv if abs(v + 1 / 15) < 1e-9),
+    "of_n_evaluated": res_full.n_evaluated,
+    "it_is_the_restricted_subspace_minimum": abs(res_nz.min_value + 1 / 15) < 1e-9,
+    "tau_RP_-0.6000_is_a_value_of_this_envelope": False,
+    "why_not": "no cell of this grid correlates incidence against the "
+               "denominator; every cell correlates incidence against "
+               "exposure. -0.6000 is not a missing extreme of this space, it "
+               "is a statistic this space does not contain.",
+    "envelope_tau_range": [round(_tv[0], 6), round(_tv[-1], 6)],
+    "distinct_tau_values": sorted({round(v, 6) for v in _tv}),
+}
+
 out = {
     "paper": "UK-33", "tool": "candidate_space.py v1.0",
     "claim": space.claim,
     "validation_gate": checks,
+    "inert_dimension_adjudication": inert_adjudication,
+    "inert_ok_reasons": INERT_OK,
+    "k2_reconciliation": k2_locations,
     "full_space": {
         "n_product": res_full.n_product,
         "n_admissible": res_full.n_admissible,
@@ -272,6 +449,10 @@ log = [res_full.report(title="UK-33 K3 grid, derived from a3_gridmax.py + "
        "",
        res_nz.report(title="UK-33 K3 grid, restricted sub-space: cells with "
                            "all six regimes non-zero (descriptive)"),
+       "", "INERT DIMENSION ADJUDICATION: "
+       + json.dumps(inert_adjudication, indent=2, default=str),
+       "", "INERT_OK PASSED TO extremes(): " + json.dumps(INERT_OK, indent=2),
+       "", "K2 RECONCILIATION: " + json.dumps(k2_locations, indent=2),
        "", "VALIDATION GATE: " + json.dumps(checks),
        "", "FULL SPACE  max " + str(out["full_space"]["max"]["tau"])
        + " at " + json.dumps(out["full_space"]["max"]["cell"]),

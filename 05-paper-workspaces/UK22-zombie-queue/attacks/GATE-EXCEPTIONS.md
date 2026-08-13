@@ -22,7 +22,7 @@ Format: `- check | file:line | evidence`
 - xrefs | manuscript/MANUSCRIPT.md:94 | Section 5.6 is "The attack outcome and the restated headline", cited for the restatement it performs. A forward reference to a conclusion shares little vocabulary with the sentence pointing at it.
 - xrefs | manuscript/MANUSCRIPT.md:212 | Section 5.4 runs 338 to 377 and is the behavioural-validation section; 3,155 and 9,731 are counts the citing sentence reports and that section does not reprint.
 - xrefs | manuscript/MANUSCRIPT.md:232 | Same target, cited for its argument rather than its numbers.
-- xrefs | manuscript/MANUSCRIPT.md:375 | Section 4.4 again, cited for the detector definition from a sentence that applies it.
+- xrefs | manuscript/MANUSCRIPT.md:410 | Section 4.4 again. Re-pinned from :375 on 13 August 2026: the envelope repair lengthened the manuscript and moved this finding. The citing sentence is now "What the carve-out has in its favour is the argument of Section 4.4, which is definitional, and nothing else", which cites 4.4 for the definitional argument it makes rather than for any wording or figure it prints. Section 4.4 is "The group-affiliation detector" at line 170.
 - xrefs | manuscript/response-to-reviewers.md:79 | Section 6.3 is "Design implications, stated with the trade-off attached", cited in one clause of a reply summarising that discussion.
 - xrefs | manuscript/response-to-reviewers.md:179 | Section 2.6 is "The delta", cited in one clause of a reply pointing at the quantity it defines.
 - xrefs | manuscript/response-to-reviewers.md:259 | Section 5.4 cited in a single clause of a reply describing what that section concluded.

@@ -14,14 +14,16 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-P = Path("/Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/"
-         "Summer 2026 Research/05-paper-workspaces/UK01a-address-matching-artefact")
+# code/v2/envelope/evaluator.py -> the workspace root
+P = Path(__file__).resolve().parents[3]
 PROC = P / "data" / "processed"
 SIDE = Path(__file__).resolve().parent
 
+sys.path.insert(0, str(SIDE))
 sys.path.insert(0, str(P / "code" / "v2"))
 sys.path.insert(0, str(P / "code"))
 
+import precompute                                       # noqa: E402
 from _v2design import build_design, fit, keep_varying   # noqa: E402
 
 COLS = ["premises_key", "company_number", "n_companies_at_address",
@@ -40,10 +42,11 @@ _CACHE: dict = {}
 def frame() -> pd.DataFrame:
     global _DF
     if _DF is None:
+        precompute.ensure()
         d = pd.read_parquet(PROC / "analysis_sample.parquet", columns=COLS)
-        lod = pd.read_parquet(SIDE / "lodgement.parquet")
+        lod = pd.read_parquet(precompute.LODGEMENT)
         d = d.merge(lod, on="premises_key", how="left")
-        pn = pd.read_parquet(SIDE / "n_at_pn.parquet")
+        pn = pd.read_parquet(precompute.N_AT_PN)
         d = d.merge(pn, on="company_number", how="left")
         d["n_at_pn"] = d["n_at_pn"].fillna(1).astype("int32")
         _DF = d

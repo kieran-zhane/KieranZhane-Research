@@ -1,11 +1,85 @@
 # UK-11 envelope check: the clean-controls coefficient and its interval
 
-**Date** 2026-08-07 · **Tool** `_shared-tools/candidate_space.py` v1.0 ·
+**Date** 2026-08-07, re-derived against the current sources 2026-08-13 ·
+**Tool** `_shared-tools/candidate_space.py` v1.0 ·
 **Working** `attacks/envelope_check.py`, `attacks/envelope_null.py` ·
 **Outputs** `attacks/envelope_check.json`, `attacks/envelope_check.log`,
 `attacks/envelope_null.json`
 
 This pass **measures**. It does not edit the manuscript.
+
+---
+
+## 0. Re-derivation, 2026-08-13: what went stale and what did not
+
+`attacks/envelope_check.py` stopped running. It raised `UnderEnumerationError`
+on **eleven** varying constructs that no dimension claimed and no dismissal
+covered. Eleven unclaimed constructs would ordinarily mean the pipeline had been
+replaced under the envelope. It had not. Every one of the eleven is a construct
+this check had already judged, in text that still describes it exactly; what
+moved was the line each judgement was pinned to.
+
+Two later repair rounds edited the audited sources without touching the
+statistic:
+
+| File | Then | Now | Change |
+|---|---|---|---|
+| `code/v2/a2_interval.py` | `12d474f4187f8433`, 291 lines | `d40123d9c02f0950`, 296 lines | a five-line docstring paragraph recording the Rev 5 withdrawal of "precise null"; every construct below the head moved **+5** |
+| `code/06_round2.py` | `595223c55c55b792`, 1216 lines | `42388f023e1aa814`, 1219 lines | a three-line comment block; every construct from line 737 down moved **+3** |
+| `code/v2/_common.py`, `code/v2/_sweep.py`, `code/03_analysis.py`, `code/05_redteam.py` | — | — | unchanged, byte for byte |
+
+Line pins do not survive that. Worse, they do not fail cleanly when they slide:
+a pin that lands on **some other** construct dismisses it, with the wrong reason,
+in silence. That happened here. The pin `06_round2.py:953`, written for
+`STATIC_PREDICTORS`, came to rest on `WORD_NUM` and dismissed it as "the
+small-area model's own predictor list". `WORD_NUM` is a spelt-number parsing
+table. The judgement was wrong about what it was judging, and nothing said so.
+
+**Every dismissal in `envelope_check.py` is now keyed by the construct's own
+key** — its binding name (`name:CODE_MAP`), its keyword argument
+(`kw:sheet_name`), or the sha of its literal level set (`levels:1b63322f7f`) —
+and by no line number anywhere. Keys move with the code. A key naming a level set
+also expires *correctly*: change the levels and the sha changes, so the
+judgement has to be made again rather than silently carrying over. The one
+construct with no stable key, `a2_interval.py`'s `itertools.product` call, has
+its line read out of that file's own AST at run time by `_product_call_line()`,
+which refuses if the file ever grows a second product call.
+
+**The eleven, decided one by one.** None is a specification choice; all eleven
+are dismissed, and the reasons are the same ones already recorded here because
+the constructs are the same constructs. Four are in `a2_interval.py`: three
+literal lists of **JSON result-field names** comprehended over to serialise a
+record (`levels:9d0f3ab8fc`, `levels:463031be8d`, `levels:7302124f06`), and the
+`itertools.product` that **forms this very space**, whose four arguments are
+`D_controls`, `D_treatment`, `D_window` and `D_weight`. Seven are in
+`06_round2.py`, a file that computes possession claims, PDF-mined methodology
+evidence and levy incidence and never touches this coefficient: the two-entry LA
+boundary concordance `CODE_MAP`, the six publication editions `EDITIONS`, the
+small-area model's own predictor list `STATIC_PREDICTORS` (read out of the
+methodology PDFs as evidence, never entered as controls), the ten published
+income deciles, the five dilution feasibility multiples, the three phrasings of
+the regional-constraint sentence, and the `sheet_name` workbook tabs. A twelfth
+judgement was added for `WORD_NUM`, which had never had one of its own.
+
+**Nothing moved.** The published base cell reproduces bit-identically against
+`results/v2_a2.json` — b = 0.07547883986040001, se = 0.19134397274284973,
+p = 0.69352147469584, L = −0.2995553467155855, U = +0.45051302643638547, all
+agreeing to the last stored digit rather than merely to six places. Every
+extreme, every winning cell, every count and every star comparison recorded in
+sections 4, 5 and 6 below re-computes unchanged, including the 72-cell max U of
++1.9885 and the four §6.4 lower limits. The space is still 7 × 3 × 6 × 2 = 252.
+**No published number changes.** What changed is that the check runs again, and
+that it will not slide off its own judgements the next time a comment is added.
+
+Figures were checked against `attacks/WITHDRAWN.txt` **by eye**, not only by
+grep, because this paper is the programme's precedent for a withdrawn label
+surviving into rendered pixels. Figure 4's five x-axis labels are "LA + year FE
+(conventional estimate)", "+ region x year FE", "+ IMD x year", "+ baseline FP x
+year" and "Full battery (all of the above)": the withdrawn "published headline"
+label is gone from the raster, not merely from the code. Figures 1, 2, 3 and 5
+and the visual abstract carry no withdrawn string either, and Figure 5 and panel
+3 of the visual abstract both draw the current family range, −1.38 to +1.08 over
+72 cells with interval limits reaching −2.29.
 
 ---
 
@@ -46,12 +120,15 @@ audited the sources, and evaluated the statistic.
 
 | File | sha256 (16) | Lines | Audit |
 |---|---|---|---|
-| `code/v2/a2_interval.py` | `12d474f4187f8433` | 291 | audited |
+| `code/v2/a2_interval.py` | `d40123d9c02f0950` | 296 | audited |
 | `code/v2/_common.py` | `d6f1e8232820e8b3` | 255 | audited |
 | `code/v2/_sweep.py` | `13a4cf7c0b0a720f` | 118 | audited |
-| `code/06_round2.py` | `595223c55c55b792` | 1216 | audited |
+| `code/06_round2.py` | `42388f023e1aa814` | 1219 | audited |
 | `code/03_analysis.py` | `08688701635f196b` | 334 | audited |
 | `code/05_redteam.py` | `9ee64901a98905f9` | 994 | **not audited (L5)** — see §8 |
+
+Fingerprints are as of the 2026-08-13 re-derivation. Two differ from the
+2026-08-07 pass, for the reason set out in §0; the other four are unchanged.
 
 ### Dimensions
 
@@ -66,9 +143,13 @@ audited the sources, and evaluated the statistic.
 primary space; all 252 are admissible and all 252 were computable.**
 
 The audit scanned all five audited sources for varying constructs no dimension
-claims. **34 dismissal judgements** were required to clear it, every one with a
-written reason printed in `envelope_check.log`, and **zero constructs were left
-unclaimed**. The dismissed material is the
+claims. **29 dismissal judgements** clear it, every one with a written reason
+printed in `envelope_check.log`, and **zero constructs are left unclaimed**. The
+count fell from the 34 of the 2026-08-07 pass because keying by construct rather
+than by line collapses the judgements that had been written once per site of a
+single level set, and drops the pins that had gone nowhere; the set of
+constructs judged is unchanged apart from `WORD_NUM`, which gained a judgement
+of its own. The dismissed material is the
 possession-claim outcomes, the Monte Carlo and bootstrap replication loops, the
 PDF-mining term lists, the LA boundary concordance, the dilution multiples, the
 JSON field-name lists. Two dismissals are substantive and worth a reader's eye:

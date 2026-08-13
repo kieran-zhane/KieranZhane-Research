@@ -260,15 +260,127 @@ BASE = {"D_register": "certificate", "D_measure": "mains_gas_flag_Y_by_month",
         "D_split": "documented", "D_half": 36}
 
 print(space.summary())
-res_d1 = space.extremes(stat_d1)
-res_g = space.extremes(stat_gap)
+
+# --------------------------------------------------------------------------
+# D_split is inert. Before acknowledging that, establish WHY, from the code
+# rather than from plausibility. The enumerator cannot tell a dead branch from
+# a degeneracy; this block does, and it aborts the run rather than let an
+# unread level be quietened.
+#
+#   1. Every non-documented branch of split_month() is EXECUTED and returns a
+#      month it computed off the series (it does not fall through to
+#      p["event"]).
+#   2. The month each branch computes is checked against a03's OWN rule_a,
+#      rule_b and rule_c, called directly on the same series. Inline
+#      re-implementation that had drifted from the pipeline would be caught
+#      here, which is the failure mode that makes a dimension look dead.
+#   3. Only then is the finding stated: all three data-driven dating rules
+#      independently return the documented release month on every
+#      (register, measure) series, so no cut the space admits differs from the
+#      documented cut, and nothing downstream of the cut can move.
+# --------------------------------------------------------------------------
+import a03  # noqa: E402  (imported here: a03 runs its controls at import)
+
+SPLIT_AUDIT = {}
+_bad = []
+for _reg, _p in PANELS.items():
+    for _meas in _p["field"]:
+        _months = _p["months"]
+        _s = np.array([_p["field"][_meas][m] for m in _months])
+        _a03 = {"R-a": a03.rule_a(_months, _s), "R-b": a03.rule_b(_months, _s),
+                "R-c": a03.rule_c(_months, _s)}
+        _a03 = {k: (_months[i] if i is not None else None)
+                for k, i in _a03.items()}
+        _mine = {r: split_month(_reg, _meas, r)
+                 for r in ["documented", "R-a", "R-b", "R-c"]}
+        SPLIT_AUDIT[f"{_reg}|{_meas}"] = {
+            "documented": _p["event"], "envelope": _mine, "a03_own": _a03,
+            "envelope_matches_a03": all(_mine[k] == _a03[k] for k in _a03),
+            "all_rules_equal_documented":
+                all(_mine[k] == _p["event"] for k in _mine)}
+        if not SPLIT_AUDIT[f"{_reg}|{_meas}"]["envelope_matches_a03"]:
+            _bad.append((_reg, _meas, _mine, _a03))
+if _bad:
+    raise SystemExit(
+        "D_split branches disagree with a03's own dating rules; the dimension "
+        f"cannot be acknowledged as degenerate: {_bad}")
+
+print("\nD_SPLIT AUDIT (why the inert dimension is a finding, not a dead branch)")
+for _k, _v in SPLIT_AUDIT.items():
+    print(f"  {_k:40s} documented {_v['documented']}  "
+          f"R-a {_v['envelope']['R-a']}  R-b {_v['envelope']['R-b']}  "
+          f"R-c {_v['envelope']['R-c']}  "
+          f"[matches a03: {_v['envelope_matches_a03']}]")
+_ALL_AGREE = all(v["all_rules_equal_documented"] for v in SPLIT_AUDIT.values())
+print(f"  all three data-driven rules return the documented month on every "
+      f"series: {_ALL_AGREE}")
+
+SPLIT_INERT_OK = {"D_split":
+                  "GENUINE DEGENERACY, established at the branch not assumed: "
+                  "each of rule_a (first month the share crosses one per cent), "
+                  "rule_b (largest absolute month-on-month change) and rule_c "
+                  "(lib.supf's sup-F break point) is executed on the cell's own "
+                  "series and independently returns the documented release "
+                  "month, on all four (register, measure) series; each computed "
+                  "month is verified equal to a03's own rule_a/rule_b/rule_c "
+                  "called directly. The cut is therefore the same month in every "
+                  "level of the dimension, which is the paper's result, not a "
+                  "dead branch"}
+
+# --------------------------------------------------------------------------
+# The base cell must reproduce the pipeline's own stored A1 result before any
+# extreme is published.
+# --------------------------------------------------------------------------
+_A1 = json.loads((RES / "v2_results.json").read_text())["A1"]["real"]["per_register"]
+_base_tie = {}
+for _reg in PANELS:
+    _meas = ("mains_gas_flag_Y_by_month" if _reg == "certificate"
+             else "populated_by_month")
+    _c = {"D_register": _reg, "D_measure": _meas, "D_split": "documented",
+          "D_half": 36}
+    _f, _w = _d1_pair(type("C", (), {"__getitem__": staticmethod(_c.__getitem__)})())
+    _g = round(abs(_f["d1_pp"]) - abs(_w["d1_pp"]), 4)
+    _st = _A1[_reg]
+    _d = max(abs(_f["d1_pp"] - _st["D1_field_pp"]),
+             abs(_w["d1_pp"] - _st["D1_witness_pp"]), abs(_g - _st["G_pp"]))
+    _base_tie[_reg] = {"envelope": [_f["d1_pp"], _w["d1_pp"], _g,
+                                    _f["n_pre"], _f["n_post"]],
+                       "pipeline_A1": [_st["D1_field_pp"], _st["D1_witness_pp"],
+                                       _st["G_pp"], _st["n_pre"], _st["n_post"]],
+                       "max_abs_difference": _d}
+    if _d > 1e-9 or [_f["n_pre"], _f["n_post"]] != [_st["n_pre"], _st["n_post"]]:
+        raise SystemExit(f"base cell does not reproduce A1 for {_reg}: "
+                         f"{_base_tie[_reg]}")
+print("\nBASE-CELL TIE v results/v2_results.json A1 (D1 field, D1 witness, G, "
+      "n_pre, n_post): max abs difference "
+      f"{max(v['max_abs_difference'] for v in _base_tie.values()):.1e} on all "
+      "three registers")
+
+res_d1 = space.extremes(stat_d1, inert_ok=SPLIT_INERT_OK)
+res_g = space.extremes(stat_gap, inert_ok=SPLIT_INERT_OK)
 print()
 print(res_d1.report(title="UK-39 D1, the manufactured shift (pp)",
                     direction="min", base_cell=BASE))
 print()
 print(res_g.report(title="UK-39 G, the artefact-witness gap (pp)",
                    direction="min", base_cell=BASE))
-res_w = space.extremes(stat_witness)
+# The witness functional carries a SECOND degeneracy, and it is a consequence
+# of the first rather than an independent one. D_measure is live on D1 and on G
+# (the two certificate measures of the same column give 71.2102 and 84.3918 pp
+# at the base cut, a 13.18 pp difference), so the statistic plainly reads it.
+# It reaches |D1_witness| by one channel only -- the witness series is a
+# property of the register, not of which measure of the demonstration field is
+# taken, so the measure can move the witness only by moving the cut. D_split is
+# degenerate, so it does not move the cut, so the witness cannot move. Not a
+# dead branch: the level is consumed in _d1_pair on every cell, and the
+# audit above shows the branch that would consume it differently is executed.
+WITNESS_INERT_OK = dict(SPLIT_INERT_OK)
+WITNESS_INERT_OK["D_measure"] = (
+    "the witness functional only: D_measure moves D1 and G (71.2102 v 84.3918 "
+    "pp on the certificate register at the base cut), and reaches the witness "
+    "series only through the cut month, which the degenerate D_split holds "
+    "fixed; live everywhere it has a channel")
+res_w = space.extremes(stat_witness, inert_ok=WITNESS_INERT_OK)
 print()
 print(res_w.report(title="UK-39 |D1 witness| (pp)", direction="max"))
 
@@ -301,6 +413,22 @@ out = {
     "claim": space.claim,
     "space": space.to_json(),
     "published_cells": published,
+    "base_cell_tie": _base_tie,
+    "inert_dimension_adjudication": {
+        "dimension": "D_split",
+        "verdict": "GENUINE DEGENERACY",
+        "acknowledged_on": ["D1", "G", "witness_abs"],
+        "how_established": "each non-documented branch of split_month() is "
+                           "executed and its computed month checked against "
+                           "a03's own rule_a/rule_b/rule_c called directly on "
+                           "the same series; the run aborts if they disagree",
+        "all_rules_return_documented_month": _ALL_AGREE,
+        "per_series": SPLIT_AUDIT,
+        "scope_note": "this is the demonstration field of each register. A3's "
+                      "own verdict over ALL attributed candidate fields is "
+                      "WEAKENED (m=2), so the agreement is a property of the "
+                      "demonstration series, not of every field in every "
+                      "register"},
     "D1": res_d1.to_json(base_cell=BASE),
     "G": res_g.to_json(base_cell=BASE),
     "witness_abs": res_w.to_json(),

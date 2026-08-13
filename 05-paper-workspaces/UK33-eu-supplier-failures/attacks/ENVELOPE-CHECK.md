@@ -1,6 +1,9 @@
 # UK-33 envelope check (protocol v2, shared tool)
 
-Run 2026-08-12 by the WRITER. Tool: `_shared-tools/candidate_space.py` v1.0.
+Run 2026-08-12 by the WRITER; re-run 2026-08-13 under the enumerator's new
+inert-dimension guard, whose refusal on `D_denominator` is adjudicated in
+Section 4a and which changed no reported number. Tool:
+`_shared-tools/candidate_space.py` v1.0.
 Code: `code/v2/envelope_check.py`. Machine output: `code/v2/_envelope.json`.
 Log: `code/v2/envelope.log`. Deterministic throughout: every cell is a point
 evaluation of the paper's own estimator (`common.kendall_tau_b` over
@@ -60,6 +63,15 @@ NL 0, so A3's lowest-p tie-break and this tool's iteration-order
 representative are both members). The minimum sits on a 32-cell tie set, all
 gas-restricted cuts.
 
+The winning cells named in Section 4 are A3's grid-order representatives,
+because the manuscript's Table 6 is written from the adjudicated attack.
+`_envelope.json` names this tool's representatives instead, and they differ in
+one coordinate: A3 orders the event definition narrow before broad, while the
+tool derives that dimension from the data and sorts it, so broad comes first.
+Both are members of the same tie sets, every member of each tie set carries
+the identical failure vector, and the run asserts that before reporting. No
+value differs.
+
 ## 4 RESULT: the extremes with their winning cells
 
 MACHINE-READABLE EXTREMES (gate harvest). Values are tau-b; the manuscript
@@ -83,6 +95,77 @@ cell as the restricted maximum except exposure momentum_gap_lag), is recorded
 in `_envelope.json`; it is not separately printed in the manuscript, whose
 Section 3.5 reports the same value as the certified K2 exposure-ordering
 statistic on the identical headline cut.
+
+## 4a The inert dimension, and the K2 tension it appears to raise
+
+Re-run on 13 August 2026 against the current shared enumerator, this check
+raised `InertDimensionError` on `D_denominator`: over the whole space,
+swapping the denominator definition never moves tau-b. The tool refuses such
+a dimension because it cannot tell a DEAD BRANCH, where the statistic never
+reads the level and the space silently halves, from a GENUINE DEGENERACY,
+where the level is read and the statistic simply does not depend on it. The
+refusal was adjudicated by measurement, and the run aborts if any step fails,
+so the acknowledgement cannot be reached by a space whose levels are dead.
+
+Step 1, the level is consumed. The two definitions separate at exactly two
+regimes, ES 397 against 496 and FR 25 against 65, and the incidence vector the
+statistic is computed from differs in 48 of the 112 incidence configurations
+the grid spans (event definition by confidence floor by fuel by date basis).
+The numbers move; this is not UK-22's comparison against a level that never
+occurs.
+
+Step 2, why it cannot move tau-b. In all 112 configurations the swap preserves
+every pairwise comparison and every tie among the six regimes. tau-b is a
+function of that pairwise order alone, so it cannot move however much the
+incidence values do. At the granularity the enumerator itself uses, cells
+identical in every coordinate but the denominator, tau-b is defined at both
+levels in 184 paired specifications and identical in 184 of them.
+
+Step 3, the apparent contradiction with the certified K2 warning. The paper
+certifies that THE DENOMINATOR DOMINATES THE ORDERING, quoting tau-b -0.6000
+against -0.0667, and a referee will ask how that survives an inert denominator
+dimension. It survives because the two are different estimands over different
+pairs of variables:
+
+| | statistic | what varies | value |
+|---|---|---|---|
+| this envelope (K3) | tau-b(E, F/N) | which denominator SERIES is used | identical at both levels, every cell |
+| the K2 warning | tau-b(R, P) against tau-b(R, E), R = ln(F/N), P = ln(N) | nothing; both computed on the headline cut | -0.6000 against -0.0667 |
+
+This grid never correlates incidence against the denominator. tau-b -0.6000 is
+therefore not a missing extreme of the space; it is a statistic the space does
+not contain, and no enumeration of these six dimensions could have produced
+it. The exposure side is contained: tau-b -0.0667 is attained at 30 of the 368
+admissible cells, and is the minimum over the 8 fully non-degenerate ones
+(Section 4 table (b) above), on the identical headline cut that
+Section 3.5 of the manuscript reports.
+
+The dominance is moreover present at BOTH levels of the inert dimension, and
+stronger at the level the grid's silence might be read as exonerating:
+
+| denominator level | tau_RP | tau_RE | margin | s_P | registered verdict |
+|---|---:|---:|---:|---:|---|
+| active (headline) | -0.6000 | -0.0667 | 0.5333 | 0.6766 | WEAKENED, on the margin band |
+| registered | -0.7333 | -0.0667 | 0.6667 | 0.6268 | WEAKENED, on the variance-share band |
+
+The active row reproduces `results/v2_results.json` attack A2 to better than
+5e-7 on all eight legs, computed with the attack's own `_legs` function, and
+that reproduction is the validation gate for the comparison. The verdict is
+WEAKENED under either denominator, so nothing in the certified claim set
+moves.
+
+ADJUDICATION: GENUINE DEGENERACY of a rank statistic. Not a dead branch, and
+not a reason to withdraw the K2 warning. The honest statement of the tension
+is that the grid is silent about an effect that is equally present at every
+level of the only dimension it varies to look for it, which is precisely the
+condition under which a robustness sweep carries no information about a
+claim. Manuscript Section 3.5 now states this explicitly and Section 4.2 no
+longer offers stability of the ranking under a change of definition as
+reassurance, because on these data the ranking is stable and the denominator
+still carries the ordering. The `inert_ok` reason passed to `extremes()` is
+stored verbatim in `_envelope.json` under `inert_ok_reasons`, with the
+supporting measurements under `inert_dimension_adjudication` and
+`k2_reconciliation`.
 
 ## 5 What this check establishes and what it does not
 

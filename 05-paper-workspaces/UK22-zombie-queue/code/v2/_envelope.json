@@ -1,9 +1,114 @@
 {
  "paper": "UK-22",
  "claim": "residual thin-capacity share of contracted queue capacity",
+ "supersedes": "the 8 August 2026 run, whose statistic carried a dead D_thin branch (compared against 'tier_A_only'), never read D_k, and applied the age-cut levels to cap_mw; its published minimum 4.1676 and its winning-cell labels are void",
  "published_naive": 15.52,
  "published_carved": 7.44,
  "total_gw": 691.37078,
- "cells": null,
- "report": "UK-22 residual thin-capacity share of contracted queue capacity\n---------------------------------------------------------------\n  MINIMUM  1.89053\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=10 | D_cut=3.0\n  MAXIMUM  12.8702\n      winning cell:  D_thin=THIN | D_carve=grp_addr | D_k=10 | D_cut=3.0\n  LEAST-FAVOURABLE (min)  1.89053\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=10 | D_cut=3.0\n  cells evaluated 120 of 120 admissible (120 in the full product; 0 not computable on the data)"
+ "k_anchor": 50,
+ "counts": {
+  "n_product": 120,
+  "n_admissible": 60,
+  "n_inadmissible": 60,
+  "n_strata": 1,
+  "n_admissible_x_strata": 60,
+  "n_star_cells": 12
+ },
+ "pipeline_tie_in": {
+  "headline 15.52 (no carve, no age cut)": 15.51762,
+  "strict detector 12.87 (grp_addr at the anchor)": 12.870155,
+  "primary detector 7.44 (grp_any at the anchor)": 7.438281,
+  "maximal detector 4.17 (grp_any_open)": 4.167605,
+  "age >= 3 share (no carve)": 11.39499,
+  "age >= 5 share (no carve)": 4.659436,
+  "joint attack (grp_any at the anchor, age >= 3)": 5.702507,
+  "addr-filter sensitivity at k=10 (grp_addr rebuilt)": 15.404077,
+  "addr-filter sensitivity at k=20 (grp_addr rebuilt)": 15.001978,
+  "addr-filter sensitivity at k=50 (grp_addr rebuilt)": 12.870155,
+  "addr-filter sensitivity at k=100 (grp_addr rebuilt)": 11.066103,
+  "addr-filter sensitivity at k=250 (grp_addr rebuilt)": 9.636132,
+  "addr-filter sensitivity at k=1000 (grp_addr rebuilt)": 8.305731
+ },
+ "paper_star_through_this_statistic": {
+  "strict_12.87": 12.870155,
+  "primary_7.44": 7.438281,
+  "maximal_4.17": 4.167605,
+  "age_ge_3_11.39": 11.39499,
+  "age_ge_5_4.66": 4.659436,
+  "joint_5.70": 5.702507,
+  "sens_k10": 15.404077,
+  "sens_k20": 15.001978,
+  "sens_k50": 12.870155,
+  "sens_k100": 11.066103,
+  "sens_k250": 9.636132,
+  "sens_k1000": 8.305731
+ },
+ "paper_star_min": 4.167605,
+ "envelope_min_below_paper_star": true,
+ "extremes": {
+  "claims": [
+   {
+    "paper": "UK-22",
+    "claim": "residual thin-capacity share of contracted queue capacity",
+    "n_cells_evaluated": 60,
+    "n_cells_admissible": 60,
+    "n_cells_in_product": 120,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.6868813698073456,
+    "winning_cell": {
+     "D_thin": "TIER_A",
+     "D_carve": "grp_any_open",
+     "D_k": 50,
+     "D_age_cut": 3.0
+    },
+    "winning_cell_label": "D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0"
+   },
+   {
+    "paper": "UK-22",
+    "claim": "residual thin-capacity share of contracted queue capacity",
+    "n_cells_evaluated": 60,
+    "n_cells_admissible": 60,
+    "n_cells_in_product": 120,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 11.39498969022727,
+    "winning_cell": {
+     "D_thin": "THIN",
+     "D_carve": "grp_addr",
+     "D_k": 10,
+     "D_age_cut": 3.0
+    },
+    "winning_cell_label": "D_thin=THIN | D_carve=grp_addr | D_k=10 | D_age_cut=3.0"
+   }
+  ],
+  "min": {
+   "value": 0.6868813698073456,
+   "winning_cell": {
+    "D_thin": "TIER_A",
+    "D_carve": "grp_any_open",
+    "D_k": 50,
+    "D_age_cut": 3.0
+   },
+   "winning_cell_label": "D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0"
+  },
+  "max": {
+   "value": 11.39498969022727,
+   "winning_cell": {
+    "D_thin": "THIN",
+    "D_carve": "grp_addr",
+    "D_k": 10,
+    "D_age_cut": 3.0
+   },
+   "winning_cell_label": "D_thin=THIN | D_carve=grp_addr | D_k=10 | D_age_cut=3.0"
+  },
+  "n_cells_evaluated": 60,
+  "n_cells_admissible": 60,
+  "n_cells_in_product": 120,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {}
+ },
+ "report": "UK-22 residual thin-capacity share of contracted queue capacity\n---------------------------------------------------------------\n  MINIMUM  0.686881\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0\n  MAXIMUM  11.395\n      winning cell:  D_thin=THIN | D_carve=grp_addr | D_k=10 | D_age_cut=3.0\n  LEAST-FAVOURABLE (min)  0.686881\n      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0\n  cells evaluated 60 of 60 admissible (120 in the full product; 0 not computable on the data)"
 }

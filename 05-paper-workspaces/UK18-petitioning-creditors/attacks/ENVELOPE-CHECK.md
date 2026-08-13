@@ -84,6 +84,49 @@ Full admissible grid at 4 decimals (reference, not extremes):
 | E2_template | jeffreys_mc | 0.5094 | 0.4963 | 0.5343 |
 | E2_template | day_cluster_boot | 0.5094 | 0.4941 | 0.5274 |
 
+## 3a Inert-dimension adjudication: D_uncertainty on the point functional
+
+Re-run 2026-08-13 against the guarded enumerator, which now refuses any grid
+dimension that never moves the statistic. `D_uncertainty` was flagged. It is a
+GENUINE DEGENERACY, and only on the point functional; it is acknowledged there
+with `inert_ok` and nowhere else.
+
+Established from the source and from the values, not from plausibility:
+
+1. The level is consumed on every cell. It is the second half of the key the
+   statistic looks the cell up by, and the entry it selects exists for all
+   twelve admissible cells (a level the statistic did not read would have
+   raised, as UK-22's dead `tier_A_only` comparison silently did not).
+2. It moves both interval functionals. Four levels give four distinct lower
+   bounds and four distinct upper bounds in every one of the three estimators:
+   lower-bound spread 0.002920 (pool), 0.007659 (E1), 0.012095 (E2);
+   upper-bound spread 0.001355, 0.001526, 0.007444. The `extremes` calls for
+   lo95 and hi95 pass the guard untouched.
+3. It cannot move the point. The paper's own `a1_dominance.run_attack` binds
+   `p1, p2 = pt[est]` at line 141, above and outside the `for unc` loop at
+   line 155, so one point per estimator is shared by all four treatments. A
+   point estimate does not depend on the method used to put an interval around
+   it. The invariance is definitional.
+
+Distinct point values per estimator: 1 of 4 in each. That is the degeneracy,
+and it is the reason the point-minimum row below reads "any uncertainty
+treatment".
+
+MANUSCRIPT: this one stays out of the manuscript. The degeneracies worth
+printing are those where a statistic provably ignores a choice the field
+argues about; this is instead the definitional fact that a point estimator has
+no interval method in it. Recording it here, with its evidence, is the whole
+of what it warrants.
+
+BASE-CELL TIE: before any enumeration, the published base cell (E1
+year-stratified, normal 95 per cent, band off, which is the abstract's least
+favourable interval) was reproduced through the envelope's own statistic and
+compared against the pipeline's own `uk18lib.strat_estimate` on the cells
+`11_headline.py` builds. Maximum absolute difference 0.0 across point, lower
+and upper bound: 0.5025045906, 0.4460583297, 0.5589508516 both ways, against
+`results/headline.json`'s stored 0.5025 and [0.4461, 0.5590]. The check is
+enforced in the script and aborts the run if it exceeds 5e-7.
+
 ## 4 Comparison against the published bounds, both directions
 
 1. FLOOR: published 44.6 is NOT the true extreme. The admissible floor is

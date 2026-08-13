@@ -151,6 +151,44 @@ more strongly than rigidity exposure does, and the certified wording is "the
 denominator dominates the exposure ordering", not "the denominator explains
 the dispersion".
 
+Reconciliation with the K3 grid, recorded because the two look as though
+they disagree and do not. The K3 envelope (R5 below, code/v2/envelope_check.py)
+carries the denominator DEFINITION as a grid dimension, and that dimension is
+INERT: tau-b(exposure, incidence) is identical under active and registered in
+all 184 paired specifications in which it is defined at both levels, which is
+why the shared enumerator now raises on it and why the run acknowledges it
+with an inert_ok reason rather than silence. The two statistics are different
+estimands over different pairs of variables. K2 correlates R against P; the
+grid correlates incidence against E and never against the denominator, so
+tau_RP -0.6000 is not a missing extreme of that grid, it is a statistic the
+grid does not contain. tau_RE -0.0667 IS contained: it is attained at 30 of
+the 368 admissible cells and is the minimum over the 8 fully non-degenerate
+ones.
+
+The inertness is a genuine degeneracy of a rank statistic, adjudicated by
+measurement in three steps and recorded in `code/v2/_envelope.json` under
+`inert_dimension_adjudication`:
+
+- the level IS consumed: the two definitions separate only at ES (397 against
+  496) and FR (25 against 65), and the incidence vector the statistic is built
+  from differs in 48 of the 112 incidence configurations the grid spans;
+- it CANNOT move tau-b: in all 112 configurations the swap preserves every
+  pairwise comparison and every tie among the six regimes, and tau-b is a
+  function of that pairwise order alone;
+- K2 holds at BOTH levels, and more strongly at the other one: tau_RP -0.6000
+  with margin 0.5333 and s_P 0.6766 under active, against tau_RP -0.7333 with
+  margin 0.6667 and s_P 0.6268 under registered, tau_RE -0.0667 under both.
+  The verdict is WEAKENED either way (under registered it is s_P rather than
+  the margin that falls in the weakened band). The active leg reproduces this
+  file's recorded A2 numbers to better than 5e-7 using the attack's own `_legs`
+  function, which is the validation gate for the comparison.
+
+So the certified warning SURVIVES unchanged and no published number moves. The
+grid is silent about an effect that is equally present at every level of the
+only dimension it varies to look for it, which is exactly when a robustness
+sweep carries no information, and MANUSCRIPT.md Section 3.5 now says so in
+those terms.
+
 ## R5 (K3, WEAKENED) - the detectability bound: the most favourable of 368 admissible specifications does not reach the design's own threshold
 
 A most-favourable-cut search (the registered replacement for the v1

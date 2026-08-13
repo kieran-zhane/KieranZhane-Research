@@ -1,0 +1,361 @@
+{
+ "tool": "candidate_space.py v1.0 via code/v2/uk07_envelope.py",
+ "date": "2026-08-13",
+ "seed": 0,
+ "note": "rebuilt after the original working script was found to have been never committed; see attacks/ENVELOPE-CHECK.md section 2.1",
+ "reproduction": {
+  "pipeline_stored_total_GBPm": 80.96331732602832,
+  "envelope_base_cell_GBPm": 80.96331732602836,
+  "abs_difference": 4.263256414560601e-14,
+  "published_arms_corrected_unit": {
+   "base": 80.96331732602836,
+   "carve_out_six_hour_rule": 82.19490951061451,
+   "full_window_earliest_metered": 124.71729311294118,
+   "unity_attribution": 132.73512863107854
+  },
+  "published_arms_halved_unit": {
+   "base": 40.48165866301418,
+   "carve_out_six_hour_rule": 41.097454755307254,
+   "full_window_earliest_metered": 62.35864655647059,
+   "unity_attribution": 66.36756431553927
+  }
+ },
+ "published_bound_GBPm": [
+  40.5,
+  66.4
+ ],
+ "cells_below_published_floor": 180,
+ "cells_inside_published_bound": 161,
+ "cells_above_published_ceiling": 739,
+ "distribution": {
+  "q25": 61.489936035688004,
+  "median": 88.88372088698922,
+  "q75": 125.09681892401608,
+  "p95": 232.07113234658843
+ },
+ "base_cell_percentile": 38.98148148148148,
+ "per_window": {
+  "delivery_year_start": [
+   59.31198012197909,
+   143.83052660312518
+  ],
+  "delivery_year_plus1": [
+   51.39192634754583,
+   108.82674848423943
+  ],
+  "delivery_year_end": [
+   51.43157869277378,
+   109.01917016151023
+  ],
+  "register_expected_start": [
+   0.0,
+   0.0
+  ],
+  "first_material_output": [
+   81.19394093324206,
+   242.06709429255983
+  ],
+  "earliest_metered": [
+   81.29052158142382,
+   242.28281980946812
+  ]
+ },
+ "floor_excluding_empty_windows": {
+  "value": 51.39192634754583,
+  "cell": {
+   "D_window": "delivery_year_plus1",
+   "D_carve_out": "none",
+   "D_price_series": "mid_halfhourly_volume_weighted",
+   "D_indexation": "q75",
+   "D_attribution": "contracted_over_registry_gencap",
+   "D_quantity": "no_divide_MWh_per_SP"
+  }
+ },
+ "halved_full_product_range": [
+  0.0,
+  121.14140990473406
+ ],
+ "premium": {
+  "claims": [
+   {
+    "paper": "UK-7",
+    "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+    "n_cells_evaluated": 1080,
+    "n_cells_admissible": 1080,
+    "n_cells_in_product": 2160,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "minimum",
+    "value": 0.0,
+    "winning_cell": {
+     "D_window": "register_expected_start",
+     "D_carve_out": "none",
+     "D_price_series": "imrp_hourly",
+     "D_indexation": "median",
+     "D_attribution": "contracted_over_repd_nameplate",
+     "D_quantity": "no_divide_MWh_per_SP"
+    },
+    "winning_cell_label": "D_window=register_expected_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=contracted_over_repd_nameplate | D_quantity=no_divide_MWh_per_SP"
+   },
+   {
+    "paper": "UK-7",
+    "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+    "n_cells_evaluated": 1080,
+    "n_cells_admissible": 1080,
+    "n_cells_in_product": 2160,
+    "n_cells_skipped": 0,
+    "derived_by": "candidate_space.py v1.0",
+    "extreme": "maximum",
+    "value": 242.28281980946812,
+    "winning_cell": {
+     "D_window": "earliest_metered",
+     "D_carve_out": "zero_all_negative_hours",
+     "D_price_series": "imrp_hourly",
+     "D_indexation": "q25",
+     "D_attribution": "unity",
+     "D_quantity": "no_divide_MWh_per_SP"
+    },
+    "winning_cell_label": "D_window=earliest_metered | D_carve_out=zero_all_negative_hours | D_price_series=imrp_hourly | D_indexation=q25 | D_attribution=unity | D_quantity=no_divide_MWh_per_SP"
+   }
+  ],
+  "min": {
+   "value": 0.0,
+   "winning_cell": {
+    "D_window": "register_expected_start",
+    "D_carve_out": "none",
+    "D_price_series": "imrp_hourly",
+    "D_indexation": "median",
+    "D_attribution": "contracted_over_repd_nameplate",
+    "D_quantity": "no_divide_MWh_per_SP"
+   },
+   "winning_cell_label": "D_window=register_expected_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=contracted_over_repd_nameplate | D_quantity=no_divide_MWh_per_SP"
+  },
+  "max": {
+   "value": 242.28281980946812,
+   "winning_cell": {
+    "D_window": "earliest_metered",
+    "D_carve_out": "zero_all_negative_hours",
+    "D_price_series": "imrp_hourly",
+    "D_indexation": "q25",
+    "D_attribution": "unity",
+    "D_quantity": "no_divide_MWh_per_SP"
+   },
+   "winning_cell_label": "D_window=earliest_metered | D_carve_out=zero_all_negative_hours | D_price_series=imrp_hourly | D_indexation=q25 | D_attribution=unity | D_quantity=no_divide_MWh_per_SP"
+  },
+  "n_cells_evaluated": 1080,
+  "n_cells_admissible": 1080,
+  "n_cells_in_product": 2160,
+  "n_cells_skipped": 0,
+  "skipped_reasons": {},
+  "star_comparison": {
+   "base_cell": "D_window=delivery_year_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=contracted_over_repd_nameplate | D_quantity=no_divide_MWh_per_SP",
+   "n_star_cells_evaluated": 17,
+   "n_product_cells_evaluated": 1080,
+   "star_share_of_space": 0.01574074074074074,
+   "star_min": 0.0,
+   "star_min_cell": "D_window=register_expected_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=contracted_over_repd_nameplate | D_quantity=no_divide_MWh_per_SP",
+   "star_max": 132.73512863107854,
+   "star_max_cell": "D_window=delivery_year_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=unity | D_quantity=no_divide_MWh_per_SP",
+   "true_min": 0.0,
+   "true_min_cell": "D_window=register_expected_start | D_carve_out=none | D_price_series=imrp_hourly | D_indexation=median | D_attribution=contracted_over_repd_nameplate | D_quantity=no_divide_MWh_per_SP",
+   "true_max": 242.28281980946812,
+   "true_max_cell": "D_window=earliest_metered | D_carve_out=zero_all_negative_hours | D_price_series=imrp_hourly | D_indexation=q25 | D_attribution=unity | D_quantity=no_divide_MWh_per_SP",
+   "true_min_outside_star": false,
+   "true_max_outside_star": true,
+   "min_understated_by": 0.0,
+   "max_understated_by": 109.54769117838958
+  }
+ },
+ "space": {
+  "tool": "candidate_space.py",
+  "version": "1.0",
+  "paper": "UK-7",
+  "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+  "sources": [
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+    "sha256": "ae589038e16e9e1782e7380bd454ebed72dfc54ee1a47bdbbb0756aec4e18396",
+    "audited": true,
+    "alias": "a2",
+    "n_lines": 247
+   },
+   {
+    "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/common.py",
+    "sha256": "a4fb8076caada59cd7d3ae90f13ba85cf3587b2b27a8f30f5bff577998978c08",
+    "audited": true,
+    "alias": "common",
+    "n_lines": 95
+   }
+  ],
+  "dimensions": [
+   {
+    "name": "D_window",
+    "role": "grid",
+    "n_levels": 6,
+    "levels": [
+     "delivery_year_start",
+     "delivery_year_plus1",
+     "delivery_year_end",
+     "register_expected_start",
+     "first_material_output",
+     "earliest_metered"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 34,
+      "detail": "WINDOWS",
+      "source_line": "WINDOWS = [\"delivery_year_start\", \"delivery_year_plus1\", \"delivery_year_end\","
+     }
+    ]
+   },
+   {
+    "name": "D_carve_out",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "none",
+     "zero_ge6h_episodes",
+     "zero_all_negative_hours"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 32,
+      "detail": "CARVE",
+      "source_line": "CARVE = [\"none\", \"zero_ge6h_episodes\", \"zero_all_negative_hours\"]"
+     }
+    ]
+   },
+   {
+    "name": "D_price_series",
+    "role": "grid",
+    "n_levels": 3,
+    "levels": [
+     "imrp_hourly",
+     "mid_halfhourly_volume_weighted",
+     "imrp_daily_simple_mean"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 31,
+      "detail": "PRICE_SERIES",
+      "source_line": "PRICE_SERIES = [\"imrp_hourly\", \"mid_halfhourly_volume_weighted\", \"imrp_daily_simple_mean\"]"
+     }
+    ]
+   },
+   {
+    "name": "D_indexation",
+    "role": "grid",
+    "n_levels": 5,
+    "levels": [
+     "median",
+     "mean",
+     "q25",
+     "q75",
+     "desnz_dual_basis"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 30,
+      "detail": "IDX_EST",
+      "source_line": "IDX_EST = [\"median\", \"mean\", \"q25\", \"q75\", \"desnz_dual_basis\"]"
+     }
+    ]
+   },
+   {
+    "name": "D_attribution",
+    "role": "grid",
+    "n_levels": 4,
+    "levels": [
+     "contracted_over_repd_nameplate",
+     "unity",
+     "contracted_over_registry_gencap",
+     "contracted_over_observed_peak"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 27,
+      "detail": "ATTRIB",
+      "source_line": "ATTRIB = {\"contracted_over_repd_nameplate\": 454.0 / 1075.0, \"unity\": 1.0,"
+     }
+    ]
+   },
+   {
+    "name": "D_quantity",
+    "role": "grid",
+    "n_levels": 2,
+    "levels": [
+     "divide_by_2_MW_to_MWh",
+     "no_divide_MWh_per_SP"
+    ],
+    "runtime_derived": false,
+    "provenance": [
+     {
+      "extractor": "module_literal",
+      "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
+      "lineno": 33,
+      "detail": "QCONV",
+      "source_line": "QCONV = {\"divide_by_2_MW_to_MWh\": 0.5, \"no_divide_MWh_per_SP\": 1.0}"
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "name": "divide_by_2_requires_a_field_the_source_does_not_publish",
+    "kind": "not_published",
+    "reason": "the divide-by-2 level requires B1610 `quantity` to be average power in MW over the settlement period. The Elexon Insights B1610 stream does not publish that quantity: the field is metered energy in MWh per half-hour settlement period, pinned by the data's own ceiling (Seagreen's plant-level simultaneous maximum is 536.27 raw units against the 537.5 MWh a 1,075 MW plant exports in half an hour, with zero periods above it in four years, and three per-BMU maxima sit at 0.95 to 0.98 of generationCapacity x 0.5). See attacks/ENVELOPE-CHECK.md Part 1.3.",
+    "kind_meaning": "the source data does not publish the quantity the pair requires, at that granularity",
+    "n_cells_excluded": 1080
+   }
+  ],
+  "counts": {
+   "n_product": 2160,
+   "n_admissible": 1080,
+   "n_inadmissible": 1080,
+   "n_strata": 1,
+   "n_admissible_x_strata": 1080,
+   "n_star_cells": 18
+  },
+  "dismissed": {
+   "levels:5253d6a166": "the two anchorings of the synthetic claim-TRUE control's raw field (q as MW per SP at 200/h, q as MWh per SP at 100/h); a control harness that never touches the real register, run so the control's outcome cannot be an artefact of which convention the synthetic is written in",
+   "levels:b1318830b2": "the 24 hours of a day inside synth_true_control's calendar builder; an index over the synthetic control's own clock, not a level of anything the premium reads",
+   "name:AR3_PROJECTS": "the four AR3 plants are the aggregation index the vintage total sums over, that is the estimand's own definition, not a specification choice; dropping a plant names a different vintage",
+   "kw:strike_2012": "the awarded 2012-real strike prices of the four plants, read from the auction outcomes and verified against lccc_auction_outcomes.csv; data, not a specification",
+   "kw:delivery_year": "the scheduled delivery year of each contract, a register fact that the D_window dimension consumes rather than varies",
+   "kw:contract_MW": "the contracted capacity of each plant; the numerator of the attribution share, whose choices are the D_attribution levels",
+   "kw:nameplate_MW": "the REPD nameplate of each plant; the denominator of the attribution share, whose choices are the D_attribution levels",
+   "kw:repd_status": "the REPD build status label of each plant; carried for reporting and the Operational-plant selection of Part 1, entering no formula of the premium",
+   "kw:columns": "pandas rename() target names for the price panel columns; naming, not a specification",
+   "kw:on": "the merge keys joining the price and index panels to the plant-hour panel; plumbing, not a level",
+   "kw:how": "the pandas merge join type; plumbing, not a level",
+   "kw:subset": "the dropna and drop_duplicates subsets in the indexation build; plumbing, not a level",
+   "kw:parse_dates": "the pandas date-parsing column list in the CSV loaders; plumbing, not a level"
+  },
+  "audit_off_reasons": {},
+  "unclaimed_constructs": [],
+  "limitations": {
+   "L1": "Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.",
+   "L2": "Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.",
+   "L3": "Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.",
+   "L4": "Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.",
+   "L5": "Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.",
+   "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
+  }
+ },
+ "runtime_s": 2.0
+}

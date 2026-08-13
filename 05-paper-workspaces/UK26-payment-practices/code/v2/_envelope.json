@@ -308,6 +308,56 @@
     ]
   },
   "envelope_degenerate": true,
+  "inert_dimensions": {
+    "raised_by": "candidate_space.InertDimensionError on extremes()",
+    "adjudication": "GENUINE DEGENERACY for both dimensions; neither is a dead branch",
+    "acknowledged": {
+      "D_metric": "GENUINE DEGENERACY, not a dead branch. The level is consumed: METRICS selects the D_ column inside headline_from_sets, and the four cells above are four runs the pipeline itself recorded, with four distinct deterioration witnesses (share 0.545455, 0.490909, 0.527273, 0.527273; mean placement 0.516664, 0.530590, 0.522280, 0.545136). The silence leg (03_attack_cessation.py leg 1d, re-expressed as silence.silence_cell) takes no metric argument at all: its inputs are the filing calendar, the event dates, the cohort window, the sector map and the seven SIL_DIMS cut coordinates. A per-filing-timeliness metric cannot enter a statistic computed from whether a filing exists.",
+      "D_cutoff": "GENUINE DEGENERACY, not a dead branch. The level is consumed: cutoff_mode selects the control valuation date L inside common.build_matched_sets, and moving it moves the pipeline's own deterioration statistic (pct_late share 0.490909 at last_filing against 0.527273 at event). The silence leg never calls build_matched_sets: it assembles its controls directly from the control pool by duty, cohort and sector, and evaluates every side at the event date. There is no matched-set cutoff for the level to select."
+    },
+    "liveness_evidence": {
+      "witness_statistic": "the pipeline's own deterioration statistic at the same four cells: share exceeding the control median, and mean placement",
+      "sources": [
+        "results/headline.json metrics[m].headline (D_cutoff=last_filing)",
+        "results/attack_cessation.json naive_event_cutoff[m] (D_cutoff=event)"
+      ],
+      "per_cell": {
+        "D_metric=avg_days | D_cutoff=event": {
+          "k_exceed": 29,
+          "n_events": 55,
+          "share": 0.5272727272727272,
+          "mean_placement": 0.5222797022887601,
+          "median_paired_diff": 1.0
+        },
+        "D_metric=avg_days | D_cutoff=last_filing": {
+          "k_exceed": 30,
+          "n_events": 55,
+          "share": 0.5454545454545454,
+          "mean_placement": 0.5166640838666545,
+          "median_paired_diff": 0.5
+        },
+        "D_metric=pct_late | D_cutoff=event": {
+          "k_exceed": 29,
+          "n_events": 55,
+          "share": 0.5272727272727272,
+          "mean_placement": 0.5451358572599442,
+          "median_paired_diff": 0.5
+        },
+        "D_metric=pct_late | D_cutoff=last_filing": {
+          "k_exceed": 27,
+          "n_events": 55,
+          "share": 0.4909090909090909,
+          "mean_placement": 0.5305899713699468,
+          "median_paired_diff": 0.0
+        }
+      },
+      "n_distinct_witnesses_of_4": 4,
+      "dimension_moves_the_pipeline": {
+        "D_metric": true,
+        "D_cutoff": true
+      }
+    }
+  },
   "star_comparison": {
     "base_cell": "D_metric=avg_days | D_cutoff=last_filing",
     "n_star_cells_evaluated": 3,

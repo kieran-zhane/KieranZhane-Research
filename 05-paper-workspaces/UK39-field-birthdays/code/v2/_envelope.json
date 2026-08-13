@@ -377,6 +377,137 @@
    "n_post": 36
   }
  },
+ "base_cell_tie": {
+  "certificate": {
+   "envelope": [
+    71.2102,
+    -1.8915,
+    69.3187,
+    35,
+    36
+   ],
+   "pipeline_A1": [
+    71.2102,
+    -1.8915,
+    69.3187,
+    35,
+    36
+   ],
+   "max_abs_difference": 0.0
+  },
+  "french": {
+   "envelope": [
+    97.8606,
+    -1.5133,
+    96.3473,
+    36,
+    36
+   ],
+   "pipeline_A1": [
+    97.8606,
+    -1.5133,
+    96.3473,
+    36,
+    36
+   ],
+   "max_abs_difference": 0.0
+  },
+  "dutch": {
+   "envelope": [
+    99.3376,
+    -1.3312,
+    98.0064,
+    36,
+    36
+   ],
+   "pipeline_A1": [
+    99.3376,
+    -1.3312,
+    98.0064,
+    36,
+    36
+   ],
+   "max_abs_difference": 0.0
+  }
+ },
+ "inert_dimension_adjudication": {
+  "dimension": "D_split",
+  "verdict": "GENUINE DEGENERACY",
+  "acknowledged_on": [
+   "D1",
+   "G",
+   "witness_abs"
+  ],
+  "how_established": "each non-documented branch of split_month() is executed and its computed month checked against a03's own rule_a/rule_b/rule_c called directly on the same series; the run aborts if they disagree",
+  "all_rules_return_documented_month": true,
+  "per_series": {
+   "certificate|mains_gas_flag_Y_by_month": {
+    "documented": "2014-12",
+    "envelope": {
+     "documented": "2014-12",
+     "R-a": "2014-12",
+     "R-b": "2014-12",
+     "R-c": "2014-12"
+    },
+    "a03_own": {
+     "R-a": "2014-12",
+     "R-b": "2014-12",
+     "R-c": "2014-12"
+    },
+    "envelope_matches_a03": true,
+    "all_rules_equal_documented": true
+   },
+   "certificate|populated_by_month": {
+    "documented": "2014-12",
+    "envelope": {
+     "documented": "2014-12",
+     "R-a": "2014-12",
+     "R-b": "2014-12",
+     "R-c": "2014-12"
+    },
+    "a03_own": {
+     "R-a": "2014-12",
+     "R-b": "2014-12",
+     "R-c": "2014-12"
+    },
+    "envelope_matches_a03": true,
+    "all_rules_equal_documented": true
+   },
+   "french|populated_by_month": {
+    "documented": "2021-07",
+    "envelope": {
+     "documented": "2021-07",
+     "R-a": "2021-07",
+     "R-b": "2021-07",
+     "R-c": "2021-07"
+    },
+    "a03_own": {
+     "R-a": "2021-07",
+     "R-b": "2021-07",
+     "R-c": "2021-07"
+    },
+    "envelope_matches_a03": true,
+    "all_rules_equal_documented": true
+   },
+   "dutch|populated_by_month": {
+    "documented": "2021-01",
+    "envelope": {
+     "documented": "2021-01",
+     "R-a": "2021-01",
+     "R-b": "2021-01",
+     "R-c": "2021-01"
+    },
+    "a03_own": {
+     "R-a": "2021-01",
+     "R-b": "2021-01",
+     "R-c": "2021-01"
+    },
+    "envelope_matches_a03": true,
+    "all_rules_equal_documented": true
+   }
+  },
+  "scope_note": "this is the demonstration field of each register. A3's own verdict over ALL attributed candidate fields is WEAKENED (m=2), so the agreement is a property of the demonstration series, not of every field in every register"
+ },
  "D1": {
   "claims": [
    {

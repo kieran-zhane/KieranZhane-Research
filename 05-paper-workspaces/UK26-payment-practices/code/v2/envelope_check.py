@@ -128,11 +128,115 @@ print(f"  GATE {'PASSES' if gate_ok else 'FAILS'}")
 if not gate_ok:
     sys.exit(1)
 
+# ------------------------------------------------- INERT-DIMENSION LIVENESS
+# Both dimensions are inert on this statistic, and the shared enumerator
+# refuses an inert dimension until the author says which of two things it is:
+# a DEAD BRANCH, where the statistic compares against a level the dimension
+# never takes and the space silently collapses, or a GENUINE DEGENERACY,
+# where the levels are real and consumed but this particular quantity does
+# not depend on them. The discriminator is whether the pipeline itself moves
+# under the levels. It does, and the evidence below is the pipeline's own
+# recorded output, not a claim made here.
+#
+# Every one of the four cells is a cell the pipeline actually ran, and each
+# wrote a deterioration statistic:
+#   D_cutoff=last_filing  ->  results/headline.json, metrics[m].headline
+#                             (02_headline.py, build_matched_sets default)
+#   D_cutoff=event        ->  results/attack_cessation.json,
+#                             naive_event_cutoff[m] (leg 1b, line 74)
+# with m ranging over D_metric at 03_attack_cessation.py:76. If a level were
+# dead in UK-22's sense these four records would be one record repeated.
+DIM = {d.name: list(d.levels) for d in space.dimensions}
+HEAD = json.load(open(WS / "results" / "headline.json"))
+CESS = json.load(open(WS / "results" / "attack_cessation.json"))
+
+
+def deterioration_witness(metric, cutoff):
+    """The pipeline's own deterioration statistic at one (metric, cutoff)."""
+    if cutoff == "last_filing":
+        return HEAD["metrics"][metric]["headline"]
+    return CESS["naive_event_cutoff"][metric]
+
+
+print()
+print("=" * 72)
+print("LIVENESS: are the two levels of each dimension actually consumed?")
+print("=" * 72)
+witness = {}
+for _m in DIM["D_metric"]:
+    for _c in DIM["D_cutoff"]:
+        w = deterioration_witness(_m, _c)
+        witness[f"D_metric={_m} | D_cutoff={_c}"] = {
+            "k_exceed": w["k_exceed"], "n_events": w["n_events"],
+            "share": w["share"], "mean_placement": w["mean_placement"],
+            "median_paired_diff": w["median_paired_diff"]}
+        print(f"  D_metric={_m:9s} D_cutoff={_c:11s}  "
+              f"share {w['share']:.6f}  mean_placement {w['mean_placement']:.6f}")
+
+# A dimension is LIVE if, holding the other fixed, moving it moves the
+# pipeline's deterioration statistic somewhere. This is the same pairwise
+# test the enumerator applies, run against a quantity the levels do reach.
+def _moves(dim):
+    other = "D_cutoff" if dim == "D_metric" else "D_metric"
+    lv, ov = DIM[dim], DIM[other]
+    for o in ov:
+        vals = set()
+        for x in lv:
+            m, c = (x, o) if dim == "D_metric" else (o, x)
+            w = deterioration_witness(m, c)
+            vals.add((round(w["share"], 12), round(w["mean_placement"], 12)))
+        if len(vals) > 1:
+            return True
+    return False
+
+
+liveness = {d: _moves(d) for d in ("D_metric", "D_cutoff")}
+n_distinct_witness = len({(v["share"], v["mean_placement"])
+                          for v in witness.values()})
+print(f"  distinct deterioration witnesses across the four cells: "
+      f"{n_distinct_witness} of 4")
+for d, ok in liveness.items():
+    print(f"  {d}: level consumed by the pipeline -> {ok}")
+if not all(liveness.values()) or n_distinct_witness < 4:
+    print("  LIVENESS FAILS: a level may be dead. Refusing to acknowledge "
+          "the inert dimensions as a genuine degeneracy.")
+    sys.exit(1)
+print("  Both dimensions are LIVE elsewhere in the pipeline. Their inertness "
+      "on the silence statistic is therefore case 2, a genuine degeneracy.")
+
+# The reasons handed to the enumerator. Each states where the level IS
+# consumed, and why the silence leg cannot reach it.
+INERT_OK = {
+    "D_metric":
+        "GENUINE DEGENERACY, not a dead branch. The level is consumed: "
+        "METRICS selects the D_ column inside headline_from_sets, and the "
+        "four cells above are four runs the pipeline itself recorded, with "
+        "four distinct deterioration witnesses (share 0.545455, 0.490909, "
+        "0.527273, 0.527273; mean placement 0.516664, 0.530590, 0.522280, "
+        "0.545136). The silence leg (03_attack_cessation.py leg 1d, "
+        "re-expressed as silence.silence_cell) takes no metric argument at "
+        "all: its inputs are the filing calendar, the event dates, the "
+        "cohort window, the sector map and the seven SIL_DIMS cut "
+        "coordinates. A per-filing-timeliness metric cannot enter a "
+        "statistic computed from whether a filing exists.",
+    "D_cutoff":
+        "GENUINE DEGENERACY, not a dead branch. The level is consumed: "
+        "cutoff_mode selects the control valuation date L inside "
+        "common.build_matched_sets, and moving it moves the pipeline's own "
+        "deterioration statistic (pct_late share 0.490909 at last_filing "
+        "against 0.527273 at event). The silence leg never calls "
+        "build_matched_sets: it assembles its controls directly from the "
+        "control pool by duty, cohort and sector, and evaluates every side "
+        "at the event date. There is no matched-set cutoff for the level to "
+        "select.",
+}
+
 # ---------------------------------------------------------------- evaluation
 # One fresh recomputation per cell. The cell's coordinates are applied at
 # every point the pipeline consumes them; the silence leg consumes neither
-# D_metric nor D_cutoff (see module docstring), so equality across the four
-# recomputations is the measured finding, not an assumption.
+# D_metric nor D_cutoff (see module docstring and the liveness block above),
+# so equality across the four recomputations is the measured finding, not an
+# assumption.
 _memo = {}
 
 
@@ -158,7 +262,7 @@ print("EXTREMES OVER THE DERIVED SPACE (4 cells)")
 print("=" * 72)
 results = {}
 for qid, qname, fn in QUANTITIES:
-    res = space.extremes(fn)
+    res = space.extremes(fn, inert_ok=INERT_OK)
     results[qid] = res
     for claim in res.claims():
         print(f"  {qid} {claim['extreme']}: {claim['value']:.6f} "
@@ -196,6 +300,24 @@ out = {
         } for cell in space.cells},
     "extremes": {qid: results[qid].claims() for qid, _, _ in QUANTITIES},
     "envelope_degenerate": bool(flat),
+    "inert_dimensions": {
+        "raised_by": "candidate_space.InertDimensionError on extremes()",
+        "adjudication": "GENUINE DEGENERACY for both dimensions; neither is a "
+                        "dead branch",
+        "acknowledged": INERT_OK,
+        "liveness_evidence": {
+            "witness_statistic": "the pipeline's own deterioration statistic "
+                                 "at the same four cells: share exceeding the "
+                                 "control median, and mean placement",
+            "sources": ["results/headline.json metrics[m].headline "
+                        "(D_cutoff=last_filing)",
+                        "results/attack_cessation.json naive_event_cutoff[m] "
+                        "(D_cutoff=event)"],
+            "per_cell": witness,
+            "n_distinct_witnesses_of_4": n_distinct_witness,
+            "dimension_moves_the_pipeline": liveness,
+        },
+    },
     "star_comparison": star,
     "thresholds_outside_the_space": {
         "SILENCE_DAYS": {"value": 365, "site": "common.py:59"},

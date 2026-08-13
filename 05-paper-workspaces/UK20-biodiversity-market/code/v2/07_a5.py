@@ -7,7 +7,6 @@ code/09_ladder_attack.py, and recomputes the geography-imputed cut in each cell.
 Controls first.
 """
 import json
-import pickle
 import sys
 import time
 from pathlib import Path
@@ -22,8 +21,8 @@ import build_synth as B  # noqa: E402
 
 SEED = 0
 t0 = time.time()
-CACHE = Path("/private/tmp/claude-501/-Users-kieranzhane-Desktop-Desktop---Kieran-s-MacBook-Air-Portfolio-Summer-2026-Research/a17ac252-ae41-477b-a41c-7db93c05ed9c/scratchpad/uk20_geo.pkl")
-geo = pickle.loads(CACHE.read_bytes())
+import geo_cache as GC  # noqa: E402
+geo = GC.load_geo()
 ALLOCS = geo.allocs.drop_duplicates(["ref", "dev_ref"])
 lads = pd.read_parquet(L.PROC / "lads.parquet")
 

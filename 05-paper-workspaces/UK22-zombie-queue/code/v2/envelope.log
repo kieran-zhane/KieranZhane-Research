@@ -1,0 +1,97 @@
+PIPELINE TIE-IN (must all pass before any cell is enumerated)
+  [PASS] headline 15.52 (no carve, no age cut): statistic 15.517620 pc against stored 15.518 pc
+  [PASS] strict detector 12.87 (grp_addr at the anchor): statistic 12.870155 pc against stored 12.870 pc
+  [PASS] primary detector 7.44 (grp_any at the anchor): statistic 7.438281 pc against stored 7.438 pc
+  [PASS] maximal detector 4.17 (grp_any_open): statistic 4.167605 pc against stored 4.168 pc
+  [PASS] age >= 3 share (no carve): statistic 11.394990 pc against stored 11.395 pc
+  [PASS] age >= 5 share (no carve): statistic 4.659436 pc against stored 4.659 pc
+  [PASS] joint attack (grp_any at the anchor, age >= 3): statistic 5.702507 pc against stored 5.703 pc
+  [PASS] addr-filter sensitivity at k=10 (grp_addr rebuilt): statistic 15.404077 pc against stored 15.404 pc
+  [PASS] addr-filter sensitivity at k=20 (grp_addr rebuilt): statistic 15.001978 pc against stored 15.002 pc
+  [PASS] addr-filter sensitivity at k=50 (grp_addr rebuilt): statistic 12.870155 pc against stored 12.870 pc
+  [PASS] addr-filter sensitivity at k=100 (grp_addr rebuilt): statistic 11.066103 pc against stored 11.066 pc
+  [PASS] addr-filter sensitivity at k=250 (grp_addr rebuilt): statistic 9.636132 pc against stored 9.636 pc
+  [PASS] addr-filter sensitivity at k=1000 (grp_addr rebuilt): statistic 8.305731 pc against stored 8.306 pc
+  [PASS] primary, attack's own code path: 7.4382808021 against 7.4382808021 (identical to 1e-9)
+  [PASS] joint, attack's own code path: 5.7025072658 against 5.7025072658 (identical to 1e-9)
+  [PASS] primary residual GW: 51.42610 against stored 51.4261
+  anchor threshold derived from the panel: k = 50 (the unique k whose rebuilt detector equals grp_addr on every row)
+
+CANDIDATE SPACE  UK-22  --  residual thin-capacity share of contracted queue capacity
+derived by candidate_space.py v1.0; levels read off the pipeline source, not supplied
+==============================================================================
+
+SOURCES INSPECTED
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/code/common.py
+      sha256 30e7c5a3902a1bdd  154 lines  [audited]
+  /Users/kieranzhane/Desktop/Desktop - Kieran’s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK22-zombie-queue/code/04_attack.py
+      sha256 5937cfcdd9bafd4a  336 lines  [audited]
+
+DIMENSIONS DISCOVERED
+  D_thin  (2 levels, grid)  [runtime-derived, L3]
+      levels: ['TIER_A', 'THIN']
+      from  common.py:93 via data_derived (the two thin definitions common.py defines: TIER_A alone, and THIN which it sets to TIER_A union TIER_B. Anchored on TIER_A because the union is a set BitOr the extractor cannot resolve. [runtime-derived, limitation L3])  ->  TIER_A = {"NO ACCOUNTS FILED", "DORMANT"}
+  D_carve  (5 levels, grid)  [runtime-derived, L3]
+      levels: ['grp_addr', 'grp_addr_open', 'grp_any', 'grp_any_open', 'grp_stem']
+      from  04_attack.py:90 via data_derived (every grp_ detector 02_build_panel.py assigns onto the panel; the paper's ATTACK 1 loop reports three of them, so two are unreachable by its star [runtime-derived, limitation L3])  ->  for label, col in [("strict", "grp_addr"), ("primary", "grp_any"),
+  D_k  (6 levels, grid)
+      levels: ['10', '20', '50', '100', '250', '1000']
+      from  04_attack.py:110 via for_loop_levels (loop over `k`)  ->  for k in [10, 20, 50, 100, 250, 1000]:
+  D_age_cut  (2 levels, grid)
+      levels: ['3.0', '5.0']
+      from  04_attack.py:232 via for_loop_levels (loop over `cut`)  ->  for cut in [3.0, 5.0]:
+
+ADMISSIBILITY
+  full product over grid dimensions             120
+  - carve_column_absent [undefined]             0 excluded
+        the panel does not carry this carve-out column, so the cell cannot be evaluated
+  - k_enters_no_formula [undefined]            60 excluded
+        grp_addr_open is the concentration filter switched off by construction, grp_stem tests name stems and reads no address count, and grp_any_open is their union, so the threshold k enters no formula for these detectors and the six k-coordinates name one identical specification; the one cell kept at the panel's own fixed threshold represents it and the other five are the same cell wearing different labels
+  = ADMISSIBLE CELLS                             60
+
+WHY THIS MATTERS FOR THIS CLAIM
+  a one-at-a-time star through any base cell reaches 12 of 60 admissible cells (20.00%).
+  extremes read off that star are not bounds over the space.
+
+DISMISSED CONSTRUCTS (judged not to be dimensions)
+  kw:dtype: a numpy dtype argument
+  kw:regex: a pandas string-replace flag
+  kw:side: a searchsorted tie rule
+  levels:050029a81b: a 200-draw bootstrap loop, resampling not specification
+  levels:ec2616e557: the two thin sub-groups of the behavioural leg, a reporting split of the same panel rather than a specification of the share
+  name:BANDS: capacity bands for a descriptive breakdown table, not an estimator choice
+  name:BIG_ACCOUNTS: the capitalised-filer vocabulary feeding the group detectors; it defines D_carve's inputs rather than varying alongside it
+  name:LBL: the printed labels for those bands
+  name:REPD_VINTAGES: input file vintages, fixed by the data on disk
+  name:TEC_SNAPSHOTS: input file snapshots, fixed by the data on disk
+  name:TIER_B: the second half of the thin union; D_thin already carries both definitions the taxonomy admits, so TIER_B is not a free choice
+  name:_SUFFIX: a name-normalisation suffix list used in matching, upstream of the estimand
+  name:order: a sort key for verdict strings
+  name:out: the results object's own field names
+
+WHAT THIS COUNT CANNOT SEE
+  This space is a LOWER BOUND on the true specification space.
+
+  L1  Dimensions varied outside the files added to this space are invisible. Only the sources listed in this report were parsed.
+  L2  Dimensions varied by EDITING A FILE BETWEEN RUNS are invisible: the code carries one level where the paper carries several. Source sha256 fingerprints are recorded so a reader can tell what was read.
+  L3  Levels constructed at runtime from data do not resolve statically. Dimensions built with data_derived() are flagged as runtime-derived.
+  L4  Continuous parameters are enumerated only at the values the code names, so the space is a LOWER BOUND on the true space.
+  L5  Sources added with audit=False were read for levels but not scanned for dimensions that may have been missed.
+  L6  Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions.
+
+  applicable here: 2 source(s) parsed, 0 not audited (L5), 2 runtime-derived dimension(s) (L3).
+
+UK-22 residual thin-capacity share of contracted queue capacity
+---------------------------------------------------------------
+  MINIMUM  0.686881
+      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0
+  MAXIMUM  11.395
+      winning cell:  D_thin=THIN | D_carve=grp_addr | D_k=10 | D_age_cut=3.0
+  LEAST-FAVOURABLE (min)  0.686881
+      winning cell:  D_thin=TIER_A | D_carve=grp_any_open | D_k=50 | D_age_cut=3.0
+  cells evaluated 60 of 60 admissible (120 in the full product; 0 not computable on the data)
+
+  lowest cell the paper's own attack reached, any leg: 4.1676 pc (maximal_4.17)
+  envelope minimum 0.6869 pc LIES BELOW every cell the paper's own star reached
+
+wrote code/v2/_envelope.json

@@ -152,6 +152,60 @@
   ],
   "abstract_interval_source": "E1 year-stratified, normal95, MANUSCRIPT.md Table 1"
  },
+ "base_cell_tie": {
+  "cell": "D_estimator=E1_year x D_uncertainty=normal x D_band=False",
+  "pipeline_11_headline_strat_estimate": [
+   0.5025045906243248,
+   0.4460583296911968,
+   0.5589508515574529
+  ],
+  "envelope_statistic": [
+   0.5025045906243248,
+   0.4460583296911968,
+   0.5589508515574529
+  ],
+  "max_abs_difference": 0.0,
+  "stored_results_headline_json": [
+   0.5025,
+   0.4461,
+   0.559
+  ]
+ },
+ "inert_dimension_adjudication": {
+  "dimension": "D_uncertainty",
+  "verdict": "GENUINE DEGENERACY, point functional only",
+  "acknowledged_on": [
+   "point"
+  ],
+  "live_on": [
+   "lo95",
+   "hi95"
+  ],
+  "evidence_per_estimator": {
+   "pool": {
+    "distinct_points": 1,
+    "distinct_lo95": 4,
+    "distinct_hi95": 4,
+    "lo95_spread": 0.00292,
+    "hi95_spread": 0.001355
+   },
+   "E1_year": {
+    "distinct_points": 1,
+    "distinct_lo95": 4,
+    "distinct_hi95": 4,
+    "lo95_spread": 0.007659,
+    "hi95_spread": 0.001526
+   },
+   "E2_template": {
+    "distinct_points": 1,
+    "distinct_lo95": 4,
+    "distinct_hi95": 4,
+    "lo95_spread": 0.012095,
+    "hi95_spread": 0.007444
+   }
+  },
+  "source_evidence": "a1_dominance.run_attack line 141 binds `p1, p2 = pt[est]` above the `for unc` loop at line 155; the level is consumed as the second half of the cell key on every cell"
+ },
  "share_point": [
   {
    "paper": "UK-18",

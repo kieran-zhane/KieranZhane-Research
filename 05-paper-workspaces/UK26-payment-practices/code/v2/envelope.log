@@ -57,6 +57,18 @@ VALIDATION GATE: the published carrier cell, re-proven
   GATE PASSES
 
 ========================================================================
+LIVENESS: are the two levels of each dimension actually consumed?
+========================================================================
+  D_metric=avg_days  D_cutoff=event        share 0.527273  mean_placement 0.522280
+  D_metric=avg_days  D_cutoff=last_filing  share 0.545455  mean_placement 0.516664
+  D_metric=pct_late  D_cutoff=event        share 0.527273  mean_placement 0.545136
+  D_metric=pct_late  D_cutoff=last_filing  share 0.490909  mean_placement 0.530590
+  distinct deterioration witnesses across the four cells: 4 of 4
+  D_metric: level consumed by the pipeline -> True
+  D_cutoff: level consumed by the pipeline -> True
+  Both dimensions are LIVE elsewhere in the pipeline. Their inertness on the silence statistic is therefore case 2, a genuine degeneracy.
+
+========================================================================
 EXTREMES OVER THE DERIVED SPACE (4 cells)
 ========================================================================
   failed_share minimum: 0.509091 at D_metric=avg_days | D_cutoff=event (4 of 4 cells evaluated)
