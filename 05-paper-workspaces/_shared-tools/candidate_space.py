@@ -152,6 +152,33 @@ class CoverageError(CandidateSpaceError):
     """The statistic was computable on too few admissible cells to bound anything."""
 
 
+def _trace_extremes(paper, lo, lo_cell, hi, hi_cell) -> None:
+    """Append every computed extreme to $ENVELOPE_TRACE, if it is set.
+
+    envelope_freshness.py checks that what a paper PUBLISHES still matches what
+    its code COMPUTES. Scraping stdout for that could not work: every paper
+    prints its extremes in its own words, and a scraper that fails to recognise
+    a format reports "nothing to compare", which reads exactly like a pass. The
+    trace is emitted from the one place every envelope in the programme goes
+    through instead, so no paper can be checked by not being looked at.
+
+    Silent and no-op unless the variable is set, so ordinary runs are unchanged.
+    Never raises: a failure to write a diagnostic must not fail an analysis.
+    """
+    import os
+    path = os.environ.get("ENVELOPE_TRACE")
+    if not path:
+        return
+    try:
+        rec = {"paper": paper,
+               "min": float(lo), "min_cell": lo_cell.label(),
+               "max": float(hi), "max_cell": hi_cell.label()}
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    except Exception:
+        pass
+
+
 class InertDimensionError(CandidateSpaceError):
     """A declared dimension never moves the statistic anywhere in the space.
 
@@ -1595,6 +1622,8 @@ class CandidateSpace:
 
         min_cell = min(values, key=lambda c: values[c])
         max_cell = max(values, key=lambda c: values[c])
+        _trace_extremes(self.paper, values[min_cell], min_cell,
+                        values[max_cell], max_cell)
         return ExtremeResult(
             space=self, stratum=stratum,
             min_value=values[min_cell], min_cell=min_cell,

@@ -10,7 +10,7 @@
     "n_cells_skipped": 0,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "minimum",
-    "value": 1.2733730093036248,
+    "value": 1.2733730093036164,
     "winning_cell": {
      "D_threshold": 1,
      "D_outcome": "open_insolvency",
@@ -31,7 +31,7 @@
     "n_cells_skipped": 0,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "maximum",
-    "value": 2.133414081832327,
+    "value": 2.133414081832451,
     "winning_cell": {
      "D_threshold": 5,
      "D_outcome": "open_insolvency",
@@ -45,7 +45,7 @@
    }
   ],
   "min": {
-   "value": 1.2733730093036248,
+   "value": 1.2733730093036164,
    "winning_cell": {
     "D_threshold": 1,
     "D_outcome": "open_insolvency",
@@ -58,7 +58,7 @@
    "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=lodgement_year | D_conc_key=pc_primary_number"
   },
   "max": {
-   "value": 2.133414081832327,
+   "value": 2.133414081832451,
    "winning_cell": {
     "D_threshold": 5,
     "D_outcome": "open_insolvency",
@@ -80,17 +80,17 @@
    "n_star_cells_evaluated": 11,
    "n_product_cells_evaluated": 360,
    "star_share_of_space": 0.030555555555555555,
-   "star_min": 1.5663800358361986,
+   "star_min": 1.5663800358361304,
    "star_min_cell": "D_threshold=2 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
-   "star_max": 2.133414081832327,
+   "star_max": 2.133414081832451,
    "star_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
-   "true_min": 1.2733730093036248,
+   "true_min": 1.2733730093036164,
    "true_min_cell": "D_threshold=1 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=lodgement_year | D_conc_key=pc_primary_number",
-   "true_max": 2.133414081832327,
+   "true_max": 2.133414081832451,
    "true_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
    "true_min_outside_star": true,
    "true_max_outside_star": false,
-   "min_understated_by": 0.2930070265325737,
+   "min_understated_by": 0.293007026532514,
    "max_understated_by": 0.0
   }
  },
@@ -105,7 +105,7 @@
     "n_cells_skipped": 0,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "minimum",
-    "value": 0.16485893258590062,
+    "value": 0.16485893258588408,
     "winning_cell": {
      "D_threshold": 1,
      "D_outcome": "open_insolvency_strict",
@@ -126,7 +126,7 @@
     "n_cells_skipped": 0,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "maximum",
-    "value": 0.7257676203546488,
+    "value": 0.7257676203546457,
     "winning_cell": {
      "D_threshold": 4,
      "D_outcome": "open_insolvency",
@@ -140,7 +140,7 @@
    }
   ],
   "min": {
-   "value": 0.16485893258590062,
+   "value": 0.16485893258588408,
    "winning_cell": {
     "D_threshold": 1,
     "D_outcome": "open_insolvency_strict",
@@ -153,7 +153,7 @@
    "winning_cell_label": "D_threshold=1 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=True | D_interact=True | D_vintage_fe=transaction_type | D_conc_key=reg_addr_key"
   },
   "max": {
-   "value": 0.7257676203546488,
+   "value": 0.7257676203546457,
    "winning_cell": {
     "D_threshold": 4,
     "D_outcome": "open_insolvency",
@@ -175,18 +175,18 @@
    "n_star_cells_evaluated": 11,
    "n_product_cells_evaluated": 360,
    "star_share_of_space": 0.030555555555555555,
-   "star_min": 0.35842050423701977,
+   "star_min": 0.3584205042370028,
    "star_min_cell": "D_threshold=5 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=False | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
-   "star_max": 0.5739852131908858,
+   "star_max": 0.5739852131908929,
    "star_max_cell": "D_threshold=5 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=none | D_conc_key=reg_addr_key",
-   "true_min": 0.16485893258590062,
+   "true_min": 0.16485893258588408,
    "true_min_cell": "D_threshold=1 | D_outcome=open_insolvency_strict | D_sic_missing=True | D_intensity=True | D_interact=True | D_vintage_fe=transaction_type | D_conc_key=reg_addr_key",
-   "true_max": 0.7257676203546488,
+   "true_max": 0.7257676203546457,
    "true_max_cell": "D_threshold=4 | D_outcome=open_insolvency | D_sic_missing=True | D_intensity=True | D_interact=False | D_vintage_fe=transaction_type | D_conc_key=pc_primary_number",
    "true_min_outside_star": true,
    "true_max_outside_star": true,
-   "min_understated_by": 0.19356157165111915,
-   "max_understated_by": 0.151782407163763
+   "min_understated_by": 0.1935615716511187,
+   "max_understated_by": 0.1517824071637528
   }
  },
  "counts": {

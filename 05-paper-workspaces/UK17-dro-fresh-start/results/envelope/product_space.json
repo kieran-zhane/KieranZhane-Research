@@ -421,7 +421,7 @@
         "n_cells_skipped": 0,
         "derived_by": "candidate_space.py v1.0",
         "extreme": "minimum",
-        "value": -1605906.3475912479,
+        "value": -1605906.3344270675,
         "winning_cell": {
           "D_fit_start": "2023-01",
           "D_trend_order": 3,
@@ -446,7 +446,7 @@
         "n_cells_skipped": 0,
         "derived_by": "candidate_space.py v1.0",
         "extreme": "maximum",
-        "value": 38907.692990536074,
+        "value": 38907.69300654532,
         "winning_cell": {
           "D_fit_start": "2022-07",
           "D_trend_order": 3,
@@ -464,7 +464,7 @@
       }
     ],
     "min": {
-      "value": -1605906.3475912479,
+      "value": -1605906.3344270675,
       "winning_cell": {
         "D_fit_start": "2023-01",
         "D_trend_order": 3,
@@ -481,7 +481,7 @@
       "winning_cell_label": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)"
     },
     "max": {
-      "value": 38907.692990536074,
+      "value": 38907.69300654532,
       "winning_cell": {
         "D_fit_start": "2022-07",
         "D_trend_order": 3,
@@ -507,27 +507,27 @@
       "n_star_cells_evaluated": 19,
       "n_product_cells_evaluated": 6516,
       "star_share_of_space": 0.0029158993247391037,
-      "star_min": 6421.316895015152,
+      "star_min": 6421.316892119794,
       "star_min_cell": "D_fit_start=2015-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_02'...",
-      "star_max": 16462.467846748747,
+      "star_max": 16462.467846749143,
       "star_max_cell": "D_fit_start=2015-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "true_min": -1605906.3475912479,
+      "true_min": -1605906.3344270675,
       "true_min_cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "true_max": 38907.692990536074,
+      "true_max": 38907.69300654532,
       "true_max_cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
       "true_min_outside_star": true,
       "true_max_outside_star": true,
-      "min_understated_by": 1612327.664486263,
-      "max_understated_by": 22445.225143787327
+      "min_understated_by": 1612327.6513191874,
+      "max_understated_by": 22445.225159796177
     }
   },
   "extremes_pct": {
     "min": {
-      "value": -97.21975248460024,
+      "value": -97.21975246244321,
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)"
     },
     "max": {
-      "value": 557.791835366487,
+      "value": 557.7918368762057,
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)"
     }
   },
@@ -537,9 +537,9 @@
       "max": 11896.096188939293,
       "statement": "published claim under check, since withdrawn from the manuscript on this check's result; abstract as published: 'Across eleven one-at-a-time perturbations of the primary specification, nine counterfactual fit windows and three trend orders, the excess ranges from 2,605 to 11,896 orders.'"
     },
-    "true_min": -1605906.3475912479,
+    "true_min": -1605906.3344270675,
     "true_min_cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-    "true_max": 38907.692990536074,
+    "true_max": 38907.69300654532,
     "true_max_cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
     "true_min_below_published_min": true,
     "true_max_above_published_max": true,
@@ -548,15 +548,15 @@
     "n_cells_nonpositive": 1414,
     "share_outside_published_range": 0.5854818907305095,
     "quantiles": {
-      "0.0": -1605906.3475912479,
-      "0.01": -32109.300149711096,
-      "0.05": -16776.83763662127,
-      "0.25": 1229.7182903866287,
-      "0.5": 9259.146813162955,
-      "0.75": 12752.838595987256,
-      "0.95": 18956.37312099891,
-      "0.99": 27863.80476703702,
-      "1.0": 38907.692990536074
+      "0.0": -1605906.3344270675,
+      "0.01": -32109.300148222228,
+      "0.05": -16776.83763281129,
+      "0.25": 1229.71828765781,
+      "0.5": 9259.146813165677,
+      "0.75": 12752.838595980536,
+      "0.95": 18956.37312099954,
+      "0.99": 27863.804787466797,
+      "1.0": 38907.69300654532
     }
   },
   "published_min_cell_status": {
@@ -568,205 +568,205 @@
   "bottom_25_cells": [
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": -1605906.3475912479
+      "excess": -1605906.3344270675
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": -371179.4022036245
+      "excess": -371179.4043131862
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": -257844.84583114373
+      "excess": -257844.84395647305
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": -245058.71240929438
+      "excess": -245058.71183467156
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -57047.36155786434
+      "excess": -57047.36156075056
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -54522.74110248849
+      "excess": -54522.74111314819
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -52901.599316059204
+      "excess": -52901.59931635918
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -52517.005369403996
+      "excess": -52517.00536240678
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -52280.02193722231
+      "excess": -52280.02194513142
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -52249.82409388313
+      "excess": -52249.824093367526
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -50866.470341284745
+      "excess": -50866.47034751598
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -50818.739794777386
+      "excess": -50818.739787430604
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -46394.6514638348
+      "excess": -46394.6514679009
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -45205.80835502356
+      "excess": -45205.80834670155
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -44754.25929120279
+      "excess": -44754.259286377026
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_10',)",
-      "excess": -44681.5586010728
+      "excess": -44681.55796359117
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -44540.17655621801
+      "excess": -44540.17656509347
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -43102.639837862574
+      "excess": -43102.639842453034
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -42773.166724091236
+      "excess": -42773.166725129064
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -42011.38556501502
+      "excess": -42011.38556950915
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -41678.937739012836
+      "excess": -41678.937737352186
     },
     {
       "cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06',)",
-      "excess": -40099.118170570524
+      "excess": -40099.1181773463
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -40060.47048106369
+      "excess": -40060.47048644343
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -39612.41852471078
+      "excess": -39612.41852125822
     },
     {
       "cell": "D_fit_start=2019-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06', 'step_2023_10')",
-      "excess": -39523.19592690728
+      "excess": -39523.19593480724
     }
   ],
   "top_25_cells": [
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_02',)",
-      "excess": 33847.279365513095
+      "excess": 33847.27946862475
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": 34197.77148135301
+      "excess": 34197.77151543558
     },
     {
       "cell": "D_fit_start=2022-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": 34553.953048568335
+      "excess": 34553.953069771116
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": 34945.19664391941
+      "excess": 34945.196711907796
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": 35176.60088548108
+      "excess": 35176.600947092564
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_02',)",
-      "excess": 35650.94190204071
+      "excess": 35650.94185924952
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_02', 'step_2023_10')",
-      "excess": 36557.03619115167
+      "excess": 36557.0362029473
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_02',)",
-      "excess": 36764.47066084346
+      "excess": 36764.47064012667
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=2 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=()",
-      "excess": 36936.44504653768
+      "excess": 36936.44504660147
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": 37322.73659743363
+      "excess": 37322.73658620643
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=()",
-      "excess": 37643.823397391534
+      "excess": 37643.82335672437
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": 37675.94548885195
+      "excess": 37675.94556728092
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=()",
-      "excess": 37832.49596373633
+      "excess": 37832.495992444245
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "excess": 37959.22798791929
+      "excess": 37959.22795415206
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_10',)",
-      "excess": 38107.39596295052
+      "excess": 38107.39609642959
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_10',)",
-      "excess": 38114.96686429047
+      "excess": 38114.966848921875
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=()",
-      "excess": 38116.70435352255
+      "excess": 38116.70436280076
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=()",
-      "excess": 38222.23187851256
+      "excess": 38222.23195704475
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": 38362.291228895
+      "excess": 38362.29129301009
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_10',)",
-      "excess": 38381.38055019263
+      "excess": 38381.38053261907
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
-      "excess": 38469.0410253656
+      "excess": 38469.041086218596
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
-      "excess": 38611.74436137419
+      "excess": 38611.74435857683
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02', 'step_2023_10')",
-      "excess": 38703.42309741393
+      "excess": 38703.42304000351
     },
     {
       "cell": "D_fit_start=2023-01 | D_trend_order=2 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "excess": 38709.708894431475
+      "excess": 38709.70889433518
     },
     {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
-      "excess": 38907.692990536074
+      "excess": 38907.69300654532
     }
   ],
   "winning_cell_diagnostics": {
@@ -775,33 +775,33 @@
       "n_fit": 15,
       "p": 7,
       "resid_dof": 8,
-      "cond": 27683892262.212738,
+      "cond": 27683892261.80035,
       "converged": true,
-      "counterfactual": 1651831.3475912479,
+      "counterfactual": 1651831.3344270675,
       "actual": 45925.0,
-      "excess": -1605906.3475912479,
-      "cf_over_actual": 35.96802063345123
+      "excess": -1605906.3344270675,
+      "cf_over_actual": 35.96802034680604
     },
     "max_cell": {
       "cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
       "n_fit": 21,
       "p": 10,
       "resid_dof": 11,
-      "cond": 15414872599.978569,
+      "cond": 15414872600.214462,
       "converged": true,
-      "counterfactual": 6975.30700946393,
+      "counterfactual": 6975.306993454684,
       "actual": 45883.0,
-      "excess": 38907.692990536074,
-      "cf_over_actual": 0.1520237780760615
+      "excess": 38907.69300654532,
+      "cf_over_actual": 0.15202377772714695
     }
   },
   "subspace_cuts_labelled": [
     {
       "cut": "linear trend only",
       "n": 2188,
-      "min": -3521.522929844803,
+      "min": -3521.5229298451377,
       "min_cell": "D_fit_start=2022-07 | D_trend_order=1 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=()",
-      "max": 20297.461209851186,
+      "max": 20297.461209851106,
       "max_cell": "D_fit_start=2018-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06',)",
       "n_nonpositive": 23,
       "n_below_published_min": 43,
@@ -810,9 +810,9 @@
     {
       "cut": "long windows only (start <= 2019-01)",
       "n": 5760,
-      "min": -57047.36155786434,
+      "min": -57047.36156075056,
       "min_cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "max": 20297.461209851186,
+      "max": 20297.461209851106,
       "max_cell": "D_fit_start=2018-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06',)",
       "n_nonpositive": 1264,
       "n_below_published_min": 1641,
@@ -821,9 +821,9 @@
     {
       "cut": "long windows AND linear",
       "n": 1920,
-      "min": 3854.476610923579,
+      "min": 3854.4766109240372,
       "min_cell": "D_fit_start=2019-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "max": 20297.461209851186,
+      "max": 20297.461209851106,
       "max_cell": "D_fit_start=2018-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06',)",
       "n_nonpositive": 0,
       "n_below_published_min": 0,
@@ -832,9 +832,9 @@
     {
       "cut": "NSA series only",
       "n": 3258,
-      "min": -1605906.3475912479,
+      "min": -1605906.3344270675,
       "min_cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=on | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "max": 38709.708894431475,
+      "max": 38709.70889433518,
       "max_cell": "D_fit_start=2023-01 | D_trend_order=2 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=()",
       "n_nonpositive": 710,
       "n_below_published_min": 921,
@@ -843,9 +843,9 @@
     {
       "cut": "9x divergence guard cf < 20x actual",
       "n": 6515,
-      "min": -371179.4022036245,
+      "min": -371179.4043131862,
       "min_cell": "D_fit_start=2023-01 | D_trend_order=3 | D_month_dummies=False | D_n_harm=None | D_workdays=True | D_announce=off | D_covid=drop | D_series=DRO_NSA | D_steps=('step_2023_10',)",
-      "max": 38907.692990536074,
+      "max": 38907.69300654532,
       "max_cell": "D_fit_start=2022-07 | D_trend_order=3 | D_month_dummies=False | D_n_harm=2 | D_workdays=False | D_announce=on | D_covid=drop | D_series=DRO_SA | D_steps=('step_2023_02',)",
       "n_nonpositive": 1413,
       "n_below_published_min": 1843,
@@ -854,9 +854,9 @@
     {
       "cut": "long windows, any other dimension free",
       "n": 5760,
-      "min": -57047.36155786434,
+      "min": -57047.36156075056,
       "min_cell": "D_fit_start=2018-01 | D_trend_order=3 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_NSA | D_steps=('step_2021_06', 'step_2023_10')",
-      "max": 20297.461209851186,
+      "max": 20297.461209851106,
       "max_cell": "D_fit_start=2018-01 | D_trend_order=1 | D_month_dummies=True | D_n_harm=None | D_workdays=False | D_announce=on | D_covid=keep | D_series=DRO_SA | D_steps=('step_2021_06',)",
       "n_nonpositive": 1264,
       "n_below_published_min": 1641,
@@ -888,7 +888,7 @@
         1,
         "DRO_NSA",
         4,
-        -1605906.348,
+        -1605906.334,
         -97.2198
       ],
       [
@@ -901,7 +901,7 @@
         1,
         "DRO_NSA",
         4,
-        -371179.402,
+        -371179.404,
         -88.9896
       ],
       [
@@ -914,7 +914,7 @@
         1,
         "DRO_NSA",
         4,
-        -257844.846,
+        -257844.844,
         -84.8816
       ],
       [
@@ -1083,7 +1083,7 @@
         1,
         "DRO_SA",
         4,
-        -44681.559,
+        -44681.558,
         -49.3367
       ],
       [
@@ -1473,7 +1473,7 @@
         1,
         "DRO_NSA",
         4,
-        -34853.491,
+        -34853.492,
         -43.147
       ],
       [
@@ -2032,7 +2032,7 @@
         1,
         "DRO_NSA",
         0,
-        -29254.891,
+        -29254.89,
         -38.9132
       ],
       [
@@ -6959,7 +6959,7 @@
         1,
         "DRO_SA",
         5,
-        -12293.268,
+        -12293.267,
         -21.1311
       ],
       [
@@ -9585,7 +9585,7 @@
         0,
         "DRO_NSA",
         2,
-        -8606.655,
+        -8606.656,
         -15.7829
       ],
       [
@@ -10118,7 +10118,7 @@
         1,
         "DRO_SA",
         5,
-        -7841.414,
+        -7841.415,
         -14.5956
       ],
       [
@@ -13758,7 +13758,7 @@
         0,
         "DRO_SA",
         4,
-        -4623.349,
+        -4623.35,
         -9.154
       ],
       [
@@ -21064,7 +21064,7 @@
         1,
         "DRO_SA",
         1,
-        798.204,
+        798.205,
         1.7705
       ],
       [
@@ -26420,7 +26420,7 @@
         1,
         "DRO_SA",
         0,
-        3173.042,
+        3173.043,
         7.4293
       ],
       [
@@ -28773,7 +28773,7 @@
         1,
         "DRO_SA",
         6,
-        4026.786,
+        4026.787,
         9.6205
       ],
       [
@@ -85050,7 +85050,7 @@
         1,
         "DRO_NSA",
         0,
-        30234.714,
+        30234.713,
         192.697
       ],
       [
@@ -85128,7 +85128,7 @@
         1,
         "DRO_NSA",
         2,
-        30968.373,
+        30968.374,
         207.0545
       ],
       [
@@ -85284,7 +85284,7 @@
         1,
         "DRO_NSA",
         4,
-        34197.771,
+        34197.772,
         291.61
       ],
       [
@@ -85414,7 +85414,7 @@
         1,
         "DRO_NSA",
         4,
-        37675.945,
+        37675.946,
         456.7305
       ],
       [
@@ -85590,5 +85590,5 @@
   },
   "n_glm_fits": 6518,
   "static_p_mismatches": 0,
-  "seconds": 3.0
+  "seconds": 3.8
 }

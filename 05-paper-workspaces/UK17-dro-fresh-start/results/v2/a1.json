@@ -65,7 +65,7 @@
       "trend_order=2"
     ],
     "verdict": "OVERTURNED",
-    "seconds": 19.1
+    "seconds": 18.9
   },
   "control_true": {
     "tag": "control_true",
@@ -109,7 +109,7 @@
       "trend_order=4"
     ],
     "verdict": "SURVIVES",
-    "seconds": 19.0
+    "seconds": 18.9
   },
   "controls_pass": true,
   "admissible": true,
@@ -155,7 +155,7 @@
       "trend_order=4"
     ],
     "verdict": "SURVIVES",
-    "seconds": 19.2,
+    "seconds": 18.9,
     "cells_sorted": [
       {
         "cell": "trend_order=5",

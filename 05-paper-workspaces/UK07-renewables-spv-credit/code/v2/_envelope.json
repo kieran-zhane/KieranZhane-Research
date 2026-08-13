@@ -357,5 +357,5 @@
    "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
   }
  },
- "runtime_s": 1.9
+ "runtime_s": 2.3
 }

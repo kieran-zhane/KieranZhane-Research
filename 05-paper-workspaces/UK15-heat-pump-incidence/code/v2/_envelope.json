@@ -782,5 +782,5 @@
       "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
     ]
   ],
-  "runtime_seconds": 3.3
+  "runtime_seconds": 3.9
 }

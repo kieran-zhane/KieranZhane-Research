@@ -66,9 +66,12 @@ falsification condition is OVERTURNED if any witness moves 20 points or more or 
 register's gap falls below 40, and WEAKENED if a gap falls between 40 and 55. Over the
 whole derived space the smallest gap is 62.7885 points and the largest witness movement
 anywhere is 5.1676 points, at D_register=certificate, D_measure=populated_by_month,
-D_split=documented, D_half=89. The verdict SURVIVES is therefore attained at 2,592 of
-2,592 admissible cells, not at three. The published three cells are ordinary interior
-cells of that space rather than a favourable corner.
+D_split=documented, D_half=89. The witness envelope's other end is recorded for
+completeness: the smallest witness movement anywhere is 0.711 points. No claim rests on
+that end, since the falsification condition is one-sided and only the largest movement can
+threaten it, but the run computes both and the record carries both. The verdict SURVIVES
+is therefore attained at 2,592 of 2,592 admissible cells, not at three. The published
+three cells are ordinary interior cells of that space rather than a favourable corner.
 
 Two qualifications travel with that. First, the space's maximum is higher than anything
 the paper reports, 99.6387 against a published 99.34, so the paper's numbers are not the

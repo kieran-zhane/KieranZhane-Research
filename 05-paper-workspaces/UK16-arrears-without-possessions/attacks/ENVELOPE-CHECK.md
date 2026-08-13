@@ -39,6 +39,17 @@ to the A/B move (A + B equals the published C total on all six count items in
 all 77 quarters), so the aggregate statistics survive the perimeter critique
 and are what this envelope bounds.
 
+One consequence for anyone re-running the check. The script still evaluates the
+retired reference year, so three of the extremes it computes belong to that
+scope and are deliberately absent from this record: 8.4005 and 3.1118 on the
+severity-cut family, 0.004838 on the four-quarter window family, and 0.5297 on
+the eight-quarter one, each at D_ref_year=2009. They are withheld rather than
+overlooked. Printing them here would put figures from a retired scope back into
+circulation, which is what the withdrawal sweep exists to prevent; recording
+that they exist, and that the omission is deliberate, is the honest middle
+course between publishing them and leaving a silent gap where a reader running
+the code would find numbers this file does not mention.
+
 ## 2. Machine-readable extremes
 
 Spaces: E1 headline convention grid; E1b severity family; E2 flow-matched
