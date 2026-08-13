@@ -45,7 +45,9 @@ no global/unseeded RNG is used.
 """
 from __future__ import annotations
 
+import os
 import sys
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -158,23 +160,55 @@ def _make_estimator(kind: str, seed: int, monotone_cst: Optional[np.ndarray] = N
         return MLPClassifier(hidden_layer_sizes=(32, 16), alpha=1e-3,
                              max_iter=800, random_state=seed)
     if kind in ("gbm", "gbm_monotone"):
-        # Prefer xgboost (clean TreeExplainer support); fall back to sklearn HGB.
-        try:
-            import xgboost as xgb
-            kwargs = dict(n_estimators=300, max_depth=3, learning_rate=0.1,
-                          subsample=0.9, colsample_bytree=0.9, reg_lambda=1.0,
-                          eval_metric="logloss", random_state=seed, verbosity=0)
-            if kind == "gbm_monotone" and monotone_cst is not None:
-                # xgboost wants a tuple of {-1,0,1} aligned to feature order.
-                kwargs["monotone_constraints"] = tuple(int(v) for v in monotone_cst)
-            return xgb.XGBClassifier(**kwargs)
-        except Exception:
+        # xgboost, required. Every published gbm number in this paper is an
+        # xgboost fit, and sklearn's HistGradientBoostingClassifier is a
+        # different algorithm that produces different ones.
+        #
+        # This used to fall back to sklearn inside a bare `except Exception`,
+        # silently. On 13 August 2026 that cost a full investigation: with
+        # xgboost absent, all seven gbm reproduction checks failed while the
+        # scorecard and neural network reproduced exactly, and the envelope
+        # check reported the paper's own published figures as unreproducible.
+        # They were reproducible; the model had been swapped underneath them.
+        # A silent substitution that changes results is worse than a crash,
+        # and worst of all in a paper that promises a code release: a reader
+        # without xgboost would have got different numbers and no warning.
+        if os.environ.get("UKM3_ALLOW_SKLEARN_GBM") == "1":
+            # Explicit, opt-in, and noisy. The published numbers will not
+            # reproduce under this path and the caller has said so.
+            warnings.warn(
+                "UKM3_ALLOW_SKLEARN_GBM=1: fitting the gradient-boosted model "
+                "with sklearn HistGradientBoostingClassifier instead of "
+                "xgboost. This is NOT the published specification and no "
+                "published gbm figure will reproduce.",
+                RuntimeWarning, stacklevel=2)
             from sklearn.ensemble import HistGradientBoostingClassifier
             kwargs = dict(max_depth=3, learning_rate=0.1, max_iter=300,
                           l2_regularization=1.0, random_state=seed)
             if kind == "gbm_monotone" and monotone_cst is not None:
                 kwargs["monotonic_cst"] = np.asarray(monotone_cst, int)
             return HistGradientBoostingClassifier(**kwargs)
+
+        try:
+            import xgboost as xgb
+        except ImportError as exc:
+            raise ImportError(
+                "UK-M3's gradient-boosted model requires xgboost, and every "
+                "published gbm figure is an xgboost fit. sklearn's "
+                "HistGradientBoostingClassifier is a different algorithm and "
+                "silently substituting it reproduces none of them. Install "
+                "xgboost (pip install xgboost), or set "
+                "UKM3_ALLOW_SKLEARN_GBM=1 if you knowingly want the sklearn "
+                "fallback and accept that the published numbers will not "
+                "reproduce.") from exc
+
+        kwargs = dict(n_estimators=300, max_depth=3, learning_rate=0.1,
+                      subsample=0.9, colsample_bytree=0.9, reg_lambda=1.0,
+                      eval_metric="logloss", random_state=seed, verbosity=0)
+        if kind == "gbm_monotone" and monotone_cst is not None:
+            # xgboost wants a tuple of {-1,0,1} aligned to feature order.
+            kwargs["monotone_constraints"] = tuple(int(v) for v in monotone_cst)
+        return xgb.XGBClassifier(**kwargs)
     raise ValueError(f"unknown model kind: {kind!r}")
 
 

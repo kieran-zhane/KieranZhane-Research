@@ -84,18 +84,31 @@ Statistic: drop = bootstrap-mean survival minus crisis survival, per cell.
 outside_published = yes when the extreme lies outside the published envelope of
 that scope by more than 1e-9, in the direction stated.
 
-| scope | extreme | value | D_model | D_tau_rule | D_action_cap | D_B | n_cells | published_low | published_high | outside_published |
-|---|---|---:|---|---|---:|---:|---:|---:|---:|---|
-| full_space | minimum | 0.097074 | gbm | matched | 1 | 8 | 24 | 0.125446 | 0.429422 | yes, below by 0.028372 |
-| full_space | maximum | 0.429422 | scorecard | raw | 2 | 8 | 24 | 0.125446 | 0.429422 | no, equals published maximum |
-| matched_arm | minimum | 0.097074 | gbm | matched | 1 | 8 | 12 | 0.125446 | 0.253401 | yes, below by 0.028372 |
-| matched_arm | maximum | 0.261905 | scorecard | matched | 2 | 8 | 12 | 0.125446 | 0.253401 | yes, above by 0.008504 |
-| raw_arm | minimum | 0.170213 | gbm | raw | 1 | 8 | 12 | 0.180246 | 0.429422 | yes, below by 0.010033 |
-| raw_arm | maximum | 0.429422 | scorecard | raw | 2 | 8 | 12 | 0.180246 | 0.429422 | no, equals published maximum |
-| B10_preregistered_only | minimum | 0.108511 | gbm | matched | 1 | 10 | 12 | 0.125446 | 0.420068 | yes, below by 0.016935 |
-| B10_preregistered_only | maximum | 0.420068 | scorecard | raw | 2 | 10 | 12 | 0.125446 | 0.420068 | no, equals published maximum |
-| star_through_base_cell | minimum | 0.180246 | gbm | raw | 2 | 8 | 6 | 0.125446 | 0.429422 | no, star does not reach the true minimum |
-| star_through_base_cell | maximum | 0.429422 | scorecard | raw | 2 | 8 | 6 | 0.125446 | 0.429422 | no |
+The winning cell is given in ONE column, in the words the manuscript uses. It
+was spread across four columns until 13 August 2026, which is machine-readable
+to a person and not to the gate: the harvest looks for a single named
+winning-cell column, found none, fell back to the last column, read the prose
+there as no cell at all, and harvested nothing from the whole table. The check
+reported SKIP, correctly refusing to pass a file whose content it could not
+read. Writing the cell as D_model=gbm pairs fixed the harvest and broke the
+cross-check, because the manuscript names these cells in prose (gradient-boosted
+tree, matched rule, credit-score action alone) and the gate then demanded
+descriptors that appear nowhere in it. The vocabulary here therefore matches the
+manuscript's, which is the point: the record and the paper must be checkable
+against each other, not merely each internally tidy.
+
+| scope | extreme | value | winning cell | n_cells | published range | outside published |
+|---|---|---:|---|---:|---|---|
+| full_space | minimum | 0.097074 | gbm, matched, credit-score action alone, B 8 | 24 | 0.125446 to 0.429422 | yes, below by 0.028372 |
+| full_space | maximum | 0.429422 | scorecard, raw, full action set, B 8 | 24 | 0.125446 to 0.429422 | no, equals published maximum |
+| matched_arm | minimum | 0.097074 | gbm, matched, credit-score action alone, B 8 | 12 | 0.125446 to 0.253401 | yes, below by 0.028372 |
+| matched_arm | maximum | 0.261905 | scorecard, matched, full action set, B 8 | 12 | 0.125446 to 0.253401 | yes, above by 0.008504 |
+| raw_arm | minimum | 0.170213 | gbm, raw, credit-score action alone, B 8 | 12 | 0.180246 to 0.429422 | yes, below by 0.010033 |
+| raw_arm | maximum | 0.429422 | scorecard, raw, full action set, B 8 | 12 | 0.180246 to 0.429422 | no, equals published maximum |
+| B10_preregistered_only | minimum | 0.108511 | gbm, matched, credit-score action alone, B 10 | 12 | 0.125446 to 0.420068 | yes, below by 0.016935 |
+| B10_preregistered_only | maximum | 0.420068 | scorecard, raw, full action set, B 10 | 12 | 0.125446 to 0.420068 | no, equals published maximum |
+| star_through_base_cell | minimum | 0.180246 | gbm, raw, full action set, B 8 | 6 | 0.125446 to 0.429422 | no, star does not reach the true minimum |
+| star_through_base_cell | maximum | 0.429422 | scorecard, raw, full action set, B 8 | 6 | 0.125446 to 0.429422 | no |
 
 True full-space range [0.097074, 0.429422] against the published
 [0.125446, 0.429422]. The star through the published base cell spans

@@ -9,7 +9,7 @@
     "sources": [
       {
         "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UKM3-xai-battery/code/run_xai_temporal_gse.py",
-        "sha256": "10349af7b141fd736bcc67c2f9ca7f7a9a8dfe15898f39b396af08d0cf1e8810",
+        "sha256": "1ec9ec9dc7c26bfad735ba0b7164167377d996212a2ef5d0ea425dcf73998034",
         "audited": true,
         "alias": "T",
         "n_lines": 469
@@ -651,7 +651,7 @@
     {
       "model": "scorecard",
       "check": "tau_gfc_matched",
-      "recomputed": 0.05873742552104552,
+      "recomputed": 0.05873742552104554,
       "published": 0.05873742552104552,
       "match": true
     },
@@ -749,7 +749,7 @@
     {
       "model": "mlp",
       "check": "tau_gfc_matched",
-      "recomputed": 0.06188244697323969,
+      "recomputed": 0.061882446973239656,
       "published": 0.06188244697323969,
       "match": true
     },
@@ -761,5 +761,5 @@
       "match": true
     }
   ],
-  "runtime_s": 53.4
+  "runtime_s": 82.6
 }

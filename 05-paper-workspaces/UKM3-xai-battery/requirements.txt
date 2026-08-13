@@ -1,0 +1,18 @@
+# UK-M3 runtime dependencies.
+#
+# xgboost is REQUIRED, not optional. Every published gradient-boosted figure in
+# this paper is an xgboost fit. code/models.py previously fell back to sklearn's
+# HistGradientBoostingClassifier when xgboost was absent, silently, and on
+# 13 August 2026 that made the paper's own reproduction guard report seven of
+# its published gbm figures as unreproducible on a machine that simply lacked
+# the package. With xgboost installed every figure reproduces to within 1e-9.
+# The fallback is now opt-in via UKM3_ALLOW_SKLEARN_GBM=1 and warns loudly.
+#
+# Versions below are those under which the current published numbers were
+# verified to reproduce, on 13 August 2026. Later versions may fit differently:
+# if the reproduction guard fires, check these first.
+numpy==2.4.0
+pandas==2.3.3
+scikit-learn==1.9.0
+scipy==1.18.0
+xgboost==3.4.0
