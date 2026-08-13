@@ -326,6 +326,32 @@
   "n_admissible_x_strata": 156,
   "n_star_cells": 11
  },
+ "inert_dimension_adjudication": {
+  "dimension": "D_bins",
+  "verdict": "GENUINE DEGENERACY, delta_AUC functional only",
+  "acknowledged_on": [
+   "delta_auc"
+  ],
+  "live_on": [
+   "lr_top_bin_rr2",
+   "lr_top_bin_legacy"
+  ],
+  "source_evidence": "g2lib.regime_eval passes q to qlr (the bin cutter) and computes the AUC with wauc(s, po, ne), which takes no bin argument; a weighted AUC is a rank statistic over every cell",
+  "evidence_at_base_cell": {
+   "levels": [
+    5,
+    10
+   ],
+   "delta_auc_q5": 0.01612452528679742,
+   "delta_auc_q10": 0.01612452528679742,
+   "lr_top_rr2_q5": 13.84454731659972,
+   "lr_top_rr2_q10": 16.14245324961764,
+   "lr_top_legacy_q5": 0.22884731999266342,
+   "lr_top_legacy_q10": 0.27438700123518756,
+   "n_bins_returned_q5": 5,
+   "n_bins_returned_q10": 10
+  }
+ },
  "delta_auc": {
   "claims": [
    {

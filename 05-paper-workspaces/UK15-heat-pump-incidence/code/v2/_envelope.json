@@ -1,6 +1,7 @@
 {
   "paper": "UK-15",
   "claim": "abstract: C_IMD \"ranges from -0.024 to +0.115 across defensible specifications of the same quantity\"",
+  "claim_status": "WITHDRAWN -- quoted above only to record which claim this envelope evaluated; the paper does not assert it",
   "stated_range": [
     -0.024,
     0.115
@@ -781,5 +782,5 @@
       "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
     ]
   ],
-  "runtime_seconds": 3.4
+  "runtime_seconds": 3.3
 }

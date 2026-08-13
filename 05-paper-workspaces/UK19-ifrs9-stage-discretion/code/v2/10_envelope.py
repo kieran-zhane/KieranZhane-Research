@@ -147,14 +147,21 @@ space.dismiss("name:MEASURES",
 space.dismiss("name:OBJ",
               "the three objective measures of the same Table 3 comparison; "
               "as name:MEASURES, they parameterise a different statistic")
-space.dismiss("06_redteam_fixes.py:356",
-              "the two split-half CONSTRUCTIONS (pooled versus per-half first "
-              "stage) vary the split-half correlation, not the style share; "
-              "the style share always uses the pooled first stage in every "
-              "published cell")
-space.dismiss("06_redteam_fixes.py:360",
-              "column-drop housekeeping before a merge, not a specification "
-              "choice")
+# These two were dismissed by line number and the lines have since moved, so
+# they are re-keyed by the enumerator's content hashes, which do not drift when
+# the source is edited above them.
+space.dismiss("levels:e0da50802b",
+              "the two split-half CONSTRUCTIONS at 06_redteam_fixes.py:357. The "
+              "loop runs one analysis under the PUBLISHED pooled first stage and "
+              "again under the CORRECTED h1-only first stage, which is the "
+              "look-ahead repair that script exists to make. The published arm "
+              "is retained only to report the size of the correction. A "
+              "superseded specification known to look ahead is not a defensible "
+              "alternative, so the envelope must not range over it")
+space.dismiss("levels:d836973597",
+              "column-drop housekeeping at 06_redteam_fixes.py:361, dropping "
+              "stale style_h1 and s2_dev columns inside that same loop before "
+              "re-merging; not a specification choice")
 space.dismiss("kw:on",
               "pandas merge key plumbing, identical join keys everywhere")
 space.dismiss("kw:how",

@@ -441,6 +441,14 @@ def main() -> None:
     out = {
         "paper": "UK-15",
         "claim": space.claim,
+        # The line above quotes the abstract sentence this envelope was built to
+        # test, and that sentence is WITHDRAWN. It is reproduced here as the
+        # audit trail's record of what was evaluated, not as an assertion. This
+        # sibling key carries the marker on the adjacent line, which is how the
+        # withdrawal sweep exempts a quotation; a bare marker line inserted into
+        # the JSON would break it.
+        "claim_status": ("WITHDRAWN -- quoted above only to record which claim "
+                         "this envelope evaluated; the paper does not assert it"),
         "stated_range": list(STATED),
         "counts": space.counts(),
         "validation_gate": {"worst_abs_diff": round(float(worst), 8),

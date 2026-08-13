@@ -162,10 +162,10 @@
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/03_headline.py",
-            "sha256": "d4e94cf83f4eae3f1b1c8fccb906af1281e459a581b5192fa062ebeeb18a3270",
+            "sha256": "3cd1f71d0a2dd3adda8224ee14d6d2c1313790306a486426c33c956230f2d9f3",
             "audited": true,
             "alias": "03_headline.py",
-            "n_lines": 123
+            "n_lines": 127
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/g2_common.py",
@@ -1136,6 +1136,7 @@
           "n_star_cells": 207
         },
         "dismissed": {
+          "levels:fbba40402a": "the two deterioration thresholds, 0.0 and 0.25 basis points, looped at 03_headline.py:77. That loop sits inside the binary leg, which the source itself labels a WITHDRAWN arm: its own comment records that no claim rests on those lines and that they survive only so the script still reproduces results/headline.json. A threshold is a real specification choice in general, but the envelope must not range over an arm the paper has retracted, because doing so would put a withdrawn statistic back inside a published bound.",
           "name:BOOM": "the two boom conditioners are members of the derived conditioner set that D_conditioner_subset already enumerates; naming them again would be the same knob under a second name.",
           "name:SHOCK": "the experienced-shock conditioners are measured after the base quarter, and the pipeline's own conditioner rule excludes any column measured after the cutoff. They are outside the conditioner set by the code's own rule rather than a level of it, and the specification that uses them is reported separately in the manuscript with its own sample size.",
           "name:SPECS": "the six named specifications are six points of D_conditioner_subset, which enumerates every subset the pipeline's own curve forms. That named ladder is the star this envelope replaces.",
@@ -320945,10 +320946,10 @@
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/03_headline.py",
-            "sha256": "d4e94cf83f4eae3f1b1c8fccb906af1281e459a581b5192fa062ebeeb18a3270",
+            "sha256": "3cd1f71d0a2dd3adda8224ee14d6d2c1313790306a486426c33c956230f2d9f3",
             "audited": true,
             "alias": "03_headline.py",
-            "n_lines": 123
+            "n_lines": 127
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK38-esrb-warnings-backtest/code/g2_common.py",
@@ -321919,6 +321920,7 @@
           "n_star_cells": 207
         },
         "dismissed": {
+          "levels:fbba40402a": "the two deterioration thresholds, 0.0 and 0.25 basis points, looped at 03_headline.py:77. That loop sits inside the binary leg, which the source itself labels a WITHDRAWN arm: its own comment records that no claim rests on those lines and that they survive only so the script still reproduces results/headline.json. A threshold is a real specification choice in general, but the envelope must not range over an arm the paper has retracted, because doing so would put a withdrawn statistic back inside a published bound.",
           "name:BOOM": "the two boom conditioners are members of the derived conditioner set that D_conditioner_subset already enumerates; naming them again would be the same knob under a second name.",
           "name:SHOCK": "the experienced-shock conditioners are measured after the base quarter, and the pipeline's own conditioner rule excludes any column measured after the cutoff. They are outside the conditioner set by the code's own rule rather than a level of it, and the specification that uses them is reported separately in the manuscript with its own sample size.",
           "name:SPECS": "the six named specifications are six points of D_conditioner_subset, which enumerates every subset the pipeline's own curve forms. That named ladder is the star this envelope replaces.",

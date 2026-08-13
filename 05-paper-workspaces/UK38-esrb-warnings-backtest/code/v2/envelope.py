@@ -209,6 +209,15 @@ def make_statistic(scale, record):
 
 # ---------------------------------------------------------------- the space
 DISMISSALS = [
+    ("levels:fbba40402a",
+     "the two deterioration thresholds, 0.0 and 0.25 basis points, looped at "
+     "03_headline.py:77. That loop sits inside the binary leg, which the "
+     "source itself labels a WITHDRAWN arm: its own comment records that no "
+     "claim rests on those lines and that they survive only so the script "
+     "still reproduces results/headline.json. A threshold is a real "
+     "specification choice in general, but the envelope must not range over "
+     "an arm the paper has retracted, because doing so would put a withdrawn "
+     "statistic back inside a published bound."),
     ("name:BOOM",
      "the two boom conditioners are members of the derived conditioner set "
      "that D_conditioner_subset already enumerates; naming them again would be "

@@ -79,7 +79,7 @@
   "claims": [
    {
     "paper": "UK-7",
-    "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+    "claim": "AR3 vintage deferral premium in GBP m against the withdrawn published bound '40.5 to 66.4 m'",
     "n_cells_evaluated": 1080,
     "n_cells_admissible": 1080,
     "n_cells_in_product": 2160,
@@ -99,7 +99,7 @@
    },
    {
     "paper": "UK-7",
-    "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+    "claim": "AR3 vintage deferral premium in GBP m against the withdrawn published bound '40.5 to 66.4 m'",
     "n_cells_evaluated": 1080,
     "n_cells_admissible": 1080,
     "n_cells_in_product": 2160,
@@ -170,7 +170,7 @@
   "tool": "candidate_space.py",
   "version": "1.0",
   "paper": "UK-7",
-  "claim": "AR3 vintage deferral premium in GBP m against the published 'bounded 40.5 to 66.4 m'",
+  "claim": "AR3 vintage deferral premium in GBP m against the withdrawn published bound '40.5 to 66.4 m'",
   "sources": [
    {
     "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK07-renewables-spv-credit/code/v2/a2_premium_factorial.py",
@@ -357,5 +357,5 @@
    "L6": "Dimensions realised by mutating global state between calls, rather than by a parameter, are not visible as dimensions."
   }
  },
- "runtime_s": 2.0
+ "runtime_s": 1.9
 }

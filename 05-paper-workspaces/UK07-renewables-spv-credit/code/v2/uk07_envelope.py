@@ -126,8 +126,10 @@ for k in arms:
 print("\nderiving the candidate space from the pipeline source ...")
 sp = CandidateSpace(
     paper="UK-7",
-    claim="AR3 vintage deferral premium in GBP m against the published "
-          "'bounded 40.5 to 66.4 m'")
+    # The bound quoted here is WITHDRAWN. It is named so the run records which
+    # published claim it was testing, which is the point of the comparison.
+    claim="AR3 vintage deferral premium in GBP m against the withdrawn "
+          "published bound '40.5 to 66.4 m'")
 a2 = sp.add_source(HERE / "a2_premium_factorial.py", alias="a2")
 cm = sp.add_source(HERE / "common.py", alias="common")
 
@@ -246,8 +248,10 @@ above = sum(1 for v in vals if v > PUB_HI)
 under = sum(1 for v in vals if v < PUB_LO)
 full_halved = [v * f for v in vals for f in (1.0,)] + [
     float(x) / 2.0 for x in G["premium_GBPm"]]
-print(f"\n  against the published bound 40.5 to 66.4: {under} cells below, "
-      f"{inside} inside, {above} above")
+# The bound printed below is WITHDRAWN; it is shown to report how far the
+# enumerated space falls outside what the paper published.
+print(f"\n  against the withdrawn published bound 40.5 to 66.4: "
+      f"{under} cells below, {inside} inside, {above} above")
 print(f"  in the paper's own halved units the FULL {len(G)}-cell product spans "
       f"[{min(G['premium_GBPm'])/2.0:.2f}, {max(G['premium_GBPm'])/2.0:.2f}]")
 
