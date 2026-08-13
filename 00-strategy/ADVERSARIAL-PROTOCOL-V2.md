@@ -88,6 +88,52 @@ More agents per claim and a slower cycle. The wave-3 evidence is that the altern
 more: three rebuild rounds on one paper, each finding the same defect class in a new place,
 and a body of work whose claim-level status is unknown.
 
+## A known gap: the gate checks the record, not the instrument
+
+The submission gate's envelope check reads `attacks/ENVELOPE-CHECK.md` and confirms that the
+extremes it records appear in the manuscript beside their winning cells. That is all it does. It
+never runs the envelope script. So it cannot tell whether the script still executes, whether the
+space it derives still matches the source it audits, or whether any of the declared dimensions
+does anything at all. A paper can be gate-green with an envelope that bounds nothing.
+
+Re-running every envelope script in the programme on 13 August 2026 found this on thirteen of
+twenty-seven papers, in four classes.
+
+**The script cannot be re-run.** UK-20 hard-coded a cache path containing a session UUID into a
+per-session temp directory, so it depended on files no one else will ever have. UK-1a pointed at a
+`lodgement.parquet` present nowhere in the workspace. UK-07's write-up cited a generating script
+that does not exist. All three papers promise a code release; a referee could reproduce none of
+them.
+
+**The space no longer matches the source.** UK-11 raised `UnderEnumerationError` on eleven
+unclaimed constructs, UK-15 and UK-19 on two each, UK-38 on one. Repair rounds had changed the
+pipelines and nobody re-derived the spaces. An envelope derived from a file that has since been
+rewritten bounds nothing, however carefully it was derived at the time.
+
+**A dimension is inert because of a bug.** UK-22 carried three at once: a level string the
+dimension never took, so every cell evaluated one branch; a dimension the statistic never read;
+and a dimension applied to the wrong column, an age-in-years threshold tested against capacity in
+megawatts. Its published minimum was wrong and, worse, the manuscript cited the envelope as
+independent corroboration of the paper's own one-at-a-time sweep. The two agreed because the bug
+had collapsed the envelope onto the sweep.
+
+**A dimension is inert because the statistic genuinely does not depend on it.** UK-26's four-cell
+space is degenerate to six decimal places. UK-33's denominator changes its Kendall tau in none of
+184 paired comparisons, which is coherent for a rank statistic over six points. These are findings
+worth publishing, not defects.
+
+`candidate_space.extremes()` now raises `InertDimensionError` on any grid dimension that never
+moves the statistic. It cannot distinguish the third class from the fourth, and it does not try:
+it refuses, and the author records which it is with `inert_ok={"D_name": "reason"}`. That is the
+same discipline the enumerator already applies to under-enumeration. The remaining hole is that
+nothing yet forces the script to be re-run before a paper is called ready, so re-running every
+envelope belongs in the release check rather than in someone's memory.
+
+The general lesson is the one the whole protocol keeps relearning. A verification instrument is a
+claim like any other and needs its own falsification test. The star-shaped envelope was caught by
+building a tool; the tool's own dead branches were caught only when a paper's agent read a
+neighbouring paper's code for an unrelated reason.
+
 ## Status of existing work
 
 Waves 1 and 2 were produced under v1 with lighter review. This protocol makes no statement
