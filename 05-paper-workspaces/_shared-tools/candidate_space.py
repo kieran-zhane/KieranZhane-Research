@@ -114,7 +114,7 @@ __all__ = [
     "ExtremeResult", "SkipCell",
     "CandidateSpaceError", "HandWrittenSpaceError", "DiscoveryError",
     "UnderEnumerationError", "InadmissibilityError", "CoverageError",
-    "SpaceTooLargeError",
+    "SpaceTooLargeError", "InertDimensionError",
     "module_literal", "subscript_assign", "dict_keys", "dict_values",
     "dict_items_where", "for_loop_levels", "keyword_literals", "keyword_names",
     "arg_default", "off_level", "function_level", "assigned_subscript_keys",
@@ -150,6 +150,32 @@ class InadmissibilityError(CandidateSpaceError):
 
 class CoverageError(CandidateSpaceError):
     """The statistic was computable on too few admissible cells to bound anything."""
+
+
+class InertDimensionError(CandidateSpaceError):
+    """A declared dimension never moves the statistic anywhere in the space.
+
+    Two very different things produce this, and the tool cannot tell them
+    apart, which is why it refuses instead of guessing:
+
+    1. The statistic never reads the dimension. This is a BUG and it silently
+       shrinks the space. UK-22 shipped one: D_thin carried levels "TIER_A" and
+       "THIN", the statistic compared against "tier_A_only", and every cell fell
+       through to the union branch. All 120 cells evaluated one definition, the
+       published minimum was 4.1676 when the true one was 1.8905, and the
+       winning-cell labels named a level that had never been used. The envelope
+       appeared to corroborate the paper's own star, which is the worst way for
+       this to fail.
+
+    2. The statistic genuinely does not depend on the dimension. That is a real
+       finding and often a publishable one: UK-26's four-cell space is
+       degenerate to six decimal places because the silence leg consumes
+       neither construct, which is exactly how the paper learned its thresholds
+       sit outside every derivable space.
+
+    Acknowledge case 2 with inert_ok={"D_name": "why"}. Never use it to quiet
+    case 1: check first that the statistic actually reads the level.
+    """
 
 
 class SpaceTooLargeError(CandidateSpaceError):
@@ -1477,9 +1503,35 @@ class CandidateSpace:
         return out if limit is None else out[:limit]
 
     # ------------------------------------------------------------- evaluation
+    def _inert_dimensions(self, values: dict) -> list:
+        """Dimensions that never change the statistic, holding the rest fixed.
+
+        Compares cells pairwise within each group of otherwise-identical cells,
+        so a dimension counts as live the moment ONE such comparison moves. That
+        is deliberately the weakest possible test: anything it flags really is
+        never read, on any cell, at any level.
+        """
+        out = []
+        live = [d.name for d in self.dimensions if d.role == "grid"]
+        for dim in live:
+            seen, groups = set(), {}
+            for cell, v in values.items():
+                seen.add(repr(cell.as_dict().get(dim)))
+                rest = tuple(sorted((k, repr(x)) for k, x in cell.items()
+                                    if k != dim))
+                groups.setdefault(rest, set()).add(v)
+            # A dimension that takes one level in the evaluated cells cannot be
+            # tested this way: there is nothing to compare it against.
+            if len(seen) < 2:
+                continue
+            if all(len(vs) <= 1 for vs in groups.values()):
+                out.append(dim)
+        return out
+
     def extremes(self, statistic: Callable[[Cell], Optional[float]],
                  stratum: Optional[Cell] = None,
                  min_coverage: float = 0.5,
+                 inert_ok: Optional[dict] = None,
                  keep_values: bool = True) -> "ExtremeResult":
         """Evaluate `statistic` over every admissible cell; return true extremes.
 
@@ -1529,6 +1581,18 @@ class CandidateSpace:
                 f"{len(cells)} admissible cells ({cov:.1%}, floor "
                 f"{min_coverage:.0%}). Extremes over a fraction of the space are "
                 f"not bounds over the space. Commonest reasons: {worst}")
+        inert = self._inert_dimensions(values)
+        unclaimed = [d for d in inert if d not in (inert_ok or {})]
+        if unclaimed:
+            raise InertDimensionError(
+                f"{self.paper}: dimension(s) {', '.join(unclaimed)} never move "
+                f"the statistic anywhere in the space. Either the statistic does "
+                f"not read the level (a bug that silently shrinks the space, as "
+                f"UK-22's dead 'tier_A_only' comparison did) or the statistic "
+                f"genuinely does not depend on it (a real finding, as UK-26's "
+                f"degenerate four-cell space was). Check which, then pass "
+                f"inert_ok={{'{unclaimed[0]}': 'why'}} to acknowledge the second.")
+
         min_cell = min(values, key=lambda c: values[c])
         max_cell = max(values, key=lambda c: values[c])
         return ExtremeResult(
