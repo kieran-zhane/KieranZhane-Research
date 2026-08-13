@@ -97,7 +97,12 @@ TOT_GW = float(cur.cap_mw.sum()) / 1000
 
 def statistic(cell) -> float:
     """Residual thin capacity as a percentage of total contracted capacity."""
-    thin_mask = cur.tier.eq("A_none") if cell["D_thin"] == "tier_A_only" else cur.thin
+    # D_thin's levels are the names common.py binds, "TIER_A" and "THIN". An
+    # earlier revision compared against "tier_A_only", a string this dimension
+    # never takes, so the TIER_A branch was dead and all 120 cells evaluated the
+    # union. substance_tier maps the TIER_A categories to "A_none", so that is
+    # the mask for the strict tier.
+    thin_mask = cur.tier.eq("A_none") if cell["D_thin"] == "TIER_A" else cur.thin
     sub = cur[thin_mask & cur.cap_mw.ge(cell["D_cut"])]
     carved = float(sub.loc[sub[cell["D_carve"]].fillna(False), "cap_mw"].sum()) / 1000
     thin_gw = float(sub.cap_mw.sum()) / 1000

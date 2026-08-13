@@ -1,7 +1,7 @@
 {
  "paper": "UK-2",
  "statistic": "margin hazard ratio per 500 GBP/yr of decrease",
- "fitter_validation_worst_rel_diff": 3.629131576925656e-06,
+ "fitter_validation_worst_rel_diff": 3.6291315751086747e-06,
  "space": {
   "tool": "candidate_space.py",
   "version": "1.0",
@@ -2056,13 +2056,13 @@
    {
     "paper": "UK-2",
     "claim": "margin hazard ratio per 500 GBP/yr of decrease",
-    "n_cells_evaluated": 6393,
+    "n_cells_evaluated": 6392,
     "n_cells_admissible": 6632,
     "n_cells_in_product": 6640,
-    "n_cells_skipped": 239,
+    "n_cells_skipped": 240,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "minimum",
-    "value": 0.15634762558936482,
+    "value": 0.15634762558936707,
     "winning_cell": {
      "D_offset": "active_suppliers_soq",
      "D_margin_form": "squeeze_clip_500",
@@ -2078,13 +2078,13 @@
    {
     "paper": "UK-2",
     "claim": "margin hazard ratio per 500 GBP/yr of decrease",
-    "n_cells_evaluated": 6393,
+    "n_cells_evaluated": 6392,
     "n_cells_admissible": 6632,
     "n_cells_in_product": 6640,
-    "n_cells_skipped": 239,
+    "n_cells_skipped": 240,
     "derived_by": "candidate_space.py v1.0",
     "extreme": "maximum",
-    "value": 3469.2330699908434,
+    "value": 3469.2330699908493,
     "winning_cell": {
      "D_offset": "active_suppliers",
      "D_margin_form": "squeeze_clip_500",
@@ -2099,7 +2099,7 @@
    }
   ],
   "min": {
-   "value": 0.15634762558936482,
+   "value": 0.15634762558936707,
    "winning_cell": {
     "D_offset": "active_suppliers_soq",
     "D_margin_form": "squeeze_clip_500",
@@ -2113,7 +2113,7 @@
    "winning_cell_label": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)"
   },
   "max": {
-   "value": 3469.2330699908434,
+   "value": 3469.2330699908493,
    "winning_cell": {
     "D_offset": "active_suppliers",
     "D_margin_form": "squeeze_clip_500",
@@ -2126,40 +2126,40 @@
    },
    "winning_cell_label": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)"
   },
-  "n_cells_evaluated": 6393,
+  "n_cells_evaluated": 6392,
   "n_cells_admissible": 6632,
   "n_cells_in_product": 6640,
-  "n_cells_skipped": 239,
+  "n_cells_skipped": 240,
   "skipped_reasons": {
    "margin covariate has no variation on the retained sample": 168,
-   "the fit did not converge on the retained sample": 71
+   "the fit did not converge on the retained sample": 72
   },
   "star_comparison": {
    "base_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)",
    "n_star_cells_evaluated": 409,
-   "n_product_cells_evaluated": 6393,
-   "star_share_of_space": 0.06397622399499453,
-   "star_min": 1.0276093853005497,
+   "n_product_cells_evaluated": 6392,
+   "star_share_of_space": 0.06398623279098874,
+   "star_min": 1.027609385300543,
    "star_min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
-   "star_max": 5.471382565958053,
+   "star_max": 5.47138256595805,
    "star_max_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
-   "true_min": 0.15634762558936482,
+   "true_min": 0.15634762558936707,
    "true_min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
-   "true_max": 3469.2330699908434,
+   "true_max": 3469.2330699908493,
    "true_max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
    "true_min_outside_star": true,
    "true_max_outside_star": true,
-   "min_understated_by": 0.8712617597111849,
-   "max_understated_by": 3463.761687424885
+   "min_understated_by": 0.8712617597111759,
+   "max_understated_by": 3463.761687424891
   }
  },
  "views": {
   "FULL derived space": {
-   "n": 6393,
-   "min": 0.15634762558936482,
+   "n": 6392,
+   "min": 0.15634762558936707,
    "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
    "min_window": "drop 2021Q3..2024Q2 (12q)",
-   "max": 3469.2330699908434,
+   "max": 3469.2330699908493,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
    "max_window": "drop 2021Q2..2022Q3 (6q)",
    "n_below_1.0": 90,
@@ -2167,10 +2167,10 @@
   },
   "PAPER'S OWN SCOPE: signed + Poisson + dummy, deletions in A3's 33-member subfamily or none": {
    "n": 68,
-   "min": 1.610256400210916,
+   "min": 1.6102564002109159,
    "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(17, 8)",
    "min_window": "drop 2020Q2..2022Q1 (8q)",
-   "max": 5.822923722005036,
+   "max": 5.822923722005028,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
    "max_window": "drop 2021Q4..2022Q3 (4q)",
    "n_below_1.0": 0,
@@ -2178,21 +2178,21 @@
   },
   "signed + Poisson + dummy, over A3's FULL 414-window deletion enumeration (+ none)": {
    "n": 810,
-   "min": 1.0276093853005497,
+   "min": 1.027609385300543,
    "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 12)",
    "min_window": "drop 2021Q3..2024Q2 (12q)",
-   "max": 5.822923722005036,
+   "max": 5.822923722005028,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(23, 4)",
    "max_window": "drop 2021Q4..2022Q3 (4q)",
    "n_below_1.0": 0,
    "n_below_1.6": 6
   },
   "signed form only, every family / dummy / deletion": {
-   "n": 3281,
-   "min": 0.34265135600224483,
+   "n": 3280,
+   "min": 0.3426513560022462,
    "min_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=1.0 | D_deletion=(22, 12)",
    "min_window": "drop 2021Q3..2024Q2 (12q)",
-   "max": 7.441881754963152,
+   "max": 7.441881754963159,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_500 | D_dummy=False | D_family=poisson | D_deletion=(23, 4)",
    "max_window": "drop 2021Q4..2022Q3 (4q)",
    "n_below_1.0": 63,
@@ -2200,10 +2200,10 @@
   },
   "A3's 33-member crisis-deletion subfamily only, every form and family": {
    "n": 504,
-   "min": 0.4300797317538096,
+   "min": 0.43007973175381264,
    "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_clip_500 | D_dummy=True | D_family=poisson | D_deletion=(22, 8)",
    "min_window": "drop 2021Q3..2023Q2 (8q)",
-   "max": 3469.2330699908434,
+   "max": 3469.2330699908493,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(21, 6)",
    "max_window": "drop 2021Q2..2022Q3 (6q)",
    "n_below_1.0": 15,
@@ -2211,10 +2211,10 @@
   },
   "no deletion at all (the headline sample), every form and family": {
    "n": 16,
-   "min": 2.7298799093002852,
+   "min": 2.7298799093002906,
    "min_cell": "D_offset=active_suppliers_soq | D_margin_form=squeeze_500 | D_dummy=True | D_family=poisson | D_deletion=(0, 0)",
    "min_window": "no deletion",
-   "max": 4.834309040513844,
+   "max": 4.834309040513848,
    "max_cell": "D_offset=active_suppliers | D_margin_form=squeeze_clip_500 | D_dummy=False | D_family=1.0 | D_deletion=(0, 0)",
    "max_window": "no deletion",
    "n_below_1.0": 0,
@@ -2222,10 +2222,10 @@
   }
  },
  "adjusted_specs_outside_space": {
-  "gas_50gbp": 9.417694904476917,
-  "mom6_500": 1.1910063141255651,
-  "mom12_500": 0.7147406278919711,
-  "surplus_500": 2.528878533623987,
-  "entrant_share_soq": 5.69310016257292
+  "gas_50gbp": 9.417694904477035,
+  "mom6_500": 1.1910063141255771,
+  "mom12_500": 0.71474062789199,
+  "surplus_500": 2.5288785336239945,
+  "entrant_share_soq": 5.693100162573036
  }
 }

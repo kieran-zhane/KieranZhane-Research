@@ -660,7 +660,7 @@
     0.544,
     0.611
    ],
-   "winning_cut": "sheet 1.6 | item 29 | arrears_cases_excl_in_possession | Q3 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl none | 2011",
+   "winning_cut": "sheet 1.6 | item 29 | arrears_cases_excl_in_possession | Q3 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl none | 2011",
    "n_cells_evaluated": 6720,
    "excludes_1": false,
    "at_or_above_1p5": false,
@@ -872,7 +872,7 @@
     0.033,
     0.035
    ],
-   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2010",
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2010",
    "above_1": false
   },
   "2011": {
@@ -986,10 +986,10 @@
   "2023": {
    "min_spread_non_over_reg": 0.744,
    "ci95": [
-    0.699,
-    0.789
+    0.698,
+    0.79
    ],
-   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard non2009 | f=0.00 | btl k=3 | 2023",
+   "winning_cut": "sheet 1.7 | item 30 | deepest_band_only | prevQ4 | schedule geometric_1_2_4_8_16 | standard reg2009 | f=0.00 | btl k=3 | 2023",
    "above_1": false
   },
   "2024": {

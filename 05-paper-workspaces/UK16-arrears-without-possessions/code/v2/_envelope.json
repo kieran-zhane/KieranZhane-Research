@@ -74,7 +74,7 @@
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py",
-            "sha256": "d1c9350a2e631dba35bb760374954ebfd7aaf58e6ff498a3190f82fbe351f9a7",
+            "sha256": "d1a42a032eacd787f6b19296dc6d09317d1d226ecc87b834df58ff653c844cc4",
             "audited": true,
             "alias": "a3",
             "n_lines": 242
@@ -266,17 +266,17 @@
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py",
-            "sha256": "d1c9350a2e631dba35bb760374954ebfd7aaf58e6ff498a3190f82fbe351f9a7",
+            "sha256": "d1a42a032eacd787f6b19296dc6d09317d1d226ecc87b834df58ff653c844cc4",
             "audited": false,
             "alias": "a3",
             "n_lines": 242
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-            "sha256": "e5413f2de46704023c3f8cf047b314f0c39a5943450ce23d4c62b2ff1e3a68fb",
+            "sha256": "17d5422069d298685e1cb644a36a2c2ed744d90cf9be11b45e8580915a4edc2e",
             "audited": false,
             "alias": "a4",
-            "n_lines": 565
+            "n_lines": 567
           }
         ],
         "dimensions": [
@@ -333,7 +333,7 @@
               {
                 "extractor": "dict_keys",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 321,
+                "lineno": 323,
                 "detail": "DEN_SEV",
                 "source_line": "DEN_SEV = {"
               }
@@ -458,24 +458,24 @@
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py",
-            "sha256": "d1c9350a2e631dba35bb760374954ebfd7aaf58e6ff498a3190f82fbe351f9a7",
+            "sha256": "d1a42a032eacd787f6b19296dc6d09317d1d226ecc87b834df58ff653c844cc4",
             "audited": false,
             "alias": "a3",
             "n_lines": 242
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-            "sha256": "e5413f2de46704023c3f8cf047b314f0c39a5943450ce23d4c62b2ff1e3a68fb",
+            "sha256": "17d5422069d298685e1cb644a36a2c2ed744d90cf9be11b45e8580915a4edc2e",
             "audited": true,
             "alias": "a4",
-            "n_lines": 565
+            "n_lines": 567
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-            "sha256": "400b6fe9d4036eb2364ef2e8c027d181eaab78354d2da4dfb428bc74fa53e056",
+            "sha256": "3d57304e9c5d4b45fb5be33c75caed35bb16396f13bbd1251a09a10b215c29df",
             "audited": true,
             "alias": "r9",
-            "n_lines": 633
+            "n_lines": 638
           }
         ],
         "dimensions": [
@@ -537,28 +537,28 @@
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 409,
+                "lineno": 411,
                 "detail": "trailing windows in 04_attack.py",
                 "source_line": "for nq in (4, 8, 12):"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 423,
+                "lineno": 425,
                 "detail": "trailing windows in 04_attack.py",
                 "source_line": "lag_vals_2025 = [combined_lag[nq][\"2025\"] for nq in (4, 8, 12)]"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-                "lineno": 481,
+                "lineno": 486,
                 "detail": "trailing and lagged windows in 9x_redteam_fixes.py",
                 "source_line": "for nq in (4, 8):"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-                "lineno": 498,
+                "lineno": 503,
                 "detail": "trailing and lagged windows in 9x_redteam_fixes.py",
                 "source_line": "for nq in (4, 8):"
               },
@@ -774,24 +774,24 @@
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py",
-            "sha256": "d1c9350a2e631dba35bb760374954ebfd7aaf58e6ff498a3190f82fbe351f9a7",
+            "sha256": "d1a42a032eacd787f6b19296dc6d09317d1d226ecc87b834df58ff653c844cc4",
             "audited": false,
             "alias": "a3",
             "n_lines": 242
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-            "sha256": "e5413f2de46704023c3f8cf047b314f0c39a5943450ce23d4c62b2ff1e3a68fb",
+            "sha256": "17d5422069d298685e1cb644a36a2c2ed744d90cf9be11b45e8580915a4edc2e",
             "audited": false,
             "alias": "a4",
-            "n_lines": 565
+            "n_lines": 567
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-            "sha256": "400b6fe9d4036eb2364ef2e8c027d181eaab78354d2da4dfb428bc74fa53e056",
+            "sha256": "3d57304e9c5d4b45fb5be33c75caed35bb16396f13bbd1251a09a10b215c29df",
             "audited": false,
             "alias": "r9",
-            "n_lines": 633
+            "n_lines": 638
           }
         ],
         "dimensions": [
@@ -1026,24 +1026,24 @@
         "sources": [
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/03_headline.py",
-            "sha256": "d1c9350a2e631dba35bb760374954ebfd7aaf58e6ff498a3190f82fbe351f9a7",
+            "sha256": "d1a42a032eacd787f6b19296dc6d09317d1d226ecc87b834df58ff653c844cc4",
             "audited": false,
             "alias": "a3",
             "n_lines": 242
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-            "sha256": "e5413f2de46704023c3f8cf047b314f0c39a5943450ce23d4c62b2ff1e3a68fb",
+            "sha256": "17d5422069d298685e1cb644a36a2c2ed744d90cf9be11b45e8580915a4edc2e",
             "audited": true,
             "alias": "a4",
-            "n_lines": 565
+            "n_lines": 567
           },
           {
             "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-            "sha256": "400b6fe9d4036eb2364ef2e8c027d181eaab78354d2da4dfb428bc74fa53e056",
+            "sha256": "3d57304e9c5d4b45fb5be33c75caed35bb16396f13bbd1251a09a10b215c29df",
             "audited": true,
             "alias": "r9",
-            "n_lines": 633
+            "n_lines": 638
           }
         ],
         "dimensions": [
@@ -1105,28 +1105,28 @@
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 409,
+                "lineno": 411,
                 "detail": "trailing windows in 04_attack.py",
                 "source_line": "for nq in (4, 8, 12):"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 423,
+                "lineno": 425,
                 "detail": "trailing windows in 04_attack.py",
                 "source_line": "lag_vals_2025 = [combined_lag[nq][\"2025\"] for nq in (4, 8, 12)]"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-                "lineno": 481,
+                "lineno": 486,
                 "detail": "trailing and lagged windows in 9x_redteam_fixes.py",
                 "source_line": "for nq in (4, 8):"
               },
               {
                 "extractor": "for_loop_levels",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/9x_redteam_fixes.py",
-                "lineno": 498,
+                "lineno": 503,
                 "detail": "trailing and lagged windows in 9x_redteam_fixes.py",
                 "source_line": "for nq in (4, 8):"
               },
@@ -1178,7 +1178,7 @@
               {
                 "extractor": "data_derived",
                 "file": "/Users/kieranzhane/Desktop/Desktop - Kieran\u2019s MacBook Air/Portfolio/Summer 2026 Research/05-paper-workspaces/UK16-arrears-without-possessions/code/04_attack.py",
-                "lineno": 269,
+                "lineno": 271,
                 "detail": "mix-standardisation bases read from the pipeline's own result keys mix_at_2009 / mix_at_year in 9x_redteam_fixes.py (matching at09 / atY in 04_attack.py): inflow shares held at the reference year or at the comparison year [runtime-derived, limitation L3]",
                 "source_line": "def kitagawa(sh0, r0, sh1, r1):"
               }
