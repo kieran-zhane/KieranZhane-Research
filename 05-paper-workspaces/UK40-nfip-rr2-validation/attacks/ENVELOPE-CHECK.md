@@ -130,7 +130,10 @@ the space runs from -0.0235 to +0.0758.
 
 The star's range for the same quantity was 0.0440 to 16.1425, so here too the
 star was too narrow at both ends. The legacy book's top-bin loss ratio ranges
-from 0.0007 to 0.3123 over the same space. The width of these ranges is the
+from 0.000660 to 0.312297 over the same space; the lower end was previously
+written 0.0007, which is one significant figure and a six per cent rounding of
+the computed value, too coarse for anyone to check the record against a re-run.
+The width of these ranges is the
 point: the top-bin loss ratio is a window statistic driven by whether a
 catastrophe is inside the outcome definition, and it is reported in the paper
 as context rather than as a calibration verdict.

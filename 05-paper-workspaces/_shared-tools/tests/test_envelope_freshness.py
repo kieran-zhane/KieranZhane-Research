@@ -90,6 +90,20 @@ case("sig_figs counts leading zeros correctly", sig_figs("0.00484"), 3)
 case("sig_figs ignores the sign", sig_figs("-97.2"), 3)
 case("sig_figs handles a large integer", sig_figs("1605906"), 7)
 
+# Trailing zeros after a decimal point are written precision. Stripping them
+# scored every form of -1.0 as one digit, so the filter rejected all of them and
+# UK-08's extremes were called missing from a record printing -1.0000 and
+# +0.9429. Same shape as the zero bug, one step further along.
+case("trailing zeros count as written precision", sig_figs("1.0000"), 5)
+case("minus one produces a matchable four-decimal form",
+     "-1.0000" in roundings(-1.0), True)
+case("minus one matches a record carrying -1.0000",
+     match_kind("-1.0", normalise("| TRUE MIN | **-1.0000** (n=5) |")),
+     "exact")
+# ... and the guard must still hold at the other end.
+case("a bare one-digit form still does NOT match loosely",
+     match_kind("0.35", "some unrelated 0.4 appears here"), None)
+
 # -- helper detection --------------------------------------------------------
 # Naming any file the record mentions picked precompute.py for UK-1a and UK-M1,
 # which compute nothing, turning three passing papers into "nothing compared".

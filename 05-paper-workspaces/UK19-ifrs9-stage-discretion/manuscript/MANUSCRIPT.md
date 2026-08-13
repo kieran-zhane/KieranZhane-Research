@@ -1,5 +1,5 @@
 # How Much of IFRS 9 Stage 2 Is a Bank Trait? Staging Persistence, Portfolio Composition and Supervisory Comparability in Europe's Public Bank Panel
-Target journal: Journal of Banking and Finance (ladder: Journal of Financial Intermediation, International Review of Financial Analysis)
+Target journal: Journal of Financial Stability (ladder: Journal of Banking and Finance, International Review of Financial Analysis)
 Manuscript type: Full-length research article
 Status: Draft for submission. All reported figures are produced by a deterministic seeded pipeline on open EBA transparency-exercise data and are frozen in the project results file.
 

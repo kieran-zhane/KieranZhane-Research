@@ -197,6 +197,14 @@ Two independent checks, both exact.
 Cells evaluated **252 of 252** admissible (252 in the product, 0 not computable).
 97 of 252 are significantly negative at 5%; 92 have b ≤ −0.87.
 
+The run also computes the far end of each interval statistic, and those ends are
+recorded here for completeness rather than tabulated: min U = −2.7790 over this
+family. Only one end of an interval bound carries a claim, the deepest effect
+the data admit and the most positive they admit, so max L and min U are printed
+nowhere in the paper and are not tabulated above. They are stated here because
+someone re-running the code finds them, and a record that silently omits a
+number the code produces is indistinguishable from one that is out of date.
+
 Correction, this pass. The max-U row previously named
 `hh_census2021`+`imd_avg_score` as the winning control set. That cell returns
 U = +4.0853, not +4.2451. The value was right and the cell was not; the winning
@@ -214,7 +222,8 @@ correct cell, so the manuscript needed no change.
 | max U | +1.9885 | `hh_census2021`+`imd_avg_score`+`region` · `cum_eco_dec` · 2019–2022 · hh-weighted |
 
 Cells evaluated **72 of 72**. 8 of 72 significantly negative; 8 with b ≤ −0.87;
-19 with L ≤ −0.87.
+19 with L ≤ −0.87. The unclaimed far end of this family, on the same reasoning as
+above, is max L = +0.2437.
 
 Correction, this pass. The max-U row previously read "as max b". It is not the
 max-b cell: max b sits at `cum_eco_per1000_lag` and returns U = +1.9177, while

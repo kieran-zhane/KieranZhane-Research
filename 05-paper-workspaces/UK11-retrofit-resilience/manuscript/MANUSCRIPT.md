@@ -1,4 +1,5 @@
 # Retrofitting the Metric: Energy-Efficiency Subsidies and the Reflexivity of England's Fuel-Poverty Indicator
+Target journal: Ecological Economics (ladder: Energy Policy, Energy Economics)
 
 ## Abstract
 

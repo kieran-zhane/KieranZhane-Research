@@ -142,9 +142,17 @@ def normalise(text: str) -> str:
 
 
 def sig_figs(s: str) -> int:
-    """Significant digits in a formatted decimal string."""
+    """Digits carried by a formatted decimal string, leading zeros excluded.
+
+    Trailing zeros are NOT stripped, because after a decimal point they are
+    written precision: "-1.0000" carries five digits, not one. Stripping them
+    made every form of -1.0 score a single digit, so the filter below rejected
+    all of them and UK-08's extremes were reported missing from a record that
+    prints them as -1.0000 and +0.9429. Same shape of bug as zero, one step
+    further along.
+    """
     d = s.lstrip("-+").replace(".", "").lstrip("0")
-    return len(d.rstrip("0")) or len(d)
+    return len(d)
 
 
 def roundings(v: float) -> list[str]:
